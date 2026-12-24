@@ -92,6 +92,7 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.LocalKitCardRoom
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMark
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
@@ -431,7 +432,7 @@ private fun Pill(pill: BotRunPill, side: Dp, line: Dp, widest: Dp) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {
-            if (pill.icon != null) Icon(painterResource(pill.icon), contentDescription = null, tint = pill.tone, modifier = Modifier.size(KitSpace.l))
+            if (pill.icon != null) Icon(painterResource(kitMark(pill.icon, KitSpace.l)), contentDescription = null, tint = pill.tone, modifier = Modifier.size(KitSpace.l))
             Text(
                 pill.text,
                 if (pill.spoken == null) Modifier else Modifier.semantics { contentDescription = pill.spoken },

@@ -36,6 +36,8 @@ internal data class KitRuleSettings(
     val actionCount: Int,
     // how many rows from an end of a windowed list the next ones are asked for
     val nearRowCount: Int,
+    // the real pixels under which Bot's and Burner's marks have their tiny drawing (DESIGN-ICON.md section 1)
+    val tinyMarkPixels: Float,
 ) {
     companion object {
         fun default() = KitRuleSettings(
@@ -46,6 +48,7 @@ internal data class KitRuleSettings(
             endShare = 0.4f,
             actionCount = 2,
             nearRowCount = 10,
+            tinyMarkPixels = 30f,
         )
     }
 }
@@ -331,6 +334,9 @@ internal fun kitLinesClear(count: Int, clear: Float, bottom: (Int) -> Float): Fl
     }
     return if (whole == 0) 0f else bottom(whole - 1)
 }
+
+/** Whether a mark [pixels] wide on the screen has its tiny drawing, whose shapes stay apart in so few of them. */
+internal fun kitMarkIsTiny(pixels: Float, settings: KitRuleSettings = KitRuleSettings.default()): Boolean = pixels < settings.tinyMarkPixels
 
 /** The lines a row's title may take: one, and a second where the person reads large text. */
 internal fun kitTitleLines(fontScale: Float, settings: KitRuleSettings = KitRuleSettings.default()): Int =

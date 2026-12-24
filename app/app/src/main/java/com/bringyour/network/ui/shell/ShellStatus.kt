@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -35,6 +34,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,6 +42,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.components.navigationLayoutFor
+import com.bringyour.network.ui.kit.KIT_TAB_MARK
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitFrame
@@ -51,6 +52,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
 import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
@@ -126,12 +128,13 @@ internal fun shellBarWords(bar: ShellBar): String {
 /**
  * A tab's name under its icon, on one line at every text size: it grows less
  * than the text of the screens, as the platform's own bar holds it, and shrinks
- * where five names leave it less room. A screen reader says all of it. Every
- * name takes the one line of its style, so that the tabs stand evenly: the
- * font of a script such as Arabic asks for more than its letters use.
+ * where five names leave it less room. A screen reader says all of it, or
+ * [spoken] in its place. Every name takes the one line of its style, so that
+ * the tabs stand evenly: the font of a script such as Arabic asks for more
+ * than its letters use.
  */
 @Composable
-internal fun ShellTabName(name: String) {
+internal fun ShellTabName(name: String, spoken: String = name) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE)),
@@ -140,7 +143,8 @@ internal fun ShellTabName(name: String) {
             text = name,
             modifier = Modifier
                 .height(with(LocalDensity.current) { LocalTextStyle.current.lineHeight.toDp() })
-                .wrapContentHeight(unbounded = true),
+                .wrapContentHeight(unbounded = true)
+                .then(if (spoken == name) Modifier else Modifier.semantics { contentDescription = spoken }),
             autoSize = TextAutoSize.StepBased(
                 minFontSize = TAB_NAME_MIN_FONT_SIZE,
                 maxFontSize = LocalTextStyle.current.fontSize,
@@ -161,8 +165,8 @@ internal data class ShellNavigation(
     val layout: NavigationLayout,
     /** A name stands under each icon. Without it the icon carries the name for a screen reader. */
     val named: Boolean,
-    /** What a low rail asks of each icon and of each tab. */
-    val icon: Modifier = Modifier,
+    /** The icons' size, and what a low rail asks of each tab. */
+    val icon: Dp = KIT_TAB_MARK,
     val tab: Modifier = Modifier,
 )
 
@@ -197,18 +201,22 @@ internal fun shellNavigationFor(window: WindowLayout, titled: Boolean, tabs: Int
     // a name's line, with 8 dp to its icon and 4 dp above and below them
     val nameDp = 16f + 16f * fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE)
     return when {
-        TAB_ICON.value + nameDp <= roomDp -> ShellNavigation(layout, named = true)
+        KIT_TAB_MARK.value + nameDp <= roomDp -> ShellNavigation(layout, named = true)
         maxOf(RAIL_TAB.value, SMALL_TAB_ICON.value + nameDp) <= roomDp ->
-            ShellNavigation(layout, named = true, icon = Modifier.size(SMALL_TAB_ICON))
+            ShellNavigation(layout, named = true, icon = SMALL_TAB_ICON)
         else -> ShellNavigation(layout, named = false, tab = Modifier.height(roomDp.dp.coerceIn(KitSpace.target, RAIL_TAB)))
     }
 }
 
-private val TAB_ICON = 32.dp
 private val SMALL_TAB_ICON = 24.dp
 
 /** The least height that Material gives a rail's tab by itself. */
 private val RAIL_TAB = 56.dp
+
+/** [tab]'s [name] as a screen reader says it: with the busy dot's word while its area works. It is read at the tab, not at each change. */
+@Composable
+internal fun shellTabSpoken(tab: ShellTab, name: String): String =
+    if (tab.working) kitFacts(name, stringResource(R.string.program_status_working)) ?: name else name
 
 /** A tab's count of what the person has not read. */
 @Composable

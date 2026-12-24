@@ -1,0 +1,17 @@
+<!-- Burner's wheel where it has under 30 real pixels
+     (sidecar/design/icons/burner-tiny.svg, DESIGN-ICON.md section 1). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+  <path
+      android:pathData="M21.8138 12.3a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM21.8138 21.9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM13.5 26.7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM5.1862 21.9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0ZM5.1862 12.3a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z"
+      android:fillType="evenOdd"
+      android:fillAlpha="0.8"
+      android:fillColor="#ffffff"/>
+  <path
+      android:pathData="M9.8 7.3a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0ZM12.652 6.68a1.054 1.054 0 1 0 2.108 0a1.054 1.054 0 1 0 -2.108 0ZM17.24 6.68a1.054 1.054 0 1 0 2.108 0a1.054 1.054 0 1 0 -2.108 0ZM19.0318 9.1352A3.751 3.751 0 0 1 12.9682 9.1352A0.527 0.527 0 0 1 13.8176 8.5152A2.697 2.697 0 0 0 18.1824 8.5152A0.527 0.527 0 0 1 19.0318 9.1352Z"
+      android:fillType="evenOdd"
+      android:fillColor="#ffffff"/>
+</vector>
