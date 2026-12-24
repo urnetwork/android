@@ -138,6 +138,7 @@ internal fun ApprovalPageParts(page: ApprovalPage, text: String) {
 internal fun ApprovalNotes(notes: List<ApprovalNote>, tone: KitTone? = null) {
     notes.forEach { note ->
         val words = approvalSentence(note)
+        if (words == null && note.text.isBlank()) return@forEach
         // the core's own sentence has its values in it
         val about = if (words == null) emptyList() else note.values.filter { it.kindId == Sdk.SidecarApprovalValueContent }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {

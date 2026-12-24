@@ -322,6 +322,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         deviceName = "Studio desktop", atMillis = AT, useCount = 1, text = "mail_send to sam@example.com",
         page = ApprovalPage(
             worded = true,
+            meanings = listOf(ApprovalNote("", id = "does_send_mail")),
             fields = listOf(
                 ApprovalField("from", "", values = listOf(ApprovalValue("from", Sdk.SidecarApprovalValueContent, "build@example.com"))),
                 ApprovalField("to", "", values = listOf("sam@example.com", "noor@example.org").map { ApprovalValue("to", Sdk.SidecarApprovalValueContent, it) }),
