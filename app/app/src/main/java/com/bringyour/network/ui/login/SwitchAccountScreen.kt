@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.login
 
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +22,7 @@ import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -44,12 +44,8 @@ fun SwitchAccountScreen(
     val onAccept: () -> Unit = accept@{
         if (request == null || !application.isCurrentLoginRequest(request)) return@accept
         if (targetJwt.isNullOrEmpty()) return@accept
-        application.logout()
-        val acceptedRequest = application.beginLoginRequest() ?: return@accept
-
-        if (!targetJwt.isNullOrEmpty()) {
-            // switch to different account
-
+        application.leaveForAnother {
+            val acceptedRequest = application.beginLoginRequest() ?: return@leaveForAnother
             application.authenticateNetworkSession(acceptedRequest, targetJwt, newNetwork = false) { completion ->
                 if (!application.ownsLoginRequest(acceptedRequest)) return@authenticateNetworkSession
                 if (completion is LoginClientCompletion.Ready) {
@@ -65,11 +61,9 @@ fun SwitchAccountScreen(
                     }
                 }
             }
-
-        } else {
-            Log.i("SwitchAccountScreen", "No target jwt found")
         }
     }
+    SignOutQuestionHost()
 
     val onDecline: () -> Unit = {
         if (request != null && application.isCurrentLoginRequest(request)) loginActivity.navigateToMain()

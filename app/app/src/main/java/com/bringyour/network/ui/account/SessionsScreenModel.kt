@@ -72,6 +72,8 @@ internal class SessionsScreenModel<D : Any>(
     private val openController: (device: D, onChange: () -> Unit) -> SessionsController,
     private val post: (() -> Unit) -> Unit,
     private val clock: () -> Long,
+    // Account's own Sign out, once the person confirmed it here
+    private val signOutHere: () -> Unit,
 ) {
     var ui by mutableStateOf(SessionsUi.initial(clock()))
         private set
@@ -192,8 +194,12 @@ internal class SessionsScreenModel<D : Any>(
                 if (ui.row(target.row.sessionId)?.signingOut == true) {
                     return
                 }
-                // the current session's success signs this app out through
-                // the sdk's credential rejection and the app's logout flow
+                if (target.row.current) {
+                    // it asks first what of the network would be lost or left on
+                    // this device, and its server half revokes the session
+                    signOutHere()
+                    return
+                }
                 opened.revokeSession(target.row.sessionId)
             }
             SessionsConfirmation.SignOutOthers -> {

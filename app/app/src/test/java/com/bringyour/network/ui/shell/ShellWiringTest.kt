@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.shell
 
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -210,9 +211,39 @@ class ShellWiringTest {
         assertTrue(between(switcher, "internal fun rememberSignOut()", "\n}\n").contains("it.beginSignOut()"))
         assertTrue(source("ui/kit/SidecarPage.kt").contains("val signOut = rememberAppSignOut()"))
         val application = source("MainApplication.kt")
-        assertTrue(between(application, "internal fun beginSignOut() {", "\n    }\n").contains("logout(signedOutDevice)"))
+        assertTrue(between(application, "private fun leaveAccount(", "\n    }\n").contains("logout(signedOutDevice)"))
         assertTrue(between(application, "private fun logoutInternal() {", "\n    }\n").contains("sidecarSignOut.forget()"))
-        assertTrue(source("ui/MainNavHost.kt").contains("LocalSignOutLinks provides signOutLinks"))
+        assertTrue(between(source("ui/MainNavHost.kt"), "LocalSignOutLinks provides signOutLinks", "MainNavContent(").contains("SignOutQuestionHost()"))
+    }
+
+    // a page signs this device out through the question alone, whatever leads there (owner decision 1250)
+    @Test
+    fun noPageSignsOutWithoutTheQuestion() {
+        val plain = Regex("""\blogout\s*\(|\brememberAppSignOut\s*\(|::logout\b""")
+        val pages = moduleFile("$SOURCE_DIR/ui").walkTopDown().filter { it.extension == "kt" }.associate { file ->
+            file.name to file.readLines().filter { plain.containsMatchIn(it) && !it.trimStart().startsWith("*") && !it.trimStart().startsWith("//") }.map { it.trim() }
+        }.filterValues { it.isNotEmpty() }
+        val expected = mapOf(
+            // the app's own sign-out, which rememberSignOut puts the question before
+            "AccountSwitcher.kt" to listOf(
+                "return rememberAppSignOut(first = application?.let { { it.beginSignOut() } })",
+                "internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {",
+                "application?.logout()",
+            ),
+            // a sign-in that ended by itself: what this phone has of the network stays
+            "SidecarPage.kt" to listOf("val signOut = rememberAppSignOut()"),
+            // the server deleted the network, as the person confirmed
+            "SettingsScreen.kt" to listOf("if (application?.logout(signedOutDevice) == true) {"),
+            // a guest network's conversion, whose contract is that it never signs out
+            "GuestAccount.kt" to listOf("fun logout()"),
+            "GuestConversionSheet.kt" to listOf("override fun logout() {}"),
+        )
+        assertEquals(expected, pages)
+        val application = source("MainApplication.kt")
+        assertTrue(between(application, "internal fun switchNetwork(", "\n    }\n").contains("leaveForAnother(stayed) { signInToNetwork(byJwt) }"))
+        assertTrue(source("ui/login/SwitchAccountScreen.kt").contains("application.leaveForAnother {"))
+        assertTrue(source("ui/account/SessionsViewModel.kt").contains("beginSignOut(confirmed = true)"))
+        assertTrue(between(source("ui/account/SessionsScreenModel.kt"), "if (target.row.current) {", "}").contains("signOutHere()"))
     }
 
     // a device that waits to be let in, from every page that waits for that

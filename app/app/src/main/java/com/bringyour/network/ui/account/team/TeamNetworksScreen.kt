@@ -48,9 +48,10 @@ internal fun TeamNetworksPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             }
         }
     }
-    val byJwt = ui?.switch?.byJwt.orEmpty()
-    LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
-    TeamNetworksFrame(ui, viewModel.hostState.now(), actions, onBack)
+    val switch = viewModel.entry.of(ui?.switch)
+    val byJwt = switch?.byJwt.orEmpty()
+    LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.entry.enter(byJwt) }
+    TeamNetworksFrame(ui?.copy(switch = switch), viewModel.hostState.now(), actions, onBack)
     chosen?.let { network ->
         TeamNetworkConfirm(
             network = network,

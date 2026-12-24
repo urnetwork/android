@@ -219,6 +219,7 @@ import com.bringyour.network.ui.introduction.LocalIntroConnector
 import com.bringyour.network.ui.kit.KitTabMark
 import com.bringyour.network.ui.account.signout.LocalSignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutLinks
+import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
 import com.bringyour.network.ui.kit.LocalSetUp
@@ -1314,6 +1315,7 @@ private fun MainNavHostContent(
                                 },
                             ) {
                             CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
+                            SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
