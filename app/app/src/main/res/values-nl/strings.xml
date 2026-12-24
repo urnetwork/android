@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Nieuwe bestanden, mail en geschiedenis worden daar pas bewaard als er ruimte is. Lezen en verwijderen werken gewoon, en inkomende mail wacht bij de afzenders.</string>
     <string name="storage_full_on_holder">Opslag vol op %1$s</string>
     <string name="storage_hosted">Gehoste opslag</string>
-    <string name="storage_hosted_line">Pro en Team bewaren een gehoste kopie van je opslag, zo versleuteld dat alleen je apparaten hem kunnen lezen.</string>
+    <string name="storage_hosted_line">Rekenabonnementen en Team bewaren een gehoste kopie van je opslag, zo versleuteld dat alleen je apparaten hem kunnen lezen.</string>
     <string name="storage_indexer">Opslagindexer</string>
     <string name="storage_keys_missing">De opslag van deze telefoon kwam terug uit de back-up, maar de sleutels niet. Je herstel brengt ze terug. Zonder dat is deze opslag niet te lezen.</string>
     <string name="storage_kind_directory">Teamlijst</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">%1$s nu in gebruik</string>
     <string name="storage_where_devices">Je gegevens staan op je apparaten en, als de back-up aan staat, in de versleutelde back-up van je telefoon bij Apple of Google.</string>
     <string name="storage_where_devices_only">Je gegevens staan op je apparaten.</string>
+    <string name="storage_where_not_known">Het is nog niet bekend waar je gegevens staan.</string>
     <string name="store_paywall_pay_crypto">Betaal met crypto op ur.io</string>
     <string name="store_paywall_redeem_gift_code">Cadeaucode inwisselen</string>
     <string name="store_paywall_russia">Google Play kan in Rusland geen betalingen aannemen.</string>

@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Faili, barua pepe na historia mpya hazihifadhiwi huko hadi kuwe na nafasi. Kusoma na kufuta bado kunafanya kazi, na barua zinazoingia husubiri kwa watumaji.</string>
     <string name="storage_full_on_holder">Hifadhi imejaa kwenye %1$s</string>
     <string name="storage_hosted">Hifadhi iliyopangishwa</string>
-    <string name="storage_hosted_line">Pro na Team huhifadhi nakala iliyopangishwa ya hifadhi yako, iliyosimbwa ili vifaa vyako pekee viweze kuisoma.</string>
+    <string name="storage_hosted_line">Mipango ya ukokotoaji na Team huhifadhi nakala iliyopangishwa ya hifadhi yako, iliyosimbwa ili vifaa vyako pekee viweze kuisoma.</string>
     <string name="storage_indexer">Kielezo cha hifadhi</string>
     <string name="storage_keys_missing">Hifadhi ya simu hii ilirudi kutoka nakala rudufu, lakini funguo zake hazikurudi. Urejeshaji wako huzirudisha. Bila huo, hifadhi hii haisomeki.</string>
     <string name="storage_kind_directory">Saraka ya timu</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">%1$s zinatumika sasa</string>
     <string name="storage_where_devices">Data yako iko kwenye vifaa vyako, na kwenye nakala rudufu iliyosimbwa ya simu yako kwa Apple au Google ikiwa uhifadhi nakala umewashwa.</string>
     <string name="storage_where_devices_only">Data yako iko kwenye vifaa vyako.</string>
+    <string name="storage_where_not_known">Bado haijulikani data yako iko wapi.</string>
     <string name="store_paywall_pay_crypto">Lipa kwa sarafu za kidijitali kwenye ur.io</string>
     <string name="store_paywall_redeem_gift_code">Komboa msimbo wa zawadi</string>
     <string name="store_paywall_russia">Google Play haiwezi kupokea malipo nchini Urusi.</string>

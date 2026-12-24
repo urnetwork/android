@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">जगह होने तक नई फ़ाइलें, मेल और इतिहास वहाँ सहेजे नहीं जाते। पढ़ना और मिटाना चलता है, और आने वाला मेल भेजने वालों के पास रुकता है।</string>
     <string name="storage_full_on_holder">%1$s पर स्टोरेज भर गया है</string>
     <string name="storage_hosted">होस्टेड स्टोरेज</string>
-    <string name="storage_hosted_line">Pro और Team आपके स्टोरेज की एक होस्टेड कॉपी रखते हैं, जो इस तरह एन्क्रिप्टेड है कि सिर्फ़ आपके डिवाइस उसे पढ़ सकें।</string>
+    <string name="storage_hosted_line">कंप्यूट प्लान और Team आपके स्टोरेज की एक होस्टेड कॉपी रखते हैं, जो इस तरह एन्क्रिप्टेड है कि सिर्फ़ आपके डिवाइस उसे पढ़ सकें।</string>
     <string name="storage_indexer">स्टोर इंडेक्सर</string>
     <string name="storage_keys_missing">इस फ़ोन का स्टोरेज बैकअप से वापस आ गया, पर इसकी कुंजियाँ नहीं। आपकी रिकवरी उन्हें वापस लाती है। उसके बिना यह स्टोरेज पढ़ा नहीं जा सकता।</string>
     <string name="storage_kind_directory">टीम डायरेक्टरी</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">अभी %1$s इस्तेमाल में</string>
     <string name="storage_where_devices">आपका डेटा आपके डिवाइस पर रहता है, और बैकअप चालू हो तो Apple या Google के पास आपके फ़ोन के एन्क्रिप्टेड बैकअप में भी।</string>
     <string name="storage_where_devices_only">आपका डेटा आपके डिवाइसों पर रहता है।</string>
+    <string name="storage_where_not_known">अभी पता नहीं है कि आपका डेटा कहाँ है।</string>
     <string name="store_paywall_pay_crypto">ur.io पर क्रिप्टो से भुगतान करें</string>
     <string name="store_paywall_redeem_gift_code">गिफ़्ट कोड रिडीम करें</string>
     <string name="store_paywall_russia">Google Play रूस में भुगतान नहीं ले सकता।</string>

@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Nowe pliki, poczta i historia nie są tam zapisywane, dopóki nie będzie miejsca. Czytanie i usuwanie działa, a poczta przychodząca czeka u nadawców.</string>
     <string name="storage_full_on_holder">Pamięć na %1$s jest pełna</string>
     <string name="storage_hosted">Pamięć hostowana</string>
-    <string name="storage_hosted_line">Pro i Team przechowują hostowaną kopię Twojej pamięci, zaszyfrowaną tak, by mogły ją odczytać tylko Twoje urządzenia.</string>
+    <string name="storage_hosted_line">Plany obliczeniowe i Team przechowują hostowaną kopię Twojej pamięci, zaszyfrowaną tak, by mogły ją odczytać tylko Twoje urządzenia.</string>
     <string name="storage_indexer">Indekser magazynu</string>
     <string name="storage_keys_missing">Pamięć tego telefonu wróciła z kopii zapasowej, ale jej klucze nie. Przywróci je odzyskiwanie. Bez niego tej pamięci nie da się odczytać.</string>
     <string name="storage_kind_directory">Katalog zespołu</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">Teraz używane: %1$s</string>
     <string name="storage_where_devices">Twoje dane są na Twoich urządzeniach, a jeśli kopia zapasowa jest włączona, także w zaszyfrowanej kopii telefonu w Apple lub Google.</string>
     <string name="storage_where_devices_only">Twoje dane są na twoich urządzeniach.</string>
+    <string name="storage_where_not_known">Nie wiadomo jeszcze, gdzie znajdują się Twoje dane.</string>
     <string name="store_paywall_pay_crypto">Zapłać kryptowalutą na ur.io</string>
     <string name="store_paywall_redeem_gift_code">Zrealizuj kod podarunkowy</string>
     <string name="store_paywall_russia">Google Play nie może przyjmować płatności w Rosji.</string>

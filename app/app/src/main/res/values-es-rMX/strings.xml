@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Los archivos, el correo y el historial nuevos no se guardan ahí hasta que haya espacio. Leer y borrar siguen funcionando, y el correo entrante espera en sus remitentes.</string>
     <string name="storage_full_on_holder">Almacenamiento lleno en %1$s</string>
     <string name="storage_hosted">Almacenamiento alojado</string>
-    <string name="storage_hosted_line">Pro y Team guardan una copia alojada de tu almacenamiento, cifrada para que solo tus dispositivos puedan leerla.</string>
+    <string name="storage_hosted_line">Los planes de cómputo y Team guardan una copia alojada de tu almacenamiento, cifrada para que solo tus dispositivos puedan leerla.</string>
     <string name="storage_indexer">Indexador de almacenamiento</string>
     <string name="storage_keys_missing">El almacenamiento de este teléfono volvió de su copia de seguridad, pero sus claves no. Tu recuperación las devuelve; sin ella, este almacenamiento no se puede leer.</string>
     <string name="storage_kind_directory">Directorio del equipo</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">%1$s en uso ahora</string>
     <string name="storage_where_devices">Tus datos están en tus dispositivos y, si la copia de seguridad está activada, en la copia cifrada de tu teléfono con Apple o Google.</string>
     <string name="storage_where_devices_only">Tus datos viven en tus dispositivos.</string>
+    <string name="storage_where_not_known">Todavía no se sabe dónde están tus datos.</string>
     <string name="store_paywall_pay_crypto">Pagar con criptomonedas en ur.io</string>
     <string name="store_paywall_redeem_gift_code">Canjear un código de regalo</string>
     <string name="store_paywall_russia">Google Play no puede aceptar pagos en Rusia.</string>

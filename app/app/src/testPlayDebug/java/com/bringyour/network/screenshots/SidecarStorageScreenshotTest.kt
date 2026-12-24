@@ -91,6 +91,20 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = RIGHT_TO_LEFT)
     fun storageRightToLeft() = draw("storage-rtl") { Storage(storage) }
 
+    /** The network's plan isn't known yet: nothing failed, and there is nothing to press. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageBeforeThePlanIsKnown() = draw("storage-not-known-compact") {
+        Storage(StorageUi(PageRead(KitShown(KitBody.Content)), whereNotKnown = true))
+    }
+
+    /** Offline, the page says so at its top, and the line stands alone under it. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageBeforeThePlanIsKnownOffline() = draw("storage-not-known-offline-compact") {
+        Storage(StorageUi(PageRead(KitShown(KitBody.Content, KitStale.Offline), AT), whereNotKnown = true))
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun storageInTheCloudOffline() = draw("storage-cloud-expanded") {

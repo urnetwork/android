@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Tệp, thư và lịch sử mới không được lưu ở đó cho đến khi có chỗ. Vẫn đọc và xóa được, thư đến chờ ở phía người gửi.</string>
     <string name="storage_full_on_holder">Bộ nhớ trên %1$s đã đầy</string>
     <string name="storage_hosted">Bộ nhớ được lưu trữ hộ</string>
-    <string name="storage_hosted_line">Pro và Team giữ một bản sao được lưu trữ của bộ nhớ của bạn, được mã hóa để chỉ thiết bị của bạn đọc được.</string>
+    <string name="storage_hosted_line">Gói điện toán và Team giữ một bản sao được lưu trữ của bộ nhớ của bạn, được mã hóa để chỉ thiết bị của bạn đọc được.</string>
     <string name="storage_indexer">Bộ lập chỉ mục lưu trữ</string>
     <string name="storage_keys_missing">Bộ nhớ của điện thoại này đã trở lại từ bản sao lưu, nhưng khóa thì chưa. Quá trình khôi phục sẽ mang khóa trở lại. Nếu không có, không thể đọc bộ nhớ này.</string>
     <string name="storage_kind_directory">Danh bạ nhóm</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">Đang dùng %1$s</string>
     <string name="storage_where_devices">Dữ liệu của bạn nằm trên các thiết bị của bạn và trong bản sao lưu đã mã hóa của điện thoại với Apple hoặc Google nếu bật sao lưu.</string>
     <string name="storage_where_devices_only">Dữ liệu của bạn nằm trên các thiết bị của bạn.</string>
+    <string name="storage_where_not_known">Chưa biết dữ liệu của bạn nằm ở đâu.</string>
     <string name="store_paywall_pay_crypto">Thanh toán bằng tiền mã hóa trên ur.io</string>
     <string name="store_paywall_redeem_gift_code">Đổi mã quà tặng</string>
     <string name="store_paywall_russia">Google Play không thể nhận thanh toán tại Nga.</string>

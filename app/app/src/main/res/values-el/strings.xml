@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Νέα αρχεία, μηνύματα και ιστορικό δεν αποθηκεύονται εκεί μέχρι να υπάρξει χώρος. Η ανάγνωση και η διαγραφή λειτουργούν και τα εισερχόμενα περιμένουν στους αποστολείς τους.</string>
     <string name="storage_full_on_holder">Ο χώρος αποθήκευσης στο %1$s είναι γεμάτος</string>
     <string name="storage_hosted">Φιλοξενούμενος χώρος</string>
-    <string name="storage_hosted_line">Τα Pro και Team κρατούν ένα φιλοξενούμενο αντίγραφο του χώρου αποθήκευσής σας, κρυπτογραφημένο ώστε να το διαβάζουν μόνο οι συσκευές σας.</string>
+    <string name="storage_hosted_line">Τα προγράμματα υπολογισμού και το Team κρατούν ένα φιλοξενούμενο αντίγραφο του χώρου αποθήκευσής σας, κρυπτογραφημένο ώστε να το διαβάζουν μόνο οι συσκευές σας.</string>
     <string name="storage_indexer">Ευρετηριαστής αποθήκευσης</string>
     <string name="storage_keys_missing">Ο χώρος του τηλεφώνου επανήλθε από το αντίγραφο ασφαλείας, αλλά τα κλειδιά του όχι. Η ανάκτηση τα επαναφέρει. Χωρίς αυτήν ο χώρος δεν διαβάζεται.</string>
     <string name="storage_kind_directory">Κατάλογος ομάδας</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">Χρησιμοποιούνται τώρα %1$s</string>
     <string name="storage_where_devices">Τα δεδομένα σας βρίσκονται στις συσκευές σας και, αν είναι ενεργό το αντίγραφο ασφαλείας, στο κρυπτογραφημένο αντίγραφο ασφαλείας του τηλεφώνου σας στην Apple ή στην Google.</string>
     <string name="storage_where_devices_only">Τα δεδομένα σας βρίσκονται στις συσκευές σας.</string>
+    <string name="storage_where_not_known">Δεν είναι ακόμη γνωστό πού βρίσκονται τα δεδομένα σας.</string>
     <string name="store_paywall_pay_crypto">Πλήρωσε με κρυπτονομίσματα στο ur.io</string>
     <string name="store_paywall_redeem_gift_code">Εξαργύρωση κωδικού δώρου</string>
     <string name="store_paywall_russia">Το Google Play δεν μπορεί να δεχτεί πληρωμές στη Ρωσία.</string>

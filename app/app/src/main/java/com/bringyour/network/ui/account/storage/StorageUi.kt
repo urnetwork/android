@@ -16,6 +16,8 @@ internal data class StorageUi(
     val read: PageRead,
     // null when the storage does not say enough of it
     val where: StoragePlace? = null,
+    // the plan isn't known yet, so nothing failed
+    val whereNotKnown: Boolean = false,
     val part: StoragePart? = null,
     val sync: StorageSync? = null,
     val fullHolderName: String = "",
@@ -99,6 +101,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
             keysMissing = snapshot.keysMissing,
             canPair = snapshot.canPair,
             pairedCount = snapshot.pairedCount,
+            whereNotKnown = snapshot.whereNotKnown,
             canChooseIndexer = snapshot.canChooseIndexer,
             canExport = snapshot.canExport,
             exportWaitsForName = snapshot.exportWaitsForName,

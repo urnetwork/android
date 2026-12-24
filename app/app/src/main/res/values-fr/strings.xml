@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">Les nouveaux fichiers, e-mails et historiques n’y sont pas enregistrés tant qu’il n’y a pas de place. Lire et supprimer restent possibles, et le courrier entrant attend chez ses expéditeurs.</string>
     <string name="storage_full_on_holder">Stockage plein sur %1$s</string>
     <string name="storage_hosted">Stockage hébergé</string>
-    <string name="storage_hosted_line">Pro et Team conservent une copie hébergée de votre stockage, chiffrée pour que seuls vos appareils puissent la lire.</string>
+    <string name="storage_hosted_line">Les forfaits de calcul et Team conservent une copie hébergée de votre stockage, chiffrée pour que seuls vos appareils puissent la lire.</string>
     <string name="storage_indexer">Indexeur de stockage</string>
     <string name="storage_keys_missing">Le stockage de ce téléphone est revenu de sa sauvegarde, mais pas ses clés. Votre récupération les restaure ; sans elle, ce stockage est illisible.</string>
     <string name="storage_kind_directory">Annuaire de l’équipe</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">%1$s utilisés actuellement</string>
     <string name="storage_where_devices">Vos données sont sur vos appareils et, si la sauvegarde est activée, dans la sauvegarde chiffrée de votre téléphone chez Apple ou Google.</string>
     <string name="storage_where_devices_only">Vos données se trouvent sur vos appareils.</string>
+    <string name="storage_where_not_known">On ne sait pas encore où se trouvent vos données.</string>
     <string name="store_paywall_pay_crypto">Payer en cryptomonnaie sur ur.io</string>
     <string name="store_paywall_redeem_gift_code">Utiliser un code cadeau</string>
     <string name="store_paywall_russia">Google Play ne peut pas accepter de paiements en Russie.</string>

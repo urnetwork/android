@@ -3890,7 +3890,7 @@
     <string name="storage_full_body">ไฟล์ อีเมล และประวัติใหม่จะไม่ถูกบันทึกที่นั่นจนกว่าจะมีพื้นที่ว่าง การอ่านและการลบยังใช้ได้ และอีเมลขาเข้าจะรออยู่ที่ผู้ส่ง</string>
     <string name="storage_full_on_holder">พื้นที่จัดเก็บบน %1$s เต็มแล้ว</string>
     <string name="storage_hosted">ที่เก็บข้อมูลแบบโฮสต์</string>
-    <string name="storage_hosted_line">Pro และ Team เก็บสำเนาที่จัดเก็บของคุณไว้บนโฮสต์ โดยเข้ารหัสให้มีเพียงอุปกรณ์ของคุณที่อ่านได้</string>
+    <string name="storage_hosted_line">แพ็กเกจประมวลผลและ Team เก็บสำเนาที่จัดเก็บของคุณไว้บนโฮสต์ โดยเข้ารหัสให้มีเพียงอุปกรณ์ของคุณที่อ่านได้</string>
     <string name="storage_indexer">ตัวจัดทำดัชนีที่เก็บข้อมูล</string>
     <string name="storage_keys_missing">ที่เก็บข้อมูลของโทรศัพท์นี้กลับมาจากข้อมูลสำรองแล้ว แต่กุญแจยังไม่กลับมา การกู้คืนของคุณจะนำกุญแจกลับมา หากไม่มีจะอ่านที่เก็บนี้ไม่ได้</string>
     <string name="storage_kind_directory">ไดเรกทอรีทีม</string>
@@ -3970,6 +3970,7 @@
     <string name="storage_used_now">ใช้อยู่ %1$s</string>
     <string name="storage_where_devices">ข้อมูลของคุณอยู่บนอุปกรณ์ของคุณ และอยู่ในข้อมูลสำรองที่เข้ารหัสของโทรศัพท์คุณกับ Apple หรือ Google หากเปิดการสำรองข้อมูลไว้</string>
     <string name="storage_where_devices_only">ข้อมูลของคุณอยู่บนอุปกรณ์ของคุณ</string>
+    <string name="storage_where_not_known">ยังไม่ทราบว่าข้อมูลของคุณอยู่ที่ใด</string>
     <string name="store_paywall_pay_crypto">ชำระด้วยคริปโตบน ur.io</string>
     <string name="store_paywall_redeem_gift_code">แลกรหัสของขวัญ</string>
     <string name="store_paywall_russia">Google Play ไม่สามารถรับชำระเงินในรัสเซียได้</string>
