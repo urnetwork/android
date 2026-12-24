@@ -141,7 +141,7 @@ class BotFilesScreenshotTest : ScreenshotTest() {
             self.tokens -= count
             return true
         }
-    """.trimIndent()
+    """.trimIndent().replace("    ", "\t")
 
     private val opened = BotFileShown(
         BotFileUi(

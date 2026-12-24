@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.kit.KIT_WHOLE
@@ -39,6 +40,7 @@ import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -345,7 +347,7 @@ internal fun BotOutputSheet(output: BotThreadOutput, onPart: (offset: Long) -> U
     ) {
         when (output.state) {
             Sdk.SidecarReadLoading -> KitSkeleton(4)
-            Sdk.SidecarReadContent -> SelectionContainer { Text(output.text, style = KitType.code, color = TextPrimary) }
+            Sdk.SidecarReadContent -> SelectionContainer { KitTabText(AnnotatedString(output.text), KitType.code, TextPrimary) }
             else -> Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) { KitNote(stringResource(R.string.bot_run_gone_invalid)) }
         }
     }
