@@ -223,7 +223,8 @@ private fun ApprovalWarningsAtFoot(warnings: List<ApprovalNote>) {
 private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
     val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
-    val elsewhere = if (detail.elsewhereId.isEmpty()) null else {
+    // what the person can do here says that another device decides too
+    val elsewhere = detail.page.instead?.let { approvalSentence(it) ?: it.text } ?: if (detail.elsewhereId.isEmpty()) null else {
         stringResource(presenceText(detail.elsewhereId) ?: R.string.other_device_no_key_here)
     }
     val ids = approvalIds(detail)
