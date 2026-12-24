@@ -185,9 +185,14 @@ class BurnerWiringTest {
     @Test
     fun onlyAFileThePersonPickedIsAttachedAndSendWaitsForIt() {
         val screen = source("compose/ComposeScreen.kt")
-        assertEquals(listOf("compose/ComposeScreen.kt"), using(Regex("""\.attachCopy\(|\.attachFile\(""")))
+        assertEquals(listOf("compose/ComposeScreen.kt"), using(Regex("""\.attachCopy\(|\.attachFile\(|\.expectCopy\(""")))
         assertTrue(screen.contains("rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments())"))
         assertTrue(screen.contains("enabled = ui.canSend && !picks.busy"))
+        // the sdk has every name before the first copy, which can take minutes
+        val attach = between(screen, "fun attach(context: Context", "fun pickFailed()")
+        assertTrue(attach.indexOf("controller.expectCopy(it)") in 0..<attach.indexOf("copyPicked("))
+        // and Remove ends a copy
+        assertTrue(attach.contains("{ id !in removed }") && screen.contains("override fun removeFile(id: String) = viewModel.removeFile(id)"))
         // a file that isn't in the message is a row of its own, and Send says what it waits for
         val files = source("compose/ComposeFiles.kt")
         assertTrue(files.contains("file.missing -> stringResource(R.string.burner_attach_missing)"))

@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner
 import android.app.Application
 import android.net.Uri
 import com.bringyour.network.ui.burner.compose.copyPicked
+import com.bringyour.network.ui.burner.compose.pickedNames
 import com.bringyour.network.ui.burner.compose.removePickedFiles
 import com.bringyour.network.ui.burner.mail.MailFileRead
 import com.bringyour.network.ui.burner.mail.MailFileStep
@@ -38,19 +39,19 @@ class MailFilesTest {
     private val picked = Uri.parse("content://com.example.documents/lease.pdf")
     private val copies get() = File(context.cacheDir, "mail-attach")
 
-    private fun pick(input: InputStream, maxByteCount: Long) = runBlocking {
+    private fun pick(input: InputStream, maxByteCount: Long, wanted: () -> Boolean = { true }) = runBlocking {
         shadowOf(context.contentResolver).registerInputStream(picked, input)
-        copyPicked(context, picked, maxByteCount)
+        copyPicked(context, picked, maxByteCount, wanted)?.let { File(it) }
     }
 
     @Test
     fun aPickedFileIsCopiedWholeUnderAnotherName() {
         val bytes = ByteArray(20_000) { it.toByte() }
         val file = pick(ByteArrayInputStream(bytes), 20_000)!!
-        assertEquals("lease.pdf", file.name)
-        assertArrayEquals(bytes, File(file.path).readBytes())
+        assertEquals(listOf("lease.pdf"), runBlocking { pickedNames(context, listOf(picked)) })
+        assertArrayEquals(bytes, file.readBytes())
         // the name it came with is no path here
-        assertTrue(File(file.path).name != file.name && File(file.path).parentFile == copies)
+        assertTrue(file.name != "lease.pdf" && file.parentFile == copies)
         removePickedFiles(context)
         assertTrue(!copies.exists())
     }
@@ -61,7 +62,7 @@ class MailFilesTest {
             override fun read() = 1
             override fun read(buffer: ByteArray, offset: Int, length: Int) = length
         }
-        assertEquals(100_001L, File(pick(endless, 100_000)!!.path).length())
+        assertEquals(100_001L, pick(endless, 100_000)!!.length())
     }
 
     @Test
@@ -71,6 +72,18 @@ class MailFilesTest {
             override fun read(): Int = if (count++ < 10) 1 else throw IOException("gone")
         }
         assertNull(pick(broken, 1_000))
+        assertEquals(0, copies.listFiles()!!.size)
+    }
+
+    @Test
+    fun aCopyEndsOnceItsFileIsTakenOff() {
+        var reads = 0
+        val endless = object : InputStream() {
+            override fun read() = 1
+            override fun read(buffer: ByteArray, offset: Int, length: Int) = length.also { reads++ }
+        }
+        assertNull(pick(endless, Long.MAX_VALUE - 1) { reads < 3 })
+        assertEquals(3, reads)
         assertEquals(0, copies.listFiles()!!.size)
     }
 

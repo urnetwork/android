@@ -73,6 +73,7 @@ import com.bringyour.network.ui.kit.text
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarMailComposeViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
@@ -105,20 +106,33 @@ internal class ComposeViewModel @Inject constructor(host: SidecarHost, access: S
     var picks by mutableStateOf(ComposePicks())
         private set
 
-    /** Attaches the files the person picked, each by a copy that the sdk removes. */
+    // the rows the person took off, whose copies end
+    private val removed = ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Attaches the files the person picked, each by a copy that the sdk removes. The
+     * sdk has each one's name before the first is copied, which takes a file in a cloud
+     * a while: the message says so where the page closes meanwhile.
+     */
     fun attach(context: Context, picked: List<Uri>, maxByteCount: Long) {
         if (picked.isEmpty() || picks.busy) return
         val controller = message.controller
         picks = ComposePicks(busy = controller != null, failed = controller == null)
         if (controller == null) return
+        // another controller counts its rows anew
+        removed.clear()
         viewModelScope.launch {
-            var failed = false
-            for (uri in picked) {
-                val file = copyPicked(context, uri, maxByteCount)
-                if (file == null) failed = true else controller.attachCopy(file.name, file.path)
+            val expected = pickedNames(context, picked).map { controller.expectCopy(it) }
+            for ((id, uri) in expected.zip(picked)) {
+                controller.attachExpected(id, copyPicked(context, uri, maxByteCount) { id !in removed }.orEmpty())
             }
-            picks = ComposePicks(failed = failed)
+            picks = ComposePicks()
         }
+    }
+
+    fun removeFile(id: String) {
+        removed += id
+        message.controller?.removeFile(id)
     }
 
     fun pickFailed() {
@@ -250,9 +264,7 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
 
     override fun attach() = pick()
 
-    override fun removeFile(id: String) {
-        controller?.removeFile(id)
-    }
+    override fun removeFile(id: String) = viewModel.removeFile(id)
 
     override fun checkAgain() {
         controller?.checkAgain()

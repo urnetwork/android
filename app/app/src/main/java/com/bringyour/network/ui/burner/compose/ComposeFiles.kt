@@ -71,12 +71,11 @@ internal fun AttachedFiles(ui: ComposeUi, actions: ComposeActions) {
             KitRow(
                 title = file.name,
                 supporting = when {
-                    file.reading -> null
+                    file.reading -> stringResource(R.string.burner_attach_adding)
                     file.missing -> stringResource(R.string.burner_attach_missing)
                     else -> kitFacts(file.format.ifEmpty { null }, Formatter.formatShortFileSize(context, file.byteCount))
                 },
                 end = when {
-                    file.reading -> KitEnd.Busy(stringResource(R.string.burner_attach_adding))
                     ui.locked -> KitEnd.None
                     else -> KitEnd.Act(KitAction(stringResource(R.string.remove)) { actions.removeFile(file.id) })
                 },
@@ -101,9 +100,6 @@ internal fun AttachLines(ui: ComposeUi, picks: ComposePicks) {
     Column(Modifier.padding(bottom = KitSpace.s)) { Text(words, style = KitType.detail, color = KitTone.Danger.text) }
 }
 
-/** A copy of a file the person picked: the system gives a stream, and the sdk reads a path. */
-internal class PickedFile(val name: String, val path: String)
-
 private const val PICKED_DIRECTORY = "mail-attach"
 
 /** What a stopped app left of its copies. The sdk removes each one as it is attached. */
@@ -112,15 +108,16 @@ internal fun removePickedFiles(context: Context) {
 }
 
 /**
- * Copies [uri] into a folder of this app alone, null where it can't be read. Of a
- * file past [maxByteCount] no more than one byte over it is copied: the sdk
- * refuses it for its size, by its name.
+ * Copies [uri] into a folder of this app alone, since the system gives a stream and
+ * the sdk reads a path: the copy's path, null where it can't be read or isn't
+ * [wanted] any more. Of a file past [maxByteCount] no more than one byte over it is
+ * copied: the sdk refuses it for its size, by its name.
  */
-internal suspend fun copyPicked(context: Context, uri: Uri, maxByteCount: Long): PickedFile? {
+internal suspend fun copyPicked(context: Context, uri: Uri, maxByteCount: Long, wanted: () -> Boolean = { true }): String? {
     val file = File(File(context.cacheDir, PICKED_DIRECTORY), UUID.randomUUID().toString())
     var copied = false
     try {
-        val name = withContext(Dispatchers.IO) {
+        copied = withContext(Dispatchers.IO) {
             try {
                 file.parentFile?.mkdirs()
                 (context.contentResolver.openInputStream(uri) ?: throw IOException("no input")).use { input ->
@@ -129,6 +126,7 @@ internal suspend fun copyPicked(context: Context, uri: Uri, maxByteCount: Long):
                         var left = maxByteCount + 1
                         while (0 < left) {
                             ensureActive()
+                            if (!wanted()) return@withContext false
                             val count = input.read(buffer, 0, minOf(left, buffer.size.toLong()).toInt())
                             if (count < 0) break
                             output.write(buffer, 0, count)
@@ -136,20 +134,23 @@ internal suspend fun copyPicked(context: Context, uri: Uri, maxByteCount: Long):
                         }
                     }
                 }
-                pickedName(context.contentResolver, uri)
+                true
             } catch (_: IOException) {
-                null
+                false
             } catch (_: SecurityException) {
-                null
+                false
             }
         }
-        copied = name != null
-        return name?.let { PickedFile(it, file.path) }
+        return if (copied) file.path else null
     } finally {
         // also where the page closed meanwhile
         if (!copied) file.delete()
     }
 }
+
+/** The names of [picked], in its order. */
+internal suspend fun pickedNames(context: Context, picked: List<Uri>): List<String> =
+    withContext(Dispatchers.IO) { picked.map { pickedName(context.contentResolver, it) } }
 
 /** The name the person knows the file by. The sdk makes it one that is safe to send. */
 private fun pickedName(resolver: ContentResolver, uri: Uri): String {
