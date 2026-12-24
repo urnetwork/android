@@ -110,6 +110,11 @@ class SignInNoticeWiringTest {
         assertTrue(alert.contains("SignInNoticeAlert("))
         assertTrue(alert.contains("onDismiss = { signInNotice = null },"))
 
+        // where this phone still has the data of what was deleted, its page says so in the notice's place
+        assertTrue(host.contains("if (deletedNetwork != null && signInNotice == SignInNotice.NetworkDeleted) signInNotice = null"))
+        val page = host.indexOf("DeletedNetworkScreen(deletedNetwork, deletedNetworks::erase, deletedNetworks::dismiss)")
+        assertTrue(page in 0 until host.indexOf(" NavHost(\n"))
+
         for (path in LOGIN_ACTIVITIES) {
             assertTrue(path, moduleFile(path).readText().contains("LoginNavHost("))
         }

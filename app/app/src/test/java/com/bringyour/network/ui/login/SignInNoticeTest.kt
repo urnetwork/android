@@ -12,8 +12,9 @@ import org.w3c.dom.Element
 
 /**
  * The sign-in screen's notice about the sign-out that brought the user there
- * (REVOKE-UI-FINAL.md §5): only the sdk's trusted session-revoked cause has
- * one, a sign-in screen takes it once, and the app's own sign-out and a new
+ * (REVOKE-UI-FINAL.md §5): only the causes the sdk trusts have one, a session
+ * revoked elsewhere and an account or a team deleted elsewhere (owner decision
+ * 1170), a sign-in screen takes it once, and the app's own sign-out and a new
  * sign-in drop it. In memory: no sdk, clock or device.
  */
 class SignInNoticeTest {
@@ -45,20 +46,24 @@ class SignInNoticeTest {
     }
 
     @Test
-    fun onlyTheTrustedSessionRevokedCauseHasANotice() {
+    fun onlyTheTrustedCausesHaveANotice() {
         assertEquals("session_revoked", Sdk.AuthLogoutCauseSessionRevoked)
         assertEquals(SignInNotice.SignedOutRemotely, SignInNotice.forAuthLogoutCause(Sdk.AuthLogoutCauseSessionRevoked))
+        assertEquals("network_deleted", Sdk.AuthLogoutCauseNetworkDeleted)
+        assertEquals(SignInNotice.NetworkDeleted, SignInNotice.forAuthLogoutCause(Sdk.AuthLogoutCauseNetworkDeleted))
         // the sdk's "" is every other sign-out: a generic rejection, the app's
         // own, and a sign-out of this session from Account -> Sessions
-        for (cause in listOf("", null, "SESSION_REVOKED", " session_revoked", "session_revoked ", "revoked", "client_removed")) {
+        for (cause in listOf("", null, "SESSION_REVOKED", " session_revoked", "session_revoked ", "revoked", "client_removed", "deleted", "network_deleted ")) {
             assertNull("$cause", SignInNotice.forAuthLogoutCause(cause))
         }
     }
 
     @Test
-    fun theNoticeSaysThisSessionWasSignedOutFromAnotherDevice() {
+    fun eachNoticeSaysWhatHappenedElsewhere() {
         assertEquals(R.string.sessions_signed_out_remotely, SignInNotice.SignedOutRemotely.messageRes)
         assertEquals("This session was signed out from another device.", englishText(SignInNotice.SignedOutRemotely.messageRes))
+        // the notice names neither: the cause doesn't tell which of the two it was
+        assertEquals("Your account or team was deleted", englishText(SignInNotice.NetworkDeleted.messageRes))
         // the dialog's one button
         assertEquals("Close", englishText(R.string.close))
     }
