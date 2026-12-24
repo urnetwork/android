@@ -147,7 +147,7 @@ internal fun BalanceFrame(
     )
     KitScreen(title = stringResource(R.string.account_compute_balance), onBack = onBack) {
         KitColumn {
-            providerRows?.let { block("providers", it) }
+            providerRows?.let { block("providers") { it() } }
             read(ui.read, words, actions::refresh, skeletonRows = 3) {
                 warnings(ui)
                 group("balance") {
@@ -177,7 +177,7 @@ internal fun BalanceFrame(
                 }
             }
             plan(ui, openPlans, manage)
-            renewals?.let { block("renewals", it) }
+            renewals?.let { block("renewals") { it() } }
             reserves(ui, actions, openPlans, titles)
             spend(ui, actions, titles)
             group("activity") {

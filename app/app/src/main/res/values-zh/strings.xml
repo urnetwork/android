@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">下一个会话将使用 %1$s</string>
     <string name="bot_run_no_session">请先开始一个会话</string>
     <string name="bot_run_not_now">暂不</string>
+    <string name="bot_run_notes_not_read">此次运行的部分笔记未保存。读取记忆花费的时间过长。</string>
+    <string name="bot_run_notes_unavailable">此次运行的部分笔记未保存。无法访问记忆。</string>
     <string name="bot_run_notice_asks">继续之前，运行需要你阅读一则通知</string>
     <string name="bot_run_notice_unread">无法在此读取此通知</string>
     <string name="bot_run_open_failed">无法让此设备准备好运行智能体</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">无法检查你的订阅。删除账户不会取消 App Store 订阅，如果你有，请先取消。</string>
     <string name="delete_account_subscriptions_checking">正在检查你的订阅…</string>
     <string name="delete_account_type_network_name">输入 %1$s 以确认。</string>
+    <string name="deleted_network_account">你的账户已删除</string>
+    <string name="deleted_network_body">数据和密钥仍在此设备上。你已无法再打开它们。</string>
+    <string name="deleted_network_checking">正在检查未保存的工作…</string>
+    <string name="deleted_network_either">你的账户或团队已删除</string>
+    <string name="deleted_network_erase">从此设备清除</string>
+    <string name="deleted_network_erased">已从此设备清除</string>
+    <string name="deleted_network_erasing">正在清除…</string>
+    <string name="deleted_network_failed">有些内容未能清除。你已无法再打开它们。</string>
+    <string name="deleted_network_team">你的团队已删除</string>
+    <string name="deleted_network_unchecked">无法检查这里的会话是否有未保存的工作。如果有，也会一并清除。</string>
+    <string name="deleted_network_waits">有些内容尚未清除。下次 URnetwork 启动时会清除。</string>
     <string name="delivery_changed">你的答复送达之前，内容已更改。请重新阅读。</string>
     <string name="delivery_dropped_at">如果你在 %1$s 前未答复，将被丢弃</string>
     <string name="delivery_request">完整请求</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">它不需要任何权限。</string>
     <string name="go_app_modules_missing">此设备上没有保存这些模块，也无法获取。</string>
     <string name="go_app_needs_budget">它可以使用需要你付费的内容。没有每日预算，它就不能花费任何金额。</string>
+    <string name="go_app_new">新建 Go 应用</string>
+    <string name="go_app_new_body">您会得到一个包含 main.go 和 go.mod 的文件夹，可以直接构建。</string>
+    <string name="go_app_new_exists">已有同名文件夹。</string>
+    <string name="go_app_new_full">您网络的存储空间已满。</string>
+    <string name="go_app_new_name">请使用更短的名称，不含 / \\ : @，开头也不要用点。</string>
+    <string name="go_app_new_offline">现在无法访问您网络的存储空间。</string>
+    <string name="go_app_new_team">您团队的第一个私有仓库必须由所有者或管理员创建。</string>
     <string name="go_app_no_source">请添加一个 Go 文件和一个 go.mod。</string>
     <string name="go_app_not_found">这里没有 Go 应用。Go 应用是带有 go.mod 文件的文件夹。</string>
     <string name="go_app_nothing_allowed">你还没有允许任何内容。它需要时会询问。</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">在不使用命令的文件任务上测量。</string>
     <string name="tuning_delete">删除此调优</string>
     <string name="tuning_delete_line">其运行记录和结果会从此设备删除。使用中的设置会保留。</string>
-    <string name="tuning_elsewhere">调优可在装有 ur 的电脑上和手机应用中运行。</string>
+    <string name="tuning_elsewhere">调优可在电脑或手机上的 URnetwork 应用中运行，也可在 ur 中运行。</string>
     <string name="tuning_ended">测量过的内容后来有变化。请重新调优。</string>
     <string name="tuning_estimate_failed">无法计算需要多少。</string>
     <string name="tuning_fact_careful">谨慎任务</string>
@@ -5673,6 +5693,12 @@
     </plurals>
     <plurals name="contract_count">
         <item quantity="other">%1$d 个合约</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="other">无法检查这里的 %1$d 个会话是否有未保存的工作。如果有，也会一并清除。</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="other">这里有 %1$d 个会话包含未在其他地方保存的工作。这些工作也会一并清除。</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="other">已导出 %1$d 个日志文件（%2$s）</item>

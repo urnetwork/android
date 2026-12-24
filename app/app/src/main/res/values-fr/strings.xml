@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">La prochaine session démarrera avec %1$s</string>
     <string name="bot_run_no_session">Démarrez d’abord une session</string>
     <string name="bot_run_not_now">Pas maintenant</string>
+    <string name="bot_run_notes_not_read">Certaines notes de cette exécution n’ont pas été enregistrées. La lecture de la mémoire a pris trop de temps.</string>
+    <string name="bot_run_notes_unavailable">Certaines notes de cette exécution n’ont pas été enregistrées. La mémoire n’était pas accessible.</string>
     <string name="bot_run_notice_asks">L’exécution a besoin que vous lisiez un avis avant de continuer</string>
     <string name="bot_run_notice_unread">Impossible de lire cet avis ici</string>
     <string name="bot_run_open_failed">Impossible de préparer cet appareil pour exécuter des agents</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Impossible de vérifier vos abonnements. Supprimer votre compte n\'annule pas un abonnement App Store : si vous en avez un, annulez-le d\'abord.</string>
     <string name="delete_account_subscriptions_checking">Vérification de vos abonnements…</string>
     <string name="delete_account_type_network_name">Saisissez %1$s pour confirmer.</string>
+    <string name="deleted_network_account">Votre compte a été supprimé</string>
+    <string name="deleted_network_body">Ses données et ses clés sont encore sur cet appareil. Vous ne pouvez plus les ouvrir.</string>
+    <string name="deleted_network_checking">Recherche de travail non enregistré…</string>
+    <string name="deleted_network_either">Votre compte ou votre équipe a été supprimé</string>
+    <string name="deleted_network_erase">Effacer de cet appareil</string>
+    <string name="deleted_network_erased">Effacé de cet appareil</string>
+    <string name="deleted_network_erasing">Effacement…</string>
+    <string name="deleted_network_failed">Un élément n’a pas pu être effacé. Vous ne pouvez plus l’ouvrir.</string>
+    <string name="deleted_network_team">Votre équipe a été supprimée</string>
+    <string name="deleted_network_unchecked">Impossible de vérifier si les sessions présentes ici contiennent du travail non enregistré. S’il y en a, il sera effacé aussi.</string>
+    <string name="deleted_network_waits">Un élément n’a pas encore pu être effacé. Il le sera au prochain démarrage d’URnetwork.</string>
     <string name="delivery_changed">Le contenu a changé avant l’arrivée de votre réponse. Relisez-le.</string>
     <string name="delivery_dropped_at">Abandonné si vous ne répondez pas avant %1$s</string>
     <string name="delivery_request">La demande complète</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">Elle ne demande rien.</string>
     <string name="go_app_modules_missing">Ces modules ne sont pas conservés sur cet appareil et n’ont pas pu être récupérés.</string>
     <string name="go_app_needs_budget">Elle peut utiliser des choses que vous payez. Sans budget quotidien, elle ne peut rien dépenser.</string>
+    <string name="go_app_new">Nouvelle appli Go</string>
+    <string name="go_app_new_body">Vous obtenez un dossier avec un main.go et un go.mod, prêt à compiler.</string>
+    <string name="go_app_new_exists">Il y a déjà un dossier de ce nom.</string>
+    <string name="go_app_new_full">Le stockage de votre réseau est plein.</string>
+    <string name="go_app_new_name">Utilisez un nom plus court, sans / \\ : @ et sans point au début.</string>
+    <string name="go_app_new_offline">Le stockage de votre réseau est injoignable pour le moment.</string>
+    <string name="go_app_new_team">Un propriétaire ou un administrateur doit créer le premier dépôt privé de votre équipe.</string>
     <string name="go_app_no_source">Ajoutez un fichier Go et un go.mod.</string>
     <string name="go_app_not_found">Il n’y a pas d’appli Go ici. Une appli Go est un dossier avec un fichier go.mod.</string>
     <string name="go_app_nothing_allowed">Vous n’avez encore rien autorisé. Elle demande quand elle a besoin de quelque chose.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">Mesuré sur du travail avec des fichiers, sans commandes.</string>
     <string name="tuning_delete">Supprimer cette optimisation</string>
     <string name="tuning_delete_line">Ses exécutions et son résultat sont supprimés de cet appareil. Les réglages utilisés restent.</string>
-    <string name="tuning_elsewhere">L’optimisation s’exécute sur un ordinateur avec ur et dans les applis mobiles.</string>
+    <string name="tuning_elsewhere">L’optimisation s’exécute dans l’appli URnetwork, sur un ordinateur ou un téléphone, et dans ur.</string>
     <string name="tuning_ended">Ce qui a été mesuré a changé depuis. Relancez l’optimisation.</string>
     <string name="tuning_estimate_failed">Impossible d’estimer ce qu’il faut.</string>
     <string name="tuning_fact_careful">Tâches de prudence</string>
@@ -5704,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d contrat</item>
         <item quantity="other">%1$d contrats</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Impossible de vérifier si %1$d session ici contient du travail non enregistré. S’il y en a, il sera effacé aussi.</item>
+        <item quantity="other">Impossible de vérifier si %1$d sessions ici contiennent du travail non enregistré. S’il y en a, il sera effacé aussi.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d session ici contient du travail qui n’est enregistré nulle part ailleurs. Il sera effacé aussi.</item>
+        <item quantity="other">%1$d sessions ici contiennent du travail qui n’est enregistré nulle part ailleurs. Il sera effacé aussi.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d fichier journal exporté (%2$s)</item>

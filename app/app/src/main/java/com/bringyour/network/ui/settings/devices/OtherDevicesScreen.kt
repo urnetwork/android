@@ -37,6 +37,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk

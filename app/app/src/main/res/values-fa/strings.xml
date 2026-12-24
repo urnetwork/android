@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">جلسه بعدی با %1$s شروع می‌شود</string>
     <string name="bot_run_no_session">ابتدا یک جلسه شروع کنید</string>
     <string name="bot_run_not_now">اکنون نه</string>
+    <string name="bot_run_notes_not_read">برخی یادداشت‌های این اجرا ذخیره نشد. خواندن حافظه بیش از حد طول کشید.</string>
+    <string name="bot_run_notes_unavailable">برخی یادداشت‌های این اجرا ذخیره نشد. حافظه در دسترس نبود.</string>
     <string name="bot_run_notice_asks">اجرا پیش از ادامه نیاز دارد که اطلاعیه‌ای را بخوانید</string>
     <string name="bot_run_notice_unread">این اطلاعیه اینجا خوانده نشد</string>
     <string name="bot_run_open_failed">این دستگاه برای اجرای عامل‌ها آماده نشد</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">بررسی اشتراک‌های شما ممکن نشد. حذف حساب، اشتراک App Store را لغو نمی‌کند؛ پس اگر چنین اشتراکی دارید، ابتدا آن را لغو کنید.</string>
     <string name="delete_account_subscriptions_checking">در حال بررسی اشتراک‌های شما…</string>
     <string name="delete_account_type_network_name">برای تأیید، %1$s را تایپ کنید.</string>
+    <string name="deleted_network_account">حساب شما حذف شد</string>
+    <string name="deleted_network_body">داده‌ها و کلیدهای آن هنوز روی این دستگاه است. دیگر نمی‌توانید آن‌ها را باز کنید.</string>
+    <string name="deleted_network_checking">در حال بررسی کار ذخیره‌نشده…</string>
+    <string name="deleted_network_either">حساب یا تیم شما حذف شد</string>
+    <string name="deleted_network_erase">پاک کردن از این دستگاه</string>
+    <string name="deleted_network_erased">از این دستگاه پاک شد</string>
+    <string name="deleted_network_erasing">در حال پاک کردن…</string>
+    <string name="deleted_network_failed">بخشی پاک نشد. دیگر نمی‌توانید آن را باز کنید.</string>
+    <string name="deleted_network_team">تیم شما حذف شد</string>
+    <string name="deleted_network_unchecked">نشد بررسی کنیم که نشست‌های اینجا کار ذخیره‌نشده دارند یا نه. اگر داشته باشند، آن هم پاک می‌شود.</string>
+    <string name="deleted_network_waits">بخشی هنوز پاک نشده است. دفعهٔ بعد که URnetwork اجرا شود، پاک می‌شود.</string>
     <string name="delivery_changed">پیش از رسیدن پاسخ شما تغییر کرد. دوباره آن را بخوانید.</string>
     <string name="delivery_dropped_at">اگر تا %1$s پاسخ ندهید، کنار گذاشته می‌شود</string>
     <string name="delivery_request">کل درخواست</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">چیزی نمی‌خواهد.</string>
     <string name="go_app_modules_missing">این ماژول‌ها در این دستگاه نگهداری نشده‌اند و دریافت آن‌ها ممکن نشد.</string>
     <string name="go_app_needs_budget">می‌تواند از چیزهایی استفاده کند که هزینه‌اش با شماست. بدون بودجهٔ روزانه نمی‌تواند چیزی خرج کند.</string>
+    <string name="go_app_new">برنامهٔ Go جدید</string>
+    <string name="go_app_new_body">پوشه‌ای با main.go و go.mod می‌گیرید که آمادهٔ ساختن است.</string>
+    <string name="go_app_new_exists">پوشه‌ای با این نام از قبل هست.</string>
+    <string name="go_app_new_full">فضای ذخیره‌سازی شبکهٔ شما پر است.</string>
+    <string name="go_app_new_name">نام کوتاه‌تری بدون / \\ : @ و بدون نقطه در ابتدا به کار ببرید.</string>
+    <string name="go_app_new_offline">اکنون به فضای ذخیره‌سازی شبکهٔ شما دسترسی نیست.</string>
+    <string name="go_app_new_team">مالک یا مدیر باید نخستین مخزن خصوصی تیم شما را بسازد.</string>
     <string name="go_app_no_source">یک فایل Go و یک go.mod اضافه کنید.</string>
     <string name="go_app_not_found">اینجا برنامهٔ Go وجود ندارد. برنامهٔ Go پوشه‌ای با یک فایل go.mod است.</string>
     <string name="go_app_nothing_allowed">هنوز اجازهٔ چیزی را نداده‌اید. هر وقت به چیزی نیاز داشته باشد می‌پرسد.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">روی کار با پرونده‌ها و بدون فرمان اندازه‌گیری شد.</string>
     <string name="tuning_delete">حذف این تنظیم دقیق</string>
     <string name="tuning_delete_line">اجراها و نتیجه‌اش از این دستگاه حذف می‌شود. تنظیمات در حال استفاده می‌ماند.</string>
-    <string name="tuning_elsewhere">تنظیم دقیق روی رایانه‌ای که ur دارد و در برنامه‌های تلفن اجرا می‌شود.</string>
+    <string name="tuning_elsewhere">تنظیم دقیق در برنامهٔ URnetwork روی رایانه یا تلفن و در ur اجرا می‌شود.</string>
     <string name="tuning_ended">چیزی که اندازه‌گیری شده بود از آن زمان تغییر کرده است. دوباره تنظیم کنید.</string>
     <string name="tuning_estimate_failed">مقدار لازم حساب نشد.</string>
     <string name="tuning_fact_careful">کارهای احتیاطی</string>
@@ -5704,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d قرارداد</item>
         <item quantity="other">%1$d قرارداد</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">نشد بررسی کنیم که %1$d نشست اینجا کار ذخیره‌نشده دارد یا نه. اگر داشته باشد، آن هم پاک می‌شود.</item>
+        <item quantity="other">نشد بررسی کنیم که %1$d نشست اینجا کار ذخیره‌نشده دارند یا نه. اگر داشته باشند، آن هم پاک می‌شود.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d نشست اینجا کاری دارد که جای دیگری ذخیره نشده است. آن هم پاک می‌شود.</item>
+        <item quantity="other">%1$d نشست اینجا کاری دارند که جای دیگری ذخیره نشده است. آن هم پاک می‌شود.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d فایل لاگ صادر شد (%2$s)</item>

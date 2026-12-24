@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Další relace začne na modelu %1$s</string>
     <string name="bot_run_no_session">Nejdřív zahajte relaci</string>
     <string name="bot_run_not_now">Teď ne</string>
+    <string name="bot_run_notes_not_read">Některé poznámky z tohoto běhu se neuložily. Čtení paměti trvalo příliš dlouho.</string>
+    <string name="bot_run_notes_unavailable">Některé poznámky z tohoto běhu se neuložily. Paměť nebyla dostupná.</string>
     <string name="bot_run_notice_asks">Než běh bude pokračovat, musíte si přečíst upozornění</string>
     <string name="bot_run_notice_unread">Toto upozornění zde nelze přečíst</string>
     <string name="bot_run_open_failed">Toto zařízení se nepodařilo připravit ke spouštění agentů</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Předplatná se nepodařilo zkontrolovat. Smazáním účtu se předplatné v App Storu nezruší, takže pokud nějaké máte, nejdřív ho zrušte.</string>
     <string name="delete_account_subscriptions_checking">Kontrolujeme vaše předplatná…</string>
     <string name="delete_account_type_network_name">Pro potvrzení napište %1$s.</string>
+    <string name="deleted_network_account">Váš účet byl smazán</string>
+    <string name="deleted_network_body">Data a klíče jsou pořád na tomto zařízení. Už je ale neotevřete.</string>
+    <string name="deleted_network_checking">Hledá se neuložená práce…</string>
+    <string name="deleted_network_either">Váš účet nebo tým byl smazán</string>
+    <string name="deleted_network_erase">Vymazat z tohoto zařízení</string>
+    <string name="deleted_network_erased">Vymazáno z tohoto zařízení</string>
+    <string name="deleted_network_erasing">Maže se…</string>
+    <string name="deleted_network_failed">Něco se nepodařilo vymazat. Otevřít už to nejde.</string>
+    <string name="deleted_network_team">Váš tým byl smazán</string>
+    <string name="deleted_network_unchecked">Zdejší relace se nepodařilo zkontrolovat, jestli v nich není neuložená práce. Pokud ano, vymaže se také.</string>
+    <string name="deleted_network_waits">Něco se zatím nepodařilo vymazat. Vymaže se při příštím spuštění URnetwork.</string>
     <string name="delivery_changed">Obsah se změnil dřív, než dorazila vaše odpověď. Přečtěte si ho znovu.</string>
     <string name="delivery_dropped_at">Zahodí se, pokud neodpovíte do %1$s</string>
     <string name="delivery_request">Celá žádost</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">O nic nežádá.</string>
     <string name="go_app_modules_missing">Tyto moduly nejsou na tomto zařízení a nepodařilo se je stáhnout.</string>
     <string name="go_app_needs_budget">Může používat věci, za které platíte. Bez denního rozpočtu nemůže nic utratit.</string>
+    <string name="go_app_new">Nová aplikace v Go</string>
+    <string name="go_app_new_body">Dostanete složku se soubory main.go a go.mod, připravenou k sestavení.</string>
+    <string name="go_app_new_exists">Složka s tímto názvem už existuje.</string>
+    <string name="go_app_new_full">Úložiště vaší sítě je plné.</string>
+    <string name="go_app_new_name">Použijte kratší název, bez / \\ : @ a bez tečky na začátku.</string>
+    <string name="go_app_new_offline">Úložiště vaší sítě teď není dostupné.</string>
+    <string name="go_app_new_team">První soukromý repozitář vašeho týmu musí vytvořit vlastník nebo správce.</string>
     <string name="go_app_no_source">Přidejte soubor Go a go.mod.</string>
     <string name="go_app_not_found">Tady není žádná aplikace v Go. Aplikace v Go je složka se souborem go.mod.</string>
     <string name="go_app_nothing_allowed">Zatím jste nic nepovolili. Aplikace se zeptá, až bude něco potřebovat.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">Měřeno na práci se soubory, bez příkazů.</string>
     <string name="tuning_delete">Odstranit toto ladění</string>
     <string name="tuning_delete_line">Jeho běhy a výsledek se z tohoto zařízení odstraní. Používané nastavení zůstane.</string>
-    <string name="tuning_elsewhere">Ladění běží na počítači s ur a v aplikacích v telefonu.</string>
+    <string name="tuning_elsewhere">Ladění běží v aplikaci URnetwork na počítači nebo v telefonu a v ur.</string>
     <string name="tuning_ended">Něco z toho, co se měřilo, se od té doby změnilo. Spusťte ladění znovu.</string>
     <string name="tuning_estimate_failed">Nepodařilo se zjistit, kolik to bude stát.</string>
     <string name="tuning_fact_careful">Úkoly na opatrnost</string>
@@ -5766,6 +5786,18 @@
         <item quantity="few">%1$d kontrakty</item>
         <item quantity="many">%1$d kontraktu</item>
         <item quantity="other">Kontrakty: %1$d</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">%1$d relaci tady se nepodařilo zkontrolovat, jestli v ní není neuložená práce. Pokud ano, vymaže se také.</item>
+        <item quantity="few">%1$d relace tady se nepodařilo zkontrolovat, jestli v nich není neuložená práce. Pokud ano, vymaže se také.</item>
+        <item quantity="many">%1$d relace tady se nepodařilo zkontrolovat, jestli v nich není neuložená práce. Pokud ano, vymaže se také.</item>
+        <item quantity="other">%1$d relací tady se nepodařilo zkontrolovat, jestli v nich není neuložená práce. Pokud ano, vymaže se také.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d relace tady má práci, která není uložená nikde jinde. Vymaže se také.</item>
+        <item quantity="few">%1$d relace tady mají práci, která není uložená nikde jinde. Vymaže se také.</item>
+        <item quantity="many">%1$d relace tady má práci, která není uložená nikde jinde. Vymaže se také.</item>
+        <item quantity="other">%1$d relací tady má práci, která není uložená nikde jinde. Vymaže se také.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Exportován %1$d soubor logu (%2$s)</item>

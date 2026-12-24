@@ -109,8 +109,9 @@ internal fun SetUpFrame(
     val asks = ui != null && ui.stateId == Sdk.SidecarSetUpWords && ui.codeOnly && !leaving
     BackHandler(enabled = asks) { leaving = true }
     KitScreen(title = stringResource(if (ui?.codeOnly == true) R.string.recovery_code else R.string.set_up_title), onBack = { if (asks) leaving = true else onBack() }) {
+        val words = pageWords(read, host, empty = "", failed = "")
         KitColumn {
-            read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
+            read(read.shown, words, onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, actions, onBack, screenLock, leaving) { leaving = it }
             }
             if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, onThisDevice, actions::deleteLeft)

@@ -1131,6 +1131,8 @@
     <string name="bot_run_next_model">The next session starts on %1$s</string>
     <string name="bot_run_no_session">Start a session first</string>
     <string name="bot_run_not_now">Not now</string>
+    <string name="bot_run_notes_not_read">Some notes from this run weren’t saved. Memory took too long to read.</string>
+    <string name="bot_run_notes_unavailable">Some notes from this run weren’t saved. Memory couldn’t be reached.</string>
     <string name="bot_run_notice_asks">The run needs you to read a notice before it goes on</string>
     <string name="bot_run_notice_unread">This notice couldn’t be read here</string>
     <string name="bot_run_open_failed">This device couldn’t get ready to run agents</string>
@@ -2445,6 +2447,17 @@
     <string name="delete_account_subscriptions_check_failed">Couldn\'t check your subscriptions. Deleting your account doesn\'t cancel an App Store subscription, so if you have one, cancel it first.</string>
     <string name="delete_account_subscriptions_checking">Checking your subscriptions…</string>
     <string name="delete_account_type_network_name">Type %1$s to confirm.</string>
+    <string name="deleted_network_account">Your account was deleted</string>
+    <string name="deleted_network_body">This device still has its data and keys. You can’t open them any more.</string>
+    <string name="deleted_network_checking">Checking for unsaved work…</string>
+    <string name="deleted_network_either">Your account or team was deleted</string>
+    <string name="deleted_network_erase">Erase from this device</string>
+    <string name="deleted_network_erased">Erased from this device</string>
+    <string name="deleted_network_erasing">Erasing…</string>
+    <string name="deleted_network_failed">Something couldn’t be erased. You can’t open it any more.</string>
+    <string name="deleted_network_team">Your team was deleted</string>
+    <string name="deleted_network_unchecked">The sessions here couldn’t be checked for unsaved work. If they have any, it goes too.</string>
+    <string name="deleted_network_waits">Something couldn’t be erased yet. It goes the next time URnetwork starts.</string>
     <string name="delivery_changed">It changed before your answer reached it. Read it again.</string>
     <string name="delivery_dropped_at">Dropped if you don’t answer by %1$s</string>
     <string name="delivery_request">The whole request</string>
@@ -3071,6 +3084,13 @@
     <string name="go_app_may_nothing">It asks for nothing.</string>
     <string name="go_app_modules_missing">These modules aren’t kept on this device and couldn’t be fetched.</string>
     <string name="go_app_needs_budget">It can use things you pay for. Without a daily budget it can’t spend anything.</string>
+    <string name="go_app_new">New Go app</string>
+    <string name="go_app_new_body">You get a folder with a main.go and a go.mod, ready to build.</string>
+    <string name="go_app_new_exists">There is already a folder with this name.</string>
+    <string name="go_app_new_full">Your network’s storage is full.</string>
+    <string name="go_app_new_name">Use a shorter name, without / \\ : @ and without a dot at the start.</string>
+    <string name="go_app_new_offline">Your network’s storage can’t be reached now.</string>
+    <string name="go_app_new_team">An Owner or Admin has to make your team’s first private repository.</string>
     <string name="go_app_no_source">Add a Go file and a go.mod.</string>
     <string name="go_app_not_found">There is no Go app here. A Go app is a folder with a go.mod file.</string>
     <string name="go_app_nothing_allowed">You haven’t allowed anything yet. It asks when it needs something.</string>
@@ -5414,7 +5434,7 @@
     <string name="tuning_covers">Measured on file work without commands.</string>
     <string name="tuning_delete">Delete this tuning</string>
     <string name="tuning_delete_line">Its runs and its result are deleted from this device. Settings in use stay.</string>
-    <string name="tuning_elsewhere">Tuning runs on a computer with ur, and in the phone apps.</string>
+    <string name="tuning_elsewhere">Tuning runs in the URnetwork app on a computer or phone, and in ur.</string>
     <string name="tuning_ended">Something it measured has changed since. Tune again.</string>
     <string name="tuning_estimate_failed">Couldn’t work out what it takes.</string>
     <string name="tuning_fact_careful">Careful tasks</string>
@@ -5782,6 +5802,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d contract</item>
         <item quantity="other">%1$d contracts</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">%1$d session here couldn’t be checked for unsaved work. If it has any, it goes too.</item>
+        <item quantity="other">%1$d sessions here couldn’t be checked for unsaved work. If they have any, it goes too.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d session here has work that isn’t saved anywhere else. It goes too.</item>
+        <item quantity="other">%1$d sessions here have work that isn’t saved anywhere else. It goes too.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Exported %1$d log file (%2$s)</item>

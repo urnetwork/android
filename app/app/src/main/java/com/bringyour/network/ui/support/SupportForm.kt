@@ -87,7 +87,8 @@ internal fun SupportFormFrame(
     }
     KitScreen(title = stringResource(R.string.support), onBack = null, foot = foot) {
         val read = pageReadOf(host)
-        KitColumn { read(read.shown, pageWords(read, host, empty = "", failed = stringResource(R.string.load_failed)), onRetry = {}) {} }
+        val words = pageWords(read, host, empty = "", failed = stringResource(R.string.load_failed))
+        KitColumn { read(read.shown, words, onRetry = {}) {} }
     }
 }
 

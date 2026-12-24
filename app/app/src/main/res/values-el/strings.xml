@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Η επόμενη συνεδρία ξεκινά με %1$s</string>
     <string name="bot_run_no_session">Ξεκινήστε πρώτα μια συνεδρία</string>
     <string name="bot_run_not_now">Όχι τώρα</string>
+    <string name="bot_run_notes_not_read">Κάποιες σημειώσεις αυτής της εκτέλεσης δεν αποθηκεύτηκαν. Η ανάγνωση της μνήμης άργησε πολύ.</string>
+    <string name="bot_run_notes_unavailable">Κάποιες σημειώσεις αυτής της εκτέλεσης δεν αποθηκεύτηκαν. Η μνήμη δεν ήταν διαθέσιμη.</string>
     <string name="bot_run_notice_asks">Η εκτέλεση χρειάζεται να διαβάσετε μια ειδοποίηση πριν συνεχίσει</string>
     <string name="bot_run_notice_unread">Δεν ήταν δυνατή η ανάγνωση αυτής της ειδοποίησης εδώ</string>
     <string name="bot_run_open_failed">Δεν ήταν δυνατή η προετοιμασία της συσκευής για την εκτέλεση πρακτόρων</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Δεν ήταν δυνατός ο έλεγχος των συνδρομών σας. Η διαγραφή του λογαριασμού σας δεν ακυρώνει μια συνδρομή στο App Store, οπότε αν έχετε, ακυρώστε την πρώτα.</string>
     <string name="delete_account_subscriptions_checking">Έλεγχος των συνδρομών σας…</string>
     <string name="delete_account_type_network_name">Πληκτρολογήστε %1$s για επιβεβαίωση.</string>
+    <string name="deleted_network_account">Ο λογαριασμός σας διαγράφηκε</string>
+    <string name="deleted_network_body">Τα δεδομένα και τα κλειδιά υπάρχουν ακόμη σε αυτή τη συσκευή. Δεν μπορείτε πια να τα ανοίξετε.</string>
+    <string name="deleted_network_checking">Έλεγχος για μη αποθηκευμένη εργασία…</string>
+    <string name="deleted_network_either">Ο λογαριασμός ή η ομάδα σας διαγράφηκε</string>
+    <string name="deleted_network_erase">Διαγραφή από αυτή τη συσκευή</string>
+    <string name="deleted_network_erased">Διαγράφηκε από αυτή τη συσκευή</string>
+    <string name="deleted_network_erasing">Διαγραφή…</string>
+    <string name="deleted_network_failed">Κάτι δεν ήταν δυνατό να διαγραφεί. Δεν μπορείτε πια να το ανοίξετε.</string>
+    <string name="deleted_network_team">Η ομάδα σας διαγράφηκε</string>
+    <string name="deleted_network_unchecked">Δεν ήταν δυνατός ο έλεγχος των συνεδριών εδώ για μη αποθηκευμένη εργασία. Αν υπάρχει, θα διαγραφεί κι αυτή.</string>
+    <string name="deleted_network_waits">Κάτι δεν ήταν δυνατό να διαγραφεί ακόμη. Θα διαγραφεί την επόμενη φορά που θα ξεκινήσει το URnetwork.</string>
     <string name="delivery_changed">Άλλαξε πριν φτάσει η απάντησή σας. Διαβάστε το ξανά.</string>
     <string name="delivery_dropped_at">Απορρίπτεται αν δεν απαντήσετε έως %1$s</string>
     <string name="delivery_request">Ολόκληρο το αίτημα</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">Δεν ζητά τίποτα.</string>
     <string name="go_app_modules_missing">Αυτές οι λειτουργικές μονάδες δεν υπάρχουν σε αυτή τη συσκευή και δεν ήταν δυνατή η λήψη τους.</string>
     <string name="go_app_needs_budget">Μπορεί να χρησιμοποιεί πράγματα που πληρώνετε. Χωρίς ημερήσιο προϋπολογισμό δεν μπορεί να ξοδέψει τίποτα.</string>
+    <string name="go_app_new">Νέα εφαρμογή Go</string>
+    <string name="go_app_new_body">Παίρνετε έναν φάκελο με main.go και go.mod, έτοιμο για δημιουργία.</string>
+    <string name="go_app_new_exists">Υπάρχει ήδη φάκελος με αυτό το όνομα.</string>
+    <string name="go_app_new_full">Ο χώρος αποθήκευσης του δικτύου σας είναι γεμάτος.</string>
+    <string name="go_app_new_name">Χρησιμοποιήστε πιο σύντομο όνομα, χωρίς / \\ : @ και χωρίς τελεία στην αρχή.</string>
+    <string name="go_app_new_offline">Ο χώρος αποθήκευσης του δικτύου σας δεν είναι προσβάσιμος αυτή τη στιγμή.</string>
+    <string name="go_app_new_team">Ένας κάτοχος ή διαχειριστής πρέπει να φτιάξει το πρώτο ιδιωτικό αποθετήριο της ομάδας σας.</string>
     <string name="go_app_no_source">Προσθέστε ένα αρχείο Go και ένα go.mod.</string>
     <string name="go_app_not_found">Δεν υπάρχει εφαρμογή Go εδώ. Μια εφαρμογή Go είναι ένας φάκελος με αρχείο go.mod.</string>
     <string name="go_app_nothing_allowed">Δεν έχετε επιτρέψει τίποτα ακόμα. Ρωτά όταν χρειάζεται κάτι.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">Μετρήθηκε σε εργασία με αρχεία, χωρίς εντολές.</string>
     <string name="tuning_delete">Διαγραφή αυτής της βελτιστοποίησης</string>
     <string name="tuning_delete_line">Οι εκτελέσεις και το αποτέλεσμά της διαγράφονται από αυτή τη συσκευή. Οι ρυθμίσεις σε χρήση παραμένουν.</string>
-    <string name="tuning_elsewhere">Η βελτιστοποίηση εκτελείται σε υπολογιστή με ur και στις εφαρμογές για τηλέφωνο.</string>
+    <string name="tuning_elsewhere">Η βελτιστοποίηση εκτελείται στην εφαρμογή URnetwork σε υπολογιστή ή τηλέφωνο, και στο ur.</string>
     <string name="tuning_ended">Κάτι από όσα μετρήθηκαν άλλαξε από τότε. Κάντε ξανά βελτιστοποίηση.</string>
     <string name="tuning_estimate_failed">Δεν ήταν δυνατό να υπολογιστεί τι χρειάζεται.</string>
     <string name="tuning_fact_careful">Εργασίες προσοχής</string>
@@ -5704,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d συμβόλαιο</item>
         <item quantity="other">%1$d συμβόλαια</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">%1$d συνεδρία εδώ δεν ήταν δυνατό να ελεγχθεί για μη αποθηκευμένη εργασία. Αν υπάρχει, θα διαγραφεί κι αυτή.</item>
+        <item quantity="other">%1$d συνεδρίες εδώ δεν ήταν δυνατό να ελεγχθούν για μη αποθηκευμένη εργασία. Αν υπάρχει, θα διαγραφεί κι αυτή.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d συνεδρία εδώ έχει εργασία που δεν είναι αποθηκευμένη πουθενά αλλού. Θα διαγραφεί κι αυτή.</item>
+        <item quantity="other">%1$d συνεδρίες εδώ έχουν εργασία που δεν είναι αποθηκευμένη πουθενά αλλού. Θα διαγραφεί κι αυτή.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Εξήχθη %1$d αρχείο καταγραφής (%2$s)</item>

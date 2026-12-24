@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -18,10 +21,12 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.screenshots.BotGoAppsSample
 import com.bringyour.network.screenshots.ScreenshotTest
@@ -73,9 +78,17 @@ class GoAppPagesTest : ScreenshotTest() {
     private fun programs(goApps: GoAppsUi?, programs: ProgramsUi) = show {
         ProgramsFrame(
             programs, SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {},
-            goApps = goApps, goActions = object : GoAppsActions { override fun open(key: String) { asked += "open $key" } },
+            goApps = goApps, goActions = listActions,
         )
     }
+
+    private val listActions = object : GoAppsActions {
+        override fun open(key: String) { asked += "open $key" }
+        override fun make(name: String) { asked += "make $name" }
+        override fun dismissMake() { asked += "dismiss" }
+    }
+
+    private val none = GoAppsUi(PageRead(KitShown(KitBody.Empty)), canMake = true)
 
     private fun scrollTo(text: String) = compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text))
 
@@ -103,6 +116,68 @@ class GoAppPagesTest : ScreenshotTest() {
         for (body in listOf(KitBody.Empty, KitBody.Unavailable, KitBody.Skeleton)) assertEquals(false, GoAppsUi(PageRead(KitShown(body))).shows)
         programs(GoAppsUi(PageRead(KitShown(KitBody.Empty))), noPrograms)
         compose.onAllNodesWithText("Go apps").assertCountEquals(0)
+    }
+
+    // it is how a person gets their first one
+    @Test
+    fun whoHasNoneIsOfferedANewOneAndWhoCanHaveNoneIsNot() {
+        var ui by mutableStateOf(none.copy(canMake = false))
+        show { ProgramsFrame(noPrograms, SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {}, goApps = ui, goActions = listActions) }
+        val menu = compose.onNodeWithContentDescription("More options")
+        menu.performClick()
+        compose.onAllNodesWithText("New Go app").assertCountEquals(0)
+        ui = none
+        tap("New Go app")
+        compose.onNodeWithText("You get a folder with a main.go and a go.mod, ready to build.").assertExists()
+        assertEquals(emptyList<String>(), asked)
+    }
+
+    @Test
+    fun aNewOneOpensOnceItIsMadeAndOnlyForWhoWaitsForIt() {
+        var make by mutableStateOf<GoAppMake?>(null)
+        var open by mutableStateOf(true)
+        show { GoAppNew(make, open, listActions) { open = false } }
+        make = GoAppMake("board", making = true)
+        compose.waitForIdle()
+        assertEquals(emptyList<String>(), asked)
+        make = GoAppMake("board", key = "repo:board")
+        compose.waitForIdle()
+        assertEquals(listOf("open repo:board", "dismiss"), asked)
+        assertEquals(false, open)
+
+        asked.clear()
+        // closed while it was being made
+        make = GoAppMake("notes", making = true)
+        compose.waitForIdle()
+        make = GoAppMake("notes", key = "repo:notes")
+        compose.waitForIdle()
+        assertEquals(listOf("dismiss"), asked)
+    }
+
+    @Test
+    fun aNameThatWasRefusedIsSaidUnderItUntilItIsChanged() {
+        val make = GoAppMake("notes", errorId = Sdk.SidecarGoAppErrorExists)
+        var name by mutableStateOf(TextFieldValue("notes"))
+        sheet {
+            GoAppNewFields(make, name) { name = it }
+            GoAppNewFoot(make, name.text, listActions, onClose = {})
+        }
+        val refused = "There is already a folder with this name."
+        compose.onNodeWithText(refused, useUnmergedTree = true).assertExists()
+        name = TextFieldValue("notes-2")
+        compose.onAllNodesWithText(refused, useUnmergedTree = true).assertCountEquals(0)
+        tap("Create")
+        assertEquals(listOf("make notes-2"), asked)
+    }
+
+    @Test
+    fun whyNoneWasMadeIsSaidWithTheCoresWords() {
+        var make by mutableStateOf(GoAppMake("notes", errorId = Sdk.SidecarGoAppErrorFull))
+        sheet { GoAppNewFields(make, TextFieldValue("notes")) {} }
+        compose.onNodeWithText("Your network’s storage is full.").assertExists()
+        make = make.copy(errorId = Sdk.SidecarGoAppErrorFailed, errorText = "evs: closed")
+        compose.onNodeWithText("That didn’t work.", substring = true).assertExists()
+        compose.onNodeWithText("evs: closed", substring = true).assertExists()
     }
 
     @Test

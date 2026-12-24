@@ -20,7 +20,11 @@ import kotlinx.coroutines.flow.getAndUpdate
  */
 enum class SignInNotice(@get:StringRes val messageRes: Int) {
     // the server confirmed that another device signed this session out
-    SignedOutRemotely(R.string.sessions_signed_out_remotely);
+    SignedOutRemotely(R.string.sessions_signed_out_remotely),
+
+    // the account or the team was deleted elsewhere. Where this phone still
+    // has its data, DeletedNetworkScreen says so in this notice's place
+    NetworkDeleted(R.string.deleted_network_either);
 
     companion object {
         /**
@@ -31,6 +35,7 @@ enum class SignInNotice(@get:StringRes val messageRes: Int) {
          */
         fun forAuthLogoutCause(cause: String?): SignInNotice? = when (cause) {
             Sdk.AuthLogoutCauseSessionRevoked -> SignedOutRemotely
+            Sdk.AuthLogoutCauseNetworkDeleted -> NetworkDeleted
             else -> null
         }
     }

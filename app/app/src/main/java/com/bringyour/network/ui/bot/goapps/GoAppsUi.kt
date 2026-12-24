@@ -42,6 +42,20 @@ internal data class GoAppsUi(
     val search: String = "",
     val found: Long = 0,
     val rows: KitWindow<GoAppItem> = KitWindow(emptyList(), KitNewest.First),
+    // New Go app can be offered, also to a person who has none
+    val canMake: Boolean = false,
+    val make: GoAppMake? = null,
+)
+
+/** How the last New Go app went. The key is the new Go app's, "" until it is made. */
+@Immutable
+internal data class GoAppMake(
+    val name: String,
+    val making: Boolean = false,
+    // an Sdk.SidecarGoAppError* value, with the core's own words
+    val errorId: String = "",
+    val errorText: String = "",
+    val key: String = "",
 )
 
 /** Go apps under one heading, in a list of more than twelve: an Sdk.SidecarGoAppGroup* value. */
@@ -340,6 +354,8 @@ internal fun goAppsController(controller: SidecarGoAppsViewController) = object 
             search = snapshot.search,
             found = snapshot.found,
             rows = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
+            canMake = snapshot.canMake,
+            make = snapshot.make?.let { GoAppMake(it.name, it.making, it.errorId, it.errorText, it.key) },
         )
     }
 }

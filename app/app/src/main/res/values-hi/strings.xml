@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">अगला सत्र %1$s पर शुरू होगा</string>
     <string name="bot_run_no_session">पहले एक सत्र शुरू करें</string>
     <string name="bot_run_not_now">अभी नहीं</string>
+    <string name="bot_run_notes_not_read">इस रन के कुछ नोट सहेजे नहीं गए। मेमोरी पढ़ने में बहुत समय लगा।</string>
+    <string name="bot_run_notes_unavailable">इस रन के कुछ नोट सहेजे नहीं गए। मेमोरी तक पहुँचा नहीं जा सका।</string>
     <string name="bot_run_notice_asks">आगे बढ़ने से पहले रन चाहता है कि आप एक सूचना पढ़ें</string>
     <string name="bot_run_notice_unread">यह सूचना यहाँ पढ़ी नहीं जा सकी</string>
     <string name="bot_run_open_failed">यह डिवाइस एजेंट चलाने के लिए तैयार नहीं हो सका</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">आपकी सदस्यताएँ जाँची नहीं जा सकीं। अकाउंट डिलीट करने से App Store सदस्यता रद्द नहीं होती, इसलिए अगर आपकी कोई सदस्यता है, तो पहले उसे रद्द करें।</string>
     <string name="delete_account_subscriptions_checking">आपकी सदस्यताएँ जाँची जा रही हैं…</string>
     <string name="delete_account_type_network_name">पुष्टि करने के लिए %1$s टाइप करें।</string>
+    <string name="deleted_network_account">आपका खाता मिटा दिया गया</string>
+    <string name="deleted_network_body">इसका डेटा और कुंजियाँ अब भी इस डिवाइस पर हैं। आप इन्हें अब नहीं खोल सकते।</string>
+    <string name="deleted_network_checking">बिना सेव किए काम की जाँच हो रही है…</string>
+    <string name="deleted_network_either">आपका खाता या आपकी टीम मिटा दी गई</string>
+    <string name="deleted_network_erase">इस डिवाइस से मिटाएँ</string>
+    <string name="deleted_network_erased">इस डिवाइस से मिटा दिया गया</string>
+    <string name="deleted_network_erasing">मिटाया जा रहा है…</string>
+    <string name="deleted_network_failed">कुछ मिटाया नहीं जा सका। आप उसे अब नहीं खोल सकते।</string>
+    <string name="deleted_network_team">आपकी टीम मिटा दी गई</string>
+    <string name="deleted_network_unchecked">यहाँ के सत्रों में बिना सेव किए काम की जाँच नहीं हो सकी। अगर कोई है, तो वह भी मिट जाएगा।</string>
+    <string name="deleted_network_waits">कुछ अभी मिटाया नहीं जा सका। अगली बार URnetwork शुरू होने पर वह मिट जाएगा।</string>
     <string name="delivery_changed">आपका जवाब पहुँचने से पहले यह बदल गया। इसे फिर से पढ़ें।</string>
     <string name="delivery_dropped_at">%1$s तक जवाब न देने पर छोड़ दिया जाएगा</string>
     <string name="delivery_request">पूरा अनुरोध</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">यह कुछ नहीं माँगता।</string>
     <string name="go_app_modules_missing">ये मॉड्यूल इस डिवाइस पर नहीं रखे गए हैं और लाए नहीं जा सके।</string>
     <string name="go_app_needs_budget">यह ऐसी चीज़ें इस्तेमाल कर सकता है जिनका भुगतान आप करते हैं। दैनिक बजट के बिना यह कुछ खर्च नहीं कर सकता।</string>
+    <string name="go_app_new">नया Go ऐप</string>
+    <string name="go_app_new_body">आपको main.go और go.mod वाला फ़ोल्डर मिलता है, जो बिल्ड के लिए तैयार है।</string>
+    <string name="go_app_new_exists">इस नाम का फ़ोल्डर पहले से है।</string>
+    <string name="go_app_new_full">आपके नेटवर्क का स्टोरेज भर गया है।</string>
+    <string name="go_app_new_name">छोटा नाम रखें, जिसमें / \\ : @ न हों और शुरू में डॉट न हो।</string>
+    <string name="go_app_new_offline">अभी आपके नेटवर्क के स्टोरेज तक नहीं पहुँचा जा सकता।</string>
+    <string name="go_app_new_team">आपकी टीम की पहली निजी रिपॉज़िटरी मालिक या एडमिन को बनानी होगी।</string>
     <string name="go_app_no_source">एक Go फ़ाइल और एक go.mod जोड़ें।</string>
     <string name="go_app_not_found">यहाँ कोई Go ऐप नहीं है। Go ऐप वह फ़ोल्डर है जिसमें go.mod फ़ाइल होती है।</string>
     <string name="go_app_nothing_allowed">आपने अभी कुछ भी अनुमति नहीं दी है। ज़रूरत होने पर यह पूछता है।</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">बिना कमांड वाले फ़ाइल के काम पर मापा गया।</string>
     <string name="tuning_delete">यह ट्यूनिंग हटाएँ</string>
     <string name="tuning_delete_line">इसके रन और नतीजा इस डिवाइस से हटा दिए जाते हैं। इस्तेमाल हो रही सेटिंग बनी रहती है।</string>
-    <string name="tuning_elsewhere">ट्यूनिंग ur वाले कंप्यूटर पर और फ़ोन ऐप में चलती है।</string>
+    <string name="tuning_elsewhere">ट्यूनिंग कंप्यूटर या फ़ोन पर URnetwork ऐप में और ur में चलती है।</string>
     <string name="tuning_ended">जो मापा गया था, उसमें तब से कुछ बदल गया है। फिर से ट्यून करें।</string>
     <string name="tuning_estimate_failed">इसमें कितना लगेगा, यह पता नहीं चल सका।</string>
     <string name="tuning_fact_careful">सावधानी वाले काम</string>
@@ -5704,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d कॉन्ट्रैक्ट</item>
         <item quantity="other">%1$d कॉन्ट्रैक्ट</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">यहाँ %1$d सत्र में बिना सेव किए काम की जाँच नहीं हो सकी। अगर कोई है, तो वह भी मिट जाएगा।</item>
+        <item quantity="other">यहाँ %1$d सत्रों में बिना सेव किए काम की जाँच नहीं हो सकी। अगर कोई है, तो वह भी मिट जाएगा।</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">यहाँ %1$d सत्र में ऐसा काम है जो कहीं और सेव नहीं है। वह भी मिट जाएगा।</item>
+        <item quantity="other">यहाँ %1$d सत्रों में ऐसा काम है जो कहीं और सेव नहीं है। वह भी मिट जाएगा।</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d लॉग फ़ाइल एक्सपोर्ट की गई (%2$s)</item>

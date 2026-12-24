@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">เซสชันถัดไปจะเริ่มด้วย %1$s</string>
     <string name="bot_run_no_session">เริ่มเซสชันก่อน</string>
     <string name="bot_run_not_now">ไม่ใช่ตอนนี้</string>
+    <string name="bot_run_notes_not_read">บันทึกบางส่วนจากการทำงานนี้ไม่ได้รับการบันทึก อ่านหน่วยความจำนานเกินไป</string>
+    <string name="bot_run_notes_unavailable">บันทึกบางส่วนจากการทำงานนี้ไม่ได้รับการบันทึก เข้าถึงหน่วยความจำไม่ได้</string>
     <string name="bot_run_notice_asks">การทำงานต้องให้คุณอ่านประกาศก่อนดำเนินการต่อ</string>
     <string name="bot_run_notice_unread">ไม่สามารถอ่านประกาศนี้ได้ที่นี่</string>
     <string name="bot_run_open_failed">ไม่สามารถเตรียมอุปกรณ์นี้ให้พร้อมเรียกใช้เอเจนต์ได้</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">ไม่สามารถตรวจสอบการสมัครสมาชิกของคุณได้ การลบบัญชีไม่ได้ยกเลิกการสมัครสมาชิกใน App Store หากคุณมี โปรดยกเลิกก่อน</string>
     <string name="delete_account_subscriptions_checking">กำลังตรวจสอบการสมัครสมาชิกของคุณ…</string>
     <string name="delete_account_type_network_name">พิมพ์ %1$s เพื่อยืนยัน</string>
+    <string name="deleted_network_account">บัญชีของคุณถูกลบแล้ว</string>
+    <string name="deleted_network_body">ข้อมูลและคีย์ยังอยู่บนอุปกรณ์นี้ คุณเปิดไม่ได้อีกแล้ว</string>
+    <string name="deleted_network_checking">กำลังตรวจหางานที่ยังไม่ได้บันทึก…</string>
+    <string name="deleted_network_either">บัญชีหรือทีมของคุณถูกลบแล้ว</string>
+    <string name="deleted_network_erase">ลบออกจากอุปกรณ์นี้</string>
+    <string name="deleted_network_erased">ลบออกจากอุปกรณ์นี้แล้ว</string>
+    <string name="deleted_network_erasing">กำลังลบ…</string>
+    <string name="deleted_network_failed">ลบบางส่วนไม่ได้ คุณเปิดส่วนนั้นไม่ได้อีกแล้ว</string>
+    <string name="deleted_network_team">ทีมของคุณถูกลบแล้ว</string>
+    <string name="deleted_network_unchecked">ตรวจสอบไม่ได้ว่าเซสชันที่นี่มีงานที่ยังไม่ได้บันทึกหรือไม่ หากมี งานนั้นจะถูกลบไปด้วย</string>
+    <string name="deleted_network_waits">ยังลบบางส่วนไม่ได้ ส่วนนั้นจะถูกลบเมื่อ URnetwork เริ่มทำงานครั้งถัดไป</string>
     <string name="delivery_changed">เนื้อหาเปลี่ยนไปก่อนที่คำตอบของคุณจะไปถึง โปรดอ่านอีกครั้ง</string>
     <string name="delivery_dropped_at">จะถูกละทิ้งหากคุณไม่ตอบภายใน %1$s</string>
     <string name="delivery_request">คำขอฉบับเต็ม</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">แอปไม่ขออะไร</string>
     <string name="go_app_modules_missing">โมดูลเหล่านี้ไม่ได้เก็บไว้ในอุปกรณ์นี้และดึงมาไม่ได้</string>
     <string name="go_app_needs_budget">แอปอาจใช้สิ่งที่คุณต้องจ่ายเงิน หากไม่มีงบรายวัน แอปจะใช้จ่ายอะไรไม่ได้</string>
+    <string name="go_app_new">แอป Go ใหม่</string>
+    <string name="go_app_new_body">คุณจะได้โฟลเดอร์ที่มี main.go และ go.mod พร้อมให้บิลด์</string>
+    <string name="go_app_new_exists">มีโฟลเดอร์ชื่อนี้อยู่แล้ว</string>
+    <string name="go_app_new_full">พื้นที่จัดเก็บของเครือข่ายคุณเต็มแล้ว</string>
+    <string name="go_app_new_name">ใช้ชื่อที่สั้นกว่านี้ โดยไม่มี / \\ : @ และไม่ขึ้นต้นด้วยจุด</string>
+    <string name="go_app_new_offline">ตอนนี้เข้าถึงพื้นที่จัดเก็บของเครือข่ายคุณไม่ได้</string>
+    <string name="go_app_new_team">เจ้าของหรือผู้ดูแลระบบต้องสร้างที่เก็บส่วนตัวแห่งแรกของทีมคุณ</string>
     <string name="go_app_no_source">เพิ่มไฟล์ Go และ go.mod</string>
     <string name="go_app_not_found">ไม่มีแอป Go ที่นี่ แอป Go คือโฟลเดอร์ที่มีไฟล์ go.mod</string>
     <string name="go_app_nothing_allowed">คุณยังไม่ได้อนุญาตอะไร แอปจะถามเมื่อต้องการใช้บางอย่าง</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">วัดจากงานไฟล์ที่ไม่ใช้คำสั่ง</string>
     <string name="tuning_delete">ลบการปรับแต่งนี้</string>
     <string name="tuning_delete_line">การรันและผลลัพธ์จะถูกลบออกจากอุปกรณ์นี้ การตั้งค่าที่ใช้อยู่จะยังคงอยู่</string>
-    <string name="tuning_elsewhere">การปรับแต่งทำงานบนคอมพิวเตอร์ที่มี ur และในแอปบนโทรศัพท์</string>
+    <string name="tuning_elsewhere">การปรับแต่งทำงานในแอป URnetwork บนคอมพิวเตอร์หรือโทรศัพท์ และใน ur</string>
     <string name="tuning_ended">สิ่งที่วัดไว้เปลี่ยนไปแล้ว โปรดปรับแต่งอีกครั้ง</string>
     <string name="tuning_estimate_failed">คำนวณสิ่งที่ต้องใช้ไม่ได้</string>
     <string name="tuning_fact_careful">งานด้านความระมัดระวัง</string>
@@ -5673,6 +5693,12 @@
     </plurals>
     <plurals name="contract_count">
         <item quantity="other">สัญญา %1$d รายการ</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="other">ตรวจสอบไม่ได้ว่า %1$d เซสชันที่นี่มีงานที่ยังไม่ได้บันทึกหรือไม่ หากมี งานนั้นจะถูกลบไปด้วย</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="other">มี %1$d เซสชันที่นี่ที่มีงานซึ่งไม่ได้บันทึกไว้ที่อื่น งานนั้นจะถูกลบไปด้วย</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="other">ส่งออกไฟล์ล็อก %1$d ไฟล์ (%2$s)</item>

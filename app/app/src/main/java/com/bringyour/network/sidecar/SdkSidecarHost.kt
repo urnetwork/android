@@ -22,6 +22,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
+import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
@@ -216,6 +217,17 @@ class SdkSidecarHost @Inject constructor(
     }
 
     private fun isOpen(session: SdkSidecarSession): Boolean = host?.isOpen(session.id) == true
+
+    /**
+     * Erases what this phone keeps of [networkId] for the person signed in,
+     * who confirmed its deletion here: once the server has done it, and before
+     * the app signs out (owner decisions 1170, 1181). The erase is on file as
+     * this returns and goes on by itself, at the app's next start too. What
+     * it couldn't take shows on [openDeletedNetwork]'s page. Main thread.
+     */
+    internal fun eraseDeletedNetwork(networkId: String) = tell { eraseDeletedNetwork(networkId, null) }
+
+    override fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = host?.openDeletedNetworkViewController()
 
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
 

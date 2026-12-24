@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">La próxima sesión empieza con %1$s</string>
     <string name="bot_run_no_session">Primero inicia una sesión</string>
     <string name="bot_run_not_now">Ahora no</string>
+    <string name="bot_run_notes_not_read">Algunas notas de esta ejecución no se guardaron. La memoria tardó demasiado en leerse.</string>
+    <string name="bot_run_notes_unavailable">Algunas notas de esta ejecución no se guardaron. No se pudo acceder a la memoria.</string>
     <string name="bot_run_notice_asks">La ejecución necesita que leas un aviso antes de continuar</string>
     <string name="bot_run_notice_unread">No se pudo leer este aviso aquí</string>
     <string name="bot_run_open_failed">No se pudo preparar este dispositivo para ejecutar agentes</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">No se pudieron comprobar sus suscripciones. Eliminar su cuenta no cancela una suscripción del App Store, así que, si tiene una, cancélela primero.</string>
     <string name="delete_account_subscriptions_checking">Comprobando sus suscripciones…</string>
     <string name="delete_account_type_network_name">Escriba %1$s para confirmar.</string>
+    <string name="deleted_network_account">Tu cuenta se eliminó</string>
+    <string name="deleted_network_body">Sus datos y claves siguen en este dispositivo. Ya no puedes abrirlos.</string>
+    <string name="deleted_network_checking">Buscando trabajo sin guardar…</string>
+    <string name="deleted_network_either">Tu cuenta o tu equipo se eliminó</string>
+    <string name="deleted_network_erase">Borrar de este dispositivo</string>
+    <string name="deleted_network_erased">Borrado de este dispositivo</string>
+    <string name="deleted_network_erasing">Borrando…</string>
+    <string name="deleted_network_failed">Algo no se pudo borrar. Ya no puedes abrirlo.</string>
+    <string name="deleted_network_team">Tu equipo se eliminó</string>
+    <string name="deleted_network_unchecked">No se pudo comprobar si las sesiones de aquí tienen trabajo sin guardar. Si lo tienen, también se borrará.</string>
+    <string name="deleted_network_waits">Algo no se pudo borrar todavía. Se borrará la próxima vez que se inicie URnetwork.</string>
     <string name="delivery_changed">Cambió antes de que llegara tu respuesta. Vuelve a leerlo.</string>
     <string name="delivery_dropped_at">Se descarta si no respondes antes de %1$s</string>
     <string name="delivery_request">La solicitud completa</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">No pide nada.</string>
     <string name="go_app_modules_missing">Estos módulos no están guardados en este dispositivo y no se pudieron descargar.</string>
     <string name="go_app_needs_budget">Puede usar cosas que tú pagas. Sin un presupuesto diario no puede gastar nada.</string>
+    <string name="go_app_new">Nueva app de Go</string>
+    <string name="go_app_new_body">Obtienes una carpeta con main.go y go.mod, lista para compilar.</string>
+    <string name="go_app_new_exists">Ya hay una carpeta con este nombre.</string>
+    <string name="go_app_new_full">El almacenamiento de tu red está lleno.</string>
+    <string name="go_app_new_name">Usa un nombre más corto, sin / \\ : @ y sin punto al principio.</string>
+    <string name="go_app_new_offline">No se puede acceder ahora al almacenamiento de tu red.</string>
+    <string name="go_app_new_team">Un propietario o administrador tiene que crear el primer repositorio privado de tu equipo.</string>
     <string name="go_app_no_source">Añade un archivo Go y un go.mod.</string>
     <string name="go_app_not_found">Aquí no hay ninguna app de Go. Una app de Go es una carpeta con un archivo go.mod.</string>
     <string name="go_app_nothing_allowed">Todavía no has permitido nada. Preguntará cuando necesite algo.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">Medido en trabajo con archivos, sin comandos.</string>
     <string name="tuning_delete">Eliminar este ajuste</string>
     <string name="tuning_delete_line">Sus ejecuciones y su resultado se eliminan de este dispositivo. Los ajustes en uso se conservan.</string>
-    <string name="tuning_elsewhere">El ajuste funciona en un ordenador con ur y en las apps del teléfono.</string>
+    <string name="tuning_elsewhere">El ajuste funciona en la app de URnetwork, en un ordenador o un teléfono, y en ur.</string>
     <string name="tuning_ended">Algo de lo que se midió ha cambiado. Vuelve a ajustar.</string>
     <string name="tuning_estimate_failed">No se pudo calcular lo que requiere.</string>
     <string name="tuning_fact_careful">Tareas de cautela</string>
@@ -5704,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d contrato</item>
         <item quantity="other">%1$d contratos</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">No se pudo comprobar si %1$d sesión de aquí tiene trabajo sin guardar. Si lo tiene, también se borrará.</item>
+        <item quantity="other">No se pudo comprobar si %1$d sesiones de aquí tienen trabajo sin guardar. Si lo tienen, también se borrará.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d sesión de aquí tiene trabajo que no está guardado en ningún otro lugar. También se borrará.</item>
+        <item quantity="other">%1$d sesiones de aquí tienen trabajo que no está guardado en ningún otro lugar. También se borrará.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Se exportó %1$d archivo de registro (%2$s)</item>

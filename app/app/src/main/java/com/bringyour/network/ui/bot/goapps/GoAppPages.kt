@@ -41,6 +41,8 @@ internal fun goAppsActions(page: SidecarPage<*, SidecarGoAppsViewController, GoA
         override fun older() { page.controller?.loadOlder() }
         override fun search(text: String) { page.controller?.setSearch(text) }
         override fun open(key: String) = onOpen(key)
+        override fun make(name: String) { page.controller?.makeGoApp(name) }
+        override fun dismissMake() { page.controller?.dismissMake() }
     }
 }
 

@@ -3346,6 +3346,15 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * The server deleted [networkId], as the person confirmed on this phone,
+     * so what the phone keeps of it goes too. Before [signedOutDevice] signs
+     * out, and never under a sign-in made since. Main thread.
+     */
+    internal fun eraseDeletedNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
+        if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
+    }
+
     /** The server committed this exact Team deletion. The Owner's account still exists. */
     internal fun deletedTeam(
         signedOutDevice: com.bringyour.sdk.DeviceLocal,
@@ -3356,6 +3365,7 @@ class MainApplication : Application(), Configuration.Provider {
         if (keyReview?.networkId == networkId) {
             com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetNetwork(this, keyReview)
         }
+        eraseDeletedNetwork(signedOutDevice, networkId)
         if (logout(signedOutDevice)) openSignInScreen()
     }
 

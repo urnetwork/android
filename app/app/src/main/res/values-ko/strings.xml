@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">다음 세션은 %1$s(으)로 시작합니다</string>
     <string name="bot_run_no_session">먼저 세션을 시작하세요</string>
     <string name="bot_run_not_now">나중에</string>
+    <string name="bot_run_notes_not_read">이 실행의 메모 일부가 저장되지 않았습니다. 메모리를 읽는 데 시간이 너무 오래 걸렸습니다.</string>
+    <string name="bot_run_notes_unavailable">이 실행의 메모 일부가 저장되지 않았습니다. 메모리에 연결할 수 없었습니다.</string>
     <string name="bot_run_notice_asks">계속하려면 안내문을 읽어야 합니다</string>
     <string name="bot_run_notice_unread">이 안내문을 여기에서 읽을 수 없습니다</string>
     <string name="bot_run_open_failed">이 기기에서 에이전트를 실행할 준비를 하지 못했습니다</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">구독을 확인할 수 없습니다. 계정을 삭제해도 App Store 구독은 취소되지 않으니, 구독 중이라면 먼저 취소하세요.</string>
     <string name="delete_account_subscriptions_checking">구독을 확인하는 중…</string>
     <string name="delete_account_type_network_name">확인하려면 %1$s을(를) 입력하세요.</string>
+    <string name="deleted_network_account">계정이 삭제되었습니다</string>
+    <string name="deleted_network_body">데이터와 키가 아직 이 기기에 있습니다. 더 이상 열 수 없습니다.</string>
+    <string name="deleted_network_checking">저장되지 않은 작업을 확인하는 중…</string>
+    <string name="deleted_network_either">계정 또는 팀이 삭제되었습니다</string>
+    <string name="deleted_network_erase">이 기기에서 지우기</string>
+    <string name="deleted_network_erased">이 기기에서 지웠습니다</string>
+    <string name="deleted_network_erasing">지우는 중…</string>
+    <string name="deleted_network_failed">일부를 지우지 못했습니다. 더 이상 열 수 없습니다.</string>
+    <string name="deleted_network_team">팀이 삭제되었습니다</string>
+    <string name="deleted_network_unchecked">여기에 있는 세션에 저장되지 않은 작업이 있는지 확인하지 못했습니다. 있다면 함께 지워집니다.</string>
+    <string name="deleted_network_waits">일부를 아직 지우지 못했습니다. 다음에 URnetwork가 시작될 때 지워집니다.</string>
     <string name="delivery_changed">답변이 도착하기 전에 내용이 변경되었습니다. 다시 읽어 보세요.</string>
     <string name="delivery_dropped_at">%1$s까지 답하지 않으면 버려집니다</string>
     <string name="delivery_request">전체 요청</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">아무것도 요청하지 않습니다.</string>
     <string name="go_app_modules_missing">이 모듈들은 이 기기에 없으며 가져올 수도 없었습니다.</string>
     <string name="go_app_needs_budget">유료 항목을 사용할 수 있습니다. 일일 예산이 없으면 아무것도 지출할 수 없습니다.</string>
+    <string name="go_app_new">새 Go 앱</string>
+    <string name="go_app_new_body">main.go와 go.mod가 들어 있어 바로 빌드할 수 있는 폴더가 만들어집니다.</string>
+    <string name="go_app_new_exists">이 이름의 폴더가 이미 있습니다.</string>
+    <string name="go_app_new_full">네트워크의 저장 공간이 가득 찼습니다.</string>
+    <string name="go_app_new_name">/ \\ : @가 없고 점으로 시작하지 않는 더 짧은 이름을 사용하세요.</string>
+    <string name="go_app_new_offline">지금은 네트워크의 저장 공간에 연결할 수 없습니다.</string>
+    <string name="go_app_new_team">팀의 첫 비공개 저장소는 소유자 또는 관리자가 만들어야 합니다.</string>
     <string name="go_app_no_source">Go 파일과 go.mod를 추가하세요.</string>
     <string name="go_app_not_found">여기에는 Go 앱이 없습니다. Go 앱은 go.mod 파일이 있는 폴더입니다.</string>
     <string name="go_app_nothing_allowed">아직 아무것도 허용하지 않았습니다. 필요할 때 물어봅니다.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">명령 없이 파일 작업으로 측정했습니다.</string>
     <string name="tuning_delete">이 튜닝 삭제</string>
     <string name="tuning_delete_line">실행과 결과가 이 기기에서 삭제됩니다. 사용 중인 설정은 유지됩니다.</string>
-    <string name="tuning_elsewhere">튜닝은 ur이 있는 컴퓨터와 휴대전화 앱에서 실행됩니다.</string>
+    <string name="tuning_elsewhere">튜닝은 컴퓨터나 휴대전화의 URnetwork 앱과 ur에서 실행됩니다.</string>
     <string name="tuning_ended">측정한 내용이 그 후 바뀌었습니다. 다시 튜닝하세요.</string>
     <string name="tuning_estimate_failed">필요한 비용과 시간을 계산할 수 없습니다.</string>
     <string name="tuning_fact_careful">신중함 작업</string>
@@ -5673,6 +5693,12 @@
     </plurals>
     <plurals name="contract_count">
         <item quantity="other">계약 %1$d개</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="other">여기에 있는 세션 %1$d개에 저장되지 않은 작업이 있는지 확인하지 못했습니다. 있다면 함께 지워집니다.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="other">여기에 있는 세션 %1$d개에 다른 곳에 저장되지 않은 작업이 있습니다. 함께 지워집니다.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="other">로그 파일 %1$d개를 내보냈습니다(%2$s)</item>

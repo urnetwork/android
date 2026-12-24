@@ -181,7 +181,8 @@ class DeviceManager @Inject constructor(
     // cleared the local auth state. The app must log out and return to the
     // login flow. The cause is the device's (Device.getAuthLogoutCause):
     // Sdk.AuthLogoutCauseSessionRevoked when the server confirmed another
-    // device signed this session out, else "".
+    // device signed this session out, Sdk.AuthLogoutCauseNetworkDeleted when
+    // the account or the team was deleted elsewhere, else "".
     var onAuthLogout: ((device: DeviceLocal, cause: String) -> Unit)? = null
 
     // set by the application; fired on the sdk's thread as the sdk's logout

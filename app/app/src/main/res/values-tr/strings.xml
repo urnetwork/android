@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Sonraki oturum %1$s ile başlar</string>
     <string name="bot_run_no_session">Önce bir oturum başlatın</string>
     <string name="bot_run_not_now">Şimdi değil</string>
+    <string name="bot_run_notes_not_read">Bu çalıştırmanın bazı notları kaydedilmedi. Belleğin okunması çok uzun sürdü.</string>
+    <string name="bot_run_notes_unavailable">Bu çalıştırmanın bazı notları kaydedilmedi. Belleğe ulaşılamadı.</string>
     <string name="bot_run_notice_asks">Çalıştırmanın devam etmesi için bir bildirimi okumanız gerekiyor</string>
     <string name="bot_run_notice_unread">Bu bildirim burada okunamadı</string>
     <string name="bot_run_open_failed">Bu cihaz ajan çalıştırmaya hazırlanamadı</string>
@@ -2397,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Abonelikleriniz kontrol edilemedi. Hesabınızı silmek App Store aboneliğini iptal etmez; varsa önce onu iptal edin.</string>
     <string name="delete_account_subscriptions_checking">Abonelikleriniz kontrol ediliyor…</string>
     <string name="delete_account_type_network_name">Onaylamak için %1$s yazın.</string>
+    <string name="deleted_network_account">Hesabınız silindi</string>
+    <string name="deleted_network_body">Verileri ve anahtarları hâlâ bu cihazda. Bunları artık açamazsınız.</string>
+    <string name="deleted_network_checking">Kaydedilmemiş çalışma aranıyor…</string>
+    <string name="deleted_network_either">Hesabınız veya ekibiniz silindi</string>
+    <string name="deleted_network_erase">Bu cihazdan sil</string>
+    <string name="deleted_network_erased">Bu cihazdan silindi</string>
+    <string name="deleted_network_erasing">Siliniyor…</string>
+    <string name="deleted_network_failed">Bir kısmı silinemedi. Bunu artık açamazsınız.</string>
+    <string name="deleted_network_team">Ekibiniz silindi</string>
+    <string name="deleted_network_unchecked">Buradaki oturumlarda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</string>
+    <string name="deleted_network_waits">Bir kısmı henüz silinemedi. URnetwork bir sonraki başlatılışında silinir.</string>
     <string name="delivery_changed">Yanıtınız ulaşmadan önce değişti. Yeniden okuyun.</string>
     <string name="delivery_dropped_at">Şu zamana kadar yanıt vermezseniz silinir: %1$s</string>
     <string name="delivery_request">İsteğin tamamı</string>
@@ -3020,6 +3033,13 @@
     <string name="go_app_may_nothing">Hiçbir şey istemiyor.</string>
     <string name="go_app_modules_missing">Bu modüller bu cihazda yok ve alınamadı.</string>
     <string name="go_app_needs_budget">Ücretini sizin ödediğiniz şeyleri kullanabilir. Günlük bütçe olmadan hiçbir şey harcayamaz.</string>
+    <string name="go_app_new">Yeni Go uygulaması</string>
+    <string name="go_app_new_body">İçinde main.go ve go.mod olan, derlemeye hazır bir klasör elde edersiniz.</string>
+    <string name="go_app_new_exists">Bu adda bir klasör zaten var.</string>
+    <string name="go_app_new_full">Ağınızın depolama alanı dolu.</string>
+    <string name="go_app_new_name">/ \\ : @ içermeyen ve noktayla başlamayan daha kısa bir ad kullanın.</string>
+    <string name="go_app_new_offline">Ağınızın depolama alanına şu anda ulaşılamıyor.</string>
+    <string name="go_app_new_team">Ekibinizin ilk özel deposunu bir sahip veya yönetici oluşturmalı.</string>
     <string name="go_app_no_source">Bir Go dosyası ve bir go.mod ekleyin.</string>
     <string name="go_app_not_found">Burada Go uygulaması yok. Go uygulaması, içinde go.mod dosyası olan bir klasördür.</string>
     <string name="go_app_nothing_allowed">Henüz hiçbir şeye izin vermediniz. Bir şeye ihtiyaç duyduğunda sorar.</string>
@@ -5348,7 +5368,7 @@
     <string name="tuning_covers">Komutsuz dosya işlerinde ölçüldü.</string>
     <string name="tuning_delete">Bu ince ayarı sil</string>
     <string name="tuning_delete_line">Çalıştırmaları ve sonucu bu cihazdan silinir. Kullanılan ayarlar kalır.</string>
-    <string name="tuning_elsewhere">İnce ayar, ur yüklü bir bilgisayarda ve telefon uygulamalarında çalışır.</string>
+    <string name="tuning_elsewhere">İnce ayar, bilgisayardaki veya telefondaki URnetwork uygulamasında ve ur’de çalışır.</string>
     <string name="tuning_ended">Ölçülen bir şey o zamandan beri değişti. Yeniden ince ayar yapın.</string>
     <string name="tuning_estimate_failed">Ne kadar tutacağı hesaplanamadı.</string>
     <string name="tuning_fact_careful">Dikkat görevleri</string>
@@ -5704,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d sözleşme</item>
         <item quantity="other">%1$d sözleşme</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Buradaki %1$d oturumda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</item>
+        <item quantity="other">Buradaki %1$d oturumda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">Buradaki %1$d oturumda başka hiçbir yerde kayıtlı olmayan çalışma var. O da silinir.</item>
+        <item quantity="other">Buradaki %1$d oturumda başka hiçbir yerde kayıtlı olmayan çalışma var. O da silinir.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d günlük dosyası dışa aktarıldı (%2$s)</item>
