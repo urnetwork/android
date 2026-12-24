@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">انتخاب روز</string>
     <string name="agent_prefs_deadline_help">اجراهای بدون مهلت از این مهلت استفاده می‌کنند. عامل می‌تواند براساس برآورد خود مهلت کوتاه‌تری پیشنهاد کند.</string>
     <string name="agent_prefs_digest">خلاصهٔ هفتگی کارهای باز</string>
+    <string name="agent_prefs_digest_day">روز</string>
     <string name="agent_prefs_digest_help">فقط تغییرات از خلاصهٔ قبلی را در بر می‌گیرد.</string>
+    <string name="agent_prefs_digest_time">ساعت</string>
     <string name="agent_prefs_explanation">هر اجرا با دستورهای شما آغاز می‌شود. دستورها و ترجیحات شما به مدل نام‌بردهٔ هر اجرا می‌رود. عامل AGENTS.md مخزن را نیز می‌خواند و تنها به نسخهٔ دستگاه‌های خودتان یا اجراهای پاک اعتماد می‌کند.</string>
     <string name="agent_prefs_folders">پوشه‌ها</string>
     <string name="agent_prefs_folders_help">فایل‌های این پوشه‌ها برای جست‌وجو با نام نمایه می‌شوند و مخزن‌ها برای کار ادغام‌نشده بررسی می‌شوند. خارج از آن‌ها چیزی خوانده نمی‌شود.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">دستگاهی با بازیابی افزوده شد</string>
     <string name="approval_kind_recovery_window">بازیابی آغاز شد</string>
     <string name="approval_kind_revocation_proposal">حذف دستگاه به امضای شما نیاز دارد</string>
+    <string name="approval_more_below">ادامه در پایین</string>
     <string name="approval_old_devices">دستگاه‌های قابل حذف</string>
     <string name="approval_outcome_cosign">امضا شد. مدیر دیگری نیز باید امضا کند.</string>
     <string name="approval_outcome_not_here">این دستگاه نمی‌تواند تصمیم را ثبت کند. از دستگاه دیگری استفاده کنید.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">به شما نیاز دارد (%1$d)</string>
     <string name="bot_work_new_goal">هدف جدید</string>
     <string name="bot_work_no_goal_reported">هدفی گزارش نشده است</string>
+    <string name="bot_work_not_here">این اجرا در این دستگاه نیست یا پایان یافته است. برای دنبال کردن طرح آن، نشستش را اینجا باز کنید.</string>
+    <string name="bot_work_not_known">این اجرا هنوز طرحی نفرستاده است. بار بعد که عامل آن را تغییر دهد، اینجا نشان داده می‌شود.</string>
     <string name="bot_work_of">%1$d از %2$d</string>
     <string name="bot_work_on_device">اگر این نشست طرحی داشته باشد، روی %1$s است.</string>
     <string name="bot_work_on_other_device">اگر این نشست طرحی داشته باشد، روی دستگاه دیگری است.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">دستگاه‌های شما هر چیزی را که اجرا می‌کند بررسی می‌کنند.</string>
     <string name="compute_cloud_partly_checked">دستگاه‌های شما گزارش تراشه و میان‌افزار آن را بررسی می‌کنند. Google بقیهٔ چیزهایی را که اجرا می‌کند تضمین می‌کند.</string>
     <string name="compute_credits_lowered">این رمزارز هر بار حداکثر %1$s پرداخت می‌کند.</string>
+    <string name="compute_for_enclaves">برای انکلیوها</string>
+    <string name="compute_for_models">برای مدل‌ها</string>
+    <string name="compute_for_named">برای %1$s</string>
+    <string name="compute_for_storage">برای فضای ذخیره‌سازی</string>
+    <string name="compute_for_web_search">برای جست‌وجوی وب</string>
     <string name="compute_held">رزروشده برای کار در جریان</string>
     <string name="compute_holder_cathedral">Cathedral: شرکت‌های URnetwork و Cathedral می‌توانند در آن فرمان اجرا کنند</string>
     <string name="compute_holder_claim">فروشنده می‌گوید ماشین در %1$s است</string>
     <string name="compute_holder_indexer">دارندهٔ ماشین ممکن است بتواند ایمیل‌های دریافتی ماشین برای هر عضو را بخواند.</string>
     <string name="compute_holder_notice">هرکس این ماشین را در اختیار دارد می‌تواند با حمله‌ای که هیچ بررسی‌ای تشخیص نمی‌دهد همهٔ داده‌های دستگاه‌هایتان را بخواند.</string>
+    <string name="compute_launch_already_running">در حال اجرا از پیش</string>
     <string name="compute_launch_changed">شرایط فروشنده تغییر کرد. آن را بررسی کنید و سپس ادامه دهید.</string>
     <string name="compute_launch_failed">انجام نشد. محفظه‌های خود را بررسی کنید و دوباره امتحان کنید.</string>
     <string name="compute_launch_machine">ماشین</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">رزرو این ماه</string>
     <string name="compute_launch_seller">ابتدا یک فروشنده انتخاب کنید.</string>
     <string name="compute_launch_sellers">فروشنده</string>
+    <string name="compute_launch_start">شروع</string>
+    <string name="compute_launch_start_again">راه‌اندازی یک مورد متوقف</string>
+    <string name="compute_launch_start_reserve">شروع و کنار گذاشتن %1$s</string>
     <string name="compute_launch_started">%1$s در حال شروع است.</string>
     <string name="compute_launch_unread">قیمت‌های فروشندگان خوانده نشد.</string>
     <string name="compute_limit_from">از %1$s می‌توانید اعتبار بیشتری اضافه کنید.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s هنوز در %2$s تمدید می‌شود</string>
     <string name="compute_pay_added">پرداخت شد. %1$s اعتبار اضافه شد.</string>
     <string name="compute_pay_adding">پرداخت شد. افزودن آن ممکن است چند دقیقه طول بکشد.</string>
+    <string name="compute_pay_again">پرداخت دوباره</string>
+    <string name="compute_pay_again_from">از %1$s می‌توانید دوباره پرداخت کنید.</string>
+    <string name="compute_pay_again_note">این پرداخت دوم است و پرداخت اول را لغو نمی‌کند.</string>
+    <string name="compute_pay_check">بررسی دوباره</string>
+    <string name="compute_pay_check_failed">الان بررسی نشد. کمی بعد دوباره امتحان کنید.</string>
+    <string name="compute_pay_close_page">اگر صفحهٔ پرداختی هنوز در مرورگرتان باز است، آن را ببندید. پرداخت در آنجا جداگانه حساب می‌شود.</string>
+    <string name="compute_pay_credit_came">اعتبار به موجودی اضافه شد.</string>
     <string name="compute_pay_daily_limit">این شبکه امروز نمی‌تواند اعتبار بیشتری اضافه کند. فردا دوباره امتحان کنید.</string>
     <string name="compute_pay_failed">سرویس پرداخت پاسخ نداد. دوباره امتحان کنید.</string>
     <string name="compute_pay_guest">یک روش ورود اضافه کنید تا بتوانید به آنچه می‌خرید برگردید.</string>
     <string name="compute_pay_guest_unknown">نتوانستیم روش ورود شما را بررسی کنیم. دوباره امتحان کنید.</string>
     <string name="compute_pay_in_browser">پرداخت را در مرورگر خود تمام کنید. وقتی برگردید اینجا به‌روز می‌شود.</string>
     <string name="compute_pay_no_browser">مرورگری باز نشد. پیوند را کپی کنید و در هر دستگاهی پرداخت کنید.</string>
+    <string name="compute_pay_no_second_charge">دوباره مبلغی از شما کسر نمی‌شود.</string>
     <string name="compute_pay_not_charged">هیچ مبلغی کسر نشد.</string>
     <string name="compute_pay_offer_changed">قیمت یا طرح تغییر کرد. آن را بررسی کنید و سپس ادامه دهید.</string>
     <string name="compute_pay_offline">شما آفلاین هستید. متصل شوید و دوباره امتحان کنید.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">این حساب فروشگاه هم‌اکنون هزینهٔ طرح شبکهٔ دیگری را می‌پردازد. حساب فروشگاه را عوض کنید یا ابتدا آن طرح را تمام کنید.</string>
     <string name="compute_pay_store_two">این حساب فروشگاه هزینهٔ دو طرح این شبکه را می‌پردازد. یکی را در فروشگاه تمام کنید و سپس ادامه دهید.</string>
     <string name="compute_pay_unknown">هنوز نمی‌دانیم مبلغی از شما کسر شده است یا نه. اگر شده باشد، خودش اینجا نشان داده می‌شود؛ پس پیش از پرداخت دوباره صبر کنید.</string>
+    <string name="compute_pay_unknown_still">هنوز نمی‌دانیم مبلغی از شما کسر شده است یا نه. پیش از پرداخت دوباره، فروشگاه یا بانک خود را بررسی کنید.</string>
     <string name="compute_pay_waiting_store">فروشگاه هنوز در حال تکمیل این خرید است. پس از پایان اینجا نشان داده می‌شود؛ پس دوباره نخرید.</string>
     <string name="compute_paygo_state">افزودن %1$s هم‌زمان با استفاده، %2$s از %3$s در این ماه</string>
     <string name="compute_per_month">%1$s در ماه</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">کنار گذاشته برای نگهداری</string>
     <string name="compute_plan_larger_only">اکنون فقط طرح بزرگ‌تر می‌تواند شروع شود.</string>
     <string name="compute_plan_month">هزینه در ماه</string>
+    <string name="compute_plan_no_price">قیمت اکنون در دسترس نیست</string>
     <string name="compute_plan_not_here">این طرح در این دستگاه فروخته نمی‌شود.</string>
     <string name="compute_plan_test_build">این نسخهٔ آزمایشی نمی‌تواند طرح بفروشد.</string>
     <string name="compute_plan_yours">طرح شما</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">طرح‌ها خوانده نشد.</string>
     <string name="compute_plans_include">هر کدام شامل Pro و محیط ایزولهٔ ایمیل برای کل ماه است.</string>
     <string name="compute_plans_title">طرح‌های پردازش</string>
-    <string name="compute_promo">اعتبار تبلیغاتی (نه برای جست‌وجوی وب)</string>
+    <string name="compute_promo_part">شامل %1$s اعتبار تبلیغاتی است که برای جست‌وجوی وب به کار نمی‌رود.</string>
     <string name="compute_redeem_balance_cap">موجودی به سقف خود رسیده و اعتبار بیشتری نمی‌توان افزود.</string>
     <string name="compute_redeem_code">استفاده از کد</string>
     <string name="compute_redeem_code_ended">پیشنهاد این کد به پایان رسیده است.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">موجودی کم است.</string>
     <string name="compute_state_suspended">محاسبات معلق است: مدل‌های راه‌دور رد می‌شوند و انکلیوها تا افزودن اعتبار متوقف می‌مانند.</string>
     <string name="compute_storage_move_files">این فایل‌ها فقط خواندنی هستند. برای انتقال آن‌ها به فضاهای ذخیره‌سازی محلی مجزا، دستور %1$s را در رایانه اجرا کنید.</string>
+    <string name="compute_storage_reserve">رزروشده برای نگهداری فضای ذخیره‌سازی</string>
     <string name="compute_takes_over_app_store">روزهای %1$s تا %2$s به این طرح اضافه می‌شود. پس از خرید، تمدید آن را در App Store پایان دهید.</string>
     <string name="compute_takes_over_ended">روزهای %1$s تا %2$s به این طرح اضافه می‌شود.</string>
     <string name="compute_takes_over_google_play">%1$s در Google Play تمدید نمی‌شود و روزهای آن تا %2$s به این طرح اضافه می‌شود.</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">تمدید در %1$s</string>
     <string name="compute_tier_reserve">رزرو این ماه، %1$s برای سی روز</string>
     <string name="compute_tier_reserved">رزرو تا %1$s: %2$s</string>
-    <string name="compute_tier_retention">رزرو، فایل‌ها را سی روز در دسترس نگه می‌دارد.</string>
+    <string name="compute_tier_retention">فایل‌های ذخیره‌شده ممکن است تا ۳۰ روز پس از حذف یا تمام شدن موجودی شما بمانند. هزینهٔ آن از حالا کنار گذاشته می‌شود و هرچه کمتر ذخیره کنید برمی‌گردد.</string>
     <string name="compute_tier_return">تنها این محیط از رزرو استفاده می‌کند. اگر زودتر متوقف شود باقیمانده برمی‌گردد.</string>
     <string name="compute_tier_shared">همهٔ طرح‌ها شامل مسیریابی IP، لبهٔ TLS، دامنهٔ سفارشی، ایمیل و محیط‌های متصل هستند.</string>
     <string name="compute_tier_suggest">ایمیل را شبانه‌روزی اجرا و از مدل‌های بزرگ‌تر استفاده کنید</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">هیچ کیف پول Solana یافت نشد</string>
     <string name="no_wallets_found_alert_content">هیچ کیف پول Solana نصب‌شده‌ای روی این دستگاه یافت نشد. لطفاً یک کیف پول نصب کنید و دوباره امتحان کنید.</string>
     <string name="none">هیچ</string>
+    <string name="not_available_yet">این هنوز در دسترس نیست.</string>
     <string name="not_now">فعلاً نه</string>
     <string name="notification_channel_data_plan_alerts">هشدارهای داده و طرح</string>
     <string name="notification_channel_trial_reminders">یادآوری‌های دورهٔ آزمایشی</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d همتا</string>
     <string name="pending_data_key">در انتظار</string>
     <string name="periodic_product_updates">اخبار دوره‌ای محصول</string>
-    <string name="picker_alternates">مدل‌های دیگر</string>
+    <string name="picker_alternates">ارائه‌دهندگان دیگر این مدل</string>
     <string name="picker_build">پروژه‌های بزرگ</string>
     <string name="picker_build_example">ساخت پروژهٔ نرم‌افزاری بزرگ</string>
     <string name="picker_cant">از عهده‌اش برنمی‌آید</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">ارزان‌ترین تا مهلت مقرر، %1$s از شروع، حدود %2$s کمتر در هر اجرا</string>
     <string name="programs_choose_model">انتخاب</string>
     <string name="programs_choose_plan_model">استفاده از %1$s برای %2$s در %3$s با طرح من</string>
+    <string name="programs_count_calendar">رویدادهای تقویم</string>
+    <string name="programs_count_mail">ایمیل‌ها</string>
+    <string name="programs_count_messages">پیام‌ها</string>
+    <string name="programs_count_omitted">فایل‌های کنارگذاشته‌شده</string>
+    <string name="programs_count_pages">صفحه‌های وب</string>
+    <string name="programs_count_private">نشست‌های خصوصی کنارگذاشته‌شده</string>
+    <string name="programs_count_reads">خواندن فایل‌ها</string>
+    <string name="programs_count_searches">جست‌وجوهای وب</string>
+    <string name="programs_count_untrusted">پیام‌های دارای متن بیرونی</string>
     <string name="programs_daily">روزانه</string>
     <string name="programs_daily_at">روزانه ساعت %1$s</string>
     <string name="programs_date">تاریخ</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">ورودی‌ها</string>
     <string name="programs_left_out">گنجانده نشده</string>
     <string name="programs_link_warning">هرکس پیوند را دارد نام برنامه، توضیح آن و نام شبکهٔ شما را می‌بیند. فقط اعضای شبکهٔ شما که وارد شوند می‌توانند عامل‌های آن را ببینند و آن را وارد کنند، تا وقتی دستگاه تأییدشده پیوند را ارائه کند.</string>
+    <string name="programs_link_warning_accounts">هرکس پیوند را دارد نام برنامه، توضیح آن و نام شبکهٔ شما را می‌بیند. هرکس با حساب URnetwork وارد شود، در هر شبکه‌ای، می‌تواند عامل‌های آن را ببیند و آن را وارد کند، تا وقتی دستگاه تأییدشده پیوند را ارائه کند.</string>
     <string name="programs_local_month_saving">این ماه (UTC) با انتظار در این دستگاه %1$s صرفه‌جویی شد</string>
     <string name="programs_manifest">فقط برنامه و دستورها</string>
     <string name="programs_merge">ادغام و ارسال</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">در حال اجرا</string>
     <string name="programs_section_scheduled">زمان‌بندی‌شده</string>
     <string name="programs_served_by">دستگاه‌های ارائه‌کننده</string>
-    <string name="programs_share_anyone">هر کسی که پیوند را دارد</string>
+    <string name="programs_share_accounts_history">آنگاه هرکسی با حساب URnetwork می‌تواند نشست‌های پیشین آن و فایل‌هایشان را بخواند.</string>
+    <string name="programs_share_accounts_notice">آن‌ها دستورهای کامل هر عامل را می‌خوانند. فایل همان‌طور که نوشته شده به اشتراک گذاشته می‌شود: نام‌ها، نشانی‌ها، نام پوشه‌ها و یادداشت‌ها از آن حذف نمی‌شوند.</string>
+    <string name="programs_share_closed">اکنون هیچ‌کس نمی‌تواند آن را باز کند: شبکهٔ شما اشتراک‌گذاری را خاموش کرده یا این دستگاه هنوز تنظیم آن را نخوانده است</string>
+    <string name="programs_share_held">تنظیم شبکهٔ شما اکنون فقط به اعضایش اجازهٔ باز کردن آن را می‌دهد</string>
+    <string name="programs_share_narrow">فقط اعضا</string>
+    <string name="programs_share_narrow_body">از این پس دیگران پذیرفته نمی‌شوند. آنچه کسی پیش‌تر باز یا ذخیره کرده پس گرفته نمی‌شود. برای اشتراک‌گذاری دوباره با هر حساب، پیوند تازه‌ای بسازید.</string>
+    <string name="programs_share_narrow_title">این پیوند فقط برای اعضای شبکهٔ شما بماند؟</string>
     <string name="programs_share_none">اکنون هیچ دستگاهی نمی‌تواند پیوند را ارائه کند، بنابراین هنوز پاسخ نمی‌دهد.</string>
     <string name="programs_share_not_always">پیوند فقط وقتی پاسخ می‌دهد که یکی از این دستگاه‌ها آنلاین باشد.</string>
     <string name="programs_share_unproved">نام دستگاهی که پیوند را ارائه می‌کند هنوز اثبات نشده است.</string>
@@ -3823,13 +3865,14 @@
     <string name="storage_clash_no_admin">این دستگاه اجازهٔ انتقال آن را ندارد</string>
     <string name="storage_clash_singleton">شبکهٔ شما فقط یکی از این را نگه می‌دارد</string>
     <string name="storage_clash_skip_means">تا وقتی آن را آنجا منتقل یا حذف نکنید فقط روی %1$s می‌ماند</string>
+    <string name="storage_clash_skip_means_here">تا وقتی آن را اینجا منتقل یا حذف نکنید فقط روی این دستگاه می‌ماند</string>
     <string name="storage_cloud_vm_memory_aws">AWS می‌تواند حافظهٔ آن ماشین مجازی را بخواند، مثل هر سرور اجاره‌ای، اما آنچه ذخیره می‌کند مهروموم می‌ماند.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud می‌تواند حافظهٔ آن ماشین مجازی را بخواند، مثل هر سرور اجاره‌ای، اما آنچه ذخیره می‌کند مهروموم می‌ماند.</string>
     <string name="storage_devices_own">هر دستگاه شما ذخیرهٔ خودش را نگه می‌دارد. آن‌ها را جفت کنید تا از یکی به دیگری برسید، یا یک نمایه‌ساز ذخیره راه بیندازید تا همه یک ذخیره داشته باشند.</string>
     <string name="storage_enclave_cloud_aws">داده‌های شما روی ماشین مجازی محرمانهٔ شما در حساب AWS %1$s است. مهروموم است: Amazon اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_enclave_cloud_gcp">داده‌های شما روی ماشین مجازی محرمانهٔ شما در پروژهٔ Google Cloud %1$s است. مهروموم است: Google اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_enclave_provider">داده‌های شما روی انکلیو نمایه‌ساز شماست، روی دیسک آن نزد %1$s. مهروموم است: %1$s اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
-    <string name="storage_ends_on">این ذخیره در %1$s پایان می‌یابد مگر آن را منتقل کنید</string>
+    <string name="storage_ends_on">این ذخیره در %1$s پایان می‌یابد مگر آن را منتقل کنید.</string>
     <string name="storage_export_about">یک رونوشت مهرشده از همهٔ ذخیرهٔ شبکه‌تان در پوشه‌ای که برمی‌گزینید. رمزنگاری‌شده می‌ماند و فقط کلیدهای شبکهٔ شما بازش می‌کنند.</string>
     <string name="storage_export_choose">انتخاب پوشه</string>
     <string name="storage_export_copying">در حال رونوشت</string>
@@ -3858,8 +3901,11 @@
     <string name="storage_merge_settings">نام دستگاه‌ها، برچسب‌ها و قواعد دسترسی اول بازبینی می‌شوند. فقط آنچه تأیید شود افزوده می‌شود.</string>
     <string name="storage_move_done">%1$s به %2$s منتقل شد</string>
     <string name="storage_move_done_by">%1$s انتقال را انجام می‌دهد. می‌توانید اینجا را ببندید.</string>
+    <string name="storage_move_done_here">%1$s به این دستگاه منتقل شد</string>
     <string name="storage_move_freeing">آزادسازی %1$s در %2$s</string>
+    <string name="storage_move_freeing_here">آزادسازی %1$s در این دستگاه</string>
     <string name="storage_move_from_export">یک برون‌بری</string>
+    <string name="storage_move_from_here">از این دستگاه به %1$s</string>
     <string name="storage_move_from_to">از %1$s به %2$s</string>
     <string name="storage_move_kept_until">همه‌چیز سر جایش می‌ماند تا در مقصد بررسی شود.</string>
     <string name="storage_move_listed_first">اول آنچه منتقل می‌شود فهرست می‌شود. اگر چیزی نیاز به بررسی داشته باشد، پیش از انتقال از شما پرسیده می‌شود.</string>
@@ -3875,6 +3921,7 @@
     <string name="storage_move_size">اندازه</string>
     <string name="storage_move_stopped">انتقال متوقف شد. چیزی از دست نرفته است.</string>
     <string name="storage_move_title">انتقال ذخیره</string>
+    <string name="storage_move_to_here">از %1$s به این دستگاه</string>
     <string name="storage_move_where">به کجا</string>
     <string name="storage_move_which">کدام انتقال</string>
     <string name="storage_on_cloud_vm_aws">روی %1$s، ماشین مجازی شما در حساب AWS %2$s</string>
@@ -4463,6 +4510,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d ناموفق</item>
         <item quantity="other">%1$d ناموفق</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">حدود %1$d ساعت مانده</item>
+        <item quantity="other">حدود %1$d ساعت مانده</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">حدود %1$d دقیقه مانده</item>
+        <item quantity="other">حدود %1$d دقیقه مانده</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d رد شد</item>

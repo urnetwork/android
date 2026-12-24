@@ -147,9 +147,15 @@ internal fun BalanceFrame(
                     KitRow(
                         title = kitMoney(ui.balanceNanoUsd, KitMoney.Balance, locale),
                         titleStyle = KitType.heading,
-                        supporting = if (ui.creditExpireMillis == 0L) null else {
-                            kitFacts(stringResource(R.string.expires), planDate(ui.creditExpireMillis, locale))
-                        },
+                        supporting = listOfNotNull(
+                            if (ui.creditExpireMillis == 0L) null else {
+                                kitFacts(stringResource(R.string.expires), planDate(ui.creditExpireMillis, locale))
+                            },
+                            // a part of the balance above, never an amount beside it
+                            if (ui.promoNanoUsd == 0L) null else {
+                                stringResource(R.string.compute_promo_part, kitMoney(ui.promoNanoUsd, KitMoney.Balance, locale))
+                            },
+                        ).joinToString("\n").ifEmpty { null },
                     )
                     BalanceFigures(ui, locale)
                 }
@@ -240,9 +246,8 @@ private fun BalanceFigures(ui: BalanceUi, locale: Locale) {
     KitFacts(
         listOfNotNull(
             KitFact(stringResource(R.string.available), kitMoney(ui.availableNanoUsd, KitMoney.Balance, locale)),
-            // held apart, and credit that pays no search
+            // held apart
             figure(R.string.compute_held, ui.heldNanoUsd, locale),
-            figure(R.string.compute_promo, ui.promoNanoUsd, locale),
         ),
     )
 }

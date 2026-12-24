@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Επιλέξτε ημέρα</string>
     <string name="agent_prefs_deadline_help">Ισχύει για εκτελέσεις χωρίς δική τους προθεσμία. Ο πράκτορας μπορεί να προτείνει συντομότερη βάσει εκτίμησης.</string>
     <string name="agent_prefs_digest">Εβδομαδιαία σύνοψη εκκρεμοτήτων</string>
+    <string name="agent_prefs_digest_day">Ημέρα</string>
     <string name="agent_prefs_digest_help">Μόνο αλλαγές μετά την προηγούμενη σύνοψη.</string>
+    <string name="agent_prefs_digest_time">Ώρα</string>
     <string name="agent_prefs_explanation">Κάθε εκτέλεση αρχίζει με τις οδηγίες σας. Μαζί με τις προτιμήσεις σας πηγαίνουν στο μοντέλο που αναγράφεται. Ο πράκτορας διαβάζει και το AGENTS.md του αποθετηρίου και το εμπιστεύεται μόνο από δικές σας συσκευές ή καθαρές εκτελέσεις.</string>
     <string name="agent_prefs_folders">Φάκελοι</string>
     <string name="agent_prefs_folders_help">Τα αρχεία αυτών των φακέλων ευρετηριάζονται με βάση το όνομα για αναζήτηση. Τα αποθετήρια ελέγχονται για μη συγχωνευμένη εργασία. Δεν διαβάζεται τίποτα εκτός φακέλων.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">Προστέθηκε συσκευή μέσω ανάκτησης</string>
     <string name="approval_kind_recovery_window">Ξεκίνησε ανάκτηση</string>
     <string name="approval_kind_revocation_proposal">Η αφαίρεση συσκευής χρειάζεται υπογραφή</string>
+    <string name="approval_more_below">Περισσότερα παρακάτω</string>
     <string name="approval_old_devices">Συσκευές προς αφαίρεση</string>
     <string name="approval_outcome_cosign">Υπογράφηκε. Απαιτείται υπογραφή άλλου διαχειριστή.</string>
     <string name="approval_outcome_not_here">Αυτή η συσκευή δεν μπορεί να καταγράψει την απόφαση. Χρησιμοποιήστε άλλη.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">Σας χρειάζεται (%1$d)</string>
     <string name="bot_work_new_goal">Νέος στόχος</string>
     <string name="bot_work_no_goal_reported">Δεν αναφέρθηκε στόχος</string>
+    <string name="bot_work_not_here">Αυτή η εκτέλεση δεν βρίσκεται σε αυτή τη συσκευή ή έχει τελειώσει. Ανοίξτε εδώ τη συνεδρία της για να παρακολουθείτε το πλάνο της.</string>
+    <string name="bot_work_not_known">Αυτή η εκτέλεση δεν έχει στείλει ακόμη πλάνο. Θα εμφανιστεί εδώ όταν το αλλάξει ξανά ο πράκτορας.</string>
     <string name="bot_work_of">%1$d από %2$d</string>
     <string name="bot_work_on_device">Αν υπάρχει πλάνο για αυτή τη συνεδρία, βρίσκεται στη συσκευή %1$s.</string>
     <string name="bot_work_on_other_device">Αν υπάρχει πλάνο για αυτή τη συνεδρία, βρίσκεται σε άλλη συσκευή.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">Οι συσκευές σας ελέγχουν όλα όσα εκκινεί.</string>
     <string name="compute_cloud_partly_checked">Οι συσκευές σας ελέγχουν την αναφορά του τσιπ και το υλικολογισμικό του. Για τα υπόλοιπα που εκκινεί εγγυάται η Google.</string>
     <string name="compute_credits_lowered">Με αυτό το νόμισμα πληρώνετε έως %1$s κάθε φορά.</string>
+    <string name="compute_for_enclaves">Για enclaves</string>
+    <string name="compute_for_models">Για μοντέλα</string>
+    <string name="compute_for_named">Για το %1$s</string>
+    <string name="compute_for_storage">Για αποθήκευση</string>
+    <string name="compute_for_web_search">Για αναζήτηση στο web</string>
     <string name="compute_held">Δεσμευμένο για εργασία σε εξέλιξη</string>
     <string name="compute_holder_cathedral">Cathedral: Οι URnetwork και Cathedral μπορούν να εκτελούν εντολές στο εσωτερικό του</string>
     <string name="compute_holder_claim">Ο πωλητής δηλώνει ότι βρίσκεται στην περιοχή %1$s</string>
     <string name="compute_holder_indexer">Ο κάτοχος θα μπορούσε να διαβάσει την αλληλογραφία που λαμβάνει το μηχάνημα για κάθε μέλος.</string>
     <string name="compute_holder_notice">Όποιος κατέχει αυτό το μηχάνημα θα μπορούσε να διαβάσει όλα τα δεδομένα των συσκευών σας με μια επίθεση που κανένας έλεγχος δεν ανιχνεύει.</string>
+    <string name="compute_launch_already_running">Εκτελούνται ήδη</string>
     <string name="compute_launch_changed">Οι όροι του πωλητή άλλαξαν. Ελέγξτε τους και συνεχίστε.</string>
     <string name="compute_launch_failed">Δεν ολοκληρώθηκε. Ελέγξτε τους θύλακές σας και δοκιμάστε ξανά.</string>
     <string name="compute_launch_machine">Μηχάνημα</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">Κράτηση αυτού του μήνα</string>
     <string name="compute_launch_seller">Επιλέξτε πρώτα έναν πωλητή.</string>
     <string name="compute_launch_sellers">Πωλητής</string>
+    <string name="compute_launch_start">Εκκίνηση</string>
+    <string name="compute_launch_start_again">Εκκίνηση ενός που σταμάτησε</string>
+    <string name="compute_launch_start_reserve">Εκκίνηση και δέσμευση %1$s</string>
     <string name="compute_launch_started">Το %1$s ξεκινά.</string>
     <string name="compute_launch_unread">Δεν ήταν δυνατή η ανάγνωση των τιμών των πωλητών.</string>
     <string name="compute_limit_from">Μπορείτε να προσθέσετε κι άλλη πίστωση από %1$s.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">Το %1$s ανανεώνεται ακόμα στις %2$s</string>
     <string name="compute_pay_added">Πληρώθηκε. Προστέθηκε πίστωση %1$s.</string>
     <string name="compute_pay_adding">Πληρώθηκε. Η προσθήκη μπορεί να διαρκέσει λίγα λεπτά.</string>
+    <string name="compute_pay_again">Πληρωμή ξανά</string>
+    <string name="compute_pay_again_from">Μπορείτε να πληρώσετε ξανά από %1$s.</string>
+    <string name="compute_pay_again_note">Είναι δεύτερη πληρωμή. Δεν ακυρώνει την πρώτη.</string>
+    <string name="compute_pay_check">Έλεγχος ξανά</string>
+    <string name="compute_pay_check_failed">Ο έλεγχος δεν έγινε τώρα. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="compute_pay_close_page">Αν μια σελίδα πληρωμής είναι ακόμα ανοιχτή στο πρόγραμμα περιήγησης, κλείστε την. Μια πληρωμή εκεί χρεώνεται ξεχωριστά.</string>
+    <string name="compute_pay_credit_came">Προστέθηκε πίστωση στο υπόλοιπο.</string>
     <string name="compute_pay_daily_limit">Αυτό το δίκτυο δεν μπορεί να προσθέσει άλλη πίστωση σήμερα. Δοκιμάστε ξανά αύριο.</string>
     <string name="compute_pay_failed">Η υπηρεσία πληρωμών δεν απάντησε. Δοκιμάστε ξανά.</string>
     <string name="compute_pay_guest">Προσθέστε έναν τρόπο σύνδεσης, ώστε να μπορείτε να επιστρέψετε σε ό,τι αγοράζετε.</string>
     <string name="compute_pay_guest_unknown">Δεν ήταν δυνατό να ελέγξουμε πώς συνδέεστε. Δοκιμάστε ξανά.</string>
     <string name="compute_pay_in_browser">Ολοκληρώστε την πληρωμή στο πρόγραμμα περιήγησης. Εδώ ενημερώνεται όταν επιστρέψετε.</string>
     <string name="compute_pay_no_browser">Δεν άνοιξε πρόγραμμα περιήγησης. Αντιγράψτε τον σύνδεσμο και πληρώστε σε οποιαδήποτε συσκευή.</string>
+    <string name="compute_pay_no_second_charge">Δεν θα χρεωθείτε ξανά.</string>
     <string name="compute_pay_not_charged">Δεν χρεώθηκε τίποτα.</string>
     <string name="compute_pay_offer_changed">Η τιμή ή το πρόγραμμα άλλαξε. Ελέγξτε το και συνεχίστε.</string>
     <string name="compute_pay_offline">Είστε εκτός σύνδεσης. Συνδεθείτε και δοκιμάστε ξανά.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">Αυτός ο λογαριασμός καταστήματος πληρώνει ήδη το πρόγραμμα άλλου δικτύου. Αλλάξτε λογαριασμό ή τερματίστε πρώτα εκείνο το πρόγραμμα.</string>
     <string name="compute_pay_store_two">Αυτός ο λογαριασμός καταστήματος πληρώνει δύο προγράμματα αυτού του δικτύου. Τερματίστε το ένα στο κατάστημα και συνεχίστε.</string>
     <string name="compute_pay_unknown">Δεν γνωρίζουμε ακόμη αν χρεωθήκατε. Αν ναι, θα εμφανιστεί εδώ από μόνο του, γι’ αυτό περιμένετε πριν πληρώσετε ξανά.</string>
+    <string name="compute_pay_unknown_still">Ακόμη δεν γνωρίζουμε αν χρεωθήκατε. Ελέγξτε στο κατάστημα ή στην τράπεζά σας πριν πληρώσετε ξανά.</string>
     <string name="compute_pay_waiting_store">Το κατάστημα ολοκληρώνει ακόμη αυτή την αγορά. Θα εμφανιστεί εδώ όταν τελειώσει, γι’ αυτό μην αγοράσετε ξανά.</string>
     <string name="compute_paygo_state">Προσθήκη %1$s ανάλογα με τη χρήση · %2$s από %3$s αυτόν τον μήνα</string>
     <string name="compute_per_month">%1$s τον μήνα</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">Δεσμευμένο για τη διατήρησή του</string>
     <string name="compute_plan_larger_only">Τώρα μπορεί να ξεκινήσει μόνο μεγαλύτερο πρόγραμμα.</string>
     <string name="compute_plan_month">Κόστος τον μήνα</string>
+    <string name="compute_plan_no_price">Η τιμή δεν είναι διαθέσιμη αυτήν τη στιγμή</string>
     <string name="compute_plan_not_here">Αυτό το πρόγραμμα δεν πωλείται σε αυτή τη συσκευή.</string>
     <string name="compute_plan_test_build">Αυτή η δοκιμαστική έκδοση δεν μπορεί να πουλήσει προγράμματα.</string>
     <string name="compute_plan_yours">Το πρόγραμμά σας</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">Δεν ήταν δυνατή η ανάγνωση των προγραμμάτων.</string>
     <string name="compute_plans_include">Κάθε πρόγραμμα περιλαμβάνει Pro και τον θύλακα αλληλογραφίας για όλο τον μήνα.</string>
     <string name="compute_plans_title">Προγράμματα υπολογισμού</string>
-    <string name="compute_promo">Προωθητική πίστωση (όχι για αναζήτηση στο web)</string>
+    <string name="compute_promo_part">Περιλαμβάνει %1$s προωθητικής πίστωσης, που δεν ισχύει για αναζήτηση στο web.</string>
     <string name="compute_redeem_balance_cap">Το υπόλοιπο έφτασε στο όριό του, οπότε δεν μπορεί να προστεθεί άλλη πίστωση.</string>
     <string name="compute_redeem_code">Εξαργύρωση κωδικού</string>
     <string name="compute_redeem_code_ended">Η προσφορά αυτού του κωδικού έληξε.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">Το υπόλοιπο είναι χαμηλό.</string>
     <string name="compute_state_suspended">Η υπολογιστική ισχύς έχει ανασταλεί: τα απομακρυσμένα μοντέλα απορρίπτονται και τα enclaves σταματούν μέχρι να προστεθεί πίστωση.</string>
     <string name="compute_storage_move_files">Τα αρχεία είναι μόνο για ανάγνωση. Για να τα μεταφέρετε σε τοπικές νησίδες αποθήκευσης, εκτελέστε την εντολή %1$s στον υπολογιστή σας.</string>
+    <string name="compute_storage_reserve">Δεσμευμένο για διατήρηση αποθήκευσης</string>
     <string name="compute_takes_over_app_store">Οι ημέρες του %1$s έως %2$s προστίθενται σε αυτό το πρόγραμμα. Μετά την αγορά, τερματίστε την ανανέωσή του στο App Store.</string>
     <string name="compute_takes_over_ended">Οι ημέρες του %1$s έως %2$s προστίθενται σε αυτό το πρόγραμμα.</string>
     <string name="compute_takes_over_google_play">Το %1$s στο Google Play δεν θα ανανεωθεί και οι ημέρες του έως %2$s προστίθενται σε αυτό το πρόγραμμα.</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">Ανανέωση στις %1$s</string>
     <string name="compute_tier_reserve">Δέσμευση για τον μήνα · %1$s για 30 ημέρες</string>
     <string name="compute_tier_reserved">Δέσμευση έως %1$s · %2$s</string>
-    <string name="compute_tier_retention">Το απόθεμα διατηρεί τα αρχεία διαθέσιμα για 30 ημέρες.</string>
+    <string name="compute_tier_retention">Τα αποθηκευμένα αρχεία μπορεί να μείνουν έως 30 ημέρες αφού τα διαγράψετε ή τελειώσει το υπόλοιπό σας. Αυτό το κόστος δεσμεύεται από τώρα και επιστρέφει όσο αποθηκεύετε λιγότερα.</string>
     <string name="compute_tier_return">Μόνο αυτός ο θύλακας χρησιμοποιεί το απόθεμα. Αν σταματήσει νωρίτερα, το υπόλοιπο επιστρέφεται.</string>
     <string name="compute_tier_shared">Όλα τα προγράμματα περιλαμβάνουν δρομολόγηση IP, άκρο TLS, δικούς σας τομείς, αλληλογραφία και συνδεδεμένα περιβάλλοντα.</string>
     <string name="compute_tier_suggest">Διατηρήστε την αλληλογραφία ενεργή όλο το 24ωρο και χρησιμοποιήστε μεγαλύτερα μοντέλα</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">Δεν βρέθηκαν πορτοφόλια Solana</string>
     <string name="no_wallets_found_alert_content">Δεν βρέθηκαν πορτοφόλια Solana εγκατεστημένα σε αυτήν τη συσκευή. Εγκαταστήστε ένα πορτοφόλι και δοκιμάστε ξανά.</string>
     <string name="none">Κανένα</string>
+    <string name="not_available_yet">Αυτό δεν είναι ακόμη διαθέσιμο.</string>
     <string name="not_now">Όχι τώρα</string>
     <string name="notification_channel_data_plan_alerts">Ειδοποιήσεις δεδομένων και προγράμματος</string>
     <string name="notification_channel_trial_reminders">Υπενθυμίσεις δωρεάν δοκιμής</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d κόμβοι</string>
     <string name="pending_data_key">Σε εκκρεμότητα</string>
     <string name="periodic_product_updates">Περιοδικές ενημερώσεις προϊόντος</string>
-    <string name="picker_alternates">Άλλα μοντέλα</string>
+    <string name="picker_alternates">Άλλοι πάροχοι αυτού του μοντέλου</string>
     <string name="picker_build">Μεγάλα έργα</string>
     <string name="picker_build_example">Δημιουργία μεγάλου έργου λογισμικού</string>
     <string name="picker_cant">Δεν μπορεί</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">Φθηνότερα μέχρι τη λήξη · %1$s από την έναρξη · περίπου %2$s λιγότερα ανά εκτέλεση</string>
     <string name="programs_choose_model">Επιλογή</string>
     <string name="programs_choose_plan_model">Χρήση του %1$s για τον %2$s στο %3$s με το πρόγραμμά μου</string>
+    <string name="programs_count_calendar">Συμβάντα ημερολογίου</string>
+    <string name="programs_count_mail">Μηνύματα email</string>
+    <string name="programs_count_messages">Μηνύματα</string>
+    <string name="programs_count_omitted">Αρχεία που εξαιρέθηκαν</string>
+    <string name="programs_count_pages">Ιστοσελίδες</string>
+    <string name="programs_count_private">Ιδιωτικές συνεδρίες που εξαιρέθηκαν</string>
+    <string name="programs_count_reads">Αναγνώσεις αρχείων</string>
+    <string name="programs_count_searches">Αναζητήσεις στον ιστό</string>
+    <string name="programs_count_untrusted">Μηνύματα με εξωτερικό κείμενο</string>
     <string name="programs_daily">Κάθε μέρα</string>
     <string name="programs_daily_at">Κάθε μέρα στις %1$s</string>
     <string name="programs_date">Ημερομηνία</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">Δεδομένα εισόδου</string>
     <string name="programs_left_out">Δεν περιλαμβάνονται</string>
     <string name="programs_link_warning">Όποιος έχει τον σύνδεσμο βλέπει το όνομα του προγράμματος, την περιγραφή του και το όνομα του δικτύου σας. Μόνο συνδεδεμένα μέλη του δικτύου σας μπορούν να δουν τους πράκτορές του και να το εισαγάγουν, όσο μια επαληθευμένη συσκευή εξυπηρετεί τον σύνδεσμο.</string>
+    <string name="programs_link_warning_accounts">Όποιος έχει τον σύνδεσμο βλέπει το όνομα του προγράμματος, την περιγραφή του και το όνομα του δικτύου σας. Όποιος συνδεθεί με λογαριασμό URnetwork, σε οποιοδήποτε δίκτυο, μπορεί να δει τους πράκτορές του και να το εισαγάγει, όσο μια επαληθευμένη συσκευή εξυπηρετεί τον σύνδεσμο.</string>
     <string name="programs_local_month_saving">Εξοικονόμηση %1$s με αναμονή σε αυτή τη συσκευή αυτόν τον μήνα (UTC)</string>
     <string name="programs_manifest">Μόνο πρόγραμμα και οδηγίες</string>
     <string name="programs_merge">Συγχώνευση και αποστολή</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">Σε λειτουργία</string>
     <string name="programs_section_scheduled">Προγραμματισμένα</string>
     <string name="programs_served_by">Εξυπηρετείται από</string>
-    <string name="programs_share_anyone">Όποιος έχει τον σύνδεσμο</string>
+    <string name="programs_share_accounts_history">Όλοι με λογαριασμό URnetwork θα μπορούσαν τότε να διαβάσουν τις προηγούμενες συνεδρίες του και τα αρχεία τους.</string>
+    <string name="programs_share_accounts_notice">Διαβάζουν τις πλήρεις οδηγίες κάθε πράκτορα. Το αρχείο κοινοποιείται όπως είναι γραμμένο: ονόματα, διευθύνσεις, ονόματα φακέλων και σημειώσεις δεν αφαιρούνται.</string>
+    <string name="programs_share_closed">Κανείς δεν μπορεί να τον ανοίξει τώρα: το δίκτυό σας έχει απενεργοποιήσει την κοινοποίηση ή αυτή η συσκευή δεν έχει διαβάσει ακόμη τη ρύθμισή του</string>
+    <string name="programs_share_held">Η ρύθμιση του δικτύου σας επιτρέπει τώρα μόνο στα μέλη του να τον ανοίξουν</string>
+    <string name="programs_share_narrow">Μόνο μέλη</string>
+    <string name="programs_share_narrow_body">Όλοι οι άλλοι απορρίπτονται από εδώ και πέρα. Ό,τι έχει ήδη ανοίξει ή αποθηκεύσει κάποιος δεν μπορεί να ανακληθεί. Για να το κοινοποιήσετε ξανά σε οποιονδήποτε λογαριασμό, δημιουργήστε νέο σύνδεσμο.</string>
+    <string name="programs_share_narrow_title">Να μείνει αυτός ο σύνδεσμος μόνο για τα μέλη του δικτύου σας;</string>
     <string name="programs_share_none">Καμία συσκευή δεν μπορεί να εξυπηρετήσει τον σύνδεσμο τώρα, οπότε δεν απαντά ακόμη.</string>
     <string name="programs_share_not_always">Ο σύνδεσμος απαντά μόνο όσο μία από αυτές τις συσκευές είναι συνδεδεμένη.</string>
     <string name="programs_share_unproved">Το όνομα της συσκευής που εξυπηρετεί τον σύνδεσμο δεν έχει επαληθευτεί ακόμη.</string>
@@ -3823,13 +3865,14 @@
     <string name="storage_clash_no_admin">Αυτή η συσκευή δεν μπορεί να το μετακινήσει</string>
     <string name="storage_clash_singleton">Το δίκτυό σας μπορεί να έχει μόνο ένα τέτοιο</string>
     <string name="storage_clash_skip_means">Μένει μόνο στο %1$s μέχρι να το μετακινήσετε ή να το διαγράψετε εκεί</string>
+    <string name="storage_clash_skip_means_here">Μένει μόνο σε αυτή τη συσκευή μέχρι να το μετακινήσετε ή να το διαγράψετε εδώ</string>
     <string name="storage_cloud_vm_memory_aws">Το AWS μπορεί να διαβάσει τη μνήμη αυτού του VM, όπως κάθε μισθωμένου διακομιστή, ενώ όσα αποθηκεύει παραμένουν σφραγισμένα.</string>
     <string name="storage_cloud_vm_memory_gcp">Το Google Cloud μπορεί να διαβάσει τη μνήμη αυτού του VM, όπως κάθε μισθωμένου διακομιστή, ενώ όσα αποθηκεύει παραμένουν σφραγισμένα.</string>
     <string name="storage_devices_own">Κάθε συσκευή σας κρατά τον δικό της χώρο. Συζεύξτε τες για να φτάνετε τη μία από την άλλη ή ορίστε έναν κοινό χώρο για όλες.</string>
     <string name="storage_enclave_cloud_aws">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στον λογαριασμό AWS %1$s. Είναι σφραγισμένα: η Amazon βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_cloud_gcp">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στο έργο Google Cloud %1$s. Είναι σφραγισμένα: η Google βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_provider">Τα δεδομένα σας βρίσκονται στο enclave του ευρετηριαστή σας, στον δίσκο του στην %1$s. Είναι σφραγισμένα: η %1$s βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
-    <string name="storage_ends_on">Αυτός ο χώρος λήγει στις %1$s, εκτός αν τον μετακινήσετε</string>
+    <string name="storage_ends_on">Αυτός ο χώρος λήγει στις %1$s, εκτός αν τον μετακινήσετε.</string>
     <string name="storage_export_about">Ένα σφραγισμένο αντίγραφο όλου του χώρου του δικτύου σας σε φάκελο που επιλέγετε. Μένει κρυπτογραφημένο και ανοίγει μόνο με τα κλειδιά του δικτύου σας.</string>
     <string name="storage_export_choose">Επιλογή φακέλου</string>
     <string name="storage_export_copying">Αντιγραφή</string>
@@ -3858,8 +3901,11 @@
     <string name="storage_merge_settings">Τα ονόματα συσκευών, οι ετικέτες και οι κανόνες πρόσβασης ελέγχονται πρώτα. Προστίθεται μόνο ό,τι εγκριθεί.</string>
     <string name="storage_move_done">Μετακινήθηκαν %1$s στο %2$s</string>
     <string name="storage_move_done_by">Τη μετακίνηση την κάνει το %1$s. Μπορείτε να το κλείσετε.</string>
+    <string name="storage_move_done_here">Μετακινήθηκαν %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_freeing">Αποδέσμευση %1$s στο %2$s</string>
+    <string name="storage_move_freeing_here">Αποδέσμευση %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_from_export">Μια εξαγωγή</string>
+    <string name="storage_move_from_here">Από αυτή τη συσκευή σε %1$s</string>
     <string name="storage_move_from_to">Από %1$s σε %2$s</string>
     <string name="storage_move_kept_until">Όλα μένουν εκεί που είναι μέχρι να ελεγχθούν στον προορισμό.</string>
     <string name="storage_move_listed_first">Πρώτα καταγράφεται τι θα μετακινηθεί. Αν κάτι χρειάζεται έλεγχο, ερωτάστε πριν μετακινηθεί οτιδήποτε.</string>
@@ -3875,6 +3921,7 @@
     <string name="storage_move_size">Μέγεθος</string>
     <string name="storage_move_stopped">Η μετακίνηση σταμάτησε. Δεν χάθηκε τίποτα.</string>
     <string name="storage_move_title">Μετακίνηση χώρου</string>
+    <string name="storage_move_to_here">Από %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_where">Πού</string>
     <string name="storage_move_which">Ποια μετακίνηση</string>
     <string name="storage_on_cloud_vm_aws">Στο %1$s, το VM σας στον λογαριασμό AWS %2$s</string>
@@ -4463,6 +4510,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d απέτυχε</item>
         <item quantity="other">%1$d απέτυχαν</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">απομένει περίπου %1$d ώρα</item>
+        <item quantity="other">απομένουν περίπου %1$d ώρες</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">απομένει περίπου %1$d λεπτό</item>
+        <item quantity="other">απομένουν περίπου %1$d λεπτά</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d παραλείφθηκε</item>

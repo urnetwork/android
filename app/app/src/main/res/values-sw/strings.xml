@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Chagua siku</string>
     <string name="agent_prefs_deadline_help">Kazi bila muda wake hutumia huu. Wakala anaweza kupendekeza muda mfupi kulingana na makadirio yake.</string>
     <string name="agent_prefs_digest">Muhtasari wa wiki wa kazi zilizo wazi</string>
+    <string name="agent_prefs_digest_day">Siku</string>
     <string name="agent_prefs_digest_help">Mabadiliko tangu muhtasari uliopita pekee.</string>
+    <string name="agent_prefs_digest_time">Saa</string>
     <string name="agent_prefs_explanation">Kila utekelezaji huanza na maagizo yako. Maagizo na mapendeleo hutumwa kwa modeli iliyoonyeshwa. Wakala pia husoma AGENTS.md ya hazina na huiamini tu ikitoka kwenye vifaa vyako au utekelezaji safi.</string>
     <string name="agent_prefs_folders">Folda</string>
     <string name="agent_prefs_folders_help">Faili katika folda hizi huorodheshwa kwa jina ili uzipate. Hazina hukaguliwa kutafuta kazi ambayo haijaunganishwa. Hakuna kinachosomwa nje ya folda hizo.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">Kifaa kimeongezwa kupitia urejeshaji</string>
     <string name="approval_kind_recovery_window">Urejeshaji umeanza</string>
     <string name="approval_kind_revocation_proposal">Kuondoa kifaa kunahitaji saini yako</string>
+    <string name="approval_more_below">Kuna zaidi hapa chini</string>
     <string name="approval_old_devices">Vifaa vya kuondoa</string>
     <string name="approval_outcome_cosign">Imesainiwa. Msimamizi mwingine lazima pia asaini.</string>
     <string name="approval_outcome_not_here">Kifaa hiki hakiwezi kurekodi uamuzi. Tumia kifaa kingine.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">Inakuhitaji (%1$d)</string>
     <string name="bot_work_new_goal">Lengo jipya</string>
     <string name="bot_work_no_goal_reported">Hakuna lengo lililoripotiwa</string>
+    <string name="bot_work_not_here">Uendeshaji huu haupo kwenye kifaa hiki, au umeisha. Fungua kipindi chake hapa ili kufuatilia mpango wake.</string>
+    <string name="bot_work_not_known">Uendeshaji huu bado haujatuma mpango. Utaonekana hapa wakala atakapoubadilisha tena.</string>
     <string name="bot_work_of">%1$d kati ya %2$d</string>
     <string name="bot_work_on_device">Kama kipindi hiki kina mpango, uko kwenye %1$s.</string>
     <string name="bot_work_on_other_device">Kama kipindi hiki kina mpango, uko kwenye kifaa kingine.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">Vifaa vyako hukagua kila kitu inachowasha.</string>
     <string name="compute_cloud_partly_checked">Vifaa vyako hukagua ripoti ya chipu yake na programu dhibiti. Google hudhamini mengine yote inayowasha.</string>
     <string name="compute_credits_lowered">Sarafu hii hulipa hadi %1$s kwa wakati mmoja.</string>
+    <string name="compute_for_enclaves">Kwa enclave</string>
+    <string name="compute_for_models">Kwa modeli</string>
+    <string name="compute_for_named">Kwa %1$s</string>
+    <string name="compute_for_storage">Kwa hifadhi</string>
+    <string name="compute_for_web_search">Kwa utafutaji wa wavuti</string>
     <string name="compute_held">Kimezuiliwa kwa kazi inayoendelea</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork na Cathedral zinaweza kutekeleza amri ndani yake</string>
     <string name="compute_holder_claim">Muuzaji anasema mashine iko %1$s</string>
     <string name="compute_holder_indexer">Anayeshikilia mashine anaweza kusoma barua ambazo mashine inapokea kwa kila mwanachama.</string>
     <string name="compute_holder_notice">Anayeshikilia mashine hii anaweza kusoma kila kitu kilicho kwenye vifaa vyako kupitia shambulio ambalo hakuna ukaguzi unaoweza kugundua.</string>
+    <string name="compute_launch_already_running">Tayari zinaendeshwa</string>
     <string name="compute_launch_changed">Masharti ya muuzaji yamebadilika. Yakague, kisha uendelee.</string>
     <string name="compute_launch_failed">Haikukamilika. Kagua mazingira yako salama, kisha ujaribu tena.</string>
     <string name="compute_launch_machine">Mashine</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">Hifadhi nafasi ya mwezi huu</string>
     <string name="compute_launch_seller">Chagua muuzaji kwanza.</string>
     <string name="compute_launch_sellers">Muuzaji</string>
+    <string name="compute_launch_start">Anzisha</string>
+    <string name="compute_launch_start_again">Anzisha iliyosimamishwa</string>
+    <string name="compute_launch_start_reserve">Anzisha na utenge %1$s</string>
     <string name="compute_launch_started">%1$s inaanza.</string>
     <string name="compute_launch_unread">Bei za wauzaji hazikuweza kusomwa.</string>
     <string name="compute_limit_from">Unaweza kuongeza salio zaidi kuanzia %1$s.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s bado itajisasisha tarehe %2$s</string>
     <string name="compute_pay_added">Imelipwa. Salio la %1$s limeongezwa.</string>
     <string name="compute_pay_adding">Imelipwa. Kuiongeza kunaweza kuchukua dakika chache.</string>
+    <string name="compute_pay_again">Lipa tena</string>
+    <string name="compute_pay_again_from">Unaweza kulipa tena kuanzia %1$s.</string>
+    <string name="compute_pay_again_note">Haya ni malipo ya pili. Hayafuti ya kwanza.</string>
+    <string name="compute_pay_check">Angalia tena</string>
+    <string name="compute_pay_check_failed">Haikuweza kuangaliwa sasa. Jaribu tena baada ya muda mfupi.</string>
+    <string name="compute_pay_close_page">Ikiwa ukurasa wa malipo bado umefunguliwa kwenye kivinjari chako, ufunge. Malipo ya hapo yanatozwa kando.</string>
+    <string name="compute_pay_credit_came">Salio limeongezwa kwenye mizani.</string>
     <string name="compute_pay_daily_limit">Mtandao huu hauwezi kuongeza salio zaidi leo. Jaribu tena kesho.</string>
     <string name="compute_pay_failed">Huduma ya malipo haikujibu. Jaribu tena.</string>
     <string name="compute_pay_guest">Ongeza njia ya kuingia ili uweze kurudi kwa unachonunua.</string>
     <string name="compute_pay_guest_unknown">Hatukuweza kukagua jinsi unavyoingia. Jaribu tena.</string>
     <string name="compute_pay_in_browser">Maliza kulipa kwenye kivinjari chako. Hapa patasasishwa utakaporudi.</string>
     <string name="compute_pay_no_browser">Hakuna kivinjari kilichofunguka. Nakili kiungo na ulipe kwenye kifaa chochote.</string>
+    <string name="compute_pay_no_second_charge">Hutatozwa tena.</string>
     <string name="compute_pay_not_charged">Hakuna kilichotozwa.</string>
     <string name="compute_pay_offer_changed">Bei au mpango umebadilika. Ukague, kisha uendelee.</string>
     <string name="compute_pay_offline">Hauko mtandaoni. Unganisha, kisha ujaribu tena.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">Akaunti hii ya duka tayari inalipia mpango wa mtandao mwingine. Badili akaunti ya duka, au ukomeshe mpango huo kwanza.</string>
     <string name="compute_pay_store_two">Akaunti hii ya duka inalipia mipango miwili ya mtandao huu. Komesha mmoja dukani, kisha uendelee.</string>
     <string name="compute_pay_unknown">Bado hatujui kama ulitozwa. Kama ulitozwa, itaonekana hapa yenyewe, kwa hivyo subiri kabla ya kulipa tena.</string>
+    <string name="compute_pay_unknown_still">Bado hatujui kama ulitozwa. Angalia kwenye duka au benki yako kabla ya kulipa tena.</string>
     <string name="compute_pay_waiting_store">Duka bado linakamilisha ununuzi huu. Utaonekana hapa utakapokamilika, kwa hivyo usinunue tena.</string>
     <string name="compute_paygo_state">%1$s huongezwa unapotumia · %2$s kati ya %3$s mwezi huu</string>
     <string name="compute_per_month">%1$s kwa mwezi</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">Imetengwa ili kuihifadhi</string>
     <string name="compute_plan_larger_only">Ni mpango mkubwa zaidi pekee unaoweza kuanza sasa.</string>
     <string name="compute_plan_month">Gharama kwa mwezi</string>
+    <string name="compute_plan_no_price">Bei haipatikani kwa sasa</string>
     <string name="compute_plan_not_here">Mpango huu hauuzwi kwenye kifaa hiki.</string>
     <string name="compute_plan_test_build">Toleo hili la majaribio haliwezi kuuza mipango.</string>
     <string name="compute_plan_yours">Mpango wako</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">Mipango haikuweza kusomwa.</string>
     <string name="compute_plans_include">Kila mmoja unajumuisha Pro na mazingira salama ya barua mwezi mzima.</string>
     <string name="compute_plans_title">Mipango ya ukokotoaji</string>
-    <string name="compute_promo">Salio la promosheni (si kwa utafutaji wa wavuti)</string>
+    <string name="compute_promo_part">Inajumuisha %1$s ya salio la promosheni, si kwa utafutaji wa wavuti.</string>
     <string name="compute_redeem_balance_cap">Salio limefika kikomo, kwa hiyo salio zaidi haliwezi kuongezwa.</string>
     <string name="compute_redeem_code">Tumia msimbo</string>
     <string name="compute_redeem_code_ended">Ofa ya msimbo huo imeisha.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">Salio liko chini.</string>
     <string name="compute_state_suspended">Kompyuta imesimamishwa: modeli za mbali zinakataliwa na enclave zimesimamishwa hadi salio liongezwe.</string>
     <string name="compute_storage_move_files">Faili hizi ni za kusoma tu. Ili kuzihamishia kwenye visiwa vya hifadhi vya ndani, endesha amri ya %1$s kwenye kompyuta yako.</string>
+    <string name="compute_storage_reserve">Imehifadhiwa kwa utunzaji wa hifadhi</string>
     <string name="compute_takes_over_app_store">Siku za %1$s hadi %2$s zinaongezwa kwenye mpango huu. Baada ya kununua, sitisha usasishaji wake katika App Store.</string>
     <string name="compute_takes_over_ended">Siku za %1$s hadi %2$s zinaongezwa kwenye mpango huu.</string>
     <string name="compute_takes_over_google_play">%1$s katika Google Play haitajisasisha, na siku zake hadi %2$s zinaongezwa kwenye mpango huu.</string>
@@ -1639,8 +1664,8 @@
     <string name="compute_tier_burner">Weka Burner ili utumie anwani yako kwenye vifaa vyako</string>
     <string name="compute_tier_cache">Kwenye akiba %1$s · Tokeni %2$s zimeandikwa kwenye akiba</string>
     <string name="compute_tier_charge_now">Ukiendelea, unaweza kutozwa mara moja kulingana na muda uliobaki.</string>
-    <string name="compute_tier_compare">Linganisha mipango na uone matumizi ya salio</string>
-    <string name="compute_tier_credits">Salio la vitengo %1$s</string>
+    <string name="compute_tier_compare">Linganisha mipango na uone matumizi ya vitengo</string>
+    <string name="compute_tier_credits">Vitengo %1$s vya ukokotoaji</string>
     <string name="compute_tier_expiry">Salio hudumu mwaka mmoja tangu ulipoliongeza mara ya mwisho.</string>
     <string name="compute_tier_gigabytes">%1$s GB</string>
     <string name="compute_tier_includes">Inajumuisha Pro na mazingira salama ya barua mwezi mzima</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">Husasishwa %1$s</string>
     <string name="compute_tier_reserve">Hifadhi kwa mwezi huu · %1$s kwa siku 30</string>
     <string name="compute_tier_reserved">Imehifadhiwa hadi %1$s · %2$s</string>
-    <string name="compute_tier_retention">Akiba huweka faili zipatikane kwa siku 30.</string>
+    <string name="compute_tier_retention">Faili zilizohifadhiwa zinaweza kubaki hadi siku 30 baada ya kuzifuta au salio lako kuisha. Gharama hiyo hutengwa sasa, na hurudi kadiri unavyohifadhi kidogo.</string>
     <string name="compute_tier_return">Mazingira haya pekee hutumia akiba. Yakisimama mapema utarudishiwa salio.</string>
     <string name="compute_tier_shared">Mipango yote inajumuisha uelekezaji wa IP, ukingo wa TLS, vikoa maalumu, barua na mazingira yaliyounganishwa.</string>
     <string name="compute_tier_suggest">Endesha barua saa zote na utumie modeli kubwa zaidi</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">Hakuna pochi za Solana zilizopatikana</string>
     <string name="no_wallets_found_alert_content">Hakuna pochi za Solana zilizopatikana zimewekwa kwenye kifaa hiki. Tafadhali sakinisha pochi na ujaribu tena.</string>
     <string name="none">Hakuna</string>
+    <string name="not_available_yet">Hii bado haipatikani.</string>
     <string name="not_now">Si sasa</string>
     <string name="notification_channel_data_plan_alerts">Arifa za data na mpango</string>
     <string name="notification_channel_trial_reminders">Vikumbusho vya jaribio la bila malipo</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">Washirika %d</string>
     <string name="pending_data_key">Inasubiri</string>
     <string name="periodic_product_updates">Masasisho ya bidhaa ya mara kwa mara</string>
-    <string name="picker_alternates">Modeli nyingine</string>
+    <string name="picker_alternates">Watoa huduma wengine wa modeli hii</string>
     <string name="picker_build">Miradi mikubwa</string>
     <string name="picker_build_example">Unda mradi mkubwa wa programu</string>
     <string name="picker_cant">Haiwezi</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">Bei nafuu zaidi kabla ya kikomo · %1$s tangu kuanza · takriban %2$s pungufu kwa kila uendeshaji</string>
     <string name="programs_choose_model">Chagua</string>
     <string name="programs_choose_plan_model">Tumia %1$s kwa %2$s katika %3$s kwenye mpango wangu</string>
+    <string name="programs_count_calendar">Matukio ya kalenda</string>
+    <string name="programs_count_mail">Barua pepe</string>
+    <string name="programs_count_messages">Ujumbe</string>
+    <string name="programs_count_omitted">Faili zilizoachwa</string>
+    <string name="programs_count_pages">Kurasa za wavuti</string>
+    <string name="programs_count_private">Vipindi vya faragha vilivyoachwa</string>
+    <string name="programs_count_reads">Usomaji wa faili</string>
+    <string name="programs_count_searches">Utafutaji wa wavuti</string>
+    <string name="programs_count_untrusted">Ujumbe wenye maandishi ya nje</string>
     <string name="programs_daily">Kila siku</string>
     <string name="programs_daily_at">Kila siku saa %1$s</string>
     <string name="programs_date">Tarehe</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">Maingizo</string>
     <string name="programs_left_out">Vilivyoachwa nje</string>
     <string name="programs_link_warning">Yeyote aliye na kiungo huona jina la programu, maelezo yake na jina la mtandao wako. Ni wanachama wa mtandao wako walioingia tu wanaoweza kuona mawakala wake na kuileta, wakati kifaa kilichothibitishwa kinatoa kiungo.</string>
+    <string name="programs_link_warning_accounts">Yeyote aliye na kiungo huona jina la programu, maelezo yake na jina la mtandao wako. Yeyote anayeingia kwa akaunti ya URnetwork, katika mtandao wowote, anaweza kuona mawakala wake na kuileta, wakati kifaa kilichothibitishwa kinatoa kiungo.</string>
     <string name="programs_local_month_saving">Umeokoa %1$s kwa kusubiri kwenye kifaa hiki mwezi huu (UTC)</string>
     <string name="programs_manifest">Programu na maagizo pekee</string>
     <string name="programs_merge">Unganisha na utume</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">Zinazoendeshwa</string>
     <string name="programs_section_scheduled">Zilizoratibiwa</string>
     <string name="programs_served_by">Vifaa vinavyoitoa</string>
-    <string name="programs_share_anyone">Yeyote aliye na kiungo</string>
+    <string name="programs_share_accounts_history">Yeyote mwenye akaunti ya URnetwork ataweza kusoma vipindi vyake vya awali na faili zake.</string>
+    <string name="programs_share_accounts_notice">Wanasoma maagizo kamili ya kila wakala. Faili inashirikiwa kama ilivyoandikwa: majina, anwani, majina ya folda na maandishi ndani yake hayaondolewi.</string>
+    <string name="programs_share_closed">Hakuna anayeweza kukifungua sasa: mtandao wako umezima kushiriki, au kifaa hiki bado hakijasoma mpangilio wake</string>
+    <string name="programs_share_held">Mpangilio wa mtandao wako sasa unaruhusu wanachama wake pekee kukifungua</string>
+    <string name="programs_share_narrow">Wanachama pekee</string>
+    <string name="programs_share_narrow_body">Wengine wote wanakataliwa kuanzia sasa. Kile ambacho mtu tayari amefungua au kuhifadhi hakiwezi kurudishwa. Ili kuishiriki tena na akaunti yoyote, tengeneza kiungo kipya.</string>
+    <string name="programs_share_narrow_title">Ungependa kuacha kiungo hiki kwa wanachama wa mtandao wako pekee?</string>
     <string name="programs_share_none">Hakuna kifaa kinachoweza kutoa kiungo sasa, kwa hivyo bado hakijibu.</string>
     <string name="programs_share_not_always">Kiungo hujibu tu wakati kimojawapo cha vifaa hivi kiko mtandaoni.</string>
     <string name="programs_share_unproved">Jina la kifaa kinachotoa kiungo bado halijathibitishwa.</string>
@@ -3823,13 +3865,14 @@
     <string name="storage_clash_no_admin">Kifaa hiki hakiruhusiwi kuihamisha</string>
     <string name="storage_clash_singleton">Mtandao wako huweka moja tu ya hizi</string>
     <string name="storage_clash_skip_means">Itabaki kwenye %1$s pekee hadi uihamishe au uifute huko</string>
+    <string name="storage_clash_skip_means_here">Itabaki kwenye kifaa hiki pekee hadi uihamishe au uifute hapa</string>
     <string name="storage_cloud_vm_memory_aws">AWS inaweza kusoma kumbukumbu ya VM hiyo, kama ya seva yoyote ya kukodi, huku inachohifadhi kikibaki kimefungwa.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud inaweza kusoma kumbukumbu ya VM hiyo, kama ya seva yoyote ya kukodi, huku inachohifadhi kikibaki kimefungwa.</string>
     <string name="storage_devices_own">Kila kifaa chako huweka hifadhi yake. Vioanishe ili kufikia kimoja kutoka kingine, au weka kielezo cha hifadhi ili vyote vitumie hifadhi moja.</string>
     <string name="storage_enclave_cloud_aws">Data yako iko kwenye VM yako ya siri katika akaunti ya AWS %1$s. Imefungwa: Amazon huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_enclave_cloud_gcp">Data yako iko kwenye VM yako ya siri katika mradi wa Google Cloud %1$s. Imefungwa: Google huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_enclave_provider">Data yako iko kwenye enclave ya kiindeksi chako, kwenye diski yake kwa %1$s. Imefungwa: %1$s huona ukubwa na muda wake, kamwe si yaliyomo.</string>
-    <string name="storage_ends_on">Hifadhi hii inaisha %1$s usipoihamisha</string>
+    <string name="storage_ends_on">Hifadhi hii inaisha %1$s usipoihamisha.</string>
     <string name="storage_export_about">Nakala iliyotiwa muhuri ya hifadhi yote ya mtandao wako katika folda unayochagua. Inabaki imesimbwa, hivyo funguo za mtandao wako pekee ndizo huifungua.</string>
     <string name="storage_export_choose">Chagua folda</string>
     <string name="storage_export_copying">Inanakili</string>
@@ -3858,8 +3901,11 @@
     <string name="storage_merge_settings">Majina ya vifaa, lebo na kanuni za ufikiaji hukaguliwa kwanza. Kilichoidhinishwa pekee ndicho huongezwa.</string>
     <string name="storage_move_done">Imehamisha %1$s hadi %2$s</string>
     <string name="storage_move_done_by">%1$s ndicho kinahamisha. Unaweza kufunga hapa.</string>
+    <string name="storage_move_done_here">Imehamisha %1$s hadi kifaa hiki</string>
     <string name="storage_move_freeing">Inaachilia %1$s kwenye %2$s</string>
+    <string name="storage_move_freeing_here">Inaachilia %1$s kwenye kifaa hiki</string>
     <string name="storage_move_from_export">Uhamishaji</string>
+    <string name="storage_move_from_here">Kutoka kifaa hiki hadi %1$s</string>
     <string name="storage_move_from_to">Kutoka %1$s hadi %2$s</string>
     <string name="storage_move_kept_until">Kila kitu kinabaki kilipo hadi kikaguliwe kinakoelekea.</string>
     <string name="storage_move_listed_first">Kinachohamishwa huorodheshwa kwanza. Kitu kikihitaji kuangaliwa, utaulizwa kabla ya chochote kuhamishwa.</string>
@@ -3875,6 +3921,7 @@
     <string name="storage_move_size">Ukubwa</string>
     <string name="storage_move_stopped">Uhamisho umesimama. Hakuna kilichopotea.</string>
     <string name="storage_move_title">Hamisha hifadhi</string>
+    <string name="storage_move_to_here">Kutoka %1$s hadi kifaa hiki</string>
     <string name="storage_move_where">Wapi</string>
     <string name="storage_move_which">Uhamisho upi</string>
     <string name="storage_on_cloud_vm_aws">Kwenye %1$s, VM yako katika akaunti ya AWS %2$s</string>
@@ -4463,6 +4510,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d imeshindwa</item>
         <item quantity="other">%1$d zimeshindwa</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">imebaki takriban saa %1$d</item>
+        <item quantity="other">zimebaki takriban saa %1$d</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">zimebaki takriban dakika %1$d</item>
+        <item quantity="other">zimebaki takriban dakika %1$d</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d imerukwa</item>

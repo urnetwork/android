@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">اختر يومًا</string>
     <string name="agent_prefs_deadline_help">تُطبق هذه المهلة عند غياب مهلة خاصة. قد يقترح الوكيل مهلة أقصر بناءً على تقديره.</string>
     <string name="agent_prefs_digest">ملخص أسبوعي للعمل المفتوح</string>
+    <string name="agent_prefs_digest_day">اليوم</string>
     <string name="agent_prefs_digest_help">يشمل التغييرات منذ آخر ملخص فقط.</string>
+    <string name="agent_prefs_digest_time">الوقت</string>
     <string name="agent_prefs_explanation">تبدأ كل عملية بتعليماتك. تُرسل مع تفضيلاتك إلى النموذج المسمى للعملية. يقرأ الوكيل أيضًا AGENTS.md في المستودع ولا يثق به إلا إذا جاء من أجهزتك أو عمليات سليمة.</string>
     <string name="agent_prefs_folders">المجلدات</string>
     <string name="agent_prefs_folders_help">تُفهرس الملفات في هذه المجلدات بالاسم للعثور عليها، وتُفحص مستودعاتها بحثًا عن عمل لم يُدمج. لا يُقرأ شيء خارجها.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">أُضيف جهاز عبر الاسترداد</string>
     <string name="approval_kind_recovery_window">بدأ الاسترداد</string>
     <string name="approval_kind_revocation_proposal">إزالة جهاز تحتاج إلى توقيعك</string>
+    <string name="approval_more_below">المزيد في الأسفل</string>
     <string name="approval_old_devices">أجهزة يمكن إزالتها</string>
     <string name="approval_outcome_cosign">تم التوقيع. يلزم توقيع مشرف آخر.</string>
     <string name="approval_outcome_not_here">لا يمكن لهذا الجهاز تسجيل القرار. استخدم جهازًا آخر.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">يحتاج إليك (%1$d)</string>
     <string name="bot_work_new_goal">هدف جديد</string>
     <string name="bot_work_no_goal_reported">لم يُبلَّغ عن هدف</string>
+    <string name="bot_work_not_here">هذا التشغيل ليس على هذا الجهاز، أو أنه انتهى. افتح جلسته هنا لمتابعة خطته.</string>
+    <string name="bot_work_not_known">لم يرسل هذا التشغيل خطة بعد. ستظهر هنا عندما يغيّرها الوكيل في المرة القادمة.</string>
     <string name="bot_work_of">%1$d من %2$d</string>
     <string name="bot_work_on_device">إن كانت لهذه الجلسة خطة، فهي على %1$s.</string>
     <string name="bot_work_on_other_device">إن كانت لهذه الجلسة خطة، فهي على جهاز آخر.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">تتحقق أجهزتك من كل ما يشغّله.</string>
     <string name="compute_cloud_partly_checked">تتحقق أجهزتك من تقرير شريحته وبرنامجه الثابت. وتضمن Google بقية ما يشغّله.</string>
     <string name="compute_credits_lowered">تدفع هذه العملة %1$s كحد أقصى في المرة الواحدة.</string>
+    <string name="compute_for_enclaves">للإنكليفات</string>
+    <string name="compute_for_models">للنماذج</string>
+    <string name="compute_for_named">من أجل %1$s</string>
+    <string name="compute_for_storage">للتخزين</string>
+    <string name="compute_for_web_search">للبحث على الويب</string>
     <string name="compute_held">محجوز لعمل جارٍ</string>
     <string name="compute_holder_cathedral">Cathedral: يمكن لـ URnetwork وCathedral تشغيل أوامر في الداخل</string>
     <string name="compute_holder_claim">يقول البائع إن الجهاز في %1$s</string>
     <string name="compute_holder_indexer">قد يقرأ حائز الجهاز كل بريد يستقبله الجهاز لأي عضو.</string>
     <string name="compute_holder_notice">يمكن لمن يحوز هذا الجهاز قراءة كل ما تخزنه أجهزتك بهجوم لا يستطيع أي فحص اكتشافه.</string>
+    <string name="compute_launch_already_running">قيد التشغيل بالفعل</string>
     <string name="compute_launch_changed">تغيّرت شروط البائع. راجعها ثم تابع.</string>
     <string name="compute_launch_failed">لم تكتمل العملية. راجع بيئاتك المعزولة ثم حاول مرة أخرى.</string>
     <string name="compute_launch_machine">الجهاز</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">حجز هذا الشهر</string>
     <string name="compute_launch_seller">اختر بائعًا أولًا.</string>
     <string name="compute_launch_sellers">البائع</string>
+    <string name="compute_launch_start">تشغيل</string>
+    <string name="compute_launch_start_again">تشغيل واحد متوقف</string>
+    <string name="compute_launch_start_reserve">تشغيل وحجز %1$s</string>
     <string name="compute_launch_started">يجري بدء تشغيل %1$s.</string>
     <string name="compute_launch_unread">تعذّرت قراءة أسعار البائعين.</string>
     <string name="compute_limit_from">يمكنك إضافة المزيد من الرصيد اعتبارًا من %1$s.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">لا يزال %1$s يتجدد في %2$s</string>
     <string name="compute_pay_added">تم الدفع. أُضيف رصيد بقيمة %1$s.</string>
     <string name="compute_pay_adding">تم الدفع. قد تستغرق الإضافة بضع دقائق.</string>
+    <string name="compute_pay_again">ادفع مرة أخرى</string>
+    <string name="compute_pay_again_from">يمكنك الدفع مرة أخرى بدءًا من %1$s.</string>
+    <string name="compute_pay_again_note">هذه دفعة ثانية، ولا تلغي الأولى.</string>
+    <string name="compute_pay_check">تحقّق مرة أخرى</string>
+    <string name="compute_pay_check_failed">تعذّر التحقّق الآن. حاول مرة أخرى بعد قليل.</string>
+    <string name="compute_pay_close_page">إذا كانت صفحة دفع لا تزال مفتوحة في متصفحك، فأغلقها. الدفع هناك يُحتسب عليك كعملية دفع منفصلة.</string>
+    <string name="compute_pay_credit_came">أُضيف رصيد إلى الحساب.</string>
     <string name="compute_pay_daily_limit">لا يمكن لهذه الشبكة إضافة مزيد من الرصيد اليوم. حاول مرة أخرى غدًا.</string>
     <string name="compute_pay_failed">لم تستجب خدمة الدفع. حاول مرة أخرى.</string>
     <string name="compute_pay_guest">أضف طريقة لتسجيل الدخول كي تتمكن من الرجوع إلى ما تشتريه.</string>
     <string name="compute_pay_guest_unknown">تعذّر التحقق من طريقة تسجيل دخولك. حاول مرة أخرى.</string>
     <string name="compute_pay_in_browser">أكمل الدفع في متصفحك. سيتحدّث هذا عند عودتك.</string>
     <string name="compute_pay_no_browser">لم يُفتح أي متصفح. انسخ الرابط وادفع على أي جهاز.</string>
+    <string name="compute_pay_no_second_charge">لن يُخصم منك مبلغ مرة أخرى.</string>
     <string name="compute_pay_not_charged">لم يُخصم أي مبلغ.</string>
     <string name="compute_pay_offer_changed">تغيّر السعر أو الخطة. راجعه ثم تابع.</string>
     <string name="compute_pay_offline">أنت غير متصل. اتصل بالإنترنت ثم حاول مرة أخرى.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">يدفع حساب المتجر هذا بالفعل مقابل خطة شبكة أخرى. بدّل حساب المتجر أو أنهِ تلك الخطة أولًا.</string>
     <string name="compute_pay_store_two">يدفع حساب المتجر هذا مقابل خطتين لهذه الشبكة. أنهِ إحداهما في المتجر ثم تابع.</string>
     <string name="compute_pay_unknown">لا نعرف بعد ما إذا خُصم منك مبلغ. إن حدث ذلك فسيظهر هنا تلقائيًا، لذا انتظر قبل الدفع مرة أخرى.</string>
+    <string name="compute_pay_unknown_still">ما زلنا لا نعرف ما إذا خُصم منك مبلغ. راجع متجرك أو مصرفك قبل أن تدفع مرة أخرى.</string>
     <string name="compute_pay_waiting_store">لا يزال المتجر يُكمل عملية الشراء هذه. ستظهر هنا عند انتهائها، فلا تشترِ مرة أخرى.</string>
     <string name="compute_paygo_state">تتم إضافة %1$s كلما استخدمت، %2$s من %3$s هذا الشهر</string>
     <string name="compute_per_month">%1$s شهريًا</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">مخصّص للاحتفاظ به</string>
     <string name="compute_plan_larger_only">يمكن الآن بدء خطة أكبر فقط.</string>
     <string name="compute_plan_month">التكلفة شهريًا</string>
+    <string name="compute_plan_no_price">السعر غير متاح الآن</string>
     <string name="compute_plan_not_here">لا تُباع هذه الخطة على هذا الجهاز.</string>
     <string name="compute_plan_test_build">لا يمكن لهذا الإصدار التجريبي بيع الخطط.</string>
     <string name="compute_plan_yours">خطتك</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">تعذّرت قراءة الخطط.</string>
     <string name="compute_plans_include">تشمل كل واحدة Pro وبيئة البريد المعزولة طوال الشهر.</string>
     <string name="compute_plans_title">خطط الحوسبة</string>
-    <string name="compute_promo">رصيد ترويجي (لا يُستخدم للبحث على الويب)</string>
+    <string name="compute_promo_part">يشمل %1$s من الرصيد الترويجي، ولا يُستخدم للبحث على الويب.</string>
     <string name="compute_redeem_balance_cap">بلغ الرصيد حده الأقصى، لذا لا يمكن إضافة المزيد.</string>
     <string name="compute_redeem_code">استرداد رمز</string>
     <string name="compute_redeem_code_ended">انتهى عرض هذا الرمز.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">الرصيد منخفض.</string>
     <string name="compute_state_suspended">الحوسبة معلّقة: تُرفض النماذج البعيدة وتتوقف الإنكليفات حتى يُضاف رصيد.</string>
     <string name="compute_storage_move_files">هذه الملفات للقراءة فقط. لنقلها إلى مساحات تخزين محلية معزولة، شغّل %1$s على جهاز الكمبيوتر.</string>
+    <string name="compute_storage_reserve">محجوز للاحتفاظ بالملفات المخزّنة</string>
     <string name="compute_takes_over_app_store">تُضاف أيام %1$s حتى %2$s إلى هذه الخطة. بعد الشراء، أوقف تجديده في App Store.</string>
     <string name="compute_takes_over_ended">تُضاف أيام %1$s حتى %2$s إلى هذه الخطة.</string>
     <string name="compute_takes_over_google_play">لن يتجدد %1$s في Google Play، وتُضاف أيامه حتى %2$s إلى هذه الخطة.</string>
@@ -1639,8 +1664,8 @@
     <string name="compute_tier_burner">أعدّ Burner لاستخدام عنوانك على أجهزتك</string>
     <string name="compute_tier_cache">المخزّن مؤقتًا %1$s، كُتب %2$s رمز في الذاكرة المؤقتة</string>
     <string name="compute_tier_charge_now">عند المتابعة، قد تُفرض رسوم نسبية فورًا.</string>
-    <string name="compute_tier_compare">قارن الخطط واعرف ما تشتريه بالأرصدة</string>
-    <string name="compute_tier_credits">%1$s وحدة رصيد</string>
+    <string name="compute_tier_compare">قارن الخطط واعرف ما تتيحه وحدات الحوسبة</string>
+    <string name="compute_tier_credits">وحدات الحوسبة: %1$s</string>
     <string name="compute_tier_expiry">يسري الرصيد لسنة من آخر إضافة.</string>
     <string name="compute_tier_gigabytes">%1$s غ.ب</string>
     <string name="compute_tier_includes">يشمل Pro وبيئة البريد المعزولة طوال الشهر</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">يتجدد في %1$s</string>
     <string name="compute_tier_reserve">احجز هذا الشهر، %1$s مقابل ثلاثين يومًا</string>
     <string name="compute_tier_reserved">محجوز حتى %1$s: %2$s</string>
-    <string name="compute_tier_retention">يُبقي الحجز الملفات متاحة لمدة ثلاثين يومًا.</string>
+    <string name="compute_tier_retention">قد تبقى الملفات المخزّنة حتى ثلاثين يومًا بعد حذفها أو نفاد رصيدك. نحجز تكلفة ذلك الآن، وتعود إليك كلما خزّنت أقل.</string>
     <string name="compute_tier_return">تستخدم هذه البيئة وحدها الرصيد المحجوز. يُردّ الباقي إذا توقفت مبكرًا.</string>
     <string name="compute_tier_shared">تشمل كل الخطط توجيه IP وطرف TLS والنطاقات المخصصة والبريد وبيئات التشغيل المتصلة.</string>
     <string name="compute_tier_suggest">شغّل بريدك على مدار الساعة واستخدم نماذج أكبر</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">لم يتم العثور على محافظ Solana</string>
     <string name="no_wallets_found_alert_content">لم يتم العثور على أي محافظ Solana مثبتة على هذا الجهاز. يرجى تثبيت محفظة والمحاولة مرة أخرى.</string>
     <string name="none">لا يوجد</string>
+    <string name="not_available_yet">هذا غير متاح بعد.</string>
     <string name="not_now">ليس الآن</string>
     <string name="notification_channel_data_plan_alerts">تنبيهات البيانات والخطة</string>
     <string name="notification_channel_trial_reminders">تذكيرات التجربة المجانية</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d قرين</string>
     <string name="pending_data_key">معلّق</string>
     <string name="periodic_product_updates">تحديثات دورية عن المنتج</string>
-    <string name="picker_alternates">نماذج أخرى</string>
+    <string name="picker_alternates">مزوّدون آخرون لهذا النموذج</string>
     <string name="picker_build">مشاريع كبيرة</string>
     <string name="picker_build_example">بناء مشروع برمجي كبير</string>
     <string name="picker_cant">لا يستطيع ذلك</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">الأرخص قبل الموعد النهائي، %1$s من البدء، توفير نحو %2$s لكل تشغيل</string>
     <string name="programs_choose_model">اختيار</string>
     <string name="programs_choose_plan_model">استخدام %1$s للوكيل %2$s في %3$s ضمن خطتي</string>
+    <string name="programs_count_calendar">أحداث التقويم</string>
+    <string name="programs_count_mail">رسائل البريد الإلكتروني</string>
+    <string name="programs_count_messages">الرسائل</string>
+    <string name="programs_count_omitted">ملفات مستبعدة</string>
+    <string name="programs_count_pages">صفحات الويب</string>
+    <string name="programs_count_private">جلسات خاصة مستبعدة</string>
+    <string name="programs_count_reads">قراءات الملفات</string>
+    <string name="programs_count_searches">عمليات البحث على الويب</string>
+    <string name="programs_count_untrusted">رسائل فيها نص خارجي</string>
     <string name="programs_daily">يوميًا</string>
     <string name="programs_daily_at">يوميًا الساعة %1$s</string>
     <string name="programs_date">التاريخ</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">المدخلات</string>
     <string name="programs_left_out">ما لم يُضمَّن</string>
     <string name="programs_link_warning">كل من لديه الرابط يرى اسم البرنامج ووصفه واسم شبكتك. وحدهم أعضاء شبكتك الذين يسجّلون الدخول يمكنهم رؤية وكلائه واستيراده، ما دام جهاز موثّق يخدم الرابط.</string>
+    <string name="programs_link_warning_accounts">كل من لديه الرابط يرى اسم البرنامج ووصفه واسم شبكتك. وكل من يسجّل الدخول بحساب URnetwork، في أي شبكة، يمكنه رؤية وكلائه واستيراده، ما دام جهاز موثّق يخدم الرابط.</string>
     <string name="programs_local_month_saving">وفّر الانتظار على هذا الجهاز %1$s هذا الشهر (UTC)</string>
     <string name="programs_manifest">البرنامج والتعليمات فقط</string>
     <string name="programs_merge">دمج ودفع التغييرات</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">قيد التشغيل</string>
     <string name="programs_section_scheduled">مجدولة</string>
     <string name="programs_served_by">الأجهزة التي تقدّمه</string>
-    <string name="programs_share_anyone">أي شخص لديه الرابط</string>
+    <string name="programs_share_accounts_history">يمكن عندها لأي شخص لديه حساب URnetwork قراءة جلساته السابقة وملفاتها.</string>
+    <string name="programs_share_accounts_notice">يمكنهم قراءة التعليمات الكاملة لكل وكيل. يُشارَك الملف كما كُتب: لا تُزال منه الأسماء والعناوين وأسماء المجلدات والملاحظات.</string>
+    <string name="programs_share_closed">لا يمكن لأحد فتحه الآن: أوقفت شبكتك المشاركة، أو لم يقرأ هذا الجهاز إعدادها بعد</string>
+    <string name="programs_share_held">إعداد شبكتك يسمح الآن لأعضائها فقط بفتحه</string>
+    <string name="programs_share_narrow">للأعضاء فقط</string>
+    <string name="programs_share_narrow_body">يُرفض كل من سواهم من الآن فصاعدًا. لا يمكن استرجاع ما فتحه أحد أو حفظه بالفعل. لمشاركته مع أي حساب مرة أخرى، أنشئ رابطًا جديدًا.</string>
+    <string name="programs_share_narrow_title">هل تريد قصر هذا الرابط على أعضاء شبكتك فقط؟</string>
     <string name="programs_share_none">لا يمكن لأي جهاز تقديم الرابط الآن، لذا فهو لا يستجيب بعد.</string>
     <string name="programs_share_not_always">لا يستجيب الرابط إلا عندما يكون أحد هذه الأجهزة متصلًا.</string>
     <string name="programs_share_unproved">لم يُثبت بعد اسم الجهاز الذي يقدّم الرابط.</string>
@@ -3823,13 +3865,14 @@
     <string name="storage_clash_no_admin">لا يحق لهذا الجهاز نقله</string>
     <string name="storage_clash_singleton">لا تحتفظ شبكتك إلا بواحد من هذا</string>
     <string name="storage_clash_skip_means">يبقى على %1$s فقط حتى تنقله أو تحذفه هناك</string>
+    <string name="storage_clash_skip_means_here">يبقى على هذا الجهاز فقط حتى تنقله أو تحذفه هنا</string>
     <string name="storage_cloud_vm_memory_aws">يمكن لـ AWS قراءة ذاكرة ذلك الجهاز الافتراضي، كأي خادم مستأجر، بينما يبقى ما يخزّنه مختومًا.</string>
     <string name="storage_cloud_vm_memory_gcp">يمكن لـ Google Cloud قراءة ذاكرة ذلك الجهاز الافتراضي، كأي خادم مستأجر، بينما يبقى ما يخزّنه مختومًا.</string>
     <string name="storage_devices_own">يحتفظ كل جهاز من أجهزتك بتخزينه. اقرنها لتصل من أحدها إلى الآخر، أو أعدّ جهازًا يحفظ التخزين للجميع.</string>
     <string name="storage_enclave_cloud_aws">بياناتك موجودة على جهازك الافتراضي السري في حساب AWS %1$s. إنها مختومة: ترى Amazon أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_cloud_gcp">بياناتك موجودة على جهازك الافتراضي السري في مشروع Google Cloud %1$s. إنها مختومة: ترى Google أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
-    <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله</string>
+    <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله.</string>
     <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك.</string>
     <string name="storage_export_choose">اختيار مجلد</string>
     <string name="storage_export_copying">جارٍ النسخ</string>
@@ -3858,8 +3901,11 @@
     <string name="storage_merge_settings">تُراجع أولًا أسماء الأجهزة والوسوم وقواعد الوصول. لا يُضاف إلا ما يُوافَق عليه.</string>
     <string name="storage_move_done">نُقل %1$s إلى %2$s</string>
     <string name="storage_move_done_by">يتولى %1$s النقل. يمكنك إغلاق هذه الصفحة.</string>
+    <string name="storage_move_done_here">نُقل %1$s إلى هذا الجهاز</string>
     <string name="storage_move_freeing">تفريغ %1$s على %2$s</string>
+    <string name="storage_move_freeing_here">تفريغ %1$s على هذا الجهاز</string>
     <string name="storage_move_from_export">تصدير</string>
+    <string name="storage_move_from_here">من هذا الجهاز إلى %1$s</string>
     <string name="storage_move_from_to">من %1$s إلى %2$s</string>
     <string name="storage_move_kept_until">يبقى كل شيء في مكانه حتى يُتحقق منه في الوجهة.</string>
     <string name="storage_move_listed_first">يُدرج أولًا ما سيُنقل. إن احتاج شيء إلى نظرك، سُئلت قبل نقل أي شيء.</string>
@@ -3875,6 +3921,7 @@
     <string name="storage_move_size">الحجم</string>
     <string name="storage_move_stopped">توقف النقل. لا شيء مفقود.</string>
     <string name="storage_move_title">نقل التخزين</string>
+    <string name="storage_move_to_here">من %1$s إلى هذا الجهاز</string>
     <string name="storage_move_where">إلى أين</string>
     <string name="storage_move_which">أيّ نقل</string>
     <string name="storage_on_cloud_vm_aws">على %1$s، جهازك الافتراضي في حساب AWS %2$s</string>
@@ -4527,6 +4574,22 @@
         <item quantity="few">فشل %1$d</item>
         <item quantity="many">فشل %1$d</item>
         <item quantity="other">فشل %1$d</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="zero">تبقّى نحو %1$d ساعة</item>
+        <item quantity="one">تبقّى نحو ساعة واحدة</item>
+        <item quantity="two">تبقّى نحو ساعتين</item>
+        <item quantity="few">تبقّى نحو %1$d ساعات</item>
+        <item quantity="many">تبقّى نحو %1$d ساعة</item>
+        <item quantity="other">تبقّى نحو %1$d ساعة</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="zero">تبقّى نحو %1$d دقيقة</item>
+        <item quantity="one">تبقّى نحو دقيقة واحدة</item>
+        <item quantity="two">تبقّى نحو دقيقتين</item>
+        <item quantity="few">تبقّى نحو %1$d دقائق</item>
+        <item quantity="many">تبقّى نحو %1$d دقيقة</item>
+        <item quantity="other">تبقّى نحو %1$d دقيقة</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="zero">تم تخطي %1$d</item>

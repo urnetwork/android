@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Kies een dag</string>
     <string name="agent_prefs_deadline_help">Deze termijn geldt zonder eigen eindtijd. De agent kan op grond van de schatting een kortere voorstellen.</string>
     <string name="agent_prefs_digest">Wekelijks overzicht van open werk</string>
+    <string name="agent_prefs_digest_day">Dag</string>
     <string name="agent_prefs_digest_help">Alleen wijzigingen sinds het vorige overzicht.</string>
+    <string name="agent_prefs_digest_time">Tijd</string>
     <string name="agent_prefs_explanation">Elke uitvoering begint met je instructies. Deze gaan met je voorkeuren naar het vermelde model. De agent leest ook AGENTS.md uit de opslagplaats en vertrouwt alleen versies van jouw apparaten of schone uitvoeringen.</string>
     <string name="agent_prefs_folders">Mappen</string>
     <string name="agent_prefs_folders_help">Bestanden in deze mappen worden voor zoeken op naam geïndexeerd. Opslagplaatsen worden gecontroleerd op werk dat nog niet is samengevoegd. Daarbuiten wordt niets gelezen.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">Apparaat toegevoegd via herstel</string>
     <string name="approval_kind_recovery_window">Herstel gestart</string>
     <string name="approval_kind_revocation_proposal">Verwijderen van apparaat vraagt je handtekening</string>
+    <string name="approval_more_below">Meer hieronder</string>
     <string name="approval_old_devices">Te verwijderen apparaten</string>
     <string name="approval_outcome_cosign">Ondertekend. Een andere beheerder moet ook ondertekenen.</string>
     <string name="approval_outcome_not_here">Dit apparaat kan de beslissing niet vastleggen. Gebruik een ander apparaat.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">Heeft je nodig (%1$d)</string>
     <string name="bot_work_new_goal">Nieuw doel</string>
     <string name="bot_work_no_goal_reported">Geen doel gemeld</string>
+    <string name="bot_work_not_here">Deze run is niet op dit apparaat, of hij is voorbij. Open de sessie hier om het plan te volgen.</string>
+    <string name="bot_work_not_known">Deze run heeft nog geen plan gestuurd. Het verschijnt hier zodra de agent het weer wijzigt.</string>
     <string name="bot_work_of">%1$d van %2$d</string>
     <string name="bot_work_on_device">Als deze sessie een plan heeft, staat het op %1$s.</string>
     <string name="bot_work_on_other_device">Als deze sessie een plan heeft, staat het op een ander apparaat.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">Je apparaten controleren alles wat hij opstart.</string>
     <string name="compute_cloud_partly_checked">Je apparaten controleren het rapport van de chip en de firmware. Google staat in voor de rest van wat hij opstart.</string>
     <string name="compute_credits_lowered">Met deze munt betaal je hoogstens %1$s per keer.</string>
+    <string name="compute_for_enclaves">Voor enclaves</string>
+    <string name="compute_for_models">Voor modellen</string>
+    <string name="compute_for_named">Voor %1$s</string>
+    <string name="compute_for_storage">Voor opslag</string>
+    <string name="compute_for_web_search">Voor zoeken op het web</string>
     <string name="compute_held">Gereserveerd voor lopend werk</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork en Cathedral kunnen hierin opdrachten uitvoeren</string>
     <string name="compute_holder_claim">Volgens de verkoper staat de machine in %1$s</string>
     <string name="compute_holder_indexer">De houder zou de mail kunnen lezen die de machine voor elk lid ontvangt.</string>
     <string name="compute_holder_notice">Wie deze machine in handen heeft, kan met een aanval die geen enkele controle opmerkt alles lezen wat op je apparaten staat.</string>
+    <string name="compute_launch_already_running">Al actief</string>
     <string name="compute_launch_changed">De voorwaarden van de verkoper zijn veranderd. Controleer ze en ga dan door.</string>
     <string name="compute_launch_failed">Dat is niet gelukt. Bekijk je enclaves en probeer het opnieuw.</string>
     <string name="compute_launch_machine">Machine</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">Deze maand reserveren</string>
     <string name="compute_launch_seller">Kies eerst een verkoper.</string>
     <string name="compute_launch_sellers">Verkoper</string>
+    <string name="compute_launch_start">Starten</string>
+    <string name="compute_launch_start_again">Een gestopte starten</string>
+    <string name="compute_launch_start_reserve">Starten en %1$s opzijzetten</string>
     <string name="compute_launch_started">%1$s start.</string>
     <string name="compute_launch_unread">De prijzen van de verkopers konden niet worden gelezen.</string>
     <string name="compute_limit_from">Je kunt vanaf %1$s meer tegoed toevoegen.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s wordt nog verlengd op %2$s</string>
     <string name="compute_pay_added">Betaald. Er is %1$s tegoed toegevoegd.</string>
     <string name="compute_pay_adding">Betaald. Toevoegen kan een paar minuten duren.</string>
+    <string name="compute_pay_again">Opnieuw betalen</string>
+    <string name="compute_pay_again_from">Je kunt vanaf %1$s opnieuw betalen.</string>
+    <string name="compute_pay_again_note">Dit is een tweede betaling. De eerste wordt er niet mee teruggedraaid.</string>
+    <string name="compute_pay_check">Opnieuw controleren</string>
+    <string name="compute_pay_check_failed">Dat kon nu niet worden gecontroleerd. Probeer het zo opnieuw.</string>
+    <string name="compute_pay_close_page">Staat er nog een betaalpagina open in je browser? Sluit die dan. Een betaling daar wordt apart in rekening gebracht.</string>
+    <string name="compute_pay_credit_came">Er is tegoed aan het saldo toegevoegd.</string>
     <string name="compute_pay_daily_limit">Dit netwerk kan vandaag geen tegoed meer toevoegen. Probeer het morgen opnieuw.</string>
     <string name="compute_pay_failed">De betaaldienst gaf geen antwoord. Probeer het opnieuw.</string>
     <string name="compute_pay_guest">Voeg een inlogmethode toe, zodat je terug kunt naar wat je koopt.</string>
     <string name="compute_pay_guest_unknown">We konden niet nagaan hoe je inlogt. Probeer het opnieuw.</string>
     <string name="compute_pay_in_browser">Rond de betaling af in je browser. Dit wordt bijgewerkt als je terugkomt.</string>
     <string name="compute_pay_no_browser">Er ging geen browser open. Kopieer de link en betaal op een willekeurig apparaat.</string>
+    <string name="compute_pay_no_second_charge">Er wordt niet nog eens afgeschreven.</string>
     <string name="compute_pay_not_charged">Er is niets afgeschreven.</string>
     <string name="compute_pay_offer_changed">De prijs of het abonnement is veranderd. Controleer het en ga dan door.</string>
     <string name="compute_pay_offline">Je bent offline. Maak verbinding en probeer het opnieuw.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">Dit store-account betaalt al voor het abonnement van een ander netwerk. Wissel van store-account of beëindig eerst dat abonnement.</string>
     <string name="compute_pay_store_two">Dit store-account betaalt voor twee abonnementen van dit netwerk. Beëindig er een in de store en ga dan door.</string>
     <string name="compute_pay_unknown">We weten nog niet of er is afgeschreven. Zo ja, dan verschijnt het hier vanzelf, dus wacht voordat je opnieuw betaalt.</string>
+    <string name="compute_pay_unknown_still">We weten nog steeds niet of er is afgeschreven. Kijk bij je winkel of bank voordat je opnieuw betaalt.</string>
     <string name="compute_pay_waiting_store">De store rondt deze aankoop nog af. Hij verschijnt hier als hij klaar is, dus koop niet opnieuw.</string>
     <string name="compute_paygo_state">%1$s wordt toegevoegd naarmate je het gebruikt · %2$s van %3$s deze maand</string>
     <string name="compute_per_month">%1$s per maand</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">Opzijgezet om het te bewaren</string>
     <string name="compute_plan_larger_only">Alleen een groter abonnement kan nu starten.</string>
     <string name="compute_plan_month">Kosten per maand</string>
+    <string name="compute_plan_no_price">Prijs nu niet beschikbaar</string>
     <string name="compute_plan_not_here">Dit abonnement wordt op dit apparaat niet verkocht.</string>
     <string name="compute_plan_test_build">Deze testversie kan geen abonnementen verkopen.</string>
     <string name="compute_plan_yours">Je abonnement</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">De abonnementen konden niet worden gelezen.</string>
     <string name="compute_plans_include">Elk abonnement bevat Pro en je mailenclave voor de hele maand.</string>
     <string name="compute_plans_title">Rekenabonnementen</string>
-    <string name="compute_promo">Promotietegoed (niet voor zoeken op het web)</string>
+    <string name="compute_promo_part">Waarvan %1$s promotietegoed, niet voor zoeken op het web.</string>
     <string name="compute_redeem_balance_cap">Het saldo zit aan zijn limiet, er kan geen tegoed meer bij.</string>
     <string name="compute_redeem_code">Code inwisselen</string>
     <string name="compute_redeem_code_ended">De actie van die code is afgelopen.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">Het saldo is laag.</string>
     <string name="compute_state_suspended">Compute is opgeschort: externe modellen worden geweigerd en enclaves gestopt tot er tegoed bijkomt.</string>
     <string name="compute_storage_move_files">Deze bestanden zijn alleen-lezen. Voer %1$s uit op je computer om ze naar lokale opslageilanden te verplaatsen.</string>
+    <string name="compute_storage_reserve">Gereserveerd voor bewaren van opslag</string>
     <string name="compute_takes_over_app_store">De dagen van %1$s tot %2$s komen bij dit abonnement. Beëindig na je aankoop de verlenging in de App Store.</string>
     <string name="compute_takes_over_ended">De dagen van %1$s tot %2$s komen bij dit abonnement.</string>
     <string name="compute_takes_over_google_play">%1$s in Google Play wordt niet verlengd en de dagen tot %2$s komen bij dit abonnement.</string>
@@ -1639,7 +1664,7 @@
     <string name="compute_tier_burner">Stel Burner in voor je adres op je apparaten</string>
     <string name="compute_tier_cache">In cache %1$s · %2$s tokens naar cache geschreven</string>
     <string name="compute_tier_charge_now">Als je doorgaat, kan er direct een evenredig bedrag worden afgeschreven.</string>
-    <string name="compute_tier_compare">Vergelijk abonnementen en bekijk wat je met tegoed kunt doen</string>
+    <string name="compute_tier_compare">Vergelijk abonnementen en bekijk wat je met credits kunt doen</string>
     <string name="compute_tier_credits">%1$s credits</string>
     <string name="compute_tier_expiry">Credits blijven een jaar geldig na de laatste opwaardering.</string>
     <string name="compute_tier_gigabytes">%1$s GB</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">Verlenging op %1$s</string>
     <string name="compute_tier_reserve">Reserveer deze maand · %1$s voor 30 dagen</string>
     <string name="compute_tier_reserved">Gereserveerd tot %1$s · %2$s</string>
-    <string name="compute_tier_retention">De reserve houdt bestanden 30 dagen beschikbaar.</string>
+    <string name="compute_tier_retention">Opgeslagen bestanden kunnen tot 30 dagen blijven nadat je ze verwijdert of je saldo op is. Die kosten worden nu opzijgezet en komen terug als je minder opslaat.</string>
     <string name="compute_tier_return">Alleen deze enclave gebruikt de reserve. Stopt die eerder, dan krijg je de rest terug.</string>
     <string name="compute_tier_shared">Elk abonnement bevat IP-routering, TLS-edge, eigen domeinen, mail en gekoppelde omgevingen.</string>
     <string name="compute_tier_suggest">Laat je mail altijd draaien en gebruik grotere modellen</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">Geen Solana wallets gevonden</string>
     <string name="no_wallets_found_alert_content">Er zijn geen Solana wallets geïnstalleerd op dit apparaat. Installeer een portemonnee en probeer het opnieuw.</string>
     <string name="none">Geen</string>
+    <string name="not_available_yet">Dit is nog niet beschikbaar.</string>
     <string name="not_now">Niet nu</string>
     <string name="notification_channel_data_plan_alerts">Meldingen over data en plan</string>
     <string name="notification_channel_trial_reminders">Herinneringen aan proefperiode</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d peers</string>
     <string name="pending_data_key">In behandeling</string>
     <string name="periodic_product_updates">Periodieke productupdates</string>
-    <string name="picker_alternates">Andere modellen</string>
+    <string name="picker_alternates">Andere aanbieders van dit model</string>
     <string name="picker_build">Grote projecten</string>
     <string name="picker_build_example">Een groot softwareproject bouwen</string>
     <string name="picker_cant">Kan dit niet</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">Goedkoopst vóór de deadline · %1$s vanaf de start · ongeveer %2$s minder per uitvoering</string>
     <string name="programs_choose_model">Kiezen</string>
     <string name="programs_choose_plan_model">Gebruik %1$s voor %2$s in %3$s met mijn abonnement</string>
+    <string name="programs_count_calendar">Agenda-afspraken</string>
+    <string name="programs_count_mail">E-mails</string>
+    <string name="programs_count_messages">Berichten</string>
+    <string name="programs_count_omitted">Weggelaten bestanden</string>
+    <string name="programs_count_pages">Webpagina’s</string>
+    <string name="programs_count_private">Weggelaten privésessies</string>
+    <string name="programs_count_reads">Gelezen bestanden</string>
+    <string name="programs_count_searches">Zoekopdrachten op het web</string>
+    <string name="programs_count_untrusted">Berichten met tekst van buiten</string>
     <string name="programs_daily">Dagelijks</string>
     <string name="programs_daily_at">Dagelijks om %1$s</string>
     <string name="programs_date">Datum</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">Invoer</string>
     <string name="programs_left_out">Weggelaten</string>
     <string name="programs_link_warning">Iedereen met de link ziet de naam van het programma, de beschrijving en de naam van je netwerk. Alleen aangemelde leden van je netwerk kunnen de agents zien en het programma importeren, zolang een geverifieerd apparaat de link aanbiedt.</string>
+    <string name="programs_link_warning_accounts">Iedereen met de link ziet de naam van het programma, de beschrijving en de naam van je netwerk. Iedereen die zich aanmeldt met een URnetwork-account, in welk netwerk dan ook, kan de agents zien en het programma importeren, zolang een geverifieerd apparaat de link aanbiedt.</string>
     <string name="programs_local_month_saving">Deze maand (UTC) %1$s bespaard door te wachten op dit apparaat</string>
     <string name="programs_manifest">Alleen programma en instructies</string>
     <string name="programs_merge">Samenvoegen en pushen</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">Actief</string>
     <string name="programs_section_scheduled">Gepland</string>
     <string name="programs_served_by">Aangeboden door</string>
-    <string name="programs_share_anyone">Iedereen met de link</string>
+    <string name="programs_share_accounts_history">Iedereen met een URnetwork-account kan dan de eerdere sessies en de bestanden daarvan lezen.</string>
+    <string name="programs_share_accounts_notice">Zij lezen de volledige instructies van elke agent. Het bestand wordt gedeeld zoals het is geschreven: namen, adressen, mapnamen en notities worden er niet uit verwijderd.</string>
+    <string name="programs_share_closed">Niemand kan hem nu openen: je netwerk heeft delen uitgezet, of dit apparaat heeft de instelling nog niet gelezen</string>
+    <string name="programs_share_held">De instelling van je netwerk laat nu alleen leden de link openen</string>
+    <string name="programs_share_narrow">Alleen leden</string>
+    <string name="programs_share_narrow_body">Alle anderen worden vanaf nu geweigerd. Wat iemand al heeft geopend of opgeslagen, is niet terug te halen. Maak een nieuwe link om het weer met elk account te delen.</string>
+    <string name="programs_share_narrow_title">Deze link alleen voor leden van je netwerk houden?</string>
     <string name="programs_share_none">Geen apparaat kan de link nu aanbieden, dus hij antwoordt nog niet.</string>
     <string name="programs_share_not_always">De link antwoordt alleen als een van deze apparaten online is.</string>
     <string name="programs_share_unproved">De naam van het apparaat dat de link aanbiedt is nog niet bewezen.</string>
@@ -3823,13 +3865,14 @@
     <string name="storage_clash_no_admin">Dit apparaat mag het niet verplaatsen</string>
     <string name="storage_clash_singleton">Je netwerk houdt er maar één</string>
     <string name="storage_clash_skip_means">Blijft alleen op %1$s tot je het daar verplaatst of verwijdert</string>
+    <string name="storage_clash_skip_means_here">Blijft alleen op dit apparaat tot je het hier verplaatst of verwijdert</string>
     <string name="storage_cloud_vm_memory_aws">AWS kan het geheugen van die VM lezen, zoals van elke gehuurde server, terwijl wat erop staat verzegeld blijft.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud kan het geheugen van die VM lezen, zoals van elke gehuurde server, terwijl wat erop staat verzegeld blijft.</string>
     <string name="storage_devices_own">Elk apparaat bewaart zijn eigen opslag. Koppel ze om het ene vanaf het andere te bereiken, of stel een opslagindexer in voor één opslag voor allemaal.</string>
     <string name="storage_enclave_cloud_aws">Je gegevens staan op je vertrouwelijke VM in AWS-account %1$s. Ze zijn verzegeld: Amazon ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_enclave_cloud_gcp">Je gegevens staan op je vertrouwelijke VM in Google Cloud-project %1$s. Ze zijn verzegeld: Google ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_enclave_provider">Je gegevens staan op je indexer-enclave, op de schijf ervan bij %1$s. Ze zijn verzegeld: %1$s ziet de grootte en timing, nooit de inhoud.</string>
-    <string name="storage_ends_on">Deze opslag eindigt op %1$s, tenzij je hem verplaatst</string>
+    <string name="storage_ends_on">Deze opslag eindigt op %1$s, tenzij je hem verplaatst.</string>
     <string name="storage_export_about">Een verzegelde kopie van alle opslag van je netwerk in een map die je kiest. Hij blijft versleuteld: alleen de sleutels van je netwerk openen hem.</string>
     <string name="storage_export_choose">Map kiezen</string>
     <string name="storage_export_copying">Bezig met kopiëren</string>
@@ -3858,8 +3901,11 @@
     <string name="storage_merge_settings">Apparaatnamen, tags en toegangsregels worden eerst nagekeken. Alleen wat is goedgekeurd, komt erbij.</string>
     <string name="storage_move_done">%1$s verplaatst naar %2$s</string>
     <string name="storage_move_done_by">%1$s doet het verplaatsen. Je kunt dit sluiten.</string>
+    <string name="storage_move_done_here">%1$s verplaatst naar dit apparaat</string>
     <string name="storage_move_freeing">%1$s vrijmaken op %2$s</string>
+    <string name="storage_move_freeing_here">%1$s vrijmaken op dit apparaat</string>
     <string name="storage_move_from_export">Een export</string>
+    <string name="storage_move_from_here">Dit apparaat naar %1$s</string>
     <string name="storage_move_from_to">%1$s naar %2$s</string>
     <string name="storage_move_kept_until">Alles blijft waar het is tot het op de bestemming is gecontroleerd.</string>
     <string name="storage_move_listed_first">Eerst komt er een lijst van wat verhuist. Moet je iets bekijken, dan wordt het gevraagd voordat er iets verhuist.</string>
@@ -3875,6 +3921,7 @@
     <string name="storage_move_size">Grootte</string>
     <string name="storage_move_stopped">Het verplaatsen is gestopt. Er is niets verloren.</string>
     <string name="storage_move_title">Opslag verplaatsen</string>
+    <string name="storage_move_to_here">%1$s naar dit apparaat</string>
     <string name="storage_move_where">Waarheen</string>
     <string name="storage_move_which">Welke verhuizing</string>
     <string name="storage_on_cloud_vm_aws">Op %1$s, je VM in AWS-account %2$s</string>
@@ -4463,6 +4510,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d mislukt</item>
         <item quantity="other">%1$d mislukt</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">nog ongeveer %1$d uur</item>
+        <item quantity="other">nog ongeveer %1$d uur</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">nog ongeveer %1$d min</item>
+        <item quantity="other">nog ongeveer %1$d min</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d overgeslagen</item>

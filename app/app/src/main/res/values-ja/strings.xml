@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">曜日を選択</string>
     <string name="agent_prefs_deadline_help">個別の期限がない実行に適用します。エージェントは見積もりに応じてより短い期限を提案できます。</string>
     <string name="agent_prefs_digest">未完了の作業の週次まとめ</string>
+    <string name="agent_prefs_digest_day">日</string>
     <string name="agent_prefs_digest_help">前回からの変更のみを含みます。</string>
+    <string name="agent_prefs_digest_time">時刻</string>
     <string name="agent_prefs_explanation">毎回、あなたの指示で実行を開始します。指示と設定はその実行に表示されたモデルに送られます。エージェントはリポジトリの AGENTS.md も読みますが、自分の端末や汚染のない実行からのものだけを信頼します。</string>
     <string name="agent_prefs_folders">フォルダ</string>
     <string name="agent_prefs_folders_help">これらのフォルダのファイルを名前で索引付けして検索可能にし、リポジトリで未マージの作業を確認します。フォルダ外は読みません。</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">復元でデバイスが追加されました</string>
     <string name="approval_kind_recovery_window">復元が開始されました</string>
     <string name="approval_kind_revocation_proposal">デバイスの削除に署名が必要です</string>
+    <string name="approval_more_below">下に続きます</string>
     <string name="approval_old_devices">削除するデバイス</string>
     <string name="approval_outcome_cosign">署名しました。他の管理者の署名も必要です。</string>
     <string name="approval_outcome_not_here">このデバイスでは決定を記録できません。別のデバイスを使用してください。</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">対応が必要 (%1$d)</string>
     <string name="bot_work_new_goal">新しい目標</string>
     <string name="bot_work_no_goal_reported">目標の報告はありません</string>
+    <string name="bot_work_not_here">この実行はこのデバイスにないか、すでに終了しています。計画を追うには、ここでそのセッションを開いてください。</string>
+    <string name="bot_work_not_known">この実行からはまだ計画が届いていません。エージェントが次に計画を変更すると、ここに表示されます。</string>
     <string name="bot_work_of">%1$d/%2$d</string>
     <string name="bot_work_on_device">このセッションの計画がある場合は、%1$s にあります。</string>
     <string name="bot_work_on_other_device">このセッションの計画がある場合は、別のデバイスにあります。</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">起動するものはすべて、お使いのデバイスが確認します。</string>
     <string name="compute_cloud_partly_checked">チップのレポートとファームウェアはお使いのデバイスが確認します。それ以外に起動するものは Google が保証します。</string>
     <string name="compute_credits_lowered">このコインで一度に支払えるのは %1$s までです。</string>
+    <string name="compute_for_enclaves">エンクレーブ用</string>
+    <string name="compute_for_models">モデル用</string>
+    <string name="compute_for_named">%1$s 用</string>
+    <string name="compute_for_storage">ストレージ用</string>
+    <string name="compute_for_web_search">ウェブ検索用</string>
     <string name="compute_held">実行中の処理のために確保</string>
     <string name="compute_holder_cathedral">Cathedral：URnetwork と Cathedral は内部でコマンドを実行できます</string>
     <string name="compute_holder_claim">販売者によると、設置地域は %1$s です</string>
     <string name="compute_holder_indexer">保有者は、このマシンが各メンバーのために受信するメールを読める可能性があります。</string>
     <string name="compute_holder_notice">このマシンの保有者は、どの検査でも検出できない攻撃により、あなたのデバイスにあるすべてのデータを読み取れる可能性があります。</string>
+    <string name="compute_launch_already_running">すでに実行中</string>
     <string name="compute_launch_changed">販売者の条件が変わりました。確認してから続けてください。</string>
     <string name="compute_launch_failed">完了しませんでした。エンクレーブを確認してから、もう一度お試しください。</string>
     <string name="compute_launch_machine">マシン</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">今月分を確保</string>
     <string name="compute_launch_seller">先に販売者を選んでください。</string>
     <string name="compute_launch_sellers">販売者</string>
+    <string name="compute_launch_start">開始する</string>
+    <string name="compute_launch_start_again">停止中のものを開始</string>
+    <string name="compute_launch_start_reserve">開始して %1$s を確保</string>
     <string name="compute_launch_started">%1$s を起動しています。</string>
     <string name="compute_launch_unread">販売者の価格を読み込めませんでした。</string>
     <string name="compute_limit_from">%1$s からさらにクレジットを追加できます。</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s は %2$s に引き続き更新されます</string>
     <string name="compute_pay_added">支払い済みです。クレジットを %1$s 追加しました。</string>
     <string name="compute_pay_adding">支払い済みです。反映まで数分かかることがあります。</string>
+    <string name="compute_pay_again">もう一度支払う</string>
+    <string name="compute_pay_again_from">%1$s からもう一度支払えます。</string>
+    <string name="compute_pay_again_note">これは 2 回目の支払いです。1 回目は取り消されません。</string>
+    <string name="compute_pay_check">もう一度確認</string>
+    <string name="compute_pay_check_failed">今は確認できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="compute_pay_close_page">ブラウザで支払いページがまだ開いている場合は、閉じてください。そこでの支払いは別途請求されます。</string>
+    <string name="compute_pay_credit_came">残高にクレジットが追加されました。</string>
     <string name="compute_pay_daily_limit">このネットワークは今日これ以上クレジットを追加できません。明日もう一度お試しください。</string>
     <string name="compute_pay_failed">支払いサービスが応答しませんでした。もう一度お試しください。</string>
     <string name="compute_pay_guest">購入したものにまたアクセスできるよう、サインイン方法を追加してください。</string>
     <string name="compute_pay_guest_unknown">サインイン方法を確認できませんでした。もう一度お試しください。</string>
     <string name="compute_pay_in_browser">ブラウザで支払いを完了してください。戻るとここが更新されます。</string>
     <string name="compute_pay_no_browser">ブラウザが開きませんでした。リンクをコピーして、どのデバイスからでも支払えます。</string>
+    <string name="compute_pay_no_second_charge">もう一度請求されることはありません。</string>
     <string name="compute_pay_not_charged">請求は発生していません。</string>
     <string name="compute_pay_offer_changed">価格またはプランが変わりました。確認してから続けてください。</string>
     <string name="compute_pay_offline">オフラインです。接続してからもう一度お試しください。</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">このストアアカウントは、すでに別のネットワークのプランを支払っています。アカウントを切り替えるか、先にそのプランを終了してください。</string>
     <string name="compute_pay_store_two">このストアアカウントは、このネットワークのプランを 2 つ支払っています。ストアで 1 つを終了してから続けてください。</string>
     <string name="compute_pay_unknown">請求されたかどうかはまだ分かりません。請求されていればここに自動で表示されるので、もう一度支払う前にお待ちください。</string>
+    <string name="compute_pay_unknown_still">請求されたかどうかはまだ分かりません。もう一度支払う前に、ストアまたは銀行でご確認ください。</string>
     <string name="compute_pay_waiting_store">ストアがこの購入を処理中です。終わるとここに表示されるので、もう一度購入しないでください。</string>
     <string name="compute_paygo_state">使用に応じて %1$s ずつ追加 · 今月は %3$s のうち %2$s</string>
     <string name="compute_per_month">月 %1$s</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">保存のために確保</string>
     <string name="compute_plan_larger_only">今すぐ始められるのは、より大きいプランだけです。</string>
     <string name="compute_plan_month">毎月の費用</string>
+    <string name="compute_plan_no_price">現在、価格を表示できません</string>
     <string name="compute_plan_not_here">このプランはこのデバイスでは販売していません。</string>
     <string name="compute_plan_test_build">このテスト版ではプランを販売できません。</string>
     <string name="compute_plan_yours">現在のプラン</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">プランを読み込めませんでした。</string>
     <string name="compute_plans_include">どのプランにも Pro とメール用エンクレーブ (1 か月間) が含まれます。</string>
     <string name="compute_plans_title">コンピューティングプラン</string>
-    <string name="compute_promo">プロモーションクレジット（ウェブ検索には使えません）</string>
+    <string name="compute_promo_part">このうち %1$s はプロモーションクレジットで、ウェブ検索には使えません。</string>
     <string name="compute_redeem_balance_cap">残高が上限に達しているため、これ以上追加できません。</string>
     <string name="compute_redeem_code">コードを使う</string>
     <string name="compute_redeem_code_ended">このコードのキャンペーンは終了しました。</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">残高が少なくなっています。</string>
     <string name="compute_state_suspended">コンピュートは停止中です。クレジットが追加されるまで、リモートモデルは拒否され、エンクレーブは停止します。</string>
     <string name="compute_storage_move_files">これらのファイルは読み取り専用です。独立したローカルストレージに移動するには、パソコンで %1$s を実行してください。</string>
+    <string name="compute_storage_reserve">ストレージの保持のために確保</string>
     <string name="compute_takes_over_app_store">%1$s の %2$s までの日数がこのプランに加算されます。購入後、App Store で更新を停止してください。</string>
     <string name="compute_takes_over_ended">%1$s の %2$s までの日数がこのプランに加算されます。</string>
     <string name="compute_takes_over_google_play">Google Play の %1$s は更新されず、%2$s までの日数がこのプランに加算されます。</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">更新日 %1$s</string>
     <string name="compute_tier_reserve">今月分を確保 · 30 日間で %1$s</string>
     <string name="compute_tier_reserved">%1$s まで確保済み · %2$s</string>
-    <string name="compute_tier_retention">確保した分でファイルを 30 日間利用できます。</string>
+    <string name="compute_tier_retention">保存したファイルは、削除した後や残高がなくなった後も最長 30 日間残ることがあります。その費用を先に確保し、保存量が減ると戻します。</string>
     <string name="compute_tier_return">確保した分はこのエンクレーブ専用です。早く停止すると残りは戻ります。</string>
     <string name="compute_tier_shared">全プランに IP ルーティング、TLS エッジ、独自ドメイン、メール、接続された実行環境が含まれます。</string>
     <string name="compute_tier_suggest">メールを常時稼働し、より大きなモデルを使う</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">Solanaウォレットが見つかりません</string>
     <string name="no_wallets_found_alert_content">このデバイスにSolanaウォレットがインストールされていません。ウォレットをインストールして、もう一度お試しください。</string>
     <string name="none">なし</string>
+    <string name="not_available_yet">この機能はまだ利用できません。</string>
     <string name="not_now">今はしない</string>
     <string name="notification_channel_data_plan_alerts">データとプランのお知らせ</string>
     <string name="notification_channel_trial_reminders">無料トライアルのリマインダー</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d ピア</string>
     <string name="pending_data_key">保留中</string>
     <string name="periodic_product_updates">定期的な製品アップデート</string>
-    <string name="picker_alternates">ほかのモデル</string>
+    <string name="picker_alternates">このモデルのほかのプロバイダー</string>
     <string name="picker_build">大規模な開発</string>
     <string name="picker_build_example">大規模なソフトウェアをビルドする</string>
     <string name="picker_cant">対応できません</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">期限までに最安で実行 · 開始から %1$s · 1 回あたり約 %2$s 節約</string>
     <string name="programs_choose_model">選択</string>
     <string name="programs_choose_plan_model">自分のプランで %3$s の %2$s に %1$s を使用</string>
+    <string name="programs_count_calendar">カレンダーの予定</string>
+    <string name="programs_count_mail">メール</string>
+    <string name="programs_count_messages">メッセージ</string>
+    <string name="programs_count_omitted">含めないファイル</string>
+    <string name="programs_count_pages">ウェブページ</string>
+    <string name="programs_count_private">含めないプライベートセッション</string>
+    <string name="programs_count_reads">ファイルの読み取り</string>
+    <string name="programs_count_searches">ウェブ検索</string>
+    <string name="programs_count_untrusted">外部のテキストを含むメッセージ</string>
     <string name="programs_daily">毎日</string>
     <string name="programs_daily_at">毎日 %1$s</string>
     <string name="programs_date">日付</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">入力</string>
     <string name="programs_left_out">含まれないもの</string>
     <string name="programs_link_warning">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。エージェントを見たりインポートしたりできるのは、サインインしたあなたのネットワークのメンバーだけです。確認済み端末がリンクを提供している間に限ります。</string>
+    <string name="programs_link_warning_accounts">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。どのネットワークの人でも、URnetwork アカウントでサインインすれば、エージェントを見たりインポートしたりできます。確認済み端末がリンクを提供している間に限ります。</string>
     <string name="programs_local_month_saving">今月（UTC）このデバイスで待機して %1$s を節約しました</string>
     <string name="programs_manifest">プログラムと指示のみ</string>
     <string name="programs_merge">マージしてプッシュ</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">実行中</string>
     <string name="programs_section_scheduled">スケジュール済み</string>
     <string name="programs_served_by">配信元</string>
-    <string name="programs_share_anyone">リンクを知っている全員</string>
+    <string name="programs_share_accounts_history">その場合、URnetwork アカウントを持つすべての人が、過去のセッションとそのファイルを読めるようになります。</string>
+    <string name="programs_share_accounts_notice">その人たちは、各エージェントの指示をすべて読めます。ファイルは書かれたまま共有され、名前、住所やアドレス、フォルダ名、メモは削除されません。</string>
+    <string name="programs_share_closed">今は誰も開けません。あなたのネットワークが共有をオフにしているか、この端末がまだ設定を読み取っていません</string>
+    <string name="programs_share_held">現在、あなたのネットワークの設定により、開けるのはメンバーだけです</string>
+    <string name="programs_share_narrow">メンバーのみ</string>
+    <string name="programs_share_narrow_body">今後、ほかの人は拒否されます。すでに誰かが開いたり保存したりしたものは取り戻せません。もう一度すべてのアカウントと共有するには、新しいリンクを作成してください。</string>
+    <string name="programs_share_narrow_title">このリンクをあなたのネットワークのメンバーだけに限定しますか？</string>
     <string name="programs_share_none">現在リンクを配信できるデバイスがないため、まだ応答しません。</string>
     <string name="programs_share_not_always">リンクが応答するのは、これらのデバイスのいずれかがオンラインの間だけです。</string>
     <string name="programs_share_unproved">リンクを配信するデバイスの名前は、まだ証明されていません。</string>
@@ -3823,13 +3865,14 @@
     <string name="storage_clash_no_admin">このデバイスでは移動できません</string>
     <string name="storage_clash_singleton">ネットワークに持てるのは一つだけです</string>
     <string name="storage_clash_skip_means">%1$s で移動または削除するまで、そこだけに残ります</string>
+    <string name="storage_clash_skip_means_here">このデバイスで移動または削除するまで、このデバイスだけに残ります</string>
     <string name="storage_cloud_vm_memory_aws">AWS は、ほかのレンタルサーバーと同様にその VM のメモリを読み取れますが、保存内容は封印されたままです。</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud は、ほかのレンタルサーバーと同様にその VM のメモリを読み取れますが、保存内容は封印されたままです。</string>
     <string name="storage_devices_own">デバイスごとに自分のストレージを持ちます。ペアリングすると互いにアクセスできます。ストアインデクサーを設定すると、すべてで一つのストレージを使えます。</string>
     <string name="storage_enclave_cloud_aws">データは AWS アカウント %1$s のコンフィデンシャル VM にあります。封印されているため、Amazon に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_enclave_cloud_gcp">データは Google Cloud プロジェクト %1$s のコンフィデンシャル VM にあります。封印されているため、Google に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_enclave_provider">データはインデクサーエンクレーブの、%1$s にあるディスク上にあります。封印されているため、%1$s に見えるのはサイズとタイミングだけで、中身は見えません。</string>
-    <string name="storage_ends_on">移動しない場合、このストレージは %1$s に終了します</string>
+    <string name="storage_ends_on">移動しない場合、このストレージは %1$s に終了します。</string>
     <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。</string>
     <string name="storage_export_choose">フォルダーを選ぶ</string>
     <string name="storage_export_copying">コピー中</string>
@@ -3858,8 +3901,11 @@
     <string name="storage_merge_settings">デバイス名、タグ、アクセス規則は先に確認されます。承認されたものだけが追加されます。</string>
     <string name="storage_move_done">%1$s を %2$s に移動しました</string>
     <string name="storage_move_done_by">%1$s が移動を行います。この画面は閉じてもかまいません。</string>
+    <string name="storage_move_done_here">%1$s をこのデバイスに移動しました</string>
     <string name="storage_move_freeing">%2$s の %1$s を解放しています</string>
+    <string name="storage_move_freeing_here">このデバイスの %1$s を解放しています</string>
     <string name="storage_move_from_export">書き出したフォルダー</string>
+    <string name="storage_move_from_here">このデバイスから %1$s</string>
     <string name="storage_move_from_to">%1$s から %2$s</string>
     <string name="storage_move_kept_until">移動先で確認が済むまで、すべて元の場所に残ります。</string>
     <string name="storage_move_listed_first">まず移動するものを一覧にします。確認が必要なものがあれば、移動する前にお聞きします。</string>
@@ -3875,6 +3921,7 @@
     <string name="storage_move_size">サイズ</string>
     <string name="storage_move_stopped">移動が止まりました。失われたものはありません。</string>
     <string name="storage_move_title">ストレージの移動</string>
+    <string name="storage_move_to_here">%1$s からこのデバイス</string>
     <string name="storage_move_where">移動先</string>
     <string name="storage_move_which">どの移動</string>
     <string name="storage_on_cloud_vm_aws">%1$s（AWS アカウント %2$s の VM）上</string>
@@ -4447,6 +4494,12 @@
     </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d 件失敗</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">残り約 %1$d 時間</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">残り約 %1$d 分</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d 件スキップ</item>
