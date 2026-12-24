@@ -28,6 +28,10 @@ import com.bringyour.network.ui.bot.amplifiers.MentorActions
 import com.bringyour.network.ui.bot.amplifiers.mentorController
 import com.bringyour.network.ui.bot.botPageViewModel
 import com.bringyour.network.ui.bot.controller
+import com.bringyour.network.ui.bot.goapps.GoAppEditor
+import com.bringyour.network.ui.bot.goapps.GoAppPage
+import com.bringyour.network.ui.bot.goapps.goAppsActions
+import com.bringyour.network.ui.bot.goapps.goAppsPage
 import com.bringyour.network.ui.bot.host
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
@@ -55,14 +59,25 @@ internal interface ProgramsRoutes {
     fun talk(agentId: String) = Unit
     fun problem(programId: String, key: String) = Unit
     fun memory() = Unit
+
+    // where the request of a Go app's publish is approved
+    fun approvals() = Unit
+    fun moveStorage() = Unit
+
+    // where a file of a Go app's source opens, null where this device reads none
+    val editor: GoAppEditor? get() = null
     fun open(page: BotProgramsPage) = Unit
 }
 
-/** T13, and T14 beside it from medium width. */
+/** T13, and T14 or a Go app's page (T76) beside it from medium width. */
 @Composable
 internal fun ProgramsPage(programId: String?, routes: ProgramsRoutes, pages: BotPageViewModel = botPageViewModel()) {
     val list = pages.controller("programs", { sidecar, api -> sidecar.openProgramsViewController(api) }, ::programsController, isLoading = { it.read.isLoading })
     var open by rememberSaveable { mutableStateOf(programId.orEmpty()) }
+    val goList = goAppsPage(pages)
+    // one of the two is open at a time
+    var openGoApp by rememberSaveable { mutableStateOf("") }
+    val goActions = goAppsActions(goList, remember { { key: String -> openGoApp = key; open = "" } })
     val actions = remember(list) {
         object : ProgramsActions {
             private val controller get() = list.controller
@@ -79,7 +94,7 @@ internal fun ProgramsPage(programId: String?, routes: ProgramsRoutes, pages: Bot
     }
     val links = remember(routes) {
         object : ProgramsLinks {
-            override fun program(programId: String) { open = programId }
+            override fun program(programId: String) { open = programId; openGoApp = "" }
             override fun plan(programId: String, runId: String) = routes.open(BotProgramsPage.Plan(programId, runId))
             override fun run(runId: String, name: String) = routes.run(runId, name)
             override fun schedule(programId: String) = routes.open(BotProgramsPage.Schedule(programId))
@@ -90,13 +105,24 @@ internal fun ProgramsPage(programId: String?, routes: ProgramsRoutes, pages: Bot
             override fun skills() = routes.open(BotProgramsPage.Skills)
             override fun importLink() = routes.open(BotProgramsPage.SkillGet())
             override fun agent(name: String) = routes.agent(name)
+            override fun goApps() = routes.open(BotProgramsPage.GoApps)
         }
     }
     val host = pages.host()
+    val close = { open = ""; openGoApp = "" }
     KitPanes(
-        detail = if (open.isEmpty()) null else ({ ProgramPage(open, routes, onBack = { open = "" }, pages) }),
-        onCloseDetail = { open = "" },
-    ) { ProgramsFrame(list.shown(), host, actions, links, routes::back, selected = open.ifEmpty { null }) }
+        detail = when {
+            open.isNotEmpty() -> ({ ProgramPage(open, routes, onBack = close, pages) })
+            openGoApp.isNotEmpty() -> ({ GoAppPage(openGoApp, routes, onBack = close, pages) })
+            else -> null
+        },
+        onCloseDetail = close,
+    ) {
+        ProgramsFrame(
+            list.shown(), host, actions, links, routes::back, selected = open.ifEmpty { null },
+            goApps = goList.shown(), goActions, selectedGoApp = openGoApp.ifEmpty { null },
+        )
+    }
 }
 
 /** T14, with the model list over it while one is picked. */

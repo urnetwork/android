@@ -20,6 +20,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
+import com.bringyour.network.ui.bot.goapps.GoAppEditor
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesPage
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.models.PickerScreen
@@ -183,6 +184,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         BotSessionOpener(navController) { openRun ->
             page(
                 object : ProgramsRoutes {
+                    override val editor = run?.let { GoAppEditor(it.files, it.fileHost) }
+
                     override fun back() {
                         navController.popBackStack()
                     }
@@ -195,6 +198,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     override fun talk(agentId: String) = navController.openInRun(run, agentId)
                     override fun problem(programId: String, key: String) = navController.navigate(BotLeftOpenRoute(programId = programId, itemKey = key))
                     override fun memory() = navController.navigate(SettingsMemoryRoute)
+                    override fun approvals() = navController.navigate(Route.PendingApprovals)
+                    override fun moveStorage() = navController.navigate(Route.StorageMove)
                     override fun open(page: BotProgramsPage) = navController.navigate(page)
                 },
             )
