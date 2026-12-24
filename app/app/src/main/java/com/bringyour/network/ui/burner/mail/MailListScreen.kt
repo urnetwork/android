@@ -115,6 +115,8 @@ internal fun MailListScreen(
     chosen: String,
     // null where the home is beside the list
     onBack: (() -> Unit)?,
+    // the home, with its New message, stands beside the list
+    besideHome: Boolean,
     open: (BurnerRoute) -> Unit,
 ) {
     val page = viewModel.mail
@@ -171,7 +173,11 @@ internal fun MailListScreen(
         }
     }
     var editing by rememberSaveable(place) { mutableStateOf(false) }
-    MailListFrame(page.shown(), place, host, actions, onBack, open, chosen, viewModel.scroll, onEditInbox = { editing = true })
+    MailListFrame(
+        page.shown(), place, host, actions, onBack, open, chosen, viewModel.scroll,
+        besideHome = besideHome,
+        onEditInbox = { editing = true },
+    )
     if (editing && place is MailPlace.Inbox) {
         EditInboxSheet(place.address, viewModel.edit, host) { deleted ->
             editing = false
@@ -191,6 +197,7 @@ internal fun MailListFrame(
     open: (BurnerRoute) -> Unit,
     chosen: String = "",
     scroll: KitWindowState = rememberKitWindowState(),
+    besideHome: Boolean = false,
     onEditInbox: () -> Unit = {},
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -229,8 +236,12 @@ internal fun MailListFrame(
     KitScreen(
         title = title,
         onBack = onBack,
-        // a message from a category's address waits for the core (AN-71)
-        action = if (ui == null || place is MailPlace.Category || read.shown.body == KitBody.Unavailable) {
+        // a message from a category's address waits for the core (AN-71), and one from
+        // any address is the home's to begin where that is in sight
+        action = if (
+            ui == null || place is MailPlace.Category || read.shown.body == KitBody.Unavailable ||
+            place == MailPlace.AllInboxes && besideHome
+        ) {
             null
         } else {
             KitAction(stringResource(R.string.burner_new_message), Icons.Outlined.Edit) { open(BurnerRoute.Compose(from = inbox?.address.orEmpty())) }

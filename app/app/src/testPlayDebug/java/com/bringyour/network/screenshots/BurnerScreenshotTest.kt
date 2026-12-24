@@ -74,6 +74,9 @@ import com.bringyour.network.ui.burner.mailtools.LinkedCalendar
 import com.bringyour.network.ui.burner.mailtools.MailToolsActions
 import com.bringyour.network.ui.burner.mailtools.MailToolsFrame
 import com.bringyour.network.ui.burner.mailtools.MailToolsUi
+import com.bringyour.network.ui.burner.records.DnsHost
+import com.bringyour.network.ui.burner.records.DnsPolicy
+import com.bringyour.network.ui.burner.records.DnsPolicyStep
 import com.bringyour.network.ui.burner.records.DnsRecord
 import com.bringyour.network.ui.burner.records.DomainPage
 import com.bringyour.network.ui.burner.records.DomainRow
@@ -422,6 +425,36 @@ class BurnerScreenshotTest : ScreenshotTest() {
                 domains = listOf(
                     DomainRow("mail.example", Sdk.SidecarMailDomainFix, fixCount = 1, checkedMillis = AT),
                     DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT),
+                ),
+            ),
+            SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+        )
+    }
+
+    /** TM10: the host to allow, and one choice of the policy with the step up that is suggested. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun policyOfOneDomain() = window("burner-records-policy-compact") { PolicyOfOneDomain() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun policyOfOneDomainLargeFont() = window("burner-records-policy-large-font-compact") { PolicyOfOneDomain() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun policyOfOneDomainRightToLeft() = window("burner-records-policy-rtl-compact") { PolicyOfOneDomain() }
+
+    @Composable
+    private fun PolicyOfOneDomain() {
+        val domain = DomainRow("mail.example", Sdk.SidecarMailDomainSet, checkedMillis = AT)
+        RecordsFrame(
+            RecordsUi(
+                read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true, domains = listOf(domain),
+                page = DomainPage(
+                    domain, canChange = true,
+                    host = DnsHost(
+                        Sdk.SidecarMailHostReview, reviewId = "1", host = "mta-sts.mail.example", owner = "mta-sts.keys.example.",
+                        disclosureId = Sdk.SidecarMailHostDisclosureWeak,
+                    ),
+                    policy = DnsPolicy(),
+                    step = DnsPolicyStep(id = "1", owner = "_dmarc.mail.example.", current = "none", next = "quarantine"),
                 ),
             ),
             SidecarHostState.Online, object : RecordsActions {}, onBack = {},

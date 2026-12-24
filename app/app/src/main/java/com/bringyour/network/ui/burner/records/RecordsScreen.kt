@@ -82,7 +82,6 @@ internal interface RecordsActions {
     fun replaceKey(id: String, key: String) = Unit
     fun skipKey(id: String, key: String) = Unit
     fun allowHost(reviewId: String) = Unit
-    fun openStep() = Unit
     fun closeStep() = Unit
     fun copyStep(id: String) = Unit
     fun setUp(domain: String, withDelivery: Boolean) = Unit
@@ -155,10 +154,6 @@ internal fun RecordsScreen(
 
             override fun allowHost(reviewId: String) {
                 page.controller?.allowHost(reviewId)
-            }
-
-            override fun openStep() {
-                page.controller?.openStep()
             }
 
             override fun closeStep() {
@@ -437,7 +432,7 @@ private fun KitColumnScope.hostReview(page: DomainPage, actions: RecordsActions,
                 actions = if (!known) {
                     emptyList()
                 } else {
-                    listOf(KitAction(stringResource(R.string.burner_records_policy_allow), enabled = !busy) { actions.allowHost(host.reviewId) })
+                    listOf(KitAction(stringResource(R.string.hotspot_proxy_allow), enabled = !busy) { actions.allowHost(host.reviewId) })
                 },
             )
         }
@@ -548,24 +543,29 @@ private fun KitColumnScope.policy(page: DomainPage, ui: RecordsUi, actions: Reco
     }
 }
 
-/** One step up of the policy: exactly what changes, approved once, and its record copied. */
+/** The step up of the policy that the sdk suggests, once there is one: exactly what changes, approved once, and its record copied. */
 @Composable
 private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActions, busy: Boolean) {
     val copy = rememberKitCopy()
     val label = stringResource(R.string.burner_records_dmarc)
+    // the button says that it copies: the value goes to the clipboard once, as the approval's answer comes
+    var copies by remember { mutableStateOf(false) }
+    val record = step?.record.orEmpty()
+    // the card says that it was copied only once the clipboard has it
+    var copied by remember(record) { mutableStateOf(false) }
+    LaunchedEffect(record) {
+        if (copies && record.isNotEmpty()) copy(label, record, true) { copied = true }
+        copies = false
+    }
     when {
-        step == null -> KitButton(
-            KitAction(stringResource(R.string.burner_records_approve), enabled = !busy, onClick = actions::openStep),
-            KitWeight.Text,
-        )
+        step == null -> Unit
         step.loading -> KitSkeleton(1)
-        step.none -> KitNote(stringResource(R.string.burner_records_reports))
         step.record.isNotEmpty() -> KitAttention(
-            title = stringResource(R.string.burner_records_guided_done),
+            title = if (copied) stringResource(R.string.burner_records_guided_done) else step.current + " → " + step.next,
             command = step.owner + "\n" + step.record,
-            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) }),
+            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) { copied = true } }),
         )
-        else -> KitAttention(
+        step.id.isNotEmpty() -> KitAttention(
             title = step.current + " → " + step.next,
             body = stringResource(
                 if (step.next == "quarantine") R.string.burner_records_guided_quarantine else R.string.burner_records_guided_reject,
@@ -575,8 +575,11 @@ private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActi
                 KitAction(
                     stringResource(R.string.burner_records_guided_approve),
                     enabled = !busy && ui.act != Sdk.SidecarMailRecordsActStep,
-                ) { actions.copyStep(step.id) },
-                KitAction(stringResource(R.string.cancel), onClick = actions::closeStep),
+                ) {
+                    copies = true
+                    actions.copyStep(step.id)
+                },
+                KitAction(stringResource(R.string.not_now), onClick = actions::closeStep),
             ),
         )
     }
