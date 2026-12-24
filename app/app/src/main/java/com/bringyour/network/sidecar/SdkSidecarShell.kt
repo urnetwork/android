@@ -42,6 +42,8 @@ internal class SdkSidecarShell private constructor(
 
     override fun setBeta(stateId: String, signInId: Long) = controller.setBeta(stateId, signInId)
 
+    override fun setForeground(foreground: Boolean) = controller.setForeground(foreground)
+
     override fun refreshAvailability() = controller.refreshAvailability()
 
     override fun tap(selectedTabId: String, tappedTabId: String, atRoot: Boolean): String =
@@ -69,11 +71,12 @@ private fun SidecarShellSnapshot.toUi(settled: Boolean) = ShellUi(
     open = open,
     titled = titled,
     tabs = tabs.let { list ->
-        sdkValues(list.len(), list::get) { ShellTab(it.id, it.screenId, if (it.hasBadge) it.badgeCount.toInt() else 0, it.badgeOver) }
+        sdkValues(list.len(), list::get) { ShellTab(it.id, it.screenId, if (it.hasBadge) it.badgeCount.toInt() else 0, it.badgeOver, it.working) }
     },
     settingsRows = settingsRows.toUi(),
     bar = bar?.toUi(),
     settled = settled,
+    warningId = warningId,
 )
 
 private fun SidecarShellRowList.toUi() = sdkValues(len(), ::get) { ShellRow(it.id, it.groupId, it.enabled) }

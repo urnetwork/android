@@ -20,6 +20,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import java.util.Locale
@@ -30,6 +31,7 @@ internal fun PickerMethod(ui: PickerUi) {
     val links = LocalUriHandler.current
     val explanation = stringResource(R.string.picker_explanation)
     val sources = stringResource(R.string.picker_sources)
+    val locale = LocalConfiguration.current.locales[0]
     KitColumn {
         note(explanation, "explanation")
         rows(modelTasks, { "task:$it" }) { KitRow(stringResource(modelTaskWords(it)), supporting = stringResource(modelTaskExample(it))) }
@@ -37,7 +39,7 @@ internal fun PickerMethod(ui: PickerUi) {
         title(sources, "sources")
         rows(ui.sources, { "source:" + it.source + it.priceDate }) { source ->
             KitRow(
-                title = source.priceDate.ifEmpty { source.source },
+                title = modelDay(source.priceDate, locale) ?: source.source,
                 supporting = if (source.priceDate.isEmpty()) null else source.source,
                 end = if (source.opens) KitEnd.Go() else KitEnd.None,
                 onClick = if (source.opens) ({ links.openUri(source.source) }) else null,
@@ -62,7 +64,7 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
                 title = modelPriceWords(row, locale),
                 supporting = kitFacts(listOf(row.privacy, row.holder, row.reason) + row.efforts),
             )
-            combination.members.forEach { KitRow(it.name, supporting = modelMemberWords(it, named = false)) }
+            combination.members.forEach { MemberRow(it) }
         }
         note(harness, "harness")
         if (row.canPick && !row.picked) {
@@ -87,7 +89,11 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
         figures(ui, combination, row, locale)
         if (row.sellerEligible) {
             group("seller") {
-                KitRow(stringResource(R.string.models_any_seller), end = KitEnd.Switch(row.anySeller) { actions.setAnySeller(row.key, it) })
+                KitRow(
+                    stringResource(R.string.models_any_seller),
+                    supporting = row.sellers?.let { modelSellersWords(it, locale) },
+                    end = KitEnd.Switch(row.anySeller) { actions.setAnySeller(row.key, it) },
+                )
             }
         }
         if (combination.alternates.isNotEmpty()) {
@@ -95,7 +101,7 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
             rows(combination.alternates, { "alternate:" + it.key }) { other ->
                 KitRow(
                     other.providerName.ifEmpty { other.name },
-                    supporting = kitFacts(other.price, other.disclosure),
+                    supporting = modelLines(other.fullNames, kitFacts(other.price, other.disclosure)),
                     end = KitEnd.Switch(other.on) { actions.setAlternate(other.key, it) },
                 )
             }
@@ -115,6 +121,18 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
     }
 }
 
+/** One model of the combination, with the name that `ur` and a harness's settings take, to copy. */
+@Composable
+private fun MemberRow(member: ModelMemberUi) {
+    val copy = rememberKitCopy()
+    val label = stringResource(R.string.copy)
+    KitRow(
+        member.name,
+        supporting = modelLines(listOf(member.fullName).filter { it.isNotEmpty() }, modelMemberWords(member, named = false)),
+        end = if (member.fullName.isEmpty()) KitEnd.None else KitEnd.Act(KitAction(label) { copy(member.name, member.fullName, false) }),
+    )
+}
+
 /** The type's figures beside the reference's: cost for a finished task, success and time. */
 private fun KitColumnScope.figures(ui: PickerUi, combination: CombinationUi, row: ModelRowUi, locale: Locale) {
     val figures = combination.figures ?: return
@@ -123,7 +141,7 @@ private fun KitColumnScope.figures(ui: PickerUi, combination: CombinationUi, row
         combination.reference?.let { KitRow(ui.baseline, supporting = modelFiguresWords(it, locale)) }
         if (row.tag.measured.isNotEmpty()) KitRow(stringResource(R.string.picker_rounds, row.tag.measured))
     }
-    note(kitFacts(combination.priceDate, combination.source).orEmpty(), "source")
+    note(kitFacts(modelDay(combination.priceDate, locale), combination.source).orEmpty(), "source")
 }
 
 @Composable

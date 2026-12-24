@@ -21,16 +21,16 @@ internal fun providerAnswerWords(answer: String): Int = when (answer) {
     else -> R.string.overrun_keep
 }
 
-/** The question before an answer is given. */
-internal fun providerAskWords(answer: String): Int = when (answer) {
-    Sdk.SidecarModelProviderStop -> R.string.overrun_stop_ask
-    Sdk.SidecarModelProviderResume -> R.string.overrun_resume_ask
-    else -> R.string.overrun_question
-}
+/** The question before a stop or a resume. Keep using has none. */
+internal fun providerAskWords(answer: String): Int =
+    if (answer == Sdk.SidecarModelProviderStop) R.string.overrun_stop_ask else R.string.overrun_resume_ask
 
 /** Why an answer wasn't taken. */
-internal fun providerErrorWords(errorId: String): Int =
-    if (errorId == Sdk.SidecarModelProviderErrorAnswered) R.string.overrun_answered else R.string.overrun_changed
+internal fun providerErrorWords(errorId: String): Int = when (errorId) {
+    Sdk.SidecarModelProviderErrorAnswered -> R.string.overrun_answered
+    Sdk.SidecarComputeErrorOffline -> R.string.compute_pay_offline
+    else -> R.string.overrun_changed
+}
 
 /** What a budget is of and for how long: "Agent" and "Daily budget", or the amount set aside for one call. */
 internal fun overrunBudgetWords(budget: String): Pair<Int, Int?> {

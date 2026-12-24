@@ -15,6 +15,8 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
+import com.bringyour.network.ui.kit.kitLines
+import com.bringyour.network.ui.kit.rememberKitLines
 import java.util.Locale
 
 /** The span carries the returned language through to Android's accessibility text. */
@@ -31,11 +33,13 @@ internal fun SignedDisclosureText(
     val localizedText = remember(text, locale) {
         buildAnnotatedString { withStyle(SpanStyle(localeList = LocaleList(locale))) { append(text) } }
     }
+    val lines = rememberKitLines()
     Text(
         localizedText,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().kitLines(lines),
         style = style.copy(textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr),
         textAlign = if (isRtl) TextAlign.Right else TextAlign.Left,
         color = color,
+        onTextLayout = { lines?.layout = it },
     )
 }

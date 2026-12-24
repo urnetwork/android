@@ -29,12 +29,18 @@ import com.bringyour.network.ui.bot.harnesses.BotHarnessItem
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesActions
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesFrame
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesUi
+import com.bringyour.network.ui.bot.run.BotThreadCan
+import com.bringyour.network.ui.bot.run.BotThreadRequest
 import com.bringyour.network.ui.bot.run.BotThreadRow
+import com.bringyour.network.ui.bot.run.BotThreadTold
+import com.bringyour.network.ui.bot.run.BotThreadTool
+import com.bringyour.network.ui.bot.run.BotThreadUi
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionActions
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionScreen
 import com.bringyour.network.ui.bot.sessions.BotSessionDevice
 import com.bringyour.network.ui.bot.sessions.BotSessionFile
 import com.bringyour.network.ui.bot.sessions.BotSessionItem
-import com.bringyour.network.ui.bot.sessions.BotSessionJoined
-import com.bringyour.network.ui.bot.sessions.BotSessionJoinedScreen
 import com.bringyour.network.ui.bot.sessions.BotSessionSwitch
 import com.bringyour.network.ui.bot.sessions.BotSessionsActions
 import com.bringyour.network.ui.bot.sessions.BotSessionsFrame
@@ -48,6 +54,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
@@ -133,11 +140,39 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun aJoinedSession() = joined("bot-session-joined-compact")
+    fun aJoinedSession() = remote("bot-session-joined-compact", joined)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anEnclavesSessionAsks() = remote("bot-session-enclave-asks-compact", asking, holder = "build-box")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aJoinedSessionAsksOnItsOwnDevice() = remote("bot-session-joined-asks-compact", asking.copy(can = BotThreadCan(prompt = true)))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aSessionWhoseDeviceStoppedAnswering() = remote("bot-session-lost-compact", joined.copy(can = BotThreadCan(), linkErrorId = Sdk.SidecarThreadLinkNotAnswering))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aSessionThatThisDeviceMayNotOpen() = remote("bot-session-denied-compact", refused)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatMayNotHaveArrived() = remote("bot-session-unsure-compact", asking.copy(waiting = emptyList(), told = unsure), holder = "build-box")
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
+    fun anEnclavesSessionAsksRightToLeft() = remote("bot-session-enclave-asks-rtl-compact", asking, holder = "build-box")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun anEnclavesSessionAsksAtTheLargestFont() = remote("bot-session-enclave-asks-large-font-compact", asking, holder = "build-box")
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun aJoinedSessionExpanded() = joined("bot-session-joined-expanded")
+    fun aJoinedSessionExpanded() = remote("bot-session-joined-expanded", joined)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -146,6 +181,26 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theHarnesses() = harnesses("bot-harnesses-compact")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theHarnessesWhereTheNetworkAllowsNone() = harnesses(
+        "bot-harnesses-denied-compact",
+        harnessSample.copy(
+            window = KitWindow(emptyList(), KitNewest.First), shown = KitShown(KitBody.Empty), devicesDeniedBy = Sdk.SidecarHarnessDeniedByFeature,
+            deviceCount = 0, enclaveCount = 0, workingCount = 0, readyCount = 0, awayCount = 0,
+        ),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aSessionThatTheNetworkLetsNobodyJoin() = list(
+        "bot-sessions-denied-compact",
+        sample.copy(
+            joinDeniedBy = Sdk.SidecarHarnessDeniedByPolicy,
+            window = sample.window.copy(rows = sample.window.rows.map { if (it.action == "join") it.copy(action = "unavailable", held = true) else it }),
+        ),
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -309,28 +364,60 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
+    private val remoteTexts = mapOf(
+        "1" to "Draft the notes for the next release",
+        "2" to "Reading the commits since the last tag.",
+        "3" to "14 commits touch the limiter and 3 the docs. I grouped them by what a person notices first.",
+    ).mapValues { KitText(it.value) }
+
+    private val joined = BotThreadUi(
+        read = PageRead(KitShown(KitBody.Content)),
+        window = KitWindow(
+            listOf(
+                BotThreadRow("1", 1, Sdk.SidecarThreadUser, person = true),
+                BotThreadRow("2", 1, Sdk.SidecarThreadAnswer),
+                BotThreadRow("t", 1, Sdk.SidecarThreadTool, part = BotThreadTool("bash", "git log --oneline v1.8..", Sdk.SidecarThreadToolDone, 420)),
+                BotThreadRow("3", 1, Sdk.SidecarThreadAnswer),
+            ),
+            KitNewest.Last,
+        ),
+        texts = remoteTexts,
+        can = BotThreadCan(prompt = true),
+        filesElsewhere = true,
+    )
+
+    private val asking = joined.copy(
+        waiting = listOf(
+            BotThreadRow(
+                "q", 1, Sdk.SidecarThreadRequest,
+                part = BotThreadRequest(
+                    "r1", "Which release are the notes for?", "The branch has two tags since the last notes.",
+                    method = Sdk.SidecarRunRequestSelect, options = listOf("1.9", "2.0"),
+                ),
+            ),
+        ),
+        running = true,
+        can = BotThreadCan(prompt = true, steer = true, stop = true, answer = true),
+        filesElsewhere = false,
+    )
+
+    // a stop that nobody confirmed
+    private val unsure = BotThreadTold(failed = Sdk.SidecarThreadToldStop, failedId = Sdk.SidecarThreadTellUnsure)
+
+    private val refused = BotThreadUi(
+        read = PageRead(KitShown(KitBody.Unavailable, retry = true), errorId = Sdk.SidecarThreadLinkDenied),
+        window = KitWindow(emptyList(), KitNewest.Last),
+        linkErrorId = Sdk.SidecarThreadLinkDenied,
+    )
+
     // [barTop] is a status bar, under which nothing of the page may lie
-    private fun joined(name: String, barTop: Int = 0) {
+    private fun remote(name: String, ui: BotThreadUi, holder: String = "workshop", barTop: Int = 0) {
         lateinit var view: View
-        val messages = listOf(
-            BotThreadRow("1", 1, Sdk.SidecarThreadUser, person = true),
-            BotThreadRow("2", 1, Sdk.SidecarThreadAnswer),
-            BotThreadRow("3", 1, Sdk.SidecarThreadAnswer),
-        )
         compose.setContent {
             view = LocalView.current
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
-                BotSessionJoinedScreen(
-                    BotSessionJoined(
-                        rows[2].key, label = "release-notes", deviceName = "workshop", state = "live",
-                        window = KitWindow(messages, KitNewest.Last),
-                        texts = mapOf(
-                            "1" to "Draft the notes for the next release",
-                            "2" to "Reading the commits since the last tag.",
-                            "3" to "14 commits touch the limiter and 3 the docs. I grouped them by what a person notices first.",
-                        ).mapValues { KitText(it.value) },
-                    ),
-                    noActions,
+                BotRemoteSessionScreen(
+                    BotRemoteSessionRoute("device:d2", "a7", rows[2].key, holder, "release-notes"), ui, null, object : BotRemoteSessionActions {}, onBack = {},
                 )
             }
         }
@@ -346,7 +433,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun aJoinedSessionStandsUnderTheStatusBar() = joined("bot-session-joined-bars-compact", barTop = 48)
+    fun aJoinedSessionStandsUnderTheStatusBar() = remote("bot-session-joined-bars-compact", joined, barTop = 48)
 
     private val harnessSample = BotHarnessesUi(
         here = BotHarnessHere("working", 3),
@@ -366,11 +453,11 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         deviceCount = 3, enclaveCount = 1, workingCount = 1, readyCount = 2, awayCount = 1,
     )
 
-    private fun harnesses(name: String) {
+    private fun harnesses(name: String, ui: BotHarnessesUi = harnessSample) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotHarnessesFrame(
-                    ui = harnessSample, host = null, query = TextFieldValue(), actions = object : BotHarnessesActions {},
+                    ui = ui, host = null, query = TextFieldValue(), actions = object : BotHarnessesActions {},
                     onQuery = {}, onBack = {}, onCreate = {}, onSkills = {},
                 )
             }

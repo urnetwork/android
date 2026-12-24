@@ -1,15 +1,13 @@
 package com.bringyour.network.ui.bot.attached
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -34,9 +32,11 @@ import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.theme.TextPrimary
 
 /**
@@ -49,15 +49,17 @@ import com.bringyour.network.ui.theme.TextPrimary
 internal fun BotAttachedSendSheet(send: BotAttachedSend?, actions: BotAttachedActions) {
     // reading and sending are the composer's to show
     if (send == null || send.step == "reading" || send.step == "sending") return
+    val asked = if (send.step == "disclosure") rememberKitAsked(remember(send.disclosure) { send.disclosure?.asked.orEmpty() }) else null
     KitSheet(
         title = botAttachedSendTitle(send),
         onDismiss = actions::cancelSend,
-        foot = { BotAttachedSendFoot(send, actions) },
+        foot = { BotAttachedSendFoot(send, read = asked?.read == true, actions) },
+        asked = asked,
     ) { BotAttachedSendContent(send, actions) }
 }
 
 @Composable
-internal fun botAttachedSendTitle(send: BotAttachedSend): String {
+private fun botAttachedSendTitle(send: BotAttachedSend): String {
     val title = stringResource(R.string.attached_title)
     return when {
         send.step == "disclosure" && send.session != null -> send.session.harness
@@ -67,23 +69,29 @@ internal fun botAttachedSendTitle(send: BotAttachedSend): String {
     }
 }
 
-/** The inside of [BotAttachedSendSheet], apart for a screenshot. */
+/** All that a notice says, which its acknowledgment waits for the end of. */
+private val BotAttachedDisclosure.asked: String
+    get() = (listOf(summary, asks) + exposed + this.private).joinToString("\n")
+
+// the sheet scrolls what is in it
 @Composable
-internal fun ColumnScope.BotAttachedSendContent(send: BotAttachedSend, actions: BotAttachedActions) {
-    if (send.failedReason.isNotEmpty()) {
-        KitNote(stringResource(botAttachedFailureWords(send.failedReason)), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+private fun BotAttachedSendContent(send: BotAttachedSend, actions: BotAttachedActions) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        if (send.failedReason.isNotEmpty()) {
+            KitNote(stringResource(botAttachedFailureWords(send.failedReason)), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
+        when (send.step) {
+            "choose" -> BotAttachedChoice(send, actions)
+            "disclosure" -> BotAttachedTerms(send, actions)
+            "no_session" -> KitMessage(stringResource(R.string.attached_no_session))
+            else -> KitNote(send.task)
+        }
+        if (send.step == "no_session" && send.harnesses.isNotEmpty()) KitGroup { send.harnesses.forEach { KitRow(title = it) } }
     }
-    when (send.step) {
-        "choose" -> BotAttachedChoice(send, actions)
-        "disclosure" -> BotAttachedTerms(send, actions)
-        "no_session" -> KitMessage(stringResource(R.string.attached_no_session))
-        else -> KitNote(send.task)
-    }
-    if (send.step == "no_session" && send.harnesses.isNotEmpty()) KitGroup { send.harnesses.forEach { KitRow(title = it) } }
 }
 
 @Composable
-private fun ColumnScope.BotAttachedChoice(send: BotAttachedSend, actions: BotAttachedActions) {
+private fun BotAttachedChoice(send: BotAttachedSend, actions: BotAttachedActions) {
     if (send.canSearch) {
         var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(send.query)) }
         KitSearch(
@@ -96,31 +104,29 @@ private fun ColumnScope.BotAttachedChoice(send: BotAttachedSend, actions: BotAtt
         )
     }
     if (send.sessions.isEmpty()) KitMessage(stringResource(R.string.bot_agents_no_match))
-    Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-        KitGroup {
-            send.sessions.forEach { session ->
-                KitRow(
-                    title = kitFacts(session.device, session.project.ifEmpty { session.session }).orEmpty(),
-                    supporting = kitFacts(session.harness, session.model, session.effort, session.permission),
-                    end = if (session.busy) {
-                        KitEnd.Status(KitDot.Working, stringResource(R.string.attached_busy))
-                    } else {
-                        KitEnd.Status(KitDot.Idle, stringResource(R.string.bot_agent_status_idle))
-                    },
-                    onClick = { actions.chooseSession(send.version, session) },
-                )
-            }
+    KitGroup {
+        send.sessions.forEach { session ->
+            KitRow(
+                title = kitFacts(session.device, session.project.ifEmpty { session.session }).orEmpty(),
+                supporting = kitFacts(session.harness, session.model, session.effort, session.permission),
+                end = if (session.busy) {
+                    KitEnd.Status(KitDot.Working, stringResource(R.string.attached_busy))
+                } else {
+                    KitEnd.Status(KitDot.Idle, stringResource(R.string.bot_agent_status_idle))
+                },
+                onClick = { actions.chooseSession(send.version, session) },
+            )
         }
     }
 }
 
 /** The harness's disclosure whole: nothing goes before it is read. */
 @Composable
-private fun ColumnScope.BotAttachedTerms(send: BotAttachedSend, actions: BotAttachedActions) {
+private fun BotAttachedTerms(send: BotAttachedSend, actions: BotAttachedActions) {
     val disclosure = send.disclosure
     when {
-        disclosure != null -> Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-            Text(disclosure.summary, style = KitType.body, color = TextPrimary)
+        disclosure != null -> Column {
+            KitText(disclosure.summary, KitType.body, TextPrimary)
             BotAttachedLines(stringResource(R.string.bot_run_exposed), disclosure.exposed)
             BotAttachedLines(stringResource(R.string.bot_run_private), disclosure.private)
             if (disclosure.asks.isNotEmpty()) KitNote(disclosure.asks, Modifier.padding(top = KitSpace.m))
@@ -137,13 +143,13 @@ private fun ColumnScope.BotAttachedTerms(send: BotAttachedSend, actions: BotAtta
 private fun BotAttachedLines(title: String, lines: List<String>) {
     if (lines.isEmpty()) return
     KitSectionTitle(title, Modifier.padding(top = KitSpace.m))
-    lines.forEach { Text(it, style = KitType.body, color = TextPrimary) }
+    lines.forEach { KitText(it, KitType.body, TextPrimary) }
 }
 
 @Composable
-internal fun ColumnScope.BotAttachedSendFoot(send: BotAttachedSend, actions: BotAttachedActions) {
+private fun BotAttachedSendFoot(send: BotAttachedSend, read: Boolean, actions: BotAttachedActions) {
     val primary = when (send.step) {
-        "disclosure" -> KitAction(stringResource(R.string.bot_run_understand), enabled = send.disclosure != null) { actions.understand(send.version) }
+        "disclosure" -> KitAction(stringResource(R.string.bot_run_understand), enabled = send.disclosure != null && read) { actions.understand(send.version) }
         "failed" -> KitAction(stringResource(R.string.try_again), enabled = send.canResend) { actions.resend(send.version) }
         else -> null
     }

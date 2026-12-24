@@ -55,6 +55,21 @@ internal data class ComposeUi(
     val canEdit: Boolean = false,
     val canDiscard: Boolean = false,
     val leavesFiles: Boolean = false,
+    // what goes along, and what one message takes
+    val files: List<ComposeFile> = emptyList(),
+    val fileMaxCount: Int = 0,
+    val filesMaxByteCount: Long = 0,
+    val canAttach: Boolean = false,
+    // another device sends files, and this one doesn't: its name, "" where that is not known
+    val filesOnReceiver: Boolean = false,
+    val receiver: String = "",
+    // an Sdk.SidecarMailAttach* for the last file that isn't attached, and its name
+    val attachErrorId: String = "",
+    val attachErrorName: String = "",
+    // it is there after the app closes, and nothing but the person sends it
+    val kept: Boolean = false,
+    // a link of a message filled it in
+    val fromLink: Boolean = false,
     // the person's choice that their approval sends it, null where this device can't do that
     val sendWhenApproved: Boolean? = null,
     val sent: ComposeSent? = null,
@@ -81,6 +96,21 @@ internal data class ComposeRecipients(val entered: List<ComposeRecipient> = empt
 @Immutable
 internal data class ComposeRecipient(val address: String, val bad: Boolean) {
     override fun toString() = "ComposeRecipient"
+}
+
+/** A file that goes with the message, or is on its way into it. */
+@Immutable
+internal data class ComposeFile(
+    val id: String,
+    val name: String,
+    // what it is in a few letters, "" for none
+    val format: String = "",
+    val byteCount: Long = 0,
+    val reading: Boolean = false,
+    // it was still being copied when the message was closed: it isn't in it, and has no size
+    val missing: Boolean = false,
+) {
+    override fun toString() = "ComposeFile"
 }
 
 /** What sending it would meet at one domain. */
@@ -165,6 +195,16 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             canEdit = snapshot.canEdit,
             canDiscard = snapshot.canDiscard,
             leavesFiles = snapshot.leavesFiles,
+            files = sdkValues(snapshot.files.len(), snapshot.files::get) { ComposeFile(it.id, it.name, it.format, it.byteCount, it.reading, it.missing) },
+            fileMaxCount = snapshot.fileMaxCount.toInt(),
+            filesMaxByteCount = snapshot.filesMaxByteCount,
+            canAttach = snapshot.canAttach,
+            filesOnReceiver = snapshot.filesOnReceiver,
+            receiver = snapshot.receiver,
+            attachErrorId = snapshot.attachErrorId,
+            attachErrorName = snapshot.attachErrorName,
+            kept = snapshot.kept,
+            fromLink = snapshot.fromLink,
             sendWhenApproved = snapshot.sendWhenApproved.takeIf { snapshot.offersSendWhenApproved },
             sent = snapshot.sent?.let(::sent),
         )

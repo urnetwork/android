@@ -66,6 +66,8 @@ internal data class ModelRowUi(
     // a Sdk.SidecarModelGroup* value
     val group: String,
     val name: String,
+    // the catalog's name of each model the row stands for, a line each under the title
+    val fullNames: List<String> = emptyList(),
     val price: String = "",
     val privacy: String = "",
     val holder: String = "",
@@ -92,7 +94,13 @@ internal data class ModelRowUi(
     val session: ModelSessionUi? = null,
     val sellerEligible: Boolean = false,
     val anySeller: Boolean = false,
+    // null while no run could change its seller
+    val sellers: ModelSellersUi? = null,
 )
+
+/** The lowest offer among the [count] verified sellers of a model, in nano-dollars for a million tokens. */
+@Immutable
+internal data class ModelSellersUi(val count: Int, val inputNanoUsd: Long, val outputNanoUsd: Long)
 
 /** What a tag says; [state] is a Sdk.SidecarModelTag* value. */
 @Immutable
@@ -133,6 +141,8 @@ internal data class ModelSourceUi(val source: String, val priceDate: String, val
 @Immutable
 internal data class ModelMemberUi(
     val name: String,
+    // the catalog's, to copy, "" for a session
+    val fullName: String,
     val providerName: String,
     val label: String,
     val labelSigned: Boolean,
@@ -184,7 +194,15 @@ internal data class ModelCellUi(
 internal data class ModelFiguresUi(val success: Double, val nanoUsdPerTask: Long, val minutesPerTask: Double)
 
 @Immutable
-internal data class ModelAlternateUi(val key: String, val name: String, val providerName: String, val price: String, val disclosure: String, val on: Boolean)
+internal data class ModelAlternateUi(
+    val key: String,
+    val name: String,
+    val fullNames: List<String>,
+    val providerName: String,
+    val price: String,
+    val disclosure: String,
+    val on: Boolean,
+)
 
 /** The [snapshot] as plain values: its rows are the changes to [previous]'s. */
 internal fun pickerUi(snapshot: SidecarModelPickerSnapshot, previous: PickerUi?): PickerUi {
@@ -213,7 +231,8 @@ private fun modelRows(rows: SidecarModelRowList): List<ModelRowUi> = sdkValues(r
 internal fun modelStrings(list: StringList): List<String> = sdkValues(list.len(), list::get) { it }
 
 private fun modelRow(row: SidecarModelRow) = ModelRowUi(
-    key = row.key, revision = row.revision, group = row.group, name = row.name, price = row.price, privacy = row.privacy,
+    key = row.key, revision = row.revision, group = row.group, name = row.name, fullNames = modelStrings(row.fullNames),
+    price = row.price, privacy = row.privacy,
     holder = row.holder, providerName = row.providerName, label = row.label, labelSigned = row.labelSigned,
     inputNanoUsd = row.inputNanoUsdPerMillion, outputNanoUsd = row.outputNanoUsdPerMillion, local = row.local, free = row.free,
     whyId = row.whyId, rank = row.rank.toInt(), picked = row.picked, efforts = modelStrings(row.efforts),
@@ -226,12 +245,15 @@ private fun modelRow(row: SidecarModelRow) = ModelRowUi(
     },
     session = row.session?.let { ModelSessionUi(it.offerId, it.state, it.harness, it.device, it.effort, it.permission, it.path) },
     sellerEligible = row.sellerEligible, anySeller = row.anySeller,
+    sellers = row.sellers?.let {
+        ModelSellersUi(it.count.toInt(), it.fromInputNanoUsdPerMillion, it.fromOutputNanoUsdPerMillion)
+    },
 )
 
 private fun modelTag(tag: SidecarModelTag) = ModelTagUi(tag.state, tag.text, tag.detail, tag.measured)
 
 private fun modelMembers(members: SidecarModelMemberList): List<ModelMemberUi> = sdkValues(members.len(), members::get) {
-    ModelMemberUi(it.name, it.providerName, it.label, it.labelSigned, it.disclosure, it.harness, it.harnessMeasured, it.harnessMeasuredOn)
+    ModelMemberUi(it.name, it.fullName, it.providerName, it.label, it.labelSigned, it.disclosure, it.harness, it.harnessMeasured, it.harnessMeasuredOn)
 }
 
 private fun combinationUi(combination: SidecarModelCombination) = CombinationUi(
@@ -242,7 +264,7 @@ private fun combinationUi(combination: SidecarModelCombination) = CombinationUi(
     figures = combination.figures?.let(::modelFigures), reference = combination.reference?.let(::modelFigures),
     source = combination.source, priceDate = combination.priceDate,
     alternates = sdkValues(combination.alternates.len(), combination.alternates::get) {
-        ModelAlternateUi(it.key, it.name, it.providerName, it.price, it.disclosure, it.on)
+        ModelAlternateUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.price, it.disclosure, it.on)
     },
 )
 

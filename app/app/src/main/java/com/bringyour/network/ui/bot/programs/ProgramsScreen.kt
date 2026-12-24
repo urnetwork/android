@@ -27,6 +27,11 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.goapps.GoAppsActions
+import com.bringyour.network.ui.bot.goapps.GoAppsUi
+import com.bringyour.network.ui.bot.goapps.goApps
+import com.bringyour.network.ui.bot.goapps.goAppsText
+import com.bringyour.network.ui.bot.goapps.shows
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitChip
 import com.bringyour.network.ui.kit.KitColumn
@@ -44,6 +49,7 @@ import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -78,12 +84,16 @@ internal interface ProgramsLinks {
     fun skills() = Unit
     fun importLink() = Unit
     fun agent(name: String) = Unit
+
+    // the Go apps on a page of their own, where a hundred programs stand over them
+    fun goApps() = Unit
 }
 
 /**
  * T13 in its frame, drawn from state alone: every program, what works or
  * waits first. A row opens the program, its bar the plan, and Needs you the
- * run that asked.
+ * run that asked. Under them stand the person's Go apps, a second group with
+ * its own heading, which have no agents (owner decision 1201).
  */
 @Composable
 internal fun ProgramsFrame(
@@ -94,8 +104,13 @@ internal fun ProgramsFrame(
     onBack: () -> Unit,
     // the program whose page is open beside the list
     selected: String? = null,
+    goApps: GoAppsUi? = null,
+    goActions: GoAppsActions = object : GoAppsActions {},
+    // or the Go app whose page is
+    selectedGoApp: String? = null,
 ) {
     val read = ui?.read ?: pageReadOf(host)
+    val goText = goAppsText(goApps, host)
     val words = pageWords(
         read = read,
         host = host,
@@ -141,7 +156,11 @@ internal fun ProgramsFrame(
                 onNewer = actions::newer,
                 onFollowing = actions::atNewest,
                 groupTitle = { names[it].orEmpty() },
-                head = head,
+                head = {
+                    head()
+                    // nobody finds them under the last of so many programs
+                    if (goApps.shows) group("go-apps") { GoAppsLink(goApps, goText.title, links::goApps) }
+                },
                 row = row,
             )
         } else {
@@ -154,6 +173,7 @@ internal fun ProgramsFrame(
                     title(external)
                     rows(ui.external, key = { "external:" + it.name }) { ExternalRow(it) { links.agent(it.name) } }
                 }
+                goApps(goApps, goText, goActions, selectedGoApp)
             }
         }
     }
@@ -168,6 +188,18 @@ internal fun ProgramsFrame(
             onDismiss = { stopping = null },
         )
     }
+}
+
+/** The way to the Go apps from a long list of programs, with how many there are and how many wait. */
+@Composable
+private fun GoAppsLink(goApps: GoAppsUi?, title: String, onOpen: () -> Unit) {
+    val waiting = goApps?.needsYou ?: 0
+    KitRow(
+        title = title,
+        supporting = if (waiting == 0L) null else stringResource(R.string.program_status_needs_you, kitCount(waiting)),
+        end = KitEnd.Go(kitCount(goApps?.count ?: 0)),
+        onClick = onOpen,
+    )
 }
 
 // the groups in the sdk's order, each with its rows

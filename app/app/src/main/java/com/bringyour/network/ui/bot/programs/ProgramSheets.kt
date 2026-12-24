@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -24,6 +25,7 @@ import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.sdk.Sdk
 import java.time.Instant
 import java.time.LocalDate
@@ -109,10 +111,12 @@ private fun DueRow(form: ProgramRunForm, starting: Boolean, actions: ProgramActi
 @Composable
 private fun TrustSheet(ui: ProgramUi, actions: ProgramActions) {
     val trust = stringResource(R.string.programs_trust)
+    val asked = rememberKitAsked(remember(ui.trust) { ui.trust?.toString().orEmpty() })
     KitSheet(
         title = trust,
         onDismiss = actions::closeSheet,
-        foot = { ReviewFoot(ui.review, trust, actions::reviewTrust, actions::confirm) },
+        foot = { ReviewFoot(ui.review, trust, actions::reviewTrust, actions::confirm, read = asked.read) },
+        asked = asked,
     ) {
         KitNote(stringResource(R.string.programs_trust_warning))
         val agents = ui.trust

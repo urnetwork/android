@@ -46,6 +46,9 @@ internal interface SidecarShell {
 
     fun setBeta(stateId: String, signInId: Long)
 
+    /** Whether the app shows. Behind, nothing is asked for the tabs' moving icons, and they are still (DESIGN-ICON.md section 5). */
+    fun setForeground(foreground: Boolean)
+
     fun refreshAvailability()
 
     fun tap(selectedTabId: String, tappedTabId: String, atRoot: Boolean): String
@@ -100,6 +103,9 @@ class SidecarAppGate internal constructor(
     val developerShell: StateFlow<Boolean> by lazy { developerShellState.asStateFlow() }
 
     private var shell: SidecarShell? = null
+
+    // a process that a push or a service started shows nothing
+    private var foreground = false
     private var onShell: (SidecarShell?) -> Unit = {}
 
     private val uiState = MutableStateFlow(ShellUi.CLOSED)
@@ -132,6 +138,7 @@ class SidecarAppGate internal constructor(
             opened = openShell { post { if (opened != null && shell === opened) publish() } }
             shell = opened
             opened?.setDeveloperShell(developerShellState.value)
+            opened?.setForeground(foreground)
             onShell(opened)
             held?.close()
         }
@@ -141,6 +148,12 @@ class SidecarAppGate internal constructor(
     private fun publish() {
         uiState.value = shell?.read() ?: ShellUi.CLOSED
         openState.value = opensNow
+    }
+
+    /** The app came to the front, or went behind. */
+    internal fun setForeground(foreground: Boolean) {
+        this.foreground = foreground
+        shell?.setForeground(foreground)
     }
 
     /** Gives [take] the shell in use now and each one after it: the host's, which opens a Sidecar behind it. */

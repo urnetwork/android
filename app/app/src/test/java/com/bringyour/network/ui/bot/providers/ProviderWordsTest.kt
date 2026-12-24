@@ -18,11 +18,18 @@ class ProviderWordsTest {
     }
 
     @Test
-    fun eachAnswerHasItsOwnQuestion() {
+    fun eachAnswerHasItsOwnWords() {
         val answers = listOf(Sdk.SidecarModelProviderKeep, Sdk.SidecarModelProviderStop, Sdk.SidecarModelProviderResume)
-        assertEquals(3, answers.map(::providerAskWords).toSet().size)
         assertEquals(3, answers.map(::providerAnswerWords).toSet().size)
         assertEquals(R.string.overrun_stop_ask, providerAskWords(Sdk.SidecarModelProviderStop))
+        assertEquals(R.string.overrun_resume_ask, providerAskWords(Sdk.SidecarModelProviderResume))
+    }
+
+    @Test
+    fun anAnswerThatWasNotTakenSaysWhy() {
+        assertEquals(R.string.overrun_answered, providerErrorWords(Sdk.SidecarModelProviderErrorAnswered))
+        assertEquals(R.string.compute_pay_offline, providerErrorWords(Sdk.SidecarComputeErrorOffline))
+        assertEquals(R.string.overrun_changed, providerErrorWords(Sdk.SidecarModelProviderErrorChanged))
     }
 
     @Test

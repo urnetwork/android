@@ -195,6 +195,8 @@ sealed class Route {
     @Serializable object BotModels : Route()
     // T49, from Settings and from the picker
     @Serializable object BotModelSettings : Route()
+    // better settings for a model, found on this device: from Settings > Models
+    @Serializable object BotTuning : Route()
     @Serializable object BotBalance : Route()
     @Serializable object SupportConversation : Route()
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
@@ -221,6 +223,13 @@ sealed class Route {
     // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
     @Serializable object StoragePairing : Route()
     @Serializable object StorageMove : Route()
+    // The first run of Burner, Bot and Storage on the account's first device, from every page that waits for it
+    @Serializable object SetUp : Route()
+    // A device that waits to be let into its network: the number to compare, and the person's recovery code
+    @Serializable object Waiting : Route()
+    // The ways back for a device that lost its keys, and back to the old device once it started new (DESIGN.md 5.9)
+    @Serializable object LostKeys : Route()
+    @Serializable object TakeBack : Route()
     // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
     // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name,
     // key a machine it goes on making. CL10: the machines, with key's open
@@ -316,6 +325,7 @@ fun NavController.navigateToSettingsForProductUpdatesPrompt() {
  * app always had, or the sidecar's five.
  */
 enum class TopLevelScaffoldRoutes(
+    // Burner's and Bot's are one drawing, which its tint shows as selected (DESIGN-ICON.md)
     val selectedIcon: Int,
     val unselectedIcon: Int,
     // the tab's name: read out for the icon-only bar of today's four tabs,
@@ -370,7 +380,7 @@ enum class TopLevelScaffoldRoutes(
     ),
     // the five-tab shell's tabs that today's four do not have
     BURNER_CONTAINER(
-        R.drawable.main_nav_burner_filled,
+        R.drawable.main_nav_burner,
         R.drawable.main_nav_burner,
         R.string.tab_burner,
         "acceptance.nav.burner",
@@ -380,7 +390,7 @@ enum class TopLevelScaffoldRoutes(
         root = Route.BurnerHome,
     ),
     BOT_CONTAINER(
-        R.drawable.main_nav_bot_filled,
+        R.drawable.main_nav_bot,
         R.drawable.main_nav_bot,
         R.string.tab_bot,
         "acceptance.nav.bot",
@@ -402,7 +412,7 @@ enum class TopLevelScaffoldRoutes(
     ),
     // early access's Burner and Bot: the same icons and names, the explainer in place of the tab's screens
     BETA_BURNER(
-        R.drawable.main_nav_burner_filled,
+        R.drawable.main_nav_burner,
         R.drawable.main_nav_burner,
         R.string.tab_burner,
         "acceptance.nav.beta_burner",
@@ -411,7 +421,7 @@ enum class TopLevelScaffoldRoutes(
         screenId = "burner_explainer",
     ),
     BETA_BOT(
-        R.drawable.main_nav_bot_filled,
+        R.drawable.main_nav_bot,
         R.drawable.main_nav_bot,
         R.string.tab_bot,
         "acceptance.nav.beta_bot",

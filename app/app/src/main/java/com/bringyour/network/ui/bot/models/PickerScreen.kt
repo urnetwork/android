@@ -23,7 +23,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
@@ -137,12 +139,13 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
     val sections = modelSections(ui.rows)
     val searches = stringResource(R.string.compute_service_web_search)
     KitColumn {
-        block("tasks") { PickerTasks(ui.task, actions::setTask) }
+        val runs = ui.read.shown.body != KitBody.Unavailable
+        if (runs) block("tasks") { PickerTasks(ui.task, actions::setTask) }
         error(ui, actions)
         read(ui.read.shown, words, actions::refresh, skeletonRows = 6) {
             if (ui.recommended.isNotEmpty()) {
                 title(recommended, "recommended")
-                rows(ui.recommended, { "recommended:" + it.key }) { PickerRow(it, ui, actions, routes, locale) }
+                rows(ui.recommended, { "recommended:" + it.key }) { PickerRow(it, ui, actions, routes, locale, why = true) }
                 if (ui.baseline.isNotEmpty()) note(ui.baseline, "baseline")
             }
             if (12 < ui.totalCount || ui.query.isNotEmpty()) block("search") { PickerSearch(ui.query, actions::setQuery) }
@@ -161,7 +164,8 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
                 rows(ui.searches, { "search:" + it.key }) { SearchRow(it, locale) }
             }
         }
-        group("options") { PickerOptions(ui, actions, openMethod) }
+        // TEE only is told once it is read: off is a claim about who reads the person's work
+        if (runs && !ui.read.isLoading) group("options") { PickerOptions(ui, actions, openMethod) }
     }
 }
 
@@ -214,7 +218,15 @@ private fun PickerSearch(query: String, onQuery: (String) -> Unit) {
 
 /** A model: a tap picks it, its tag opens what the tag says, and what keeps it from being picked is said with what helps. */
 @Composable
-private fun PickerRow(row: ModelRowUi, ui: PickerUi, actions: PickerActions, routes: PickerRoutes, locale: Locale) {
+private fun PickerRow(
+    row: ModelRowUi,
+    ui: PickerUi,
+    actions: PickerActions,
+    routes: PickerRoutes,
+    locale: Locale,
+    // the reason it is recommended, said once: not again on its row in the list
+    why: Boolean = false,
+) {
     val session = row.session
     if (session != null) {
         SessionRow(row, session, routes)
@@ -224,15 +236,19 @@ private fun PickerRow(row: ModelRowUi, ui: PickerUi, actions: PickerActions, rou
         val fix = modelFix(row, routes)
         KitRow(
             title = row.name,
-            supporting = kitFacts(
-                modelWhyWords(row.whyId).takeIf { it != 0 }?.let { stringResource(it) },
-                modelPriceWords(row, locale),
-                if (row.local) null else row.privacy,
-                row.holder,
-                if (row.anySeller) stringResource(R.string.models_any_seller) else null,
-                row.reason,
-                if (row.labelSigned) null else stringResource(R.string.models_unsigned),
+            supporting = modelLines(
+                row.fullNames,
+                modelWhyWords(row.whyId).takeIf { why && it != 0 }?.let { stringResource(it) },
+                kitFacts(
+                    modelPriceWords(row, locale),
+                    if (row.local) null else row.privacy,
+                    row.holder,
+                    if (row.anySeller) stringResource(R.string.models_any_seller) else null,
+                    if (row.labelSigned) null else stringResource(R.string.models_unsigned),
+                ),
+                row.reason.ifEmpty { null },
             ),
+            titleLines = KIT_WHOLE,
             selected = row.picked,
             enabled = row.canPick || fix != null,
             end = when {

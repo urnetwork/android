@@ -54,6 +54,7 @@ import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
@@ -304,9 +305,11 @@ private fun KitColumnScope.live(live: BridgeLiveUi, onOpen: () -> Unit, onRetry:
 private fun BridgeDisclosureSheet(live: BridgeLiveUi, text: BridgeDisclosureUi, actions: BridgeActions, onDismiss: () -> Unit) {
     // the person has all of it open, which the acknowledgment rests on
     LaunchedEffect(text.version) { actions.openDisclosure(text.version) }
+    val asked = rememberKitAsked(remember(text) { (listOf(text.label, text.asks, text.summary) + text.exposed + text.private).joinToString("\n") })
     KitSheet(
         title = stringResource(R.string.bridge_share_list),
         onDismiss = onDismiss,
+        asked = asked,
         foot = {
             if (live.failed) KitNote(stringResource(R.string.bridge_publish_unavailable), Modifier.padding(bottom = KitSpace.s))
             KitButtonPair(
@@ -315,7 +318,7 @@ private fun BridgeDisclosureSheet(live: BridgeLiveUi, text: BridgeDisclosureUi, 
                     KitButton(
                         KitAction(
                             stringResource(R.string.bot_run_understand),
-                            enabled = live.canAcknowledge,
+                            enabled = live.canAcknowledge && asked.read,
                             onClick = { actions.acknowledge(text.version) },
                         ),
                         KitWeight.Primary,

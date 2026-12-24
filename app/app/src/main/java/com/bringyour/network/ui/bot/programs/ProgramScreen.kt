@@ -57,6 +57,9 @@ internal interface ProgramActions {
     fun stop() = Unit
     fun unschedule(key: String) = Unit
     fun revoke(key: String) = Unit
+
+    // leaves a link that any account could open to the network's members, for good
+    fun narrow(key: String) = Unit
     fun parallelAttempts(version: String, on: Boolean) = Unit
     fun notifies(on: Boolean) = Unit
     fun openRun() = Unit
@@ -102,6 +105,7 @@ private sealed interface ProgramAsk {
     data object Stop : ProgramAsk
     data object Unschedule : ProgramAsk
     data class Revoke(val link: ProgramLink) : ProgramAsk
+    data class Narrow(val link: ProgramLink) : ProgramAsk
     data class Attempts(val on: Boolean) : ProgramAsk
 }
 
@@ -499,6 +503,7 @@ private fun KitColumnScope.about(
                 supporting = kitFacts(
                     if (link.history) stringResource(R.string.epoch_history) else null,
                     if (link.createdAtMillis == 0L) null else pageTime(link.createdAtMillis),
+                    shareWarningWord(link.warningId),
                 ),
                 end = if (ui.makingId == Sdk.SidecarProgramActRevoke && ui.makingKey == link.key) {
                     KitEnd.Busy(revoke)
@@ -506,8 +511,32 @@ private fun KitColumnScope.about(
                     KitEnd.Act(KitAction(revoke, danger = true) { onAsk(ProgramAsk.Revoke(link)) })
                 },
             )
+            LinkAudienceRow(link, page.canShare, busy = ui.makingId == Sdk.SidecarProgramActNarrow && ui.makingKey == link.key, onAsk)
         }
     }
+}
+
+// whom a link is for, and what the network's own setting makes of it now; nothing where either is a word that this version doesn't know
+@Composable
+private fun LinkAudienceRow(link: ProgramLink, canNarrow: Boolean, busy: Boolean, onAsk: (ProgramAsk) -> Unit) {
+    if (linkFor(link.audienceId) == LinkFor.Unsaid || link.audienceNowId.isNotEmpty() && linkFor(link.audienceNowId) == LinkFor.Unsaid) return
+    val narrow = stringResource(R.string.programs_share_narrow)
+    KitRow(
+        title = stringResource(R.string.programs_audience),
+        supporting = kitFacts(
+            audienceWord(link.audienceId),
+            when (link.audienceNowId) {
+                link.audienceId -> null
+                "" -> stringResource(R.string.programs_share_closed)
+                else -> stringResource(R.string.programs_share_held)
+            },
+        ),
+        end = when {
+            link.audienceId != Sdk.SidecarShareAnyone || !canNarrow -> KitEnd.None
+            busy -> KitEnd.Busy(narrow)
+            else -> KitEnd.Act(KitAction(narrow) { onAsk(ProgramAsk.Narrow(link)) })
+        },
+    )
 }
 
 @Composable
@@ -538,6 +567,15 @@ private fun ProgramAskDialog(ask: ProgramAsk, page: ProgramPageUi, actions: Prog
             confirm = KitAction(stringResource(R.string.programs_revoke), danger = true) {
                 onDone()
                 actions.revoke(ask.link.key)
+            },
+            onDismiss = onDone,
+        )
+        is ProgramAsk.Narrow -> KitConfirm(
+            title = stringResource(R.string.programs_share_narrow_title),
+            body = stringResource(R.string.programs_share_narrow_body),
+            confirm = KitAction(stringResource(R.string.programs_share_narrow)) {
+                onDone()
+                actions.narrow(ask.link.key)
             },
             onDismiss = onDone,
         )

@@ -19,12 +19,14 @@ import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,14 +41,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
@@ -77,13 +75,14 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.network.ui.kit.text
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
+import kotlin.coroutines.resume
 
 @HiltViewModel
 internal class MessageViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
@@ -101,6 +100,16 @@ internal interface MessageActions {
     fun unsubscribe() = Unit
     fun searchFiles(query: String) = Unit
     fun moreFiles() = Unit
+    fun showAsText(on: Boolean) = Unit
+
+    fun loadPictures() = Unit
+
+    /** A picture of the message, by its number: one that came with it, or one the person asked to load from the web. */
+    suspend fun picture(id: String, number: Int): PictureRead = PictureRead()
+
+    /** A file that came with it, written for this app alone until [dropFile], another file or another message. */
+    suspend fun file(id: String, number: Int): MailFileRead = MailFileRead()
+    fun dropFile() = Unit
     fun undo(number: Long) = Unit
     fun dismiss(number: Long) = Unit
 }
@@ -122,7 +131,9 @@ internal fun MessageScreen(
     val page = viewModel.message
     val host by viewModel.hostState.collectAsState()
     LaunchedEffect(page.holder, id) { page.controller?.showMessage(id) }
+    val context = LocalContext.current
     val actions = remember(viewModel) {
+        val directory = mailFileDirectory(context)
         object : MessageActions {
             override fun refresh() {
                 page.controller?.refresh()
@@ -142,6 +153,34 @@ internal fun MessageScreen(
 
             override fun moreFiles() {
                 page.controller?.loadMoreFiles()
+            }
+
+            override fun showAsText(on: Boolean) {
+                page.controller?.showAsText(on)
+            }
+
+            override fun loadPictures() {
+                page.controller?.loadPictures()
+            }
+
+            override suspend fun picture(id: String, number: Int): PictureRead {
+                val controller = page.controller ?: return PictureRead()
+                val copy = suspendCancellableCoroutine { answer ->
+                    controller.readPicture(id, number.toLong()) { copy, _ -> answer.resume(copy) }
+                }
+                return if (copy.errorId.isEmpty()) decodedPicture(copy.data) else PictureRead(refused = copy.errorId == Sdk.SidecarMailPictureRefused)
+            }
+
+            override suspend fun file(id: String, number: Int): MailFileRead {
+                val controller = page.controller ?: return MailFileRead()
+                val copy = suspendCancellableCoroutine { answer ->
+                    controller.readFile(id, number.toLong(), directory) { copy, _ -> answer.resume(copy) }
+                }
+                return MailFileRead(copy.path, copy.errorId, copy.receiver)
+            }
+
+            override fun dropFile() {
+                page.controller?.dropFile()
             }
 
             override fun undo(number: Long) {
@@ -194,8 +233,15 @@ internal fun MessageFrame(
         }
     }
     val block = KitAction(stringResource(R.string.burner_cleanup_sender)) { open(BurnerRoute.BlockSender(id)) }
-    // the address the person tapped, which opens only once they say so
-    var asked by remember(id) { mutableStateOf<TextPart?>(null) }
+    // the address the person tapped, which opens only once they say so. One to
+    // write to opens the message, which they send themselves
+    var asked by remember(id) { mutableStateOf<MessageLink?>(null) }
+    val onLink: (MessageLink) -> Unit = remember(id, open) {
+        { link -> if (link.url.isEmpty()) open(BurnerRoute.ComposeLink(id, link.number)) else asked = link }
+    }
+    // the file the person tapped, by its number: the system's dialog can outlive this screen
+    var opened by rememberSaveable(id) { mutableIntStateOf(0) }
+    val pictures = remember(id, actions) { MessagePictures { number -> actions.picture(id, number) } }
     val title = kitFacts(message?.categoryName?.ifEmpty { null }) ?: message?.address?.let { pageAddress(it.substringBefore('@') + "@") }
     KitScreen(
         title = title.orEmpty(),
@@ -207,7 +253,9 @@ internal fun MessageFrame(
                 KitAction(stringResource(R.string.burner_newer), Icons.Filled.KeyboardArrowUp) { show(newer) }.takeIf { newer.isNotEmpty() },
                 KitAction(stringResource(R.string.burner_older), Icons.Filled.KeyboardArrowDown) { show(older) }.takeIf { older.isNotEmpty() },
                 block.takeIf { message.canBlockSender },
-            ) + ui.menu.map { item -> KitAction(stringResource(actWord(item.act))) { act(item) } }
+            ) + ui.menu.map { item -> KitAction(stringResource(actWord(item.act))) { act(item) } } + listOfNotNull(
+                KitAction(stringResource(R.string.burner_show_as_text), checked = ui.asText) { actions.showAsText(!ui.asText) }.takeIf { ui.canShowAsText },
+            )
         },
         foot = when {
             ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss) })
@@ -215,7 +263,7 @@ internal fun MessageFrame(
             else -> null
         },
     ) {
-        val textOnly = stringResource(R.string.burner_text_only)
+        val missing = ui?.content?.let { missingWords(it) }
         val replies = when {
             message == null -> null
             message.replyFrom.isNotEmpty() -> stringResource(R.string.burner_replies_from, pageAddress(message.replyFrom))
@@ -230,16 +278,50 @@ internal fun MessageFrame(
                 standing(message)
                 unsubscribe(ui, actions)
                 if (message.code.isNotEmpty()) block("code") { CopyCode(message.code, message.codeText) }
-                ui.content?.let { content -> text(content) { asked = it } }
-                block("text-only") { KitNote(textOnly) }
-                files(ui, actions)
+                webPictures(ui.webPictures, actions::loadPictures)
+                ui.content?.let { content ->
+                    if (content.sent.isEmpty()) text(content, onLink) else sent(content.sent, pictures, ui.webPictureLoad, onLink)
+                }
+                if (missing != null) block("missing") { KitNote(missing) }
+                files(ui, actions) { file -> opened = file.number }
                 if (replies != null) note(replies, key = "replies")
                 ui.content?.headers?.takeIf { it.isNotEmpty() }?.let { headers -> block("details") { Details(headers) } }
             }
         }
     }
-    asked?.let { link -> LinkSheet(link.url, link.host) { asked = null } }
+    asked?.let { link -> LinkSheet(link.url, link.host, link.otherHost) { asked = null } }
+    // it goes with the message, where that is erased or another is shown
+    ui?.files?.takeIf { message != null }?.firstOrNull { it.number != 0 && it.number == opened }?.let { file ->
+        MailFileSheet(file, read = { actions.file(id, file.number) }, drop = actions::dropFile) { opened = 0 }
+    }
 }
+
+/** The images on the web, which nothing asks for until the person does, knowing what their sender learns. */
+private fun KitColumnScope.webPictures(state: String, load: () -> Unit) {
+    val (words, action) = when (state) {
+        Sdk.SidecarMailWebPicturesOffered, Sdk.SidecarMailWebPicturesLoading -> R.string.burner_load_images_note to R.string.burner_load_images
+        Sdk.SidecarMailWebPicturesFailed -> R.string.burner_load_images_failed to R.string.retry
+        Sdk.SidecarMailWebPicturesOff -> R.string.burner_load_images_off to null
+        else -> return
+    }
+    block("images") {
+        Column {
+            KitNote(stringResource(words))
+            action?.let {
+                KitButton(KitAction(stringResource(it), onClick = load), KitWeight.Text, busy = state == Sdk.SidecarMailWebPicturesLoading)
+            }
+        }
+    }
+}
+
+/** What the page does not show of the message, null for nothing. */
+@Composable
+private fun missingWords(content: MessageContent): String? = when (content.leftOut) {
+    Sdk.SidecarMailLeftOutText -> R.string.burner_left_out_text
+    Sdk.SidecarMailLeftOutEnd -> R.string.burner_left_out_end
+    Sdk.SidecarMailLeftOutParts -> R.string.burner_left_out_parts
+    else -> null
+}?.let { stringResource(it) }
 
 @Composable
 private fun Subject(subject: String) {
@@ -248,7 +330,8 @@ private fun Subject(subject: String) {
             subject.ifEmpty { stringResource(R.string.burner_no_subject) },
             style = KitType.heading.merge(writtenText),
             color = TextPrimary,
-            modifier = Modifier.semantics { heading() },
+            // its own letters decide the side it starts from
+            modifier = Modifier.fillMaxWidth().semantics { heading() },
         )
     }
 }
@@ -345,7 +428,7 @@ internal fun unsubscribeWord(state: String, errorId: String): Int? = when (state
 }
 
 /** The text, a block of it at a time. An address on the web is a thing to tap, and nothing of it is fetched. */
-private fun KitColumnScope.text(content: MessageContent, onLink: (TextPart) -> Unit) {
+private fun KitColumnScope.text(content: MessageContent, onLink: (MessageLink) -> Unit) {
     if (content.blocks.isEmpty()) {
         block("text") { KitNote(stringResource(R.string.burner_no_text)) }
         return
@@ -353,25 +436,30 @@ private fun KitColumnScope.text(content: MessageContent, onLink: (TextPart) -> U
     content.blocks.forEachIndexed { index, parts ->
         block("text:$index") {
             SelectionContainer {
-                Text(remember(parts) { linkedText(parts, onLink) }, style = KitType.body.merge(writtenText), color = TextPrimary)
+                Text(
+                    remember(parts) { linkedText(parts, onLink) },
+                    style = KitType.body.merge(writtenText),
+                    color = TextPrimary,
+                    // each paragraph starts from the side its own letters say
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }
 }
 
-private fun linkedText(parts: List<TextPart>, onLink: (TextPart) -> Unit): AnnotatedString = buildAnnotatedString {
-    val styles = TextLinkStyles(SpanStyle(color = BlueMedium, textDecoration = TextDecoration.Underline))
+private fun linkedText(parts: List<TextPart>, onLink: (MessageLink) -> Unit): AnnotatedString = buildAnnotatedString {
     for (part in parts) {
         if (part.url.isEmpty()) {
             append(part.text)
         } else {
-            withLink(LinkAnnotation.Clickable(tag = part.url, styles = styles) { onLink(part) }) { append(part.text) }
+            withLink(MessageLink(part.url, part.host).annotation(onLink)) { append(part.text) }
         }
     }
 }
 
-/** What came with it (B19). No call of the core opens one yet (AN-62). */
-private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
+/** What came with it (B12, B19). A tap offers to save it or to open it, and nothing opens by itself. */
+private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions, onFile: (MailFile) -> Unit) {
     if (ui.fileCount == 0) return
     block("files-head") {
         val context = LocalContext.current
@@ -379,7 +467,6 @@ private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
             kitFacts(
                 pluralStringResource(R.plurals.burner_attachments, ui.fileCount, ui.fileCount),
                 Formatter.formatShortFileSize(context, ui.fileByteCount),
-                stringResource(R.string.burner_attachments_coming),
             ).orEmpty(),
         )
     }
@@ -400,8 +487,10 @@ private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
         val context = LocalContext.current
         KitRow(
             title = file.name.ifEmpty { stringResource(R.string.burner_attachment) },
-            end = KitEnd.Value(Formatter.formatShortFileSize(context, file.byteCount)),
-            leading = { KitRowIcon(Icons.Outlined.AttachFile) },
+            end = KitEnd.Value(kitFacts(file.format.ifEmpty { null }, Formatter.formatShortFileSize(context, file.byteCount)).orEmpty()),
+            onClick = if (file.canSave) ({ onFile(file) }) else null,
+            // the sheet says why
+            leading = { if (file.runs || file.disagrees) KitRowIcon(Icons.Outlined.WarningAmber, TextDanger) else KitRowIcon(Icons.Outlined.AttachFile) },
         )
     }
     more(ui.moreFiles, "", key = "files-more", onMore = actions::moreFiles)

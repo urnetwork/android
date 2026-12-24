@@ -10,6 +10,8 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.approvalPage
 import com.bringyour.sdk.SidecarAgentApproval
 import com.bringyour.sdk.SidecarAgentApprovalsSnapshot
 import com.bringyour.sdk.SidecarAgentApprovalsViewController
@@ -337,7 +339,9 @@ internal data class BotApproval(
     val version: Long,
     val runId: String = "",
     val atMillis: Long = 0,
+    // the whole of it as the decision signs it, in English; its page says it in the person's language where it can
     val text: String,
+    val page: ApprovalPage = ApprovalPage(),
     // its run read content from outside
     val tainted: Boolean = false,
     val canApprove: Boolean = false,
@@ -382,6 +386,8 @@ internal class SdkBotApprovalsController(
             runId = approval.runId,
             atMillis = detail.atMillis,
             text = detail.text,
+            // a calendar write's events stand on its own page, so here its text says them
+            page = approvalPage(detail).let { if (detail.events.len() == 0L) it else it.copy(worded = false) },
             tainted = approval.tainted,
             canApprove = detail.canApprove,
             canDeny = detail.canDeny,

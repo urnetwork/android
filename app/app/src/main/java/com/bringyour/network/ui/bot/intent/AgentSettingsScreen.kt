@@ -21,6 +21,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitColumn
@@ -65,10 +66,11 @@ internal fun AgentSettingsScreen(
     onBack: () -> Unit,
     // T34, null while the app has no page of it
     openInstructions: (() -> Unit)? = null,
+    openGit: (() -> Unit)? = null,
     viewModel: AgentSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
-    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host)
+    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host, openGit)
 }
 
 /** T72 over its values: what a run takes where nothing else says, then what is read for work left open. */
@@ -79,6 +81,7 @@ internal fun AgentSettingsFrame(
     onBack: () -> Unit,
     openInstructions: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
+    openGit: (() -> Unit)? = null,
 ) {
     val unread = stringResource(R.string.agent_prefs_unavailable)
     val titles = AgentTitles(
@@ -93,7 +96,7 @@ internal fun AgentSettingsFrame(
         update = stringResource(R.string.agent_prefs_update),
         failed = unread,
     )
-    val words = listOf(ui.read, ui.digestRead, ui.foldersRead).map { pageWords(it, host, empty = unread, failed = unread) }
+    val words = listOf(ui.read, ui.digestRead, ui.foldersRead, ui.approvalsRead).map { pageWords(it, host, empty = unread, failed = unread) }
     var sheet by rememberSaveable { mutableStateOf(AgentSheet.None) }
     KitScreen(title = stringResource(R.string.bot_agents_title), onBack = onBack) {
         KitColumn {
@@ -102,7 +105,12 @@ internal fun AgentSettingsFrame(
                 if (openInstructions != null) group("instructions") { InstructionsRow(ui, openInstructions) }
                 defaults(ui, actions, titles) { sheet = it }
             }
-            if (ui.read.isLoading) return@KitColumn
+            // a page of its own, which opens whatever these settings say
+            if (openGit != null) group("git") {
+                KitRow(stringResource(R.string.git_title), supporting = stringResource(R.string.git_row), end = KitEnd.Go(), onClick = openGit)
+            }
+            // nothing below is known yet, or can be: why, and Retry, stand once
+            if (ui.read.isLoading || ui.read.shown.body == KitBody.Unavailable) return@KitColumn
             read(ui.digestRead.shown, words[1], actions::refresh, key = "digest", skeletonRows = 1, inCard = true) {
                 group("digest:rows") { DigestRows(ui.digest, actions) { sheet = it } }
             }
@@ -116,10 +124,13 @@ internal fun AgentSettingsFrame(
                 KitRow(stringResource(R.string.agent_prefs_add), supporting = stringResource(R.string.agent_prefs_no_folders), enabled = false)
             }
             note(titles.foldersHelp)
-            if (ui.approvals.isEmpty()) return@KitColumn
+            // most people have none, so only a read that says so hides the part: one that failed must not pass for "none"
+            if (ui.approvals.isEmpty() && ui.approvalsRead.shown.body in setOf(KitBody.Content, KitBody.Empty)) return@KitColumn
             title(titles.standing)
-            rows(ui.approvals, { "approval:" + it.key }) { ApprovalRow(it, actions) }
-            more(if (ui.moreApprovals) KitMore.Ready else KitMore.End, titles.failed, "approvals:more", actions::loadMoreApprovals)
+            read(ui.approvalsRead.shown, words[3], actions::refresh, key = "approvals", skeletonRows = 1, inCard = true) {
+                rows(ui.approvals, { "approval:" + it.key }) { ApprovalRow(it, actions) }
+                more(if (ui.moreApprovals) KitMore.Ready else KitMore.End, titles.failed, "approvals:more", actions::loadMoreApprovals)
+            }
         }
     }
     AgentSheets(ui, sheet, actions) { sheet = AgentSheet.None }
@@ -250,8 +261,8 @@ private fun DigestRows(digest: AgentDigestUi, actions: AgentSettingsActions, cho
         val pattern = if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
         LocalTime.of(digest.hour, digest.minute).format(DateTimeFormatter.ofPattern(pattern).writtenIn(locale))
     }
-    KitRow(dayName(digest.day), end = KitEnd.Go(), onClick = { choose(AgentSheet.Day) })
-    KitRow(time, end = KitEnd.Go(), onClick = { choose(AgentSheet.Time) })
+    KitRow(stringResource(R.string.agent_prefs_digest_day), end = KitEnd.Go(dayName(digest.day)), onClick = { choose(AgentSheet.Day) })
+    KitRow(stringResource(R.string.agent_prefs_digest_time), end = KitEnd.Go(time), onClick = { choose(AgentSheet.Time) })
 }
 
 /** 0 is Sunday. */

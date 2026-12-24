@@ -4,11 +4,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
@@ -25,9 +28,12 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
@@ -57,6 +63,35 @@ class KitBehaviorTest : ScreenshotTest() {
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOff()
         compose.onNodeWithText("TEE only").performClick()
         compose.runOnIdle { assertTrue(on) }
+    }
+
+    // what is switched on is a person's word for the sentence: none of it is out of sight
+    @Test
+    fun aSwitchRowsSentenceIsNeverCutAtAnyTextSize() {
+        val sentence = "I compared the safety number with the other device, and both show the same one"
+        var scale by mutableStateOf(1f)
+        var end by mutableStateOf<KitEnd>(KitEnd.Switch(false) {})
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, scale)) {
+                URNetworkTheme { KitGroup { KitRow(sentence, end = end) } }
+            }
+        }
+        fun layout(): TextLayoutResult = mutableListOf<TextLayoutResult>().also { found ->
+            compose.onNodeWithText(sentence, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(found) }
+        }.single()
+        for (size in listOf(1f, 2f)) {
+            compose.runOnIdle { scale = size }
+            compose.runOnIdle {}
+            assertFalse("at $size", layout().hasVisualOverflow)
+            assertTrue("at $size", 1 < layout().lineCount)
+        }
+        // a place to go keeps its one line
+        compose.runOnIdle {
+            scale = 1f
+            end = KitEnd.Go()
+        }
+        compose.runOnIdle {}
+        assertEquals(1, layout().lineCount)
     }
 
     @Test

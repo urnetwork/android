@@ -5,39 +5,52 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.KeyboardType
 import com.bringyour.network.R
 import com.bringyour.network.autofill.AutofillAppLink
 import com.bringyour.network.autofill.AutofillAppLinksFetcher
 import com.bringyour.network.autofill.AutofillFill
+import com.bringyour.network.autofill.AutofillList
+import com.bringyour.network.autofill.AutofillListWords
+import com.bringyour.network.autofill.AutofillPager
 import com.bringyour.network.autofill.AutofillRequester
 import com.bringyour.network.autofill.AutofillSettings
+import com.bringyour.network.autofill.AutofillWait
 import com.bringyour.network.autofill.autofillHostOf
+import com.bringyour.network.autofill.autofillList
 import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarFillWindow
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSubs
+import com.bringyour.network.ui.burner.burnerSchedule
 import com.bringyour.network.ui.burner.tools.BurnerSetupActivity
+import com.bringyour.network.ui.kit.KIT_WHOLE
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarComponentsListener
@@ -93,7 +106,7 @@ private sealed interface ProviderPage {
     class Choices(
         val site: String,
         val passkey: PasskeyRequest?,
-        val rows: List<ProviderChoice>,
+        val pager: AutofillPager<ProviderChoice>,
         val choose: (ProviderChoice) -> Unit,
     ) : ProviderPage
     class Elsewhere(val receiver: String) : ProviderPage
@@ -174,15 +187,39 @@ internal fun ComponentActivity.showProvider(
                     val book = withContext(Dispatchers.IO) { attachedBook(state.sidecar) }
                     ProviderAccount(site, passkey, settings, SdkProviderBook(book, grant))
                 }
-                val choices = withTimeout(settings.readWaitMillis) { withContext(Dispatchers.IO) { account.choices() } }
+                val choices = withContext(Dispatchers.IO) { account.choices() }
                 if (choices is ProviderChoices.Elsewhere) {
                     page = ProviderPage.Elsewhere(choices.receiver)
                     return@LaunchedEffect
                 }
                 check(choices is ProviderChoices.ListOf)
                 val chosen = CompletableDeferred<ProviderChoice>()
-                page = ProviderPage.Choices(site, passkey, choices.choices) { chosen.complete(it) }
+                val pager = AutofillPager<ProviderChoice>(
+                    idOf = { it.key },
+                    read = { query, cursor, answer ->
+                        launch {
+                            val read = try {
+                                withContext(Dispatchers.IO) { account.choices(query, cursor) }
+                            } catch (_: TimeoutCancellationException) {
+                                null
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                // its words can quote what was read
+                                null
+                            }
+                            // the receiver went away while the person looked: nothing here can be chosen
+                            if (read is ProviderChoices.Elsewhere && !chosen.isCompleted) page = ProviderPage.Elsewhere(read.receiver)
+                            answer((read as? ProviderChoices.ListOf)?.page)
+                        }
+                    },
+                    schedule = burnerSchedule(this),
+                    settings = settings,
+                )
+                pager.start(choices.page, search = choices.page.cursor.isNotEmpty())
+                page = ProviderPage.Choices(site, passkey, pager) { chosen.complete(it) }
                 val choice = chosen.await()
+                pager.close()
                 page = ProviderPage.Opening
                 check(grant.isCurrent() && !isFinishing && !isDestroyed)
                 if (passkey != null) {
@@ -218,58 +255,114 @@ internal fun ComponentActivity.showProvider(
     }
 }
 
+/**
+ * The provider's page: what is asked, what to choose from and one button at
+ * the foot. That button alone makes an address or goes on to the person's
+ * unlock, so a tap on a row writes nothing. Back cancels.
+ */
 @Composable
 private fun ProviderSheet(page: ProviderPage, onCancel: () -> Unit, onSetup: (Boolean) -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.verticalScroll(rememberScrollState()).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(stringResource(R.string.tab_burner), style = MaterialTheme.typography.titleLarge)
-            when (page) {
-                ProviderPage.Opening -> Text(stringResource(R.string.burner_autofill_opening))
-                ProviderPage.Failed -> Text(stringResource(R.string.burner_provider_failed))
-                is ProviderPage.NativeSite -> {
-                    var site by remember { mutableStateOf("") }
-                    Text(stringResource(R.string.burner_provider_native_site, page.caller))
-                    OutlinedTextField(value = site, onValueChange = { site = it }, singleLine = true)
-                    val host = autofillHostOf(site)
-                    Button(onClick = { host?.let(page.choose) }, enabled = host != null) {
-                        Text(stringResource(R.string.next))
-                    }
-                }
-                is ProviderPage.Choices -> {
-                    val title = when {
-                        page.passkey == null -> R.string.burner_provider_signup
-                        page.passkey.create -> R.string.burner_provider_create_passkey
-                        else -> R.string.burner_provider_get_passkey
-                    }
-                    Text(stringResource(title, page.site))
-                    page.passkey?.username?.let { Text(it) }
-                    var selected by remember(page) { mutableStateOf<ProviderChoice?>(null) }
-                    if (page.rows.isEmpty()) Text(stringResource(R.string.burner_provider_no_passkey))
-                    page.rows.forEach { choice ->
-                        TextButton(onClick = { selected = choice }, modifier = Modifier.fillMaxWidth()) {
-                            Text(choice.label.ifEmpty { stringResource(R.string.burner_provider_new_address) })
-                        }
-                    }
-                    selected?.let { choice ->
-                        Text(choice.label.ifEmpty { stringResource(R.string.burner_provider_new_address) })
-                        Button(onClick = { page.choose(choice) }) {
-                            val action = if (page.passkey == null) R.string.burner_provider_fill_save else R.string.burner_provider_confirm
-                            Text(stringResource(action))
-                        }
-                    }
-                }
-                is ProviderPage.Elsewhere -> {
-                    val name = page.receiver.ifBlank { stringResource(R.string.burner_provider_other_device) }
-                    Text(stringResource(R.string.burner_provider_elsewhere, name))
-                    Text(stringResource(R.string.burner_provider_pair_or_store))
-                    Button(onClick = { onSetup(true) }) { Text(stringResource(R.string.burner_provider_pair)) }
-                    TextButton(onClick = { onSetup(false) }) { Text(stringResource(R.string.burner_provider_store)) }
-                }
+    when (page) {
+        ProviderPage.Opening -> ProviderNotice(onCancel) { AutofillWait(stringResource(R.string.burner_autofill_opening)) }
+        ProviderPage.Failed -> ProviderNotice(onCancel) { KitMessage(stringResource(R.string.burner_provider_failed)) }
+        is ProviderPage.NativeSite -> {
+            var site by rememberSaveable { mutableStateOf("") }
+            val host = autofillHostOf(site)
+            ProviderNotice(onCancel, KitAction(stringResource(R.string.next), enabled = host != null) { host?.let(page.choose) }) {
+                Text(stringResource(R.string.burner_provider_native_site, page.caller), style = KitType.body)
+                OutlinedTextField(
+                    value = site,
+                    onValueChange = { site = it },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
-            TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+        }
+        is ProviderPage.Choices -> ProviderChooser(
+            site = page.site,
+            making = page.passkey?.create,
+            account = page.passkey?.username,
+            list = page.pager.list,
+            onSearch = page.pager::search,
+            onMore = page.pager::more,
+            onRetry = page.pager::retry,
+            onChoose = page.choose,
+            onCancel = onCancel,
+        )
+        is ProviderPage.Elsewhere -> ProviderNotice(
+            onCancel,
+            KitAction(stringResource(R.string.burner_provider_pair)) { onSetup(true) },
+        ) {
+            val name = page.receiver.ifBlank { stringResource(R.string.burner_provider_other_device) }
+            Text(stringResource(R.string.burner_provider_elsewhere, name), style = KitType.body)
+            Text(stringResource(R.string.burner_provider_pair_or_store), style = KitType.body, color = TextMuted)
+            KitButton(KitAction(stringResource(R.string.burner_provider_store)) { onSetup(false) }, KitWeight.Text)
+        }
+    }
+}
+
+@Composable
+private fun ProviderNotice(onCancel: () -> Unit, primary: KitAction? = null, content: @Composable () -> Unit) {
+    KitScreen(title = stringResource(R.string.tab_burner), onBack = onCancel, primary = primary) {
+        KitColumn(Modifier.imePadding()) {
+            block("notice") { Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) { content() } }
+        }
+    }
+}
+
+/** An address for a new login, a login for a new passkey, or a passkey: one row chosen, and the button that goes on with it. */
+@Composable
+internal fun ProviderChooser(
+    site: String,
+    // a passkey to make or to use; null for a sign-up
+    making: Boolean?,
+    account: String?,
+    list: AutofillList<ProviderChoice>,
+    onSearch: (String) -> Unit,
+    onMore: () -> Unit,
+    onRetry: () -> Unit,
+    onChoose: (ProviderChoice) -> Unit,
+    onCancel: () -> Unit,
+) {
+    var picked by rememberSaveable { mutableStateOf<String?>(null) }
+    // a new address, or the only one there is, needs no tap; one that the search took away is not chosen
+    val chosen = list.rows.firstOrNull { it.key == picked }
+        ?: list.rows.firstOrNull().takeIf { it != null && (it.key.isEmpty() || list.rows.size == 1 && !list.more && !list.busy) }
+    val action = stringResource(if (making == null) R.string.burner_provider_fill_save else R.string.burner_provider_confirm)
+    val words = AutofillListWords(
+        search = stringResource(R.string.burner_search_title),
+        none = stringResource(R.string.burner_provider_no_passkey),
+        failed = stringResource(R.string.burner_provider_failed),
+    )
+    KitScreen(
+        title = stringResource(R.string.tab_burner),
+        onBack = onCancel,
+        primary = KitAction(action, enabled = chosen != null) { chosen?.let(onChoose) },
+    ) {
+        KitColumn(Modifier.imePadding()) {
+            block("asks") {
+                Text(
+                    stringResource(
+                        when (making) {
+                            null -> R.string.burner_provider_signup
+                            true -> R.string.burner_provider_create_passkey
+                            false -> R.string.burner_provider_get_passkey
+                        },
+                        site,
+                    ),
+                    style = KitType.body,
+                )
+            }
+            account?.let { note(it, key = "account") }
+            autofillList(list, words, onSearch, onMore, onRetry, key = { "choice:${it.key}" }) { choice ->
+                KitRow(
+                    title = choice.label.ifEmpty { stringResource(R.string.burner_provider_new_address) },
+                    titleLines = KIT_WHOLE,
+                    end = KitEnd.Choice(choice === chosen),
+                    onClick = { picked = choice.key },
+                )
+            }
         }
     }
 }

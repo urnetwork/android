@@ -3,6 +3,7 @@ package com.bringyour.network.screenshots
 import android.app.Application
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
 import com.bringyour.network.ui.theme.URTheme
@@ -59,3 +60,6 @@ abstract class ScreenshotTest {
         viewModels.viewModelStore.clear()
     }
 }
+
+/** The host of a phone where the sidecar couldn't be set up, as without a connection: trying again can help. */
+internal fun cannotRun(retry: () -> Unit) = SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_ENROLL_REFUSED, retry = retry)

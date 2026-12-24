@@ -60,8 +60,10 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.settings.connections.SignedDisclosureText
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
+import com.bringyour.network.ui.settings.disclosures.asked
 import com.bringyour.network.ui.settings.disclosures.disclosureWords
 import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextDanger
@@ -83,6 +85,7 @@ internal fun SupportNoticeSheet(ui: SupportUi, text: DisclosureUi, actions: Supp
     val asked = remember { asks }
     LaunchedEffect(asks) { if (asked && !asks) onClose() }
     LaunchedEffect(text.textVersion, text.textRevision, text.locale) { actions.openedNotice(text) }
+    val reading = if (asks) rememberKitAsked(remember(text) { text.asked }) else null
     KitSheet(
         title = stringResource(if (asks) R.string.support_first_title else R.string.support_urnetwork),
         onDismiss = onClose,
@@ -92,7 +95,7 @@ internal fun SupportNoticeSheet(ui: SupportUi, text: DisclosureUi, actions: Supp
                     secondary = { KitButton(KitAction(stringResource(R.string.not_now), onClick = onClose), KitWeight.Secondary, fill = true) },
                     primary = {
                         KitButton(
-                            KitAction(stringResource(R.string.support_understand)) { actions.acknowledge(text) },
+                            KitAction(stringResource(R.string.support_understand), enabled = reading?.read == true) { actions.acknowledge(text) },
                             KitWeight.Primary, fill = true, busy = ui.noticeBusy,
                         )
                     },
@@ -101,6 +104,7 @@ internal fun SupportNoticeSheet(ui: SupportUi, text: DisclosureUi, actions: Supp
                 KitButton(KitAction(stringResource(R.string.close), onClick = onClose), KitWeight.Secondary, fill = true)
             }
         },
+        asked = reading,
     ) {
         when (ui.noticeErrorId) {
             Sdk.SidecarSupportNoticeErrorNone -> Unit
