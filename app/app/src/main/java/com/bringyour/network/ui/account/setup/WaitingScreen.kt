@@ -76,8 +76,9 @@ internal fun WaitingFrame(
         else -> pageReadOf(host)
     }
     KitScreen(title = stringResource(R.string.waiting_for_approval), onBack = onBack) {
+        val words = pageWords(read, host, empty = "", failed = "")
         KitColumn {
-            read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
+            read(read.shown, words, onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, code, actions, opened) { opened = true }
                 if (ui?.hasOldDevice == true) {
                     block("old") { KitButton(KitAction(stringResource(R.string.take_back_title), onClick = onTakeBack), KitWeight.Text) }
