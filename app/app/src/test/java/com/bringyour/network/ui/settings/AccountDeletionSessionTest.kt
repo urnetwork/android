@@ -36,6 +36,7 @@ class AccountDeletionSessionTest {
         assertEquals(DeleteAccountOutcome.OwnerTransfer(other, "South Fleet"), denied.ownerTransfer)
         assertEquals("Assign another Owner.", denied.serverMessage)
         assertNull(outcome("store_failed", other).ownerTransfer)
+        assertNull(outcome("last_team_idp_owner", other).ownerTransfer)
         assertNull(outcome("last_team_owner", "").ownerTransfer)
         assertNull(outcome("last_team_owner", other, Exception()).ownerTransfer)
     }
