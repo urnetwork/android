@@ -107,6 +107,30 @@ class CheckoutRefusalTest {
         }
     }
 
+    // a reported purchase (owner 2026-12-22): a trial that didn't start read "We
+    // don't know whether you were charged" above the server's "nothing was charged"
+    @Test
+    fun aTrialThatDidNotStartSaysWhyAndThatNothingWasCharged() {
+        fun refused(code: String, words: String, trialKey: String = "") =
+            CheckoutRefusal.reportRefusedMessage(StripePurchaseRefusal(code, words, trialKey), text)
+
+        assertEquals(
+            "string resource ${R.string.checkout_error_trial_used_card}",
+            refused("trial_used", "the server's words", "checkout_error_trial_used_card"),
+        )
+        assertEquals(
+            "string resource ${R.string.checkout_error_trial_used_account}",
+            refused("trial_used", "the server's words", "checkout_error_trial_used_account"),
+        )
+        // a reason this app has no line for: the server's words, alone
+        assertEquals("the server's words", refused("trial_used", "the server's words"))
+        assertEquals("the server's words", refused("trial_needs_card", "the server's words"))
+        assertEquals("string resource ${R.string.payment_failed_not_charged}", refused("trial_needs_card", ""))
+        // any other refusal of a purchase the person has paid
+        assertEquals("string resource ${R.string.checkout_error_card_declined}", refused("card_declined", "words"))
+        assertEquals("string resource ${R.string.payment_outcome_unknown}\nwords", refused("refusal_from_a_newer_server", "words"))
+    }
+
     // whether money moved (owner 2026-12-22): a sheet that failed said only that
     // the payment could not be completed
     @Test

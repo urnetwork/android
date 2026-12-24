@@ -72,6 +72,11 @@ object CheckoutRefusal {
     // without the native sdk
     const val CARD_DECLINED = Sdk.PurchaseErrorCodeCardDeclined
 
+    // a yearly trial that didn't start (owner 2026-12-22): its card or its account
+    // already had one, or the way to pay is no card. Nothing was charged
+    const val TRIAL_USED = Sdk.PurchaseErrorCodeTrialUsed
+    const val TRIAL_NEEDS_CARD = Sdk.PurchaseErrorCodeTrialNeedsCard
+
     /** The payment certainly failed and nothing was charged. */
     @StringRes
     val notChargedLine: Int = R.string.payment_failed_not_charged
@@ -134,6 +139,27 @@ object CheckoutRefusal {
             line != null -> text(line)
             code == INVALID_REQUEST || code == START_FAILED -> screenLine
             else -> withWords(screenLine, words)
+        }
+    }
+
+    /**
+     * The error text for a card purchase the server refused when it was reported.
+     * The person has paid, so a refusal without a line of its own doesn't say
+     * whether the money comes back. A trial that didn't start took none, and the
+     * server's words say so: they stand alone where [StripePurchaseRefusal.trialKey]
+     * has no line.
+     */
+    fun reportRefusedMessage(refusal: StripePurchaseRefusal, text: (Int) -> String): String {
+        val trialLine = when (refusal.trialKey) {
+            "checkout_error_trial_used_card" -> R.string.checkout_error_trial_used_card
+            "checkout_error_trial_used_account" -> R.string.checkout_error_trial_used_account
+            else -> null
+        }
+        return when {
+            trialLine != null -> text(trialLine)
+            refusal.code == TRIAL_USED || refusal.code == TRIAL_NEEDS_CARD ->
+                refusal.words.ifEmpty { text(notChargedLine) }
+            else -> refusedMessage(refusal.code, refusal.words, text(outcomeUnknownLine), text)
         }
     }
 
