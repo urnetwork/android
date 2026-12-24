@@ -40,6 +40,10 @@ class SidecarHostTest {
         assertEquals(SidecarHostState.NotSignedIn, sidecarHostStateOf("not_signed_in", "", ""))
         assertEquals(SidecarHostState.Paused, sidecarHostStateOf("paused", "", ""))
         assertEquals(SidecarHostState.Starting, sidecarHostStateOf("starting", "", ""))
+        assertEquals(SidecarHostState.SetUp(asked = false), sidecarHostStateOf("set_up", "", ""))
+        assertEquals(SidecarHostState.SetUp(asked = true), sidecarHostStateOf("set_up", "asked", ""))
+        assertEquals(SidecarHostState.Waiting(by = ""), sidecarHostStateOf("waiting", "", ""))
+        assertEquals(SidecarHostState.Waiting(by = "admin"), sidecarHostStateOf("waiting", "admin", ""))
         assertEquals(
             SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_NOT_PREVIEW, "words"),
             sidecarHostStateOf("unavailable", "not_preview", "words"),

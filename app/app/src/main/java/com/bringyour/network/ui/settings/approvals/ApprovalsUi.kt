@@ -110,7 +110,7 @@ internal data class ApprovalEvent(
 
 /** One of the old browser devices a cleanup removes. */
 @Immutable
-internal data class ApprovalOldDevice(val deviceId: String, val memberId: String, val admittedAtMillis: Long, val changedAtMillis: Long)
+internal data class ApprovalOldDevice(val deviceId: String, val memberId: String, val admittedAtMillis: Long)
 
 internal fun approvalsController(controller: SidecarApprovalsViewController) =
     object : KitController<SidecarApprovalsSnapshot, ApprovalsUi> {
@@ -176,7 +176,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     },
     onCount = detail.onCount,
     devices = sdkValues(detail.workers.len(), detail.workers::get) { device ->
-        ApprovalOldDevice(device.deviceId, device.memberId, device.admittedAtMillis, device.changedAtMillis)
+        ApprovalOldDevice(device.deviceId, device.memberId, device.admittedAtMillis)
     },
     asksPresence = detail.asksPresence,
     asksCompare = detail.asksCompare,
