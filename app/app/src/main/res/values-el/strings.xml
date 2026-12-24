@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Επισύναψη…</string>
     <string name="burner_attach_failed">Δεν ήταν δυνατή η επισύναψη ενός αρχείου. Δοκιμάστε ξανά.</string>
     <string name="burner_attach_files">Επισύναψη αρχείων (έως %1$s)</string>
+    <string name="burner_attach_missing">Δεν επισυνάφθηκε</string>
+    <string name="burner_attach_missing_help">Για να στείλετε το μήνυμα, αφαιρέστε κάθε αρχείο που δεν επισυνάφθηκε ή επισυνάψτε το ξανά.</string>
     <string name="burner_attach_not_sent">Δεν ήταν δυνατή η ανάγνωση ενός αρχείου. Αφαιρέστε το και επισυνάψτε το ξανά.</string>
     <string name="burner_attach_other_device">Μόνο %1$s μπορεί να στείλει αρχεία.</string>
     <string name="burner_attach_too_large">Το %1$s δεν επισυνάφθηκε. Όλα τα αρχεία μαζί μπορούν να είναι έως %2$s.</string>

@@ -449,6 +449,19 @@ class BurnerScreenshotTest : ScreenshotTest() {
         attachErrorName = "backup.zip",
     )
 
+    /** A message whose file was still being copied when the app closed. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeFileMissing() = window("burner-compose-file-missing-compact") {
+        Compose(
+            withFiles.copy(
+                files = listOf(ComposeFile("1", "lease.pdf", "PDF", 482_000), ComposeFile("missing:0:plan.pdf", "plan.pdf", missing = true)),
+                attachErrorId = "",
+                attachErrorName = "",
+                canSend = false,
+            ),
+        )
+    }
+
     @Composable
     private fun ManyRecipients() {
         Compose(

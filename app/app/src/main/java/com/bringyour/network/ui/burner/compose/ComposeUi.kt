@@ -107,6 +107,8 @@ internal data class ComposeFile(
     val format: String = "",
     val byteCount: Long = 0,
     val reading: Boolean = false,
+    // it was still being copied when the message was closed: it isn't in it, and has no size
+    val missing: Boolean = false,
 ) {
     override fun toString() = "ComposeFile"
 }
@@ -193,7 +195,7 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             canEdit = snapshot.canEdit,
             canDiscard = snapshot.canDiscard,
             leavesFiles = snapshot.leavesFiles,
-            files = sdkValues(snapshot.files.len(), snapshot.files::get) { ComposeFile(it.id, it.name, it.format, it.byteCount, it.reading) },
+            files = sdkValues(snapshot.files.len(), snapshot.files::get) { ComposeFile(it.id, it.name, it.format, it.byteCount, it.reading, it.missing) },
             fileMaxCount = snapshot.fileMaxCount.toInt(),
             filesMaxByteCount = snapshot.filesMaxByteCount,
             canAttach = snapshot.canAttach,

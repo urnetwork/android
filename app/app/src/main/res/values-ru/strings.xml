@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Прикрепление…</string>
     <string name="burner_attach_failed">Не удалось прикрепить файл. Повторите попытку.</string>
     <string name="burner_attach_files">Прикрепить файлы (до %1$s)</string>
+    <string name="burner_attach_missing">Не прикреплён</string>
+    <string name="burner_attach_missing_help">Чтобы отправить письмо, уберите каждый неприкреплённый файл или прикрепите его снова.</string>
     <string name="burner_attach_not_sent">Не удалось прочитать файл. Уберите его и прикрепите снова.</string>
     <string name="burner_attach_other_device">Отправлять файлы может только %1$s.</string>
     <string name="burner_attach_too_large">Файл %1$s не прикреплён. Все файлы вместе могут занимать до %2$s.</string>

@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Wird angehängt …</string>
     <string name="burner_attach_failed">Eine Datei konnte nicht angehängt werden. Versuche es noch einmal.</string>
     <string name="burner_attach_files">Dateien anhängen (bis %1$s)</string>
+    <string name="burner_attach_missing">Nicht angehängt</string>
+    <string name="burner_attach_missing_help">Entferne zum Senden jede Datei, die nicht angehängt ist, oder hänge sie noch einmal an.</string>
     <string name="burner_attach_not_sent">Eine Datei konnte nicht gelesen werden. Entferne sie und hänge sie noch einmal an.</string>
     <string name="burner_attach_other_device">Nur %1$s kann Dateien senden.</string>
     <string name="burner_attach_too_large">%1$s ist nicht angehängt. Alle Dateien zusammen dürfen bis zu %2$s groß sein.</string>

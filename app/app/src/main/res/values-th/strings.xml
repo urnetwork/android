@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">กำลังแนบ…</string>
     <string name="burner_attach_failed">แนบไฟล์หนึ่งไม่ได้ ลองอีกครั้ง</string>
     <string name="burner_attach_files">แนบไฟล์ (สูงสุด %1$s)</string>
+    <string name="burner_attach_missing">ยังไม่ได้แนบ</string>
+    <string name="burner_attach_missing_help">หากต้องการส่ง ให้นำไฟล์ที่ยังไม่ได้แนบออก หรือแนบใหม่</string>
     <string name="burner_attach_not_sent">อ่านไฟล์หนึ่งไม่ได้ นำออกแล้วแนบใหม่</string>
     <string name="burner_attach_other_device">มีเพียง %1$s เท่านั้นที่ส่งไฟล์ได้</string>
     <string name="burner_attach_too_large">ไม่ได้แนบ %1$s ไฟล์ทั้งหมดรวมกันได้ไม่เกิน %2$s</string>

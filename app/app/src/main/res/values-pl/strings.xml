@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Dołączanie…</string>
     <string name="burner_attach_failed">Nie udało się dołączyć pliku. Spróbuj ponownie.</string>
     <string name="burner_attach_files">Dołącz pliki (do %1$s)</string>
+    <string name="burner_attach_missing">Nie dołączono</string>
+    <string name="burner_attach_missing_help">Aby wysłać, usuń każdy niedołączony plik lub dołącz go ponownie.</string>
     <string name="burner_attach_not_sent">Nie udało się odczytać pliku. Usuń go i dołącz ponownie.</string>
     <string name="burner_attach_other_device">Pliki może wysyłać tylko %1$s.</string>
     <string name="burner_attach_too_large">Plik %1$s nie został dołączony. Wszystkie pliki razem mogą mieć do %2$s.</string>

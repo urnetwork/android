@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">첨부하는 중…</string>
     <string name="burner_attach_failed">첨부하지 못한 파일이 있습니다. 다시 시도하세요.</string>
     <string name="burner_attach_files">파일 첨부(최대 %1$s)</string>
+    <string name="burner_attach_missing">첨부되지 않음</string>
+    <string name="burner_attach_missing_help">보내려면 첨부되지 않은 파일을 삭제하거나 다시 첨부하세요.</string>
     <string name="burner_attach_not_sent">읽을 수 없는 파일이 있습니다. 삭제한 후 다시 첨부하세요.</string>
     <string name="burner_attach_other_device">%1$s에서만 파일을 보낼 수 있습니다.</string>
     <string name="burner_attach_too_large">%1$s 파일이 첨부되지 않았습니다. 모든 파일의 합계는 최대 %2$s입니다.</string>

@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Ajout en cours…</string>
     <string name="burner_attach_failed">Impossible de joindre un fichier. Réessayez.</string>
     <string name="burner_attach_files">Joindre des fichiers (%1$s max.)</string>
+    <string name="burner_attach_missing">Non joint</string>
+    <string name="burner_attach_missing_help">Pour envoyer, retirez chaque fichier non joint ou joignez-le à nouveau.</string>
     <string name="burner_attach_not_sent">Impossible de lire un fichier. Retirez-le et joignez-le à nouveau.</string>
     <string name="burner_attach_other_device">Seul %1$s peut envoyer des fichiers.</string>
     <string name="burner_attach_too_large">%1$s n’est pas joint. Tous les fichiers ensemble peuvent faire %2$s au maximum.</string>

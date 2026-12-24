@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">A anexar…</string>
     <string name="burner_attach_failed">Não foi possível anexar um ficheiro. Tente novamente.</string>
     <string name="burner_attach_files">Anexar ficheiros (até %1$s)</string>
+    <string name="burner_attach_missing">Não anexado</string>
+    <string name="burner_attach_missing_help">Para enviar, remova cada ficheiro que não esteja anexado ou anexe-o novamente.</string>
     <string name="burner_attach_not_sent">Não foi possível ler um ficheiro. Remova-o e anexe-o novamente.</string>
     <string name="burner_attach_other_device">Só %1$s pode enviar ficheiros.</string>
     <string name="burner_attach_too_large">%1$s não foi anexado. Todos os ficheiros juntos podem ter até %2$s.</string>

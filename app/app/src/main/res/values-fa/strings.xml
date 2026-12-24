@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">در حال پیوست…</string>
     <string name="burner_attach_failed">یک فایل پیوست نشد. دوباره امتحان کنید.</string>
     <string name="burner_attach_files">پیوست فایل (تا %1$s)</string>
+    <string name="burner_attach_missing">پیوست نشده</string>
+    <string name="burner_attach_missing_help">برای ارسال، هر فایلی را که پیوست نشده بردارید یا دوباره پیوست کنید.</string>
     <string name="burner_attach_not_sent">یک فایل خوانده نشد. آن را بردارید و دوباره پیوست کنید.</string>
     <string name="burner_attach_other_device">فقط %1$s می‌تواند فایل بفرستد.</string>
     <string name="burner_attach_too_large">%1$s پیوست نشد. همه فایل‌ها با هم حداکثر %2$s می‌توانند باشند.</string>

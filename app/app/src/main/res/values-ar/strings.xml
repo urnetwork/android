@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">جارٍ الإرفاق…</string>
     <string name="burner_attach_failed">تعذّر إرفاق ملف. حاول مرة أخرى.</string>
     <string name="burner_attach_files">إرفاق ملفات (حتى %1$s)</string>
+    <string name="burner_attach_missing">غير مرفق</string>
+    <string name="burner_attach_missing_help">للإرسال، أزل كل ملف غير مرفق أو أرفقه مرة أخرى.</string>
     <string name="burner_attach_not_sent">تعذّرت قراءة ملف. أزله وأرفقه مرة أخرى.</string>
     <string name="burner_attach_other_device">يمكن لـ %1$s فقط إرسال الملفات.</string>
     <string name="burner_attach_too_large">لم يُرفق %1$s. الحد الأقصى لجميع الملفات معًا هو %2$s.</string>

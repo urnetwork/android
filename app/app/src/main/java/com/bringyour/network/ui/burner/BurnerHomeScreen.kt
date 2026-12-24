@@ -322,7 +322,8 @@ private fun KitColumnScope.mail(
                 }
                 IndexerRow(ui, open)
             }
-            FirstSuggestion(burner = true, used = ui.create == null, toCreate)
+            // neither while it isn't known yet whether the person has an address
+            if (ui.create != null || ui.canAddInbox) FirstSuggestion(burner = true, used = ui.canAddInbox, toCreate)
         }
     }
     if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount + ui.loginCount) == KitTier.Large) {

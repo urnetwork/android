@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">अटैच हो रही है…</string>
     <string name="burner_attach_failed">एक फ़ाइल अटैच नहीं हो सकी। फिर से कोशिश करें।</string>
     <string name="burner_attach_files">फ़ाइलें अटैच करें (%1$s तक)</string>
+    <string name="burner_attach_missing">अटैच नहीं है</string>
+    <string name="burner_attach_missing_help">भेजने के लिए, जो फ़ाइल अटैच नहीं है उसे हटाएँ या फिर से अटैच करें।</string>
     <string name="burner_attach_not_sent">एक फ़ाइल पढ़ी नहीं जा सकी। उसे हटाकर फिर से अटैच करें।</string>
     <string name="burner_attach_other_device">केवल %1$s फ़ाइलें भेज सकता है।</string>
     <string name="burner_attach_too_large">%1$s अटैच नहीं हुई। सभी फ़ाइलें मिलाकर %2$s तक हो सकती हैं।</string>

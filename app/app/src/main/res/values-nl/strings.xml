@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Bijvoegen…</string>
     <string name="burner_attach_failed">Een bestand kon niet worden bijgevoegd. Probeer het opnieuw.</string>
     <string name="burner_attach_files">Bestanden bijvoegen (tot %1$s)</string>
+    <string name="burner_attach_missing">Niet bijgevoegd</string>
+    <string name="burner_attach_missing_help">Verwijder elk bestand dat niet is bijgevoegd of voeg het opnieuw bij om te verzenden.</string>
     <string name="burner_attach_not_sent">Een bestand kon niet worden gelezen. Verwijder het en voeg het opnieuw bij.</string>
     <string name="burner_attach_other_device">Alleen %1$s kan bestanden verzenden.</string>
     <string name="burner_attach_too_large">%1$s is niet bijgevoegd. Alle bestanden samen mogen tot %2$s groot zijn.</string>

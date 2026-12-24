@@ -188,8 +188,17 @@ class BurnerWiringTest {
         assertEquals(listOf("compose/ComposeScreen.kt"), using(Regex("""\.attachCopy\(|\.attachFile\(""")))
         assertTrue(screen.contains("rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments())"))
         assertTrue(screen.contains("enabled = ui.canSend && !picks.busy"))
+        // a file that isn't in the message is a row of its own, and Send says what it waits for
+        val files = source("compose/ComposeFiles.kt")
+        assertTrue(files.contains("file.missing -> stringResource(R.string.burner_attach_missing)"))
+        assertTrue(files.contains("ui.files.any { it.missing } -> stringResource(R.string.burner_attach_missing_help)"))
         // how much a message takes is on the button, before a file is chosen
         assertTrue(source("compose/ComposeFiles.kt").contains("R.string.burner_attach_files, Formatter.formatShortFileSize(context, ui.filesMaxByteCount)"))
+    }
+
+    @Test
+    fun setUpBurnerIsDoneOnlyOnceThePersonHasAnAddress() {
+        assertTrue(source("BurnerHomeScreen.kt").contains("if (ui.create != null || ui.canAddInbox) FirstSuggestion(burner = true, used = ui.canAddInbox, toCreate)"))
     }
 
     @Test

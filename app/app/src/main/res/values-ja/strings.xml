@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">添付しています…</string>
     <string name="burner_attach_failed">添付できなかったファイルがあります。もう一度お試しください。</string>
     <string name="burner_attach_files">ファイルを添付（最大 %1$s）</string>
+    <string name="burner_attach_missing">添付されていません</string>
+    <string name="burner_attach_missing_help">送信するには、添付されていないファイルを削除するか、もう一度添付してください。</string>
     <string name="burner_attach_not_sent">読み取れないファイルがあります。削除してからもう一度添付してください。</string>
     <string name="burner_attach_other_device">ファイルを送信できるのは %1$s だけです。</string>
     <string name="burner_attach_too_large">%1$s は添付されていません。すべてのファイルの合計は最大 %2$s です。</string>

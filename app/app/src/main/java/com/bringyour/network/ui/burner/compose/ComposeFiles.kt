@@ -70,7 +70,11 @@ internal fun AttachedFiles(ui: ComposeUi, actions: ComposeActions) {
         for (file in ui.files) {
             KitRow(
                 title = file.name,
-                supporting = if (file.reading) null else kitFacts(file.format.ifEmpty { null }, Formatter.formatShortFileSize(context, file.byteCount)),
+                supporting = when {
+                    file.reading -> null
+                    file.missing -> stringResource(R.string.burner_attach_missing)
+                    else -> kitFacts(file.format.ifEmpty { null }, Formatter.formatShortFileSize(context, file.byteCount))
+                },
                 end = when {
                     file.reading -> KitEnd.Busy(stringResource(R.string.burner_attach_adding))
                     ui.locked -> KitEnd.None
@@ -82,7 +86,7 @@ internal fun AttachedFiles(ui: ComposeUi, actions: ComposeActions) {
     }
 }
 
-/** Why the last file isn't attached. */
+/** Why the last file isn't attached, and what Send waits for. */
 @Composable
 internal fun AttachLines(ui: ComposeUi, picks: ComposePicks) {
     val context = LocalContext.current
@@ -91,6 +95,7 @@ internal fun AttachLines(ui: ComposeUi, picks: ComposePicks) {
             stringResource(R.string.burner_attach_too_large, ui.attachErrorName, Formatter.formatShortFileSize(context, ui.filesMaxByteCount))
         ui.attachErrorId == Sdk.SidecarMailAttachTooMany -> stringResource(R.string.burner_attach_too_many, ui.attachErrorName, ui.fileMaxCount)
         ui.attachErrorId.isNotEmpty() || picks.failed -> stringResource(R.string.burner_attach_failed)
+        ui.files.any { it.missing } -> stringResource(R.string.burner_attach_missing_help)
         else -> return
     }
     Column(Modifier.padding(bottom = KitSpace.s)) { Text(words, style = KitType.detail, color = KitTone.Danger.text) }

@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">正在添加…</string>
     <string name="burner_attach_failed">有文件无法添加。请重试。</string>
     <string name="burner_attach_files">添加附件（最大 %1$s）</string>
+    <string name="burner_attach_missing">未添加</string>
+    <string name="burner_attach_missing_help">要发送，请移除未添加的文件，或重新添加。</string>
     <string name="burner_attach_not_sent">有文件无法读取。请移除后重新添加。</string>
     <string name="burner_attach_other_device">只有 %1$s 可以发送文件。</string>
     <string name="burner_attach_too_large">%1$s 未添加。所有文件合计最大为 %2$s。</string>

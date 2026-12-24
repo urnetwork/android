@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Ekleniyor…</string>
     <string name="burner_attach_failed">Bir dosya eklenemedi. Tekrar deneyin.</string>
     <string name="burner_attach_files">Dosya ekle (en fazla %1$s)</string>
+    <string name="burner_attach_missing">Eklenmedi</string>
+    <string name="burner_attach_missing_help">Göndermek için eklenmeyen her dosyayı kaldırın veya yeniden ekleyin.</string>
     <string name="burner_attach_not_sent">Bir dosya okunamadı. Kaldırıp yeniden ekleyin.</string>
     <string name="burner_attach_other_device">Yalnızca %1$s dosya gönderebilir.</string>
     <string name="burner_attach_too_large">%1$s eklenmedi. Tüm dosyalar birlikte en fazla %2$s olabilir.</string>

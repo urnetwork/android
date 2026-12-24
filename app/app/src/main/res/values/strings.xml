@@ -949,6 +949,8 @@
     <string name="burner_attach_adding">Attaching…</string>
     <string name="burner_attach_failed">A file couldn’t be attached. Try again.</string>
     <string name="burner_attach_files">Attach files (up to %1$s)</string>
+    <string name="burner_attach_missing">Not attached</string>
+    <string name="burner_attach_missing_help">To send, remove each file that isn’t attached, or attach it again.</string>
     <string name="burner_attach_not_sent">A file couldn’t be read. Remove it and attach it again.</string>
     <string name="burner_attach_other_device">Only %1$s can send files.</string>
     <string name="burner_attach_too_large">%1$s isn’t attached. All files together can be up to %2$s.</string>

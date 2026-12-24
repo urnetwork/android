@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Inaambatisha…</string>
     <string name="burner_attach_failed">Faili moja haikuweza kuambatishwa. Jaribu tena.</string>
     <string name="burner_attach_files">Ambatisha faili (hadi %1$s)</string>
+    <string name="burner_attach_missing">Haijaambatishwa</string>
+    <string name="burner_attach_missing_help">Ili kutuma, ondoa kila faili ambayo haijaambatishwa au uiambatishe tena.</string>
     <string name="burner_attach_not_sent">Faili moja haikuweza kusomwa. Iondoe kisha uiambatishe tena.</string>
     <string name="burner_attach_other_device">Ni %1$s pekee inayoweza kutuma faili.</string>
     <string name="burner_attach_too_large">%1$s haijaambatishwa. Faili zote pamoja zinaweza kuwa hadi %2$s.</string>

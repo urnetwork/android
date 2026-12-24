@@ -905,6 +905,8 @@
     <string name="burner_attach_adding">Připojování…</string>
     <string name="burner_attach_failed">Soubor se nepodařilo připojit. Zkuste to znovu.</string>
     <string name="burner_attach_files">Připojit soubory (max. %1$s)</string>
+    <string name="burner_attach_missing">Nepřipojeno</string>
+    <string name="burner_attach_missing_help">Chcete-li e-mail odeslat, odeberte každý nepřipojený soubor nebo ho připojte znovu.</string>
     <string name="burner_attach_not_sent">Soubor se nepodařilo načíst. Odeberte ho a připojte znovu.</string>
     <string name="burner_attach_other_device">Soubory může posílat jen %1$s.</string>
     <string name="burner_attach_too_large">Soubor %1$s není připojen. Všechny soubory dohromady mohou mít nejvýš %2$s.</string>
