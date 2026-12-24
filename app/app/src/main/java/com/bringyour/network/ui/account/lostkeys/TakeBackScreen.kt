@@ -43,8 +43,9 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
     // the way is gone: why stands in place of the page
     val gone = ui?.errorId?.takeIf { it.isNotEmpty() }?.let { stringResource(takeBackError(it)) }.orEmpty()
     KitScreen(title = stringResource(R.string.take_back_title), onBack = onBack) {
+        val words = pageWords(read, host, empty = gone, failed = stringResource(R.string.load_failed))
         KitColumn {
-            read(read.shown, pageWords(read, host, empty = gone, failed = stringResource(R.string.load_failed)), onRetry = actions::refresh, skeletonRows = 2) {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
                 block("loses") {
                     Text(

@@ -3330,6 +3330,15 @@ class MainApplication : Application(), Configuration.Provider {
         return true
     }
 
+    /**
+     * The server deleted [networkId], as the person confirmed on this phone,
+     * so what the phone keeps of it goes too. Before [signedOutDevice] signs
+     * out, and never under a sign-in made since. Main thread.
+     */
+    internal fun eraseDeletedNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
+        if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
+    }
+
     private val signOutScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
 
     /** The question before a sign-out, and the way out of the network (ui/account/signout). Main thread. */
@@ -3344,15 +3353,6 @@ class MainApplication : Application(), Configuration.Provider {
             if (signedOutDevice == null) logout() else if (!logout(signedOutDevice)) return@begin
             openSignInScreen()
         }
-    }
-
-    /**
-     * The server deleted [networkId], as the person confirmed on this phone,
-     * so what the phone keeps of it goes too. Before [signedOutDevice] signs
-     * out, and never under a sign-in made since. Main thread.
-     */
-    internal fun eraseDeletedNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
-        if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
     }
 
     /** The server committed this exact Team deletion. The Owner's account still exists. */
