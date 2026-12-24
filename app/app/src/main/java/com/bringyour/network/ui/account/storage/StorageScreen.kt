@@ -266,6 +266,7 @@ private fun storageAbout(ui: StorageUi?): List<String> {
     val aws = where.cloudId == Sdk.SidecarStorageCloudAws
     val ends = where.endsAtMillis.takeIf { it != 0L } ?: where.graceEndsAtMillis
     return listOfNotNull(
+        if (ui.joinedAfterStartOver) stringResource(R.string.storage_start_joined, pageName(where.holderName)) else null,
         when (where.id) {
             Sdk.SidecarStorageWhereHosted -> stringResource(R.string.storage_hosted_line)
             Sdk.SidecarStorageWhereIsland ->

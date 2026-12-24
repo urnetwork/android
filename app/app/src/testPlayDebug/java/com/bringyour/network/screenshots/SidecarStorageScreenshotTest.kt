@@ -306,7 +306,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
     fun oldStorageAndAnotherPersons() = draw("storage-old-compact-large-font") {
         Storage(
-            storage,
+            storage.copy(joinedAfterStartOver = true),
             left = listOf(
                 LeftStorage("a", AT, Sdk.SidecarKeptStorageStartOver, canUse = true, oldSidecarId = "old", byteCount = 3_400_000_000),
                 LeftStorage(

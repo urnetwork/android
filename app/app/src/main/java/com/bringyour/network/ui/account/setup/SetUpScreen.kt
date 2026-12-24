@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
@@ -259,13 +259,15 @@ private fun KitColumnScope.words(ui: SetUpUi) {
 @Composable
 private fun SetUpWordList(words: List<String>) {
     val columns = if (LocalDensity.current.fontScale < LARGE_TEXT) 2 else 1
+    // two digits' width, which grows with the text: the words stay in line
+    val numbers = with(LocalDensity.current) { 24.sp.toDp() }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.l)) {
             words.withIndex().chunked((words.size + columns - 1) / columns).forEach { part ->
                 Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, Arrangement.spacedBy(KitSpace.s)) {
                     for ((index, word) in part) {
                         Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(KitSpace.s)) {
-                            Text("${index + 1}", style = KitType.body, color = TextMuted, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = 24.dp))
+                            Text("${index + 1}", style = KitType.body, color = TextMuted, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = numbers))
                             Text(word, style = KitType.body, color = TextPrimary)
                         }
                     }
