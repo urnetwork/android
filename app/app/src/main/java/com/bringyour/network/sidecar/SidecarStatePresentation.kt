@@ -54,6 +54,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
             SidecarHostState.UNAVAILABLE_NOT_PREVIEW -> R.string.sidecar_state_not_preview
             SidecarHostState.UNAVAILABLE_ENROLL_REFUSED -> R.string.sidecar_state_enroll_refused
             SidecarHostState.UNAVAILABLE_NO_CONNECTION -> R.string.sidecar_state_no_connection
+            SidecarHostState.UNAVAILABLE_NO_ANSWER -> R.string.sidecar_state_no_answer
             SidecarHostState.UNAVAILABLE_KEYSTORE_FAILED -> R.string.sidecar_state_keystore_failed
             SidecarHostState.UNAVAILABLE_OPEN_FAILED -> R.string.sidecar_state_open_failed
             SidecarHostState.UNAVAILABLE_PERSON_UNKNOWN -> R.string.sidecar_state_not_signed_in

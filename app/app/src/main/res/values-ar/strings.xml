@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">مرشد × %1$d</string>
     <string name="amp_mentor_line">أقرن هذا النموذج بنموذج أقوى. يساعد الوكيل عند التعثر ويفحص العمل قبل تسليمه بتكلفة قليلة.</string>
     <string name="amp_no_mentor">بلا مرشد</string>
+    <string name="amp_none_found">لا شيء من المحفوظ في الذاكرة يطابق «%1$s».</string>
     <string name="amp_nothing_remembered">لا شيء في الذاكرة بعد</string>
     <string name="amp_parallel">محاولات متوازية</string>
     <string name="amp_parallel_line">عند البرمجة يجرّب عدة طرق معًا ويحتفظ بالناجحة.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">ليس داخل TEE: يمكن للمزوّد قراءة هذا</string>
     <string name="bot_run_badge_provider">مزوّد موثوق</string>
     <string name="bot_run_badge_tee">داخل TEE</string>
+    <string name="bot_run_badge_tee_holder">داخل TEE، الحائز معروف</string>
     <string name="bot_run_carries_on">يواصل الوكيل العمل في هذه الأثناء.</string>
     <string name="bot_run_compact">ضغط</string>
     <string name="bot_run_compact_context">السياق المستخدم: %1$s من %2$s رمز</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">الطلب كاملًا</string>
     <string name="delivery_review_blocker">مشكلة تمنع التسليم</string>
     <string name="delivery_review_check">المراجع · تحقق واحد</string>
+    <string name="delivery_review_criterion">ما تم فحصه</string>
     <string name="delivery_review_dont_send">عدم الإرسال</string>
+    <string name="delivery_review_evidence">ما يستند إليه</string>
     <string name="delivery_review_failed">لم يجتز المراجعة</string>
     <string name="delivery_review_major">مشكلة كبيرة</string>
     <string name="delivery_review_minor">ملاحظة بسيطة</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">القرار</string>
     <string name="private_dns_open_settings">فتح إعدادات الشبكة</string>
     <string name="private_dns_strict_notice">تم ضبط DNS الخاص على %1$s. يرسل Android طلبات الأسماء إليه مباشرةً بدلاً من المرور عبر URnetwork. إذا توقفت المواقع عن التحميل، فاضبط DNS الخاص على «تلقائي».</string>
+    <string name="private_egress_direct">يتصل بالإنترنت مباشرة</string>
+    <string name="private_egress_network">يتصل بالإنترنت عبر URnetwork</string>
+    <string name="private_egress_none">بلا اتصال بالإنترنت</string>
     <string name="private_ended">لم يُرسل شيء</string>
     <string name="private_ended_check">لم ينجح التحقق على هذا الجهاز. يمكن لوكيلك أن يطلب مرة أخرى.</string>
     <string name="private_ended_late">انتهت مهلة الطلب. يمكن لوكيلك أن يطلب مرة أخرى.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">يتبع إعدادك الافتراضي</string>
     <string name="programs_goal">الهدف</string>
+    <string name="programs_graph">إظهار المخطط</string>
     <string name="programs_group_needs_you">يحتاج إلى تدخلك</string>
     <string name="programs_group_not_running">ليست قيد التشغيل</string>
     <string name="programs_hourly">كل ساعة</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">مسح رمز QR</string>
     <string name="search_apps_placeholder">البحث في التطبيقات</string>
     <string name="search_exit_locations_placeholder">ابحث عن البلدان والمناطق والمدن</string>
+    <string name="search_none_found">لا شيء يطابق «%1$s».</string>
     <string name="search_placeholder">البحث في جميع المواقع</string>
     <string name="secure_your_account">أمّن حسابك</string>
     <string name="see_world_content">شاهد كل\nمحتوى\nالعالم</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">تعذّر فتح مفاتيح هذا الجهاز لهذه الشبكة</string>
     <string name="sidecar_state_keystore_lost">فقد هذا الجهاز مفاتيحه لهذه الشبكة</string>
     <string name="sidecar_state_locked">افتح قفل هذا الجهاز لاستخدام هذه الميزة</string>
+    <string name="sidecar_state_no_answer">لم يستجب الخادم. ستُعاد المحاولة تلقائيًا.</string>
     <string name="sidecar_state_no_connection">لا يوجد اتصال. سيُستكمل الإعداد فور عودتك إلى الإنترنت.</string>
     <string name="sidecar_state_not_preview">غير متاح لهذه الشبكة بعد</string>
     <string name="sidecar_state_not_signed_in">سجّل الدخول لاستخدام هذه الميزة</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">هل تريد مسح سجلك أيضًا؟</string>
     <string name="support_exposed">ما قد ينكشف</string>
     <string name="support_first_title">قبل رسالتك الأولى</string>
+    <string name="support_form_goes_to">يصل هذا إلى فريق URnetwork مع ما فشل على هذا الجهاز. لا تظهر الردود هنا. للحصول على رد، راسل support@ur.io.</string>
+    <string name="support_form_offline">أنت غير متصل. تبقى رسالتك هنا حتى ترسلها.</string>
     <string name="support_image_refused">تعذّر إرفاق لقطة شاشة</string>
     <string name="support_item_actions">إجراءات #%1$s</string>
     <string name="support_no_matches">لا توجد رسائل مطابقة.</string>

@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">मार्गदर्शक × %1$d</string>
     <string name="amp_mentor_line">इसे एक अधिक शक्तिशाली मॉडल से जोड़ें। यह कम खर्च में एजेंट के अटकने पर मदद करता है और सौंपने से पहले काम जाँचता है।</string>
     <string name="amp_no_mentor">कोई मार्गदर्शक नहीं</string>
+    <string name="amp_none_found">“%1$s” से मेल खाती कोई याद रखी गई चीज़ नहीं है।</string>
     <string name="amp_nothing_remembered">अभी कुछ भी याद नहीं रखा गया है</string>
     <string name="amp_parallel">समानांतर प्रयास</string>
     <string name="amp_parallel_line">कोडिंग में एक साथ कई तरीके आज़माकर सफल तरीका रखता है।</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">TEE में नहीं: प्रदाता इसे पढ़ सकता है</string>
     <string name="bot_run_badge_provider">विश्वसनीय प्रदाता</string>
     <string name="bot_run_badge_tee">TEE में</string>
+    <string name="bot_run_badge_tee_holder">TEE में, धारक ज्ञात</string>
     <string name="bot_run_carries_on">इस बीच एजेंट काम जारी रखे हुए है।</string>
     <string name="bot_run_compact">संक्षिप्त करें</string>
     <string name="bot_run_compact_context">उपयोग में संदर्भ: %2$s में से %1$s टोकन</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">पूरा अनुरोध</string>
     <string name="delivery_review_blocker">डिलीवरी रोकने वाली समस्या</string>
     <string name="delivery_review_check">समीक्षक · 1 जाँच</string>
+    <string name="delivery_review_criterion">क्या जाँचा गया</string>
     <string name="delivery_review_dont_send">न भेजें</string>
+    <string name="delivery_review_evidence">इसका आधार</string>
     <string name="delivery_review_failed">समीक्षा में असफल</string>
     <string name="delivery_review_major">गंभीर समस्या</string>
     <string name="delivery_review_minor">मामूली टिप्पणी</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">फ़ैसला</string>
     <string name="private_dns_open_settings">नेटवर्क सेटिंग खोलें</string>
     <string name="private_dns_strict_notice">निजी DNS %1$s पर सेट है. Android, URnetwork के बजाय सीधे वहीं लुकअप भेजता है. अगर साइटें लोड होना बंद हो जाएं, तो निजी DNS को Automatic पर सेट करें.</string>
+    <string name="private_egress_direct">सीधे इंटरनेट से जुड़ता है</string>
+    <string name="private_egress_network">URnetwork के ज़रिए इंटरनेट से जुड़ता है</string>
+    <string name="private_egress_none">इंटरनेट की पहुँच नहीं</string>
     <string name="private_ended">कुछ नहीं भेजा गया</string>
     <string name="private_ended_check">इस डिवाइस पर जाँच सफल नहीं हुई। आपका एजेंट फिर से माँग सकता है।</string>
     <string name="private_ended_late">अनुरोध का समय समाप्त हो गया। आपका एजेंट फिर से माँग सकता है।</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">आपके डिफ़ॉल्ट के अनुसार</string>
     <string name="programs_goal">लक्ष्य</string>
+    <string name="programs_graph">आरेख दिखाएँ</string>
     <string name="programs_group_needs_you">आपका ध्यान चाहिए</string>
     <string name="programs_group_not_running">नहीं चल रहे</string>
     <string name="programs_hourly">हर घंटे</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">QR कोड स्कैन करें</string>
     <string name="search_apps_placeholder">ऐप्स खोजें</string>
     <string name="search_exit_locations_placeholder">देश, क्षेत्र और शहर खोजें</string>
+    <string name="search_none_found">“%1$s” से मेल खाता कुछ नहीं मिला।</string>
     <string name="search_placeholder">सभी स्थानों पर खोजें</string>
     <string name="secure_your_account">अपना खाता सुरक्षित करें</string>
     <string name="see_world_content">दुनिया की सभी\nसामग्री देखें</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">इस नेटवर्क के लिए इस डिवाइस की कुंजियाँ खोली नहीं जा सकतीं</string>
     <string name="sidecar_state_keystore_lost">इस डिवाइस ने इस नेटवर्क के लिए अपनी कुंजियाँ खो दी हैं</string>
     <string name="sidecar_state_locked">इसका उपयोग करने के लिए यह डिवाइस अनलॉक करें</string>
+    <string name="sidecar_state_no_answer">सर्वर ने जवाब नहीं दिया। अपने-आप दोबारा कोशिश होगी।</string>
     <string name="sidecar_state_no_connection">कोई कनेक्शन नहीं है। आपके फिर से ऑनलाइन होते ही सेटअप जारी रहेगा।</string>
     <string name="sidecar_state_not_preview">इस नेटवर्क के लिए अभी उपलब्ध नहीं है</string>
     <string name="sidecar_state_not_signed_in">इसका उपयोग करने के लिए साइन इन करें</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">अपना रिकॉर्ड भी मिटाएँ?</string>
     <string name="support_exposed">उजागर हो सकता है</string>
     <string name="support_first_title">आपके पहले संदेश से पहले</string>
+    <string name="support_form_goes_to">यह URnetwork टीम के पास जाता है, साथ में यह जानकारी भी कि इस डिवाइस पर क्या विफल हुआ। जवाब यहाँ नहीं दिखते। जवाब पाने के लिए support@ur.io पर ईमेल करें।</string>
+    <string name="support_form_offline">आप ऑफ़लाइन हैं। भेजे जाने तक आपका संदेश यहीं रहेगा।</string>
     <string name="support_image_refused">एक स्क्रीनशॉट नहीं जोड़ा जा सका</string>
     <string name="support_item_actions">#%1$s के लिए कार्रवाइयाँ</string>
     <string name="support_no_matches">कोई मेल खाता संदेश नहीं।</string>

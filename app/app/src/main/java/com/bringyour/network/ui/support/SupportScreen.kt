@@ -17,6 +17,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -77,8 +78,9 @@ internal interface SupportActions {
     fun refresh() = Unit
     fun older() = Unit
     fun newer() = Unit
-    fun newest() = Unit
     fun atNewest(at: Boolean) = Unit
+    fun visible(firstKey: String, lastKey: String) = Unit
+    fun unread() = Unit
     fun filter(statusId: String) = Unit
     fun search(query: String) = Unit
     fun seen(key: String) = Unit
@@ -119,8 +121,9 @@ private class SupportCalls(private val viewModel: SupportViewModel, private val 
     override fun refresh() = call { refresh() }
     override fun older() = call { loadOlder() }
     override fun newer() = call { loadNewer() }
-    override fun newest() = call { showNewest() }
     override fun atNewest(at: Boolean) = call { setAtNewest(at) }
+    override fun visible(firstKey: String, lastKey: String) = call { setVisible(firstKey, lastKey) }
+    override fun unread() = call { showUnread() }
     override fun filter(statusId: String) = call { setFilter(statusId) }
     override fun search(query: String) = call { search(query) }
     override fun seen(key: String) = call { markSeen(key) }
@@ -165,6 +168,13 @@ internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = h
         onStopOrDispose { viewModel.setShowing(false) }
     }
     val host by viewModel.hostState.collectAsState()
+    val help by viewModel.help.collectAsState()
+    if (help.reasonId.isNotEmpty()) {
+        val form = viewModel.form.shown()
+        LaunchedEffect(viewModel.form.controller, form?.draftVersion) { if (form != null) viewModel.take(form) }
+        SupportFormFrame(form, host, viewModel.field, viewModel::typeForm, viewModel::sendForm)
+        return
+    }
     val ui = viewModel.support.shown()
     val rate by rememberUpdatedState(openRate)
     val actions = remember(viewModel) { SupportCalls(viewModel) { rate() } }
@@ -208,11 +218,6 @@ internal fun SupportFrame(
                 SupportComposer(
                     ui, field, actions,
                     onNotice = { sheet = SupportSheet.Notice },
-                    onNewest = {
-                        state.follow()
-                        actions.newest()
-                    },
-                    showsNewest = !state.following,
                 )
             }
         },
@@ -221,7 +226,13 @@ internal fun SupportFrame(
     }
 
     if (ui == null) return
-    SeeReplies(ui.rows.rows, state, actions)
+    SeeRows(ui.rows.rows, state, actions)
+    // a version that was there when the page came was followed before, and a new controller counts from 0
+    var arrived by rememberSaveable { mutableLongStateOf(ui.scrollVersion) }
+    LaunchedEffect(ui.scrollVersion) {
+        if (arrived != ui.scrollVersion && ui.scrollVersion != 0L) state.show(ui.scrollKey)
+        arrived = ui.scrollVersion
+    }
     when {
         ui.bundle != null -> SupportBundleSheet(ui.bundle, actions)
         ui.attachOpen -> SupportAttachSheet(ui, picking, actions)
@@ -256,17 +267,24 @@ internal fun SupportFrame(
     }
 }
 
-/** Tells which unread replies are in view, by where the list stands: it also makes rows ready that nobody sees yet. */
+/**
+ * Tells the first and the last row in view, and which unread replies are among
+ * them, by where the list stands: it also makes rows ready that nobody sees yet.
+ */
 @Composable
-private fun SeeReplies(rows: List<SupportRow>, state: KitWindowState, actions: SupportActions) {
+private fun SeeRows(rows: List<SupportRow>, state: KitWindowState, actions: SupportActions) {
     val seen by remember(rows, state) {
-        val unread = rows.filter { it.unread }.map { it.key }.toSet()
+        val unread = rows.associate { it.key to it.unread }
         derivedStateOf {
-            if (unread.isEmpty()) emptyList() else state.list.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.filter(unread::contains)
+            val visible = state.list.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.filter(unread::containsKey)
+            SeenRows(visible.firstOrNull().orEmpty(), visible.lastOrNull().orEmpty(), visible.filter { unread[it] == true })
         }
     }
-    LaunchedEffect(seen) { seen.forEach(actions::seen) }
+    LaunchedEffect(seen.firstKey, seen.lastKey) { actions.visible(seen.firstKey, seen.lastKey) }
+    LaunchedEffect(seen.unread) { seen.unread.forEach(actions::seen) }
 }
+
+private data class SeenRows(val firstKey: String, val lastKey: String, val unread: List<String>)
 
 @Composable
 private fun SupportConversation(

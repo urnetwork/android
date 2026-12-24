@@ -132,25 +132,30 @@ internal fun <C : Any, S : Any> sidecarPage(
 /**
  * The page over a controller that needs the app's Api and no Sidecar, as
  * joining a Team does (TM2): it opens for whoever is signed in, whatever their
- * Sidecar's state, and nothing of it stays past their sign-in.
+ * Sidecar's state, and nothing of it stays past their sign-in. One that isn't
+ * always there is open while [wanted] says so.
  */
 internal fun <C : Any, S : Any> ViewModel.apiPage(
     devices: DeviceManager,
     open: (Api) -> C?,
     adapt: (C) -> KitController<*, S>,
+    wanted: StateFlow<Boolean> = MutableStateFlow(true),
 ): SidecarPage<*, C, S> = SidecarPage(
     scope = viewModelScope,
     // it keeps nothing, so no state of a host counts
     host = MutableStateFlow(SidecarHostState.Online),
     forgets = MutableStateFlow(false),
     signIns = emptyFlow(),
-    changes = callbackFlow {
-        val remove = devices.addDeviceChangeListener { trySend(Unit) }
-        send(Unit)
-        awaitClose(remove)
-    },
+    changes = combine(
+        callbackFlow {
+            val remove = devices.addDeviceChangeListener { trySend(Unit) }
+            send(Unit)
+            awaitClose(remove)
+        },
+        wanted,
+    ) { _, _ -> },
     signedIn = {
-        devices.device?.let { device ->
+        devices.device?.takeIf { wanted.value }?.let { device ->
             PageSignIn(session = device, signIn = "", network = "", enrollment = 0, member = "", handles = device)
         }
     },

@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.support
 
 import com.bringyour.network.QuickConnectActivity
+import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -81,6 +83,60 @@ class SupportWiringTest {
         assertTrue(line.contains("Text(notice.summary,"))
         assertTrue(line.contains("if (notice.changed)"))
         assertFalse(line.contains("maxLines"))
+    }
+
+    @Test
+    fun theUnreadLinkLeadsWhereTheSdkSays() {
+        val composer = between(source("ui/support/SupportComposer.kt"), "internal fun SupportComposer(", "\n}\n")
+        // whether there is a link, and which way it points, is the sdk's to say
+        assertTrue(composer.contains("if (ui.unreadWay.isNotEmpty()) {"))
+        assertTrue(composer.contains("onClick = actions::unread,"))
+        val screen = source("ui/support/SupportScreen.kt")
+        assertTrue(screen.contains("override fun unread() = call { showUnread() }"))
+        assertTrue(screen.contains("state.show(ui.scrollKey)"))
+        assertTrue(screen.contains("actions.visible(seen.firstKey, seen.lastKey)"))
+    }
+
+    @Test
+    fun withoutASidecarTheTabHasTheFormAndOneMessageGoesBetweenThem() {
+        val screen = between(source("ui/support/SupportScreen.kt"), "internal fun SupportScreen(", "\n}\n")
+        // the sdk's host decides which of the two it is
+        val formShown = between(screen, "if (help.reasonId.isNotEmpty()) {", "\n    }\n")
+        assertTrue(formShown.contains("SupportFormFrame(form, host, viewModel.field, viewModel::typeForm, viewModel::sendForm)"))
+        val model = source("ui/support/SupportViewModel.kt")
+        assertTrue(model.contains("wanted = wantsForm,"))
+        // each controller leaves its message as it ends, and the next one is given it
+        assertTrue(model.contains("supportController(it, ::keep)"))
+        assertTrue(model.contains("supportFormController(it, ::keep)"))
+        for (controller in listOf("SupportUi.kt", "SupportForm.kt")) {
+            assertTrue(controller, source("ui/support/$controller").contains("closing(controller.save())\n            controller.close()"))
+        }
+        // a conversation that is still open keeps nothing of what the form has
+        assertTrue(between(model, "private suspend fun handOver()", "\n    }\n").contains("chat.handOver()"))
+        // the text of one that ends leaves the field, so that the next person finds none of it
+        assertTrue(between(model, "private fun keep(", "\n    }\n").contains("field = TextFieldValue()"))
+    }
+
+    @Test
+    fun theFormShowsWhatGoesWithTheMessageAboveTheField() {
+        val foot = between(source("ui/support/SupportForm.kt"), "private fun SupportFormFoot(", "\n}\n")
+        val shown = listOf("R.string.support_form_goes_to", "Text(ui.attached,", "SupportInput(").map(foot::indexOf)
+        assertTrue(shown.toString(), shown.all { 0 <= it } && shown == shown.sorted())
+        // the version alone is the app's to give; the rest of the line is the sdk's
+        assertTrue(source("ui/support/SupportViewModel.kt").contains("api.openSidecarSupportFormViewController(BuildConfig.VERSION_NAME)"))
+    }
+
+    @Test
+    fun theFormSaysWhatBecameOfTheMessage() {
+        val writing = SupportFormUi(canSend = true)
+        assertEquals(null, supportFormLine(writing))
+        assertEquals(R.string.support_form_offline, supportFormLine(writing.copy(offline = true, canSend = false)))
+        assertEquals(R.string.sent_thanks_for_your_feedback, supportFormLine(writing.copy(stateId = Sdk.SidecarSupportFormSent)))
+        assertEquals(R.string.feedback_send_failed, supportFormLine(writing.copy(errorId = Sdk.SidecarSupportFormErrorFailed)))
+        // that it may have arrived counts more than that there is no network now
+        val unknown = writing.copy(errorId = Sdk.SidecarSupportFormErrorUnknown)
+        assertEquals(R.string.feedback_send_outcome_unknown, supportFormLine(unknown))
+        assertEquals(R.string.feedback_send_outcome_unknown, supportFormLine(unknown.copy(offline = true)))
     }
 
     @Test

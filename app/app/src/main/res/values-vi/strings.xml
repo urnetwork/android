@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Cố vấn × %1$d</string>
     <string name="amp_mentor_line">Ghép với mô hình mạnh hơn. Với chi phí nhỏ, mô hình này giúp khi tác nhân gặp khó và kiểm tra công việc trước khi bàn giao.</string>
     <string name="amp_no_mentor">Không có cố vấn</string>
+    <string name="amp_none_found">Không có điều gì đã ghi nhớ khớp với “%1$s”.</string>
     <string name="amp_nothing_remembered">Chưa ghi nhớ điều gì</string>
     <string name="amp_parallel">Các lần thử song song</string>
     <string name="amp_parallel_line">Khi lập trình, mô hình thử nhiều cách cùng lúc và giữ cách vượt qua kiểm tra.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">không trong TEE: nhà cung cấp có thể đọc nội dung này</string>
     <string name="bot_run_badge_provider">nhà cung cấp tin cậy</string>
     <string name="bot_run_badge_tee">trong TEE</string>
+    <string name="bot_run_badge_tee_holder">trong TEE, đã biết bên nắm giữ</string>
     <string name="bot_run_carries_on">Trong lúc đó tác tử vẫn tiếp tục.</string>
     <string name="bot_run_compact">Thu gọn</string>
     <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$s/%2$s token</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Toàn bộ yêu cầu</string>
     <string name="delivery_review_blocker">Vấn đề cản trở việc bàn giao</string>
     <string name="delivery_review_check">Người đánh giá · 1 lần kiểm tra</string>
+    <string name="delivery_review_criterion">Điều đã được kiểm tra</string>
     <string name="delivery_review_dont_send">Không gửi</string>
+    <string name="delivery_review_evidence">Căn cứ</string>
     <string name="delivery_review_failed">Không đạt yêu cầu đánh giá</string>
     <string name="delivery_review_major">Vấn đề nghiêm trọng</string>
     <string name="delivery_review_minor">Lưu ý nhỏ</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Quyết định</string>
     <string name="private_dns_open_settings">Mở cài đặt mạng</string>
     <string name="private_dns_strict_notice">DNS riêng tư được đặt thành %1$s. Android gửi truy vấn trực tiếp đến đó thay vì qua URnetwork. Nếu các trang web ngừng tải, hãy đặt DNS riêng tư thành Tự động.</string>
+    <string name="private_egress_direct">kết nối internet trực tiếp</string>
+    <string name="private_egress_network">kết nối internet qua URnetwork</string>
+    <string name="private_egress_none">không truy cập được internet</string>
     <string name="private_ended">Chưa gửi gì cả</string>
     <string name="private_ended_check">Kiểm tra trên thiết bị này không thành công. Tác tử của bạn có thể hỏi lại.</string>
     <string name="private_ended_late">Yêu cầu đã hết hạn. Tác tử của bạn có thể hỏi lại.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Theo mặc định của bạn</string>
     <string name="programs_goal">Mục tiêu</string>
+    <string name="programs_graph">Hiện sơ đồ</string>
     <string name="programs_group_needs_you">Cần bạn xử lý</string>
     <string name="programs_group_not_running">Không chạy</string>
     <string name="programs_hourly">Hằng giờ</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">Quét mã QR</string>
     <string name="search_apps_placeholder">Tìm ứng dụng</string>
     <string name="search_exit_locations_placeholder">Tìm quốc gia, khu vực và thành phố</string>
+    <string name="search_none_found">Không có gì khớp với “%1$s”.</string>
     <string name="search_placeholder">Tìm kiếm tất cả vị trí</string>
     <string name="secure_your_account">Bảo mật tài khoản của bạn</string>
     <string name="see_world_content">Xem tất cả\nnội dung thế giới</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">Không thể mở khóa của thiết bị này cho mạng này</string>
     <string name="sidecar_state_keystore_lost">Thiết bị này đã mất khóa của mạng này</string>
     <string name="sidecar_state_locked">Mở khóa thiết bị này để sử dụng tính năng này</string>
+    <string name="sidecar_state_no_answer">Máy chủ không phản hồi. Hệ thống sẽ tự động thử lại.</string>
     <string name="sidecar_state_no_connection">Không có kết nối. Quá trình thiết lập sẽ tiếp tục ngay khi bạn trực tuyến trở lại.</string>
     <string name="sidecar_state_not_preview">Chưa khả dụng cho mạng này</string>
     <string name="sidecar_state_not_signed_in">Đăng nhập để sử dụng tính năng này</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">Xóa cả bản ghi của bạn?</string>
     <string name="support_exposed">Có thể bị lộ</string>
     <string name="support_first_title">Trước tin nhắn đầu tiên của bạn</string>
+    <string name="support_form_goes_to">Nội dung này được gửi đến đội ngũ URnetwork, cùng với thông tin về những gì đã lỗi trên thiết bị này. Câu trả lời không hiển thị ở đây. Để nhận được câu trả lời, hãy gửi email đến support@ur.io.</string>
+    <string name="support_form_offline">Bạn đang ngoại tuyến. Tin nhắn của bạn vẫn ở đây cho đến khi bạn gửi.</string>
     <string name="support_image_refused">Không thể đính kèm ảnh chụp màn hình</string>
     <string name="support_item_actions">Thao tác cho #%1$s</string>
     <string name="support_no_matches">Không có tin nhắn nào khớp.</string>

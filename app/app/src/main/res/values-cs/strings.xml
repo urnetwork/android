@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Připojte výkonnější model. Za nízkou cenu pomůže, když agent uvázne, a před odevzdáním práci zkontroluje.</string>
     <string name="amp_no_mentor">Bez mentora</string>
+    <string name="amp_none_found">Hledanému výrazu „%1$s“ neodpovídá nic zapamatovaného.</string>
     <string name="amp_nothing_remembered">Zatím si nic nepamatuje</string>
     <string name="amp_parallel">Souběžné pokusy</string>
     <string name="amp_parallel_line">Při programování zkusí několik řešení najednou a ponechá úspěšné.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">není v TEE: poskytovatel to může číst</string>
     <string name="bot_run_badge_provider">důvěryhodný poskytovatel</string>
     <string name="bot_run_badge_tee">v TEE</string>
+    <string name="bot_run_badge_tee_holder">v TEE, držitel je známý</string>
     <string name="bot_run_carries_on">Agent mezitím pokračuje.</string>
     <string name="bot_run_compact">Zhustit</string>
     <string name="bot_run_compact_context">Využitý kontext: %1$s z %2$s tokenů</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Celá žádost</string>
     <string name="delivery_review_blocker">Překážka předání</string>
     <string name="delivery_review_check">Kontrolor · 1 kontrola</string>
+    <string name="delivery_review_criterion">Co se kontrolovalo</string>
     <string name="delivery_review_dont_send">Neodesílat</string>
+    <string name="delivery_review_evidence">O co se to opírá</string>
     <string name="delivery_review_failed">Kontrolou neprošlo</string>
     <string name="delivery_review_major">Závažný problém</string>
     <string name="delivery_review_minor">Drobná připomínka</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Rozhodnutí</string>
     <string name="private_dns_open_settings">Otevřít nastavení sítě</string>
     <string name="private_dns_strict_notice">Soukromé DNS je nastaveno na %1$s. Android posílá dotazy přímo tam místo přes URnetwork. Pokud se weby přestanou načítat, nastavte Soukromé DNS na Automaticky.</string>
+    <string name="private_egress_direct">k internetu se připojuje přímo</string>
+    <string name="private_egress_network">k internetu se připojuje přes URnetwork</string>
+    <string name="private_egress_none">bez přístupu k internetu</string>
     <string name="private_ended">Nic nebylo odesláno</string>
     <string name="private_ended_check">Ověření na tomto zařízení neprošlo. Agent může požádat znovu.</string>
     <string name="private_ended_late">Žádosti vypršel čas. Agent může požádat znovu.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Používá váš výchozí model</string>
     <string name="programs_goal">Cíl</string>
+    <string name="programs_graph">Zobrazit diagram</string>
     <string name="programs_group_needs_you">Potřebují vás</string>
     <string name="programs_group_not_running">Neběží</string>
     <string name="programs_hourly">Každou hodinu</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">Naskenovat QR kód</string>
     <string name="search_apps_placeholder">Hledat aplikace</string>
     <string name="search_exit_locations_placeholder">Hledat země, regiony a města</string>
+    <string name="search_none_found">Výrazu „%1$s“ nic neodpovídá.</string>
     <string name="search_placeholder">Hledat všechna místa</string>
     <string name="secure_your_account">Zabezpečte svůj účet</string>
     <string name="see_world_content">Zobrazit veškerý\nkontent světa</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">Klíče tohoto zařízení k této síti nelze otevřít</string>
     <string name="sidecar_state_keystore_lost">Toto zařízení ztratilo své klíče k této síti</string>
     <string name="sidecar_state_locked">Pro použití odemkněte toto zařízení</string>
+    <string name="sidecar_state_no_answer">Server neodpověděl. Pokus se bude sám opakovat.</string>
     <string name="sidecar_state_no_connection">Bez připojení. Nastavení bude pokračovat, jakmile budete zase online.</string>
     <string name="sidecar_state_not_preview">Pro tuto síť zatím není k dispozici</string>
     <string name="sidecar_state_not_signed_in">Pro použití se přihlaste</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">Vymazat i váš záznam?</string>
     <string name="support_exposed">Co může být odhaleno</string>
     <string name="support_first_title">Než napíšete první zprávu</string>
+    <string name="support_form_goes_to">Zpráva půjde týmu URnetwork spolu s tím, co na tomto zařízení selhalo. Odpovědi se tu nezobrazují. Pokud chcete odpověď, napište na support@ur.io.</string>
+    <string name="support_form_offline">Jste offline. Vaše zpráva tu zůstane, dokud ji neodešlete.</string>
     <string name="support_image_refused">Snímek obrazovky se nepodařilo přiložit</string>
     <string name="support_item_actions">Akce pro #%1$s</string>
     <string name="support_no_matches">Žádné zprávy neodpovídají.</string>

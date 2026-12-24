@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">멘토 × %1$d</string>
     <string name="amp_mentor_line">더 강력한 모델과 연결하세요. 적은 비용으로 에이전트가 막힐 때 돕고 전달 전에 작업을 검사합니다.</string>
     <string name="amp_no_mentor">멘토 없음</string>
+    <string name="amp_none_found">‘%1$s’에 해당하는 기억이 없습니다.</string>
     <string name="amp_nothing_remembered">아직 기억한 내용 없음</string>
     <string name="amp_parallel">병렬 시도</string>
     <string name="amp_parallel_line">코딩할 때 여러 방법을 동시에 시도하고 통과한 방법을 유지합니다.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">TEE 외부: 제공업체가 읽을 수 있음</string>
     <string name="bot_run_badge_provider">신뢰할 수 있는 제공업체</string>
     <string name="bot_run_badge_tee">TEE 내부</string>
+    <string name="bot_run_badge_tee_holder">TEE 내부, 보유자 확인됨</string>
     <string name="bot_run_carries_on">그동안 에이전트는 계속 작업합니다.</string>
     <string name="bot_run_compact">압축</string>
     <string name="bot_run_compact_context">사용 중인 컨텍스트: %2$s 토큰 중 %1$s</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">전체 요청</string>
     <string name="delivery_review_blocker">전달을 막는 문제</string>
     <string name="delivery_review_check">검토자 · 확인 1회</string>
+    <string name="delivery_review_criterion">확인한 내용</string>
     <string name="delivery_review_dont_send">보내지 않기</string>
+    <string name="delivery_review_evidence">판단 근거</string>
     <string name="delivery_review_failed">검토 미통과</string>
     <string name="delivery_review_major">중대한 문제</string>
     <string name="delivery_review_minor">사소한 의견</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">결정</string>
     <string name="private_dns_open_settings">네트워크 설정 열기</string>
     <string name="private_dns_strict_notice">비공개 DNS가 %1$s(으)로 설정되어 있습니다. Android는 URnetwork를 거치지 않고 그곳으로 직접 조회를 보냅니다. 사이트가 로드되지 않으면 비공개 DNS를 자동으로 설정하세요.</string>
+    <string name="private_egress_direct">인터넷에 직접 연결</string>
+    <string name="private_egress_network">URnetwork를 통해 인터넷에 연결</string>
+    <string name="private_egress_none">인터넷 접근 없음</string>
     <string name="private_ended">아무것도 전송되지 않음</string>
     <string name="private_ended_check">이 기기에서 확인되지 않았습니다. 에이전트가 다시 요청할 수 있습니다.</string>
     <string name="private_ended_late">요청 시간이 지났습니다. 에이전트가 다시 요청할 수 있습니다.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">내 기본값을 따름</string>
     <string name="programs_goal">목표</string>
+    <string name="programs_graph">관계도 보기</string>
     <string name="programs_group_needs_you">확인이 필요합니다</string>
     <string name="programs_group_not_running">실행 중 아님</string>
     <string name="programs_hourly">매시간</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">QR 코드 스캔</string>
     <string name="search_apps_placeholder">앱 검색</string>
     <string name="search_exit_locations_placeholder">국가, 지역, 도시 검색</string>
+    <string name="search_none_found">‘%1$s’에 해당하는 항목이 없습니다.</string>
     <string name="search_placeholder">모든 위치 검색</string>
     <string name="secure_your_account">계정 보호하기</string>
     <string name="see_world_content">전 세계의\n콘텐츠 보기</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">이 네트워크에 대한 이 기기의 키를 열 수 없습니다</string>
     <string name="sidecar_state_keystore_lost">이 기기에서 이 네트워크의 키가 사라졌습니다</string>
     <string name="sidecar_state_locked">사용하려면 이 기기의 잠금을 해제하세요</string>
+    <string name="sidecar_state_no_answer">서버가 응답하지 않았습니다. 자동으로 다시 시도합니다.</string>
     <string name="sidecar_state_no_connection">연결되지 않았습니다. 다시 온라인 상태가 되면 바로 설정이 이어집니다.</string>
     <string name="sidecar_state_not_preview">이 네트워크에서는 아직 사용할 수 없습니다</string>
     <string name="sidecar_state_not_signed_in">사용하려면 로그인하세요</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">내 기록도 지울까요?</string>
     <string name="support_exposed">노출될 수 있는 것</string>
     <string name="support_first_title">첫 메시지를 보내기 전에</string>
+    <string name="support_form_goes_to">이 메시지는 이 기기에서 실패한 항목과 함께 URnetwork 팀에 전달됩니다. 답장은 여기에 표시되지 않습니다. 답변을 받으려면 support@ur.io로 이메일을 보내세요.</string>
+    <string name="support_form_offline">오프라인입니다. 메시지는 보낼 때까지 여기에 남아 있습니다.</string>
     <string name="support_image_refused">스크린샷을 첨부할 수 없습니다</string>
     <string name="support_item_actions">#%1$s 작업</string>
     <string name="support_no_matches">일치하는 메시지가 없습니다.</string>

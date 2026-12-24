@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Combine com um modelo mais potente. Por um custo baixo, ajuda quando o agente bloqueia e confere o trabalho antes da entrega.</string>
     <string name="amp_no_mentor">Sem mentor</string>
+    <string name="amp_none_found">Nada do que foi lembrado corresponde a “%1$s”.</string>
     <string name="amp_nothing_remembered">Ainda não lembra de nada</string>
     <string name="amp_parallel">Tentativas em paralelo</string>
     <string name="amp_parallel_line">Ao programar, tenta várias abordagens em paralelo e mantém a que passa.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">fora de um TEE: o fornecedor pode ler isto</string>
     <string name="bot_run_badge_provider">fornecedor de confiança</string>
     <string name="bot_run_badge_tee">num TEE</string>
+    <string name="bot_run_badge_tee_holder">num TEE, detentor conhecido</string>
     <string name="bot_run_carries_on">O agente continua entretanto.</string>
     <string name="bot_run_compact">Compactar</string>
     <string name="bot_run_compact_context">Contexto em uso: %1$s de %2$s tokens</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">A solicitação completa</string>
     <string name="delivery_review_blocker">Problema que impede a entrega</string>
     <string name="delivery_review_check">Revisor · 1 verificação</string>
+    <string name="delivery_review_criterion">O que foi verificado</string>
     <string name="delivery_review_dont_send">Não enviar</string>
+    <string name="delivery_review_evidence">Em que se baseia</string>
     <string name="delivery_review_failed">Não passou na revisão</string>
     <string name="delivery_review_major">Problema grave</string>
     <string name="delivery_review_minor">Observação menor</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Decisão</string>
     <string name="private_dns_open_settings">Abrir definições de rede</string>
     <string name="private_dns_strict_notice">O DNS privado está definido como %1$s. O Android envia as consultas diretamente para lá em vez de passar pela URnetwork. Se os sites deixarem de carregar, defina o DNS privado como Automático.</string>
+    <string name="private_egress_direct">acede à Internet diretamente</string>
+    <string name="private_egress_network">acede à Internet através da URnetwork</string>
+    <string name="private_egress_none">sem acesso à Internet</string>
     <string name="private_ended">Nada foi enviado</string>
     <string name="private_ended_check">A verificação neste dispositivo não foi concluída. O seu agente pode pedir novamente.</string>
     <string name="private_ended_late">O pedido expirou. O seu agente pode pedir novamente.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Usa o seu modelo padrão</string>
     <string name="programs_goal">Objetivo</string>
+    <string name="programs_graph">Mostrar diagrama</string>
     <string name="programs_group_needs_you">Precisam de você</string>
     <string name="programs_group_not_running">Sem execução em andamento</string>
     <string name="programs_hourly">A cada hora</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">Digitalizar código QR</string>
     <string name="search_apps_placeholder">Pesquisar aplicações</string>
     <string name="search_exit_locations_placeholder">Pesquisar países, regiões e cidades</string>
+    <string name="search_none_found">Nada corresponde a “%1$s”.</string>
     <string name="search_placeholder">Pesquisar todos os locais</string>
     <string name="secure_your_account">Proteja a sua conta</string>
     <string name="see_world_content">Ver todo o\nconteúdo do mundo</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">Não é possível abrir as chaves deste dispositivo para esta rede</string>
     <string name="sidecar_state_keystore_lost">Este dispositivo perdeu as suas chaves desta rede</string>
     <string name="sidecar_state_locked">Desbloqueie este dispositivo para usar isto</string>
+    <string name="sidecar_state_no_answer">O servidor não respondeu. Será feita uma nova tentativa automaticamente.</string>
     <string name="sidecar_state_no_connection">Sem ligação. A configuração continua assim que voltar a estar online.</string>
     <string name="sidecar_state_not_preview">Ainda não disponível para esta rede</string>
     <string name="sidecar_state_not_signed_in">Inicie sessão para usar isto</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">Apagar também o seu registo?</string>
     <string name="support_exposed">Pode ficar exposto</string>
     <string name="support_first_title">Antes da sua primeira mensagem</string>
+    <string name="support_form_goes_to">Isto chega à equipa da URnetwork, juntamente com o que falhou neste dispositivo. As respostas não aparecem aqui. Para obter uma resposta, escreva para support@ur.io.</string>
+    <string name="support_form_offline">Está offline. A sua mensagem fica aqui até a enviar.</string>
     <string name="support_image_refused">Não foi possível anexar uma captura de ecrã</string>
     <string name="support_item_actions">Ações de #%1$s</string>
     <string name="support_no_matches">Nenhuma mensagem corresponde.</string>

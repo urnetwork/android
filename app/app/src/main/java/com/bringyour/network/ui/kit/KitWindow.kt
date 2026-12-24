@@ -54,9 +54,19 @@ internal class KitWindowState(val list: LazyListState, following: Boolean = true
     var following by mutableStateOf(following)
         internal set
 
+    // the row to go to once the window holds it
+    internal var wanted by mutableStateOf<String?>(null)
+
     /** Goes to the newest row of the window and follows it again. */
     fun follow() {
+        wanted = null
         following = true
+    }
+
+    /** Goes to the row with [key], which stands at the top then, and follows the newest no more. */
+    fun show(key: String) {
+        following = false
+        wanted = key
     }
 }
 
@@ -138,8 +148,19 @@ private data class ThreadAtEnd(val count: Int) : Arrangement.Vertical {
 private fun <R : KitRowValue> KeepPlace(window: KitWindow<R>, entries: List<KitEntry<R>>, state: KitWindowState) {
     val newest = window.newest
     val drawn = remember(state) { Drawn<R>() }
+    val wanted = state.wanted
     SideEffect {
         val old = drawn.entries
+        val at = if (wanted == null) -1 else entries.indexOfFirst { it.key == wanted }
+        if (0 <= at) {
+            drawn.entries = entries
+            drawn.version = window.version
+            state.wanted = null
+            // the head stands before the entries, and the list was last measured with the old ones
+            val head = state.list.layoutInfo.totalItemsCount - (old ?: entries).size
+            state.list.requestScrollToItem(maxOf(head, 0) + at)
+            return@SideEffect
+        }
         if (old === entries && drawn.version == window.version) return@SideEffect
         drawn.entries = entries
         drawn.version = window.version

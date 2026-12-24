@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">导师 × %1$d</string>
     <string name="amp_mentor_line">搭配一个更强大的模型。它在智能体遇到困难时提供帮助，并在交付前检查工作，只需少量费用。</string>
     <string name="amp_no_mentor">不使用导师</string>
+    <string name="amp_none_found">没有与“%1$s”匹配的记忆内容。</string>
     <string name="amp_nothing_remembered">还没有记住任何内容</string>
     <string name="amp_parallel">并行尝试</string>
     <string name="amp_parallel_line">编程时同时尝试几种方法，保留通过测试的方法。</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">不在 TEE 中：提供商可以读取此内容</string>
     <string name="bot_run_badge_provider">受信任的提供商</string>
     <string name="bot_run_badge_tee">在 TEE 中</string>
+    <string name="bot_run_badge_tee_holder">在 TEE 中，持有者已知</string>
     <string name="bot_run_carries_on">在此期间智能体会继续工作。</string>
     <string name="bot_run_compact">压缩</string>
     <string name="bot_run_compact_context">已用上下文：%1$s / %2$s 个令牌</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">完整请求</string>
     <string name="delivery_review_blocker">阻碍交付的问题</string>
     <string name="delivery_review_check">审核者 · 1 次检查</string>
+    <string name="delivery_review_criterion">检查的内容</string>
     <string name="delivery_review_dont_send">不发送</string>
+    <string name="delivery_review_evidence">依据</string>
     <string name="delivery_review_failed">未通过审核</string>
     <string name="delivery_review_major">严重问题</string>
     <string name="delivery_review_minor">轻微问题</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">决定</string>
     <string name="private_dns_open_settings">打开网络设置</string>
     <string name="private_dns_strict_notice">私人 DNS 已设置为 %1$s。Android 会直接向其发送查询，而不经过 URnetwork。如果网站无法加载，请将私人 DNS 设置为“自动”。</string>
+    <string name="private_egress_direct">直接连接互联网</string>
+    <string name="private_egress_network">通过 URnetwork 连接互联网</string>
+    <string name="private_egress_none">无互联网访问权限</string>
     <string name="private_ended">未发送任何内容</string>
     <string name="private_ended_check">此设备上的验证未通过。你的智能体可以再次请求。</string>
     <string name="private_ended_late">请求已超时。你的智能体可以再次请求。</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">跟随你的默认设置</string>
     <string name="programs_goal">目标</string>
+    <string name="programs_graph">显示关系图</string>
     <string name="programs_group_needs_you">需要你处理</string>
     <string name="programs_group_not_running">未在运行</string>
     <string name="programs_hourly">每小时</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">扫描二维码</string>
     <string name="search_apps_placeholder">搜索应用</string>
     <string name="search_exit_locations_placeholder">搜索国家、地区和城市</string>
+    <string name="search_none_found">没有与“%1$s”匹配的内容。</string>
     <string name="search_placeholder">搜索所有地点</string>
     <string name="secure_your_account">保护你的账户</string>
     <string name="see_world_content">查看所有\n世界内容</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">无法打开此设备用于该网络的密钥</string>
     <string name="sidecar_state_keystore_lost">此设备已丢失该网络的密钥</string>
     <string name="sidecar_state_locked">解锁此设备后即可使用</string>
+    <string name="sidecar_state_no_answer">服务器没有响应。系统会自动重试。</string>
     <string name="sidecar_state_no_connection">无网络连接。恢复联网后会立即继续设置。</string>
     <string name="sidecar_state_not_preview">此网络暂不可用</string>
     <string name="sidecar_state_not_signed_in">登录后即可使用</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">也抹掉您的记录吗？</string>
     <string name="support_exposed">可能暴露的内容</string>
     <string name="support_first_title">发送第一条消息之前</string>
+    <string name="support_form_goes_to">此消息会连同此设备上的失败信息一起发送给 URnetwork 团队。回复不会显示在这里。如需答复，请发送电子邮件至 support@ur.io。</string>
+    <string name="support_form_offline">你已离线。你的消息会保留在这里，直到你发送。</string>
     <string name="support_image_refused">无法附上屏幕截图</string>
     <string name="support_item_actions">#%1$s 的操作</string>
     <string name="support_no_matches">没有匹配的消息。</string>

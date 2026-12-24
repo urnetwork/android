@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Наставник × %1$d</string>
     <string name="amp_mentor_line">Подключите более мощную модель. За небольшую плату она поможет агенту при затруднениях и проверит работу перед сдачей.</string>
     <string name="amp_no_mentor">Без наставника</string>
+    <string name="amp_none_found">В памяти ничего не найдено по запросу «%1$s».</string>
     <string name="amp_nothing_remembered">Пока ничего не запомнено</string>
     <string name="amp_parallel">Параллельные попытки</string>
     <string name="amp_parallel_line">При написании кода пробует несколько способов одновременно и оставляет прошедший проверку.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">не в TEE: поставщик может это прочитать</string>
     <string name="bot_run_badge_provider">доверенный поставщик</string>
     <string name="bot_run_badge_tee">в TEE</string>
+    <string name="bot_run_badge_tee_holder">в TEE, держатель известен</string>
     <string name="bot_run_carries_on">Агент тем временем продолжает работу.</string>
     <string name="bot_run_compact">Сжать</string>
     <string name="bot_run_compact_context">Используется контекста: %1$s из %2$s токенов</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Запрос целиком</string>
     <string name="delivery_review_blocker">Блокирующая проблема</string>
     <string name="delivery_review_check">Проверяющий · 1 проверка</string>
+    <string name="delivery_review_criterion">Что проверялось</string>
     <string name="delivery_review_dont_send">Не отправлять</string>
+    <string name="delivery_review_evidence">На чём это основано</string>
     <string name="delivery_review_failed">Проверка не пройдена</string>
     <string name="delivery_review_major">Серьёзная проблема</string>
     <string name="delivery_review_minor">Небольшое замечание</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Решение</string>
     <string name="private_dns_open_settings">Открыть настройки сети</string>
     <string name="private_dns_strict_notice">Частный DNS задан как %1$s. Android отправляет запросы напрямую туда, а не через URnetwork. Если сайты перестают загружаться, установите для частного DNS значение «Автоматически».</string>
+    <string name="private_egress_direct">выходит в интернет напрямую</string>
+    <string name="private_egress_network">выходит в интернет через URnetwork</string>
+    <string name="private_egress_none">без доступа в интернет</string>
     <string name="private_ended">Ничего не отправлено</string>
     <string name="private_ended_check">Проверка на этом устройстве не пройдена. Агент может запросить снова.</string>
     <string name="private_ended_late">Время запроса истекло. Агент может запросить снова.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Использует вашу модель по умолчанию</string>
     <string name="programs_goal">Цель</string>
+    <string name="programs_graph">Показать схему</string>
     <string name="programs_group_needs_you">Ждут вас</string>
     <string name="programs_group_not_running">Не запущены</string>
     <string name="programs_hourly">Каждый час</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">Сканировать QR-код</string>
     <string name="search_apps_placeholder">Поиск приложений</string>
     <string name="search_exit_locations_placeholder">Поиск стран, регионов и городов</string>
+    <string name="search_none_found">По запросу «%1$s» ничего не найдено.</string>
     <string name="search_placeholder">Поиск по всем локациям</string>
     <string name="secure_your_account">Защитите свой аккаунт</string>
     <string name="see_world_content">Смотрите контент\nсо всего мира</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">Не удаётся открыть ключи этого устройства для этой сети</string>
     <string name="sidecar_state_keystore_lost">Это устройство потеряло свои ключи для этой сети</string>
     <string name="sidecar_state_locked">Разблокируйте это устройство, чтобы пользоваться этим</string>
+    <string name="sidecar_state_no_answer">Сервер не ответил. Попытка повторится автоматически.</string>
     <string name="sidecar_state_no_connection">Нет подключения. Настройка продолжится, как только вы снова будете в сети.</string>
     <string name="sidecar_state_not_preview">Пока недоступно для этой сети</string>
     <string name="sidecar_state_not_signed_in">Войдите, чтобы пользоваться этим</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">Стереть и вашу запись?</string>
     <string name="support_exposed">Может стать известно</string>
     <string name="support_first_title">Перед первым сообщением</string>
+    <string name="support_form_goes_to">Это сообщение получит команда URnetwork вместе со сведениями о том, что не сработало на этом устройстве. Ответы здесь не появляются. Чтобы получить ответ, напишите на support@ur.io.</string>
+    <string name="support_form_offline">Вы не в сети. Ваше сообщение останется здесь, пока вы его не отправите.</string>
     <string name="support_image_refused">Не удалось приложить снимок экрана</string>
     <string name="support_item_actions">Действия с #%1$s</string>
     <string name="support_no_matches">Подходящих сообщений нет.</string>

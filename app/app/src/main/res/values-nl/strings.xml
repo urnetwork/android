@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Koppel een krachtiger model. Het helpt als de agent vastloopt en controleert het werk voor oplevering tegen lage kosten.</string>
     <string name="amp_no_mentor">Geen mentor</string>
+    <string name="amp_none_found">Niets wat onthouden is, komt overeen met “%1$s”.</string>
     <string name="amp_nothing_remembered">Nog niets onthouden</string>
     <string name="amp_parallel">Parallelle pogingen</string>
     <string name="amp_parallel_line">Bij het programmeren probeert het model tegelijk meerdere oplossingen en behoudt de geslaagde.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">niet in een TEE: de provider kan dit lezen</string>
     <string name="bot_run_badge_provider">vertrouwde provider</string>
     <string name="bot_run_badge_tee">in een TEE</string>
+    <string name="bot_run_badge_tee_holder">in een TEE, houder bekend</string>
     <string name="bot_run_carries_on">De agent gaat ondertussen door.</string>
     <string name="bot_run_compact">Comprimeren</string>
     <string name="bot_run_compact_context">Context in gebruik: %1$s van %2$s tokens</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Het hele verzoek</string>
     <string name="delivery_review_blocker">Blokkerend probleem</string>
     <string name="delivery_review_check">Controleur · 1 controle</string>
+    <string name="delivery_review_criterion">Wat is gecontroleerd</string>
     <string name="delivery_review_dont_send">Niet versturen</string>
+    <string name="delivery_review_evidence">Waar het op berust</string>
     <string name="delivery_review_failed">Niet door de controle gekomen</string>
     <string name="delivery_review_major">Ernstig probleem</string>
     <string name="delivery_review_minor">Kleine opmerking</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Beslissing</string>
     <string name="private_dns_open_settings">Netwerkinstellingen openen</string>
     <string name="private_dns_strict_notice">Privé-DNS is ingesteld op %1$s. Android stuurt aanvragen rechtstreeks daarheen in plaats van via URnetwork. Als sites niet meer laden, stel Privé-DNS dan in op Automatisch.</string>
+    <string name="private_egress_direct">rechtstreeks verbonden met internet</string>
+    <string name="private_egress_network">via URnetwork verbonden met internet</string>
+    <string name="private_egress_none">geen internettoegang</string>
     <string name="private_ended">Er is niets verzonden</string>
     <string name="private_ended_check">De controle op dit apparaat is niet gelukt. Je agent kan het opnieuw vragen.</string>
     <string name="private_ended_late">Het verzoek is verlopen. Je agent kan het opnieuw vragen.</string>
@@ -3085,14 +3092,15 @@
     <string name="programs_due_passed">Dat tijdstip is voorbij.</string>
     <string name="programs_due_within">Klaar na de start</string>
     <string name="programs_edit">Bewerken</string>
-    <string name="programs_empty">Nog geen programma\'s</string>
+    <string name="programs_empty">Nog geen programma’s</string>
     <string name="programs_export">Exporteren</string>
     <string name="programs_external">Externe agents</string>
-    <string name="programs_failed">Je programma\'s konden niet worden geladen.</string>
+    <string name="programs_failed">Je programma’s konden niet worden geladen.</string>
     <string name="programs_favorite">Favoriet</string>
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Volgt je standaard</string>
     <string name="programs_goal">Doel</string>
+    <string name="programs_graph">Diagram tonen</string>
     <string name="programs_group_needs_you">Heeft je nodig</string>
     <string name="programs_group_not_running">Niet actief</string>
     <string name="programs_hourly">Elk uur</string>
@@ -3122,14 +3130,14 @@
     <string name="programs_no_templates">Geen sjablonen in deze versie</string>
     <string name="programs_node_launches">start %1$s</string>
     <string name="programs_node_messages">stuurt berichten naar %1$s</string>
-    <string name="programs_none_found">Geen programma\'s voor \"%1$s\".</string>
+    <string name="programs_none_found">Geen programma’s voor “%1$s”.</string>
     <string name="programs_notify_finish">Meld wanneer het klaar is</string>
     <string name="programs_on_time">Op tijd</string>
     <string name="programs_once">Eenmalig</string>
     <string name="programs_once_at">Eenmalig, %1$s om %2$s</string>
     <string name="programs_open">Programma openen</string>
     <string name="programs_open_problems">Openstaande problemen</string>
-    <string name="programs_partial">Sommige gegevens van je programma\'s konden niet worden gelezen.</string>
+    <string name="programs_partial">Sommige gegevens van je programma’s konden niet worden gelezen.</string>
     <string name="programs_pause">Wachten op goedkeuring</string>
     <string name="programs_place_device">Ander apparaat</string>
     <string name="programs_place_enclave">Enclave</string>
@@ -3178,9 +3186,9 @@
     <string name="programs_saved_file">Opgeslagen, %1$s</string>
     <string name="programs_schedule">Plannen</string>
     <string name="programs_schedule_notice">Acties buiten de toestemming of na onbetrouwbare invoer pauzeren de uitvoering. Je krijgt een melding.</string>
-    <string name="programs_search">Programma\'s zoeken</string>
+    <string name="programs_search">Programma’s zoeken</string>
     <string name="programs_section_favorites">Favorieten</string>
-    <string name="programs_section_other">Andere programma\'s</string>
+    <string name="programs_section_other">Andere programma’s</string>
     <string name="programs_section_recent">Recent</string>
     <string name="programs_section_running">Actief</string>
     <string name="programs_section_scheduled">Gepland</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">QR-code scannen</string>
     <string name="search_apps_placeholder">Zoek apps</string>
     <string name="search_exit_locations_placeholder">Zoek landen, regio’s en steden</string>
+    <string name="search_none_found">Niets komt overeen met “%1$s”.</string>
     <string name="search_placeholder">Zoek naar alle locaties</string>
     <string name="secure_your_account">Beveilig je account</string>
     <string name="see_world_content">Bekijk alle\ninhoud van de wereld</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">De sleutels van dit apparaat voor dit netwerk kunnen niet worden geopend</string>
     <string name="sidecar_state_keystore_lost">Dit apparaat is zijn sleutels voor dit netwerk kwijt</string>
     <string name="sidecar_state_locked">Ontgrendel dit apparaat om dit te gebruiken</string>
+    <string name="sidecar_state_no_answer">De server gaf geen antwoord. Dit wordt vanzelf opnieuw geprobeerd.</string>
     <string name="sidecar_state_no_connection">Geen verbinding. Het instellen gaat verder zodra je weer online bent.</string>
     <string name="sidecar_state_not_preview">Nog niet beschikbaar voor dit netwerk</string>
     <string name="sidecar_state_not_signed_in">Log in om dit te gebruiken</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">Ook je eigen vermelding wissen?</string>
     <string name="support_exposed">Kan zichtbaar worden</string>
     <string name="support_first_title">Voor je eerste bericht</string>
+    <string name="support_form_goes_to">Dit gaat naar het URnetwork-team, samen met wat er op dit apparaat is misgegaan. Antwoorden verschijnen hier niet. Wil je een antwoord, mail dan naar support@ur.io.</string>
+    <string name="support_form_offline">Je bent offline. Je bericht blijft hier staan totdat je het verstuurt.</string>
     <string name="support_image_refused">Een schermafbeelding kon niet worden toegevoegd</string>
     <string name="support_item_actions">Acties voor #%1$s</string>
     <string name="support_no_matches">Geen overeenkomende berichten.</string>

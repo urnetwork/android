@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -25,6 +26,13 @@ interface SidecarHost {
      * (SidecarAppHostSnapshot.forgets), and it is never behind [state].
      */
     val forgets: StateFlow<Boolean>
+
+    /**
+     * Why Support has no Sidecar to write with, for its form
+     * (ui/support/SupportForm.kt). The sdk decides it, and keeps it while the
+     * Sidecar is on its way back (SidecarAppHostSnapshot.helpReasonId).
+     */
+    val help: StateFlow<SidecarHelp> get() = NoSidecarHelp
 
     val events: SharedFlow<SidecarHostEvent>
 
@@ -108,9 +116,13 @@ sealed interface SidecarHostState {
         // an enrollment refused without a code the app knows (AN-28)
         const val UNAVAILABLE_ENROLL_REFUSED = "enroll_refused"
 
-        // the set-up failed while the phone had no network, and goes on by
-        // itself once it has one: nothing to press
+        // it isn't set up and the phone has no network: it goes on by itself
+        // once there is one
         const val UNAVAILABLE_NO_CONNECTION = "no_connection"
+
+        // the phone has a network, and the server didn't answer the set-up:
+        // the sdk asks again by itself
+        const val UNAVAILABLE_NO_ANSWER = "no_answer"
 
         // the keychain stays locked after the user unlocked: the key store
         // answered Failed, or something else stopped Unlock("")
@@ -128,6 +140,11 @@ sealed interface SidecarHostState {
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
     }
 }
+
+/** Why Support has no Sidecar, "" while it has one or may soon, and whether the phone has no network at all. */
+data class SidecarHelp(val reasonId: String = "", val offline: Boolean = false)
+
+private val NoSidecarHelp: StateFlow<SidecarHelp> = MutableStateFlow(SidecarHelp())
 
 /**
  * The state the sdk's host names (sidecar_app_host.go's SidecarAppHost*). A

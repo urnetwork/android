@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Pair a more powerful model with this one. It steps in when the agent gets stuck and checks the work before it’s delivered: a great way to get more from a smaller model at a small cost.</string>
     <string name="amp_no_mentor">No mentor</string>
+    <string name="amp_none_found">Nothing remembered matches \"%1$s\".</string>
     <string name="amp_nothing_remembered">Nothing remembered yet</string>
     <string name="amp_parallel">Parallel attempts</string>
     <string name="amp_parallel_line">For coding, this model tries a few ways at once and keeps the one that passes.</string>
@@ -567,9 +568,9 @@
     <string name="bot_file_draft">You have unsaved changes</string>
     <string name="bot_file_draft_number">Your draft %1$d</string>
     <string name="bot_file_export">Export</string>
-    <string name="bot_file_export_failed">The copy wasn\'t made.</string>
+    <string name="bot_file_export_failed">The copy wasn’t made.</string>
     <string name="bot_file_find">Find in this file (%1$d)</string>
-    <string name="bot_file_find_offline">That device can\'t be reached.</string>
+    <string name="bot_file_find_offline">That device can’t be reached.</string>
     <string name="bot_file_keep">Keep mine</string>
     <string name="bot_file_keep_line">Replaces theirs with yours.</string>
     <string name="bot_file_merged">Changes merged</string>
@@ -577,11 +578,11 @@
     <string name="bot_file_resolve">Resolve here</string>
     <string name="bot_file_save_failed">Not saved. Your changes are kept here.</string>
     <string name="bot_file_save_now">Save now</string>
-    <string name="bot_file_save_offline">Not saved: that device can\'t be reached. Your changes are kept here.</string>
+    <string name="bot_file_save_offline">Not saved: that device can’t be reached. Your changes are kept here.</string>
     <string name="bot_file_take">Take theirs</string>
     <string name="bot_file_take_line">Your changes are deleted.</string>
     <string name="bot_file_theirs">Theirs</string>
-    <string name="bot_file_unseen">They differ only in characters you can\'t see.</string>
+    <string name="bot_file_unseen">They differ only in characters you can’t see.</string>
     <string name="bot_file_waiting">Waiting to save</string>
     <string name="bot_file_wants">An agent wants to change this file</string>
     <string name="bot_file_warning">Exported files are no longer protected by sidecar.</string>
@@ -626,6 +627,7 @@
     <string name="bot_run_badge_none">not in a TEE: the provider can read this</string>
     <string name="bot_run_badge_provider">provider trusted</string>
     <string name="bot_run_badge_tee">in a TEE</string>
+    <string name="bot_run_badge_tee_holder">in a TEE, holder known</string>
     <string name="bot_run_carries_on">The agent is carrying on meanwhile.</string>
     <string name="bot_run_compact">Compact</string>
     <string name="bot_run_compact_context">Context in use: %1$s of %2$s tokens</string>
@@ -845,7 +847,7 @@
     <string name="bot_waited_provider">Waited %1$s for a model or service</string>
     <string name="bot_waited_session">Waited %1$s for another session</string>
     <string name="bot_waited_store">Waited %1$s for storage</string>
-    <string name="bot_work_final_unknown">How this run ended isn\'t known</string>
+    <string name="bot_work_final_unknown">How this run ended isn’t known</string>
     <string name="bot_work_needs_you">Needs you (%1$d)</string>
     <string name="bot_work_new_goal">New goal</string>
     <string name="bot_work_no_goal_reported">No goal reported</string>
@@ -862,7 +864,7 @@
     <string name="bot_work_step_failed">Failed</string>
     <string name="bot_work_step_skipped">Skipped</string>
     <string name="bot_work_step_todo">To do</string>
-    <string name="bot_work_unavailable">The plan isn\'t available right now</string>
+    <string name="bot_work_unavailable">The plan isn’t available right now</string>
     <string name="bot_work_waiting">Waiting</string>
     <string name="bot_work_working">Working</string>
     <string name="bridge_address_uncertain">This address may belong to another device.</string>
@@ -1902,11 +1904,13 @@
     <string name="delete_account_subscriptions_checking">Checking your subscriptions…</string>
     <string name="delete_account_type_network_name">Type %1$s to confirm.</string>
     <string name="delivery_changed">It changed before your answer reached it. Read it again.</string>
-    <string name="delivery_dropped_at">Dropped if you don\'t answer by %1$s</string>
+    <string name="delivery_dropped_at">Dropped if you don’t answer by %1$s</string>
     <string name="delivery_request">The whole request</string>
     <string name="delivery_review_blocker">Blocking issue</string>
     <string name="delivery_review_check">Reviewer · 1 check</string>
-    <string name="delivery_review_dont_send">Don\'t send</string>
+    <string name="delivery_review_criterion">What was checked</string>
+    <string name="delivery_review_dont_send">Don’t send</string>
+    <string name="delivery_review_evidence">What it rests on</string>
     <string name="delivery_review_failed">Didn’t pass review</string>
     <string name="delivery_review_major">Major issue</string>
     <string name="delivery_review_minor">Minor note</string>
@@ -3015,6 +3019,9 @@
     <string name="private_decision">Decision</string>
     <string name="private_dns_open_settings">Open network settings</string>
     <string name="private_dns_strict_notice">Private DNS is set to %1$s. Android sends lookups there directly instead of through URnetwork. If sites stop loading, set Private DNS to Automatic.</string>
+    <string name="private_egress_direct">reaches the internet directly</string>
+    <string name="private_egress_network">reaches the internet through URnetwork</string>
+    <string name="private_egress_none">no internet access</string>
     <string name="private_ended">Nothing was sent</string>
     <string name="private_ended_check">The check on this device didn’t pass. Your agent can ask again.</string>
     <string name="private_ended_late">The request ran out of time. Your agent can ask again.</string>
@@ -3116,7 +3123,7 @@
     <string name="programs_approval_says">What you approve</string>
     <string name="programs_audience">Who can open it</string>
     <string name="programs_bad_branch">Name one repository, and branches without patterns.</string>
-    <string name="programs_bad_name">That isn\'t a full name. Patterns aren\'t allowed.</string>
+    <string name="programs_bad_name">That isn’t a full name. Patterns aren’t allowed.</string>
     <string name="programs_branch">Source branch</string>
     <string name="programs_budget">Budget</string>
     <string name="programs_budget_lowered">lowered from %1$s</string>
@@ -3137,11 +3144,11 @@
     <string name="programs_discard_body">What the model wrote is lost. Your program stays as it is.</string>
     <string name="programs_discard_title">Discard this proposal?</string>
     <string name="programs_domains">Mail domains</string>
-    <string name="programs_dropped_tools">Tools it doesn\'t get</string>
+    <string name="programs_dropped_tools">Tools it doesn’t get</string>
     <string name="programs_due">Has a time it is due</string>
     <string name="programs_due_after">Due %1$s after it starts</string>
     <string name="programs_due_by">Due by</string>
-    <string name="programs_due_own">The program\'s own</string>
+    <string name="programs_due_own">The program’s own</string>
     <string name="programs_due_passed">That time has passed.</string>
     <string name="programs_due_within">Due after it starts</string>
     <string name="programs_edit">Edit</string>
@@ -3153,6 +3160,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Follows your default</string>
     <string name="programs_goal">Goal</string>
+    <string name="programs_graph">Show graph</string>
     <string name="programs_group_needs_you">Needs you</string>
     <string name="programs_group_not_running">Not running</string>
     <string name="programs_hourly">Hourly</string>
@@ -3160,11 +3168,11 @@
     <string name="programs_import">Import</string>
     <string name="programs_import_file">Import from a file</string>
     <string name="programs_import_notice">Import instructions only. History stays in the file. Trust and schedules stay off. Nothing starts.</string>
-    <string name="programs_import_unreadable">This file isn\'t a program this version can read.</string>
+    <string name="programs_import_unreadable">This file isn’t a program this version can read.</string>
     <string name="programs_imported">Imported</string>
     <string name="programs_include_history">Include history in the file</string>
     <string name="programs_input_date">Enter a date as 2026-12-31.</string>
-    <string name="programs_input_unfit">This can\'t be used.</string>
+    <string name="programs_input_unfit">This can’t be used.</string>
     <string name="programs_inputs">Inputs</string>
     <string name="programs_left_out">Left out</string>
     <string name="programs_link_warning">Anyone with the link can read the description. Signed-in viewers can import while a verified device serves the link.</string>
@@ -3172,7 +3180,7 @@
     <string name="programs_manifest">Program and instructions only</string>
     <string name="programs_merge">Merge and push</string>
     <string name="programs_model_on_plan">%1$s would run on a personal plan</string>
-    <string name="programs_model_refused">%1$s isn\'t allowed here</string>
+    <string name="programs_model_refused">%1$s isn’t allowed here</string>
     <string name="programs_month">Month</string>
     <string name="programs_month_budget">USD per month</string>
     <string name="programs_month_under_run">A month must allow at least one run</string>
@@ -3182,7 +3190,7 @@
     <string name="programs_no_templates">No templates in this release</string>
     <string name="programs_node_launches">launches %1$s</string>
     <string name="programs_node_messages">messages %1$s</string>
-    <string name="programs_none_found">No programs match \"%1$s\".</string>
+    <string name="programs_none_found">No programs match “%1$s”.</string>
     <string name="programs_notify_finish">Tell me when it finishes</string>
     <string name="programs_on_time">On time</string>
     <string name="programs_once">Once</string>
@@ -3198,7 +3206,7 @@
     <string name="programs_plan_next">Next</string>
     <string name="programs_plan_no_items">No items</string>
     <string name="programs_plan_now">Now</string>
-    <string name="programs_plan_omitted">The report was cut to size. Some steps aren\'t here.</string>
+    <string name="programs_plan_omitted">The report was cut to size. Some steps aren’t here.</string>
     <string name="programs_plan_search">Search items</string>
     <string name="programs_plan_skeleton">Part of the skeleton</string>
     <string name="programs_plan_step">%1$s. %2$s</string>
@@ -3207,7 +3215,7 @@
     <string name="programs_prompt">From a prompt</string>
     <string name="programs_propose">Propose changes</string>
     <string name="programs_pull_request">Update the pull request</string>
-    <string name="programs_reach_unread">What this schedule may use and spend now couldn\'t be read. What you don\'t enter again is no longer allowed.</string>
+    <string name="programs_reach_unread">What this schedule may use and spend now couldn’t be read. What you don’t enter again is no longer allowed.</string>
     <string name="programs_recipients">Recipients</string>
     <string name="programs_refine_approval">A refined run asks before every outward action.</string>
     <string name="programs_refine_copies">Each run is tried in copies that act on nothing, then once for real.</string>
@@ -3232,9 +3240,9 @@
     <string name="programs_run">Run</string>
     <string name="programs_run_again">Run again</string>
     <string name="programs_run_budget">USD per run</string>
-    <string name="programs_run_untrusted">You haven\'t trusted it yet, so every outward action asks first.</string>
+    <string name="programs_run_untrusted">You haven’t trusted it yet, so every outward action asks first.</string>
     <string name="programs_runner_temporary">Gone after its work</string>
-    <string name="programs_runner_this">Doesn\'t run while its app is away</string>
+    <string name="programs_runner_this">Doesn’t run while its app is away</string>
     <string name="programs_saved_file">Saved, %1$s</string>
     <string name="programs_schedule">Schedule</string>
     <string name="programs_schedule_notice">Actions beyond this approval or after untrusted input pause the run and notify you.</string>
@@ -3246,9 +3254,9 @@
     <string name="programs_section_scheduled">Scheduled</string>
     <string name="programs_served_by">Served by</string>
     <string name="programs_share_anyone">Anyone with the link</string>
-    <string name="programs_share_none">No device can serve the link now, so it doesn\'t answer yet.</string>
+    <string name="programs_share_none">No device can serve the link now, so it doesn’t answer yet.</string>
     <string name="programs_share_not_always">The link answers only while one of these devices is online.</string>
-    <string name="programs_share_unproved">The name of the device that serves the link isn\'t proved yet.</string>
+    <string name="programs_share_unproved">The name of the device that serves the link isn’t proved yet.</string>
     <string name="programs_share_until_indexer">Once a public index has a copy, the link works without your devices.</string>
     <string name="programs_sites">Sites</string>
     <string name="programs_size">Size</string>
@@ -3268,7 +3276,7 @@
     <string name="programs_trust_warning">Read all instructions. Trusted runs can act with your permissions.</string>
     <string name="programs_unread_files">Files no scan can read</string>
     <string name="programs_unschedule">Remove schedule</string>
-    <string name="programs_unschedule_body">It won\'t start by itself any more. Its runs and its files stay.</string>
+    <string name="programs_unschedule_body">It won’t start by itself any more. Its runs and its files stay.</string>
     <string name="programs_unschedule_title">Remove the schedule of %1$s?</string>
     <string name="programs_weekly">Weekly</string>
     <string name="programs_weekly_at">%1$s at %2$s</string>
@@ -3459,8 +3467,8 @@
     <string name="retry">Retry</string>
     <string name="review_expired">This review is too old to act on. Review it again.</string>
     <string name="review_our_app">Would you like to review our app?</string>
-    <string name="review_refused">This can\'t be done as it is. Check what you entered.</string>
-    <string name="review_text_unread">Couldn\'t load this text. It can\'t be accepted before you\'ve read it.</string>
+    <string name="review_refused">This can’t be done as it is. Check what you entered.</string>
+    <string name="review_text_unread">Couldn’t load this text. It can’t be accepted before you’ve read it.</string>
     <string name="route_internet">Internet</string>
     <string name="route_local">Allow local traffic when disconnected</string>
     <string name="route_you">You</string>
@@ -3473,6 +3481,7 @@
     <string name="scan_qr_code">Scan QR code</string>
     <string name="search_apps_placeholder">Search apps</string>
     <string name="search_exit_locations_placeholder">Search countries, regions and cities</string>
+    <string name="search_none_found">Nothing matches “%1$s”.</string>
     <string name="search_placeholder">Search for all locations</string>
     <string name="secure_your_account">Secure Your Account</string>
     <string name="see_world_content">See all the\nworld\'s content</string>
@@ -3637,6 +3646,7 @@
     <string name="sidecar_state_keystore_failed">This device’s keys for this network can’t be opened</string>
     <string name="sidecar_state_keystore_lost">This device lost its keys for this network</string>
     <string name="sidecar_state_locked">Unlock this device to use this</string>
+    <string name="sidecar_state_no_answer">The server didn’t answer. This tries again by itself.</string>
     <string name="sidecar_state_no_connection">No connection. Setup continues as soon as you’re back online.</string>
     <string name="sidecar_state_not_preview">Not available for this network yet</string>
     <string name="sidecar_state_not_signed_in">Sign in to use this</string>
@@ -3703,7 +3713,7 @@
     <string name="skills_copy">This creates a separate copy without Featured status or curated setup. Choose a new name and review every permission. The original stays unchanged.</string>
     <string name="skills_egress">Sites it may use</string>
     <string name="skills_featured">Featured skills</string>
-    <string name="skills_field_unfit">This value can\'t be used.</string>
+    <string name="skills_field_unfit">This value can’t be used.</string>
     <string name="skills_folder">Chosen for this release, each pinned to a version we reviewed</string>
     <string name="skills_get">Get</string>
     <string name="skills_harness">Agent program</string>
@@ -3711,7 +3721,7 @@
     <string name="skills_hour">Per hour while running. Nothing while stopped.</string>
     <string name="skills_idle">Stop after idle minutes</string>
     <string name="skills_import">Import</string>
-    <string name="skills_imports_failed">Couldn\'t load your imports.</string>
+    <string name="skills_imports_failed">Couldn’t load your imports.</string>
     <string name="skills_intro">Ready-made skills for your agents, each set up in its own enclave in one tap</string>
     <string name="skills_items_off">Turned off</string>
     <string name="skills_items_on">Turned on</string>
@@ -3737,7 +3747,7 @@
     <string name="skills_phase_stopping">Stopping</string>
     <string name="skills_phase_waking">Starting</string>
     <string name="skills_pull">Open pull request</string>
-    <string name="skills_raise">Raise this month\'s limit</string>
+    <string name="skills_raise">Raise this month’s limit</string>
     <string name="skills_reach">What an import can reach</string>
     <string name="skills_remove">Remove its enclave and setup snapshot. Your program history, branches and open pull requests stay.</string>
     <string name="skills_retry">Retry the failed step with a fresh check of permissions and costs.</string>
@@ -4015,6 +4025,8 @@
     <string name="support_erase_title">Erase your record too?</string>
     <string name="support_exposed">Could be exposed</string>
     <string name="support_first_title">Before your first message</string>
+    <string name="support_form_goes_to">This goes to the URnetwork team, together with what failed on this device. Replies don’t show up here. For an answer, email support@ur.io.</string>
+    <string name="support_form_offline">You’re offline. Your message stays here until you send it.</string>
     <string name="support_image_refused">A screenshot couldn’t be attached</string>
     <string name="support_item_actions">Actions for #%1$s</string>
     <string name="support_no_matches">No messages match.</string>
@@ -4224,7 +4236,7 @@
     <string name="templates_new_files">Files</string>
     <string name="templates_nine_in_ten">9 in 10 runs take up to %1$s</string>
     <string name="templates_no_checks">None of its checks fits this repository.</string>
-    <string name="templates_no_checks_yet">Its checks haven\'t run yet</string>
+    <string name="templates_no_checks_yet">Its checks haven’t run yet</string>
     <string name="templates_no_model">No model is allowed for this work.</string>
     <string name="templates_no_report">No evaluation of this rule yet</string>
     <string name="templates_no_runner">You have no enclave to run it on yet.</string>
@@ -4237,7 +4249,7 @@
     <string name="templates_per_fix">Per fix</string>
     <string name="templates_per_pass">Per solved task</string>
     <string name="templates_proposal">Review only</string>
-    <string name="templates_proposal_only">The program was changed since, so this update is a proposal to read. It can\'t be installed.</string>
+    <string name="templates_proposal_only">The program was changed since, so this update is a proposal to read. It can’t be installed.</string>
     <string name="templates_record">%1$s of the last %2$s fixed and merged, %3$s not useful</string>
     <string name="templates_removes_rule">Removes the rule</string>
     <string name="templates_repo_draft">Draft: what this repository needs</string>
@@ -4691,8 +4703,8 @@
         <item quantity="other">Every %1$d hours</item>
     </plurals>
     <plurals name="programs_hidden_characters">
-        <item quantity="one">%1$d character you can\'t see</item>
-        <item quantity="other">%1$d characters you can\'t see</item>
+        <item quantity="one">%1$d character you can’t see</item>
+        <item quantity="other">%1$d characters you can’t see</item>
     </plurals>
     <plurals name="programs_row_agents">
         <item quantity="one">%1$d of %2$d agent running</item>

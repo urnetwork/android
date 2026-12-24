@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Daha güçlü bir modelle eşleştirin. Küçük bir ücretle takılan aracıya yardım eder ve işi teslimden önce denetler.</string>
     <string name="amp_no_mentor">Mentor yok</string>
+    <string name="amp_none_found">Hatırlananlar arasında “%1$s” ile eşleşen bir şey yok.</string>
     <string name="amp_nothing_remembered">Henüz hatırlanan bir şey yok</string>
     <string name="amp_parallel">Paralel denemeler</string>
     <string name="amp_parallel_line">Kod yazarken aynı anda birkaç yol dener ve başarılı olanı tutar.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">TEE içinde değil: sağlayıcı bunu okuyabilir</string>
     <string name="bot_run_badge_provider">güvenilir sağlayıcı</string>
     <string name="bot_run_badge_tee">bir TEE içinde</string>
+    <string name="bot_run_badge_tee_holder">bir TEE içinde, makine sahibi biliniyor</string>
     <string name="bot_run_carries_on">Ajan bu arada çalışmaya devam ediyor.</string>
     <string name="bot_run_compact">Sıkıştır</string>
     <string name="bot_run_compact_context">Kullanılan bağlam: %2$s belirteçten %1$s</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">İsteğin tamamı</string>
     <string name="delivery_review_blocker">Engelleyici sorun</string>
     <string name="delivery_review_check">İnceleyen · 1 kontrol</string>
+    <string name="delivery_review_criterion">Kontrol edilen</string>
     <string name="delivery_review_dont_send">Gönderme</string>
+    <string name="delivery_review_evidence">Dayanağı</string>
     <string name="delivery_review_failed">İncelemeden geçmedi</string>
     <string name="delivery_review_major">Ciddi sorun</string>
     <string name="delivery_review_minor">Küçük not</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Karar</string>
     <string name="private_dns_open_settings">Ağ ayarlarını aç</string>
     <string name="private_dns_strict_notice">Özel DNS, %1$s olarak ayarlanmış. Android, sorguları URnetwork üzerinden değil doğrudan oraya gönderir. Siteler yüklenmemeye başlarsa Özel DNS\'i Otomatik olarak ayarlayın.</string>
+    <string name="private_egress_direct">internete doğrudan bağlanır</string>
+    <string name="private_egress_network">internete URnetwork üzerinden bağlanır</string>
+    <string name="private_egress_none">internet erişimi yok</string>
     <string name="private_ended">Hiçbir şey gönderilmedi</string>
     <string name="private_ended_check">Bu cihazdaki doğrulama başarısız oldu. Ajanınız yeniden isteyebilir.</string>
     <string name="private_ended_late">İsteğin süresi doldu. Ajanınız yeniden isteyebilir.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Varsayılan modelinizi kullanır</string>
     <string name="programs_goal">Hedef</string>
+    <string name="programs_graph">Şemayı göster</string>
     <string name="programs_group_needs_you">Sizi bekleyenler</string>
     <string name="programs_group_not_running">Çalışmayanlar</string>
     <string name="programs_hourly">Her saat</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">QR kodu tara</string>
     <string name="search_apps_placeholder">Uygulama ara</string>
     <string name="search_exit_locations_placeholder">Ülke, bölge ve şehir ara</string>
+    <string name="search_none_found">“%1$s” ile eşleşen bir şey yok.</string>
     <string name="search_placeholder">Tüm konumlarda ara</string>
     <string name="secure_your_account">Hesabınızı güvence altına alın</string>
     <string name="see_world_content">Dünyanın tüm\niçeriğine erişin</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">Bu cihazın bu ağ için anahtarları açılamıyor</string>
     <string name="sidecar_state_keystore_lost">Bu cihaz bu ağın anahtarlarını kaybetti</string>
     <string name="sidecar_state_locked">Bunu kullanmak için bu cihazın kilidini açın</string>
+    <string name="sidecar_state_no_answer">Sunucu yanıt vermedi. Otomatik olarak yeniden denenecek.</string>
     <string name="sidecar_state_no_connection">Bağlantı yok. Yeniden çevrimiçi olduğunuzda kurulum devam edecek.</string>
     <string name="sidecar_state_not_preview">Bu ağ için henüz kullanılamıyor</string>
     <string name="sidecar_state_not_signed_in">Bunu kullanmak için giriş yapın</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">Kaydınız da silinsin mi?</string>
     <string name="support_exposed">Açığa çıkabilecekler</string>
     <string name="support_first_title">İlk mesajınızdan önce</string>
+    <string name="support_form_goes_to">Bu mesaj, bu cihazda neyin başarısız olduğu bilgisiyle birlikte URnetwork ekibine gider. Yanıtlar burada görünmez. Yanıt almak için support@ur.io adresine e-posta gönderin.</string>
+    <string name="support_form_offline">Çevrimdışısınız. Mesajınız siz gönderene kadar burada kalır.</string>
     <string name="support_image_refused">Bir ekran görüntüsü eklenemedi</string>
     <string name="support_item_actions">#%1$s için işlemler</string>
     <string name="support_no_matches">Eşleşen mesaj yok.</string>

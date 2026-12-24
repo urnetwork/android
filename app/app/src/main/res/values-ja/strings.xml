@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">メンター × %1$d</string>
     <string name="amp_mentor_line">より強力なモデルと組み合わせます。少ない費用で、エージェントが行き詰まったときに支援し、提出前に作業をチェックします。</string>
     <string name="amp_no_mentor">メンターなし</string>
+    <string name="amp_none_found">「%1$s」に一致する記憶はありません。</string>
     <string name="amp_nothing_remembered">まだ何も記憶していません</string>
     <string name="amp_parallel">並列試行</string>
     <string name="amp_parallel_line">コーディングでは複数の方法を同時に試し、合格した方法を残します。</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">TEE 外: プロバイダーが読み取れます</string>
     <string name="bot_run_badge_provider">信頼できるプロバイダー</string>
     <string name="bot_run_badge_tee">TEE 内</string>
+    <string name="bot_run_badge_tee_holder">TEE 内、保有者判明</string>
     <string name="bot_run_carries_on">その間もエージェントは作業を続けています。</string>
     <string name="bot_run_compact">圧縮</string>
     <string name="bot_run_compact_context">使用中のコンテキスト: %2$s トークン中 %1$s</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">リクエスト全体</string>
     <string name="delivery_review_blocker">提出を妨げる問題</string>
     <string name="delivery_review_check">レビュアー · 確認 1 回</string>
+    <string name="delivery_review_criterion">確認した点</string>
     <string name="delivery_review_dont_send">送信しない</string>
+    <string name="delivery_review_evidence">その根拠</string>
     <string name="delivery_review_failed">レビュー不合格</string>
     <string name="delivery_review_major">重大な問題</string>
     <string name="delivery_review_minor">軽微な指摘</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">決定</string>
     <string name="private_dns_open_settings">ネットワーク設定を開く</string>
     <string name="private_dns_strict_notice">プライベートDNSが%1$sに設定されています。AndroidはURnetworkを経由せず、そこへ直接名前解決を送信します。サイトが読み込めなくなった場合は、プライベートDNSを「自動」に設定してください。</string>
+    <string name="private_egress_direct">インターネットに直接接続</string>
+    <string name="private_egress_network">URnetwork 経由でインターネットに接続</string>
+    <string name="private_egress_none">インターネット接続なし</string>
     <string name="private_ended">何も送信されませんでした</string>
     <string name="private_ended_check">このデバイスでの確認に失敗しました。エージェントはもう一度要求できます。</string>
     <string name="private_ended_late">リクエストの期限が切れました。エージェントはもう一度要求できます。</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">既定の設定に従う</string>
     <string name="programs_goal">目標</string>
+    <string name="programs_graph">関係図を表示</string>
     <string name="programs_group_needs_you">対応が必要</string>
     <string name="programs_group_not_running">実行中ではないもの</string>
     <string name="programs_hourly">毎時</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">QR コードをスキャン</string>
     <string name="search_apps_placeholder">アプリを検索</string>
     <string name="search_exit_locations_placeholder">国、地域、都市を検索</string>
+    <string name="search_none_found">「%1$s」に一致するものはありません。</string>
     <string name="search_placeholder">全てのロケーションを検索</string>
     <string name="secure_your_account">アカウントを保護</string>
     <string name="see_world_content">世界中のコンテンツを\n見る</string>
@@ -3577,6 +3586,7 @@
     <string name="sidecar_state_keystore_failed">このネットワーク用のこのデバイスの鍵を開けません</string>
     <string name="sidecar_state_keystore_lost">このデバイスはこのネットワークの鍵を失いました</string>
     <string name="sidecar_state_locked">使用するにはこのデバイスのロックを解除してください</string>
+    <string name="sidecar_state_no_answer">サーバーから応答がありませんでした。自動的に再試行します。</string>
     <string name="sidecar_state_no_connection">接続がありません。オンラインに戻ると、設定が自動的に続行されます。</string>
     <string name="sidecar_state_not_preview">このネットワークではまだ利用できません</string>
     <string name="sidecar_state_not_signed_in">使用するにはサインインしてください</string>
@@ -3951,6 +3961,8 @@
     <string name="support_erase_title">自分の記録も消去しますか？</string>
     <string name="support_exposed">知られる可能性があるもの</string>
     <string name="support_first_title">最初のメッセージの前に</string>
+    <string name="support_form_goes_to">この内容は、このデバイスで失敗した処理の情報とともに URnetwork チームに送られます。返信はここには表示されません。回答が必要な場合は、support@ur.io にメールしてください。</string>
+    <string name="support_form_offline">オフラインです。メッセージは送信するまでここに残ります。</string>
     <string name="support_image_refused">スクリーンショットを添付できませんでした</string>
     <string name="support_item_actions">#%1$s の操作</string>
     <string name="support_no_matches">一致するメッセージはありません。</string>
