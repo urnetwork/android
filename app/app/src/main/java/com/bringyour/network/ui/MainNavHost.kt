@@ -2163,7 +2163,7 @@ fun MainNavContent(
                 if (sidecarShell) {
                     WaitingScreen(
                         viewModel = hiltViewModel(),
-                        onTakeBack = { navController.navigate(Route.TakeBack) { launchSingleTop = true } },
+                        onTakeBack = { navController.navigate(Route.TakeBack()) { launchSingleTop = true } },
                         onBack = { navController.popBackStack() },
                     )
                 } else {
@@ -2746,6 +2746,7 @@ fun MainNavContent(
                                 pair = { navController.navigate(Route.StoragePairing) },
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
+                                takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                             ),
                             onBack = { navController.popBackStack() },
                         )

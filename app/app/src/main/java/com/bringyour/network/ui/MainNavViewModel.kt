@@ -229,7 +229,8 @@ sealed class Route {
     @Serializable object Waiting : Route()
     // The ways back for a device that lost its keys, and back to the old device once it started new (DESIGN.md 5.9)
     @Serializable object LostKeys : Route()
-    @Serializable object TakeBack : Route()
+    // sidecarId: of the kept device that a row of Storage leads to, "" for whichever the recovery code opens
+    @Serializable data class TakeBack(val sidecarId: String = "") : Route()
     // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
     // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name,
     // key a machine it goes on making. CL10: the machines, with key's open
