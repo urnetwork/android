@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Ολοκληρώθηκε: %1$s</string>
     <string name="bot_thr_done_restore">Επαναφέρθηκε: %1$s</string>
     <string name="bot_thr_drop">Απόρριψη</string>
+    <string name="bot_thr_drop_late">Η ενέργεια είχε ήδη ξεκινήσει.</string>
+    <string name="bot_thr_drop_taken">Το αίτημά της αποσύρθηκε.</string>
+    <string name="bot_thr_drop_unconfirmed">Το αίτημα αποσύρθηκε. Η άλλη συσκευή δεν το έχει επιβεβαιώσει ακόμη.</string>
     <string name="bot_thr_dropped">Απορρίφθηκαν</string>
     <string name="bot_thr_editor">Άνοιγμα επεξεργαστή</string>
     <string name="bot_thr_effect_check">Έλεγχος</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Αρχεία που αγνοούνται, δεν αρχειοθετούνται</string>
     <string name="bot_thr_lost">Ο κλάδος ή ο φάκελός του δεν υπάρχει πια</string>
     <string name="bot_thr_merge">Συγχώνευση και προώθηση</string>
+    <string name="bot_thr_note_action_dropped">Μια μεταγενέστερη έγκριση δεν κάνει τίποτα. Ο πράκτορας πρέπει να ζητήσει ξανά.</string>
     <string name="bot_thr_note_archive_bytes">Το αρχείο καταλαμβάνει %1$s.</string>
     <string name="bot_thr_note_archived">Αρχειοθετείται για %1$d ημέρες, εκτός από τα αρχεία που αγνοούνται. Μόνο το %2$s μπορεί να το επαναφέρει.</string>
     <string name="bot_thr_note_continue">Η εκτέλεση συνεχίζει με: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Τα commits δεν αλλάζουν. Αν αυτό το κείμενο υπάρχει σε κάποιο, αλλάξτε τον κωδικό ή το κλειδί.</string>
     <string name="private_context">Συμφραζόμενα</string>
     <string name="private_copies">Παλαιότερα αντίγραφα και εξαγωγές ενδέχεται να περιέχουν ακόμα αυτή την τιμή.</string>
-    <string name="private_counts">%1$d αντιστοιχίες · %2$d εκτελέσεις · %3$d εξαγωγές</string>
+    <string name="private_counts">Αντιστοιχίες %1$d · Εκτελέσεις %2$d · Εξαγωγές %3$d</string>
     <string name="private_decision">Απόφαση</string>
     <string name="private_dns_open_settings">Άνοιγμα ρυθμίσεων δικτύου</string>
     <string name="private_dns_strict_notice">Το Ιδιωτικό DNS έχει οριστεί σε %1$s. Το Android στέλνει τα ερωτήματα απευθείας εκεί αντί μέσω του URnetwork. Αν οι ιστότοποι σταματήσουν να φορτώνουν, ορίστε το Ιδιωτικό DNS σε Αυτόματο.</string>
@@ -4439,6 +4443,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">Ερωτήσεις %1$d</item>
         <item quantity="other">Ερωτήσεις %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d εκτέλεση αναφέρει αυτό το πρόβλημα</item>
+        <item quantity="other">%1$d εκτελέσεις αναφέρουν αυτό το πρόβλημα</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">Χωρίς συγχώνευση %1$d</item>

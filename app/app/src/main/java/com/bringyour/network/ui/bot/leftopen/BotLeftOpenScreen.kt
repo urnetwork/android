@@ -232,17 +232,19 @@ private fun botLeftOpenGroupName(group: BotLeftOpenGroup): String = when (group.
 private fun BotLeftOpenListRow(row: BotLeftOpenRow, selected: Boolean, onClick: () -> Unit) {
     KitRow(
         title = row.title,
+        // a question or a problem is what the person has to answer
+        titleLines = if (row.kind == "work") 0 else 2,
         selected = selected,
         supporting = kitFacts(
             stringResource(R.string.bot_thr_untrusted).takeIf { row.untrusted },
             botLeftOpenState(row),
-            if (row.kind == "problem") stringResource(R.string.bot_thr_reports, row.runCount) else null,
+            if (row.kind == "problem") pluralStringResource(R.plurals.bot_thr_run_reports, row.runCount, row.runCount) else null,
             row.branch,
             row.deviceName,
             row.fromName,
         ),
         end = when {
-            row.amber && 0 < row.sinceMillis -> KitEnd.Status(KitDot.Caution, pageTime(row.sinceMillis))
+            row.amber && 0 < row.sinceMillis -> KitEnd.Go(pageTime(row.sinceMillis), KitDot.Caution)
             0 < row.closedMillis -> KitEnd.Go(pageTime(row.closedMillis))
             0 < row.sinceMillis -> KitEnd.Go(pageTime(row.sinceMillis))
             else -> KitEnd.Go()
@@ -269,7 +271,7 @@ internal fun BotLeftOpenItemFrame(
     pages: BotLeftOpenPages,
 ) {
     val row = item?.row
-    val runsTitle = stringResource(R.string.bot_thr_reports, row?.runCount ?: 0)
+    val runsTitle = pluralStringResource(R.plurals.bot_thr_run_reports, row?.runCount ?: 0, row?.runCount ?: 0)
     KitScreen(
         title = stringResource(R.string.bot_thr_title),
         onBack = actions::back,

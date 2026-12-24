@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">تم الإنهاء: %1$s</string>
     <string name="bot_thr_done_restore">تمت الاستعادة: %1$s</string>
     <string name="bot_thr_drop">إسقاط</string>
+    <string name="bot_thr_drop_late">كان الإجراء قد بدأ بالفعل.</string>
+    <string name="bot_thr_drop_taken">سُحب طلبه.</string>
+    <string name="bot_thr_drop_unconfirmed">سُحب الطلب. لم يؤكد الجهاز الآخر ذلك بعد.</string>
     <string name="bot_thr_dropped">تم التخلي عنه</string>
     <string name="bot_thr_editor">فتح المحرر</string>
     <string name="bot_thr_effect_check">فحص</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">الملفات المتجاهَلة، لا تُؤرشَف</string>
     <string name="bot_thr_lost">لم يعد فرعه أو مجلده موجودًا</string>
     <string name="bot_thr_merge">دمج ودفع</string>
+    <string name="bot_thr_note_action_dropped">أي موافقة تُمنح لاحقًا لا تفعل شيئًا. على الوكيل أن يطلب من جديد.</string>
     <string name="bot_thr_note_archive_bytes">يشغل الأرشيف %1$s.</string>
     <string name="bot_thr_note_archived">يُؤرشَف لمدة %1$d يومًا ما عدا الملفات المتجاهَلة. لا يستعيده إلا %2$s.</string>
     <string name="bot_thr_note_continue">يستمر التشغيل مع: %1$s</string>
@@ -4483,6 +4487,14 @@
         <item quantity="few">الأسئلة %1$d</item>
         <item quantity="many">الأسئلة %1$d</item>
         <item quantity="other">الأسئلة %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="zero">أبلغت %1$d عملية تشغيل عن هذه المشكلة</item>
+        <item quantity="one">أبلغت %1$d عملية تشغيل عن هذه المشكلة</item>
+        <item quantity="two">أبلغت %1$d عملية تشغيل عن هذه المشكلة</item>
+        <item quantity="few">أبلغت %1$d عمليات تشغيل عن هذه المشكلة</item>
+        <item quantity="many">أبلغت %1$d عملية تشغيل عن هذه المشكلة</item>
+        <item quantity="other">أبلغت %1$d عملية تشغيل عن هذه المشكلة</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="zero">غير مدمج %1$d</item>

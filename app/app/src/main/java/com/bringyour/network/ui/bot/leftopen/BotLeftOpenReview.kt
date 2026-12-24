@@ -175,7 +175,7 @@ private fun BotLeftOpenReviewFoot(review: BotLeftOpenReview, verb: String, actio
         review.outcomeId.isNotEmpty() -> stringResource(botLeftOpenFailureWords(review.outcomeId))
         else -> blockedWords(review)
     }
-    if (said != null) KitNote(said, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    if (said != null) KitNote(said, Modifier.padding(bottom = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite })
     val action = when {
         // what was shown is not so any more: it is read again before anything can be confirmed
         review.outcomeId == "changed" || review.outcomeId == "refused" ->
@@ -247,6 +247,7 @@ private fun noteWords(note: BotLeftOpenNote): String = when (note.id) {
     "pull_open" -> stringResource(R.string.bot_thr_note_pull_open)
     "pull_left" -> stringResource(R.string.bot_thr_note_pull_left, note.text)
     "pull_closes" -> stringResource(R.string.bot_thr_note_pull_closes, note.text)
+    "action_dropped" -> stringResource(R.string.bot_thr_note_action_dropped)
     "drop_waits" -> stringResource(R.string.bot_thr_note_waits, note.text)
     "archived" -> stringResource(R.string.bot_thr_note_archived, note.count, note.text)
     "restores" -> stringResource(R.string.bot_thr_note_restores, note.text)

@@ -99,6 +99,10 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun theAnswerBeforeItIsSent() = page("bot-finish-answer-compact", sample.copy(review = answer))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun theReviewOfADrop() = page("bot-drop-compact", sample.copy(review = drop))
 
     @Test
@@ -222,13 +226,24 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
         ),
     )
 
+    private val answer = question.copy(
+        needId = "", canReviewAnswer = false, canConfirm = true,
+        window = window(
+            listOf(
+                BotLeftOpenEffect("1", "question", "Which limit should the old API have?"),
+                BotLeftOpenEffect("2", "choice", "Count in the handler", preview = "+func limit(n int) bool {\n+\treturn n < maxCount\n+}"),
+                BotLeftOpenEffect("3", "other", "Keep v1 until March"),
+            ),
+        ),
+    )
+
     private val drop = BotLeftOpenReview(
         version = 6, shown = KitShown(KitBody.Content), verb = "drop", title = "Add rate limits",
         notes = listOf(BotLeftOpenNote("archived", "studio", 30), BotLeftOpenNote("archive_bytes", count = 48_000)),
         window = window(
             listOf(
                 BotLeftOpenEffect("1", "loss", loss = BotLeftOpenLoss("Add rate limits", "acme/api", "rate-limits", "/work/api-rate-limits", "studio", 48_000, UNTIL)),
-                BotLeftOpenEffect("2", "file", "api/limits.go", change = "unstaged", preview = "+func limit(n int) bool {\n+\treturn n < maxCount\n+}"),
+                BotLeftOpenEffect("2", "file", "api/limits.go", byteCount = 2_310, change = "unstaged"),
                 BotLeftOpenEffect("3", "ignored_file", ".env.local", byteCount = 43),
                 BotLeftOpenEffect("4", "commit", "Count requests by key"),
             ),

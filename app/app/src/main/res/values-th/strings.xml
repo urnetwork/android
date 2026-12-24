@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">เสร็จแล้ว: %1$s</string>
     <string name="bot_thr_done_restore">กู้คืนแล้ว: %1$s</string>
     <string name="bot_thr_drop">ละทิ้ง</string>
+    <string name="bot_thr_drop_late">การดำเนินการเริ่มไปแล้ว</string>
+    <string name="bot_thr_drop_taken">ถอนคำขอแล้ว</string>
+    <string name="bot_thr_drop_unconfirmed">ถอนคำขอแล้ว อุปกรณ์อีกเครื่องยังไม่ได้ยืนยัน</string>
     <string name="bot_thr_dropped">ทิ้งแล้ว</string>
     <string name="bot_thr_editor">เปิดตัวแก้ไข</string>
     <string name="bot_thr_effect_check">การตรวจ</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">ไฟล์ที่ถูกละเว้น ไม่ถูกเก็บถาวร</string>
     <string name="bot_thr_lost">ไม่มีสาขาหรือโฟลเดอร์นั้นแล้ว</string>
     <string name="bot_thr_merge">ผสานและพุช</string>
+    <string name="bot_thr_note_action_dropped">การอนุมัติภายหลังจะไม่มีผลใดๆ เอเจนต์ต้องขอใหม่</string>
     <string name="bot_thr_note_archive_bytes">ไฟล์เก็บถาวรใช้พื้นที่ %1$s</string>
     <string name="bot_thr_note_archived">เก็บถาวรไว้ %1$d วัน ยกเว้นไฟล์ที่ถูกละเว้น มีเพียง %2$s ที่กู้คืนได้</string>
     <string name="bot_thr_note_continue">การทำงานจะทำต่อด้วย: %1$s</string>
@@ -4428,6 +4432,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">%1$d คำถาม</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">การทำงาน %1$d ครั้งรายงานปัญหานี้</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">ยังไม่ผสาน %1$d รายการ</item>

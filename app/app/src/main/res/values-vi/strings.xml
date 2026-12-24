@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Đã hoàn tất: %1$s</string>
     <string name="bot_thr_done_restore">Đã khôi phục: %1$s</string>
     <string name="bot_thr_drop">Bỏ</string>
+    <string name="bot_thr_drop_late">Hành động đã bắt đầu.</string>
+    <string name="bot_thr_drop_taken">Yêu cầu đã được rút lại.</string>
+    <string name="bot_thr_drop_unconfirmed">Yêu cầu đã được rút lại. Thiết bị kia chưa xác nhận.</string>
     <string name="bot_thr_dropped">Đã bỏ</string>
     <string name="bot_thr_editor">Mở trình soạn thảo</string>
     <string name="bot_thr_effect_check">Kiểm tra</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Tệp bị bỏ qua, không lưu trữ</string>
     <string name="bot_thr_lost">Nhánh hoặc thư mục không còn nữa</string>
     <string name="bot_thr_merge">Hợp nhất và đẩy</string>
+    <string name="bot_thr_note_action_dropped">Phê duyệt sau đó sẽ không có tác dụng. Tác tử phải yêu cầu lại.</string>
     <string name="bot_thr_note_archive_bytes">Bản lưu trữ chiếm %1$s.</string>
     <string name="bot_thr_note_archived">Lưu trữ trong %1$d ngày, trừ tệp bị bỏ qua. Chỉ %2$s mới khôi phục được.</string>
     <string name="bot_thr_note_continue">Lượt chạy tiếp tục với: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Commit không thay đổi. Nếu văn bản này nằm trong một commit, hãy đổi mật khẩu hoặc khóa.</string>
     <string name="private_context">Ngữ cảnh</string>
     <string name="private_copies">Các bản sao và tệp xuất trước đây có thể vẫn chứa giá trị này.</string>
-    <string name="private_counts">%1$d kết quả · %2$d lượt chạy · %3$d lần xuất</string>
+    <string name="private_counts">Kết quả %1$d · Lượt chạy %2$d · Lần xuất %3$d</string>
     <string name="private_decision">Quyết định</string>
     <string name="private_dns_open_settings">Mở cài đặt mạng</string>
     <string name="private_dns_strict_notice">DNS riêng tư được đặt thành %1$s. Android gửi truy vấn trực tiếp đến đó thay vì qua URnetwork. Nếu các trang web ngừng tải, hãy đặt DNS riêng tư thành Tự động.</string>
@@ -4428,6 +4432,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">%1$d câu hỏi</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">%1$d lượt chạy báo lỗi này</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">%1$d chưa hợp nhất</item>

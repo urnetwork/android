@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Imemalizwa: %1$s</string>
     <string name="bot_thr_done_restore">Imerejeshwa: %1$s</string>
     <string name="bot_thr_drop">Tupa</string>
+    <string name="bot_thr_drop_late">Kitendo kilikuwa kimeshaanza.</string>
+    <string name="bot_thr_drop_taken">Ombi lake liliondolewa.</string>
+    <string name="bot_thr_drop_unconfirmed">Ombi limeondolewa. Kifaa kingine bado hakijathibitisha.</string>
     <string name="bot_thr_dropped">Yaliyoachwa</string>
     <string name="bot_thr_editor">Fungua kihariri</string>
     <string name="bot_thr_effect_check">Ukaguzi</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Faili zilizopuuzwa, hazihifadhiwi</string>
     <string name="bot_thr_lost">Tawi au folda yake haipo tena</string>
     <string name="bot_thr_merge">Unganisha na utume</string>
+    <string name="bot_thr_note_action_dropped">Idhini itakayotolewa baadaye haifanyi chochote. Wakala lazima aombe tena.</string>
     <string name="bot_thr_note_archive_bytes">Hifadhi inachukua %1$s.</string>
     <string name="bot_thr_note_archived">Inahifadhiwa kwa siku %1$d, isipokuwa faili zilizopuuzwa. Ni %2$s pekee inayoweza kuirejesha.</string>
     <string name="bot_thr_note_continue">Uendeshaji unaendelea na: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Commit hazibadilishwi. Ikiwa maandishi haya yako kwenye mojawapo, badilisha nenosiri au ufunguo.</string>
     <string name="private_context">Muktadha</string>
     <string name="private_copies">Nakala na data zilizohamishwa awali zinaweza bado kuwa na thamani hii.</string>
-    <string name="private_counts">Sehemu %1$d · utekelezaji %2$d · uhamishaji %3$d</string>
+    <string name="private_counts">Sehemu %1$d · Utekelezaji %2$d · Uhamishaji %3$d</string>
     <string name="private_decision">Uamuzi</string>
     <string name="private_dns_open_settings">Fungua mipangilio ya mtandao</string>
     <string name="private_dns_strict_notice">DNS ya Faragha imewekwa kuwa %1$s. Android hutuma hoja moja kwa moja huko badala ya kupitia URnetwork. Tovuti zikiacha kupakia, weka DNS ya Faragha kuwa Otomatiki.</string>
@@ -4439,6 +4443,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">Maswali %1$d</item>
         <item quantity="other">Maswali %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">Uendeshaji %1$d unaripoti tatizo hili</item>
+        <item quantity="other">Uendeshaji %1$d unaripoti tatizo hili</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">Bila kuunganisha %1$d</item>

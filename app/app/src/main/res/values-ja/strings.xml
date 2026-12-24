@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">完了: %1$s</string>
     <string name="bot_thr_done_restore">復元: %1$s</string>
     <string name="bot_thr_drop">破棄</string>
+    <string name="bot_thr_drop_late">アクションはすでに始まっていました。</string>
+    <string name="bot_thr_drop_taken">リクエストは取り消されました。</string>
+    <string name="bot_thr_drop_unconfirmed">リクエストは取り消されました。もう一方のデバイスはまだ確認していません。</string>
     <string name="bot_thr_dropped">破棄済み</string>
     <string name="bot_thr_editor">エディタを開く</string>
     <string name="bot_thr_effect_check">チェック</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">無視されたファイル（アーカイブされません）</string>
     <string name="bot_thr_lost">ブランチまたはフォルダがなくなりました</string>
     <string name="bot_thr_merge">マージしてプッシュ</string>
+    <string name="bot_thr_note_action_dropped">後から承認しても何も起こりません。エージェントはもう一度求める必要があります。</string>
     <string name="bot_thr_note_archive_bytes">アーカイブのサイズは %1$s です。</string>
     <string name="bot_thr_note_archived">無視されたファイルを除き、%1$d 日間アーカイブします。復元できるのは %2$s だけです。</string>
     <string name="bot_thr_note_continue">次の内容で実行を続けます: %1$s</string>
@@ -4428,6 +4432,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">質問%1$d件</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">%1$d件の実行がこの問題を報告しています</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">未マージ%1$d件</item>

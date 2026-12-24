@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Abgeschlossen: %1$s</string>
     <string name="bot_thr_done_restore">Wiederhergestellt: %1$s</string>
     <string name="bot_thr_drop">Verwerfen</string>
+    <string name="bot_thr_drop_late">Die Aktion hatte schon begonnen.</string>
+    <string name="bot_thr_drop_taken">Die Anfrage wurde zurückgenommen.</string>
+    <string name="bot_thr_drop_unconfirmed">Die Anfrage ist zurückgenommen. Das andere Gerät hat es noch nicht bestätigt.</string>
     <string name="bot_thr_dropped">Verworfen</string>
     <string name="bot_thr_editor">Editor öffnen</string>
     <string name="bot_thr_effect_check">Prüfung</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Ignorierte Dateien, nicht archiviert</string>
     <string name="bot_thr_lost">Branch oder Ordner ist weg</string>
     <string name="bot_thr_merge">Zusammenführen und pushen</string>
+    <string name="bot_thr_note_action_dropped">Eine spätere Genehmigung bewirkt nichts. Der Agent muss erneut fragen.</string>
     <string name="bot_thr_note_archive_bytes">Das Archiv belegt %1$s.</string>
     <string name="bot_thr_note_archived">%1$d Tage lang archiviert, außer ignorierten Dateien. Nur %2$s kann es wiederherstellen.</string>
     <string name="bot_thr_note_continue">Der Lauf geht weiter mit: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Commits werden nicht geändert. Steht dieser Text in einem, ändere das Passwort oder den Schlüssel.</string>
     <string name="private_context">Kontext</string>
     <string name="private_copies">Frühere Kopien und Exporte können diesen Wert noch enthalten.</string>
-    <string name="private_counts">%1$d Treffer · %2$d Läufe · %3$d Exporte</string>
+    <string name="private_counts">Treffer %1$d · Läufe %2$d · Exporte %3$d</string>
     <string name="private_decision">Entscheidung</string>
     <string name="private_dns_open_settings">Netzwerkeinstellungen öffnen</string>
     <string name="private_dns_strict_notice">Privates DNS ist auf %1$s eingestellt. Android sendet Anfragen direkt dorthin statt über URnetwork. Wenn Seiten nicht mehr laden, stelle Privates DNS auf Automatisch.</string>
@@ -4439,6 +4443,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">%1$d Frage</item>
         <item quantity="other">%1$d Fragen</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d Lauf meldet dieses Problem</item>
+        <item quantity="other">%1$d Läufe melden dieses Problem</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">%1$d nicht zusammengeführt</item>

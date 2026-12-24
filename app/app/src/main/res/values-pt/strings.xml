@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Terminado: %1$s</string>
     <string name="bot_thr_done_restore">Restaurado: %1$s</string>
     <string name="bot_thr_drop">Descartar</string>
+    <string name="bot_thr_drop_late">A ação já tinha começado.</string>
+    <string name="bot_thr_drop_taken">A solicitação foi retirada.</string>
+    <string name="bot_thr_drop_unconfirmed">A solicitação foi retirada. O outro dispositivo ainda não confirmou.</string>
     <string name="bot_thr_dropped">Descartado</string>
     <string name="bot_thr_editor">Abrir editor</string>
     <string name="bot_thr_effect_check">Verificação</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Ficheiros ignorados, não arquivados</string>
     <string name="bot_thr_lost">O ramo ou a pasta já não existe</string>
     <string name="bot_thr_merge">Mesclar e enviar</string>
+    <string name="bot_thr_note_action_dropped">Uma aprovação dada depois não faz nada. O agente precisa pedir de novo.</string>
     <string name="bot_thr_note_archive_bytes">O arquivo ocupa %1$s.</string>
     <string name="bot_thr_note_archived">Arquivado durante %1$d dias, exceto os ficheiros ignorados. Só %2$s o pode restaurar.</string>
     <string name="bot_thr_note_continue">A execução continua com: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Os commits não são alterados. Se este texto estiver num deles, altere a palavra-passe ou a chave.</string>
     <string name="private_context">Contexto</string>
     <string name="private_copies">As cópias e exportações anteriores podem ainda conter este valor.</string>
-    <string name="private_counts">%1$d ocorrências · %2$d execuções · %3$d exportações</string>
+    <string name="private_counts">Ocorrências %1$d · Execuções %2$d · Exportações %3$d</string>
     <string name="private_decision">Decisão</string>
     <string name="private_dns_open_settings">Abrir definições de rede</string>
     <string name="private_dns_strict_notice">O DNS privado está definido como %1$s. O Android envia as consultas diretamente para lá em vez de passar pela URnetwork. Se os sites deixarem de carregar, defina o DNS privado como Automático.</string>
@@ -4439,6 +4443,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">%1$d pergunta</item>
         <item quantity="other">%1$d perguntas</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d execução informa este problema</item>
+        <item quantity="other">%1$d execuções informam este problema</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">%1$d sem mesclar</item>

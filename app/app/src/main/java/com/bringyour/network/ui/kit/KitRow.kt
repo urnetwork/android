@@ -85,8 +85,8 @@ internal data class KitAction(
 internal sealed interface KitEnd {
     data object None : KitEnd
 
-    /** The row opens a page: a chevron, after what the page holds in short where that helps to decide. */
-    data class Go(val value: String? = null) : KitEnd
+    /** The row opens a page: a chevron, after what the page holds in short where that helps to decide, with a [dot] where that is a state. */
+    data class Go(val value: String? = null, val dot: KitDot? = null) : KitEnd
 
     /** An amount, a count, or when: the last thing on the row. */
     data class Value(val text: String) : KitEnd
@@ -236,7 +236,9 @@ private fun KitRowText(
 
 // an end made of words, which stands beside the title or goes under it
 private fun kitEndText(end: KitEnd): (@Composable () -> Unit)? = when (end) {
-    is KitEnd.Go -> end.value?.let { value -> { Text(value, style = KitType.detail, color = TextMuted) } }
+    is KitEnd.Go -> end.value?.let { value ->
+        { if (end.dot == null) Text(value, style = KitType.detail, color = TextMuted) else KitStatus(end.dot, value) }
+    }
     is KitEnd.Value -> ({ Text(end.text, style = KitType.detail, color = TextMuted) })
     is KitEnd.Status -> ({ KitStatus(end.dot, end.words) })
     is KitEnd.Chip -> ({ KitChip(end.text, end.tone) })

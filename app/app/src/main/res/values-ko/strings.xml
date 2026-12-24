@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">마무리함: %1$s</string>
     <string name="bot_thr_done_restore">복원함: %1$s</string>
     <string name="bot_thr_drop">버리기</string>
+    <string name="bot_thr_drop_late">작업이 이미 시작되었습니다.</string>
+    <string name="bot_thr_drop_taken">요청이 취소되었습니다.</string>
+    <string name="bot_thr_drop_unconfirmed">요청을 취소했습니다. 다른 기기가 아직 확인하지 않았습니다.</string>
     <string name="bot_thr_dropped">버림</string>
     <string name="bot_thr_editor">편집기 열기</string>
     <string name="bot_thr_effect_check">확인</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">무시된 파일, 보관 안 함</string>
     <string name="bot_thr_lost">브랜치나 폴더가 없어졌습니다</string>
     <string name="bot_thr_merge">병합하고 푸시</string>
+    <string name="bot_thr_note_action_dropped">나중에 승인해도 아무 일도 일어나지 않습니다. 에이전트가 다시 요청해야 합니다.</string>
     <string name="bot_thr_note_archive_bytes">보관 용량은 %1$s입니다.</string>
     <string name="bot_thr_note_archived">무시된 파일을 빼고 %1$d일 동안 보관합니다. %2$s에서만 복원할 수 있습니다.</string>
     <string name="bot_thr_note_continue">실행이 다음으로 계속됩니다: %1$s</string>
@@ -4428,6 +4432,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">질문 %1$d개</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">실행 %1$d회에서 이 문제를 보고했습니다</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">미병합 %1$d개</item>

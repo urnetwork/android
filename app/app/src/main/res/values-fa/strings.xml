@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">پایان یافت: %1$s</string>
     <string name="bot_thr_done_restore">بازیابی شد: %1$s</string>
     <string name="bot_thr_drop">کنار گذاشتن</string>
+    <string name="bot_thr_drop_late">اقدام از قبل شروع شده بود.</string>
+    <string name="bot_thr_drop_taken">درخواست آن پس گرفته شد.</string>
+    <string name="bot_thr_drop_unconfirmed">درخواست پس گرفته شد. دستگاه دیگر هنوز آن را تأیید نکرده است.</string>
     <string name="bot_thr_dropped">کنارگذاشته‌شده</string>
     <string name="bot_thr_editor">باز کردن ویرایشگر</string>
     <string name="bot_thr_effect_check">بررسی</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">پرونده‌های نادیده‌گرفته، بایگانی نمی‌شوند</string>
     <string name="bot_thr_lost">شاخه یا پوشهٔ آن دیگر نیست</string>
     <string name="bot_thr_merge">ادغام و ارسال</string>
+    <string name="bot_thr_note_action_dropped">تأییدی که بعداً داده شود کاری نمی‌کند. عامل باید دوباره درخواست کند.</string>
     <string name="bot_thr_note_archive_bytes">بایگانی %1$s جا می‌گیرد.</string>
     <string name="bot_thr_note_archived">به‌جز پرونده‌های نادیده‌گرفته، %1$d روز بایگانی می‌شود. تنها %2$s می‌تواند آن را بازیابی کند.</string>
     <string name="bot_thr_note_continue">اجرا ادامه می‌یابد با: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">کامیت‌ها تغییر نمی‌کنند. اگر این متن در یکی از آن‌هاست، گذرواژه یا کلید را عوض کنید.</string>
     <string name="private_context">زمینه</string>
     <string name="private_copies">نسخه‌ها و خروجی‌های قبلی ممکن است هنوز این مقدار را داشته باشند.</string>
-    <string name="private_counts">%1$d مورد، %2$d اجرا، %3$d خروجی</string>
+    <string name="private_counts">موارد %1$d، اجراها %2$d، خروجی‌ها %3$d</string>
     <string name="private_decision">تصمیم</string>
     <string name="private_dns_open_settings">باز کردن تنظیمات شبکه</string>
     <string name="private_dns_strict_notice">گزینهٔ «DNS خصوصی» روی %1$s تنظیم شده است. Android درخواست‌های DNS را مستقیماً به آنجا می‌فرستد، نه از طریق URnetwork. اگر سایت‌ها دیگر باز نشدند، «DNS خصوصی» را روی «خودکار» تنظیم کنید.</string>
@@ -4439,6 +4443,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">پرسش‌ها %1$d</item>
         <item quantity="other">پرسش‌ها %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d اجرا این مشکل را گزارش کرده است</item>
+        <item quantity="other">%1$d اجرا این مشکل را گزارش کرده‌اند</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">ادغام‌نشده %1$d</item>
