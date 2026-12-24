@@ -151,6 +151,7 @@ import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
+import com.bringyour.network.ui.bot.tuning.TuningScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -2013,6 +2014,18 @@ fun MainNavContent(
                             navController.navigate(Route.BotModels)
                         },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                        openTuning = { navController.navigate(Route.BotTuning) },
+                    )
+                }
+                composable<Route.BotTuning>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    TuningScreen(
+                        onBack = { navController.popBackStack() },
+                        openSupport = if (sidecarShell) ({ navController.navigate(Route.SupportConversation) }) else null,
                     )
                 }
                 composable<Route.BotBalance>(

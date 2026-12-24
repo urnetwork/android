@@ -48,6 +48,7 @@ internal fun ModelSettingsScreen(
     // T4 for a type of task
     openPicker: (String) -> Unit,
     openPlans: (() -> Unit)? = null,
+    openTuning: (() -> Unit)? = null,
     viewModel: ModelSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
@@ -65,7 +66,7 @@ internal fun ModelSettingsScreen(
         )
         return
     }
-    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, host)
+    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, openTuning, host)
 }
 
 /** T49 over its values. */
@@ -77,6 +78,7 @@ internal fun ModelSettingsFrame(
     openPicker: (String) -> Unit,
     openDefault: () -> Unit,
     openPlans: (() -> Unit)? = null,
+    openTuning: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
 ) {
     var places by rememberSaveable { mutableStateOf(false) }
@@ -112,7 +114,7 @@ internal fun ModelSettingsFrame(
         onBack = if (covered) closeDetail else onBack,
     ) {
         KitPanes(detail = detail, onCloseDetail = closeDetail) {
-            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans) { places = true }
+            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans, openTuning) { places = true }
         }
     }
     ui.reset?.let { ModelReset(it, actions, host) }
@@ -126,6 +128,7 @@ private fun ModelSettingsList(
     openPicker: (String) -> Unit,
     openDefault: () -> Unit,
     openPlans: (() -> Unit)?,
+    openTuning: (() -> Unit)?,
     openPlaces: () -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -150,6 +153,7 @@ private fun ModelSettingsList(
                 block("cache") { ModelCache(cache, ui.canChange, actions, locale) }
             }
             group("more") {
+                if (openTuning != null) KitRow(stringResource(R.string.tuning_title), end = KitEnd.Go(), onClick = openTuning)
                 if (openPlans != null) KitRow(stringResource(R.string.account_plans), end = KitEnd.Go(), onClick = openPlans)
                 KitRow(stringResource(R.string.picker_reset), enabled = ui.canChange, onClick = actions::openReset)
             }
