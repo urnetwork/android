@@ -151,6 +151,8 @@ internal data class GoAppRun(
     val errorText: String = "",
     val idle: Boolean = false,
     val canStop: Boolean = false,
+    // that device interprets Go apps and compiles none
+    val slow: Boolean = false,
 )
 
 @Immutable
@@ -409,6 +411,7 @@ private fun SidecarGoAppSnapshot.toUi(previous: GoAppUi?) = GoAppUi(
             errorText = it.errorText,
             idle = it.idle,
             canStop = it.canStop,
+            slow = it.slow,
         )
     },
     addresses = sdkValues(addresses.len(), addresses::get) { GoAppAddress(it.host, it.url, it.audienceId, it.strangers, it.expiresAtMillis) },
@@ -425,7 +428,8 @@ private fun SidecarGoAppSnapshot.toUi(previous: GoAppUi?) = GoAppUi(
     canStop = canStop,
     canRunOn = canRunOn,
     build = GoAppBuild(
-        phaseId = build.phaseId,
+        // a phone's compiler is ready as it comes: only a build shows what it does
+        phaseId = if (build.preparing) "" else build.phaseId,
         doneCount = build.doneCount,
         totalCount = build.totalCount,
         toolsByteCount = build.toolsByteCount,

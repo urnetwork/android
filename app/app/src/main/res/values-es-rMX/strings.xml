@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">Ejecutar en %1$s</string>
     <string name="go_app_run_title">¿Ejecutar %1$s?</string>
     <string name="go_app_runs_there">Ya se ejecuta allí</string>
+    <string name="go_app_slow">Funciona despacio en %1$s, donde ur interpreta las apps de Go y no las compila.</string>
+    <string name="go_app_slow_here">Funciona despacio en este dispositivo, donde ur interpreta las apps de Go y no las compila.</string>
     <string name="go_app_source">Código fuente</string>
     <string name="go_app_source_moved">El código fuente ha cambiado desde esta compilación.</string>
     <string name="go_app_spent_today">Gastado hoy</string>

@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">Spustit na %1$s</string>
     <string name="go_app_run_title">Spustit %1$s?</string>
     <string name="go_app_runs_there">Už tam běží</string>
+    <string name="go_app_slow">Na zařízení %1$s běží pomalu, protože tam ur aplikace Go interpretuje a nekompiluje.</string>
+    <string name="go_app_slow_here">Na tomto zařízení běží pomalu, protože tu ur aplikace Go interpretuje a nekompiluje.</string>
     <string name="go_app_source">Zdrojový kód</string>
     <string name="go_app_source_moved">Zdrojový kód se od tohoto sestavení změnil.</string>
     <string name="go_app_spent_today">Dnes utraceno</string>

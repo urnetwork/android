@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">%1$s で実行</string>
     <string name="go_app_run_title">%1$s を実行しますか?</string>
     <string name="go_app_runs_there">すでにそこで実行中</string>
+    <string name="go_app_slow">%1$s では動作が遅くなります。そこでは ur が Go アプリをコンパイルせず、解釈しながら実行するためです。</string>
+    <string name="go_app_slow_here">このデバイスでは動作が遅くなります。ここでは ur が Go アプリをコンパイルせず、解釈しながら実行するためです。</string>
     <string name="go_app_source">ソース</string>
     <string name="go_app_source_moved">このビルドの後にソースが変更されています。</string>
     <string name="go_app_spent_today">今日の支出</string>

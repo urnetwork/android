@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">Auf %1$s ausführen</string>
     <string name="go_app_run_title">%1$s ausführen?</string>
     <string name="go_app_runs_there">Läuft dort bereits</string>
+    <string name="go_app_slow">Sie läuft auf %1$s langsam, weil ur Go-Apps dort interpretiert und nicht kompiliert.</string>
+    <string name="go_app_slow_here">Sie läuft auf diesem Gerät langsam, weil ur Go-Apps hier interpretiert und nicht kompiliert.</string>
     <string name="go_app_source">Quellcode</string>
     <string name="go_app_source_moved">Der Quellcode hat sich seit diesem Build geändert.</string>
     <string name="go_app_spent_today">Heute ausgegeben</string>

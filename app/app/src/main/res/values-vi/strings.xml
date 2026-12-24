@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">Chạy trên %1$s</string>
     <string name="go_app_run_title">Chạy %1$s?</string>
     <string name="go_app_runs_there">Đang chạy ở đó rồi</string>
+    <string name="go_app_slow">Ứng dụng chạy chậm trên %1$s, nơi ur thông dịch ứng dụng Go chứ không biên dịch.</string>
+    <string name="go_app_slow_here">Ứng dụng chạy chậm trên thiết bị này, nơi ur thông dịch ứng dụng Go chứ không biên dịch.</string>
     <string name="go_app_source">Mã nguồn</string>
     <string name="go_app_source_moved">Mã nguồn đã thay đổi kể từ lần dựng này.</string>
     <string name="go_app_spent_today">Đã chi hôm nay</string>

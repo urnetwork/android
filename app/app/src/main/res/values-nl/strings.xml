@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">Uitvoeren op %1$s</string>
     <string name="go_app_run_title">%1$s uitvoeren?</string>
     <string name="go_app_runs_there">Draait daar al</string>
+    <string name="go_app_slow">Hij draait traag op %1$s, waar ur Go-apps interpreteert en niet compileert.</string>
+    <string name="go_app_slow_here">Hij draait traag op dit apparaat, waar ur Go-apps interpreteert en niet compileert.</string>
     <string name="go_app_source">Broncode</string>
     <string name="go_app_source_moved">De broncode is sindsdien veranderd.</string>
     <string name="go_app_spent_today">Vandaag uitgegeven</string>

@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">التشغيل على %1$s</string>
     <string name="go_app_run_title">تشغيل %1$s؟</string>
     <string name="go_app_runs_there">يعمل هناك بالفعل</string>
+    <string name="go_app_slow">يعمل ببطء على %1$s، حيث يفسّر ur تطبيقات Go ولا يترجمها.</string>
+    <string name="go_app_slow_here">يعمل ببطء على هذا الجهاز، حيث يفسّر ur تطبيقات Go ولا يترجمها.</string>
     <string name="go_app_source">المصدر</string>
     <string name="go_app_source_moved">تغيّر المصدر منذ هذا البناء.</string>
     <string name="go_app_spent_today">أُنفق اليوم</string>

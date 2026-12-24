@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">%1$s पर चलाएँ</string>
     <string name="go_app_run_title">%1$s चलाएँ?</string>
     <string name="go_app_runs_there">वहाँ पहले से चल रहा है</string>
+    <string name="go_app_slow">%1$s पर यह धीमे चलता है, क्योंकि वहाँ ur Go ऐप को इंटरप्रेट करता है, कंपाइल नहीं।</string>
+    <string name="go_app_slow_here">इस डिवाइस पर यह धीमे चलता है, क्योंकि यहाँ ur Go ऐप को इंटरप्रेट करता है, कंपाइल नहीं।</string>
     <string name="go_app_source">सोर्स</string>
     <string name="go_app_source_moved">इस बिल्ड के बाद सोर्स बदल गया है।</string>
     <string name="go_app_spent_today">आज का खर्च</string>

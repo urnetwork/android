@@ -3051,6 +3051,8 @@
     <string name="go_app_run_on_start">Uruchom na %1$s</string>
     <string name="go_app_run_title">Uruchomić %1$s?</string>
     <string name="go_app_runs_there">Już tam działa</string>
+    <string name="go_app_slow">Działa wolno na %1$s, gdzie ur interpretuje aplikacje Go, a nie kompiluje ich.</string>
+    <string name="go_app_slow_here">Działa wolno na tym urządzeniu, gdzie ur interpretuje aplikacje Go, a nie kompiluje ich.</string>
     <string name="go_app_source">Kod źródłowy</string>
     <string name="go_app_source_moved">Kod źródłowy zmienił się od tego budowania.</string>
     <string name="go_app_spent_today">Wydano dzisiaj</string>
