@@ -94,6 +94,7 @@ class SdkSidecarHost @Inject constructor(
 
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
     private val forgetsFlow = MutableStateFlow(true)
+    private val helpFlow = MutableStateFlow(SidecarHelp())
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val frontSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -107,10 +108,9 @@ class SdkSidecarHost @Inject constructor(
     private val searchSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeSession = MutableStateFlow<SdkSidecarSession?>(null)
 
-    private val presenceSettings = SidecarPresenceSettings.default()
     private val presenceSigners = SidecarPresenceSignerSource(
-        settings = presenceSettings,
-        appOrigin = { appSigningOrigin(context)?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } },
+        settings = SidecarPresenceSettings.default().copy(releaseOrigins = presenceReleaseOrigins()),
+        appOrigin = { appSigningOrigin(context) },
         authenticators = sidecarPresenceAuthenticators(context),
         keys = SidecarPresenceKeys(::registeredPresenceKeys),
         encoder = { keyId, authenticatorData, clientDataJson, signature ->
@@ -143,7 +143,22 @@ class SdkSidecarHost @Inject constructor(
         follow()
     }
 
-    private val retryRefused: () -> Unit = { tell { retry() } }
+    private val retryRefused: () -> Unit = {
+        tell {
+            // the phone's first unlock may have come without its broadcast
+            setUserUnlocked(context.isCredentialStorageUnlocked())
+            retry()
+        }
+    }
+
+    /**
+     * The person touched the app. The sdk closes the keychain once nobody
+     * used it for ten minutes, and opens it again at the next touch
+     * (DESIGN.md §5.9's auto-lock; SidecarAppHost.used). Main thread.
+     */
+    fun used() {
+        host?.used()
+    }
 
     private fun follow() {
         val snapshot = host?.snapshot ?: return
@@ -165,8 +180,10 @@ class SdkSidecarHost @Inject constructor(
         (held + opened).filterNot(kept::contains).forEach { it.close() }
 
         forgetsFlow.value = snapshot.forgets
+        helpFlow.value = SidecarHelp(snapshot.helpReasonId, snapshot.offline)
         stateFlow.value = sidecarHostStateOf(
-            snapshot.stateId, snapshot.reasonId, snapshot.message, retry = retryRefused.takeIf { snapshot.canRetry },
+            snapshot.stateId, snapshot.reasonId, snapshot.message,
+            retry = retryRefused.takeIf { snapshot.canRetry }, signIn = sidecarSignInActOf(snapshot.signInActId),
         )
         detailFlow.value = SidecarHostDetail(
             coreState = snapshot.coreStateId, coreReason = snapshot.coreReasonId,
@@ -192,6 +209,8 @@ class SdkSidecarHost @Inject constructor(
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
 
     override val forgets: StateFlow<Boolean> = forgetsFlow.asStateFlow()
+
+    override val help: StateFlow<SidecarHelp> = helpFlow.asStateFlow()
 
     override val events: SharedFlow<SidecarHostEvent> = eventsFlow.asSharedFlow()
 
@@ -273,8 +292,7 @@ class SdkSidecarHost @Inject constructor(
     /** Return a single-use action only for a supported, explicitly trusted build. */
     override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
-        val origin = presenceSettings.releaseOrigin
-        if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null
+        val origin = presenceSigners.releaseOrigin()?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } ?: return null
         val signing = presenceSigners.signingFor(opened.instance) ?: return null
         if (!presenceCurrent(opened, enrollment)) return null
         val used = AtomicBoolean(false)
@@ -391,6 +409,10 @@ class SdkSidecarHost @Inject constructor(
         followUserUnlock()
         followClock()
         followResources()
+        // slow on a busy phone, so not on the main thread
+        scope.launch(Dispatchers.IO) {
+            followPhoneNetwork(context, mainHandler) { offline -> tell { setOffline(offline) } }
+        }
 
         // A fill is itself an activity. Process ON_START alone would open
         // every app component and could even enroll the user during a fill.

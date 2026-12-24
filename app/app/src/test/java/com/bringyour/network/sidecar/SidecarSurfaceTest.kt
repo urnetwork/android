@@ -15,7 +15,7 @@ class SidecarSurfaceTest {
         SidecarHostState.NotSignedIn,
         SidecarHostState.Paused,
         SidecarHostState.Starting,
-        SidecarHostState.Locked,
+        SidecarHostState.Locked(),
         SidecarHostState.Unenrolled(""),
         SidecarHostState.Unenrolled("expired"),
         SidecarHostState.Unenrolled("session_ended"),

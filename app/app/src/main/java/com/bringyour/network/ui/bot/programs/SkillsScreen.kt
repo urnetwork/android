@@ -46,7 +46,8 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
     val importsRead = ui?.importsRead ?: pageReadOf(host)
     val importWords = pageWords(read = importsRead, host = host, empty = "", failed = stringResource(R.string.skills_imports_failed))
     val mine = stringResource(R.string.skills_mine)
-    val intro = stringResource(R.string.skills_intro)
+    val notYet = ui?.notYet == true
+    val intro = stringResource(if (notYet) R.string.not_available_yet else R.string.skills_intro)
     val release = stringResource(R.string.skills_folder)
     val none = stringResource(R.string.search_none_found, search)
     val categories = ui?.categories.orEmpty().associate { (name, _) -> name to categoryWord(name) }
@@ -54,7 +55,7 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
     KitScreen(
         title = stringResource(R.string.skills_featured),
         onBack = onBack,
-        action = KitAction(stringResource(R.string.skills_link), onClick = actions::link),
+        action = if (read.isLoading || notYet) null else KitAction(stringResource(R.string.skills_link), onClick = actions::link),
     ) {
         KitColumn {
             // the person's own stand first, whatever the release's own read says
@@ -67,7 +68,7 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null) return@read
                 // who has some already knows what they are
-                if (ui.imports.isEmpty()) note(intro, key = "intro")
+                if (notYet || ui.imports.isEmpty()) note(intro, key = "intro")
                 block("search") {
                     KitSearch(
                         value = typed,
@@ -82,7 +83,7 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
                 if (ui.matchCount == 0) note(none, key = "none")
                 for ((name, skills) in ui.categories) {
                     title(categories.getValue(name), key = "category:$name")
-                    rows(skills, key = { "skill:" + it.key }) { SkillRow(it) { actions.open(it.key) } }
+                    rows(skills, key = { "skill:" + it.key }) { SkillRow(it, notYet) { actions.open(it.key) } }
                 }
                 note(release, key = "release")
             }
@@ -91,13 +92,14 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
 }
 
 @Composable
-private fun SkillRow(skill: Skill, onOpen: () -> Unit) {
+private fun SkillRow(skill: Skill, notYet: Boolean, onOpen: () -> Unit) {
     KitRow(
         title = skill.name,
         supporting = skill.summary,
         end = when {
             skill.hasUpdate -> KitEnd.Chip(stringResource(R.string.skills_update_available), KitTone.Info)
             skill.imported -> KitEnd.Go(stringResource(R.string.programs_imported))
+            notYet -> KitEnd.Go()
             else -> KitEnd.Go(perHour(skill.pricePerHourNanoUsd))
         },
         onClick = onOpen,
