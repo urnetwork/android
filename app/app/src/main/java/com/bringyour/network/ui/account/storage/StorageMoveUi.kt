@@ -18,6 +18,11 @@ import com.bringyour.sdk.SidecarStorageMoveRepoRow
 import com.bringyour.sdk.SidecarStorageMoveSnapshot
 import com.bringyour.sdk.SidecarStorageMoveViewController
 
+// a move's reason and why one failed, as the core names them (SidecarStorageMove.ReasonId, ErrorId)
+internal const val MOVE_REASON_UPGRADE = "upgrade"
+internal const val MOVE_ERROR_NO_ROOM = "STORAGE_NO_ROOM"
+internal const val MOVE_ERROR_REFUSED = "STORAGE_REFUSED"
+
 /** Moving storage (sdk, sidecar_storage_move_view_controller.go). */
 @Immutable
 internal data class StorageMoveUi(
@@ -63,15 +68,31 @@ internal data class Move(
     val elsewhereRepoCount: Long = 0,
     val openClashCount: Long = 0,
     val readmitCount: Long = 0,
-    // the device that does the moving, "" for this one, and whether it is away
+    // the device that does the moving, "" for this one, and when our servers last heard from it, 0 when not known
     val doneByName: String = "",
-    val waits: Boolean = false,
+    val doneByPhone: Boolean = false,
+    val heardAtMillis: Long = 0,
+    // what it waits for, an Sdk.SidecarStorageMoveWaitsFor*, and the credit that is missing
+    val waitsForId: String = "",
+    val needNanoUsd: Long = 0,
+    val canUseMobileData: Boolean = false,
+    // this app does the moving, so it goes on only while the app is open
+    val keepOpen: Boolean = false,
+    // why a move to URnetwork can't be begun, an Sdk.SidecarStorageMoveBlocked*, and the device that is about
+    val blockedId: String = "",
+    val blockedName: String = "",
+    // what the storage costs a month there, 0 for nothing or not known
+    val monthNanoUsd: Long = 0,
+    // going on without the device could lose changes to the network too
+    val lostChanges: Boolean = false,
     val graceEndsAtMillis: Long = 0,
     val canStart: Boolean = false,
     val canPause: Boolean = false,
     val canResume: Boolean = false,
     // why this device can't run it, an Sdk.SidecarStorageMoveNotHere*, "" where it can
     val notHereId: String = "",
+    val reasonId: String = "",
+    val errorId: String = "",
     val errorText: String = "",
 )
 
@@ -149,12 +170,23 @@ private fun move(move: SidecarStorageMove) = Move(
     openClashCount = move.openClashCount,
     readmitCount = move.readmitCount,
     doneByName = move.doneByName,
-    waits = move.waits,
+    doneByPhone = move.doneByPhone,
+    heardAtMillis = move.heardAtMillis,
+    waitsForId = move.waitsForId,
+    needNanoUsd = move.needNanoUsd,
+    canUseMobileData = move.canUseMobileData,
+    keepOpen = move.keepOpen,
+    blockedId = move.blockedId,
+    blockedName = move.blockedName,
+    monthNanoUsd = move.monthNanoUsd,
+    lostChanges = move.lostChanges,
     graceEndsAtMillis = move.graceEndsAtMillis,
     canStart = move.canStart,
     canPause = move.canPause,
     canResume = move.canResume,
     notHereId = move.notHereId,
+    reasonId = move.reasonId,
+    errorId = move.errorId,
     errorText = move.errorText,
 )
 

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -17,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -38,6 +36,7 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitKeepsScreenOn
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPart
 import com.bringyour.network.ui.kit.KitProgress
@@ -92,7 +91,7 @@ internal fun RestoreFrame(
             PageRead(KitShown(KitBody.Skeleton))
         else -> pageReadOf(host)
     }
-    if (ui != null && ui.canCancel) KeepsScreenOn()
+    if (ui != null && ui.canCancel) KitKeepsScreenOn()
     // here, and not beside its button: the picker is a background, over which the page can have nothing to show
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { folder -> folder?.let(actions::choose) }
     // said of one export
@@ -124,17 +123,6 @@ private class RestoreForm(
     val onChoose: () -> Unit,
     val devicesTitle: String,
 )
-
-/** A phone that sleeps stops reading the export after a while, and the restore with it. */
-@Composable
-private fun KeepsScreenOn() {
-    val view = LocalView.current
-    DisposableEffect(view) {
-        val before = view.keepScreenOn
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = before }
-    }
-}
 
 private fun KitColumnScope.content(ui: RestoreUi, form: RestoreForm, actions: RestoreActions) {
     when (ui.actId) {

@@ -126,6 +126,7 @@ import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.setup.WaitingScreen
 import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.storage.StorageLinks
+import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
@@ -2807,9 +2808,21 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
                     if (sidecarShell) {
-                        StorageMoveScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        // a tap while this page leaves opens nothing over the next one
+                        val shows = { navController.currentBackStackEntry === entry }
+                        val forTeam = entry.toRoute<Route.StorageMove>().forTeam
+                        StorageMoveScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { if (shows()) navController.popBackStack() },
+                            links = StorageMoveLinks(
+                                // the purchase is under this page where it led here
+                                buyTeam = { if (shows()) if (forTeam) navController.popBackStack() else navController.navigate(Route.Team) },
+                                balance = { if (shows()) navController.navigate(Route.ComputeBalance) },
+                            ),
+                            forTeam = forTeam,
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2831,7 +2844,7 @@ fun MainNavContent(
                             links = CloudLinks(
                                 approvals = { navController.navigate(Route.PendingApprovals) },
                                 machines = { key -> navController.navigate(Route.CloudMachines(key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove) },
+                                moveStorage = { navController.navigate(Route.StorageMove()) },
                             ),
                         )
                     } else {
@@ -2850,7 +2863,7 @@ fun MainNavContent(
                             openKey = entry.toRoute<Route.CloudMachines>().key,
                             links = CloudMachineLinks(
                                 setup = { key, kindId -> navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove) },
+                                moveStorage = { navController.navigate(Route.StorageMove()) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -3131,7 +3144,7 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
-        "storage_move" -> Route.StorageMove
+        "storage_move" -> Route.StorageMove()
         "upgrade_for_balance", "upgrade_for_email" -> Route.Upgrade
         else -> null
     }
