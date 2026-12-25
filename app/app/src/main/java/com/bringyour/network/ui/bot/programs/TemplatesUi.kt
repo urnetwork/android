@@ -40,6 +40,8 @@ internal data class Template(
     // whether a model may draft beside its agents
     val canDraft: Boolean,
     val sha256: String,
+    // whether it can measure a skill it writes for a library, the eval suite alone
+    val canTeach: Boolean = false,
 )
 
 @Immutable
@@ -55,6 +57,10 @@ internal data class TemplateForm(
     val whole: Boolean,
     // an Sdk.SidecarSchedule* value
     val timeProblemId: String,
+    // it writes a skill for [library] and measures that, in place of the repository's own rules
+    val teach: Boolean = false,
+    val library: String = "",
+    val needsDraftModel: Boolean = false,
 )
 
 /** What the core will do, whole. Its [sha256] is what is agreed to. */
@@ -89,6 +95,25 @@ internal data class TemplatePlan(
     val runBudgetNanoUsd: Long,
     val monthBudgetNanoUsd: Long,
     val sha256: String,
+    // null where it measures what is there
+    val teach: TeachPlan? = null,
+)
+
+/** What teaching the agents a library takes: the tasks it learns from and is measured on, its cost, and the files it proposes. */
+@Immutable
+internal data class TeachPlan(
+    val library: String,
+    val skillPaths: List<String>,
+    val minedCount: Int,
+    val ownCount: Int,
+    val draftedFromCount: Int,
+    val measuredOnCount: Int,
+    val neededCount: Int,
+    val runCount: Int,
+    val costNanoUsd: Long,
+    // 0 where it never asks
+    val asksOverNanoUsd: Long,
+    val ownTasksPath: String,
 )
 
 @Immutable
@@ -147,6 +172,9 @@ internal fun templatesController(controller: SidecarTemplatesViewController) = o
                 draftModel = form.draftModel,
                 whole = form.whole,
                 timeProblemId = form.whenProblem,
+                teach = form.teach,
+                library = form.library,
+                needsDraftModel = form.needsDraftModel,
             )
         },
         review = snapshot.review.toUi(),
@@ -171,6 +199,7 @@ private fun SidecarTemplate.toUi() = Template(
     time = `when`?.toTime(),
     canDraft = canDraft,
     sha256 = sha256,
+    canTeach = canTeach,
 )
 
 private fun SidecarTemplateFile.toUi() = TemplateFile(key, path, action)
@@ -208,4 +237,19 @@ private fun SidecarTemplatePlan.toUi() = TemplatePlan(
     runBudgetNanoUsd = runBudgetNanoUsd,
     monthBudgetNanoUsd = monthBudgetNanoUsd,
     sha256 = sha256,
+    teach = teach?.let {
+        TeachPlan(
+            library = it.library,
+            skillPaths = it.skillPaths.strings(),
+            minedCount = it.minedCount.toInt(),
+            ownCount = it.ownCount.toInt(),
+            draftedFromCount = it.draftedFromCount.toInt(),
+            measuredOnCount = it.measuredOnCount.toInt(),
+            neededCount = it.neededCount.toInt(),
+            runCount = it.runCount.toInt(),
+            costNanoUsd = it.costNanoUsd,
+            asksOverNanoUsd = it.asksOverNanoUsd,
+            ownTasksPath = it.ownTasksPath,
+        )
+    },
 )
