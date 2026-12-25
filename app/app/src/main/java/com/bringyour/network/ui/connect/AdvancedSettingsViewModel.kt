@@ -219,6 +219,14 @@ class AdvancedSettingsViewModel @Inject constructor(
         controller?.setUniqueIp(uniqueIp)
     }
 
+    /**
+     * Another exit that no other device of the network uses, in the same
+     * location: Unique IP's New address. The panel's note says how it goes.
+     */
+    fun requestNewAddress() {
+        controller?.requestNewAddress()
+    }
+
     /** One carrier, or any with an empty [carrierId]. */
     fun setCarrier(carrierId: String, carrierName: String) {
         controller?.setCarrier(carrierId, carrierName)

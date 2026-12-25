@@ -25,6 +25,10 @@ class AdvancedSettingsReading(
     val maxProvidersUpperBound: Long,
     val residentialOnly: Boolean,
     val uniqueIp: Boolean,
+    // New address, under Unique IP while it is on: whether it can be pressed,
+    // and one of Sdk.AdvancedNewAddressNote* beside it
+    val newAddressEnabled: Boolean,
+    val newAddressNote: String,
     // the row's chips
     val chips: List<AdvancedSummaryChip>,
     val carrierId: String,
@@ -95,6 +99,8 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
         maxProvidersUpperBound = snapshot.maxProvidersUpperBound,
         residentialOnly = snapshot.residentialOnly,
         uniqueIp = snapshot.uniqueIp,
+        newAddressEnabled = snapshot.newAddressEnabled,
+        newAddressNote = snapshot.newAddressNote,
         chips = advancedSummaryChips(snapshot.chips),
         carrierId = snapshot.carrierId,
         carrierName = snapshot.carrierName,
