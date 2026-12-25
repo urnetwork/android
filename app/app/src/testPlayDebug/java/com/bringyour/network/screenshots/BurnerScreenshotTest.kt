@@ -829,7 +829,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
                 machines = listOf(
                     IndexerMachine(
                         "1", "indexer-1", "running", shape = "shared-1x", provider = "Example Cloud", label = "Community",
-                        disclosure = "Example Cloud runs this machine and can see that it is yours.", monthNanoUsd = 5_000_000_000, keeperName = "studio",
+                        tierId = Sdk.SidecarModelTierLight, monthNanoUsd = 5_000_000_000, keeperName = "studio",
                     ),
                 ),
                 searchRead = shown,
