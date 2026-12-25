@@ -1,47 +1,46 @@
 package com.bringyour.network
 
 import android.os.ParcelFileDescriptor
-import android.system.ErrnoException
-import android.system.Os
-import android.system.OsConstants
 import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.IOException
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
 
-/** What either end of an [AppProcessSocket] does with it. Any thread, and both return at once. */
-internal interface AppProcessPipe {
+/** What a holder does with its end of an [AppProcessPipe]. Any thread, and both return at once. */
+internal interface AppProcessEnd {
     fun send(kind: Int, bytes: ByteArray)
 
-    /** Ends the socket once what was sent before has gone out. */
+    /** Ends both ends once what was sent before has gone out. */
     fun close()
 }
 
 /**
- * One end of the socket between the app and a process of its own beside it (AppProcessSockets): frames of a kind, a length
- * and bytes, in order, both ways. Binder carries at most a megabyte at a time, and a Go app's file is larger.
+ * One end of the way between the app and a process of its own beside it (AppProcessPipes): frames of a kind, a length and
+ * bytes, in order, both ways. It is two pipes in memory, one for each direction, without a name or an address that another
+ * program could find: no socket, port or file joins a Go app to its app (sidecar DESIGN-COMPUTE.md section 58). Binder
+ * carries at most a megabyte at a time, and a Go app's file is larger.
  *
  * [send] and [close] return at once, on any thread: a writer of its own sends, so nobody waits for the other process.
- * [received] and then, once, [ended] run on the reader's thread. The other end's process ending ends this end too.
+ * [received] and then, once, [ended] run on the reader's thread. Each end closes its own writing side, and ends when the
+ * other's is closed, by [close] or with its process.
  */
-internal class AppProcessSocket(
-    private val descriptor: ParcelFileDescriptor,
+internal class AppProcessPipe(
+    private val input: ParcelFileDescriptor,
+    private val output: ParcelFileDescriptor,
     name: String,
     private val received: (kind: Int, bytes: ByteArray) -> Unit,
     private val ended: () -> Unit,
-) : AppProcessPipe {
+) : AppProcessEnd {
     private class Frame(val kind: Int, val bytes: ByteArray)
 
     private val frames = LinkedBlockingQueue<Frame>()
 
     init {
-        val writer = thread(name = "$name-out", isDaemon = true) { write() }
+        thread(name = "$name-out", isDaemon = true) { write() }
         thread(name = "$name-in", isDaemon = true) {
             read()
             frames.put(END)
-            writer.join()
-            descriptor.close()
             ended()
         }
     }
@@ -56,8 +55,7 @@ internal class AppProcessSocket(
 
     private fun write() {
         try {
-            val output = DataOutputStream(ParcelFileDescriptor.AutoCloseOutputStream(descriptor.dup()).buffered())
-            output.use {
+            DataOutputStream(ParcelFileDescriptor.AutoCloseOutputStream(output).buffered()).use { output ->
                 while (true) {
                     val frame = frames.take()
                     if (frame === END) {
@@ -74,17 +72,11 @@ internal class AppProcessSocket(
         } catch (_: IOException) {
             // the other end is gone; the reader sees it too
         }
-        // the reader may be waiting for the other end, and closing alone doesn't wake it
-        try {
-            Os.shutdown(descriptor.fileDescriptor, OsConstants.SHUT_RDWR)
-        } catch (_: ErrnoException) {
-        }
     }
 
     private fun read() {
         try {
-            val input = DataInputStream(ParcelFileDescriptor.AutoCloseInputStream(descriptor.dup()).buffered())
-            input.use {
+            DataInputStream(ParcelFileDescriptor.AutoCloseInputStream(input).buffered()).use { input ->
                 while (true) {
                     val kind = input.readInt()
                     val byteCount = input.readInt()
@@ -95,7 +87,7 @@ internal class AppProcessSocket(
                 }
             }
         } catch (_: IOException) {
-            // the end of the socket
+            // the other end is closed
         }
     }
 

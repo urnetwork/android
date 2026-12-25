@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Het moet zijn internettoegang via URnetwork aan laten staan.</string>
     <string name="approval_note_does_internet_none">Daarna kan dit apparaat niet meer op internet.</string>
     <string name="approval_note_does_internet_open">Dit apparaat kan weer via URnetwork op internet.</string>
+    <string name="approval_note_does_mail_again">Hierna kunnen agents vanaf dit adres e-mail sturen naar deze adressen buiten je netwerk zonder het je opnieuw te vragen, tenzij ze tekst van buiten hebben gelezen. Als je goedkeurt door een computer te ontgrendelen, sta je alleen deze e-mail toe.</string>
     <string name="approval_note_does_mail_unverified">E-mail naar dit domein wordt verstuurd, ook al kan de server niet bewijzen wie hij is. Iemand onderweg zou die kunnen lezen.</string>
     <string name="approval_note_does_manage_agents">Dit apparaat kan de agents daar taken geven, bijsturen en stoppen. Ze gebruiken het budget van hun sponsor. Het kan geen nieuwe agents starten of een shell openen.</string>
     <string name="approval_note_does_move_tag">Deze push verplaatst een tag die de Git-server nu heeft.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Ja</string>
     <string name="approvals_failed">Goedkeuringen konden niet worden geladen.</string>
     <string name="approvals_lasting_admin">Een beheerder van het netwerk kan dit intrekken.</string>
+    <string name="approvals_lasting_approver">De persoon die dit heeft goedgekeurd, kan het intrekken.</string>
     <string name="approvals_lasting_ask">Deze goedkeuring intrekken?</string>
     <string name="approvals_lasting_ask_access">%1$s verliest deze toegang. Om die terug te krijgen, moet het apparaat het je vragen.</string>
     <string name="approvals_lasting_ask_body">Vanaf nu vraagt je agent het je opnieuw. Wat hij al heeft gedaan, blijft zoals het is.</string>
@@ -1564,6 +1566,22 @@
     <string name="burner_done_trash">Verplaatst naar prullenbak</string>
     <string name="burner_edit_inbox">Postvak bewerken</string>
     <string name="burner_edit_message">Bericht bewerken</string>
+    <string name="burner_end_account">Je account bij %1$s bestaat nog. Open eerst de site als je het wilt verwijderen.</string>
+    <string name="burner_end_burn">%1$s verbranden</string>
+    <string name="burner_end_burn_failed">Het adres kon niet worden verbrand. De login blijft tot dat gelukt is.</string>
+    <string name="burner_end_burned">Adres verbrand</string>
+    <string name="burner_end_confirm">Adres verbranden en login verwijderen</string>
+    <string name="burner_end_confirm_kept">Login verwijderen</string>
+    <string name="burner_end_delete">Login 30 dagen naar de prullenbak verplaatsen</string>
+    <string name="burner_end_delete_failed">De login kon niet naar de prullenbak worden verplaatst.</string>
+    <string name="burner_end_deleted">Login ligt 30 dagen in de prullenbak</string>
+    <string name="burner_end_kept">%1$s blijft, omdat het ook voor andere logins wordt gebruikt: %2$s</string>
+    <string name="burner_end_open">Site openen</string>
+    <string name="burner_end_unlock">Bevestig dat je klaar bent met %1$s</string>
+    <string name="burner_end_unsubscribe">Afmelden voor de lijsten van %1$s</string>
+    <string name="burner_end_unsubscribe_no_answer">De lijst gaf geen antwoord. Misschien ben je nog aangemeld.</string>
+    <string name="burner_end_unsubscribe_offline">De lijst was niet bereikbaar, dus je bent nog aangemeld.</string>
+    <string name="burner_end_unsubscribe_refused">De lijst weigerde de afmelding.</string>
     <string name="burner_file_failed">Het bestand kon niet worden gelezen. Probeer het opnieuw.</string>
     <string name="burner_file_name_says">De naam zegt %1$s, maar het is eigenlijk %2$s.</string>
     <string name="burner_file_other_kind">Het is niet het soort bestand dat de naam aangeeft.</string>
@@ -1683,7 +1701,11 @@
     <string name="burner_load_images_failed">Sommige afbeeldingen konden niet worden geladen.</string>
     <string name="burner_load_images_note">Als je afbeeldingen van het web laadt, ziet de afzender dat je dit bericht hebt geopend, en wanneer.</string>
     <string name="burner_load_images_off">Dit apparaat kan geen afbeeldingen van het web laden.</string>
+    <string name="burner_login_back_burned">De login is terug. Het adres blijft verbrand.</string>
+    <string name="burner_login_done">Klaar met deze login</string>
+    <string name="burner_login_done_title">Klaar met %1$s?</string>
     <string name="burner_login_mail_from">Wie heeft gemaild</string>
+    <string name="burner_login_trash_ends">Definitief verwijderd op %1$s</string>
     <string name="burner_logins">Inloggegevens</string>
     <string name="burner_logins_failed">Je inloggegevens konden niet worden gelezen.</string>
     <string name="burner_logins_not_consented">Dit apparaat kan je inloggegevens niet lezen.</string>
@@ -1735,6 +1757,7 @@
     <string name="burner_outcome_deferred">Volgende poging: %1$s.</string>
     <string name="burner_outcome_failed">Verzenden naar %1$s is niet gelukt.</string>
     <string name="burner_outcome_queued">Wacht tot een van je computers het verzendt.</string>
+    <string name="burner_outcome_queued_here">Wordt verzonden…</string>
     <string name="burner_outcome_queued_needs_computer">Nog niet verzonden. Voor het verzenden is een computer nodig waarop ur draait, met mail ingeschakeld.</string>
     <string name="burner_outcome_queued_unknown">Nog niet verzonden.</string>
     <string name="burner_outcome_readable">Leesbaar voor een actieve edgeserver van URnetwork</string>
@@ -1889,6 +1912,7 @@
     <string name="burner_send">Verzenden</string>
     <string name="burner_send_again">Opnieuw verzenden</string>
     <string name="burner_send_again_twice">Het kan twee keer aankomen.</string>
+    <string name="burner_send_keep_open">Houd de app open tot het verzonden is.</string>
     <string name="burner_send_when_approved">Verzenden na goedkeuring</string>
     <string name="burner_send_when_approved_address">Hiermee wordt ook een adres aangemaakt zodra je het goedkeurt.</string>
     <string name="burner_sent_from">van %1$s</string>
@@ -3458,6 +3482,31 @@
     <string name="mock_location_step_location_services">Zet “Locatie” aan in de systeeminstellingen zodat apps de locatie kunnen ontvangen.</string>
     <string name="mock_location_step_select_app">Tik in de opties voor ontwikkelaars op “App voor neplocaties selecteren” en kies URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Wachten op een providerlocatie</string>
+    <string name="model_tier_enterprise">Zakelijke privacy</string>
+    <string name="model_tier_light">Lichte privacy</string>
+    <string name="model_tier_not_private">Niet privé</string>
+    <string name="model_tiers_admin_off">%1$s heeft dit voor je team uitgeschakeld.</string>
+    <string name="model_tiers_admin_off_unnamed">Een beheerder heeft dit voor je team uitgeschakeld.</string>
+    <string name="model_tiers_changed">Deze pagina is veranderd. Lees hem opnieuw.</string>
+    <string name="model_tiers_company_harness">Je verbonden %1$s</string>
+    <string name="model_tiers_company_key">Je eigen providersleutels</string>
+    <string name="model_tiers_company_own_cloud">Je eigen %1$s</string>
+    <string name="model_tiers_company_own_device">Lokale modellen</string>
+    <string name="model_tiers_company_plan">Je %1$s-abonnement</string>
+    <string name="model_tiers_company_region">%1$s staat uit in de EER en het VK, omdat we niet weten van wie de machines zijn. De eigenaar van je netwerk kan het toestaan.</string>
+    <string name="model_tiers_company_search">Zoeken op het web via %1$s</string>
+    <string name="model_tiers_enclave_off">Het privacyniveau staat uit, dus deze enclave krijgt geen nieuw werk.</string>
+    <string name="model_tiers_last">Er blijft er minstens één aan.</string>
+    <string name="model_tiers_model_off">Het privacyniveau hiervan staat uit</string>
+    <string name="model_tiers_model_off_team">Je team heeft het privacyniveau hiervan uitgeschakeld</string>
+    <string name="model_tiers_new">Nieuw</string>
+    <string name="model_tiers_page">Privacy van modellen</string>
+    <string name="model_tiers_run_stopped">Het privacyniveau van dit model staat uit. Kies een ander model.</string>
+    <string name="model_tiers_search_off">Zoeken op het web staat uit, omdat ‘Niet privé’ uit staat.</string>
+    <string name="model_tiers_see">Bekijk wie het kan lezen</string>
+    <string name="model_tiers_switch">‘%1$s’ toestaan</string>
+    <string name="model_tiers_title">Wie je werk kan lezen</string>
+    <string name="model_tiers_waits">Je agent wacht tot je hebt gezien wie je werk kan lezen.</string>
     <string name="models_allow">Toegestane modellen</string>
     <string name="models_allow_every">Alle modellen</string>
     <string name="models_allow_every_action">Alle modellen toestaan</string>
@@ -4683,6 +4732,7 @@
     <string name="sidecar_thread_link_older">Werk URnetwork op %1$s bij om deze sessie hier te openen.</string>
     <string name="sidecar_thread_link_stopped">%1$s is gestopt.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s is gestopt tot er tegoed bijkomt.</string>
+    <string name="sidecar_update_required">Dit netwerk heeft een nieuwere versie van URnetwork nodig</string>
     <string name="sign_in">Log in</string>
     <string name="sign_in_dgen1">Inloggen met dGEN1</string>
     <string name="sign_in_method_add_failed">We konden de inlogmethode niet toevoegen. Probeer het opnieuw.</string>
@@ -5187,6 +5237,7 @@
     <string name="tap_to_refetch">Tik om te proberen de locatie op te halen.</string>
     <string name="team_access">Toegang</string>
     <string name="team_add">Toevoegen aan het team</string>
+    <string name="team_address_unconfirmed">De server bevestigt niet dat dit adres van deze persoon is. Daarom kan deze persoon geen rol of rechten krijgen.</string>
     <string name="team_ask">Vragen om toegang</string>
     <string name="team_ask_about">Je zit in het team, maar dit apparaat zit nog niet in het netwerk ervan. Plak je uitnodiging om het te vragen aan wie die heeft gestuurd.</string>
     <string name="team_ask_again">Opnieuw vragen</string>
@@ -5339,6 +5390,7 @@
     <string name="team_own_role_halves">Wie aan de rol wordt toegevoegd, krijgt meteen de toegang. De rechten volgen pas als eigenaren en beheerders hebben ondertekend.</string>
     <string name="team_own_role_has_rights">Neem eerst de rechten af van iedereen die ze heeft.</string>
     <string name="team_own_role_name_bad">Een rol kan deze naam niet hebben.</string>
+    <string name="team_own_role_name_first">Geef de rol eerst een geldige naam.</string>
     <string name="team_own_role_name_taken">Een andere rol heeft deze naam al.</string>
     <string name="team_own_role_new">Nieuwe rol</string>
     <string name="team_own_role_people">Voor mensen</string>
@@ -5348,6 +5400,7 @@
     <string name="team_own_roles_turn_on">Eigen rollen van het team aanzetten?</string>
     <string name="team_own_roles_turn_on_about">Dit kan niet meer worden uitgezet.</string>
     <string name="team_own_roles_turn_on_devices">Deze apparaten pauzeren tot ze zijn bijgewerkt</string>
+    <string name="team_own_roles_turn_on_removals">Tot dan weten deze apparaten niet wie uit het team is verwijderd.</string>
     <string name="team_people">Personen</string>
     <string name="team_people_empty">Geen personen om weer te geven</string>
     <string name="team_people_member_id">Lid-ID</string>
@@ -5403,6 +5456,7 @@
     <string name="team_right_no_admin">Alleen eigenaren en beheerders geven rechten.</string>
     <string name="team_right_no_device">Geen van hun apparaten zit al in het netwerk van het team.</string>
     <string name="team_right_no_people">Een rol voor alleen apparaten heeft geen rechten.</string>
+    <string name="team_right_not_saved">Sla eerst de rol op.</string>
     <string name="team_right_not_yours">Je kunt dit niet wijzigen, omdat je eigen rol dit recht niet heeft.</string>
     <string name="team_right_off">Het team moet eerst eigen rollen aanzetten.</string>
     <string name="team_right_people">Mensen als lid uitnodigen, en mensen verwijderen die niets beheren</string>
@@ -5544,12 +5598,15 @@
     <string name="team_rules_departed_drop">Uit de regels halen</string>
     <string name="team_rules_discard_body">De toegangsregels van het team blijven zoals ze zijn.</string>
     <string name="team_rules_discard_title">Je wijzigingen verwerpen?</string>
+    <string name="team_rules_effect_approve">Verzoeken om %1$s goedkeuren: %2$s</string>
+    <string name="team_rules_effect_approve_own">Eigen verzoeken om %1$s goedkeuren: %2$s</string>
     <string name="team_rules_effect_ask">Om %1$s vragen: %2$s</string>
     <string name="team_rules_effect_own">Hun eigen apparaten bereiken</string>
     <string name="team_rules_effect_own_route">Andere netwerken bereiken via hun eigen apparaten</string>
     <string name="team_rules_effect_reach">%1$s bereiken</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Andere netwerken bereiken via %1$s</string>
+    <string name="team_rules_effect_tag">Apparaten met de tag %1$s toelaten</string>
     <string name="team_rules_effects_more">Niet alles staat in de lijst. Nog %1$s</string>
     <string name="team_rules_empty">Geen enkele regel geeft iemand toegang tot iets.</string>
     <string name="team_rules_enclaves_off">Het netwerk heeft cloudcomputers niet aangezet, en die zijn hiervoor nodig.</string>
@@ -6243,6 +6300,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repo, %2$s op %3$s staat nog niet op %4$s</item>
         <item quantity="other">%1$d repo’s, %2$s op %3$s staan nog niet op %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d niveau staat uit</item>
+        <item quantity="other">%1$d niveaus staan uit</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

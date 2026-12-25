@@ -536,6 +536,7 @@
     <string name="approval_note_does_internet_kept">It has to keep its internet access through URnetwork turned on.</string>
     <string name="approval_note_does_internet_none">This device can’t reach the internet after this.</string>
     <string name="approval_note_does_internet_open">This device can reach the internet through URnetwork again.</string>
+    <string name="approval_note_does_mail_again">After this, agents can send email from this address to these addresses outside your network without asking you again, unless they have read text from outside. Approving with a computer’s unlock allows this email only.</string>
     <string name="approval_note_does_mail_unverified">Mail to this domain is sent even though its server can’t prove who it is. Someone in between could read it.</string>
     <string name="approval_note_does_manage_agents">This device can give tasks to the agents there, steer them and stop them. They spend their sponsor’s budget. It can’t start new agents or open a shell.</string>
     <string name="approval_note_does_move_tag">This push moves a tag that the git host has now.</string>
@@ -713,6 +714,7 @@
     <string name="approval_word_yes">Yes</string>
     <string name="approvals_failed">Couldn’t load approvals.</string>
     <string name="approvals_lasting_admin">An admin of the network can take this back.</string>
+    <string name="approvals_lasting_approver">The person who approved this can take it back.</string>
     <string name="approvals_lasting_ask">Take this approval back?</string>
     <string name="approvals_lasting_ask_access">%1$s loses this access. To get it again, it has to ask you.</string>
     <string name="approvals_lasting_ask_body">From now on, your agent asks you again. What it already did stays as it is.</string>
@@ -1608,6 +1610,22 @@
     <string name="burner_done_trash">Moved to Trash</string>
     <string name="burner_edit_inbox">Edit inbox</string>
     <string name="burner_edit_message">Edit message</string>
+    <string name="burner_end_account">Your account at %1$s is still there. To delete it, open the site first.</string>
+    <string name="burner_end_burn">Burn %1$s</string>
+    <string name="burner_end_burn_failed">Couldn’t burn the address. The login stays until it’s burned.</string>
+    <string name="burner_end_burned">Address burned</string>
+    <string name="burner_end_confirm">Burn address and delete login</string>
+    <string name="burner_end_confirm_kept">Delete login</string>
+    <string name="burner_end_delete">Move the login to Trash for 30 days</string>
+    <string name="burner_end_delete_failed">Couldn’t move the login to Trash.</string>
+    <string name="burner_end_deleted">Login in Trash for 30 days</string>
+    <string name="burner_end_kept">%1$s stays, because it’s used for other logins too: %2$s</string>
+    <string name="burner_end_open">Open site</string>
+    <string name="burner_end_unlock">Confirm that you’re done with %1$s</string>
+    <string name="burner_end_unsubscribe">Unsubscribe from %1$s’s lists</string>
+    <string name="burner_end_unsubscribe_no_answer">The list didn’t answer, so you may still be subscribed.</string>
+    <string name="burner_end_unsubscribe_offline">Couldn’t reach the list, so you’re still subscribed.</string>
+    <string name="burner_end_unsubscribe_refused">The list refused to unsubscribe you.</string>
     <string name="burner_file_failed">The file couldn’t be read. Try again.</string>
     <string name="burner_file_name_says">Its name says %1$s, but it’s really %2$s.</string>
     <string name="burner_file_other_kind">It’s not the kind of file its name says.</string>
@@ -1727,7 +1745,11 @@
     <string name="burner_load_images_failed">Some images couldn’t be loaded.</string>
     <string name="burner_load_images_note">Loading images from the web tells the sender that you opened this message, and when.</string>
     <string name="burner_load_images_off">This device can’t load images from the web.</string>
+    <string name="burner_login_back_burned">The login is back. Its address stays burned.</string>
+    <string name="burner_login_done">Done with this login</string>
+    <string name="burner_login_done_title">Done with %1$s?</string>
     <string name="burner_login_mail_from">Who has sent mail</string>
+    <string name="burner_login_trash_ends">Deleted for good on %1$s</string>
     <string name="burner_logins">Logins</string>
     <string name="burner_logins_failed">Couldn’t read your logins.</string>
     <string name="burner_logins_not_consented">This device can’t read your logins.</string>
@@ -1779,6 +1801,7 @@
     <string name="burner_outcome_deferred">Sending again at %1$s.</string>
     <string name="burner_outcome_failed">Couldn’t send to %1$s.</string>
     <string name="burner_outcome_queued">Waiting for one of your computers to send it.</string>
+    <string name="burner_outcome_queued_here">Sending…</string>
     <string name="burner_outcome_queued_needs_computer">Not sent yet. Sending it needs a computer running ur, with mail turned on.</string>
     <string name="burner_outcome_queued_unknown">Not sent yet.</string>
     <string name="burner_outcome_readable">Readable by an active URnetwork edge</string>
@@ -1933,6 +1956,7 @@
     <string name="burner_send">Send</string>
     <string name="burner_send_again">Send again</string>
     <string name="burner_send_again_twice">It could arrive twice.</string>
+    <string name="burner_send_keep_open">Keep the app open until it’s sent.</string>
     <string name="burner_send_when_approved">Send when approved</string>
     <string name="burner_send_when_approved_address">This also creates an address as soon as you approve it.</string>
     <string name="burner_sent_from">from %1$s</string>
@@ -3510,6 +3534,31 @@
     <string name="mock_location_step_location_services">Turn on Location in system settings so apps can receive the location.</string>
     <string name="mock_location_step_select_app">In developer options, tap Select mock location app and choose URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Waiting for a provider location</string>
+    <string name="model_tier_enterprise">Enterprise privacy</string>
+    <string name="model_tier_light">Privacy light</string>
+    <string name="model_tier_not_private">Not private</string>
+    <string name="model_tiers_admin_off">%1$s turned this off for your team.</string>
+    <string name="model_tiers_admin_off_unnamed">An admin turned this off for your team.</string>
+    <string name="model_tiers_changed">This page changed. Read it again.</string>
+    <string name="model_tiers_company_harness">Your connected %1$s</string>
+    <string name="model_tiers_company_key">Your own provider keys</string>
+    <string name="model_tiers_company_own_cloud">Your own %1$s</string>
+    <string name="model_tiers_company_own_device">Local models</string>
+    <string name="model_tiers_company_plan">Your %1$s plan</string>
+    <string name="model_tiers_company_region">%1$s is off in the EEA and the UK, because we don’t know who owns its machines. Your network’s owner can allow it.</string>
+    <string name="model_tiers_company_search">Web search by %1$s</string>
+    <string name="model_tiers_enclave_off">Its privacy tier is off, so it gets no new work.</string>
+    <string name="model_tiers_last">At least one stays on.</string>
+    <string name="model_tiers_model_off">Its privacy tier is off</string>
+    <string name="model_tiers_model_off_team">Your team turned its privacy tier off</string>
+    <string name="model_tiers_new">New</string>
+    <string name="model_tiers_page">Model privacy</string>
+    <string name="model_tiers_run_stopped">This model’s privacy tier is off. Pick another model.</string>
+    <string name="model_tiers_search_off">Web search is off, because Not private is off.</string>
+    <string name="model_tiers_see">See who can read it</string>
+    <string name="model_tiers_switch">Allow %1$s</string>
+    <string name="model_tiers_title">Who can read your work</string>
+    <string name="model_tiers_waits">Your agent is waiting for you to see who can read your work.</string>
     <string name="models_allow">Allowed models</string>
     <string name="models_allow_every">Every model</string>
     <string name="models_allow_every_action">Allow every model</string>
@@ -4743,6 +4792,7 @@
     <string name="sidecar_thread_link_older">Update URnetwork on %1$s to open this session here.</string>
     <string name="sidecar_thread_link_stopped">%1$s is stopped.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s is stopped until credit is added.</string>
+    <string name="sidecar_update_required">This network needs a newer version of URnetwork</string>
     <string name="sign_in">Sign in</string>
     <string name="sign_in_dgen1">Sign in with dGEN1</string>
     <string name="sign_in_method_add_failed">We couldn\'t add the sign-in method. Try again.</string>
@@ -5253,6 +5303,7 @@
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
     <string name="team_access">Access</string>
     <string name="team_add">Add to the team</string>
+    <string name="team_address_unconfirmed">The server doesn’t confirm that this address belongs to this person, so they can’t get a role or rights.</string>
     <string name="team_ask">Ask to be let in</string>
     <string name="team_ask_about">You’re in the team, but this device isn’t in its network yet. Paste your invitation to ask the person who sent it.</string>
     <string name="team_ask_again">Ask again</string>
@@ -5405,6 +5456,7 @@
     <string name="team_own_role_halves">People added to the role get its access at once. They get its rights only when Owners and Admins have signed.</string>
     <string name="team_own_role_has_rights">First take the rights from everyone who has them.</string>
     <string name="team_own_role_name_bad">A role can’t have this name.</string>
+    <string name="team_own_role_name_first">Give the role a valid name first.</string>
     <string name="team_own_role_name_taken">Another role has this name already.</string>
     <string name="team_own_role_new">New role</string>
     <string name="team_own_role_people">For people</string>
@@ -5414,6 +5466,7 @@
     <string name="team_own_roles_turn_on">Turn on the team’s own roles?</string>
     <string name="team_own_roles_turn_on_about">This can’t be turned off again.</string>
     <string name="team_own_roles_turn_on_devices">These devices pause until they’re updated</string>
+    <string name="team_own_roles_turn_on_removals">Until then, these devices don’t learn who was removed from the team.</string>
     <string name="team_people">People</string>
     <string name="team_people_empty">No people to show</string>
     <string name="team_people_member_id">Member ID</string>
@@ -5469,6 +5522,7 @@
     <string name="team_right_no_admin">Only Owners and Admins give rights.</string>
     <string name="team_right_no_device">None of their devices is in the team’s network yet.</string>
     <string name="team_right_no_people">A role for devices only has no rights.</string>
+    <string name="team_right_not_saved">Save the role first.</string>
     <string name="team_right_not_yours">You can’t change this, because your own role doesn’t have it.</string>
     <string name="team_right_off">The team has to turn on its own roles first.</string>
     <string name="team_right_people">Invite people as Members, and remove people who manage nothing</string>
@@ -5610,12 +5664,15 @@
     <string name="team_rules_departed_drop">Take them out of the rules</string>
     <string name="team_rules_discard_body">The team’s access rules stay as they are.</string>
     <string name="team_rules_discard_title">Discard your changes?</string>
+    <string name="team_rules_effect_approve">Approve requests for %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Approve their own requests for %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Ask for %1$s: %2$s</string>
     <string name="team_rules_effect_own">Reach their own devices</string>
     <string name="team_rules_effect_own_route">Reach other networks through their own devices</string>
     <string name="team_rules_effect_reach">Reach %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Reach other networks through %1$s</string>
+    <string name="team_rules_effect_tag">Let devices in with the tag %1$s</string>
     <string name="team_rules_effects_more">Not all of them are listed. %1$s more</string>
     <string name="team_rules_empty">No rule lets anyone reach anything.</string>
     <string name="team_rules_enclaves_off">The network hasn’t turned on cloud computers, which this needs.</string>
@@ -6321,6 +6378,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repo, %2$s on %3$s isn’t on %4$s yet</item>
         <item quantity="other">%1$d repos, %2$s on %3$s aren’t on %4$s yet</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d tier is off</item>
+        <item quantity="other">%1$d tiers are off</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

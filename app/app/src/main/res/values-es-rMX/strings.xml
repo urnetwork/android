@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Tiene que mantener activado su acceso a internet por URnetwork.</string>
     <string name="approval_note_does_internet_none">Después, este dispositivo no podrá acceder a internet.</string>
     <string name="approval_note_does_internet_open">Este dispositivo vuelve a tener internet a través de URnetwork.</string>
+    <string name="approval_note_does_mail_again">Después, los agentes podrán enviar correos desde esta dirección a estas direcciones de fuera de tu red sin volver a preguntarte, salvo que hayan leído texto de fuera. Si apruebas con el desbloqueo de una computadora, solo permites este correo.</string>
     <string name="approval_note_does_mail_unverified">El correo a este dominio se envía aunque su servidor no pueda demostrar quién es. Alguien en el camino podría leerlo.</string>
     <string name="approval_note_does_manage_agents">Este dispositivo podrá dar tareas a los agentes de allí, guiarlos y detenerlos. Gastan el presupuesto de su patrocinador. No podrá iniciar agentes nuevos ni abrir una consola.</string>
     <string name="approval_note_does_move_tag">Este push mueve una etiqueta que el servidor de Git tiene ahora.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Sí</string>
     <string name="approvals_failed">No se pudieron cargar las aprobaciones.</string>
     <string name="approvals_lasting_admin">Un administrador de la red puede retirarla.</string>
+    <string name="approvals_lasting_approver">Puede retirarla la persona que la aprobó.</string>
     <string name="approvals_lasting_ask">¿Retirar esta aprobación?</string>
     <string name="approvals_lasting_ask_access">%1$s pierde este acceso. Para recuperarlo, tendrá que pedírtelo.</string>
     <string name="approvals_lasting_ask_body">A partir de ahora, tu agente volverá a preguntarte. Lo que ya hizo queda como está.</string>
@@ -1564,6 +1566,22 @@
     <string name="burner_done_trash">Movido a la papelera</string>
     <string name="burner_edit_inbox">Editar bandeja de entrada</string>
     <string name="burner_edit_message">Editar mensaje</string>
+    <string name="burner_end_account">Tu cuenta en %1$s sigue existiendo. Para eliminarla, abre primero el sitio.</string>
+    <string name="burner_end_burn">Quemar %1$s</string>
+    <string name="burner_end_burn_failed">No se pudo quemar la dirección. El acceso se conserva hasta que se queme.</string>
+    <string name="burner_end_burned">Dirección quemada</string>
+    <string name="burner_end_confirm">Quemar dirección y eliminar acceso</string>
+    <string name="burner_end_confirm_kept">Eliminar acceso</string>
+    <string name="burner_end_delete">Mover el acceso a la papelera durante 30 días</string>
+    <string name="burner_end_delete_failed">No se pudo mover el acceso a la papelera.</string>
+    <string name="burner_end_deleted">Acceso en la papelera durante 30 días</string>
+    <string name="burner_end_kept">%1$s se conserva porque también se usa en otros accesos: %2$s</string>
+    <string name="burner_end_open">Abrir sitio</string>
+    <string name="burner_end_unlock">Confirma que ya no necesitas %1$s</string>
+    <string name="burner_end_unsubscribe">Cancelar la suscripción a las listas de %1$s</string>
+    <string name="burner_end_unsubscribe_no_answer">La lista no respondió, así que puede que sigas suscrito.</string>
+    <string name="burner_end_unsubscribe_offline">No se pudo conectar con la lista, así que la suscripción sigue activa.</string>
+    <string name="burner_end_unsubscribe_refused">La lista rechazó cancelar la suscripción.</string>
     <string name="burner_file_failed">No se pudo leer el archivo. Inténtalo de nuevo.</string>
     <string name="burner_file_name_says">Su nombre dice %1$s, pero en realidad es %2$s.</string>
     <string name="burner_file_other_kind">No es el tipo de archivo que dice su nombre.</string>
@@ -1683,7 +1701,11 @@
     <string name="burner_load_images_failed">No se pudieron cargar algunas imágenes.</string>
     <string name="burner_load_images_note">Al cargar imágenes de la web, el remitente sabe que abriste este mensaje y cuándo.</string>
     <string name="burner_load_images_off">Este dispositivo no puede cargar imágenes de la web.</string>
+    <string name="burner_login_back_burned">El acceso volvió. Su dirección sigue quemada.</string>
+    <string name="burner_login_done">Ya no necesito este acceso</string>
+    <string name="burner_login_done_title">¿Ya no necesitas %1$s?</string>
     <string name="burner_login_mail_from">Quién envió correo</string>
+    <string name="burner_login_trash_ends">Se elimina para siempre el %1$s</string>
     <string name="burner_logins">Inicios de sesión</string>
     <string name="burner_logins_failed">No se pudieron leer tus inicios de sesión.</string>
     <string name="burner_logins_not_consented">Este dispositivo no puede leer tus inicios de sesión.</string>
@@ -1735,6 +1757,7 @@
     <string name="burner_outcome_deferred">Se enviará de nuevo: %1$s.</string>
     <string name="burner_outcome_failed">No se pudo enviar a %1$s.</string>
     <string name="burner_outcome_queued">A la espera de que uno de tus ordenadores lo envíe.</string>
+    <string name="burner_outcome_queued_here">Enviando…</string>
     <string name="burner_outcome_queued_needs_computer">Aún no se envió. Para enviarlo se necesita una computadora con ur en ejecución y el correo activado.</string>
     <string name="burner_outcome_queued_unknown">Aún no se envió.</string>
     <string name="burner_outcome_readable">Legible para un servidor perimetral activo de URnetwork</string>
@@ -1889,6 +1912,7 @@
     <string name="burner_send">Enviar</string>
     <string name="burner_send_again">Enviar de nuevo</string>
     <string name="burner_send_again_twice">Podría llegar dos veces.</string>
+    <string name="burner_send_keep_open">Mantén la app abierta hasta que se envíe.</string>
     <string name="burner_send_when_approved">Enviar al aprobarse</string>
     <string name="burner_send_when_approved_address">También crea una dirección en cuanto la apruebas.</string>
     <string name="burner_sent_from">desde %1$s</string>
@@ -3458,6 +3482,31 @@
     <string name="mock_location_step_location_services">Activa la “Ubicación” en la configuración del sistema para que las apps puedan recibir la ubicación.</string>
     <string name="mock_location_step_select_app">En las opciones para desarrolladores, toca “Seleccionar app de ubicación simulada” y elige URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Esperando la ubicación de un proveedor</string>
+    <string name="model_tier_enterprise">Privacidad empresarial</string>
+    <string name="model_tier_light">Privacidad ligera</string>
+    <string name="model_tier_not_private">No privado</string>
+    <string name="model_tiers_admin_off">%1$s desactivó esto para tu equipo.</string>
+    <string name="model_tiers_admin_off_unnamed">Un administrador desactivó esto para tu equipo.</string>
+    <string name="model_tiers_changed">Esta página ha cambiado. Léela de nuevo.</string>
+    <string name="model_tiers_company_harness">Tu %1$s conectado</string>
+    <string name="model_tiers_company_key">Tus propias claves de proveedores</string>
+    <string name="model_tiers_company_own_cloud">Tu propio %1$s</string>
+    <string name="model_tiers_company_own_device">Modelos locales</string>
+    <string name="model_tiers_company_plan">Tu plan de %1$s</string>
+    <string name="model_tiers_company_region">%1$s está desactivado en el EEE y el Reino Unido, porque no sabemos de quién son sus máquinas. El propietario de tu red puede permitirlo.</string>
+    <string name="model_tiers_company_search">Búsqueda web de %1$s</string>
+    <string name="model_tiers_enclave_off">Su nivel de privacidad está desactivado, así que no recibe trabajo nuevo.</string>
+    <string name="model_tiers_last">Al menos uno queda activado.</string>
+    <string name="model_tiers_model_off">Su nivel de privacidad está desactivado</string>
+    <string name="model_tiers_model_off_team">Tu equipo desactivó su nivel de privacidad</string>
+    <string name="model_tiers_new">Nuevo</string>
+    <string name="model_tiers_page">Privacidad de los modelos</string>
+    <string name="model_tiers_run_stopped">El nivel de privacidad de este modelo está desactivado. Elige otro modelo.</string>
+    <string name="model_tiers_search_off">La búsqueda web está desactivada porque «No privado» está desactivado.</string>
+    <string name="model_tiers_see">Ver quién puede leerlo</string>
+    <string name="model_tiers_switch">Permitir «%1$s»</string>
+    <string name="model_tiers_title">Quién puede leer tu trabajo</string>
+    <string name="model_tiers_waits">Tu agente espera a que veas quién puede leer tu trabajo.</string>
     <string name="models_allow">Modelos permitidos</string>
     <string name="models_allow_every">Todos los modelos</string>
     <string name="models_allow_every_action">Permitir todos los modelos</string>
@@ -4683,6 +4732,7 @@
     <string name="sidecar_thread_link_older">Actualiza URnetwork en %1$s para abrir esta sesión aquí.</string>
     <string name="sidecar_thread_link_stopped">%1$s está en pausa.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s está en pausa hasta que se agregue crédito.</string>
+    <string name="sidecar_update_required">Esta red necesita una versión más reciente de URnetwork</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="sign_in_dgen1">Iniciar sesión con dGEN1</string>
     <string name="sign_in_method_add_failed">No pudimos agregar el método de inicio de sesión. Inténtalo de nuevo.</string>
@@ -5187,6 +5237,7 @@
     <string name="tap_to_refetch">Toque para intentar obtener la ubicación.</string>
     <string name="team_access">Acceso</string>
     <string name="team_add">Agregar al equipo</string>
+    <string name="team_address_unconfirmed">El servidor no confirma que esta dirección sea de esta persona, así que no puede recibir un rol ni derechos.</string>
     <string name="team_ask">Pedir entrada</string>
     <string name="team_ask_about">Estás en el equipo, pero este dispositivo aún no está en su red. Pega tu invitación para pedírselo a quien la envió.</string>
     <string name="team_ask_again">Pedir de nuevo</string>
@@ -5339,6 +5390,7 @@
     <string name="team_own_role_halves">Quien entra en el rol recibe su acceso al momento. Sus derechos solo los recibe cuando han firmado propietarios y administradores.</string>
     <string name="team_own_role_has_rights">Quita antes los derechos a todas las personas que los tienen.</string>
     <string name="team_own_role_name_bad">Un rol no puede tener este nombre.</string>
+    <string name="team_own_role_name_first">Ponle antes al rol un nombre válido.</string>
     <string name="team_own_role_name_taken">Otro rol ya tiene este nombre.</string>
     <string name="team_own_role_new">Rol nuevo</string>
     <string name="team_own_role_people">Para personas</string>
@@ -5348,6 +5400,7 @@
     <string name="team_own_roles_turn_on">¿Activar los roles propios del equipo?</string>
     <string name="team_own_roles_turn_on_about">Esto no se puede volver a desactivar.</string>
     <string name="team_own_roles_turn_on_devices">Estos dispositivos se pausan hasta que se actualicen</string>
+    <string name="team_own_roles_turn_on_removals">Hasta entonces, estos dispositivos no se enteran de a quién se quitó del equipo.</string>
     <string name="team_people">Personas</string>
     <string name="team_people_empty">No hay personas para mostrar</string>
     <string name="team_people_member_id">ID de miembro</string>
@@ -5403,6 +5456,7 @@
     <string name="team_right_no_admin">Solo los propietarios y administradores dan derechos.</string>
     <string name="team_right_no_device">Ninguno de sus dispositivos está aún en la red del equipo.</string>
     <string name="team_right_no_people">Un rol solo para dispositivos no tiene derechos.</string>
+    <string name="team_right_not_saved">Guarda antes el rol.</string>
     <string name="team_right_not_yours">No puedes cambiar esto porque tu propio rol no lo tiene.</string>
     <string name="team_right_off">El equipo tiene que activar antes sus propios roles.</string>
     <string name="team_right_people">Invitar a personas como miembros y quitar a quien no gestiona nada</string>
@@ -5544,12 +5598,15 @@
     <string name="team_rules_departed_drop">Quitarlas de las reglas</string>
     <string name="team_rules_discard_body">Las reglas de acceso del equipo se quedan como están.</string>
     <string name="team_rules_discard_title">¿Descartar tus cambios?</string>
+    <string name="team_rules_effect_approve">Aprobar solicitudes de %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Aprobar sus propias solicitudes de %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Pedir %1$s: %2$s</string>
     <string name="team_rules_effect_own">Llegar a sus propios dispositivos</string>
     <string name="team_rules_effect_own_route">Llegar a otras redes a través de sus propios dispositivos</string>
     <string name="team_rules_effect_reach">Llegar a %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Llegar a otras redes a través de %1$s</string>
+    <string name="team_rules_effect_tag">Dejar entrar dispositivos con la etiqueta %1$s</string>
     <string name="team_rules_effects_more">No aparecen todos. %1$s más</string>
     <string name="team_rules_empty">Ninguna regla da acceso a nada.</string>
     <string name="team_rules_enclaves_off">La red no ha activado las computadoras en la nube, que esto necesita.</string>
@@ -6243,6 +6300,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repositorio, %2$s en %3$s aún no está en %4$s</item>
         <item quantity="other">%1$d repositorios, %2$s en %3$s aún no están en %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d nivel está desactivado</item>
+        <item quantity="other">%1$d niveles están desactivados</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modelo</item>

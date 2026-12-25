@@ -1,6 +1,6 @@
 package com.bringyour.network.goapp
 
-/** What a web engine's process and the app send each other (AppProcessSocket). */
+/** What a web engine's process and the app send each other (AppProcessPipe). */
 internal object GoAppFrame {
     /** To the engine, first and once: the page to load. */
     const val PAGE = 1

@@ -1,8 +1,8 @@
 package com.bringyour.network.localmodel
 
-import com.bringyour.network.AppProcessPipe
+import com.bringyour.network.AppProcessEnd
 
-/** What the app and the process of a model on the phone send each other, one model a socket. The texts are the sdk's. */
+/** What the app and the process of a model on the phone send each other, one model a pipe. The texts are the sdk's. */
 internal object LocalModelFrame {
     /** To the engine, first and once: the path of the model's file, then the settings of its load, which starts it. */
     const val PATH = 1
@@ -22,6 +22,6 @@ internal object LocalModelFrame {
 }
 
 /** Opens the way to one model's engine: what it sends, in order on a thread of its own, and then once that it's gone. */
-internal typealias LocalModelConnect = (received: (kind: Int, bytes: ByteArray) -> Unit, ended: () -> Unit) -> AppProcessPipe
+internal typealias LocalModelConnect = (received: (kind: Int, bytes: ByteArray) -> Unit, ended: () -> Unit) -> AppProcessEnd
 
-internal fun AppProcessPipe.send(kind: Int, text: String = "") = send(kind, text.toByteArray())
+internal fun AppProcessEnd.send(kind: Int, text: String = "") = send(kind, text.toByteArray())

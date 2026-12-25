@@ -12,7 +12,7 @@ import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.webkit.CookieManager
 import android.webkit.WebView
-import com.bringyour.network.AppProcessSocket
+import com.bringyour.network.AppProcessPipe
 import com.bringyour.network.appProcessBinder
 import com.bringyour.network.isAppProcess
 import java.io.File
@@ -23,7 +23,7 @@ import java.io.File
  * process, which therefore never loads a web view for a Go app, and loses nothing when one takes too much memory: this process
  * goes, or its renderer.
  *
- * The app binds it (GoAppEngines) and sends one end of a socket for each engine. The process ends with the last engine.
+ * The app binds it (GoAppEngines) and sends one end of a pipe for each engine. The process ends with the last engine.
  * It runs none of the app: MainApplication stops at [isItsProcess].
  */
 class GoAppEngineService : Service() {
@@ -41,19 +41,20 @@ class GoAppEngineService : Service() {
 
     override fun onBind(intent: Intent): IBinder = appProcessBinder(::open)
 
-    private fun open(descriptor: ParcelFileDescriptor, extras: Bundle) {
+    private fun open(input: ParcelFileDescriptor, output: ParcelFileDescriptor, extras: Bundle) {
         val toolchain = if (extras.getBoolean(TOOLCHAIN)) GoAppToolchain(assets) else null
         val handler = Handler(Looper.getMainLooper())
-        // the socket's reader starts before `socket` is set, but what it reads runs on this thread, after
-        lateinit var socket: AppProcessSocket
+        // the pipe's reader starts before `pipe` is set, but what it reads runs on this thread, after
+        lateinit var pipe: AppProcessPipe
         var engine: GoAppWebView? = null
-        socket = AppProcessSocket(
-            descriptor,
+        pipe = AppProcessPipe(
+            input,
+            output,
             "goapp-engine",
             received = { kind, bytes ->
                 handler.post {
                     if (kind == GoAppFrame.PAGE && engine == null) {
-                        engine = openWebView(bytes, toolchain, socket)
+                        engine = openWebView(bytes, toolchain, pipe)
                     } else if (kind == GoAppFrame.MESSAGE) {
                         engine?.send(bytes)
                     }
@@ -65,10 +66,10 @@ class GoAppEngineService : Service() {
         )
     }
 
-    private fun openWebView(page: ByteArray, toolchain: GoAppToolchain?, socket: AppProcessSocket): GoAppWebView? {
+    private fun openWebView(page: ByteArray, toolchain: GoAppToolchain?, pipe: AppProcessPipe): GoAppWebView? {
         if (!GoAppWebView.isSupported(this)) {
-            socket.send(GoAppFrame.ENDED, GoAppEngineEnd.UNSUPPORTED.toByteArray())
-            socket.close()
+            pipe.send(GoAppFrame.ENDED, GoAppEngineEnd.UNSUPPORTED.toByteArray())
+            pipe.close()
             return null
         }
         CookieManager.getInstance().setAcceptCookie(false)
@@ -76,10 +77,10 @@ class GoAppEngineService : Service() {
             applicationContext,
             page,
             toolchain,
-            received = { socket.send(GoAppFrame.MESSAGE, it) },
+            received = { pipe.send(GoAppFrame.MESSAGE, it) },
             ended = { reason ->
-                socket.send(GoAppFrame.ENDED, reason.toByteArray())
-                socket.close()
+                pipe.send(GoAppFrame.ENDED, reason.toByteArray())
+                pipe.close()
             },
         ).also(engines::add)
     }

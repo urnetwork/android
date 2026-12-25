@@ -1,6 +1,6 @@
 package com.bringyour.network.localmodel
 
-import com.bringyour.network.AppProcessPipe
+import com.bringyour.network.AppProcessEnd
 import com.bringyour.sdk.SidecarLocalInferenceHost
 import com.bringyour.sdk.SidecarLocalInferenceListener
 import java.io.IOException
@@ -22,8 +22,8 @@ class LocalModelEngineTest {
     @get:Rule
     val limit: Timeout = Timeout.seconds(20)
 
-    /** Both ends of one socket: each end's thread runs what the other sent, and then that it's over. */
-    private class Socket {
+    /** Both ends of one pipe: each end's thread runs what the other sent, and then that it's over. */
+    private class Pipe {
         private val ends = List(2) { Executors.newSingleThreadExecutor() }
         private val received = List(2) { CompletableFuture<(Int, ByteArray) -> Unit>() }
         private val ended = List(2) { CompletableFuture<() -> Unit>() }
@@ -31,9 +31,9 @@ class LocalModelEngineTest {
         fun end(own: Int): LocalModelConnect = { received, ended ->
             this.received[own].complete(received)
             this.ended[own].complete(ended)
-            object : AppProcessPipe {
+            object : AppProcessEnd {
                 override fun send(kind: Int, bytes: ByteArray) {
-                    runCatching { ends[1 - own].execute { this@Socket.received[1 - own].get()(kind, bytes) } }
+                    runCatching { ends[1 - own].execute { this@Pipe.received[1 - own].get()(kind, bytes) } }
                 }
 
                 override fun close() = cut()
@@ -87,12 +87,12 @@ class LocalModelEngineTest {
         }
     }
 
-    private val sockets = CopyOnWriteArrayList<Socket>()
+    private val pipes = CopyOnWriteArrayList<Pipe>()
     private val engine = Engine()
     private val host = LocalModelEngine("this phone's") { received, ended ->
-        val socket = Socket().also(sockets::add)
-        LocalModelServer(socket.end(1)) { engine }.start()
-        socket.end(0)(received, ended)
+        val pipe = Pipe().also(pipes::add)
+        LocalModelServer(pipe.end(1)) { engine }.start()
+        pipe.end(0)(received, ended)
     }
     private val events = CopyOnWriteArrayList<String>()
     private val listener = SidecarLocalInferenceListener { events += it }
@@ -108,7 +108,7 @@ class LocalModelEngineTest {
         engine.unloaded.await()
         assertEquals(listOf("load models/e2b {}", "generate 7 one", "generate 7 two", "unload 7"), engine.told)
         assertThrows(IOException::class.java) { host.generate(handle, "three", listener) }
-        assertEquals("a model that was let go opened its process again", 1, sockets.size)
+        assertEquals("a model that was let go opened its process again", 1, pipes.size)
     }
 
     @Test
@@ -144,13 +144,13 @@ class LocalModelEngineTest {
         val failure = CompletableFuture<Throwable?>()
         thread { failure.complete(runCatching { host.generate(handle, "long", listener) }.exceptionOrNull()) }
         engine.answering.await()
-        sockets.single().cut()
+        pipes.single().cut()
         assertTrue(failure.get(10, TimeUnit.SECONDS) is IOException)
         events.clear()
         host.generate(handle, "one", listener)
         assertEquals(listOf("a", "b", "end"), events)
         assertEquals(2, engine.told.count { it == "load models/e2b {}" })
-        assertEquals(2, sockets.size)
+        assertEquals(2, pipes.size)
     }
 
     @Test

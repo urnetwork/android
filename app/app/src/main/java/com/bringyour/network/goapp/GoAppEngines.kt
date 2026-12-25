@@ -2,7 +2,7 @@ package com.bringyour.network.goapp
 
 import android.content.Context
 import android.os.Bundle
-import com.bringyour.network.AppProcessSockets
+import com.bringyour.network.AppProcessPipes
 
 /**
  * Opens web engines for Go apps, in their own process (GoAppEngineService; sidecar DESIGN-COMPUTE.md section 58, CO-194). The
@@ -25,14 +25,14 @@ class GoAppEngines(context: Context) {
         fun close()
     }
 
-    private val sockets = AppProcessSockets(context, GoAppEngineService::class.java, "goapp")
+    private val pipes = AppProcessPipes(context, GoAppEngineService::class.java, "goapp")
 
     /**
      * Opens an engine that loads [page], the sdk's. Only one that is opened to build gets the [toolchain]'s files.
      */
     fun open(page: ByteArray, toolchain: Boolean, listener: Listener): Engine {
         val engine = OpenEngine(toolchain, listener)
-        engine.socket.send(GoAppFrame.PAGE, page)
+        engine.pipe.send(GoAppFrame.PAGE, page)
         return engine
     }
 
@@ -40,10 +40,10 @@ class GoAppEngines(context: Context) {
         @Volatile
         private var closing = false
 
-        // both on the socket's reader
+        // both on the pipe's reader
         private var reason = GoAppEngineEnd.LOST
 
-        val socket = sockets.open(
+        val pipe = pipes.open(
             Bundle().apply { putBoolean(GoAppEngineService.TOOLCHAIN, toolchain) },
             received = { kind, bytes ->
                 if (kind == GoAppFrame.MESSAGE && !closing) {
@@ -57,11 +57,11 @@ class GoAppEngines(context: Context) {
             },
         )
 
-        override fun send(message: ByteArray) = socket.send(GoAppFrame.MESSAGE, message)
+        override fun send(message: ByteArray) = pipe.send(GoAppFrame.MESSAGE, message)
 
         override fun close() {
             closing = true
-            socket.close()
+            pipe.close()
         }
     }
 }

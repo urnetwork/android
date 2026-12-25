@@ -7,8 +7,8 @@ import android.os.Bundle
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
 import android.os.Process
-import com.bringyour.network.AppProcessSocket
-import com.bringyour.network.AppProcessSockets
+import com.bringyour.network.AppProcessPipe
+import com.bringyour.network.AppProcessPipes
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.appProcessBinder
 import com.bringyour.network.isAppProcess
@@ -22,10 +22,10 @@ import com.bringyour.sdk.Sdk
 class LocalModelService : Service() {
     override fun onBind(intent: Intent): IBinder = appProcessBinder(::open)
 
-    private fun open(descriptor: ParcelFileDescriptor, extras: Bundle) {
+    private fun open(input: ParcelFileDescriptor, output: ParcelFileDescriptor, extras: Bundle) {
         val memoryByteCount = extras.getLong(MEMORY)
         LocalModelServer(
-            connect = { received, ended -> AppProcessSocket(descriptor, "localmodel-engine", received, ended) },
+            connect = { received, ended -> AppProcessPipe(input, output, "localmodel-engine", received, ended) },
             openEngine = { Sdk.newSidecarLocalEngine(BuildConfig.LOCAL_ENGINE_LIBRARY, memoryByteCount) },
         ).start()
     }
@@ -45,8 +45,8 @@ class LocalModelService : Service() {
 
         /** Opens the way to it, for a phone with [memoryByteCount] of memory in all. */
         internal fun connect(context: Context, memoryByteCount: Long): LocalModelConnect {
-            val sockets = AppProcessSockets(context, LocalModelService::class.java, "localmodel")
-            return { received, ended -> sockets.open(Bundle().apply { putLong(MEMORY, memoryByteCount) }, received, ended) }
+            val pipes = AppProcessPipes(context, LocalModelService::class.java, "localmodel")
+            return { received, ended -> pipes.open(Bundle().apply { putLong(MEMORY, memoryByteCount) }, received, ended) }
         }
     }
 }

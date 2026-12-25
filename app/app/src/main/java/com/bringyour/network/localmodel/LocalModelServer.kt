@@ -1,11 +1,11 @@
 package com.bringyour.network.localmodel
 
-import com.bringyour.network.AppProcessPipe
+import com.bringyour.network.AppProcessEnd
 import com.bringyour.sdk.SidecarLocalInferenceHost
 import com.bringyour.sdk.SidecarLocalInferenceListener
 import java.util.concurrent.Executors
 
-/** The engine's end of one socket: one model of [openEngine]'s, its requests answered in order. See [LocalModelEngine]. */
+/** The engine's end of one pipe: one model of [openEngine]'s, its requests answered in order. See [LocalModelEngine]. */
 internal class LocalModelServer(connect: LocalModelConnect, private val openEngine: () -> SidecarLocalInferenceHost) {
     private class Loaded(val engine: SidecarLocalInferenceHost, val handle: Long)
 
@@ -14,9 +14,9 @@ internal class LocalModelServer(connect: LocalModelConnect, private val openEngi
     private var loaded: Loaded? = null
     private var ended = false
 
-    // on the socket's reader
+    // on the pipe's reader
     private var path = ""
-    private val pipe: AppProcessPipe by lazy { connect(::received, ::ended) }
+    private val pipe: AppProcessEnd by lazy { connect(::received, ::ended) }
 
     /** Begins to listen. */
     fun start() {

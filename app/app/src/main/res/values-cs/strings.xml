@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Musí si nechat zapnutý přístup k internetu přes URnetwork.</string>
     <string name="approval_note_does_internet_none">Toto zařízení se pak na internet nedostane.</string>
     <string name="approval_note_does_internet_open">Toto zařízení se znovu dostane na internet přes URnetwork.</string>
+    <string name="approval_note_does_mail_again">Potom mohou agenti posílat e-maily z této adresy na tyto adresy mimo vaši síť, aniž by se vás znovu zeptali, pokud nečetli text zvenčí. Schválení odemknutím počítače povolí jen tento e-mail.</string>
     <string name="approval_note_does_mail_unverified">Pošta do této domény se odešle, i když její server neumí prokázat, kdo je. Někdo cestou by ji mohl číst.</string>
     <string name="approval_note_does_manage_agents">Toto zařízení může tamním agentům zadávat úkoly, řídit je a zastavovat. Utrácejí rozpočet svého sponzora. Nemůže spouštět nové agenty ani otevřít příkazový řádek.</string>
     <string name="approval_note_does_move_tag">Tento push přesouvá tag, který server Git teď má.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Ano</string>
     <string name="approvals_failed">Schválení se nepodařilo načíst.</string>
     <string name="approvals_lasting_admin">Odvolat to může správce sítě.</string>
+    <string name="approvals_lasting_approver">Odvolat to může ten, kdo to schválil.</string>
     <string name="approvals_lasting_ask">Odvolat toto schválení?</string>
     <string name="approvals_lasting_ask_access">%1$s o tento přístup přijde. Aby ho získalo znovu, musí vás požádat.</string>
     <string name="approvals_lasting_ask_body">Od této chvíle se vás agent znovu zeptá. Co už udělal, zůstane, jak je.</string>
@@ -1564,6 +1566,22 @@
     <string name="burner_done_trash">Přesunuto do koše</string>
     <string name="burner_edit_inbox">Upravit schránku</string>
     <string name="burner_edit_message">Upravit zprávu</string>
+    <string name="burner_end_account">Váš účet na %1$s zůstane. Pokud ho chcete smazat, otevřete nejdřív web.</string>
+    <string name="burner_end_burn">Spálit %1$s</string>
+    <string name="burner_end_burn_failed">Adresu se nepodařilo spálit. Přihlašovací údaje zůstanou, dokud se to nepovede.</string>
+    <string name="burner_end_burned">Adresa spálena</string>
+    <string name="burner_end_confirm">Spálit adresu a smazat údaje</string>
+    <string name="burner_end_confirm_kept">Smazat přihlašovací údaje</string>
+    <string name="burner_end_delete">Přesunout přihlašovací údaje na 30 dní do koše</string>
+    <string name="burner_end_delete_failed">Přihlašovací údaje se nepodařilo přesunout do koše.</string>
+    <string name="burner_end_deleted">Přihlašovací údaje jsou na 30 dní v koši</string>
+    <string name="burner_end_kept">%1$s zůstane, protože ji používají i jiné přihlašovací údaje: %2$s</string>
+    <string name="burner_end_open">Otevřít web</string>
+    <string name="burner_end_unlock">Potvrďte, že %1$s už nepotřebujete</string>
+    <string name="burner_end_unsubscribe">Zrušit odběr od %1$s</string>
+    <string name="burner_end_unsubscribe_no_answer">Seznam na zrušení odběru neodpověděl.</string>
+    <string name="burner_end_unsubscribe_offline">Seznam není dostupný, odběr nebyl zrušen.</string>
+    <string name="burner_end_unsubscribe_refused">Seznam zrušení odběru odmítl.</string>
     <string name="burner_file_failed">Soubor se nepodařilo načíst. Zkuste to znovu.</string>
     <string name="burner_file_name_says">Podle názvu je to %1$s, ale ve skutečnosti je to %2$s.</string>
     <string name="burner_file_other_kind">Není to ten typ souboru, který uvádí název.</string>
@@ -1683,7 +1701,11 @@
     <string name="burner_load_images_failed">Některé obrázky se nepodařilo načíst.</string>
     <string name="burner_load_images_note">Načtením obrázků z webu se odesílatel dozví, že jste tuto zprávu otevřeli a kdy.</string>
     <string name="burner_load_images_off">Toto zařízení nemůže načítat obrázky z webu.</string>
+    <string name="burner_login_back_burned">Přihlašovací údaje jsou zpět. Jejich adresa zůstává spálená.</string>
+    <string name="burner_login_done">Tyto přihlašovací údaje už nepotřebuji</string>
+    <string name="burner_login_done_title">Už %1$s nepotřebujete?</string>
     <string name="burner_login_mail_from">Kdo poslal poštu</string>
+    <string name="burner_login_trash_ends">Trvale se smaže %1$s</string>
     <string name="burner_logins">Přihlašovací údaje</string>
     <string name="burner_logins_failed">Přihlašovací údaje se nepodařilo načíst.</string>
     <string name="burner_logins_not_consented">Toto zařízení nemůže číst vaše přihlašovací údaje.</string>
@@ -1735,6 +1757,7 @@
     <string name="burner_outcome_deferred">Další pokus: %1$s.</string>
     <string name="burner_outcome_failed">Na %1$s se nepodařilo odeslat.</string>
     <string name="burner_outcome_queued">Čeká, až ji odešle některý z vašich počítačů.</string>
+    <string name="burner_outcome_queued_here">Odesílání…</string>
     <string name="burner_outcome_queued_needs_computer">Zatím neodesláno. K odeslání je potřeba počítač, na kterém běží ur a je zapnutá pošta.</string>
     <string name="burner_outcome_queued_unknown">Zatím neodesláno.</string>
     <string name="burner_outcome_readable">Může ji číst aktivní okrajový server URnetwork</string>
@@ -1889,6 +1912,7 @@
     <string name="burner_send">Odeslat</string>
     <string name="burner_send_again">Odeslat znovu</string>
     <string name="burner_send_again_twice">Může přijít dvakrát.</string>
+    <string name="burner_send_keep_open">Nechte aplikaci otevřenou, dokud se neodešle.</string>
     <string name="burner_send_when_approved">Odeslat po schválení</string>
     <string name="burner_send_when_approved_address">Také vytvoří adresu, jakmile ji schválíte.</string>
     <string name="burner_sent_from">z %1$s</string>
@@ -3458,6 +3482,31 @@
     <string name="mock_location_step_location_services">V nastavení systému zapněte funkci „Poloha“, aby aplikace mohly polohu přijímat.</string>
     <string name="mock_location_step_select_app">V možnostech pro vývojáře klepněte na „Vybrat aplikaci pro simulovanou polohu“ a zvolte URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Čeká se na polohu poskytovatele</string>
+    <string name="model_tier_enterprise">Firemní soukromí</string>
+    <string name="model_tier_light">Lehčí soukromí</string>
+    <string name="model_tier_not_private">Bez soukromí</string>
+    <string name="model_tiers_admin_off">Pro váš tým to vypnul uživatel %1$s.</string>
+    <string name="model_tiers_admin_off_unnamed">Správce to pro váš tým vypnul.</string>
+    <string name="model_tiers_changed">Tato stránka se změnila. Přečtěte si ji znovu.</string>
+    <string name="model_tiers_company_harness">Váš připojený %1$s</string>
+    <string name="model_tiers_company_key">Vaše vlastní klíče poskytovatelů</string>
+    <string name="model_tiers_company_own_cloud">Váš vlastní %1$s</string>
+    <string name="model_tiers_company_own_device">Místní modely</string>
+    <string name="model_tiers_company_plan">Váš tarif %1$s</string>
+    <string name="model_tiers_company_region">%1$s je v EHP a ve Spojeném království vypnuto, protože nevíme, komu patří jeho stroje. Povolit to může vlastník vaší sítě.</string>
+    <string name="model_tiers_company_search">Vyhledávání na webu přes %1$s</string>
+    <string name="model_tiers_enclave_off">Její úroveň soukromí je vypnutá, takže nedostane žádnou novou práci.</string>
+    <string name="model_tiers_last">Alespoň jedna zůstává zapnutá.</string>
+    <string name="model_tiers_model_off">Jeho úroveň soukromí je vypnutá</string>
+    <string name="model_tiers_model_off_team">Váš tým vypnul jeho úroveň soukromí</string>
+    <string name="model_tiers_new">Nové</string>
+    <string name="model_tiers_page">Soukromí modelů</string>
+    <string name="model_tiers_run_stopped">Úroveň soukromí tohoto modelu je vypnutá. Vyberte jiný model.</string>
+    <string name="model_tiers_search_off">Vyhledávání na webu je vypnuté, protože je vypnutá úroveň „Bez soukromí“.</string>
+    <string name="model_tiers_see">Zobrazit, kdo to může číst</string>
+    <string name="model_tiers_switch">Povolit úroveň %1$s</string>
+    <string name="model_tiers_title">Kdo může číst vaši práci</string>
+    <string name="model_tiers_waits">Váš agent čeká, až si prohlédnete, kdo může číst vaši práci.</string>
     <string name="models_allow">Povolené modely</string>
     <string name="models_allow_every">Všechny modely</string>
     <string name="models_allow_every_action">Povolit všechny modely</string>
@@ -4683,6 +4732,7 @@
     <string name="sidecar_thread_link_older">Chcete-li tuto relaci otevřít zde, aktualizujte URnetwork na zařízení %1$s.</string>
     <string name="sidecar_thread_link_stopped">Zařízení %1$s je zastavené.</string>
     <string name="sidecar_thread_link_stopped_credit">Zařízení %1$s je zastavené, dokud nepřidáte kredit.</string>
+    <string name="sidecar_update_required">Tato síť potřebuje novější verzi URnetwork</string>
     <string name="sign_in">Přihlásit se</string>
     <string name="sign_in_dgen1">Přihlásit se pomocí dGEN1</string>
     <string name="sign_in_method_add_failed">Způsob přihlášení se nepodařilo přidat. Zkuste to znovu.</string>
@@ -5187,6 +5237,7 @@
     <string name="tap_to_refetch">Klepněte pro pokus o načtení polohy.</string>
     <string name="team_access">Přístup</string>
     <string name="team_add">Přidat do týmu</string>
+    <string name="team_address_unconfirmed">Server nepotvrzuje, že tato adresa patří tomuto člověku, takže nemůže dostat roli ani práva.</string>
     <string name="team_ask">Požádat o vpuštění</string>
     <string name="team_ask_about">Jste v týmu, ale toto zařízení ještě není v jeho síti. Vložte pozvánku a požádejte toho, kdo ji poslal.</string>
     <string name="team_ask_again">Požádat znovu</string>
@@ -5339,6 +5390,7 @@
     <string name="team_own_role_halves">Kdo je do role přidán, má hned její přístup. Její práva dostane, až podepíšou vlastníci a správci.</string>
     <string name="team_own_role_has_rights">Nejdřív odeberte práva všem, kdo je mají.</string>
     <string name="team_own_role_name_bad">Role nemůže mít tento název.</string>
+    <string name="team_own_role_name_first">Nejdřív dejte roli vhodný název.</string>
     <string name="team_own_role_name_taken">Tento název už má jiná role.</string>
     <string name="team_own_role_new">Nová role</string>
     <string name="team_own_role_people">Pro lidi</string>
@@ -5348,6 +5400,7 @@
     <string name="team_own_roles_turn_on">Zapnout vlastní role týmu?</string>
     <string name="team_own_roles_turn_on_about">Tohle už nejde vypnout.</string>
     <string name="team_own_roles_turn_on_devices">Tato zařízení se pozastaví, dokud se neaktualizují</string>
+    <string name="team_own_roles_turn_on_removals">Do té doby se tato zařízení nedozvědí, kdo byl z týmu odebrán.</string>
     <string name="team_people">Lidé</string>
     <string name="team_people_empty">Nejsou zde žádní lidé k zobrazení</string>
     <string name="team_people_member_id">ID člena</string>
@@ -5403,6 +5456,7 @@
     <string name="team_right_no_admin">Práva dávají jen vlastníci a správci.</string>
     <string name="team_right_no_device">Žádné zařízení tohoto člověka ještě není v síti týmu.</string>
     <string name="team_right_no_people">Role jen pro zařízení nemá žádná práva.</string>
+    <string name="team_right_not_saved">Nejdřív roli uložte.</string>
     <string name="team_right_not_yours">Tohle nemůžete změnit, protože to vaše vlastní role nemá.</string>
     <string name="team_right_off">Tým musí nejdřív zapnout vlastní role.</string>
     <string name="team_right_people">Zvát lidi jako členy a odebírat lidi, kteří nic nespravují</string>
@@ -5544,12 +5598,15 @@
     <string name="team_rules_departed_drop">Vyjmout je z pravidel</string>
     <string name="team_rules_discard_body">Pravidla přístupu týmu zůstanou, jak jsou.</string>
     <string name="team_rules_discard_title">Zahodit vaše změny?</string>
+    <string name="team_rules_effect_approve">Schvalovat žádosti o %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Schvalovat vlastní žádosti o %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Žádat o %1$s: %2$s</string>
     <string name="team_rules_effect_own">Přístup k vlastním zařízením</string>
     <string name="team_rules_effect_own_route">Přístup k jiným sítím přes vlastní zařízení</string>
     <string name="team_rules_effect_reach">Přístup k: %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Přístup k jiným sítím přes: %1$s</string>
+    <string name="team_rules_effect_tag">Vpouštět zařízení se štítkem %1$s</string>
     <string name="team_rules_effects_more">Nejsou tu všechny. Další: %1$s</string>
     <string name="team_rules_empty">Žádné pravidlo nedává nikomu k ničemu přístup.</string>
     <string name="team_rules_enclaves_off">Síť nemá zapnuté cloudové počítače, které jsou k tomu potřeba.</string>
@@ -6341,6 +6398,12 @@
         <item quantity="few">%1$d repozitáře, %2$s na %3$s ještě nejsou na %4$s</item>
         <item quantity="many">%1$d repozitáře, %2$s na %3$s ještě není na %4$s</item>
         <item quantity="other">%1$d repozitářů, %2$s na %3$s ještě není na %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d úroveň je vypnutá</item>
+        <item quantity="few">%1$d úrovně jsou vypnuté</item>
+        <item quantity="many">%1$d úrovně je vypnuto</item>
+        <item quantity="other">%1$d úrovní je vypnuto</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

@@ -1,6 +1,5 @@
 package com.bringyour.network.localmodel
 
-import com.bringyour.network.AppProcessPipe
 import com.bringyour.sdk.SidecarLocalInferenceHost
 import com.bringyour.sdk.SidecarLocalInferenceListener
 import java.io.IOException
