@@ -37,6 +37,7 @@ internal fun outcomeLine(row: SentDomain): Pair<String, KitTone> {
     val domain = pageAddress(row.domain)
     return when (row.outcome) {
         Sdk.SidecarMailOutcomeSent -> stringResource(R.string.burner_state_sent) to KitTone.Good
+        Sdk.SidecarMailOutcomeQueuedHere -> stringResource(R.string.burner_outcome_queued_here) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueued -> stringResource(R.string.burner_outcome_queued) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueuedNeedsComputer -> stringResource(R.string.burner_outcome_queued_needs_computer) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueuedUnknown -> stringResource(R.string.burner_outcome_queued_unknown) to KitTone.Caution
