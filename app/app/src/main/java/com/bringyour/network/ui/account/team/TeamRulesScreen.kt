@@ -921,7 +921,7 @@ internal fun teamRulesFailure(errorId: String): String = stringResource(
         Sdk.SidecarTeamOwnSessionsEnclavesOff -> R.string.team_rules_enclaves_off
         Sdk.SidecarTeamRulesNoPolicy -> R.string.team_rules_no_policy
         Sdk.SidecarViewNotBuilt -> R.string.coming_soon
-        UPDATE_REQUIRED -> R.string.sidecar_update_required
+        Sdk.SidecarViewUpdateRequired -> R.string.sidecar_update_required
         else -> R.string.storage_act_refused
     },
 )

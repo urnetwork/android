@@ -156,6 +156,7 @@ internal fun teamPlanController(controller: SidecarTeamPlanViewController) = obj
                 removeReasonId = it.removeReasonId,
                 least = it.least,
                 most = it.most,
+                storageByteCount = it.storageByteCount,
             )
         },
         terms = sdkValues(snapshot.terms.len(), snapshot.terms::get) {
@@ -191,12 +192,15 @@ internal fun teamPlanController(controller: SidecarTeamPlanViewController) = obj
                 renewMillis = it.renewMillis,
                 error = teamRefusal(it.errorId, it.errorMessage),
                 minSeats = it.minSeats,
+                storageByteCount = it.storageByteCount,
             )
         },
         manageState = snapshot.manageState,
         handoffs = sdkValues(snapshot.handoffs.len(), snapshot.handoffs::get) {
             PlanHandoff(it.handoffId, it.kind, it.productId, it.accountId, it.replaceProductId, it.replaceMode, it.url, it.proofId)
         },
+        seatStorageByteCount = snapshot.seatStorageByteCount,
+        storageByteCount = snapshot.storageByteCount,
     )
 }
 
