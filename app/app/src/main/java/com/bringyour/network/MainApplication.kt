@@ -3158,14 +3158,19 @@ class MainApplication : Application(), Configuration.Provider {
      * saved but whose client step never finished signs in again with that
      * token, on a sign-in request of its own. Only the client step runs; the
      * account is never created again. [completion] answers on the main thread.
+     * [newNetwork] is false for another network of the person's ([openNetwork]).
      */
-    internal fun finishSigningIn(byJwt: String, completion: (LoginRequest?, LoginClientCompletion) -> Unit) {
+    internal fun finishSigningIn(
+        byJwt: String,
+        newNetwork: Boolean = true,
+        completion: (LoginRequest?, LoginClientCompletion) -> Unit,
+    ) {
         val request = beginLoginRequest()
         if (request == null) {
             completion(null, LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
             return
         }
-        authenticateNetworkSession(request, byJwt, newNetwork = true) { completion(request, it) }
+        authenticateNetworkSession(request, byJwt, newNetwork) { completion(request, it) }
     }
 
     fun login(byJwt: String, newNetwork: Boolean = false): Boolean {
@@ -3323,6 +3328,23 @@ class MainApplication : Application(), Configuration.Provider {
             return false
         }
         logout()
+        return true
+    }
+
+    /**
+     * Opens another network of the person signed in on [signedInDevice], with
+     * the sign-in [byJwt] the server gave for it (the sdk's Team
+     * switchNetwork): this device signs out of the present network, as an
+     * account switch does (SwitchAccountScreen), and the sign-in screen signs
+     * in with the token (FinishSigningInOffer). The token is saved once the
+     * sign-out has cleared the last one, so an app that stops in between
+     * offers it again. False, with nothing changed, for a device no longer
+     * signed in or a token that names no network. Main thread.
+     */
+    internal fun openNetwork(signedInDevice: com.bringyour.sdk.DeviceLocal, byJwt: String): Boolean {
+        if (PendingAccounts.networkIdOf(byJwt) == null || !logout(signedInDevice)) return false
+        if (!pendingAccounts.opening(byJwt)) Log.w(TAG, "[signin]the network's sign-in could not be kept")
+        openSignInScreen()
         return true
     }
 

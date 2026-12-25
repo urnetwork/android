@@ -214,6 +214,9 @@ sealed class Route {
     // Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
+    // Account's card (A3): the person's other networks, and joining a Team by an invite
+    @Serializable object TeamNetworks : Route()
+    @Serializable object TeamJoin : Route()
     @Serializable object Bridge : Route()
     @Serializable object ConnectedApps : Route()
     @Serializable object Plans : Route()

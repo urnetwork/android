@@ -127,6 +127,8 @@ import com.bringyour.network.ui.account.beta.BetaCardUi
 import com.bringyour.network.ui.account.beta.BetaExplainerScreen
 import com.bringyour.network.ui.account.beta.BetaScreen
 import com.bringyour.network.ui.account.beta.BetaViewModel
+import com.bringyour.network.ui.account.team.TeamNetworksPage
+import com.bringyour.network.ui.account.team.TeamNetworksScreen
 import com.bringyour.network.ui.account.team.TeamScreen
 import com.bringyour.network.ui.settings.DeveloperScreen
 import com.bringyour.network.ui.settings.LicenseDetailScreen
@@ -2508,6 +2510,22 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     TeamScreen(navController = navController, entry = entry)
+                }
+                composable<Route.TeamNetworks>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    TeamNetworksScreen(navController = navController, entry = entry, page = TeamNetworksPage.Networks)
+                }
+                composable<Route.TeamJoin>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    TeamNetworksScreen(navController = navController, entry = entry, page = TeamNetworksPage.Join)
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),

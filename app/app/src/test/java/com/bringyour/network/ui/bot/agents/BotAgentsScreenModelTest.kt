@@ -38,7 +38,7 @@ class BotAgentsScreenModelTest {
         override fun roster(answer: (BotRead<BotAgentsRoster>) -> Unit) = hold("roster", answer)
         override fun retired(answer: (BotRead<List<BotAgent>>) -> Unit) = hold("retired", answer)
         override fun inbox(answer: (BotRead<List<BotAgentsThread>>) -> Unit) = hold("inbox", answer)
-        override fun approvals(answer: (BotRead<List<BotAgentsApproval>>) -> Unit) = hold("approvals", answer)
+        override fun approvals(answer: (BotRead<BotAgentsApprovals>) -> Unit) = hold("approvals", answer)
         override fun graph(name: String, answer: (BotRead<BotAgentGraph?>) -> Unit) = hold("graph:$name", answer)
         override fun runs(name: String, answer: (BotRead<List<BotAgentRun>?>) -> Unit) = hold("runs:$name", answer)
         override fun send(to: String, body: String, answer: (BotRead<Unit>) -> Unit) = hold("send:$to:$body", answer)
@@ -92,7 +92,7 @@ class BotAgentsScreenModelTest {
         model.show(BotAgentsPages.FEED)
         fake.answer("roster", BotRead.Ok(roster(*agents)))
         fake.answer("inbox", BotRead.Ok(listOf<BotAgentsThread>()))
-        fake.answer("approvals", BotRead.Ok(listOf<BotAgentsApproval>()))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals()))
         drain()
     }
 
@@ -292,7 +292,7 @@ class BotAgentsScreenModelTest {
         model.show(BotAgentsPages.FEED)
         fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
         val waiting = BotAgentsApproval("p1", "git push origin main", "", raisedMillis = null, decisions = setOf("approve", "deny"))
-        fake.answer("approvals", BotRead.Ok(listOf(waiting)))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals(listOf(waiting))))
         drain()
         val item = model.ui.feed.first { it is BotAgentsFeedItem.Approval }
         // no raised time: the time it was first seen
@@ -305,10 +305,29 @@ class BotAgentsScreenModelTest {
         drain()
         assertEquals(BotAgentsNotice.DecideFailed, model.ui.notice)
         assertEquals(1, fake.waiting("approvals"))
-        fake.answer("approvals", BotRead.Ok(listOf<BotAgentsApproval>()))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals()))
         drain()
         assertTrue(model.ui.feed.none { it is BotAgentsFeedItem.Approval })
         assertTrue(model.ui.deciding.isEmpty())
+    }
+
+    @Test
+    fun requestsThatWereNotAllReadAreSaidToBeStillReading() {
+        bind()
+        model.show(BotAgentsPages.FEED)
+        fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
+        val waiting = BotAgentsApproval("p1", "git push origin main", "", raisedMillis = null, decisions = setOf("approve", "deny"))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals(listOf(waiting), unread = true)))
+        drain()
+        assertTrue(model.ui.approvalsUnread)
+        assertEquals(1, model.ui.feed.count { it is BotAgentsFeedItem.Approval })
+        // the sdk read them whole, and says so
+        fake.listener.onApprovalsChanged()
+        drain()
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals(listOf(waiting))))
+        drain()
+        assertFalse(model.ui.approvalsUnread)
+        assertEquals(1, model.ui.feed.count { it is BotAgentsFeedItem.Approval })
     }
 
     @Test
@@ -317,7 +336,7 @@ class BotAgentsScreenModelTest {
         model.show(BotAgentsPages.FEED)
         fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
         val answered = BotAgentsApproval("p1", "git push origin main", "", raisedMillis = null, decisions = setOf(), answerUnsent = true)
-        fake.answer("approvals", BotRead.Ok(listOf(answered)))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals(listOf(answered))))
         drain()
         val item = model.ui.feed.first { it is BotAgentsFeedItem.Approval } as BotAgentsFeedItem.Approval
         assertTrue(item.approval.answerUnsent)
@@ -338,7 +357,7 @@ class BotAgentsScreenModelTest {
         val waiting = BotAgentsApproval(
             "p1", "support_send", "", raisedMillis = null, decisions = setOf("approve", "deny"), files = files,
         )
-        fake.answer("approvals", BotRead.Ok(listOf(waiting)))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals(listOf(waiting))))
         drain()
         model.decide("p1", approve = true)
         assertEquals(0, fake.waiting("decide:p1:approve"))
@@ -359,7 +378,7 @@ class BotAgentsScreenModelTest {
         val held = ApprovalFiles("p1", listOf(ApprovalFile(0, "note.txt", 12, "aa", inText = true)), withheld = true, ApprovalFilesShown()) { _, _ -> }
         assertFalse(held.allShown)
         val waiting = BotAgentsApproval("p1", "support_send", "", raisedMillis = null, decisions = setOf("deny"), files = held)
-        fake.answer("approvals", BotRead.Ok(listOf(waiting)))
+        fake.answer("approvals", BotRead.Ok(BotAgentsApprovals(listOf(waiting))))
         drain()
         model.decide("p1", approve = false)
         assertEquals(1, fake.waiting("decide:p1:deny"))

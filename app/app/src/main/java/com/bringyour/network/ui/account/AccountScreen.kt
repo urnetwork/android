@@ -125,7 +125,7 @@ fun AccountScreen(
     // beta is offered (ui/account/beta); never in a production build (Q15)
     betaRow: Boolean = false,
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
-    teamIdentity: @Composable (String) -> Unit = { AccountTeamCard(planAccountName = it) },
+    teamIdentity: @Composable (String) -> Unit = { AccountTeamCard(planAccountName = it, navigate = navigate) },
 ) {
 
     val scope = rememberCoroutineScope()

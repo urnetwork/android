@@ -93,6 +93,8 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.AccountLeaderboard, Route.AccountLeaderboard.serializer()),
     named(Route.ComputeBalance, Route.ComputeBalance.serializer()),
     named(Route.Team, Route.Team.serializer()),
+    named(Route.TeamNetworks, Route.TeamNetworks.serializer()),
+    named(Route.TeamJoin, Route.TeamJoin.serializer()),
     named(Route.Bridge, Route.Bridge.serializer()),
     named(Route.ConnectedApps, Route.ConnectedApps.serializer()),
     named(Route.Plans, Route.Plans.serializer()),

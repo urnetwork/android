@@ -101,6 +101,13 @@ internal data class BotAgentsApproval(
     val files: ApprovalFiles? = null,
 )
 
+/** The agents' requests waiting for the person, as they were read last. */
+internal data class BotAgentsApprovals(
+    val items: List<BotAgentsApproval> = listOf(),
+    // some could not be read in time, so the items may lack requests: the screen says that it is still reading
+    val unread: Boolean = false,
+)
+
 /** One of an agent's runs in the network's history. */
 internal data class BotAgentRun(
     val run: String,
@@ -174,7 +181,7 @@ internal interface BotAgentsController {
     fun inbox(answer: (BotRead<List<BotAgentsThread>>) -> Unit)
 
     /** The agents' requests waiting for the person. */
-    fun approvals(answer: (BotRead<List<BotAgentsApproval>>) -> Unit)
+    fun approvals(answer: (BotRead<BotAgentsApprovals>) -> Unit)
 
     /** Graph with agent; null where the member has no such agent now. */
     fun graph(name: String, answer: (BotRead<BotAgentGraph?>) -> Unit)
