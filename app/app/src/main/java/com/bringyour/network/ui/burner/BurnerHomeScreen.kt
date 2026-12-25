@@ -24,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
@@ -41,13 +40,13 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowIcon
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitSpace
@@ -327,7 +326,7 @@ private fun KitColumnScope.mail(
         }
     }
     if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount + ui.loginCount) == KitTier.Large) {
-        block("filter") { HomeFilter(ui.query, R.string.burner_filter_home, actions::search) }
+        block("filter") { KitListSearch(ui.query, stringResource(R.string.burner_filter_home), actions::search) }
     }
     inboxes(ui, titles, actions, open, chosen)
     groups(ui, titles, actions, open, chosen)
@@ -347,7 +346,7 @@ private fun KitColumnScope.mailOff(
     val alone = ui.loginCount == 0 && ui.addLoginKey.isEmpty() && ui.loginsErrorId.isEmpty()
     block("off") { MailOff(records, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
     if (KitTier.Small < kitTier(ui.loginCount)) {
-        block("filter") { HomeFilter(ui.query, R.string.burner_search_title, actions::search) }
+        block("filter") { KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search) }
     }
     if (ui.loginsErrorId.isNotEmpty()) {
         title(titles.logins)
@@ -718,19 +717,6 @@ internal fun ReceiverLine(receiver: MailReceiver) {
 @Composable
 private fun receiverName(receiver: MailReceiver?): String =
     receiver?.name.orEmpty().ifEmpty { stringResource(R.string.burner_provider_other_device) }
-
-@Composable
-private fun HomeFilter(query: String, label: Int, onSearch: (String) -> Unit) {
-    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
-    KitSearch(
-        value = field,
-        onChange = { next ->
-            field = next
-            onSearch(next.text)
-        },
-        label = stringResource(label),
-    )
-}
 
 @Composable
 private fun homeWords(read: PageRead, host: SidecarHostState, ui: BurnerHomeUi?): KitReadWords = pageWords(

@@ -1,21 +1,16 @@
 package com.bringyour.network.ui.burner.group
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitRow
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.sdk.Sdk
@@ -31,7 +26,7 @@ internal interface PeopleActions {
 internal fun KitColumnScope.peoplePicker(people: PeopleUi, actions: PeopleActions, onTeam: () -> Unit) {
     when (people.scope) {
         Sdk.SidecarMailPeopleTeam -> {
-            if (people.canSearch) block("people-search") { PeopleSearch(actions::search) }
+            if (people.canSearch) block("people-search") { KitListSearch(people.query, stringResource(R.string.burner_search_title), actions::search) }
             rows(people.rows, key = { "choose:" + it.key }) { person ->
                 KitRow(
                     title = personName(person),
@@ -81,19 +76,6 @@ internal fun KitColumnScope.peoplePicker(people: PeopleUi, actions: PeopleAction
             )
         }
     }
-}
-
-@Composable
-internal fun PeopleSearch(onSearch: (String) -> Unit) {
-    var query by remember { mutableStateOf(TextFieldValue()) }
-    KitSearch(
-        value = query,
-        onChange = { next ->
-            query = next
-            onSearch(next.text)
-        },
-        label = stringResource(R.string.burner_search_title),
-    )
 }
 
 /** What a person is called: by the Team, else by their address, else by their role. */

@@ -8,7 +8,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.programs.bytes
@@ -23,11 +22,11 @@ import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitFilters
 import com.bringyour.network.ui.kit.KitFolds
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
@@ -173,7 +172,9 @@ private fun KitColumnScope.faults(ui: GoAppUi, text: GoAppBuildText, folds: KitF
     if (faults.count == 0L || ui.build.phaseId.isNotEmpty()) return
     title(text.errors, key = "errors")
     if (faults.canSearch) {
-        block("errors-search") { FaultSearch(faults, actions) }
+        block("errors-search") {
+            KitListSearch(faults.search, stringResource(R.string.go_app_errors_search)) { actions.findFaults(it, faults.path, faults.filtered) }
+        }
         block("errors-files") { FaultFiles(faults, text.noFile, actions) }
     }
     if (faults.found == 0L) note(text.noneFound, key = "errors-none")
@@ -191,12 +192,6 @@ private fun KitColumnScope.faults(ui: GoAppUi, text: GoAppBuildText, folds: KitF
     }
     more(faults.rows.older, failed = text.readFailed, key = "errors-more", onMore = actions::moreFaults)
     if (ui.file != null) note(text.fileKept, key = "file-kept")
-}
-
-@Composable
-private fun FaultSearch(faults: GoAppFaults, actions: GoAppActions) {
-    var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(faults.search)) }
-    KitSearch(typed, { typed = it; actions.findFaults(it.text, faults.path, faults.filtered) }, stringResource(R.string.go_app_errors_search))
 }
 
 // the files with errors, one at a time, with how many each has

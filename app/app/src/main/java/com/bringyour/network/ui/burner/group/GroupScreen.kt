@@ -27,6 +27,7 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
@@ -203,7 +204,7 @@ internal fun GroupFrame(
 }
 
 private fun KitColumnScope.persons(ui: GroupUi, actions: GroupActions, onAsk: (GroupAsk) -> Unit) {
-    if (ui.canSearchPersons) block("persons-search") { PeopleSearch(actions::searchPersons) }
+    if (ui.canSearchPersons) block("persons-search") { KitListSearch(ui.personQuery, stringResource(R.string.burner_search_title), actions::searchPersons) }
     rows(ui.persons, key = { "person:" + it.key }) { person ->
         val name = personName(person)
         val running = ui.task.running && ui.act == Sdk.SidecarMailGroupActRemove && ui.actMemberId == person.key
