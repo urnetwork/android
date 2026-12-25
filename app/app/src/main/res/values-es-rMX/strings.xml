@@ -1665,6 +1665,9 @@
     <string name="developer_description">Herramientas para diagnosticar congelamientos de la conexión. Actúan sobre la conexión activa.</string>
     <string name="developer_disconnected">Conéctate para usar estas herramientas.</string>
     <string name="device">Dispositivo</string>
+    <string name="device_clock_ahead">El reloj de este dispositivo está adelantado %1$s. Activa el ajuste automático de fecha y hora y vuelve a conectarte.</string>
+    <string name="device_clock_behind">El reloj de este dispositivo está atrasado %1$s. Activa el ajuste automático de fecha y hora y vuelve a conectarte.</string>
+    <string name="device_clock_settings">Fecha y hora</string>
     <string name="device_discoverable">Este dispositivo es detectable</string>
     <string name="device_discoverable_as">Este dispositivo es detectable como %1$s</string>
     <string name="device_name_label">Nombre</string>
@@ -2676,6 +2679,7 @@
     <string name="programs_section_recent">Recientes</string>
     <string name="programs_section_running">En ejecución</string>
     <string name="programs_section_scheduled">Programados</string>
+    <string name="programs_share_description">Descripción (opcional)</string>
     <string name="programs_sites">Sitios</string>
     <string name="programs_stop_local">Detener solo los agentes de este dispositivo.</string>
     <string name="programs_target">Rama de destino</string>

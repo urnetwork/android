@@ -5,6 +5,7 @@ import android.provider.Settings
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -291,6 +292,24 @@ class ProgramReviewFixtureTest {
             assertEquals("review", calls.last().review?.token)
             assertNull(calls.last().file)
         }
+    }
+
+    @Test
+    fun anImportsSharerMaySayWhatItDoesAndIsToldWhoReadsIt() {
+        fun page(kind: String) = ProgramDetail.read(program, """{
+            "program":{"id":"$program","name":"Sheets","kind":"$kind","trusted":false,"agents_running":0,"agents_total":1},
+            "actions":["share"]}""")
+        val shown = mutableStateOf(ProgramSelection(program, ProgramAction.SHARE, page("imported")))
+        compose.setContent {
+            URNetworkTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ProgramArchiveForm(shown.value, actions) } }
+        }
+        compose.onNodeWithText("Description (optional)").assertDoesNotExist()
+        compose.runOnIdle { shown.value = ProgramSelection(program, ProgramAction.SHARE, page("import")) }
+        compose.onNodeWithText("Description (optional)").assertExists()
+        compose.onNodeWithText("Anyone with the link can read the description.", substring = true).assertExists()
+        // a share with history takes none, so the field goes
+        compose.onNodeWithText("Include history in the file").performClick()
+        compose.onNodeWithText("Description (optional)").assertDoesNotExist()
     }
 
     @Test

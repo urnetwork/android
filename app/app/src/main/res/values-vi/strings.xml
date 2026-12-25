@@ -1665,6 +1665,9 @@
     <string name="developer_description">Công cụ chẩn đoán kết nối bị treo. Chúng tác động lên kết nối đang hoạt động.</string>
     <string name="developer_disconnected">Hãy kết nối để dùng các công cụ này.</string>
     <string name="device">Thiết bị</string>
+    <string name="device_clock_ahead">Đồng hồ của thiết bị này nhanh %1$s. Hãy bật tự động đặt ngày giờ, rồi kết nối lại.</string>
+    <string name="device_clock_behind">Đồng hồ của thiết bị này chậm %1$s. Hãy bật tự động đặt ngày giờ, rồi kết nối lại.</string>
+    <string name="device_clock_settings">Ngày và giờ</string>
     <string name="device_discoverable">Thiết bị này có thể được phát hiện</string>
     <string name="device_discoverable_as">Thiết bị này có thể được phát hiện với tên %1$s</string>
     <string name="device_name_label">Tên</string>
@@ -2676,6 +2679,7 @@
     <string name="programs_section_recent">Gần đây</string>
     <string name="programs_section_running">Đang chạy</string>
     <string name="programs_section_scheduled">Đã lên lịch</string>
+    <string name="programs_share_description">Mô tả (không bắt buộc)</string>
     <string name="programs_sites">Trang web</string>
     <string name="programs_stop_local">Chỉ dừng tác nhân chạy trên thiết bị này.</string>
     <string name="programs_target">Nhánh đích</string>

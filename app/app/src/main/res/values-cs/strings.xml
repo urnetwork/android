@@ -1665,6 +1665,9 @@
     <string name="developer_description">Nástroje pro diagnostiku zamrzání připojení. Působí na aktivní připojení.</string>
     <string name="developer_disconnected">Pro použití těchto nástrojů se připojte.</string>
     <string name="device">Zařízení</string>
+    <string name="device_clock_ahead">Hodiny tohoto zařízení jdou napřed (rozdíl: %1$s). Zapněte automatické nastavení data a času a pak se připojte znovu.</string>
+    <string name="device_clock_behind">Hodiny tohoto zařízení jdou pozadu (rozdíl: %1$s). Zapněte automatické nastavení data a času a pak se připojte znovu.</string>
+    <string name="device_clock_settings">Datum a čas</string>
     <string name="device_discoverable">Toto zařízení je viditelné pro ostatní</string>
     <string name="device_discoverable_as">Toto zařízení je viditelné jako %1$s</string>
     <string name="device_name_label">Název</string>
@@ -2676,6 +2679,7 @@
     <string name="programs_section_recent">Nedávné</string>
     <string name="programs_section_running">Spuštěné</string>
     <string name="programs_section_scheduled">Naplánované</string>
+    <string name="programs_share_description">Popis (nepovinný)</string>
     <string name="programs_sites">Weby</string>
     <string name="programs_stop_local">Zastavit jen agenty na tomto zařízení.</string>
     <string name="programs_target">Cílová větev</string>

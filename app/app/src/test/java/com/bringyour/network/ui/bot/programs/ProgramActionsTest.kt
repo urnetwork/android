@@ -122,6 +122,40 @@ class ProgramActionsTest {
         }, { _, _, _ -> error("unexpected override") }))
     }
 
+    @Test
+    fun onlyAnImportSharedWholeTakesWhatItsSharerSaysOfIt() {
+        fun form(kind: String, action: ProgramAction): ProgramSelection {
+            val page = ProgramDetail.read(
+                id, """{"program":{"id":"$id","name":"Sheets","kind":"$kind","trusted":false,"agents_running":0,"agents_total":1},
+                    "actions":["share","export"]}""",
+            )
+            actions.selection?.let(actions::back)
+            actions.selection?.let(actions::back)
+            actions.open(page.row, action)
+            answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(page)))
+            return checkNotNull(actions.selection)
+        }
+        actions.archive(form("import", ProgramAction.SHARE), false, emptySet(), " Folds our sheets.\n")
+        assertEquals("""{"history":false,"description":"Folds our sheets."}""", calls.last().options.toString())
+        answers.removeFirst()(BotRead.Unavailable)
+        // nothing typed asks for nothing
+        actions.archive(form("import", ProgramAction.SHARE), false, emptySet(), "  ")
+        assertEquals("""{"history":false}""", calls.last().options.toString())
+        answers.removeFirst()(BotRead.Unavailable)
+        // any other program has its own description, and an export or a share with history takes none
+        for ((kind, action, history) in listOf(
+            Triple("imported", ProgramAction.SHARE, false),
+            Triple("import", ProgramAction.EXPORT, false),
+            Triple("import", ProgramAction.SHARE, true),
+        )) {
+            val shown = form(kind, action)
+            val before = calls.size
+            actions.archive(shown, history, emptySet(), "Folds our sheets.")
+            assertEquals(before, calls.size)
+            assertEquals(true, actions.selection?.failed)
+        }
+    }
+
     private val template = """{
         "program":{"id":"$id","name":"Checks","kind":"template","trusted":true,"agents_running":0,
                    "agents_total":1,"template_origin":"Guardrails 1.9"},

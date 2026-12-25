@@ -171,6 +171,13 @@ class ShellWiringTest {
                     "                                    onOpen = { navController.navigate(Route.Storage) },\n",
             ),
         )
+        // the wrong clock's line, beside it and behind the same gate
+        assertTrue(
+            between(host, "Column {", "MainNavContent(").contains(
+                "                                )\n                                // a wrong clock, named as why nothing connects or syncs\n" +
+                    "                                DeviceClockSlot(deviceClock)\n                            }\n",
+            ),
+        )
     }
 
     @Test
@@ -221,6 +228,8 @@ class ShellWiringTest {
         assertTrue(module.contains("abstract fun bindSidecarSdkAccess(host: SdkSidecarHost): SidecarSdkAccess"))
         // the migration bar over the sdk's Storage() (android-ui-storage)
         assertTrue(module.contains("abstract fun bindStorageBarSource(source: SdkStorageBarSource): StorageBarSource"))
+        // the wrong clock over the sdk's Sidecar
+        assertTrue(module.contains("abstract fun bindDeviceClockSource(source: SdkDeviceClockSource): DeviceClockSource"))
         // nothing of the shell, or of the host's seams and rules, reaches the
         // sdk, so a JVM test loads none of its gomobile classes
         for (path in listOf(
@@ -233,10 +242,12 @@ class ShellWiringTest {
             "sidecar/SidecarJson.kt",
             "sidecar/SidecarStatePresentation.kt",
             "sidecar/SidecarSurface.kt",
+            "sidecar/DeviceClock.kt",
             "ui/shell/TopLevelTabs.kt",
             "ui/shell/SidecarArea.kt",
             "ui/shell/ComingScreen.kt",
             "ui/shell/MigrationBarSlot.kt",
+            "ui/shell/DeviceClockSlot.kt",
             "ui/account/AccountSidecarRows.kt",
             "ui/account/AccountLeaderboardRankModel.kt",
             "ui/account/storage/StorageController.kt",
