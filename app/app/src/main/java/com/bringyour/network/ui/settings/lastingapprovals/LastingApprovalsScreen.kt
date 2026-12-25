@@ -289,8 +289,8 @@ private fun lastingApproved(approval: LastingApproval): List<String> {
     if (approval.approvedAtMillis == 0L) return listOf(stringResource(R.string.approvals_lasting_no_record))
     val date = pageDate(approval.approvedAtMillis, time = true)
     val where = when {
-        approval.ownKey -> stringResource(R.string.approvals_lasting_own_key)
         approval.approvedOnName.isEmpty() -> null
+        approval.ownKey -> stringResource(R.string.approvals_lasting_own_key, pageName(approval.approvedOnName))
         else -> stringResource(R.string.approvals_lasting_on, pageName(approval.approvedOnName))
     }
     return listOfNotNull(kitFacts(where, date))
