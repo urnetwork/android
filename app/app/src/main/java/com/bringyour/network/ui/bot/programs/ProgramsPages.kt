@@ -373,13 +373,16 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
     var file by remember { mutableStateOf<ProgramFile?>(null) }
     var asked by rememberSaveable { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    var copying by remember { mutableStateOf(false) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) {
             if (file == null) routes.back()
             return@rememberLauncherForActivityResult
         }
+        copying = true
         scope.launch {
             val copy = ProgramFile.copy(context, uri)
+            copying = false
             failed = copy == null
             file?.delete()
             file = copy
@@ -394,7 +397,7 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
     }
     val picked = file
     if (picked == null) {
-        ImportFrame(ImportUi(failed = failed), object : ImportActions { override fun pick() { choose() } }, routes::back)
+        ImportFrame(ImportUi(unpicked = !copying, failed = failed && !copying), object : ImportActions { override fun pick() { choose() } }, routes::back)
         return
     }
     DisposableEffect(picked) { onDispose { picked.delete() } }

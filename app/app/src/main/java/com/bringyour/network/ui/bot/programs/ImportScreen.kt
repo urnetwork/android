@@ -11,6 +11,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
@@ -20,6 +21,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.rememberKitAskedPage
@@ -64,6 +66,15 @@ internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Uni
                 file != null -> {
                     note(text.notice, key = "notice")
                     file(ui, file, text) { picking = it }
+                }
+                ui.failed -> block("unread") {
+                    KitMessage(
+                        stringResource(R.string.programs_import_unreadable),
+                        action = KitAction(stringResource(R.string.programs_import_file), onClick = actions::pick),
+                    )
+                }
+                ui.unpicked -> block("unpicked") {
+                    KitButton(KitAction(stringResource(R.string.programs_import_file), onClick = actions::pick), KitWeight.Secondary, fill = true)
                 }
                 ui.review.reviewing || ui.review.problemId.isEmpty() -> block("reading") { KitSkeleton(5) }
                 else -> block("unread") {
