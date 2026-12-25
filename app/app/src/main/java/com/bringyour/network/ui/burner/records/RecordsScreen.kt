@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.burner.records
 
+import android.icu.text.ListFormatter
+import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -74,6 +77,9 @@ internal interface RecordsActions {
     fun refresh() = Unit
     fun checkNow() = Unit
     fun turnOn() = Unit
+
+    /** Turns mail off for the whole network at once, so the person confirmed what that does. */
+    fun turnOff() = Unit
     fun startAgain(id: String) = Unit
 
     /** Turns mail off on this device alone, once the person confirmed what that does. */
@@ -124,6 +130,10 @@ internal fun RecordsScreen(
 
             override fun turnOn() {
                 page.controller?.turnOnMail()
+            }
+
+            override fun turnOff() {
+                page.controller?.turnOffMail()
             }
 
             override fun startAgain(id: String) {
@@ -255,6 +265,9 @@ private fun DomainList(
     // what the person is asked about, by the id they were shown
     var startingAgain by remember { mutableStateOf("") }
     var turningOffHere by remember { mutableStateOf(false) }
+    var turningOff by remember { mutableStateOf(false) }
+    // it never was on, or an Owner or Admin turned it off
+    val turnOnWords = stringResource(if (ui?.turnedOff == true) R.string.burner_mail_turn_on_again else R.string.burner_records_enable)
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
         read = read,
@@ -271,7 +284,7 @@ private fun DomainList(
             val unfinished = ui?.unfinished
             if (ui?.canTurnOn == true || ui?.turningOn == true) {
                 KitButton(
-                    KitAction(stringResource(R.string.burner_records_enable)) { turningOn = true },
+                    KitAction(turnOnWords) { turningOn = true },
                     KitWeight.Primary,
                     fill = true,
                     busy = ui.turningOn,
@@ -299,7 +312,7 @@ private fun DomainList(
                     title = stringResource(
                         when (ui?.mailState) {
                             Sdk.SidecarNetworkMailOn -> R.string.burner_records_on
-                            Sdk.SidecarNetworkMailOff -> R.string.burner_mail_off
+                            Sdk.SidecarNetworkMailOff -> if (ui?.turnedOff == true) R.string.burner_mail_turned_off else R.string.burner_mail_off
                             Sdk.SidecarNetworkMailUnknown -> R.string.burner_unavailable
                             else -> R.string.burner_records_checking
                         },
@@ -309,7 +322,7 @@ private fun DomainList(
                             unfinishedWords(left),
                             if (left.canStartAgain || ui.turningOn) null else stringResource(R.string.burner_records_unfinished_elsewhere),
                         ).joinToString("\n")
-                    },
+                    } ?: if (ui?.turnedOff == true && !ui.canTurnOn && !ui.turningOn) stringResource(R.string.burner_mail_turned_off_ask) else null,
                 )
                 if (ui != null) HereRow(ui, actions) { turningOffHere = true }
                 if (openIndexer != null) {
@@ -336,17 +349,42 @@ private fun DomainList(
                 }
                 more(ui?.moreDomains ?: KitMore.End, "", onMore = actions::moreDomains)
             }
+            if (ui != null && (ui.canTurnOff || ui.turningOff)) {
+                group("network-mail") {
+                    val words = stringResource(R.string.burner_mail_turn_off_network)
+                    KitRow(
+                        title = words,
+                        end = if (ui.turningOff) KitEnd.Busy(words) else KitEnd.Act(KitAction(stringResource(R.string.turn_off), danger = true) { turningOff = true }),
+                    )
+                }
+            }
         }
     }
     if (turningOn) {
         KitConfirm(
-            title = stringResource(R.string.burner_records_enable),
-            body = stringResource(R.string.burner_records_enable_note),
-            confirm = KitAction(stringResource(R.string.burner_records_enable)) {
+            title = turnOnWords,
+            body = if (ui?.turnedOff == true) {
+                domainsNote(R.string.burner_mail_turn_on_again_note, R.string.burner_mail_turn_on_again_domains, ui.ownDomains)
+            } else {
+                stringResource(R.string.burner_records_enable_note)
+            },
+            confirm = KitAction(turnOnWords) {
                 turningOn = false
                 actions.turnOn()
             },
             onDismiss = { turningOn = false },
+        )
+    }
+    // gone by itself where mail went off meanwhile
+    if (turningOff && ui?.canTurnOff == true) {
+        KitConfirm(
+            title = stringResource(R.string.burner_mail_turn_off_network_ask),
+            body = domainsNote(R.string.burner_mail_turn_off_network_note, R.string.burner_mail_turn_off_network_domains, ui.ownDomains),
+            confirm = KitAction(stringResource(R.string.turn_off), danger = true) {
+                turningOff = false
+                actions.turnOff()
+            },
+            onDismiss = { turningOff = false },
         )
     }
     // gone by itself where mail went off here meanwhile
@@ -380,6 +418,22 @@ private fun DomainList(
     }
 }
 
+/** What turning the network's mail off or on does, and what is left to do at the DNS host of its own domains. */
+@Composable
+private fun domainsNote(@StringRes note: Int, @StringRes withDomains: Int, domains: List<String>): String {
+    if (domains.isEmpty()) return stringResource(note)
+    val named = domains.map { pageAddress(it) }
+    // all of them, however many: each has a record that the person changes
+    return stringResource(note) + "\n\n" + stringResource(withDomains, remember(named) { ListFormatter.getInstance().format(named) })
+}
+
+/** From when mail comes in on a device that was just allowed to receive it. */
+@Composable
+internal fun mailStartsText(atMillis: Long): String = stringResource(
+    R.string.burner_mail_starts_at,
+    DateUtils.formatDateTime(LocalContext.current, atMillis, DateUtils.FORMAT_SHOW_TIME),
+)
+
 /** The switch of mail on this device alone, where it is on or the person turned it off, and what that means. */
 @Composable
 private fun HereRow(ui: RecordsUi, actions: RecordsActions, turnOff: () -> Unit) {
@@ -391,14 +445,18 @@ private fun HereRow(ui: RecordsUi, actions: RecordsActions, turnOff: () -> Unit)
     val title = stringResource(R.string.storage_on_this_device)
     KitRow(
         title = title,
-        supporting = stringResource(
-            when {
-                on -> R.string.burner_mail_pauses_locked
-                ui.others == Sdk.SidecarMailOthersNone -> R.string.burner_mail_off_here_nobody_receives
-                ui.others == Sdk.SidecarMailOthersReceive -> R.string.burner_mail_off_here_other_receives
-                else -> R.string.burner_mail_off_here
-            },
-        ),
+        supporting = if (on && ui.startsAtMillis != 0L) {
+            mailStartsText(ui.startsAtMillis)
+        } else {
+            stringResource(
+                when {
+                    on -> R.string.burner_mail_pauses_locked
+                    ui.others == Sdk.SidecarMailOthersNone -> R.string.burner_mail_off_here_nobody_receives
+                    ui.others == Sdk.SidecarMailOthersReceive -> R.string.burner_mail_off_here_other_receives
+                    else -> R.string.burner_mail_off_here
+                },
+            )
+        },
         end = if (ui.turningHere) {
             KitEnd.Busy(title)
         } else {
@@ -421,6 +479,8 @@ private fun recordsNotice(ui: RecordsUi): String? = taskWords(ui.task, R.string.
         Sdk.SidecarMailErrorRecordsChanged -> R.string.burner_records_changed
         Sdk.SidecarMailErrorRecordsRole -> R.string.burner_records_admin
         Sdk.SidecarMailErrorBegunElsewhere -> R.string.burner_records_unfinished_unnamed
+        // for the whole network, so no device turns it on by itself
+        "MAIL_TURNED_OFF" -> R.string.burner_mail_turned_off
         else -> R.string.burner_unavailable
     }
 }
