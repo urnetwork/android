@@ -8,6 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -58,15 +59,19 @@ internal interface OtherDevicesActions {
     fun back() = Unit
     fun revoke(revocation: RevocationUi) = Unit
     fun openWaiting(device: WaitingDevice) = Unit
+
+    // the storage still moves from the device: it is lost or stolen after all, or the move goes on without it
+    fun isGone() = Unit
+    fun openMove() = Unit
 }
 
 /**
  * Settings > Other devices: those that wait to be let in, the person's others,
  * and taking one away. [openApproval] shows a waiting device's request, by the
- * request's id and the device's.
+ * request's id and the device's, and [openMove] the page of the storage's move.
  */
 @Composable
-internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, openApproval: (String, String) -> Unit, onBack: () -> Unit) {
+internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, openApproval: (String, String) -> Unit, openMove: () -> Unit, onBack: () -> Unit) {
     val page = viewModel.devices
     val waiting = viewModel.waiting.shown()
     LaunchedEffect(waiting?.approvalId) {
@@ -76,6 +81,7 @@ internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, openApproval: 
         openApproval(waiting.approvalId, waiting.approvalKey)
     }
     val host by viewModel.hostState.collectAsState()
+    val toMove by rememberUpdatedState(openMove)
     val actions = remember(viewModel) {
         object : OtherDevicesActions {
             override fun refresh() {
@@ -130,6 +136,14 @@ internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, openApproval: 
             override fun back() {
                 page.controller?.back()
             }
+
+            override fun isGone() {
+                // to the question, with this answer: it asks since when
+                page.controller?.back()
+                page.controller?.answer(Sdk.SidecarRevokeCompromise)
+            }
+
+            override fun openMove() = toMove()
 
             override fun revoke(revocation: RevocationUi) {
                 page.controller?.revoke(revocation.version)
@@ -264,6 +278,19 @@ private fun RevocationPane(revocation: RevocationUi, actions: OtherDevicesAction
         Sdk.SidecarRevokeStepPlan, Sdk.SidecarRevokeStepRevoking -> RevokePlanStep(revocation, actions)
         Sdk.SidecarRevokeStepRefused -> KitScreen(title = deviceTitle(revocation.deviceName), onBack = actions::back) {
             KitColumn {
+                if (revocation.refusalId == Sdk.SidecarCodeRevokeMoving) {
+                    block("moving") { KitMessage(stringResource(R.string.other_device_moving, pageName(deviceTitle(revocation.deviceName))), inCard = true) }
+                    group("ways") {
+                        KitRow(
+                            title = stringResource(R.string.other_device_gone),
+                            supporting = stringResource(R.string.other_device_compromise_effect),
+                            end = KitEnd.Go(),
+                            onClick = actions::isGone,
+                        )
+                        KitRow(title = stringResource(R.string.storage_move_lost_go_on), end = KitEnd.Go(), onClick = actions::openMove)
+                    }
+                    return@KitColumn
+                }
                 block("refusal") {
                     KitMessage(
                         revokeRefusal(revocation),

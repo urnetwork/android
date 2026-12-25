@@ -40,6 +40,12 @@ abstract class RemovalPagesScreenshots(private val name: String) : ScreenshotTes
     )
 
     @Test
+    fun theStorageStillMovesFromIt() = device(
+        "moving",
+        RevocationUi(1, "2", NAME, Sdk.SidecarRevokeStepRefused, reasonId = Sdk.SidecarRevokeLost, refusalId = Sdk.SidecarCodeRevokeMoving),
+    )
+
+    @Test
     fun noApprovals() {
         val read = PageRead(KitShown(KitBody.Empty, KitStale.Offline, retry = true))
         compose.setContent {

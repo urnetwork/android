@@ -2710,6 +2710,7 @@ fun MainNavContent(
                         OtherDevicesScreen(
                             viewModel = hiltViewModel(),
                             openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
+                            openMove = { navController.navigate(Route.StorageMove()) },
                             onBack = { navController.popBackStack() },
                         )
                     } else {
