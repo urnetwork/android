@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Προγενέστερη θέση στο αρχείο καταγραφής (προαιρετικό)</string>
     <string name="other_device_inactive">Ανενεργή</string>
     <string name="other_device_key">Καταχωρισμένο κλειδί</string>
+    <string name="other_device_lose">Μπορεί να χαθεί μαζί με αυτή τη συσκευή</string>
     <string name="other_device_last_held">Πότε είχατε τελευταία φορά αυτή τη συσκευή;</string>
     <string name="other_device_live">Ενεργή</string>
     <string name="other_device_lost">Χάθηκε</string>

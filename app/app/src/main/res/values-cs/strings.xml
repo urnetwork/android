@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Dřívější pozice v protokolu (volitelné)</string>
     <string name="other_device_inactive">Neaktivní</string>
     <string name="other_device_key">Registrovaný klíč</string>
+    <string name="other_device_lose">Může být s tímto zařízením ztraceno</string>
     <string name="other_device_last_held">Kdy jste toto zařízení měli naposledy?</string>
     <string name="other_device_live">Aktivní</string>
     <string name="other_device_lost">Zařízení je ztracené</string>

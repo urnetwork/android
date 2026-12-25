@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Eerdere positie in het logboek (optioneel)</string>
     <string name="other_device_inactive">Inactief</string>
     <string name="other_device_key">Geregistreerde sleutel</string>
+    <string name="other_device_lose">Gaat mogelijk verloren met dit apparaat</string>
     <string name="other_device_last_held">Wanneer had je dit apparaat voor het laatst?</string>
     <string name="other_device_live">Actief</string>
     <string name="other_device_lost">Ik ben het kwijt</string>

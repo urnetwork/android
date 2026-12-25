@@ -116,6 +116,17 @@ class OtherDeviceReviewTest {
         }
     }
 
+    // A shared inbox's keys and what the device moved into a repo (DESIGN 11.13.1): shown before the revocation, which
+    // no such row stops.
+    @Test fun whatGoesWithALostDeviceIsShown() = runBlocking {
+        val model = OtherDeviceReview()
+        val reader = Reader()
+        val gone = listOf(standing, RevokeItem("lose", "inbox", "nobody", "0d", 0), RevokeItem("lose", "moved", "nobody notes", "0e", 0))
+        reader.answer = { plan.copy(items = gone) }
+        model.preview(choose(model, reader), lost)
+        assertEquals(gone, (model.page as DeviceReviewPage.Review).plan.items)
+    }
+
     @Test fun aCompromisePreviewCannotParkSelfOrOfferToKeepAnAlreadyVoidedKey() = runBlocking {
         val model = OtherDeviceReview()
         val reader = Reader()

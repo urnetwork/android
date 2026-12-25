@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Wcześniejsza pozycja w dzienniku (opcjonalnie)</string>
     <string name="other_device_inactive">Nieaktywne</string>
     <string name="other_device_key">Zarejestrowany klucz</string>
+    <string name="other_device_lose">Może zostać utracone razem z tym urządzeniem</string>
     <string name="other_device_last_held">Kiedy ostatnio to urządzenie było w Twoim posiadaniu?</string>
     <string name="other_device_live">Aktywne</string>
     <string name="other_device_lost">Urządzenie zaginęło</string>

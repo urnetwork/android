@@ -159,6 +159,7 @@ private fun OtherDeviceEntry(reader: OtherDeviceReader?, resumed: Boolean, onBac
                             "void" -> R.string.other_device_void
                             "reseal" -> R.string.other_device_reseal
                             "stands" -> R.string.other_device_stands
+                            "lose" -> R.string.other_device_lose
                             else -> R.string.other_device_key
                         }))
                         Text(listOf(row.kind, row.name).filter { it.isNotEmpty() }.joinToString(" · "))

@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">ตำแหน่งก่อนหน้าในบันทึก (ไม่บังคับ)</string>
     <string name="other_device_inactive">ไม่ได้ใช้งาน</string>
     <string name="other_device_key">คีย์ที่ลงทะเบียน</string>
+    <string name="other_device_lose">อาจสูญหายไปพร้อมกับอุปกรณ์นี้</string>
     <string name="other_device_last_held">คุณมีอุปกรณ์นี้อยู่กับตัวครั้งสุดท้ายเมื่อใด</string>
     <string name="other_device_live">ใช้งานอยู่</string>
     <string name="other_device_lost">อุปกรณ์สูญหาย</string>

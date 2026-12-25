@@ -84,13 +84,13 @@ private fun DevicePreview.Plan.matches(target: MemberDevice, loss: DeviceLoss, s
     ) return false
     if (loss.reason == LossReason.Lost && (sinceN != 0L || sinceMillis != 0L)) return false
     if (loss.reason == LossReason.Compromise && (sinceN == 0L || (loss.sinceN != 0L && sinceN != loss.sinceN))) return false
-    if (items.any { it.effect !in setOf("park", "void", "stands", "reseal", "key") ||
+    if (items.any { it.effect !in setOf("park", "void", "stands", "reseal", "key", "lose") ||
             it.kind.isEmpty() || it.position < 0 || it.idHex.isEmpty() || it.idHex.length % 2 != 0 ||
             it.idHex.any { c -> c !in '0'..'9' && c !in 'a'..'f' } || (it.effect == "key" && it.kind != "key")
         }) return false
     val targetHex = target.id.replace("-", "")
     if (loss.reason == LossReason.Lost && items.any {
-            it.effect != "key" && !(it.effect == "stands" && it.kind == "revocation" && it.idHex == targetHex)
+            it.effect != "key" && it.effect != "lose" && !(it.effect == "stands" && it.kind == "revocation" && it.idHex == targetHex)
         }) return false
     val selfHex = self.replace("-", "")
     if (items.any { it.effect == "park" && it.kind == "device" && it.idHex == selfHex }) return false

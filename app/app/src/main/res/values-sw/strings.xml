@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Nafasi ya awali kwenye kumbukumbu (si lazima)</string>
     <string name="other_device_inactive">Hakitumiki</string>
     <string name="other_device_key">Ufunguo uliosajiliwa</string>
+    <string name="other_device_lose">Huenda ikapotea pamoja na kifaa hiki</string>
     <string name="other_device_last_held">Ulikuwa na kifaa hiki kwa mara ya mwisho lini?</string>
     <string name="other_device_live">Kinatumika</string>
     <string name="other_device_lost">Kimepotea</string>
