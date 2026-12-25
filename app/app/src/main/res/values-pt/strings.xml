@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">Nos seus harnesses</string>
     <string name="models_harnesses_coming">Os modelos dos seus harnesses aparecem aqui quando esta app os puder listar.</string>
     <string name="models_holder">detentor anónimo</string>
+    <string name="models_local_none">Os modelos de IA não podem funcionar neste dispositivo.</string>
+    <string name="models_local_none_unread">Não foi possível verificar se os modelos de IA podem funcionar neste dispositivo.</string>
     <string name="models_not_allowed">Não permitido</string>
     <string name="models_part">Transferido em parte</string>
     <string name="models_picks_title">Para cada tipo de tarefa</string>
     <string name="models_price">Entrada %1$s · Saída %2$s por milhão de tokens</string>
     <string name="models_pull">Transferir</string>
+    <string name="models_pull_absent">Este modelo ainda não está disponível. Tente novamente mais tarde.</string>
     <string name="models_pull_corrupt">A transferência ficou danificada. Tente novamente.</string>
     <string name="models_pull_failed">A transferência parou. Tente novamente.</string>
     <string name="models_pull_no_space">Não há espaço suficiente neste telemóvel.</string>

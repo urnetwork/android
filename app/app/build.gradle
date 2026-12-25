@@ -159,6 +159,11 @@ ext.envSecret = { envName ->
     }
 }
 
+// The name of the engine that runs AI models on the phone, "" in a build that carries none: local-engine.gradle sets it
+// and puts the library among the native ones. An F-Droid build has no program built by others, so no engine.
+ext.localEngineLibrary = ''
+/*build:google*/apply from: 'local-engine.gradle'
+
 android {
     ext.appVersion = { ->
         def warpVersion = ''
@@ -240,6 +245,9 @@ android {
         // AARs start with profiling disabled at native-runtime initialization.
         buildConfigField "long", "URNETWORK_MEMORY_PROFILE_RATE_BYTES", "${urnetworkMemoryProfileRateBytes}L"
         buildConfigField "String", "URNETWORK_MEMORY_PROFILE", "\"${urnetworkMemoryProfile}\""
+
+        // what SidecarLocalEngine.kt names to the sdk
+        buildConfigField "String", "LOCAL_ENGINE_LIBRARY", "\"${localEngineLibrary}\""
 
         // see https://developer.android.com/build/shrink-code
         ndk {

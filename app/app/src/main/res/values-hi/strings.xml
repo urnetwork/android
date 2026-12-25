@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">आपके हार्नेस में</string>
     <string name="models_harnesses_coming">जब यह ऐप उन्हें सूचीबद्ध कर पाएगा, आपके हार्नेस के मॉडल यहां दिखेंगे।</string>
     <string name="models_holder">अज्ञात धारक</string>
+    <string name="models_local_none">AI मॉडल इस डिवाइस पर नहीं चल सकते।</string>
+    <string name="models_local_none_unread">यह जाँचा नहीं जा सका कि AI मॉडल इस डिवाइस पर चल सकते हैं या नहीं।</string>
     <string name="models_not_allowed">अनुमति नहीं</string>
     <string name="models_part">आंशिक रूप से डाउनलोड</string>
     <string name="models_picks_title">हर तरह के काम के लिए</string>
     <string name="models_price">इनपुट %1$s · आउटपुट %2$s प्रति दस लाख टोकन</string>
     <string name="models_pull">डाउनलोड करें</string>
+    <string name="models_pull_absent">यह मॉडल अभी तक उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="models_pull_corrupt">डाउनलोड खराब हो गया। फिर से कोशिश करें।</string>
     <string name="models_pull_failed">डाउनलोड रुक गया। फिर से कोशिश करें।</string>
     <string name="models_pull_no_space">इस फ़ोन में पर्याप्त जगह नहीं है।</string>

@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">في أدوات التشغيل لديك</string>
     <string name="models_harnesses_coming">تظهر هنا النماذج التي تستخدمها أدوات التشغيل لديك عندما يتمكن هذا التطبيق من عرضها.</string>
     <string name="models_holder">حائز مجهول</string>
+    <string name="models_local_none">لا يمكن تشغيل نماذج الذكاء الاصطناعي على هذا الجهاز.</string>
+    <string name="models_local_none_unread">تعذّر التحقق مما إذا كان يمكن تشغيل نماذج الذكاء الاصطناعي على هذا الجهاز.</string>
     <string name="models_not_allowed">غير مسموح به</string>
     <string name="models_part">تم تنزيله جزئيًا</string>
     <string name="models_picks_title">لكل نوع من المهام</string>
     <string name="models_price">إدخال %1$s، إخراج %2$s لكل مليون رمز</string>
     <string name="models_pull">تنزيل</string>
+    <string name="models_pull_absent">هذا النموذج غير متاح بعد. حاول مرة أخرى لاحقًا.</string>
     <string name="models_pull_corrupt">تلف التنزيل. حاول مرة أخرى.</string>
     <string name="models_pull_failed">توقف التنزيل. حاول مرة أخرى.</string>
     <string name="models_pull_no_space">لا توجد مساحة كافية على هذا الهاتف.</string>

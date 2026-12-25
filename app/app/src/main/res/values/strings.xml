@@ -3508,11 +3508,14 @@
     <string name="models_harnesses">In your harnesses</string>
     <string name="models_harnesses_coming">The models your harnesses use show here once this app can list them.</string>
     <string name="models_holder">anonymous holder</string>
+    <string name="models_local_none">AI models can’t run on this device.</string>
+    <string name="models_local_none_unread">Couldn’t check whether AI models can run on this device.</string>
     <string name="models_not_allowed">Not allowed</string>
     <string name="models_part">Partly downloaded</string>
     <string name="models_picks_title">For each type of task</string>
     <string name="models_price">In %1$s · Out %2$s per million tokens</string>
     <string name="models_pull">Download</string>
+    <string name="models_pull_absent">This model isn’t available yet. Try again later.</string>
     <string name="models_pull_corrupt">The download was damaged. Try again.</string>
     <string name="models_pull_failed">The download stopped. Try again.</string>
     <string name="models_pull_no_space">There isn’t enough space on this phone.</string>

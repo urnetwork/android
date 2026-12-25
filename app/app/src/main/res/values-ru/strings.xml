@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">В ваших оболочках</string>
     <string name="models_harnesses_coming">Модели ваших оболочек появятся здесь, когда приложение сможет их показать.</string>
     <string name="models_holder">анонимный держатель</string>
+    <string name="models_local_none">Модели ИИ не могут работать на этом устройстве.</string>
+    <string name="models_local_none_unread">Не удалось проверить, могут ли модели ИИ работать на этом устройстве.</string>
     <string name="models_not_allowed">Не разрешена</string>
     <string name="models_part">Загружена частично</string>
     <string name="models_picks_title">Для каждого типа задач</string>
     <string name="models_price">Ввод %1$s · вывод %2$s за миллион токенов</string>
     <string name="models_pull">Скачать</string>
+    <string name="models_pull_absent">Эта модель пока недоступна. Повторите попытку позже.</string>
     <string name="models_pull_corrupt">Загрузка повреждена. Повторите попытку.</string>
     <string name="models_pull_failed">Загрузка прервалась. Повторите попытку.</string>
     <string name="models_pull_no_space">На этом телефоне недостаточно места.</string>

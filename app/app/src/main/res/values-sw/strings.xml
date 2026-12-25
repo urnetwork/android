@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">Kwenye harness zako</string>
     <string name="models_harnesses_coming">Modeli zinazotumiwa na harness zako zitaonekana hapa programu hii ikiweza kuziorodhesha.</string>
     <string name="models_holder">mshikaji asiyejulikana</string>
+    <string name="models_local_none">Modeli za AI haziwezi kufanya kazi kwenye kifaa hiki.</string>
+    <string name="models_local_none_unread">Haikuwezekana kuangalia kama modeli za AI zinaweza kufanya kazi kwenye kifaa hiki.</string>
     <string name="models_not_allowed">Hairuhusiwi</string>
     <string name="models_part">Imepakuliwa kwa sehemu</string>
     <string name="models_picks_title">Kwa kila aina ya kazi</string>
     <string name="models_price">Ingizo %1$s · Tokeo %2$s kwa tokeni milioni moja</string>
     <string name="models_pull">Pakua</string>
+    <string name="models_pull_absent">Modeli hii bado haipatikani. Jaribu tena baadaye.</string>
     <string name="models_pull_corrupt">Upakuaji umeharibika. Jaribu tena.</string>
     <string name="models_pull_failed">Upakuaji umesimama. Jaribu tena.</string>
     <string name="models_pull_no_space">Hakuna nafasi ya kutosha kwenye simu hii.</string>

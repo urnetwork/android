@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">En tus harnesses</string>
     <string name="models_harnesses_coming">Los modelos que usan tus harnesses aparecerán aquí cuando esta app pueda mostrarlos.</string>
     <string name="models_holder">titular anónimo</string>
+    <string name="models_local_none">Los modelos de IA no pueden ejecutarse en este dispositivo.</string>
+    <string name="models_local_none_unread">No se ha podido comprobar si los modelos de IA pueden ejecutarse en este dispositivo.</string>
     <string name="models_not_allowed">No permitido</string>
     <string name="models_part">Descargado en parte</string>
     <string name="models_picks_title">Para cada tipo de tarea</string>
     <string name="models_price">Entrada %1$s · Salida %2$s por millón de tokens</string>
     <string name="models_pull">Descargar</string>
+    <string name="models_pull_absent">Este modelo aún no está disponible. Inténtalo más tarde.</string>
     <string name="models_pull_corrupt">La descarga se dañó. Inténtalo de nuevo.</string>
     <string name="models_pull_failed">La descarga se detuvo. Inténtalo de nuevo.</string>
     <string name="models_pull_no_space">No hay espacio suficiente en este teléfono.</string>

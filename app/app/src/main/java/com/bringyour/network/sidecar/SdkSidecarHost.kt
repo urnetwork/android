@@ -432,6 +432,7 @@ class SdkSidecarHost @Inject constructor(
             it.setConnectHost(AndroidConnectHost(context, sidecarAccountAuthorizer(context)))
             it.setCloudKeyHost(AndroidCloudKeyHost(context))
             it.setGoAppEngineHost(SdkGoAppEngineHost(context))
+            sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             it.setLocale(languageTagOf(context.resources.configuration))
         }
         gate.handShells { shell -> tell { setShell((shell as? SdkSidecarShell)?.controller) } }

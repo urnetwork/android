@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">내 하네스에서</string>
     <string name="models_harnesses_coming">이 앱에서 표시할 수 있게 되면 하네스가 쓰는 모델이 여기에 나타납니다.</string>
     <string name="models_holder">익명 보유자</string>
+    <string name="models_local_none">이 기기에서는 AI 모델을 실행할 수 없습니다.</string>
+    <string name="models_local_none_unread">이 기기에서 AI 모델을 실행할 수 있는지 확인할 수 없습니다.</string>
     <string name="models_not_allowed">허용되지 않음</string>
     <string name="models_part">일부 다운로드됨</string>
     <string name="models_picks_title">작업 유형별</string>
     <string name="models_price">입력 %1$s · 출력 %2$s (100만 토큰당)</string>
     <string name="models_pull">다운로드</string>
+    <string name="models_pull_absent">이 모델은 아직 사용할 수 없습니다. 나중에 다시 시도하세요.</string>
     <string name="models_pull_corrupt">다운로드가 손상되었습니다. 다시 시도하세요.</string>
     <string name="models_pull_failed">다운로드가 중지되었습니다. 다시 시도하세요.</string>
     <string name="models_pull_no_space">이 휴대폰의 저장 공간이 부족합니다.</string>

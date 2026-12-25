@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">ใน harness ของคุณ</string>
     <string name="models_harnesses_coming">โมเดลที่ harness ของคุณใช้จะแสดงที่นี่เมื่อแอปนี้แสดงรายการได้</string>
     <string name="models_holder">ผู้ถือครองที่ไม่ระบุชื่อ</string>
+    <string name="models_local_none">โมเดล AI ทำงานบนอุปกรณ์นี้ไม่ได้</string>
+    <string name="models_local_none_unread">ตรวจสอบไม่ได้ว่าโมเดล AI ทำงานบนอุปกรณ์นี้ได้หรือไม่</string>
     <string name="models_not_allowed">ไม่อนุญาต</string>
     <string name="models_part">ดาวน์โหลดแล้วบางส่วน</string>
     <string name="models_picks_title">สำหรับงานแต่ละประเภท</string>
     <string name="models_price">ขาเข้า %1$s · ขาออก %2$s ต่อล้านโทเค็น</string>
     <string name="models_pull">ดาวน์โหลด</string>
+    <string name="models_pull_absent">โมเดลนี้ยังไม่พร้อมใช้งาน ลองอีกครั้งภายหลัง</string>
     <string name="models_pull_corrupt">ไฟล์ที่ดาวน์โหลดเสียหาย ลองอีกครั้ง</string>
     <string name="models_pull_failed">การดาวน์โหลดหยุดลง ลองอีกครั้ง</string>
     <string name="models_pull_no_space">พื้นที่บนโทรศัพท์นี้ไม่พอ</string>

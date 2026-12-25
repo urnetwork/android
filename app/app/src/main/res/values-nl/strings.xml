@@ -3455,11 +3455,14 @@
     <string name="models_harnesses">In je harnesses</string>
     <string name="models_harnesses_coming">De modellen van je harnesses verschijnen hier zodra deze app ze kan tonen.</string>
     <string name="models_holder">anonieme houder</string>
+    <string name="models_local_none">AI-modellen kunnen niet op dit apparaat draaien.</string>
+    <string name="models_local_none_unread">Er kon niet worden gecontroleerd of AI-modellen op dit apparaat kunnen draaien.</string>
     <string name="models_not_allowed">Niet toegestaan</string>
     <string name="models_part">Gedeeltelijk gedownload</string>
     <string name="models_picks_title">Voor elk type taak</string>
     <string name="models_price">In %1$s · Uit %2$s per miljoen tokens</string>
     <string name="models_pull">Downloaden</string>
+    <string name="models_pull_absent">Dit model is nog niet beschikbaar. Probeer het later opnieuw.</string>
     <string name="models_pull_corrupt">De download is beschadigd. Probeer het opnieuw.</string>
     <string name="models_pull_failed">De download is gestopt. Probeer het opnieuw.</string>
     <string name="models_pull_no_space">Er is niet genoeg ruimte op deze telefoon.</string>
