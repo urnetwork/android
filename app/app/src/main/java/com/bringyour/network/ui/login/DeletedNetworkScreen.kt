@@ -10,14 +10,15 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
@@ -30,19 +31,24 @@ import com.bringyour.sdk.Sdk
  */
 @Composable
 internal fun DeletedNetworkScreen(ui: DeletedNetworkUi, onErase: (key: String) -> Unit, onDismiss: (key: String) -> Unit) {
+    val lines = deletedNetworkLines(ui).joinToString("\n\n")
+    val erases = ui.stateId != Sdk.SidecarDeletedNetworkErasing && ui.stateId != Sdk.SidecarDeletedNetworkWaits &&
+        ui.stateId != Sdk.SidecarDeletedNetworkErased
+    val asked = rememberKitAskedPage(lines)
     KitScreen(
         // whose it is, where the sign-in named it
         title = if (ui.networkName.isEmpty()) stringResource(R.string.app_name) else pageName(ui.networkName),
         onBack = null,
         // nothing to press while it is being erased
-        foot = if (ui.stateId == Sdk.SidecarDeletedNetworkErasing) null else ({ DeletedNetworkFoot(ui, onErase, onDismiss) }),
+        foot = if (ui.stateId == Sdk.SidecarDeletedNetworkErasing) null else ({ DeletedNetworkFoot(ui, asked.read, onErase, onDismiss) }),
     ) {
-        KitColumn {
+        // what goes is read to its end before it can go
+        KitAskedPage(asked, asks = erases) {
             block("title") { KitText(deletedNetworkTitle(ui.kindId), KitType.heading, TextPrimary, Modifier.semantics { heading() }) }
             // each line comes in place of the last one, and is read out as it does
             block("lines") {
                 KitText(
-                    deletedNetworkLines(ui).joinToString("\n\n"),
+                    lines,
                     KitType.body,
                     TextPrimary,
                     Modifier.semantics { liveRegion = LiveRegionMode.Polite },
@@ -85,7 +91,7 @@ private fun unsavedLines(ui: DeletedNetworkUi): List<String> = when (ui.unsavedI
 private fun sessionsLine(id: Int, count: Int): String? = if (count == 0) null else pluralStringResource(id, count, count)
 
 @Composable
-private fun DeletedNetworkFoot(ui: DeletedNetworkUi, onErase: (key: String) -> Unit, onDismiss: (key: String) -> Unit) {
+private fun DeletedNetworkFoot(ui: DeletedNetworkUi, read: Boolean, onErase: (key: String) -> Unit, onDismiss: (key: String) -> Unit) {
     val dismiss = { onDismiss(ui.key) }
     when (ui.stateId) {
         Sdk.SidecarDeletedNetworkErased ->
@@ -98,7 +104,7 @@ private fun DeletedNetworkFoot(ui: DeletedNetworkUi, onErase: (key: String) -> U
                 secondary = { KitButton(KitAction(stringResource(R.string.not_now), onClick = dismiss), KitWeight.Secondary, fill = true) },
                 primary = {
                     KitButton(
-                        KitAction(stringResource(erase), danger = true, enabled = ui.canErase) { onErase(ui.key) },
+                        KitAction(stringResource(erase), danger = true, enabled = ui.canErase && read) { onErase(ui.key) },
                         KitWeight.Primary,
                         fill = true,
                     )

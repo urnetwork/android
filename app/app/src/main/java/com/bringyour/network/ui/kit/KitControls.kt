@@ -33,10 +33,12 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +58,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
@@ -323,6 +326,31 @@ internal fun KitSearch(
         onClear = { onChange(TextFieldValue()) },
         fieldModifier = Modifier.semantics { contentDescription = label },
     )
+}
+
+/**
+ * [KitSearch] for a list whose controller holds the search, which is [searched] now.
+ * The field keeps its words out of sight too, as long as the list does its search.
+ */
+@Composable
+internal fun KitListSearch(searched: String, label: String, onSearch: (String) -> Unit) {
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(searched, TextRange(searched.length))) }
+    KitSearchAgain(searched, { field.text }, onSearch)
+    KitSearch(field, { field = it; onSearch(it.text) }, label)
+}
+
+/**
+ * Searches again for what the field holds, where the list's controller doesn't.
+ * A controller ends when the app was away for some minutes, and the one opened
+ * after it searches for nothing, while the field still has its words. [searched]
+ * is null before the first read, and where the page has no field to clear.
+ */
+@Composable
+internal fun KitSearchAgain(searched: String?, typed: () -> String, onSearch: (String) -> Unit) {
+    LaunchedEffect(searched) {
+        // some controllers drop the blanks at its ends
+        if (searched != null && searched.trim() != typed().trim()) onSearch(typed())
+    }
 }
 
 /** One of a choice: its [key], its words and, in a list, a line on what it means. */

@@ -20,6 +20,7 @@ import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
@@ -52,6 +53,7 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
     val none = stringResource(R.string.search_none_found, search)
     val categories = ui?.categories.orEmpty().associate { (name, _) -> name to categoryWord(name) }
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
+    KitSearchAgain(ui?.search, { typed.text }, actions::search)
     KitScreen(
         title = stringResource(R.string.skills_featured),
         onBack = onBack,

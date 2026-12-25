@@ -7,12 +7,9 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
@@ -30,11 +27,11 @@ import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.pageAddress
@@ -156,17 +153,7 @@ internal fun NewCategoryFrame(
                 if (ui.choices.isEmpty() && !ui.canSearch) return@read
                 title(existing, key = "existing")
                 if (ui.canSearch) {
-                    block("search") {
-                        var query by remember { mutableStateOf(TextFieldValue()) }
-                        KitSearch(
-                            value = query,
-                            onChange = { next ->
-                                query = next
-                                actions.search(next.text)
-                            },
-                            label = stringResource(R.string.burner_search_title),
-                        )
-                    }
+                    block("search") { KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search) }
                 }
                 rows(ui.choices, key = { "choice:" + it.key }) { choice ->
                     KitRow(

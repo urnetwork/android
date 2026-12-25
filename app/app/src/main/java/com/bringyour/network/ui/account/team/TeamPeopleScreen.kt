@@ -93,12 +93,31 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
                 page.controller?.openRemoval(memberId)
             }
 
+            override fun changeRole(memberId: String) {
+                page.controller?.openRoleChange(memberId)
+            }
+
             override fun confirmRemoval(id: Long) {
                 page.controller?.confirmRemoval(id)
             }
 
             override fun closeRemoval(id: Long) {
                 page.controller?.cancelRemoval(id)
+            }
+        }
+    }
+    val role = remember(viewModel) {
+        object : TeamRoleChangeActions {
+            override fun choose(id: Long, roleId: String) {
+                page.controller?.chooseRole(id, roleId)
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmRoleChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.cancelRoleChange(id)
             }
         }
     }
@@ -110,6 +129,7 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
         TeamPeopleFrame(ui, host, actions, onBack)
     }
     ui?.removal?.let { TeamRemovalSheet(it, actions) }
+    ui?.roleChange?.let { TeamRoleChangeSheet(it, role) }
 }
 
 /** Every person of the Team in its frame, drawn from state alone. */
@@ -172,6 +192,7 @@ private fun TeamPerson.facts(): String? = kitFacts(
     teamPersonId(email, key),
     stringResource(teamRole(roleId)),
     if (pending) stringResource(R.string.team_people_pending) else null,
+    if (waitingForSeat) stringResource(R.string.team_seat_waiting) else null,
 )
 
 /** A person the server removed, whose devices keep their access until this person signs it. */
@@ -213,6 +234,7 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
                             if (person.me) stringResource(R.string.team_people_you) else null,
                             if (person.roleSigned) stringResource(R.string.team_people_signed_role) else null,
                             if (person.pending) stringResource(R.string.team_people_pending) else null,
+                            if (person.waitingForSeat) stringResource(R.string.team_seat_waiting) else null,
                         ),
                     )
                     KitFacts(listOf(KitFact(stringResource(R.string.team_people_member_id), pageAddress(person.key))))

@@ -109,7 +109,7 @@ internal fun ModelSettingsFrame(
     }
     val detail: (@Composable () -> Unit)? = when {
         exits != null -> ({ ModelExitsPage(ui, exits, actions, host) })
-        allow != null -> ({ ModelAllowed(allow, actions, host) })
+        allow != null -> ({ ModelAllowed(ui, allow, actions, host) })
         residency != null -> ({ ModelPlaces(ui, residency, actions) { places = false } })
         else -> null
     }
@@ -129,7 +129,9 @@ internal fun ModelSettingsFrame(
             ModelSettingsList(ui, actions, host, openPicker, openTiers, openDefault, openPlans, openTuning, openReviewer) { places = true }
         }
     }
-    ui.reset?.let { ModelReset(it, actions, host) }
+    // why it wasn't done is said in the sheet, over the page that says it too
+    val refused = if (ui.errorAct == Sdk.SidecarModelActReset) ui.errorId else ""
+    ui.reset?.let { ModelReset(it, refused, actions, host) }
 }
 
 @Composable
@@ -286,7 +288,7 @@ private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSett
 
 /** What Reset picks for each type of task, read before the one press that does it. */
 @Composable
-internal fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, host: SidecarHostState) {
+internal fun ModelReset(review: ModelResetUi, errorId: String, actions: ModelSettingsActions, host: SidecarHostState) {
     // who would see the work next is in it, to the last line
     val asked = rememberKitAsked(remember(review.rows) { review.rows.joinToString("\n") })
     KitSheet(
@@ -294,7 +296,8 @@ internal fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, hos
         onDismiss = actions::cancelReset,
         asked = asked,
         foot = {
-            if (review.changed) KitNote(stringResource(R.string.models_changed), Modifier.padding(bottom = KitSpace.s))
+            val told = if (review.changed) Sdk.SidecarModelErrorChanged else errorId
+            if (told.isNotEmpty()) KitNote(stringResource(modelErrorWords(Sdk.SidecarModelActReset, told)), Modifier.padding(bottom = KitSpace.s))
             KitButton(
                 KitAction(stringResource(R.string.picker_reset), enabled = review.revision.isNotEmpty() && asked.read) { actions.confirmReset(review.revision) },
                 KitWeight.Primary,

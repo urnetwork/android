@@ -353,6 +353,10 @@ class SetUpTest : ScreenshotTest() {
         assertEquals("restore", called())
         compose.runOnIdle { restore = ready.copy(stateId = Sdk.SidecarStorageRestoreWaiting, offered = false, begun = true) }
         compose.onNodeWithText("A restore from an export is under way.").assertExists()
+        // the sdk offers one still while its files are copied
+        compose.runOnIdle { restore = ready.copy(actId = Sdk.SidecarStorageRestoreActRestore, begun = true) }
+        compose.onNodeWithText("Continue").assertExists()
+        compose.onNodeWithText("Restore from an export").assertDoesNotExist()
     }
 
     /** Every page that waits for the first device leads to this one, and offers nothing while it is under way. */

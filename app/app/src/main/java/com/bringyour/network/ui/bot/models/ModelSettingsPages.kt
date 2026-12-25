@@ -108,11 +108,12 @@ internal fun ModelPlaces(ui: ModelSettingsUi, residency: ModelResidencyUi, actio
 
 /** The models that may run, all or those checked. */
 @Composable
-internal fun ModelAllowed(page: ModelAllowUi, actions: ModelSettingsActions, host: SidecarHostState) {
+internal fun ModelAllowed(ui: ModelSettingsUi, page: ModelAllowUi, actions: ModelSettingsActions, host: SidecarHostState) {
     val failed = stringResource(R.string.models_unread)
     val line = stringResource(R.string.models_allow_line)
     var search by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(page.query)) }
     KitColumn {
+        modelSettingsError(ui, actions)
         note(line, "line")
         block("save") {
             Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {

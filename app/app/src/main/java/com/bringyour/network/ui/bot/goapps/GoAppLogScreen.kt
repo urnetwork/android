@@ -21,6 +21,7 @@ import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
@@ -80,6 +81,7 @@ internal fun GoAppLogFrame(ui: GoAppLogUi?, deviceName: String, host: SidecarHos
     val empty = if (ui == null || ui.search.isEmpty()) stringResource(R.string.go_app_log_empty) else stringResource(R.string.go_app_log_none_found, ui.search)
     val words = goAppReadWords(read, host, empty = empty, failed = failed, unavailable = goAppLogUnavailable(ui, deviceName))
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
+    KitSearchAgain(ui?.search?.takeIf { ui.canSearch }, { typed.text }, actions::search)
     KitScreen(title = stringResource(R.string.go_app_log), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noLines,

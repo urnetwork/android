@@ -61,6 +61,9 @@ internal data class RestoreUi(
 ) {
     val takesExport: Boolean get() = stateId == Sdk.SidecarStorageRestoreReady || stateId == Sdk.SidecarStorageRestoreStopped
 
+    /** Cancel ends the look at a folder. Nothing was written, so no later one looks at it again; a restore goes on with its folder. */
+    val cancelDropsFolder: Boolean get() = actId == Sdk.SidecarStorageRestoreActCheck
+
     /** The person has something to do, rather than a wait or work that runs. */
     val needsPerson: Boolean get() = begun && actId.isEmpty() && stateId != Sdk.SidecarStorageRestoreWaiting
 }
@@ -193,6 +196,7 @@ internal class RestoreViewModel @Inject constructor(
     }
 
     override fun cancel() {
+        if (page.snapshot?.cancelDropsFolder == true) saved.remove<String>(FOLDER)
         page.controller?.cancel()
     }
 

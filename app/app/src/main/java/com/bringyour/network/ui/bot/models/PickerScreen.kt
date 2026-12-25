@@ -203,28 +203,21 @@ private fun KitColumnScope.tiersOff(count: Int, onOpen: (() -> Unit)?) {
     }
 }
 
-/** In the list's place: why the person has no model, and what gives them one. */
-private fun KitColumnScope.noModel(none: NoModelUi, heading: String, ui: PickerUi, actions: PickerActions, routes: PickerRoutes, locale: Locale) {
-    block("no model") { KitMessage(stringResource(noModelWords(none.whyId)), inCard = true) }
-    val ways = none.ways.filter { it.wayId == Sdk.SidecarNoModelWayDownload || routes.way(it) != null }
-    if (ways.isEmpty()) return
-    title(heading, "ways")
-    group("ways of a model") {
-        ways.forEach { way ->
-            val row = ui.rows.firstOrNull { it.key == way.model }
-            val file = row?.onDevice
-            when {
-                way.wayId != Sdk.SidecarNoModelWayDownload -> NoModelWayRow(way, onOpen = routes.way(way))
-                // under way, or it failed: the row of its file says which
-                row != null && file != null && file.state in FILES_AT_WORK -> FileRow(row, file, actions, locale)
-                else -> NoModelWayRow(
-                    way,
-                    act = KitAction(stringResource(if (way.started) R.string.models_pull_resume else R.string.models_pull)) { actions.download(way.model) },
-                )
-            }
+/** In the list's place, for a person who has no model. */
+private fun KitColumnScope.noModel(none: NoModelUi, heading: String, ui: PickerUi, actions: PickerActions, routes: PickerRoutes, locale: Locale) =
+    noModel(none, heading, none.ways.filter { it.wayId == Sdk.SidecarNoModelWayDownload || routes.way(it) != null }) { way ->
+        val row = ui.rows.firstOrNull { it.key == way.model }
+        val file = row?.onDevice
+        when {
+            way.wayId != Sdk.SidecarNoModelWayDownload -> NoModelWayRow(way, onOpen = routes.way(way))
+            // under way, or it failed: the row of its file says which
+            row != null && file != null && file.state in FILES_AT_WORK -> FileRow(row, file, actions, locale)
+            else -> NoModelWayRow(
+                way,
+                act = KitAction(stringResource(if (way.started) R.string.models_pull_resume else R.string.models_pull)) { actions.download(way.model) },
+            )
         }
     }
-}
 
 private val FILES_AT_WORK = setOf(Sdk.SidecarModelFileDownloading, Sdk.SidecarModelFileRemoving, Sdk.SidecarModelFileFailed)
 

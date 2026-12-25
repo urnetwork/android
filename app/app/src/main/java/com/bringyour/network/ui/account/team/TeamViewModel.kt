@@ -27,7 +27,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Networks, People, Person, Waiting, Add, AuthKeys, OauthClients, Roles, Role, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Waiting, Add, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -50,6 +50,8 @@ internal class TeamViewModel @Inject constructor(
     val waiting by lazy { page({ sidecar, api -> sidecar.openTeamWaitingViewController(api) }, ::teamWaitingController) { it.read } }
 
     val roles by lazy { page({ sidecar, api -> sidecar.openTeamRolesViewController(api) }, ::teamRolesController) { it.read } }
+
+    val roleEdit by lazy { page({ sidecar, api -> sidecar.openTeamRoleEditViewController(api) }, ::teamRoleEditController) { it.read } }
 
     val rules by lazy { page({ sidecar, api -> sidecar.openTeamRulesViewController(api) }, ::teamRulesController) { it.read } }
 
@@ -85,6 +87,29 @@ internal class TeamViewModel @Inject constructor(
         roles.controller?.openRole(key) ?: return
         roleHolder = roles.holder
         open(TeamPlace.Role)
+    }
+
+    // the controller that holds the role being changed
+    private var roleEditHolder: KitHolder<*, *>? = null
+
+    /** A new role, which the draft holds from then on, or first the question that turns own roles on. */
+    fun newRole() {
+        roleEdit.controller?.newRole() ?: return
+        roleEditHolder = roleEdit.holder
+        open(TeamPlace.OwnRole)
+    }
+
+    /** Opens the page of one of the Team's own roles that [place] names: what it is, or its rights. */
+    fun editRole(key: String, place: TeamPlace) {
+        roleEdit.controller?.openRole(key) ?: return
+        roleEditHolder = roleEdit.holder
+        open(place)
+    }
+
+    /** Leaves the page of a role that the controller which opened after a background doesn't hold. */
+    fun roleEditOpened() {
+        val edits = places.last() == TeamPlace.OwnRole || places.last() == TeamPlace.Rights
+        if (edits && roleEdit.holder != null && roleEdit.holder !== roleEditHolder) places = places.dropLast(1)
     }
 
     /** The people of the group whose page is open. */
@@ -195,6 +220,8 @@ internal class TeamViewModel @Inject constructor(
         when (place) {
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
+            // a new one without a name goes with its page, and what was chosen of the rights
+            TeamPlace.OwnRole, TeamPlace.Rights -> roleEdit.controller?.leaveRole()
             TeamPlace.Group -> {
                 group?.close()
                 group = null

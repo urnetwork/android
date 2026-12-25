@@ -27,6 +27,7 @@ internal data class TeamPeopleUi(
     val owedMemberIds: List<String>,
     val person: TeamPersonUi?,
     val removal: TeamRemovalUi?,
+    val roleChange: TeamRoleChangeUi? = null,
     // nobody could name a new Owner if this one lost their devices, and this person can change that
     val oneOwner: Boolean = false,
 )
@@ -42,6 +43,8 @@ internal data class TeamPerson(
     val roleSigned: Boolean,
     // signed in through the identity provider, and waits for an admin
     val pending: Boolean,
+    // joined while every seat was taken: they get access once one is free or added
+    val waitingForSeat: Boolean = false,
     val me: Boolean,
 ) : KitRowValue
 
@@ -89,13 +92,37 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                 showSearch = snapshot.showSearch,
                 query = snapshot.query,
                 owedMemberIds = sdkValues(snapshot.owedMemberIds.len(), snapshot.owedMemberIds::get) { it },
-                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId) },
+                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId) },
                 removal = snapshot.removal?.let(::teamRemoval),
+                oneOwner = snapshot.oneOwner,
+                roleChange = snapshot.roleChange?.let {
+                    TeamRoleChangeUi(
+                        id = it.id,
+                        memberId = it.memberId,
+                        email = it.email,
+                        devices = teamDevices(it.devices),
+                        addressId = it.addressId,
+                        stateId = it.stateId,
+                        choices = it.choices.texts(),
+                        fromRoleId = it.fromRoleId,
+                        toRoleId = it.toRoleId,
+                        signaturesNeeded = it.signaturesNeeded,
+                        needsOwner = it.needsOwner,
+                        neededBefore = it.neededBefore,
+                        neededAfter = it.neededAfter,
+                        replacesWaiting = it.replacesWaiting,
+                        endsInvites = it.endsInvites,
+                        endsMillis = it.endsMillis,
+                        signatureId = it.signatureId,
+                        errorId = it.errorId,
+                        presenceId = it.presenceId,
+                    )
+                },
             )
         }
     }
 
-private fun teamPerson(row: SidecarTeamPersonRow) = TeamPerson(row.key, row.email, row.roleId, row.roleSigned, row.pending, row.me)
+private fun teamPerson(row: SidecarTeamPersonRow) = TeamPerson(row.key, row.email, row.roleId, row.roleSigned, row.pending, row.waitingForSeat, row.me)
 
 private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     id = removal.id,
@@ -103,6 +130,7 @@ private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     email = removal.email,
     stateId = removal.stateId,
     signaturesNeeded = removal.signaturesNeeded,
+    needsOwner = removal.needsOwner,
     deviceCount = removal.deviceCount,
     agentCount = removal.agentCount,
     projectCount = removal.projectCount,

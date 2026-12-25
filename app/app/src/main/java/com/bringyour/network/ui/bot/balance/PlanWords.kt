@@ -114,6 +114,16 @@ internal fun enclaveOfferWords(currentPlan: String, indexer: Boolean): Int = whe
     else -> R.string.cloud_kind_indexer_enclave
 }
 
+/** What is said of a plan's own storage, 0 for a plan without any: Pro's counts once it was moved, and a Team's is for each seat. */
+@StringRes
+internal fun planStorageOf(row: PlanRow): Int = when {
+    row.storageByteCount <= 0 -> 0
+    row.compute -> R.string.plan_storage_included
+    row.plan == "network_pro" -> R.string.plan_storage_pro
+    row.plan == "team" -> R.string.plan_storage_seat
+    else -> 0
+}
+
 /** What a plan or credits are asked for. */
 @StringRes
 internal fun planForWords(action: String): Int = when (action) {
