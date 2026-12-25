@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
@@ -36,6 +36,7 @@ import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.account.storage.LeftStorage
 import com.bringyour.network.ui.account.storage.leftStorage
+import com.bringyour.network.ui.account.storage.leftStorageWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -99,7 +100,7 @@ internal fun SetUpFrame(
     restore: RestoreUi? = null,
     onRestore: () -> Unit = {},
 ) {
-    val onThisDevice = stringResource(R.string.storage_on_this_device)
+    val leftWords = leftStorageWords()
     val read = when {
         ui != null && (ui.stateId != Sdk.SidecarSetUpReading || ui.offline) -> PageRead(KitShown(KitBody.Content))
         // the host's own line for this state leads here
@@ -124,7 +125,7 @@ internal fun SetUpFrame(
                     block("restore") { KitButton(KitAction(stringResource(R.string.storage_restore), onClick = onRestore), KitWeight.Text) }
                 }
             }
-            if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, onThisDevice, actions::deleteLeft)
+            if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, leftWords, actions::deleteLeft)
         }
     }
 }
@@ -273,13 +274,15 @@ private fun KitColumnScope.words(ui: SetUpUi) {
 @Composable
 private fun SetUpWordList(words: List<String>) {
     val columns = if (LocalDensity.current.fontScale < LARGE_TEXT) 2 else 1
+    // two digits' width, which grows with the text: the words stay in line
+    val numbers = with(LocalDensity.current) { 24.sp.toDp() }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.l)) {
             words.withIndex().chunked((words.size + columns - 1) / columns).forEach { part ->
                 Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, Arrangement.spacedBy(KitSpace.s)) {
                     for ((index, word) in part) {
                         Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(KitSpace.s)) {
-                            Text("${index + 1}", style = KitType.body, color = TextMuted, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = 24.dp))
+                            Text("${index + 1}", style = KitType.body, color = TextMuted, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = numbers))
                             Text(word, style = KitType.body, color = TextPrimary)
                         }
                     }

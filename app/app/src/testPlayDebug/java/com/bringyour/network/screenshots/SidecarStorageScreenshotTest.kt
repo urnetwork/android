@@ -296,8 +296,24 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Storage(
             storage,
             left = listOf(
-                LeftStorage("a", leftAtMillis = AT, byteCount = 3_400_000_000, failed = true),
+                LeftStorage("a", leftAtMillis = AT, byteCount = 3_400_000_000, errorId = Sdk.SidecarSignOutFailed),
                 LeftStorage("b", leftAtMillis = AT, deleting = true),
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun oldStorageAndAnotherPersons() = draw("storage-old-compact-large-font") {
+        Storage(
+            storage.copy(joinedAfterStartOver = true),
+            left = listOf(
+                LeftStorage("a", AT, Sdk.SidecarKeptStorageStartOver, canUse = true, oldSidecarId = "old", byteCount = 3_400_000_000),
+                LeftStorage(
+                    "c", AT, Sdk.SidecarKeptStorageStartOver, canUse = true, oldSidecarId = "aside", setAside = true, byteCount = 120_000_000,
+                    errorId = Sdk.SidecarKeptStorageShared,
+                ),
+                LeftStorage("b", reasonId = Sdk.SidecarKeptStorageLeftSignedIn, lastUsedAtMillis = AT, canDelete = false, byteCount = 120_000_000),
             ),
         )
     }

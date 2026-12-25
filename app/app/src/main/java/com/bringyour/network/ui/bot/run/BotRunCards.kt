@@ -265,6 +265,8 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
         limit -> stringResource(R.string.plan_limit_title, request.plan)
         ofKey -> keyStopWords(request)
         failed && request.model.isNotEmpty() -> stringResource(R.string.bot_run_model_stopped, pageName(request.model))
+        // a run on another device doesn't say which
+        failed -> stringResource(R.string.bot_run_model_stopped_unnamed)
         request.purpose == Sdk.SidecarRunPurposeModel -> stringResource(R.string.bot_run_another_model)
         request.purpose == Sdk.SidecarRunPurposeProvider -> stringResource(R.string.bot_run_another_provider)
         request.purpose == Sdk.SidecarRunPurposeProviderScope && request.provider.isNotEmpty() ->

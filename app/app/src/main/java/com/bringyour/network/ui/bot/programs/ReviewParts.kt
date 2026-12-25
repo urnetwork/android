@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -87,17 +86,17 @@ internal fun DisclosureCardText(title: String, text: DisclosureUi) {
         Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
         verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
-        Text(title, style = KitType.detail, color = TextMuted)
+        KitText(title, KitType.detail, TextMuted)
         listOf(text.summary, text.labelText, text.asksText).filter { it.isNotEmpty() }.forEach { ReviewText(it) }
         if (text.exposed.isNotEmpty()) {
-            Text(words.exposed, style = KitType.detail, color = TextMuted)
+            KitText(words.exposed, KitType.detail, TextMuted)
             text.exposed.forEach { ReviewText(it) }
         }
         if (text.privateLines.isNotEmpty()) {
-            Text(words.privateTitle, style = KitType.detail, color = TextMuted)
+            KitText(words.privateTitle, KitType.detail, TextMuted)
             text.privateLines.forEach { ReviewText(it) }
         }
-        Text(words.edition, style = KitType.detail, color = TextMuted)
+        KitText(words.edition, KitType.detail, TextMuted)
     }
 }
 

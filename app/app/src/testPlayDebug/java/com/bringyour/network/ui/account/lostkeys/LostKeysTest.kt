@@ -86,6 +86,7 @@ class LostKeysTest : ScreenshotTest() {
         show()
         compose.onNodeWithText("Start new").performClick()
         compose.onNodeWithText(words(R.string.lost_keys_start_back), substring = true).assertExists()
+        compose.onNodeWithText(words(R.string.lost_keys_start_kept), substring = true).assertExists()
         compose.onNodeWithText(words(R.string.lost_keys_start_body), substring = true).assertDoesNotExist()
     }
 

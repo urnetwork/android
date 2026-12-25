@@ -236,13 +236,18 @@ class GoAppPagesTest : ScreenshotTest() {
         compose.onNodeWithText("This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.").assertIsDisplayed()
     }
 
+    // what it may do is a sentence of its own on the card, and has no full stop in the middle of a line
+    @Test
+    fun aPermissionIsOneLineOfFacts() {
+        val publishes = GoAppPermission("p1", GoAppArea(Sdk.SidecarGoAppAreaTls), "api.home.ur.network", Sdk.SidecarGoAppAccessAllow, deviceName = "nas")
+        sheet { Text(goAppPermission(publishes).second.orEmpty()) }
+        compose.onNodeWithText("Publishes web addresses · nas").assertIsDisplayed()
+    }
+
     // under the devices, once for each that is slow
     @Test
     fun aRunThatIsInterpretedSaysWhyItIsSlow() {
-        page(sample.elsewhere.copy(runs = listOf(
-            GoAppRun("nas", "nas", stateId = Sdk.SidecarGoAppStateRunning),
-            GoAppRun("mac", "studio", stateId = Sdk.SidecarGoAppStateRunning, slow = true),
-        )))
+        page(sample.slow)
         scrollTo("It runs slowly on studio, where ur interprets Go apps and doesn’t compile them.")
         compose.onAllNodesWithText("It runs slowly", substring = true).assertCountEquals(1)
     }

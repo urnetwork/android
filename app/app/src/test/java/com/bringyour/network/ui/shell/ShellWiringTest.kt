@@ -23,7 +23,7 @@ class ShellWiringTest {
         private fun moduleFile(path: String): File {
             val file = listOf("", "app/", "app/app/")
                 .map { File(it + path) }
-                .firstOrNull { it.isFile }
+                .firstOrNull { it.exists() }
             assertNotNull("$path not found", file)
             return file!!
         }

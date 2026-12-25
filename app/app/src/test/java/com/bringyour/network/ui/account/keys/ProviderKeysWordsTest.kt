@@ -11,10 +11,43 @@ import org.junit.Test
 class ProviderKeysWordsTest {
     @Test
     fun eachReasonHasItsWords() {
-        val known = Sdk::class.java.fields.filter { it.name.startsWith("SidecarProviderKeyError") }.associate { it.name to it.get(null) as String }
-        assertTrue(20 < known.size)
-        val without = known.filter { (name, id) -> name != "SidecarProviderKeyErrorFailed" && keyErrorWord(id) == R.string.models_change_failed }
-        assertEquals(emptyMap<String, String>(), without)
+        // reading a field's value would load the sdk's library, which a unit test doesn't have; its name alone doesn't
+        val known = mapOf(
+            "SidecarProviderKeyErrorOffline" to Sdk.SidecarProviderKeyErrorOffline,
+            "SidecarProviderKeyErrorChanged" to Sdk.SidecarProviderKeyErrorChanged,
+            "SidecarProviderKeyErrorNotAllowed" to Sdk.SidecarProviderKeyErrorNotAllowed,
+            "SidecarProviderKeyErrorOff" to Sdk.SidecarProviderKeyErrorOff,
+            "SidecarProviderKeyErrorWaiting" to Sdk.SidecarProviderKeyErrorWaiting,
+            "SidecarProviderKeyErrorNeedsLimit" to Sdk.SidecarProviderKeyErrorNeedsLimit,
+            "SidecarProviderKeyErrorTooMany" to Sdk.SidecarProviderKeyErrorTooMany,
+            "SidecarProviderKeyErrorName" to Sdk.SidecarProviderKeyErrorName,
+            "SidecarProviderKeyErrorNameTaken" to Sdk.SidecarProviderKeyErrorNameTaken,
+            "SidecarProviderKeyErrorAddressHttps" to Sdk.SidecarProviderKeyErrorAddressHttps,
+            "SidecarProviderKeyErrorAddressForm" to Sdk.SidecarProviderKeyErrorAddressForm,
+            "SidecarProviderKeyErrorAddressName" to Sdk.SidecarProviderKeyErrorAddressName,
+            "SidecarProviderKeyErrorAddressLocal" to Sdk.SidecarProviderKeyErrorAddressLocal,
+            "SidecarProviderKeyErrorAddressOwn" to Sdk.SidecarProviderKeyErrorAddressOwn,
+            "SidecarProviderKeyErrorAddressListed" to Sdk.SidecarProviderKeyErrorAddressListed,
+            "SidecarProviderKeyErrorAddressPort" to Sdk.SidecarProviderKeyErrorAddressPort,
+            "SidecarProviderKeyErrorAddressPrivate" to Sdk.SidecarProviderKeyErrorAddressPrivate,
+            "SidecarProviderKeyErrorKeyForm" to Sdk.SidecarProviderKeyErrorKeyForm,
+            "SidecarProviderKeyErrorKeyOther" to Sdk.SidecarProviderKeyErrorKeyOther,
+            "SidecarProviderKeyErrorUnreachable" to Sdk.SidecarProviderKeyErrorUnreachable,
+            "SidecarProviderKeyErrorRefused" to Sdk.SidecarProviderKeyErrorRefused,
+            "SidecarProviderKeyErrorLimit" to Sdk.SidecarProviderKeyErrorLimit,
+            "SidecarProviderKeyErrorBusy" to Sdk.SidecarProviderKeyErrorBusy,
+            "SidecarProviderKeyErrorRegion" to Sdk.SidecarProviderKeyErrorRegion,
+            "SidecarProviderKeyErrorWorkspace" to Sdk.SidecarProviderKeyErrorWorkspace,
+            "SidecarProviderKeyErrorModel" to Sdk.SidecarProviderKeyErrorModel,
+            "SidecarProviderKeyErrorRequest" to Sdk.SidecarProviderKeyErrorRequest,
+            "SidecarProviderKeyErrorProvider" to Sdk.SidecarProviderKeyErrorProvider,
+            "SidecarProviderKeyErrorNoModel" to Sdk.SidecarProviderKeyErrorNoModel,
+            "SidecarProviderKeyErrorManyModels" to Sdk.SidecarProviderKeyErrorManyModels,
+            "SidecarProviderKeyErrorModelName" to Sdk.SidecarProviderKeyErrorModelName,
+            "SidecarProviderKeyErrorAmount" to Sdk.SidecarProviderKeyErrorAmount,
+        )
+        assertEquals(known.keys + "SidecarProviderKeyErrorFailed", Sdk::class.java.fields.map { it.name }.filter { it.startsWith("SidecarProviderKeyError") }.toSet())
+        assertEquals(emptyMap<String, String>(), known.filterValues { keyErrorWord(it) == R.string.models_change_failed })
         assertEquals(R.string.models_change_failed, keyErrorWord("a later one"))
     }
 

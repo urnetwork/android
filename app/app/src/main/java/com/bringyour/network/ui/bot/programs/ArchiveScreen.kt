@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +40,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTabText
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -320,12 +320,7 @@ private fun hiddenWords(count: Int): String? = if (count == 0) null else pluralS
 /** Another's words whole: they are what a model will be told. */
 @Composable
 internal fun InstructionsText(text: String) {
-    Text(
-        untrusted(text),
-        style = KitType.detail,
-        color = TextPrimary,
-        modifier = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
-    )
+    KitText(untrusted(text), KitType.detail, TextPrimary, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m))
 }
 
 /** Lines taken out and put in, each with its sign beside its colour, and how many the same were left out between. */

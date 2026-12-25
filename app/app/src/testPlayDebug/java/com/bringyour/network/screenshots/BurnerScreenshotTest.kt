@@ -44,10 +44,12 @@ import com.bringyour.network.ui.burner.compose.ComposeFile
 import com.bringyour.network.ui.burner.compose.ComposeFrame
 import com.bringyour.network.ui.burner.compose.ComposeRecipient
 import com.bringyour.network.ui.burner.compose.ComposeRecipients
+import com.bringyour.network.ui.burner.compose.ComposeSent
 import com.bringyour.network.ui.burner.compose.ComposeTexts
 import com.bringyour.network.ui.burner.compose.ComposeUi
 import com.bringyour.network.ui.burner.compose.OutboxRow
 import com.bringyour.network.ui.burner.compose.OutboxUi
+import com.bringyour.network.ui.burner.compose.SentDomain
 import com.bringyour.network.ui.burner.group.GroupActions
 import com.bringyour.network.ui.burner.group.GroupFrame
 import com.bringyour.network.ui.burner.group.GroupUi
@@ -485,6 +487,38 @@ class BurnerScreenshotTest : ScreenshotTest() {
         Compose(draft.copy(locked = true, onApproval = true, canEdit = true, sendWhenApproved = true))
     }
 
+    /** No computer of the person's runs ur, which they read before they write. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeNeedsComputer() = window("burner-compose-needs-computer-compact") { Compose(draft.copy(needsComputer = true)) }
+
+    /** A message that waits for a computer, and can be taken back. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun sentWaits() = window("burner-sent-waits-compact") { Compose(sentWaiting) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun sentWaitsLargeFont() = window("burner-sent-waits-large-font-compact") { Compose(sentWaiting) }
+
+    /** A computer took it before the person could take it back. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun sentCancelLate() = window("burner-sent-cancel-late-compact") {
+        Compose(sent(Sdk.SidecarMailOutboxOnWay, Sdk.SidecarMailOutcomeQueued) { copy(cancelErrorId = "MAIL_NOT_WAITING") })
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun sentCancelled() = window("burner-sent-cancelled-compact") {
+        Compose(sent(Sdk.SidecarMailOutboxCancelled, Sdk.SidecarMailOutcomeCancelled) { copy(canRemove = true) })
+    }
+
+    private val sentWaiting get() = sent(Sdk.SidecarMailOutboxOnWay, Sdk.SidecarMailOutcomeQueuedNeedsComputer) { copy(canCancel = true) }
+
+    private fun sent(state: String, outcome: String, more: ComposeSent.() -> ComposeSent) = draft.copy(
+        state = Sdk.SidecarMailComposeStateSent,
+        sent = ComposeSent(
+            state, from = "sam@net.example", subject = "The flat on Elm Street", read = shown,
+            domains = listOf(SentDomain("post.example", listOf("lee@post.example"), outcome)),
+        ).more(),
+    )
+
     private val draft = ComposeUi(
         kind = Sdk.SidecarMailComposeNew,
         state = Sdk.SidecarMailComposeStateForm,
@@ -561,6 +595,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
         RecordsFrame(
             RecordsUi(
                 read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true, needCount = 1,
+                hereState = Sdk.SidecarMailHereOn, canTurnOffHere = true,
                 domains = listOf(
                     DomainRow("mail.example", Sdk.SidecarMailDomainFix, fixCount = 1, checkedMillis = AT),
                     DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT),
@@ -569,6 +604,23 @@ class BurnerScreenshotTest : ScreenshotTest() {
             SidecarHostState.Online, object : RecordsActions {}, onBack = {},
         )
     }
+
+    /** Mail was turned off on this device, and nobody else receives it. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsOffHere() = window("burner-records-off-here-compact") { OffHere() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun recordsOffHereLargeFont() = window("burner-records-off-here-large-font-compact") { OffHere() }
+
+    @Composable
+    private fun OffHere() = RecordsFrame(
+        RecordsUi(
+            read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true,
+            hereState = Sdk.SidecarMailHereOff, canTurnOnHere = true, others = Sdk.SidecarMailOthersNone,
+            domains = listOf(DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT)),
+        ),
+        SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+    )
 
     /** Another device began to turn mail on and is gone: this one may start again in its place. */
     @Test @Config(qualifiers = WindowSizes.COMPACT)

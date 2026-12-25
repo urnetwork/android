@@ -392,8 +392,11 @@ private fun ApprovalRow(approval: BotThreadApproval) {
 private fun RequestRow(request: BotThreadRequest) {
     val answered = if (request.closed) stringResource(R.string.bot_run_request_answered) else null
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-        Text(kitFacts(request.title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
+        // the harness's own title is English, for a log
+        val title = if (request.purpose == Sdk.SidecarRunPurposeModelFailure) stringResource(R.string.bot_run_model_stopped_unnamed) else request.title
+        Text(kitFacts(title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
         if (request.message.isNotEmpty()) Text(request.message, style = KitType.detail.merge(writtenText), color = TextFaint)
+        if (request.maybeCharged) Text(stringResource(R.string.bot_run_maybe_charged), style = KitType.detail, color = TextFaint)
     }
 }
 
