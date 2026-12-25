@@ -66,6 +66,8 @@ internal class PickerRoutes(
     val key: ((key: String) -> Unit)? = null,
     // T60
     val providers: (() -> Unit)? = null,
+    // the person's computers, one of which can run the work
+    val computers: (() -> Unit)? = null,
     // who can read the work, with a switch for each tier
     val tiers: (() -> Unit)? = null,
     // the review of a task for an open harness, by its offer
@@ -146,7 +148,14 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
     val searches = stringResource(R.string.compute_service_web_search)
     val addKey = stringResource(R.string.provider_keys_add)
     val localNone = stringResource(modelLocalNoneWords(ui.localNoneId))
+    val ways = stringResource(R.string.model_none_ways)
     KitColumn {
+        val none = ui.noModel
+        if (none != null) {
+            error(ui, actions)
+            noModel(none, ways, ui, actions, routes, locale)
+            return@KitColumn
+        }
         val runs = ui.read.shown.body != KitBody.Unavailable
         if (runs) block("tasks") { PickerTasks(ui.task, actions::setTask) }
         error(ui, actions)
@@ -187,6 +196,37 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
         }
         if (runs) group("options") { PickerOptions(ui, actions, openMethod) }
     }
+}
+
+/** In the list's place: why the person has no model, and what gives them one. */
+private fun KitColumnScope.noModel(none: NoModelUi, heading: String, ui: PickerUi, actions: PickerActions, routes: PickerRoutes, locale: Locale) {
+    block("no model") { KitMessage(stringResource(noModelWords(none.whyId)), inCard = true) }
+    val ways = none.ways.filter { it.wayId == Sdk.SidecarNoModelWayDownload || routes.way(it) != null }
+    if (ways.isEmpty()) return
+    title(heading, "ways")
+    group("ways of a model") {
+        ways.forEach { way ->
+            val row = ui.rows.firstOrNull { it.key == way.model }
+            val file = row?.onDevice
+            when {
+                way.wayId != Sdk.SidecarNoModelWayDownload -> NoModelWayRow(way, onOpen = routes.way(way))
+                // under way, or it failed: the row of its file says which
+                row != null && file != null && file.state in FILES_AT_WORK -> FileRow(row, file, actions, locale)
+                else -> NoModelWayRow(
+                    way,
+                    act = KitAction(stringResource(if (way.started) R.string.models_pull_resume else R.string.models_pull)) { actions.download(way.model) },
+                )
+            }
+        }
+    }
+}
+
+private val FILES_AT_WORK = setOf(Sdk.SidecarModelFileDownloading, Sdk.SidecarModelFileRemoving, Sdk.SidecarModelFileFailed)
+
+private fun PickerRoutes.way(way: NoModelWayUi): (() -> Unit)? = when (way.wayId) {
+    Sdk.SidecarNoModelWayPlans -> plans
+    Sdk.SidecarNoModelWayComputer -> computers
+    else -> null
 }
 
 /** The groups in the order they come, with what is in each. */

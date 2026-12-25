@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">أرسل الآن لتوجيهه</string>
     <string name="bot_run_stop">إيقاف</string>
     <string name="bot_run_stop_asking_away">التوقف عن السؤال في هذه الجلسة</string>
+    <string name="bot_run_stop_charged">إذا أوقفت إجابة، فقد يكملها النموذج مع ذلك، وتدفع مقابل كل ما يكتبه.</string>
     <string name="bot_run_stopped">تم الإيقاف</string>
     <string name="bot_run_thinking">التفكير</string>
     <string name="bot_run_this_device">هذا الجهاز</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">فعّل «الموقع الجغرافي» في إعدادات النظام حتى تتمكن التطبيقات من استقبال الموقع.</string>
     <string name="mock_location_step_select_app">في خيارات المطوّرين، انقر على «اختيار تطبيق الموقع الوهمي» ثم اختر URnetwork.</string>
     <string name="mock_location_waiting_for_provider">في انتظار موقع مزود الخدمة</string>
+    <string name="model_none_computer">استخدام جهاز كمبيوتر آخر من أجهزتك</string>
+    <string name="model_none_download">تنزيل نموذج إلى هذا الجهاز</string>
+    <string name="model_none_network_rules">لا تسمح قواعد شبكتك بأي من نماذج URnetwork.</string>
+    <string name="model_none_own_settings">لا تسمح إعداداتك بأي من نماذج URnetwork.</string>
+    <string name="model_none_plans">ربط اشتراكك أو مفتاح مزوّدك الخاص</string>
+    <string name="model_none_unread">تتعذّر قراءة نماذج URnetwork الآن. حاول مرة أخرى لاحقًا.</string>
+    <string name="model_none_ways">ما يمكنك استخدامه الآن:</string>
+    <string name="model_none_yet">لا تقدّم URnetwork نماذج خاصة بها حتى الآن.</string>
     <string name="model_tier_enterprise">خصوصية للمؤسسات</string>
     <string name="model_tier_light">خصوصية خفيفة</string>
     <string name="model_tier_not_private">غير خاص</string>

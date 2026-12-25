@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">اکنون بفرست تا مسیر را تغییر دهد</string>
     <string name="bot_run_stop">توقف</string>
     <string name="bot_run_stop_asking_away">دیگر در این نشست نپرس</string>
+    <string name="bot_run_stop_charged">اگر پاسخی را متوقف کنید، ممکن است مدل باز هم آن را تمام کند و شما هزینهٔ همهٔ آنچه می‌نویسد را می‌پردازید.</string>
     <string name="bot_run_stopped">متوقف شد</string>
     <string name="bot_run_thinking">در حال فکر</string>
     <string name="bot_run_this_device">این دستگاه</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">«مکان» را در تنظیمات سیستم روشن کنید تا برنامه‌ها بتوانند مکان را دریافت کنند.</string>
     <string name="mock_location_step_select_app">در گزینه‌های برنامه‌نویسان، روی «انتخاب برنامهٔ مکان ساختگی» بزنید و URnetwork را انتخاب کنید.</string>
     <string name="mock_location_waiting_for_provider">در انتظار مکان ارائه‌دهنده</string>
+    <string name="model_none_computer">استفاده از رایانهٔ دیگر خودتان</string>
+    <string name="model_none_download">دانلود یک مدل در این دستگاه</string>
+    <string name="model_none_network_rules">قوانین شبکهٔ شما هیچ‌یک از مدل‌های URnetwork را مجاز نمی‌دانند.</string>
+    <string name="model_none_own_settings">تنظیمات خودتان هیچ‌یک از مدل‌های URnetwork را مجاز نمی‌دانند.</string>
+    <string name="model_none_plans">اتصال اشتراک یا کلید ارائه‌دهندهٔ خودتان</string>
+    <string name="model_none_unread">اکنون نمی‌توان مدل‌های URnetwork را خواند. بعداً دوباره امتحان کنید.</string>
+    <string name="model_none_ways">آنچه اکنون می‌توانید استفاده کنید:</string>
+    <string name="model_none_yet">URnetwork هنوز مدلی از خودش ارائه نمی‌دهد.</string>
     <string name="model_tier_enterprise">حریم خصوصی سازمانی</string>
     <string name="model_tier_light">حریم خصوصی سبک</string>
     <string name="model_tier_not_private">غیرخصوصی</string>

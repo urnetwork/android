@@ -159,6 +159,7 @@ import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
+import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
@@ -2061,6 +2062,7 @@ fun MainNavContent(
                             google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
                             key = if (sidecarShell) navController::openProviderKey else null,
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
+                            computers = if (sidecarShell) ({ navController.navigate(BotHarnessesRoute()) }) else null,
                             tiers = { navController.navigate(Route.BotModelTiers) },
                             session = { offer = it },
                         ),

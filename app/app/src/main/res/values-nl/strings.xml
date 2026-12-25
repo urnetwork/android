@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Nu sturen om bij te sturen</string>
     <string name="bot_run_stop">Stoppen</string>
     <string name="bot_run_stop_asking_away">Niet meer vragen in deze sessie</string>
+    <string name="bot_run_stop_charged">Als je een antwoord stopt, kan het model het toch afmaken, en je betaalt voor alles wat het schrijft.</string>
     <string name="bot_run_stopped">Gestopt</string>
     <string name="bot_run_thinking">Denkt na</string>
     <string name="bot_run_this_device">Dit apparaat</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Zet “Locatie” aan in de systeeminstellingen zodat apps de locatie kunnen ontvangen.</string>
     <string name="mock_location_step_select_app">Tik in de opties voor ontwikkelaars op “App voor neplocaties selecteren” en kies URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Wachten op een providerlocatie</string>
+    <string name="model_none_computer">Een andere computer van jou gebruiken</string>
+    <string name="model_none_download">Een model op dit apparaat downloaden</string>
+    <string name="model_none_network_rules">De regels van je netwerk staan geen enkel model van URnetwork toe.</string>
+    <string name="model_none_own_settings">Je eigen instellingen staan geen enkel model van URnetwork toe.</string>
+    <string name="model_none_plans">Je eigen abonnement of providersleutel verbinden</string>
+    <string name="model_none_unread">De modellen van URnetwork kunnen nu niet worden gelezen. Probeer het later opnieuw.</string>
+    <string name="model_none_ways">Dit kun je nu gebruiken:</string>
+    <string name="model_none_yet">URnetwork biedt nog geen eigen modellen aan.</string>
     <string name="model_tier_enterprise">Zakelijke privacy</string>
     <string name="model_tier_light">Lichte privacy</string>
     <string name="model_tier_not_private">Niet privé</string>

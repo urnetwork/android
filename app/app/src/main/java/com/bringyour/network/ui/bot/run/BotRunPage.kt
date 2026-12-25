@@ -69,6 +69,9 @@ import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.NoModelWayRow
+import com.bringyour.network.ui.bot.models.noModelWords
 import com.bringyour.network.ui.bot.programs.count
 import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -127,9 +130,11 @@ internal class BotRunRoutes(
     val details: (() -> Unit)? = null,
     // the page of one of the person's own provider keys
     val key: ((key: String) -> Unit)? = null,
+    // where a plan or a provider key is connected
+    val plans: (() -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans)
 }
 
 /** What the person does with the run itself. */
@@ -211,7 +216,7 @@ internal fun BotRunFrame(
                     }
                 }
             }
-            BotRunFoot(ui, takesMessage((ui?.read ?: pageReadOf(host)).shown.body), thread, draft, onDraft, actions)
+            BotRunFoot(ui, takesMessage((ui?.read ?: pageReadOf(host)).shown.body), thread, draft, onDraft, actions, routes)
         },
     ) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
 }
@@ -521,6 +526,7 @@ internal fun BotWaitingToGo(thread: BotThreadUi) = (thread.steering + thread.fol
 @Composable
 private fun BotRunFoot(
     ui: BotRunUi?, takesMessage: Boolean, thread: BotThreadUi?, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotRunActions,
+    routes: BotRunRoutes,
 ) {
     if (thread?.follow == Sdk.SidecarThreadReconnecting) KitStaleLine(stringResource(R.string.sidecar_state_offline))
     ui?.notice?.let { notice ->
@@ -539,6 +545,7 @@ private fun BotRunFoot(
         val words = stringResource(R.string.bot_session_go_on)
         KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
     }
+    ui?.noModel?.let { BotRunNoModel(it, routes) }
     ui?.model?.let { BotRunHold(it, actions) }
     if (thread != null) BotWaitingToGo(thread)
     ui?.commands?.forEach { command ->
@@ -548,6 +555,7 @@ private fun BotRunFoot(
     val placeholder = if (name.isEmpty()) stringResource(R.string.bot_run_placeholder) else stringResource(R.string.bot_run_reply_to, name)
     if (0 < (ui?.draftOverByteCount ?: 0)) KitNote(stringResource(R.string.bot_run_too_long))
     if (!takesMessage && draft.text.isEmpty()) return
+    if (ui?.canStop == true && ui.model?.stopCharged == true) KitNote(stringResource(R.string.bot_run_stop_charged))
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             BotComposer(
@@ -563,6 +571,24 @@ private fun BotRunFoot(
         }
         if (more.isNotEmpty()) KitMenuButton(more, stringResource(R.string.bot_run_stop))
     }
+}
+
+/** Why the person has no model, and the pages that give them one. What they write stays in the field under it. */
+@Composable
+private fun BotRunNoModel(none: NoModelUi, routes: BotRunRoutes) {
+    KitNote(stringResource(noModelWords(none.whyId)))
+    val ways = none.ways.mapNotNull { way ->
+        val open = when (way.wayId) {
+            // the list of models downloads it
+            Sdk.SidecarNoModelWayDownload -> routes.models
+            Sdk.SidecarNoModelWayPlans -> routes.plans
+            Sdk.SidecarNoModelWayComputer -> routes.harnesses
+            else -> null
+        }
+        open?.let { way to it }
+    }
+    if (ways.isNotEmpty()) KitNote(stringResource(R.string.model_none_ways))
+    ways.forEach { (way, open) -> NoModelWayRow(way, onOpen = open) }
 }
 
 /** Why the chosen model can't be sent to, with this device's own beside it where there is one. */

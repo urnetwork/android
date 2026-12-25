@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Enviar agora para redirecionar</string>
     <string name="bot_run_stop">Parar</string>
     <string name="bot_run_stop_asking_away">Não perguntar mais nesta sessão</string>
+    <string name="bot_run_stop_charged">Se parar uma resposta, o modelo pode terminá-la na mesma, e paga por tudo o que ele escrever.</string>
     <string name="bot_run_stopped">Interrompido</string>
     <string name="bot_run_thinking">Raciocínio</string>
     <string name="bot_run_this_device">Este dispositivo</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Ative a «Localização» nas definições do sistema para que as aplicações possam receber a localização.</string>
     <string name="mock_location_step_select_app">Nas opções de programador, toque em «Selecionar aplicação de localização fictícia» e escolha URnetwork.</string>
     <string name="mock_location_waiting_for_provider">A aguardar a localização de um fornecedor</string>
+    <string name="model_none_computer">Usar outro dos seus computadores</string>
+    <string name="model_none_download">Transferir um modelo para este dispositivo</string>
+    <string name="model_none_network_rules">As regras da sua rede não permitem nenhum modelo da URnetwork.</string>
+    <string name="model_none_own_settings">As suas próprias definições não permitem nenhum modelo da URnetwork.</string>
+    <string name="model_none_plans">Ligar o seu próprio plano ou chave de fornecedor</string>
+    <string name="model_none_unread">De momento, não é possível ler os modelos da URnetwork. Tente novamente mais tarde.</string>
+    <string name="model_none_ways">O que pode usar agora:</string>
+    <string name="model_none_yet">A URnetwork ainda não oferece modelos próprios.</string>
     <string name="model_tier_enterprise">Privacidade empresarial</string>
     <string name="model_tier_light">Privacidade ligeira</string>
     <string name="model_tier_not_private">Não privado</string>

@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Отправить сейчас, чтобы скорректировать</string>
     <string name="bot_run_stop">Остановить</string>
     <string name="bot_run_stop_asking_away">Больше не спрашивать в этом сеансе</string>
+    <string name="bot_run_stop_charged">Если остановить ответ, модель всё равно может его дописать, и вы заплатите за всё, что она напишет.</string>
     <string name="bot_run_stopped">Остановлено</string>
     <string name="bot_run_thinking">Размышления</string>
     <string name="bot_run_this_device">Это устройство</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Включите «Местоположение» в настройках системы, чтобы приложения могли получать местоположение.</string>
     <string name="mock_location_step_select_app">В параметрах разработчика нажмите «Выбрать приложение для фиктивных местоположений» и выберите URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Ожидание локации провайдера</string>
+    <string name="model_none_computer">Использовать другой ваш компьютер</string>
+    <string name="model_none_download">Скачать модель на это устройство</string>
+    <string name="model_none_network_rules">Правила вашей сети не разрешают ни одну из моделей URnetwork.</string>
+    <string name="model_none_own_settings">Ваши собственные настройки не разрешают ни одну из моделей URnetwork.</string>
+    <string name="model_none_plans">Подключить свой тариф или ключ провайдера</string>
+    <string name="model_none_unread">Сейчас не удаётся прочитать модели URnetwork. Повторите попытку позже.</string>
+    <string name="model_none_ways">Чем можно пользоваться сейчас:</string>
+    <string name="model_none_yet">URnetwork пока не предлагает собственных моделей.</string>
     <string name="model_tier_enterprise">Корпоративная конфиденциальность</string>
     <string name="model_tier_light">Лёгкая конфиденциальность</string>
     <string name="model_tier_not_private">Не конфиденциально</string>

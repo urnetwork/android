@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Envoyer maintenant pour réorienter</string>
     <string name="bot_run_stop">Arrêter</string>
     <string name="bot_run_stop_asking_away">Ne plus demander dans cette session</string>
+    <string name="bot_run_stop_charged">Si vous arrêtez une réponse, le modèle peut quand même la terminer, et vous payez tout ce qu’il écrit.</string>
     <string name="bot_run_stopped">Arrêté</string>
     <string name="bot_run_thinking">Réflexion</string>
     <string name="bot_run_this_device">Cet appareil</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Activez la « Localisation » dans les paramètres système pour que les applications puissent recevoir la position.</string>
     <string name="mock_location_step_select_app">Dans les options pour les développeurs, appuyez sur « Sélectionner l\'application de position fictive » et choisissez URnetwork.</string>
     <string name="mock_location_waiting_for_provider">En attente de l\'emplacement d\'un fournisseur</string>
+    <string name="model_none_computer">Utiliser un autre de vos ordinateurs</string>
+    <string name="model_none_download">Télécharger un modèle sur cet appareil</string>
+    <string name="model_none_network_rules">Les règles de votre réseau n’autorisent aucun modèle d’URnetwork.</string>
+    <string name="model_none_own_settings">Vos propres réglages n’autorisent aucun modèle d’URnetwork.</string>
+    <string name="model_none_plans">Connecter votre propre forfait ou clé de fournisseur</string>
+    <string name="model_none_unread">Les modèles d’URnetwork ne peuvent pas être lus pour le moment. Réessayez plus tard.</string>
+    <string name="model_none_ways">Ce que vous pouvez utiliser dès maintenant :</string>
+    <string name="model_none_yet">URnetwork ne propose pas encore ses propres modèles.</string>
     <string name="model_tier_enterprise">Confidentialité d’entreprise</string>
     <string name="model_tier_light">Confidentialité légère</string>
     <string name="model_tier_not_private">Non privé</string>

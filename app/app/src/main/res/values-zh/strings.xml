@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">立即发送以调整方向</string>
     <string name="bot_run_stop">停止</string>
     <string name="bot_run_stop_asking_away">在此会话中不再询问</string>
+    <string name="bot_run_stop_charged">即使停止回答，模型仍可能把它写完，你需要为它写出的全部内容付费。</string>
     <string name="bot_run_stopped">已停止</string>
     <string name="bot_run_thinking">思考</string>
     <string name="bot_run_this_device">此设备</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">在系统设置中开启“位置信息”，以便应用能够接收位置。</string>
     <string name="mock_location_step_select_app">在开发者选项中，点按“选择模拟位置信息应用”，然后选择 URnetwork。</string>
     <string name="mock_location_waiting_for_provider">正在等待提供商位置</string>
+    <string name="model_none_computer">使用你的另一台电脑</string>
+    <string name="model_none_download">将模型下载到此设备</string>
+    <string name="model_none_network_rules">你的网络规则不允许使用 URnetwork 的任何模型。</string>
+    <string name="model_none_own_settings">你自己的设置不允许使用 URnetwork 的任何模型。</string>
+    <string name="model_none_plans">连接你自己的套餐或提供商密钥</string>
+    <string name="model_none_unread">目前无法读取 URnetwork 的模型。请稍后再试。</string>
+    <string name="model_none_ways">你现在可以使用：</string>
+    <string name="model_none_yet">URnetwork 目前还没有提供自己的模型。</string>
     <string name="model_tier_enterprise">企业级隐私</string>
     <string name="model_tier_light">轻度隐私</string>
     <string name="model_tier_not_private">不私密</string>

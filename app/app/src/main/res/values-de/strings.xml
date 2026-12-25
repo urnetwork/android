@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Jetzt senden, um umzusteuern</string>
     <string name="bot_run_stop">Anhalten</string>
     <string name="bot_run_stop_asking_away">In dieser Sitzung nicht mehr fragen</string>
+    <string name="bot_run_stop_charged">Wenn du eine Antwort anhältst, schreibt das Modell sie vielleicht trotzdem zu Ende, und du zahlst für alles, was es schreibt.</string>
     <string name="bot_run_stopped">Angehalten</string>
     <string name="bot_run_thinking">Denkt nach</string>
     <string name="bot_run_this_device">Dieses Gerät</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Aktiviere „Standort“ in den Systemeinstellungen, damit Apps den Standort empfangen können.</string>
     <string name="mock_location_step_select_app">Tippe in den Entwickleroptionen auf „App für simulierte Standorte auswählen“ und wähle URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Warten auf einen Anbieter-Standort</string>
+    <string name="model_none_computer">Einen anderen deiner Computer nutzen</string>
+    <string name="model_none_download">Ein Modell auf dieses Gerät laden</string>
+    <string name="model_none_network_rules">Die Regeln deines Netzwerks lassen kein Modell von URnetwork zu.</string>
+    <string name="model_none_own_settings">Deine eigenen Einstellungen lassen kein Modell von URnetwork zu.</string>
+    <string name="model_none_plans">Eigenes Abo oder eigenen Anbieterschlüssel verbinden</string>
+    <string name="model_none_unread">Die Modelle von URnetwork können gerade nicht gelesen werden. Versuch es später noch einmal.</string>
+    <string name="model_none_ways">Das kannst du jetzt nutzen:</string>
+    <string name="model_none_yet">URnetwork bietet noch keine eigenen Modelle an.</string>
     <string name="model_tier_enterprise">Datenschutz für Firmen</string>
     <string name="model_tier_light">Leichter Datenschutz</string>
     <string name="model_tier_not_private">Nicht privat</string>

@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">ส่งตอนนี้เพื่อเปลี่ยนทิศทาง</string>
     <string name="bot_run_stop">หยุด</string>
     <string name="bot_run_stop_asking_away">หยุดถามในเซสชันนี้</string>
+    <string name="bot_run_stop_charged">ถ้าคุณหยุดคำตอบ โมเดลอาจยังเขียนต่อจนจบ และคุณจ่ายสำหรับทุกอย่างที่โมเดลเขียน</string>
     <string name="bot_run_stopped">หยุดแล้ว</string>
     <string name="bot_run_thinking">กำลังคิด</string>
     <string name="bot_run_this_device">อุปกรณ์นี้</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">เปิด “ตำแหน่ง” ในการตั้งค่าระบบเพื่อให้แอปรับตำแหน่งได้</string>
     <string name="mock_location_step_select_app">ในตัวเลือกสำหรับนักพัฒนาแอป ให้แตะ “เลือกแอปจำลองตำแหน่ง” แล้วเลือก URnetwork</string>
     <string name="mock_location_waiting_for_provider">กำลังรอตำแหน่งผู้ให้บริการ</string>
+    <string name="model_none_computer">ใช้คอมพิวเตอร์เครื่องอื่นของคุณ</string>
+    <string name="model_none_download">ดาวน์โหลดโมเดลลงในอุปกรณ์นี้</string>
+    <string name="model_none_network_rules">กฎของเครือข่ายของคุณไม่อนุญาตโมเดลใดของ URnetwork เลย</string>
+    <string name="model_none_own_settings">การตั้งค่าของคุณเองไม่อนุญาตโมเดลใดของ URnetwork เลย</string>
+    <string name="model_none_plans">เชื่อมต่อแพ็กเกจหรือคีย์ผู้ให้บริการของคุณเอง</string>
+    <string name="model_none_unread">ตอนนี้อ่านโมเดลของ URnetwork ไม่ได้ ลองอีกครั้งในภายหลัง</string>
+    <string name="model_none_ways">สิ่งที่คุณใช้ได้ตอนนี้:</string>
+    <string name="model_none_yet">URnetwork ยังไม่มีโมเดลของตัวเองให้ใช้</string>
     <string name="model_tier_enterprise">ความเป็นส่วนตัวระดับองค์กร</string>
     <string name="model_tier_light">ความเป็นส่วนตัวแบบเบา</string>
     <string name="model_tier_not_private">ไม่เป็นส่วนตัว</string>

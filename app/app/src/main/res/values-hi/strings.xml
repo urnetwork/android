@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">दिशा बदलने के लिए अभी भेजें</string>
     <string name="bot_run_stop">रोकें</string>
     <string name="bot_run_stop_asking_away">इस सत्र में आगे न पूछें</string>
+    <string name="bot_run_stop_charged">अगर आप जवाब को रोकते हैं, तब भी मॉडल उसे पूरा कर सकता है, और आप उसके लिखे पूरे टेक्स्ट का भुगतान करते हैं।</string>
     <string name="bot_run_stopped">रोका गया</string>
     <string name="bot_run_thinking">सोच रहा है</string>
     <string name="bot_run_this_device">यह डिवाइस</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">सिस्टम सेटिंग में “जगह की जानकारी” चालू करें ताकि ऐप्लिकेशन को स्थान मिल सके।</string>
     <string name="mock_location_step_select_app">डेवलपर विकल्प में, “मॉक लोकेशन ऐप चुनें” पर टैप करें और URnetwork चुनें।</string>
     <string name="mock_location_waiting_for_provider">प्रदाता के स्थान की प्रतीक्षा हो रही है</string>
+    <string name="model_none_computer">अपने किसी दूसरे कंप्यूटर का इस्तेमाल करें</string>
+    <string name="model_none_download">इस डिवाइस पर एक मॉडल डाउनलोड करें</string>
+    <string name="model_none_network_rules">आपके नेटवर्क के नियम URnetwork के किसी भी मॉडल की अनुमति नहीं देते।</string>
+    <string name="model_none_own_settings">आपकी अपनी सेटिंग URnetwork के किसी भी मॉडल की अनुमति नहीं देतीं।</string>
+    <string name="model_none_plans">अपना प्लान या प्रदाता कुंजी कनेक्ट करें</string>
+    <string name="model_none_unread">URnetwork के मॉडल अभी पढ़े नहीं जा सकते। बाद में फिर से कोशिश करें।</string>
+    <string name="model_none_ways">आप अभी इनका इस्तेमाल कर सकते हैं:</string>
+    <string name="model_none_yet">URnetwork के पास अभी अपना कोई मॉडल नहीं है।</string>
     <string name="model_tier_enterprise">एंटरप्राइज़ निजता</string>
     <string name="model_tier_light">हल्की निजता</string>
     <string name="model_tier_not_private">निजी नहीं</string>

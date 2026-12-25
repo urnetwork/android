@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">今すぐ送信して方向を変える</string>
     <string name="bot_run_stop">停止</string>
     <string name="bot_run_stop_asking_away">このセッションでは今後確認しない</string>
+    <string name="bot_run_stop_charged">回答を停止しても、モデルが最後まで書き終えることがあり、書かれた分はすべて課金されます。</string>
     <string name="bot_run_stopped">停止しました</string>
     <string name="bot_run_thinking">思考</string>
     <string name="bot_run_this_device">このデバイス</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">アプリが位置情報を受け取れるように、システム設定で「位置情報」をオンにします。</string>
     <string name="mock_location_step_select_app">開発者向けオプションで「仮の現在地情報アプリを選択」をタップし、URnetwork を選択します。</string>
     <string name="mock_location_waiting_for_provider">プロバイダーの場所を待っています</string>
+    <string name="model_none_computer">ご自身の別のコンピューターを使う</string>
+    <string name="model_none_download">このデバイスにモデルをダウンロード</string>
+    <string name="model_none_network_rules">ネットワークのルールにより、URnetwork のモデルはどれも使えません。</string>
+    <string name="model_none_own_settings">ご自身の設定により、URnetwork のモデルはどれも使えません。</string>
+    <string name="model_none_plans">ご自身のプランまたはプロバイダーのキーを接続</string>
+    <string name="model_none_unread">現在 URnetwork のモデルを読み取れません。後でもう一度お試しください。</string>
+    <string name="model_none_ways">今使えるもの：</string>
+    <string name="model_none_yet">URnetwork 自身のモデルはまだ提供されていません。</string>
     <string name="model_tier_enterprise">企業レベルのプライバシー</string>
     <string name="model_tier_light">軽めのプライバシー</string>
     <string name="model_tier_not_private">プライバシーなし</string>

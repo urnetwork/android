@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Gửi ngay để điều hướng</string>
     <string name="bot_run_stop">Dừng</string>
     <string name="bot_run_stop_asking_away">Không hỏi lại trong phiên này</string>
+    <string name="bot_run_stop_charged">Nếu bạn dừng một câu trả lời, mô hình vẫn có thể viết xong, và bạn trả tiền cho mọi thứ nó viết.</string>
     <string name="bot_run_stopped">Đã dừng</string>
     <string name="bot_run_thinking">Suy nghĩ</string>
     <string name="bot_run_this_device">Thiết bị này</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Bật “Vị trí” trong cài đặt hệ thống để các ứng dụng có thể nhận vị trí.</string>
     <string name="mock_location_step_select_app">Trong tùy chọn cho nhà phát triển, nhấn vào “Chọn ứng dụng vị trí mô phỏng” rồi chọn URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Đang chờ vị trí nhà cung cấp</string>
+    <string name="model_none_computer">Dùng máy tính khác của bạn</string>
+    <string name="model_none_download">Tải một mô hình về thiết bị này</string>
+    <string name="model_none_network_rules">Quy tắc của mạng không cho phép mô hình nào của URnetwork.</string>
+    <string name="model_none_own_settings">Cài đặt của chính bạn không cho phép mô hình nào của URnetwork.</string>
+    <string name="model_none_plans">Kết nối gói hoặc khóa nhà cung cấp của riêng bạn</string>
+    <string name="model_none_unread">Hiện không đọc được các mô hình của URnetwork. Hãy thử lại sau.</string>
+    <string name="model_none_ways">Những gì bạn có thể dùng ngay:</string>
+    <string name="model_none_yet">URnetwork chưa có mô hình nào của riêng mình.</string>
     <string name="model_tier_enterprise">Riêng tư doanh nghiệp</string>
     <string name="model_tier_light">Riêng tư nhẹ</string>
     <string name="model_tier_not_private">Không riêng tư</string>

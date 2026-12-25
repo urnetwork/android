@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Tuma sasa ili kuelekeza</string>
     <string name="bot_run_stop">Simamisha</string>
     <string name="bot_run_stop_asking_away">Usiulize tena katika kipindi hiki</string>
+    <string name="bot_run_stop_charged">Ukisimamisha jibu, modeli bado inaweza kulimaliza, na unalipia kila inachoandika.</string>
     <string name="bot_run_stopped">Imesimamishwa</string>
     <string name="bot_run_thinking">Inafikiri</string>
     <string name="bot_run_this_device">Kifaa hiki</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Washa “Mahali” katika mipangilio ya mfumo ili programu ziweze kupokea mahali.</string>
     <string name="mock_location_step_select_app">Katika chaguo za wasanidi programu, gusa “Chagua programu ya kuiga mahali” kisha uchague URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Inasubiri mahali pa mtoa huduma</string>
+    <string name="model_none_computer">Tumia kompyuta yako nyingine</string>
+    <string name="model_none_download">Pakua modeli kwenye kifaa hiki</string>
+    <string name="model_none_network_rules">Kanuni za mtandao wako haziruhusu modeli yoyote ya URnetwork.</string>
+    <string name="model_none_own_settings">Mipangilio yako mwenyewe hairuhusu modeli yoyote ya URnetwork.</string>
+    <string name="model_none_plans">Unganisha mpango wako au ufunguo wako wa mtoa huduma</string>
+    <string name="model_none_unread">Modeli za URnetwork haziwezi kusomwa sasa hivi. Jaribu tena baadaye.</string>
+    <string name="model_none_ways">Unachoweza kutumia sasa:</string>
+    <string name="model_none_yet">URnetwork bado haina modeli zake yenyewe za kutoa.</string>
     <string name="model_tier_enterprise">Faragha ya kampuni</string>
     <string name="model_tier_light">Faragha nyepesi</string>
     <string name="model_tier_not_private">Si faragha</string>

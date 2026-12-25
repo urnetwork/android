@@ -93,6 +93,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
         amplifiers = { agentId -> navigate(BotProgramsPage.Amplifiers(agentId)) },
         fallback = { navigate(BotRunFallbackRoute) },
         key = { openProviderKey(it) },
+        plans = { navigate(Route.Plans) },
     ),
     privacy = openPrivacy,
     sessions = { words -> navigate(BotSessionListRoute(words)) },

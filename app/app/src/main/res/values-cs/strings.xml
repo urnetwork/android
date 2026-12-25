@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Odeslat hned a usměrnit</string>
     <string name="bot_run_stop">Zastavit</string>
     <string name="bot_run_stop_asking_away">V této relaci se už neptat</string>
+    <string name="bot_run_stop_charged">Když odpověď zastavíte, model ji přesto může dokončit a zaplatíte za vše, co napíše.</string>
     <string name="bot_run_stopped">Zastaveno</string>
     <string name="bot_run_thinking">Přemýšlení</string>
     <string name="bot_run_this_device">Toto zařízení</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">V nastavení systému zapněte funkci „Poloha“, aby aplikace mohly polohu přijímat.</string>
     <string name="mock_location_step_select_app">V možnostech pro vývojáře klepněte na „Vybrat aplikaci pro simulovanou polohu“ a zvolte URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Čeká se na polohu poskytovatele</string>
+    <string name="model_none_computer">Použít jiný z vašich počítačů</string>
+    <string name="model_none_download">Stáhnout model do tohoto zařízení</string>
+    <string name="model_none_network_rules">Pravidla vaší sítě nepovolují žádný z modelů URnetwork.</string>
+    <string name="model_none_own_settings">Vaše vlastní nastavení nepovoluje žádný z modelů URnetwork.</string>
+    <string name="model_none_plans">Připojit vlastní předplatné nebo klíč poskytovatele</string>
+    <string name="model_none_unread">Modely URnetwork teď nelze načíst. Zkuste to později.</string>
+    <string name="model_none_ways">Co můžete používat už teď:</string>
+    <string name="model_none_yet">URnetwork zatím nenabízí žádné vlastní modely.</string>
     <string name="model_tier_enterprise">Firemní soukromí</string>
     <string name="model_tier_light">Lehčí soukromí</string>
     <string name="model_tier_not_private">Bez soukromí</string>

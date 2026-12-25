@@ -29,8 +29,11 @@ import com.bringyour.network.ui.bot.models.ModelSettingsActions
 import com.bringyour.network.ui.bot.models.ModelSettingsFrame
 import com.bringyour.network.ui.bot.models.ModelSettingsUi
 import com.bringyour.network.ui.bot.models.ModelTagUi
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.NoModelWayUi
 import com.bringyour.network.ui.bot.models.PickerActions
 import com.bringyour.network.ui.bot.models.PickerFrame
+import com.bringyour.network.ui.bot.models.PickerRoutes
 import com.bringyour.network.ui.bot.models.PickerUi
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.PageRead
@@ -123,6 +126,18 @@ class ModelsScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("Retry").assertIsDisplayed()
     }
 
+    /** In the list's place, without the words of an empty list or of an error. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWithoutAModel() {
+        val routes = PickerRoutes(plans = {}, computers = {})
+        draw("models-none") { PickerFrame(PickerUi(PageRead(kitShown("empty", "", false)), task = Sdk.SidecarModelTaskChat, noModel = noModelSample), NoPickerActions, onBack = {}, routes = routes) }
+        for (words in listOf("URnetwork has no models of its own to offer yet.", "What you can use now:", "Download a model to this device", "Download", "Use another of your computers")) {
+            compose.onNodeWithText(words).assertIsDisplayed()
+        }
+        compose.onNodeWithText("Chat").assertDoesNotExist()
+    }
+
     private fun picker(name: String, ui: PickerUi, host: SidecarHostState = SidecarHostState.Online) =
         draw(name) { PickerFrame(ui, NoPickerActions, onBack = {}, host = host) }
 
@@ -136,6 +151,14 @@ class ModelsScreenshotTest : ScreenshotTest() {
     }
 
     private companion object {
+        val noModelSample = NoModelUi(
+            Sdk.SidecarNoModelNoneYet,
+            listOf(
+                NoModelWayUi(Sdk.SidecarNoModelWayDownload, "local-gemma-4-e4b", "Gemma 4 E4B", 3_200_000_000),
+                NoModelWayUi(Sdk.SidecarNoModelWayPlans),
+                NoModelWayUi(Sdk.SidecarNoModelWayComputer),
+            ),
+        )
         val local = ModelRowUi(
             "gemma", "r1", Sdk.SidecarModelGroupEnterprise, "Gemma 4 27B", Sdk.SidecarModelTierEnterprise, listOf("local-gemma-4-27b"), local = true, free = true, picked = true,
             tag = ModelTagUi(Sdk.SidecarModelTagMeasured, "1×"), whyId = Sdk.SidecarModelWhyBest, rank = 1,

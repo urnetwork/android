@@ -1215,6 +1215,7 @@
     <string name="bot_run_steer">Send now to steer</string>
     <string name="bot_run_stop">Stop</string>
     <string name="bot_run_stop_asking_away">Stop asking in this session</string>
+    <string name="bot_run_stop_charged">If you stop an answer, the model may still finish it, and you pay for all it writes.</string>
     <string name="bot_run_stopped">Stopped</string>
     <string name="bot_run_thinking">Thinking</string>
     <string name="bot_run_this_device">This device</string>
@@ -3570,6 +3571,14 @@
     <string name="mock_location_step_location_services">Turn on Location in system settings so apps can receive the location.</string>
     <string name="mock_location_step_select_app">In developer options, tap Select mock location app and choose URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Waiting for a provider location</string>
+    <string name="model_none_computer">Use another of your computers</string>
+    <string name="model_none_download">Download a model to this device</string>
+    <string name="model_none_network_rules">Your network’s rules don’t allow any of URnetwork’s models.</string>
+    <string name="model_none_own_settings">Your own settings don’t allow any of URnetwork’s models.</string>
+    <string name="model_none_plans">Connect your own plan or provider key</string>
+    <string name="model_none_unread">URnetwork’s models can’t be read right now. Try again later.</string>
+    <string name="model_none_ways">What you can use now:</string>
+    <string name="model_none_yet">URnetwork has no models of its own to offer yet.</string>
     <string name="model_tier_enterprise">Enterprise privacy</string>
     <string name="model_tier_light">Privacy light</string>
     <string name="model_tier_not_private">Not private</string>

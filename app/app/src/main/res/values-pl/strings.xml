@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Wyślij teraz, aby pokierować</string>
     <string name="bot_run_stop">Zatrzymaj</string>
     <string name="bot_run_stop_asking_away">Nie pytaj więcej w tej sesji</string>
+    <string name="bot_run_stop_charged">Jeśli zatrzymasz odpowiedź, model może ją mimo to dokończyć, a Ty zapłacisz za wszystko, co napisze.</string>
     <string name="bot_run_stopped">Zatrzymano</string>
     <string name="bot_run_thinking">Rozumowanie</string>
     <string name="bot_run_this_device">To urządzenie</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Włącz w ustawieniach systemu funkcję „Lokalizacja”, aby aplikacje mogły odbierać lokalizację.</string>
     <string name="mock_location_step_select_app">W opcjach programisty kliknij „Wybierz aplikację do symulowania lokalizacji” i wybierz URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Oczekiwanie na lokalizację dostawcy</string>
+    <string name="model_none_computer">Użyj innego ze swoich komputerów</string>
+    <string name="model_none_download">Pobierz model na to urządzenie</string>
+    <string name="model_none_network_rules">Reguły Twojej sieci nie zezwalają na żaden model URnetwork.</string>
+    <string name="model_none_own_settings">Twoje własne ustawienia nie zezwalają na żaden model URnetwork.</string>
+    <string name="model_none_plans">Połącz własny abonament lub klucz dostawcy</string>
+    <string name="model_none_unread">Nie można teraz odczytać modeli URnetwork. Spróbuj ponownie później.</string>
+    <string name="model_none_ways">Z czego możesz korzystać teraz:</string>
+    <string name="model_none_yet">URnetwork nie oferuje jeszcze własnych modeli.</string>
     <string name="model_tier_enterprise">Prywatność firmowa</string>
     <string name="model_tier_light">Lekka prywatność</string>
     <string name="model_tier_not_private">Bez prywatności</string>

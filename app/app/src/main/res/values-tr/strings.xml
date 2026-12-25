@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Yönlendirmek için şimdi gönder</string>
     <string name="bot_run_stop">Durdur</string>
     <string name="bot_run_stop_asking_away">Bu oturumda artık sorma</string>
+    <string name="bot_run_stop_charged">Bir yanıtı durdursanız bile model onu tamamlayabilir ve yazdığı her şey için ödeme yaparsınız.</string>
     <string name="bot_run_stopped">Durduruldu</string>
     <string name="bot_run_thinking">Düşünme</string>
     <string name="bot_run_this_device">Bu cihaz</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Uygulamaların konumu alabilmesi için sistem ayarlarından “Konum” seçeneğini açın.</string>
     <string name="mock_location_step_select_app">Geliştirici seçeneklerinde “Sahte konum uygulamasını seçin” öğesine dokunun ve URnetwork\'ü seçin.</string>
     <string name="mock_location_waiting_for_provider">Sağlayıcı konumu bekleniyor</string>
+    <string name="model_none_computer">Başka bir bilgisayarınızı kullanın</string>
+    <string name="model_none_download">Bu cihaza bir model indir</string>
+    <string name="model_none_network_rules">Ağınızın kuralları URnetwork modellerinin hiçbirine izin vermiyor.</string>
+    <string name="model_none_own_settings">Kendi ayarlarınız URnetwork modellerinin hiçbirine izin vermiyor.</string>
+    <string name="model_none_plans">Kendi planınızı veya sağlayıcı anahtarınızı bağlayın</string>
+    <string name="model_none_unread">URnetwork modelleri şu anda okunamıyor. Daha sonra tekrar deneyin.</string>
+    <string name="model_none_ways">Şimdi kullanabilecekleriniz:</string>
+    <string name="model_none_yet">URnetwork henüz kendi modellerini sunmuyor.</string>
     <string name="model_tier_enterprise">Kurumsal gizlilik</string>
     <string name="model_tier_light">Hafif gizlilik</string>
     <string name="model_tier_not_private">Gizli değil</string>

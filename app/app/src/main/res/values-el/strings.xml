@@ -1172,6 +1172,7 @@
     <string name="bot_run_steer">Αποστολή τώρα για καθοδήγηση</string>
     <string name="bot_run_stop">Διακοπή</string>
     <string name="bot_run_stop_asking_away">Να μη γίνεται πια ερώτηση σε αυτή τη συνεδρία</string>
+    <string name="bot_run_stop_charged">Αν σταματήσετε μια απάντηση, το μοντέλο μπορεί να την ολοκληρώσει ούτως ή άλλως και πληρώνετε για όλα όσα γράφει.</string>
     <string name="bot_run_stopped">Διακόπηκε</string>
     <string name="bot_run_thinking">Σκέψη</string>
     <string name="bot_run_this_device">Αυτή η συσκευή</string>
@@ -3518,6 +3519,14 @@
     <string name="mock_location_step_location_services">Ενεργοποιήστε την «Τοποθεσία» στις ρυθμίσεις συστήματος, ώστε οι εφαρμογές να λαμβάνουν την τοποθεσία.</string>
     <string name="mock_location_step_select_app">Στις επιλογές προγραμματιστή, πατήστε «Επιλογή εφαρμογής εικονικής τοποθεσίας» και επιλέξτε URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Αναμονή για τοποθεσία παρόχου</string>
+    <string name="model_none_computer">Χρήση άλλου υπολογιστή σας</string>
+    <string name="model_none_download">Λήψη μοντέλου σε αυτή τη συσκευή</string>
+    <string name="model_none_network_rules">Οι κανόνες του δικτύου σας δεν επιτρέπουν κανένα μοντέλο του URnetwork.</string>
+    <string name="model_none_own_settings">Οι δικές σας ρυθμίσεις δεν επιτρέπουν κανένα μοντέλο του URnetwork.</string>
+    <string name="model_none_plans">Σύνδεση δικής σας συνδρομής ή κλειδιού παρόχου</string>
+    <string name="model_none_unread">Τα μοντέλα του URnetwork δεν μπορούν να διαβαστούν τώρα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="model_none_ways">Τι μπορείτε να χρησιμοποιήσετε τώρα:</string>
+    <string name="model_none_yet">Το URnetwork δεν προσφέρει ακόμη δικά του μοντέλα.</string>
     <string name="model_tier_enterprise">Εταιρικό απόρρητο</string>
     <string name="model_tier_light">Ελαφρύ απόρρητο</string>
     <string name="model_tier_not_private">Όχι ιδιωτικό</string>
