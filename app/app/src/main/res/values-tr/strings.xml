@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Kimliğinizi doğrulayarak onayları kesinleştirmek için bu cihaza bir anahtar eklensin mi?</string>
     <string name="private_copies">Önceki kopyalar ve dışa aktarımlar bu değeri hâlâ içerebilir.</string>
     <string name="private_counts">%1$d eşleşme · %2$d çalıştırma · %3$d dışa aktarma</string>
+    <string name="private_counts_more">%1$d bellek notu · %2$d ileti dizisi · %3$d diğer kayıt</string>
     <string name="private_dns_open_settings">Ağ ayarlarını aç</string>
     <string name="private_dns_strict_notice">Özel DNS, %1$s olarak ayarlanmış. Android, sorguları URnetwork üzerinden değil doğrudan oraya gönderir. Siteler yüklenmemeye başlarsa Özel DNS\'i Otomatik olarak ayarlayın.</string>
     <string name="private_erase">Sil</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Gönder</string>
     <string name="private_team_pending">Ekip bildirimleri beklemede. Henüz bildirim gönderilmedi.</string>
     <string name="private_title">Gizlilik</string>
+    <string name="private_unreached">Önceki terminal çıktıları ve günlükleri, yapıştırma arabellekleri, bildirimler, ekran görüntüleri ve yapıştırılmış kopyalar metni hâlâ içerebilir.</string>
     <string name="private_unverified">Onaylanmadı. Hiçbir şey gönderilmedi. Tekrar deneyin.</string>
     <string name="private_use_run">Bu çalıştırma için kullan</string>
     <string name="private_used_at">Son kullanım %1$s</string>

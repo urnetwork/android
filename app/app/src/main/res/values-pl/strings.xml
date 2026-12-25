@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Dodać na tym urządzeniu klucz do zatwierdzania po zweryfikowaniu Twojej tożsamości?</string>
     <string name="private_copies">Wcześniejsze kopie i eksporty mogą nadal zawierać tę wartość.</string>
     <string name="private_counts">%1$d trafień · %2$d uruchomień · %3$d eksportów</string>
+    <string name="private_counts_more">Notatki pamięci: %1$d · wątki: %2$d · inne wpisy: %3$d</string>
     <string name="private_dns_open_settings">Otwórz ustawienia sieci</string>
     <string name="private_dns_strict_notice">Prywatny DNS jest ustawiony na %1$s. Android wysyła zapytania bezpośrednio tam, zamiast przez URnetwork. Jeśli strony przestaną się ładować, ustaw Prywatny DNS na Automatyczny.</string>
     <string name="private_erase">Usuń</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Wyślij</string>
     <string name="private_team_pending">Powiadomienia dla zespołu oczekują na wysłanie. Nie wysłano jeszcze żadnego.</string>
     <string name="private_title">Prywatność</string>
+    <string name="private_unreached">Tekst mogą nadal zawierać wcześniejsze dane wyjściowe i dzienniki terminala, bufory wklejania, powiadomienia, zrzuty ekranu i wklejone kopie.</string>
     <string name="private_unverified">Nie potwierdzono. Nic nie zostało wysłane. Spróbuj ponownie.</string>
     <string name="private_use_run">Użyj w tym uruchomieniu</string>
     <string name="private_used_at">Ostatnio użyto %1$s</string>

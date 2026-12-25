@@ -2581,6 +2581,7 @@
     <string name="private_add_key_confirm">Add a key on this device to confirm approvals by verifying your identity?</string>
     <string name="private_copies">Earlier copies and exports may still contain this value.</string>
     <string name="private_counts">%1$d matches · %2$d runs · %3$d exports</string>
+    <string name="private_counts_more">%1$d memory notes · %2$d threads · %3$d other records</string>
     <string name="private_dns_open_settings">Open network settings</string>
     <string name="private_dns_strict_notice">Private DNS is set to %1$s. Android sends lookups there directly instead of through URnetwork. If sites stop loading, set Private DNS to Automatic.</string>
     <string name="private_erase">Erase</string>
@@ -2611,6 +2612,7 @@
     <string name="private_submit">Submit</string>
     <string name="private_team_pending">Team notices are pending. No notice has been sent.</string>
     <string name="private_title">Privacy</string>
+    <string name="private_unreached">Earlier terminal output and logs, paste buffers, notifications, screenshots and pasted copies may still contain the text.</string>
     <string name="private_unverified">Not confirmed. Nothing was sent. Try again.</string>
     <string name="private_use_run">Use for this run</string>
     <string name="private_used_at">Last used %1$s</string>

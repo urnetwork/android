@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Přidat do tohoto zařízení klíč pro potvrzování souhlasu po ověření vaší totožnosti?</string>
     <string name="private_copies">Dřívější kopie a exporty mohou tuto hodnotu stále obsahovat.</string>
     <string name="private_counts">%1$d shod · %2$d spuštění · %3$d exportů</string>
+    <string name="private_counts_more">%1$d poznámek v paměti · %2$d vláken · %3$d dalších záznamů</string>
     <string name="private_dns_open_settings">Otevřít nastavení sítě</string>
     <string name="private_dns_strict_notice">Soukromé DNS je nastaveno na %1$s. Android posílá dotazy přímo tam místo přes URnetwork. Pokud se weby přestanou načítat, nastavte Soukromé DNS na Automaticky.</string>
     <string name="private_erase">Vymazat</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Odeslat</string>
     <string name="private_team_pending">Oznámení pro tým čekají na odeslání. Žádné nebylo odesláno.</string>
     <string name="private_title">Soukromí</string>
+    <string name="private_unreached">Text mohou stále obsahovat dřívější výstupy a protokoly terminálu, schránky, oznámení, snímky obrazovky a vložené kopie.</string>
     <string name="private_unverified">Nepotvrzeno. Nic se neodeslalo. Zkuste to znovu.</string>
     <string name="private_use_run">Použít pro toto spuštění</string>
     <string name="private_used_at">Naposledy použito %1$s</string>

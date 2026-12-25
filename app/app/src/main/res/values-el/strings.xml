@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Να προστεθεί ένα κλειδί σε αυτήν τη συσκευή για επιβεβαίωση εγκρίσεων μετά την επαλήθευση της ταυτότητάς σας;</string>
     <string name="private_copies">Παλαιότερα αντίγραφα και εξαγωγές ενδέχεται να περιέχουν ακόμα αυτή την τιμή.</string>
     <string name="private_counts">%1$d αντιστοιχίες · %2$d εκτελέσεις · %3$d εξαγωγές</string>
+    <string name="private_counts_more">%1$d σημειώσεις μνήμης · %2$d νήματα · %3$d άλλες εγγραφές</string>
     <string name="private_dns_open_settings">Άνοιγμα ρυθμίσεων δικτύου</string>
     <string name="private_dns_strict_notice">Το Ιδιωτικό DNS έχει οριστεί σε %1$s. Το Android στέλνει τα ερωτήματα απευθείας εκεί αντί μέσω του URnetwork. Αν οι ιστότοποι σταματήσουν να φορτώνουν, ορίστε το Ιδιωτικό DNS σε Αυτόματο.</string>
     <string name="private_erase">Διαγραφή</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Υποβολή</string>
     <string name="private_team_pending">Οι ειδοποιήσεις της ομάδας εκκρεμούν. Δεν στάλθηκε καμία.</string>
     <string name="private_title">Απόρρητο</string>
+    <string name="private_unreached">Προηγούμενες έξοδοι και αρχεία καταγραφής τερματικού, πρόχειρα, ειδοποιήσεις, στιγμιότυπα οθόνης και επικολλημένα αντίγραφα ενδέχεται να περιέχουν ακόμα το κείμενο.</string>
     <string name="private_unverified">Δεν επιβεβαιώθηκε. Δεν στάλθηκε τίποτα. Δοκιμάστε ξανά.</string>
     <string name="private_use_run">Χρήση για αυτή την εκτέλεση</string>
     <string name="private_used_at">Τελευταία χρήση στις %1$s</string>

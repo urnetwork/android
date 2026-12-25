@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">เพิ่มคีย์ในอุปกรณ์นี้เพื่อยืนยันการอนุมัติด้วยการยืนยันตัวตนของคุณไหม</string>
     <string name="private_copies">สำเนาและข้อมูลที่ส่งออกก่อนหน้าอาจยังมีค่านี้อยู่</string>
     <string name="private_counts">พบ %1$d แห่ง · ทำงาน %2$d ครั้ง · ส่งออก %3$d ครั้ง</string>
+    <string name="private_counts_more">บันทึกความจำ %1$d รายการ · เธรด %2$d รายการ · ระเบียนอื่น %3$d รายการ</string>
     <string name="private_dns_open_settings">เปิดการตั้งค่าเครือข่าย</string>
     <string name="private_dns_strict_notice">DNS ส่วนตัวตั้งค่าเป็น %1$s แล้ว Android จะส่งการค้นหาไปที่นั่นโดยตรงแทนที่จะผ่าน URnetwork หากเว็บไซต์โหลดไม่ได้ ให้ตั้งค่า DNS ส่วนตัวเป็นอัตโนมัติ</string>
     <string name="private_erase">ลบ</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">ส่ง</string>
     <string name="private_team_pending">การแจ้งเตือนทีมยังค้างอยู่ ยังไม่ได้ส่งการแจ้งเตือนใด ๆ</string>
     <string name="private_title">ความเป็นส่วนตัว</string>
+    <string name="private_unreached">เอาต์พุตและบันทึกเทอร์มินัลก่อนหน้า บัฟเฟอร์การวาง การแจ้งเตือน ภาพหน้าจอ และสำเนาที่วางไว้อาจยังมีข้อความนี้อยู่</string>
     <string name="private_unverified">ยังไม่ได้ยืนยัน ไม่มีการส่งข้อมูลใดๆ โปรดลองอีกครั้ง</string>
     <string name="private_use_run">ใช้สำหรับการทำงานนี้</string>
     <string name="private_used_at">ใช้ล่าสุดเมื่อ %1$s</string>

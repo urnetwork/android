@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Ajouter une clé sur cet appareil pour confirmer les approbations en vérifiant votre identité ?</string>
     <string name="private_copies">Les copies et exports antérieurs peuvent encore contenir cette valeur.</string>
     <string name="private_counts">%1$d occurrences · %2$d exécutions · %3$d exports</string>
+    <string name="private_counts_more">%1$d notes de mémoire · %2$d fils · %3$d autres enregistrements</string>
     <string name="private_dns_open_settings">Ouvrir les paramètres réseau</string>
     <string name="private_dns_strict_notice">Le DNS privé est réglé sur %1$s. Android y envoie les requêtes directement au lieu de passer par URnetwork. Si les sites ne se chargent plus, réglez le DNS privé sur Automatique.</string>
     <string name="private_erase">Effacer</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Envoyer</string>
     <string name="private_team_pending">Les avis à l’équipe sont en attente. Aucun avis n’a été envoyé.</string>
     <string name="private_title">Confidentialité</string>
+    <string name="private_unreached">Les sorties et journaux antérieurs du terminal, les presse-papiers, les notifications, les captures d’écran et les copies collées peuvent encore contenir le texte.</string>
     <string name="private_unverified">Non confirmé. Rien n’a été envoyé. Réessayez.</string>
     <string name="private_use_run">Utiliser pour cette exécution</string>
     <string name="private_used_at">Dernière utilisation le %1$s</string>

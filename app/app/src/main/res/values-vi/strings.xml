@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Thêm khóa trên thiết bị này để xác nhận phê duyệt bằng cách xác minh danh tính của bạn?</string>
     <string name="private_copies">Các bản sao và tệp xuất trước đây có thể vẫn chứa giá trị này.</string>
     <string name="private_counts">%1$d kết quả · %2$d lượt chạy · %3$d lần xuất</string>
+    <string name="private_counts_more">%1$d ghi chú bộ nhớ · %2$d luồng · %3$d bản ghi khác</string>
     <string name="private_dns_open_settings">Mở cài đặt mạng</string>
     <string name="private_dns_strict_notice">DNS riêng tư được đặt thành %1$s. Android gửi truy vấn trực tiếp đến đó thay vì qua URnetwork. Nếu các trang web ngừng tải, hãy đặt DNS riêng tư thành Tự động.</string>
     <string name="private_erase">Xóa</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Gửi</string>
     <string name="private_team_pending">Thông báo cho nhóm đang chờ xử lý. Chưa có thông báo nào được gửi.</string>
     <string name="private_title">Quyền riêng tư</string>
+    <string name="private_unreached">Đầu ra và nhật ký terminal trước đây, bộ đệm dán, thông báo, ảnh chụp màn hình và các bản sao đã dán có thể vẫn chứa văn bản này.</string>
     <string name="private_unverified">Chưa xác nhận. Chưa gửi gì cả. Hãy thử lại.</string>
     <string name="private_use_run">Dùng cho lượt chạy này</string>
     <string name="private_used_at">Dùng lần cuối lúc %1$s</string>

@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">برای تأیید درخواست‌ها با احراز هویت شما، کلیدی به این دستگاه اضافه شود؟</string>
     <string name="private_copies">نسخه‌ها و خروجی‌های قبلی ممکن است هنوز این مقدار را داشته باشند.</string>
     <string name="private_counts">%1$d مورد · %2$d اجرا · %3$d خروجی</string>
+    <string name="private_counts_more">%1$d یادداشت حافظه · %2$d رشته · %3$d سابقهٔ دیگر</string>
     <string name="private_dns_open_settings">باز کردن تنظیمات شبکه</string>
     <string name="private_dns_strict_notice">گزینهٔ «DNS خصوصی» روی %1$s تنظیم شده است. Android درخواست‌های DNS را مستقیماً به آنجا می‌فرستد، نه از طریق URnetwork. اگر سایت‌ها دیگر باز نشدند، «DNS خصوصی» را روی «خودکار» تنظیم کنید.</string>
     <string name="private_erase">پاک کردن</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">ارسال</string>
     <string name="private_team_pending">اعلان‌های تیم در انتظار هستند. هیچ اعلانی ارسال نشده است.</string>
     <string name="private_title">حریم خصوصی</string>
+    <string name="private_unreached">ممکن است متن هنوز در خروجی‌ها و گزارش‌های قبلی پایانه، حافظه‌های چسباندن، اعلان‌ها، نماگرفت‌ها و نسخه‌های چسبانده‌شده باشد.</string>
     <string name="private_unverified">تأیید نشد. چیزی ارسال نشد. دوباره امتحان کنید.</string>
     <string name="private_use_run">استفاده برای این اجرا</string>
     <string name="private_used_at">آخرین استفاده در %1$s</string>
