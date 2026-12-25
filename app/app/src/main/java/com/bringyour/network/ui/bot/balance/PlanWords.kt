@@ -44,6 +44,7 @@ internal fun planErrorWords(errorId: String, @StringRes other: Int): Int = when 
     Sdk.SidecarComputeErrorBusy -> R.string.compute_redeem_rate_limited
     Sdk.SidecarComputeErrorMayNotBuy -> R.string.compute_may_not_buy
     Sdk.SidecarComputeErrorSalesClosed -> R.string.compute_sales_closed
+    Sdk.SidecarComputeErrorOwnStorage -> R.string.plan_own_storage
     Sdk.SidecarComputeErrorOtherStore -> R.string.compute_plan_change_there
     Sdk.SidecarComputeErrorCurrentPlan -> R.string.compute_plan_yours_already
     Sdk.SidecarComputeErrorBalanceCap -> R.string.compute_redeem_balance_cap
@@ -66,6 +67,7 @@ internal fun planErrorWords(errorId: String, @StringRes other: Int): Int = when 
 internal fun planReasonWords(reason: String): Int = when (reason) {
     Sdk.SidecarComputeReasonMayNotBuy -> R.string.compute_may_not_buy
     Sdk.SidecarComputeReasonSalesClosed, Sdk.SidecarComputeReasonNoCredits -> R.string.compute_sales_closed
+    Sdk.SidecarComputeReasonOwnStorage -> R.string.plan_own_storage
     Sdk.SidecarComputeReasonCurrentPlan -> R.string.compute_plan_yours_already
     Sdk.SidecarComputeReasonSmallerPlan -> R.string.compute_plan_larger_only
     Sdk.SidecarComputeReasonBetaBuild -> R.string.compute_plan_test_build

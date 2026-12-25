@@ -17,6 +17,7 @@ class PlanWordsTest {
         Sdk.SidecarComputeErrorGuestUnknown, Sdk.SidecarComputeErrorNoBrowser, Sdk.SidecarComputeErrorStore,
         Sdk.SidecarComputeErrorStoreMissing, Sdk.SidecarComputeErrorStorePending, Sdk.SidecarComputeErrorStoreOtherNetwork,
         Sdk.SidecarComputeErrorStoreOtherAccount, Sdk.SidecarComputeErrorStoreTwoPlans, Sdk.SidecarComputeErrorTermsChanged,
+        Sdk.SidecarComputeErrorOwnStorage,
     )
 
     @Test
@@ -25,6 +26,13 @@ class PlanWordsTest {
         words.forEach { assertNotEquals(0, it) }
         assertEquals(errors.size, words.toSet().size)
         assertEquals(7, planErrorWords("a later build's", 7))
+    }
+
+    /** Said before the press as after it: the network's storage is on the person's own devices. */
+    @Test
+    fun aPlanThatNeedsTheStorageWithUrnetworkSaysSo() {
+        assertEquals(R.string.plan_own_storage, planReasonWords(Sdk.SidecarComputeReasonOwnStorage))
+        assertEquals(R.string.plan_own_storage, planErrorWords(Sdk.SidecarComputeErrorOwnStorage, 0))
     }
 
     @Test
