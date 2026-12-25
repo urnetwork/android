@@ -180,6 +180,10 @@
     <string name="appearance_light">Φωτεινό</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Η μέθοδος σύνδεσης Apple προστέθηκε</string>
+    <string name="approval_file_again">Άνοιγμα ξανά</string>
+    <string name="approval_file_failed">Αυτό το αρχείο δεν μπορεί να εμφανιστεί, οπότε δεν μπορείτε να εγκρίνετε το μήνυμα εδώ.</string>
+    <string name="approval_file_open">Άνοιγμα</string>
+    <string name="approval_files_first">Ανοίξτε κάθε αρχείο πριν εγκρίνετε.</string>
     <string name="apps">Εφαρμογές</string>
     <string name="are_you_sure_delete_account">Είστε βέβαιοι ότι θέλετε να διαγράψετε τον λογαριασμό σας;</string>
     <string name="are_you_sure_you_want_to_remove">Είστε βέβαιοι ότι θέλετε να αφαιρέσετε το %1$s ως μέθοδο σύνδεσης;</string>

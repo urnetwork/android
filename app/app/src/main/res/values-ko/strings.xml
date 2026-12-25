@@ -180,6 +180,10 @@
     <string name="appearance_light">라이트</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple 로그인 방법이 추가되었습니다</string>
+    <string name="approval_file_again">다시 열기</string>
+    <string name="approval_file_failed">이 파일을 표시할 수 없어 여기서 메시지를 승인할 수 없습니다.</string>
+    <string name="approval_file_open">열기</string>
+    <string name="approval_files_first">승인하기 전에 각 파일을 열어 보세요.</string>
     <string name="apps">앱</string>
     <string name="are_you_sure_delete_account">정말로 계정을 삭제하시겠습니까?</string>
     <string name="are_you_sure_you_want_to_remove">%1$s을(를) 로그인 방법에서 제거하시겠습니까?</string>

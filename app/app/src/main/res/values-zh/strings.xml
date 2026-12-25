@@ -180,6 +180,10 @@
     <string name="appearance_light">浅色</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">已添加 Apple 登录方式</string>
+    <string name="approval_file_again">再次打开</string>
+    <string name="approval_file_failed">无法显示此文件，因此您无法在此批准该消息。</string>
+    <string name="approval_file_open">打开</string>
+    <string name="approval_files_first">批准前请打开每个文件。</string>
     <string name="apps">应用</string>
     <string name="are_you_sure_delete_account">您确定要删除您的账户吗？</string>
     <string name="are_you_sure_you_want_to_remove">确定要移除 %1$s 作为登录方式吗？</string>

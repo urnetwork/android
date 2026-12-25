@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.review.ApprovalFilesRows
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 
 import androidx.compose.foundation.background
@@ -442,6 +443,7 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
             color = TextOnBackground,
             fontFamily = FontFamily.Monospace,
         )
+        if (entry.state.isEmpty() && item?.answerUnsent == false) item.files?.let { ApprovalFilesRows(it) }
         when {
             entry.state.isEmpty() && item?.answerUnsent == true -> BotApprovalUnsent()
             entry.state.isEmpty() && item != null && review != null -> {
@@ -461,7 +463,8 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
                 val deciding = entry.approvalId in ui.deciding
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (BotRunScreenModel.DECISION_APPROVE in item.decisions) {
-                        OutlinedButton(enabled = !deciding, onClick = { actions.decide(entry.approvalId, approve = true) }) {
+                        val shown = item.files?.allShown != false
+                        OutlinedButton(enabled = !deciding && shown, onClick = { actions.decide(entry.approvalId, approve = true) }) {
                             Text(stringResource(id = R.string.bot_run_approve))
                         }
                     }

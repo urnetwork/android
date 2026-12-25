@@ -180,6 +180,10 @@
     <string name="appearance_light">فاتح</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">تمت إضافة طريقة تسجيل الدخول عبر Apple</string>
+    <string name="approval_file_again">فتح مرة أخرى</string>
+    <string name="approval_file_failed">لا يمكن عرض هذا الملف، لذا لا يمكنك الموافقة على الرسالة هنا.</string>
+    <string name="approval_file_open">فتح</string>
+    <string name="approval_files_first">افتح كل ملف قبل أن توافق.</string>
     <string name="apps">التطبيقات</string>
     <string name="are_you_sure_delete_account">هل أنت متأكد أنك تريد حذف حسابك؟</string>
     <string name="are_you_sure_you_want_to_remove">هل أنت متأكد أنك تريد إزالة %1$s كطريقة لتسجيل الدخول؟</string>

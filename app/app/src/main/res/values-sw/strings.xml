@@ -180,6 +180,10 @@
     <string name="appearance_light">Mwanga</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Njia ya kuingia ya Apple imeongezwa</string>
+    <string name="approval_file_again">Fungua tena</string>
+    <string name="approval_file_failed">Faili hii haiwezi kuonyeshwa, kwa hivyo huwezi kuidhinisha ujumbe hapa.</string>
+    <string name="approval_file_open">Fungua</string>
+    <string name="approval_files_first">Fungua kila faili kabla ya kuidhinisha.</string>
     <string name="apps">Programu</string>
     <string name="are_you_sure_delete_account">Una uhakika unataka kufuta akaunti yako?</string>
     <string name="are_you_sure_you_want_to_remove">Una uhakika unataka kuondoa %1$s kama njia ya kuingia?</string>

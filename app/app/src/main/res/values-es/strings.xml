@@ -180,6 +180,10 @@
     <string name="appearance_light">Claro</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Método de inicio de sesión de Apple añadido</string>
+    <string name="approval_file_again">Abrir de nuevo</string>
+    <string name="approval_file_failed">Este archivo no se puede mostrar, así que no puedes aprobar el mensaje aquí.</string>
+    <string name="approval_file_open">Abrir</string>
+    <string name="approval_files_first">Abre cada archivo antes de aprobar.</string>
     <string name="apps">Apps</string>
     <string name="are_you_sure_delete_account">¿Está seguro de que desea eliminar su cuenta?</string>
     <string name="are_you_sure_you_want_to_remove">¿Seguro que quieres eliminar %1$s como método de inicio de sesión?</string>

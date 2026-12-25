@@ -180,6 +180,10 @@
     <string name="appearance_light">Světlý</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Způsob přihlášení Apple byl přidán</string>
+    <string name="approval_file_again">Otevřít znovu</string>
+    <string name="approval_file_failed">Tento soubor nelze zobrazit, takže zprávu tady nemůžete schválit.</string>
+    <string name="approval_file_open">Otevřít</string>
+    <string name="approval_files_first">Než žádost schválíte, otevřete každý soubor.</string>
     <string name="apps">Aplikace</string>
     <string name="are_you_sure_delete_account">Opravdu chcete svůj účet odstranit?</string>
     <string name="are_you_sure_you_want_to_remove">Opravdu chcete odstranit %1$s jako způsob přihlášení?</string>

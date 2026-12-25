@@ -515,7 +515,7 @@ internal class BotRunScreenModel<S : Any>(
         val item = pending[approvalId] ?: return
         if (review !== item.review) return
         val decision = if (approve) DECISION_APPROVE else DECISION_DENY
-        if (approvalId in deciding || decision !in item.decisions) {
+        if (approvalId in deciding || decision !in item.decisions || approve && item.files?.allShown == false) {
             return
         }
         deciding = deciding + approvalId

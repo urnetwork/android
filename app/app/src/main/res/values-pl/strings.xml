@@ -180,6 +180,10 @@
     <string name="appearance_light">Jasny</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Dodano metodę logowania Apple</string>
+    <string name="approval_file_again">Otwórz ponownie</string>
+    <string name="approval_file_failed">Nie można pokazać tego pliku, więc nie możesz tutaj zatwierdzić wiadomości.</string>
+    <string name="approval_file_open">Otwórz</string>
+    <string name="approval_files_first">Otwórz każdy plik, zanim zatwierdzisz.</string>
     <string name="apps">Aplikacje</string>
     <string name="are_you_sure_delete_account">Czy na pewno chcesz usunąć swoje konto?</string>
     <string name="are_you_sure_you_want_to_remove">Czy na pewno chcesz usunąć %1$s jako metodę logowania?</string>

@@ -181,6 +181,10 @@
     <string name="appearance_light">Light</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple sign-in method added</string>
+    <string name="approval_file_again">Open again</string>
+    <string name="approval_file_failed">This file can’t be shown, so you can’t approve the message here.</string>
+    <string name="approval_file_open">Open</string>
+    <string name="approval_files_first">Open each file before you approve.</string>
     <string name="apps">Apps</string>
     <string name="are_you_sure_delete_account">Are you sure you want to delete your account?</string>
     <string name="are_you_sure_you_want_to_remove">Are you sure you want to remove %1$s as a sign-in method?</string>

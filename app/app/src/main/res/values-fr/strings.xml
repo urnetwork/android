@@ -180,6 +180,10 @@
     <string name="appearance_light">Clair</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Méthode de connexion Apple ajoutée</string>
+    <string name="approval_file_again">Rouvrir</string>
+    <string name="approval_file_failed">Ce fichier ne peut pas être affiché : vous ne pouvez donc pas approuver le message ici.</string>
+    <string name="approval_file_open">Ouvrir</string>
+    <string name="approval_files_first">Ouvrez chaque fichier avant d’approuver.</string>
     <string name="apps">Applications</string>
     <string name="are_you_sure_delete_account">Êtes-vous sûr de vouloir supprimer votre compte ?</string>
     <string name="are_you_sure_you_want_to_remove">Voulez-vous vraiment supprimer %1$s comme méthode de connexion ?</string>

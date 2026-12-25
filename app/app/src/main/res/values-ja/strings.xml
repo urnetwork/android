@@ -180,6 +180,10 @@
     <string name="appearance_light">ライト</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Appleのサインイン方法を追加しました</string>
+    <string name="approval_file_again">もう一度開く</string>
+    <string name="approval_file_failed">このファイルを表示できないため、ここではメッセージを承認できません。</string>
+    <string name="approval_file_open">開く</string>
+    <string name="approval_files_first">承認する前に各ファイルを開いてください。</string>
     <string name="apps">アプリ</string>
     <string name="are_you_sure_delete_account">本当にアカウントを削除しますか？</string>
     <string name="are_you_sure_you_want_to_remove">%1$s をサインイン方法から削除してもよろしいですか？</string>

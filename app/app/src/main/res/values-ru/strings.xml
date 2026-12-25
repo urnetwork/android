@@ -180,6 +180,10 @@
     <string name="appearance_light">Светлое</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Способ входа через Apple добавлен</string>
+    <string name="approval_file_again">Открыть снова</string>
+    <string name="approval_file_failed">Этот файл нельзя показать, поэтому одобрить сообщение здесь нельзя.</string>
+    <string name="approval_file_open">Открыть</string>
+    <string name="approval_files_first">Откройте каждый файл, прежде чем одобрить.</string>
     <string name="apps">Приложения</string>
     <string name="are_you_sure_delete_account">Вы уверены, что хотите удалить свой аккаунт?</string>
     <string name="are_you_sure_you_want_to_remove">Вы уверены, что хотите удалить %1$s как способ входа?</string>

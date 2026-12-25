@@ -2,6 +2,9 @@ package com.bringyour.network.ui.bot.agents
 
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.review.ApprovalFile
+import com.bringyour.network.ui.bot.review.ApprovalFiles
+import com.bringyour.network.ui.bot.review.ApprovalFilesShown
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -321,6 +324,45 @@ class BotAgentsScreenModelTest {
         model.decide("p1", approve = false)
         assertTrue(model.ui.deciding.isEmpty())
         assertEquals(0, fake.waiting("decide:p1:deny"))
+    }
+
+    @Test
+    fun aMessageWithFilesIsApprovedOnlyOnceEachWasSeenWhole() {
+        bind()
+        model.show(BotAgentsPages.FEED)
+        fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
+        val shown = ApprovalFilesShown()
+        val note = ApprovalFile(0, "note.txt", 12, "aa", inText = true)
+        val picture = ApprovalFile(1, "screen.png", 4_000, "bb", inText = false)
+        val files = ApprovalFiles("p1", listOf(note, picture), withheld = false, shown) { _, answer -> answer(null) }
+        val waiting = BotAgentsApproval(
+            "p1", "support_send", "", raisedMillis = null, decisions = setOf("approve", "deny"), files = files,
+        )
+        fake.answer("approvals", BotRead.Ok(listOf(waiting)))
+        drain()
+        model.decide("p1", approve = true)
+        assertEquals(0, fake.waiting("decide:p1:approve"))
+        assertTrue(model.ui.deciding.isEmpty())
+        // another request that names the same file was not seen by it
+        shown.add("p2", "bb")
+        assertFalse(files.allShown)
+        files.showed(picture)
+        model.decide("p1", approve = true)
+        assertEquals(1, fake.waiting("decide:p1:approve"))
+    }
+
+    @Test
+    fun aMessageWhoseFilesAreNotAllOpenedIsStillDenied() {
+        bind()
+        model.show(BotAgentsPages.FEED)
+        fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
+        val held = ApprovalFiles("p1", listOf(ApprovalFile(0, "note.txt", 12, "aa", inText = true)), withheld = true, ApprovalFilesShown()) { _, _ -> }
+        assertFalse(held.allShown)
+        val waiting = BotAgentsApproval("p1", "support_send", "", raisedMillis = null, decisions = setOf("deny"), files = held)
+        fake.answer("approvals", BotRead.Ok(listOf(waiting)))
+        drain()
+        model.decide("p1", approve = false)
+        assertEquals(1, fake.waiting("decide:p1:deny"))
     }
 
     @Test

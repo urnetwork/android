@@ -180,6 +180,10 @@
     <string name="appearance_light">Açık</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple ile giriş yöntemi eklendi</string>
+    <string name="approval_file_again">Yeniden aç</string>
+    <string name="approval_file_failed">Bu dosya gösterilemiyor, bu yüzden mesajı burada onaylayamazsınız.</string>
+    <string name="approval_file_open">Aç</string>
+    <string name="approval_files_first">Onaylamadan önce her dosyayı açın.</string>
     <string name="apps">Uygulamalar</string>
     <string name="are_you_sure_delete_account">Hesabınızı silmek istediğinizden emin misiniz?</string>
     <string name="are_you_sure_you_want_to_remove">%1$s giriş yöntemini kaldırmak istediğinizden emin misiniz?</string>

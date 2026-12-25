@@ -180,6 +180,10 @@
     <string name="appearance_light">Licht</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple-inlogmethode toegevoegd</string>
+    <string name="approval_file_again">Opnieuw openen</string>
+    <string name="approval_file_failed">Dit bestand kan niet worden getoond, dus je kunt het bericht hier niet goedkeuren.</string>
+    <string name="approval_file_open">Openen</string>
+    <string name="approval_files_first">Open elk bestand voordat je goedkeurt.</string>
     <string name="apps">Apps</string>
     <string name="are_you_sure_delete_account">Weet je zeker dat je je account wilt verwijderen?</string>
     <string name="are_you_sure_you_want_to_remove">Weet je zeker dat je %1$s als inlogmethode wilt verwijderen?</string>

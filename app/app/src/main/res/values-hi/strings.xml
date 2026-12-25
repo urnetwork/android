@@ -180,6 +180,10 @@
     <string name="appearance_light">हल्का</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple साइन-इन विधि जोड़ी गई</string>
+    <string name="approval_file_again">फिर से खोलें</string>
+    <string name="approval_file_failed">यह फ़ाइल दिखाई नहीं जा सकती, इसलिए आप यहाँ संदेश को मंज़ूरी नहीं दे सकते।</string>
+    <string name="approval_file_open">खोलें</string>
+    <string name="approval_files_first">मंज़ूरी देने से पहले हर फ़ाइल खोलें।</string>
     <string name="apps">ऐप्स</string>
     <string name="are_you_sure_delete_account">क्या आप वाकई अपना अकाउंट डिलीट करना चाहते हैं?</string>
     <string name="are_you_sure_you_want_to_remove">क्या आप वाकई %1$s को साइन-इन विधि के रूप में हटाना चाहते हैं?</string>

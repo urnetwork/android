@@ -180,6 +180,10 @@
     <string name="appearance_light">Hell</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple-Anmeldemethode hinzugefügt</string>
+    <string name="approval_file_again">Erneut öffnen</string>
+    <string name="approval_file_failed">Diese Datei kann nicht angezeigt werden. Du kannst der Nachricht hier deshalb nicht zustimmen.</string>
+    <string name="approval_file_open">Öffnen</string>
+    <string name="approval_files_first">Öffne jede Datei, bevor du zustimmst.</string>
     <string name="apps">Apps</string>
     <string name="are_you_sure_delete_account">Bist du sicher, dass du dein Konto löschen möchtest?</string>
     <string name="are_you_sure_you_want_to_remove">Möchtest du %1$s wirklich als Anmeldemethode entfernen?</string>

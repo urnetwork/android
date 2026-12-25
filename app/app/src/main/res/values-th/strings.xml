@@ -180,6 +180,10 @@
     <string name="appearance_light">สว่าง</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">เพิ่มวิธีลงชื่อเข้าใช้ Apple แล้ว</string>
+    <string name="approval_file_again">เปิดอีกครั้ง</string>
+    <string name="approval_file_failed">แสดงไฟล์นี้ไม่ได้ คุณจึงอนุมัติข้อความที่นี่ไม่ได้</string>
+    <string name="approval_file_open">เปิด</string>
+    <string name="approval_files_first">เปิดดูทุกไฟล์ก่อนอนุมัติ</string>
     <string name="apps">แอป</string>
     <string name="are_you_sure_delete_account">คุณยืนยันที่จะลบบัญชีของคุณหรือไม่?</string>
     <string name="are_you_sure_you_want_to_remove">แน่ใจหรือไม่ว่าต้องการลบ %1$s ออกจากวิธีลงชื่อเข้าใช้</string>

@@ -180,6 +180,10 @@
     <string name="appearance_light">روشن</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">روش ورود با Apple اضافه شد</string>
+    <string name="approval_file_again">باز کردن دوباره</string>
+    <string name="approval_file_failed">این فایل قابل نمایش نیست، پس نمی‌توانید پیام را اینجا تأیید کنید.</string>
+    <string name="approval_file_open">باز کردن</string>
+    <string name="approval_files_first">پیش از تأیید، همهٔ فایل‌ها را باز کنید.</string>
     <string name="apps">برنامه‌ها</string>
     <string name="are_you_sure_delete_account">آیا مطمئن هستید که می‌خواهید حساب خود را حذف کنید؟</string>
     <string name="are_you_sure_you_want_to_remove">آیا مطمئن هستید که می‌خواهید %1$s را از روش‌های ورود حذف کنید؟</string>
