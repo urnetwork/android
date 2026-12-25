@@ -193,6 +193,8 @@ internal data class TeamWaitingChange(
     val endsMillis: Long = 0,
     // it waits its full time however many sign
     val recoveryWait: Boolean = false,
+    // that recovery is an Owner's, which no admin can stop
+    val recoveryOwner: Boolean = false,
     // of a role's rights: which role, "" where the rules have no such one, and who gets and who loses what
     val roleName: String = "",
     val rightsBefore: List<String> = emptyList(),

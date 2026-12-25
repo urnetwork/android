@@ -194,6 +194,7 @@ private const val ERROR_NO_DEVICE = "no_device"
 private const val ERROR_TOO_FEW_ADMINS = "too_few_admins"
 internal const val ERROR_PRESENCE = "presence"
 private const val ERROR_ADDRESS = "address_unconfirmed"
+private const val ERROR_NOT_YET = "not_yet"
 
 /** Nobody has let the person into the Team yet, or they wait for a seat: why their role stays, before a change and after one. */
 internal const val NOT_ADMITTED = "not_admitted"
@@ -209,6 +210,9 @@ internal fun teamSignRefusal(errorId: String, presenceId: String): String = when
     NOT_ADMITTED -> stringResource(R.string.team_role_not_let_in)
     // no answer came, so it may have been signed
     Sdk.SidecarTeamErrorUnknown -> stringResource(R.string.connections_check)
+    // offline, or the server doesn't take it yet
+    ERROR_NOT_YET -> stringResource(R.string.sidecar_state_unavailable)
+    Sdk.SidecarTeamAccessUpgrade -> stringResource(R.string.team_roles_upgrade)
     ERROR_PRESENCE -> stringResource(presenceText(presenceId) ?: R.string.settings_approvals_presence)
     else -> teamRefusalText(TeamRefusal(errorId, message = ""))
 }

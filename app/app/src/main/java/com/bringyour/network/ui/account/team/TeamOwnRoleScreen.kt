@@ -414,7 +414,11 @@ internal fun TeamTurnOnContent(turnOn: TeamTurnOnUi) {
                         }
                     }
                     val more = turnOn.deviceCount - turnOn.devices.size
-                    if (0 < more) KitNote(stringResource(R.string.team_rules_effects_more, kitCount(more)))
+                    if (turnOn.moreDevices) {
+                        KitNote(stringResource(R.string.team_own_roles_turn_on_more))
+                    } else if (0 < more) {
+                        KitNote(stringResource(R.string.team_rules_effects_more, kitCount(more)))
+                    }
                     KitNote(stringResource(R.string.team_own_roles_turn_on_removals))
                 }
             }
