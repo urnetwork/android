@@ -34,6 +34,7 @@ import com.bringyour.network.ui.bot.balance.FirstSuggestion
 import com.bringyour.network.ui.burner.compose.OutboxUi
 import com.bringyour.network.ui.burner.compose.outboxState
 import com.bringyour.network.ui.burner.records.RecordsNeed
+import com.bringyour.network.ui.burner.records.mailStartsText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -303,6 +304,7 @@ private fun KitColumnScope.mail(
     toCreate: () -> Unit,
 ) {
     ui.receiver?.let { receiver -> block("receiver") { ReceiverLine(receiver) } }
+    if (ui.startsAtMillis != 0L) block("starts") { KitNote(mailStartsText(ui.startsAtMillis)) }
     ui.mailRules?.let { rules -> block("mail-rules") { MailRulesCard(rules, actions::turnOnMailRules) } }
     ui.create?.let { form -> block("create") { CreateAddress(form, ui.sendWhenApproved, actions) } }
     if (ui.storageFull) {
@@ -357,7 +359,7 @@ private fun KitColumnScope.mailOff(
     if (ui.mailRules != null) {
         block("mail-rules") { MailRulesCard(ui.mailRules, actions::turnOnMailRules) }
     } else {
-        block("off") { MailOff(records, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
+        block("off") { MailOff(records, ui.turnedOff, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
     }
     if (KitTier.Small < kitTier(ui.loginCount)) {
         block("filter") { KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search) }
@@ -719,11 +721,17 @@ internal fun ColumnScope.NewInboxContent(inbox: NewInbox, sendWhenApproved: Bool
     ) { NewInboxForm(inbox, sendWhenApproved, actions.inbox, actions) }
 }
 
-/** The mail is off for the network: what mail gives where there never was any, and the way to turn it on. */
+/** The mail is off for the network: who turned it off, what mail gives where there never was any, and the way to turn it on. */
 @Composable
-private fun MailOff(records: RecordsNeed?, never: Boolean, inCard: Boolean, onRecords: () -> Unit) {
-    val turnOn = if (records?.canTurnOn == true) KitAction(stringResource(R.string.burner_records_enable), onClick = onRecords) else null
-    if (never) {
+private fun MailOff(records: RecordsNeed?, turnedOff: Boolean, never: Boolean, inCard: Boolean, onRecords: () -> Unit) {
+    val words = stringResource(if (turnedOff) R.string.burner_mail_turn_on_again else R.string.burner_records_enable)
+    val turnOn = if (records?.canTurnOn == true) KitAction(words, onClick = onRecords) else null
+    if (turnedOff) {
+        val off = stringResource(R.string.burner_mail_turned_off)
+        // nothing is said of who may until the records say it
+        val ask = if (records == null || records.canTurnOn || records.turningOn) null else stringResource(R.string.burner_mail_turned_off_ask)
+        KitMessage(listOfNotNull(off, ask).joinToString(" "), action = turnOn, inCard = inCard)
+    } else if (never) {
         KitAttention(
             title = stringResource(R.string.burner_mail_off),
             body = stringResource(R.string.burner_mail_off_gives),

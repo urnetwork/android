@@ -726,7 +726,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
         RecordsFrame(
             RecordsUi(
                 read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true, needCount = 1,
-                hereState = Sdk.SidecarMailHereOn, canTurnOffHere = true,
+                hereState = Sdk.SidecarMailHereOn, canTurnOffHere = true, canTurnOff = true, startsAtMillis = AT,
                 domains = listOf(
                     DomainRow("mail.example", Sdk.SidecarMailDomainFix, fixCount = 1, checkedMillis = AT),
                     DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT),
@@ -749,6 +749,22 @@ class BurnerScreenshotTest : ScreenshotTest() {
             read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true,
             hereState = Sdk.SidecarMailHereOff, canTurnOnHere = true, others = Sdk.SidecarMailOthersNone,
             domains = listOf(DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT)),
+        ),
+        SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+    )
+
+    /** An Owner turned mail off for the whole network: who may turns it on again, everybody else reads whom to ask. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsTurnedOff() = window("burner-records-turned-off-compact") { TurnedOff(canTurnOn = true) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsTurnedOffAsk() = window("burner-records-turned-off-ask-compact") { TurnedOff(canTurnOn = false) }
+
+    @Composable
+    private fun TurnedOff(canTurnOn: Boolean) = RecordsFrame(
+        RecordsUi(
+            read = PageRead(KitShown(KitBody.Empty)), mailState = Sdk.SidecarNetworkMailOff, turnedOff = true, canTurnOn = canTurnOn,
+            ownDomains = listOf("net.example"),
         ),
         SidecarHostState.Online, object : RecordsActions {}, onBack = {},
     )
