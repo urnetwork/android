@@ -234,8 +234,9 @@ private fun KitColumnScope.report(report: ResultReport, text: ResultsText) {
                 score,
                 when {
                     i == 0 -> stringResource(if (report.skill.isEmpty()) R.string.templates_without_rule else R.string.templates_without_skill)
-                    report.skill.isEmpty() -> untrusted(score.text)
-                    else -> untrusted(score.text).ifEmpty { stringResource(R.string.templates_with_skill) }
+                    // a skill's text is its whole file: only its other wordings, which have no name, say theirs
+                    i == 1 && report.skill.isNotEmpty() -> stringResource(R.string.templates_with_skill)
+                    else -> untrusted(score.text)
                 },
                 alwaysRead = i == 1 && report.alwaysRead,
             )

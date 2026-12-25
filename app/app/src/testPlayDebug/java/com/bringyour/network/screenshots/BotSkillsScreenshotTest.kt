@@ -137,7 +137,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
         Templates(
             TemplatesUi(
                 read = read, form = teachForm, review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1),
-                plan = plan.copy(blockedId = Sdk.SidecarTemplateTeachTooFew, teach = teach.copy(minedCount = 4, ownCount = 0, draftedFromCount = 2, measuredOnCount = 2)),
+                plan = plan.copy(blockedId = Sdk.SidecarTemplateTeachTooFew, teach = teach.copy(minedCount = 4, ownCount = 0, draftedFromCount = 1, measuredOnCount = 3, runCount = 0, costNanoUsd = 0, asksOverNanoUsd = 0)),
             ),
         )
     }
@@ -306,7 +306,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
         report = ResultReport(
             path = ".agents/skills/ratelimit/SKILL.md", sha256 = "c0de".repeat(16), skill = "ratelimit",
             effect = ResultEffect(Sdk.SidecarTemplateRarelyOpened, 0.0, 0.0, gainPoints = 0, upToPoints = 0, wordingSpread = 0.03, margin = 0.05, minimumPoints = 5),
-            scores = listOf(before, before.copy(openings = ResultOpenings(12, 36, 1, gainPoints = 9))),
+            scores = listOf(before, before.copy(text = SKILL, openings = ResultOpenings(12, 36, 1, gainPoints = 9))),
             model = "qwen3.8-27b", cli = "opencode", tasks = listOf("t1", "t2"), runCount = 60, totalRunCount = 240, removal = null, droppedDraftCount = 1,
             drafts = listOf(
                 ResultDraft(
@@ -322,7 +322,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
         read = read,
         report = report.report!!.copy(
             path = ".agents/skills/ratelimit/SKILL.md", skill = "ratelimit",
-            scores = listOf(before, after.copy(text = "", openings = ResultOpenings(31, 36, 0, null))),
+            scores = listOf(before, after.copy(text = SKILL, openings = ResultOpenings(31, 36, 0, null))),
             taught = ResultTaught("example.org/ratelimit", Sdk.SidecarTemplateTeachMeasured, listOf("t3", "t4"), emptyList(), ProgramPull("urnetwork/limiter#41", "passing")),
         ),
     )
@@ -380,3 +380,6 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
         newLimitNanoUsd = 40_000_000_000, warning = null, update = null,
     )
 }
+
+// what the sdk gives as the text of a skill's score: the whole file, which the page doesn't show there
+private const val SKILL = "---\nname: ratelimit\ndescription: Limits how often a caller may ask.\n---\n\nTake one limiter for each caller."
