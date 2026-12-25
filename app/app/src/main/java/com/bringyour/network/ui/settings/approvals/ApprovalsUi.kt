@@ -60,6 +60,10 @@ internal data class ApprovalDetail(
     val deviceName: String = "",
     val deviceId: String = "",
     val memberId: String = "",
+    // what a device that asks to be let in says of itself, which nobody checked: its name, and whose it is
+    val claimedDeviceName: String = "",
+    val claimedMemberEmail: String = "",
+    val claimedMemberMine: Boolean = false,
     val atMillis: Long = 0,
     // lines of digit groups, "" for none
     val safetyNumber: String = "",
@@ -93,7 +97,7 @@ internal data class ApprovalDetail(
      * makes it another request, though both make another version.
      */
     val asked: String
-        get() = listOf(key, kindId, actionId, deviceName, memberId, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices)
+        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices)
             .joinToString("\n")
 }
 
@@ -157,6 +161,9 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     deviceName = detail.deviceName,
     deviceId = detail.deviceId,
     memberId = detail.memberId,
+    claimedDeviceName = detail.claimedDeviceName,
+    claimedMemberEmail = detail.claimedMemberEmail,
+    claimedMemberMine = detail.claimedMemberMine,
     atMillis = detail.atMillis,
     safetyNumber = detail.safetyNumber,
     text = detail.text,
