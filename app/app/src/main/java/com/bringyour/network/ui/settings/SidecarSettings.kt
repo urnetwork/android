@@ -29,6 +29,7 @@ import com.bringyour.network.ui.shell.ShellRow
 enum class SidecarSetting(val id: String, @StringRes val nameId: Int) {
     PendingApprovals("pending_approvals", R.string.settings_pending_approvals),
     AutomaticApprovals("automatic_approvals", R.string.settings_auto_approval_title),
+    LastingApprovals("lasting_approvals", R.string.approvals_lasting_title),
     Privacy("privacy", R.string.private_title),
     Disclosures("disclosures", R.string.disclosures_title),
     OtherDevices("other_devices", R.string.other_device_title),
