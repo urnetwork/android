@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">Plan het samen met ons</string>
     <string name="team_preapproved_keys">Vooraf goedgekeurde sleutels zijn niet beschikbaar.</string>
     <string name="team_qr_code">QR-code</string>
+    <string name="team_remove_agents">Agents van deze persoon die blijven: %1$s</string>
+    <string name="team_remove_anyway">Ik heb dit gelezen. Toch verwijderen.</string>
+    <string name="team_remove_devices">Apparaten die toegang verliezen: %1$s</string>
+    <string name="team_remove_failed">Deze persoon is niet verwijderd.</string>
+    <string name="team_remove_keeps">De apparaten van deze persoon krijgen niets nieuws meer van dit netwerk. Ze houden wat ze al hebben gedownload.</string>
+    <string name="team_remove_owed">Deze persoon kan niet meer inloggen, maar de verwijdering is nog niet ondertekend.</string>
+    <string name="team_remove_person">%1$s verwijderen</string>
+    <string name="team_remove_services">De kopie die het netwerk heeft van de aanmeldingen bij gekoppelde diensten wordt verwijderd. Google en Microsoft krijgen geen bericht.</string>
+    <string name="team_remove_signatures">Beheerders die moeten ondertekenen: %1$s. De verwijdering geldt zodra zij dat hebben gedaan.</string>
+    <string name="team_remove_waits">Hier ondertekend. De verwijdering geldt zodra ook de andere beheerders ondertekenen.</string>
     <string name="team_role_edit">Rol wijzigen</string>
     <string name="team_role_enclave">De SSH-regel naar %1$s laat nog niemand toe tot een enclave.</string>
     <string name="team_role_group">Groep van de identiteitsprovider</string>

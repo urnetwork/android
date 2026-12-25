@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">با ما برنامه‌ریزی کنید</string>
     <string name="team_preapproved_keys">کلیدهای از پیش تأییدشده در دسترس نیستند.</string>
     <string name="team_qr_code">کد QR</string>
+    <string name="team_remove_agents">عامل‌های این شخص که می‌مانند: %1$s</string>
+    <string name="team_remove_anyway">این را خواندم. با این حال حذف شود.</string>
+    <string name="team_remove_devices">دستگاه‌هایی که دسترسی را از دست می‌دهند: %1$s</string>
+    <string name="team_remove_failed">این شخص حذف نشد.</string>
+    <string name="team_remove_keeps">دستگاه‌هایش دیگر چیز تازه‌ای از این شبکه نمی‌گیرند. آنچه پیش‌تر بارگیری کرده‌اند نزدشان می‌ماند.</string>
+    <string name="team_remove_owed">دیگر نمی‌تواند وارد شود، اما حذف هنوز امضا نشده است.</string>
+    <string name="team_remove_person">حذف %1$s</string>
+    <string name="team_remove_services">نسخهٔ شبکه از ورودهای این شخص به سرویس‌های متصل پاک می‌شود. به Google و Microsoft خبر داده نمی‌شود.</string>
+    <string name="team_remove_signatures">مدیرانی که باید امضا کنند: %1$s. حذف پس از امضای آن‌ها اعمال می‌شود.</string>
+    <string name="team_remove_waits">اینجا امضا شد. حذف پس از امضای مدیران دیگر اعمال می‌شود.</string>
     <string name="team_role_edit">تغییر نقش</string>
     <string name="team_role_enclave">قاعدهٔ SSH به %1$s هنوز کسی را به انکلیو راه نمی‌دهد.</string>
     <string name="team_role_group">گروه ارائه‌دهندهٔ هویت</string>

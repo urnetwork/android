@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">Planeje conosco</string>
     <string name="team_preapproved_keys">As chaves pré-aprovadas estão indisponíveis.</string>
     <string name="team_qr_code">Código QR</string>
+    <string name="team_remove_agents">Agentes dessa pessoa que ficam: %1$s</string>
+    <string name="team_remove_anyway">Li isto. Remover mesmo assim.</string>
+    <string name="team_remove_devices">Dispositivos que perdem o acesso: %1$s</string>
+    <string name="team_remove_failed">Essa pessoa não foi removida.</string>
+    <string name="team_remove_keeps">Os dispositivos dessa pessoa não recebem nada novo desta rede. Eles mantêm o que já baixaram.</string>
+    <string name="team_remove_owed">Essa pessoa não pode mais entrar, mas a remoção ainda não foi assinada.</string>
+    <string name="team_remove_person">Remover %1$s</string>
+    <string name="team_remove_services">A cópia que a rede tem dos logins em serviços conectados é excluída. O Google e a Microsoft não são avisados.</string>
+    <string name="team_remove_signatures">Administradores que precisam assinar: %1$s. A remoção vale depois que assinarem.</string>
+    <string name="team_remove_waits">Assinado aqui. A remoção vale quando os outros administradores também assinarem.</string>
     <string name="team_role_edit">Alterar função</string>
     <string name="team_role_enclave">A regra SSH para %1$s ainda não deixa ninguém entrar em um enclave.</string>
     <string name="team_role_group">Grupo do provedor de identidade</string>

@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">Panga pamoja nasi</string>
     <string name="team_preapproved_keys">Funguo zilizoidhinishwa mapema hazipatikani.</string>
     <string name="team_qr_code">Msimbo wa QR</string>
+    <string name="team_remove_agents">Mawakala wake wanaobaki: %1$s</string>
+    <string name="team_remove_anyway">Nimesoma hili. Mwondoe hata hivyo.</string>
+    <string name="team_remove_devices">Vifaa vinavyopoteza ufikiaji: %1$s</string>
+    <string name="team_remove_failed">Mtu huyu hakuondolewa.</string>
+    <string name="team_remove_keeps">Vifaa vyake havipati kitu kipya kutoka mtandao huu. Vinabaki na vilivyokwisha kupakua.</string>
+    <string name="team_remove_owed">Hawezi tena kuingia, lakini uondoaji bado haujatiwa sahihi.</string>
+    <string name="team_remove_person">Ondoa %1$s</string>
+    <string name="team_remove_services">Nakala ya mtandao ya kuingia kwake katika huduma zilizounganishwa inafutwa. Google na Microsoft hazijulishwi.</string>
+    <string name="team_remove_signatures">Wasimamizi wanaopaswa kutia sahihi: %1$s. Uondoaji unaanza kutumika wakishatia sahihi.</string>
+    <string name="team_remove_waits">Imetiwa sahihi hapa. Uondoaji unaanza kutumika wasimamizi wengine wakitia sahihi pia.</string>
     <string name="team_role_edit">Badilisha jukumu</string>
     <string name="team_role_enclave">Kanuni ya SSH kwa %1$s bado haimruhusu mtu yeyote kuingia kwenye enclave.</string>
     <string name="team_role_group">Kikundi cha mtoa huduma wa utambulisho</string>

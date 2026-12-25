@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">与我们一起规划</string>
     <string name="team_preapproved_keys">预先批准的密钥不可用。</string>
     <string name="team_qr_code">二维码</string>
+    <string name="team_remove_agents">此人保留下来的代理：%1$s</string>
+    <string name="team_remove_anyway">我已阅读。仍然移除。</string>
+    <string name="team_remove_devices">失去访问权限的设备：%1$s</string>
+    <string name="team_remove_failed">此人未被移除。</string>
+    <string name="team_remove_keeps">此人的设备不会再从此网络收到新内容，但会保留已下载的内容。</string>
+    <string name="team_remove_owed">此人已无法登录，但移除尚未签名。</string>
+    <string name="team_remove_person">移除 %1$s</string>
+    <string name="team_remove_services">网络中保存的此人已连接服务的登录副本会被删除。不会通知 Google 和 Microsoft。</string>
+    <string name="team_remove_signatures">必须签名的管理员：%1$s。全部签名后移除才会生效。</string>
+    <string name="team_remove_waits">已在此签名。其他管理员也签名后移除才会生效。</string>
     <string name="team_role_edit">更改角色</string>
     <string name="team_role_enclave">到 %1$s 的 SSH 规则还不允许任何人进入隔离区。</string>
     <string name="team_role_group">身份提供商的群组</string>

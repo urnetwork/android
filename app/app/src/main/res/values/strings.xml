@@ -3457,6 +3457,16 @@
     <string name="team_plan_services">Plan it with us</string>
     <string name="team_preapproved_keys">Pre-approved keys are unavailable.</string>
     <string name="team_qr_code">QR code</string>
+    <string name="team_remove_agents">Agents of theirs that stay: %1$s</string>
+    <string name="team_remove_anyway">I read this. Remove them anyway.</string>
+    <string name="team_remove_devices">Devices that lose access: %1$s</string>
+    <string name="team_remove_failed">They weren’t removed.</string>
+    <string name="team_remove_keeps">Their devices get nothing new from this network. They keep what they already downloaded.</string>
+    <string name="team_remove_owed">They can’t sign in any more, but the removal isn’t signed yet.</string>
+    <string name="team_remove_person">Remove %1$s</string>
+    <string name="team_remove_services">The network’s copy of their sign-ins to connected services is deleted. Google and Microsoft are not told.</string>
+    <string name="team_remove_signatures">Admins who must sign: %1$s. The removal takes effect once they have.</string>
+    <string name="team_remove_waits">Signed here. The removal takes effect once the other admins sign too.</string>
     <string name="team_role_edit">Change role</string>
     <string name="team_role_enclave">The SSH rule to %1$s lets nobody into an enclave yet.</string>
     <string name="team_role_group">Identity provider group</string>

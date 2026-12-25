@@ -47,6 +47,7 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -140,6 +141,7 @@ internal interface TeamScreenController {
     val waiting: TeamAdmissionsUi
     val hasAdminStanding: Boolean
     val teamDeletion: TeamDeletion? get() = null
+    val memberRemoval: TeamMemberRemoval? get() = null
     val roles: TeamRolesUi get() = TeamRolesUi()
     val rolesActions: TeamRolesActions? get() = null
     fun openAdmin(section: TeamSection)
@@ -178,6 +180,8 @@ internal fun TeamScreenContent(
         home.section == TeamSection.Overview && viewModel.hasAdminStanding && home.account is TeamOverviewAccount.Member
     }
     if (deletion != null) TeamDeletionDialog(deletion)
+    val removal = viewModel.memberRemoval?.takeIf { home.section == TeamSection.People && viewModel.hasAdminStanding }
+    if (removal != null) TeamMemberRemovalDialog(removal)
 
     val people = stringResource(R.string.team_people)
     val page = ui.page
@@ -351,8 +355,11 @@ internal fun TeamScreenContent(
                             )
                         }
                     }
+                    if (removal?.outcome != null) item { TeamMemberRemovalOutcome(removal) }
                     items(page.people, key = { it.id }) { person ->
-                        TeamPersonRow(person)
+                        TeamPersonRow(person) {
+                            if (removal?.offers(person) == true) TeamPersonRemove(person, enabled = !removal.busy) { removal.open(person) }
+                        }
                     }
                     if (ui.canGoBackPage || page.next != null || ui.status != TeamPeopleStatus.Ready) {
                         item {
@@ -479,10 +486,30 @@ private fun TeamPeopleEntryRow(
     }
 }
 
+/** The person's address, or their id, which reads left to right in every language. */
 @Composable
-private fun TeamPersonRow(person: TeamPerson) {
+internal fun TeamPerson.identifier(): String {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val identifier = BidiFormatter.getInstance(rtl).unicodeWrap(person.email ?: person.id, TextDirectionHeuristics.LTR)
+    return BidiFormatter.getInstance(rtl).unicodeWrap(email ?: id, TextDirectionHeuristics.LTR)
+}
+
+@Composable
+private fun TeamPersonRemove(person: TeamPerson, enabled: Boolean, remove: () -> Unit) {
+    // the visible word is the same in every row, so a screen reader hears whom it is for
+    val label = stringResource(R.string.team_remove_person, person.identifier())
+    TextButton(
+        onClick = remove,
+        enabled = enabled,
+        modifier = Modifier.heightIn(min = 48.dp).focusRing(shape = CircleShape).semantics {
+            contentDescription = label
+            isSensitiveData = true
+        },
+    ) { Text(stringResource(R.string.remove)) }
+}
+
+@Composable
+private fun TeamPersonRow(person: TeamPerson, remove: @Composable () -> Unit = {}) {
+    val identifier = person.identifier()
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { isSensitiveData = true }) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -500,6 +527,7 @@ private fun TeamPersonRow(person: TeamPerson) {
             if (person.pending) {
                 Text(stringResource(R.string.team_people_pending), style = MaterialTheme.typography.labelMedium)
             }
+            remove()
         }
         HorizontalDivider()
     }

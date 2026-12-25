@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">Naplánujte to s námi</string>
     <string name="team_preapproved_keys">Předem schválené klíče nejsou k dispozici.</string>
     <string name="team_qr_code">QR kód</string>
+    <string name="team_remove_agents">Agenti této osoby, kteří zůstávají: %1$s</string>
+    <string name="team_remove_anyway">Četl(a) jsem to. Přesto odebrat.</string>
+    <string name="team_remove_devices">Zařízení, která ztratí přístup: %1$s</string>
+    <string name="team_remove_failed">Tato osoba nebyla odebrána.</string>
+    <string name="team_remove_keeps">Jejich zařízení už z této sítě nedostanou nic nového. Co už stáhla, si ponechají.</string>
+    <string name="team_remove_owed">Přihlásit se už nemůže, ale odebrání ještě není podepsané.</string>
+    <string name="team_remove_person">Odebrat: %1$s</string>
+    <string name="team_remove_services">Kopie přihlášení této osoby k připojeným službám se ze sítě smaže. Google a Microsoft se to nedozví.</string>
+    <string name="team_remove_signatures">Počet správců, kteří musí podepsat: %1$s. Odebrání platí, až podepíší.</string>
+    <string name="team_remove_waits">Zde podepsáno. Odebrání platí, až podepíší i ostatní správci.</string>
     <string name="team_role_edit">Změnit roli</string>
     <string name="team_role_enclave">Pravidlo SSH pro %1$s zatím nikoho do enklávy nepustí.</string>
     <string name="team_role_group">Skupina poskytovatele identity</string>

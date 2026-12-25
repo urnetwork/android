@@ -3390,6 +3390,16 @@
     <string name="team_plan_services">一緒に計画する</string>
     <string name="team_preapproved_keys">事前承認済みキーは利用できません。</string>
     <string name="team_qr_code">QR コード</string>
+    <string name="team_remove_agents">残るこの人のエージェント: %1$s</string>
+    <string name="team_remove_anyway">内容を読みました。それでも削除します。</string>
+    <string name="team_remove_devices">アクセスを失うデバイス: %1$s</string>
+    <string name="team_remove_failed">この人は削除されませんでした。</string>
+    <string name="team_remove_keeps">この人のデバイスはこのネットワークから新しいものを受け取らなくなります。ダウンロード済みのものは残ります。</string>
+    <string name="team_remove_owed">この人はもうサインインできませんが、削除はまだ署名されていません。</string>
+    <string name="team_remove_person">%1$sを削除</string>
+    <string name="team_remove_services">接続済みサービスへのサインイン情報は、ネットワークの控えから削除されます。GoogleとMicrosoftには通知されません。</string>
+    <string name="team_remove_signatures">署名が必要な管理者: %1$s。全員が署名すると削除が有効になります。</string>
+    <string name="team_remove_waits">ここでは署名済みです。ほかの管理者も署名すると削除が有効になります。</string>
     <string name="team_role_edit">ロールを変更</string>
     <string name="team_role_enclave">%1$s への SSH ルールでは、まだ誰もエンクレーブに入れません。</string>
     <string name="team_role_group">ID プロバイダーのグループ</string>
