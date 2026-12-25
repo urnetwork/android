@@ -52,6 +52,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitFormText
 import com.bringyour.network.ui.kit.writtenIn
 import com.bringyour.sdk.Sdk
 import java.time.DayOfWeek
@@ -680,14 +681,10 @@ internal fun FormField(
     note: String? = null,
     maxLines: Int = 1,
 ) {
-    var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(value)) }
+    val words = rememberKitFormText(value)
     URTextInput(
-        value = typed,
-        onValueChange = {
-            val changed = it.text != typed.text
-            typed = it
-            if (changed) onChange(it.text)
-        },
+        value = words.field,
+        onValueChange = { words.type(it, onChange) },
         label = label,
         keyboardOptions = KeyboardOptions(keyboardType = keyboard),
         isValid = note == null,

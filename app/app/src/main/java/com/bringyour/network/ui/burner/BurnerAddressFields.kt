@@ -12,10 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -41,6 +37,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.rememberKitFormText
 import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
@@ -62,9 +59,10 @@ internal interface AddressActions {
  */
 @Composable
 internal fun AddressField(form: AddressForm, actions: AddressActions, modifier: Modifier = Modifier) {
-    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    // the form's own text, a suggestion or none after it was used; what the person types stays theirs
-    LaunchedEffect(form.fillNumber) { field = TextFieldValue(form.text, TextRange(form.text.length)) }
+    // what the person types stays theirs, until another form follows this one
+    val words = rememberKitFormText(form.text)
+    // the form's own text, a suggestion or none after it was used
+    LaunchedEffect(form.fillNumber) { words.fill(form.text) }
     val label = stringResource(R.string.burner_address_label)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         // the check stands in the room the shipped field leaves free under its line
@@ -73,11 +71,10 @@ internal fun AddressField(form: AddressForm, actions: AddressActions, modifier: 
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                     Column(Modifier.weight(1f)) {
                         URTextInput(
-                            value = field,
+                            value = words.field,
                             onValueChange = { next ->
                                 val name = Sdk.sidecarMailNameOf(next.text)
-                                field = if (name == next.text) next else TextFieldValue(name, TextRange(name.length))
-                                actions.edit(name)
+                                words.type(if (name == next.text) next else TextFieldValue(name, TextRange(name.length)), actions::edit)
                             },
                             onDone = { if (form.canCreate) actions.create() },
                             placeholder = stringResource(R.string.burner_name_hint),

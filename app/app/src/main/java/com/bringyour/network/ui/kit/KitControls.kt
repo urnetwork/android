@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -351,6 +352,53 @@ internal fun KitSearchAgain(searched: String?, typed: () -> String, onSearch: (S
         // some controllers drop the blanks at its ends
         if (searched != null && searched.trim() != typed().trim()) onSearch(typed())
     }
+}
+
+/**
+ * The words of a form's field: the person's own while they type, and else what
+ * the form's controller holds. A controller ends when the app was away for some
+ * minutes, and the one opened after it holds the form as it was first.
+ */
+@Stable
+internal class KitFormText(held: String) {
+    var field by mutableStateOf(atEnd(held))
+        private set
+
+    // told to the controller, and not heard back from it: it can lag behind who types fast
+    private val told = mutableListOf<String>()
+
+    fun type(next: TextFieldValue, tell: (String) -> Unit) {
+        val changed = next.text != field.text
+        field = next
+        if (changed) {
+            told += next.text
+            tell(next.text)
+        }
+    }
+
+    fun fill(held: String) {
+        told.clear()
+        field = atEnd(held)
+    }
+
+    fun hear(held: String) {
+        val at = told.indexOf(held)
+        when {
+            held == field.text -> told.clear()
+            0 <= at -> told.subList(0, at + 1).clear()
+            else -> fill(held)
+        }
+    }
+
+    private fun atEnd(text: String) = TextFieldValue(text, TextRange(text.length))
+}
+
+/** [KitFormText] for what the controller holds now. It isn't saved with the page: the controller has the words. */
+@Composable
+internal fun rememberKitFormText(held: String): KitFormText {
+    val words = remember { KitFormText(held) }
+    LaunchedEffect(held) { words.hear(held) }
+    return words
 }
 
 /** One of a choice: its [key], its words and, in a list, a line on what it means. */
