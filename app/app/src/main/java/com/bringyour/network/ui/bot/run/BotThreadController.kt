@@ -46,6 +46,8 @@ internal data class BotThreadUi(
     val told: BotThreadTold = BotThreadTold(),
     // the session's files open on its own device alone
     val filesElsewhere: Boolean = false,
+    // an Sdk.SidecarThreadStopAsking* value, "" where no card tells of a device that was away
+    val stopAskingId: String = "",
 )
 
 /** What the person can tell the agent of a thread now. */
@@ -179,6 +181,11 @@ internal data class BotThreadRequest(
     val options: List<String> = emptyList(),
     val placeholder: String = "",
     val deliveryReview: Boolean = false,
+    // the call that failed may have cost something already, which [message] doesn't say
+    val maybeCharged: Boolean = false,
+    // an Sdk.SidecarRunPurpose* value of the harness's own question, and beside each of [options] what it does, an Sdk.SidecarRunChoice* value
+    val purpose: String = "",
+    val choices: List<String> = emptyList(),
 ) : BotThreadPart
 
 @Immutable
@@ -303,6 +310,7 @@ internal class SdkBotThreadController(
                 BotThreadTold(it.sending, it.sentCount, it.stopping, it.answeringId, it.failed, it.failedId, it.requestId)
             },
             filesElsewhere = snapshot.filesElsewhere,
+            stopAskingId = snapshot.stopAskingId,
         )
     }
 }
@@ -369,7 +377,12 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             devices = it.answerDevices.values(), moreDevices = it.answerDevicesMore,
         )
     }
-    row.request?.let { return BotThreadRequest(it.requestId, it.title, it.message, it.closed, it.method, it.options.values(), it.placeholder, it.isDeliveryReview) }
+    row.request?.let {
+        return BotThreadRequest(
+            it.requestId, it.title, it.message, it.closed, it.method, it.options.values(), it.placeholder,
+            deliveryReview = it.isDeliveryReview, maybeCharged = it.maybeCharged, purpose = it.purpose, choices = it.choices.values(),
+        )
+    }
     row.plan?.let { plan ->
         val steps = plan.steps
         return BotThreadPlan(

@@ -64,6 +64,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
@@ -188,7 +189,7 @@ private fun AnswerRow(row: BotThreadRow, text: String, files: BotThreadFiles?) {
     }
     // what still grows is plain text: a selection in it would not hold
     if (row.writing) {
-        Text(text, style = KitType.body, color = TextPrimary)
+        Text(text, style = KitType.body.merge(writtenText), color = TextPrimary)
         return
     }
     if (files == null) {
@@ -216,7 +217,7 @@ private fun ThinkingRow(row: BotThreadRow, text: String) {
     var open by rememberSaveable(row.key) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().expands(folded != null, open) { open = !open }) {
         if (!row.continues) Text(stringResource(R.string.bot_run_thinking), style = KitType.detail, color = TextMuted)
-        Text(if (open || folded == null) text.trimEnd() else folded, style = KitType.detail, color = TextFaint)
+        Text(if (open || folded == null) text.trimEnd() else folded, style = KitType.detail.merge(writtenText), color = TextFaint)
     }
 }
 
@@ -258,10 +259,13 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
 }
 
 @Composable
-private fun callWords(tool: BotThreadTool): AnnotatedString = remember(tool.name, tool.summary) {
-    buildAnnotatedString {
-        withStyle(SpanStyle(color = BlueMedium)) { append(tool.name) }
-        if (tool.summary.isNotEmpty()) append("  " + tool.summary)
+private fun callWords(tool: BotThreadTool): AnnotatedString {
+    val name = BlueMedium
+    return remember(tool.name, tool.summary, name) {
+        buildAnnotatedString {
+            withStyle(SpanStyle(color = name)) { append(tool.name) }
+            if (tool.summary.isNotEmpty()) append("  " + tool.summary)
+        }
     }
 }
 
@@ -388,8 +392,11 @@ private fun ApprovalRow(approval: BotThreadApproval) {
 private fun RequestRow(request: BotThreadRequest) {
     val answered = if (request.closed) stringResource(R.string.bot_run_request_answered) else null
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-        Text(kitFacts(request.title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
-        if (request.message.isNotEmpty()) Text(request.message, style = KitType.detail, color = TextFaint)
+        // the harness's own title is English, for a log
+        val title = if (request.purpose == Sdk.SidecarRunPurposeModelFailure) stringResource(R.string.bot_run_model_stopped_unnamed) else request.title
+        Text(kitFacts(title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
+        if (request.message.isNotEmpty()) Text(request.message, style = KitType.detail.merge(writtenText), color = TextFaint)
+        if (request.maybeCharged) Text(stringResource(R.string.bot_run_maybe_charged), style = KitType.detail, color = TextFaint)
     }
 }
 

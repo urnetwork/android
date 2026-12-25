@@ -144,7 +144,7 @@ internal fun GitKeyFields(form: GitKeyForm, ui: GitUi, before: String?, onChoose
                 modifier = Modifier.semantics { isSensitiveData = true },
             )
         }
-        URTextInput(value = form.name, onValueChange = { form.name = it }, label = stringResource(R.string.git_key_name), placeholder = "URnetwork")
+        URTextInput(value = form.name, onValueChange = { form.name = it }, label = stringResource(R.string.git_key_name), placeholder = stringResource(R.string.app_name))
         GitFormNotice(ui, except = aboutPassphrase)
     }
 }

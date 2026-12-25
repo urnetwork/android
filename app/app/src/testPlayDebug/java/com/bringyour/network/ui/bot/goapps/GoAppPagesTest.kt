@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ class GoAppPagesTest : ScreenshotTest() {
         override fun addModules() { asked += "add modules" }
         override fun answer(question: GoAppQuestion, accessId: String) { asked += "answer ${question.digest} $accessId" }
         override fun publish(question: GoAppQuestion) { asked += "publish ${question.digest} ${question.audienceId}" }
+        override fun run() { asked += "run" }
         override fun stop(deviceId: String) { asked += "stop $deviceId" }
         override fun withdraw(key: String) { asked += "withdraw $key" }
     }
@@ -136,7 +138,14 @@ class GoAppPagesTest : ScreenshotTest() {
     fun aNewOneOpensOnceItIsMadeAndOnlyForWhoWaitsForIt() {
         var make by mutableStateOf<GoAppMake?>(null)
         var open by mutableStateOf(true)
-        show { GoAppNew(make, open, listActions) { open = false } }
+        // the controller forgets an answer that was dismissed
+        val forgets = object : GoAppsActions by listActions {
+            override fun dismissMake() {
+                listActions.dismissMake()
+                make = null
+            }
+        }
+        show { GoAppNew(make, open, forgets) { open = false } }
         make = GoAppMake("board", making = true)
         compose.waitForIdle()
         assertEquals(emptyList<String>(), asked)
@@ -144,6 +153,7 @@ class GoAppPagesTest : ScreenshotTest() {
         compose.waitForIdle()
         assertEquals(listOf("open repo:board", "dismiss"), asked)
         assertEquals(false, open)
+        assertEquals(null, make)
 
         asked.clear()
         // closed while it was being made
@@ -187,7 +197,7 @@ class GoAppPagesTest : ScreenshotTest() {
         assertEquals(listOf("edit home/notes-api/main.go:14"), asked)
         asked.clear()
         tap("Add module")
-        compose.onNodeWithText("mod.example/router", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNode(hasText("mod.example/router", substring = true) and hasAnyAncestor(isDialog()), useUnmergedTree = true).assertExists()
         assertEquals(emptyList<String>(), asked)
         inDialog("Add module").performClick()
         assertEquals(listOf("add modules"), asked)
@@ -198,9 +208,55 @@ class GoAppPagesTest : ScreenshotTest() {
     fun severalMissingPackagesAreAllNamedBeforeTheyAreAdded() {
         build(sample.faulty.copy(build = GoAppBuild(faulty = true, missingImports = listOf("mod.example/router", "mod.example/markdown"))))
         tap("Add module")
-        compose.onNodeWithText("mod.example/markdown", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNode(hasText("mod.example/markdown", substring = true) and hasAnyAncestor(isDialog()), useUnmergedTree = true).assertExists()
         inDialog("Add module").performClick()
         assertEquals(listOf("add modules"), asked)
+    }
+
+    // no dead button: the reason stands where Build would, and what another device built still runs
+    @Test
+    fun aPhoneThatCannotBuildSaysWhyAndStillRunsWhatItHas() {
+        val held = sample.elsewhere.copy(
+            canBuild = false, canRun = true, primaryId = Sdk.SidecarGoAppDoRun, build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildTools),
+            file = GoAppFile(byteCount = 6_400_000, goVersion = "go1.27.5", builtAtMillis = 1, hasHole = true),
+        )
+        page(held)
+        scrollTo("Built with a Go version that has a known security hole.")
+        compose.onNodeWithText("Rebuild").assertDoesNotExist()
+        scrollTo("This app came without the Go compiler. You can build this in URnetwork on another device of yours.")
+        tap("Run")
+        assertEquals(listOf("run"), asked)
+    }
+
+    // the app that F-Droid builds has no compiler, and says where there is one
+    @Test
+    fun anAppFromFDroidSaysWhichOneCanBuild() {
+        val build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildTools)
+        sheet { Text(goAppCannotBuild(build, flavor = "github").orEmpty()) }
+        compose.onNodeWithText("This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.").assertIsDisplayed()
+    }
+
+    // what it may do is a sentence of its own on the card, and has no full stop in the middle of a line
+    @Test
+    fun aPermissionIsOneLineOfFacts() {
+        val publishes = GoAppPermission("p1", GoAppArea(Sdk.SidecarGoAppAreaTls), "api.home.ur.network", Sdk.SidecarGoAppAccessAllow, deviceName = "nas")
+        sheet { Text(goAppPermission(publishes).second.orEmpty()) }
+        compose.onNodeWithText("Publishes web addresses · nas").assertIsDisplayed()
+    }
+
+    // under the devices, once for each that is slow
+    @Test
+    fun aRunThatIsInterpretedSaysWhyItIsSlow() {
+        page(sample.slow)
+        scrollTo("It runs slowly on studio, where ur interprets Go apps and doesn’t compile them.")
+        compose.onAllNodesWithText("It runs slowly", substring = true).assertCountEquals(1)
+    }
+
+    @Test
+    fun aPhoneThatIsTooOldHasNoButtonAtAll() {
+        build(sample.faulty.copy(canBuild = false, canRun = false, buildPrimaryId = "", build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildEngine)))
+        scrollTo("This device’s software is too old for Go apps. Update it, or use another device.")
+        for (button in listOf("Build", "Build again", "Run")) compose.onNodeWithText(button).assertDoesNotExist()
     }
 
     // a file whose folder has no address is named and opens nothing

@@ -34,10 +34,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -64,6 +66,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.PaneSplit
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.isMediumWidthOrWider
+import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.sideBySideSplit
 import com.bringyour.network.ui.components.sidePaneWidth
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -246,6 +249,10 @@ internal fun KitPanes(
  * accepts what the sheet says, the sheet is [asked]: "More below" says that it
  * goes on, the accept waits for [KitAsked.read], and the title scrolls with
  * the words, which leaves them room at the largest text.
+ *
+ * Where [onDismiss] doesn't close it, because something is being sent, it
+ * comes back: Material has hidden it by then, and its window, which nobody
+ * sees, would take every touch of the app.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -256,14 +263,29 @@ internal fun KitSheet(
     asked: KitAsked<ScrollState>? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val state = rememberFoldSafeSheetState()
+    var closes by remember { mutableIntStateOf(0) }
+    LaunchedEffect(closes) {
+        if (closes == 0) return@LaunchedEffect
+        val from = withFrameNanos { it }
+        while (withFrameNanos { it } - from < CLOSE_NANOS) Unit
+        if (!state.isVisible) state.show()
+    }
     FoldSafeModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            onDismiss()
+            closes++
+        },
+        sheetState = state,
         containerColor = SheetBackground,
         dragHandle = { KitSheetHandle() },
     ) {
         KitSheetContent(title, foot, asked, content)
     }
 }
+
+// how long a page has to close its sheet, whose controller may answer a moment later
+private const val CLOSE_NANOS = 500_000_000L
 
 /** The app's sheet handle in a full touch target. The bar alone is a target of 32dp by 48dp. */
 @OptIn(ExperimentalMaterial3Api::class)

@@ -243,14 +243,18 @@ private fun KitColumnScope.member(
         )
     }
     ui.sections.forEach { section ->
+        // the sdk names every row that the role has, those without a page here too
+        val shown = section.rows.filter { it.id == Sdk.SidecarTeamRowCharges || teamRowTitle(it.id) != null }
+        if (shown.isEmpty()) return@forEach
         names[section.id]?.let { title(it, key = "title:" + section.id) }
-        rows(section.rows, key = { "row:" + it.id }) { row ->
+        rows(shown, key = { "row:" + it.id }) { row ->
             if (row.id == Sdk.SidecarTeamRowCharges) {
                 ui.charges?.let { TeamChargesRow(it, actions::pay) }
                 return@rows
             }
+            val title = teamRowTitle(row.id) ?: return@rows
             KitRow(
-                title = stringResource(teamRowTitle(row.id)),
+                title = stringResource(title),
                 supporting = teamReason(row.reasonId),
                 end = if (row.enabled) KitEnd.Go(row.count?.let { if (row.countOver) "$it+" else "$it" }) else KitEnd.None,
                 selected = selected != null && selected == teamRowPlace(row.id),
@@ -291,18 +295,18 @@ private fun TeamChargesRow(charges: TeamChargesUi, onPay: (Boolean) -> Unit) {
     )
 }
 
+/** The name of a row that has a page in this app; null for any other, which stays out. */
 @StringRes
-private fun teamRowTitle(id: String): Int = when (id) {
+internal fun teamRowTitle(id: String): Int? = when (id) {
     Sdk.SidecarTeamRowPeople -> R.string.team_people
     Sdk.SidecarTeamRowDevices -> R.string.devices
     Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
     Sdk.SidecarTeamRowAuthKeys -> R.string.team_auth_keys
     Sdk.SidecarTeamRowOauthClients -> R.string.team_oauth_clients
-    Sdk.SidecarTeamRowRoles -> R.string.team_roles_rules
     Sdk.SidecarTeamRowIdentityProvider -> R.string.team_identity_provider
     Sdk.SidecarTeamRowCustomDomain -> R.string.team_custom_domain
     Sdk.SidecarTeamRowAuditLog -> R.string.team_audit_log
-    else -> R.string.team_billing
+    else -> null
 }
 
 /** The place a row opens in Team; null for one that opens elsewhere in the app. */

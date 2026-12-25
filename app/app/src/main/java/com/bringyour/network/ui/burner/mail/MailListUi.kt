@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.burner.mail
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.R
 import com.bringyour.network.ui.burner.MailCount
 import com.bringyour.network.ui.burner.MailReceiver
 import com.bringyour.network.ui.burner.toUi
@@ -44,8 +46,40 @@ internal data class MailListUi(
     val window: KitWindow<MailRow> = KitWindow(emptyList(), KitNewest.First),
     val paused: Boolean = false,
     val unreadable: Boolean = false,
+    // null in every other folder, and where Trash is emptied after its 30 days
+    val trash: MailTrash? = null,
     val notice: MailNotice? = null,
 )
+
+/** What Trash keeps past its 30 days: an Sdk.SidecarMailTrash* state, and the messages that couldn't be erased whole. */
+@Immutable
+internal data class MailTrash(
+    val state: String = "",
+    // the device that empties it is another one, "" where its name is not known
+    val elsewhere: Boolean = false,
+    val deviceName: String = "",
+    val unerasedCount: Int = 0,
+)
+
+/** Why messages stay in Trash and what helps, null where [MailTrash.state] names nothing. A device's name fills it. */
+@StringRes
+internal fun mailTrashWords(trash: MailTrash): Int? = when (trash.state) {
+    Sdk.SidecarMailTrashEmptied -> null
+    Sdk.SidecarMailTrashClock -> when {
+        !trash.elsewhere -> R.string.burner_trash_clock
+        trash.deviceName.isEmpty() -> R.string.burner_trash_clock_other
+        else -> R.string.burner_trash_clock_device
+    }
+    Sdk.SidecarMailTrashOffline -> when {
+        !trash.elsewhere -> R.string.burner_trash_offline
+        trash.deviceName.isEmpty() -> R.string.burner_trash_offline_other
+        else -> R.string.burner_trash_offline_device
+    }
+    Sdk.SidecarMailTrashBusy -> R.string.burner_trash_busy
+    Sdk.SidecarMailTrashQueued -> R.string.burner_trash_queued
+    Sdk.SidecarMailTrashUnreadable -> R.string.burner_trash_unreadable
+    else -> R.string.burner_trash_failed
+}
 
 /** One address that All inboxes, or a category that was rotated, can be narrowed to. */
 @Immutable
@@ -126,6 +160,7 @@ internal fun mailListController(controller: SidecarMailListViewController) =
                 },
                 paused = snapshot.paused,
                 unreadable = snapshot.unreadable,
+                trash = snapshot.trash?.let { MailTrash(it.state, it.elsewhere, it.deviceName, it.unerasedCount.toInt()) },
                 notice = snapshot.notice?.toUi(),
             )
         }

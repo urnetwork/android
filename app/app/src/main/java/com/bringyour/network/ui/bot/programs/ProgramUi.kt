@@ -93,7 +93,21 @@ internal data class ProgramNode(
 internal data class ProgramEdge(val from: String, val to: String, val launches: Boolean)
 
 @Immutable
-internal data class ProgramTimes(val key: String, val nextRunAtMillis: Long, val paused: Boolean, val monthSavingNanoUsd: Long)
+internal data class ProgramTimes(
+    val key: String,
+    val nextRunAtMillis: Long,
+    val paused: Boolean,
+    val monthSavingNanoUsd: Long,
+    // what the person does something about before it runs again, an Sdk.SidecarSchedulePaused* value, "" for none known
+    val pausedForId: String = "",
+    // why the last run failed, or the last time had none: Sdk.SidecarScheduleFailed* and SidecarScheduleSkipped* values
+    val failedId: String = "",
+    val failedAtMillis: Long = 0,
+    val skippedId: String = "",
+    val skippedAtMillis: Long = 0,
+    // the last run ended with its app
+    val interrupted: Boolean = false,
+)
 
 @Immutable
 internal data class ProgramLink(
@@ -257,7 +271,15 @@ private fun SidecarProgramPage.toUi() = ProgramPageUi(
     },
     edges = sdkValues(edges.len(), edges::get) { ProgramEdge(it.from, it.to, it.launches) },
     hereRunId = hereRunId,
-    times = times?.let { ProgramTimes(it.key, it.nextRunAtMillis, it.paused, it.monthSavingNanoUsd) },
+    times = times?.let {
+        ProgramTimes(
+            it.key, it.nextRunAtMillis, it.paused, it.monthSavingNanoUsd,
+            pausedForId = it.pausedFor,
+            failedId = it.failed, failedAtMillis = it.failedAtMillis,
+            skippedId = it.skipped, skippedAtMillis = it.skippedAtMillis,
+            interrupted = it.interrupted,
+        )
+    },
     links = sdkValues(links.len(), links::get) {
         ProgramLink(it.key, it.host, it.history, it.createdAtMillis, it.audience, it.audienceNow, it.warning)
     },

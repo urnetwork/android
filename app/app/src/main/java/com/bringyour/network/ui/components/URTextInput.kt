@@ -175,7 +175,8 @@ fun URTextInput(
         }
 
         if (supportingText != null) {
-            Spacer(modifier = Modifier.height(4.dp))
+            // the field above keeps the 48dp that a finger needs
+            Spacer(modifier = Modifier.height(8.dp))
             // as tall as its words, which first take from the space under the
             // field and then push down what follows
             Text(
@@ -186,7 +187,7 @@ fun URTextInput(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 36.dp)
+                    .heightIn(min = 32.dp)
                     .padding(bottom = 8.dp)
             )
         } else {

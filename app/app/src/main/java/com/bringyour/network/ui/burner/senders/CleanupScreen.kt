@@ -23,7 +23,6 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.count
-import com.bringyour.network.ui.burner.mail.writtenText
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -46,6 +45,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarMailCleanupViewController

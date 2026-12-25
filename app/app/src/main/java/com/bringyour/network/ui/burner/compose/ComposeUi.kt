@@ -51,6 +51,8 @@ internal data class ComposeUi(
     val refused: Boolean = false,
     val errorId: String = "",
     val maybeSent: Boolean = false,
+    // written anew from one that was never confirmed: it could arrive twice
+    val again: Boolean = false,
     val canSend: Boolean = false,
     val canEdit: Boolean = false,
     val canDiscard: Boolean = false,
@@ -70,6 +72,8 @@ internal data class ComposeUi(
     val kept: Boolean = false,
     // a link of a message filled it in
     val fromLink: Boolean = false,
+    // no computer runs ur with mail on: the network's own people still get it
+    val needsComputer: Boolean = false,
     // the person's choice that their approval sends it, null where this device can't do that
     val sendWhenApproved: Boolean? = null,
     val sent: ComposeSent? = null,
@@ -139,6 +143,15 @@ internal data class ComposeSent(
     val domains: List<SentDomain> = emptyList(),
     val inside: List<String> = emptyList(),
     val insideDelivered: Boolean = false,
+    // it waits for a computer to send it, and can be taken back
+    val canCancel: Boolean = false,
+    val cancelling: Boolean = false,
+    // why the last try to take it back failed, "" for no failure
+    val cancelErrorId: String = "",
+    // a domain never said whether it took it: the person can write to it once more
+    val canSendAgain: Boolean = false,
+    // its line in the Outbox can go
+    val canRemove: Boolean = false,
 )
 
 @Immutable
@@ -191,6 +204,7 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             refused = snapshot.refused,
             errorId = snapshot.errorId,
             maybeSent = snapshot.maybeSent,
+            again = snapshot.again,
             canSend = snapshot.canSend,
             canEdit = snapshot.canEdit,
             canDiscard = snapshot.canDiscard,
@@ -205,6 +219,7 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             attachErrorName = snapshot.attachErrorName,
             kept = snapshot.kept,
             fromLink = snapshot.fromLink,
+            needsComputer = snapshot.needsComputer,
             sendWhenApproved = snapshot.sendWhenApproved.takeIf { snapshot.offersSendWhenApproved },
             sent = snapshot.sent?.let(::sent),
         )
@@ -241,6 +256,11 @@ private fun sent(sent: SidecarMailSent) = ComposeSent(
     },
     inside = sdkValues(sent.inside.len(), sent.inside::get) { it },
     insideDelivered = sent.insideDelivered,
+    canCancel = sent.canCancel,
+    cancelling = sent.cancelling,
+    cancelErrorId = sent.cancelErrorId,
+    canSendAgain = sent.canSendAgain,
+    canRemove = sent.canRemove,
 )
 
 /**

@@ -55,6 +55,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.TextPrimary
 
 // the rows of the chat's card before it says how many more there are
@@ -222,13 +223,13 @@ internal fun BotAttachedRunFrame(run: BotAttachedRun, actions: BotAttachedAction
     ) {
         KitColumn {
             if (run.prompt?.state == "answer") block("ask") { BotAttachedAsk(run, actions) }
-            block("task") { SelectionContainer { Text(run.task, style = KitType.body, color = TextPrimary) } }
+            block("task") { SelectionContainer { Text(run.task, style = KitType.body.merge(writtenText), color = TextPrimary) } }
             group("facts") { KitFacts(facts) }
             notes.forEachIndexed { index, words -> block("note:$index") { KitNote(words) } }
             for ((key, text) in listOf("words" to run.lastWords.takeIf { !run.ended }, "result" to run.result)) {
                 if (text.isNullOrBlank()) continue
                 block("$key:mark") { KitChip(untrusted, KitTone.Caution) }
-                block(key) { SelectionContainer { Text(text, style = KitType.body, color = TextPrimary) } }
+                block(key) { SelectionContainer { Text(text, style = KitType.body.merge(writtenText), color = TextPrimary) } }
             }
         }
     }

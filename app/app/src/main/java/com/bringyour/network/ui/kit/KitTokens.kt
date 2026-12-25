@@ -195,3 +195,6 @@ internal val KitTone.text: Color
 /** The tint under a tone's text: 14% of its color, blue's under the info blue. */
 internal val KitTone.tint: Color
     get() = (if (this == KitTone.Info) BlueMedium else text).copy(alpha = 0.14f)
+
+/** What a person or a model wrote runs the way its own letters do, whatever the app's language. */
+internal val writtenText = TextStyle(textDirection = TextDirection.Content)

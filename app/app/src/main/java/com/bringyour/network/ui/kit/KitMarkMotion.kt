@@ -73,6 +73,8 @@ internal class KitBotMotion(settings: KitMarkSettings = KitMarkSettings.default(
             speed += (full - speed) * (seconds * settings.startRate).coerceAtMost(1f)
             angle = (angle + speed * seconds) % 360
         } else if (angle != 0f) {
+            // work that ended before it was at speed doesn't make it a slow turn
+            speed += (full - speed) * (seconds * settings.startRate).coerceAtMost(1f)
             // slower the nearer it is
             speed = minOf(full, maxOf(speed, full * settings.homeShare), (360 - angle) * 2 + 8)
             angle = if (angle + speed * seconds < 360) angle + speed * seconds else 0f

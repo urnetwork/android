@@ -118,6 +118,8 @@ import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.lostkeys.LostKeysScreen
 import com.bringyour.network.ui.account.lostkeys.TakeBackScreen
 import com.bringyour.network.ui.account.page
+import com.bringyour.network.ui.account.keys.openProviderKey
+import com.bringyour.network.ui.account.keys.providerKeyToOpen
 import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.setup.WaitingScreen
@@ -265,9 +267,11 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.openAppUpdate
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
+import com.bringyour.network.ui.shell.ShellUpdateLine
 import com.bringyour.network.ui.shell.ShellUi
 import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.shellNavigation
@@ -1336,7 +1340,8 @@ private fun MainNavHostContent(
                             }
 
                             Column {
-                            // the migration bar above every tab's content (ST1)
+                            // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
+                            ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
@@ -2107,6 +2112,7 @@ fun MainNavContent(
                             settings = { navController.navigate(Route.BotModelSettings) },
                             plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
                             google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
+                            key = if (sidecarShell) navController::openProviderKey else null,
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
                             session = { offer = it },
                         ),
@@ -2232,7 +2238,7 @@ fun MainNavContent(
                 if (sidecarShell) {
                     WaitingScreen(
                         viewModel = hiltViewModel(),
-                        onTakeBack = { navController.navigate(Route.TakeBack) { launchSingleTop = true } },
+                        onTakeBack = { navController.navigate(Route.TakeBack()) { launchSingleTop = true } },
                         onBack = { navController.popBackStack() },
                     )
                 } else {
@@ -2844,6 +2850,7 @@ fun MainNavContent(
                                 pair = { navController.navigate(Route.StoragePairing) },
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
+                                takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -2924,9 +2931,9 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
                     if (sidecarShell) {
-                        PlansScreen(onBack = { navController.popBackStack() })
+                        PlansScreen(onBack = { navController.popBackStack() }, openKey = entry.savedStateHandle.providerKeyToOpen())
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

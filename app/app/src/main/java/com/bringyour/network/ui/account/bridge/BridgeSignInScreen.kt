@@ -69,6 +69,8 @@ internal data class BridgeSignInUi(
     val edited: Boolean,
     val canSave: Boolean,
     val editDropped: Boolean,
+    // visitors' payments are off, and the open connections' ones haven't ended yet: the sdk goes on ending them
+    val chargesPending: Boolean,
     val save: BridgeSaveUi?,
 )
 
@@ -114,6 +116,7 @@ internal fun bridgeSignInController(controller: SidecarBridgeSignInViewControlle
             edited = snapshot.edited,
             canSave = snapshot.canSave,
             editDropped = snapshot.editDropped,
+            chargesPending = snapshot.chargesPending,
             save = snapshot.save?.let { save ->
                 BridgeSaveUi(
                     id = save.id,
@@ -226,12 +229,13 @@ internal fun BridgeSignInFrame(ui: BridgeSignInUi?, host: SidecarHostState, acti
     val invited = stringResource(R.string.bridge_visitor_invited)
     val writer = stringResource(R.string.bridge_visitor_writer)
     val dropped = stringResource(R.string.team_error_changed)
+    val ending = stringResource(R.string.bridge_visitor_pending)
     val links = LocalUriHandler.current
     KitScreen(
         title = ui?.host?.let(::pageAddress) ?: stringResource(R.string.bridge_visitor_sign_in),
         onBack = onBack,
         overflow = if (ui?.edited != true) emptyList() else listOf(KitAction(stringResource(R.string.cancel), onClick = actions::revert)),
-        foot = if (ui == null || !ui.edited) null else {
+        foot = if (ui == null || !(ui.edited || ui.chargesPending)) null else {
             { KitButton(KitAction(stringResource(R.string.save), enabled = ui.canSave, onClick = actions::openSave), KitWeight.Primary, fill = true) }
         },
     ) {
@@ -240,6 +244,7 @@ internal fun BridgeSignInFrame(ui: BridgeSignInUi?, host: SidecarHostState, acti
                 if (ui == null) return@read
                 val free = ui.fixedId.isEmpty()
                 if (ui.editDropped) note(dropped, key = "dropped")
+                if (ui.chargesPending) note(ending, key = "ending")
                 group("sign-in") {
                     KitRow(
                         title = stringResource(R.string.bridge_visitor_sign_in),

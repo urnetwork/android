@@ -47,6 +47,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.text
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.BurnerSenderFills
@@ -58,9 +59,6 @@ import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
-
-// what a person wrote runs the way its own letters do, whatever the app's language
-internal val writtenText = TextStyle(textDirection = TextDirection.Content)
 
 /**
  * A message in a list: who it says it is from, what it is about, how it starts,

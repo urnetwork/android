@@ -77,7 +77,7 @@ class PersonalPlansScreenshotTest : ScreenshotTest() {
     }
 }
 
-private object NoPlanActions : PersonalPlansActions {
+internal object NoPlanActions : PersonalPlansActions {
     override fun refresh() = Unit
     override fun clearError() = Unit
     override fun connect(plan: String) = Unit

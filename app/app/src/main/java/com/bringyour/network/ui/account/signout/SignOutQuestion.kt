@@ -73,7 +73,7 @@ internal fun SignOutQuestionContent(ui: SignOutUi, actions: SignOutActions) {
             }
         }
         Sdk.SidecarSignOutStepMoving ->
-            Ask(stringResource(R.string.sign_out_storage_moving), KitAction(leave) { actions.signOutAndLeave(ui.version) }, actions)
+            Ask(lines(stringResource(R.string.sign_out_storage_moving), stringResource(R.string.sign_out_found_again)), KitAction(leave) { actions.signOutAndLeave(ui.version) }, actions)
         Sdk.SidecarSignOutStepUnreadable ->
             Ask(stringResource(R.string.sign_out_storage_unreadable), KitAction(leave) { actions.leaveStorageAndSignOut(ui.version) }, actions) {
                 KitButton(KitAction(again, onClick = actions::tryAgain), KitWeight.Text)
@@ -137,8 +137,9 @@ private fun leaving(actions: SignOutActions, open: () -> Unit): () -> Unit = {
 @Composable
 private fun cantLeave(errorId: String): String = when (errorId) {
     Sdk.SidecarSignOutOffline -> stringResource(R.string.sign_out_offline)
-    Sdk.SidecarSignOutLocked -> lines(stringResource(R.string.sign_out_unlock_first), stringResource(R.string.sign_out_device_stays))
-    else -> stringResource(R.string.sign_out_device_stays)
+    Sdk.SidecarSignOutLocked ->
+        lines(stringResource(R.string.sign_out_unlock_first), stringResource(R.string.sign_out_device_stays), stringResource(R.string.sign_out_found_again))
+    else -> lines(stringResource(R.string.sign_out_device_stays), stringResource(R.string.sign_out_found_again))
 }
 
 /** "12 folders, 2 mailboxes, 1 vault of saved logins · 3.4 GB", less what there is none of. */

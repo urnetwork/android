@@ -63,6 +63,7 @@ import com.bringyour.network.ui.bot.run.BotRunRoutes
 import com.bringyour.network.ui.bot.run.BotRunSession
 import com.bringyour.network.ui.bot.run.BotRunStep
 import com.bringyour.network.ui.bot.run.BotRunUi
+import com.bringyour.network.ui.bot.run.BotStopAsking
 import com.bringyour.network.ui.bot.run.BotThreadApproval
 import com.bringyour.network.ui.bot.run.BotThreadDiff
 import com.bringyour.network.ui.bot.run.BotThreadDiffLine
@@ -200,6 +201,29 @@ class BotRunScreenshotTest : ScreenshotTest() {
         BotApprovalCard(approval.copy(page = push), onDecide = {})
     }
 
+    // the device that had the session was away as it went on here: what it may have done is said, and can be asked about no more
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeviceThatWasAway() {
+        var stops = 0
+        page("bot-run-approval-away-compact") {
+            BotApprovalElsewhere(
+                BotThreadApproval(
+                    "a3", "send the mail", devices = listOf("dana-phone"),
+                    page = ApprovalPage(
+                        warnings = listOf(
+                            ApprovalNote("it was offline", id = Sdk.SidecarApprovalNoteActOffline, values = listOf(ApprovalValue("device", Sdk.SidecarApprovalValueDevice, "dana-laptop"))),
+                        ),
+                    ),
+                ),
+            )
+            BotStopAsking(Sdk.SidecarThreadStopAskingOffered) { stops += 1 }
+        }
+        compose.onNodeWithText("dana-laptop was offline when you went on here. It may have done this already.").assertExists()
+        compose.onNodeWithText("Stop asking in this session").performClick()
+        assertEquals(1, stops)
+    }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun anApprovalForAnotherDevice() = page("bot-run-approval-elsewhere-compact") {
         BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true, devices = listOf("dana-phone", "dana-laptop"), moreDevices = true))
@@ -313,6 +337,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aPlansLimit() = page("bot-run-limit-compact") { BotRunRequestCard(limit, object : BotRunRequestActions {}) }
 
+    // in the person's language, and what a second try may cost stands in the question itself
+    @Test
+    @Config(qualifiers = "de-rDE-" + WindowSizes.COMPACT)
+    fun aCallThatMayHaveBeenCharged() {
+        page("bot-run-maybe-charged-german") { BotRunRequestCard(lost, object : BotRunRequestActions {}) }
+        compose.onNodeWithText("Der erste Versuch wurde vielleicht schon berechnet.", substring = true).assertExists()
+        compose.onNodeWithText("engine", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Another model", substring = true, ignoreCase = true).assertDoesNotExist()
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun whatADecisionNames() {
@@ -357,6 +391,24 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.onNode(hasContentDescription("Stop") and hasClickAction()).performClick()
         compose.onNodeWithText("Queue").performClick()
         compose.runOnIdle { assertEquals(listOf("send", "queue"), said) }
+    }
+
+    // decision 1260: what the app's close cut off goes on only when the person says so, in their own language, and what they typed stays
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aSessionThatTheAppsCloseCutOff() {
+        val said = mutableListOf<String>()
+        val actions = object : BotRunActions {
+            override fun goOn(words: String) { said += words }
+        }
+        val cut = run.copy(session = run.session?.copy(running = false, cutOff = true), canStop = false, canQueue = false, canGoOn = true)
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(cut, thread, TextFieldValue("Also the docs"), actions) }
+        }
+        compose.captureWindow("bot-run-cut-off-compact")
+        compose.onNodeWithText("Go on").performClick()
+        compose.onNodeWithText("Also the docs").assertExists()
+        compose.runOnIdle { assertEquals(listOf("Go on"), said) }
     }
 
     @Composable
@@ -553,5 +605,18 @@ class BotRunScreenshotTest : ScreenshotTest() {
             BotRunRequestOption("Stop", Sdk.SidecarRunChoiceStop),
         ),
         canAlwaysWait = true, canAnswer = true,
+    )
+
+    private val lost = BotRunRequest(
+        "f1", 1, Sdk.SidecarRunRequestSelect, Sdk.SidecarRunPurposeModelFailure,
+        title = "engy/qwen3.8-27b failed: engine_failed", message = "the engine closed the answer", model = "Qwen3.8 27B", code = Sdk.SidecarThreadFailedEngineFailed,
+        maybeCharged = true,
+        options = listOf(
+            BotRunRequestOption("retry", Sdk.SidecarRunChoiceRetry),
+            BotRunRequestOption("another model", Sdk.SidecarRunChoiceAnotherModel),
+            BotRunRequestOption("local", Sdk.SidecarRunChoiceLocalModel),
+            BotRunRequestOption("another provider", Sdk.SidecarRunChoiceAnotherProvider),
+        ),
+        canAnswer = true, canCancel = true,
     )
 }

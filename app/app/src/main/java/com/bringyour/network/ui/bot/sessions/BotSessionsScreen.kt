@@ -332,7 +332,7 @@ private fun BotSessionRow(
                 // how full the context is shows here only once it is a reason to compact; Compact's sheet always says it
                 if (row.contextNearFull) stringResource(R.string.bot_sessions_context_used, pagePercent(row.contextPercent, locale)) else null,
                 time.takeUnless { row.current },
-            ).orEmpty(), refused),
+            ).orEmpty(), if (row.cutOff) stringResource(R.string.bot_session_cut_off) else refused),
             // a long line loses its time first, never the device
             supportingExtra = time.takeIf { row.current },
             end = when (row.action) {

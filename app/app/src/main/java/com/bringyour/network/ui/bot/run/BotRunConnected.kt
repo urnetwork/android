@@ -12,8 +12,6 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
-import com.bringyour.network.ui.bot.leftopen.BotLeftOpenUi
-import com.bringyour.network.ui.bot.leftopen.botLeftOpenCount
 import com.bringyour.network.ui.bot.leftopen.botLeftOpenIndicator
 import com.bringyour.network.ui.bot.review.DeliveryCard
 import com.bringyour.network.ui.kit.shown
@@ -92,7 +90,7 @@ internal fun BotRunHere(
             draft = it
             calls.setDraft(it.text)
         },
-        routes = routes.withDetails { details = true }, actions = calls, links = links, disclosures = disclosures, indicator = indicator(pages.leftOpen.shown()), work = work,
+        routes = routes.withDetails { details = true }, actions = calls, links = links, disclosures = disclosures, indicator = botLeftOpenIndicator(pages.leftOpen.shown()), work = work,
         deadline = when {
             hasCard && deadline != null -> ({ folded -> BotRunDeadlineCard(deadline, calls, onOpen = { details = true }, folded) })
             thread?.running == true && card?.intent != null -> ({ folded -> BotRunIntentRow(card.intent, onOpen = { details = true }, folded) })
@@ -103,8 +101,9 @@ internal fun BotRunHere(
                 approvals.forEach { approval -> BotApprovalCard(approval, onDecide = { calls.decide(approval, it) }) }
                 deliveries.forEach { DeliveryCard(it, calls) }
                 elsewhere.forEach { BotApprovalElsewhere(it) }
+                BotStopAsking(thread?.stopAskingId.orEmpty(), onStop = calls::stopAskingAway)
                 aside?.invoke()
-                asked.forEach { BotRunRequestCard(it, calls) }
+                asked.forEach { BotRunRequestCard(it, calls, openKey = routes.key) }
                 waits.forEach { BotRunQuestionCard(it, calls) }
             }
         },
@@ -133,7 +132,3 @@ internal fun BotRunHere(
         }
     }
 }
-
-@Composable
-private fun indicator(ui: BotLeftOpenUi?): BotRunIndicator? =
-    botLeftOpenIndicator(ui)?.let { BotRunIndicator(it, amber = ui?.amber == true, short = botLeftOpenCount(ui) ?: it) }

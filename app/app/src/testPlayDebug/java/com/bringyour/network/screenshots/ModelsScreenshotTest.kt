@@ -194,7 +194,6 @@ class ModelsScreenshotTest : ScreenshotTest() {
             cache = ModelCacheUi(Sdk.SidecarModelCacheAuto, "Northwind keeps a prompt for an hour.", listOf(ModelCacheShareUi("DeepSeek R2", listOf("northwind-deepseek-r2-tee-high"), 6200))),
             allowedCount = 38,
             modelCount = 41,
-            places = listOf("DE", "FR", "US"),
             residency = ModelResidencyUi(Sdk.SidecarModelResidencyAnywhere, emptyList()),
             residencySaved = ModelResidencyUi(Sdk.SidecarModelResidencyAnywhere, emptyList()),
             exits = listOf(ModelExitUi("", "", tee = false, kind = Sdk.SidecarModelExitAuto, target = "", own = true)),

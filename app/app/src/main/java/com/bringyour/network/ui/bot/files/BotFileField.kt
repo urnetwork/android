@@ -97,10 +97,11 @@ internal fun BotFileField(typing: BotFileTyping, ui: BotFileUi, modifier: Modifi
         if (ui.find.isNotEmpty() && 0 < ui.matchCount) typing.select(ui.cursor, ui.cursor + ui.find.length)
     }
     val density = LocalDensity.current
-    val paint = remember(density) {
+    val faint = TextFaint
+    val paint = remember(density, faint) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = with(density) { KitType.code.fontSize.toPx() }
-            color = TextFaint.toArgb()
+            color = faint.toArgb()
             typeface = Typeface.MONOSPACE
             textAlign = Paint.Align.RIGHT
         }

@@ -7,10 +7,13 @@ import android.provider.Settings
 import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.InfiniteAnimationPolicy
@@ -63,7 +66,11 @@ class KitMarkTest {
     private fun after(millis: Long) = compose.mainClock.advanceTimeBy(millis)
 
     private fun work(on: Boolean) {
-        compose.runOnUiThread { working = on }
+        compose.runOnUiThread {
+            working = on
+            // nothing else tells the composition of it while the clock is the test's
+            Snapshot.sendApplyNotifications()
+        }
         after(32)
     }
 
@@ -124,7 +131,10 @@ class KitMarkTest {
     @Test
     fun aTabAtWorkSaysSo() {
         compose.setContent {
-            for (tab in listOf(ShellTab("bot", "bot", working = true), ShellTab("burner", "burner"))) ShellTabName(tab.id, shellTabSpoken(tab, tab.id))
+            // the bar's own style, whose size and line the name takes
+            ProvideTextStyle(MaterialTheme.typography.labelMedium) {
+                for (tab in listOf(ShellTab("bot", "bot", working = true), ShellTab("burner", "burner"))) ShellTabName(tab.id, shellTabSpoken(tab, tab.id))
+            }
         }
         compose.onNodeWithContentDescription("bot · Working").assertExists()
         compose.onNodeWithText("burner").assertExists()

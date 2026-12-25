@@ -34,6 +34,7 @@ class BurnerRoutesTest {
         BurnerRoute.Records,
         BurnerRoute.Indexer,
         BurnerRoute.Compose("sam@net.example"),
+        BurnerRoute.ComposeLink(message, 2),
         BurnerRoute.Reply(message),
         BurnerRoute.Forward(message),
         BurnerRoute.Outbox,

@@ -86,6 +86,7 @@ import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.text
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
@@ -449,7 +450,7 @@ internal fun BotThreadSheet(item: BotFeedItem?, shown: KitShown, nowMillis: Long
 private fun BotThreadMessage(sender: String, verified: Boolean, atMillis: Long, text: String, nowMillis: Long) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(sender, unverified(verified), pageTime(atMillis, nowMillis)).orEmpty(), style = KitType.detail, color = TextMuted)
-        SelectionContainer { Text(text, style = KitType.body, color = TextPrimary) }
+        SelectionContainer { Text(text, style = KitType.body.merge(writtenText), color = TextPrimary) }
     }
 }
 

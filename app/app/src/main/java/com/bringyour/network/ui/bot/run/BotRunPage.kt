@@ -77,6 +77,7 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitFrame
 import com.bringyour.network.ui.kit.KitMenuButton
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
@@ -116,15 +117,19 @@ internal class BotRunRoutes(
     val balance: (() -> Unit)? = null,
     val programs: (() -> Unit)? = null,
     val leftOpen: (() -> Unit)? = null,
+    // the folders of sessions whose work isn't saved (T85)
+    val unsavedWork: (() -> Unit)? = null,
     // what a session's agent has beside its model (T31), of "" the default's
     val amplifiers: ((agentId: String) -> Unit)? = null,
     // another model for where the next session's own fails
     val fallback: (() -> Unit)? = null,
     // the run's details: its strength, what was cut and its hosts, and before there is a run what the next one starts with
     val details: (() -> Unit)? = null,
+    // the page of one of the person's own provider keys
+    val key: ((key: String) -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, amplifiers, fallback, details)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key)
 }
 
 /** What the person does with the run itself. */
@@ -133,6 +138,8 @@ internal interface BotRunActions {
     fun send() = Unit
     fun queue() = Unit
     fun stopTurn() = Unit
+    // a session that was cut off goes on: [words] are sent as the person's message, and what the composer holds stays
+    fun goOn(words: String) = Unit
     fun dismissNotice() = Unit
     // an Sdk.SidecarBotCommand* value
     fun command(id: String) = Unit
@@ -146,10 +153,11 @@ internal interface BotRunActions {
 /**
  * The words of what's left open, on T1's indicator (T35), and [short] where
  * they don't fit beside the other pills: amber once something waited on the
- * person for over a week.
+ * person for over a week. [onlyKept] is one that speaks of unsaved work alone,
+ * and leads there.
  */
 @Immutable
-internal data class BotRunIndicator(val text: String, val amber: Boolean, val short: String = text)
+internal data class BotRunIndicator(val text: String, val amber: Boolean, val short: String = text, val onlyKept: Boolean = false)
 
 /**
  * T1 drawn from state alone: the session and the pills, the run's transcript,
@@ -322,7 +330,7 @@ private fun BotRunHead(ui: BotRunUi?, routes: BotRunRoutes, actions: BotRunActio
     if (!oneLine) BotRunPills(ui, routes, indicator)
 }
 
-// the pills fade into the page at an end where more of them are out of sight
+// the pills fade into the page at an end where more of them are out of sight; of the mask's color only its opacity counts
 private fun Modifier.fadesWhereItGoesOn(state: ScrollState): Modifier = this
     .graphicsLayer {
         compositingStrategy = if (state.canScrollForward || state.canScrollBackward) CompositingStrategy.Offscreen else CompositingStrategy.Auto
@@ -332,12 +340,12 @@ private fun Modifier.fadesWhereItGoesOn(state: ScrollState): Modifier = this
         val reach = KitSpace.xl.toPx().coerceAtMost(size.width / 2)
         val onward = layoutDirection == LayoutDirection.Ltr
         if (if (onward) state.canScrollBackward else state.canScrollForward) {
-            drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), 0f, reach), size = Size(reach, size.height), blendMode = BlendMode.DstIn)
+            drawRect(Brush.horizontalGradient(listOf(Color.Transparent, TextPrimary), 0f, reach), size = Size(reach, size.height), blendMode = BlendMode.DstIn)
         }
         if (if (onward) state.canScrollForward else state.canScrollBackward) {
             val from = size.width - reach
             drawRect(
-                Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), from, size.width),
+                Brush.horizontalGradient(listOf(TextPrimary, Color.Transparent), from, size.width),
                 topLeft = Offset(from, 0f), size = Size(reach, size.height), blendMode = BlendMode.DstIn,
             )
         }
@@ -373,7 +381,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
         BotRunPill(stringResource(R.string.support_agents), routes.agents)
     } else {
         BotRunPill(
-            pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else TextPrimary,
+            pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else null,
             spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
         )
     }
@@ -388,7 +396,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
             val whole = with(density) { size(pill).width.toDp() } + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
             return if (pill.isName) whole.coerceAtMost(widest) else whole
         }
-        val open = indicator?.let { BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else TextPrimary) }
+        val open = indicator?.let { BotRunPill(it.text, if (it.onlyKept) routes.unsavedWork else routes.leftOpen, tone = if (it.amber) Amber else null) }
         // the same facts are spoken where one count stands for them
         val counted = indicator?.let { open?.copy(text = it.short, spoken = it.text) }
         fun row(agentsPill: BotRunPill, last: BotRunPill?) = before + listOfNotNull(agentsPill, balance, last)
@@ -408,7 +416,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
 private data class BotRunPill(
     val text: String,
     val onOpen: (() -> Unit)?,
-    val tone: Color = TextPrimary,
+    val tone: Color? = null,
     val spoken: String? = null,
     val isName: Boolean = false,
     @DrawableRes val icon: Int? = null,
@@ -432,11 +440,11 @@ private fun Pill(pill: BotRunPill, side: Dp, line: Dp, widest: Dp) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {
-            if (pill.icon != null) Icon(painterResource(kitMark(pill.icon, KitSpace.l)), contentDescription = null, tint = pill.tone, modifier = Modifier.size(KitSpace.l))
+            if (pill.icon != null) Icon(painterResource(kitMark(pill.icon, KitSpace.l)), contentDescription = null, tint = pill.tone ?: TextPrimary, modifier = Modifier.size(KitSpace.l))
             Text(
                 pill.text,
                 if (pill.spoken == null) Modifier else Modifier.semantics { contentDescription = pill.spoken },
-                style = KitType.detail, color = pill.tone, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = KitType.detail, color = pill.tone ?: TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -527,6 +535,10 @@ private fun BotRunFoot(
             style = KitType.detail, color = if (failed) Red else TextMuted,
         )
     }
+    if (ui?.session?.cutOff == true) {
+        val words = stringResource(R.string.bot_session_go_on)
+        KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
+    }
     ui?.model?.let { BotRunHold(it, actions) }
     if (thread != null) BotWaitingToGo(thread)
     ui?.commands?.forEach { command ->
@@ -579,7 +591,7 @@ private fun commandWords(command: String): String? = when (command) {
 }
 
 // what failed has no full stop, so the reason is a line of its own
-internal fun withReason(failed: String, reason: String?): String = listOfNotNull(failed, reason).joinToString("\n")
+internal fun withReason(failed: String, reason: String?): String = listOf(failed, reason).filterNot { it.isNullOrBlank() }.joinToString("\n")
 
 /** Why the Bot didn't take a message, a model or a compacting, an Sdk.SidecarBotFailed* value. Null for a cause this build doesn't know. */
 @Composable

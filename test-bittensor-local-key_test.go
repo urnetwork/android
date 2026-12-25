@@ -422,12 +422,10 @@ func TestBittensorKeySourcesHoldNoWayToLeakTheWords(t *testing.T) {
 			t.Errorf("%s reaches the payout key: a logout must leave it", rel)
 		}
 	}
-	team := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/account/team/TeamPeopleViewModel.kt")
-	bittensorKeySequence(t, "the original Team sign-in", bittensorKeyBlock(t, team, "private fun deleteTeam("),
-		"!target.sameOwner(proof.owner) || !proof.current() || !destinationCurrent()",
-		"source.deleteTeam(target) { failure ->",
-		"if (deviceManager.device !== device || generation != deviceManager.deviceGeneration || signIn !== deviceManager.jwtFlow.value || !source.sameSignIn() ) { finish(TeamDeleteFailure(null)) } else {",
-		"if (failure == null) application.deletedTeam(device, target.networkId, keyReview)",
+	team := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/account/team/TeamViewModel.kt")
+	bittensorKeySequence(t, "the original Team sign-in", bittensorKeyBlock(t, team, "fun confirmDeletion("),
+		"val device = deviceManager.device ?: return val generation = deviceManager.deviceGeneration val signIn = deviceManager.jwtFlow.value",
+		"if (devices.device === device && devices.deviceGeneration == generation && devices.jwtFlow.value === signIn) { application.deletedTeam(device, networkId, keyReview) }",
 	)
 }
 
@@ -543,20 +541,15 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	bittensorKeySequence(t, "the ready Key screen", bittensorKeyBlock(t, earnings, "LaunchedEffect(keyScreenRequested, keyReady) {"),
 		"if (keyReady && BittensorKeyScreenRequests.take(keyScreenRequested)) { keyModel.openKeyScreen() }",
 	)
-	// The reminder goes through the same shell dispatcher under both tab sets.
-	tabs := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/shell/TopLevelTabs.kt"))
-	landing := bittensorKeyBlock(t, tabs, "fun linkLanding(")
-	keyRoute := bittensorKeyBlock(t, landing, "if (route == QuickConnectActivity.ROUTE_EARNINGS_KEY) {")
-	bittensorKeyContainsAll(t, "the reminder route", keyRoute, "return LinkLanding.EarningsKey")
+	// The reminder lands where the sdk's shell says, under both tab sets (sdk sidecar_shell_rules_test.go).
 	nav := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt"))
 	widget := bittensorKeyBlock(t, nav, "LaunchedEffect(widgetRoute) {")
 	bittensorKeyContainsAll(t, "the widget route", widget,
 		"val route = widgetRoute ?: return@LaunchedEffect",
-		"openLinkLanding(linkLanding(route, gateOpen = sidecarShell))",
+		"mainNavViewModel.landing(route)?.let(openLanding)",
 	)
-	dispatch := bittensorKeyBlock(t, nav, "val openLinkLanding:")
-	bittensorKeyContainsAll(t, "the key landing", dispatch,
-		"LinkLanding.EarningsKey -> BittensorKeyScreenRequests.openReminder()",
+	bittensorKeyContainsAll(t, "the key landing", bittensorKeyBlock(t, nav, "private fun NavController.openShellScreen("),
+		`"earnings_key" -> BittensorKeyScreenRequests.openReminder()`,
 	)
 	bittensorKeyContainsAll(t, "the nav host", nav,
 		"val pendingKeyScreenNavigation by BittensorKeyScreenRequests.navigation.collectAsState()",

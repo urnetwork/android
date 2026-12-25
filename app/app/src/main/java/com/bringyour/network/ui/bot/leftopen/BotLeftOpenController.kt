@@ -30,6 +30,10 @@ internal data class BotLeftOpenUi(
     val questionCount: Int = 0,
     val workCount: Int = 0,
     val problemCount: Int = 0,
+    // an Sdk.SidecarLeftOpenKept* value: whether folders with unsaved work are on this device
+    val keptId: String = "",
+    // the only leave to say that nothing is left behind, which somebody may wipe the device on (owner decision 1273)
+    val nothingLeft: Boolean = false,
     // something waits on the person for too long
     val amber: Boolean = false,
     val hasReminder: Boolean = false,
@@ -79,6 +83,10 @@ internal data class BotLeftOpenRow(
     val amber: Boolean = false,
     val sinceMillis: Long = 0,
     val closedMillis: Long = 0,
+    // what closed it: "taken_back" or "started" for an action that the person dropped
+    val closedBy: String = "",
+    // the person dropped the action, and the device it waits on hasn't confirmed that yet
+    val dropUnconfirmed: Boolean = false,
     val restoreUntilMillis: Long = 0,
     val repository: String = "",
     val branch: String = "",
@@ -230,6 +238,8 @@ internal class SdkBotLeftOpenController(
             questionCount = snapshot.questionCount.toInt(),
             workCount = snapshot.workCount.toInt(),
             problemCount = snapshot.problemCount.toInt(),
+            keptId = snapshot.keptId,
+            nothingLeft = snapshot.nothingLeft,
             amber = snapshot.amber,
             hasReminder = snapshot.hasReminder,
             waitingCount = snapshot.waitingCount.toInt(),
@@ -266,6 +276,8 @@ internal class SdkBotLeftOpenController(
         amber = row.amber,
         sinceMillis = row.sinceMillis,
         closedMillis = row.closedMillis,
+        closedBy = row.closedBy,
+        dropUnconfirmed = row.dropUnconfirmed,
         restoreUntilMillis = row.restoreUntilMillis,
         repository = row.repository,
         branch = row.branch,

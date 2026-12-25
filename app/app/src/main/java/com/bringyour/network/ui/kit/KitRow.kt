@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -242,9 +241,9 @@ private fun KitRowText(
 // an end made of words, which stands beside the title or goes under it
 private fun kitEndText(end: KitEnd): (@Composable () -> Unit)? = when (end) {
     is KitEnd.Go -> end.value?.let { value ->
-        { if (end.dot == null) Text(value, style = KitType.detail, color = TextMuted) else KitStatus(end.dot, value) }
+        { if (end.dot == null) KitText(value, KitType.detail, TextMuted) else KitStatus(end.dot, value) }
     }
-    is KitEnd.Value -> ({ Text(end.text, style = KitType.detail, color = TextMuted) })
+    is KitEnd.Value -> ({ KitText(end.text, KitType.detail, TextMuted) })
     is KitEnd.Status -> ({ KitStatus(end.dot, end.words) })
     is KitEnd.Chip -> ({ KitChip(end.text, end.tone) })
     else -> null
@@ -258,7 +257,7 @@ private fun kitEndAct(end: KitEnd, rowTaps: Boolean, enabled: Boolean): (@Compos
         end.action.danger -> TextDanger
         else -> BlueMedium
     }
-    return { Text(end.action.label, style = KitType.body, color = color) }
+    return { KitText(end.action.label, KitType.body, color) }
 }
 
 // an end that is a control or a mark, always at the row's end
@@ -465,8 +464,8 @@ private fun KitFittingLine(text: String, extra: String, lines: Int) {
     val both = kitFacts(text, extra).orEmpty()
     Layout(
         contents = listOf(
-            { Text(both, style = KitType.detail, color = TextMuted, maxLines = 1, softWrap = false) },
-            { Text(text, style = KitType.detail, color = TextMuted, maxLines = lines, overflow = TextOverflow.Ellipsis) },
+            { KitText(both, KitType.detail, TextMuted, maxLines = 1) },
+            { KitText(text, KitType.detail, TextMuted, maxLines = lines, overflow = TextOverflow.Ellipsis) },
         ),
         modifier = Modifier.clearAndSetSemantics { this.text = AnnotatedString(both) },
     ) { (whole, short), constraints ->

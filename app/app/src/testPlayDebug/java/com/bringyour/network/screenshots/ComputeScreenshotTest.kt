@@ -13,8 +13,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.account.AccountSidecarRowsState
-import com.bringyour.network.ui.account.LeaderboardRowRank
 import com.bringyour.network.ui.bot.balance.BalanceActions
 import com.bringyour.network.ui.bot.balance.BalanceFrame
 import com.bringyour.network.ui.bot.balance.BalanceUi
@@ -216,6 +214,6 @@ class ComputeScreenshotTest : ScreenshotTest() {
 internal fun AccountPageWindow(viewModels: ScreenshotViewModels, chosenRoute: Route, page: @Composable () -> Unit) {
     viewModels.account.setLoginMode(LoginMode.Authenticated)
     AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
-        AccountListDetail(viewModels, chosenRoute, AccountSidecarRowsState(LeaderboardRowRank.None, setShown = {}), detail = page)
+        AccountListDetail(viewModels, chosenRoute, shellAccountRows, detail = page)
     }
 }

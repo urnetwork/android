@@ -92,6 +92,7 @@ internal fun LostKeysFrame(ui: LostKeysUi?, host: SidecarHostState, code: TypedC
             title = stringResource(R.string.lost_keys_start_title),
             body = listOfNotNull(
                 stringResource(if (ui.canComeBack) R.string.lost_keys_start_back else R.string.lost_keys_start_body),
+                if (ui.canComeBack) stringResource(R.string.lost_keys_start_kept) else null,
                 lostKeysAdmitter(ui),
             ).joinToString("\n\n"),
             confirm = KitAction(stringResource(R.string.lost_keys_start), danger = true, enabled = ui.canStartNew) {

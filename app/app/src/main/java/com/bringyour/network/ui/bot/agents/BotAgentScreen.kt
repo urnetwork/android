@@ -39,6 +39,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 
@@ -270,7 +271,7 @@ private fun BotAgentSummaryText(summary: BotAgentSummary, nowMillis: Long) {
         SelectionContainer {
             Text(
                 if (summary.withheld) stringResource(R.string.bot_agent_summary_withheld) else summary.text,
-                style = KitType.body,
+                style = if (summary.withheld) KitType.body else KitType.body.merge(writtenText),
                 color = if (summary.withheld) TextMuted else TextPrimary,
             )
         }

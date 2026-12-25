@@ -30,6 +30,7 @@ class LostKeysScreenshotTest : ScreenshotTest() {
         PageRead(KitShown(KitBody.Content)),
         Sdk.SidecarTakeBackChoose,
         startedAtMillis = 1_766_780_400_000,
+        staysSince = true,
         hasCodeField = true,
         canTakeBack = true,
     )
@@ -66,15 +67,25 @@ class LostKeysScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
-    fun goingBackInTheLargestText() = draw("take-back-large-font") { TakeBack(kept.copy(losesAll = true)) }
+    fun goingBackInTheLargestText() = draw("take-back-large-font") { TakeBack(kept) }
 
     @Test
     @Config(qualifiers = "de-rDE-" + WindowSizes.COMPACT)
-    fun goingBackInGerman() = draw("take-back-german") { TakeBack(kept.copy(losesAll = true)) }
+    fun goingBackInGerman() = draw("take-back-german") { TakeBack(kept) }
 
     @Test
     @Config(qualifiers = "ar-rEG-" + WindowSizes.COMPACT)
     fun goingBackInArabic() = draw("take-back-arabic") { TakeBack(kept) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun usedByOthers() = draw("take-back-shared-compact") {
+        TakeBack(kept.copy(refusalId = Sdk.SidecarCodeTakeBackShared, canTakeBack = false))
+    }
+
+    @Test
+    @Config(qualifiers = "de-rDE-" + WindowSizes.COMPACT, fontScale = 2f)
+    fun setAsideInGerman() = draw("take-back-aside-german-large-font") { TakeBack(kept.copy(hasCodeField = false, needsNothing = true)) }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)

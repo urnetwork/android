@@ -46,6 +46,8 @@ internal data class BotRunUi(
     // the agent is at work: a message can also wait for all of it, and Stop ends its turn
     val canQueue: Boolean = false,
     val canStop: Boolean = false,
+    // the session was cut off and can go on now
+    val canGoOn: Boolean = false,
     val sending: Boolean = false,
     val notice: BotRunNotice? = null,
     val modelChange: BotRunModelChange? = null,
@@ -62,6 +64,8 @@ internal data class BotRunSession(
     // an Sdk.SidecarBotSession* value
     val state: String = "",
     val running: Boolean = false,
+    // the app closed while its agent was at work, and nothing went on since
+    val cutOff: Boolean = false,
     // it read content from outside
     val tainted: Boolean = false,
     // the task type its model was picked for
@@ -148,7 +152,7 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
         read = snapshot.read.toPage(),
         session = snapshot.session?.let {
             BotRunSession(
-                it.agentId, it.runId, it.name, it.state, it.running, it.tainted, it.taskId, it.strengthId, it.contextTokens, it.contextWindow, it.contextPercent, it.contextNearFull,
+                it.agentId, it.runId, it.name, it.state, it.running, it.cutOff, it.tainted, it.taskId, it.strengthId, it.contextTokens, it.contextWindow, it.contextPercent, it.contextNearFull,
             )
         },
         model = snapshot.model?.let { BotRunModel(it.name, it.shortName, it.seen, it.holdReason, it.localModel) },
@@ -163,6 +167,7 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
         canSend = snapshot.canSend,
         canQueue = snapshot.canQueue,
         canStop = snapshot.canStop,
+        canGoOn = snapshot.canGoOn,
         sending = snapshot.sendingMode.isNotEmpty(),
         notice = snapshot.notice?.let { BotRunNotice(it.id, it.text, it.failedId) },
         modelChange = snapshot.modelChange?.let {
@@ -407,13 +412,25 @@ internal data class BotRunRequest(
     val options: List<BotRunRequestOption> = emptyList(),
     val placeholder: String = "",
     val text: String = "",
+    // the name to show of the model that it is about
     val model: String = "",
     val provider: String = "",
+    // why a call failed, an Sdk.SidecarThreadFailed* value, and what is known beside it
+    val code: String = "",
     val reason: String = "",
+    // who can add credit where the person cannot
     val buyer: String = "",
     // the plan at its limit, and when that ends, 0 where the company did not say
     val plan: String = "",
     val resetMillis: Long = 0,
+    // of a provider key that can't be used: which one, what stopped it, and what its provider said
+    val providerKey: String = "",
+    val providerKeyName: String = "",
+    // an Sdk.SidecarRunKeyStop* value
+    val providerKeyStop: String = "",
+    val providerText: String = "",
+    // the call that failed may have cost something already, and a second try costs again
+    val maybeCharged: Boolean = false,
     // of a delivery review, null where [message] has the whole of it
     val review: DeliveryVerdict? = null,
     val canAlwaysWait: Boolean = false,
@@ -496,12 +513,18 @@ internal class SdkBotRunRequestsController(
                         },
                         placeholder = request.placeholder,
                         text = request.text,
-                        model = request.model,
+                        model = request.modelName.ifEmpty { request.model },
                         provider = request.provider,
+                        code = request.code,
                         reason = request.reason,
                         buyer = request.buyer,
                         plan = request.plan,
                         resetMillis = request.resetMillis,
+                        providerKey = request.providerKey,
+                        providerKeyName = request.providerKeyName,
+                        providerKeyStop = request.providerKeyStop,
+                        providerText = request.providerText,
+                        maybeCharged = request.maybeCharged,
                         review = request.review?.toVerdict(),
                         canAlwaysWait = request.canAlwaysWait,
                         alwaysWait = request.alwaysWait,

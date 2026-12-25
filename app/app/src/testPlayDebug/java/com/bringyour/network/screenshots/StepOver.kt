@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.components.DialogColor
 import com.bringyour.network.ui.components.DialogShape
@@ -47,7 +48,8 @@ internal fun SheetOver(page: @Composable () -> Unit, sheet: @Composable ColumnSc
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DialogOver(page: @Composable () -> Unit, dialog: @Composable () -> Unit) = Box(Modifier.fillMaxSize()) {
-    page()
+    // a dialog has a window of its own, and nothing under it can be touched
+    Box(Modifier.clearAndSetSemantics {}) { page() }
     Box(Modifier.fillMaxSize().background(BottomSheetDefaults.ScrimColor))
     Box(Modifier.align(Alignment.Center).padding(KitSpace.xl).widthIn(max = 560.dp).dialogEdge(DialogShape).clip(DialogShape).background(DialogColor)) { dialog() }
 }

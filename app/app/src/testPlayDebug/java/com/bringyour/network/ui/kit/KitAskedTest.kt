@@ -225,19 +225,7 @@ class KitAskedTest : ScreenshotTest() {
                 }
             }
         }
-        fun letters(): List<Int> {
-            compose.waitForIdle()
-            val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            compose.runOnUiThread { view.draw(Canvas(picture)) }
-            val row = IntArray(view.width)
-            val runs = mutableListOf(0)
-            for (y in 0 until view.height) {
-                picture.getPixels(row, 0, view.width, 0, y, view.width, 1)
-                val red = row.any { 200 < AndroidColor.red(it) && AndroidColor.green(it) < 60 && AndroidColor.blue(it) < 60 }
-                if (red) runs[runs.lastIndex]++ else if (0 < runs.last()) runs += 0
-            }
-            return runs.dropLast(1)
-        }
+        fun letters() = heights(view) { 200 < AndroidColor.red(it) && AndroidColor.green(it) < 60 && AndroidColor.blue(it) < 60 }
         for (height in 200..225 step 5) {
             room = height.dp
             val letters = letters()
@@ -249,6 +237,49 @@ class KitAskedTest : ScreenshotTest() {
             val letters = letters().drop(1)
             assertTrue("$letters", letters.max() - letters.min() <= 1)
         }
+    }
+
+    // a value and a state stand at a row's end, beside its own words
+    @Test
+    fun aCutRowsEndIsAWholeLineToo() {
+        var end by mutableStateOf<KitEnd>(KitEnd.None)
+        var room by mutableStateOf(200.dp)
+        lateinit var view: View
+        compose.setContent {
+            view = LocalView.current
+            URNetworkTheme {
+                CompositionLocalProvider(LocalKitCardRoom provides room) {
+                    KitAskedCard(long, words = { repeat(20) { KitRow(" ", end = end) } }, fill = Color.Black) {}
+                }
+            }
+        }
+        for (shown in listOf(KitEnd.Value("HHHH"), KitEnd.Status(KitDot.Good, "HHHH"))) {
+            compose.runOnIdle { end = shown }
+            // all through the height of a row, so that some of them cut its letters
+            for (height in 200..264 step 4) {
+                compose.runOnIdle { room = height.dp }
+                // the letters are grey, and neither "More below" nor the dot is
+                val letters = heights(view) {
+                    val parts = intArrayOf(AndroidColor.red(it), AndroidColor.green(it), AndroidColor.blue(it))
+                    120 < parts.min() && parts.max() - parts.min() < 16
+                }
+                assertTrue("$shown, $height: $letters", 1 < letters.size && letters.max() - letters.min() <= 1)
+            }
+        }
+    }
+
+    // how many pixels high each line of letters is, whose colour is [ink]
+    private fun heights(view: View, ink: (Int) -> Boolean): List<Int> {
+        compose.waitForIdle()
+        val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { view.draw(Canvas(picture)) }
+        val row = IntArray(view.width)
+        val runs = mutableListOf(0)
+        for (y in 0 until view.height) {
+            picture.getPixels(row, 0, view.width, 0, y, view.width, 1)
+            if (row.any(ink)) runs[runs.lastIndex]++ else if (0 < runs.last()) runs += 0
+        }
+        return runs.dropLast(1)
     }
 
     private val ask = ApprovalDetail(
@@ -513,7 +544,7 @@ class KitAskedTest : ScreenshotTest() {
         )
         val launch = EnclaveLaunch(
             read = kitShown("content", "", false), indexer = true, name = "mail-indexer", shape = "cpu-1",
-            terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
+            terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
             disclosure = notice,
         )
         var ui by mutableStateOf(
@@ -522,9 +553,17 @@ class KitAskedTest : ScreenshotTest() {
                 button = PlanButton(Sdk.SidecarComputeActAcknowledge, Sdk.SidecarComputeButtonReady, offerId = "offer-1"),
             ),
         )
-        val actions = Proxy.newProxyInstance(PlanSheetActions::class.java.classLoader, arrayOf(PlanSheetActions::class.java)) { _, method, given ->
-            if (method.name == "next") decided += "next ${given[0]}"
-            null
+        val actions = Proxy.newProxyInstance(PlanSheetActions::class.java.classLoader, arrayOf(PlanSheetActions::class.java)) { self, method, given ->
+            when (method.name) {
+                "next" -> {
+                    decided += "next ${given[0]}"
+                    null
+                }
+                // the sheet keeps its close, and asks whether it is still the same one's
+                "equals" -> self === given[0]
+                "hashCode" -> System.identityHashCode(self)
+                else -> null
+            }
         } as PlanSheetActions
         compose.setContent { URNetworkTheme { PlanSheet(ui, actions, webLinks = false) } }
         understand.assertIsNotEnabled()

@@ -386,3 +386,10 @@ private fun PlaceRows(places: GoAppPlaces, enabled: Boolean, actions: GoAppActio
         }
     }
 }
+
+/** The file's Go has a known hole. Rebuild is on the card where this phone can build. */
+@Composable
+internal fun GoAppHoleCard(ui: GoAppUi, actions: GoAppActions) {
+    val rebuild = KitAction(stringResource(R.string.go_app_rebuild), enabled = ui.canBuild, onClick = actions::build)
+    KitAttention(stringResource(R.string.go_app_hole), actions = if (ui.build.cannotBuildId.isEmpty()) listOf(rebuild) else emptyList())
+}

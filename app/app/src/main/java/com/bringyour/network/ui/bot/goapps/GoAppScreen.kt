@@ -104,6 +104,7 @@ internal fun GoAppFrame(
     val words = goAppReadWords(read, host, empty = none, failed = failed, unavailable = none)
     val text = goAppText()
     val problem = ui?.let { goAppProblem(it) }
+    val cannotBuild = ui?.let { goAppCannotBuild(it.build) }
     var withdrawing by remember { mutableStateOf<GoAppPermission?>(null) }
     var budgeting by rememberSaveable { mutableStateOf(false) }
     // the question, by its key, whose sheet is open
@@ -125,10 +126,9 @@ internal fun GoAppFrame(
                 problem(problem)
                 asks(ui, actions, links, onPublish = { publishing = it.key })
                 now(ui, actions)
+                if (cannotBuild != null) note(cannotBuild, key = "cannot-build")
                 addresses(ui, links)
-                if (ui.file?.hasHole == true) block("hole") {
-                    KitAttention(text.hole, actions = listOf(KitAction(stringResource(R.string.go_app_rebuild), enabled = ui.canBuild, onClick = actions::build)))
-                }
+                if (ui.file?.hasHole == true) block("hole") { GoAppHoleCard(ui, actions) }
                 log(ui, log, text, links)
                 may(ui, text, onWithdraw = { withdrawing = it }, onBudget = { budgeting = true })
                 source(ui, links)
@@ -162,7 +162,6 @@ internal fun GoAppFrame(
 /** The titles of the page's cards, read before its column is laid out. */
 private class GoAppText(
     val title: String,
-    val hole: String,
     val log: String,
     val may: String,
     val nothing: String,
@@ -173,7 +172,6 @@ private class GoAppText(
 @Composable
 private fun goAppText() = GoAppText(
     title = stringResource(R.string.go_apps_title),
-    hole = stringResource(R.string.go_app_hole),
     log = stringResource(R.string.go_app_log),
     may = stringResource(R.string.go_app_may),
     nothing = stringResource(R.string.go_app_nothing_allowed),
@@ -261,6 +259,11 @@ private fun KitColumnScope.now(ui: GoAppUi, actions: GoAppActions) {
         if (ui.build.phaseId.isNotEmpty()) GoAppBuildLine(ui.build)
         if (ui.canRunOn) KitRow(title = stringResource(R.string.go_app_run_on), end = KitEnd.Go(), onClick = { actions.openPlaces(true) })
     }
+    ui.runs.filter { it.slow }.forEach { run ->
+        block("slow:" + run.deviceId) {
+            KitNote(if (run.thisDevice || run.deviceName.isEmpty()) stringResource(R.string.go_app_slow_here) else stringResource(R.string.go_app_slow, untrusted(run.deviceName)))
+        }
+    }
     if (ui.agentName.isNotEmpty()) block("agent") { KitNote(stringResource(R.string.go_app_built_by, untrusted(ui.agentName))) }
     if (ui.goesOnWithout) block("goes-on") {
         val others = goAppNames(ui.otherNames)
@@ -308,7 +311,7 @@ internal fun GoAppBuildLine(build: GoAppBuild) {
 private fun KitColumnScope.addresses(ui: GoAppUi, links: GoAppLinks) {
     rows(ui.addresses, key = { "address:" + it.host }) { address ->
         val copy = rememberKitCopy()
-        val copies = stringResource(R.string.crypto_invoice_copy_address)
+        val copies = stringResource(R.string.earnings_copy_address)
         KitRow(
             title = pageAddress(address.host),
             titleLines = 2,

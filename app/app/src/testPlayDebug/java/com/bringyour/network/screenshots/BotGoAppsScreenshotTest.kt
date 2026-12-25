@@ -85,6 +85,9 @@ class BotGoAppsScreenshotTest : ScreenshotTest() {
     fun elsewhere() = page("bot-go-app-elsewhere-compact") { GoApp(sample.elsewhere) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun slowElsewhere() = page("bot-go-app-slow-compact") { GoApp(sample.slow) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun log() = page("bot-go-app-log-compact") { GoAppLogFrame(sample.log, "", SidecarHostState.Online, object : GoAppLogActions {}, onBack = {}) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)

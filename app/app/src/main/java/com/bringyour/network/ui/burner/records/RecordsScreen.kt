@@ -75,6 +75,10 @@ internal interface RecordsActions {
     fun checkNow() = Unit
     fun turnOn() = Unit
     fun startAgain(id: String) = Unit
+
+    /** Turns mail off on this device alone, once the person confirmed what that does. */
+    fun turnOffHere() = Unit
+    fun turnOnHere() = Unit
     fun show(domain: String) = Unit
     fun moreDomains() = Unit
     fun moreRecords() = Unit
@@ -124,6 +128,14 @@ internal fun RecordsScreen(
 
             override fun startAgain(id: String) {
                 page.controller?.startAgain(id)
+            }
+
+            override fun turnOffHere() {
+                page.controller?.turnOffHere()
+            }
+
+            override fun turnOnHere() {
+                page.controller?.turnOnHere()
             }
 
             override fun show(domain: String) {
@@ -242,6 +254,7 @@ private fun DomainList(
     var turningOn by remember { mutableStateOf(false) }
     // what the person is asked about, by the id they were shown
     var startingAgain by remember { mutableStateOf("") }
+    var turningOffHere by remember { mutableStateOf(false) }
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
         read = read,
@@ -298,6 +311,7 @@ private fun DomainList(
                         ).joinToString("\n")
                     },
                 )
+                if (ui != null) HereRow(ui, actions) { turningOffHere = true }
                 if (openIndexer != null) {
                     KitRow(
                         title = stringResource(R.string.burner_indexer),
@@ -335,6 +349,23 @@ private fun DomainList(
             onDismiss = { turningOn = false },
         )
     }
+    // gone by itself where mail went off here meanwhile
+    if (turningOffHere && ui?.canTurnOffHere == true) {
+        KitConfirm(
+            title = stringResource(R.string.burner_mail_turn_off_here),
+            body = when (ui.others) {
+                Sdk.SidecarMailOthersNone -> stringResource(R.string.burner_mail_turn_off_here_nobody_receives)
+                Sdk.SidecarMailOthersReceive -> stringResource(R.string.burner_mail_turn_off_here_other_receives)
+                // never a guess
+                else -> ""
+            },
+            confirm = KitAction(stringResource(R.string.turn_off), danger = true) {
+                turningOffHere = false
+                actions.turnOffHere()
+            },
+            onDismiss = { turningOffHere = false },
+        )
+    }
     // gone by itself where the other device has finished it, or another stands there
     ui?.unfinished?.takeIf { it.canStartAgain && it.id == startingAgain }?.let { left ->
         KitConfirm(
@@ -347,6 +378,34 @@ private fun DomainList(
             onDismiss = { startingAgain = "" },
         )
     }
+}
+
+/** The switch of mail on this device alone, where it is on or the person turned it off, and what that means. */
+@Composable
+private fun HereRow(ui: RecordsUi, actions: RecordsActions, turnOff: () -> Unit) {
+    val on = when (ui.hereState) {
+        Sdk.SidecarMailHereOn -> true
+        Sdk.SidecarMailHereOff -> false
+        else -> return
+    }
+    val title = stringResource(R.string.storage_on_this_device)
+    KitRow(
+        title = title,
+        supporting = stringResource(
+            when {
+                on -> R.string.burner_mail_pauses_locked
+                ui.others == Sdk.SidecarMailOthersNone -> R.string.burner_mail_off_here_nobody_receives
+                ui.others == Sdk.SidecarMailOthersReceive -> R.string.burner_mail_off_here_other_receives
+                else -> R.string.burner_mail_off_here
+            },
+        ),
+        end = if (ui.turningHere) {
+            KitEnd.Busy(title)
+        } else {
+            KitEnd.Switch(on) { turn -> if (turn) actions.turnOnHere() else turnOff() }
+        },
+        enabled = ui.canTurnOnHere || ui.canTurnOffHere || ui.turningHere,
+    )
 }
 
 /** Which device began to turn the mail on. */

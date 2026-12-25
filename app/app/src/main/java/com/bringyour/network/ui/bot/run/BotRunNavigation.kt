@@ -9,12 +9,14 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.account.keys.openProviderKey
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.bot.BotRunDestinations
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
 import com.bringyour.network.ui.bot.agents.BotAgentsPane
 import com.bringyour.network.ui.bot.attached.botAttachedScreens
+import com.bringyour.network.ui.bot.kept.KeptRoute
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
@@ -79,8 +81,10 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
         balance = { navigate(Route.BotBalance) },
         programs = { navigate(BotProgramsRoute()) },
         leftOpen = { navigate(BotLeftOpenRoute()) },
+        unsavedWork = { navigate(KeptRoute) },
         amplifiers = { agentId -> navigate(BotProgramsPage.Amplifiers(agentId)) },
         fallback = { navigate(BotRunFallbackRoute) },
+        key = { openProviderKey(it) },
     ),
     privacy = openPrivacy,
     sessions = { words -> navigate(BotSessionListRoute(words)) },
@@ -89,6 +93,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     leftOpenItem = { runId, agentId, itemKey -> navigate(BotLeftOpenRoute(runId = runId, agentId = agentId, itemKey = itemKey)) },
     attachedRuns = { navigate(it) },
     plan = { navigate(it) },
+    cloudMachine = { key -> navigate(Route.CloudMachines(key)) },
     build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
 )
 

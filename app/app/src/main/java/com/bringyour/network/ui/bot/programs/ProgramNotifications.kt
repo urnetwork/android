@@ -22,7 +22,8 @@ import kotlinx.coroutines.CoroutineScope
 
 /**
  * The system's notification of each program that finished, for a member who
- * asked to be told (T14's "Tell me when it finishes"). The sdk's controller
+ * asked to be told (T14's "Tell me when it finishes"), and of a schedule that
+ * failed or paused on this device, for each member. The sdk's controller
  * gives each finish until it was told. A locked screen shows no name.
  */
 internal class ProgramNotifications(
@@ -106,9 +107,11 @@ internal class ProgramNotifications(
     }
 }
 
-/** What came of a run, as its status says it. */
+/** What came of a run, as its status says it, or of a schedule. */
 internal fun programNoticeWord(reasonId: String): Int = when (reasonId) {
     Sdk.SidecarProgramNoticeDone -> R.string.program_status_completed
     Sdk.SidecarProgramNoticeStopped -> R.string.program_status_stopped
+    Sdk.SidecarProgramNoticeScheduleFailed -> R.string.programs_schedule_notice_failed
+    Sdk.SidecarProgramNoticeSchedulePaused -> R.string.programs_schedule_notice_paused
     else -> R.string.program_status_failed
 }

@@ -111,7 +111,7 @@ internal fun KitStatus(dot: KitDot, words: String, modifier: Modifier = Modifier
         verticalAlignment = Alignment.CenterVertically,
     ) {
         KitDotMark(dot)
-        Text(words, style = KitType.detail, color = TextMuted)
+        KitText(words, KitType.detail, TextMuted)
     }
 }
 
@@ -216,7 +216,7 @@ internal fun KitProgressLines(
         if (activity == null) {
             KitStatus(dot, words, said)
         } else {
-            if (!short) Text(words, style = KitType.detail, color = TextMuted, modifier = said)
+            if (!short) KitText(words, KitType.detail, TextMuted, said)
             KitStatus(dot, activity, Modifier.clearAndSetSemantics { if (short && progress == null) contentDescription = words })
         }
     }

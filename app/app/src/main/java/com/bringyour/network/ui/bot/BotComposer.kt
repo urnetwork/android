@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.CursorColor
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -62,7 +63,7 @@ internal fun BotComposer(
             onValueChange = onChange,
             enabled = enabled && !sending,
             maxLines = MAX_LINES,
-            textStyle = KitType.body.copy(color = if (enabled) TextPrimary else TextMuted),
+            textStyle = KitType.body.copy(color = if (enabled) TextPrimary else TextMuted).merge(writtenText),
             cursorBrush = SolidColor(CursorColor),
             modifier = modifier
                 .weight(1f)

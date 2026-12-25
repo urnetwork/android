@@ -57,3 +57,9 @@ internal class CloudMachinesViewModel @Inject constructor(host: SidecarHost, acc
         host, access, { sidecar, api -> sidecar.openCloudMachinesViewController(api) }, ::cloudMachinesController, isLoading = { it.read.isLoading },
     )
 }
+
+/** What is left of an enclave in the person's cloud, for Bot's first page. */
+@HiltViewModel
+internal class CloudUnfinishedViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val enclaves = sidecarPage(host, access, { sidecar, api -> sidecar.openCloudUnfinishedViewController(api) }, ::cloudUnfinishedController)
+}

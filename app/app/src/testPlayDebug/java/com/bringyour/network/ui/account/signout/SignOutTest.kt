@@ -123,14 +123,17 @@ class SignOutTest : ScreenshotTest() {
         press("Sign out and leave it here")
         set(failed.copy(errorId = Sdk.SidecarSignOutLocked))
         says(words(R.string.sign_out_unlock_first))
+        says(words(R.string.sign_out_found_again))
         press("Sign out and leave it here")
         for (now in listOf(Sdk.SidecarSignOutNotOpen, Sdk.SidecarSignOutStartOver)) {
             set(failed.copy(errorId = now))
             says(words(R.string.sign_out_device_stays))
+            says(words(R.string.sign_out_found_again))
             compose.onNodeWithText("Try again").assertDoesNotExist()
         }
         set(ask.copy(stepId = Sdk.SidecarSignOutStepMoving))
         says(words(R.string.sign_out_storage_moving))
+        says(words(R.string.sign_out_found_again))
         press("Sign out and leave it here")
         set(ask.copy(stepId = Sdk.SidecarSignOutStepUnreadable))
         says(words(R.string.sign_out_storage_unreadable))

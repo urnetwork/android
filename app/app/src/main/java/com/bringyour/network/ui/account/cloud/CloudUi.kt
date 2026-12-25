@@ -12,6 +12,8 @@ import com.bringyour.sdk.SidecarCloudMachinesViewController
 import com.bringyour.sdk.SidecarCloudPrice
 import com.bringyour.sdk.SidecarCloudSetupSnapshot
 import com.bringyour.sdk.SidecarCloudSetupViewController
+import com.bringyour.sdk.SidecarCloudUnfinishedSnapshot
+import com.bringyour.sdk.SidecarCloudUnfinishedViewController
 
 /** What a person came for, whose [purposeId] is an Sdk.SidecarCloudFor*: Burner's indexer, the storage's, or a harness. */
 internal enum class CloudEntry(val purposeId: String) {
@@ -107,6 +109,8 @@ internal data class CloudMachine(
     val monthlyMicros: Long = 0,
     val errorId: String = "",
     val errorText: String = "",
+    // an enclave whose making was cut off where it can't go on: it stays in the person's cloud until they delete it
+    val isUnfinished: Boolean = false,
 )
 
 /** One step of the making. [stateId] is an Sdk.SidecarCloudMake{Done, Current, Waiting, Failed}. */
@@ -136,7 +140,25 @@ internal data class CloudMachinesUi(
     // an Sdk.SidecarCloudMachineAct*
     val actId: String = "",
     val notice: CloudNotice? = null,
+    // the cloud lets this device in no more, so the person may have deleted the machine in the cloud's own console
+    val canDeleteRemoved: Boolean = false,
 )
+
+/** The enclaves whose making was cut off, for a page elsewhere: from the network's own record, asking no cloud. */
+@Immutable
+internal data class CloudUnfinishedUi(val machines: List<CloudMachine> = emptyList())
+
+internal fun cloudUnfinishedController(controller: SidecarCloudUnfinishedViewController) =
+    object : KitController<SidecarCloudUnfinishedSnapshot, CloudUnfinishedUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarCloudUnfinishedSnapshot? = controller.snapshot.takeIf { it.version != version }
+        override fun version(snapshot: SidecarCloudUnfinishedSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarCloudUnfinishedSnapshot, previous: CloudUnfinishedUi?) =
+            CloudUnfinishedUi(sdkValues(snapshot.machines.len(), snapshot.machines::get, ::cloudMachine))
+    }
 
 internal fun cloudSetupController(controller: SidecarCloudSetupViewController) =
     object : KitController<SidecarCloudSetupSnapshot, CloudSetupUi> {
@@ -206,6 +228,7 @@ internal fun cloudMachinesController(controller: SidecarCloudMachinesViewControl
             canResize = snapshot.canResize,
             actId = snapshot.actId,
             notice = cloudNotice(snapshot.noticeId, snapshot.noticeErrorId, snapshot.noticeText),
+            canDeleteRemoved = snapshot.canDeleteRemoved,
         )
     }
 
@@ -229,4 +252,5 @@ private fun cloudMachine(machine: SidecarCloudMachine) = CloudMachine(
     monthlyMicros = machine.monthlyMicros,
     errorId = machine.errorId,
     errorText = machine.errorText,
+    isUnfinished = machine.isUnfinished,
 )

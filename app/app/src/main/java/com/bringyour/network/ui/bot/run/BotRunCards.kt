@@ -25,6 +25,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitEnd
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageWritten
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.sdk.Sdk
 import java.util.Date
@@ -248,7 +250,7 @@ internal interface BotRunRequestActions {
 
 /** What the run waits for the person to say: a choice, a yes or no, a word, or a notice to read (T22). A plan's limit is T23. */
 @Composable
-internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions) {
+internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions, openKey: ((String) -> Unit)? = null) {
     val enabled = request.canAnswer && !request.sending
     if (request.purpose == Sdk.SidecarRunPurposeDeliveryReview) {
         BotRunReview(request, enabled, actions)
@@ -256,21 +258,41 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
     }
     val cancel = KitAction(stringResource(R.string.cancel), enabled = request.canCancel && !request.sending) { actions.cancel(request.key) }
     val limit = request.purpose == Sdk.SidecarRunPurposePlanLimit
+    val ofKey = request.purpose == Sdk.SidecarRunPurposeProviderKey
+    val failed = request.purpose == Sdk.SidecarRunPurposeModelFailure
+    val cause = if (failed) threadFailedWords(request.code) else null
     val title = when {
         limit -> stringResource(R.string.plan_limit_title, request.plan)
-        request.title.isNotEmpty() -> request.title
+        ofKey -> keyStopWords(request)
+        failed && request.model.isNotEmpty() -> stringResource(R.string.bot_run_model_stopped, pageName(request.model))
+        // a run on another device doesn't say which
+        failed -> stringResource(R.string.bot_run_model_stopped_unnamed)
+        request.purpose == Sdk.SidecarRunPurposeModel -> stringResource(R.string.bot_run_another_model)
+        request.purpose == Sdk.SidecarRunPurposeProvider -> stringResource(R.string.bot_run_another_provider)
+        request.purpose == Sdk.SidecarRunPurposeProviderScope && request.provider.isNotEmpty() ->
+            stringResource(R.string.bot_run_provider_for, pageName(request.provider), pageName(request.model))
+        request.purpose == Sdk.SidecarRunPurposePaidModel -> stringResource(R.string.bot_run_choose_paid)
+        request.title.isNotEmpty() -> pageWritten(request.title)
         else -> stringResource(R.string.bot_run_request_title)
     }
     val body = listOfNotNull(
         if (request.untrusted) stringResource(R.string.bot_run_untrusted_text) else null,
-        request.message.ifEmpty { null },
+        // of a key the title says it, in the person's language, and of a failed model its cause
+        if (cause != null) stringResource(cause) else pageWritten(request.message).ifEmpty { null }.takeUnless { ofKey },
+        if (failed && request.buyer.isNotEmpty()) stringResource(R.string.bot_run_credit_from, pageName(request.buyer)) else null,
         if (limit) limitWords(request) else null,
+        if (request.providerText.isNotEmpty() && (ofKey || failed && request.providerKeyName.isNotEmpty())) stringResource(R.string.provider_key_said, request.providerKeyName) + "\n" + pageWritten(request.providerText) else null,
+        if (request.maybeCharged) stringResource(R.string.bot_run_maybe_charged) else null,
     ).joinToString("\n\n").ifEmpty { null }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         when (request.kind) {
             Sdk.SidecarRunRequestSelect -> {
                 KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = body)
                 KitGroup {
+                    if (ofKey && openKey != null && request.providerKey.isNotEmpty()) {
+                        // the key is mended on its own page, and "Try again" goes on with it after that
+                        KitRow(keyMendWords(request), titleLines = KIT_WHOLE, enabled = enabled, end = KitEnd.Go(), onClick = { openKey(request.providerKey) })
+                    }
                     request.options.forEach { option ->
                         KitRow(
                             // an answer is chosen by its words, and a paid model by its price
@@ -336,6 +358,25 @@ private fun BotRunReview(request: BotRunRequest, enabled: Boolean, actions: BotR
     }
 }
 
+/** Why a run stopped at one of the person's own provider keys. */
+@Composable
+private fun keyStopWords(request: BotRunRequest): String = stringResource(
+    when (request.providerKeyStop) {
+        Sdk.SidecarRunKeyStopLimit -> R.string.provider_key_run_limit
+        Sdk.SidecarRunKeyStopProviderLimit -> R.string.provider_key_error_limit
+        else -> R.string.provider_key_refused
+    },
+    request.providerKeyName,
+)
+
+/** What makes that key work again, on its page. */
+@Composable
+private fun keyMendWords(request: BotRunRequest): String = when (request.providerKeyStop) {
+    Sdk.SidecarRunKeyStopLimit -> stringResource(R.string.provider_key_raise)
+    Sdk.SidecarRunKeyStopProviderLimit -> stringResource(R.string.provider_key_raise_there, request.providerKeyName)
+    else -> stringResource(R.string.provider_key_replace_it)
+}
+
 @Composable
 private fun limitWords(request: BotRunRequest): String {
     val reset = if (0 < request.resetMillis) stringResource(R.string.plan_limit_resets, clockTime(request.resetMillis)) else stringResource(R.string.plan_limit_resets_unknown)
@@ -345,13 +386,21 @@ private fun limitWords(request: BotRunRequest): String {
 /** An answer the app has words for; else the program's own. */
 @Composable
 private fun choiceWords(option: BotRunRequestOption): String = when (option.choice) {
-    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: option.label
+    // the model itself, or the way to the list of them
+    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: stringResource(R.string.bot_run_choose_paid)
+    Sdk.SidecarRunChoiceLocalModel -> stringResource(R.string.bot_run_use_local)
     Sdk.SidecarRunChoiceRetry -> stringResource(R.string.retry)
+    Sdk.SidecarRunChoiceAnotherModel -> stringResource(R.string.bot_run_another_model)
+    Sdk.SidecarRunChoiceAnotherProvider -> stringResource(R.string.bot_run_another_provider)
+    Sdk.SidecarRunChoiceAddCredit -> stringResource(R.string.compute_add_credit)
+    Sdk.SidecarRunChoiceRaiseBudget -> stringResource(R.string.bot_run_raise_budget)
+    Sdk.SidecarRunChoiceOnce -> stringResource(R.string.approval_word_once)
+    Sdk.SidecarRunChoiceAlways -> stringResource(R.string.always)
     Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
     Sdk.SidecarRunChoiceSendAnyway -> stringResource(R.string.delivery_review_send_anyway)
-    else -> option.label
+    else -> pageWritten(option.label)
 }
 
 @Composable
@@ -409,5 +458,16 @@ internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
             if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
         ).joinToString("\n"),
         details = { ApprovalPageParts(approval.page, approval.text) },
+    )
+}
+
+/** Under the cards that say a device was offline when the person went on here: from now on nothing waits for them because of it. It answers no card. */
+@Composable
+internal fun BotStopAsking(stopAskingId: String, onStop: () -> Unit) {
+    if (stopAskingId.isEmpty() || stopAskingId == Sdk.SidecarThreadStopAskingStopped) return
+    if (stopAskingId == Sdk.SidecarThreadStopAskingFailed) FailedLine("")
+    KitButton(
+        KitAction(stringResource(R.string.bot_run_stop_asking_away), onClick = onStop), KitWeight.Text,
+        busy = stopAskingId == Sdk.SidecarThreadStopAskingAsking,
     )
 }
