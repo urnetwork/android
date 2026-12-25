@@ -6,6 +6,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.ReviewUi
 import com.bringyour.network.ui.bot.programs.toUi
 import com.bringyour.network.ui.bot.programs.untrusted
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -46,10 +47,11 @@ internal data class MentorSuggestion(
     val reason: String,
     val tests: String,
     val price: String,
+    val tierId: String = "",
 )
 
 @Immutable
-internal data class MentorTerms(val model: String, val price: String, val label: String, val workerLabel: String, val tierId: String = "")
+internal data class MentorTerms(val model: String, val price: String, val label: String, val workerLabel: String, val tierId: String = "", val workerTierId: String = "")
 
 internal fun mentorController(controller: SidecarMentorViewController) = object : KitController<SidecarMentorSnapshot, MentorUi> {
     override val viewController = controller
@@ -65,8 +67,8 @@ internal fun mentorController(controller: SidecarMentorViewController) = object 
         revision = snapshot.revision,
         mentor = snapshot.mentor,
         default = snapshot.defaultMentor,
-        suggestion = snapshot.suggestion?.let { MentorSuggestion(it.model, it.tag, it.projected, it.reason, it.tests, it.price) },
-        terms = snapshot.terms?.let { MentorTerms(it.model, it.price, it.label, it.workerLabel, it.tierId) },
+        suggestion = snapshot.suggestion?.let { MentorSuggestion(it.model, it.tag, it.projected, it.reason, it.tests, it.price, it.tierId) },
+        terms = snapshot.terms?.let { MentorTerms(it.model, it.price, it.label, it.workerLabel, it.tierId, it.workerTierId) },
         review = snapshot.review.toUi(),
     )
 }
@@ -106,6 +108,7 @@ internal fun KitColumnScope.mentor(ui: MentorUi, actions: MentorActions) {
             KitRow(
                 title = untrusted(suggestion.model),
                 titleLines = KIT_WHOLE,
+                pill = tierPill(suggestion.tierId),
                 supporting = kitFacts(
                     if (suggestion.projected && suggestion.tag.isNotEmpty()) stringResource(R.string.amp_projected, suggestion.tag) else suggestion.tag,
                     suggestion.reason,

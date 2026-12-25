@@ -15,6 +15,7 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
+import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBlock
 import com.bringyour.network.ui.kit.KitButton
@@ -36,7 +37,6 @@ import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
-import com.bringyour.network.ui.settings.privacy.SecureWindow
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
