@@ -172,7 +172,21 @@ class ConnectViewModelTest {
                 return gridNow
             }
         override var selectedLocation: SelectedLocationUi? = null
-        override val postQuantumUnavailableLocationName: String? = null
+            get() = answered(field)
+        override var postQuantumUnavailableLocationName: String? = null
+            get() = answered(field)
+
+        // runs inside the next reading of the location or the notice, before
+        // it is given what the sdk had when it asked
+        var whileRead: (() -> Unit)? = null
+
+        private fun <T> answered(asked: T): T {
+            whileRead?.let {
+                whileRead = null
+                it()
+            }
+            return asked
+        }
 
         private var gridListener: (() -> Unit)? = null
         override fun addGridListener(listener: () -> Unit): Sub {
@@ -187,8 +201,31 @@ class ConnectViewModelTest {
         }
 
         override fun addSnapshotListener(listener: () -> Unit): Sub = FakeSub()
-        override fun addSelectedLocationListener(listener: () -> Unit): Sub = FakeSub()
-        override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub = FakeSub()
+
+        private var selectedLocationListener: (() -> Unit)? = null
+        override fun addSelectedLocationListener(listener: () -> Unit): Sub {
+            selectedLocationListener = listener
+            return FakeSub { selectedLocationListener = null }
+        }
+
+        /** The sdk's listener reports the location, on its own thread in the app. */
+        fun reportSelectedLocation(location: SelectedLocationUi?) {
+            selectedLocation = location
+            selectedLocationListener?.invoke()
+        }
+
+        private var postQuantumUnavailableListener: (() -> Unit)? = null
+        override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub {
+            postQuantumUnavailableListener = listener
+            return FakeSub { postQuantumUnavailableListener = null }
+        }
+
+        /** The sdk's listener reports the notice, on its own thread in the app. */
+        fun reportPostQuantumUnavailable(locationName: String?) {
+            postQuantumUnavailableLocationName = locationName
+            postQuantumUnavailableListener?.invoke()
+        }
+
         override fun addConnectionStatusListener(listener: () -> Unit): Sub {
             statusListener = listener
             return FakeSub { statusListener = null }
@@ -471,6 +508,35 @@ class ConnectViewModelTest {
         assertEquals(grid("a", "b"), harness.viewModel.grid)
         reads.runAll()
         assertEquals(grid("c"), harness.viewModel.grid)
+    }
+
+    /**
+     * Two reports close together, each on its own thread: the older one's
+     * reading gets to the main thread last, and the newer location stays.
+     */
+    @Test
+    fun ofTwoCloseReportsTheNewerLocationStays() {
+        val (harness, _, controller) = presenting()
+        controller.whileRead = { controller.reportSelectedLocation(location("city:2", "Paris")) }
+        controller.reportSelectedLocation(location("city:1", "Lyon"))
+        assertEquals("Paris", harness.viewModel.selected?.serverName)
+        controller.reportSelectedLocation(location("city:3", "Nice"))
+        assertEquals("Nice", harness.viewModel.selected?.serverName)
+    }
+
+    /** The no post-quantum exits notice, which was read the same way. */
+    @Test
+    fun ofTwoCloseReportsTheNewerPostQuantumNoticeStays() {
+        val (harness, _, controller) = presenting()
+        controller.whileRead = { controller.reportPostQuantumUnavailable(null) }
+        controller.reportPostQuantumUnavailable("Lyon")
+        assertNull(harness.viewModel.postQuantumUnavailableLocationName)
+        controller.reportPostQuantumUnavailable("Nice")
+        assertEquals("Nice", harness.viewModel.postQuantumUnavailableLocationName)
+        // nor does a reading under way bring back a closing controller's
+        controller.whileRead = { harness.background() }
+        controller.reportPostQuantumUnavailable("Paris")
+        assertNull(harness.viewModel.postQuantumUnavailableLocationName)
     }
 
     @Test

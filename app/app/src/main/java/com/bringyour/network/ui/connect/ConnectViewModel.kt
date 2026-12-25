@@ -17,6 +17,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedReadCache
 import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
@@ -186,6 +187,14 @@ internal constructor(
 
     // the presented controller's grid readings, off the main thread
     private var gridReadings: ConflatedSnapshot<ConnectGridUi>? = null
+
+    // the presented controller's readings of its selected location and of its
+    // no post-quantum exits notice, each read where the sdk reports it. Two
+    // close reports read side by side and could get to the main thread in the
+    // other order, and the older location stayed on screen: the newest reading
+    // is the one kept and shown
+    private var selectedReadings: ConflatedReadCache<SelectedLocationUi?>? = null
+    private var postQuantumReadings: ConflatedReadCache<String?>? = null
 
     // the controller whose reading `grid` is; the failure monitor waits for it
     private var gridController: ConnectController? = null
@@ -675,33 +684,32 @@ internal constructor(
         addListener { vc -> vc.addSnapshotListener { viewModelScope.launch { updateConnectionStatus() } } }
     }
 
-    private fun updateSelectedLocation() {
-        connectVc?.let { vc ->
-            val location = vc.selectedLocation
-            viewModelScope.launch {
-                // read as the controller was, on the listener's thread
-                if (connectVc === vc) {
-                    selected = location
-                }
-            }
-        }
+    /**
+     * Readings of the presented controller `vc` made where they are requested,
+     * and shown on the main thread while it is presented. [read] takes only the
+     * controller's own state lock, never the device's.
+     */
+    private fun <T : Any> readingsOf(
+        vc: ConnectController,
+        read: () -> T?,
+        show: (T?) -> Unit,
+    ): ConflatedReadCache<T?> {
+        lateinit var readings: ConflatedReadCache<T?>
+        readings = ConflatedReadCache(
+            initial = null,
+            executor = { it.run() },
+            read = read,
+            changed = { viewModelScope.launch { if (connectVc === vc) show(readings.get()) } },
+        )
+        return readings
     }
 
     val addSelectedLocationListener = {
-        addListener { vc -> vc.addSelectedLocationListener { updateSelectedLocation() } }
-    }
-
-    // the controller's getter takes only its own state lock, never the
-    // device's: read where the listener reports, applied on the main thread
-    private fun updatePostQuantumUnavailable() {
-        connectVc?.let {
-            val locationName = it.postQuantumUnavailableLocationName
-            viewModelScope.launch { postQuantumUnavailableLocationName = locationName }
-        }
+        addListener { vc -> vc.addSelectedLocationListener { selectedReadings?.request() } }
     }
 
     private val addPostQuantumUnavailableListener = {
-        addListener { vc -> vc.addPostQuantumUnavailableListener { updatePostQuantumUnavailable() } }
+        addListener { vc -> vc.addPostQuantumUnavailableListener { postQuantumReadings?.request() } }
     }
 
     /**
@@ -923,6 +931,10 @@ internal constructor(
             read = { vc.grid },
             publish = { publishGrid(vc, it) },
         )
+        selectedReadings = readingsOf(vc, { vc.selectedLocation }) { selected = it }
+        postQuantumReadings = readingsOf(vc, { vc.postQuantumUnavailableLocationName }) {
+            postQuantumUnavailableLocationName = it
+        }
         addTunnelListener()
         addSelectedLocationListener()
         addGridListener()
@@ -965,6 +977,8 @@ internal constructor(
             gridReadings?.close()
             gridReadings = null
             gridController = null
+            selectedReadings = null
+            postQuantumReadings = null
             // the notice is the closing controller's; its pills stay as they
             // were until the next controller's reading
             postQuantumUnavailableLocationName = null
@@ -979,10 +993,10 @@ internal constructor(
     }
 
     fun update() {
-        updateSelectedLocation()
+        selectedReadings?.request()
         gridReadings?.request()
         updateConnectionStatus()
-        updatePostQuantumUnavailable()
+        postQuantumReadings?.request()
     }
 
     override fun onCleared() {
