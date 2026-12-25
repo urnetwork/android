@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">Проверяющий %1$s</string>
     <string name="templates_runs">Измерено запусков</string>
     <string name="templates_signed">От URnetwork, подписано вместе с этим выпуском</string>
+    <string name="templates_skill_reworded">С навыком в другой формулировке</string>
     <string name="templates_skill_wordings">С навыком и без него</string>
     <string name="templates_spread">Разброс формулировок</string>
     <string name="templates_tasks">Задачи</string>

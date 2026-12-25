@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">审核者 %1$s</string>
     <string name="templates_runs">测量的运行次数</string>
     <string name="templates_signed">由 URnetwork 提供，随此版本一起签名</string>
+    <string name="templates_skill_reworded">有该技能时（另一种措辞）</string>
     <string name="templates_skill_wordings">有该技能与没有该技能</string>
     <string name="templates_spread">措辞间的差异</string>
     <string name="templates_tasks">任务</string>

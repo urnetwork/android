@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">İnceleyen %1$s</string>
     <string name="templates_runs">Ölçülen çalıştırmalar</string>
     <string name="templates_signed">URnetwork tarafından bu sürümle birlikte imzalandı</string>
+    <string name="templates_skill_reworded">Beceri varken, farklı ifadeyle</string>
     <string name="templates_skill_wordings">Beceri varken ve yokken</string>
     <string name="templates_spread">İfade farklılığı</string>
     <string name="templates_tasks">Görevler</string>
