@@ -119,7 +119,10 @@ internal fun PrivateInputHeader(
     provider: String,
     label: String,
     egress: String,
+    unverified: Boolean = false,
 ) {
+    // The last submit was not confirmed: nothing left the device, and the empty fields ask again.
+    if (unverified) Text(stringResource(R.string.private_unverified), color = MaterialTheme.colorScheme.error)
     if (tainted) Text(stringResource(R.string.private_outside), color = MaterialTheme.colorScheme.error)
     Text(stringResource(R.string.private_prompt), style = MaterialTheme.typography.titleLarge)
     Text(agent)
@@ -167,7 +170,7 @@ internal fun HumanInputPrompt(model: PrivateScreens = hiltViewModel(key = "priva
                 ) {
                     PrivateInputHeader(
                         prompt.tainted, prompt.agent, prompt.task, prompt.call, prompt.destination,
-                        prompt.warning, prompt.provider, prompt.label, prompt.egress,
+                        prompt.warning, prompt.provider, prompt.label, prompt.egress, prompt.unverified,
                     )
                     slots.forEachIndexed { i, slot ->
                         val field = fields.get(i.toLong())

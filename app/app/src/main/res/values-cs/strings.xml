@@ -2542,6 +2542,7 @@
     <string name="private_submit">Odeslat</string>
     <string name="private_team_pending">Oznámení pro tým čekají na odeslání. Žádné nebylo odesláno.</string>
     <string name="private_title">Soukromí</string>
+    <string name="private_unverified">Nepotvrzeno. Nic se neodeslalo. Zkuste to znovu.</string>
     <string name="private_use_run">Použít pro toto spuštění</string>
     <string name="private_used_at">Naposledy použito %1$s</string>
     <string name="pro_benefits_simple">Nejlepší verze URnetwork.</string>

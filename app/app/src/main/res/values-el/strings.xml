@@ -2542,6 +2542,7 @@
     <string name="private_submit">Υποβολή</string>
     <string name="private_team_pending">Οι ειδοποιήσεις της ομάδας εκκρεμούν. Δεν στάλθηκε καμία.</string>
     <string name="private_title">Απόρρητο</string>
+    <string name="private_unverified">Δεν επιβεβαιώθηκε. Δεν στάλθηκε τίποτα. Δοκιμάστε ξανά.</string>
     <string name="private_use_run">Χρήση για αυτή την εκτέλεση</string>
     <string name="private_used_at">Τελευταία χρήση στις %1$s</string>
     <string name="pro_benefits_simple">Η καλύτερη έκδοση του URnetwork.</string>

@@ -2542,6 +2542,7 @@
     <string name="private_submit">Gönder</string>
     <string name="private_team_pending">Ekip bildirimleri beklemede. Henüz bildirim gönderilmedi.</string>
     <string name="private_title">Gizlilik</string>
+    <string name="private_unverified">Onaylanmadı. Hiçbir şey gönderilmedi. Tekrar deneyin.</string>
     <string name="private_use_run">Bu çalıştırma için kullan</string>
     <string name="private_used_at">Son kullanım %1$s</string>
     <string name="pro_benefits_simple">URnetwork\'ün en iyi sürümü.</string>

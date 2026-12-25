@@ -2542,6 +2542,7 @@
     <string name="private_submit">送信</string>
     <string name="private_team_pending">チームへの通知は保留中です。まだ送信されていません。</string>
     <string name="private_title">プライバシー</string>
+    <string name="private_unverified">確認できませんでした。何も送信されていません。もう一度お試しください。</string>
     <string name="private_use_run">この実行で使用</string>
     <string name="private_used_at">最終使用日時 %1$s</string>
     <string name="pro_benefits_simple">URnetworkの最高のバージョン。</string>

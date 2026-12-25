@@ -2542,6 +2542,7 @@
     <string name="private_submit">제출</string>
     <string name="private_team_pending">팀 알림이 대기 중입니다. 아직 보낸 알림이 없습니다.</string>
     <string name="private_title">개인정보 보호</string>
+    <string name="private_unverified">확인되지 않았습니다. 아무것도 전송되지 않았습니다. 다시 시도하세요.</string>
     <string name="private_use_run">이번 실행에 사용</string>
     <string name="private_used_at">마지막 사용 %1$s</string>
     <string name="pro_benefits_simple">URnetwork의 최고의 버전.</string>

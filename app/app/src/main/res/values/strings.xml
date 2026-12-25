@@ -2603,6 +2603,7 @@
     <string name="private_submit">Submit</string>
     <string name="private_team_pending">Team notices are pending. No notice has been sent.</string>
     <string name="private_title">Privacy</string>
+    <string name="private_unverified">Not confirmed. Nothing was sent. Try again.</string>
     <string name="private_use_run">Use for this run</string>
     <string name="private_used_at">Last used %1$s</string>
     <string name="pro_benefits_simple">The best version of URnetwork.</string>

@@ -2542,6 +2542,7 @@
     <string name="private_submit">Envoyer</string>
     <string name="private_team_pending">Les avis à l’équipe sont en attente. Aucun avis n’a été envoyé.</string>
     <string name="private_title">Confidentialité</string>
+    <string name="private_unverified">Non confirmé. Rien n’a été envoyé. Réessayez.</string>
     <string name="private_use_run">Utiliser pour cette exécution</string>
     <string name="private_used_at">Dernière utilisation le %1$s</string>
     <string name="pro_benefits_simple">La meilleure version d\'URnetwork.</string>

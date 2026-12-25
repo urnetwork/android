@@ -2542,6 +2542,7 @@
     <string name="private_submit">सबमिट करें</string>
     <string name="private_team_pending">टीम की सूचनाएँ लंबित हैं। अभी कोई सूचना नहीं भेजी गई है।</string>
     <string name="private_title">निजता</string>
+    <string name="private_unverified">पुष्टि नहीं हुई। कुछ भी नहीं भेजा गया। फिर से कोशिश करें।</string>
     <string name="private_use_run">इस रन के लिए इस्तेमाल करें</string>
     <string name="private_used_at">पिछली बार %1$s को इस्तेमाल हुआ</string>
     <string name="pro_benefits_simple">URnetwork का सबसे बेहतरीन संस्करण।</string>

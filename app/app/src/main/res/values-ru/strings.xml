@@ -2542,6 +2542,7 @@
     <string name="private_submit">Отправить</string>
     <string name="private_team_pending">Уведомления для команды ожидают отправки. Ни одно ещё не отправлено.</string>
     <string name="private_title">Конфиденциальность</string>
+    <string name="private_unverified">Не подтверждено. Ничего не отправлено. Попробуйте ещё раз.</string>
     <string name="private_use_run">Использовать при этом запуске</string>
     <string name="private_used_at">Последнее использование %1$s</string>
     <string name="pro_benefits_simple">Лучшая версия URnetwork.</string>

@@ -2542,6 +2542,7 @@
     <string name="private_submit">إرسال</string>
     <string name="private_team_pending">إشعارات الفريق معلقة ولم يُرسل أي منها.</string>
     <string name="private_title">الخصوصية</string>
+    <string name="private_unverified">لم يتم التأكيد. لم يُرسل شيء. حاول مرة أخرى.</string>
     <string name="private_use_run">استخدام في عملية التشغيل هذه</string>
     <string name="private_used_at">آخر استخدام في %1$s</string>
     <string name="pro_benefits_simple">أفضل نسخة من URnetwork.</string>
