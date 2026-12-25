@@ -42,6 +42,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
 import androidx.work.WorkManager
 import com.bringyour.network.goapp.GoAppEngineService
+import com.bringyour.network.localmodel.LocalModelService
 import com.bringyour.network.location.MockLocationController
 import com.bringyour.network.location.MockLocationFeeder
 import com.bringyour.network.ui.login.SignInNotices
@@ -1410,6 +1411,10 @@ class MainApplication : Application(), Configuration.Provider {
 
         // the process that Go apps run in has none of the app: no sdk, no VPN, no sign-in
         if (GoAppEngineService.isItsProcess(this)) {
+            return
+        }
+        // the process that a model on the phone runs in has the sdk's engine, and none of the app either
+        if (LocalModelService.isItsProcess(this)) {
             return
         }
         if (!isCredentialStorageUnlocked()) {

@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Kifaa hiki hakikuweza kuandaliwa kuendesha mawakala</string>
     <string name="bot_run_output">Matokeo</string>
     <string name="bot_run_output_start">Kuanzia mwanzo</string>
+    <string name="bot_run_pick_model">Chagua modeli ili kuanza.</string>
     <string name="bot_run_placeholder">Mtumie wakala ujumbe</string>
     <string name="bot_run_private">Binafsi</string>
     <string name="bot_run_problem_reported">Tatizo limeripotiwa</string>

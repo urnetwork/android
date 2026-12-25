@@ -399,6 +399,14 @@
             android:exported="false"
             android:process=":goapp" />
 
+        <!-- runs an AI model on the phone, in a process of its own while one is loaded: the
+             VPN service's process has neither its memory nor its crashes
+             (localmodel/LocalModelEngine) -->
+        <service
+            android:name=".localmodel.LocalModelService"
+            android:exported="false"
+            android:process=":model" />
+
         <activity
             android:name=".ui.burner.tools.BurnerSetupActivity"
             android:exported="false"

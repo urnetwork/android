@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">यह डिवाइस एजेंट चलाने के लिए तैयार नहीं हो सका</string>
     <string name="bot_run_output">आउटपुट</string>
     <string name="bot_run_output_start">शुरुआत से</string>
+    <string name="bot_run_pick_model">शुरू करने के लिए कोई मॉडल चुनें।</string>
     <string name="bot_run_placeholder">एजेंट को संदेश भेजें</string>
     <string name="bot_run_private">निजी</string>
     <string name="bot_run_problem_reported">समस्या की रिपोर्ट की गई</string>

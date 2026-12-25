@@ -599,6 +599,7 @@ internal fun botFailedWords(id: String): String? = when (id) {
     // the agents' settings are in the person's own storage
     Sdk.SidecarBotFailedNotReady, Sdk.SidecarBotFailedNoVault -> stringResource(R.string.storage_being_set_up)
     Sdk.SidecarBotFailedNothingToCompact -> stringResource(R.string.bot_run_compact_nothing)
+    Sdk.SidecarBotFailedPickModel -> stringResource(R.string.bot_run_pick_model)
     else -> null
 }
 

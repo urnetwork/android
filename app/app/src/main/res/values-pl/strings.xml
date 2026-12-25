@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Nie udało się przygotować tego urządzenia do uruchamiania agentów</string>
     <string name="bot_run_output">Wynik</string>
     <string name="bot_run_output_start">Od początku</string>
+    <string name="bot_run_pick_model">Wybierz model, aby zacząć.</string>
     <string name="bot_run_placeholder">Napisz do agenta</string>
     <string name="bot_run_private">Prywatne</string>
     <string name="bot_run_problem_reported">Zgłoszono problem</string>

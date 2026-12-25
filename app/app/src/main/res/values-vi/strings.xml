@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Không thể chuẩn bị thiết bị này để chạy tác tử</string>
     <string name="bot_run_output">Kết quả</string>
     <string name="bot_run_output_start">Từ đầu</string>
+    <string name="bot_run_pick_model">Chọn một mô hình để bắt đầu.</string>
     <string name="bot_run_placeholder">Nhắn cho tác tử</string>
     <string name="bot_run_private">Riêng tư</string>
     <string name="bot_run_problem_reported">Đã báo cáo sự cố</string>

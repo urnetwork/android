@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">تعذّر تجهيز هذا الجهاز لتشغيل الوكلاء</string>
     <string name="bot_run_output">المخرجات</string>
     <string name="bot_run_output_start">من البداية</string>
+    <string name="bot_run_pick_model">اختر نموذجًا للبدء.</string>
     <string name="bot_run_placeholder">راسل الوكيل</string>
     <string name="bot_run_private">خاص</string>
     <string name="bot_run_problem_reported">أُبلغ عن مشكلة</string>

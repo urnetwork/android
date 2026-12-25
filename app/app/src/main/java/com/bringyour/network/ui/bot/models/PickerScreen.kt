@@ -141,6 +141,7 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
     val sections = modelSections(ui.rows)
     val searches = stringResource(R.string.compute_service_web_search)
     val addKey = stringResource(R.string.provider_keys_add)
+    val localNone = stringResource(modelLocalNoneWords(ui.localNoneId))
     KitColumn {
         val runs = ui.read.shown.body != KitBody.Unavailable
         if (runs) block("tasks") { PickerTasks(ui.task, actions::setTask) }
@@ -153,6 +154,7 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
             }
             if (12 < ui.totalCount || ui.query.isNotEmpty()) block("search") { PickerSearch(ui.query, actions::setQuery) }
             models(ui, sections, folds, actions, routes, locale)
+            if (ui.localNoneId.isNotEmpty() && ui.query.isEmpty()) note(localNone, "no local model")
             more(ui.more, failed, onMore = actions::loadOlder)
             if (ui.canConnectGoogle && routes.google != null) {
                 group("google") {

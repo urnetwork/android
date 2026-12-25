@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Bu cihaz ajan çalıştırmaya hazırlanamadı</string>
     <string name="bot_run_output">Çıktı</string>
     <string name="bot_run_output_start">Baştan</string>
+    <string name="bot_run_pick_model">Başlamak için bir model seçin.</string>
     <string name="bot_run_placeholder">Ajana mesaj yazın</string>
     <string name="bot_run_private">Gizli</string>
     <string name="bot_run_problem_reported">Sorun bildirildi</string>

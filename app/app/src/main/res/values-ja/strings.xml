@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">このデバイスでエージェントを実行する準備ができませんでした</string>
     <string name="bot_run_output">出力</string>
     <string name="bot_run_output_start">最初から</string>
+    <string name="bot_run_pick_model">開始するにはモデルを選択してください。</string>
     <string name="bot_run_placeholder">エージェントにメッセージ</string>
     <string name="bot_run_private">非公開</string>
     <string name="bot_run_problem_reported">問題が報告されました</string>

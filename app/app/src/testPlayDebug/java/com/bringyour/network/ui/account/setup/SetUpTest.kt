@@ -15,12 +15,16 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.storage.LeftStorage
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.LocalSetUp
+import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -40,6 +44,7 @@ class SetUpTest : ScreenshotTest() {
     private val calls = mutableListOf<String>()
     private var left = 0
     private var stored: List<LeftStorage> by mutableStateOf(emptyList())
+    private var restore: RestoreUi? by mutableStateOf(null)
     private lateinit var back: OnBackPressedDispatcher
     private var ui: SetUpUi? by mutableStateOf(null)
     private var screenLock by mutableStateOf(true)
@@ -56,7 +61,7 @@ class SetUpTest : ScreenshotTest() {
 
     private fun show() = compose.setContent {
         back = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
-        URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }, screenLock, stored) }
+        URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }, screenLock, stored, restore, onRestore = { calls += "restore" }) }
     }
 
     private fun set(next: SetUpUi) = compose.runOnIdle { ui = next }
@@ -328,6 +333,26 @@ class SetUpTest : ScreenshotTest() {
         answers.last().complete(true)
         assertEquals(4, answers.size)
         assertEquals(listOf("set up"), calls)
+    }
+
+    /** An export can take the place of the set-up, and one that is being restored does: the set-up isn't offered beside it. */
+    @Test
+    fun anExportIsRestoredInstead() {
+        val ready = RestoreUi(PageRead(KitShown(KitBody.Content)), Sdk.SidecarStorageRestoreReady, offered = true)
+        ui = SetUpUi(Sdk.SidecarSetUpIntro, ownStore = true)
+        show()
+        compose.onNodeWithText("Restore from an export").assertDoesNotExist()
+        compose.runOnIdle { restore = ready }
+        compose.onNodeWithText("Set up").assertExists()
+        compose.onNodeWithText("Restore from an export").performScrollTo().performClick()
+        assertEquals("restore", called())
+        compose.runOnIdle { restore = ready.copy(stateId = Sdk.SidecarStorageRestoreStopped, offered = false, begun = true) }
+        compose.onNodeWithText("The restore from an export is waiting for you.").assertExists()
+        compose.onNodeWithText("Set up").assertDoesNotExist()
+        compose.onNodeWithText("Continue").performClick()
+        assertEquals("restore", called())
+        compose.runOnIdle { restore = ready.copy(stateId = Sdk.SidecarStorageRestoreWaiting, offered = false, begun = true) }
+        compose.onNodeWithText("A restore from an export is under way.").assertExists()
     }
 
     /** Every page that waits for the first device leads to this one, and offers nothing while it is under way. */

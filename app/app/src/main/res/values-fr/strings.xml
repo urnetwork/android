@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Impossible de préparer cet appareil pour exécuter des agents</string>
     <string name="bot_run_output">Sortie</string>
     <string name="bot_run_output_start">Depuis le début</string>
+    <string name="bot_run_pick_model">Choisissez un modèle pour commencer.</string>
     <string name="bot_run_placeholder">Écrire à l’agent</string>
     <string name="bot_run_private">Privé</string>
     <string name="bot_run_problem_reported">Problème signalé</string>

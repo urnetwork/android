@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">این دستگاه برای اجرای عامل‌ها آماده نشد</string>
     <string name="bot_run_output">خروجی</string>
     <string name="bot_run_output_start">از ابتدا</string>
+    <string name="bot_run_pick_model">برای شروع یک مدل انتخاب کنید.</string>
     <string name="bot_run_placeholder">به عامل پیام دهید</string>
     <string name="bot_run_private">خصوصی</string>
     <string name="bot_run_problem_reported">مشکل گزارش شد</string>

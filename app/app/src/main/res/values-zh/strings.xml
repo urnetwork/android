@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">无法让此设备准备好运行智能体</string>
     <string name="bot_run_output">输出</string>
     <string name="bot_run_output_start">从头开始</string>
+    <string name="bot_run_pick_model">请先选择一个模型。</string>
     <string name="bot_run_placeholder">给智能体发消息</string>
     <string name="bot_run_private">保密</string>
     <string name="bot_run_problem_reported">已报告问题</string>

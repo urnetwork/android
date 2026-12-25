@@ -1183,6 +1183,7 @@
     <string name="bot_run_open_failed">This device couldn’t get ready to run agents</string>
     <string name="bot_run_output">Output</string>
     <string name="bot_run_output_start">From the start</string>
+    <string name="bot_run_pick_model">Pick a model to start.</string>
     <string name="bot_run_placeholder">Message the agent</string>
     <string name="bot_run_private">Private</string>
     <string name="bot_run_problem_reported">Problem reported</string>
