@@ -713,6 +713,7 @@
     <string name="approval_word_yes">हाँ</string>
     <string name="approvals_failed">स्वीकृतियाँ लोड नहीं हो सकीं।</string>
     <string name="approvals_lasting_admin">नेटवर्क का कोई एडमिन इसे वापस ले सकता है।</string>
+    <string name="approvals_lasting_approver">जिसने इसे स्वीकृत किया, वही इसे वापस ले सकता है।</string>
     <string name="approvals_lasting_ask">यह स्वीकृति वापस लें?</string>
     <string name="approvals_lasting_ask_access">%1$s की यह पहुँच खत्म हो जाएगी। इसे फिर पाने के लिए उसे आपसे पूछना होगा।</string>
     <string name="approvals_lasting_ask_body">अब से आपका एजेंट आपसे फिर पूछेगा। वह जो पहले ही कर चुका है, वह वैसा ही रहेगा।</string>
@@ -1007,6 +1008,14 @@
     <string name="bot_file_cant_edit">यहाँ अभी संपादन नहीं कर सकते</string>
     <string name="bot_file_changed">%1$s बदला गया</string>
     <string name="bot_file_changed_by">%1$s %2$s ने बदला</string>
+    <string name="bot_file_changed_by_on">%1$s %2$s ने %3$s पर बदला</string>
+    <string name="bot_file_changed_now">अभी बदला गया</string>
+    <string name="bot_file_changed_now_by">अभी %1$s ने बदला</string>
+    <string name="bot_file_changed_now_by_on">अभी %1$s ने %2$s पर बदला</string>
+    <string name="bot_file_changed_now_you">अभी आपने बदला</string>
+    <string name="bot_file_changed_now_you_on">अभी आपने %1$s पर बदला</string>
+    <string name="bot_file_changed_you">%1$s आपने बदला</string>
+    <string name="bot_file_changed_you_on">%1$s आपने %2$s पर बदला</string>
     <string name="bot_file_conflict">संपादन के दौरान फ़ाइल बदली</string>
     <string name="bot_file_copy">मेरे संस्करण की कॉपी सेव करें</string>
     <string name="bot_file_copy_line">आपका संस्करण इसके साथ एक नई फ़ाइल में जाएगा। दूसरा संस्करण बना रहेगा।</string>
@@ -1031,8 +1040,10 @@
     <string name="bot_file_unseen">इनमें अंतर सिर्फ़ उन वर्णों का है जो आपको दिखाई नहीं देते।</string>
     <string name="bot_file_waiting">सेव करने की प्रतीक्षा है</string>
     <string name="bot_file_wants">एक एजेंट इस फ़ाइल को बदलना चाहता है</string>
-    <string name="bot_file_warning">एक्सपोर्ट की गई फ़ाइलों को अब sidecar की सुरक्षा नहीं मिलती।</string>
+    <string name="bot_file_warning">एक्सपोर्ट की गई फ़ाइलों को अब URnetwork की सुरक्षा नहीं मिलती।</string>
     <string name="bot_file_which">कौन सी फ़ाइल?</string>
+    <string name="bot_file_why_mail">%1$s ने %3$s को लिखा: “%2$s”</string>
+    <string name="bot_file_why_mail_you">आपने %2$s को लिखा: “%1$s”</string>
     <string name="bot_file_yours">आपका संस्करण</string>
     <string name="bot_harness_strength_explanation">छोटे मॉडल के लिए ज़्यादा संरचना और शक्तिशाली मॉडल के लिए कम।</string>
     <string name="bot_harness_strong">मज़बूत रनटाइम परिवेश</string>
@@ -1139,6 +1150,7 @@
     <string name="bot_run_open_failed">यह डिवाइस एजेंट चलाने के लिए तैयार नहीं हो सका</string>
     <string name="bot_run_output">आउटपुट</string>
     <string name="bot_run_output_start">शुरुआत से</string>
+    <string name="bot_run_pick_model">शुरू करने के लिए कोई मॉडल चुनें।</string>
     <string name="bot_run_placeholder">एजेंट को संदेश भेजें</string>
     <string name="bot_run_private">निजी</string>
     <string name="bot_run_problem_reported">समस्या की रिपोर्ट की गई</string>
@@ -1160,6 +1172,7 @@
     <string name="bot_run_steer">दिशा बदलने के लिए अभी भेजें</string>
     <string name="bot_run_stop">रोकें</string>
     <string name="bot_run_stop_asking_away">इस सत्र में आगे न पूछें</string>
+    <string name="bot_run_stop_charged">अगर आप जवाब को रोकते हैं, तब भी मॉडल उसे पूरा कर सकता है, और आप उसके लिखे पूरे टेक्स्ट का भुगतान करते हैं।</string>
     <string name="bot_run_stopped">रोका गया</string>
     <string name="bot_run_thinking">सोच रहा है</string>
     <string name="bot_run_this_device">यह डिवाइस</string>
@@ -1225,7 +1238,7 @@
     <string name="bot_thr_backlog">%1$s में पुराना काम</string>
     <string name="bot_thr_blocked_answer">पहले कोई जवाब चुनें या लिखें।</string>
     <string name="bot_thr_blocked_busy">इसका रन यहाँ खुला नहीं है या काम कर रहा है।</string>
-    <string name="bot_thr_blocked_harness">%1$s पर sidecar वाला कोई harness खुला नहीं है।</string>
+    <string name="bot_thr_blocked_harness">%1$s पर URnetwork वाला कोई harness खुला नहीं है।</string>
     <string name="bot_thr_blocked_practice">चुनें कि इस रिपॉज़िटरी का काम कैसे पूरा हो।</string>
     <string name="bot_thr_blocked_session">इसका रन इस डिवाइस पर खुला नहीं है।</string>
     <string name="bot_thr_branches">ब्रांच</string>
@@ -1353,11 +1366,28 @@
     <string name="bridge_confirm_ports">जब तक आप पुष्टि नहीं करते, दूसरे डिवाइस ये पोर्ट नहीं देखते।</string>
     <string name="bridge_destination">गंतव्य</string>
     <string name="bridge_device_suspended">डिवाइस निलंबित है</string>
+    <string name="bridge_enclave">एन्क्लेव</string>
+    <string name="bridge_enclave_balance">एक और एन्क्लेव के साथ आपका बैलेंस एक दिन भी नहीं चलेगा। क्रेडिट जोड़ें या छोटी मशीन चुनें।</string>
+    <string name="bridge_enclave_disclosure">विक्रेता आपके डेटा के बारे में जो बताता है, वह बदल गया है। एन्क्लेव बनाने से पहले उसे पढ़ें।</string>
+    <string name="bridge_enclave_failed">विफल</string>
+    <string name="bridge_enclave_month">महीने के लिए %1$s अलग रखे जाते हैं</string>
+    <string name="bridge_enclave_no_machine">विक्रेता के पास अभी यह मशीन नहीं है। कोई दूसरी चुनें।</string>
+    <string name="bridge_enclave_price">कीमत बढ़ गई है। एन्क्लेव बनाने से पहले उसे देख लें।</string>
+    <string name="bridge_enclave_running">चल रहा है</string>
+    <string name="bridge_enclave_seller">विक्रेता</string>
+    <string name="bridge_enclave_stop">रोकें</string>
+    <string name="bridge_enclave_stop_body">आपके एजेंटों का जो काम रिपॉज़िटरी में पुश नहीं हुआ है, वह खो जाएगा।</string>
+    <string name="bridge_enclave_stop_title">यह एन्क्लेव रोकें?</string>
+    <string name="bridge_enclave_stopped">रुका हुआ है</string>
+    <string name="bridge_enclave_tier">इस विक्रेता का निजता स्तर बंद है। कोई दूसरा विक्रेता चुनें या उस स्तर को फिर से चालू करें।</string>
+    <string name="bridge_enclave_waits">आपके किसी दूसरे डिवाइस पर आपकी स्वीकृति का इंतज़ार है।</string>
     <string name="bridge_endpoints">एंडपॉइंट</string>
     <string name="bridge_field_full">यह सूची भर गई है।</string>
     <string name="bridge_field_held">यह पहले से सूची में है।</string>
     <string name="bridge_field_invalid">आपने जो टाइप किया है उसे जाँचें।</string>
     <string name="bridge_forward">पोर्ट फ़ॉरवर्डिंग</string>
+    <string name="bridge_go_apps">Go ऐप्स: %1$s</string>
+    <string name="bridge_harness">रनटाइम परिवेश</string>
     <string name="bridge_label_scope">यह पोर्ट लेबल और DNS-SD प्रकार बदलता है। लेबल हटाने और डिफ़ॉल्ट प्रकार बहाल करने के लिए दोनों फ़ील्ड खाली छोड़ें।</string>
     <string name="bridge_list_truncated">कुछ एंडपॉइंट नहीं दिखाए गए हैं</string>
     <string name="bridge_list_unavailable">इस डिवाइस की सूची उपलब्ध नहीं है</string>
@@ -1365,6 +1395,7 @@
     <string name="bridge_live_updates">लाइव अपडेट</string>
     <string name="bridge_member_device">सदस्य का डिवाइस</string>
     <string name="bridge_named_socket">नामित सॉकेट</string>
+    <string name="bridge_new_enclave">नया एन्क्लेव</string>
     <string name="bridge_no_devices">कोई डिवाइस सूची में नहीं है</string>
     <string name="bridge_no_endpoints">कोई एंडपॉइंट सूची में नहीं है</string>
     <string name="bridge_no_matching">कोई मेल खाता प्रकाशित एंडपॉइंट नहीं है।</string>
@@ -1422,6 +1453,7 @@
     <string name="build_right_description">URnetwork के साथ इंटरनेट को सही तरीके से बनाएं</string>
     <string name="burner_add_copies">Cc और Bcc</string>
     <string name="burner_add_inbox">इनबॉक्स जोड़ें</string>
+    <string name="burner_address_bounces">अब से इस पते पर भेजे गए ईमेल भेजने वाले को लौट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="burner_address_label">पता</string>
     <string name="burner_address_receives_until">%1$s तक मेल पाएगा</string>
     <string name="burner_all">सभी</string>
@@ -1493,6 +1525,7 @@
     <string name="burner_check_slow">%1$s को भेजने में लगभग %2$s लगते हैं।</string>
     <string name="burner_check_taken">यह पता पहले से लिया जा चुका है।</string>
     <string name="burner_check_too_large">%1$s आपके डिवाइसों से केवल %2$s तक के संदेश लेता है, और यह %3$s का है। %1$s को छोटा संदेश भेजें; आपके दूसरे प्राप्तकर्ताओं पर असर नहीं पड़ेगा।</string>
+    <string name="burner_check_upload">%1$s को भेजने में लगभग %2$s अपलोड होता है, क्योंकि उसका सर्वर मेल टुकड़ों में नहीं लेता।</string>
     <string name="burner_choose_from">कोई पता चुनें</string>
     <string name="burner_cleanup_approval">मंज़ूरी नहीं मिली</string>
     <string name="burner_cleanup_background">बैकग्राउंड में %1$s सदस्यताएँ रद्द हो रही हैं</string>
@@ -1757,6 +1790,7 @@
     <string name="burner_outcome_failed">%1$s को नहीं भेजा जा सका।</string>
     <string name="burner_outcome_queued">इंतज़ार है कि आपका कोई कंप्यूटर इसे भेजे।</string>
     <string name="burner_outcome_queued_here">भेजा जा रहा है…</string>
+    <string name="burner_outcome_queued_here_size">भेजा जा रहा है… लगभग %1$s अपलोड होगा।</string>
     <string name="burner_outcome_queued_needs_computer">अभी तक नहीं भेजा गया। इसे भेजने के लिए ur चलाने वाला कंप्यूटर चाहिए, जिस पर मेल चालू हो।</string>
     <string name="burner_outcome_queued_unknown">अभी तक नहीं भेजा गया।</string>
     <string name="burner_outcome_readable">URnetwork का सक्रिय एज सर्वर इसे पढ़ सकता है</string>
@@ -1809,7 +1843,7 @@
     <string name="burner_records_current">मौजूदा मान · %1$s</string>
     <string name="burner_records_delegate">अपने DNS प्रदाता के यहाँ एक बदलाव करें। हम DKIM, MTA-STS और TLS रिपोर्ट सँभालेंगे। MX और DMARC आपके नियंत्रण में रहेंगे।</string>
     <string name="burner_records_delivery">डिलीवरी · मेल को रिसीवर तक पहुँचाती है</string>
-    <string name="burner_records_device">कुंजी बहाल करने के लिए %1$s पर sidecar खोलें। आपका मेल आता रहेगा।</string>
+    <string name="burner_records_device">कुंजी बहाल करने के लिए %1$s पर URnetwork खोलें। आपका मेल आता रहेगा।</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">अभी कोई मेल डोमेन नहीं है</string>
     <string name="burner_records_enable">मेल चालू करें</string>
@@ -1878,6 +1912,30 @@
     <string name="burner_rotate_stop_now">पुराना पता अभी बंद करें</string>
     <string name="burner_rotate_update_site">इस साइट पर अपना पता बदलें</string>
     <string name="burner_rotate_update_sites">इन साइटों पर अपना पता बदलें</string>
+    <string name="burner_rule_after">इसके बाद यह दिन में एक बार देखता है और दोबारा नहीं पूछता। आप इसे कभी भी बंद कर सकते हैं।</string>
+    <string name="burner_rule_by">आपका नियम: %1$s</string>
+    <string name="burner_rule_changed">आपकी सूचियाँ बदल गई हैं। चालू करने से पहले दोबारा देखें।</string>
+    <string name="burner_rule_checking">आपके ईमेल देखे जा रहे हैं: %2$d में से %1$d</string>
+    <string name="burner_rule_failed">यह काम नहीं किया। फिर से कोशिश करें।</string>
+    <string name="burner_rule_filter">नियम से</string>
+    <string name="burner_rule_get_model">इस डिवाइस के लिए मॉडल डाउनलोड करें</string>
+    <string name="burner_rule_keep">यह सूची रखें</string>
+    <string name="burner_rule_kept">आप यह सूची रख रहे हैं</string>
+    <string name="burner_rule_last_run">पिछली जाँच: %1$s</string>
+    <string name="burner_rule_leave">इस सूची की सदस्यता रद्द करें</string>
+    <string name="burner_rule_let">नियम को फ़ैसला करने दें</string>
+    <string name="burner_rule_model_unread">यह जाँचा नहीं जा सका कि AI मॉडल इस डिवाइस पर चल सकते हैं या नहीं।</string>
+    <string name="burner_rule_never">यह लोगों के ईमेल, रसीदों, साइन-इन कोड, श्रेणियों या समूहों को कभी नहीं छूता।</string>
+    <string name="burner_rule_no_model">यह डिवाइस मॉडल नहीं चला सकता। नियम को अपने किसी ऐसे डिवाइस से चालू करें जो चला सकता हो।</string>
+    <string name="burner_rule_no_model_on">नियम इस डिवाइस पर नहीं चलता। यह आपके दूसरे डिवाइस पर चलता है।</string>
+    <string name="burner_rule_none_today">आज छोड़ने के लिए कोई सूची नहीं है।</string>
+    <string name="burner_rule_preview_line">जिन्हें रखना चाहते हैं, उन्हें हटा दें।</string>
+    <string name="burner_rule_preview_title">वे सूचियाँ जिन्हें यह आज छोड़ेगा</string>
+    <string name="burner_rule_private">फ़ैसला आपके अपने डिवाइस पर चल रहा मॉडल करता है। इसके लिए आपके ईमेल का कुछ भी डिवाइस से बाहर नहीं जाता।</string>
+    <string name="burner_rule_see_lists">सूचियाँ देखें</string>
+    <string name="burner_rule_unopened_lists">कभी न खोली गई सूचियों की सदस्यता रद्द करें</string>
+    <string name="burner_rule_unopened_lists_line">वे सूचियाँ जिन्होंने %2$d दिनों में आपको कम से कम %1$d ईमेल भेजे और आपने एक भी नहीं खोला। एक दिन में ज़्यादा से ज़्यादा %3$d।</string>
+    <string name="burner_rules">नियम</string>
     <string name="burner_search_all">सभी इनबॉक्स में खोजें</string>
     <string name="burner_search_close_match">मिलता-जुलता नतीजा</string>
     <string name="burner_search_device_offline">%1$s ऑफ़लाइन है</string>
@@ -3191,7 +3249,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google से लॉग इन करें</string>
     <string name="google_plan_credits">AI क्रेडिट चालू</string>
-    <string name="google_plan_footer">Google AI Google के अपने Antigravity में चलता है। sidecar आपके Google लॉगिन की जानकारी कभी नहीं देखता।</string>
+    <string name="google_plan_footer">Google AI Google के अपने Antigravity में चलता है। URnetwork आपके Google लॉगिन की जानकारी कभी नहीं देखता।</string>
     <string name="google_plan_identity">%1$s से साइन इन किया है</string>
     <string name="google_plan_missing">Antigravity नहीं मिला</string>
     <string name="google_plan_no_machine">कोई योग्य कंप्यूटर या एन्क्लेव उपलब्ध नहीं है।</string>
@@ -3481,6 +3539,14 @@
     <string name="mock_location_step_location_services">सिस्टम सेटिंग में “जगह की जानकारी” चालू करें ताकि ऐप्लिकेशन को स्थान मिल सके।</string>
     <string name="mock_location_step_select_app">डेवलपर विकल्प में, “मॉक लोकेशन ऐप चुनें” पर टैप करें और URnetwork चुनें।</string>
     <string name="mock_location_waiting_for_provider">प्रदाता के स्थान की प्रतीक्षा हो रही है</string>
+    <string name="model_none_computer">अपने किसी दूसरे कंप्यूटर का इस्तेमाल करें</string>
+    <string name="model_none_download">इस डिवाइस पर एक मॉडल डाउनलोड करें</string>
+    <string name="model_none_network_rules">आपके नेटवर्क के नियम URnetwork के किसी भी मॉडल की अनुमति नहीं देते।</string>
+    <string name="model_none_own_settings">आपकी अपनी सेटिंग URnetwork के किसी भी मॉडल की अनुमति नहीं देतीं।</string>
+    <string name="model_none_plans">अपना प्लान या प्रदाता कुंजी कनेक्ट करें</string>
+    <string name="model_none_unread">URnetwork के मॉडल अभी पढ़े नहीं जा सकते। बाद में फिर से कोशिश करें।</string>
+    <string name="model_none_ways">आप अभी इनका इस्तेमाल कर सकते हैं:</string>
+    <string name="model_none_yet">URnetwork के पास अभी अपना कोई मॉडल नहीं है।</string>
     <string name="model_tier_enterprise">एंटरप्राइज़ निजता</string>
     <string name="model_tier_light">हल्की निजता</string>
     <string name="model_tier_not_private">निजी नहीं</string>
@@ -3569,11 +3635,12 @@
     <string name="models_team_unsupported_harness">आपकी टीम %1$s की अनुमति नहीं देती</string>
     <string name="models_tee_only">केवल TEE</string>
     <string name="models_tee_only_active">सिर्फ़ TEE चालू है</string>
-    <string name="models_tee_only_scope">सिर्फ़ आपके डिवाइस और सत्यापित हार्डवेयर पर मौजूद मॉडल ही sidecar के ज़रिए आपका काम पढ़ते हैं। आपके प्लान का इस्तेमाल नहीं होता और आपके कोडिंग टूल को कोई काम नहीं भेजा जाता। उन्हें ur से आपकी फ़ाइलें और ईमेल तभी मिलते हैं जब वे ur के ज़रिए मॉडल को कॉल करते हैं। आपके एजेंट सहायता टीम को लिखने से पहले आपसे पूछते हैं।</string>
+    <string name="models_tee_only_scope">सिर्फ़ आपके डिवाइस और सत्यापित हार्डवेयर पर मौजूद मॉडल ही URnetwork के ज़रिए आपका काम पढ़ते हैं। आपके प्लान का इस्तेमाल नहीं होता और आपके कोडिंग टूल को कोई काम नहीं भेजा जाता। उन्हें ur से आपकी फ़ाइलें और ईमेल तभी मिलते हैं जब वे ur के ज़रिए मॉडल को कॉल करते हैं। आपके एजेंट सहायता टीम को लिखने से पहले आपसे पूछते हैं।</string>
     <string name="models_title">मॉडल</string>
     <string name="models_unread">मॉडल पढ़े नहीं जा सके।</string>
     <string name="models_unreadable">ये सेटिंग पढ़ी नहीं जा सकीं, इसलिए किसी मॉडल की अनुमति नहीं है।</string>
     <string name="models_unsigned">किसी हस्ताक्षरित स्रोत ने इसकी पुष्टि नहीं की</string>
+    <string name="monthly">मासिक</string>
     <string name="multiple_ips">एकाधिक IP</string>
     <string name="multiplier">गुणक</string>
     <string name="name_label">नाम</string>
@@ -3848,6 +3915,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/माह · साल में एक बार बिल</string>
     <string name="plan_offer">वैकल्पिक काम</string>
     <string name="plan_other">अन्य</string>
+    <string name="plan_own_storage">इस नेटवर्क की सेटिंग और फ़ाइलें आपके अपने डिवाइस पर हैं। इस प्लान के लिए उनका URnetwork के पास होना ज़रूरी है, और उन्हें वहाँ ले जाना अभी मुमकिन नहीं है।</string>
     <string name="plan_price_per_month">%1$s/महीना</string>
     <string name="plan_price_per_year">%1$s/साल</string>
     <string name="plan_recommended">अनुशंसित</string>
@@ -4777,6 +4845,8 @@
     <string name="site_payment_error_plan_unavailable">यह प्लान अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="site_save_your_seedphrase">अपना सीडफ़्रेज़ सहेजें</string>
     <string name="site_sub_cancel">सदस्यता रद्द करें</string>
+    <string name="site_sub_ends_on">%1$s को समाप्त होगा</string>
+    <string name="site_sub_renews_on">%1$s को नवीनीकृत होगा</string>
     <string name="skills_an_hour">%1$s प्रति घंटा</string>
     <string name="skills_before">पहले %1$s</string>
     <string name="skills_binary">बाइनरी फ़ाइल</string>
@@ -4787,7 +4857,7 @@
     <string name="skills_category_media">ऐप और मीडिया</string>
     <string name="skills_category_security">इन्फ़्रास्ट्रक्चर और सुरक्षा</string>
     <string name="skills_category_writing">व्यवसाय और लेखन</string>
-    <string name="skills_claude">Anthropic, Claude Code में इस मॉडल का समर्थन नहीं करता। Sidecar हर रिलीज़ में इसका परीक्षण करता है।</string>
+    <string name="skills_claude">Anthropic, Claude Code में इस मॉडल का समर्थन नहीं करता। URnetwork हर रिलीज़ में इसका परीक्षण करता है।</string>
     <string name="skills_commands">कमांड</string>
     <string name="skills_commit">संस्करण</string>
     <string name="skills_commits">कमिट</string>
@@ -4977,7 +5047,7 @@
     <string name="storage_enclave_cloud_gcp">आपका डेटा Google Cloud प्रोजेक्ट %1$s में आपकी गोपनीय VM पर है। यह सील है: Google इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_provider">आपका डेटा आपके इंडेक्सर एन्क्लेव पर है, %1$s पर उसकी डिस्क में। यह सील है: %1$s इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_ends_on">यह स्टोरेज %1$s को खत्म होगा, जब तक आप इसे न ले जाएँ।</string>
-    <string name="storage_export_about">आपके चुने फ़ोल्डर में आपके नेटवर्क के पूरे स्टोरेज की सीलबंद प्रति। यह एन्क्रिप्टेड रहती है, इसलिए सिर्फ़ आपके नेटवर्क की कुंजियाँ इसे खोलती हैं।</string>
+    <string name="storage_export_about">आपके चुने फ़ोल्डर में आपके नेटवर्क के पूरे स्टोरेज की सीलबंद प्रति। यह एन्क्रिप्टेड रहती है, इसलिए सिर्फ़ आपके नेटवर्क की कुंजियाँ इसे खोलती हैं। आप इसे तभी तक वापस ला सकते हैं, जब तक आपके नेटवर्क का स्टोरेज आपके अपने डिवाइस पर है; हमारे सर्वर पर पहुँचने के बाद नहीं।</string>
     <string name="storage_export_choose">फ़ोल्डर चुनें</string>
     <string name="storage_export_copying">कॉपी हो रहा है</string>
     <string name="storage_export_done">एक्सपोर्ट हुआ · %1$s</string>
@@ -5383,9 +5453,11 @@
     <string name="team_network_switch">नेटवर्क बदलें</string>
     <string name="team_oauth_client_end_effect">इसे इस्तेमाल करने वाले प्रोग्राम इस टीम के साथ काम करना बंद कर देंगे।</string>
     <string name="team_oauth_clients">OAuth क्लाइंट</string>
+    <string name="team_one_owner_advice">इस टीम का सिर्फ़ एक मालिक है। अगर उनके डिवाइस खो जाएँ और उनके पास रिकवरी कुंजी न हो, तो कोई भी नया मालिक नहीं बना सकता। एक और व्यक्ति को भी मालिक बनाएँ।</string>
     <string name="team_own_role_addresses">%1$s डिवाइस के लिए जगह</string>
     <string name="team_own_role_addresses_about">इस भूमिका वाले डिवाइस को इसी रेंज से पता मिलता है। पता भूमिका साबित नहीं करता और कोई पहुँच नहीं देता।</string>
     <string name="team_own_role_devices">डिवाइस के लिए</string>
+    <string name="team_own_role_for_one">भूमिका लोगों के लिए, डिवाइस के लिए या दोनों के लिए होती है।</string>
     <string name="team_own_role_halves">भूमिका में जोड़े गए व्यक्ति को उसकी पहुँच तुरंत मिलती है। उसके अधिकार तभी मिलते हैं जब मालिकों और व्यवस्थापकों ने हस्ताक्षर कर दिए हों।</string>
     <string name="team_own_role_has_rights">पहले उन सभी से अधिकार वापस लें जिनके पास ये हैं।</string>
     <string name="team_own_role_name_bad">भूमिका का यह नाम नहीं हो सकता।</string>
@@ -5399,6 +5471,7 @@
     <string name="team_own_roles_turn_on">टीम की अपनी भूमिकाएँ चालू करें?</string>
     <string name="team_own_roles_turn_on_about">इसे फिर बंद नहीं किया जा सकता।</string>
     <string name="team_own_roles_turn_on_devices">ये डिवाइस अपडेट होने तक रुके रहेंगे</string>
+    <string name="team_own_roles_turn_on_more">यहाँ दिखाए गए डिवाइस के अलावा और डिवाइस भी रुकेंगे।</string>
     <string name="team_own_roles_turn_on_removals">तब तक इन डिवाइसों को पता नहीं चलता कि टीम से किसे हटाया गया।</string>
     <string name="team_people">लोग</string>
     <string name="team_people_empty">दिखाने के लिए कोई व्यक्ति नहीं है</string>
@@ -5417,7 +5490,27 @@
     <string name="team_people_signed_role">हस्ताक्षरित भूमिका</string>
     <string name="team_people_you">आप</string>
     <string name="team_person_no_email">कोई ईमेल पता नहीं</string>
+    <string name="team_plan_becomes_team">नेटवर्क हमेशा के लिए टीम रहता है, उसका प्लान खत्म होने पर भी।</string>
+    <string name="team_plan_buy">Team प्लान खरीदें</string>
+    <string name="team_plan_failed">Team प्लान पढ़ा नहीं जा सका।</string>
+    <string name="team_plan_first_seats">पहली %1$d सीटें एक साथ</string>
+    <string name="team_plan_from_before">यह प्लान सीटें बिकने से पहले का है। इसकी कीमत टीम के लोगों के हिसाब से होती है।</string>
+    <string name="team_plan_further_seat">हर अतिरिक्त सीट</string>
+    <string name="team_plan_in_store">इन सीटों का शुल्क स्टोर लेता है। ये उसकी सदस्यता के साथ खत्म होती हैं।</string>
+    <string name="team_plan_info">Team प्लान के बारे में</string>
+    <string name="team_plan_least">और सीटें नहीं हटाई जा सकतीं। बाकी इस्तेमाल में हैं या प्लान का हिस्सा हैं।</string>
+    <string name="team_plan_none">इस टीम का कोई प्लान नहीं है। इस पर Community की सीमाएँ लागू हैं।</string>
+    <string name="team_plan_on_web">और सीटें ur.io पर मिलती हैं।</string>
+    <string name="team_plan_other_team">आप पहले ही एक दूसरे नेटवर्क को टीम बना चुके हैं। एक व्यक्ति यह एक बार कर सकता है।</string>
+    <string name="team_plan_payment_due">पिछला भुगतान नहीं हो पाया। सीटें बदलने के लिए भुगतान का तरीका अपडेट करें।</string>
+    <string name="team_plan_pro_beside">आपका UR Pro जारी रहता है और उसका पैसा नहीं घटता। Team प्लान चालू होने पर इसे खत्म करें, वरना आप दोनों के लिए भुगतान करेंगे।</string>
+    <string name="team_plan_pro_ends">आपका UR Pro खत्म हो जाता है। उसका बचा हुआ समय, %1$s, आपके अगले Team बिल से घटाया जाता है।</string>
+    <string name="team_plan_pro_ends_no_amount">आपका UR Pro खत्म हो जाता है। उसका बचा हुआ समय आपके अगले Team बिल से घटाया जाता है।</string>
+    <string name="team_plan_pro_goes_on">आपके UR Pro का बचा हुआ समय, %1$s, आपके अगले Team बिल से घटाया जाता है। जब तक आप इसे Apple सदस्यताओं में खत्म नहीं करते, Apple इसका शुल्क लेता रहता है।</string>
     <string name="team_plan_services">हमारे साथ योजना बनाएँ</string>
+    <string name="team_plan_transfer_billed">महीने का टीम डेटा खत्म होने पर ट्रांसफ़र %1$s प्रति TiB पर जारी रहता है।</string>
+    <string name="team_plan_transfer_stops">महीने का टीम डेटा खत्म होने पर ट्रांसफ़र अगले महीने तक रुक जाता है।</string>
+    <string name="team_plan_transfer_stops_month">महीने का टीम डेटा खत्म होने पर ट्रांसफ़र अगले महीने तक रुक जाता है। मासिक प्लान में यह %1$s प्रति TiB पर जारी रहता है।</string>
     <string name="team_provider_connect">प्रदाता कनेक्ट करें</string>
     <string name="team_provider_issuer">जारीकर्ता का URL</string>
     <string name="team_provider_none">कोई प्रदाता कनेक्ट नहीं है</string>
@@ -5482,6 +5575,7 @@
     <string name="team_role_no_rules">कोई नियम यहाँ किसी चीज़ तक पहुँच नहीं देता।</string>
     <string name="team_role_not_in_force">नीति दोबारा सेव होने पर लागू होगा</string>
     <string name="team_role_not_in_team">टीम में नहीं</string>
+    <string name="team_role_not_let_in">अभी तक किसी ने उन्हें टीम में आने की अनुमति नहीं दी है, इसलिए उनकी भूमिका नहीं बदली जा सकती।</string>
     <string name="team_role_people">यह भूमिका किसके पास है</string>
     <string name="team_role_rule_number">नियम %1$s</string>
     <string name="team_role_rule_request">केवल किसी के अनुरोध मंज़ूर करने के बाद</string>
@@ -5668,9 +5762,29 @@
     <string name="team_rules_why_shared">यह नियम इस पोर्ट को तभी तक खोलता है जब तक वह डिवाइस उस पर कोई सेवा साझा करता है, और यह डिवाइस नहीं देख सकता कि ऐसा है या नहीं।</string>
     <string name="team_scope_all">सब कुछ</string>
     <string name="team_scope_policy">एक्सेस के नियम</string>
+    <string name="team_seat_waiting">सीट का इंतज़ार</string>
     <string name="team_seat_waiting_self">टीम की सभी सीटें भरी हैं। कोई सीट खाली होने या जुड़ने पर आपको पहुँच मिलेगी।</string>
+    <string name="team_seats_add">सीटें जोड़ें</string>
+    <string name="team_seats_after">इसके बाद सीटें: %1$d</string>
+    <string name="team_seats_busy">सीटों में एक और बदलाव अभी चल रहा है। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="team_seats_changed">सीटें या उनकी कीमत बदल गई। इन्हें देखें, फिर जारी रखें।</string>
+    <string name="team_seats_charge_now">अभी लिया जाएगा: %1$s</string>
+    <string name="team_seats_for_waiting">इंतज़ार कर रहे सभी लोगों के लिए सीटें जोड़ें</string>
+    <string name="team_seats_from">%1$s से सीटें: %2$d</string>
     <string name="team_seats_full">सभी सीटें भरी हैं। न्योता स्वीकार करने वाला कोई सीट खाली होने या जुड़ने तक इंतज़ार करता है।</string>
+    <string name="team_seats_in_use">इस्तेमाल हो रही सीटें: %1$d। पहले किसी व्यक्ति को हटाएँ।</string>
+    <string name="team_seats_no_charge">अभी कोई पैसा नहीं लिया जाएगा।</string>
+    <string name="team_seats_now">अब सीटें: %1$d</string>
+    <string name="team_seats_pay">%1$s चुकाएँ</string>
+    <string name="team_seats_refused">कार्ड स्वीकार नहीं हुआ। कोई पैसा नहीं कटा और सीटें वैसी ही हैं।</string>
+    <string name="team_seats_remove">सीटें हटाएँ</string>
+    <string name="team_seats_renewal">%1$s से इनका शुल्क प्लान के साथ लिया जाएगा।</string>
+    <string name="team_seats_stay">हटाई गई सीटें %1$s तक रहती हैं। कोई पैसा वापस नहीं होता।</string>
+    <string name="team_seats_title">सीटें</string>
+    <string name="team_seats_too_few">कम से कम इतनी सीटें चाहिए: %1$d</string>
+    <string name="team_seats_too_many">एक प्लान में इतनी सीटें नहीं हो सकतीं।</string>
     <string name="team_seats_used">%2$d में से %1$d सीटें इस्तेमाल में</string>
+    <string name="team_seats_waiting">सीट का इंतज़ार: %1$d</string>
     <string name="team_secret_once">इसे अभी कॉपी करें। यह सिर्फ़ एक बार दिखता है।</string>
     <string name="team_sign">हस्ताक्षर करें</string>
     <string name="team_sign_all_admins">इसके बाद व्यवस्थापकों के हर बदलाव पर सभी व्यवस्थापकों को हस्ताक्षर करने पड़ेंगे। तब उनमें से किसी को हटाया नहीं जा सकेगा, इसलिए इस पर हस्ताक्षर नहीं किए जा सकते।</string>
@@ -5679,10 +5793,12 @@
     <string name="team_sign_missing">आपके बाद बाकी रहने वाले हस्ताक्षर: %1$s</string>
     <string name="team_sign_on_approvals">इस डिवाइस को “स्वीकृतियाँ” में मंज़ूर या अस्वीकार करें।</string>
     <string name="team_sign_owed">हस्ताक्षर के लिए बाकी बदलाव</string>
+    <string name="team_sign_owner_needed">इस पर किसी मालिक को भी हस्ताक्षर करने होंगे।</string>
     <string name="team_sign_pending">इस डिवाइस पर हस्ताक्षर हो गए। हम यह पक्का नहीं कर पाए कि यह पहुँचा, इसलिए आपके ऑनलाइन होते ही इसे फिर से भेजा जाएगा।</string>
     <string name="team_sign_superseded">एक नया बदलाव इंतज़ार कर रहा है। इसके बजाय उस पर हस्ताक्षर करें।</string>
     <string name="team_sign_waits">आपने इस पर हस्ताक्षर कर दिए। काफ़ी दूसरे व्यवस्थापकों के हस्ताक्षर होने पर यह लागू होगा।</string>
     <string name="team_standing">यह नेटवर्क अब एक टीम है। इसके लोग और सेटिंग्स देखने के लिए फिर से साइन इन करें।</string>
+    <string name="team_storage_first">टीम की सेटिंग, मेल, सत्र और फ़ाइलें URnetwork के पास रहती हैं। आपकी अभी आपके अपने डिवाइस पर हैं। पहले आपकी सेटिंग ले जाई जाती हैं, और उनके पहुँचने से पहले आपको कुछ नहीं देना है।</string>
     <string name="team_switch_effect">इससे आप इस डिवाइस पर %1$s से साइन आउट हो जाएँगे। आप वापस बदल सकते हैं।</string>
     <string name="team_sync">डायरेक्टरी सिंक</string>
     <string name="team_sync_new_token">नया टोकन बनाएँ</string>
@@ -6096,6 +6212,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">X साइन-इन विधि जोड़ी गई</string>
     <string name="x_sign_in_unavailable">X से साइन इन अभी उपलब्ध नहीं है। साइन इन करने का कोई और तरीका आज़माएँ।</string>
+    <string name="yearly">वार्षिक</string>
     <string name="yes">हाँ</string>
     <string name="you_get_free_data_every_day">आपको हर दिन मुफ़्त डेटा मिलता है।</string>
     <string name="you_re_premium">आप प्रीमियम हैं।</string>
@@ -6131,6 +6248,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d और जवाब</item>
         <item quantity="other">+%1$d और जवाब</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">हटाए गए ईमेल से %1$d और</item>
+        <item quantity="other">हटाए गए ईमेल से %1$d और</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d एजेंट</item>
@@ -6180,6 +6301,10 @@
         <item quantity="one">%1$d छोड़ा गया</item>
         <item quantity="other">%1$d छोड़े गए</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d और</item>
+        <item quantity="other">%1$d और</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d अटैचमेंट</item>
         <item quantity="other">%1$d अटैचमेंट</item>
@@ -6195,6 +6320,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">%1$d व्यक्ति</item>
         <item quantity="other">%1$d लोग</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">%1$d सूची की सदस्यता रद्द हुई</item>
+        <item quantity="other">%1$d सूचियों की सदस्यता रद्द हुई</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d ईमेल, आख़िरी %2$s को</item>
+        <item quantity="other">%1$d ईमेल, आख़िरी %2$s को</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">आज %1$d</item>
+        <item quantity="other">आज %1$d</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">चालू करें और %1$d सूची छोड़ें</item>
+        <item quantity="other">चालू करें और %1$d सूचियाँ छोड़ें</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d चालू</item>
+        <item quantity="other">%1$d चालू</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d साइट</item>

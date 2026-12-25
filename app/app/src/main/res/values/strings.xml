@@ -714,6 +714,7 @@
     <string name="approval_word_yes">Yes</string>
     <string name="approvals_failed">Couldn’t load approvals.</string>
     <string name="approvals_lasting_admin">An admin of the network can take this back.</string>
+    <string name="approvals_lasting_approver">The person who approved this can take it back.</string>
     <string name="approvals_lasting_ask">Take this approval back?</string>
     <string name="approvals_lasting_ask_access">%1$s loses this access. To get it again, it has to ask you.</string>
     <string name="approvals_lasting_ask_body">From now on, your agent asks you again. What it already did stays as it is.</string>
@@ -1050,6 +1051,14 @@
     <string name="bot_file_cant_edit">Can’t be edited here yet</string>
     <string name="bot_file_changed">Changed %1$s</string>
     <string name="bot_file_changed_by">Changed %1$s by %2$s</string>
+    <string name="bot_file_changed_by_on">Changed %1$s by %2$s on %3$s</string>
+    <string name="bot_file_changed_now">Changed just now</string>
+    <string name="bot_file_changed_now_by">Changed just now by %1$s</string>
+    <string name="bot_file_changed_now_by_on">Changed just now by %1$s on %2$s</string>
+    <string name="bot_file_changed_now_you">Changed just now by you</string>
+    <string name="bot_file_changed_now_you_on">Changed just now by you on %1$s</string>
+    <string name="bot_file_changed_you">Changed %1$s by you</string>
+    <string name="bot_file_changed_you_on">Changed %1$s by you on %2$s</string>
     <string name="bot_file_conflict">Changed while you edited</string>
     <string name="bot_file_copy">Save mine as a copy</string>
     <string name="bot_file_copy_line">Yours goes in a new file beside it. Theirs stays.</string>
@@ -1074,8 +1083,10 @@
     <string name="bot_file_unseen">They differ only in characters you can’t see.</string>
     <string name="bot_file_waiting">Waiting to save</string>
     <string name="bot_file_wants">An agent wants to change this file</string>
-    <string name="bot_file_warning">Exported files are no longer protected by sidecar.</string>
+    <string name="bot_file_warning">Exported files are no longer protected by URnetwork.</string>
     <string name="bot_file_which">Which file?</string>
+    <string name="bot_file_why_mail">%1$s wrote “%2$s” on %3$s</string>
+    <string name="bot_file_why_mail_you">You wrote “%1$s” on %2$s</string>
     <string name="bot_file_yours">Yours</string>
     <string name="bot_harness_strength_explanation">More structure for smaller models, less for strong ones.</string>
     <string name="bot_harness_strong">Strong harness</string>
@@ -1182,6 +1193,7 @@
     <string name="bot_run_open_failed">This device couldn’t get ready to run agents</string>
     <string name="bot_run_output">Output</string>
     <string name="bot_run_output_start">From the start</string>
+    <string name="bot_run_pick_model">Pick a model to start.</string>
     <string name="bot_run_placeholder">Message the agent</string>
     <string name="bot_run_private">Private</string>
     <string name="bot_run_problem_reported">Problem reported</string>
@@ -1203,6 +1215,7 @@
     <string name="bot_run_steer">Send now to steer</string>
     <string name="bot_run_stop">Stop</string>
     <string name="bot_run_stop_asking_away">Stop asking in this session</string>
+    <string name="bot_run_stop_charged">If you stop an answer, the model may still finish it, and you pay for all it writes.</string>
     <string name="bot_run_stopped">Stopped</string>
     <string name="bot_run_thinking">Thinking</string>
     <string name="bot_run_this_device">This device</string>
@@ -1268,7 +1281,7 @@
     <string name="bot_thr_backlog">Older work in %1$s</string>
     <string name="bot_thr_blocked_answer">Choose or write an answer first.</string>
     <string name="bot_thr_blocked_busy">Its run isn’t open here, or it’s working.</string>
-    <string name="bot_thr_blocked_harness">No harness with sidecar is open on %1$s.</string>
+    <string name="bot_thr_blocked_harness">No harness with URnetwork is open on %1$s.</string>
     <string name="bot_thr_blocked_practice">Choose how this repository’s work is finished.</string>
     <string name="bot_thr_blocked_session">Its run isn’t open on this device.</string>
     <string name="bot_thr_branches">Branches</string>
@@ -1396,11 +1409,28 @@
     <string name="bridge_confirm_ports">Other devices don’t see these ports until you confirm them.</string>
     <string name="bridge_destination">Destination</string>
     <string name="bridge_device_suspended">Device suspended</string>
+    <string name="bridge_enclave">Enclave</string>
+    <string name="bridge_enclave_balance">With another enclave, your balance wouldn’t last a day. Add credit, or choose a smaller machine.</string>
+    <string name="bridge_enclave_disclosure">What the seller says about your data changed. Read it before you create the enclave.</string>
+    <string name="bridge_enclave_failed">Failed</string>
+    <string name="bridge_enclave_month">%1$s is set aside for the month</string>
+    <string name="bridge_enclave_no_machine">The seller doesn’t have this machine now. Choose another one.</string>
+    <string name="bridge_enclave_price">The price went up. Check it before you create the enclave.</string>
+    <string name="bridge_enclave_running">Running</string>
+    <string name="bridge_enclave_seller">Seller</string>
+    <string name="bridge_enclave_stop">Stop</string>
+    <string name="bridge_enclave_stop_body">Work that your agents haven’t pushed to a repository is lost.</string>
+    <string name="bridge_enclave_stop_title">Stop this enclave?</string>
+    <string name="bridge_enclave_stopped">Stopped</string>
+    <string name="bridge_enclave_tier">This seller’s privacy tier is off. Choose another seller, or turn the tier on again.</string>
+    <string name="bridge_enclave_waits">Waiting for your approval on another of your devices.</string>
     <string name="bridge_endpoints">Endpoints</string>
     <string name="bridge_field_full">This list is full.</string>
     <string name="bridge_field_held">Already in the list.</string>
     <string name="bridge_field_invalid">Check what you typed.</string>
     <string name="bridge_forward">Forward</string>
+    <string name="bridge_go_apps">Go apps: %1$s</string>
+    <string name="bridge_harness">Harness</string>
     <string name="bridge_label_scope">This replaces the port label and DNS-SD type. Leave both empty to clear the label and restore the default type.</string>
     <string name="bridge_list_truncated">Some endpoints aren’t shown</string>
     <string name="bridge_list_unavailable">Device list unavailable</string>
@@ -1408,6 +1438,7 @@
     <string name="bridge_live_updates">Live updates</string>
     <string name="bridge_member_device">Member’s device</string>
     <string name="bridge_named_socket">Named socket</string>
+    <string name="bridge_new_enclave">New enclave</string>
     <string name="bridge_no_devices">No devices listed</string>
     <string name="bridge_no_endpoints">No endpoints listed</string>
     <string name="bridge_no_matching">No matching published endpoints.</string>
@@ -1466,6 +1497,7 @@
     <string name="build_right_description">Build the internet the right way with URnetwork</string>
     <string name="burner_add_copies">Cc and Bcc</string>
     <string name="burner_add_inbox">Add inbox</string>
+    <string name="burner_address_bounces">Mail to this address will bounce from now on. You can’t undo this.</string>
     <string name="burner_address_label">Address</string>
     <string name="burner_address_receives_until">Receives until %1$s</string>
     <string name="burner_all">All</string>
@@ -1537,6 +1569,7 @@
     <string name="burner_check_slow">Sending to %1$s takes about %2$s.</string>
     <string name="burner_check_taken">That address is taken.</string>
     <string name="burner_check_too_large">%1$s accepts messages only up to %2$s from your devices, and this one is %3$s. Send %1$s a smaller message; your other recipients aren’t affected.</string>
+    <string name="burner_check_upload">Sending to %1$s uploads about %2$s, because its server doesn’t take mail in pieces.</string>
     <string name="burner_choose_from">Choose an address</string>
     <string name="burner_cleanup_approval">Approval wasn’t granted</string>
     <string name="burner_cleanup_background">Unsubscribing from %1$s in the background</string>
@@ -1801,6 +1834,7 @@
     <string name="burner_outcome_failed">Couldn’t send to %1$s.</string>
     <string name="burner_outcome_queued">Waiting for one of your computers to send it.</string>
     <string name="burner_outcome_queued_here">Sending…</string>
+    <string name="burner_outcome_queued_here_size">Sending… About %1$s to upload.</string>
     <string name="burner_outcome_queued_needs_computer">Not sent yet. Sending it needs a computer running ur, with mail turned on.</string>
     <string name="burner_outcome_queued_unknown">Not sent yet.</string>
     <string name="burner_outcome_readable">Readable by an active URnetwork edge</string>
@@ -1853,7 +1887,7 @@
     <string name="burner_records_current">Current value · %1$s</string>
     <string name="burner_records_delegate">Your DNS host needs one change. We’ll maintain DKIM, MTA-STS and TLS reports. MX and DMARC stay yours.</string>
     <string name="burner_records_delivery">Delivery · directs mail to the receiver</string>
-    <string name="burner_records_device">Open sidecar on %1$s to restore its key. Your mail still arrives.</string>
+    <string name="burner_records_device">Open URnetwork on %1$s to restore its key. Your mail still arrives.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">No mail domains to show yet</string>
     <string name="burner_records_enable">Turn on mail</string>
@@ -1922,6 +1956,30 @@
     <string name="burner_rotate_stop_now">Stop the old address now</string>
     <string name="burner_rotate_update_site">Change your address at this site</string>
     <string name="burner_rotate_update_sites">Change your address at these sites</string>
+    <string name="burner_rule_after">After that it looks once a day and doesn’t ask again. You can turn it off at any time.</string>
+    <string name="burner_rule_by">Your rule: %1$s</string>
+    <string name="burner_rule_changed">Your lists changed. Look again before you turn it on.</string>
+    <string name="burner_rule_checking">Looking through your mail: %1$d of %2$d</string>
+    <string name="burner_rule_failed">That didn’t work. Try again.</string>
+    <string name="burner_rule_filter">By a rule</string>
+    <string name="burner_rule_get_model">Download a model for this device</string>
+    <string name="burner_rule_keep">Keep this list</string>
+    <string name="burner_rule_kept">You keep this list</string>
+    <string name="burner_rule_last_run">Last checked: %1$s</string>
+    <string name="burner_rule_leave">Unsubscribe from this list</string>
+    <string name="burner_rule_let">Let the rule decide</string>
+    <string name="burner_rule_model_unread">Couldn’t check whether AI models can run on this device.</string>
+    <string name="burner_rule_never">It never touches mail from people, receipts, sign-in codes, categories or groups.</string>
+    <string name="burner_rule_no_model">This device can’t run a model. Turn the rule on from one of your devices that can.</string>
+    <string name="burner_rule_no_model_on">The rule doesn’t run on this device. It runs on your other devices.</string>
+    <string name="burner_rule_none_today">There’s no list to leave today.</string>
+    <string name="burner_rule_preview_line">Take out the ones you want to keep.</string>
+    <string name="burner_rule_preview_title">Lists it would leave today</string>
+    <string name="burner_rule_private">A model on your own device decides. Nothing of your mail leaves the device for this.</string>
+    <string name="burner_rule_see_lists">See lists</string>
+    <string name="burner_rule_unopened_lists">Unsubscribe from lists I never open</string>
+    <string name="burner_rule_unopened_lists_line">Lists that sent you at least %1$d emails in %2$d days and you opened none of. At most %3$d a day.</string>
+    <string name="burner_rules">Rules</string>
     <string name="burner_search_all">Search all inboxes</string>
     <string name="burner_search_close_match">Close match</string>
     <string name="burner_search_device_offline">%1$s is offline</string>
@@ -3242,7 +3300,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Log in with Google</string>
     <string name="google_plan_credits">AI credits on</string>
-    <string name="google_plan_footer">Google AI runs in Google’s own Antigravity. sidecar never sees your Google login.</string>
+    <string name="google_plan_footer">Google AI runs in Google’s own Antigravity. URnetwork never sees your Google login.</string>
     <string name="google_plan_identity">Signed in as %1$s</string>
     <string name="google_plan_missing">Antigravity not found</string>
     <string name="google_plan_no_machine">No eligible computer or enclave is available.</string>
@@ -3533,6 +3591,14 @@
     <string name="mock_location_step_location_services">Turn on Location in system settings so apps can receive the location.</string>
     <string name="mock_location_step_select_app">In developer options, tap Select mock location app and choose URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Waiting for a provider location</string>
+    <string name="model_none_computer">Use another of your computers</string>
+    <string name="model_none_download">Download a model to this device</string>
+    <string name="model_none_network_rules">Your network’s rules don’t allow any of URnetwork’s models.</string>
+    <string name="model_none_own_settings">Your own settings don’t allow any of URnetwork’s models.</string>
+    <string name="model_none_plans">Connect your own plan or provider key</string>
+    <string name="model_none_unread">URnetwork’s models can’t be read right now. Try again later.</string>
+    <string name="model_none_ways">What you can use now:</string>
+    <string name="model_none_yet">URnetwork has no models of its own to offer yet.</string>
     <string name="model_tier_enterprise">Enterprise privacy</string>
     <string name="model_tier_light">Privacy light</string>
     <string name="model_tier_not_private">Not private</string>
@@ -3622,11 +3688,12 @@
     <string name="models_team_unsupported_harness">Your team doesn’t allow %1$s</string>
     <string name="models_tee_only">TEE only</string>
     <string name="models_tee_only_active">TEE only is on</string>
-    <string name="models_tee_only_scope">Only models on your devices and in verified hardware read your work through sidecar. Your plans aren’t used, no task goes to your own harnesses, your harnesses get your files and mail through ur only when their model calls go through ur, and your agents ask before they write to support.</string>
+    <string name="models_tee_only_scope">Only models on your devices and in verified hardware read your work through URnetwork. Your plans aren’t used, no task goes to your own harnesses, your harnesses get your files and mail through ur only when their model calls go through ur, and your agents ask before they write to support.</string>
     <string name="models_title">Models</string>
     <string name="models_unread">The models couldn’t be read.</string>
     <string name="models_unreadable">These settings couldn’t be read, so no model is allowed.</string>
     <string name="models_unsigned">Not vouched for by a signed source</string>
+    <string name="monthly">Monthly</string>
     <string name="multiple_ips">Multiple IPs</string>
     <string name="multiplier">Multiplier</string>
     <string name="name_label">Name</string>
@@ -3908,6 +3975,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/month · billed once a year</string>
     <string name="plan_offer">Optional work</string>
     <string name="plan_other">Other</string>
+    <string name="plan_own_storage">This network’s settings and files are on your own devices. This plan needs them with URnetwork, and moving them isn’t possible yet.</string>
     <string name="plan_price_per_month">%1$s/month</string>
     <string name="plan_price_per_year">%1$s/year</string>
     <string name="plan_recommended">Recommended</string>
@@ -4837,6 +4905,8 @@
     <string name="site_payment_error_plan_unavailable">This plan is not available right now. Try again later.</string>
     <string name="site_save_your_seedphrase">Save Your Seedphrase</string>
     <string name="site_sub_cancel">Cancel subscription</string>
+    <string name="site_sub_ends_on">Ends on %1$s</string>
+    <string name="site_sub_renews_on">Renews on %1$s</string>
     <string name="skills_an_hour">%1$s an hour</string>
     <string name="skills_before">was %1$s</string>
     <string name="skills_binary">Binary file</string>
@@ -4847,7 +4917,7 @@
     <string name="skills_category_media">Apps and media</string>
     <string name="skills_category_security">Infrastructure and security</string>
     <string name="skills_category_writing">Business and writing</string>
-    <string name="skills_claude">Anthropic does not support this model in Claude Code. Sidecar tests it each release.</string>
+    <string name="skills_claude">Anthropic does not support this model in Claude Code. URnetwork tests it each release.</string>
     <string name="skills_commands">Commands</string>
     <string name="skills_commit">Version</string>
     <string name="skills_commits">Commits</string>
@@ -5041,7 +5111,7 @@
     <string name="storage_enclave_cloud_gcp">Your data lives on your confidential VM in Google Cloud project %1$s. It’s sealed: Google sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_provider">Your data lives on your indexer enclave, on its disk at %1$s. It’s sealed: %1$s sees its sizes and timing, never what’s in it.</string>
     <string name="storage_ends_on">This storage ends on %1$s unless you move it.</string>
-    <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it.</string>
+    <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it. You can restore it only while your network’s storage is on your own devices, not once it is on our servers.</string>
     <string name="storage_export_choose">Choose a folder</string>
     <string name="storage_export_copying">Copying</string>
     <string name="storage_export_done">Exported · %1$s</string>
@@ -5449,9 +5519,11 @@
     <string name="team_network_switch">Switch network</string>
     <string name="team_oauth_client_end_effect">Programs that use it stop working with this team.</string>
     <string name="team_oauth_clients">OAuth clients</string>
+    <string name="team_one_owner_advice">This team has only one Owner. If they lose their devices and have no recovery key, nobody can name a new Owner. Make a second person an Owner too.</string>
     <string name="team_own_role_addresses">Room for %1$s devices</string>
     <string name="team_own_role_addresses_about">Devices of this role get an address from this range. It doesn’t prove the role, and gives no access.</string>
     <string name="team_own_role_devices">For devices</string>
+    <string name="team_own_role_for_one">A role is for people, for devices or for both.</string>
     <string name="team_own_role_halves">People added to the role get its access at once. They get its rights only when Owners and Admins have signed.</string>
     <string name="team_own_role_has_rights">First take the rights from everyone who has them.</string>
     <string name="team_own_role_name_bad">A role can’t have this name.</string>
@@ -5465,6 +5537,7 @@
     <string name="team_own_roles_turn_on">Turn on the team’s own roles?</string>
     <string name="team_own_roles_turn_on_about">This can’t be turned off again.</string>
     <string name="team_own_roles_turn_on_devices">These devices pause until they’re updated</string>
+    <string name="team_own_roles_turn_on_more">More devices pause than are listed here.</string>
     <string name="team_own_roles_turn_on_removals">Until then, these devices don’t learn who was removed from the team.</string>
     <string name="team_people">People</string>
     <string name="team_people_empty">No people to show</string>
@@ -5483,7 +5556,27 @@
     <string name="team_people_signed_role">Signed role</string>
     <string name="team_people_you">You</string>
     <string name="team_person_no_email">No email address</string>
+    <string name="team_plan_becomes_team">The network stays a team for good, even when its plan ends.</string>
+    <string name="team_plan_buy">Buy the Team plan</string>
+    <string name="team_plan_failed">The Team plan couldn’t be read.</string>
+    <string name="team_plan_first_seats">The first %1$d seats together</string>
+    <string name="team_plan_from_before">This plan is from before seats were sold. Its price follows the people in the team.</string>
+    <string name="team_plan_further_seat">Each further seat</string>
+    <string name="team_plan_in_store">The store bills these seats. They end with its subscription.</string>
+    <string name="team_plan_info">About the Team plan</string>
+    <string name="team_plan_least">No more seats can be removed. The rest are in use or part of the plan.</string>
+    <string name="team_plan_none">This team has no plan. It has the limits of Community.</string>
+    <string name="team_plan_on_web">More seats are sold on ur.io.</string>
+    <string name="team_plan_other_team">You already made another network a team. A person can do this once.</string>
+    <string name="team_plan_payment_due">The last payment failed. Update the payment method to change the seats.</string>
+    <string name="team_plan_pro_beside">Your UR Pro goes on and isn’t credited. End it once the Team plan is on, or you pay for both.</string>
+    <string name="team_plan_pro_ends">Your UR Pro ends. Its unused time, %1$s, comes off your next Team bill.</string>
+    <string name="team_plan_pro_ends_no_amount">Your UR Pro ends. Its unused time comes off your next Team bill.</string>
+    <string name="team_plan_pro_goes_on">The unused time of your UR Pro, %1$s, comes off your next Team bill. Apple keeps billing it until you end it in your Apple subscriptions.</string>
     <string name="team_plan_services">Plan it with us</string>
+    <string name="team_plan_transfer_billed">When the team’s data for the month is used up, transfer goes on at %1$s a TiB.</string>
+    <string name="team_plan_transfer_stops">When the team’s data for the month is used up, transfer stops until the next month.</string>
+    <string name="team_plan_transfer_stops_month">When the team’s data for the month is used up, transfer stops until the next month. With the monthly plan it goes on, at %1$s a TiB.</string>
     <string name="team_provider_connect">Connect a provider</string>
     <string name="team_provider_issuer">Issuer URL</string>
     <string name="team_provider_none">No provider connected</string>
@@ -5548,6 +5641,7 @@
     <string name="team_role_no_rules">No rule lets it reach anything.</string>
     <string name="team_role_not_in_force">Counts once the policy is saved again</string>
     <string name="team_role_not_in_team">Not in the team</string>
+    <string name="team_role_not_let_in">Nobody has let them into the team yet, so their role can’t be changed.</string>
     <string name="team_role_people">Who has this role</string>
     <string name="team_role_rule_number">Rule %1$s</string>
     <string name="team_role_rule_request">Only after someone approves a request</string>
@@ -5734,9 +5828,29 @@
     <string name="team_rules_why_shared">The rule opens this port only while the device shares a service on it, and this device can’t see whether it does.</string>
     <string name="team_scope_all">Everything</string>
     <string name="team_scope_policy">Access rules</string>
+    <string name="team_seat_waiting">Waiting for a seat</string>
     <string name="team_seat_waiting_self">Every seat in the team is taken. You get access once one is free or added.</string>
+    <string name="team_seats_add">Add seats</string>
+    <string name="team_seats_after">Seats after this: %1$d</string>
+    <string name="team_seats_busy">Another change of the seats is still running. Try again in a moment.</string>
+    <string name="team_seats_changed">The seats or their price changed. Check them, then continue.</string>
+    <string name="team_seats_charge_now">Charged now: %1$s</string>
+    <string name="team_seats_for_waiting">Add seats for everyone who waits</string>
+    <string name="team_seats_from">Seats from %1$s: %2$d</string>
     <string name="team_seats_full">Every seat is taken. Whoever accepts the invitation waits until one is free or added.</string>
+    <string name="team_seats_in_use">Seats in use: %1$d. Remove a person first.</string>
+    <string name="team_seats_no_charge">Nothing is charged now.</string>
+    <string name="team_seats_now">Seats now: %1$d</string>
+    <string name="team_seats_pay">Pay %1$s</string>
+    <string name="team_seats_refused">The card was refused. Nothing was charged, and the seats stay as they are.</string>
+    <string name="team_seats_remove">Remove seats</string>
+    <string name="team_seats_renewal">From %1$s on, they’re billed with the plan.</string>
+    <string name="team_seats_stay">Removed seats stay until %1$s. Nothing is refunded.</string>
+    <string name="team_seats_title">Seats</string>
+    <string name="team_seats_too_few">Fewest seats you need: %1$d</string>
+    <string name="team_seats_too_many">That’s more seats than a plan can have.</string>
     <string name="team_seats_used">%1$d of %2$d seats used</string>
+    <string name="team_seats_waiting">Waiting for a seat: %1$d</string>
     <string name="team_secret_once">Copy it now. It’s shown only once.</string>
     <string name="team_sign">Sign</string>
     <string name="team_sign_all_admins">After this, every admin would have to sign each later change of the admins. None of them could then be removed, so this can’t be signed.</string>
@@ -5745,10 +5859,12 @@
     <string name="team_sign_missing">Signatures still missing after yours: %1$s</string>
     <string name="team_sign_on_approvals">Approve or deny this device in Approvals.</string>
     <string name="team_sign_owed">Changes to sign</string>
+    <string name="team_sign_owner_needed">An Owner has to sign it too.</string>
     <string name="team_sign_pending">Signed on this device. We couldn’t confirm that it arrived, so it’s sent again once you’re online.</string>
     <string name="team_sign_superseded">A newer change is waiting. Sign that one instead.</string>
     <string name="team_sign_waits">You signed this. It takes effect once enough other admins have signed too.</string>
     <string name="team_standing">This network is a team now. Sign in again to see its people and settings.</string>
+    <string name="team_storage_first">A team keeps its settings, mail, sessions and files with URnetwork. Yours are on your own devices now. Your settings move first, and you pay nothing before they have arrived.</string>
     <string name="team_switch_effect">This signs you out of %1$s on this device. You can switch back.</string>
     <string name="team_sync">Directory sync</string>
     <string name="team_sync_new_token">Make a new token</string>
@@ -6170,6 +6286,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">X sign-in method added</string>
     <string name="x_sign_in_unavailable">Sign in with X isn\'t available yet. Try another way to sign in.</string>
+    <string name="yearly">Yearly</string>
     <string name="yes">Yes</string>
     <string name="you_get_free_data_every_day">You get free data every day.</string>
     <string name="you_re_premium">You\'re premium.</string>
@@ -6209,6 +6326,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d more reply</item>
         <item quantity="other">+%1$d more replies</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">%1$d more from deleted mail</item>
+        <item quantity="other">%1$d more from deleted mail</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
@@ -6258,6 +6379,10 @@
         <item quantity="one">%1$d skipped</item>
         <item quantity="other">%1$d skipped</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d attachment</item>
         <item quantity="other">%1$d attachments</item>
@@ -6273,6 +6398,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">%1$d person</item>
         <item quantity="other">%1$d people</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Unsubscribed from %1$d list</item>
+        <item quantity="other">Unsubscribed from %1$d lists</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d email, the last on %2$s</item>
+        <item quantity="other">%1$d emails, the last on %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d today</item>
+        <item quantity="other">%1$d today</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Turn on and leave %1$d list</item>
+        <item quantity="other">Turn on and leave %1$d lists</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d on</item>
+        <item quantity="other">%1$d on</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>

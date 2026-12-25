@@ -713,6 +713,7 @@
     <string name="approval_word_yes">ใช่</string>
     <string name="approvals_failed">โหลดการอนุมัติไม่ได้</string>
     <string name="approvals_lasting_admin">ผู้ดูแลเครือข่ายเพิกถอนรายการนี้ได้</string>
+    <string name="approvals_lasting_approver">ผู้ที่อนุมัติรายการนี้เป็นผู้เพิกถอนได้</string>
     <string name="approvals_lasting_ask">เพิกถอนการอนุมัตินี้หรือไม่</string>
     <string name="approvals_lasting_ask_access">%1$s จะเสียสิทธิ์เข้าถึงนี้ หากต้องการใช้อีก ต้องถามคุณใหม่</string>
     <string name="approvals_lasting_ask_body">นับจากนี้เอเจนต์ของคุณจะถามคุณอีกครั้ง สิ่งที่ทำไปแล้วจะคงอยู่ตามเดิม</string>
@@ -1007,6 +1008,14 @@
     <string name="bot_file_cant_edit">ยังแก้ไขที่นี่ไม่ได้</string>
     <string name="bot_file_changed">เปลี่ยนเมื่อ %1$s</string>
     <string name="bot_file_changed_by">%2$s เปลี่ยนเมื่อ %1$s</string>
+    <string name="bot_file_changed_by_on">%2$s เปลี่ยนเมื่อ %1$s บน %3$s</string>
+    <string name="bot_file_changed_now">เพิ่งเปลี่ยน</string>
+    <string name="bot_file_changed_now_by">%1$s เพิ่งเปลี่ยน</string>
+    <string name="bot_file_changed_now_by_on">%1$s เพิ่งเปลี่ยนบน %2$s</string>
+    <string name="bot_file_changed_now_you">คุณเพิ่งเปลี่ยน</string>
+    <string name="bot_file_changed_now_you_on">คุณเพิ่งเปลี่ยนบน %1$s</string>
+    <string name="bot_file_changed_you">คุณเปลี่ยนเมื่อ %1$s</string>
+    <string name="bot_file_changed_you_on">คุณเปลี่ยนเมื่อ %1$s บน %2$s</string>
     <string name="bot_file_conflict">ไฟล์เปลี่ยนแปลงระหว่างที่คุณแก้ไข</string>
     <string name="bot_file_copy">บันทึกเวอร์ชันของฉันเป็นสำเนา</string>
     <string name="bot_file_copy_line">เวอร์ชันของคุณจะอยู่ในไฟล์ใหม่ข้างกัน ส่วนเวอร์ชันอื่นยังอยู่</string>
@@ -1031,8 +1040,10 @@
     <string name="bot_file_unseen">ต่างกันเฉพาะอักขระที่คุณมองไม่เห็น</string>
     <string name="bot_file_waiting">รอบันทึก</string>
     <string name="bot_file_wants">เอเจนต์ต้องการเปลี่ยนไฟล์นี้</string>
-    <string name="bot_file_warning">ไฟล์ที่ส่งออกจะไม่ได้รับการปกป้องจาก sidecar อีกต่อไป</string>
+    <string name="bot_file_warning">ไฟล์ที่ส่งออกจะไม่ได้รับการปกป้องจาก URnetwork อีกต่อไป</string>
     <string name="bot_file_which">ไฟล์ไหน</string>
+    <string name="bot_file_why_mail">%1$s เขียนว่า “%2$s” เมื่อ %3$s</string>
+    <string name="bot_file_why_mail_you">คุณเขียนว่า “%1$s” เมื่อ %2$s</string>
     <string name="bot_file_yours">เวอร์ชันของคุณ</string>
     <string name="bot_harness_strength_explanation">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>
     <string name="bot_harness_strong">สภาพแวดล้อมการทำงานแบบเข้ม</string>
@@ -1139,6 +1150,7 @@
     <string name="bot_run_open_failed">ไม่สามารถเตรียมอุปกรณ์นี้ให้พร้อมเรียกใช้เอเจนต์ได้</string>
     <string name="bot_run_output">ผลลัพธ์</string>
     <string name="bot_run_output_start">ตั้งแต่ต้น</string>
+    <string name="bot_run_pick_model">เลือกโมเดลเพื่อเริ่มต้น</string>
     <string name="bot_run_placeholder">ส่งข้อความถึงเอเจนต์</string>
     <string name="bot_run_private">ส่วนตัว</string>
     <string name="bot_run_problem_reported">รายงานปัญหาแล้ว</string>
@@ -1160,6 +1172,7 @@
     <string name="bot_run_steer">ส่งตอนนี้เพื่อเปลี่ยนทิศทาง</string>
     <string name="bot_run_stop">หยุด</string>
     <string name="bot_run_stop_asking_away">หยุดถามในเซสชันนี้</string>
+    <string name="bot_run_stop_charged">ถ้าคุณหยุดคำตอบ โมเดลอาจยังเขียนต่อจนจบ และคุณจ่ายสำหรับทุกอย่างที่โมเดลเขียน</string>
     <string name="bot_run_stopped">หยุดแล้ว</string>
     <string name="bot_run_thinking">กำลังคิด</string>
     <string name="bot_run_this_device">อุปกรณ์นี้</string>
@@ -1225,7 +1238,7 @@
     <string name="bot_thr_backlog">งานเก่าใน %1$s</string>
     <string name="bot_thr_blocked_answer">เลือกหรือเขียนคำตอบก่อน</string>
     <string name="bot_thr_blocked_busy">การทำงานของรายการนี้ไม่ได้เปิดอยู่ที่นี่ หรือกำลังทำงาน</string>
-    <string name="bot_thr_blocked_harness">ไม่มี harness ที่ใช้ sidecar เปิดอยู่บน %1$s</string>
+    <string name="bot_thr_blocked_harness">ไม่มี harness ที่ใช้ URnetwork เปิดอยู่บน %1$s</string>
     <string name="bot_thr_blocked_practice">เลือกวิธีทำงานของที่เก็บนี้ให้เสร็จ</string>
     <string name="bot_thr_blocked_session">การทำงานของรายการนี้ไม่ได้เปิดอยู่บนอุปกรณ์นี้</string>
     <string name="bot_thr_branches">สาขา</string>
@@ -1353,11 +1366,28 @@
     <string name="bridge_confirm_ports">อุปกรณ์อื่นจะไม่เห็นพอร์ตเหล่านี้จนกว่าคุณจะยืนยัน</string>
     <string name="bridge_destination">ปลายทาง</string>
     <string name="bridge_device_suspended">อุปกรณ์ถูกระงับ</string>
+    <string name="bridge_enclave">เอนเคลฟ</string>
+    <string name="bridge_enclave_balance">หากมีเอนเคลฟเพิ่มอีกหนึ่งแห่ง ยอดเงินของคุณจะอยู่ได้ไม่ถึงหนึ่งวัน เติมเครดิตหรือเลือกเครื่องที่เล็กลง</string>
+    <string name="bridge_enclave_disclosure">คำชี้แจงของผู้ขายเกี่ยวกับข้อมูลของคุณเปลี่ยนไป โปรดอ่านก่อนสร้างเอนเคลฟ</string>
+    <string name="bridge_enclave_failed">ล้มเหลว</string>
+    <string name="bridge_enclave_month">กันเงิน %1$s ไว้สำหรับหนึ่งเดือน</string>
+    <string name="bridge_enclave_no_machine">ตอนนี้ผู้ขายไม่มีเครื่องนี้ โปรดเลือกเครื่องอื่น</string>
+    <string name="bridge_enclave_price">ราคาสูงขึ้น โปรดดูราคาก่อนสร้างเอนเคลฟ</string>
+    <string name="bridge_enclave_running">กำลังทำงาน</string>
+    <string name="bridge_enclave_seller">ผู้ขาย</string>
+    <string name="bridge_enclave_stop">หยุด</string>
+    <string name="bridge_enclave_stop_body">งานที่เอเจนต์ของคุณยังไม่ได้พุชไปยังที่เก็บจะหายไป</string>
+    <string name="bridge_enclave_stop_title">หยุดเอนเคลฟนี้ไหม</string>
+    <string name="bridge_enclave_stopped">หยุดแล้ว</string>
+    <string name="bridge_enclave_tier">ระดับความเป็นส่วนตัวของผู้ขายรายนี้ปิดอยู่ เลือกผู้ขายรายอื่น หรือเปิดระดับนั้นอีกครั้ง</string>
+    <string name="bridge_enclave_waits">กำลังรอการอนุมัติจากคุณบนอุปกรณ์อีกเครื่องของคุณ</string>
     <string name="bridge_endpoints">ปลายทาง</string>
     <string name="bridge_field_full">รายการนี้เต็มแล้ว</string>
     <string name="bridge_field_held">อยู่ในรายการแล้ว</string>
     <string name="bridge_field_invalid">ตรวจสอบสิ่งที่พิมพ์</string>
     <string name="bridge_forward">การส่งต่อพอร์ต</string>
+    <string name="bridge_go_apps">แอป Go: %1$s</string>
+    <string name="bridge_harness">สภาพแวดล้อมการทำงาน</string>
     <string name="bridge_label_scope">การดำเนินการนี้จะแทนที่ป้ายกำกับพอร์ตและประเภท DNS-SD เว้นทั้งสองช่องว่างไว้เพื่อล้างป้ายกำกับและคืนค่าประเภทเริ่มต้น</string>
     <string name="bridge_list_truncated">ปลายทางบางรายการไม่แสดง</string>
     <string name="bridge_list_unavailable">ไม่สามารถดูรายการของอุปกรณ์นี้ได้</string>
@@ -1365,6 +1395,7 @@
     <string name="bridge_live_updates">การอัปเดตแบบเรียลไทม์</string>
     <string name="bridge_member_device">อุปกรณ์ของสมาชิก</string>
     <string name="bridge_named_socket">ซ็อกเก็ตที่มีชื่อ</string>
+    <string name="bridge_new_enclave">เอนเคลฟใหม่</string>
     <string name="bridge_no_devices">ไม่มีอุปกรณ์ในรายการ</string>
     <string name="bridge_no_endpoints">ไม่มีปลายทางในรายการ</string>
     <string name="bridge_no_matching">ไม่พบปลายทางที่เผยแพร่ซึ่งตรงกัน</string>
@@ -1422,6 +1453,7 @@
     <string name="build_right_description">สร้างโครงข่ายที่ถูกที่ถูกทางด้วย URnetwork</string>
     <string name="burner_add_copies">สำเนาและลับ</string>
     <string name="burner_add_inbox">เพิ่มกล่องจดหมาย</string>
+    <string name="burner_address_bounces">นับจากนี้ อีเมลที่ส่งมายังที่อยู่นี้จะถูกตีกลับ การดำเนินการนี้ย้อนกลับไม่ได้</string>
     <string name="burner_address_label">ที่อยู่</string>
     <string name="burner_address_receives_until">รับถึง %1$s</string>
     <string name="burner_all">ทั้งหมด</string>
@@ -1493,6 +1525,7 @@
     <string name="burner_check_slow">การส่งถึง %1$s ใช้เวลาประมาณ %2$s</string>
     <string name="burner_check_taken">ที่อยู่นี้มีคนใช้แล้ว</string>
     <string name="burner_check_too_large">%1$s รับข้อความจากอุปกรณ์ของคุณได้ไม่เกิน %2$s และข้อความนี้มีขนาด %3$s ส่งข้อความที่เล็กลงให้ %1$s ผู้รับคนอื่นไม่ได้รับผลกระทบ</string>
+    <string name="burner_check_upload">การส่งถึง %1$s จะอัปโหลดประมาณ %2$s เพราะเซิร์ฟเวอร์ปลายทางไม่รับอีเมลเป็นส่วนๆ</string>
     <string name="burner_choose_from">เลือกที่อยู่</string>
     <string name="burner_cleanup_approval">ไม่ได้รับอนุมัติ</string>
     <string name="burner_cleanup_background">กำลังยกเลิกการรับข่าวสาร %1$s รายการในเบื้องหลัง</string>
@@ -1757,6 +1790,7 @@
     <string name="burner_outcome_failed">ส่งถึง %1$s ไม่ได้</string>
     <string name="burner_outcome_queued">กำลังรอให้คอมพิวเตอร์เครื่องหนึ่งของคุณส่ง</string>
     <string name="burner_outcome_queued_here">กำลังส่ง…</string>
+    <string name="burner_outcome_queued_here_size">กำลังส่ง… จะอัปโหลดประมาณ %1$s</string>
     <string name="burner_outcome_queued_needs_computer">ยังไม่ได้ส่ง การส่งต้องใช้คอมพิวเตอร์ที่รัน ur และเปิดใช้อีเมลไว้</string>
     <string name="burner_outcome_queued_unknown">ยังไม่ได้ส่ง</string>
     <string name="burner_outcome_readable">เซิร์ฟเวอร์ขอบของ URnetwork ที่ทำงานอยู่อ่านได้</string>
@@ -1809,7 +1843,7 @@
     <string name="burner_records_current">ค่าปัจจุบัน · %1$s</string>
     <string name="burner_records_delegate">เปลี่ยนการตั้งค่าที่ผู้ให้บริการ DNS ครั้งเดียว เราจะดูแล DKIM, MTA-STS และรายงาน TLS ส่วน MX และ DMARC ยังอยู่ในการควบคุมของคุณ</string>
     <string name="burner_records_delivery">การนำส่ง · ส่งอีเมลไปยังตัวรับ</string>
-    <string name="burner_records_device">เปิด sidecar บน %1$s เพื่อกู้คืนคีย์ คุณยังได้รับอีเมลตามปกติ</string>
+    <string name="burner_records_device">เปิด URnetwork บน %1$s เพื่อกู้คืนคีย์ คุณยังได้รับอีเมลตามปกติ</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">ยังไม่มีโดเมนอีเมลให้แสดง</string>
     <string name="burner_records_enable">เปิดอีเมล</string>
@@ -1878,6 +1912,30 @@
     <string name="burner_rotate_stop_now">หยุดที่อยู่เดิมทันที</string>
     <string name="burner_rotate_update_site">เปลี่ยนที่อยู่ของคุณในเว็บไซต์นี้</string>
     <string name="burner_rotate_update_sites">เปลี่ยนที่อยู่ของคุณในเว็บไซต์เหล่านี้</string>
+    <string name="burner_rule_after">หลังจากนั้นกฎจะตรวจวันละครั้งและไม่ถามอีก คุณปิดได้ทุกเมื่อ</string>
+    <string name="burner_rule_by">กฎของคุณ: %1$s</string>
+    <string name="burner_rule_changed">รายชื่อของคุณเปลี่ยนไป ดูอีกครั้งก่อนเปิดกฎนี้</string>
+    <string name="burner_rule_checking">กำลังดูอีเมลของคุณ: %1$d จาก %2$d</string>
+    <string name="burner_rule_failed">ไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="burner_rule_filter">โดยกฎ</string>
+    <string name="burner_rule_get_model">ดาวน์โหลดโมเดลสำหรับอุปกรณ์นี้</string>
+    <string name="burner_rule_keep">เก็บรายชื่อนี้ไว้</string>
+    <string name="burner_rule_kept">คุณเก็บรายชื่อนี้ไว้</string>
+    <string name="burner_rule_last_run">ตรวจล่าสุด: %1$s</string>
+    <string name="burner_rule_leave">ยกเลิกการรับข่าวสารจากรายชื่อนี้</string>
+    <string name="burner_rule_let">ให้กฎตัดสิน</string>
+    <string name="burner_rule_model_unread">ตรวจสอบไม่ได้ว่าโมเดล AI ทำงานบนอุปกรณ์นี้ได้หรือไม่</string>
+    <string name="burner_rule_never">กฎนี้ไม่แตะอีเมลจากบุคคล ใบเสร็จ รหัสลงชื่อเข้าใช้ หมวดหมู่ หรือกลุ่มเลย</string>
+    <string name="burner_rule_no_model">อุปกรณ์นี้เรียกใช้โมเดลไม่ได้ เปิดกฎจากอุปกรณ์อื่นของคุณที่ทำได้</string>
+    <string name="burner_rule_no_model_on">กฎนี้ไม่ทำงานบนอุปกรณ์นี้ แต่ทำงานบนอุปกรณ์อื่นของคุณ</string>
+    <string name="burner_rule_none_today">วันนี้ไม่มีรายชื่อให้เลิกรับ</string>
+    <string name="burner_rule_preview_line">นำรายชื่อที่คุณต้องการเก็บไว้ออก</string>
+    <string name="burner_rule_preview_title">รายชื่อที่จะเลิกรับในวันนี้</string>
+    <string name="burner_rule_private">โมเดลบนอุปกรณ์ของคุณเองเป็นผู้ตัดสิน ไม่มีข้อมูลใดในอีเมลของคุณออกจากอุปกรณ์เพื่อการนี้</string>
+    <string name="burner_rule_see_lists">ดูรายชื่อ</string>
+    <string name="burner_rule_unopened_lists">ยกเลิกการรับข่าวสารจากรายชื่อที่ฉันไม่เคยเปิดอ่าน</string>
+    <string name="burner_rule_unopened_lists_line">รายชื่อที่ส่งอีเมลถึงคุณอย่างน้อย %1$d ฉบับใน %2$d วันและคุณไม่ได้เปิดเลย ไม่เกิน %3$d รายชื่อต่อวัน</string>
+    <string name="burner_rules">กฎ</string>
     <string name="burner_search_all">ค้นหาในกล่องจดหมายทั้งหมด</string>
     <string name="burner_search_close_match">ผลใกล้เคียง</string>
     <string name="burner_search_device_offline">%1$s ออฟไลน์</string>
@@ -3191,7 +3249,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">เข้าสู่ระบบด้วยบัญชี Google</string>
     <string name="google_plan_credits">เปิดเครดิต AI</string>
-    <string name="google_plan_footer">Google AI ทำงานใน Antigravity ของ Google โดย sidecar ไม่เห็นข้อมูลลงชื่อเข้าใช้ Google ของคุณ</string>
+    <string name="google_plan_footer">Google AI ทำงานใน Antigravity ของ Google โดย URnetwork ไม่เห็นข้อมูลลงชื่อเข้าใช้ Google ของคุณ</string>
     <string name="google_plan_identity">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="google_plan_missing">ไม่พบ Antigravity</string>
     <string name="google_plan_no_machine">ไม่มีคอมพิวเตอร์หรือเอนเคลฟที่ใช้ได้</string>
@@ -3481,6 +3539,14 @@
     <string name="mock_location_step_location_services">เปิด “ตำแหน่ง” ในการตั้งค่าระบบเพื่อให้แอปรับตำแหน่งได้</string>
     <string name="mock_location_step_select_app">ในตัวเลือกสำหรับนักพัฒนาแอป ให้แตะ “เลือกแอปจำลองตำแหน่ง” แล้วเลือก URnetwork</string>
     <string name="mock_location_waiting_for_provider">กำลังรอตำแหน่งผู้ให้บริการ</string>
+    <string name="model_none_computer">ใช้คอมพิวเตอร์เครื่องอื่นของคุณ</string>
+    <string name="model_none_download">ดาวน์โหลดโมเดลลงในอุปกรณ์นี้</string>
+    <string name="model_none_network_rules">กฎของเครือข่ายของคุณไม่อนุญาตโมเดลใดของ URnetwork เลย</string>
+    <string name="model_none_own_settings">การตั้งค่าของคุณเองไม่อนุญาตโมเดลใดของ URnetwork เลย</string>
+    <string name="model_none_plans">เชื่อมต่อแพ็กเกจหรือคีย์ผู้ให้บริการของคุณเอง</string>
+    <string name="model_none_unread">ตอนนี้อ่านโมเดลของ URnetwork ไม่ได้ ลองอีกครั้งในภายหลัง</string>
+    <string name="model_none_ways">สิ่งที่คุณใช้ได้ตอนนี้:</string>
+    <string name="model_none_yet">URnetwork ยังไม่มีโมเดลของตัวเองให้ใช้</string>
     <string name="model_tier_enterprise">ความเป็นส่วนตัวระดับองค์กร</string>
     <string name="model_tier_light">ความเป็นส่วนตัวแบบเบา</string>
     <string name="model_tier_not_private">ไม่เป็นส่วนตัว</string>
@@ -3569,11 +3635,12 @@
     <string name="models_team_unsupported_harness">ทีมของคุณไม่อนุญาตให้ใช้ %1$s</string>
     <string name="models_tee_only">เฉพาะ TEE</string>
     <string name="models_tee_only_active">เปิดใช้เฉพาะ TEE อยู่</string>
-    <string name="models_tee_only_scope">เฉพาะโมเดลบนอุปกรณ์ของคุณและฮาร์ดแวร์ที่ผ่านการตรวจสอบเท่านั้นที่อ่านงานผ่าน sidecar ระบบจะไม่ใช้แพ็กเกจของคุณหรือส่งงานไปยังเครื่องมือเขียนโค้ดของคุณ เครื่องมือจะได้รับไฟล์และอีเมลผ่าน ur เฉพาะเมื่อเรียกโมเดลผ่าน ur เท่านั้น เอเจนต์จะขออนุญาตก่อนเขียนถึงฝ่ายสนับสนุน</string>
+    <string name="models_tee_only_scope">เฉพาะโมเดลบนอุปกรณ์ของคุณและฮาร์ดแวร์ที่ผ่านการตรวจสอบเท่านั้นที่อ่านงานผ่าน URnetwork ระบบจะไม่ใช้แพ็กเกจของคุณหรือส่งงานไปยังเครื่องมือเขียนโค้ดของคุณ เครื่องมือจะได้รับไฟล์และอีเมลผ่าน ur เฉพาะเมื่อเรียกโมเดลผ่าน ur เท่านั้น เอเจนต์จะขออนุญาตก่อนเขียนถึงฝ่ายสนับสนุน</string>
     <string name="models_title">โมเดล</string>
     <string name="models_unread">อ่านรายการโมเดลไม่ได้</string>
     <string name="models_unreadable">อ่านการตั้งค่านี้ไม่ได้ จึงไม่อนุญาตโมเดลใดเลย</string>
     <string name="models_unsigned">ไม่มีแหล่งที่ลงนามรับรอง</string>
+    <string name="monthly">รายเดือน</string>
     <string name="multiple_ips">หลาย IP</string>
     <string name="multiplier">ตัวคูณ</string>
     <string name="name_label">ชื่อ</string>
@@ -3848,6 +3915,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/เดือน · เรียกเก็บปีละครั้ง</string>
     <string name="plan_offer">งานเสริม</string>
     <string name="plan_other">อื่นๆ</string>
+    <string name="plan_own_storage">การตั้งค่าและไฟล์ของเครือข่ายนี้อยู่ในอุปกรณ์ของคุณเอง แพ็กเกจนี้ต้องให้ข้อมูลเหล่านั้นอยู่กับ URnetwork และตอนนี้ยังย้ายไม่ได้</string>
     <string name="plan_price_per_month">%1$s/เดือน</string>
     <string name="plan_price_per_year">%1$s/ปี</string>
     <string name="plan_recommended">แนะนำ</string>
@@ -4777,6 +4845,8 @@
     <string name="site_payment_error_plan_unavailable">แพ็กเกจนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
     <string name="site_save_your_seedphrase">บันทึกซีดเฟรสของคุณ</string>
     <string name="site_sub_cancel">ยกเลิกการสมัคร</string>
+    <string name="site_sub_ends_on">สิ้นสุดในวันที่ %1$s</string>
+    <string name="site_sub_renews_on">ต่ออายุในวันที่ %1$s</string>
     <string name="skills_an_hour">%1$s ต่อชั่วโมง</string>
     <string name="skills_before">เดิม %1$s</string>
     <string name="skills_binary">ไฟล์ไบนารี</string>
@@ -4787,7 +4857,7 @@
     <string name="skills_category_media">แอปและสื่อ</string>
     <string name="skills_category_security">โครงสร้างพื้นฐานและความปลอดภัย</string>
     <string name="skills_category_writing">ธุรกิจและการเขียน</string>
-    <string name="skills_claude">Anthropic ไม่รองรับโมเดลนี้ใน Claude Code โดย Sidecar จะทดสอบทุกเวอร์ชัน</string>
+    <string name="skills_claude">Anthropic ไม่รองรับโมเดลนี้ใน Claude Code โดย URnetwork จะทดสอบทุกเวอร์ชัน</string>
     <string name="skills_commands">คำสั่ง</string>
     <string name="skills_commit">เวอร์ชัน</string>
     <string name="skills_commits">คอมมิต</string>
@@ -4977,7 +5047,7 @@
     <string name="storage_enclave_cloud_gcp">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในโปรเจกต์ Google Cloud %1$s ข้อมูลถูกปิดผนึก: Google เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_enclave_provider">ข้อมูลของคุณอยู่บนเอนเคลฟตัวทำดัชนีของคุณ บนดิสก์ที่ %1$s ข้อมูลถูกปิดผนึก: %1$s เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_ends_on">ที่เก็บข้อมูลนี้จะสิ้นสุดวันที่ %1$s เว้นแต่คุณจะย้าย</string>
-    <string name="storage_export_about">สำเนาที่ผนึกไว้ของที่เก็บข้อมูลทั้งหมดของเครือข่ายในโฟลเดอร์ที่คุณเลือก ยังคงเข้ารหัสอยู่ มีเพียงกุญแจของเครือข่ายที่เปิดได้</string>
+    <string name="storage_export_about">สำเนาที่ผนึกไว้ของที่เก็บข้อมูลทั้งหมดของเครือข่ายในโฟลเดอร์ที่คุณเลือก ยังคงเข้ารหัสอยู่ มีเพียงกุญแจของเครือข่ายที่เปิดได้ คุณกู้คืนสำเนานี้ได้เฉพาะเมื่อที่เก็บข้อมูลของเครือข่ายอยู่บนอุปกรณ์ของคุณเองเท่านั้น เมื่อไปอยู่บนเซิร์ฟเวอร์ของเราแล้วจะกู้คืนไม่ได้</string>
     <string name="storage_export_choose">เลือกโฟลเดอร์</string>
     <string name="storage_export_copying">กำลังคัดลอก</string>
     <string name="storage_export_done">ส่งออกแล้ว · %1$s</string>
@@ -5383,9 +5453,11 @@
     <string name="team_network_switch">สลับเครือข่าย</string>
     <string name="team_oauth_client_end_effect">โปรแกรมที่ใช้ไคลเอนต์นี้จะหยุดทำงานกับทีมนี้</string>
     <string name="team_oauth_clients">ไคลเอนต์ OAuth</string>
+    <string name="team_one_owner_advice">ทีมนี้มีเจ้าของเพียงคนเดียว หากเจ้าของทำอุปกรณ์หายและไม่มีคีย์กู้คืน จะไม่มีใครตั้งเจ้าของคนใหม่ได้ ตั้งคนที่สองเป็นเจ้าของด้วย</string>
     <string name="team_own_role_addresses">ที่สำหรับอุปกรณ์ %1$s เครื่อง</string>
     <string name="team_own_role_addresses_about">อุปกรณ์ในบทบาทนี้จะได้ที่อยู่จากช่วงนี้ ที่อยู่ไม่ได้พิสูจน์บทบาทและไม่ได้ให้สิทธิ์เข้าถึง</string>
     <string name="team_own_role_devices">สำหรับอุปกรณ์</string>
+    <string name="team_own_role_for_one">บทบาทมีไว้สำหรับคน สำหรับอุปกรณ์ หรือทั้งสองอย่าง</string>
     <string name="team_own_role_halves">คนที่ถูกเพิ่มในบทบาทจะได้สิทธิ์เข้าถึงทันที แต่จะได้สิทธิ์จัดการก็ต่อเมื่อเจ้าของและผู้ดูแลระบบลงนามแล้ว</string>
     <string name="team_own_role_has_rights">นำสิทธิ์ออกจากทุกคนที่มีสิทธิ์ก่อน</string>
     <string name="team_own_role_name_bad">บทบาทใช้ชื่อนี้ไม่ได้</string>
@@ -5399,6 +5471,7 @@
     <string name="team_own_roles_turn_on">เปิดใช้บทบาทของทีมเองหรือไม่</string>
     <string name="team_own_roles_turn_on_about">ปิดสิ่งนี้ในภายหลังไม่ได้</string>
     <string name="team_own_roles_turn_on_devices">อุปกรณ์เหล่านี้จะหยุดชั่วคราวจนกว่าจะอัปเดต</string>
+    <string name="team_own_roles_turn_on_more">มีอุปกรณ์อื่นที่จะหยุดชั่วคราวด้วย นอกเหนือจากที่แสดงที่นี่</string>
     <string name="team_own_roles_turn_on_removals">จนกว่าจะถึงตอนนั้น อุปกรณ์เหล่านี้จะไม่รู้ว่าใครถูกนำออกจากทีม</string>
     <string name="team_people">ผู้คน</string>
     <string name="team_people_empty">ไม่มีผู้คนให้แสดง</string>
@@ -5417,7 +5490,27 @@
     <string name="team_people_signed_role">บทบาทที่ลงนามแล้ว</string>
     <string name="team_people_you">คุณ</string>
     <string name="team_person_no_email">ไม่มีที่อยู่อีเมล</string>
+    <string name="team_plan_becomes_team">เครือข่ายจะเป็นทีมตลอดไป แม้แพ็กเกจจะสิ้นสุดลง</string>
+    <string name="team_plan_buy">ซื้อแพ็กเกจ Team</string>
+    <string name="team_plan_failed">อ่านแพ็กเกจ Team ไม่ได้</string>
+    <string name="team_plan_first_seats">%1$d ที่นั่งแรกรวมกัน</string>
+    <string name="team_plan_from_before">แพ็กเกจนี้มีมาก่อนการขายที่นั่ง ราคาขึ้นอยู่กับจำนวนคนในทีม</string>
+    <string name="team_plan_further_seat">ที่นั่งเพิ่มแต่ละที่</string>
+    <string name="team_plan_in_store">สโตร์เป็นผู้เรียกเก็บเงินค่าที่นั่งเหล่านี้ และจะสิ้นสุดพร้อมการสมัครของสโตร์</string>
+    <string name="team_plan_info">เกี่ยวกับแพ็กเกจ Team</string>
+    <string name="team_plan_least">ลบที่นั่งเพิ่มไม่ได้แล้ว ที่เหลือมีคนใช้อยู่หรือเป็นส่วนหนึ่งของแพ็กเกจ</string>
+    <string name="team_plan_none">ทีมนี้ไม่มีแพ็กเกจ จึงใช้ขีดจำกัดของ Community</string>
+    <string name="team_plan_on_web">ซื้อที่นั่งเพิ่มได้ที่ ur.io</string>
+    <string name="team_plan_other_team">คุณเปลี่ยนเครือข่ายอื่นเป็นทีมไปแล้ว แต่ละคนทำได้ครั้งเดียว</string>
+    <string name="team_plan_payment_due">การชำระเงินครั้งล่าสุดไม่สำเร็จ อัปเดตวิธีชำระเงินเพื่อเปลี่ยนจำนวนที่นั่ง</string>
+    <string name="team_plan_pro_beside">UR Pro ของคุณจะใช้งานต่อและไม่เป็นเครดิต ยกเลิกเมื่อแพ็กเกจ Team เปิดใช้แล้ว ไม่เช่นนั้นคุณจะจ่ายทั้งสองอย่าง</string>
+    <string name="team_plan_pro_ends">UR Pro ของคุณจะสิ้นสุดลง มูลค่าเวลาที่ยังไม่ได้ใช้ %1$s จะหักจากบิล Team ครั้งถัดไป</string>
+    <string name="team_plan_pro_ends_no_amount">UR Pro ของคุณจะสิ้นสุดลง มูลค่าเวลาที่ยังไม่ได้ใช้จะหักจากบิล Team ครั้งถัดไป</string>
+    <string name="team_plan_pro_goes_on">มูลค่าเวลาที่ยังไม่ได้ใช้ของ UR Pro %1$s จะหักจากบิล Team ครั้งถัดไป Apple จะเรียกเก็บเงินต่อไปจนกว่าคุณจะยกเลิกในการสมัครของ Apple</string>
     <string name="team_plan_services">วางแผนกับเรา</string>
+    <string name="team_plan_transfer_billed">เมื่อใช้ข้อมูลของทีมสำหรับเดือนนั้นหมด การรับส่งข้อมูลจะดำเนินต่อในราคา %1$s ต่อ TiB</string>
+    <string name="team_plan_transfer_stops">เมื่อใช้ข้อมูลของทีมสำหรับเดือนนั้นหมด การรับส่งข้อมูลจะหยุดจนถึงเดือนถัดไป</string>
+    <string name="team_plan_transfer_stops_month">เมื่อใช้ข้อมูลของทีมสำหรับเดือนนั้นหมด การรับส่งข้อมูลจะหยุดจนถึงเดือนถัดไป หากเป็นแพ็กเกจรายเดือน จะใช้ต่อได้ในราคา %1$s ต่อ TiB</string>
     <string name="team_provider_connect">เชื่อมต่อผู้ให้บริการ</string>
     <string name="team_provider_issuer">URL ของผู้ออก</string>
     <string name="team_provider_none">ยังไม่ได้เชื่อมต่อผู้ให้บริการ</string>
@@ -5482,6 +5575,7 @@
     <string name="team_role_no_rules">ไม่มีกฎใดให้สิทธิ์เข้าถึงสิ่งใดที่นี่</string>
     <string name="team_role_not_in_force">มีผลเมื่อบันทึกนโยบายอีกครั้ง</string>
     <string name="team_role_not_in_team">ไม่ได้อยู่ในทีม</string>
+    <string name="team_role_not_let_in">ยังไม่มีใครอนุญาตให้บุคคลนี้เข้าทีม จึงเปลี่ยนบทบาทไม่ได้</string>
     <string name="team_role_people">ใครมีบทบาทนี้</string>
     <string name="team_role_rule_number">กฎ %1$s</string>
     <string name="team_role_rule_request">เฉพาะหลังจากมีคนอนุมัติคำขอ</string>
@@ -5668,9 +5762,29 @@
     <string name="team_rules_why_shared">กฎนี้เปิดพอร์ตนี้เฉพาะเมื่ออุปกรณ์นั้นแชร์บริการอยู่บนพอร์ต และอุปกรณ์นี้มองไม่เห็นว่าเป็นเช่นนั้นหรือไม่</string>
     <string name="team_scope_all">ทั้งหมด</string>
     <string name="team_scope_policy">กฎการเข้าถึง</string>
+    <string name="team_seat_waiting">รอที่นั่ง</string>
     <string name="team_seat_waiting_self">ที่นั่งในทีมเต็มแล้ว คุณจะเข้าถึงได้เมื่อมีที่นั่งว่างหรือมีการเพิ่มที่นั่ง</string>
+    <string name="team_seats_add">เพิ่มที่นั่ง</string>
+    <string name="team_seats_after">ที่นั่งหลังเปลี่ยน: %1$d</string>
+    <string name="team_seats_busy">การเปลี่ยนที่นั่งอีกรายการยังดำเนินการอยู่ โปรดลองอีกครั้งในอีกสักครู่</string>
+    <string name="team_seats_changed">ที่นั่งหรือราคาเปลี่ยนไป โปรดตรวจสอบแล้วดำเนินการต่อ</string>
+    <string name="team_seats_charge_now">เรียกเก็บตอนนี้: %1$s</string>
+    <string name="team_seats_for_waiting">เพิ่มที่นั่งให้ทุกคนที่รออยู่</string>
+    <string name="team_seats_from">ที่นั่งตั้งแต่ %1$s: %2$d</string>
     <string name="team_seats_full">ที่นั่งเต็มแล้ว ผู้ที่ตอบรับคำเชิญต้องรอจนมีที่นั่งว่างหรือมีการเพิ่มที่นั่ง</string>
+    <string name="team_seats_in_use">ที่นั่งที่ใช้อยู่: %1$d นำคนออกก่อน</string>
+    <string name="team_seats_no_charge">ยังไม่มีการเรียกเก็บเงินตอนนี้</string>
+    <string name="team_seats_now">ที่นั่งตอนนี้: %1$d</string>
+    <string name="team_seats_pay">ชำระ %1$s</string>
+    <string name="team_seats_refused">บัตรถูกปฏิเสธ ไม่มีการเรียกเก็บเงิน และจำนวนที่นั่งเหมือนเดิม</string>
+    <string name="team_seats_remove">ลดที่นั่ง</string>
+    <string name="team_seats_renewal">ตั้งแต่ %1$s จะเรียกเก็บพร้อมแพ็กเกจ</string>
+    <string name="team_seats_stay">ที่นั่งที่ลดยังใช้ได้ถึง %1$s ไม่มีการคืนเงิน</string>
+    <string name="team_seats_title">ที่นั่ง</string>
+    <string name="team_seats_too_few">จำนวนที่นั่งขั้นต่ำ: %1$d</string>
+    <string name="team_seats_too_many">แพ็กเกจหนึ่งมีที่นั่งมากขนาดนั้นไม่ได้</string>
     <string name="team_seats_used">ใช้ไปแล้ว %1$d จาก %2$d ที่นั่ง</string>
+    <string name="team_seats_waiting">รอที่นั่ง: %1$d</string>
     <string name="team_secret_once">คัดลอกตอนนี้ จะแสดงเพียงครั้งเดียว</string>
     <string name="team_sign">ลงนาม</string>
     <string name="team_sign_all_admins">หลังจากนี้ ผู้ดูแลระบบทุกคนจะต้องลงนามทุกครั้งที่เปลี่ยนแปลงผู้ดูแลระบบ และจะนำผู้ดูแลระบบคนใดออกไม่ได้อีก จึงลงนามไม่ได้</string>
@@ -5679,10 +5793,12 @@
     <string name="team_sign_missing">จำนวนลายเซ็นที่ยังขาดหลังจากของคุณ: %1$s</string>
     <string name="team_sign_on_approvals">อนุมัติหรือปฏิเสธอุปกรณ์นี้ใน “การอนุมัติ”</string>
     <string name="team_sign_owed">การเปลี่ยนแปลงที่รอลงนาม</string>
+    <string name="team_sign_owner_needed">ต้องให้เจ้าของลงนามด้วย</string>
     <string name="team_sign_pending">ลงนามบนอุปกรณ์นี้แล้ว เรายืนยันไม่ได้ว่าส่งถึงแล้วหรือไม่ จึงจะส่งอีกครั้งเมื่อคุณออนไลน์</string>
     <string name="team_sign_superseded">มีการเปลี่ยนแปลงที่ใหม่กว่ารออยู่ ให้ลงนามรายการนั้นแทน</string>
     <string name="team_sign_waits">คุณลงนามแล้ว จะมีผลเมื่อผู้ดูแลระบบคนอื่นลงนามครบตามจำนวน</string>
     <string name="team_standing">เครือข่ายนี้เป็นทีมแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อดูสมาชิกและการตั้งค่า</string>
+    <string name="team_storage_first">ทีมเก็บการตั้งค่า อีเมล เซสชัน และไฟล์ไว้กับ URnetwork ตอนนี้ของคุณอยู่ในอุปกรณ์ของคุณเอง การตั้งค่าของคุณจะย้ายก่อน และคุณไม่ต้องจ่ายอะไรจนกว่าจะย้ายไปถึง</string>
     <string name="team_switch_effect">การดำเนินการนี้จะลงชื่อคุณออกจาก %1$s บนอุปกรณ์นี้ คุณสลับกลับได้</string>
     <string name="team_sync">การซิงค์ไดเรกทอรี</string>
     <string name="team_sync_new_token">สร้างโทเค็นใหม่</string>
@@ -6096,6 +6212,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">เพิ่มวิธีลงชื่อเข้าใช้ X แล้ว</string>
     <string name="x_sign_in_unavailable">การเข้าสู่ระบบด้วย X ยังไม่พร้อมใช้งาน โปรดลองวิธีอื่น</string>
+    <string name="yearly">รายปี</string>
     <string name="yes">ใช่</string>
     <string name="you_get_free_data_every_day">คุณได้รับข้อมูลฟรีทุกวัน</string>
     <string name="you_re_premium">คุณเป็นระดับพรีเมียม</string>
@@ -6124,6 +6241,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+อีก %1$d คำตอบ</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="other">อีก %1$d รายการจากอีเมลที่ลบแล้ว</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">เอเจนต์ %1$d ตัว</item>
@@ -6161,6 +6281,9 @@
     <plurals name="bot_work_skipped">
         <item quantity="other">ข้าม %1$d</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">อีก %1$d รายการ</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">ไฟล์แนบ %1$d รายการ</item>
     </plurals>
@@ -6172,6 +6295,21 @@
     </plurals>
     <plurals name="burner_group_people">
         <item quantity="other">%1$d คน</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="other">ยกเลิกการรับข่าวสารแล้ว %1$d รายชื่อ</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="other">อีเมล %1$d ฉบับ ล่าสุดเมื่อ %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="other">วันนี้ %1$d รายชื่อ</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="other">เปิดและเลิกรับ %1$d รายชื่อ</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="other">เปิดอยู่ %1$d กฎ</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d เว็บไซต์</item>

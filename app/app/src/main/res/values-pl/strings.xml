@@ -713,6 +713,7 @@
     <string name="approval_word_yes">Tak</string>
     <string name="approvals_failed">Nie udało się wczytać zatwierdzeń.</string>
     <string name="approvals_lasting_admin">Może to cofnąć administrator sieci.</string>
+    <string name="approvals_lasting_approver">Może to cofnąć osoba, która to zatwierdziła.</string>
     <string name="approvals_lasting_ask">Cofnąć to zatwierdzenie?</string>
     <string name="approvals_lasting_ask_access">%1$s traci ten dostęp. Aby go odzyskać, urządzenie musi zapytać.</string>
     <string name="approvals_lasting_ask_body">Od teraz agent znowu będzie pytać. To, co już zrobił, pozostaje bez zmian.</string>
@@ -1007,6 +1008,14 @@
     <string name="bot_file_cant_edit">Nie można jeszcze edytować tutaj</string>
     <string name="bot_file_changed">Zmieniono %1$s</string>
     <string name="bot_file_changed_by">Zmieniono %1$s, autor: %2$s</string>
+    <string name="bot_file_changed_by_on">Zmieniono %1$s, autor: %2$s, urządzenie: %3$s</string>
+    <string name="bot_file_changed_now">Zmieniono przed chwilą</string>
+    <string name="bot_file_changed_now_by">Zmieniono przed chwilą, autor: %1$s</string>
+    <string name="bot_file_changed_now_by_on">Zmieniono przed chwilą, autor: %1$s, urządzenie: %2$s</string>
+    <string name="bot_file_changed_now_you">Zmieniono przez ciebie przed chwilą</string>
+    <string name="bot_file_changed_now_you_on">Zmieniono przez ciebie przed chwilą na urządzeniu %1$s</string>
+    <string name="bot_file_changed_you">Zmieniono przez ciebie %1$s</string>
+    <string name="bot_file_changed_you_on">Zmieniono przez ciebie %1$s na urządzeniu %2$s</string>
     <string name="bot_file_conflict">Plik zmienił się podczas edycji</string>
     <string name="bot_file_copy">Zapisz moją wersję jako kopię</string>
     <string name="bot_file_copy_line">Twoja wersja trafi do nowego pliku obok. Druga pozostanie.</string>
@@ -1031,8 +1040,10 @@
     <string name="bot_file_unseen">Różnią się tylko niewidocznymi znakami.</string>
     <string name="bot_file_waiting">Oczekiwanie na zapis</string>
     <string name="bot_file_wants">Agent chce zmienić ten plik</string>
-    <string name="bot_file_warning">Wyeksportowane pliki nie są już chronione przez sidecar.</string>
+    <string name="bot_file_warning">Wyeksportowane pliki nie są już chronione przez URnetwork.</string>
     <string name="bot_file_which">Który plik?</string>
+    <string name="bot_file_why_mail">%1$s: „%2$s”, %3$s</string>
+    <string name="bot_file_why_mail_you">Twoje słowa „%1$s”, %2$s</string>
     <string name="bot_file_yours">Twoja wersja</string>
     <string name="bot_harness_strength_explanation">Więcej struktury dla mniejszych modeli, mniej dla silnych.</string>
     <string name="bot_harness_strong">Silne środowisko uruchomieniowe</string>
@@ -1139,6 +1150,7 @@
     <string name="bot_run_open_failed">Nie udało się przygotować tego urządzenia do uruchamiania agentów</string>
     <string name="bot_run_output">Wynik</string>
     <string name="bot_run_output_start">Od początku</string>
+    <string name="bot_run_pick_model">Wybierz model, aby zacząć.</string>
     <string name="bot_run_placeholder">Napisz do agenta</string>
     <string name="bot_run_private">Prywatne</string>
     <string name="bot_run_problem_reported">Zgłoszono problem</string>
@@ -1160,6 +1172,7 @@
     <string name="bot_run_steer">Wyślij teraz, aby pokierować</string>
     <string name="bot_run_stop">Zatrzymaj</string>
     <string name="bot_run_stop_asking_away">Nie pytaj więcej w tej sesji</string>
+    <string name="bot_run_stop_charged">Jeśli zatrzymasz odpowiedź, model może ją mimo to dokończyć, a Ty zapłacisz za wszystko, co napisze.</string>
     <string name="bot_run_stopped">Zatrzymano</string>
     <string name="bot_run_thinking">Rozumowanie</string>
     <string name="bot_run_this_device">To urządzenie</string>
@@ -1225,7 +1238,7 @@
     <string name="bot_thr_backlog">Starsza praca w %1$s</string>
     <string name="bot_thr_blocked_answer">Najpierw wybierz lub napisz odpowiedź.</string>
     <string name="bot_thr_blocked_busy">Przebieg nie jest tu otwarty albo właśnie pracuje.</string>
-    <string name="bot_thr_blocked_harness">Na %1$s nie jest otwarty żaden harness z sidecar.</string>
+    <string name="bot_thr_blocked_harness">Na %1$s nie jest otwarty żaden harness z URnetwork.</string>
     <string name="bot_thr_blocked_practice">Wybierz, jak kończyć pracę w tym repozytorium.</string>
     <string name="bot_thr_blocked_session">Przebieg nie jest otwarty na tym urządzeniu.</string>
     <string name="bot_thr_branches">Gałęzie</string>
@@ -1353,11 +1366,28 @@
     <string name="bridge_confirm_ports">Inne urządzenia nie widzą tych portów, dopóki ich nie potwierdzisz.</string>
     <string name="bridge_destination">Miejsce docelowe</string>
     <string name="bridge_device_suspended">Urządzenie zawieszone</string>
+    <string name="bridge_enclave">Enklawa</string>
+    <string name="bridge_enclave_balance">Z kolejną enklawą Twoje saldo nie wystarczyłoby nawet na dzień. Doładuj środki lub wybierz mniejszą maszynę.</string>
+    <string name="bridge_enclave_disclosure">Zmieniło się to, co sprzedawca podaje o Twoich danych. Przeczytaj to, zanim utworzysz enklawę.</string>
+    <string name="bridge_enclave_failed">Niepowodzenie</string>
+    <string name="bridge_enclave_month">Na miesiąc odkładane jest %1$s</string>
+    <string name="bridge_enclave_no_machine">Sprzedawca nie ma teraz tej maszyny. Wybierz inną.</string>
+    <string name="bridge_enclave_price">Cena wzrosła. Sprawdź ją, zanim utworzysz enklawę.</string>
+    <string name="bridge_enclave_running">Działa</string>
+    <string name="bridge_enclave_seller">Sprzedawca</string>
+    <string name="bridge_enclave_stop">Zatrzymaj</string>
+    <string name="bridge_enclave_stop_body">Praca, której Twoi agenci nie wypchnęli do repozytorium, przepadnie.</string>
+    <string name="bridge_enclave_stop_title">Zatrzymać tę enklawę?</string>
+    <string name="bridge_enclave_stopped">Zatrzymana</string>
+    <string name="bridge_enclave_tier">Poziom prywatności tego sprzedawcy jest wyłączony. Wybierz innego sprzedawcę lub włącz ten poziom ponownie.</string>
+    <string name="bridge_enclave_waits">Czeka na Twoje zatwierdzenie na innym Twoim urządzeniu.</string>
     <string name="bridge_endpoints">Punkty końcowe</string>
     <string name="bridge_field_full">Ta lista jest pełna.</string>
     <string name="bridge_field_held">Jest już na liście.</string>
     <string name="bridge_field_invalid">Sprawdź wpisany tekst.</string>
     <string name="bridge_forward">Przekierowanie portu</string>
+    <string name="bridge_go_apps">Aplikacje Go: %1$s</string>
+    <string name="bridge_harness">Środowisko uruchomieniowe</string>
     <string name="bridge_label_scope">Zastępuje etykietę portu i typ DNS-SD. Pozostaw oba pola puste, aby wyczyścić etykietę i przywrócić typ domyślny.</string>
     <string name="bridge_list_truncated">Niektóre punkty końcowe nie są wyświetlane</string>
     <string name="bridge_list_unavailable">Lista tego urządzenia jest niedostępna</string>
@@ -1365,6 +1395,7 @@
     <string name="bridge_live_updates">Aktualizacje na żywo</string>
     <string name="bridge_member_device">Urządzenie członka</string>
     <string name="bridge_named_socket">Gniazdo nazwane</string>
+    <string name="bridge_new_enclave">Nowa enklawa</string>
     <string name="bridge_no_devices">Brak urządzeń na liście</string>
     <string name="bridge_no_endpoints">Brak punktów końcowych na liście</string>
     <string name="bridge_no_matching">Nie znaleziono pasujących opublikowanych punktów końcowych.</string>
@@ -1422,6 +1453,7 @@
     <string name="build_right_description">Buduj internet we właściwy sposób z URnetwork</string>
     <string name="burner_add_copies">DW i UDW</string>
     <string name="burner_add_inbox">Dodaj skrzynkę</string>
+    <string name="burner_address_bounces">Od teraz poczta wysyłana na ten adres będzie wracać do nadawcy. Tego nie można cofnąć.</string>
     <string name="burner_address_label">Adres</string>
     <string name="burner_address_receives_until">Odbiera do %1$s</string>
     <string name="burner_all">Wszystkie</string>
@@ -1493,6 +1525,7 @@
     <string name="burner_check_slow">Czas wysyłania do %1$s, w przybliżeniu: %2$s.</string>
     <string name="burner_check_taken">Ten adres jest już zajęty.</string>
     <string name="burner_check_too_large">%1$s przyjmuje z Twoich urządzeń wiadomości tylko do %2$s, a ta ma %3$s. Wyślij do %1$s mniejszą wiadomość; nie dotyczy to pozostałych odbiorców.</string>
+    <string name="burner_check_upload">Wysłanie do %1$s wymaga przesłania około %2$s, bo tamtejszy serwer nie przyjmuje poczty w częściach.</string>
     <string name="burner_choose_from">Wybierz adres</string>
     <string name="burner_cleanup_approval">Nie udzielono zgody</string>
     <string name="burner_cleanup_background">Anulowanie %1$s subskrypcji w tle</string>
@@ -1757,6 +1790,7 @@
     <string name="burner_outcome_failed">Nie udało się wysłać do %1$s.</string>
     <string name="burner_outcome_queued">Czeka, aż wyśle ją jeden z Twoich komputerów.</string>
     <string name="burner_outcome_queued_here">Wysyłanie…</string>
+    <string name="burner_outcome_queued_here_size">Wysyłanie… Do przesłania około %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Jeszcze nie wysłano. Do wysłania potrzebny jest komputer z uruchomionym ur i włączoną pocztą.</string>
     <string name="burner_outcome_queued_unknown">Jeszcze nie wysłano.</string>
     <string name="burner_outcome_readable">Możliwa do odczytania przez aktywny serwer brzegowy URnetwork</string>
@@ -1809,7 +1843,7 @@
     <string name="burner_records_current">Bieżąca wartość · %1$s</string>
     <string name="burner_records_delegate">Wystarczy jedna zmiana u dostawcy DNS. Zajmiemy się DKIM, MTA-STS i raportami TLS. MX i DMARC pozostają pod Twoją kontrolą.</string>
     <string name="burner_records_delivery">Dostarczanie · kieruje pocztę do odbiorcy</string>
-    <string name="burner_records_device">Otwórz sidecar na %1$s, aby przywrócić klucz. Poczta nadal dociera.</string>
+    <string name="burner_records_device">Otwórz URnetwork na %1$s, aby przywrócić klucz. Poczta nadal dociera.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Brak domen poczty do wyświetlenia</string>
     <string name="burner_records_enable">Włącz pocztę</string>
@@ -1878,6 +1912,30 @@
     <string name="burner_rotate_stop_now">Wyłącz stary adres od razu</string>
     <string name="burner_rotate_update_site">Zmień swój adres w tej witrynie</string>
     <string name="burner_rotate_update_sites">Zmień swój adres w tych witrynach</string>
+    <string name="burner_rule_after">Potem sprawdza raz dziennie i już nie pyta. Możesz ją wyłączyć w każdej chwili.</string>
+    <string name="burner_rule_by">Twoja reguła: %1$s</string>
+    <string name="burner_rule_changed">Twoje listy się zmieniły. Zobacz je ponownie, zanim włączysz regułę.</string>
+    <string name="burner_rule_checking">Przeglądanie Twojej poczty: %1$d z %2$d</string>
+    <string name="burner_rule_failed">Nie udało się. Spróbuj ponownie.</string>
+    <string name="burner_rule_filter">Przez regułę</string>
+    <string name="burner_rule_get_model">Pobierz model na to urządzenie</string>
+    <string name="burner_rule_keep">Zachowaj tę listę</string>
+    <string name="burner_rule_kept">Zachowujesz tę listę</string>
+    <string name="burner_rule_last_run">Ostatnie sprawdzenie: %1$s</string>
+    <string name="burner_rule_leave">Wypisz z tej listy</string>
+    <string name="burner_rule_let">Niech reguła zdecyduje</string>
+    <string name="burner_rule_model_unread">Nie udało się sprawdzić, czy modele AI mogą działać na tym urządzeniu.</string>
+    <string name="burner_rule_never">Nigdy nie rusza poczty od ludzi, potwierdzeń zakupu, kodów logowania, kategorii ani grup.</string>
+    <string name="burner_rule_no_model">To urządzenie nie może uruchomić modelu. Włącz regułę na jednym ze swoich urządzeń, które to potrafi.</string>
+    <string name="burner_rule_no_model_on">Reguła nie działa na tym urządzeniu. Działa na Twoich pozostałych urządzeniach.</string>
+    <string name="burner_rule_none_today">Dziś nie ma żadnej listy do opuszczenia.</string>
+    <string name="burner_rule_preview_line">Usuń z nich te, które chcesz zachować.</string>
+    <string name="burner_rule_preview_title">Listy, które dziś by opuściła</string>
+    <string name="burner_rule_private">Decyduje model na Twoim własnym urządzeniu. Nic z Twojej poczty nie opuszcza w tym celu urządzenia.</string>
+    <string name="burner_rule_see_lists">Zobacz listy</string>
+    <string name="burner_rule_unopened_lists">Wypisuj mnie z list, których nigdy nie otwieram</string>
+    <string name="burner_rule_unopened_lists_line">Listy, które w ciągu %2$d dni wysłały Ci co najmniej %1$d e-maile, a żadnego nie otwarto. Najwyżej %3$d dziennie.</string>
+    <string name="burner_rules">Reguły</string>
     <string name="burner_search_all">Szukaj we wszystkich skrzynkach</string>
     <string name="burner_search_close_match">Zbliżony wynik</string>
     <string name="burner_search_device_offline">Urządzenie %1$s jest offline</string>
@@ -3191,7 +3249,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Zaloguj się przez Google</string>
     <string name="google_plan_credits">Kredyty AI włączone</string>
-    <string name="google_plan_footer">Google AI działa w Antigravity firmy Google. sidecar nigdy nie widzi danych logowania Google.</string>
+    <string name="google_plan_footer">Google AI działa w Antigravity firmy Google. URnetwork nigdy nie widzi danych logowania Google.</string>
     <string name="google_plan_identity">Zalogowano jako %1$s</string>
     <string name="google_plan_missing">Nie znaleziono Antigravity</string>
     <string name="google_plan_no_machine">Nie ma odpowiedniego komputera ani enklawy.</string>
@@ -3481,6 +3539,14 @@
     <string name="mock_location_step_location_services">Włącz w ustawieniach systemu funkcję „Lokalizacja”, aby aplikacje mogły odbierać lokalizację.</string>
     <string name="mock_location_step_select_app">W opcjach programisty kliknij „Wybierz aplikację do symulowania lokalizacji” i wybierz URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Oczekiwanie na lokalizację dostawcy</string>
+    <string name="model_none_computer">Użyj innego ze swoich komputerów</string>
+    <string name="model_none_download">Pobierz model na to urządzenie</string>
+    <string name="model_none_network_rules">Reguły Twojej sieci nie zezwalają na żaden model URnetwork.</string>
+    <string name="model_none_own_settings">Twoje własne ustawienia nie zezwalają na żaden model URnetwork.</string>
+    <string name="model_none_plans">Połącz własny abonament lub klucz dostawcy</string>
+    <string name="model_none_unread">Nie można teraz odczytać modeli URnetwork. Spróbuj ponownie później.</string>
+    <string name="model_none_ways">Z czego możesz korzystać teraz:</string>
+    <string name="model_none_yet">URnetwork nie oferuje jeszcze własnych modeli.</string>
     <string name="model_tier_enterprise">Prywatność firmowa</string>
     <string name="model_tier_light">Lekka prywatność</string>
     <string name="model_tier_not_private">Bez prywatności</string>
@@ -3569,11 +3635,12 @@
     <string name="models_team_unsupported_harness">Twój zespół nie zezwala na korzystanie z %1$s</string>
     <string name="models_tee_only">Tylko TEE</string>
     <string name="models_tee_only_active">Włączono tryb „Tylko TEE”</string>
-    <string name="models_tee_only_scope">Tylko modele na Twoich urządzeniach i zweryfikowanym sprzęcie czytają Twoją pracę przez sidecar. Twoje subskrypcje nie są używane. Narzędzia programistyczne nie dostają zadań i otrzymują pliki oraz pocztę przez ur tylko wtedy, gdy wywołują modele przez ur. Agenci pytają Cię o zgodę przed napisaniem do pomocy technicznej.</string>
+    <string name="models_tee_only_scope">Tylko modele na Twoich urządzeniach i zweryfikowanym sprzęcie czytają Twoją pracę przez URnetwork. Twoje subskrypcje nie są używane. Narzędzia programistyczne nie dostają zadań i otrzymują pliki oraz pocztę przez ur tylko wtedy, gdy wywołują modele przez ur. Agenci pytają Cię o zgodę przed napisaniem do pomocy technicznej.</string>
     <string name="models_title">Modele</string>
     <string name="models_unread">Nie udało się odczytać modeli.</string>
     <string name="models_unreadable">Nie można odczytać tych ustawień, więc żaden model nie jest dozwolony.</string>
     <string name="models_unsigned">Nie potwierdza go żadne podpisane źródło</string>
+    <string name="monthly">Miesięcznie</string>
     <string name="multiple_ips">Wiele adresów IP</string>
     <string name="multiplier">Mnożnik</string>
     <string name="name_label">Imię</string>
@@ -3848,6 +3915,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mies. · płatne raz w roku</string>
     <string name="plan_offer">Praca opcjonalna</string>
     <string name="plan_other">Inna odpowiedź</string>
+    <string name="plan_own_storage">Ustawienia i pliki tej sieci są na twoich własnych urządzeniach. Ten plan wymaga, żeby były w URnetwork, a przenieść ich jeszcze nie można.</string>
     <string name="plan_price_per_month">%1$s/mies.</string>
     <string name="plan_price_per_year">%1$s/rok</string>
     <string name="plan_recommended">Zalecane</string>
@@ -4777,6 +4845,8 @@
     <string name="site_payment_error_plan_unavailable">Ten plan jest teraz niedostępny. Spróbuj ponownie później.</string>
     <string name="site_save_your_seedphrase">Zapisz swoją seedphrase</string>
     <string name="site_sub_cancel">Anuluj subskrypcję</string>
+    <string name="site_sub_ends_on">Kończy się %1$s</string>
+    <string name="site_sub_renews_on">Odnowi się %1$s</string>
     <string name="skills_an_hour">%1$s za godzinę</string>
     <string name="skills_before">wcześniej %1$s</string>
     <string name="skills_binary">Plik binarny</string>
@@ -4787,7 +4857,7 @@
     <string name="skills_category_media">Aplikacje i multimedia</string>
     <string name="skills_category_security">Infrastruktura i bezpieczeństwo</string>
     <string name="skills_category_writing">Biznes i pisanie</string>
-    <string name="skills_claude">Anthropic nie obsługuje tego modelu w Claude Code. Sidecar testuje go przy każdym wydaniu.</string>
+    <string name="skills_claude">Anthropic nie obsługuje tego modelu w Claude Code. URnetwork testuje go przy każdym wydaniu.</string>
     <string name="skills_commands">Polecenia</string>
     <string name="skills_commit">Wersja</string>
     <string name="skills_commits">Commity</string>
@@ -4977,7 +5047,7 @@
     <string name="storage_enclave_cloud_gcp">Twoje dane są na Twojej poufnej maszynie wirtualnej w projekcie Google Cloud %1$s. Są zapieczętowane: Google widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_ends_on">Ta pamięć kończy się %1$s, chyba że ją przeniesiesz.</string>
-    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci.</string>
+    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci. Możesz ją przywrócić tylko, dopóki pamięć twojej sieci jest na twoich własnych urządzeniach, a nie gdy jest już na naszych serwerach.</string>
     <string name="storage_export_choose">Wybierz folder</string>
     <string name="storage_export_copying">Kopiowanie</string>
     <string name="storage_export_done">Wyeksportowano · %1$s</string>
@@ -5383,9 +5453,11 @@
     <string name="team_network_switch">Zmień sieć</string>
     <string name="team_oauth_client_end_effect">Programy, które go używają, przestaną działać z tym zespołem.</string>
     <string name="team_oauth_clients">Klienci OAuth</string>
+    <string name="team_one_owner_advice">Ten zespół ma tylko jednego właściciela. Jeśli straci on swoje urządzenia i nie ma klucza odzyskiwania, nikt nie wyznaczy nowego. Nadaj rolę właściciela jeszcze jednej osobie.</string>
     <string name="team_own_role_addresses">Miejsce na urządzenia: %1$s</string>
     <string name="team_own_role_addresses_about">Urządzenia z tą rolą dostają adres z tego zakresu. Nie potwierdza on roli i nie daje dostępu.</string>
     <string name="team_own_role_devices">Dla urządzeń</string>
+    <string name="team_own_role_for_one">Rola jest dla osób, dla urządzeń albo dla jednych i drugich.</string>
     <string name="team_own_role_halves">Osoba dodana do roli od razu dostaje jej dostęp. Uprawnienia dostaje dopiero, gdy podpiszą właściciele i administratorzy.</string>
     <string name="team_own_role_has_rights">Najpierw odbierz uprawnienia wszystkim, którzy je mają.</string>
     <string name="team_own_role_name_bad">Rola nie może mieć takiej nazwy.</string>
@@ -5399,6 +5471,7 @@
     <string name="team_own_roles_turn_on">Włączyć własne role zespołu?</string>
     <string name="team_own_roles_turn_on_about">Nie można tego potem wyłączyć.</string>
     <string name="team_own_roles_turn_on_devices">Te urządzenia są wstrzymane do czasu aktualizacji</string>
+    <string name="team_own_roles_turn_on_more">Wstrzymanych zostanie więcej urządzeń, niż tu podano.</string>
     <string name="team_own_roles_turn_on_removals">Do tego czasu te urządzenia nie dowiedzą się, kogo usunięto z zespołu.</string>
     <string name="team_people">Osoby</string>
     <string name="team_people_empty">Brak osób do wyświetlenia</string>
@@ -5417,7 +5490,27 @@
     <string name="team_people_signed_role">Podpisana rola</string>
     <string name="team_people_you">Ty</string>
     <string name="team_person_no_email">Brak adresu e-mail</string>
+    <string name="team_plan_becomes_team">Sieć pozostanie zespołem na stałe, nawet gdy jej plan się skończy.</string>
+    <string name="team_plan_buy">Kup plan Team</string>
+    <string name="team_plan_failed">Nie udało się odczytać planu Team.</string>
+    <string name="team_plan_first_seats">Pierwsze miejsca razem: %1$d</string>
+    <string name="team_plan_from_before">Ten plan pochodzi sprzed sprzedaży miejsc. Jego cena zależy od liczby osób w zespole.</string>
+    <string name="team_plan_further_seat">Każde kolejne miejsce</string>
+    <string name="team_plan_in_store">Za te miejsca rozlicza sklep. Skończą się wraz z jego subskrypcją.</string>
+    <string name="team_plan_info">O planie Team</string>
+    <string name="team_plan_least">Nie można usunąć więcej miejsc. Pozostałe są używane lub należą do planu.</string>
+    <string name="team_plan_none">Ten zespół nie ma planu. Obowiązują go limity Community.</string>
+    <string name="team_plan_on_web">Kolejne miejsca można kupić na ur.io.</string>
+    <string name="team_plan_other_team">Inna Twoja sieć jest już zespołem. Każda osoba może to zrobić raz.</string>
+    <string name="team_plan_payment_due">Ostatnia płatność się nie powiodła. Zaktualizuj metodę płatności, aby zmienić miejsca.</string>
+    <string name="team_plan_pro_beside">Twój UR Pro trwa dalej i nie jest zaliczany. Zakończ go, gdy plan Team będzie aktywny, bo inaczej zapłacisz za oba.</string>
+    <string name="team_plan_pro_ends">Twój UR Pro się skończy. Niewykorzystany czas, %1$s, zostanie odliczony od następnego rachunku za Team.</string>
+    <string name="team_plan_pro_ends_no_amount">Twój UR Pro się skończy. Niewykorzystany czas zostanie odliczony od następnego rachunku za Team.</string>
+    <string name="team_plan_pro_goes_on">Niewykorzystany czas Twojego UR Pro, %1$s, zostanie odliczony od następnego rachunku za Team. Apple pobiera za niego opłaty, dopóki nie zakończysz go w subskrypcjach Apple.</string>
     <string name="team_plan_services">Zaplanuj to z nami</string>
+    <string name="team_plan_transfer_billed">Gdy zespół zużyje dane na dany miesiąc, transfer trwa dalej, po %1$s za TiB.</string>
+    <string name="team_plan_transfer_stops">Gdy zespół zużyje dane na dany miesiąc, transfer zatrzyma się do następnego miesiąca.</string>
+    <string name="team_plan_transfer_stops_month">Gdy zespół zużyje dane na dany miesiąc, transfer zatrzyma się do następnego miesiąca. W planie miesięcznym trwa dalej, po %1$s za TiB.</string>
     <string name="team_provider_connect">Połącz dostawcę</string>
     <string name="team_provider_issuer">Adres URL wystawcy</string>
     <string name="team_provider_none">Brak połączonego dostawcy</string>
@@ -5482,6 +5575,7 @@
     <string name="team_role_no_rules">Żadna reguła nie daje tu do niczego dostępu.</string>
     <string name="team_role_not_in_force">Zadziała po ponownym zapisaniu zasad</string>
     <string name="team_role_not_in_team">Nie ma w zespole</string>
+    <string name="team_role_not_let_in">Nikt jeszcze nie wpuścił tej osoby do zespołu, więc nie można zmienić jej roli.</string>
     <string name="team_role_people">Kto ma tę rolę</string>
     <string name="team_role_rule_number">Reguła %1$s</string>
     <string name="team_role_rule_request">Dopiero gdy ktoś zatwierdzi prośbę</string>
@@ -5668,9 +5762,29 @@
     <string name="team_rules_why_shared">Reguła otwiera ten port tylko wtedy, gdy urządzenie udostępnia na nim usługę, a to urządzenie nie widzi, czy tak jest.</string>
     <string name="team_scope_all">Wszystko</string>
     <string name="team_scope_policy">Reguły dostępu</string>
+    <string name="team_seat_waiting">Czeka na miejsce</string>
     <string name="team_seat_waiting_self">Wszystkie miejsca w zespole są zajęte. Uzyskasz dostęp, gdy jakieś się zwolni lub zostanie dodane.</string>
+    <string name="team_seats_add">Dodaj miejsca</string>
+    <string name="team_seats_after">Miejsca po zmianie: %1$d</string>
+    <string name="team_seats_busy">Trwa jeszcze inna zmiana miejsc. Spróbuj ponownie za chwilę.</string>
+    <string name="team_seats_changed">Liczba miejsc lub ich cena się zmieniła. Sprawdź i kontynuuj.</string>
+    <string name="team_seats_charge_now">Opłata teraz: %1$s</string>
+    <string name="team_seats_for_waiting">Dodaj miejsca dla wszystkich, którzy czekają</string>
+    <string name="team_seats_from">Miejsca od %1$s: %2$d</string>
     <string name="team_seats_full">Wszystkie miejsca są zajęte. Kto przyjmie zaproszenie, czeka, aż jakieś się zwolni lub zostanie dodane.</string>
+    <string name="team_seats_in_use">Używane miejsca: %1$d. Najpierw usuń osobę.</string>
+    <string name="team_seats_no_charge">Teraz nic nie zostanie pobrane.</string>
+    <string name="team_seats_now">Miejsca teraz: %1$d</string>
+    <string name="team_seats_pay">Zapłać %1$s</string>
+    <string name="team_seats_refused">Karta została odrzucona. Nic nie pobrano, a miejsca pozostają bez zmian.</string>
+    <string name="team_seats_remove">Usuń miejsca</string>
+    <string name="team_seats_renewal">Od %1$s są rozliczane razem z planem.</string>
+    <string name="team_seats_stay">Usunięte miejsca zostają do %1$s. Nic nie jest zwracane.</string>
+    <string name="team_seats_title">Miejsca</string>
+    <string name="team_seats_too_few">Najmniejsza potrzebna liczba miejsc: %1$d</string>
+    <string name="team_seats_too_many">Plan nie może mieć tylu miejsc.</string>
     <string name="team_seats_used">Zajęte miejsca: %1$d z %2$d</string>
+    <string name="team_seats_waiting">Czekają na miejsce: %1$d</string>
     <string name="team_secret_once">Skopiuj teraz. Pokazujemy to tylko raz.</string>
     <string name="team_sign">Podpisz</string>
     <string name="team_sign_all_admins">Potem każdą kolejną zmianę administratorów musieliby podpisać wszyscy administratorzy. Żadnego z nich nie dałoby się wtedy usunąć, więc nie można tego podpisać.</string>
@@ -5679,10 +5793,12 @@
     <string name="team_sign_missing">Podpisy, których będzie brakować po Twoim: %1$s</string>
     <string name="team_sign_on_approvals">Zatwierdź lub odrzuć to urządzenie w sekcji Zatwierdzanie.</string>
     <string name="team_sign_owed">Zmiany do podpisania</string>
+    <string name="team_sign_owner_needed">Musi to podpisać także właściciel.</string>
     <string name="team_sign_pending">Podpisano na tym urządzeniu. Nie udało się potwierdzić, że podpis dotarł, więc wyśle się ponownie, gdy będziesz online.</string>
     <string name="team_sign_superseded">Czeka nowsza zmiana. Podpisz tamtą.</string>
     <string name="team_sign_waits">Podpisano. Zmiana zadziała, gdy podpisze też wystarczająco wielu innych administratorów.</string>
     <string name="team_standing">Ta sieć jest teraz zespołem. Zaloguj się ponownie, aby zobaczyć jej osoby i ustawienia.</string>
+    <string name="team_storage_first">Zespół ma swoje ustawienia, pocztę, sesje i pliki w URnetwork. Twoje są teraz na twoich własnych urządzeniach. Najpierw zostaną przeniesione twoje ustawienia i dopóki nie dotrą, nic nie płacisz.</string>
     <string name="team_switch_effect">Spowoduje to wylogowanie z sieci %1$s na tym urządzeniu. Możesz przełączyć się z powrotem.</string>
     <string name="team_sync">Synchronizacja katalogu</string>
     <string name="team_sync_new_token">Utwórz nowy token</string>
@@ -6096,6 +6212,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Dodano metodę logowania X</string>
     <string name="x_sign_in_unavailable">Logowanie przez X nie jest jeszcze dostępne. Spróbuj zalogować się w inny sposób.</string>
+    <string name="yearly">Rocznie</string>
     <string name="yes">Tak</string>
     <string name="you_get_free_data_every_day">Codziennie dostajesz darmowe dane.</string>
     <string name="you_re_premium">Jesteś użytkownikiem premium.</string>
@@ -6145,6 +6262,12 @@
         <item quantity="few">+%1$d odpowiedzi</item>
         <item quantity="many">+%1$d odpowiedzi</item>
         <item quantity="other">+%1$d odpowiedzi</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">Jeszcze %1$d z usuniętej poczty</item>
+        <item quantity="few">Jeszcze %1$d z usuniętej poczty</item>
+        <item quantity="many">Jeszcze %1$d z usuniętej poczty</item>
+        <item quantity="other">Jeszcze %1$d z usuniętej poczty</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
@@ -6218,6 +6341,12 @@
         <item quantity="many">%1$d pominiętych</item>
         <item quantity="other">%1$d pominiętego</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">jeszcze %1$d</item>
+        <item quantity="few">jeszcze %1$d</item>
+        <item quantity="many">jeszcze %1$d</item>
+        <item quantity="other">jeszcze %1$d</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d załącznik</item>
         <item quantity="few">%1$d załączniki</item>
@@ -6241,6 +6370,36 @@
         <item quantity="few">%1$d osoby</item>
         <item quantity="many">%1$d osób</item>
         <item quantity="other">%1$d osoby</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Wypisano z %1$d listy</item>
+        <item quantity="few">Wypisano z %1$d list</item>
+        <item quantity="many">Wypisano z %1$d list</item>
+        <item quantity="other">Wypisano z %1$d listy</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d e-mail, ostatni %2$s</item>
+        <item quantity="few">%1$d e-maile, ostatni %2$s</item>
+        <item quantity="many">%1$d e-maili, ostatni %2$s</item>
+        <item quantity="other">%1$d e-maila, ostatni %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d dziś</item>
+        <item quantity="few">%1$d dziś</item>
+        <item quantity="many">%1$d dziś</item>
+        <item quantity="other">%1$d dziś</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Włącz i opuść %1$d listę</item>
+        <item quantity="few">Włącz i opuść %1$d listy</item>
+        <item quantity="many">Włącz i opuść %1$d list</item>
+        <item quantity="other">Włącz i opuść %1$d listy</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d włączona</item>
+        <item quantity="few">%1$d włączone</item>
+        <item quantity="many">%1$d włączonych</item>
+        <item quantity="other">%1$d włączonej</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d witryna</item>

@@ -713,6 +713,7 @@
     <string name="approval_word_yes">Evet</string>
     <string name="approvals_failed">Onaylar yüklenemedi.</string>
     <string name="approvals_lasting_admin">Bunu ağın bir yöneticisi geri alabilir.</string>
+    <string name="approvals_lasting_approver">Bunu onaylayan kişi geri alabilir.</string>
     <string name="approvals_lasting_ask">Bu onay geri alınsın mı?</string>
     <string name="approvals_lasting_ask_access">%1$s bu erişimi kaybeder. Yeniden almak için sana sorması gerekir.</string>
     <string name="approvals_lasting_ask_body">Bundan sonra ajanın sana yeniden sorar. Şimdiye kadar yaptıkları olduğu gibi kalır.</string>
@@ -1007,6 +1008,14 @@
     <string name="bot_file_cant_edit">Henüz burada düzenlenemez</string>
     <string name="bot_file_changed">Değiştirildi: %1$s</string>
     <string name="bot_file_changed_by">%2$s tarafından değiştirildi: %1$s</string>
+    <string name="bot_file_changed_by_on">%3$s cihazında %2$s tarafından değiştirildi: %1$s</string>
+    <string name="bot_file_changed_now">Az önce değiştirildi</string>
+    <string name="bot_file_changed_now_by">Az önce %1$s tarafından değiştirildi</string>
+    <string name="bot_file_changed_now_by_on">%2$s cihazında az önce %1$s tarafından değiştirildi</string>
+    <string name="bot_file_changed_now_you">Az önce siz değiştirdiniz</string>
+    <string name="bot_file_changed_now_you_on">%1$s cihazında az önce siz değiştirdiniz</string>
+    <string name="bot_file_changed_you">Siz değiştirdiniz: %1$s</string>
+    <string name="bot_file_changed_you_on">%2$s cihazında siz değiştirdiniz: %1$s</string>
     <string name="bot_file_conflict">Siz düzenlerken dosya değişti</string>
     <string name="bot_file_copy">Sürümümü kopya olarak kaydet</string>
     <string name="bot_file_copy_line">Sizin sürümünüz yanında yeni bir dosyaya kaydedilir. Diğeri kalır.</string>
@@ -1031,8 +1040,10 @@
     <string name="bot_file_unseen">Yalnızca görünmez karakterlerde farklılar.</string>
     <string name="bot_file_waiting">Kaydetmeyi bekliyor</string>
     <string name="bot_file_wants">Bir aracı bu dosyayı değiştirmek istiyor</string>
-    <string name="bot_file_warning">Dışa aktarılan dosyalar artık sidecar tarafından korunmaz.</string>
+    <string name="bot_file_warning">Dışa aktarılan dosyalar artık URnetwork tarafından korunmaz.</string>
     <string name="bot_file_which">Hangi dosya?</string>
+    <string name="bot_file_why_mail">%1$s, %3$s tarihinde “%2$s” yazdı</string>
+    <string name="bot_file_why_mail_you">%2$s tarihinde “%1$s” yazdınız</string>
     <string name="bot_file_yours">Sizin sürümünüz</string>
     <string name="bot_harness_strength_explanation">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>
     <string name="bot_harness_strong">Güçlü çalıştırma ortamı</string>
@@ -1139,6 +1150,7 @@
     <string name="bot_run_open_failed">Bu cihaz ajan çalıştırmaya hazırlanamadı</string>
     <string name="bot_run_output">Çıktı</string>
     <string name="bot_run_output_start">Baştan</string>
+    <string name="bot_run_pick_model">Başlamak için bir model seçin.</string>
     <string name="bot_run_placeholder">Ajana mesaj yazın</string>
     <string name="bot_run_private">Gizli</string>
     <string name="bot_run_problem_reported">Sorun bildirildi</string>
@@ -1160,6 +1172,7 @@
     <string name="bot_run_steer">Yönlendirmek için şimdi gönder</string>
     <string name="bot_run_stop">Durdur</string>
     <string name="bot_run_stop_asking_away">Bu oturumda artık sorma</string>
+    <string name="bot_run_stop_charged">Bir yanıtı durdursanız bile model onu tamamlayabilir ve yazdığı her şey için ödeme yaparsınız.</string>
     <string name="bot_run_stopped">Durduruldu</string>
     <string name="bot_run_thinking">Düşünme</string>
     <string name="bot_run_this_device">Bu cihaz</string>
@@ -1225,7 +1238,7 @@
     <string name="bot_thr_backlog">%1$s içindeki eski işler</string>
     <string name="bot_thr_blocked_answer">Önce bir yanıt seçin veya yazın.</string>
     <string name="bot_thr_blocked_busy">Çalışması burada açık değil veya şu anda çalışıyor.</string>
-    <string name="bot_thr_blocked_harness">%1$s üzerinde sidecar kullanan açık bir harness yok.</string>
+    <string name="bot_thr_blocked_harness">%1$s üzerinde URnetwork kullanan açık bir harness yok.</string>
     <string name="bot_thr_blocked_practice">Bu deponun işinin nasıl bitirileceğini seçin.</string>
     <string name="bot_thr_blocked_session">Çalışması bu cihazda açık değil.</string>
     <string name="bot_thr_branches">Dallar</string>
@@ -1353,11 +1366,28 @@
     <string name="bridge_confirm_ports">Siz onaylayana kadar diğer cihazlar bu bağlantı noktalarını görmez.</string>
     <string name="bridge_destination">Hedef</string>
     <string name="bridge_device_suspended">Cihaz askıya alındı</string>
+    <string name="bridge_enclave">Enklav</string>
+    <string name="bridge_enclave_balance">Bir enklav daha olursa bakiyeniz bir gün bile yetmez. Kredi ekleyin veya daha küçük bir makine seçin.</string>
+    <string name="bridge_enclave_disclosure">Satıcının verileriniz hakkında söyledikleri değişti. Enklavı oluşturmadan önce okuyun.</string>
+    <string name="bridge_enclave_failed">Başarısız oldu</string>
+    <string name="bridge_enclave_month">Ay için %1$s ayrılır</string>
+    <string name="bridge_enclave_no_machine">Satıcıda şu anda bu makine yok. Başka birini seçin.</string>
+    <string name="bridge_enclave_price">Fiyat arttı. Enklavı oluşturmadan önce fiyata bakın.</string>
+    <string name="bridge_enclave_running">Çalışıyor</string>
+    <string name="bridge_enclave_seller">Satıcı</string>
+    <string name="bridge_enclave_stop">Durdur</string>
+    <string name="bridge_enclave_stop_body">Ajanlarınızın bir depoya göndermediği işler kaybolur.</string>
+    <string name="bridge_enclave_stop_title">Bu enklav durdurulsun mu?</string>
+    <string name="bridge_enclave_stopped">Durduruldu</string>
+    <string name="bridge_enclave_tier">Bu satıcının gizlilik düzeyi kapalı. Başka bir satıcı seçin veya düzeyi yeniden açın.</string>
+    <string name="bridge_enclave_waits">Başka bir cihazınızda onayınızı bekliyor.</string>
     <string name="bridge_endpoints">Uç noktalar</string>
     <string name="bridge_field_full">Bu liste dolu.</string>
     <string name="bridge_field_held">Zaten listede.</string>
     <string name="bridge_field_invalid">Yazdığınızı kontrol edin.</string>
     <string name="bridge_forward">Bağlantı noktası yönlendirme</string>
+    <string name="bridge_go_apps">Go uygulamaları: %1$s</string>
+    <string name="bridge_harness">Çalıştırma ortamı</string>
     <string name="bridge_label_scope">Bağlantı noktası etiketi ve DNS-SD türü değiştirilir. Etiketi silip varsayılan türü geri yüklemek için iki alanı da boş bırakın.</string>
     <string name="bridge_list_truncated">Bazı uç noktalar gösterilmiyor</string>
     <string name="bridge_list_unavailable">Bu cihazın listesi kullanılamıyor</string>
@@ -1365,6 +1395,7 @@
     <string name="bridge_live_updates">Canlı güncellemeler</string>
     <string name="bridge_member_device">Üye cihazı</string>
     <string name="bridge_named_socket">Adlandırılmış soket</string>
+    <string name="bridge_new_enclave">Yeni enklav</string>
     <string name="bridge_no_devices">Listelenen cihaz yok</string>
     <string name="bridge_no_endpoints">Listelenen uç nokta yok</string>
     <string name="bridge_no_matching">Eşleşen yayımlanmış uç nokta yok.</string>
@@ -1422,6 +1453,7 @@
     <string name="build_right_description">URnetwork ile interneti doğru şekilde inşa edin</string>
     <string name="burner_add_copies">Cc ve Bcc</string>
     <string name="burner_add_inbox">Gelen kutusu ekle</string>
+    <string name="burner_address_bounces">Bu adrese gönderilen e-postalar artık gönderene geri dönecek. Bu geri alınamaz.</string>
     <string name="burner_address_label">Adres</string>
     <string name="burner_address_receives_until">%1$s tarihine kadar alır</string>
     <string name="burner_all">Tümü</string>
@@ -1493,6 +1525,7 @@
     <string name="burner_check_slow">%1$s adresine gönderme yaklaşık %2$s sürer.</string>
     <string name="burner_check_taken">Bu adres alınmış.</string>
     <string name="burner_check_too_large">%1$s, cihazlarınızdan yalnızca %2$s boyutuna kadar iletileri kabul ediyor; bu ileti %3$s. %1$s adresine daha küçük bir ileti gönderin; diğer alıcılarınız etkilenmez.</string>
+    <string name="burner_check_upload">%1$s adresine gönderme yaklaşık %2$s yükler; çünkü sunucusu postayı parça parça almaz.</string>
     <string name="burner_choose_from">Bir adres seçin</string>
     <string name="burner_cleanup_approval">Onay verilmedi</string>
     <string name="burner_cleanup_background">Arka planda %1$s abonelik iptal ediliyor</string>
@@ -1757,6 +1790,7 @@
     <string name="burner_outcome_failed">%1$s adresine gönderilemedi.</string>
     <string name="burner_outcome_queued">Bilgisayarlarınızdan birinin göndermesi bekleniyor.</string>
     <string name="burner_outcome_queued_here">Gönderiliyor…</string>
+    <string name="burner_outcome_queued_here_size">Gönderiliyor… Yaklaşık %1$s yüklenecek.</string>
     <string name="burner_outcome_queued_needs_computer">Henüz gönderilmedi. Göndermek için ur çalıştıran ve e-postası açık bir bilgisayar gerekir.</string>
     <string name="burner_outcome_queued_unknown">Henüz gönderilmedi.</string>
     <string name="burner_outcome_readable">Etkin bir URnetwork uç sunucusu okuyabilir</string>
@@ -1809,7 +1843,7 @@
     <string name="burner_records_current">Geçerli değer · %1$s</string>
     <string name="burner_records_delegate">DNS sağlayıcınızda bir değişiklik yapın. DKIM, MTA-STS ve TLS raporlarını biz yönetiriz. MX ve DMARC sizde kalır.</string>
     <string name="burner_records_delivery">Teslim · postayı alıcıya yönlendirir</string>
-    <string name="burner_records_device">Anahtarı geri yüklemek için %1$s üzerinde sidecar uygulamasını açın. Postanız gelmeye devam eder.</string>
+    <string name="burner_records_device">Anahtarı geri yüklemek için %1$s üzerinde URnetwork uygulamasını açın. Postanız gelmeye devam eder.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Henüz posta alan adı yok</string>
     <string name="burner_records_enable">Postayı etkinleştir</string>
@@ -1878,6 +1912,30 @@
     <string name="burner_rotate_stop_now">Eski adresi şimdi durdur</string>
     <string name="burner_rotate_update_site">Bu sitede adresinizi değiştirin</string>
     <string name="burner_rotate_update_sites">Bu sitelerde adresinizi değiştirin</string>
+    <string name="burner_rule_after">Bundan sonra günde bir kez bakar ve bir daha sormaz. İstediğiniz zaman kapatabilirsiniz.</string>
+    <string name="burner_rule_by">Kuralınız: %1$s</string>
+    <string name="burner_rule_changed">Listeleriniz değişti. Açmadan önce yeniden bakın.</string>
+    <string name="burner_rule_checking">E-postalarınız inceleniyor: %1$d/%2$d</string>
+    <string name="burner_rule_failed">Bu işe yaramadı. Tekrar deneyin.</string>
+    <string name="burner_rule_filter">Kurala göre</string>
+    <string name="burner_rule_get_model">Bu cihaz için bir model indir</string>
+    <string name="burner_rule_keep">Bu listeyi koru</string>
+    <string name="burner_rule_kept">Bu listeyi koruyorsunuz</string>
+    <string name="burner_rule_last_run">Son kontrol: %1$s</string>
+    <string name="burner_rule_leave">Bu listenin aboneliğinden çık</string>
+    <string name="burner_rule_let">Kararı kurala bırak</string>
+    <string name="burner_rule_model_unread">Yapay zekâ modellerinin bu cihazda çalışıp çalışamayacağı kontrol edilemedi.</string>
+    <string name="burner_rule_never">Kişilerden gelen e-postalara, makbuzlara, oturum açma kodlarına, kategorilere ve gruplara asla dokunmaz.</string>
+    <string name="burner_rule_no_model">Bu cihaz bir model çalıştıramaz. Kuralı, çalıştırabilen cihazlarınızdan birinde açın.</string>
+    <string name="burner_rule_no_model_on">Kural bu cihazda çalışmaz. Diğer cihazlarınızda çalışır.</string>
+    <string name="burner_rule_none_today">Bugün ayrılacak liste yok.</string>
+    <string name="burner_rule_preview_line">Kalmasını istediklerinizi çıkarın.</string>
+    <string name="burner_rule_preview_title">Bugün ayrılacağı listeler</string>
+    <string name="burner_rule_private">Kararı kendi cihazınızdaki bir model verir. Bunun için e-postalarınızdan hiçbir şey cihazdan çıkmaz.</string>
+    <string name="burner_rule_see_lists">Listeleri gör</string>
+    <string name="burner_rule_unopened_lists">Hiç açmadığım listelerin aboneliğinden çık</string>
+    <string name="burner_rule_unopened_lists_line">%2$d gün içinde size en az %1$d e-posta gönderen ve hiçbirini açmadığınız listeler. Günde en çok %3$d.</string>
+    <string name="burner_rules">Kurallar</string>
     <string name="burner_search_all">Tüm gelen kutularında ara</string>
     <string name="burner_search_close_match">Yakın eşleşme</string>
     <string name="burner_search_device_offline">%1$s çevrimdışı</string>
@@ -3191,7 +3249,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google ile giriş yap</string>
     <string name="google_plan_credits">Yapay zekâ kredileri açık</string>
-    <string name="google_plan_footer">Google AI, Google’ın kendi Antigravity uygulamasında çalışır. sidecar Google oturum bilgilerinizi asla görmez.</string>
+    <string name="google_plan_footer">Google AI, Google’ın kendi Antigravity uygulamasında çalışır. URnetwork Google oturum bilgilerinizi asla görmez.</string>
     <string name="google_plan_identity">%1$s olarak oturum açıldı</string>
     <string name="google_plan_missing">Antigravity bulunamadı</string>
     <string name="google_plan_no_machine">Uygun bilgisayar veya güvenli alan yok.</string>
@@ -3481,6 +3539,14 @@
     <string name="mock_location_step_location_services">Uygulamaların konumu alabilmesi için sistem ayarlarından “Konum” seçeneğini açın.</string>
     <string name="mock_location_step_select_app">Geliştirici seçeneklerinde “Sahte konum uygulamasını seçin” öğesine dokunun ve URnetwork\'ü seçin.</string>
     <string name="mock_location_waiting_for_provider">Sağlayıcı konumu bekleniyor</string>
+    <string name="model_none_computer">Başka bir bilgisayarınızı kullanın</string>
+    <string name="model_none_download">Bu cihaza bir model indir</string>
+    <string name="model_none_network_rules">Ağınızın kuralları URnetwork modellerinin hiçbirine izin vermiyor.</string>
+    <string name="model_none_own_settings">Kendi ayarlarınız URnetwork modellerinin hiçbirine izin vermiyor.</string>
+    <string name="model_none_plans">Kendi planınızı veya sağlayıcı anahtarınızı bağlayın</string>
+    <string name="model_none_unread">URnetwork modelleri şu anda okunamıyor. Daha sonra tekrar deneyin.</string>
+    <string name="model_none_ways">Şimdi kullanabilecekleriniz:</string>
+    <string name="model_none_yet">URnetwork henüz kendi modellerini sunmuyor.</string>
     <string name="model_tier_enterprise">Kurumsal gizlilik</string>
     <string name="model_tier_light">Hafif gizlilik</string>
     <string name="model_tier_not_private">Gizli değil</string>
@@ -3569,11 +3635,12 @@
     <string name="models_team_unsupported_harness">Ekibiniz %1$s kullanımına izin vermiyor</string>
     <string name="models_tee_only">Yalnızca TEE</string>
     <string name="models_tee_only_active">Yalnızca TEE açık</string>
-    <string name="models_tee_only_scope">Yalnızca cihazlarınızdaki ve doğrulanmış donanımdaki modeller çalışmanızı sidecar üzerinden okur. Abonelikleriniz kullanılmaz. Kodlama araçlarınıza görev gönderilmez. Dosyalarınızı ve e-postalarınızı ur üzerinden yalnızca modelleri ur üzerinden çağırdıklarında alırlar. Aracılarınız desteğe yazmadan önce izin ister.</string>
+    <string name="models_tee_only_scope">Yalnızca cihazlarınızdaki ve doğrulanmış donanımdaki modeller çalışmanızı URnetwork üzerinden okur. Abonelikleriniz kullanılmaz. Kodlama araçlarınıza görev gönderilmez. Dosyalarınızı ve e-postalarınızı ur üzerinden yalnızca modelleri ur üzerinden çağırdıklarında alırlar. Aracılarınız desteğe yazmadan önce izin ister.</string>
     <string name="models_title">Modeller</string>
     <string name="models_unread">Modeller okunamadı.</string>
     <string name="models_unreadable">Bu ayarlar okunamadı, bu yüzden hiçbir modele izin verilmiyor.</string>
     <string name="models_unsigned">İmzalı bir kaynak tarafından onaylanmadı</string>
+    <string name="monthly">Aylık</string>
     <string name="multiple_ips">Birden fazla IP</string>
     <string name="multiplier">Çarpan</string>
     <string name="name_label">Ad</string>
@@ -3848,6 +3915,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/ay · yılda bir kez faturalandırılır</string>
     <string name="plan_offer">İsteğe bağlı çalışma</string>
     <string name="plan_other">Diğer</string>
+    <string name="plan_own_storage">Bu ağın ayarları ve dosyaları kendi cihazlarınızda. Bu plan için bunların URnetwork’te olması gerekir ve taşımak henüz mümkün değil.</string>
     <string name="plan_price_per_month">%1$s/ay</string>
     <string name="plan_price_per_year">%1$s/yıl</string>
     <string name="plan_recommended">Önerilen</string>
@@ -4777,6 +4845,8 @@
     <string name="site_payment_error_plan_unavailable">Bu plan şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
     <string name="site_save_your_seedphrase">Kurtarma ifadenizi kaydedin</string>
     <string name="site_sub_cancel">Aboneliği iptal et</string>
+    <string name="site_sub_ends_on">%1$s tarihinde sona erecek</string>
+    <string name="site_sub_renews_on">%1$s tarihinde yenilenecek</string>
     <string name="skills_an_hour">Saat başına %1$s</string>
     <string name="skills_before">önceki %1$s</string>
     <string name="skills_binary">İkili dosya</string>
@@ -4787,7 +4857,7 @@
     <string name="skills_category_media">Uygulamalar ve medya</string>
     <string name="skills_category_security">Altyapı ve güvenlik</string>
     <string name="skills_category_writing">İş ve yazı</string>
-    <string name="skills_claude">Anthropic bu modeli Claude Code’da desteklemiyor. Sidecar her sürümde modeli test eder.</string>
+    <string name="skills_claude">Anthropic bu modeli Claude Code’da desteklemiyor. URnetwork her sürümde modeli test eder.</string>
     <string name="skills_commands">Komutlar</string>
     <string name="skills_commit">Sürüm</string>
     <string name="skills_commits">Commit’ler</string>
@@ -4977,7 +5047,7 @@
     <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_enclave_provider">Verileriniz dizinleyici enklavınızda, %1$s üzerindeki diskinde durur. Mühürlüdür: %1$s boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_ends_on">Taşımazsanız bu depolama %1$s tarihinde sona erer.</string>
-    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar.</string>
+    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar. Yalnızca ağınızın depolaması kendi cihazlarınızdayken geri yükleyebilirsiniz; sunucularımıza geçtikten sonra yükleyemezsiniz.</string>
     <string name="storage_export_choose">Klasör seç</string>
     <string name="storage_export_copying">Kopyalanıyor</string>
     <string name="storage_export_done">Dışa aktarıldı · %1$s</string>
@@ -5383,9 +5453,11 @@
     <string name="team_network_switch">Ağı değiştir</string>
     <string name="team_oauth_client_end_effect">Bunu kullanan programlar bu ekiple çalışmayı bırakır.</string>
     <string name="team_oauth_clients">OAuth istemcileri</string>
+    <string name="team_one_owner_advice">Bu ekibin yalnızca bir sahibi var. Cihazlarını kaybederse ve kurtarma anahtarı yoksa kimse yeni bir sahip atayamaz. İkinci bir kişiyi de sahip yapın.</string>
     <string name="team_own_role_addresses">%1$s cihazlık yer</string>
     <string name="team_own_role_addresses_about">Bu roldeki cihazlar bu aralıktan bir adres alır. Adres rolü kanıtlamaz ve erişim vermez.</string>
     <string name="team_own_role_devices">Cihazlar için</string>
+    <string name="team_own_role_for_one">Bir rol kişiler için, cihazlar için ya da ikisi içindir.</string>
     <string name="team_own_role_halves">Role eklenen kişi onun erişimini hemen alır. Haklarını ise ancak sahipler ve yöneticiler imzalayınca alır.</string>
     <string name="team_own_role_has_rights">Önce hakları, sahip olan herkesten al.</string>
     <string name="team_own_role_name_bad">Bir rolün adı bu olamaz.</string>
@@ -5399,6 +5471,7 @@
     <string name="team_own_roles_turn_on">Ekibin kendi rolleri açılsın mı?</string>
     <string name="team_own_roles_turn_on_about">Bu bir daha kapatılamaz.</string>
     <string name="team_own_roles_turn_on_devices">Bu cihazlar güncellenene kadar duraklar</string>
+    <string name="team_own_roles_turn_on_more">Burada listelenenlerden daha fazla cihaz duraklar.</string>
     <string name="team_own_roles_turn_on_removals">O zamana kadar bu cihazlar ekipten kimin çıkarıldığını öğrenmez.</string>
     <string name="team_people">Kişiler</string>
     <string name="team_people_empty">Gösterilecek kişi yok</string>
@@ -5417,7 +5490,27 @@
     <string name="team_people_signed_role">İmzalı rol</string>
     <string name="team_people_you">Siz</string>
     <string name="team_person_no_email">E-posta adresi yok</string>
+    <string name="team_plan_becomes_team">Ağ, planı sona erse bile kalıcı olarak takım olarak kalır.</string>
+    <string name="team_plan_buy">Team planını satın al</string>
+    <string name="team_plan_failed">Team planı okunamadı.</string>
+    <string name="team_plan_first_seats">İlk %1$d koltuk birlikte</string>
+    <string name="team_plan_from_before">Bu plan, koltuk satışından öncesine ait. Fiyatı takımdaki kişi sayısına göre değişir.</string>
+    <string name="team_plan_further_seat">Her ek koltuk</string>
+    <string name="team_plan_in_store">Bu koltukların ücretini mağaza alır. Mağazadaki abonelikle birlikte sona ererler.</string>
+    <string name="team_plan_info">Team planı hakkında</string>
+    <string name="team_plan_least">Daha fazla koltuk kaldırılamaz. Kalanlar kullanımda veya planın parçası.</string>
+    <string name="team_plan_none">Bu takımın planı yok. Community sınırları geçerli.</string>
+    <string name="team_plan_on_web">Ek koltuklar ur.io’da satılır.</string>
+    <string name="team_plan_other_team">Başka bir ağı zaten takım yaptın. Bir kişi bunu bir kez yapabilir.</string>
+    <string name="team_plan_payment_due">Son ödeme başarısız oldu. Koltukları değiştirmek için ödeme yöntemini güncelle.</string>
+    <string name="team_plan_pro_beside">UR Pro’n devam eder ve sayılmaz. Team planı açılınca onu sonlandır, yoksa ikisine de ödeme yaparsın.</string>
+    <string name="team_plan_pro_ends">UR Pro’n sona erer. Kullanılmayan süresi, %1$s, bir sonraki Team faturandan düşülür.</string>
+    <string name="team_plan_pro_ends_no_amount">UR Pro’n sona erer. Kullanılmayan süresi bir sonraki Team faturandan düşülür.</string>
+    <string name="team_plan_pro_goes_on">UR Pro’nun kullanılmayan süresi, %1$s, bir sonraki Team faturandan düşülür. Apple aboneliklerinden sonlandırana kadar Apple ücretini almaya devam eder.</string>
     <string name="team_plan_services">Bizimle planlayın</string>
+    <string name="team_plan_transfer_billed">Takımın o aya ait verisi bitince aktarım TiB başına %1$s karşılığında devam eder.</string>
+    <string name="team_plan_transfer_stops">Takımın o aya ait verisi bitince aktarım bir sonraki aya kadar durur.</string>
+    <string name="team_plan_transfer_stops_month">Takımın o aya ait verisi bitince aktarım bir sonraki aya kadar durur. Aylık planda TiB başına %1$s karşılığında devam eder.</string>
     <string name="team_provider_connect">Sağlayıcı bağla</string>
     <string name="team_provider_issuer">Yayıncı URL’si</string>
     <string name="team_provider_none">Bağlı sağlayıcı yok</string>
@@ -5482,6 +5575,7 @@
     <string name="team_role_no_rules">Hiçbir kural burada bir şeye erişim vermiyor.</string>
     <string name="team_role_not_in_force">İlke yeniden kaydedildiğinde geçerli olur</string>
     <string name="team_role_not_in_team">Ekipte değil</string>
+    <string name="team_role_not_let_in">Bu kişiyi henüz kimse ekibe almadı, bu yüzden rolü değiştirilemez.</string>
     <string name="team_role_people">Bu rol kimde</string>
     <string name="team_role_rule_number">Kural %1$s</string>
     <string name="team_role_rule_request">Yalnızca biri isteği onayladıktan sonra</string>
@@ -5668,9 +5762,29 @@
     <string name="team_rules_why_shared">Kural bu bağlantı noktasını yalnızca cihaz orada bir hizmet paylaşırken açıyor ve bu cihaz bunu yapıp yapmadığını göremiyor.</string>
     <string name="team_scope_all">Her şey</string>
     <string name="team_scope_policy">Erişim kuralları</string>
+    <string name="team_seat_waiting">Koltuk bekliyor</string>
     <string name="team_seat_waiting_self">Takımdaki tüm koltuklar dolu. Biri boşalınca veya eklenince erişim alırsın.</string>
+    <string name="team_seats_add">Koltuk ekle</string>
+    <string name="team_seats_after">Bundan sonra koltuk: %1$d</string>
+    <string name="team_seats_busy">Başka bir koltuk değişikliği hâlâ sürüyor. Birazdan yeniden dene.</string>
+    <string name="team_seats_changed">Koltuklar veya fiyatları değişti. Kontrol edip devam et.</string>
+    <string name="team_seats_charge_now">Şimdi alınacak: %1$s</string>
+    <string name="team_seats_for_waiting">Bekleyen herkes için koltuk ekle</string>
+    <string name="team_seats_from">%1$s tarihinden itibaren koltuk: %2$d</string>
     <string name="team_seats_full">Tüm koltuklar dolu. Daveti kabul eden kişi, biri boşalana veya eklenene kadar bekler.</string>
+    <string name="team_seats_in_use">Kullanılan koltuk: %1$d. Önce bir kişiyi kaldır.</string>
+    <string name="team_seats_no_charge">Şimdi ücret alınmaz.</string>
+    <string name="team_seats_now">Şu an koltuk: %1$d</string>
+    <string name="team_seats_pay">%1$s öde</string>
+    <string name="team_seats_refused">Kart reddedildi. Ücret alınmadı ve koltuklar aynı kaldı.</string>
+    <string name="team_seats_remove">Koltuk kaldır</string>
+    <string name="team_seats_renewal">%1$s tarihinden itibaren planla birlikte ücretlendirilir.</string>
+    <string name="team_seats_stay">Kaldırılan koltuklar %1$s tarihine kadar kalır. Para iadesi yapılmaz.</string>
+    <string name="team_seats_title">Koltuklar</string>
+    <string name="team_seats_too_few">Gereken en az koltuk: %1$d</string>
+    <string name="team_seats_too_many">Bir planda bu kadar koltuk olamaz.</string>
     <string name="team_seats_used">%2$d koltuktan %1$d tanesi kullanılıyor</string>
+    <string name="team_seats_waiting">Koltuk bekleyen: %1$d</string>
     <string name="team_secret_once">Şimdi kopyalayın. Yalnızca bir kez gösterilir.</string>
     <string name="team_sign">İmzala</string>
     <string name="team_sign_all_admins">Bundan sonra yöneticilerle ilgili her değişikliği tüm yöneticilerin imzalaması gerekirdi. O zaman hiçbiri kaldırılamazdı, bu yüzden bu imzalanamaz.</string>
@@ -5679,10 +5793,12 @@
     <string name="team_sign_missing">Sizin imzanızdan sonra eksik kalacak imza sayısı: %1$s</string>
     <string name="team_sign_on_approvals">Bu cihazı Onaylar bölümünde onaylayın veya reddedin.</string>
     <string name="team_sign_owed">İmzalanacak değişiklikler</string>
+    <string name="team_sign_owner_needed">Bir sahibin de imzalaması gerekiyor.</string>
     <string name="team_sign_pending">Bu cihazda imzalandı. Ulaştığını doğrulayamadık, bu yüzden çevrimiçi olduğunuzda yeniden gönderilir.</string>
     <string name="team_sign_superseded">Daha yeni bir değişiklik bekliyor. Onun yerine onu imzalayın.</string>
     <string name="team_sign_waits">Bunu imzaladınız. Yeterli sayıda başka yönetici de imzalayınca geçerli olur.</string>
     <string name="team_standing">Bu ağ artık bir ekip. Kişilerini ve ayarlarını görmek için yeniden oturum açın.</string>
+    <string name="team_storage_first">Bir takımın ayarları, e-postaları, oturumları ve dosyaları URnetwork’te durur. Sizinkiler şu anda kendi cihazlarınızda. Önce ayarlarınız taşınır ve ulaşmadan hiçbir şey ödemezsiniz.</string>
     <string name="team_switch_effect">Bu işlem, bu cihazda %1$s oturumunuzu kapatır. Geri geçebilirsiniz.</string>
     <string name="team_sync">Dizin eşitleme</string>
     <string name="team_sync_new_token">Yeni belirteç oluştur</string>
@@ -6096,6 +6212,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">X ile giriş yöntemi eklendi</string>
     <string name="x_sign_in_unavailable">X ile giriş henüz kullanılamıyor. Başka bir giriş yöntemi deneyin.</string>
+    <string name="yearly">Yıllık</string>
     <string name="yes">Evet</string>
     <string name="you_get_free_data_every_day">Her gün ücretsiz veri alırsınız.</string>
     <string name="you_re_premium">Premium üyesiniz.</string>
@@ -6131,6 +6248,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d yanıt daha</item>
         <item quantity="other">+%1$d yanıt daha</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">Silinen e-postalardan %1$d tane daha</item>
+        <item quantity="other">Silinen e-postalardan %1$d tane daha</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d ajan</item>
@@ -6180,6 +6301,10 @@
         <item quantity="one">%1$d atlandı</item>
         <item quantity="other">%1$d atlandı</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d tane daha</item>
+        <item quantity="other">%1$d tane daha</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d ek</item>
         <item quantity="other">%1$d ek</item>
@@ -6195,6 +6320,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">%1$d kişi</item>
         <item quantity="other">%1$d kişi</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">%1$d listenin aboneliği iptal edildi</item>
+        <item quantity="other">%1$d listenin aboneliği iptal edildi</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d e-posta, sonuncusu %2$s</item>
+        <item quantity="other">%1$d e-posta, sonuncusu %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">Bugün %1$d</item>
+        <item quantity="other">Bugün %1$d</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Aç ve %1$d listeden ayrıl</item>
+        <item quantity="other">Aç ve %1$d listeden ayrıl</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d açık</item>
+        <item quantity="other">%1$d açık</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
