@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Ainda não é possível editar aqui</string>
     <string name="bot_file_changed">Alterado %1$s</string>
     <string name="bot_file_changed_by">Alterado %1$s por %2$s</string>
+    <string name="bot_file_changed_by_on">Alterado %1$s por %2$s em %3$s</string>
+    <string name="bot_file_changed_now">Alterado agora mesmo</string>
+    <string name="bot_file_changed_now_by">Alterado agora mesmo por %1$s</string>
+    <string name="bot_file_changed_now_by_on">Alterado agora mesmo por %1$s em %2$s</string>
+    <string name="bot_file_changed_now_you">Alterado agora mesmo por você</string>
+    <string name="bot_file_changed_now_you_on">Alterado agora mesmo por você em %1$s</string>
+    <string name="bot_file_changed_you">Alterado %1$s por você</string>
+    <string name="bot_file_changed_you_on">Alterado %1$s por você em %2$s</string>
     <string name="bot_file_conflict">O arquivo mudou durante a edição</string>
     <string name="bot_file_copy">Salvar minha versão como cópia</string>
     <string name="bot_file_copy_line">A sua versão vai para um novo arquivo ao lado. A outra permanece.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Um agente quer alterar este arquivo</string>
     <string name="bot_file_warning">Os arquivos exportados deixam de ser protegidos pela URnetwork.</string>
     <string name="bot_file_which">Qual arquivo?</string>
+    <string name="bot_file_why_mail">%1$s escreveu “%2$s” em %3$s</string>
+    <string name="bot_file_why_mail_you">Você escreveu “%1$s” em %2$s</string>
     <string name="bot_file_yours">Sua versão</string>
     <string name="bot_harness_strength_explanation">Mais estrutura para modelos menores, menos para os mais potentes.</string>
     <string name="bot_harness_strong">Ambiente de execução forte</string>
@@ -1881,6 +1891,30 @@
     <string name="burner_rotate_stop_now">Desativar já o endereço antigo</string>
     <string name="burner_rotate_update_site">Mude seu endereço neste site</string>
     <string name="burner_rotate_update_sites">Mude seu endereço nestes sites</string>
+    <string name="burner_rule_after">Depois disso, ela verifica uma vez por dia e não pergunta de novo. Você pode desativá-la quando quiser.</string>
+    <string name="burner_rule_by">Sua regra: %1$s</string>
+    <string name="burner_rule_changed">Suas listas mudaram. Veja de novo antes de ativar.</string>
+    <string name="burner_rule_checking">Verificando seus e-mails: %1$d de %2$d</string>
+    <string name="burner_rule_failed">Não funcionou. Tente de novo.</string>
+    <string name="burner_rule_filter">Por uma regra</string>
+    <string name="burner_rule_get_model">Baixar um modelo para este dispositivo</string>
+    <string name="burner_rule_keep">Manter esta lista</string>
+    <string name="burner_rule_kept">Você mantém esta lista</string>
+    <string name="burner_rule_last_run">Última verificação: %1$s</string>
+    <string name="burner_rule_leave">Cancelar a inscrição nesta lista</string>
+    <string name="burner_rule_let">Deixar a regra decidir</string>
+    <string name="burner_rule_model_unread">Não foi possível verificar se os modelos de IA podem funcionar neste dispositivo.</string>
+    <string name="burner_rule_never">Ela nunca mexe em e-mails de pessoas, recibos, códigos de login, categorias ou grupos.</string>
+    <string name="burner_rule_no_model">Este dispositivo não consegue executar um modelo. Ative a regra em um dos seus dispositivos que consiga.</string>
+    <string name="burner_rule_no_model_on">A regra não roda neste dispositivo. Ela roda nos seus outros dispositivos.</string>
+    <string name="burner_rule_none_today">Hoje não há nenhuma lista para deixar.</string>
+    <string name="burner_rule_preview_line">Retire as que você quer manter.</string>
+    <string name="burner_rule_preview_title">Listas que ela deixaria hoje</string>
+    <string name="burner_rule_private">Um modelo no seu próprio dispositivo decide. Nada dos seus e-mails sai do dispositivo para isso.</string>
+    <string name="burner_rule_see_lists">Ver listas</string>
+    <string name="burner_rule_unopened_lists">Cancelar a inscrição nas listas que nunca abro</string>
+    <string name="burner_rule_unopened_lists_line">Listas que enviaram a você pelo menos %1$d e-mails em %2$d dias e das quais você não abriu nenhum. No máximo %3$d por dia.</string>
+    <string name="burner_rules">Regras</string>
     <string name="burner_search_all">Buscar em todas as caixas</string>
     <string name="burner_search_close_match">Correspondência próxima</string>
     <string name="burner_search_device_offline">%1$s está off-line</string>
@@ -3577,6 +3611,7 @@
     <string name="models_unread">Não foi possível ler os modelos.</string>
     <string name="models_unreadable">Não foi possível ler estas configurações, então nenhum modelo é permitido.</string>
     <string name="models_unsigned">Nenhuma fonte assinada o garante</string>
+    <string name="monthly">Mensal</string>
     <string name="multiple_ips">Vários IPs</string>
     <string name="multiplier">Multiplicador</string>
     <string name="name_label">Nome</string>
@@ -3851,6 +3886,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mês · cobrado uma vez por ano</string>
     <string name="plan_offer">Trabalho opcional</string>
     <string name="plan_other">Outra resposta</string>
+    <string name="plan_own_storage">As configurações e os arquivos desta rede estão nos seus próprios dispositivos. Este plano precisa deles na URnetwork, e ainda não é possível movê-los.</string>
     <string name="plan_price_per_month">%1$s/mês</string>
     <string name="plan_price_per_year">%1$s/ano</string>
     <string name="plan_recommended">Recomendado</string>
@@ -4780,6 +4816,8 @@
     <string name="site_payment_error_plan_unavailable">Este plano não está disponível no momento. Tente novamente mais tarde.</string>
     <string name="site_save_your_seedphrase">Salve sua frase-semente</string>
     <string name="site_sub_cancel">Cancelar assinatura</string>
+    <string name="site_sub_ends_on">Termina em %1$s</string>
+    <string name="site_sub_renews_on">Renova em %1$s</string>
     <string name="skills_an_hour">%1$s por hora</string>
     <string name="skills_before">antes %1$s</string>
     <string name="skills_binary">Arquivo binário</string>
@@ -5390,6 +5428,7 @@
     <string name="team_own_role_addresses">Espaço para %1$s dispositivos</string>
     <string name="team_own_role_addresses_about">Os dispositivos desta função recebem um endereço deste intervalo. Ele não prova a função e não dá acesso.</string>
     <string name="team_own_role_devices">Para dispositivos</string>
+    <string name="team_own_role_for_one">Uma função é para pessoas, para dispositivos ou para ambos.</string>
     <string name="team_own_role_halves">Quem entra na função recebe o acesso dela na hora. Os direitos só vêm quando proprietários e administradores assinarem.</string>
     <string name="team_own_role_has_rights">Primeiro tire os direitos de todos que os têm.</string>
     <string name="team_own_role_name_bad">Uma função não pode ter este nome.</string>
@@ -5403,6 +5442,7 @@
     <string name="team_own_roles_turn_on">Ativar as funções próprias da equipe?</string>
     <string name="team_own_roles_turn_on_about">Isto não pode ser desativado depois.</string>
     <string name="team_own_roles_turn_on_devices">Estes dispositivos ficam em pausa até serem atualizados</string>
+    <string name="team_own_roles_turn_on_more">Mais dispositivos ficam em pausa do que os listados aqui.</string>
     <string name="team_own_roles_turn_on_removals">Até lá, estes dispositivos não ficam sabendo quem foi removido da equipe.</string>
     <string name="team_people">Pessoas</string>
     <string name="team_people_empty">Nenhuma pessoa para mostrar</string>
@@ -5421,7 +5461,27 @@
     <string name="team_people_signed_role">Função assinada</string>
     <string name="team_people_you">Você</string>
     <string name="team_person_no_email">Sem endereço de e-mail</string>
+    <string name="team_plan_becomes_team">A rede continua sendo uma equipe para sempre, mesmo quando o plano termina.</string>
+    <string name="team_plan_buy">Comprar o plano Team</string>
+    <string name="team_plan_failed">Não foi possível ler o plano Team.</string>
+    <string name="team_plan_first_seats">Os primeiros %1$d lugares juntos</string>
+    <string name="team_plan_from_before">Este plano é de antes da venda de lugares. O preço acompanha as pessoas da equipe.</string>
+    <string name="team_plan_further_seat">Cada lugar adicional</string>
+    <string name="team_plan_in_store">A loja cobra esses lugares. Eles terminam com a assinatura dela.</string>
+    <string name="team_plan_info">Sobre o plano Team</string>
+    <string name="team_plan_least">Não dá para remover mais lugares. Os outros estão em uso ou fazem parte do plano.</string>
+    <string name="team_plan_none">Esta equipe não tem plano. Valem os limites do Community.</string>
+    <string name="team_plan_on_web">Lugares adicionais são vendidos em ur.io.</string>
+    <string name="team_plan_other_team">Você já transformou outra rede em equipe. Cada pessoa pode fazer isso uma vez.</string>
+    <string name="team_plan_payment_due">O último pagamento falhou. Atualize a forma de pagamento para mudar os lugares.</string>
+    <string name="team_plan_pro_beside">Seu UR Pro continua e não vira crédito. Encerre-o quando o plano Team estiver ativo, ou você pagará pelos dois.</string>
+    <string name="team_plan_pro_ends">Seu UR Pro termina. O tempo não usado, %1$s, é descontado da sua próxima fatura do Team.</string>
+    <string name="team_plan_pro_ends_no_amount">Seu UR Pro termina. O tempo não usado é descontado da sua próxima fatura do Team.</string>
+    <string name="team_plan_pro_goes_on">O tempo não usado do seu UR Pro, %1$s, é descontado da sua próxima fatura do Team. A Apple continua cobrando até você encerrá-lo nas suas assinaturas da Apple.</string>
     <string name="team_plan_services">Planeje conosco</string>
+    <string name="team_plan_transfer_billed">Quando os dados da equipe para o mês acabam, a transferência continua a %1$s por TiB.</string>
+    <string name="team_plan_transfer_stops">Quando os dados da equipe para o mês acabam, a transferência para até o mês seguinte.</string>
+    <string name="team_plan_transfer_stops_month">Quando os dados da equipe para o mês acabam, a transferência para até o mês seguinte. No plano mensal ela continua, a %1$s por TiB.</string>
     <string name="team_provider_connect">Conectar um provedor</string>
     <string name="team_provider_issuer">URL do emissor</string>
     <string name="team_provider_none">Nenhum provedor conectado</string>
@@ -5486,6 +5546,7 @@
     <string name="team_role_no_rules">Nenhuma regra dá acesso a nada aqui.</string>
     <string name="team_role_not_in_force">Vale quando a política for salva de novo</string>
     <string name="team_role_not_in_team">Não está na equipe</string>
+    <string name="team_role_not_let_in">Ninguém admitiu esta pessoa na equipe ainda, então a função dela não pode ser alterada.</string>
     <string name="team_role_people">Quem tem esta função</string>
     <string name="team_role_rule_number">Regra %1$s</string>
     <string name="team_role_rule_request">Só depois que alguém aprovar uma solicitação</string>
@@ -5672,9 +5733,29 @@
     <string name="team_rules_why_shared">A regra só abre esta porta enquanto o dispositivo compartilha um serviço nela, e este dispositivo não consegue ver se ele faz isso.</string>
     <string name="team_scope_all">Tudo</string>
     <string name="team_scope_policy">Regras de acesso</string>
+    <string name="team_seat_waiting">Esperando um lugar</string>
     <string name="team_seat_waiting_self">Todos os lugares da equipe estão ocupados. Você terá acesso quando um ficar livre ou for adicionado.</string>
+    <string name="team_seats_add">Adicionar lugares</string>
+    <string name="team_seats_after">Lugares depois da mudança: %1$d</string>
+    <string name="team_seats_busy">Outra mudança de lugares ainda está em andamento. Tente de novo em instantes.</string>
+    <string name="team_seats_changed">Os lugares ou o preço mudaram. Confira e continue.</string>
+    <string name="team_seats_charge_now">Cobrado agora: %1$s</string>
+    <string name="team_seats_for_waiting">Adicionar lugares para quem está esperando</string>
+    <string name="team_seats_from">Lugares a partir de %1$s: %2$d</string>
     <string name="team_seats_full">Todos os lugares estão ocupados. Quem aceitar o convite espera até um ficar livre ou ser adicionado.</string>
+    <string name="team_seats_in_use">Lugares em uso: %1$d. Remova uma pessoa primeiro.</string>
+    <string name="team_seats_no_charge">Nada é cobrado agora.</string>
+    <string name="team_seats_now">Lugares agora: %1$d</string>
+    <string name="team_seats_pay">Pagar %1$s</string>
+    <string name="team_seats_refused">O cartão foi recusado. Nada foi cobrado, e os lugares continuam como estão.</string>
+    <string name="team_seats_remove">Remover lugares</string>
+    <string name="team_seats_renewal">A partir de %1$s, eles são cobrados com o plano.</string>
+    <string name="team_seats_stay">Os lugares removidos ficam até %1$s. Nada é reembolsado.</string>
+    <string name="team_seats_title">Lugares</string>
+    <string name="team_seats_too_few">Mínimo de lugares necessário: %1$d</string>
+    <string name="team_seats_too_many">Um plano não pode ter tantos lugares.</string>
     <string name="team_seats_used">%1$d de %2$d lugares usados</string>
+    <string name="team_seats_waiting">Esperando um lugar: %1$d</string>
     <string name="team_secret_once">Copie agora. Só aparece uma vez.</string>
     <string name="team_sign">Assinar</string>
     <string name="team_sign_all_admins">Depois disto, todos os administradores teriam que assinar cada alteração de administradores. Nenhum deles poderia mais ser removido, então não é possível assinar.</string>
@@ -5688,6 +5769,7 @@
     <string name="team_sign_superseded">Há uma alteração mais recente esperando. Assine aquela.</string>
     <string name="team_sign_waits">Você assinou. Passa a valer quando outros administradores suficientes também assinarem.</string>
     <string name="team_standing">Esta rede agora é uma equipe. Entre novamente para ver as pessoas e as configurações.</string>
+    <string name="team_storage_first">Uma equipe tem suas configurações, e-mails, sessões e arquivos na URnetwork. Os seus estão agora nos seus próprios dispositivos. Primeiro são movidas as suas configurações, e você não paga nada antes que elas cheguem.</string>
     <string name="team_switch_effect">Isso encerra sua sessão em %1$s neste dispositivo. Você pode voltar depois.</string>
     <string name="team_sync">Sincronização do diretório</string>
     <string name="team_sync_new_token">Criar um novo token</string>
@@ -6101,6 +6183,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Método de login X adicionado</string>
     <string name="x_sign_in_unavailable">O login com X ainda não está disponível. Tente outra forma de entrar.</string>
+    <string name="yearly">Anual</string>
     <string name="yes">Sim</string>
     <string name="you_get_free_data_every_day">Você recebe dados grátis todos os dias.</string>
     <string name="you_re_premium">Você é premium.</string>
@@ -6136,6 +6219,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d resposta</item>
         <item quantity="other">+%1$d respostas</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">Mais %1$d de e-mails excluídos</item>
+        <item quantity="other">Mais %1$d de e-mails excluídos</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agente</item>
@@ -6200,6 +6287,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">%1$d pessoa</item>
         <item quantity="other">%1$d pessoas</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Inscrição cancelada em %1$d lista</item>
+        <item quantity="other">Inscrição cancelada em %1$d listas</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d e-mail, o último em %2$s</item>
+        <item quantity="other">%1$d e-mails, o último em %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d hoje</item>
+        <item quantity="other">%1$d hoje</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Ativar e deixar %1$d lista</item>
+        <item quantity="other">Ativar e deixar %1$d listas</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d ativada</item>
+        <item quantity="other">%1$d ativadas</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>

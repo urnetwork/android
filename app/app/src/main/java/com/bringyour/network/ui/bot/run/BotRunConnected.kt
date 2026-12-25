@@ -14,6 +14,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.bot.leftopen.botLeftOpenIndicator
 import com.bringyour.network.ui.bot.review.DeliveryCard
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 
@@ -103,13 +104,15 @@ internal fun BotRunHere(
                 elsewhere.forEach { BotApprovalElsewhere(it) }
                 BotStopAsking(thread?.stopAskingId.orEmpty(), onStop = calls::stopAskingAway)
                 aside?.invoke()
-                asked.forEach { BotRunRequestCard(it, calls, openKey = routes.key) }
+                // the tiers' page stands over the session itself
+                asked.filter { it.kind != Sdk.SidecarRunRequestModelTiers }.forEach { BotRunRequestCard(it, calls, openKey = routes.key) }
                 waits.forEach { BotRunQuestionCard(it, calls) }
             }
         },
     )
     ui?.compact?.let { BotCompactSheet(it, onCompact = calls::compact, onDismiss = calls::closeCompact) }
     ui?.modelChange?.let { BotModelChangeSheet(it, onConfirm = calls::confirmModel, onDismiss = calls::cancelModel) }
+    asked.firstOrNull { it.kind == Sdk.SidecarRunRequestModelTiers }?.let { request -> TiersOverAct(onNotNow = { calls.cancel(request.key) }) }
     asked.firstOrNull { it.key == calls.disclosing }?.let { BotDisclosureSheet(it, calls, onDismiss = { calls.disclosing = "" }) }
     calls.changing?.let { changed ->
         if (card?.runId == changed.runId) BotDueSheet(changed, onSet = { calls.setDue(changed, it) }, onDismiss = { calls.changing = null })

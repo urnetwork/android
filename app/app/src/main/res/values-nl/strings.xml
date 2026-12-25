@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Hier nog niet te bewerken</string>
     <string name="bot_file_changed">%1$s gewijzigd</string>
     <string name="bot_file_changed_by">%1$s gewijzigd door %2$s</string>
+    <string name="bot_file_changed_by_on">%1$s gewijzigd door %2$s op %3$s</string>
+    <string name="bot_file_changed_now">Zojuist gewijzigd</string>
+    <string name="bot_file_changed_now_by">Zojuist gewijzigd door %1$s</string>
+    <string name="bot_file_changed_now_by_on">Zojuist gewijzigd door %1$s op %2$s</string>
+    <string name="bot_file_changed_now_you">Zojuist door jou gewijzigd</string>
+    <string name="bot_file_changed_now_you_on">Zojuist door jou gewijzigd op %1$s</string>
+    <string name="bot_file_changed_you">%1$s door jou gewijzigd</string>
+    <string name="bot_file_changed_you_on">%1$s door jou gewijzigd op %2$s</string>
     <string name="bot_file_conflict">Bestand gewijzigd tijdens het bewerken</string>
     <string name="bot_file_copy">Mijn versie als kopie opslaan</string>
     <string name="bot_file_copy_line">Die van jou komt in een nieuw bestand ernaast. Die van hen blijft.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Een agent wil dit bestand wijzigen</string>
     <string name="bot_file_warning">Geëxporteerde bestanden worden niet meer beschermd door URnetwork.</string>
     <string name="bot_file_which">Welk bestand?</string>
+    <string name="bot_file_why_mail">%1$s schreef “%2$s” op %3$s</string>
+    <string name="bot_file_why_mail_you">Je schreef “%1$s” op %2$s</string>
     <string name="bot_file_yours">Van jou</string>
     <string name="bot_harness_strength_explanation">Meer structuur voor kleinere modellen, minder voor sterke.</string>
     <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
@@ -1881,6 +1891,30 @@
     <string name="burner_rotate_stop_now">Het oude adres nu stoppen</string>
     <string name="burner_rotate_update_site">Wijzig je adres bij deze site</string>
     <string name="burner_rotate_update_sites">Wijzig je adres bij deze sites</string>
+    <string name="burner_rule_after">Daarna kijkt de regel eens per dag en vraagt niets meer. Je kunt hem altijd uitzetten.</string>
+    <string name="burner_rule_by">Je regel: %1$s</string>
+    <string name="burner_rule_changed">Je lijsten zijn veranderd. Kijk nog eens voordat je de regel inschakelt.</string>
+    <string name="burner_rule_checking">Je mail wordt bekeken: %1$d van %2$d</string>
+    <string name="burner_rule_failed">Dat is niet gelukt. Probeer het opnieuw.</string>
+    <string name="burner_rule_filter">Door een regel</string>
+    <string name="burner_rule_get_model">Een model voor dit apparaat downloaden</string>
+    <string name="burner_rule_keep">Deze lijst houden</string>
+    <string name="burner_rule_kept">Je houdt deze lijst</string>
+    <string name="burner_rule_last_run">Laatst gecontroleerd: %1$s</string>
+    <string name="burner_rule_leave">Afmelden bij deze lijst</string>
+    <string name="burner_rule_let">Laat de regel beslissen</string>
+    <string name="burner_rule_model_unread">Er kon niet worden gecontroleerd of AI-modellen op dit apparaat kunnen draaien.</string>
+    <string name="burner_rule_never">Mail van mensen, bonnen, inlogcodes, categorieën en groepen blijven altijd ongemoeid.</string>
+    <string name="burner_rule_no_model">Dit apparaat kan geen model draaien. Zet de regel aan op een van je apparaten die dat wel kan.</string>
+    <string name="burner_rule_no_model_on">De regel draait niet op dit apparaat. Hij draait op je andere apparaten.</string>
+    <string name="burner_rule_none_today">Er is vandaag geen lijst om te verlaten.</string>
+    <string name="burner_rule_preview_line">Haal eruit wat je wilt houden.</string>
+    <string name="burner_rule_preview_title">Lijsten die de regel vandaag zou verlaten</string>
+    <string name="burner_rule_private">Een model op je eigen apparaat beslist. Niets van je mail verlaat hiervoor het apparaat.</string>
+    <string name="burner_rule_see_lists">Lijsten bekijken</string>
+    <string name="burner_rule_unopened_lists">Afmelden bij lijsten die ik nooit open</string>
+    <string name="burner_rule_unopened_lists_line">Lijsten die je in %2$d dagen minstens %1$d e-mails stuurden en waarvan je er geen hebt geopend. Hooguit %3$d per dag.</string>
+    <string name="burner_rules">Regels</string>
     <string name="burner_search_all">Alle inboxen doorzoeken</string>
     <string name="burner_search_close_match">Bijna overeenkomend</string>
     <string name="burner_search_device_offline">%1$s is offline</string>
@@ -3577,6 +3611,7 @@
     <string name="models_unread">De modellen konden niet worden gelezen.</string>
     <string name="models_unreadable">Deze instellingen zijn niet leesbaar, dus geen enkel model is toegestaan.</string>
     <string name="models_unsigned">Door geen ondertekende bron bevestigd</string>
+    <string name="monthly">Maandelijks</string>
     <string name="multiple_ips">Meerdere IP-adressen</string>
     <string name="multiplier">Vermenigvuldiger</string>
     <string name="name_label">Naam</string>
@@ -3851,6 +3886,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/maand · eenmaal per jaar gefactureerd</string>
     <string name="plan_offer">Optioneel werk</string>
     <string name="plan_other">Anders</string>
+    <string name="plan_own_storage">De instellingen en bestanden van dit netwerk staan op je eigen apparaten. Dit abonnement heeft ze bij URnetwork nodig, en verplaatsen kan nog niet.</string>
     <string name="plan_price_per_month">%1$s/maand</string>
     <string name="plan_price_per_year">%1$s/jaar</string>
     <string name="plan_recommended">Aanbevolen</string>
@@ -4780,6 +4816,8 @@
     <string name="site_payment_error_plan_unavailable">Dit abonnement is nu niet beschikbaar. Probeer het later opnieuw.</string>
     <string name="site_save_your_seedphrase">Bewaar je seedphrase</string>
     <string name="site_sub_cancel">Abonnement opzeggen</string>
+    <string name="site_sub_ends_on">Eindigt op %1$s</string>
+    <string name="site_sub_renews_on">Wordt verlengd op %1$s</string>
     <string name="skills_an_hour">%1$s per uur</string>
     <string name="skills_before">was %1$s</string>
     <string name="skills_binary">Binair bestand</string>
@@ -5390,6 +5428,7 @@
     <string name="team_own_role_addresses">Plaats voor %1$s apparaten</string>
     <string name="team_own_role_addresses_about">Apparaten met deze rol krijgen een adres uit dit bereik. Het bewijst de rol niet en geeft geen toegang.</string>
     <string name="team_own_role_devices">Voor apparaten</string>
+    <string name="team_own_role_for_one">Een rol is voor mensen, voor apparaten of voor allebei.</string>
     <string name="team_own_role_halves">Wie aan de rol wordt toegevoegd, krijgt meteen de toegang. De rechten volgen pas als eigenaren en beheerders hebben ondertekend.</string>
     <string name="team_own_role_has_rights">Neem eerst de rechten af van iedereen die ze heeft.</string>
     <string name="team_own_role_name_bad">Een rol kan deze naam niet hebben.</string>
@@ -5403,6 +5442,7 @@
     <string name="team_own_roles_turn_on">Eigen rollen van het team aanzetten?</string>
     <string name="team_own_roles_turn_on_about">Dit kan niet meer worden uitgezet.</string>
     <string name="team_own_roles_turn_on_devices">Deze apparaten pauzeren tot ze zijn bijgewerkt</string>
+    <string name="team_own_roles_turn_on_more">Er pauzeren meer apparaten dan hier staan.</string>
     <string name="team_own_roles_turn_on_removals">Tot dan weten deze apparaten niet wie uit het team is verwijderd.</string>
     <string name="team_people">Personen</string>
     <string name="team_people_empty">Geen personen om weer te geven</string>
@@ -5421,7 +5461,27 @@
     <string name="team_people_signed_role">Ondertekende rol</string>
     <string name="team_people_you">Jij</string>
     <string name="team_person_no_email">Geen e-mailadres</string>
+    <string name="team_plan_becomes_team">Het netwerk blijft voorgoed een team, ook als het abonnement eindigt.</string>
+    <string name="team_plan_buy">Team-abonnement kopen</string>
+    <string name="team_plan_failed">Het Team-abonnement kon niet worden gelezen.</string>
+    <string name="team_plan_first_seats">De eerste %1$d plaatsen samen</string>
+    <string name="team_plan_from_before">Dit abonnement is van voor de verkoop van plaatsen. De prijs volgt het aantal mensen in het team.</string>
+    <string name="team_plan_further_seat">Elke extra plaats</string>
+    <string name="team_plan_in_store">De store brengt deze plaatsen in rekening. Ze eindigen met dat abonnement.</string>
+    <string name="team_plan_info">Over het Team-abonnement</string>
+    <string name="team_plan_least">Er kunnen geen plaatsen meer weg. De rest is in gebruik of hoort bij het abonnement.</string>
+    <string name="team_plan_none">Dit team heeft geen abonnement. De limieten van Community gelden.</string>
+    <string name="team_plan_on_web">Extra plaatsen koop je op ur.io.</string>
+    <string name="team_plan_other_team">Je hebt al een ander netwerk tot team gemaakt. Dat kan één keer per persoon.</string>
+    <string name="team_plan_payment_due">De laatste betaling is mislukt. Werk de betaalmethode bij om de plaatsen te wijzigen.</string>
+    <string name="team_plan_pro_beside">Je UR Pro loopt door en wordt niet verrekend. Beëindig het zodra het Team-abonnement actief is, anders betaal je voor beide.</string>
+    <string name="team_plan_pro_ends">Je UR Pro stopt. De ongebruikte tijd, %1$s, gaat van je volgende Team-rekening af.</string>
+    <string name="team_plan_pro_ends_no_amount">Je UR Pro stopt. De ongebruikte tijd gaat van je volgende Team-rekening af.</string>
+    <string name="team_plan_pro_goes_on">De ongebruikte tijd van je UR Pro, %1$s, gaat van je volgende Team-rekening af. Apple blijft het in rekening brengen tot je het beëindigt bij je Apple-abonnementen.</string>
     <string name="team_plan_services">Plan het samen met ons</string>
+    <string name="team_plan_transfer_billed">Als de data van het team voor de maand op is, gaat de overdracht door voor %1$s per TiB.</string>
+    <string name="team_plan_transfer_stops">Als de data van het team voor de maand op is, stopt de overdracht tot de volgende maand.</string>
+    <string name="team_plan_transfer_stops_month">Als de data van het team voor de maand op is, stopt de overdracht tot de volgende maand. Met het maandabonnement gaat die door, voor %1$s per TiB.</string>
     <string name="team_provider_connect">Provider verbinden</string>
     <string name="team_provider_issuer">URL van uitgever</string>
     <string name="team_provider_none">Geen provider verbonden</string>
@@ -5486,6 +5546,7 @@
     <string name="team_role_no_rules">Geen enkele regel geeft hier toegang tot iets.</string>
     <string name="team_role_not_in_force">Telt zodra het beleid opnieuw wordt opgeslagen</string>
     <string name="team_role_not_in_team">Niet in het team</string>
+    <string name="team_role_not_let_in">Niemand heeft deze persoon nog in het team toegelaten, dus de rol kan niet worden gewijzigd.</string>
     <string name="team_role_people">Wie deze rol heeft</string>
     <string name="team_role_rule_number">Regel %1$s</string>
     <string name="team_role_rule_request">Alleen nadat iemand een verzoek goedkeurt</string>
@@ -5672,9 +5733,29 @@
     <string name="team_rules_why_shared">De regel opent deze poort alleen zolang het apparaat er een dienst op deelt, en dit apparaat kan niet zien of dat zo is.</string>
     <string name="team_scope_all">Alles</string>
     <string name="team_scope_policy">Toegangsregels</string>
+    <string name="team_seat_waiting">Wacht op een plaats</string>
     <string name="team_seat_waiting_self">Alle plaatsen in het team zijn bezet. Je krijgt toegang zodra er een vrijkomt of bij komt.</string>
+    <string name="team_seats_add">Plaatsen toevoegen</string>
+    <string name="team_seats_after">Plaatsen hierna: %1$d</string>
+    <string name="team_seats_busy">Er loopt nog een andere wijziging van de plaatsen. Probeer het zo opnieuw.</string>
+    <string name="team_seats_changed">De plaatsen of de prijs zijn veranderd. Controleer ze en ga dan door.</string>
+    <string name="team_seats_charge_now">Wordt nu afgeschreven: %1$s</string>
+    <string name="team_seats_for_waiting">Plaatsen toevoegen voor iedereen die wacht</string>
+    <string name="team_seats_from">Plaatsen vanaf %1$s: %2$d</string>
     <string name="team_seats_full">Alle plaatsen zijn bezet. Wie de uitnodiging accepteert, wacht tot er een vrijkomt of bij komt.</string>
+    <string name="team_seats_in_use">Plaatsen in gebruik: %1$d. Verwijder eerst iemand.</string>
+    <string name="team_seats_no_charge">Er wordt nu niets afgeschreven.</string>
+    <string name="team_seats_now">Plaatsen nu: %1$d</string>
+    <string name="team_seats_pay">%1$s betalen</string>
+    <string name="team_seats_refused">De kaart is geweigerd. Er is niets afgeschreven en de plaatsen blijven zoals ze zijn.</string>
+    <string name="team_seats_remove">Plaatsen verwijderen</string>
+    <string name="team_seats_renewal">Vanaf %1$s worden ze met het abonnement in rekening gebracht.</string>
+    <string name="team_seats_stay">Verwijderde plaatsen blijven tot %1$s. Je krijgt niets terug.</string>
+    <string name="team_seats_title">Plaatsen</string>
+    <string name="team_seats_too_few">Minste aantal plaatsen: %1$d</string>
+    <string name="team_seats_too_many">Zoveel plaatsen kan een abonnement niet hebben.</string>
     <string name="team_seats_used">%1$d van %2$d plaatsen gebruikt</string>
+    <string name="team_seats_waiting">Wachten op een plaats: %1$d</string>
     <string name="team_secret_once">Kopieer het nu. Het wordt maar één keer getoond.</string>
     <string name="team_sign">Ondertekenen</string>
     <string name="team_sign_all_admins">Hierna zouden alle beheerders elke volgende wijziging van de beheerders moeten ondertekenen. Geen van hen kan dan nog worden verwijderd, dus dit kan niet worden ondertekend.</string>
@@ -5688,6 +5769,7 @@
     <string name="team_sign_superseded">Er wacht een nieuwere wijziging. Onderteken die.</string>
     <string name="team_sign_waits">Je hebt ondertekend. Het geldt zodra genoeg andere beheerders ook hebben ondertekend.</string>
     <string name="team_standing">Dit netwerk is nu een team. Meld je opnieuw aan om de mensen en instellingen te zien.</string>
+    <string name="team_storage_first">Een team heeft zijn instellingen, mail, sessies en bestanden bij URnetwork. Die van jou staan nu op je eigen apparaten. Eerst worden je instellingen verplaatst, en je betaalt niets voordat ze zijn aangekomen.</string>
     <string name="team_switch_effect">Hiermee word je op dit apparaat afgemeld bij %1$s. Je kunt terugwisselen.</string>
     <string name="team_sync">Directorysynchronisatie</string>
     <string name="team_sync_new_token">Nieuw token maken</string>
@@ -6101,6 +6183,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">X-inlogmethode toegevoegd</string>
     <string name="x_sign_in_unavailable">Inloggen met X is nog niet beschikbaar. Probeer een andere manier om in te loggen.</string>
+    <string name="yearly">Jaarlijks</string>
     <string name="yes">Ja</string>
     <string name="you_get_free_data_every_day">Je krijgt elke dag gratis data.</string>
     <string name="you_re_premium">Je bent premium</string>
@@ -6136,6 +6219,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d extra antwoord</item>
         <item quantity="other">+%1$d extra antwoorden</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">Nog %1$d uit verwijderde e-mail</item>
+        <item quantity="other">Nog %1$d uit verwijderde e-mail</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
@@ -6200,6 +6287,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">%1$d persoon</item>
         <item quantity="other">%1$d personen</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Afgemeld bij %1$d lijst</item>
+        <item quantity="other">Afgemeld bij %1$d lijsten</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d e-mail, de laatste op %2$s</item>
+        <item quantity="other">%1$d e-mails, de laatste op %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d vandaag</item>
+        <item quantity="other">%1$d vandaag</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Inschakelen en %1$d lijst verlaten</item>
+        <item quantity="other">Inschakelen en %1$d lijsten verlaten</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d aan</item>
+        <item quantity="other">%1$d aan</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>

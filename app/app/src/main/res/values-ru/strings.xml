@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Здесь пока нельзя редактировать</string>
     <string name="bot_file_changed">Изменено %1$s</string>
     <string name="bot_file_changed_by">Изменено %1$s, автор: %2$s</string>
+    <string name="bot_file_changed_by_on">Изменено %1$s, автор: %2$s, устройство: %3$s</string>
+    <string name="bot_file_changed_now">Изменено только что</string>
+    <string name="bot_file_changed_now_by">Изменено только что, автор: %1$s</string>
+    <string name="bot_file_changed_now_by_on">Изменено только что, автор: %1$s, устройство: %2$s</string>
+    <string name="bot_file_changed_now_you">Изменено вами только что</string>
+    <string name="bot_file_changed_now_you_on">Изменено вами только что на устройстве %1$s</string>
+    <string name="bot_file_changed_you">Изменено вами %1$s</string>
+    <string name="bot_file_changed_you_on">Изменено вами %1$s на устройстве %2$s</string>
     <string name="bot_file_conflict">Во время редактирования файл изменился</string>
     <string name="bot_file_copy">Сохранить мою версию как копию</string>
     <string name="bot_file_copy_line">Ваша версия попадёт в новый файл рядом. Другая останется.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Агент хочет изменить этот файл</string>
     <string name="bot_file_warning">Экспортированные файлы больше не защищены URnetwork.</string>
     <string name="bot_file_which">Какой файл?</string>
+    <string name="bot_file_why_mail">%1$s: «%2$s», %3$s</string>
+    <string name="bot_file_why_mail_you">Вы написали «%1$s», %2$s</string>
     <string name="bot_file_yours">Ваша версия</string>
     <string name="bot_harness_strength_explanation">Больше структуры для небольших моделей, меньше для мощных.</string>
     <string name="bot_harness_strong">Сильная среда выполнения</string>
@@ -1881,6 +1891,30 @@
     <string name="burner_rotate_stop_now">Отключить старый адрес сейчас</string>
     <string name="burner_rotate_update_site">Смените адрес на этом сайте</string>
     <string name="burner_rotate_update_sites">Смените адрес на этих сайтах</string>
+    <string name="burner_rule_after">Потом оно проверяет почту раз в день и больше не спрашивает. Его можно выключить в любой момент.</string>
+    <string name="burner_rule_by">Ваше правило: %1$s</string>
+    <string name="burner_rule_changed">Ваши рассылки изменились. Посмотрите ещё раз, прежде чем включать.</string>
+    <string name="burner_rule_checking">Просмотр вашей почты: %1$d из %2$d</string>
+    <string name="burner_rule_failed">Не получилось. Попробуйте ещё раз.</string>
+    <string name="burner_rule_filter">По правилу</string>
+    <string name="burner_rule_get_model">Скачать модель на это устройство</string>
+    <string name="burner_rule_keep">Оставить эту рассылку</string>
+    <string name="burner_rule_kept">Вы оставили эту рассылку</string>
+    <string name="burner_rule_last_run">Последняя проверка: %1$s</string>
+    <string name="burner_rule_leave">Отписаться от этой рассылки</string>
+    <string name="burner_rule_let">Пусть решает правило</string>
+    <string name="burner_rule_model_unread">Не удалось проверить, могут ли модели ИИ работать на этом устройстве.</string>
+    <string name="burner_rule_never">Письма от людей, чеки, коды входа, категории и группы правило никогда не трогает.</string>
+    <string name="burner_rule_no_model">На этом устройстве модель работать не может. Включите правило на том из своих устройств, где может.</string>
+    <string name="burner_rule_no_model_on">На этом устройстве правило не работает. Оно работает на других ваших устройствах.</string>
+    <string name="burner_rule_none_today">Сегодня отписываться не от чего.</string>
+    <string name="burner_rule_preview_line">Уберите те, которые хотите оставить.</string>
+    <string name="burner_rule_preview_title">Рассылки, от которых оно отписалось бы сегодня</string>
+    <string name="burner_rule_private">Решает модель на вашем собственном устройстве. Ничего из вашей почты для этого не покидает устройство.</string>
+    <string name="burner_rule_see_lists">Показать рассылки</string>
+    <string name="burner_rule_unopened_lists">Отписываться от рассылок, которые я никогда не открываю</string>
+    <string name="burner_rule_unopened_lists_line">Рассылки, из которых вы не открыли ни одного письма (дней: %2$d, писем: от %1$d). Не больше %3$d в день.</string>
+    <string name="burner_rules">Правила</string>
     <string name="burner_search_all">Искать во всех ящиках</string>
     <string name="burner_search_close_match">Близкое совпадение</string>
     <string name="burner_search_device_offline">Устройство %1$s не в сети</string>
@@ -3577,6 +3611,7 @@
     <string name="models_unread">Не удалось прочитать модели.</string>
     <string name="models_unreadable">Эти настройки не читаются, поэтому ни одна модель не разрешена.</string>
     <string name="models_unsigned">Не подтверждена подписанным источником</string>
+    <string name="monthly">Ежемесячно</string>
     <string name="multiple_ips">Несколько IP</string>
     <string name="multiplier">Множитель</string>
     <string name="name_label">Имя</string>
@@ -3851,6 +3886,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/мес · списание раз в год</string>
     <string name="plan_offer">Дополнительная работа</string>
     <string name="plan_other">Другой ответ</string>
+    <string name="plan_own_storage">Настройки и файлы этой сети находятся на ваших собственных устройствах. Для этого плана они нужны в URnetwork, а перенести их пока нельзя.</string>
     <string name="plan_price_per_month">%1$s/месяц</string>
     <string name="plan_price_per_year">%1$s/год</string>
     <string name="plan_recommended">Рекомендуется</string>
@@ -4780,6 +4816,8 @@
     <string name="site_payment_error_plan_unavailable">Этот тариф сейчас недоступен. Попробуйте позже.</string>
     <string name="site_save_your_seedphrase">Сохраните сид-фразу</string>
     <string name="site_sub_cancel">Отменить подписку</string>
+    <string name="site_sub_ends_on">Заканчивается %1$s</string>
+    <string name="site_sub_renews_on">Продление %1$s</string>
     <string name="skills_an_hour">%1$s в час</string>
     <string name="skills_before">было %1$s</string>
     <string name="skills_binary">Двоичный файл</string>
@@ -5390,6 +5428,7 @@
     <string name="team_own_role_addresses">Место для устройств: %1$s</string>
     <string name="team_own_role_addresses_about">Устройства с этой ролью получают адрес из этого диапазона. Он не доказывает роль и не даёт доступа.</string>
     <string name="team_own_role_devices">Для устройств</string>
+    <string name="team_own_role_for_one">Роль предназначена для людей, для устройств или для тех и других.</string>
     <string name="team_own_role_halves">Добавленный в роль человек сразу получает её доступ. Права он получает, только когда подпишут владельцы и администраторы.</string>
     <string name="team_own_role_has_rights">Сначала снимите права со всех, у кого они есть.</string>
     <string name="team_own_role_name_bad">Роль не может так называться.</string>
@@ -5403,6 +5442,7 @@
     <string name="team_own_roles_turn_on">Включить собственные роли команды?</string>
     <string name="team_own_roles_turn_on_about">Отключить это потом нельзя.</string>
     <string name="team_own_roles_turn_on_devices">Эти устройства приостановятся до обновления</string>
+    <string name="team_own_roles_turn_on_more">Приостановятся и другие устройства, которых здесь нет.</string>
     <string name="team_own_roles_turn_on_removals">До этого эти устройства не узнают, кого удалили из команды.</string>
     <string name="team_people">Участники</string>
     <string name="team_people_empty">Нет участников для отображения</string>
@@ -5421,7 +5461,27 @@
     <string name="team_people_signed_role">Подписанная роль</string>
     <string name="team_people_you">Вы</string>
     <string name="team_person_no_email">Нет адреса email</string>
+    <string name="team_plan_becomes_team">Сеть навсегда останется командой, даже когда её тариф закончится.</string>
+    <string name="team_plan_buy">Купить тариф Team</string>
+    <string name="team_plan_failed">Не удалось прочитать тариф Team.</string>
+    <string name="team_plan_first_seats">Первые места вместе: %1$d</string>
+    <string name="team_plan_from_before">Этот тариф появился до продажи мест. Его цена зависит от числа людей в команде.</string>
+    <string name="team_plan_further_seat">Каждое следующее место</string>
+    <string name="team_plan_in_store">Плату за эти места берёт магазин. Они закончатся вместе с его подпиской.</string>
+    <string name="team_plan_info">О тарифе Team</string>
+    <string name="team_plan_least">Больше мест убрать нельзя. Остальные заняты или входят в тариф.</string>
+    <string name="team_plan_none">У этой команды нет тарифа. Действуют лимиты Community.</string>
+    <string name="team_plan_on_web">Дополнительные места продаются на ur.io.</string>
+    <string name="team_plan_other_team">Вы уже сделали командой другую сеть. Один человек может сделать это один раз.</string>
+    <string name="team_plan_payment_due">Последний платёж не прошёл. Обновите способ оплаты, чтобы изменить число мест.</string>
+    <string name="team_plan_pro_beside">Ваш UR Pro продолжится, и его время не зачтут. Отмените его, когда тариф Team заработает, иначе будете платить за оба.</string>
+    <string name="team_plan_pro_ends">Ваш UR Pro закончится. Неиспользованное время, %1$s, вычтут из следующего счёта за Team.</string>
+    <string name="team_plan_pro_ends_no_amount">Ваш UR Pro закончится. Неиспользованное время вычтут из следующего счёта за Team.</string>
+    <string name="team_plan_pro_goes_on">Неиспользованное время вашего UR Pro, %1$s, вычтут из следующего счёта за Team. Apple продолжит брать за него плату, пока вы не отмените его в подписках Apple.</string>
     <string name="team_plan_services">Спланируйте вместе с нами</string>
+    <string name="team_plan_transfer_billed">Когда месячный объём данных команды закончится, передача продолжится: %1$s за TiB.</string>
+    <string name="team_plan_transfer_stops">Когда месячный объём данных команды закончится, передача остановится до следующего месяца.</string>
+    <string name="team_plan_transfer_stops_month">Когда месячный объём данных команды закончится, передача остановится до следующего месяца. С помесячным тарифом она продолжится: %1$s за TiB.</string>
     <string name="team_provider_connect">Подключить поставщика</string>
     <string name="team_provider_issuer">URL издателя</string>
     <string name="team_provider_none">Поставщик не подключён</string>
@@ -5486,6 +5546,7 @@
     <string name="team_role_no_rules">Ни одно правило не даёт здесь доступа к чему-либо.</string>
     <string name="team_role_not_in_force">Начнёт действовать, когда политику снова сохранят</string>
     <string name="team_role_not_in_team">Не в команде</string>
+    <string name="team_role_not_let_in">Этого человека ещё никто не допустил в команду, поэтому его роль нельзя изменить.</string>
     <string name="team_role_people">У кого эта роль</string>
     <string name="team_role_rule_number">Правило %1$s</string>
     <string name="team_role_rule_request">Только после того, как кто-то одобрит запрос</string>
@@ -5672,9 +5733,29 @@
     <string name="team_rules_why_shared">Правило открывает этот порт, только пока устройство предоставляет на нём службу, а это устройство не видит, так ли это.</string>
     <string name="team_scope_all">Всё</string>
     <string name="team_scope_policy">Правила доступа</string>
+    <string name="team_seat_waiting">Ждёт места</string>
     <string name="team_seat_waiting_self">Все места в команде заняты. Вы получите доступ, когда место освободится или его добавят.</string>
+    <string name="team_seats_add">Добавить места</string>
+    <string name="team_seats_after">Мест после изменения: %1$d</string>
+    <string name="team_seats_busy">Другое изменение числа мест ещё выполняется. Попробуйте чуть позже.</string>
+    <string name="team_seats_changed">Число мест или их цена изменились. Проверьте и продолжайте.</string>
+    <string name="team_seats_charge_now">Спишется сейчас: %1$s</string>
+    <string name="team_seats_for_waiting">Добавить места для всех, кто ждёт</string>
+    <string name="team_seats_from">Мест с %1$s: %2$d</string>
     <string name="team_seats_full">Все места заняты. Кто примет приглашение, будет ждать, пока место освободится или его добавят.</string>
+    <string name="team_seats_in_use">Занято мест: %1$d. Сначала удалите человека.</string>
+    <string name="team_seats_no_charge">Сейчас ничего не спишется.</string>
+    <string name="team_seats_now">Мест сейчас: %1$d</string>
+    <string name="team_seats_pay">Оплатить %1$s</string>
+    <string name="team_seats_refused">Карту отклонили. Деньги не списаны, число мест не изменилось.</string>
+    <string name="team_seats_remove">Убрать места</string>
+    <string name="team_seats_renewal">С %1$s они оплачиваются вместе с тарифом.</string>
+    <string name="team_seats_stay">Убранные места останутся до %1$s. Деньги не возвращаются.</string>
+    <string name="team_seats_title">Места</string>
+    <string name="team_seats_too_few">Наименьшее нужное число мест: %1$d</string>
+    <string name="team_seats_too_many">В одном тарифе не может быть столько мест.</string>
     <string name="team_seats_used">Занято мест: %1$d из %2$d</string>
+    <string name="team_seats_waiting">Ждут места: %1$d</string>
     <string name="team_secret_once">Скопируйте сейчас. Это показывается только один раз.</string>
     <string name="team_sign">Подписать</string>
     <string name="team_sign_all_admins">После этого каждое следующее изменение администраторов должны будут подписывать все администраторы. Тогда никого из них нельзя будет удалить, поэтому подписать это нельзя.</string>
@@ -5688,6 +5769,7 @@
     <string name="team_sign_superseded">Ждёт более новое изменение. Подпишите его.</string>
     <string name="team_sign_waits">Вы подписали. Изменение вступит в силу, когда подпишет достаточно других администраторов.</string>
     <string name="team_standing">Эта сеть теперь команда. Войдите снова, чтобы увидеть её участников и настройки.</string>
+    <string name="team_storage_first">Настройки, почта, сеансы и файлы команды хранятся в URnetwork. Ваши сейчас на ваших собственных устройствах. Сначала переносятся ваши настройки, и до этого вы ничего не платите.</string>
     <string name="team_switch_effect">Вы выйдете из %1$s на этом устройстве. Можно переключиться обратно.</string>
     <string name="team_sync">Синхронизация каталога</string>
     <string name="team_sync_new_token">Создать новый токен</string>
@@ -6101,6 +6183,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Способ входа через X добавлен</string>
     <string name="x_sign_in_unavailable">Вход через X пока недоступен. Попробуйте другой способ входа.</string>
+    <string name="yearly">Ежегодно</string>
     <string name="yes">Да</string>
     <string name="you_get_free_data_every_day">Вы получаете бесплатные данные каждый день.</string>
     <string name="you_re_premium">У вас премиум.</string>
@@ -6150,6 +6233,12 @@
         <item quantity="few">+%1$d ответа</item>
         <item quantity="many">+%1$d ответов</item>
         <item quantity="other">+%1$d ответа</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">Ещё %1$d из удалённых писем</item>
+        <item quantity="few">Ещё %1$d из удалённых писем</item>
+        <item quantity="many">Ещё %1$d из удалённых писем</item>
+        <item quantity="other">Ещё %1$d из удалённых писем</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d агент</item>
@@ -6246,6 +6335,36 @@
         <item quantity="few">%1$d человека</item>
         <item quantity="many">%1$d человек</item>
         <item quantity="other">%1$d человека</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Подписка отменена на %1$d рассылку</item>
+        <item quantity="few">Подписка отменена на %1$d рассылки</item>
+        <item quantity="many">Подписка отменена на %1$d рассылок</item>
+        <item quantity="other">Подписка отменена на %1$d рассылки</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d письмо, последнее %2$s</item>
+        <item quantity="few">%1$d письма, последнее %2$s</item>
+        <item quantity="many">%1$d писем, последнее %2$s</item>
+        <item quantity="other">%1$d письма, последнее %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d сегодня</item>
+        <item quantity="few">%1$d сегодня</item>
+        <item quantity="many">%1$d сегодня</item>
+        <item quantity="other">%1$d сегодня</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Включить и отписаться от %1$d рассылки</item>
+        <item quantity="few">Включить и отписаться от %1$d рассылок</item>
+        <item quantity="many">Включить и отписаться от %1$d рассылок</item>
+        <item quantity="other">Включить и отписаться от %1$d рассылки</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d включено</item>
+        <item quantity="few">%1$d включено</item>
+        <item quantity="many">%1$d включено</item>
+        <item quantity="other">%1$d включено</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d сайт</item>

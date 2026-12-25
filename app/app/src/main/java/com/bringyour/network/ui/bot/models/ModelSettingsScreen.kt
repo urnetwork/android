@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -52,6 +53,8 @@ internal fun ModelSettingsScreen(
     onBack: () -> Unit,
     // T4 for a type of task
     openPicker: (String) -> Unit,
+    // who can read the work
+    openTiers: () -> Unit,
     openPlans: (() -> Unit)? = null,
     openTuning: (() -> Unit)? = null,
     // T69, for the person's unattended runs
@@ -73,7 +76,7 @@ internal fun ModelSettingsScreen(
         )
         return
     }
-    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, openTuning, openReviewer, host)
+    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openTiers, openDefault = { choosingDefault = true }, openPlans, openTuning, openReviewer, host)
 }
 
 /** T49 over its values. */
@@ -83,6 +86,7 @@ internal fun ModelSettingsFrame(
     actions: ModelSettingsActions,
     onBack: () -> Unit,
     openPicker: (String) -> Unit,
+    openTiers: () -> Unit,
     openDefault: () -> Unit,
     openPlans: (() -> Unit)? = null,
     openTuning: (() -> Unit)? = null,
@@ -122,7 +126,7 @@ internal fun ModelSettingsFrame(
         onBack = if (covered) closeDetail else onBack,
     ) {
         KitPanes(detail = detail, onCloseDetail = closeDetail) {
-            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans, openTuning, openReviewer) { places = true }
+            ModelSettingsList(ui, actions, host, openPicker, openTiers, openDefault, openPlans, openTuning, openReviewer) { places = true }
         }
     }
     ui.reset?.let { ModelReset(it, actions, host) }
@@ -134,6 +138,7 @@ private fun ModelSettingsList(
     actions: ModelSettingsActions,
     host: SidecarHostState,
     openPicker: (String) -> Unit,
+    openTiers: () -> Unit,
     openDefault: () -> Unit,
     openPlans: (() -> Unit)?,
     openTuning: (() -> Unit)?,
@@ -151,13 +156,14 @@ private fun ModelSettingsList(
             rows(ui.picks, { "task:" + it.task }) { pick ->
                 KitRow(
                     title = stringResource(modelTaskWords(pick.task)),
+                    pill = tierPill(pick.tierId),
                     supporting = modelPickWords(pick),
                     end = KitEnd.Go(),
                     onClick = { openPicker(pick.task) },
                 )
             }
             group("default") { DefaultModel(ui, actions, openDefault) }
-            group("rules") { ModelRules(ui, actions, locale, openReviewer, openPlaces) }
+            group("rules") { ModelRules(ui, actions, locale, openTiers, openReviewer, openPlaces) }
             ui.cache?.let { cache ->
                 block("cache") { ModelCache(cache, ui.canChange, actions, locale) }
             }
@@ -176,6 +182,7 @@ private fun DefaultModel(ui: ModelSettingsUi, actions: ModelSettingsActions, ope
     val default = ui.default
     KitRow(
         title = stringResource(R.string.models_default),
+        pill = tierPill(default.tierId),
         supporting = if (default.uses == Sdk.SidecarModelUsesNone) {
             stringResource(R.string.models_allow_none)
         } else {
@@ -208,14 +215,15 @@ private fun ModelRules(
     ui: ModelSettingsUi,
     actions: ModelSettingsActions,
     locale: Locale,
+    openTiers: () -> Unit,
     openReviewer: (() -> Unit)?,
     openPlaces: () -> Unit,
 ) {
     KitRow(
-        stringResource(R.string.models_tee_only),
-        supporting = stringResource(if (ui.teamTeeOnly) R.string.models_team_tee_floor else R.string.models_tee_only_scope),
-        enabled = ui.canChange && !ui.teamTeeOnly,
-        end = KitEnd.Switch(ui.teeOnly || ui.teamTeeOnly, actions::setTeeOnly),
+        stringResource(R.string.model_tiers_page),
+        supporting = if (ui.tiersOffCount == 0) null else pluralStringResource(R.plurals.model_tiers_off_count, ui.tiersOffCount, ui.tiersOffCount),
+        end = KitEnd.Go(),
+        onClick = openTiers,
     )
     ui.exits.firstOrNull()?.let { every ->
         val own = ui.exits.drop(1).count { it.own }
@@ -301,10 +309,11 @@ internal fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, hos
                 review.rows.forEach { row ->
                     KitRow(
                         title = stringResource(modelTaskWords(row.task)),
+                        pill = tierPill(row.tierId),
                         supporting = kitFacts(
                             row.name,
                             if (row.local && row.free) stringResource(R.string.picker_free) else row.price,
-                            if (row.local) null else row.privacy,
+                            if (row.local || row.tierId.isNotEmpty()) null else row.privacy,
                             *row.disclosures.toTypedArray(),
                         ),
                     )

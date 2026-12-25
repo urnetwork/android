@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Δεν είναι ακόμη δυνατή η επεξεργασία εδώ</string>
     <string name="bot_file_changed">Άλλαξε %1$s</string>
     <string name="bot_file_changed_by">Άλλαξε %1$s από %2$s</string>
+    <string name="bot_file_changed_by_on">Άλλαξε %1$s από %2$s στη συσκευή %3$s</string>
+    <string name="bot_file_changed_now">Άλλαξε μόλις τώρα</string>
+    <string name="bot_file_changed_now_by">Άλλαξε μόλις τώρα από %1$s</string>
+    <string name="bot_file_changed_now_by_on">Άλλαξε μόλις τώρα από %1$s στη συσκευή %2$s</string>
+    <string name="bot_file_changed_now_you">Άλλαξε μόλις τώρα από εσάς</string>
+    <string name="bot_file_changed_now_you_on">Άλλαξε μόλις τώρα από εσάς στη συσκευή %1$s</string>
+    <string name="bot_file_changed_you">Άλλαξε %1$s από εσάς</string>
+    <string name="bot_file_changed_you_on">Άλλαξε %1$s από εσάς στη συσκευή %2$s</string>
     <string name="bot_file_conflict">Άλλαξε κατά την επεξεργασία</string>
     <string name="bot_file_copy">Αποθήκευση της δικής μου ως αντιγράφου</string>
     <string name="bot_file_copy_line">Η δική σας έκδοση μπαίνει σε νέο αρχείο δίπλα. Η άλλη μένει.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Ένας πράκτορας θέλει να αλλάξει αυτό το αρχείο</string>
     <string name="bot_file_warning">Τα αρχεία που εξάγονται δεν προστατεύονται πλέον από το URnetwork.</string>
     <string name="bot_file_which">Ποιο αρχείο;</string>
+    <string name="bot_file_why_mail">%1$s: «%2$s» στις %3$s</string>
+    <string name="bot_file_why_mail_you">Γράψατε «%1$s» στις %2$s</string>
     <string name="bot_file_yours">Η έκδοσή σας</string>
     <string name="bot_harness_strength_explanation">Περισσότερη δομή για μικρότερα μοντέλα, λιγότερη για ισχυρά.</string>
     <string name="bot_harness_strong">Ισχυρό περιβάλλον εκτέλεσης</string>
@@ -1881,6 +1891,30 @@
     <string name="burner_rotate_stop_now">Διακοπή της παλιάς διεύθυνσης τώρα</string>
     <string name="burner_rotate_update_site">Αλλάξτε τη διεύθυνσή σας σε αυτόν τον ιστότοπο</string>
     <string name="burner_rotate_update_sites">Αλλάξτε τη διεύθυνσή σας σε αυτούς τους ιστότοπους</string>
+    <string name="burner_rule_after">Έπειτα ελέγχει μία φορά την ημέρα και δεν ξαναρωτά. Μπορείτε να τον απενεργοποιήσετε οποτεδήποτε.</string>
+    <string name="burner_rule_by">Ο κανόνας σας: %1$s</string>
+    <string name="burner_rule_changed">Οι λίστες σας άλλαξαν. Δείτε τις ξανά πριν από την ενεργοποίηση.</string>
+    <string name="burner_rule_checking">Έλεγχος της αλληλογραφίας σας: %1$d από %2$d</string>
+    <string name="burner_rule_failed">Αυτό δεν λειτούργησε. Δοκιμάστε ξανά.</string>
+    <string name="burner_rule_filter">Από κανόνα</string>
+    <string name="burner_rule_get_model">Λήψη μοντέλου για αυτή τη συσκευή</string>
+    <string name="burner_rule_keep">Διατήρηση αυτής της λίστας</string>
+    <string name="burner_rule_kept">Διατηρείτε αυτή τη λίστα</string>
+    <string name="burner_rule_last_run">Τελευταίος έλεγχος: %1$s</string>
+    <string name="burner_rule_leave">Κατάργηση εγγραφής από αυτή τη λίστα</string>
+    <string name="burner_rule_let">Να αποφασίζει ο κανόνας</string>
+    <string name="burner_rule_model_unread">Δεν ήταν δυνατό να ελεγχθεί αν τα μοντέλα AI μπορούν να εκτελεστούν σε αυτή τη συσκευή.</string>
+    <string name="burner_rule_never">Δεν αγγίζει ποτέ αλληλογραφία από ανθρώπους, αποδείξεις, κωδικούς σύνδεσης, κατηγορίες ή ομάδες.</string>
+    <string name="burner_rule_no_model">Αυτή η συσκευή δεν μπορεί να εκτελέσει μοντέλο. Ενεργοποιήστε τον κανόνα από μια συσκευή σας που μπορεί.</string>
+    <string name="burner_rule_no_model_on">Ο κανόνας δεν εκτελείται σε αυτή τη συσκευή. Εκτελείται στις άλλες συσκευές σας.</string>
+    <string name="burner_rule_none_today">Δεν υπάρχει λίστα για αποχώρηση σήμερα.</string>
+    <string name="burner_rule_preview_line">Αφαιρέστε όσες θέλετε να κρατήσετε.</string>
+    <string name="burner_rule_preview_title">Λίστες από τις οποίες θα αποχωρούσε σήμερα</string>
+    <string name="burner_rule_private">Αποφασίζει ένα μοντέλο στη δική σας συσκευή. Τίποτα από την αλληλογραφία σας δεν φεύγει από τη συσκευή γι’ αυτό.</string>
+    <string name="burner_rule_see_lists">Προβολή λιστών</string>
+    <string name="burner_rule_unopened_lists">Κατάργηση εγγραφής από λίστες που δεν ανοίγω ποτέ</string>
+    <string name="burner_rule_unopened_lists_line">Λίστες που σας έστειλαν τουλάχιστον %1$d email σε %2$d ημέρες και δεν ανοίξατε κανένα. Το πολύ %3$d την ημέρα.</string>
+    <string name="burner_rules">Κανόνες</string>
     <string name="burner_search_all">Αναζήτηση σε όλα τα εισερχόμενα</string>
     <string name="burner_search_close_match">Κοντινή αντιστοιχία</string>
     <string name="burner_search_device_offline">Η συσκευή %1$s είναι εκτός σύνδεσης</string>
@@ -3577,6 +3611,7 @@
     <string name="models_unread">Δεν ήταν δυνατή η ανάγνωση των μοντέλων.</string>
     <string name="models_unreadable">Αυτές οι ρυθμίσεις δεν διαβάζονται, οπότε δεν επιτρέπεται κανένα μοντέλο.</string>
     <string name="models_unsigned">Δεν εγγυάται γι\' αυτό καμία υπογεγραμμένη πηγή</string>
+    <string name="monthly">Μηνιαία</string>
     <string name="multiple_ips">Πολλαπλές IP</string>
     <string name="multiplier">Πολλαπλασιαστής</string>
     <string name="name_label">Όνομα</string>
@@ -3851,6 +3886,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/μήνα · χρέωση μία φορά τον χρόνο</string>
     <string name="plan_offer">Προαιρετική εργασία</string>
     <string name="plan_other">Άλλη απάντηση</string>
+    <string name="plan_own_storage">Οι ρυθμίσεις και τα αρχεία αυτού του δικτύου βρίσκονται στις δικές σας συσκευές. Αυτό το πρόγραμμα τα χρειάζεται στο URnetwork και η μετακίνησή τους δεν είναι ακόμη δυνατή.</string>
     <string name="plan_price_per_month">%1$s/μήνα</string>
     <string name="plan_price_per_year">%1$s/έτος</string>
     <string name="plan_recommended">Προτείνεται</string>
@@ -4780,6 +4816,8 @@
     <string name="site_payment_error_plan_unavailable">Αυτό το πρόγραμμα δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="site_save_your_seedphrase">Αποθηκεύστε τη seedphrase σας</string>
     <string name="site_sub_cancel">Ακύρωση συνδρομής</string>
+    <string name="site_sub_ends_on">Λήγει στις %1$s</string>
+    <string name="site_sub_renews_on">Ανανεώνεται στις %1$s</string>
     <string name="skills_an_hour">%1$s ανά ώρα</string>
     <string name="skills_before">ήταν %1$s</string>
     <string name="skills_binary">Δυαδικό αρχείο</string>
@@ -5390,6 +5428,7 @@
     <string name="team_own_role_addresses">Χώρος για %1$s συσκευές</string>
     <string name="team_own_role_addresses_about">Οι συσκευές με αυτόν τον ρόλο παίρνουν διεύθυνση από αυτό το εύρος. Δεν αποδεικνύει τον ρόλο και δεν δίνει πρόσβαση.</string>
     <string name="team_own_role_devices">Για συσκευές</string>
+    <string name="team_own_role_for_one">Ένας ρόλος είναι για άτομα, για συσκευές ή και για τα δύο.</string>
     <string name="team_own_role_halves">Όποιος προστίθεται στον ρόλο αποκτά αμέσως την πρόσβασή του. Τα δικαιώματα τα αποκτά μόνο όταν υπογράψουν ιδιοκτήτες και διαχειριστές.</string>
     <string name="team_own_role_has_rights">Πρώτα αφαιρέστε τα δικαιώματα από όλους όσοι τα έχουν.</string>
     <string name="team_own_role_name_bad">Ένας ρόλος δεν μπορεί να έχει αυτό το όνομα.</string>
@@ -5403,6 +5442,7 @@
     <string name="team_own_roles_turn_on">Ενεργοποίηση δικών της ρόλων για την ομάδα;</string>
     <string name="team_own_roles_turn_on_about">Αυτό δεν μπορεί να απενεργοποιηθεί ξανά.</string>
     <string name="team_own_roles_turn_on_devices">Αυτές οι συσκευές μένουν σε παύση μέχρι να ενημερωθούν</string>
+    <string name="team_own_roles_turn_on_more">Μπαίνουν σε παύση περισσότερες συσκευές από όσες εμφανίζονται εδώ.</string>
     <string name="team_own_roles_turn_on_removals">Μέχρι τότε, αυτές οι συσκευές δεν μαθαίνουν ποιος αφαιρέθηκε από την ομάδα.</string>
     <string name="team_people">Άτομα</string>
     <string name="team_people_empty">Δεν υπάρχουν άτομα για εμφάνιση</string>
@@ -5421,7 +5461,27 @@
     <string name="team_people_signed_role">Υπογεγραμμένος ρόλος</string>
     <string name="team_people_you">Εσείς</string>
     <string name="team_person_no_email">Χωρίς διεύθυνση email</string>
+    <string name="team_plan_becomes_team">Το δίκτυο παραμένει ομάδα για πάντα, ακόμη κι όταν λήξει το πρόγραμμά του.</string>
+    <string name="team_plan_buy">Αγορά του προγράμματος Team</string>
+    <string name="team_plan_failed">Δεν ήταν δυνατή η ανάγνωση του προγράμματος Team.</string>
+    <string name="team_plan_first_seats">Οι πρώτες θέσεις μαζί: %1$d</string>
+    <string name="team_plan_from_before">Αυτό το πρόγραμμα είναι παλαιότερο από την πώληση θέσεων. Η τιμή του ακολουθεί τα άτομα της ομάδας.</string>
+    <string name="team_plan_further_seat">Κάθε επιπλέον θέση</string>
+    <string name="team_plan_in_store">Το κατάστημα χρεώνει αυτές τις θέσεις. Λήγουν μαζί με τη συνδρομή του.</string>
+    <string name="team_plan_info">Σχετικά με το πρόγραμμα Team</string>
+    <string name="team_plan_least">Δεν μπορούν να αφαιρεθούν άλλες θέσεις. Οι υπόλοιπες χρησιμοποιούνται ή ανήκουν στο πρόγραμμα.</string>
+    <string name="team_plan_none">Αυτή η ομάδα δεν έχει πρόγραμμα. Ισχύουν τα όρια του Community.</string>
+    <string name="team_plan_on_web">Περισσότερες θέσεις πωλούνται στο ur.io.</string>
+    <string name="team_plan_other_team">Έχετε ήδη κάνει ομάδα ένα άλλο δίκτυο. Κάθε άτομο μπορεί να το κάνει μία φορά.</string>
+    <string name="team_plan_payment_due">Η τελευταία πληρωμή απέτυχε. Ενημερώστε τον τρόπο πληρωμής για να αλλάξετε τις θέσεις.</string>
+    <string name="team_plan_pro_beside">Το UR Pro σας συνεχίζεται και δεν πιστώνεται. Τερματίστε το μόλις ενεργοποιηθεί το πρόγραμμα Team, αλλιώς πληρώνετε και τα δύο.</string>
+    <string name="team_plan_pro_ends">Το UR Pro σας λήγει. Ο αχρησιμοποίητος χρόνος του, %1$s, αφαιρείται από τον επόμενο λογαριασμό του Team.</string>
+    <string name="team_plan_pro_ends_no_amount">Το UR Pro σας λήγει. Ο αχρησιμοποίητος χρόνος του αφαιρείται από τον επόμενο λογαριασμό του Team.</string>
+    <string name="team_plan_pro_goes_on">Ο αχρησιμοποίητος χρόνος του UR Pro σας, %1$s, αφαιρείται από τον επόμενο λογαριασμό του Team. Η Apple συνεχίζει να το χρεώνει μέχρι να το τερματίσετε στις συνδρομές σας στην Apple.</string>
     <string name="team_plan_services">Σχεδιάστε το μαζί μας</string>
+    <string name="team_plan_transfer_billed">Όταν εξαντληθούν τα δεδομένα της ομάδας για τον μήνα, η μεταφορά συνεχίζεται με %1$s ανά TiB.</string>
+    <string name="team_plan_transfer_stops">Όταν εξαντληθούν τα δεδομένα της ομάδας για τον μήνα, η μεταφορά σταματά μέχρι τον επόμενο μήνα.</string>
+    <string name="team_plan_transfer_stops_month">Όταν εξαντληθούν τα δεδομένα της ομάδας για τον μήνα, η μεταφορά σταματά μέχρι τον επόμενο μήνα. Με το μηνιαίο πρόγραμμα συνεχίζεται με %1$s ανά TiB.</string>
     <string name="team_provider_connect">Σύνδεση παρόχου</string>
     <string name="team_provider_issuer">URL εκδότη</string>
     <string name="team_provider_none">Δεν έχει συνδεθεί πάροχος</string>
@@ -5486,6 +5546,7 @@
     <string name="team_role_no_rules">Κανένας κανόνας δεν δίνει εδώ πρόσβαση σε κάτι.</string>
     <string name="team_role_not_in_force">Ισχύει μόλις αποθηκευτεί ξανά η πολιτική</string>
     <string name="team_role_not_in_team">Δεν είναι στην ομάδα</string>
+    <string name="team_role_not_let_in">Κανείς δεν έχει δεχτεί ακόμη αυτό το άτομο στην ομάδα, γι’ αυτό ο ρόλος του δεν μπορεί να αλλάξει.</string>
     <string name="team_role_people">Ποιος έχει αυτόν τον ρόλο</string>
     <string name="team_role_rule_number">Κανόνας %1$s</string>
     <string name="team_role_rule_request">Μόνο αφού κάποιος εγκρίνει ένα αίτημα</string>
@@ -5672,9 +5733,29 @@
     <string name="team_rules_why_shared">Ο κανόνας ανοίγει αυτή τη θύρα μόνο όσο η συσκευή μοιράζεται μια υπηρεσία σε αυτή, και αυτή η συσκευή δεν μπορεί να δει αν το κάνει.</string>
     <string name="team_scope_all">Τα πάντα</string>
     <string name="team_scope_policy">Κανόνες πρόσβασης</string>
+    <string name="team_seat_waiting">Περιμένει θέση</string>
     <string name="team_seat_waiting_self">Όλες οι θέσεις της ομάδας είναι πιασμένες. Αποκτάτε πρόσβαση μόλις ελευθερωθεί ή προστεθεί μία.</string>
+    <string name="team_seats_add">Προσθήκη θέσεων</string>
+    <string name="team_seats_after">Θέσεις μετά την αλλαγή: %1$d</string>
+    <string name="team_seats_busy">Μια άλλη αλλαγή θέσεων είναι ακόμη σε εξέλιξη. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="team_seats_changed">Οι θέσεις ή η τιμή τους άλλαξαν. Ελέγξτε τις και συνεχίστε.</string>
+    <string name="team_seats_charge_now">Χρέωση τώρα: %1$s</string>
+    <string name="team_seats_for_waiting">Προσθήκη θέσεων για όσους περιμένουν</string>
+    <string name="team_seats_from">Θέσεις από %1$s: %2$d</string>
     <string name="team_seats_full">Όλες οι θέσεις είναι πιασμένες. Όποιος αποδεχτεί την πρόσκληση περιμένει μέχρι να ελευθερωθεί ή να προστεθεί μία.</string>
+    <string name="team_seats_in_use">Θέσεις σε χρήση: %1$d. Αφαιρέστε πρώτα ένα άτομο.</string>
+    <string name="team_seats_no_charge">Δεν χρεώνεται τίποτα τώρα.</string>
+    <string name="team_seats_now">Θέσεις τώρα: %1$d</string>
+    <string name="team_seats_pay">Πληρωμή %1$s</string>
+    <string name="team_seats_refused">Η κάρτα απορρίφθηκε. Δεν χρεώθηκε τίποτα και οι θέσεις μένουν ως έχουν.</string>
+    <string name="team_seats_remove">Αφαίρεση θέσεων</string>
+    <string name="team_seats_renewal">Από %1$s χρεώνονται μαζί με το πρόγραμμα.</string>
+    <string name="team_seats_stay">Οι θέσεις που αφαιρείτε μένουν μέχρι %1$s. Δεν γίνεται επιστροφή χρημάτων.</string>
+    <string name="team_seats_title">Θέσεις</string>
+    <string name="team_seats_too_few">Λιγότερες απαιτούμενες θέσεις: %1$d</string>
+    <string name="team_seats_too_many">Ένα πρόγραμμα δεν μπορεί να έχει τόσες θέσεις.</string>
     <string name="team_seats_used">%1$d από %2$d θέσεις σε χρήση</string>
+    <string name="team_seats_waiting">Περιμένουν θέση: %1$d</string>
     <string name="team_secret_once">Αντιγράψτε το τώρα. Εμφανίζεται μόνο μία φορά.</string>
     <string name="team_sign">Υπογραφή</string>
     <string name="team_sign_all_admins">Μετά από αυτό, κάθε επόμενη αλλαγή των διαχειριστών θα έπρεπε να την υπογράφουν όλοι οι διαχειριστές. Τότε κανείς τους δεν θα μπορούσε να αφαιρεθεί, γι’ αυτό δεν μπορεί να υπογραφεί.</string>
@@ -5688,6 +5769,7 @@
     <string name="team_sign_superseded">Περιμένει μια νεότερη αλλαγή. Υπογράψτε εκείνη.</string>
     <string name="team_sign_waits">Το υπογράψατε. Ισχύει μόλις υπογράψουν και αρκετοί άλλοι διαχειριστές.</string>
     <string name="team_standing">Αυτό το δίκτυο είναι πλέον ομάδα. Συνδεθείτε ξανά για να δείτε τα άτομα και τις ρυθμίσεις του.</string>
+    <string name="team_storage_first">Μια ομάδα έχει τις ρυθμίσεις, τα μηνύματα, τις συνεδρίες και τα αρχεία της στο URnetwork. Τα δικά σας βρίσκονται τώρα στις δικές σας συσκευές. Πρώτα μετακινούνται οι ρυθμίσεις σας, και δεν πληρώνετε τίποτα πριν φτάσουν.</string>
     <string name="team_switch_effect">Έτσι αποσυνδέεστε από το %1$s σε αυτή τη συσκευή. Μπορείτε να επιστρέψετε.</string>
     <string name="team_sync">Συγχρονισμός καταλόγου</string>
     <string name="team_sync_new_token">Δημιουργία νέου διακριτικού</string>
@@ -6101,6 +6183,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Η μέθοδος σύνδεσης X προστέθηκε</string>
     <string name="x_sign_in_unavailable">Η σύνδεση με X δεν είναι ακόμα διαθέσιμη. Δοκιμάστε άλλον τρόπο σύνδεσης.</string>
+    <string name="yearly">Ετήσια</string>
     <string name="yes">Ναι</string>
     <string name="you_get_free_data_every_day">Λαμβάνετε δωρεάν δεδομένα κάθε μέρα.</string>
     <string name="you_re_premium">Είστε premium.</string>
@@ -6136,6 +6219,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d ακόμη απάντηση</item>
         <item quantity="other">+%1$d ακόμη απαντήσεις</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">%1$d ακόμη από διαγραμμένα email</item>
+        <item quantity="other">%1$d ακόμη από διαγραμμένα email</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d πράκτορας</item>
@@ -6200,6 +6287,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">%1$d άτομο</item>
         <item quantity="other">%1$d άτομα</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Κατάργηση εγγραφής από %1$d λίστα</item>
+        <item quantity="other">Κατάργηση εγγραφής από %1$d λίστες</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d email, το τελευταίο %2$s</item>
+        <item quantity="other">%1$d email, το τελευταίο %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d σήμερα</item>
+        <item quantity="other">%1$d σήμερα</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Ενεργοποίηση και αποχώρηση από %1$d λίστα</item>
+        <item quantity="other">Ενεργοποίηση και αποχώρηση από %1$d λίστες</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d ενεργός</item>
+        <item quantity="other">%1$d ενεργοί</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d ιστότοπος</item>

@@ -7,9 +7,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -69,6 +71,11 @@ internal fun MailToolsScreen(
     val page = viewModel.tools
     val host by viewModel.hostState.collectAsState()
     LaunchedEffect(page.holder, address, groupRepoId) { page.controller?.show(address, groupRepoId) }
+    // a rule was turned on or off on its page meanwhile
+    LifecycleResumeEffect(page.holder) {
+        page.controller?.countRules()
+        onPauseOrDispose {}
+    }
     val actions = remember(viewModel, open) {
         object : MailToolsActions {
             override fun refresh() {
@@ -223,7 +230,15 @@ private fun KitColumnScope.senders(ui: MailToolsUi, actions: MailToolsActions, o
             },
             onClick = if (body == KitBody.Content) ({ open(BurnerRoute.Cleanup()) }) else null,
         )
-        KitRow(title = stringResource(R.string.burner_cleanup_history), end = KitEnd.Go(), onClick = { open(BurnerRoute.Blocked) })
+        KitRow(title = stringResource(R.string.burner_cleanup_history), end = KitEnd.Go(), onClick = { open(BurnerRoute.Blocked()) })
+        if (ui.canRule) {
+            KitRow(
+                title = stringResource(R.string.burner_rules),
+                supporting = if (ui.rulesOnCount == 0) null else pluralStringResource(R.plurals.burner_rules_on, ui.rulesOnCount, ui.rulesOnCount),
+                end = KitEnd.Go(),
+                onClick = { open(BurnerRoute.Rules) },
+            )
+        }
         KitRow(
             title = stringResource(R.string.burner_mail_tools_unsubscribe),
             supporting = stringResource(R.string.burner_cleanup_from_list),

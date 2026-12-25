@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Bado haiwezi kuhaririwa hapa</string>
     <string name="bot_file_changed">Ilibadilishwa %1$s</string>
     <string name="bot_file_changed_by">Ilibadilishwa %1$s na %2$s</string>
+    <string name="bot_file_changed_by_on">Ilibadilishwa %1$s na %2$s kwenye %3$s</string>
+    <string name="bot_file_changed_now">Imebadilishwa sasa hivi</string>
+    <string name="bot_file_changed_now_by">Imebadilishwa sasa hivi na %1$s</string>
+    <string name="bot_file_changed_now_by_on">Imebadilishwa sasa hivi na %1$s kwenye %2$s</string>
+    <string name="bot_file_changed_now_you">Umebadilisha sasa hivi</string>
+    <string name="bot_file_changed_now_you_on">Umebadilisha sasa hivi kwenye %1$s</string>
+    <string name="bot_file_changed_you">Ulibadilisha %1$s</string>
+    <string name="bot_file_changed_you_on">Ulibadilisha %1$s kwenye %2$s</string>
     <string name="bot_file_conflict">Faili ilibadilika ulipokuwa ukihariri</string>
     <string name="bot_file_copy">Hifadhi toleo langu kama nakala</string>
     <string name="bot_file_copy_line">Toleo lako linawekwa kwenye faili jipya kando yake. Toleo jingine linabaki.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Wakala anataka kubadilisha faili hii</string>
     <string name="bot_file_warning">Faili zilizohamishwa hazilindwi tena na URnetwork.</string>
     <string name="bot_file_which">Faili gani?</string>
+    <string name="bot_file_why_mail">%1$s aliandika “%2$s” tarehe %3$s</string>
+    <string name="bot_file_why_mail_you">Uliandika “%1$s” tarehe %2$s</string>
     <string name="bot_file_yours">Toleo lako</string>
     <string name="bot_harness_strength_explanation">Muundo zaidi kwa miundo midogo, na kidogo kwa yenye nguvu.</string>
     <string name="bot_harness_strong">Mazingira thabiti ya utekelezaji</string>
@@ -1881,6 +1891,30 @@
     <string name="burner_rotate_stop_now">Simamisha anwani ya zamani sasa</string>
     <string name="burner_rotate_update_site">Badilisha anwani yako kwenye tovuti hii</string>
     <string name="burner_rotate_update_sites">Badilisha anwani yako kwenye tovuti hizi</string>
+    <string name="burner_rule_after">Baada ya hapo hukagua mara moja kwa siku na haiulizi tena. Unaweza kuizima wakati wowote.</string>
+    <string name="burner_rule_by">Sheria yako: %1$s</string>
+    <string name="burner_rule_changed">Orodha zako zimebadilika. Tazama tena kabla ya kuiwasha.</string>
+    <string name="burner_rule_checking">Inapitia barua pepe zako: %1$d kati ya %2$d</string>
+    <string name="burner_rule_failed">Haikufaulu. Jaribu tena.</string>
+    <string name="burner_rule_filter">Kwa sheria</string>
+    <string name="burner_rule_get_model">Pakua modeli kwa ajili ya kifaa hiki</string>
+    <string name="burner_rule_keep">Baki na orodha hii</string>
+    <string name="burner_rule_kept">Unabaki na orodha hii</string>
+    <string name="burner_rule_last_run">Ukaguzi wa mwisho: %1$s</string>
+    <string name="burner_rule_leave">Jiondoe kwenye orodha hii</string>
+    <string name="burner_rule_let">Acha sheria iamue</string>
+    <string name="burner_rule_model_unread">Haikuwezekana kuangalia kama modeli za AI zinaweza kufanya kazi kwenye kifaa hiki.</string>
+    <string name="burner_rule_never">Haigusi kamwe barua pepe za watu, risiti, misimbo ya kuingia, aina au vikundi.</string>
+    <string name="burner_rule_no_model">Kifaa hiki hakiwezi kuendesha modeli. Washa sheria kutoka kwenye mojawapo ya vifaa vyako kinachoweza.</string>
+    <string name="burner_rule_no_model_on">Sheria haifanyi kazi kwenye kifaa hiki. Inafanya kazi kwenye vifaa vyako vingine.</string>
+    <string name="burner_rule_none_today">Hakuna orodha ya kuondoka leo.</string>
+    <string name="burner_rule_preview_line">Toa zile unazotaka kubaki nazo.</string>
+    <string name="burner_rule_preview_title">Orodha ambazo ingeondoka leo</string>
+    <string name="burner_rule_private">Modeli iliyo kwenye kifaa chako mwenyewe ndiyo huamua. Hakuna chochote cha barua pepe zako kinachotoka kwenye kifaa kwa ajili ya hili.</string>
+    <string name="burner_rule_see_lists">Tazama orodha</string>
+    <string name="burner_rule_unopened_lists">Niondoe kwenye orodha ambazo sizifungui kamwe</string>
+    <string name="burner_rule_unopened_lists_line">Orodha zilizokutumia angalau barua pepe %1$d ndani ya siku %2$d na hukufungua hata moja. Zisizozidi %3$d kwa siku.</string>
+    <string name="burner_rules">Sheria</string>
     <string name="burner_search_all">Tafuta katika vikasha vyote</string>
     <string name="burner_search_close_match">Inakaribiana</string>
     <string name="burner_search_device_offline">%1$s hakijaunganishwa</string>
@@ -3577,6 +3611,7 @@
     <string name="models_unread">Modeli hazikuweza kusomwa.</string>
     <string name="models_unreadable">Mipangilio hii haikuweza kusomwa, kwa hiyo hakuna modeli inayoruhusiwa.</string>
     <string name="models_unsigned">Haijathibitishwa na chanzo kilichotiwa sahihi</string>
+    <string name="monthly">Kila mwezi</string>
     <string name="multiple_ips">IP nyingi</string>
     <string name="multiplier">Vizidishi</string>
     <string name="name_label">Jina</string>
@@ -3851,6 +3886,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mwezi · hulipwa mara moja kwa mwaka</string>
     <string name="plan_offer">Kazi ya hiari</string>
     <string name="plan_other">Nyingine</string>
+    <string name="plan_own_storage">Mipangilio na faili za mtandao huu ziko kwenye vifaa vyako mwenyewe. Mpango huu unahitaji ziwe kwa URnetwork, na bado haiwezekani kuzihamisha.</string>
     <string name="plan_price_per_month">%1$s/mwezi</string>
     <string name="plan_price_per_year">%1$s/mwaka</string>
     <string name="plan_recommended">Inapendekezwa</string>
@@ -4780,6 +4816,8 @@
     <string name="site_payment_error_plan_unavailable">Mpango huu haupatikani kwa sasa. Jaribu tena baadaye.</string>
     <string name="site_save_your_seedphrase">Hifadhi seedphrase yako</string>
     <string name="site_sub_cancel">Ghairi usajili</string>
+    <string name="site_sub_ends_on">Itaisha %1$s</string>
+    <string name="site_sub_renews_on">Itasasishwa %1$s</string>
     <string name="skills_an_hour">%1$s kwa saa</string>
     <string name="skills_before">ilikuwa %1$s</string>
     <string name="skills_binary">Faili ya jozi</string>
@@ -5390,6 +5428,7 @@
     <string name="team_own_role_addresses">Nafasi ya vifaa %1$s</string>
     <string name="team_own_role_addresses_about">Vifaa vyenye jukumu hili hupata anwani kutoka masafa haya. Haithibitishi jukumu na haitoi ufikiaji.</string>
     <string name="team_own_role_devices">Kwa vifaa</string>
+    <string name="team_own_role_for_one">Jukumu ni kwa watu, kwa vifaa au kwa vyote viwili.</string>
     <string name="team_own_role_halves">Mtu anayeongezwa kwenye jukumu hupata ufikiaji wake mara moja. Hupata haki zake wamiliki na wasimamizi wakishatia saini tu.</string>
     <string name="team_own_role_has_rights">Kwanza waondolee haki wote walio nazo.</string>
     <string name="team_own_role_name_bad">Jukumu haliwezi kuwa na jina hili.</string>
@@ -5403,6 +5442,7 @@
     <string name="team_own_roles_turn_on">Ungependa kuwasha majukumu ya timu yenyewe?</string>
     <string name="team_own_roles_turn_on_about">Hili haliwezi kuzimwa tena.</string>
     <string name="team_own_roles_turn_on_devices">Vifaa hivi vinasitishwa hadi visasishwe</string>
+    <string name="team_own_roles_turn_on_more">Vifaa vingine zaidi ya vilivyoorodheshwa hapa pia vitasitishwa.</string>
     <string name="team_own_roles_turn_on_removals">Hadi wakati huo, vifaa hivi havijui ni nani aliyeondolewa kwenye timu.</string>
     <string name="team_people">Watu</string>
     <string name="team_people_empty">Hakuna watu wa kuonyesha</string>
@@ -5421,7 +5461,27 @@
     <string name="team_people_signed_role">Jukumu lililotiwa saini</string>
     <string name="team_people_you">Wewe</string>
     <string name="team_person_no_email">Hakuna barua pepe</string>
+    <string name="team_plan_becomes_team">Mtandao unabaki kuwa timu daima, hata mpango wake unapoisha.</string>
+    <string name="team_plan_buy">Nunua mpango wa Team</string>
+    <string name="team_plan_failed">Mpango wa Team haukuweza kusomwa.</string>
+    <string name="team_plan_first_seats">Nafasi %1$d za kwanza kwa pamoja</string>
+    <string name="team_plan_from_before">Mpango huu ni wa kabla ya nafasi kuuzwa. Bei yake inafuata idadi ya watu kwenye timu.</string>
+    <string name="team_plan_further_seat">Kila nafasi ya ziada</string>
+    <string name="team_plan_in_store">Duka linatoza nafasi hizi. Zinaisha pamoja na usajili wake.</string>
+    <string name="team_plan_info">Kuhusu mpango wa Team</string>
+    <string name="team_plan_least">Hakuna nafasi zaidi zinazoweza kuondolewa. Zilizobaki zinatumika au ni sehemu ya mpango.</string>
+    <string name="team_plan_none">Timu hii haina mpango. Ina viwango vya Community.</string>
+    <string name="team_plan_on_web">Nafasi za ziada zinauzwa kwenye ur.io.</string>
+    <string name="team_plan_other_team">Tayari umegeuza mtandao mwingine kuwa timu. Mtu anaweza kufanya hivi mara moja.</string>
+    <string name="team_plan_payment_due">Malipo ya mwisho hayakufaulu. Sasisha njia ya malipo ili ubadilishe nafasi.</string>
+    <string name="team_plan_pro_beside">UR Pro yako inaendelea na haiwekwi kama salio. Ikomeshe mpango wa Team ukishawashwa, la sivyo utalipia zote mbili.</string>
+    <string name="team_plan_pro_ends">UR Pro yako inaisha. Muda ambao haujatumika, %1$s, unapunguzwa kwenye bili yako ijayo ya Team.</string>
+    <string name="team_plan_pro_ends_no_amount">UR Pro yako inaisha. Muda ambao haujatumika unapunguzwa kwenye bili yako ijayo ya Team.</string>
+    <string name="team_plan_pro_goes_on">Muda ambao haujatumika wa UR Pro yako, %1$s, unapunguzwa kwenye bili yako ijayo ya Team. Apple inaendelea kuitoza hadi uikomeshe kwenye usajili wako wa Apple.</string>
     <string name="team_plan_services">Panga pamoja nasi</string>
+    <string name="team_plan_transfer_billed">Data ya timu ya mwezi ikiisha, uhamishaji unaendelea kwa %1$s kwa kila TiB.</string>
+    <string name="team_plan_transfer_stops">Data ya timu ya mwezi ikiisha, uhamishaji unasimama hadi mwezi unaofuata.</string>
+    <string name="team_plan_transfer_stops_month">Data ya timu ya mwezi ikiisha, uhamishaji unasimama hadi mwezi unaofuata. Kwa mpango wa kila mwezi unaendelea, kwa %1$s kwa kila TiB.</string>
     <string name="team_provider_connect">Unganisha mtoa huduma</string>
     <string name="team_provider_issuer">URL ya mtoaji</string>
     <string name="team_provider_none">Hakuna mtoa huduma aliyeunganishwa</string>
@@ -5486,6 +5546,7 @@
     <string name="team_role_no_rules">Hakuna kanuni inayotoa ufikiaji wa chochote hapa.</string>
     <string name="team_role_not_in_force">Itatumika sera ikihifadhiwa tena</string>
     <string name="team_role_not_in_team">Hayupo katika timu</string>
+    <string name="team_role_not_let_in">Bado hakuna aliyemruhusu kuingia kwenye timu, kwa hiyo jukumu lake haliwezi kubadilishwa.</string>
     <string name="team_role_people">Nani ana jukumu hili</string>
     <string name="team_role_rule_number">Kanuni %1$s</string>
     <string name="team_role_rule_request">Baada tu ya mtu kuidhinisha ombi</string>
@@ -5672,9 +5733,29 @@
     <string name="team_rules_why_shared">Kanuni inafungua lango hili wakati tu kifaa hicho kinashiriki huduma hapo, na kifaa hiki hakiwezi kuona kama kinafanya hivyo.</string>
     <string name="team_scope_all">Kila kitu</string>
     <string name="team_scope_policy">Kanuni za ufikiaji</string>
+    <string name="team_seat_waiting">Anasubiri nafasi</string>
     <string name="team_seat_waiting_self">Nafasi zote za timu zimejaa. Utapata ufikiaji nafasi ikipatikana au ikiongezwa.</string>
+    <string name="team_seats_add">Ongeza nafasi</string>
+    <string name="team_seats_after">Nafasi baada ya badiliko: %1$d</string>
+    <string name="team_seats_busy">Badiliko lingine la nafasi bado linaendelea. Jaribu tena baada ya muda mfupi.</string>
+    <string name="team_seats_changed">Nafasi au bei yake imebadilika. Kagua, kisha uendelee.</string>
+    <string name="team_seats_charge_now">Inatozwa sasa: %1$s</string>
+    <string name="team_seats_for_waiting">Ongeza nafasi kwa wote wanaosubiri</string>
+    <string name="team_seats_from">Nafasi kuanzia %1$s: %2$d</string>
     <string name="team_seats_full">Nafasi zote zimejaa. Anayekubali mwaliko anasubiri hadi nafasi ipatikane au iongezwe.</string>
+    <string name="team_seats_in_use">Nafasi zinazotumika: %1$d. Ondoa mtu kwanza.</string>
+    <string name="team_seats_no_charge">Hakuna kinachotozwa sasa.</string>
+    <string name="team_seats_now">Nafasi sasa: %1$d</string>
+    <string name="team_seats_pay">Lipa %1$s</string>
+    <string name="team_seats_refused">Kadi ilikataliwa. Hakuna kilichotozwa, na nafasi zinabaki kama zilivyo.</string>
+    <string name="team_seats_remove">Ondoa nafasi</string>
+    <string name="team_seats_renewal">Kuanzia %1$s, zinatozwa pamoja na mpango.</string>
+    <string name="team_seats_stay">Nafasi zilizoondolewa zinabaki hadi %1$s. Hakuna kinachorejeshwa.</string>
+    <string name="team_seats_title">Nafasi</string>
+    <string name="team_seats_too_few">Idadi ndogo zaidi ya nafasi: %1$d</string>
+    <string name="team_seats_too_many">Mpango hauwezi kuwa na nafasi nyingi hivyo.</string>
     <string name="team_seats_used">Nafasi %1$d kati ya %2$d zimetumika</string>
+    <string name="team_seats_waiting">Wanasubiri nafasi: %1$d</string>
     <string name="team_secret_once">Nakili sasa. Inaonyeshwa mara moja tu.</string>
     <string name="team_sign">Tia saini</string>
     <string name="team_sign_all_admins">Baada ya hili, wasimamizi wote wangepaswa kutia saini kila badiliko la wasimamizi. Hakuna hata mmoja wao angeweza kuondolewa, kwa hiyo hili haliwezi kutiwa saini.</string>
@@ -5688,6 +5769,7 @@
     <string name="team_sign_superseded">Badiliko jipya zaidi linasubiri. Tia saini hilo badala yake.</string>
     <string name="team_sign_waits">Umetia saini. Litaanza kufanya kazi wasimamizi wengine wa kutosha wakitia saini pia.</string>
     <string name="team_standing">Mtandao huu sasa ni timu. Ingia tena ili uone watu na mipangilio yake.</string>
+    <string name="team_storage_first">Timu huweka mipangilio, barua pepe, vipindi na faili zake kwa URnetwork. Zako sasa ziko kwenye vifaa vyako mwenyewe. Mipangilio yako inahamishwa kwanza, na hulipi chochote kabla haijafika.</string>
     <string name="team_switch_effect">Hii itakuondoa kwenye %1$s kwenye kifaa hiki. Unaweza kurudi.</string>
     <string name="team_sync">Usawazishaji wa saraka</string>
     <string name="team_sync_new_token">Tengeneza tokeni mpya</string>
@@ -6101,6 +6183,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Njia ya kuingia ya X imeongezwa</string>
     <string name="x_sign_in_unavailable">Kuingia na X bado hakupatikani. Jaribu njia nyingine ya kuingia.</string>
+    <string name="yearly">Kila mwaka</string>
     <string name="yes">Ndiyo</string>
     <string name="you_get_free_data_every_day">Unapata data bila malipo kila siku.</string>
     <string name="you_re_premium">Wewe ni premium.</string>
@@ -6136,6 +6219,10 @@
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+jibu %1$d zaidi</item>
         <item quantity="other">+majibu %1$d zaidi</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">%1$d zaidi kutoka barua pepe zilizofutwa</item>
+        <item quantity="other">%1$d zaidi kutoka barua pepe zilizofutwa</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">wakala %1$d</item>
@@ -6200,6 +6287,26 @@
     <plurals name="burner_group_people">
         <item quantity="one">Mtu %1$d</item>
         <item quantity="other">Watu %1$d</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Umeondolewa kwenye orodha %1$d</item>
+        <item quantity="other">Umeondolewa kwenye orodha %1$d</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">Barua pepe %1$d, ya mwisho %2$s</item>
+        <item quantity="other">Barua pepe %1$d, ya mwisho %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d leo</item>
+        <item quantity="other">%1$d leo</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Washa na uondoke kwenye orodha %1$d</item>
+        <item quantity="other">Washa na uondoke kwenye orodha %1$d</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d imewashwa</item>
+        <item quantity="other">%1$d zimewashwa</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">Tovuti %1$d</item>

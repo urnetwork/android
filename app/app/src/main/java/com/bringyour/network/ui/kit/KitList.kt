@@ -93,6 +93,12 @@ internal class KitColumnScope(private val list: LazyListScope) {
         list.item(key, contentType = KitBlock.Title) { KitSectionTitle(text, Modifier.padding(top = gap), action) }
     }
 
+    /** A line that folds the cards under it away. The page says which are drawn. */
+    fun fold(text: String, open: Boolean, key: Any, onToggle: () -> Unit) {
+        val gap = gapBefore(KitBlock.Title)
+        list.item(key, contentType = KitBlock.Title) { KitFoldHead(text, open, onToggle, Modifier.padding(top = gap)) }
+    }
+
     /** The few rows a page always has, on one card. */
     fun group(key: Any, content: @Composable () -> Unit) {
         val gap = gapBefore(KitBlock.Card)
@@ -315,6 +321,11 @@ private fun KitSectionHead(title: String, count: Int, open: Boolean, onToggle: (
         KitSectionTitle(text, modifier)
         return
     }
+    KitFoldHead(text, open, onToggle, modifier)
+}
+
+@Composable
+private fun KitFoldHead(text: String, open: Boolean, onToggle: () -> Unit, modifier: Modifier) {
     Row(
         modifier
             .fillMaxWidth()
