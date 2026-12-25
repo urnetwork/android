@@ -143,6 +143,8 @@ internal data class ComposeSent(
     val domains: List<SentDomain> = emptyList(),
     val inside: List<String> = emptyList(),
     val insideDelivered: Boolean = false,
+    // this app sends it, and only while it is open
+    val keepOpen: Boolean = false,
     // it waits for a computer to send it, and can be taken back
     val canCancel: Boolean = false,
     val cancelling: Boolean = false,
@@ -256,6 +258,7 @@ private fun sent(sent: SidecarMailSent) = ComposeSent(
     },
     inside = sdkValues(sent.inside.len(), sent.inside::get) { it },
     insideDelivered = sent.insideDelivered,
+    keepOpen = sent.keepOpen,
     canCancel = sent.canCancel,
     cancelling = sent.cancelling,
     cancelErrorId = sent.cancelErrorId,

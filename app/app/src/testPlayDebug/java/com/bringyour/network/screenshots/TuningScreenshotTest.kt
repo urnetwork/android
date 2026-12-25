@@ -10,6 +10,8 @@ import com.bringyour.network.ui.bot.tuning.StartFoot
 import com.bringyour.network.ui.bot.tuning.StartForm
 import com.bringyour.network.ui.bot.tuning.TuningActions
 import com.bringyour.network.ui.bot.tuning.TuningCarefulUi
+import com.bringyour.network.ui.bot.tuning.TuningDeviceChoice
+import com.bringyour.network.ui.bot.tuning.TuningDeviceUi
 import com.bringyour.network.ui.bot.tuning.TuningFrame
 import com.bringyour.network.ui.bot.tuning.TuningGroupUi
 import com.bringyour.network.ui.bot.tuning.TuningInUseUi
@@ -44,7 +46,7 @@ class TuningScreenshotTest : ScreenshotTest() {
     fun paused() = page(
         "tuning-paused",
         running.copy(
-            state = Sdk.SidecarTuningPaused, pauseId = Sdk.SidecarTuningPauseLimit, canGoOn = true, needsLimit = true, goOnLimitText = "14.5",
+            state = Sdk.SidecarTuningPaused, pauseId = Sdk.SidecarTuningPauseLimit, canForget = true, canGoOn = true, needsLimit = true, goOnLimitText = "14.5",
             progress = running.progress?.copy(used = 8_000_000_000),
         ),
     )
@@ -89,8 +91,39 @@ class TuningScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun sendAfterTheNotice() = page("tuning-send-notice", better.copy(send = send.copy(ownName = "", asksNotice = true)))
 
-    private fun page(name: String, opened: ModelTuningUi?) = draw(name) {
-        TuningFrame(sample, NoTuningActions, opened, NoModelTuningActions, if (opened == null) "" else "r2", onOpen = {}, onBack = {}, openSupport = {})
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anotherComputer() = page("tuning-device", null, sample.copy(devices = devices, device = devices[0]))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun chooseAComputer() = draw("tuning-devices") {
+        Column { KitSheetContent("Runs on") { TuningDeviceChoice(sample.copy(devices = devices, device = devices[0])) {} } }
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anotherComputerDoesNotAnswer() = page(
+        "tuning-device-away",
+        running.copy(
+            device = devices[0].copy(status = Sdk.SidecarHarnessNotAnswering), pausesAway = false,
+            failedAct = Sdk.SidecarTuningActStop, failedReason = Sdk.SidecarTuningUnreachable,
+        ),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun formForAnotherComputer() = draw("tuning-device-form") {
+        val there = ready.copy(device = devices[0], pausesAway = false)
+        Column {
+            KitSheetContent("Tune DeepSeek R2", foot = { StartFoot(there, start, start.limitText, NoModelTuningActions) }) {
+                StartForm(there, start, start.limitText, NoModelTuningActions, SidecarHostState.Online, onLimit = {})
+            }
+        }
+    }
+
+    private fun page(name: String, opened: ModelTuningUi?, list: TuningUi = sample) = draw(name) {
+        TuningFrame(list, NoTuningActions, opened, NoModelTuningActions, if (opened == null) "" else "r2", onOpen = {}, onBack = {}, openSupport = {})
     }
 
     private fun draw(name: String, content: @Composable () -> Unit) {
@@ -100,6 +133,11 @@ class TuningScreenshotTest : ScreenshotTest() {
 
     private companion object {
         val content = PageRead(kitShown("content", "", false))
+        val devices = listOf(
+            TuningDeviceUi("d1", "Studio", Sdk.SidecarHarnessReady),
+            TuningDeviceUi("d2", "Office", Sdk.SidecarHarnessDenied),
+            TuningDeviceUi("d3", "", Sdk.SidecarHarnessNotAnswering),
+        )
         val settings = listOf(
             TuningSettingUi("effort", effort = "medium"),
             TuningSettingUi("parse_gates", on = true),
@@ -126,10 +164,13 @@ class TuningScreenshotTest : ScreenshotTest() {
         val ready = ModelTuningUi(content, "DeepSeek R2", pays = Sdk.SidecarTuningPaysKey, canOpenStart = true, pausesAway = true)
         val running = ready.copy(
             state = Sdk.SidecarTuningRunning, tuningId = "t1", canOpenStart = false,
-            progress = TuningProgressUi(84, 156, 90 * 60, charged = true, used = 2_140_000_000, limit = 8_000_000_000, likelyNanoUsd = 3_300_000_000),
+            progress = TuningProgressUi(
+                84, 156, 90 * 60, charged = true, used = 2_140_000_000, limit = 8_000_000_000,
+                likelyNanoUsd = 3_300_000_000, mostNanoUsd = 9_000_000_000,
+            ),
         )
         val better = ready.copy(
-            state = Sdk.SidecarTuningBetter, tuningId = "t1",
+            state = Sdk.SidecarTuningBetter, tuningId = "t1", canForget = true,
             result = TuningResultUi(
                 "t1", Sdk.SidecarTuningBetter, settings = settings, runs = 96, solved = 74, solvedBefore = 61, hasChange = true, costPercent = -25,
                 timePercent = 4, careful = TuningCarefulUi(24, 21, 21, rough = true), canUse = true, canSend = true,
@@ -148,6 +189,7 @@ class TuningScreenshotTest : ScreenshotTest() {
 private object NoTuningActions : TuningActions {
     override fun refresh() = Unit
     override fun setQuery(query: String) = Unit
+    override fun setDevice(key: String) = Unit
     override fun loadOlder() = Unit
 }
 

@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi.</string>
-    <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được.</string>
+    <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được. Bạn chỉ có thể khôi phục bản sao khi bộ nhớ mạng của bạn còn nằm trên chính các thiết bị của bạn, không thể khi bộ nhớ đã ở trên máy chủ của chúng tôi.</string>
     <string name="storage_export_choose">Chọn thư mục</string>
     <string name="storage_export_copying">Đang sao chép</string>
     <string name="storage_export_done">Đã xuất · %1$s</string>

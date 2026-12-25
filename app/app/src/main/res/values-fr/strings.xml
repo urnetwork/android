@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Vos données sont sur votre VM confidentielle du projet Google Cloud %1$s. Elles sont scellées : Google voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_enclave_provider">Vos données sont sur votre enclave d’indexation, sur son disque chez %1$s. Elles sont scellées : %1$s voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_ends_on">Ce stockage prend fin le %1$s, sauf si vous le déplacez.</string>
-    <string name="storage_export_about">Une copie scellée de tout le stockage de votre réseau dans un dossier de votre choix. Elle reste chiffrée : seules les clés de votre réseau l’ouvrent.</string>
+    <string name="storage_export_about">Une copie scellée de tout le stockage de votre réseau dans un dossier de votre choix. Elle reste chiffrée : seules les clés de votre réseau l’ouvrent. Vous ne pouvez la restaurer que tant que le stockage de votre réseau se trouve sur vos propres appareils, et plus une fois qu’il est sur nos serveurs.</string>
     <string name="storage_export_choose">Choisir un dossier</string>
     <string name="storage_export_copying">Copie en cours</string>
     <string name="storage_export_done">Exporté · %1$s</string>

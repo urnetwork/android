@@ -121,6 +121,7 @@ import com.bringyour.network.ui.account.page
 import com.bringyour.network.ui.account.keys.openProviderKey
 import com.bringyour.network.ui.account.keys.providerKeyToOpen
 import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.setup.RestoreScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.setup.WaitingScreen
 import com.bringyour.network.ui.account.shown
@@ -227,6 +228,7 @@ import com.bringyour.network.ui.account.signout.SignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
+import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
@@ -250,6 +252,7 @@ import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsScreen
 import com.bringyour.network.ui.settings.connections.ConnectionsScreen
 import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
+import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
@@ -267,9 +270,11 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.ShellUpdateLine
 import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.openAppUpdate
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
@@ -608,6 +613,11 @@ private fun MainNavHostContent(
     // or here, where the network runs and this device isn't in it yet
     val waiting: () -> Unit = remember(navController) {
         { navController.navigate(Route.Waiting) { launchSingleTop = true } }
+    }
+
+    // or here, where a restore from an export has begun
+    val restoreExport: () -> Unit = remember(navController) {
+        { navController.navigate(Route.RestoreExport) { launchSingleTop = true } }
     }
 
     // or here, where this device lost its keys
@@ -1288,7 +1298,8 @@ private fun MainNavHostContent(
                             }
 
                             Column {
-                            // the migration bar above every tab's content (ST1)
+                            // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
+                            ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
@@ -1319,7 +1330,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
-                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -2159,7 +2170,24 @@ fun MainNavContent(
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) {
                 if (sidecarShell) {
-                    SetUpScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    SetUpScreen(
+                        viewModel = hiltViewModel(),
+                        onRestore = { navController.navigate(Route.RestoreExport) { launchSingleTop = true } },
+                        onBack = { navController.popBackStack() },
+                    )
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
+            }
+
+            composable<Route.RestoreExport>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    RestoreScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                 } else {
                     LaunchedEffect(navController) { navController.popBackStack() }
                 }
@@ -2484,6 +2512,18 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openDisclosures = { navController.navigate(Route.Disclosures) },
                         )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.LastingApprovals>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        LastingApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -3118,6 +3158,7 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
     when (setting) {
         SidecarSetting.PendingApprovals -> navigate(Route.PendingApprovals)
         SidecarSetting.AutomaticApprovals -> navigate(Route.AutomaticApprovals)
+        SidecarSetting.LastingApprovals -> navigate(Route.LastingApprovals)
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)

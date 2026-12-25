@@ -20,11 +20,13 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
@@ -36,22 +38,37 @@ private const val SEARCH_FROM = 13
 /**
  * Settings > Models > Tuning: finds, for a model the person has, the settings
  * that solve more for less. The models by what pays for them, and one model's
- * page beside the list or over it.
+ * page beside the list or over it. They are this device's, or those of another
+ * computer of the person, which then runs them.
  */
 @Composable
 internal fun TuningScreen(onBack: () -> Unit, openSupport: (() -> Unit)? = null, viewModel: TuningViewModel = hiltViewModel()) {
     val host by viewModel.host.collectAsState()
     val ui = viewModel.list.shown() ?: TuningUi(read = pageReadOf(host))
+    var device by rememberSaveable { mutableStateOf("") }
     var model by rememberSaveable { mutableStateOf("") }
+    // a controller that was opened anew looks at this device, and takes another once it has read of it
+    LaunchedEffect(viewModel.list.holder, device, ui.devices) { viewModel.setDevice(device) }
     val opened = if (model.isEmpty()) {
         null
     } else {
-        remember(viewModel, model) { viewModel.open(model) }.shown()
+        remember(viewModel, device, model) { viewModel.open(device, model) }.shown()
             ?: ModelTuningUi(read = pageReadOf(host), name = ui.rows.find { it.key == model }?.name.orEmpty())
     }
     // a closed page follows nothing any more
     LaunchedEffect(model) { if (model.isEmpty()) viewModel.leave() }
-    TuningFrame(ui, viewModel, opened, viewModel.actions, model, onOpen = { model = it }, onBack, openSupport, host)
+    TuningFrame(
+        ui, viewModel, opened, viewModel.actions, model,
+        onOpen = { model = it },
+        onBack = onBack,
+        openSupport = openSupport,
+        host = host,
+        onDevice = {
+            // the open page is about the computer that was chosen before
+            if (it != device) model = ""
+            device = it
+        },
+    )
 }
 
 /** The pages over their values. [model] is the row whose page is open, "" for none. */
@@ -66,6 +83,7 @@ internal fun TuningFrame(
     onBack: () -> Unit,
     openSupport: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
+    onDevice: (String) -> Unit = {},
 ) {
     val beside = LocalWindowLayout.current.isMediumWidthOrWider
     val sending = opened?.send != null
@@ -84,22 +102,33 @@ internal fun TuningFrame(
             detail = if (opened == null) null else ({ ModelTuningPage(opened, modelActions, openSupport, host, named = beside) }),
             onCloseDetail = close,
         ) {
-            TuningList(ui, actions, model, onOpen, host)
+            TuningList(ui, actions, model, onOpen, host, onDevice)
         }
     }
     opened?.let { ModelTuningSheets(it, modelActions, host) }
 }
 
 @Composable
-private fun TuningList(ui: TuningUi, actions: TuningActions, model: String, onOpen: (String) -> Unit, host: SidecarHostState) {
+private fun TuningList(
+    ui: TuningUi,
+    actions: TuningActions,
+    model: String,
+    onOpen: (String) -> Unit,
+    host: SidecarHostState,
+    onDevice: (String) -> Unit,
+) {
     val locale = LocalConfiguration.current.locales[0]
     val failed = stringResource(R.string.models_unread)
-    val words = pageWords(ui.read, host, empty = stringResource(R.string.bot_run_models_empty), failed = failed)
+    val away = tuningAwayWords(ui.read.errorId, ui.device)
+    val words = pageWords(
+        ui.read, host, empty = stringResource(R.string.bot_run_models_empty), failed = away ?: failed, unavailable = away,
+    )
     val line = stringResource(if (ui.runsHere) R.string.tuning_line else R.string.tuning_elsewhere)
-    val titles = ui.groups.map { tuningGroupWords(it) }
+    val titles = ui.groups.map { tuningGroupWords(it, ui.device) }
     val byGroup = remember(ui.rows) { ui.rows.groupBy { it.groupKey } }
     KitColumn {
         note(line, "line")
+        if (ui.devices.isNotEmpty() || ui.device != null) group("device") { TuningDeviceRow(ui, onDevice) }
         read(ui.read.shown, words, actions::refresh, skeletonRows = 6) {
             if (SEARCH_FROM <= ui.groups.sumOf { it.count } || ui.query.isNotEmpty()) {
                 block("search") { TuningSearch(ui.query, actions::setQuery) }
@@ -112,7 +141,7 @@ private fun TuningList(ui: TuningUi, actions: TuningActions, model: String, onOp
                 rows(held, { it.key }) { row ->
                     KitRow(
                         title = row.name,
-                        supporting = tuningRowWords(row, locale),
+                        supporting = tuningRowWords(row, ui.device, locale),
                         selected = row.key == model,
                         end = tuningEnd(row.state),
                         onClick = { onOpen(row.key) },
@@ -120,6 +149,44 @@ private fun TuningList(ui: TuningUi, actions: TuningActions, model: String, onOp
                 }
             }
             more(ui.more, failed, onMore = actions::loadOlder)
+        }
+    }
+}
+
+/** Whose tunings the page shows, and the choice of another of the person's computers. */
+@Composable
+private fun TuningDeviceRow(ui: TuningUi, onDevice: (String) -> Unit) {
+    var asks by rememberSaveable { mutableStateOf(false) }
+    val runsOn = stringResource(R.string.bot_agent_runs_on)
+    KitRow(
+        title = runsOn,
+        supporting = ui.device?.takeIf { it.status == Sdk.SidecarHarnessNotAnswering }?.let { tuningDeviceStatus(it.status) },
+        end = KitEnd.Go(ui.device?.let { tuningDeviceName(it) } ?: stringResource(R.string.bot_run_this_device)),
+        onClick = { asks = true },
+    )
+    if (!asks) return
+    KitSheet(title = runsOn, onDismiss = { asks = false }) {
+        TuningDeviceChoice(ui) {
+            asks = false
+            onDevice(it)
+        }
+    }
+}
+
+/** This device and the person's other computers, each with how it is. One that this device may not open can't be chosen. */
+@Composable
+internal fun TuningDeviceChoice(ui: TuningUi, onDevice: (String) -> Unit) {
+    KitGroup {
+        KitRow(stringResource(R.string.bot_run_this_device), end = KitEnd.Choice(ui.device == null), onClick = { onDevice("") })
+        ui.devices.forEach { device ->
+            val chosen = device.key == ui.device?.key
+            KitRow(
+                title = tuningDeviceName(device),
+                supporting = tuningDeviceStatus(device.status),
+                end = KitEnd.Choice(chosen),
+                enabled = chosen || device.status != Sdk.SidecarHarnessDenied,
+                onClick = { onDevice(device.key) },
+            )
         }
     }
 }

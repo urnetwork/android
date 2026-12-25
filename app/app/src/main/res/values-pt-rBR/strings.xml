@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Seus dados estão na sua VM confidencial no projeto do Google Cloud %1$s. Estão selados: o Google vê tamanhos e horários, nunca o conteúdo.</string>
     <string name="storage_enclave_provider">Seus dados estão no seu enclave indexador, no disco dele na %1$s. Estão selados: a %1$s vê tamanhos e horários, nunca o conteúdo.</string>
     <string name="storage_ends_on">Este armazenamento termina em %1$s, a menos que você o mova.</string>
-    <string name="storage_export_about">Uma cópia selada de todo o armazenamento da sua rede na pasta que você escolher. Ela continua criptografada: só as chaves da sua rede a abrem.</string>
+    <string name="storage_export_about">Uma cópia selada de todo o armazenamento da sua rede na pasta que você escolher. Ela continua criptografada: só as chaves da sua rede a abrem. Você só pode restaurá-la enquanto o armazenamento da sua rede estiver nos seus próprios dispositivos, não depois que estiver em nossos servidores.</string>
     <string name="storage_export_choose">Escolher pasta</string>
     <string name="storage_export_copying">Copiando</string>
     <string name="storage_export_done">Exportado · %1$s</string>

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.models
 
+import com.bringyour.network.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -10,6 +11,14 @@ class PickerUiTest {
         assertEquals(false, PickerUi().isDone)
         assertEquals(true, PickerUi(saved = true).isDone)
         assertEquals(true, PickerUi(chosen = "engy/qwen3.8-27b").isDone)
+    }
+
+    @Test
+    fun aPhoneThatCouldNotBeCheckedIsNotSaidToRunNoModel() {
+        assertEquals(R.string.models_local_none_unread, modelLocalNoneWords("unread"))
+        assertEquals(R.string.models_local_none, modelLocalNoneWords("unsupported"))
+        assertEquals(R.string.models_local_none, modelLocalNoneWords("engine_missing"))
+        assertEquals(R.string.models_pull_absent, modelFileErrorWords("download_absent"))
     }
 
     // T62: the places are read over again only where a rule's own codes at their end are others

@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Data yako iko kwenye VM yako ya siri katika mradi wa Google Cloud %1$s. Imefungwa: Google huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_enclave_provider">Data yako iko kwenye enclave ya kiindeksi chako, kwenye diski yake kwa %1$s. Imefungwa: %1$s huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_ends_on">Hifadhi hii inaisha %1$s usipoihamisha.</string>
-    <string name="storage_export_about">Nakala iliyotiwa muhuri ya hifadhi yote ya mtandao wako katika folda unayochagua. Inabaki imesimbwa, hivyo funguo za mtandao wako pekee ndizo huifungua.</string>
+    <string name="storage_export_about">Nakala iliyotiwa muhuri ya hifadhi yote ya mtandao wako katika folda unayochagua. Inabaki imesimbwa, hivyo funguo za mtandao wako pekee ndizo huifungua. Unaweza kuirejesha tu wakati hifadhi ya mtandao wako iko kwenye vifaa vyako mwenyewe, si baada ya kuwa kwenye seva zetu.</string>
     <string name="storage_export_choose">Chagua folda</string>
     <string name="storage_export_copying">Inanakili</string>
     <string name="storage_export_done">Imehamishwa · %1$s</string>

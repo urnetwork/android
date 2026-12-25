@@ -16,6 +16,8 @@ data class ShellUi(
     val settled: Boolean = false,
     // Sdk.SidecarShellWarning*, "" for none
     val warningId: String = "",
+    // the network uses something that this version doesn't know (decision 1264)
+    val updateRequired: Boolean = false,
 ) {
     companion object {
         /** The tabs the app always had, until the sdk's shell says which show. */

@@ -1,20 +1,20 @@
 package com.bringyour.network.goapp
 
-import android.app.ActivityManager
-import android.app.Application
 import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.os.Message
-import android.os.Messenger
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.webkit.CookieManager
 import android.webkit.WebView
+import com.bringyour.network.AppProcessPipe
+import com.bringyour.network.appProcessBinder
+import com.bringyour.network.isAppProcess
 import java.io.File
 
 /**
@@ -23,20 +23,11 @@ import java.io.File
  * process, which therefore never loads a web view for a Go app, and loses nothing when one takes too much memory: this process
  * goes, or its renderer.
  *
- * The app binds it (GoAppEngines) and sends one end of a socket for each engine. The process ends with the last engine.
+ * The app binds it (GoAppEngines) and sends one end of a pipe for each engine. The process ends with the last engine.
  * It runs none of the app: MainApplication stops at [isItsProcess].
  */
 class GoAppEngineService : Service() {
     private val engines = HashSet<GoAppWebView>()
-
-    private val messenger by lazy {
-        Messenger(Handler(Looper.getMainLooper()) { message ->
-            if (message.what == OPEN) {
-                open(message)
-            }
-            true
-        })
-    }
 
     override fun onCreate() {
         super.onCreate()
@@ -48,26 +39,23 @@ class GoAppEngineService : Service() {
         }
     }
 
-    override fun onBind(intent: Intent): IBinder = messenger.binder
+    override fun onBind(intent: Intent): IBinder = appProcessBinder(::open)
 
-    private fun open(message: Message) {
-        val data = message.data
-        data.classLoader = ParcelFileDescriptor::class.java.classLoader
-        @Suppress("DEPRECATION")
-        val descriptor = data.getParcelable<ParcelFileDescriptor>(DESCRIPTOR) ?: return
-        val toolchain = if (data.getBoolean(TOOLCHAIN)) GoAppToolchain(assets) else null
+    private fun open(input: ParcelFileDescriptor, output: ParcelFileDescriptor, extras: Bundle) {
+        val toolchain = if (extras.getBoolean(TOOLCHAIN)) GoAppToolchain(assets) else null
         val handler = Handler(Looper.getMainLooper())
-        // the socket's reader starts before `socket` is set, but what it reads runs on this thread, after
-        lateinit var socket: GoAppSocket
+        // the pipe's reader starts before `pipe` is set, but what it reads runs on this thread, after
+        lateinit var pipe: AppProcessPipe
         var engine: GoAppWebView? = null
-        socket = GoAppSocket(
-            descriptor,
+        pipe = AppProcessPipe(
+            input,
+            output,
             "goapp-engine",
             received = { kind, bytes ->
                 handler.post {
-                    if (kind == GoAppSocket.PAGE && engine == null) {
-                        engine = openWebView(bytes, toolchain, socket)
-                    } else if (kind == GoAppSocket.MESSAGE) {
+                    if (kind == GoAppFrame.PAGE && engine == null) {
+                        engine = openWebView(bytes, toolchain, pipe)
+                    } else if (kind == GoAppFrame.MESSAGE) {
                         engine?.send(bytes)
                     }
                 }
@@ -78,10 +66,10 @@ class GoAppEngineService : Service() {
         )
     }
 
-    private fun openWebView(page: ByteArray, toolchain: GoAppToolchain?, socket: GoAppSocket): GoAppWebView? {
+    private fun openWebView(page: ByteArray, toolchain: GoAppToolchain?, pipe: AppProcessPipe): GoAppWebView? {
         if (!GoAppWebView.isSupported(this)) {
-            socket.send(GoAppSocket.ENDED, GoAppEngineEnd.UNSUPPORTED.toByteArray())
-            socket.close()
+            pipe.send(GoAppFrame.ENDED, GoAppEngineEnd.UNSUPPORTED.toByteArray())
+            pipe.close()
             return null
         }
         CookieManager.getInstance().setAcceptCookie(false)
@@ -89,10 +77,10 @@ class GoAppEngineService : Service() {
             applicationContext,
             page,
             toolchain,
-            received = { socket.send(GoAppSocket.MESSAGE, it) },
+            received = { pipe.send(GoAppFrame.MESSAGE, it) },
             ended = { reason ->
-                socket.send(GoAppSocket.ENDED, reason.toByteArray())
-                socket.close()
+                pipe.send(GoAppFrame.ENDED, reason.toByteArray())
+                pipe.close()
             },
         ).also(engines::add)
     }
@@ -104,21 +92,11 @@ class GoAppEngineService : Service() {
     }
 
     companion object {
-        internal const val OPEN = 1
-        internal const val DESCRIPTOR = "descriptor"
         internal const val TOOLCHAIN = "toolchain"
         private const val DATA_SUFFIX = "goapp"
         private const val PROCESS_SUFFIX = ":goapp"
 
         /** Whether this is the engine's process, where nothing else of the app may start. */
-        fun isItsProcess(context: Context): Boolean = processName(context)?.endsWith(PROCESS_SUFFIX) == true
-
-        private fun processName(context: Context): String? {
-            if (Build.VERSION_CODES.P <= Build.VERSION.SDK_INT) {
-                return Application.getProcessName()
-            }
-            val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-            return manager.runningAppProcesses?.firstOrNull { it.pid == Process.myPid() }?.processName
-        }
+        fun isItsProcess(context: Context): Boolean = isAppProcess(context, PROCESS_SUFFIX)
     }
 }

@@ -71,7 +71,7 @@ internal fun WaitingFrame(
     val read = when {
         ui != null && (ui.stateId == Sdk.SidecarWaitingToBeLetIn || ui.stateId == Sdk.SidecarWaitingLetIn) -> PageRead(KitShown(KitBody.Content))
         // the host's own line for this state leads here
-        host is SidecarHostState.Waiting && !host.removed || host == SidecarHostState.Online -> PageRead(KitShown(KitBody.Skeleton))
+        host is SidecarHostState.Waiting && !host.removed && !host.restores || host == SidecarHostState.Online -> PageRead(KitShown(KitBody.Skeleton))
         // nobody started the network, or this device was removed: the host says it, and what to do
         else -> pageReadOf(host)
     }
@@ -197,7 +197,7 @@ private fun waitingCodeLine(ui: WaitingUi): (@Composable () -> String)? = when (
 
 /** The day and the time on this device's clock: three days ahead, so never the time alone. */
 @Composable
-private fun waitingTime(millis: Long): String = DateUtils.formatDateTime(
+internal fun waitingTime(millis: Long): String = DateUtils.formatDateTime(
     LocalContext.current,
     millis,
     DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR,

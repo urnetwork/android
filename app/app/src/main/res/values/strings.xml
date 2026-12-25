@@ -5100,7 +5100,7 @@
     <string name="storage_enclave_cloud_gcp">Your data lives on your confidential VM in Google Cloud project %1$s. It’s sealed: Google sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_provider">Your data lives on your indexer enclave, on its disk at %1$s. It’s sealed: %1$s sees its sizes and timing, never what’s in it.</string>
     <string name="storage_ends_on">This storage ends on %1$s unless you move it.</string>
-    <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it.</string>
+    <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it. You can restore it only while your network’s storage is on your own devices, not once it is on our servers.</string>
     <string name="storage_export_choose">Choose a folder</string>
     <string name="storage_export_copying">Copying</string>
     <string name="storage_export_done">Exported · %1$s</string>

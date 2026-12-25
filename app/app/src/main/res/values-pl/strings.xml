@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Twoje dane są na Twojej poufnej maszynie wirtualnej w projekcie Google Cloud %1$s. Są zapieczętowane: Google widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_ends_on">Ta pamięć kończy się %1$s, chyba że ją przeniesiesz.</string>
-    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci.</string>
+    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci. Możesz ją przywrócić tylko, dopóki pamięć twojej sieci jest na twoich własnych urządzeniach, a nie gdy jest już na naszych serwerach.</string>
     <string name="storage_export_choose">Wybierz folder</string>
     <string name="storage_export_copying">Kopiowanie</string>
     <string name="storage_export_done">Wyeksportowano · %1$s</string>

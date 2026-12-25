@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">データは Google Cloud プロジェクト %1$s のコンフィデンシャル VM にあります。封印されているため、Google に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_enclave_provider">データはインデクサーエンクレーブの、%1$s にあるディスク上にあります。封印されているため、%1$s に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_ends_on">移動しない場合、このストレージは %1$s に終了します。</string>
-    <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。</string>
+    <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。復元できるのは、ネットワークのストレージがご自分のデバイスにある間だけです。私たちのサーバーに移った後は復元できません。</string>
     <string name="storage_export_choose">フォルダーを選ぶ</string>
     <string name="storage_export_copying">コピー中</string>
     <string name="storage_export_done">書き出しました · %1$s</string>

@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Je gegevens staan op je vertrouwelijke VM in Google Cloud-project %1$s. Ze zijn verzegeld: Google ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_enclave_provider">Je gegevens staan op je indexer-enclave, op de schijf ervan bij %1$s. Ze zijn verzegeld: %1$s ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_ends_on">Deze opslag eindigt op %1$s, tenzij je hem verplaatst.</string>
-    <string name="storage_export_about">Een verzegelde kopie van alle opslag van je netwerk in een map die je kiest. Hij blijft versleuteld: alleen de sleutels van je netwerk openen hem.</string>
+    <string name="storage_export_about">Een verzegelde kopie van alle opslag van je netwerk in een map die je kiest. Hij blijft versleuteld: alleen de sleutels van je netwerk openen hem. Je kunt hem alleen herstellen zolang de opslag van je netwerk op je eigen apparaten staat, niet meer als die op onze servers staat.</string>
     <string name="storage_export_choose">Map kiezen</string>
     <string name="storage_export_copying">Bezig met kopiëren</string>
     <string name="storage_export_done">Geëxporteerd · %1$s</string>

@@ -23,6 +23,9 @@ import javax.inject.Inject
 internal interface TuningActions {
     fun refresh()
     fun setQuery(query: String)
+
+    /** Shows the tunings of the computer with [key], "" for this device's. Does nothing for one that isn't in the list. */
+    fun setDevice(key: String)
     fun loadOlder()
 }
 
@@ -54,19 +57,20 @@ internal class TuningViewModel @Inject constructor(private val access: SidecarSd
     val host = sidecarHost.state
     val list = sidecarPage(sidecarHost, access, Sidecar::openTuningViewController, ::TuningController, isLoading = { it.read.isLoading })
 
-    private var model = ""
+    // the device and the model of the open page
+    private var opened = "" to ""
     private var page: SidecarPage<*, SidecarModelTuningViewController, ModelTuningUi>? = null
 
-    /** The page of [model], the one before it closed. */
-    fun open(model: String): SidecarPage<*, SidecarModelTuningViewController, ModelTuningUi> {
-        page?.takeIf { this.model == model }?.let { return it }
+    /** The page of [model] on the computer with the key [device], "" for this one. The page before it is closed. */
+    fun open(device: String, model: String): SidecarPage<*, SidecarModelTuningViewController, ModelTuningUi> {
+        page?.takeIf { opened == device to model }?.let { return it }
         page?.close()
-        this.model = model
+        opened = device to model
         return sidecarPage(
             viewModelScope,
             sidecarHost,
             access,
-            open = { sidecar, api -> sidecar.openModelTuningViewController(api, model) },
+            open = { sidecar, api -> sidecar.openModelTuningViewControllerOn(api, device, model) },
             adapt = ::ModelTuningController,
             isLoading = { it.read.isLoading },
         ).also { page = it }
@@ -75,13 +79,14 @@ internal class TuningViewModel @Inject constructor(private val access: SidecarSd
     fun leave() {
         page?.close()
         page = null
-        model = ""
+        opened = "" to ""
     }
 
     override fun onCleared() = leave()
 
     override fun refresh() = act { refresh() }
     override fun setQuery(query: String) = act { setQuery(query) }
+    override fun setDevice(key: String) = act { setDevice(key) }
     override fun loadOlder() = act { loadOlder() }
 
     private fun act(action: SidecarTuningViewController.() -> Unit) {

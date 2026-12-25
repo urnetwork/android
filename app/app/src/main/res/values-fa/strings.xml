@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">داده‌های شما روی ماشین مجازی محرمانهٔ شما در پروژهٔ Google Cloud %1$s است. مهروموم است: Google اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_enclave_provider">داده‌های شما روی انکلیو نمایه‌ساز شماست، روی دیسک آن نزد %1$s. مهروموم است: %1$s اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_ends_on">این ذخیره در %1$s پایان می‌یابد مگر آن را منتقل کنید.</string>
-    <string name="storage_export_about">یک رونوشت مهرشده از همهٔ ذخیرهٔ شبکه‌تان در پوشه‌ای که برمی‌گزینید. رمزنگاری‌شده می‌ماند و فقط کلیدهای شبکهٔ شما بازش می‌کنند.</string>
+    <string name="storage_export_about">یک رونوشت مهرشده از همهٔ ذخیرهٔ شبکه‌تان در پوشه‌ای که برمی‌گزینید. رمزنگاری‌شده می‌ماند و فقط کلیدهای شبکهٔ شما بازش می‌کنند. فقط تا زمانی می‌توانید آن را بازیابی کنید که ذخیرهٔ شبکه‌تان روی دستگاه‌های خودتان است، نه پس از آنکه روی سرورهای ما باشد.</string>
     <string name="storage_export_choose">انتخاب پوشه</string>
     <string name="storage_export_copying">در حال رونوشت</string>
     <string name="storage_export_done">برون‌بری شد: %1$s</string>

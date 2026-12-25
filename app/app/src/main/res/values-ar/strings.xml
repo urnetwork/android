@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">بياناتك موجودة على جهازك الافتراضي السري في مشروع Google Cloud %1$s. إنها مختومة: ترى Google أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
     <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله.</string>
-    <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك.</string>
+    <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك. يمكنك استعادتها فقط ما دام تخزين شبكتك على أجهزتك أنت، لا بعد أن يصبح على خوادمنا.</string>
     <string name="storage_export_choose">اختيار مجلد</string>
     <string name="storage_export_copying">جارٍ النسخ</string>
     <string name="storage_export_done">تم التصدير: %1$s</string>

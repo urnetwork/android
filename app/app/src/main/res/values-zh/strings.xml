@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">你的数据保存在你在 Google Cloud 项目 %1$s 中的机密虚拟机上。它是密封的：Google 只能看到大小和时间，看不到内容。</string>
     <string name="storage_enclave_provider">你的数据保存在你的索引器安全飞地上，位于 %1$s 的磁盘中。它是密封的：%1$s 只能看到大小和时间，看不到内容。</string>
     <string name="storage_ends_on">除非你移走，否则此存储将于 %1$s 终止。</string>
-    <string name="storage_export_about">将你网络的全部存储的密封副本放到你选择的文件夹。它保持加密，只有你网络的密钥能打开。</string>
+    <string name="storage_export_about">将你网络的全部存储的密封副本放到你选择的文件夹。它保持加密，只有你网络的密钥能打开。只有当你网络的存储在你自己的设备上时，才能恢复这份副本；存储到了我们的服务器上之后就不能恢复。</string>
     <string name="storage_export_choose">选择文件夹</string>
     <string name="storage_export_copying">正在复制</string>
     <string name="storage_export_done">已导出 · %1$s</string>

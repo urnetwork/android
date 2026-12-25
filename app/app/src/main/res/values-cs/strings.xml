@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Vaše data jsou na vašem důvěrném virtuálním počítači v projektu Google Cloud %1$s. Jsou zapečetěná: Google vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_enclave_provider">Vaše data jsou na enklávě vašeho indexeru, na jejím disku u %1$s. Jsou zapečetěná: %1$s vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_ends_on">Toto úložiště končí %1$s, pokud ho nepřesunete.</string>
-    <string name="storage_export_about">Zapečetěná kopie celého úložiště vaší sítě ve složce, kterou zvolíte. Zůstává šifrovaná, takže ji otevřou jen klíče vaší sítě.</string>
+    <string name="storage_export_about">Zapečetěná kopie celého úložiště vaší sítě ve složce, kterou zvolíte. Zůstává šifrovaná, takže ji otevřou jen klíče vaší sítě. Obnovit ji můžete, jen dokud je úložiště vaší sítě na vašich vlastních zařízeních, ne když už je na našich serverech.</string>
     <string name="storage_export_choose">Vybrat složku</string>
     <string name="storage_export_copying">Kopíruje se</string>
     <string name="storage_export_done">Exportováno · %1$s</string>

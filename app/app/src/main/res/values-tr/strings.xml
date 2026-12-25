@@ -5036,7 +5036,7 @@
     <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_enclave_provider">Verileriniz dizinleyici enklavınızda, %1$s üzerindeki diskinde durur. Mühürlüdür: %1$s boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_ends_on">Taşımazsanız bu depolama %1$s tarihinde sona erer.</string>
-    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar.</string>
+    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar. Yalnızca ağınızın depolaması kendi cihazlarınızdayken geri yükleyebilirsiniz; sunucularımıza geçtikten sonra yükleyemezsiniz.</string>
     <string name="storage_export_choose">Klasör seç</string>
     <string name="storage_export_copying">Kopyalanıyor</string>
     <string name="storage_export_done">Dışa aktarıldı · %1$s</string>

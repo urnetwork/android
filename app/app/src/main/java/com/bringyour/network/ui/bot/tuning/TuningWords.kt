@@ -19,24 +19,54 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-/** The name over the models that stand together. A plan's is its own. */
+/** Another computer's name. */
 @Composable
-internal fun tuningGroupWords(group: TuningGroupUi): String = when (group.id) {
+internal fun tuningDeviceName(device: TuningDeviceUi): String = device.name.ifEmpty { stringResource(R.string.remote_harnesses_unnamed) }
+
+/** How another computer is, in the words of the page that lists them all. */
+@Composable
+internal fun tuningDeviceStatus(status: String): String = stringResource(
+    when (status) {
+        Sdk.SidecarHarnessWorking -> R.string.bot_harnesses_working
+        Sdk.SidecarHarnessReady -> R.string.remote_harnesses_state_reachable
+        Sdk.SidecarHarnessDenied -> R.string.bot_run_denied
+        Sdk.SidecarHarnessNotAnswering -> R.string.remote_harnesses_state_not_answering
+        Sdk.SidecarHarnessStopped -> R.string.bot_harnesses_not_ready
+        else -> R.string.remote_harnesses_state_unknown
+    },
+)
+
+/** Why another computer's tunings can't be read, null where it has no such reason. */
+@Composable
+internal fun tuningAwayWords(errorId: String, device: TuningDeviceUi?): String? {
+    val name = tuningDeviceName(device ?: return null)
+    return when (errorId) {
+        Sdk.SidecarTuningOldDevice -> stringResource(R.string.tuning_old_device, name)
+        Sdk.SidecarThreadLinkNotAnswering -> stringResource(R.string.sidecar_thread_link_not_answering, name)
+        Sdk.SidecarThreadLinkStopped -> stringResource(R.string.sidecar_thread_link_stopped, name)
+        Sdk.SidecarThreadLinkDenied -> stringResource(R.string.bot_run_denied)
+        else -> null
+    }
+}
+
+/** The name over the models that stand together. A plan's is its own, and so is a computer's that they run on. */
+@Composable
+internal fun tuningGroupWords(group: TuningGroupUi, device: TuningDeviceUi?): String = when (group.id) {
     Sdk.SidecarTuningGroupActive -> stringResource(R.string.tuning_group_active)
     Sdk.SidecarTuningGroupYours -> stringResource(R.string.tuning_group_yours)
     Sdk.SidecarTuningGroupPlan -> group.planName.ifEmpty { stringResource(R.string.picker_group_plans) }
     Sdk.SidecarTuningGroupKey -> stringResource(R.string.tuning_group_key)
-    Sdk.SidecarTuningGroupComputer -> stringResource(R.string.picker_group_device)
+    Sdk.SidecarTuningGroupComputer -> device?.let { tuningDeviceName(it) } ?: stringResource(R.string.picker_group_device)
     Sdk.SidecarTuningGroupCannot -> stringResource(R.string.tuning_group_cannot)
     else -> stringResource(R.string.tuning_group_balance)
 }
 
 /** A model's one line in the list: how its tuning stands, then whose settings it uses. */
 @Composable
-internal fun tuningRowWords(row: TuningRowUi, locale: Locale): String? = kitFacts(
+internal fun tuningRowWords(row: TuningRowUi, device: TuningDeviceUi?, locale: Locale): String? = kitFacts(
     when (row.state) {
         Sdk.SidecarTuningRunning -> tuningRunsWords(row.runs, row.likelyAll)
-        Sdk.SidecarTuningPaused -> tuningPauseWords(row.pauseId, row.untilMillis, locale)
+        Sdk.SidecarTuningPaused -> tuningPauseWords(row.pauseId, row.untilMillis, device, locale)
         Sdk.SidecarTuningBetter -> stringResource(R.string.tuning_better)
         Sdk.SidecarTuningNoBetter -> stringResource(R.string.tuning_no_better)
         Sdk.SidecarTuningCantTell -> stringResource(R.string.tuning_cant_tell)
@@ -75,7 +105,7 @@ internal fun tuningProgressWords(progress: TuningProgressUi, running: Boolean, l
 
 /** Why a tuning stands still, and when it goes on where that is known. */
 @Composable
-internal fun tuningPauseWords(pauseId: String, untilMillis: Long, locale: Locale): String = when (pauseId) {
+internal fun tuningPauseWords(pauseId: String, untilMillis: Long, device: TuningDeviceUi?, locale: Locale): String = when (pauseId) {
     Sdk.SidecarTuningPauseStopped -> stringResource(R.string.tuning_pause_stopped)
     Sdk.SidecarTuningPauseAway -> stringResource(R.string.tuning_pause_away)
     Sdk.SidecarTuningPauseRestarted -> stringResource(R.string.tuning_pause_restarted)
@@ -91,7 +121,8 @@ internal fun tuningPauseWords(pauseId: String, untilMillis: Long, locale: Locale
     Sdk.SidecarTuningPauseOutage -> stringResource(R.string.tuning_pause_outage)
     Sdk.SidecarTuningPauseLost -> stringResource(R.string.tuning_pause_lost)
     Sdk.SidecarTuningPauseTurn -> stringResource(R.string.tuning_pause_turn)
-    Sdk.SidecarTuningPauseComputer -> stringResource(R.string.tuning_pause_computer)
+    Sdk.SidecarTuningPauseComputer ->
+        device?.let { stringResource(R.string.tuning_pause_device, tuningDeviceName(it)) } ?: stringResource(R.string.tuning_pause_computer)
     else -> stringResource(R.string.burner_paused)
 }
 
@@ -116,11 +147,12 @@ internal fun tuningStaleWords(staleId: String, name: String): String = when (sta
 
 /** What pays for a tuning, said before it starts and on the model's page. */
 @Composable
-internal fun tuningPaysWords(pays: String, planName: String): String? = when (pays) {
+internal fun tuningPaysWords(pays: String, planName: String, device: TuningDeviceUi?): String? = when (pays) {
     Sdk.SidecarTuningPaysPlan -> stringResource(R.string.tuning_pays_plan, planName)
     Sdk.SidecarTuningPaysKey -> stringResource(R.string.tuning_pays_key)
     Sdk.SidecarTuningPaysBalance -> stringResource(R.string.tuning_pays_balance)
-    Sdk.SidecarTuningPaysComputer -> stringResource(R.string.tuning_pays_computer)
+    Sdk.SidecarTuningPaysComputer ->
+        device?.let { stringResource(R.string.tuning_pays_device, tuningDeviceName(it)) } ?: stringResource(R.string.tuning_pays_computer)
     else -> null
 }
 
@@ -142,6 +174,7 @@ internal fun tuningSettingWords(name: String): String? = when (name) {
 internal fun tuningFailedWords(ui: ModelTuningUi): String = when (ui.failedReason) {
     Sdk.SidecarTuningOffline -> stringResource(R.string.bot_thr_offline)
     Sdk.SidecarTuningChanged -> stringResource(R.string.tuning_failed_changed)
+    Sdk.SidecarTuningUnreachable -> stringResource(R.string.tuning_failed_unreachable, ui.device?.let { tuningDeviceName(it) }.orEmpty())
     Sdk.SidecarTuningLimitInvalid -> stringResource(tuningLimitWords(ui.start?.charged ?: (ui.progress?.charged == true)))
     else -> kitFacts(stringResource(R.string.tuning_failed), ui.failedDetail.ifEmpty { null }).orEmpty()
 }
