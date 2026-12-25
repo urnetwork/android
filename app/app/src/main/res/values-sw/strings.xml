@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Je, ungependa kuongeza ufunguo kwenye kifaa hiki ili kuthibitisha idhini kwa kuhakiki utambulisho wako?</string>
     <string name="private_copies">Nakala na data zilizohamishwa awali zinaweza bado kuwa na thamani hii.</string>
     <string name="private_counts">Sehemu %1$d · utekelezaji %2$d · uhamishaji %3$d</string>
+    <string name="private_counts_more">Vidokezo vya kumbukumbu %1$d · mazungumzo %2$d · rekodi nyingine %3$d</string>
     <string name="private_dns_open_settings">Fungua mipangilio ya mtandao</string>
     <string name="private_dns_strict_notice">DNS ya Faragha imewekwa kuwa %1$s. Android hutuma hoja moja kwa moja huko badala ya kupitia URnetwork. Tovuti zikiacha kupakia, weka DNS ya Faragha kuwa Otomatiki.</string>
     <string name="private_erase">Futa</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Wasilisha</string>
     <string name="private_team_pending">Arifa za timu zinasubiri. Hakuna arifa iliyotumwa.</string>
     <string name="private_title">Faragha</string>
+    <string name="private_unreached">Matokeo na kumbukumbu za awali za terminali, vihifadhi vya kubandika, arifa, picha za skrini na nakala zilizobandikwa zinaweza bado kuwa na maandishi haya.</string>
     <string name="private_unverified">Haijathibitishwa. Hakuna kilichotumwa. Jaribu tena.</string>
     <string name="private_use_run">Tumia katika utekelezaji huu</string>
     <string name="private_used_at">Ilitumika mwisho %1$s</string>

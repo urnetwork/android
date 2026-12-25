@@ -86,6 +86,34 @@ class PrivacyScreensTest {
     }
 
     @Test
+    fun previewNamesTheMemoryThreadsAndOtherRecordsThatHoldTheValue() {
+        val notes = mutableStateOf(0L)
+        val threads = mutableStateOf(0L)
+        compose.setContent {
+            Column { PreviewCounts(3, 0, 0, complete = true, notes = notes.value, threads = threads.value) }
+        }
+        compose.onNodeWithText(app.getString(R.string.private_counts, 3, 0, 0)).assertIsDisplayed()
+        compose.onNodeWithText(app.getString(R.string.private_counts_more, 0, 0, 0)).assertDoesNotExist()
+        compose.runOnIdle { notes.value = 2 }
+        compose.onNodeWithText(app.getString(R.string.private_counts_more, 2, 0, 0)).assertIsDisplayed()
+        compose.runOnIdle {
+            notes.value = 0
+            threads.value = 1
+        }
+        compose.onNodeWithText(app.getString(R.string.private_counts_more, 0, 1, 0)).assertIsDisplayed()
+    }
+
+    @Test
+    fun aRedactionNamesThePlacesNoProgramReaches() {
+        val unreached = mutableStateOf(false)
+        compose.setContent { Column { PrivacyNotices(false, false, false, false, unreached = unreached.value) } }
+        val notice = app.getString(R.string.private_unreached)
+        compose.onNodeWithText(notice).assertDoesNotExist()
+        compose.runOnIdle { unreached.value = true }
+        compose.onNodeWithText(notice).assertIsDisplayed()
+    }
+
+    @Test
     fun refreshedSavedRowDropsItsConfirmation() {
         val current = mutableStateOf(PrivateReading())
         var erased = 0

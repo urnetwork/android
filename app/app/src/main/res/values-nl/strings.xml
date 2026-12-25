@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Een sleutel aan dit apparaat toevoegen om goedkeuringen te bevestigen door je identiteit te verifiëren?</string>
     <string name="private_copies">Eerdere kopieën en exports kunnen deze waarde nog bevatten.</string>
     <string name="private_counts">%1$d treffers · %2$d uitvoeringen · %3$d exports</string>
+    <string name="private_counts_more">%1$d geheugennotities · %2$d threads · %3$d andere records</string>
     <string name="private_dns_open_settings">Netwerkinstellingen openen</string>
     <string name="private_dns_strict_notice">Privé-DNS is ingesteld op %1$s. Android stuurt aanvragen rechtstreeks daarheen in plaats van via URnetwork. Als sites niet meer laden, stel Privé-DNS dan in op Automatisch.</string>
     <string name="private_erase">Wissen</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Verzenden</string>
     <string name="private_team_pending">Teammeldingen staan in de wacht. Er is nog geen melding verstuurd.</string>
     <string name="private_title">Privacy</string>
+    <string name="private_unreached">Eerdere terminaluitvoer en -logboeken, plakbuffers, meldingen, schermafbeeldingen en geplakte kopieën kunnen de tekst nog bevatten.</string>
     <string name="private_unverified">Niet bevestigd. Er is niets verzonden. Probeer het opnieuw.</string>
     <string name="private_use_run">Voor deze uitvoering gebruiken</string>
     <string name="private_used_at">Laatst gebruikt op %1$s</string>

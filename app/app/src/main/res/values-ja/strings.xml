@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">本人確認を行って承認するための鍵をこのデバイスに追加しますか？</string>
     <string name="private_copies">以前のコピーやエクスポートにはこの値が残っている可能性があります。</string>
     <string name="private_counts">一致 %1$d 件 · 実行 %2$d 回 · エクスポート %3$d 件</string>
+    <string name="private_counts_more">メモリのメモ %1$d 件 · スレッド %2$d 件 · その他の記録 %3$d 件</string>
     <string name="private_dns_open_settings">ネットワーク設定を開く</string>
     <string name="private_dns_strict_notice">プライベートDNSが%1$sに設定されています。AndroidはURnetworkを経由せず、そこへ直接名前解決を送信します。サイトが読み込めなくなった場合は、プライベートDNSを「自動」に設定してください。</string>
     <string name="private_erase">消去</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">送信</string>
     <string name="private_team_pending">チームへの通知は保留中です。まだ送信されていません。</string>
     <string name="private_title">プライバシー</string>
+    <string name="private_unreached">以前の端末出力やログ、ペーストバッファ、通知、スクリーンショット、貼り付けたコピーにはこのテキストが残っている可能性があります。</string>
     <string name="private_unverified">確認できませんでした。何も送信されていません。もう一度お試しください。</string>
     <string name="private_use_run">この実行で使用</string>
     <string name="private_used_at">最終使用日時 %1$s</string>

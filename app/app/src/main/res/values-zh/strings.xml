@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">要在此设备上添加密钥，以便通过身份验证确认审批吗？</string>
     <string name="private_copies">之前的副本和导出内容可能仍包含此值。</string>
     <string name="private_counts">匹配 %1$d 处 · 运行 %2$d 次 · 导出 %3$d 次</string>
+    <string name="private_counts_more">记忆笔记 %1$d 条 · 会话 %2$d 个 · 其他记录 %3$d 条</string>
     <string name="private_dns_open_settings">打开网络设置</string>
     <string name="private_dns_strict_notice">私人 DNS 已设置为 %1$s。Android 会直接向其发送查询，而不经过 URnetwork。如果网站无法加载，请将私人 DNS 设置为“自动”。</string>
     <string name="private_erase">删除</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">提交</string>
     <string name="private_team_pending">团队通知待发送。尚未发送任何通知。</string>
     <string name="private_title">隐私</string>
+    <string name="private_unreached">之前的终端输出和日志、粘贴缓冲区、通知、屏幕截图以及已粘贴的副本可能仍包含此文本。</string>
     <string name="private_unverified">未确认。没有发送任何内容。请重试。</string>
     <string name="private_use_run">本次运行使用</string>
     <string name="private_used_at">上次使用于 %1$s</string>

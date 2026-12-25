@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">Добавить на это устройство ключ для подтверждения запросов после проверки вашей личности?</string>
     <string name="private_copies">Значение может остаться в старых копиях и экспортированных данных.</string>
     <string name="private_counts">Совпадений %1$d · запусков %2$d · экспортов %3$d</string>
+    <string name="private_counts_more">Заметок памяти %1$d · веток %2$d · других записей %3$d</string>
     <string name="private_dns_open_settings">Открыть настройки сети</string>
     <string name="private_dns_strict_notice">Частный DNS задан как %1$s. Android отправляет запросы напрямую туда, а не через URnetwork. Если сайты перестают загружаться, установите для частного DNS значение «Автоматически».</string>
     <string name="private_erase">Удалить</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">Отправить</string>
     <string name="private_team_pending">Уведомления для команды ожидают отправки. Ни одно ещё не отправлено.</string>
     <string name="private_title">Конфиденциальность</string>
+    <string name="private_unreached">Текст может остаться в прежнем выводе и журналах терминала, буферах вставки, уведомлениях, снимках экрана и вставленных копиях.</string>
     <string name="private_unverified">Не подтверждено. Ничего не отправлено. Попробуйте ещё раз.</string>
     <string name="private_use_run">Использовать при этом запуске</string>
     <string name="private_used_at">Последнее использование %1$s</string>

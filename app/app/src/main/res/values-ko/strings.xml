@@ -2520,6 +2520,7 @@
     <string name="private_add_key_confirm">본인 확인을 거쳐 승인을 확정할 수 있도록 이 기기에 키를 추가할까요?</string>
     <string name="private_copies">이전 사본과 내보낸 데이터에 이 값이 남아 있을 수 있습니다.</string>
     <string name="private_counts">일치 %1$d곳 · 실행 %2$d회 · 내보내기 %3$d회</string>
+    <string name="private_counts_more">메모리 노트 %1$d개 · 스레드 %2$d개 · 기타 기록 %3$d개</string>
     <string name="private_dns_open_settings">네트워크 설정 열기</string>
     <string name="private_dns_strict_notice">비공개 DNS가 %1$s(으)로 설정되어 있습니다. Android는 URnetwork를 거치지 않고 그곳으로 직접 조회를 보냅니다. 사이트가 로드되지 않으면 비공개 DNS를 자동으로 설정하세요.</string>
     <string name="private_erase">삭제</string>
@@ -2550,6 +2551,7 @@
     <string name="private_submit">제출</string>
     <string name="private_team_pending">팀 알림이 대기 중입니다. 아직 보낸 알림이 없습니다.</string>
     <string name="private_title">개인정보 보호</string>
+    <string name="private_unreached">이전 터미널 출력과 로그, 붙여넣기 버퍼, 알림, 스크린샷, 붙여넣은 사본에 이 텍스트가 남아 있을 수 있습니다.</string>
     <string name="private_unverified">확인되지 않았습니다. 아무것도 전송되지 않았습니다. 다시 시도하세요.</string>
     <string name="private_use_run">이번 실행에 사용</string>
     <string name="private_used_at">마지막 사용 %1$s</string>
