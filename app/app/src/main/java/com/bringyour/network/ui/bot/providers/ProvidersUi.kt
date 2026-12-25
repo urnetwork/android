@@ -58,6 +58,8 @@ internal data class ProviderUi(
     val overrunNanoUsd: Long = 0,
     val sinceAnswerCount: Long = 0,
     val latest: OverrunUi? = null,
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 /** A call that went past its budget. */
@@ -135,6 +137,7 @@ private fun providerUi(row: SidecarModelProviderRow) = ProviderUi(
     canResume = row.canResume, sending = row.sending, stopUnknown = row.stopUnknown, answeredBy = row.answeredBy, answerMillis = row.answerMillis,
     overrunCount = row.overrunCount, overrunNanoUsd = row.overrunNanoUsd, sinceAnswerCount = row.sinceAnswerCount,
     latest = row.latest?.let(::overrunUi),
+    tierId = row.tierId,
 )
 
 private fun overrunUi(row: SidecarModelOverrunRow) = OverrunUi(

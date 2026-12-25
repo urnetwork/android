@@ -27,6 +27,9 @@ internal data class MailToolsUi(
     val canClean: Boolean = false,
     val cleanupRead: PageRead,
     val cleanupCount: Int = 0,
+    // what a model on the device may do by itself, and how many of its rules are on
+    val canRule: Boolean = false,
+    val rulesOnCount: Int = 0,
     val calendarRead: PageRead,
     val calendars: List<LinkedCalendar> = emptyList(),
     // an Sdk.SidecarAutoApproval*, "" while it is not known
@@ -73,6 +76,8 @@ internal fun mailToolsController(controller: SidecarMailToolsViewController) =
             canClean = snapshot.canClean,
             cleanupRead = snapshot.cleanupRead.toPage(),
             cleanupCount = snapshot.cleanupCount.toInt(),
+            canRule = snapshot.canRule,
+            rulesOnCount = snapshot.rulesOnCount.toInt(),
             calendarRead = snapshot.calendarRead.toPage(),
             calendars = sdkValues(snapshot.calendars.len(), snapshot.calendars::get) {
                 LinkedCalendar(it.repoId, it.label, it.calendar, it.host, it.writable, it.isDefault)

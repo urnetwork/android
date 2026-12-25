@@ -546,6 +546,8 @@
     <string name="approval_note_does_push">Approving sends this push to the git host, once.</string>
     <string name="approval_note_does_push_again">This session has asked for this same push before.</string>
     <string name="approval_note_does_raise_budget">Up to the new budget can be spent after this.</string>
+    <string name="approval_note_does_recover_owner">The new device gets in three days after the recovery started, unless an Owner or another device of this person stops it.</string>
+    <string name="approval_note_does_recover_signed">The new device gets in once three days have passed and enough admins have signed, unless an Owner or an admin stops it.</string>
     <string name="approval_note_does_replace_commits">This push replaces commits that the git host has now.</string>
     <string name="approval_note_does_schedule">The program runs at these times without asking you, within the limits named here, until it changes.</string>
     <string name="approval_note_does_scheduled">The program’s schedule asks for your approval here.</string>
@@ -1569,6 +1571,7 @@
     <string name="burner_check_slow">Sending to %1$s takes about %2$s.</string>
     <string name="burner_check_taken">That address is taken.</string>
     <string name="burner_check_too_large">%1$s accepts messages only up to %2$s from your devices, and this one is %3$s. Send %1$s a smaller message; your other recipients aren’t affected.</string>
+    <string name="burner_check_upload">Sending to %1$s uploads about %2$s, because its server doesn’t take mail in pieces.</string>
     <string name="burner_choose_from">Choose an address</string>
     <string name="burner_cleanup_approval">Approval wasn’t granted</string>
     <string name="burner_cleanup_background">Unsubscribing from %1$s in the background</string>
@@ -1833,6 +1836,7 @@
     <string name="burner_outcome_failed">Couldn’t send to %1$s.</string>
     <string name="burner_outcome_queued">Waiting for one of your computers to send it.</string>
     <string name="burner_outcome_queued_here">Sending…</string>
+    <string name="burner_outcome_queued_here_size">Sending… About %1$s to upload.</string>
     <string name="burner_outcome_queued_needs_computer">Not sent yet. Sending it needs a computer running ur, with mail turned on.</string>
     <string name="burner_outcome_queued_unknown">Not sent yet.</string>
     <string name="burner_outcome_readable">Readable by an active URnetwork edge</string>
@@ -5458,6 +5462,7 @@
     <string name="team_change_other">A change this app can’t show</string>
     <string name="team_change_recovery">With a recovery key</string>
     <string name="team_change_recovery_wait">It was signed with a recovery key, so it takes effect three days later at the earliest, however many admins sign. An admin can stop it until then.</string>
+    <string name="team_change_recovery_wait_owner">It was signed with an Owner’s recovery code, so it takes effect three days later without another signature. Only an Owner or another device of this person can stop it until then.</string>
     <string name="team_change_role">Role</string>
     <string name="team_change_role_rights">Rights of a role</string>
     <string name="team_change_roles">Change roles</string>

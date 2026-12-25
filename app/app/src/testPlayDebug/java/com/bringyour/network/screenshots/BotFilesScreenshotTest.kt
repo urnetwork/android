@@ -5,8 +5,10 @@ import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.files.BotFile
 import com.bringyour.network.ui.bot.files.BotFileActions
 import com.bringyour.network.ui.bot.files.BotFileCard
+import com.bringyour.network.ui.bot.files.BotFileChange
 import com.bringyour.network.ui.bot.files.BotFileConflict
 import com.bringyour.network.ui.bot.files.BotFileFrame
+import com.bringyour.network.ui.bot.files.BotFileMail
 import com.bringyour.network.ui.bot.files.BotFileShown
 import com.bringyour.network.ui.bot.files.BotFileText
 import com.bringyour.network.ui.bot.files.BotFileUi
@@ -45,6 +47,9 @@ class BotFilesScreenshotTest : ScreenshotTest() {
     fun which() = page("bot-files-compact") { File(BotFileShown(found)) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun foundByMail() = page("bot-files-mail-compact") { File(BotFileShown(byMail)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun editor() = page("bot-file-compact") { File(opened) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
@@ -61,7 +66,7 @@ class BotFilesScreenshotTest : ScreenshotTest() {
             opened.copy(
                 ui = opened.ui.copy(
                     conflict = BotFileConflict(
-                        writer = "limiter-fix", changedAtMillis = now - 2 * MINUTE,
+                        BotFileChange(Sdk.FileEditorByAgent, writer = "limiter-fix", atMillis = now - 2 * MINUTE),
                         changes = listOf(
                             DiffLine(Sdk.SidecarDiffFold, "", 6),
                             DiffLine(Sdk.SidecarDiffSame, "func (self *Bucket) Take(count int) bool {", 0),
@@ -110,7 +115,8 @@ class BotFilesScreenshotTest : ScreenshotTest() {
 
     private fun card(key: String, location: String, preview: String, readOnly: String = "", drafts: List<String> = emptyList()) = BotFileCard(
         key = key, name = "bucket.go", path = "limiter/bucket.go", location = location, preview = preview, why = "", readOnly = readOnly,
-        writer = "limiter-fix", changedAtMillis = now - 12 * MINUTE, byteCount = 3_240, draftIds = drafts,
+        change = BotFileChange(Sdk.FileEditorByAgent, writer = "limiter-fix", device = "studio-laptop", atMillis = now - 12 * MINUTE),
+        byteCount = 3_240, draftIds = drafts,
     )
 
     private val found = BotFileUi(
@@ -120,6 +126,24 @@ class BotFilesScreenshotTest : ScreenshotTest() {
             card("f2", "studio-laptop", "package limiter\n\nimport \"time\"", readOnly = "The device is offline"),
         ),
         coverage = listOf("work-enclave couldn't be reached"),
+    )
+
+    private val byMail = BotFileUi(
+        version = 1, closed = false, path = "", words = "annual", canSearch = true,
+        cards = listOf(
+            card("f1", "This device", "Annual plan").copy(name = "annual-plan.pdf", path = "~/Documents/annual-plan.pdf"),
+            card("f2", "studio-laptop", "").copy(
+                name = "figures-7.xlsx", path = "~/Downloads/figures-7.xlsx",
+                mail = BotFileMail("m1", own = false, from = "Marta", words = "The annual figures are in the table", marks = listOf(4 until 10), atMillis = later),
+            ),
+        ),
+        deletedCards = listOf(
+            card("f3", "studio-laptop", "").copy(
+                name = "draft.docx", path = "~/Downloads/draft.docx",
+                mail = BotFileMail("m2", own = true, from = "", words = "An annual draft", marks = listOf(3 until 9), atMillis = later),
+            ),
+        ),
+        deletedCount = 1,
     )
 
     private val source = """
@@ -146,7 +170,7 @@ class BotFilesScreenshotTest : ScreenshotTest() {
     private val opened = BotFileShown(
         BotFileUi(
             version = 2, closed = false, path = "limiter/bucket.go",
-            file = BotFile("limiter/bucket.go", readOnly = "", stateId = "opened", writer = "limiter-fix", changedAtMillis = now - 12 * MINUTE, editByteCount = 0),
+            file = BotFile("limiter/bucket.go", readOnly = "", stateId = "opened", change = BotFileChange(Sdk.FileEditorByYou, now = true), editByteCount = 0),
             textRevision = 1, dirty = true, editable = true, canUndo = true, canSave = true, canDiscard = true, canExport = true, canSearch = true,
         ),
         BotFileText(1, source, 0),

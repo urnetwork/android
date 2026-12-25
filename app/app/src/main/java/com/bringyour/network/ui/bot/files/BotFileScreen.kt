@@ -54,6 +54,9 @@ import kotlinx.coroutines.awaitCancellation
 /** What the file's pages ask the editor for. */
 internal interface BotFileActions {
     fun search(words: String, namesOnly: Boolean) = Unit
+
+    /** Names answer at each letter; the rest is looked in once the typing rests. */
+    fun type(words: String) = Unit
     fun choose(key: String, draftId: String) = Unit
     fun edit(revision: Long, edit: BotFileEdit, cursor: Int) = Unit
     fun history(forward: Boolean) = Unit
@@ -68,6 +71,7 @@ internal interface BotFileActions {
 /** What the editor does for its pages. */
 internal class BotFileModelActions(private val model: BotFileScreenModel) : BotFileActions {
     override fun search(words: String, namesOnly: Boolean) = model.act { search(words, namesOnly) }
+    override fun type(words: String) = model.act { type(words) }
     override fun choose(key: String, draftId: String) = model.act { choose(key, draftId) }
     override fun edit(revision: Long, edit: BotFileEdit, cursor: Int) =
         model.act { editRange(revision, edit.start.toLong(), edit.end.toLong(), edit.text, cursor.toLong()) }
@@ -80,25 +84,37 @@ internal class BotFileModelActions(private val model: BotFileScreenModel) : BotF
 
 /**
  * The file over the run, until the person goes back. No tool call, event or
- * answer opens one. A file of a Go app's source leads to its build ([onBuild]).
+ * answer opens one. A file of a Go app's source leads to its build ([onBuild]),
+ * and the line of a mail that a file was found by to that mail ([onMail]).
  */
 @Composable
-internal fun BotFileScreen(model: BotFileScreenModel, host: BotFileHost, onBuild: ((path: String) -> Unit)? = null) {
+internal fun BotFileScreen(
+    model: BotFileScreenModel,
+    host: BotFileHost,
+    onBuild: ((path: String) -> Unit)? = null,
+    onMail: ((messageId: String) -> Unit)? = null,
+) {
     val shown by model.shown.collectAsStateWithLifecycle()
     if (shown.ui.closed) return
     val actions = remember(model) { BotFileModelActions(model) }
     host.Pickers()
-    BotFileFrame(shown, actions, onHidden = { model.act { checkpoint() } }, onBuild)
+    BotFileFrame(shown, actions, onHidden = { model.act { checkpoint() } }, onBuild, onMail)
 }
 
 /** T44 to T46 in their frame, drawn from state alone. */
 @Composable
-internal fun BotFileFrame(shown: BotFileShown, actions: BotFileActions, onHidden: () -> Unit = {}, onBuild: ((path: String) -> Unit)? = null) {
+internal fun BotFileFrame(
+    shown: BotFileShown,
+    actions: BotFileActions,
+    onHidden: () -> Unit = {},
+    onBuild: ((path: String) -> Unit)? = null,
+    onMail: ((messageId: String) -> Unit)? = null,
+) {
     val ui = shown.ui
     val file = ui.file
     val conflict = ui.conflict
     when {
-        file == null -> FilesFrame(ui, actions)
+        file == null -> FilesFrame(ui, actions, onMail)
         conflict != null -> ConflictFrame(ui, file, conflict, actions)
         shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden, onBuild)
     }
@@ -196,17 +212,35 @@ private fun fileStands(ui: BotFileUi, file: BotFile): String = when {
     file.readOnly.isNotEmpty() -> kitFacts(stringResource(R.string.calendar_links_read_only), untrusted(file.readOnly)).orEmpty()
     file.stateId == "waiting" -> stringResource(R.string.bot_file_waiting)
     ui.dirty -> stringResource(R.string.bot_file_draft)
-    file.stateId == "merged" -> kitFacts(stringResource(R.string.bot_file_merged), changedBy(file.writer, file.changedAtMillis)).orEmpty()
-    else -> kitFacts(untrusted(file.path.substringBeforeLast('/', "")), changedBy(file.writer, file.changedAtMillis)).orEmpty()
+    file.stateId == "merged" -> kitFacts(stringResource(R.string.bot_file_merged), changedBy(file.change)).orEmpty()
+    else -> kitFacts(untrusted(file.path.substringBeforeLast('/', "")), changedBy(file.change)).orEmpty()
 }
 
-/** "Changed 14:02 by build-helper", with what is known of it. */
+/** "Changed 3 hr. ago by Codex on laptop", "Changed just now by you": with what is known of it. */
 @Composable
-internal fun changedBy(writer: String, atMillis: Long): String? = when {
-    atMillis != 0L && writer.isNotEmpty() -> stringResource(R.string.bot_file_changed_by, pageTime(atMillis), untrusted(writer))
-    atMillis != 0L -> stringResource(R.string.bot_file_changed, pageTime(atMillis))
-    writer.isNotEmpty() -> untrusted(writer)
-    else -> null
+internal fun changedBy(change: BotFileChange): String? {
+    val you = change.byId == Sdk.FileEditorByYou
+    val writer = untrusted(change.writer)
+    // a device is said with who used it
+    val device = if (you || writer.isNotEmpty()) untrusted(change.device) else ""
+    if (change.now) {
+        return when {
+            you && device.isNotEmpty() -> stringResource(R.string.bot_file_changed_now_you_on, device)
+            you -> stringResource(R.string.bot_file_changed_now_you)
+            device.isNotEmpty() -> stringResource(R.string.bot_file_changed_now_by_on, writer, device)
+            writer.isNotEmpty() -> stringResource(R.string.bot_file_changed_now_by, writer)
+            else -> stringResource(R.string.bot_file_changed_now)
+        }
+    }
+    if (change.atMillis == 0L) return writer.ifEmpty { null }
+    val time = pageTime(change.atMillis)
+    return when {
+        you && device.isNotEmpty() -> stringResource(R.string.bot_file_changed_you_on, time, device)
+        you -> stringResource(R.string.bot_file_changed_you, time)
+        device.isNotEmpty() -> stringResource(R.string.bot_file_changed_by_on, time, writer, device)
+        writer.isNotEmpty() -> stringResource(R.string.bot_file_changed_by, time, writer)
+        else -> stringResource(R.string.bot_file_changed, time)
+    }
 }
 
 /** What was not done. Leaving and saving keep the draft, and say so. */
@@ -263,7 +297,7 @@ private fun FindRow(ui: BotFileUi, actions: BotFileActions) {
 private fun ConflictFrame(ui: BotFileUi, file: BotFile, conflict: BotFileConflict, actions: BotFileActions) {
     val yours = stringResource(R.string.bot_file_yours)
     val theirs = stringResource(R.string.bot_file_theirs)
-    val changed = changedBy(conflict.writer, conflict.changedAtMillis)
+    val changed = changedBy(conflict.change)
     val sides = "− $yours   + $theirs"
     BackHandler { actions.back(false) }
     KitScreen(

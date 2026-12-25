@@ -52,6 +52,10 @@ internal data class BotHarnessItem(
     // why this one is denied, where a setting of the network is the reason
     val deniedBy: String = "",
     val agents: List<BotHarnessAgent> = emptyList(),
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
+    // that tier is switched off, so the enclave gets no new work
+    val tierOff: Boolean = false,
 ) : KitRowValue
 
 @Immutable
@@ -116,6 +120,8 @@ internal class SdkBotHarnessesController(
             status = row.status,
             deniedBy = row.deniedBy,
             agents = sdkValues(agents.len(), agents::get) { BotHarnessAgent(it.agentId, it.name, it.modelName.ifEmpty { it.model }, it.status, it.runId) },
+            tierId = row.tierId,
+            tierOff = row.tierOff,
         )
     }
 

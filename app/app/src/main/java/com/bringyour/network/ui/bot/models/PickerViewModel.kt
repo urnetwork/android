@@ -33,7 +33,6 @@ internal interface PickerActions {
     fun pick(row: ModelRowUi)
     fun confirmPick(revision: String)
     fun cancelPick()
-    fun setTeeOnly(teeOnly: Boolean)
     fun setAnySeller(key: String, anySeller: Boolean)
     fun setAlternate(key: String, on: Boolean)
     fun download(key: String)
@@ -117,7 +116,6 @@ internal class PickerViewModel @Inject constructor(
     override fun pick(row: ModelRowUi) = act { pick(row.key, row.revision) }
     override fun confirmPick(revision: String) = act { confirmPick(revision) }
     override fun cancelPick() = act { cancelPick() }
-    override fun setTeeOnly(teeOnly: Boolean) = act { setTeeOnly(teeOnly) }
     override fun setAnySeller(key: String, anySeller: Boolean) = act { setAnySeller(key, anySeller) }
     override fun setAlternate(key: String, on: Boolean) = act { setAlternate(key, on) }
     override fun download(key: String) = act { download(key) }

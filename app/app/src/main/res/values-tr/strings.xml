@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Onaylarsan bu push Git sunucusuna bir kez gönderilir.</string>
     <string name="approval_note_does_push_again">Bu oturum tam olarak bu push’u daha önce de istedi.</string>
     <string name="approval_note_does_raise_budget">Bundan sonra yeni bütçeye kadar harcama yapılabilir.</string>
+    <string name="approval_note_does_recover_owner">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, kurtarma başladıktan üç gün sonra erişim kazanır.</string>
+    <string name="approval_note_does_recover_signed">Bir sahip veya yönetici durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_replace_commits">Bu push, Git sunucusunda şu anda bulunan commit’leri değiştirir.</string>
     <string name="approval_note_does_schedule">Program, değişene kadar, burada belirtilen sınırlar içinde bu saatlerde size sormadan çalışır.</string>
     <string name="approval_note_does_scheduled">Programın takvimi burada onayını istiyor.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">%1$s adresine gönderme yaklaşık %2$s sürer.</string>
     <string name="burner_check_taken">Bu adres alınmış.</string>
     <string name="burner_check_too_large">%1$s, cihazlarınızdan yalnızca %2$s boyutuna kadar iletileri kabul ediyor; bu ileti %3$s. %1$s adresine daha küçük bir ileti gönderin; diğer alıcılarınız etkilenmez.</string>
+    <string name="burner_check_upload">%1$s adresine gönderme yaklaşık %2$s yükler; çünkü sunucusu postayı parça parça almaz.</string>
     <string name="burner_choose_from">Bir adres seçin</string>
     <string name="burner_cleanup_approval">Onay verilmedi</string>
     <string name="burner_cleanup_background">Arka planda %1$s abonelik iptal ediliyor</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">%1$s adresine gönderilemedi.</string>
     <string name="burner_outcome_queued">Bilgisayarlarınızdan birinin göndermesi bekleniyor.</string>
     <string name="burner_outcome_queued_here">Gönderiliyor…</string>
+    <string name="burner_outcome_queued_here_size">Gönderiliyor… Yaklaşık %1$s yüklenecek.</string>
     <string name="burner_outcome_queued_needs_computer">Henüz gönderilmedi. Göndermek için ur çalıştıran ve e-postası açık bir bilgisayar gerekir.</string>
     <string name="burner_outcome_queued_unknown">Henüz gönderilmedi.</string>
     <string name="burner_outcome_readable">Etkin bir URnetwork uç sunucusu okuyabilir</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Bu uygulamanın gösteremediği bir değişiklik</string>
     <string name="team_change_recovery">Kurtarma anahtarıyla</string>
     <string name="team_change_recovery_wait">Bir kurtarma anahtarıyla imzalandı; bu yüzden kaç yönetici imzalarsa imzalasın en erken üç gün sonra geçerli olur. O zamana kadar bir yönetici durdurabilir.</string>
+    <string name="team_change_recovery_wait_owner">Bir sahibin kurtarma koduyla imzalandı, bu yüzden başka imza olmadan üç gün sonra geçerli olur. O zamana kadar yalnızca bir sahip veya bu kişinin başka bir cihazı durdurabilir.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Bir rolün hakları</string>
     <string name="team_change_roles">Rolleri değiştirme</string>

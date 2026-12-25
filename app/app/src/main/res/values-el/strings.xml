@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Με την έγκριση αυτό το push στέλνεται μία φορά στον διακομιστή Git.</string>
     <string name="approval_note_does_push_again">Αυτή η συνεδρία έχει ζητήσει ξανά ακριβώς αυτό το push.</string>
     <string name="approval_note_does_raise_budget">Μετά από αυτό μπορεί να ξοδευτεί έως τον νέο προϋπολογισμό.</string>
+    <string name="approval_note_does_recover_owner">Η νέα συσκευή αποκτά πρόσβαση τρεις ημέρες μετά την έναρξη της ανάκτησης, εκτός αν τη σταματήσει ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
+    <string name="approval_note_does_recover_signed">Η νέα συσκευή αποκτά πρόσβαση όταν περάσουν τρεις ημέρες και υπογράψουν αρκετοί διαχειριστές, εκτός αν το σταματήσει ένας ιδιοκτήτης ή διαχειριστής.</string>
     <string name="approval_note_does_replace_commits">Αυτό το push αντικαθιστά commits που έχει τώρα ο διακομιστής Git.</string>
     <string name="approval_note_does_schedule">Το πρόγραμμα εκτελείται αυτές τις ώρες χωρίς να σας ρωτά, μέσα στα όρια που αναφέρονται εδώ, μέχρι να αλλάξει.</string>
     <string name="approval_note_does_scheduled">Το πρόγραμμα εκτέλεσης ζητά εδώ την έγκρισή σας.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">Η αποστολή στο %1$s διαρκεί περίπου %2$s.</string>
     <string name="burner_check_taken">Αυτή η διεύθυνση χρησιμοποιείται ήδη.</string>
     <string name="burner_check_too_large">Το %1$s δέχεται από τις συσκευές σας μηνύματα μόνο έως %2$s, και αυτό είναι %3$s. Στείλτε στο %1$s μικρότερο μήνυμα· οι άλλοι παραλήπτες δεν επηρεάζονται.</string>
+    <string name="burner_check_upload">Η αποστολή στο %1$s μεταφορτώνει περίπου %2$s, επειδή ο διακομιστής του δεν δέχεται μηνύματα σε τμήματα.</string>
     <string name="burner_choose_from">Επιλέξτε διεύθυνση</string>
     <string name="burner_cleanup_approval">Δεν δόθηκε έγκριση</string>
     <string name="burner_cleanup_background">Κατάργηση %1$s εγγραφών στο παρασκήνιο</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">Δεν ήταν δυνατή η αποστολή στο %1$s.</string>
     <string name="burner_outcome_queued">Περιμένει έναν από τους υπολογιστές σας να το στείλει.</string>
     <string name="burner_outcome_queued_here">Γίνεται αποστολή…</string>
+    <string name="burner_outcome_queued_here_size">Γίνεται αποστολή… Θα μεταφορτωθούν περίπου %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Δεν στάλθηκε ακόμη. Για την αποστολή χρειάζεται υπολογιστής που εκτελεί το ur, με ενεργοποιημένη την αλληλογραφία.</string>
     <string name="burner_outcome_queued_unknown">Δεν στάλθηκε ακόμη.</string>
     <string name="burner_outcome_readable">Αναγνώσιμο από ενεργό ακραίο διακομιστή του URnetwork</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Μια αλλαγή που δεν μπορεί να δείξει αυτή η εφαρμογή</string>
     <string name="team_change_recovery">Με κλειδί ανάκτησης</string>
     <string name="team_change_recovery_wait">Υπογράφηκε με κλειδί ανάκτησης, οπότε ισχύει το νωρίτερο τρεις ημέρες μετά, όσοι διαχειριστές κι αν υπογράψουν. Ως τότε μπορεί να τη σταματήσει ένας διαχειριστής.</string>
+    <string name="team_change_recovery_wait_owner">Υπογράφηκε με τον κωδικό ανάκτησης ενός ιδιοκτήτη, οπότε ισχύει τρεις ημέρες μετά χωρίς άλλη υπογραφή. Ως τότε μπορεί να το σταματήσει μόνο ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
     <string name="team_change_role">Ρόλος</string>
     <string name="team_change_role_rights">Δικαιώματα ενός ρόλου</string>
     <string name="team_change_roles">Αλλαγή ρόλων</string>

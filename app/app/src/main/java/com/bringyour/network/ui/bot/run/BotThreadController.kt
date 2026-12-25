@@ -111,7 +111,13 @@ internal data class BotThreadTool(
     val needs: String = "",
     val needsOf: String = "",
     val callId: String = "",
+    // the email that the call read
+    val mail: BotThreadMail? = null,
 ) : BotThreadPart
+
+/** An email that an agent read: the inbox it came to, who sent it and its subject, which are other people's words. */
+@Immutable
+internal data class BotThreadMail(val address: String, val sender: String, val subject: String)
 
 @Immutable
 internal data class BotThreadDiff(val lines: List<BotThreadDiffLine>, val addedCount: Long, val removedCount: Long, val omittedLineCount: Long = 0)
@@ -124,6 +130,9 @@ internal data class BotThreadSearch(
     val results: List<BotThreadSearchResult>,
     val nanoUsd: Long = 0,
     val disclosureId: String = "",
+    val providerName: String = "",
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 /** [url] is an https link that opens when the person asks, or "". */
@@ -140,6 +149,10 @@ internal data class BotThreadStatus(
     val mentorCount: Long = 0,
     val mentorNanoUsd: Long = 0,
     val attempt: Long = 0,
+    // the tier that the call had, a Sdk.SidecarModelTier* value, and who ran it
+    val tierId: String = "",
+    val providerName: String = "",
+    val holder: String = "",
 ) : BotThreadPart
 
 @Immutable
@@ -359,17 +372,18 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
                 val results = search.results
                 BotThreadSearch(
                     sdkValues(results.len(), results::get) { BotThreadSearchResult(it.title, it.url, it.site, it.excerpt) },
-                    search.nanoUsd, search.disclosureId,
+                    search.nanoUsd, search.disclosureId, search.providerName, search.tierId,
                 )
             },
             parkedOutcome = tool.parkedOutcome,
             needs = tool.needs,
             needsOf = tool.needsOf,
             callId = tool.callId,
+            mail = tool.mail?.let { BotThreadMail(it.address, it.sender, it.subject) },
         )
     }
     row.status?.let {
-        return BotThreadStatus(it.model, it.label, it.nanoUsd, it.runNanoUsd, it.mentorCount, it.mentorNanoUsd, it.attempt)
+        return BotThreadStatus(it.model, it.label, it.nanoUsd, it.runNanoUsd, it.mentorCount, it.mentorNanoUsd, it.attempt, it.tierId, it.providerName, it.holderText)
     }
     row.approval?.let {
         return BotThreadApproval(

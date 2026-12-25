@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">मंज़ूरी देने पर यह push एक बार Git सर्वर को भेजा जाता है।</string>
     <string name="approval_note_does_push_again">यह सत्र ठीक यही push पहले भी माँग चुका है।</string>
     <string name="approval_note_does_raise_budget">इसके बाद नए बजट तक खर्च किया जा सकता है।</string>
+    <string name="approval_note_does_recover_owner">रिकवरी शुरू होने के तीन दिन बाद नए डिवाइस को एक्सेस मिल जाता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
+    <string name="approval_note_does_recover_signed">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या व्यवस्थापक इसे न रोके।</string>
     <string name="approval_note_does_replace_commits">यह push उन कमिट को बदल देता है जो अभी Git सर्वर पर हैं।</string>
     <string name="approval_note_does_schedule">प्रोग्राम इन समयों पर, यहाँ बताई गई सीमाओं में, आपसे पूछे बिना चलता है, जब तक वह बदले नहीं।</string>
     <string name="approval_note_does_scheduled">प्रोग्राम का शेड्यूल यहाँ आपकी मंज़ूरी माँगता है।</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">%1$s को भेजने में लगभग %2$s लगते हैं।</string>
     <string name="burner_check_taken">यह पता पहले से लिया जा चुका है।</string>
     <string name="burner_check_too_large">%1$s आपके डिवाइसों से केवल %2$s तक के संदेश लेता है, और यह %3$s का है। %1$s को छोटा संदेश भेजें; आपके दूसरे प्राप्तकर्ताओं पर असर नहीं पड़ेगा।</string>
+    <string name="burner_check_upload">%1$s को भेजने में लगभग %2$s अपलोड होता है, क्योंकि उसका सर्वर मेल टुकड़ों में नहीं लेता।</string>
     <string name="burner_choose_from">कोई पता चुनें</string>
     <string name="burner_cleanup_approval">मंज़ूरी नहीं मिली</string>
     <string name="burner_cleanup_background">बैकग्राउंड में %1$s सदस्यताएँ रद्द हो रही हैं</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">%1$s को नहीं भेजा जा सका।</string>
     <string name="burner_outcome_queued">इंतज़ार है कि आपका कोई कंप्यूटर इसे भेजे।</string>
     <string name="burner_outcome_queued_here">भेजा जा रहा है…</string>
+    <string name="burner_outcome_queued_here_size">भेजा जा रहा है… लगभग %1$s अपलोड होगा।</string>
     <string name="burner_outcome_queued_needs_computer">अभी तक नहीं भेजा गया। इसे भेजने के लिए ur चलाने वाला कंप्यूटर चाहिए, जिस पर मेल चालू हो।</string>
     <string name="burner_outcome_queued_unknown">अभी तक नहीं भेजा गया।</string>
     <string name="burner_outcome_readable">URnetwork का सक्रिय एज सर्वर इसे पढ़ सकता है</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">ऐसा बदलाव जिसे यह ऐप नहीं दिखा सकता</string>
     <string name="team_change_recovery">रिकवरी कुंजी से</string>
     <string name="team_change_recovery_wait">इस पर रिकवरी कुंजी से हस्ताक्षर हुए हैं, इसलिए चाहे जितने व्यवस्थापक हस्ताक्षर करें, यह कम से कम तीन दिन बाद ही लागू होगा। तब तक कोई व्यवस्थापक इसे रोक सकता है।</string>
+    <string name="team_change_recovery_wait_owner">इस पर किसी मालिक के रिकवरी कोड से हस्ताक्षर हुए हैं, इसलिए यह तीन दिन बाद बिना किसी और हस्ताक्षर के लागू हो जाता है। तब तक केवल कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे रोक सकता है।</string>
     <string name="team_change_role">भूमिका</string>
     <string name="team_change_role_rights">भूमिका के अधिकार</string>
     <string name="team_change_roles">भूमिकाएँ बदलना</string>

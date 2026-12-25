@@ -142,6 +142,7 @@ import com.bringyour.network.ui.bot.agents.botAgentsScreens
 import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
+import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.git.GitPages
 import com.bringyour.network.ui.bot.git.GitRoute
@@ -159,8 +160,11 @@ import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
+import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
+import com.bringyour.network.ui.bot.sessions.openHarness
+import com.bringyour.network.ui.bot.tiers.TiersScreen
 import com.bringyour.network.ui.bot.tuning.TuningScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
@@ -2080,6 +2084,8 @@ fun MainNavContent(
                             google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
                             key = if (sidecarShell) navController::openProviderKey else null,
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
+                            computers = if (sidecarShell) ({ navController.navigate(BotHarnessesRoute()) }) else null,
+                            tiers = { navController.navigate(Route.BotModelTiers) },
                             session = { offer = it },
                         ),
                         onTask = { navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", it) },
@@ -2098,11 +2104,18 @@ fun MainNavContent(
                             entry.savedStateHandle["picker_task"] = task
                             navController.navigate(Route.BotModels)
                         },
+                        openTiers = { navController.navigate(Route.BotModelTiers) },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
                         openTuning = { navController.navigate(Route.BotTuning) },
                         openReviewer = { navController.navigate(BotProgramsPage.Reviewer()) },
                     )
                 }
+                composable<Route.BotModelTiers>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { TiersScreen(onBack = { navController.popBackStack() }) }
                 composable<Route.BotTuning>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -2790,9 +2803,12 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
+                        val plans = LocalPlanSheets.current
                         BridgeScreen(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
+                            onHarness = navController::openHarness,
+                            onNewEnclave = { why -> plans?.openEnclave(false, why) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

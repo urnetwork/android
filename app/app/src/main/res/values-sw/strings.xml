@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Ukiidhinisha, push hii inatumwa kwa seva ya Git mara moja.</string>
     <string name="approval_note_does_push_again">Kipindi hiki kiliwahi kuomba push hii hii.</string>
     <string name="approval_note_does_raise_budget">Baada ya hapo, matumizi yanaweza kufikia bajeti mpya.</string>
+    <string name="approval_note_does_recover_owner">Kifaa kipya kinapata ufikiaji siku tatu baada ya urejeshaji kuanza, isipokuwa mmiliki au kifaa kingine cha mtu huyu kiusimamishe.</string>
+    <string name="approval_note_does_recover_signed">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au msimamizi asimamishe.</string>
     <string name="approval_note_does_replace_commits">Push hii inabadilisha commit ambazo seva ya Git inazo sasa.</string>
     <string name="approval_note_does_schedule">Programu inaendeshwa nyakati hizi bila kukuuliza, ndani ya mipaka iliyotajwa hapa, hadi ibadilike.</string>
     <string name="approval_note_does_scheduled">Ratiba ya programu inaomba idhini yako hapa.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">Kutuma kwa %1$s huchukua takriban %2$s.</string>
     <string name="burner_check_taken">Anwani hiyo tayari imechukuliwa.</string>
     <string name="burner_check_too_large">%1$s hupokea kutoka vifaa vyako ujumbe wa hadi %2$s tu, na huu ni %3$s. Tuma %1$s ujumbe mdogo zaidi; wapokeaji wako wengine hawaathiriki.</string>
+    <string name="burner_check_upload">Kutuma kwa %1$s hupakia takriban %2$s, kwa sababu seva yake haipokei barua kwa vipande.</string>
     <string name="burner_choose_from">Chagua anwani</string>
     <string name="burner_cleanup_approval">Idhini haikutolewa</string>
     <string name="burner_cleanup_background">Inajiondoa kwenye orodha %1$s chinichini</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">Imeshindikana kutuma kwa %1$s.</string>
     <string name="burner_outcome_queued">Inasubiri mojawapo ya kompyuta zako kuutuma.</string>
     <string name="burner_outcome_queued_here">Inatumwa…</string>
+    <string name="burner_outcome_queued_here_size">Inatumwa… Takriban %1$s za kupakia.</string>
     <string name="burner_outcome_queued_needs_computer">Bado haujatumwa. Kuutuma kunahitaji kompyuta inayoendesha ur, barua pepe ikiwa imewashwa.</string>
     <string name="burner_outcome_queued_unknown">Bado haujatumwa.</string>
     <string name="burner_outcome_readable">Inaweza kusomwa na seva ya ukingo inayotumika ya URnetwork</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Badiliko ambalo programu hii haiwezi kuonyesha</string>
     <string name="team_change_recovery">Kwa ufunguo wa urejeshaji</string>
     <string name="team_change_recovery_wait">Ilisainiwa kwa ufunguo wa urejeshaji, kwa hiyo itaanza kutumika siku tatu baadaye au zaidi, bila kujali wasimamizi wangapi wanasaini. Hadi wakati huo msimamizi anaweza kulisimamisha.</string>
+    <string name="team_change_recovery_wait_owner">Ilitiwa saini kwa msimbo wa urejeshaji wa mmiliki, kwa hiyo inaanza kutumika siku tatu baadaye bila saini nyingine. Hadi wakati huo, ni mmiliki au kifaa kingine cha mtu huyu pekee kinachoweza kuisimamisha.</string>
     <string name="team_change_role">Jukumu</string>
     <string name="team_change_role_rights">Haki za jukumu</string>
     <string name="team_change_roles">Badilisha majukumu</string>

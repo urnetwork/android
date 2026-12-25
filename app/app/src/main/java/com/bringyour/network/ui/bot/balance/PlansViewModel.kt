@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -41,7 +42,7 @@ internal interface PlanSheets {
 
     /** Opens a sheet (Sdk.SidecarComputeSheet*), or with "" the one [action] needs. */
     fun open(sheet: String, action: String)
-    fun openEnclave(indexer: Boolean)
+    fun openEnclave(indexer: Boolean, why: Int = 0)
     fun openRequest(key: String)
     fun refresh()
     fun advanceSuggestion(suggestion: String, used: Boolean)
@@ -59,6 +60,7 @@ internal interface PlanSheetActions {
     fun payAgain(purchaseId: Long)
     fun openSupport()
     fun dismiss()
+    fun cancelStart()
     fun refresh()
     fun open(sheet: String, action: String)
     fun choose(plan: String)
@@ -73,7 +75,6 @@ internal interface PlanSheetActions {
     fun chooseEnclave(enclaveId: String)
     fun searchSellers(search: String)
     fun moreSellers()
-    fun disclosureShown(disclosure: EnclaveDisclosure)
     fun openCloud(indexer: Boolean)
     fun manageRenewal(market: String)
 }
@@ -264,8 +265,14 @@ internal class PlansViewModel @Inject constructor(
     }
 
     override fun open(sheet: String, action: String) = ask { open(sheet, action) }
-    override fun openEnclave(indexer: Boolean) =
+    /** A string resource that says why the form of a new enclave opened by itself, 0 for a person who opened it. */
+    var enclaveWhy by mutableIntStateOf(0)
+        private set
+
+    override fun openEnclave(indexer: Boolean, why: Int) {
+        enclaveWhy = why
         ask { openEnclave(if (indexer) Sdk.SidecarComputeSheetIndexer else Sdk.SidecarComputeSheetTask) }
+    }
     override fun openRequest(key: String) = ask { openRequest(key) }
     override fun refresh() = act { refresh() }
     override fun advanceSuggestion(suggestion: String, used: Boolean) = act { advanceSuggestion(suggestion, used) }
@@ -279,6 +286,7 @@ internal class PlansViewModel @Inject constructor(
         support()
     }
     override fun dismiss() = act { dismiss() }
+    override fun cancelStart() = act { cancelStart() }
     override fun choose(plan: String) = act { choose(plan) }
     override fun setCredits(credits: Long) = act { setCredits(credits) }
     override fun setMethod(method: String) = act { setMethod(method) }
@@ -293,7 +301,6 @@ internal class PlansViewModel @Inject constructor(
     override fun chooseEnclave(enclaveId: String) = act { chooseEnclave(enclaveId) }
     override fun searchSellers(search: String) = act { searchSellers(search) }
     override fun moreSellers() = act { moreSellers() }
-    override fun disclosureShown(disclosure: EnclaveDisclosure) = act { disclosureShown(disclosure.id, disclosure.version) }
     override fun openCloud(indexer: Boolean) {
         dismiss()
         cloud(indexer)
