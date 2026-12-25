@@ -156,6 +156,11 @@ internal class SdkCleanup(private val visit: BurnerMailVisit) : CleanupSource {
         mailReply<SidecarBlockBatch> { reply -> start(mail) { answer, error -> reply(answer, error) } }?.copyForScreen()
     }
 
+    /** Replaces the addresses handed over before. An empty list is for a person who no longer allows them to be read. */
+    suspend fun contacts(addresses: List<String>) = result { mail, answer ->
+        mail.setContactAddresses(StringList().apply { addresses.forEach { add(it) } }, answer)
+    } != null
+
     suspend fun count() = result { mail, answer -> mail.getBlockPreviewCount(answer) }
         ?.value?.toIntOrNull()?.takeIf { it in 0..12 }
 

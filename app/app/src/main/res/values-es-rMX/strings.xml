@@ -754,6 +754,8 @@
     <string name="burner_cleanup_bulk">Correo masivo</string>
     <string name="burner_cleanup_capacity">%1$s de 5000 bloqueados</string>
     <string name="burner_cleanup_cleaned">Se han bloqueado %1$s remitentes</string>
+    <string name="burner_cleanup_contacts">Omitir a las personas de mis contactos</string>
+    <string name="burner_cleanup_contacts_line">Las direcciones de correo de tus contactos se leen en este teléfono y no salen de él.</string>
     <string name="burner_cleanup_count">Asistente de bloqueo · %1$s remitentes por revisar</string>
     <string name="burner_cleanup_delivery">No se pudo enviar la solicitud de baja</string>
     <string name="burner_cleanup_empty">Nada que limpiar</string>

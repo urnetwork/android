@@ -754,6 +754,8 @@
     <string name="burner_cleanup_bulk">Envoi en masse</string>
     <string name="burner_cleanup_capacity">%1$s bloqués sur 5 000</string>
     <string name="burner_cleanup_cleaned">%1$s expéditeurs bloqués</string>
+    <string name="burner_cleanup_contacts">Ignorer les personnes de mes contacts</string>
+    <string name="burner_cleanup_contacts_line">Les adresses e-mail de vos contacts sont lues sur ce téléphone et ne le quittent jamais.</string>
     <string name="burner_cleanup_count">Assistant de blocage · %1$s expéditeurs à examiner</string>
     <string name="burner_cleanup_delivery">Impossible de transmettre la demande de désabonnement</string>
     <string name="burner_cleanup_empty">Rien à nettoyer</string>

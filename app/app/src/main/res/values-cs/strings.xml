@@ -754,6 +754,8 @@
     <string name="burner_cleanup_bulk">Hromadná pošta</string>
     <string name="burner_cleanup_capacity">Blokováno %1$s z 5 000</string>
     <string name="burner_cleanup_cleaned">Počet zablokovaných odesílatelů je %1$s</string>
+    <string name="burner_cleanup_contacts">Vynechat lidi z mých kontaktů</string>
+    <string name="burner_cleanup_contacts_line">E-mailové adresy vašich kontaktů se čtou jen v tomto telefonu a neopustí ho.</string>
     <string name="burner_cleanup_count">Průvodce blokováním · %1$s odesílatelů ke kontrole</string>
     <string name="burner_cleanup_delivery">Žádost o zrušení odběru se nepodařilo doručit</string>
     <string name="burner_cleanup_empty">Není co uklízet</string>

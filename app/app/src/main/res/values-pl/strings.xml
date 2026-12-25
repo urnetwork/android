@@ -754,6 +754,8 @@
     <string name="burner_cleanup_bulk">Poczta masowa</string>
     <string name="burner_cleanup_capacity">Zablokowano %1$s z 5000</string>
     <string name="burner_cleanup_cleaned">Liczba zablokowanych nadawców wynosi %1$s</string>
+    <string name="burner_cleanup_contacts">Pomijaj osoby z moich kontaktów</string>
+    <string name="burner_cleanup_contacts_line">Adresy e-mail Twoich kontaktów są odczytywane na tym telefonie i nigdy go nie opuszczają.</string>
     <string name="burner_cleanup_count">Kreator blokowania · %1$s nadawców do sprawdzenia</string>
     <string name="burner_cleanup_delivery">Nie udało się dostarczyć prośby o wypisanie</string>
     <string name="burner_cleanup_empty">Nie ma nic do uporządkowania</string>

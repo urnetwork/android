@@ -754,6 +754,8 @@
     <string name="burner_cleanup_bulk">Toplu posta</string>
     <string name="burner_cleanup_capacity">5.000 gönderenden %1$s tanesi engellendi</string>
     <string name="burner_cleanup_cleaned">%1$s gönderen temizlendi</string>
+    <string name="burner_cleanup_contacts">Kişilerimdeki insanları atla</string>
+    <string name="burner_cleanup_contacts_line">Kişilerinizin e-posta adresleri bu telefonda okunur ve telefondan asla çıkmaz.</string>
     <string name="burner_cleanup_count">Engelleme sihirbazı · incelenecek %1$s gönderen</string>
     <string name="burner_cleanup_delivery">Abonelikten çıkma isteği iletilemedi</string>
     <string name="burner_cleanup_empty">Temizlenecek bir şey yok</string>

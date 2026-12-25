@@ -754,6 +754,8 @@
     <string name="burner_cleanup_bulk">Barua nyingi</string>
     <string name="burner_cleanup_capacity">%1$s kati ya 5,000 wamezuiwa</string>
     <string name="burner_cleanup_cleaned">Watumaji %1$s wamezuiwa</string>
+    <string name="burner_cleanup_contacts">Ruka watu walio kwenye anwani zangu</string>
+    <string name="burner_cleanup_contacts_line">Anwani za barua pepe za watu unaowasiliana nao husomwa kwenye simu hii na haziondoki humo.</string>
     <string name="burner_cleanup_count">Mwongozo wa kuzuia · watumaji %1$s wa kukagua</string>
     <string name="burner_cleanup_delivery">Ombi la kujiondoa halikufikishwa</string>
     <string name="burner_cleanup_empty">Hakuna cha kusafisha</string>

@@ -799,6 +799,8 @@
     <string name="burner_cleanup_bulk">Bulk mail</string>
     <string name="burner_cleanup_capacity">%1$s blocked of 5,000</string>
     <string name="burner_cleanup_cleaned">Cleaned up %1$s senders</string>
+    <string name="burner_cleanup_contacts">Leave out people in my contacts</string>
+    <string name="burner_cleanup_contacts_line">Your contacts’ email addresses are read on this phone and never leave it.</string>
     <string name="burner_cleanup_count">Block Wizard · %1$s senders to review</string>
     <string name="burner_cleanup_delivery">Couldn’t deliver the unsubscribe request</string>
     <string name="burner_cleanup_empty">Nothing to clean up</string>
