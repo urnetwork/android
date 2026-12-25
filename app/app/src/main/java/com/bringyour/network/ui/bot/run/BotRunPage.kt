@@ -69,9 +69,9 @@ import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
-import com.bringyour.network.ui.bot.models.NoModelUi
 import com.bringyour.network.ui.bot.models.NoModelWayRow
-import com.bringyour.network.ui.bot.models.noModelWords
+import com.bringyour.network.ui.bot.models.NoModelWayUi
+import com.bringyour.network.ui.bot.models.noModel
 import com.bringyour.network.ui.bot.programs.count
 import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -216,9 +216,9 @@ internal fun BotRunFrame(
                     }
                 }
             }
-            BotRunFoot(ui, takesMessage((ui?.read ?: pageReadOf(host)).shown.body), thread, draft, onDraft, actions, routes)
+            BotRunFoot(ui, takesMessage((ui?.read ?: pageReadOf(host)).shown.body), thread, draft, onDraft, actions)
         },
-    ) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
+    ) { BotRunTranscript(ui, host, thread, actions, links, disclosures, routes) }
 }
 
 /**
@@ -463,6 +463,7 @@ private fun BotRunTranscript(
     actions: BotRunActions,
     links: BotThreadLinks,
     disclosures: BotDisclosureWords,
+    routes: BotRunRoutes,
 ) {
     val ready = ui != null && ui.read.shown.body == KitBody.Content
     val read = ui?.read ?: pageReadOf(host)
@@ -472,6 +473,8 @@ private fun BotRunTranscript(
     val threadWords = KitReadWords(empty = empty, failed = failed, unavailable = stringResource(R.string.bot_run_gone_away))
     val trimmed = stringResource(R.string.bot_run_trimmed)
     val incomplete = stringResource(R.string.bot_run_incomplete)
+    val none = if (thread == null) ui?.noModel else null
+    val waysToAModel = stringResource(R.string.model_none_ways)
     val state = rememberKitWindowState()
     val ways = rememberCallLinks(links, state, thread?.window?.rows.orEmpty())
     KitWindowList(
@@ -486,6 +489,10 @@ private fun BotRunTranscript(
             when {
                 // what the device can't do is said over a transcript that is still here to read
                 !ready -> read(read.shown, hostWords, onRetry = actions::retry) {}
+                // what they write under it stays in its field
+                none != null -> noModel(none, waysToAModel, none.ways.filter { routes.way(it) != null }) {
+                    NoModelWayRow(it, onOpen = routes.way(it))
+                }
                 thread == null -> note(empty)
                 else -> read(thread.read.shown, threadWords, onRetry = actions::goToNewest) {}
             }
@@ -497,6 +504,15 @@ private fun BotRunTranscript(
         },
     ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), ways, disclosures) }
     if (thread != null) BotToNewest(state, actions::goToNewest)
+}
+
+/** The page that gives a person without a model one, null where there is none. */
+private fun BotRunRoutes.way(way: NoModelWayUi): (() -> Unit)? = when (way.wayId) {
+    // the list of models downloads it
+    Sdk.SidecarNoModelWayDownload -> models
+    Sdk.SidecarNoModelWayPlans -> plans
+    Sdk.SidecarNoModelWayComputer -> harnesses
+    else -> null
 }
 
 /** The way back to the newest row of a transcript, while the person reads above it. */
@@ -526,7 +542,6 @@ internal fun BotWaitingToGo(thread: BotThreadUi) = (thread.steering + thread.fol
 @Composable
 private fun BotRunFoot(
     ui: BotRunUi?, takesMessage: Boolean, thread: BotThreadUi?, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotRunActions,
-    routes: BotRunRoutes,
 ) {
     if (thread?.follow == Sdk.SidecarThreadReconnecting) KitStaleLine(stringResource(R.string.sidecar_state_offline))
     ui?.notice?.let { notice ->
@@ -545,7 +560,6 @@ private fun BotRunFoot(
         val words = stringResource(R.string.bot_session_go_on)
         KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
     }
-    ui?.noModel?.let { BotRunNoModel(it, routes) }
     ui?.model?.let { BotRunHold(it, actions) }
     if (thread != null) BotWaitingToGo(thread)
     ui?.commands?.forEach { command ->
@@ -571,24 +585,6 @@ private fun BotRunFoot(
         }
         if (more.isNotEmpty()) KitMenuButton(more, stringResource(R.string.bot_run_stop))
     }
-}
-
-/** Why the person has no model, and the pages that give them one. What they write stays in the field under it. */
-@Composable
-private fun BotRunNoModel(none: NoModelUi, routes: BotRunRoutes) {
-    KitNote(stringResource(noModelWords(none.whyId)))
-    val ways = none.ways.mapNotNull { way ->
-        val open = when (way.wayId) {
-            // the list of models downloads it
-            Sdk.SidecarNoModelWayDownload -> routes.models
-            Sdk.SidecarNoModelWayPlans -> routes.plans
-            Sdk.SidecarNoModelWayComputer -> routes.harnesses
-            else -> null
-        }
-        open?.let { way to it }
-    }
-    if (ways.isNotEmpty()) KitNote(stringResource(R.string.model_none_ways))
-    ways.forEach { (way, open) -> NoModelWayRow(way, onOpen = open) }
 }
 
 /** Why the chosen model can't be sent to, with this device's own beside it where there is one. */

@@ -431,6 +431,15 @@ class BotRunScreenshotTest : ScreenshotTest() {
     fun aPersonWithoutAModelInLargeTextRtl() =
         page("bot-run-no-model-large-rtl", noSession.copy(model = null, noModel = noModel), thread = null, draft = TextFieldValue("Fix the login"))
 
+    // with the keyboard open the ways scroll, and the field keeps its height
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun aPersonWithoutAModelInALowWindow() {
+        page("bot-run-no-model-compact-height", noSession.copy(model = null, noModel = noModel), thread = null, draft = TextFieldValue("Fix the login"))
+        val field = compose.onNodeWithText("Fix the login").assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue("the field is squeezed: $field", 20.dp <= field.bottom - field.top)
+    }
+
     // decision 1283: only while an answer is written, and only for a private model that URnetwork sells
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

@@ -7,7 +7,9 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.sdkValues
@@ -44,6 +46,14 @@ internal fun noModelWords(whyId: String): Int = when (whyId) {
     Sdk.SidecarNoModelNetworkRules -> R.string.model_none_network_rules
     Sdk.SidecarNoModelOwnSettings -> R.string.model_none_own_settings
     else -> R.string.model_none_unread
+}
+
+/** Why the person has no model, and under [heading] each of [ways], drawn by [row]. */
+internal fun KitColumnScope.noModel(none: NoModelUi, heading: String, ways: List<NoModelWayUi>, row: @Composable (NoModelWayUi) -> Unit) {
+    block("no model") { KitMessage(stringResource(noModelWords(none.whyId)), inCard = true) }
+    if (ways.isEmpty()) return
+    title(heading, "ways")
+    group("ways of a model") { ways.forEach { row(it) } }
 }
 
 /** One way to a model: [act] is what it does here, [onOpen] the page it leads to. */
