@@ -73,6 +73,10 @@ class ExtendersViewModel @Inject constructor(
     val privateExtender: ExtenderPrivateUi
         get() = form.privateExtender
 
+    /** Whether a reset is running (ExtenderFormModel.resetting). */
+    val resettingExtenders: Boolean
+        get() = form.resetting
+
     /** Whether the form can be edited at all: signed out there is no device. */
     var editable by mutableStateOf(false)
         private set
@@ -159,10 +163,18 @@ class ExtendersViewModel @Inject constructor(
      * Resets the extenders of the device's space (EXTENDER.md E7): the hosts
      * and the private extender a user added are removed, everything learned
      * about extenders is cleared, and the space relearns as on a first run.
-     * The form shows the defaults the reset leaves. False when there is no
-     * device to reset through.
+     * The sdk's reset can take seconds and runs off the main thread. Then the
+     * form shows the defaults it leaves and [onReset] runs, on the main
+     * thread. Nothing runs without a device to reset through or while a reset
+     * is running, and [onReset] does not once the screen has gone.
      */
-    fun resetExtenders(): Boolean = form.reset()
+    fun resetExtenders(onReset: () -> Unit) {
+        viewModelScope.launch {
+            if (form.reset()) {
+                onReset()
+            }
+        }
+    }
 
     /** The share payload of this space (K7). */
     fun buildShare(includeSettings: Boolean): ExtenderShareUi {

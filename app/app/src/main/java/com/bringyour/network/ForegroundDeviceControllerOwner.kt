@@ -13,6 +13,8 @@ internal class ForegroundDeviceControllerOwner<D : Any, C : Any>(
     private var device: D? = null
     private var foreground = false
 
+    /** The open controller. Set on the main thread; read on any thread. */
+    @Volatile
     var controller: C? = null
         private set
 

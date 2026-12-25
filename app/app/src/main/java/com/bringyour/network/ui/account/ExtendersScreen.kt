@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,6 +59,7 @@ import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 
@@ -211,7 +214,7 @@ fun ExtendersScreen(
                         ).show()
                     }
                 },
-                enabled = viewModel.editable,
+                enabled = viewModel.editable && !viewModel.resettingExtenders,
             ) { style ->
                 Text(stringResource(id = R.string.save), style = style)
             }
@@ -304,6 +307,7 @@ fun ExtendersScreen(
                             ).show()
                         }
                     },
+                    enabled = !viewModel.resettingExtenders,
                 ) { style ->
                     Text(stringResource(id = R.string.save), style = style)
                 }
@@ -323,6 +327,7 @@ fun ExtendersScreen(
             ExtenderActionRow(
                 text = stringResource(id = R.string.import_extenders),
                 onClick = { navController.navigate(Route.ImportExtenders) },
+                enabled = !viewModel.resettingExtenders,
             )
 
             HorizontalDivider()
@@ -335,6 +340,7 @@ fun ExtendersScreen(
                 text = stringResource(id = R.string.reset_extenders),
                 onClick = { showResetDialog = true },
                 enabled = viewModel.editable,
+                processing = viewModel.resettingExtenders,
             )
 
             HorizontalDivider()
@@ -348,7 +354,7 @@ fun ExtendersScreen(
             onDismiss = { showResetDialog = false },
             onConfirm = {
                 showResetDialog = false
-                if (viewModel.resetExtenders()) {
+                viewModel.resetExtenders {
                     // every box shows what the reset left, an unsaved edit
                     // too, even when the settings read the same as before
                     viewModel.settings?.let(fillSettings)
@@ -452,29 +458,43 @@ private fun ExtenderSettingField(
     )
 }
 
+/**
+ * One action of the section. While it is processing the row takes no taps and
+ * shows the progress in place of its arrow.
+ */
 @Composable
 private fun ExtenderActionRow(
     text: String,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    processing: Boolean = false,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled && !processing, onClick = onClick)
             .padding(vertical = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text,
-            color = if (enabled) Color.Unspecified else FaintMark,
+            color = if (enabled && !processing) Color.Unspecified else FaintMark,
         )
         Spacer(modifier = Modifier.width(16.dp))
-        Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = TextFaint,
-        )
+        if (processing) {
+            CircularProgressIndicator(
+                // the arrow's size, so the row keeps its height
+                modifier = Modifier.size(24.dp),
+                color = MaterialTheme.colorScheme.secondary,
+                trackColor = TextMuted,
+            )
+        } else {
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = TextFaint,
+            )
+        }
     }
 }

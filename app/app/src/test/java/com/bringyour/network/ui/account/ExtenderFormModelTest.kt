@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account
 
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -165,7 +166,7 @@ class ExtenderFormModelTest {
         val form = openOn(space)
         assertEquals(savedPrivateExtender, form.privateExtender)
 
-        assertTrue(form.reset())
+        assertTrue(runBlocking { form.reset() })
 
         assertEquals(1, space.resetCount)
         assertEquals(reset, form.settings)
@@ -190,7 +191,7 @@ class ExtenderFormModelTest {
         // signed out there is no device to reset through: the screen shows
         // no confirmation of a reset that did not happen
         space.controllerOpen = false
-        assertFalse(form.reset())
+        assertFalse(runBlocking { form.reset() })
 
         assertEquals(0, space.resetCount)
         assertEquals(imported, form.settings)

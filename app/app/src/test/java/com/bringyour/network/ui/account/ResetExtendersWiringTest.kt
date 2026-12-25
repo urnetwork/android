@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account
 
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -52,7 +53,7 @@ class ResetExtendersWiringTest {
         val rowCall = between(screen, "text = stringResource(id = R.string.reset_extenders),", "HorizontalDivider()")
         assertTrue(rowCall.contains("onClick = { showResetDialog = true },"))
         assertTrue(rowCall.contains("enabled = viewModel.editable,"))
-        assertTrue(!rowCall.contains("resetExtenders()"))
+        assertTrue(!rowCall.contains("viewModel.resetExtenders"))
 
         // the confirmation says what goes and resets from its warning button
         val dialog = between(screen, "private fun ResetExtendersDialog(", "\n}\n")
@@ -61,11 +62,11 @@ class ResetExtendersWiringTest {
         assertTrue(confirm.contains("style = ButtonStyle.WARNING,"))
         assertTrue(dialog.contains("R.string.cancel"))
 
-        // confirmed: the view model resets, the form shows what is left, and
-        // only a reset that ran is confirmed to the user
+        // confirmed: the view model resets, and once a reset has run the form
+        // shows what is left and the user is told
         val confirmed = between(screen, "onConfirm = {", "\n        )\n")
         assertTrue(confirmed.contains("showResetDialog = false"))
-        val resetCall = confirmed.indexOf("if (viewModel.resetExtenders()) {")
+        val resetCall = confirmed.indexOf("viewModel.resetExtenders {")
         assertTrue(0 <= resetCall)
         val toast = confirmed.indexOf("R.string.extenders_reset_done")
         assertTrue(resetCall < toast)
@@ -74,10 +75,33 @@ class ResetExtendersWiringTest {
     }
 
     @Test
+    fun whileAResetRunsItsRowIsBusyAndNothingElseIsSaved() {
+        val screen = moduleFile("$ACCOUNT_DIR/ExtendersScreen.kt").readText()
+        val resetRow = between(screen, "text = stringResource(id = R.string.reset_extenders),", "HorizontalDivider()")
+        assertTrue(resetRow.contains("processing = viewModel.resettingExtenders,"))
+        val row = between(screen, "private fun ExtenderActionRow(", "\n}\n")
+        assertTrue(row.contains("enabled = enabled && !processing"))
+        assertTrue(between(row, "if (processing) {", "} else {").contains("CircularProgressIndicator("))
+
+        // the sdk holds a save until the reset has ended, on the thread that
+        // asks for it
+        val saveSettings = between(screen, "viewModel.saveSettings(", ") { style ->")
+        assertTrue(saveSettings.contains("enabled = viewModel.editable && !viewModel.resettingExtenders,"))
+        val savePrivateExtender = between(screen, "viewModel.savePrivateExtender(", ") { style ->")
+        assertTrue(savePrivateExtender.contains("enabled = !viewModel.resettingExtenders,"))
+        val importRow = between(screen, "text = stringResource(id = R.string.import_extenders),", "HorizontalDivider()")
+        assertTrue(importRow.contains("enabled = !viewModel.resettingExtenders,"))
+    }
+
+    @Test
     fun theViewModelResetsThroughTheSdkController() {
         val viewModel = moduleFile("$ACCOUNT_DIR/ExtendersViewModel.kt").readText()
         assertTrue(viewModel.contains("controllerOwner.controller?.let { settingsUi(it.resetExtenders()) }"))
-        assertTrue(viewModel.contains("fun resetExtenders(): Boolean = form.reset()"))
+        // the only call of the sdk's reset is the form's, off the main thread
+        assertEquals(1, Regex("it\\.resetExtenders\\(\\)").findAll(viewModel).count())
+        val reset = between(viewModel, "fun resetExtenders(onReset: () -> Unit) {", "\n    }\n")
+        assertTrue(reset.contains("viewModelScope.launch {"))
+        assertTrue(reset.indexOf("if (form.reset()) {") in 0 until reset.indexOf("onReset()"))
     }
 
     @Test
