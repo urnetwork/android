@@ -121,7 +121,8 @@ internal fun SetUpFrame(
                     ui.stateId == Sdk.SidecarSetUpIntro && restore?.begun == true -> begunRestore(restore, onRestore)
                     else -> content(ui, actions, onBack, screenLock, leaving) { leaving = it }
                 }
-                if (ui?.stateId == Sdk.SidecarSetUpIntro && restore?.offered == true) {
+                // one that runs is offered still, and has its Continue above
+                if (ui?.stateId == Sdk.SidecarSetUpIntro && restore?.offered == true && !restore.begun) {
                     block("restore") { KitButton(KitAction(stringResource(R.string.storage_restore), onClick = onRestore), KitWeight.Text) }
                 }
             }

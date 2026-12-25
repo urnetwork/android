@@ -1,12 +1,7 @@
 package com.bringyour.network.ui.bot.goapps
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.programs.untrusted
@@ -15,10 +10,10 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFolds
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.kitCount
@@ -78,7 +73,7 @@ internal val GoAppsUi?.shows: Boolean
 internal fun KitColumnScope.goApps(ui: GoAppsUi?, text: GoAppsText, actions: GoAppsActions, selected: String?, titled: Boolean = true) {
     if (ui == null || !ui.shows) return
     if (titled) title(text.title, key = "go-apps")
-    if (ui.canSearch) block("go-apps-search") { GoAppsSearch(ui, actions) }
+    if (ui.canSearch) block("go-apps-search") { KitListSearch(ui.search, stringResource(R.string.go_apps_search), actions::search) }
     read(ui.read.shown, text.words, onRetry = actions::refresh, key = "go-apps-read", inCard = true) {
         if (ui.found == 0L && 0L < ui.count) note(text.none, key = "go-apps-none")
         val row: @Composable (GoAppItem) -> Unit = { GoAppRow(it, it.key == selected) { actions.open(it.key) } }
@@ -96,12 +91,6 @@ internal fun KitColumnScope.goApps(ui: GoAppsUi?, text: GoAppsText, actions: GoA
         }
         more(ui.rows.older, failed = text.words.failed, key = "go-apps-more", onMore = actions::older)
     }
-}
-
-@Composable
-private fun GoAppsSearch(ui: GoAppsUi, actions: GoAppsActions) {
-    var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui.search)) }
-    KitSearch(typed, { typed = it; actions.search(it.text) }, stringResource(R.string.go_apps_search))
 }
 
 /** Its name, where it runs and what it does now. */

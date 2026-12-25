@@ -8,8 +8,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
@@ -19,6 +21,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.rememberKitAskedPage
@@ -36,9 +39,14 @@ internal interface ImportActions {
     fun pick() = Unit
 }
 
-/** T17 in its frame, drawn from state alone: what the file holds, each agent on its own card, and Add. */
+/**
+ * T17 in its frame, drawn from state alone: what the file holds, each agent on
+ * its own card, and Add. [away] is the host's state while there is no
+ * controller to read the file: the page says that.
+ */
 @Composable
-internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Unit) {
+internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Unit, away: SidecarHostState? = null) {
+    if (away != null) return AwayFrame(stringResource(R.string.programs_import), away, onBack)
     val file = ui.file
     var picking by rememberSaveable { mutableStateOf("") }
     val text = ImportText(
@@ -58,6 +66,15 @@ internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Uni
                 file != null -> {
                     note(text.notice, key = "notice")
                     file(ui, file, text) { picking = it }
+                }
+                ui.failed -> block("unread") {
+                    KitMessage(
+                        stringResource(R.string.programs_import_unreadable),
+                        action = KitAction(stringResource(R.string.programs_import_file), onClick = actions::pick),
+                    )
+                }
+                ui.unpicked -> block("unpicked") {
+                    KitButton(KitAction(stringResource(R.string.programs_import_file), onClick = actions::pick), KitWeight.Secondary, fill = true)
                 }
                 ui.review.reviewing || ui.review.problemId.isEmpty() -> block("reading") { KitSkeleton(5) }
                 else -> block("unread") {

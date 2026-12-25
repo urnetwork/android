@@ -89,7 +89,8 @@ internal data class SavedSecret(
 )
 
 internal fun SidecarPrivacySnapshot.toUi() = PrivacyUi(
-    busy = busy,
+    // before the first answer, empty lists say nothing
+    busy = busy || loading,
     listUnavailable = listUnavailable,
     savedUnavailable = savedUnavailable,
     deviceOnly = deviceOnly,

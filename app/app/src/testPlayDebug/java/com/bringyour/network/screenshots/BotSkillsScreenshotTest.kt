@@ -16,13 +16,16 @@ import com.bringyour.network.ui.bot.programs.ProgramPull
 import com.bringyour.network.ui.bot.programs.ResultCheck
 import com.bringyour.network.ui.bot.programs.ResultChecks
 import com.bringyour.network.ui.bot.programs.ResultCounts
+import com.bringyour.network.ui.bot.programs.ResultDraft
 import com.bringyour.network.ui.bot.programs.ResultEffect
 import com.bringyour.network.ui.bot.programs.ResultFastTests
 import com.bringyour.network.ui.bot.programs.ResultFinding
+import com.bringyour.network.ui.bot.programs.ResultOpenings
 import com.bringyour.network.ui.bot.programs.ResultPerPass
 import com.bringyour.network.ui.bot.programs.ResultRecord
 import com.bringyour.network.ui.bot.programs.ResultReport
 import com.bringyour.network.ui.bot.programs.ResultScore
+import com.bringyour.network.ui.bot.programs.ResultTaught
 import com.bringyour.network.ui.bot.programs.ResultsActions
 import com.bringyour.network.ui.bot.programs.ResultsFrame
 import com.bringyour.network.ui.bot.programs.ResultsUi
@@ -54,6 +57,7 @@ import com.bringyour.network.ui.bot.programs.SkillWarning
 import com.bringyour.network.ui.bot.programs.SkillsActions
 import com.bringyour.network.ui.bot.programs.SkillsFrame
 import com.bringyour.network.ui.bot.programs.SkillsUi
+import com.bringyour.network.ui.bot.programs.TeachPlan
 import com.bringyour.network.ui.bot.programs.Template
 import com.bringyour.network.ui.bot.programs.TemplateCheck
 import com.bringyour.network.ui.bot.programs.TemplateFile
@@ -106,6 +110,37 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templateReport() = page("bot-template-report-compact") { Results(report, reporting = true) }
+
+    // a skill that few runs opened: no verdict on its text, and the draft of a better description
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateReportSkill() = page("bot-template-report-skill-compact") { Results(skillReport, reporting = true) }
+
+    // a skill that was written for a library, and the pull request that adds it
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateReportTaught() = page("bot-template-report-taught-compact") { Results(taughtReport, reporting = true) }
+
+    // the agents know the library already: nothing was written, so there is no effect to show
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateReportNotNeeded() = page("bot-template-report-not-needed-compact") { Results(notNeededReport, reporting = true) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateTeach() = page("bot-template-teach-compact") { Templates(TemplatesUi(read = read, form = teachForm, review = ReviewUi(canReview = false))) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateTeachPlan() = page("bot-template-teach-plan-compact") {
+        Templates(TemplatesUi(read = read, form = teachForm, plan = plan.copy(teach = teach), review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1)))
+    }
+
+    // too few tasks: nothing runs, nothing is spent
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateTeachFew() = page("bot-template-teach-few-compact") {
+        Templates(
+            TemplatesUi(
+                read = read, form = teachForm, review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1),
+                plan = plan.copy(blockedId = Sdk.SidecarTemplateTeachTooFew, teach = teach.copy(minedCount = 4, ownCount = 0, draftedFromCount = 2, measuredOnCount = 2)),
+            ),
+        )
+    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun gallery() = page("bot-skills-compact") { Skills() }
@@ -255,6 +290,47 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
             effect = ResultEffect(Sdk.SidecarTemplateHelps, 0.09, 0.25, gainPoints = 17, upToPoints = 0, wordingSpread = 0.03, margin = 0.05, minimumPoints = 5),
             scores = listOf(before, after), model = "qwen3.8-27b", cli = "opencode", tasks = listOf("t1", "t2"), runCount = 60, totalRunCount = 240,
             removal = null, drafts = emptyList(),
+        ),
+    )
+
+    private val teach = TeachPlan(
+        library = "example.org/ratelimit", skillPaths = listOf(".agents/skills/ratelimit/SKILL.md"), minedCount = 14, ownCount = 2,
+        draftedFromCount = 8, measuredOnCount = 8, neededCount = 6, runCount = 96, costNanoUsd = 6_400_000_000, asksOverNanoUsd = 10_000_000_000,
+        ownTasksPath = ".ur/evals/tasks/",
+    )
+    private val teachForm = form.copy(
+        template = template.copy(name = "Eval suite", canTeach = true), teach = true, library = "example.org/ratelimit", draftModel = "", needsDraftModel = true, whole = false,
+    )
+    private val skillReport = ResultsUi(
+        read = read,
+        report = ResultReport(
+            path = ".agents/skills/ratelimit/SKILL.md", sha256 = "c0de".repeat(16), skill = "ratelimit",
+            effect = ResultEffect(Sdk.SidecarTemplateRarelyOpened, 0.0, 0.0, gainPoints = 0, upToPoints = 0, wordingSpread = 0.03, margin = 0.05, minimumPoints = 5),
+            scores = listOf(before, before.copy(openings = ResultOpenings(12, 36, 1, gainPoints = 9))),
+            model = "qwen3.8-27b", cli = "opencode", tasks = listOf("t1", "t2"), runCount = 60, totalRunCount = 240, removal = null, droppedDraftCount = 1,
+            drafts = listOf(
+                ResultDraft(
+                    Sdk.SidecarTemplateDraftDescription, "claude-opus-5",
+                    ResultEffect(Sdk.SidecarTemplateHelps, 0.09, 0.25, gainPoints = 17, upToPoints = 0, wordingSpread = 0.03, margin = 0.05, minimumPoints = 5),
+                    before.copy(openings = ResultOpenings(12, 36, 0, null)), after.copy(openings = ResultOpenings(31, 36, 0, null)),
+                    lines = emptyList(), draftedFrom = listOf("t1"), measuredOn = listOf("t2"), pull = null,
+                ),
+            ),
+        ),
+    )
+    private val taughtReport = ResultsUi(
+        read = read,
+        report = report.report!!.copy(
+            path = ".agents/skills/ratelimit/SKILL.md", skill = "ratelimit",
+            scores = listOf(before, after.copy(text = "", openings = ResultOpenings(31, 36, 0, null))),
+            taught = ResultTaught("example.org/ratelimit", Sdk.SidecarTemplateTeachMeasured, listOf("t3", "t4"), emptyList(), ProgramPull("urnetwork/limiter#41", "passing")),
+        ),
+    )
+    private val notNeededReport = ResultsUi(
+        read = read,
+        report = report.report!!.copy(
+            path = "", sha256 = "", skill = "ratelimit", effect = null, scores = listOf(after.copy(text = "")),
+            taught = ResultTaught("example.org/ratelimit", Sdk.SidecarTemplateTeachNotNeeded, emptyList(), emptyList(), null),
         ),
     )
 

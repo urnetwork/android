@@ -16,15 +16,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
@@ -41,17 +41,18 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowIcon
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTier
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
@@ -63,6 +64,7 @@ import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -85,6 +87,7 @@ internal interface BurnerHomeActions {
     fun setBurnedOpen(open: Boolean) = Unit
     fun moreBurned() = Unit
     fun moreLogins() = Unit
+    fun turnOnMailRules() = Unit
 }
 
 /**
@@ -176,6 +179,10 @@ internal fun BurnerHomeScreen(
 
             override fun moreLogins() {
                 page.controller?.loadMoreLogins()
+            }
+
+            override fun turnOnMailRules() {
+                page.controller?.turnOnMailRules()
             }
         }
     }
@@ -295,6 +302,7 @@ private fun KitColumnScope.mail(
     toCreate: () -> Unit,
 ) {
     ui.receiver?.let { receiver -> block("receiver") { ReceiverLine(receiver) } }
+    ui.mailRules?.let { rules -> block("mail-rules") { MailRulesCard(rules, actions::turnOnMailRules) } }
     ui.create?.let { form -> block("create") { CreateAddress(form, ui.sendWhenApproved, actions) } }
     if (ui.storageFull) {
         block("storage-full") { KitMessage(stringResource(R.string.burner_storage_full), inCard = true) }
@@ -303,7 +311,7 @@ private fun KitColumnScope.mail(
         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
             KitGroup {
                 // before the first address there is nothing to search
-                if (ui.create == null) {
+                if (ui.create == null && (ui.mailRules == null || 0 < ui.inboxCount)) {
                     KitRow(
                         title = stringResource(R.string.burner_search_hint),
                         leading = { KitRowIcon(Icons.Outlined.Search) },
@@ -327,7 +335,7 @@ private fun KitColumnScope.mail(
         }
     }
     if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount + ui.loginCount) == KitTier.Large) {
-        block("filter") { HomeFilter(ui.query, R.string.burner_filter_home, actions::search) }
+        block("filter") { KitListSearch(ui.query, stringResource(R.string.burner_filter_home), actions::search) }
     }
     inboxes(ui, titles, actions, open, chosen)
     groups(ui, titles, actions, open, chosen)
@@ -345,9 +353,13 @@ private fun KitColumnScope.mailOff(
     chosen: BurnerRoute?,
 ) {
     val alone = ui.loginCount == 0 && ui.addLoginKey.isEmpty() && ui.loginsErrorId.isEmpty()
-    block("off") { MailOff(records, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
+    if (ui.mailRules != null) {
+        block("mail-rules") { MailRulesCard(ui.mailRules, actions::turnOnMailRules) }
+    } else {
+        block("off") { MailOff(records, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
+    }
     if (KitTier.Small < kitTier(ui.loginCount)) {
-        block("filter") { HomeFilter(ui.query, R.string.burner_search_title, actions::search) }
+        block("filter") { KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search) }
     }
     if (ui.loginsErrorId.isNotEmpty()) {
         title(titles.logins)
@@ -592,6 +604,46 @@ private fun IndexerRow(ui: BurnerHomeUi, open: (BurnerRoute) -> Unit) {
     )
 }
 
+/**
+ * In the place of Create your address, and of turning mail on: why nobody in
+ * this network has an address yet, and who changes that.
+ */
+@Composable
+private fun MailRulesCard(rules: NetworkMailRules, onTurnOn: () -> Unit) {
+    KitGroup {
+        Column(Modifier.padding(KitSpace.edge), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            Text(stringResource(mailRulesText(rules.stateId)), style = KitType.detail, color = TextMuted)
+            if (rules.stateId == Sdk.SidecarMailRulesTurnOn) {
+                if (rules.pausesDevices) KitNote(stringResource(R.string.burner_rules_older_devices))
+                if (rules.errorId.isNotEmpty()) {
+                    val offline = rules.errorId == Sdk.SidecarMailRulesErrorOffline
+                    Text(
+                        stringResource(if (offline) R.string.compute_pay_offline else R.string.burner_rules_failed),
+                        style = KitType.detail,
+                        color = KitTone.Caution.text,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
+                KitButton(
+                    KitAction(stringResource(R.string.burner_rules_turn_on_button), enabled = rules.canTurnOn, onClick = onTurnOn),
+                    KitWeight.Primary,
+                    fill = true,
+                    busy = rules.turningOn,
+                )
+            }
+        }
+    }
+}
+
+private fun mailRulesText(stateId: String): Int = when (stateId) {
+    Sdk.SidecarMailRulesTurnOn -> R.string.burner_rules_turn_on
+    Sdk.SidecarMailRulesAskAdmin -> R.string.burner_rules_ask_admin
+    Sdk.SidecarMailRulesWait -> R.string.burner_rules_wait
+    Sdk.SidecarMailRulesPolicy -> R.string.burner_rules_policy
+    // one this build does not know
+    else -> R.string.burner_unavailable
+}
+
 /** B2: the person's first address. */
 @Composable
 private fun CreateAddress(form: AddressForm, sendWhenApproved: Boolean?, actions: BurnerHomeActions) {
@@ -614,7 +666,8 @@ private fun CreateAddress(form: AddressForm, sendWhenApproved: Boolean?, actions
 /** B9: another address, what it is called, and whether All inboxes takes its mail. */
 @Composable
 private fun NewInboxForm(inbox: NewInbox, sendWhenApproved: Boolean?, address: AddressActions, actions: BurnerHomeActions) {
-    var name by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(inbox.displayName)) }
+    // the controller has it: one that was saved with the page could stand in the next form, which has none
+    var name by remember { mutableStateOf(TextFieldValue(inbox.displayName)) }
     val made = inbox.settings != Sdk.SidecarNewInboxSettingsNone
     Column(Modifier.imePadding(), verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
         if (!made) AddressField(inbox.form, address)
@@ -718,19 +771,6 @@ internal fun ReceiverLine(receiver: MailReceiver) {
 @Composable
 private fun receiverName(receiver: MailReceiver?): String =
     receiver?.name.orEmpty().ifEmpty { stringResource(R.string.burner_provider_other_device) }
-
-@Composable
-private fun HomeFilter(query: String, label: Int, onSearch: (String) -> Unit) {
-    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
-    KitSearch(
-        value = field,
-        onChange = { next ->
-            field = next
-            onSearch(next.text)
-        },
-        label = stringResource(label),
-    )
-}
 
 @Composable
 private fun homeWords(read: PageRead, host: SidecarHostState, ui: BurnerHomeUi?): KitReadWords = pageWords(

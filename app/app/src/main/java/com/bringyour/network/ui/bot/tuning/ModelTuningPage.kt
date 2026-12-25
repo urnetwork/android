@@ -408,7 +408,7 @@ private fun startFacts(ui: ModelTuningUi, start: TuningStartUi, locale: Locale):
         add(KitFact(stringResource(R.string.cloud_cost), aboutMostMoney(start.likelyNanoUsd, start.mostNanoUsd, locale)))
     }
     if (0 < start.likelySeconds) {
-        add(KitFact(stringResource(R.string.programs_time), stringResource(R.string.tuning_about, workDuration(start.likelySeconds, locale))))
+        add(KitFact(stringResource(R.string.tuning_duration), stringResource(R.string.tuning_about, workDuration(start.likelySeconds, locale))))
     }
     add(
         KitFact(

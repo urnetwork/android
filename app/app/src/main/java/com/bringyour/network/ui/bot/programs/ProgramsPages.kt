@@ -301,10 +301,20 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
     )
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val ui = page.shown() ?: ArchiveUi()
+    val shown = page.shown()
     // the review whose file is being placed: a pick for another one writes nothing
     var exporting by rememberSaveable { mutableLongStateOf(0) }
     var file by remember { mutableStateOf<ProgramFile?>(null) }
+    var unplaced by remember { mutableStateOf(false) }
+    val place: suspend (ProgramFile, Uri?) -> Unit = { written, to ->
+        unplaced = false
+        val placed = if (to == null) written.place(context) else written.place(context, to)
+        if (placed) file = null else unplaced = true
+    }
+    val pickAgain = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(ARCHIVE_TYPE)) { uri ->
+        val written = file
+        if (uri != null && written != null && unplaced) scope.launch { place(written, uri) }
+    }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(ARCHIVE_TYPE)) { uri ->
         val version = exporting
         exporting = 0
@@ -313,17 +323,26 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
             val staged = ProgramFile.empty(context, uri) ?: return@launch
             file?.delete()
             file = staged
+            unplaced = false
             page.controller?.export(version, staged.path)
         }
     }
+    val ui = (shown ?: ArchiveUi()).copy(
+        place = when {
+            unplaced -> ArchivePlace.Failed
+            file != null -> ArchivePlace.Placing
+            else -> ArchivePlace.Placed
+        },
+    )
     // the sdk wrote the file the review showed: it goes where the person said, and the copy here goes away
     LaunchedEffect(ui.review.stageId, file) {
         val written = file ?: return@LaunchedEffect
         if (!sharing && ui.review.stageId == Sdk.SidecarReviewStageDone) {
-            written.place(context)
-            file = null
+            place(written, null)
         }
     }
+    // one that found no place goes away with the page
+    DisposableEffect(Unit) { onDispose { file?.delete() } }
     val actions = remember(page) {
         object : ArchiveActions {
             private val controller get() = page.controller
@@ -350,12 +369,13 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
                 exporting = reviewVersion
                 runCatching { pick.launch("program.agentx") }.onFailure { exporting = 0 }
             }
+            override fun placeAgain() { runCatching { pickAgain.launch("program.agentx") } }
             override fun share(reviewVersion: Long) { controller?.share(reviewVersion) }
             override fun shareLink(link: String) = shareText(context, link)
             override fun back() { controller?.back() }
         }
     }
-    ArchiveFrame(ui, sharing, actions, routes::back)
+    ArchiveFrame(ui, sharing, actions, routes::back, away = pages.host().takeIf { shown == null })
 }
 
 /** A link handed to the system's sheet, whose choice is the person's. */
@@ -372,13 +392,16 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
     var file by remember { mutableStateOf<ProgramFile?>(null) }
     var asked by rememberSaveable { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
+    var copying by remember { mutableStateOf(false) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) {
             if (file == null) routes.back()
             return@rememberLauncherForActivityResult
         }
+        copying = true
         scope.launch {
             val copy = ProgramFile.copy(context, uri)
+            copying = false
             failed = copy == null
             file?.delete()
             file = copy
@@ -393,7 +416,7 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
     }
     val picked = file
     if (picked == null) {
-        ImportFrame(ImportUi(failed = failed), object : ImportActions { override fun pick() { choose() } }, routes::back)
+        ImportFrame(ImportUi(unpicked = !copying, failed = failed && !copying), object : ImportActions { override fun pick() { choose() } }, routes::back)
         return
     }
     DisposableEffect(picked) { onDispose { picked.delete() } }
@@ -408,7 +431,8 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
             override fun pick() { choose() }
         }
     }
-    val ui = page.shown() ?: ImportUi()
+    val shown = page.shown()
+    val ui = shown ?: ImportUi()
     if (ui.packSha256.isNotEmpty()) {
         // a skill or a pack of them: the same bytes, reviewed as an import (T56)
         SkillGetPane(
@@ -419,7 +443,7 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
         ) { sidecar, api -> sidecar.openSkillFileViewController(api, picked.path, ui.packSha256) }
         return
     }
-    ImportFrame(ui, actions, routes::back)
+    ImportFrame(ui, actions, routes::back, away = pages.host().takeIf { shown == null })
 }
 
 /** T50, T51, and T14's update and drafts of a template it was installed from. */
@@ -436,8 +460,8 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
         },
         ::templatesController, isLoading = { it.read.isLoading },
     )
-    // the review a model is picked for, and of what
-    var picking by rememberSaveable { mutableLongStateOf(0) }
+    // the review a model is picked for, 0 for the choices before one, -1 while none is picked, and of what
+    var picking by rememberSaveable { mutableLongStateOf(-1) }
     var reviewing by rememberSaveable { mutableStateOf(false) }
     val actions = remember(page) {
         object : TemplatesActions {
@@ -446,6 +470,8 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
             override fun refresh() { controller?.refresh() }
             override fun choose(key: String) { controller?.choose(key) }
             override fun repository(text: String) { controller?.setRepository(text) }
+            override fun teach(on: Boolean) { controller?.setTeach(on) }
+            override fun library(text: String) { controller?.setLibrary(text) }
             override fun every(id: String) { controller?.setEvery(id) }
             override fun time(hour: Int, minute: Int) { controller?.setTime(hour.toLong(), minute.toLong()) }
             override fun day(day: String, on: Boolean) { controller?.setDay(day, on) }
@@ -469,13 +495,13 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
     }
     val version = picking
     when {
-        version == 0L -> TemplatesFrame(page.shown(), pages.host(), actions, routes::back)
-        reviewing -> TemplateReviewerPage(pages, onBack = { picking = 0 }) { model, quote ->
-            picking = 0
+        version < 0 -> TemplatesFrame(page.shown(), pages.host(), actions, routes::back)
+        reviewing -> TemplateReviewerPage(pages, onBack = { picking = -1 }) { model, quote ->
+            picking = -1
             page.controller?.setReviewer(version, model, quote)
         }
-        else -> PickModel(task = "", onBack = { picking = 0 }) { model ->
-            picking = 0
+        else -> PickModel(task = "", onBack = { picking = -1 }) { model ->
+            picking = -1
             page.controller?.setDraftModel(version, model)
         }
     }

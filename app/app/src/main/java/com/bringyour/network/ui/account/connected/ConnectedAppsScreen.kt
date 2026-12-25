@@ -35,6 +35,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.PageRead
@@ -104,7 +105,8 @@ internal fun connectedAppsController(controller: SidecarConnectedAppsViewControl
             return ConnectedAppsUi(
                 read = snapshot.read.toPage(),
                 sites = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
-                showSearch = snapshot.sizeId != Sdk.SidecarSizeSmall,
+                // one that is set stays to be cleared, however few are left
+                showSearch = snapshot.sizeId != Sdk.SidecarSizeSmall || snapshot.query.isNotEmpty(),
                 query = snapshot.query,
                 siteKey = snapshot.siteKey,
                 site = snapshot.site?.let(::connectedSite),
@@ -233,6 +235,7 @@ internal fun ConnectedAppsFrame(ui: ConnectedAppsUi?, host: SidecarHostState, ac
     )
     val searchLabel = stringResource(R.string.connected_apps_search)
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
+    KitSearchAgain(ui?.query?.takeIf { ui.showSearch }, { query.text }, actions::search)
     KitScreen(title = stringResource(R.string.account_connected_apps), onBack = onBack) {
         KitWindowList(
             window = ui?.sites ?: noSites,

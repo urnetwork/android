@@ -42,6 +42,7 @@ internal data class GroupUi(
     val morePersons: KitMore = KitMore.End,
     val personCount: Int = 0,
     val canSearchPersons: Boolean = false,
+    val personQuery: String = "",
     // null while Add people is closed
     val people: PeopleUi? = null,
     val canAdd: Boolean = false,
@@ -75,6 +76,7 @@ internal data class PeopleUi(
     val count: Int = 0,
     val chosenCount: Int = 0,
     val canSearch: Boolean = false,
+    val query: String = "",
     val rows: List<Person> = emptyList(),
     val more: KitMore = KitMore.End,
 )
@@ -102,6 +104,7 @@ internal fun groupController(controller: SidecarMailGroupViewController) =
             morePersons = kitMore(snapshot.personList.hasOlder, snapshot.personList.older),
             personCount = snapshot.personCount.toInt(),
             canSearchPersons = snapshot.canSearchPersons,
+            personQuery = snapshot.personQuery,
             people = snapshot.people?.let { peopleUi(it, snapshot.peopleList, snapshot.peopleRows::get, previous?.people) },
             canAdd = snapshot.canAdd,
             mail = snapshot.mailList.rows(previous?.mail, snapshot.mail::get, ::mailRow),
@@ -128,6 +131,7 @@ private fun peopleUi(people: SidecarMailPeople, window: SidecarListWindow, at: (
     count = people.count.toInt(),
     chosenCount = people.chosenCount.toInt(),
     canSearch = people.canSearch,
+    query = people.query,
     rows = window.rows(previous?.rows, at, ::person),
     more = kitMore(window.hasOlder, window.older),
 )

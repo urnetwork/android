@@ -246,7 +246,7 @@ class KitYesWaitsTest : ScreenshotTest() {
             if (method.name == "confirmReset") decided += "reset ${given[0]}"
             if (method.name == "equals") self === given[0] else null
         } as ModelSettingsActions
-        show { ModelReset(ModelResetUi(read, rows, revision = "r1", changed = false, saving = false), actions, SidecarHostState.Online) }
+        show { ModelReset(ModelResetUi(read, rows, revision = "r1", changed = false, saving = false), "", actions, SidecarHostState.Online) }
         waits("Reset to recommended")
         readsAndDecides("Reset to recommended", "reset r1")
         button("Cancel").assertIsEnabled()

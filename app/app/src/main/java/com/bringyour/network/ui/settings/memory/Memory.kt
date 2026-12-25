@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.memory
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,6 +31,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
@@ -64,6 +66,8 @@ internal data class MemoryUi(
     val canAct: Boolean = false,
     val actId: String = "",
     val actKey: String = "",
+    // the last act that was not done: its row, and why
+    val failedKey: String = "",
     val failedId: String = "",
     val window: KitWindow<MemoryRow> = KitWindow(emptyList(), KitNewest.First),
 )
@@ -107,6 +111,7 @@ internal fun memoryController(controller: SidecarMemoryViewController) = object 
             canAct = snapshot.canAct,
             actId = snapshot.act,
             actKey = snapshot.actKey,
+            failedKey = snapshot.failedKey,
             failedId = snapshot.failedReason,
             window = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
         )
@@ -165,6 +170,9 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
     var open by rememberSaveable { mutableStateOf("") }
     var erasing by rememberSaveable { mutableStateOf("") }
     val held = ui?.counts.orEmpty().sumOf { it.second }
+    // one that is set stays to be cleared, however few are left
+    val canSearch = ui != null && (12 < held || 0 < held && (ui.query.isNotEmpty() || ui.kindId.isNotEmpty()))
+    KitSearchAgain(ui?.query.takeIf { canSearch }, { typed.text }) { actions.search(ui?.kindId.orEmpty(), it) }
     KitScreen(
         title = stringResource(R.string.amp_memory),
         onBack = onBack,
@@ -191,8 +199,8 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
                     }
                 }
                 problem?.let { note(it, key = "problem") }
-                if (ui != null && 12 < held) {
-                    if (1 < counts.size) {
+                if (ui != null && canSearch) {
+                    if (1 < counts.size || ui.kindId.isNotEmpty()) {
                         counts(counts, if (ui.kindId.isEmpty()) emptySet() else setOf(ui.kindId)) { kind ->
                             actions.search(if (kind == ui.kindId) "" else kind, typed.text)
                         }
@@ -222,7 +230,7 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
         }
     }
     val row = ui?.window?.rows?.firstOrNull { it.key == open }
-    if (row != null) MemorySheet(row, ui.canAct, actions) { open = "" }
+    if (row != null) MemorySheet(row, ui, actions) { open = "" }
     if (erasing.isNotEmpty()) {
         KitConfirm(
             title = stringResource(R.string.amp_erase_all_title),
@@ -236,22 +244,46 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
     }
 }
 
-/** All of one thing: a preference can be changed, checked evidence only erased. */
+/**
+ * All of one thing: a preference can be changed, checked evidence only erased.
+ * The sheet stays until a change is kept, so that a refused one loses nothing.
+ */
 @Composable
-private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions, onDone: () -> Unit) {
-    var typed by rememberSaveable(row.key, row.version) { mutableStateOf(row.text) }
+private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, onDone: () -> Unit) {
+    var typed by rememberSaveable(row.key) { mutableStateOf(row.text) }
+    // the text that the person began from, or last saw beside their own
+    var from by rememberSaveable(row.key) { mutableStateOf(row.text) }
+    // what they asked to save, null before that
+    var asked by rememberSaveable(row.key) { mutableStateOf<String?>(null) }
+    val saving = asked != null && ui.actKey == row.key
+    val failedId = if (asked != null && !saving && ui.failedKey == row.key) ui.failedId else ""
+    // their own words stay, and they see what they would write over
+    val elsewhere = !saving && row.text != from && typed != from && keptText(typed) != row.text
+    val problemId = if (failedId.isEmpty() && elsewhere) Sdk.SidecarMemoryChanged else failedId
+    val canAct = ui.canAct && !saving
+    LaunchedEffect(row, asked, saving) {
+        // the act's end alone says nothing: why it failed comes after it
+        if (!saving && row.text == asked?.let(::keptText)) {
+            onDone()
+        } else if (row.text != from && typed == from) {
+            typed = row.text
+            from = row.text
+        }
+    }
     KitSheet(
         title = kindWord(row.kindId),
         onDismiss = onDone,
         foot = {
-            if (row.canChange && typed != row.text) {
+            if (row.canChange && typed != row.text && keptText(typed) != row.text) {
                 KitButton(
-                    KitAction(stringResource(R.string.save), enabled = canAct && typed.isNotBlank()) {
+                    KitAction(stringResource(R.string.save), enabled = canAct && keptText(typed).isNotEmpty()) {
+                        asked = typed
+                        from = row.text
                         actions.change(row.key, row.version, typed)
-                        onDone()
                     },
                     KitWeight.Primary,
                     fill = true,
+                    busy = saving,
                 )
             } else {
                 KitButton(
@@ -267,10 +299,17 @@ private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions,
     ) {
         KitNote(stringResource(R.string.bot_run_untrusted_text))
         if (row.canChange) FormField(stringResource(R.string.amp_preference), typed, { typed = it }, maxLines = 8) else ReviewText(untrusted(row.text))
+        memoryProblem(problemId)?.let { KitNote(it) }
+        if (problemId == Sdk.SidecarMemoryChanged) ReviewText(untrusted(row.text))
         listOf(row.why, row.how, row.passedCheck).filter { it.isNotEmpty() }.forEach { ReviewText(untrusted(it)) }
         if (row.ambiguous) KitNote(stringResource(R.string.amp_ambiguous))
     }
 }
+
+/** [text] as the sdk keeps it: without the marks and controls that don't show, and without the blanks around it. */
+internal fun keptText(text: String): String = text.filterNot { it != '\n' && it != '\t' && (it.isISOControl() || it in DIRECTION_MARKS) }.trim()
+
+private const val DIRECTION_MARKS = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 
 @Composable
 private fun kindWord(kindId: String): String = when (kindId) {

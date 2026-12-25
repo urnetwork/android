@@ -1,44 +1,68 @@
 package com.bringyour.network.ui.account.storage
 
+import android.icu.text.ListFormatter
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.setup.waitingTime
+import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirmContent
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitKeepsScreenOn
 import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitProgress
 import com.bringyour.network.ui.kit.KitProgressLines
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.kitProgress
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.TextDanger
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 /** What the move's page asks for. A yes and an answer name what was shown, so one to an older plan does nothing. */
@@ -51,14 +75,40 @@ internal interface StorageMoveActions {
     fun answer(clash: MoveClash, choiceId: String) = Unit
     fun pause(move: Move) = Unit
     fun resume(move: Move) = Unit
+    fun useMobileData(move: Move) = Unit
+    fun pauseSession(move: Move) = Unit
+    fun answerRemovedDevice(move: Move, remove: Boolean) = Unit
+    fun goOnWithout(move: Move) = Unit
     fun dismissNotice() = Unit
 }
 
-/** ST7 to ST16: what moves and where, a clash at a time, how it goes, and what came of it. */
+/** Where a move leads, null where the page it is on has no way there. */
+internal class StorageMoveLinks(
+    // the purchase of the plan, an Sdk.SidecarStorageMovePlan*, which goes on once the settings have moved
+    val pay: ((String) -> Unit)? = null,
+    val balance: (() -> Unit)? = null,
+    // Support, with this text for the person to read and send
+    val support: ((String) -> Unit)? = null,
+)
+
+/**
+ * ST7 to ST16: what moves and where, a clash at a time, how it goes, and what
+ * came of it. [planId] is the plan, an Sdk.SidecarStorageMovePlan*, that the
+ * page was opened to move the storage to, "" for none.
+ */
 @Composable
-internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Unit) {
+internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Unit, links: StorageMoveLinks = StorageMoveLinks(), planId: String = "") {
     val page = viewModel.moves
     val host by viewModel.hostState.collectAsState()
+    val ui = page.shown()
+    // over a background the page has another controller, which looks too
+    val controller = page.controller
+    LaunchedEffect(controller) {
+        when (planId) {
+            Sdk.SidecarStorageMovePlanTeam -> controller?.lookForTeam()
+            Sdk.SidecarStorageMovePlanPro -> controller?.lookForPro()
+        }
+    }
     val actions = remember(viewModel) {
         object : StorageMoveActions {
             override fun refresh() {
@@ -93,20 +143,59 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
                 page.controller?.resume(move.key)
             }
 
+            override fun useMobileData(move: Move) {
+                page.controller?.useMobileData(move.key)
+            }
+
+            override fun pauseSession(move: Move) {
+                page.controller?.pauseSession(move.key)
+            }
+
+            override fun answerRemovedDevice(move: Move, remove: Boolean) {
+                page.controller?.answerRemovedDevice(move.key, remove)
+            }
+
+            override fun goOnWithout(move: Move) {
+                page.controller?.goOnWithout(move.planVersion)
+            }
+
             override fun dismissNotice() {
                 page.controller?.dismissNotice()
             }
         }
     }
-    StorageMoveFrame(page.shown(), host, actions, onBack)
+    StorageMoveFrame(ui, host, actions, onBack, links)
 }
 
 private val noRepos = KitWindow<MoveRepo>(emptyList(), KitNewest.First)
 
+// the move to URnetwork says what moves in words before its files move: these steps list nothing
+private val stepsWithoutRepos = setOf(
+    Sdk.SidecarStorageMoveStepOffer, Sdk.SidecarStorageMoveStepAccount, Sdk.SidecarStorageMoveStepUnpaid, Sdk.SidecarStorageMoveStepLost,
+)
+
+// no device has sent a file yet
+private val stepsBeforeFiles = setOf(Sdk.SidecarStorageMoveStepAccount, Sdk.SidecarStorageMoveStepUnpaid)
+
+/** It works right now, or would but for what it waits for. */
+private val Move.runs: Boolean get() = stepId == Sdk.SidecarStorageMoveStepAccount || stepId == Sdk.SidecarStorageMoveStepMoving
+
+private val Move.isForPro: Boolean get() = planId == Sdk.SidecarStorageMovePlanPro
+
+/** Another device moves it, and this page only tells of it. */
+private val Move.isThere: Boolean get() = notHereId == Sdk.SidecarStorageMoveNotHereDevice && doneByName.isNotEmpty()
+
 /** The page in its frame, drawn from state alone. */
 @Composable
-internal fun StorageMoveFrame(ui: StorageMoveUi?, host: SidecarHostState, actions: StorageMoveActions, onBack: () -> Unit) {
+internal fun StorageMoveFrame(
+    ui: StorageMoveUi?,
+    host: SidecarHostState,
+    actions: StorageMoveActions,
+    onBack: () -> Unit,
+    links: StorageMoveLinks = StorageMoveLinks(),
+) {
     val move = ui?.move
+    if (move != null && move.runs && move.keepOpen && move.waitsForId.isEmpty()) KitKeepsScreenOn()
     val clash = ui?.clash
     // neither choice outlives what it was made of
     var placeKey by rememberSaveable(move?.key, move?.to?.key) { mutableStateOf(move?.to?.key ?: move?.places?.singleOrNull()?.key.orEmpty()) }
@@ -117,14 +206,22 @@ internal fun StorageMoveFrame(ui: StorageMoveUi?, host: SidecarHostState, action
     val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
     val which = stringResource(R.string.storage_move_which)
     val where = stringResource(R.string.storage_move_where)
+    val devices = stringResource(R.string.storage_move_devices_title)
     val notes = move?.let { moveNotes(it) }.orEmpty()
+    val losses = move?.let { moveLosses(it) }.orEmpty()
     KitScreen(
-        title = stringResource(R.string.storage_move_title),
+        title = stringResource(
+            when {
+                move?.stepId != Sdk.SidecarStorageMoveStepOffer -> R.string.storage_move_title
+                move.isForPro -> R.string.storage_move_offer_title_pro
+                else -> R.string.storage_move_offer_title
+            },
+        ),
         onBack = onBack,
-        foot = moveFoot(ui, placeKey, choiceId, actions),
+        foot = moveFoot(ui, placeKey, choiceId, actions, links, onBack),
     ) {
         KitWindowList(
-            window = ui?.repos ?: noRepos,
+            window = if (ui == null || move == null || move.stepId in stepsWithoutRepos) noRepos else ui.repos,
             failed = words.failed,
             onOlder = actions::older,
             onNewer = actions::newer,
@@ -162,8 +259,30 @@ internal fun StorageMoveFrame(ui: StorageMoveUi?, host: SidecarHostState, action
                                 )
                             }
                         }
+                    } else if (move.stepId == Sdk.SidecarStorageMoveStepOffer) {
+                        block("offer") { MoveOffer(move, onRetry = actions::refresh) }
+                        if (move.blockedId.isEmpty()) {
+                            block("offer-charge") {
+                                Text(
+                                    stringResource(
+                                        if (move.isForPro) R.string.storage_move_offer_nothing_yet else R.string.storage_move_offer_no_charge,
+                                        offerAction(move),
+                                    ),
+                                    style = KitType.body,
+                                    color = TextPrimary,
+                                )
+                            }
+                        }
+                        support(move, links)
                     } else {
                         block("state") { MoveState(move) }
+                        moveAct(ui, move, actions, links)
+                        support(move, links)
+                        losses.forEach { text -> block("loss:$text") { KitMessage(text, inCard = true) } }
+                        if (1 < move.devices.size && move.stepId !in stepsBeforeFiles) {
+                            title(devices, key = "devices-title")
+                            group("devices") { move.devices.forEach { DeviceRow(it) } }
+                        }
                         if (move.canStart && 1 < move.places.size) {
                             title(where, key = "places-title")
                             group("places") {
@@ -185,12 +304,82 @@ internal fun StorageMoveFrame(ui: StorageMoveUi?, host: SidecarHostState, action
     }
 }
 
+/** What the person can do about what the move waits for, or about the device that doesn't come back. */
+private fun KitColumnScope.moveAct(ui: StorageMoveUi, move: Move, actions: StorageMoveActions, links: StorageMoveLinks) {
+    val idle = ui.actId.isEmpty()
+    when {
+        move.stepId == Sdk.SidecarStorageMoveStepLost ->
+            if (move.blockedId.isEmpty()) block("lost") { GoOnWithout(move, idle, busy = ui.actId == Sdk.SidecarStorageMoveActGoOnWithout, actions) }
+        !move.runs -> Unit
+        move.canUseMobileData -> block("mobile-data") {
+            KitButton(
+                KitAction(stringResource(R.string.storage_move_use_mobile_data), enabled = idle) { actions.useMobileData(move) },
+                KitWeight.Text,
+                busy = ui.actId == Sdk.SidecarStorageMoveActMobileData,
+            )
+        }
+        move.waitsForId == Sdk.SidecarStorageMoveWaitsForCredit && links.balance != null ->
+            block("credit") { KitButton(KitAction(stringResource(R.string.compute_add_credit), onClick = links.balance), KitWeight.Secondary) }
+        move.waitsForId == Sdk.SidecarStorageMoveWaitsForPayment && links.pay != null -> block("payment") {
+            KitButton(KitAction(stringResource(R.string.storage_move_unpaid_action)) { links.pay.invoke(move.planId) }, KitWeight.Secondary)
+        }
+        move.waitsForId == Sdk.SidecarStorageMoveWaitsForSession -> block("session") {
+            KitButton(
+                KitAction(stringResource(R.string.storage_move_pause_session), enabled = idle) { actions.pauseSession(move) },
+                KitWeight.Text,
+                busy = ui.actId == Sdk.SidecarStorageMoveActPauseSession,
+            )
+        }
+        move.waitsForId == Sdk.SidecarStorageMoveWaitsForRemovedDevice -> block("removed") {
+            val device = pageName(move.waitsForName)
+            KitAttention(
+                title = stringResource(R.string.storage_move_removed_title, device),
+                body = stringResource(R.string.storage_move_removed_body, device),
+                actions = listOf(
+                    KitAction(stringResource(R.string.storage_move_removed_remove), danger = true, enabled = idle) { actions.answerRemovedDevice(move, true) },
+                    KitAction(stringResource(R.string.storage_move_removed_keep), enabled = idle) { actions.answerRemovedDevice(move, false) },
+                ),
+            )
+        }
+    }
+}
+
+/** Support, where neither the person nor time can help the move. They read the text there and send it. */
+private fun KitColumnScope.support(move: Move, links: StorageMoveLinks) {
+    val open = links.support ?: return
+    if (move.supportId.isEmpty()) return
+    block("support") {
+        val device = move.doneByName.ifEmpty { stringResource(R.string.manage_devices_this_device) }
+        val text = stringResource(R.string.storage_move_support_text, device, move.supportId)
+        KitButton(KitAction(stringResource(R.string.storage_move_support)) { open(text) }, KitWeight.Text)
+    }
+}
+
 /** The one act of the step it is at. */
-private fun moveFoot(ui: StorageMoveUi?, placeKey: String, choiceId: String, actions: StorageMoveActions): (@Composable ColumnScope.() -> Unit)? {
+private fun moveFoot(
+    ui: StorageMoveUi?,
+    placeKey: String,
+    choiceId: String,
+    actions: StorageMoveActions,
+    links: StorageMoveLinks,
+    onBack: () -> Unit,
+): (@Composable ColumnScope.() -> Unit)? {
     val move = ui?.move ?: return null
     val clash = ui.clash
     val waiting = ui.actId.isNotEmpty()
+    val pay = links.pay
     return when {
+        move.stepId == Sdk.SidecarStorageMoveStepOffer -> if (!move.canStart) null else ({
+            KitButtonPair(
+                secondary = { KitButton(KitAction(stringResource(R.string.not_now), enabled = !waiting, onClick = onBack), KitWeight.Secondary, fill = true) },
+                primary = {
+                    KitButton(KitAction(offerAction(move)) { actions.start(move, "") }, KitWeight.Primary, fill = true, busy = waiting)
+                },
+            )
+        })
+        move.stepId == Sdk.SidecarStorageMoveStepUnpaid -> if (pay == null) null else ({
+            KitButton(KitAction(stringResource(R.string.storage_move_unpaid_action)) { pay(move.planId) }, KitWeight.Primary, fill = true)
+        })
         clash != null -> ({
             KitButton(
                 KitAction(stringResource(R.string.continue_txt), enabled = choiceId.isNotEmpty()) { actions.answer(clash, choiceId) },
@@ -208,7 +397,8 @@ private fun moveFoot(ui: StorageMoveUi?, placeKey: String, choiceId: String, act
             )
         })
         move.canResume -> ({
-            KitButton(KitAction(stringResource(R.string.templates_resume)) { actions.resume(move) }, KitWeight.Primary, fill = true, busy = waiting)
+            val resume = if (move.stepId == Sdk.SidecarStorageMoveStepFailed) R.string.try_again else R.string.templates_resume
+            KitButton(KitAction(stringResource(resume)) { actions.resume(move) }, KitWeight.Primary, fill = true, busy = waiting)
         })
         move.canPause -> ({
             KitButton(KitAction(stringResource(R.string.storage_move_pause)) { actions.pause(move) }, KitWeight.Secondary, fill = true, busy = waiting)
@@ -237,6 +427,213 @@ private fun moveWords(from: MovePlace, to: MovePlace?): String = when {
     else -> stringResource(R.string.storage_move_from_to, placeName(from), placeName(to))
 }
 
+/** What the offer's button says, which its last line names. */
+@Composable
+private fun offerAction(move: Move): String =
+    stringResource(if (move.isForPro) R.string.storage_move_title else R.string.storage_move_offer_action)
+
+/**
+ * What a person says yes to: what moves, how long it takes, what it costs,
+ * which devices follow or get full access, and that it doesn't come back.
+ * Where it can't move from here, only why.
+ */
+@Composable
+private fun MoveOffer(move: Move, onRetry: () -> Unit) {
+    val pro = move.isForPro
+    val blocked = blockedWords(move)
+    val lines = if (blocked != null) listOfNotNull(offerThere(move), blocked) else offerLines(move, pro)
+    KitGroup {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.m),
+        ) {
+            lines.forEach { Text(it, style = KitType.body, color = TextPrimary) }
+            // the yes gives exactly these devices full access, so each of them stands here
+            if (blocked == null) {
+                move.devices.filter { it.letsIn }.forEach { device ->
+                    Column {
+                        Text(stringResource(R.string.storage_move_offer_let_in, deviceName(device)), style = KitType.body, color = TextPrimary)
+                        if (0 < device.pairedAtMillis) {
+                            Text(stringResource(R.string.storage_move_offer_paired, waitingTime(device.pairedAtMillis)), style = KitType.detail, color = TextMuted)
+                        }
+                    }
+                }
+                if (move.needsSecond) Text(stringResource(R.string.storage_move_offer_second), style = KitType.body, color = TextPrimary)
+                Text(stringResource(R.string.storage_move_offer_no_way_back), style = KitType.body, color = TextPrimary)
+            }
+            if (blocked != null) KitButton(KitAction(stringResource(R.string.retry), onClick = onRetry), KitWeight.Text)
+        }
+    }
+}
+
+/** The offer's lines up to the devices that get full access. */
+@Composable
+private fun offerLines(move: Move, pro: Boolean): List<String> {
+    val size = storageSize(move.byteCount)
+    val included = if (move.includedByteCount <= 0L) null else storageSize(move.includedByteCount)
+    val time = if (move.remainingMillis <= 0L) null else duration(move.remainingMillis)
+    return listOfNotNull(
+        when {
+            !pro -> stringResource(R.string.storage_move_offer_here, size)
+            included == null -> null
+            else -> stringResource(R.string.storage_move_offer_here_pro, included, size)
+        },
+        stringResource(R.string.storage_move_offer_settings),
+        when {
+            time == null -> stringResource(if (pro) R.string.storage_move_offer_files_pro else R.string.storage_move_offer_files)
+            else -> stringResource(if (pro) R.string.storage_move_offer_files_time_pro else R.string.storage_move_offer_files_time, time)
+        },
+        if (move.keepOpen) stringResource(R.string.storage_move_offer_keep_open) else null,
+        if (pro || included == null) null else stringResource(R.string.storage_move_offer_included, included),
+        if (move.monthNanoUsd <= 0L) null else {
+            stringResource(R.string.storage_move_offer_cost, kitMoney(move.monthNanoUsd, KitMoney.Price, LocalConfiguration.current.locales[0]))
+        },
+        stringResource(R.string.storage_move_offer_plan_end),
+        *move.devices.filter { !it.isThisDevice && it.stateId == Sdk.SidecarStorageMoveDeviceWaiting }
+            .map { stringResource(R.string.storage_move_offer_follows, deviceName(it)) }.toTypedArray(),
+    )
+}
+
+/** Which other device has the storage, where that alone can move it. */
+@Composable
+private fun offerThere(move: Move): String? = when {
+    move.blockedId != Sdk.SidecarStorageMoveBlockedDevice || move.blockedName.isEmpty() -> null
+    !move.isForPro -> stringResource(R.string.storage_move_offer_there, pageName(move.blockedName))
+    move.includedByteCount <= 0L -> null
+    else -> stringResource(R.string.storage_move_offer_there_pro, storageSize(move.includedByteCount), pageName(move.blockedName))
+}
+
+@Composable
+private fun deviceName(device: MoveDevice): String = when {
+    device.isThisDevice -> stringResource(R.string.manage_devices_this_device)
+    device.name.isEmpty() -> stringResource(R.string.remote_harnesses_unnamed)
+    else -> pageName(device.name)
+}
+
+/** One device's part of the move, which follows by itself once the first has moved. */
+@Composable
+private fun DeviceRow(device: MoveDevice) {
+    KitRow(
+        title = deviceName(device),
+        supporting = when (device.stateId) {
+            Sdk.SidecarStorageMoveDeviceMoving ->
+                stringResource(R.string.storage_move_device_progress, storageSize(device.movedByteCount), storageSize(device.byteCount))
+            Sdk.SidecarStorageMoveDeviceWaiting -> stringResource(
+                if (device.waitsForId == Sdk.SidecarStorageMoveWaitsForDevice) R.string.storage_move_device_waits else R.string.storage_move_device_waits_payment,
+            )
+            Sdk.SidecarStorageMoveDeviceMoved -> stringResource(R.string.storage_repo_moved)
+            Sdk.SidecarStorageMoveDevicePaused -> stringResource(R.string.burner_paused)
+            Sdk.SidecarStorageMoveDeviceFailed -> stringResource(R.string.storage_move_stopped)
+            else -> null
+        },
+    )
+}
+
+/** Why the storage can't move to URnetwork from here, null where it can. */
+@Composable
+private fun blockedWords(move: Move): String? = when (move.blockedId) {
+    "" -> null
+    Sdk.SidecarStorageMoveBlockedDevice ->
+        if (move.isForPro) stringResource(R.string.storage_move_blocked_device_pro, pageName(move.blockedName), stringResource(R.string.storage_move_to_urnetwork))
+        else stringResource(R.string.storage_move_blocked_device, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedOwner -> stringResource(R.string.storage_move_blocked_owner)
+    Sdk.SidecarStorageMoveBlockedUpdate -> stringResource(R.string.storage_move_blocked_update, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedLetIn -> stringResource(R.string.storage_move_blocked_let_in, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedRepoAdmin -> stringResource(R.string.storage_move_blocked_repo_admin, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedRoom ->
+        if (move.needByteCount <= 0L) stringResource(R.string.storage_move_wait_room)
+        else stringResource(R.string.storage_move_blocked_room, storageSize(move.needByteCount))
+    Sdk.SidecarStorageMoveBlockedBusy -> stringResource(R.string.storage_move_blocked_busy)
+    Sdk.SidecarStorageMoveBlockedConnection -> stringResource(R.string.storage_move_wait_connection)
+    Sdk.SidecarStorageMoveBlockedServer -> stringResource(R.string.storage_move_wait_server)
+    else -> stringResource(R.string.storage_move_blocked_refused)
+}
+
+/** What a move that runs waits for, null for nothing or for what this app doesn't know. */
+@Composable
+private fun waitWords(move: Move): String? = when (move.waitsForId) {
+    Sdk.SidecarStorageMoveWaitsForConnection -> stringResource(R.string.storage_move_wait_connection)
+    Sdk.SidecarStorageMoveWaitsForUnmetered ->
+        stringResource(R.string.storage_move_wait_unmetered, storageSize((move.byteCount - move.movedByteCount).coerceAtLeast(0)))
+    Sdk.SidecarStorageMoveWaitsForRoom ->
+        if (move.isThere) stringResource(R.string.storage_move_wait_room_there, pageName(move.doneByName)) else stringResource(R.string.storage_move_wait_room)
+    Sdk.SidecarStorageMoveWaitsForApproval -> stringResource(R.string.storage_move_wait_approval)
+    Sdk.SidecarStorageMoveWaitsForServer -> stringResource(R.string.storage_move_wait_server)
+    Sdk.SidecarStorageMoveWaitsForCredit ->
+        stringResource(R.string.storage_move_wait_credit, kitMoney(wholeCents(move.needNanoUsd), KitMoney.Balance, LocalConfiguration.current.locales[0]))
+    Sdk.SidecarStorageMoveWaitsForPayment -> stringResource(R.string.storage_move_wait_payment)
+    Sdk.SidecarStorageMoveWaitsForSession ->
+        if (move.waitsForCount <= 1L) stringResource(R.string.storage_move_wait_session, pageName(move.waitsForName))
+        else stringResource(R.string.storage_move_wait_session_more, pageName(move.waitsForName), (move.waitsForCount - 1).toInt())
+    Sdk.SidecarStorageMoveWaitsForDevice -> awayWords(move)
+    // the removed device has a card of its own
+    else -> null
+}
+
+/** What is done while files move, null where only a repo's name says it. The last two come on the person's second device. */
+@Composable
+private fun phaseWords(move: Move): String? = when (move.phaseId) {
+    Sdk.SidecarStorageMovePhaseWait -> stringResource(R.string.storage_move_wait_first)
+    Sdk.SidecarStorageMovePhaseSwitch -> stringResource(R.string.storage_move_switch)
+    Sdk.SidecarStorageMovePhaseTogether -> stringResource(R.string.storage_move_together)
+    else -> null
+}
+
+/** What is missing, up to the next cent: whoever adds the amount that is said has added enough. */
+internal fun wholeCents(nanoUsd: Long): Long = (nanoUsd + NANO_USD_PER_CENT - 1) / NANO_USD_PER_CENT * NANO_USD_PER_CENT
+
+private const val NANO_USD_PER_CENT = 10_000_000L
+
+/** The device that does the moving doesn't answer. A phone goes on only while the app is open on it. */
+@Composable
+private fun awayWords(move: Move): String = when {
+    move.doneByName.isEmpty() -> stringResource(R.string.storage_moving_waits_unnamed)
+    move.doneByPhone -> stringResource(R.string.storage_move_open_there, pageName(move.doneByName))
+    else -> stringResource(R.string.storage_moving_waits, pageName(move.doneByName))
+}
+
+/** Goes on from what has arrived, once the person said yes to what is lost with the device. */
+@Composable
+private fun GoOnWithout(move: Move, idle: Boolean, busy: Boolean, actions: StorageMoveActions) {
+    // of what was asked: another plan asks again
+    var asks by rememberSaveable(move.key, move.planVersion) { mutableStateOf(false) }
+    if (asks) {
+        FoldSafeBasicAlertDialog(onDismissRequest = { asks = false }) {
+            GoOnWithoutQuestion(
+                move,
+                onGoOn = {
+                    asks = false
+                    actions.goOnWithout(move)
+                },
+                onDismiss = { asks = false },
+            )
+        }
+    }
+    KitButton(KitAction(stringResource(R.string.storage_move_lost_go_on), enabled = idle) { asks = true }, KitWeight.Text, busy = busy)
+}
+
+/** The question's inside, apart for a picture. */
+@Composable
+internal fun GoOnWithoutQuestion(move: Move, onGoOn: () -> Unit, onDismiss: () -> Unit) {
+    val device = pageName(move.doneByName)
+    val heard = waitingTime(move.heardAtMillis)
+    val title = stringResource(R.string.storage_move_lost_title, device)
+    val body = stringResource(R.string.storage_move_lost_body, device, heard)
+    val gone = stringResource(R.string.storage_move_lost_gone, device)
+    val changes = if (move.lostChanges) stringResource(R.string.storage_move_lost_changes, heard) else null
+    KitConfirmContent(
+        title = title,
+        body = body,
+        confirm = KitAction(stringResource(R.string.storage_move_lost_go_on), danger = true, onClick = onGoOn),
+        onDismiss = onDismiss,
+        request = listOfNotNull(title, body, gone, changes).joinToString("\n"),
+        cancel = stringResource(R.string.storage_move_lost_wait),
+    ) {
+        KitText(gone, KitType.body, TextDanger, Modifier.padding(bottom = KitSpace.s))
+        if (changes != null) KitText(changes, KitType.body, TextPrimary, Modifier.padding(bottom = KitSpace.s))
+    }
+}
+
 @Composable
 private fun MoveState(move: Move) {
     val total = storageSize(move.byteCount)
@@ -245,29 +642,59 @@ private fun MoveState(move: Move) {
         timeLeft(move),
     ).orEmpty()
     val progress = kitProgress(move.movedByteCount, 0, move.byteCount)
+    val dot = if (move.waitsForId.isEmpty() && move.phaseId != Sdk.SidecarStorageMovePhaseWait) KitDot.Working else KitDot.Waiting
+    val phase = phaseWords(move)
     when (move.stepId) {
+        Sdk.SidecarStorageMoveStepAccount -> KitProgressLines(
+            if (move.waitsForId.isEmpty()) KitProgress.Indefinite else null,
+            dot,
+            stringResource(R.string.storage_move_account),
+            activity = waitWords(move),
+        )
+        Sdk.SidecarStorageMoveStepUnpaid -> KitProgressLines(
+            null,
+            KitDot.Good,
+            if (move.doneByName.isEmpty()) {
+                stringResource(R.string.storage_move_unpaid)
+            } else {
+                stringResource(R.string.storage_move_unpaid_there, pageName(move.doneByName))
+            },
+        )
+        Sdk.SidecarStorageMoveStepLost -> KitProgressLines(progress, KitDot.Waiting, moved, activity = awayWords(move))
         Sdk.SidecarStorageMoveStepMoving -> KitProgressLines(
             progress,
-            if (move.waits) KitDot.Waiting else KitDot.Working,
+            dot,
             moved,
             activity = when {
-                move.waits -> stringResource(R.string.storage_export_waits, pageName(move.doneByName))
+                move.waitsForId.isNotEmpty() -> waitWords(move)
+                phase != null -> phase
                 move.nowRepoName.isEmpty() -> null
                 move.nowFreeing && move.from.isHere -> stringResource(R.string.storage_move_freeing_here, pageName(move.nowRepoName))
                 move.nowFreeing -> stringResource(R.string.storage_move_freeing, pageName(move.nowRepoName), placeName(move.from))
                 else -> stringResource(R.string.storage_move_now, pageName(move.nowRepoName))
             },
         )
-        Sdk.SidecarStorageMoveStepPaused -> KitProgressLines(progress, KitDot.Idle, moved, activity = stringResource(R.string.burner_paused))
-        Sdk.SidecarStorageMoveStepFailed ->
-            KitProgressLines(progress, KitDot.Failed, moved, activity = move.errorText.ifEmpty { stringResource(R.string.storage_move_stopped) })
+        Sdk.SidecarStorageMoveStepFailed -> KitProgressLines(progress, KitDot.Failed, moved, activity = failedWords(move))
         Sdk.SidecarStorageMoveStepDone -> KitProgressLines(
             null,
             KitDot.Good,
             doneWords(storageSize(move.movedByteCount), move.to),
         )
-        else -> KitGroup { KitFacts(moveFacts(move)) }
+        Sdk.SidecarStorageMoveStepNew, Sdk.SidecarStorageMoveStepReview, Sdk.SidecarStorageMoveStepClash, Sdk.SidecarStorageMoveStepSettings ->
+            KitGroup { KitFacts(moveFacts(move)) }
+        // and a step this app doesn't know
+        else -> KitProgressLines(progress, KitDot.Idle, moved, activity = stringResource(R.string.burner_paused))
     }
+}
+
+@Composable
+private fun failedWords(move: Move): String = when {
+    move.isThere -> stringResource(R.string.storage_move_stopped_there, pageName(move.doneByName))
+    move.errorId == MOVE_ERROR_NO_ROOM -> stringResource(R.string.storage_move_no_room)
+    move.errorId == MOVE_ERROR_REFUSED -> stringResource(R.string.storage_move_blocked_refused)
+    // the core's text is English
+    move.reasonId == MOVE_REASON_UPGRADE || move.errorText.isEmpty() -> stringResource(R.string.storage_move_stopped)
+    else -> move.errorText
 }
 
 @Composable
@@ -288,14 +715,17 @@ private fun moveFacts(move: Move): List<KitFact> = buildList {
     }
 }
 
-/** "about 12 min left", in whole minutes and past ninety of them in hours; null while it isn't known. */
+/** "about 12 min left"; null while it isn't known. */
 @Composable
-private fun timeLeft(move: Move): String? {
-    if (move.remainingMillis <= 0L) return null
-    val minutes = (move.remainingMillis + 59_999) / 60_000
+private fun timeLeft(move: Move): String? =
+    if (move.remainingMillis <= 0L) null else stringResource(R.string.program_status_time_left, duration(move.remainingMillis))
+
+/** "12 min", in whole minutes and past ninety of them in hours. */
+@Composable
+private fun duration(millis: Long): String {
+    val minutes = (millis + 59_999) / 60_000
     val measure = if (minutes <= 90) Measure(minutes, MeasureUnit.MINUTE) else Measure((minutes + 30) / 60, MeasureUnit.HOUR)
-    val locale = LocalConfiguration.current.locales[0]
-    return stringResource(R.string.program_status_time_left, MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(measure))
+    return MeasureFormat.getInstance(LocalConfiguration.current.locales[0], MeasureFormat.FormatWidth.SHORT).format(measure)
 }
 
 /** What the person is to know at this step, each in its own words. */
@@ -307,19 +737,55 @@ private fun moveNotes(move: Move): List<String> = listOfNotNull(
         move.stepId == Sdk.SidecarStorageMoveStepSettings -> stringResource(R.string.storage_move_settings)
         else -> null
     },
-    if (move.noRoom) stringResource(R.string.storage_move_no_room) else null,
+    if (move.noRoom && move.errorId != MOVE_ERROR_NO_ROOM) stringResource(R.string.storage_move_no_room) else null,
     when {
-        move.doneByName.isNotEmpty() && move.waits -> stringResource(R.string.storage_export_waits, pageName(move.doneByName))
-        move.doneByName.isNotEmpty() -> stringResource(R.string.storage_move_done_by, pageName(move.doneByName))
-        move.notHereId.isNotEmpty() -> stringResource(R.string.storage_move_not_here)
-        move.canPause -> stringResource(R.string.storage_export_open_app)
-        else -> null
+        move.stepId != Sdk.SidecarStorageMoveStepFailed || move.reasonId != MOVE_REASON_UPGRADE -> null
+        move.isThere -> stringResource(R.string.storage_move_still_works_there, pageName(move.doneByName))
+        else -> stringResource(R.string.storage_move_still_works)
     },
+    if (move.stepId != Sdk.SidecarStorageMoveStepDone || move.keptByteCount <= 0L) null else {
+        stringResource(R.string.storage_move_kept, storageSize(move.keptByteCount))
+    },
+    whoMoves(move),
+    if (move.heardAtMillis <= 0L || move.stepId == Sdk.SidecarStorageMoveStepUnpaid || move.stepId == Sdk.SidecarStorageMoveStepDone) null else {
+        stringResource(R.string.storage_move_heard, waitingTime(move.heardAtMillis))
+    },
+    if (move.stepId == Sdk.SidecarStorageMoveStepLost) blockedWords(move) else null,
     if (move.graceEndsAtMillis == 0L) null else {
         stringResource(R.string.storage_ends_on, storageDay(move.graceEndsAtMillis))
     },
     if (move.readmitCount == 0L) null else stringResource(R.string.storage_move_readmit),
 )
+
+/** What the person can still save or has to do again on this device, by name, before and after it changes over. */
+@Composable
+private fun moveLosses(move: Move): List<String> {
+    val before = move.stepId == Sdk.SidecarStorageMoveStepMoving &&
+        move.phaseId != Sdk.SidecarStorageMovePhaseSwitch && move.phaseId != Sdk.SidecarStorageMovePhaseTogether
+    val list = ListFormatter.getInstance(LocalConfiguration.current.locales[0])
+    return listOfNotNull(
+        if (!before || move.trashNames.isEmpty()) null else stringResource(R.string.storage_move_trash, list.format(move.trashNames.map(::pageName))),
+        if (!before && move.stepId != Sdk.SidecarStorageMoveStepDone || move.reconnectNames.isEmpty()) null else {
+            stringResource(R.string.storage_move_reconnect, list.format(move.reconnectNames.map(::pageName)))
+        },
+    )
+}
+
+/** Which device it runs on, where the page doesn't say so already. */
+@Composable
+private fun whoMoves(move: Move): String? = when {
+    // what it waits for names the device
+    move.waitsForId == Sdk.SidecarStorageMoveWaitsForDevice -> null
+    move.runs && move.doneByName.isNotEmpty() ->
+        stringResource(if (move.doneByPhone) R.string.storage_move_done_by_phone else R.string.storage_move_done_by, pageName(move.doneByName))
+    move.runs && move.keepOpen -> stringResource(R.string.storage_export_open_app)
+    move.isThere && move.stepId == Sdk.SidecarStorageMoveStepPaused -> stringResource(R.string.storage_move_open_there, pageName(move.doneByName))
+    // it says so where it says that it stopped
+    move.isThere && move.stepId == Sdk.SidecarStorageMoveStepFailed -> null
+    move.stepId in stepsWithoutRepos || move.stepId == Sdk.SidecarStorageMoveStepDone -> null
+    move.notHereId.isNotEmpty() -> stringResource(R.string.storage_move_not_here)
+    else -> null
+}
 
 @Composable
 private fun ClashAbout(clash: MoveClash, move: Move) {

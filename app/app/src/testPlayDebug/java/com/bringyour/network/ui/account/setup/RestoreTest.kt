@@ -21,13 +21,16 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitSaid
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -54,14 +57,14 @@ class RestoreTest : ScreenshotTest() {
     private fun set(next: RestoreUi) = compose.runOnIdle { ui = next }
 
     // the list composes only what is in view
-    private fun at(text: String) = hasText(text, substring = true).let { matcher ->
+    private fun at(text: String) = kitSaid(text).let { matcher ->
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(matcher)
         compose.onNode(matcher)
     }
 
     private fun says(text: String) = at(text).assertExists()
 
-    private fun saysNot(text: String) = compose.onNodeWithText(text, substring = true).assertDoesNotExist()
+    private fun saysNot(text: String) = compose.onNode(kitSaid(text)).assertDoesNotExist()
 
     private fun called() = compose.runOnIdle { calls.joinToString().also { calls.clear() } }
 
@@ -124,6 +127,14 @@ class RestoreTest : ScreenshotTest() {
         set(STOPPED.copy(actId = Sdk.SidecarStorageRestoreActGiveUp, canGiveUp = false))
         says("Removing what was restored")
         saysNot("Cancel")
+    }
+
+    // the folder of a check that was cancelled isn't looked at again by itself, and a restore keeps the one it goes on with
+    @Test
+    fun onlyACancelledCheckLetsGoOfItsFolder() {
+        assertTrue(READY.copy(actId = Sdk.SidecarStorageRestoreActCheck, canCancel = true).cancelDropsFolder)
+        assertFalse(READY.copy(actId = Sdk.SidecarStorageRestoreActRestore, canCancel = true).cancelDropsFolder)
+        assertFalse(READY.cancelDropsFolder)
     }
 
     // it asks once more, with the size

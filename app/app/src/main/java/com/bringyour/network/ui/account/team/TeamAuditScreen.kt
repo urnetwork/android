@@ -25,6 +25,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.mail.rememberDays
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
@@ -40,6 +41,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
@@ -355,10 +357,16 @@ private fun teamAuditTime(context: Context, event: TeamAuditEvent): String = Dat
 
 private val noEvents = KitWindow<TeamAuditEvent>(emptyList(), KitNewest.First)
 
+// where the Team was read and its log is there, but no webhooks, the person is no Owner, or none any more
+private fun teamWebhooksRead(ui: TeamAuditUi): PageRead = ui.webhooksRead ?: when (ui.read.shown.body) {
+    KitBody.Content, KitBody.Empty -> PageRead(KitShown(KitBody.NotAllowed))
+    else -> ui.read
+}
+
 /** Where the log is sent, for an Owner. */
 @Composable
 internal fun TeamWebhooksFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: TeamAuditActions, onBack: () -> Unit) {
-    val read = ui?.webhooksRead ?: pageReadOf(host)
+    val read = if (ui == null) pageReadOf(host) else teamWebhooksRead(ui)
     val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
     KitScreen(
         title = stringResource(R.string.team_webhooks),
