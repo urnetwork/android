@@ -177,27 +177,10 @@ internal fun TeamOwnRoleFrame(ui: TeamOwnRoleUi?, host: SidecarHostState, action
     val reason = ui?.let { teamReason(it.editReasonId) }
     val nameError = ui?.let { teamOwnRoleError(it.nameErrorId) }
     val new = stringResource(R.string.team_own_role_new)
-    // a discarded draft has the saved name again: the field takes it over from the first answer without an edit
-    var discarded by remember { mutableStateOf(false) }
-    var fills by rememberSaveable { mutableStateOf(0) }
-    val unedited = ui != null && ui.draft.editCount == 0L
-    LaunchedEffect(discarded, unedited) {
-        if (!discarded || !unedited) return@LaunchedEffect
-        discarded = false
-        fills += 1
-    }
-    val draftActions = remember(actions) {
-        object : TeamDraftActions by actions {
-            override fun discard() {
-                discarded = true
-                actions.discard()
-            }
-        }
-    }
     KitScreen(
         title = if (ui == null || ui.isNew || ui.name.isBlank()) new else pageName(ui.name),
         onBack = onBack,
-        foot = teamDraftFoot(ui?.draft, draftActions),
+        foot = teamDraftFoot(ui?.draft, actions),
     ) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
@@ -208,7 +191,7 @@ internal fun TeamOwnRoleFrame(ui: TeamOwnRoleUi?, host: SidecarHostState, action
                     return@read
                 }
                 reason?.let { note(it, key = "reason") }
-                block("name") { TeamDraftText(ui.key + ":" + fills, ui.name, stringResource(R.string.name_label), lines = 1, enabled = edits, onText = actions::name) }
+                block("name") { TeamDraftText(ui.key, ui.name, stringResource(R.string.name_label), lines = 1, enabled = edits, onText = actions::name) }
                 nameError?.let { note(it, key = "name:error") }
                 group("for") {
                     // a role is for one of the two at least: the last one stays on
