@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">İptal edildi. Gönderilmedi.</string>
     <string name="burner_outcome_deferred">Yeniden gönderilecek: %1$s.</string>
     <string name="burner_outcome_failed">%1$s adresine gönderilemedi.</string>
-    <string name="burner_outcome_queued">Bilgisayarlarınızdan birinin göndermesi bekleniyor.</string>
+    <string name="burner_outcome_queued">Başka bir cihazınızın göndermesi bekleniyor.</string>
     <string name="burner_outcome_queued_here">Gönderiliyor…</string>
     <string name="burner_outcome_queued_here_size">Gönderiliyor… Yaklaşık %1$s yüklenecek.</string>
     <string name="burner_outcome_queued_needs_computer">Henüz gönderilmedi. Göndermek için ur çalıştıran ve e-postası açık bir bilgisayar gerekir.</string>

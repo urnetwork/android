@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">Umeghairiwa. Haukutumwa.</string>
     <string name="burner_outcome_deferred">Itatumwa tena: %1$s.</string>
     <string name="burner_outcome_failed">Imeshindikana kutuma kwa %1$s.</string>
-    <string name="burner_outcome_queued">Inasubiri mojawapo ya kompyuta zako kuutuma.</string>
+    <string name="burner_outcome_queued">Inasubiri kifaa chako kingine kiutume.</string>
     <string name="burner_outcome_queued_here">Inatumwa…</string>
     <string name="burner_outcome_queued_here_size">Inatumwa… Takriban %1$s za kupakia.</string>
     <string name="burner_outcome_queued_needs_computer">Bado haujatumwa. Kuutuma kunahitaji kompyuta inayoendesha ur, barua pepe ikiwa imewashwa.</string>

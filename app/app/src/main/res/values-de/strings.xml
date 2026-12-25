@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">Abgebrochen. Sie wurde nicht gesendet.</string>
     <string name="burner_outcome_deferred">Nächster Versuch: %1$s.</string>
     <string name="burner_outcome_failed">Senden an %1$s war nicht möglich.</string>
-    <string name="burner_outcome_queued">Wartet darauf, dass einer deiner Computer sie sendet.</string>
+    <string name="burner_outcome_queued">Wartet darauf, dass ein anderes deiner Geräte sie sendet.</string>
     <string name="burner_outcome_queued_here">Wird gesendet …</string>
     <string name="burner_outcome_queued_here_size">Wird gesendet … Etwa %1$s werden hochgeladen.</string>
     <string name="burner_outcome_queued_needs_computer">Noch nicht gesendet. Zum Senden wird ein Computer gebraucht, auf dem ur läuft und E-Mail aktiviert ist.</string>

@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">Cancelada. Não foi enviada.</string>
     <string name="burner_outcome_deferred">Novo envio: %1$s.</string>
     <string name="burner_outcome_failed">Não foi possível enviar para %1$s.</string>
-    <string name="burner_outcome_queued">À espera que um dos seus computadores a envie.</string>
+    <string name="burner_outcome_queued">À espera que outro dos seus dispositivos a envie.</string>
     <string name="burner_outcome_queued_here">A enviar…</string>
     <string name="burner_outcome_queued_here_size">A enviar… Cerca de %1$s para carregar.</string>
     <string name="burner_outcome_queued_needs_computer">Ainda não foi enviada. Para a enviar é preciso um computador com o ur em execução e o correio ativado.</string>

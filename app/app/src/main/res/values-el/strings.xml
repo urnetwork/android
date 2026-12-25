@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">Ακυρώθηκε. Δεν στάλθηκε.</string>
     <string name="burner_outcome_deferred">Νέα αποστολή: %1$s.</string>
     <string name="burner_outcome_failed">Δεν ήταν δυνατή η αποστολή στο %1$s.</string>
-    <string name="burner_outcome_queued">Περιμένει έναν από τους υπολογιστές σας να το στείλει.</string>
+    <string name="burner_outcome_queued">Περιμένει άλλη συσκευή σας να το στείλει.</string>
     <string name="burner_outcome_queued_here">Γίνεται αποστολή…</string>
     <string name="burner_outcome_queued_here_size">Γίνεται αποστολή… Θα μεταφορτωθούν περίπου %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Δεν στάλθηκε ακόμη. Για την αποστολή χρειάζεται υπολογιστής που εκτελεί το ur, με ενεργοποιημένη την αλληλογραφία.</string>

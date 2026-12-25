@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">已取消，未发送。</string>
     <string name="burner_outcome_deferred">将于 %1$s 重新发送。</string>
     <string name="burner_outcome_failed">无法发送到 %1$s。</string>
-    <string name="burner_outcome_queued">正在等待你的一台电脑发送。</string>
+    <string name="burner_outcome_queued">正在等待你的另一台设备发送。</string>
     <string name="burner_outcome_queued_here">正在发送…</string>
     <string name="burner_outcome_queued_here_size">正在发送… 需上传约 %1$s。</string>
     <string name="burner_outcome_queued_needs_computer">尚未发送。发送需要一台运行 ur 且已启用邮件的电脑。</string>

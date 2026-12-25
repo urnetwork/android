@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">Anulowano. Wiadomość nie została wysłana.</string>
     <string name="burner_outcome_deferred">Kolejna próba: %1$s.</string>
     <string name="burner_outcome_failed">Nie udało się wysłać do %1$s.</string>
-    <string name="burner_outcome_queued">Czeka, aż wyśle ją jeden z Twoich komputerów.</string>
+    <string name="burner_outcome_queued">Czeka, aż wyśle ją inne z Twoich urządzeń.</string>
     <string name="burner_outcome_queued_here">Wysyłanie…</string>
     <string name="burner_outcome_queued_here_size">Wysyłanie… Do przesłania około %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Jeszcze nie wysłano. Do wysłania potrzebny jest komputer z uruchomionym ur i włączoną pocztą.</string>

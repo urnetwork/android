@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">لغو شد. ارسال نشد.</string>
     <string name="burner_outcome_deferred">ارسال دوباره: %1$s.</string>
     <string name="burner_outcome_failed">ارسال به %1$s ممکن نشد.</string>
-    <string name="burner_outcome_queued">در انتظار اینکه یکی از رایانه‌های شما آن را بفرستد.</string>
+    <string name="burner_outcome_queued">در انتظار اینکه یکی دیگر از دستگاه‌های شما آن را بفرستد.</string>
     <string name="burner_outcome_queued_here">در حال ارسال…</string>
     <string name="burner_outcome_queued_here_size">در حال ارسال… حدود %1$s بارگذاری می‌شود.</string>
     <string name="burner_outcome_queued_needs_computer">هنوز ارسال نشده است. برای ارسال آن به رایانه‌ای نیاز است که ur را اجرا کند و ایمیل در آن روشن باشد.</string>

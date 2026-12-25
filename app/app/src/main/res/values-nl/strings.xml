@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">Geannuleerd. Het is niet verzonden.</string>
     <string name="burner_outcome_deferred">Volgende poging: %1$s.</string>
     <string name="burner_outcome_failed">Verzenden naar %1$s is niet gelukt.</string>
-    <string name="burner_outcome_queued">Wacht tot een van je computers het verzendt.</string>
+    <string name="burner_outcome_queued">Wacht tot een ander apparaat van je het verzendt.</string>
     <string name="burner_outcome_queued_here">Wordt verzonden…</string>
     <string name="burner_outcome_queued_here_size">Wordt verzonden… Ongeveer %1$s te uploaden.</string>
     <string name="burner_outcome_queued_needs_computer">Nog niet verzonden. Voor het verzenden is een computer nodig waarop ur draait, met mail ingeschakeld.</string>

@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">रद्द किया गया। यह नहीं भेजा गया।</string>
     <string name="burner_outcome_deferred">फिर से भेजा जाएगा: %1$s।</string>
     <string name="burner_outcome_failed">%1$s को नहीं भेजा जा सका।</string>
-    <string name="burner_outcome_queued">इंतज़ार है कि आपका कोई कंप्यूटर इसे भेजे।</string>
+    <string name="burner_outcome_queued">इंतज़ार है कि आपका कोई दूसरा डिवाइस इसे भेजे।</string>
     <string name="burner_outcome_queued_here">भेजा जा रहा है…</string>
     <string name="burner_outcome_queued_here_size">भेजा जा रहा है… लगभग %1$s अपलोड होगा।</string>
     <string name="burner_outcome_queued_needs_computer">अभी तक नहीं भेजा गया। इसे भेजने के लिए ur चलाने वाला कंप्यूटर चाहिए, जिस पर मेल चालू हो।</string>

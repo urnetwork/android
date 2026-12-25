@@ -1800,7 +1800,7 @@
     <string name="burner_outcome_cancelled">ยกเลิกแล้ว ไม่ได้ส่ง</string>
     <string name="burner_outcome_deferred">ส่งอีกครั้งเวลา %1$s</string>
     <string name="burner_outcome_failed">ส่งถึง %1$s ไม่ได้</string>
-    <string name="burner_outcome_queued">กำลังรอให้คอมพิวเตอร์เครื่องหนึ่งของคุณส่ง</string>
+    <string name="burner_outcome_queued">กำลังรอให้อุปกรณ์เครื่องอื่นของคุณส่ง</string>
     <string name="burner_outcome_queued_here">กำลังส่ง…</string>
     <string name="burner_outcome_queued_here_size">กำลังส่ง… จะอัปโหลดประมาณ %1$s</string>
     <string name="burner_outcome_queued_needs_computer">ยังไม่ได้ส่ง การส่งต้องใช้คอมพิวเตอร์ที่รัน ur และเปิดใช้อีเมลไว้</string>
