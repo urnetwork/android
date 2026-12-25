@@ -137,11 +137,11 @@ class ProgramActionsTest {
         }
         actions.archive(form("import", ProgramAction.SHARE), false, emptySet(), " Folds our sheets.\n")
         assertEquals("""{"history":false,"description":"Folds our sheets."}""", calls.last().options.toString())
-        answers.removeFirst()(BotRead.Unavailable)
+        answers.removeFirst()(BotRead.Failed(""))
         // nothing typed asks for nothing
         actions.archive(form("import", ProgramAction.SHARE), false, emptySet(), "  ")
         assertEquals("""{"history":false}""", calls.last().options.toString())
-        answers.removeFirst()(BotRead.Unavailable)
+        answers.removeFirst()(BotRead.Failed(""))
         // any other program has its own description, and an export or a share with history takes none
         for ((kind, action, history) in listOf(
             Triple("imported", ProgramAction.SHARE, false),
