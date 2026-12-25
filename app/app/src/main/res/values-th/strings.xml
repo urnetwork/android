@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">เมื่ออนุมัติ การพุชนี้จะถูกส่งไปยังเซิร์ฟเวอร์ Git หนึ่งครั้ง</string>
     <string name="approval_note_does_push_again">เซสชันนี้เคยขอการพุชเดียวกันนี้มาก่อน</string>
     <string name="approval_note_does_raise_budget">หลังจากนี้จะใช้จ่ายได้ถึงงบประมาณใหม่</string>
+    <string name="approval_note_does_recover_owner">อุปกรณ์ใหม่จะเข้าถึงได้สามวันหลังเริ่มการกู้คืน เว้นแต่เจ้าของหรืออุปกรณ์อื่นของบุคคลนี้จะหยุดไว้</string>
+    <string name="approval_note_does_recover_signed">อุปกรณ์ใหม่จะเข้าถึงได้เมื่อครบสามวันและมีผู้ดูแลระบบลงนามเพียงพอ เว้นแต่เจ้าของหรือผู้ดูแลระบบจะหยุดไว้</string>
     <string name="approval_note_does_replace_commits">การพุชนี้แทนที่คอมมิตที่เซิร์ฟเวอร์ Git มีอยู่ตอนนี้</string>
     <string name="approval_note_does_schedule">โปรแกรมจะทำงานตามเวลาเหล่านี้โดยไม่ถามคุณ ภายในขอบเขตที่ระบุไว้ที่นี่ จนกว่าจะมีการเปลี่ยนแปลง</string>
     <string name="approval_note_does_scheduled">กำหนดการของโปรแกรมขอการอนุมัติจากคุณตรงนี้</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">การส่งถึง %1$s ใช้เวลาประมาณ %2$s</string>
     <string name="burner_check_taken">ที่อยู่นี้มีคนใช้แล้ว</string>
     <string name="burner_check_too_large">%1$s รับข้อความจากอุปกรณ์ของคุณได้ไม่เกิน %2$s และข้อความนี้มีขนาด %3$s ส่งข้อความที่เล็กลงให้ %1$s ผู้รับคนอื่นไม่ได้รับผลกระทบ</string>
+    <string name="burner_check_upload">การส่งถึง %1$s จะอัปโหลดประมาณ %2$s เพราะเซิร์ฟเวอร์ปลายทางไม่รับอีเมลเป็นส่วนๆ</string>
     <string name="burner_choose_from">เลือกที่อยู่</string>
     <string name="burner_cleanup_approval">ไม่ได้รับอนุมัติ</string>
     <string name="burner_cleanup_background">กำลังยกเลิกการรับข่าวสาร %1$s รายการในเบื้องหลัง</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">ส่งถึง %1$s ไม่ได้</string>
     <string name="burner_outcome_queued">กำลังรอให้คอมพิวเตอร์เครื่องหนึ่งของคุณส่ง</string>
     <string name="burner_outcome_queued_here">กำลังส่ง…</string>
+    <string name="burner_outcome_queued_here_size">กำลังส่ง… จะอัปโหลดประมาณ %1$s</string>
     <string name="burner_outcome_queued_needs_computer">ยังไม่ได้ส่ง การส่งต้องใช้คอมพิวเตอร์ที่รัน ur และเปิดใช้อีเมลไว้</string>
     <string name="burner_outcome_queued_unknown">ยังไม่ได้ส่ง</string>
     <string name="burner_outcome_readable">เซิร์ฟเวอร์ขอบของ URnetwork ที่ทำงานอยู่อ่านได้</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">การเปลี่ยนแปลงที่แอปนี้แสดงไม่ได้</string>
     <string name="team_change_recovery">ด้วยคีย์กู้คืน</string>
     <string name="team_change_recovery_wait">ลงนามด้วยคีย์กู้คืน จึงมีผลเร็วที่สุดสามวันหลังจากนั้น ไม่ว่าจะมีผู้ดูแลระบบลงนามกี่คน ก่อนถึงเวลานั้นผู้ดูแลระบบหยุดได้</string>
+    <string name="team_change_recovery_wait_owner">ลงนามด้วยรหัสกู้คืนของเจ้าของ จึงมีผลในอีกสามวันโดยไม่ต้องมีลายเซ็นอื่น ก่อนถึงเวลานั้น มีเพียงเจ้าของหรืออุปกรณ์อื่นของบุคคลนี้ที่หยุดได้</string>
     <string name="team_change_role">บทบาท</string>
     <string name="team_change_role_rights">สิทธิ์ของบทบาท</string>
     <string name="team_change_roles">เปลี่ยนบทบาท</string>

@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Nếu bạn duyệt, lần push này được gửi đến máy chủ Git một lần.</string>
     <string name="approval_note_does_push_again">Phiên này từng xin đúng lần push này.</string>
     <string name="approval_note_does_raise_budget">Sau đó có thể chi tiêu đến mức ngân sách mới.</string>
+    <string name="approval_note_does_recover_owner">Thiết bị mới có quyền truy cập ba ngày sau khi bắt đầu khôi phục, trừ khi một Chủ sở hữu hoặc thiết bị khác của người này dừng việc đó.</string>
+    <string name="approval_note_does_recover_signed">Thiết bị mới có quyền truy cập khi đã qua ba ngày và đủ số quản trị viên đã ký, trừ khi một Chủ sở hữu hoặc quản trị viên dừng việc đó.</string>
     <string name="approval_note_does_replace_commits">Lần push này thay thế các commit mà máy chủ Git đang có.</string>
     <string name="approval_note_does_schedule">Chương trình chạy vào những giờ này mà không hỏi bạn, trong giới hạn nêu ở đây, cho đến khi nó thay đổi.</string>
     <string name="approval_note_does_scheduled">Lịch của chương trình cần bạn duyệt ở đây.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">Gửi đến %1$s mất khoảng %2$s.</string>
     <string name="burner_check_taken">Địa chỉ đó đã có người dùng.</string>
     <string name="burner_check_too_large">%1$s chỉ nhận thư tối đa %2$s từ thiết bị của bạn, còn thư này là %3$s. Hãy gửi cho %1$s một thư nhỏ hơn; những người nhận khác không bị ảnh hưởng.</string>
+    <string name="burner_check_upload">Gửi đến %1$s sẽ tải lên khoảng %2$s, vì máy chủ ở đó không nhận thư theo từng phần.</string>
     <string name="burner_choose_from">Chọn một địa chỉ</string>
     <string name="burner_cleanup_approval">Chưa được phê duyệt</string>
     <string name="burner_cleanup_background">Đang hủy %1$s đăng ký trong nền</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">Không gửi được đến %1$s.</string>
     <string name="burner_outcome_queued">Đang chờ một trong các máy tính của bạn gửi.</string>
     <string name="burner_outcome_queued_here">Đang gửi…</string>
+    <string name="burner_outcome_queued_here_size">Đang gửi… Sẽ tải lên khoảng %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Chưa gửi. Để gửi cần một máy tính đang chạy ur và đã bật thư.</string>
     <string name="burner_outcome_queued_unknown">Chưa gửi.</string>
     <string name="burner_outcome_readable">Máy chủ biên đang hoạt động của URnetwork có thể đọc</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Một thay đổi mà ứng dụng này không hiện được</string>
     <string name="team_change_recovery">Bằng khóa khôi phục</string>
     <string name="team_change_recovery_wait">Thay đổi này được ký bằng khóa khôi phục, nên sớm nhất ba ngày sau mới có hiệu lực, dù có bao nhiêu quản trị viên ký. Trước lúc đó, một quản trị viên có thể dừng nó.</string>
+    <string name="team_change_recovery_wait_owner">Thay đổi này được ký bằng mã khôi phục của một Chủ sở hữu nên có hiệu lực sau ba ngày mà không cần chữ ký khác. Cho đến lúc đó, chỉ một Chủ sở hữu hoặc thiết bị khác của người này mới có thể dừng.</string>
     <string name="team_change_role">Vai trò</string>
     <string name="team_change_role_rights">Quyền của một vai trò</string>
     <string name="team_change_roles">Thay đổi vai trò</string>

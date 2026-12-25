@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">После одобрения этот push будет один раз отправлен на сервер Git.</string>
     <string name="approval_note_does_push_again">Этот сеанс уже просил ровно такой же push.</string>
     <string name="approval_note_does_raise_budget">После этого можно будет потратить сумму до нового бюджета.</string>
+    <string name="approval_note_does_recover_owner">Новое устройство получит доступ через три дня после начала восстановления, если его не остановит владелец или другое устройство этого человека.</string>
+    <string name="approval_note_does_recover_signed">Новое устройство получит доступ, когда пройдут три дня и подпишет достаточно администраторов, если его не остановит владелец или администратор.</string>
     <string name="approval_note_does_replace_commits">Этот push заменяет коммиты, которые сейчас есть на сервере Git.</string>
     <string name="approval_note_does_schedule">Программа запускается в это время, не спрашивая вас, в указанных здесь пределах, пока не изменится.</string>
     <string name="approval_note_does_scheduled">Расписание программы требует здесь вашего одобрения.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">Отправка на %1$s занимает примерно: %2$s.</string>
     <string name="burner_check_taken">Этот адрес уже занят.</string>
     <string name="burner_check_too_large">%1$s принимает с ваших устройств письма только до %2$s, а это — %3$s. Отправьте на %1$s письмо поменьше; других получателей это не касается.</string>
+    <string name="burner_check_upload">При отправке на %1$s выгружается около %2$s: тамошний сервер не принимает письма по частям.</string>
     <string name="burner_choose_from">Выберите адрес</string>
     <string name="burner_cleanup_approval">Разрешение не получено</string>
     <string name="burner_cleanup_background">В фоне отменяются подписки на рассылки (%1$s)</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">Не удалось отправить на %1$s.</string>
     <string name="burner_outcome_queued">Ждёт, когда его отправит один из ваших компьютеров.</string>
     <string name="burner_outcome_queued_here">Отправляется…</string>
+    <string name="burner_outcome_queued_here_size">Отправляется… Будет выгружено около %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Ещё не отправлено. Для отправки нужен компьютер, на котором запущен ur и включена почта.</string>
     <string name="burner_outcome_queued_unknown">Ещё не отправлено.</string>
     <string name="burner_outcome_readable">Активный пограничный сервер URnetwork может его прочитать</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Изменение, которое это приложение не может показать</string>
     <string name="team_change_recovery">Ключом восстановления</string>
     <string name="team_change_recovery_wait">Подписано ключом восстановления, поэтому изменение вступит в силу не раньше чем через три дня после этого, сколько бы администраторов ни подписало. До тех пор администратор может его остановить.</string>
+    <string name="team_change_recovery_wait_owner">Изменение подписано кодом восстановления владельца, поэтому оно вступит в силу через три дня без других подписей. До этого остановить его может только владелец или другое устройство этого человека.</string>
     <string name="team_change_role">Роль</string>
     <string name="team_change_role_rights">Права роли</string>
     <string name="team_change_roles">Изменение ролей</string>

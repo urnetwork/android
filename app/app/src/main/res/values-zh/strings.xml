@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">批准后，此推送会向 Git 服务器发送一次。</string>
     <string name="approval_note_does_push_again">此会话之前请求过完全相同的推送。</string>
     <string name="approval_note_does_raise_budget">之后最多可以花到新的预算。</string>
+    <string name="approval_note_does_recover_owner">除非所有者或此人的另一台设备将其停止，否则新设备将在恢复开始三天后获得访问权限。</string>
+    <string name="approval_note_does_recover_signed">除非所有者或管理员将其停止，否则在三天过后并且有足够的管理员签名时，新设备将获得访问权限。</string>
     <string name="approval_note_does_replace_commits">此推送会替换 Git 服务器上现有的提交。</string>
     <string name="approval_note_does_schedule">程序会在这些时间、在此处所列的限制内自动运行，不再询问你，直到程序发生更改。</string>
     <string name="approval_note_does_scheduled">程序的计划在此需要你批准。</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">发送到 %1$s 大约需要 %2$s。</string>
     <string name="burner_check_taken">该地址已被占用。</string>
     <string name="burner_check_too_large">%1$s 只接受来自你设备的不超过 %2$s 的邮件，而这封为 %3$s。请给 %1$s 发送小一些的邮件；其他收件人不受影响。</string>
+    <string name="burner_check_upload">发送到 %1$s 会上传约 %2$s，因为对方的服务器不接受分段发送的邮件。</string>
     <string name="burner_choose_from">选择地址</string>
     <string name="burner_cleanup_approval">未获批准</string>
     <string name="burner_cleanup_background">正在后台退订 %1$s 个列表</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">无法发送到 %1$s。</string>
     <string name="burner_outcome_queued">正在等待你的一台电脑发送。</string>
     <string name="burner_outcome_queued_here">正在发送…</string>
+    <string name="burner_outcome_queued_here_size">正在发送… 需上传约 %1$s。</string>
     <string name="burner_outcome_queued_needs_computer">尚未发送。发送需要一台运行 ur 且已启用邮件的电脑。</string>
     <string name="burner_outcome_queued_unknown">尚未发送。</string>
     <string name="burner_outcome_readable">活动的 URnetwork 边缘服务器可读</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">此应用无法显示的更改</string>
     <string name="team_change_recovery">使用恢复密钥</string>
     <string name="team_change_recovery_wait">这是用恢复密钥签名的，因此无论有多少管理员签名，最早也要三天后才会生效。在此之前，管理员可以阻止它。</string>
+    <string name="team_change_recovery_wait_owner">此更改由所有者的恢复码签名，因此三天后无需其他签名即可生效。在此之前，只有所有者或此人的另一台设备可以将其停止。</string>
     <string name="team_change_role">角色</string>
     <string name="team_change_role_rights">角色的管理权限</string>
     <string name="team_change_roles">更改角色</string>

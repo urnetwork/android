@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Al aprobar, este push se envía una vez al servidor de Git.</string>
     <string name="approval_note_does_push_again">Esta sesión ya pidió este mismo push antes.</string>
     <string name="approval_note_does_raise_budget">Después se podrá gastar hasta el nuevo presupuesto.</string>
+    <string name="approval_note_does_recover_owner">El dispositivo nuevo tendrá acceso tres días después de iniciarse la recuperación, a menos que la detenga un propietario u otro dispositivo de esta persona.</string>
+    <string name="approval_note_does_recover_signed">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, a menos que lo detenga un propietario o un administrador.</string>
     <string name="approval_note_does_replace_commits">Este push reemplaza commits que el servidor de Git tiene ahora.</string>
     <string name="approval_note_does_schedule">El programa se ejecuta a estas horas sin preguntarte, dentro de los límites indicados aquí, hasta que cambie.</string>
     <string name="approval_note_does_scheduled">La programación del programa pide aquí tu aprobación.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">Enviar a %1$s tarda aproximadamente %2$s.</string>
     <string name="burner_check_taken">Esa dirección ya está en uso.</string>
     <string name="burner_check_too_large">%1$s solo acepta de tus dispositivos mensajes de hasta %2$s, y este ocupa %3$s. Envía a %1$s un mensaje más pequeño; tus otros destinatarios no se ven afectados.</string>
+    <string name="burner_check_upload">Enviar a %1$s sube unos %2$s, porque su servidor no acepta el correo en partes.</string>
     <string name="burner_choose_from">Elige una dirección</string>
     <string name="burner_cleanup_approval">No se concedió la aprobación</string>
     <string name="burner_cleanup_background">Cancelando %1$s suscripciones en segundo plano</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">No se pudo enviar a %1$s.</string>
     <string name="burner_outcome_queued">A la espera de que uno de tus ordenadores lo envíe.</string>
     <string name="burner_outcome_queued_here">Enviando…</string>
+    <string name="burner_outcome_queued_here_size">Enviando… Se subirán unos %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Aún no se envió. Para enviarlo se necesita una computadora con ur en ejecución y el correo activado.</string>
     <string name="burner_outcome_queued_unknown">Aún no se envió.</string>
     <string name="burner_outcome_readable">Legible para un servidor perimetral activo de URnetwork</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Un cambio que esta app no puede mostrar</string>
     <string name="team_change_recovery">Con una clave de recuperación</string>
     <string name="team_change_recovery_wait">Se firmó con una clave de recuperación, así que se aplica como mínimo tres días después, sin importar cuántos administradores firmen. Hasta entonces, un administrador puede detenerlo.</string>
+    <string name="team_change_recovery_wait_owner">Se firmó con el código de recuperación de un propietario, así que se aplica tres días después sin otra firma. Hasta entonces, solo puede detenerlo un propietario u otro dispositivo de esta persona.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Derechos de un rol</string>
     <string name="team_change_roles">Cambiar roles</string>

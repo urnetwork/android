@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Als je goedkeurt, wordt deze push één keer naar de Git-server gestuurd.</string>
     <string name="approval_note_does_push_again">Deze sessie heeft al eerder om precies deze push gevraagd.</string>
     <string name="approval_note_does_raise_budget">Daarna kan er tot het nieuwe budget worden uitgegeven.</string>
+    <string name="approval_note_does_recover_owner">Het nieuwe apparaat krijgt drie dagen na de start van het herstel toegang, tenzij een eigenaar of een ander apparaat van deze persoon het stopt.</string>
+    <string name="approval_note_does_recover_signed">Het nieuwe apparaat krijgt toegang zodra er drie dagen voorbij zijn en genoeg beheerders hebben ondertekend, tenzij een eigenaar of beheerder het stopt.</string>
     <string name="approval_note_does_replace_commits">Deze push vervangt commits die de Git-server nu heeft.</string>
     <string name="approval_note_does_schedule">Het programma draait op deze tijden zonder het je te vragen, binnen de grenzen die hier staan, tot het verandert.</string>
     <string name="approval_note_does_scheduled">Het schema van het programma vraagt hier je goedkeuring.</string>
@@ -1525,6 +1527,7 @@
     <string name="burner_check_slow">Verzenden naar %1$s duurt ongeveer %2$s.</string>
     <string name="burner_check_taken">Dat adres is al bezet.</string>
     <string name="burner_check_too_large">%1$s accepteert van je apparaten alleen berichten tot %2$s, en dit is %3$s. Stuur %1$s een kleiner bericht; je andere ontvangers merken er niets van.</string>
+    <string name="burner_check_upload">Verzenden naar %1$s uploadt ongeveer %2$s, omdat de server daar geen e-mail in delen aanneemt.</string>
     <string name="burner_choose_from">Kies een adres</string>
     <string name="burner_cleanup_approval">Geen goedkeuring verleend</string>
     <string name="burner_cleanup_background">Op de achtergrond afmelden bij %1$s lijsten</string>
@@ -1789,6 +1792,7 @@
     <string name="burner_outcome_failed">Verzenden naar %1$s is niet gelukt.</string>
     <string name="burner_outcome_queued">Wacht tot een van je computers het verzendt.</string>
     <string name="burner_outcome_queued_here">Wordt verzonden…</string>
+    <string name="burner_outcome_queued_here_size">Wordt verzonden… Ongeveer %1$s te uploaden.</string>
     <string name="burner_outcome_queued_needs_computer">Nog niet verzonden. Voor het verzenden is een computer nodig waarop ur draait, met mail ingeschakeld.</string>
     <string name="burner_outcome_queued_unknown">Nog niet verzonden.</string>
     <string name="burner_outcome_readable">Leesbaar voor een actieve edgeserver van URnetwork</string>
@@ -5392,6 +5396,7 @@
     <string name="team_change_other">Een wijziging die deze app niet kan tonen</string>
     <string name="team_change_recovery">Met een herstelsleutel</string>
     <string name="team_change_recovery_wait">Dit is ondertekend met een herstelsleutel en gaat daarom op zijn vroegst drie dagen later in, hoeveel beheerders ook ondertekenen. Tot die tijd kan een beheerder het tegenhouden.</string>
+    <string name="team_change_recovery_wait_owner">Dit is ondertekend met de herstelcode van een eigenaar en gaat daarom drie dagen later in, zonder andere handtekening. Tot die tijd kan alleen een eigenaar of een ander apparaat van deze persoon het stoppen.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Rechten van een rol</string>
     <string name="team_change_roles">Rollen wijzigen</string>
