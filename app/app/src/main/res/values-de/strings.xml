@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Rechner</string>
     <string name="compute_launch_name">Name der Enklave</string>
     <string name="compute_launch_name_needed">Gib der Enklave zuerst einen Namen.</string>
+    <string name="compute_launch_no_room">Ein Netzwerk mit dem kostenlosen Plan kann bei uns keinen Cloud-Computer mieten, weil seine Genehmigungen auf deinen eigenen Geräten bleiben. Du kannst einen in deinem eigenen Google-Cloud- oder AWS-Konto einrichten.</string>
     <string name="compute_launch_no_sellers">Kein Anbieter hat diesen Rechner gerade im Angebot.</string>
     <string name="compute_launch_price">Preis</string>
     <string name="compute_launch_read_first">Lies zuerst den Text oben.</string>

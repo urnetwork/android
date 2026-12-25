@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nome do enclave</string>
     <string name="compute_launch_name_needed">Primeiro, dê um nome ao enclave.</string>
+    <string name="compute_launch_no_room">Uma rede no plano gratuito não pode alugar conosco um computador na nuvem, porque as aprovações dela ficam nos seus próprios dispositivos. Você pode configurar um na sua própria conta do Google Cloud ou da AWS.</string>
     <string name="compute_launch_no_sellers">Nenhum vendedor oferece esta máquina no momento.</string>
     <string name="compute_launch_price">Preço</string>
     <string name="compute_launch_read_first">Leia primeiro o texto acima.</string>

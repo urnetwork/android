@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Stroj</string>
     <string name="compute_launch_name">Název enklávy</string>
     <string name="compute_launch_name_needed">Nejdřív enklávu pojmenujte.</string>
+    <string name="compute_launch_no_room">Síť s bezplatným plánem si od nás nemůže pronajmout cloudový počítač, protože její schválení zůstávají na vašich vlastních zařízeních. Můžete si ho nastavit ve vlastním účtu Google Cloud nebo AWS.</string>
     <string name="compute_launch_no_sellers">Tento stroj teď žádný prodejce nenabízí.</string>
     <string name="compute_launch_price">Cena</string>
     <string name="compute_launch_read_first">Nejdřív si přečtěte text výše.</string>

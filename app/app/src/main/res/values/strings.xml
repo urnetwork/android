@@ -2272,6 +2272,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Enclave name</string>
     <string name="compute_launch_name_needed">Name the enclave first.</string>
+    <string name="compute_launch_no_room">A free network can’t rent a cloud computer from us, because its approvals stay on your own devices. You can set one up in your own Google Cloud or AWS account.</string>
     <string name="compute_launch_no_sellers">No seller offers this machine right now.</string>
     <string name="compute_launch_price">Price</string>
     <string name="compute_launch_read_first">Read the text above first.</string>

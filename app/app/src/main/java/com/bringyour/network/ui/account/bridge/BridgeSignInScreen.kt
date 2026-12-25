@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -319,15 +320,27 @@ private fun BridgeRoute(route: BridgeRouteUi, canEdit: Boolean, actions: BridgeS
     )
 }
 
-/** A field for one more: what was typed stays until it was taken. */
+/** A field for one more: what was typed stays until it was taken, whatever else becomes of the list of [held]. */
 @Composable
 private fun BridgeAdd(@StringRes label: Int, errorId: String, held: Int, keyboard: KeyboardType, onAdd: (String) -> Unit) {
     var typed by remember { mutableStateOf(TextFieldValue()) }
-    LaunchedEffect(held) { typed = TextFieldValue() }
+    // whether Add was pressed for what stands in the field, and how many the list held before
+    var asked by remember { mutableStateOf(false) }
+    var before by remember { mutableIntStateOf(held) }
+    LaunchedEffect(held) {
+        if (asked && before < held) {
+            typed = TextFieldValue()
+            asked = false
+        }
+        before = held
+    }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         URTextInput(
             value = typed,
-            onValueChange = { typed = it },
+            onValueChange = {
+                if (it.text != typed.text) asked = false
+                typed = it
+            },
             label = stringResource(label),
             keyboardOptions = KeyboardOptions(keyboardType = keyboard, autoCorrectEnabled = false),
             isValid = errorId.isEmpty(),
@@ -338,7 +351,11 @@ private fun BridgeAdd(@StringRes label: Int, errorId: String, held: Int, keyboar
                 else -> null
             },
         )
-        KitButton(KitAction(stringResource(R.string.add), enabled = typed.text.isNotBlank(), onClick = { onAdd(typed.text) }), KitWeight.Secondary)
+        val add = {
+            asked = true
+            onAdd(typed.text)
+        }
+        KitButton(KitAction(stringResource(R.string.add), enabled = typed.text.isNotBlank(), onClick = add), KitWeight.Secondary)
     }
 }
 

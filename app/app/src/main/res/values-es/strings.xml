@@ -621,7 +621,7 @@
     <string name="approval_word_chosen_for_you">elegido automáticamente</string>
     <string name="approval_word_conflict">Conflicto por resolver</string>
     <string name="approval_word_crosses">Un comando en ese dispositivo recibe el contenido de esta ejecución</string>
-    <string name="approval_word_draft_settings">Solo cambia la configuración de borradores. Tu horario se mantiene y no se ejecuta nada ahora.</string>
+    <string name="approval_word_draft_settings">Solo cambian los ajustes de los borradores. Tu horario se mantiene y no se ejecuta nada ahora.</string>
     <string name="approval_word_every_day">Todos los días</string>
     <string name="approval_word_everyone">Público</string>
     <string name="approval_word_feature">Idea</string>
@@ -724,7 +724,7 @@
     <string name="approvals_lasting_ask_access">%1$s pierde este acceso. Para recuperarlo, tendrá que pedírtelo.</string>
     <string name="approvals_lasting_ask_body">A partir de ahora, tu agente volverá a preguntarte. Lo que ya hizo queda como está.</string>
     <string name="approvals_lasting_ask_network">La otra red y la tuya ya no podrán conectarse de esta forma.</string>
-    <string name="approvals_lasting_cloud">También pueden usarlo los agentes de tus computadoras en la nube</string>
+    <string name="approvals_lasting_cloud">También pueden usarlo los agentes de tus ordenadores en la nube</string>
     <string name="approvals_lasting_cut">Tienes aprobaciones más antiguas que no se muestran aquí.</string>
     <string name="approvals_lasting_device">Retírala en otro de tus dispositivos. En este no se puede.</string>
     <string name="approvals_lasting_done">Retirada</string>
@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
+    <string name="compute_launch_no_room">Una red con el plan gratuito no puede alquilar con nosotros un ordenador en la nube, porque sus aprobaciones se quedan en tus propios dispositivos. Puedes configurar uno en tu propia cuenta de Google Cloud o AWS.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>

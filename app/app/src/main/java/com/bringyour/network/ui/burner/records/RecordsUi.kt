@@ -28,7 +28,7 @@ import com.bringyour.sdk.SidecarMailRecordsViewController
 
 /** What of the mail records the home shows. */
 @Immutable
-internal data class RecordsNeed(val needCount: Int, val canTurnOn: Boolean)
+internal data class RecordsNeed(val needCount: Int, val canTurnOn: Boolean, val turningOn: Boolean = false)
 
 /** The mail records (B21, B22, TM10, TM11; sdk, sidecar_mail_records_view_controller.go). */
 @Immutable
@@ -37,6 +37,11 @@ internal data class RecordsUi(
     // an Sdk.SidecarNetworkMail*
     val mailState: String = "",
     val canTurnOn: Boolean = false,
+    // an Owner or Admin turned mail off for the whole network, and who may turn it on again has canTurnOn
+    val turnedOff: Boolean = false,
+    val canTurnOff: Boolean = false,
+    // the network's own domains, whose MX records are at the person's DNS host
+    val ownDomains: List<String> = emptyList(),
     val unfinished: MailUnfinished? = null,
     // an Sdk.SidecarMailIndexer*
     val indexer: String = "",
@@ -47,6 +52,8 @@ internal data class RecordsUi(
     val canTurnOnHere: Boolean = false,
     // an Sdk.SidecarMailOthers*: whether another device receives the mail
     val others: String = "",
+    // mail comes in on this device from then on, 0 for nothing to wait for
+    val startsAtMillis: Long = 0,
     val checking: Boolean = false,
     val canCheck: Boolean = false,
     val domains: List<DomainRow> = emptyList(),
@@ -65,6 +72,10 @@ internal data class RecordsUi(
     /** The mail is being turned on, here or in the place of what another device left. */
     val turningOn: Boolean
         get() = task.running && (act == Sdk.SidecarMailRecordsActTurnOn || act == Sdk.SidecarMailRecordsActStartAgain)
+
+    /** Mail is being turned off for the whole network. */
+    val turningOff: Boolean
+        get() = task.running && act == Sdk.SidecarMailRecordsActTurnOff
 
     /** Mail is being turned on or off on this device alone. */
     val turningHere: Boolean
@@ -195,7 +206,12 @@ internal fun recordsNeedController(controller: SidecarMailRecordsViewController)
         override fun close() = controller.close()
         override fun read(snapshot: SidecarMailRecordsSnapshot, previous: RecordsNeed?) =
             // the records say themselves what another device left
-            RecordsNeed(snapshot.needCount.toInt(), snapshot.canTurnOn || snapshot.unfinished?.canStartAgain == true)
+            RecordsNeed(
+                needCount = snapshot.needCount.toInt(),
+                canTurnOn = snapshot.canTurnOn || snapshot.unfinished?.canStartAgain == true,
+                turningOn = snapshot.task.toUi().running &&
+                    (snapshot.act == Sdk.SidecarMailRecordsActTurnOn || snapshot.act == Sdk.SidecarMailRecordsActStartAgain),
+            )
     }
 
 internal fun recordsController(controller: SidecarMailRecordsViewController) =
@@ -210,6 +226,9 @@ internal fun recordsController(controller: SidecarMailRecordsViewController) =
             read = snapshot.read.toPage(),
             mailState = snapshot.mailState,
             canTurnOn = snapshot.canTurnOn,
+            turnedOff = snapshot.turnedOff,
+            canTurnOff = snapshot.canTurnOff,
+            ownDomains = sdkValues(snapshot.ownDomains.len(), snapshot.ownDomains::get) { it },
             unfinished = snapshot.unfinished?.let { MailUnfinished(it.id, it.device, it.canStartAgain) },
             indexer = snapshot.indexer,
             receiver = snapshot.receiver?.toUi(),
@@ -217,6 +236,7 @@ internal fun recordsController(controller: SidecarMailRecordsViewController) =
             canTurnOffHere = snapshot.canTurnOffHere,
             canTurnOnHere = snapshot.canTurnOnHere,
             others = snapshot.others,
+            startsAtMillis = snapshot.startsAtMillis,
             checking = snapshot.checking,
             canCheck = snapshot.canCheck,
             domains = snapshot.domainList.rows(previous?.domains, snapshot.domains::get, ::domainRow),

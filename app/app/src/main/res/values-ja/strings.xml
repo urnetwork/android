@@ -76,7 +76,7 @@
     <string name="advanced_works_with_fixed_ip_on">固定IPがオンのときに機能します。</string>
     <string name="agent_prefs_add">フォルダを追加</string>
     <string name="agent_prefs_busy">実行セッションが使用中の場合</string>
-    <string name="agent_prefs_busy_help">自動では別のフォルダの独立した作業や読み取り専用の作業だけ新しいセッションで開始し、他は待機させます。追加は端末ごとに最大 2 セッションです。</string>
+    <string name="agent_prefs_busy_help">自動では別のフォルダの独立した作業や読み取り専用の作業だけ新しいセッションで開始し、他は待機させます。追加はデバイスごとに最大 2 セッションです。</string>
     <string name="agent_prefs_byte_count">%1$d / %2$d B</string>
     <string name="agent_prefs_changed">最終変更</string>
     <string name="agent_prefs_day">曜日を選択</string>
@@ -1055,7 +1055,7 @@
     <string name="bot_harness_strong">強いハーネス</string>
     <string name="bot_harness_weak">弱いハーネス</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
-    <string name="bot_harnesses_denied_feature">あなたのネットワークではオフになっています。所有者または管理者が変更できます。</string>
+    <string name="bot_harnesses_denied_feature">あなたのネットワークではオフになっています。オーナーまたは管理者が変更できます。</string>
     <string name="bot_harnesses_denied_policy">あなたのネットワークでは利用できません。</string>
     <string name="bot_harnesses_key_confirm">SSH 鍵を登録</string>
     <string name="bot_harnesses_key_failed">SSHキーを登録できませんでした。もう一度お試しください。</string>
@@ -1911,7 +1911,7 @@
     <string name="burner_records_title">メールレコード</string>
     <string name="burner_records_tls">TLS レポート · 暗号化の問題を検出</string>
     <string name="burner_records_unfinished">%1$s でメールの有効化が始まりましたが、完了していません。</string>
-    <string name="burner_records_unfinished_elsewhere">そのデバイス、または所有者か管理者のデバイスで、もう一度メールを有効にしてください。</string>
+    <string name="burner_records_unfinished_elsewhere">そのデバイス、またはオーナーか管理者のデバイスで、もう一度メールを有効にしてください。</string>
     <string name="burner_records_unfinished_unnamed">別のデバイスでメールの有効化が始まりましたが、完了していません。</string>
     <string name="burner_records_unsigned">過去 30 日間に %2$s から署名のないメールが %1$s 通</string>
     <string name="burner_records_wait">レコードがすべての場所に反映されるまで 1 時間かかることがあります。</string>
@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">マシン</string>
     <string name="compute_launch_name">エンクレーブ名</string>
     <string name="compute_launch_name_needed">先にエンクレーブに名前を付けてください。</string>
+    <string name="compute_launch_no_room">無料プランのネットワークは、承認がご自身のデバイスに残るため、URnetwork からクラウドコンピューターを借りることはできません。ご自身の Google Cloud または AWS アカウントには設定できます。</string>
     <string name="compute_launch_no_sellers">現在このマシンを提供している販売者はいません。</string>
     <string name="compute_launch_price">価格</string>
     <string name="compute_launch_read_first">先に上の文章をお読みください。</string>
@@ -3220,7 +3221,7 @@
     <string name="go_app_new_full">ネットワークのストレージがいっぱいです。</string>
     <string name="go_app_new_name">/ \\ : @ を含まず、ドットで始まらない、もっと短い名前にしてください。</string>
     <string name="go_app_new_offline">今はネットワークのストレージに接続できません。</string>
-    <string name="go_app_new_team">チームの最初の非公開リポジトリは、所有者または管理者が作る必要があります。</string>
+    <string name="go_app_new_team">チームの最初の非公開リポジトリは、オーナーまたは管理者が作る必要があります。</string>
     <string name="go_app_no_source">Go ファイルと go.mod を追加してください。</string>
     <string name="go_app_not_found">ここに Go アプリはありません。Go アプリは go.mod ファイルのあるフォルダです。</string>
     <string name="go_app_nothing_allowed">まだ何も許可していません。必要になると確認を求めます。</string>
@@ -3880,7 +3881,7 @@
     <string name="picker_cant">対応できません</string>
     <string name="picker_chat">チャット</string>
     <string name="picker_chat_example">短い質問に答える</string>
-    <string name="picker_explanation">N× は費用と時間あたりの完了作業量を Opus 5.5 単独と比較します。予測には公開結果とこのリリースの価格を使います。実測では 8 件のタスクを各 3 回実行します。価格が低いとスコアが上がることがあり、遅いと下がります。ローカルモデルはデータを端末内に保持し、トークン料金はありません。電気代のみを計算します。</string>
+    <string name="picker_explanation">N× は費用と時間あたりの完了作業量を Opus 5.5 単独と比較します。予測には公開結果とこのリリースの価格を使います。実測では 8 件のタスクを各 3 回実行します。価格が低いとスコアが上がることがあり、遅いと下がります。ローカルモデルはデータをデバイス内に保持し、トークン料金はありません。電気代のみを計算します。</string>
     <string name="picker_files">ファイルとデータ</string>
     <string name="picker_files_example">大きなファイルやデータセットを処理する</string>
     <string name="picker_free">ローカル · 無料</string>
@@ -4188,8 +4189,8 @@
     <string name="programs_input_unfit">これは使用できません。</string>
     <string name="programs_inputs">入力</string>
     <string name="programs_left_out">含まれないもの</string>
-    <string name="programs_link_warning">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。エージェントを見たりインポートしたりできるのは、サインインしたあなたのネットワークのメンバーだけです。確認済み端末がリンクを提供している間に限ります。</string>
-    <string name="programs_link_warning_accounts">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。どのネットワークの人でも、URnetwork アカウントでサインインすれば、エージェントを見たりインポートしたりできます。確認済み端末がリンクを提供している間に限ります。</string>
+    <string name="programs_link_warning">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。エージェントを見たりインポートしたりできるのは、サインインしたあなたのネットワークのメンバーだけです。確認済みデバイスがリンクを提供している間に限ります。</string>
+    <string name="programs_link_warning_accounts">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。どのネットワークの人でも、URnetwork アカウントでサインインすれば、エージェントを見たりインポートしたりできます。確認済みデバイスがリンクを提供している間に限ります。</string>
     <string name="programs_local_month_saving">今月（UTC）このデバイスで待機して %1$s を節約しました</string>
     <string name="programs_manifest">プログラムと指示のみ</string>
     <string name="programs_merge">マージしてプッシュ</string>
@@ -4285,7 +4286,7 @@
     <string name="programs_served_by">配信元</string>
     <string name="programs_share_accounts_history">その場合、URnetwork アカウントを持つすべての人が、過去のセッションとそのファイルを読めるようになります。</string>
     <string name="programs_share_accounts_notice">その人たちは、各エージェントの指示をすべて読めます。ファイルは書かれたまま共有され、名前、住所やアドレス、フォルダ名、メモは削除されません。</string>
-    <string name="programs_share_closed">今は誰も開けません。あなたのネットワークが共有をオフにしているか、この端末がまだ設定を読み取っていません</string>
+    <string name="programs_share_closed">今は誰も開けません。あなたのネットワークが共有をオフにしているか、このデバイスがまだ設定を読み取っていません</string>
     <string name="programs_share_held">現在、あなたのネットワークの設定により、開けるのはメンバーだけです</string>
     <string name="programs_share_narrow">メンバーのみ</string>
     <string name="programs_share_narrow_body">今後、ほかの人は拒否されます。すでに誰かが開いたり保存したりしたものは取り戻せません。もう一度すべてのアカウントと共有するには、新しいリンクを作成してください。</string>

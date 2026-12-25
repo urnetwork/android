@@ -217,7 +217,12 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
         group("drafts") {
             KitRow(
                 title = stringResource(R.string.templates_drafts),
-                supporting = stringResource(if (form.needsDraftModel) R.string.templates_teach_model else R.string.templates_draft_hint),
+                supporting = when {
+                    form.needsDraftModel -> stringResource(R.string.templates_teach_model)
+                    // it drafts a skill then, not changes to the person's rules
+                    form.teach -> null
+                    else -> stringResource(R.string.templates_draft_hint)
+                },
                 end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { if (form.teach) "" else stringResource(R.string.off) }),
                 onClick = { actions.draftModel(0) },
             )
@@ -252,7 +257,7 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
     }
     plan.teach?.let {
         title(text.teach)
-        group("teach") { TeachRows(it, tooFew = plan.blockedId == Sdk.SidecarTemplateTeachTooFew) }
+        group("teach") { TeachRows(it) }
     }
     reviewAsks(review, actions::refresh, actions::accept)
     if (changeId != Sdk.SidecarTemplateDrafts) {
@@ -301,16 +306,16 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
     group("costs") { CostRows(plan, review, actions) }
 }
 
-/** The library, the tasks it learns from and is measured on, what that costs, and the files it would propose; the last two not where too few tasks stop it. */
+/** The library, the tasks it learns from and is measured on, what that costs, and the files it would propose; the last two not where something stops it, which then has no runs. */
 @Composable
-private fun TeachRows(teach: TeachPlan, tooFew: Boolean) {
+private fun TeachRows(teach: TeachPlan) {
     val locale = LocalConfiguration.current.locales[0]
     SentenceRow(
         untrusted(teach.library),
         stringResource(R.string.templates_teach_tasks, teach.minedCount, teach.ownCount) + "\n" +
             stringResource(R.string.templates_teach_split, teach.draftedFromCount, teach.measuredOnCount),
     )
-    if (tooFew) return
+    if (teach.runCount == 0) return
     SentenceRow(
         stringResource(R.string.templates_teach_cost, kitMoney(teach.costNanoUsd, KitMoney.Exact, locale), teach.runCount),
         if (teach.asksOverNanoUsd <= 0) null else stringResource(R.string.templates_teach_asks, kitMoney(teach.asksOverNanoUsd, KitMoney.Exact, locale)),

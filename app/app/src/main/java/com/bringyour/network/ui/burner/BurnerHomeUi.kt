@@ -32,6 +32,10 @@ internal data class BurnerHomeUi(
     // an Sdk.SidecarMailIndexer*, and an Sdk.SidecarBurnerAsk* where none stands
     val indexer: String = "",
     val indexerAsk: String = "",
+    // body is off because an Owner or Admin turned mail off for the whole network
+    val turnedOff: Boolean = false,
+    // mail comes in on this device from then on, 0 for nothing to wait for
+    val startsAtMillis: Long = 0,
     val storageFull: Boolean = false,
     // why nobody can have an address, null for nothing: in the place of `create`, and of turning mail on
     val mailRules: NetworkMailRules? = null,
@@ -183,6 +187,8 @@ internal fun burnerHomeController(controller: SidecarBurnerHomeViewController) =
             receiver = snapshot.receiver?.toUi(),
             indexer = snapshot.indexer,
             indexerAsk = snapshot.indexerAsk,
+            turnedOff = snapshot.turnedOff,
+            startsAtMillis = snapshot.startsAtMillis,
             storageFull = snapshot.storageFull,
             mailRules = snapshot.rules?.let(::networkMailRules),
             create = snapshot.create?.toUi(),

@@ -309,7 +309,7 @@
     <string name="approval_field_group">Nhóm</string>
     <string name="approval_field_harness">Môi trường thực thi</string>
     <string name="approval_field_history">Kèm lịch sử</string>
-    <string name="approval_field_holds_agents">Tác tử</string>
+    <string name="approval_field_holds_agents">Tác nhân</string>
     <string name="approval_field_holds_file_reads">Tệp mà tác nhân đã đọc</string>
     <string name="approval_field_holds_files">Tệp</string>
     <string name="approval_field_holds_inputs">Đầu vào</string>
@@ -580,8 +580,8 @@
     <string name="approval_note_holder_reads">Người nắm giữ máy này có thể đọc mọi thứ trên thiết bị của bạn bằng một cuộc tấn công mà không phép kiểm tra nào phát hiện được.</string>
     <string name="approval_note_holder_reads_mail">Người nắm giữ có thể đọc thư mà máy nhận cho từng thành viên.</string>
     <string name="approval_note_host_international">Tên máy chủ này có chữ cái đặc biệt. Ở đây tên được hiển thị ở dạng mã hóa.</string>
-    <string name="approval_note_import_offline">Nó chạy trong vùng biệt lập riêng, không có internet.</string>
-    <string name="approval_note_import_online">Nó chạy trong vùng biệt lập riêng và dùng internet của mạng bạn, như các vùng biệt lập khác của bạn.</string>
+    <string name="approval_note_import_offline">Nó chạy trong vùng bảo mật riêng, không có internet.</string>
+    <string name="approval_note_import_online">Nó chạy trong vùng bảo mật riêng và dùng internet của mạng bạn, như các vùng bảo mật khác của bạn.</string>
     <string name="approval_note_import_reads_all">Nó có thể đọc tệp, thư, lịch và lịch sử của bạn. Nó hỏi trước khi ghi hoặc gửi.</string>
     <string name="approval_note_import_reads_repos">Nó có thể đọc kho và lịch sử của bạn. Nó hỏi trước khi đọc thư, lịch, dịch vụ hoặc tệp riêng tư của bạn, và trước khi ghi hoặc gửi.</string>
     <string name="approval_note_indexer_reads_mail">Nó sẽ đọc thư đến của mọi thành viên và mọi hộp thư mà thành viên cho phép truy cập.</string>
@@ -977,7 +977,7 @@
     <string name="bot_agents_none_active">Không có tác tử nào đang hoạt động</string>
     <string name="bot_agents_not_sent">Tin nhắn của bạn chưa được gửi</string>
     <string name="bot_agents_not_sent_to">Chưa gửi tới %1$s</string>
-    <string name="bot_agents_search">Tìm tác tử và tin nhắn</string>
+    <string name="bot_agents_search">Tìm tác nhân và tin nhắn</string>
     <string name="bot_agents_send_unsure">Tin nhắn của bạn có thể đã đến. Hãy tìm nó ở đây trước khi gửi lại.</string>
     <string name="bot_agents_show_all">Hiện tất cả</string>
     <string name="bot_agents_started_by">Được khởi chạy bởi %1$s</string>
@@ -1066,7 +1066,7 @@
     <string name="bot_harnesses_no_match">Không có harness nào khớp.</string>
     <string name="bot_harnesses_not_ready">Chưa sẵn sàng</string>
     <string name="bot_harnesses_ready">Sẵn sàng</string>
-    <string name="bot_harnesses_search">Tìm harness và tác tử</string>
+    <string name="bot_harnesses_search">Tìm harness và tác nhân</string>
     <string name="bot_harnesses_title">Harness</string>
     <string name="bot_harnesses_working">Đang làm việc</string>
     <string name="bot_programs_line">Mọi chương trình tác tử của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
@@ -1095,7 +1095,7 @@
     <string name="bot_run_badge_provider">nhà cung cấp tin cậy</string>
     <string name="bot_run_badge_tee">trong TEE</string>
     <string name="bot_run_badge_tee_holder">trong TEE, đã biết bên nắm giữ</string>
-    <string name="bot_run_carries_on">Trong lúc đó tác tử vẫn tiếp tục.</string>
+    <string name="bot_run_carries_on">Trong lúc đó tác nhân vẫn tiếp tục.</string>
     <string name="bot_run_choose_paid">Chọn mô hình trả phí</string>
     <string name="bot_run_compact">Thu gọn</string>
     <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$s/%2$s token</string>
@@ -1142,7 +1142,7 @@
     <string name="bot_run_needs_disclosure">Đang chờ bạn đọc một thông báo.</string>
     <string name="bot_run_needs_file">Đang chờ bạn chỉnh sửa xong %1$s.</string>
     <string name="bot_run_needs_private_input">Đang chờ bạn nhập thông tin bí mật.</string>
-    <string name="bot_run_needs_private_input_not_here">Tác tử cần một thông tin bí mật từ bạn, nhưng thiết bị mà nó đang chạy trên đó không thể yêu cầu thông tin này một cách an toàn.</string>
+    <string name="bot_run_needs_private_input_not_here">Tác nhân cần một thông tin bí mật từ bạn, nhưng thiết bị mà nó đang chạy trên đó không thể yêu cầu thông tin này một cách an toàn.</string>
     <string name="bot_run_needs_private_input_on">Đang chờ bạn nhập thông tin bí mật trên %1$s.</string>
     <string name="bot_run_new_session">Phiên mới</string>
     <string name="bot_run_newest">Đến phần mới nhất</string>
@@ -1197,7 +1197,7 @@
     <string name="bot_session_cut_off">Việc này đã dừng khi ứng dụng đóng.</string>
     <string name="bot_session_files_elsewhere">Các tệp của phiên này nằm trên %1$s. Hãy mở chúng tại đó.</string>
     <string name="bot_session_go_on">Tiếp tục</string>
-    <string name="bot_session_stop_unsure">Tác tử có thể chưa dừng. Nếu nó vẫn đang làm việc, hãy dừng lại lần nữa.</string>
+    <string name="bot_session_stop_unsure">Tác nhân có thể chưa dừng. Nếu nó vẫn đang làm việc, hãy dừng lại lần nữa.</string>
     <string name="bot_sessions_another_device">Thiết bị khác</string>
     <string name="bot_sessions_context_used">Đã dùng %1$s ngữ cảnh</string>
     <string name="bot_sessions_current">Hiện tại</string>
@@ -1212,7 +1212,7 @@
     <string name="bot_sessions_join_scope">Xem tin nhắn và gửi yêu cầu. Nếu tác nhân đang bận, yêu cầu của bạn sẽ chờ.</string>
     <string name="bot_sessions_leave">Rời khỏi</string>
     <string name="bot_sessions_list_failed">Không thể đọc các phiên.</string>
-    <string name="bot_sessions_no_harness">Các phiên sẽ hiện ở đây khi thiết bị này sẵn sàng chạy tác tử.</string>
+    <string name="bot_sessions_no_harness">Các phiên sẽ hiện ở đây khi thiết bị này sẵn sàng chạy tác nhân.</string>
     <string name="bot_sessions_no_matches">Không có phiên nào khớp trên thiết bị này.</string>
     <string name="bot_sessions_partial">Không thể tìm kiếm một phần lịch sử phiên.</string>
     <string name="bot_sessions_refused">Quyền truy cập lịch sử phiên đã bị từ chối.</string>
@@ -1286,7 +1286,7 @@
     <string name="bot_thr_kept_unread">Không kiểm tra được có công việc chưa lưu hay không</string>
     <string name="bot_thr_lost">Nhánh hoặc thư mục không còn nữa</string>
     <string name="bot_thr_merge">Hợp nhất và đẩy</string>
-    <string name="bot_thr_note_action_dropped">Phê duyệt sau đó sẽ không có tác dụng. Tác tử phải yêu cầu lại.</string>
+    <string name="bot_thr_note_action_dropped">Phê duyệt sau đó sẽ không có tác dụng. Tác nhân phải yêu cầu lại.</string>
     <string name="bot_thr_note_archive_bytes">Bản lưu trữ chiếm %1$s.</string>
     <string name="bot_thr_note_archived">Lưu trữ trong %1$d ngày, trừ tệp bị bỏ qua. Chỉ %2$s mới khôi phục được.</string>
     <string name="bot_thr_note_continue">Lượt chạy tiếp tục với: %1$s</string>
@@ -1349,7 +1349,7 @@
     <string name="bot_work_new_goal">Mục tiêu mới</string>
     <string name="bot_work_no_goal_reported">Không có mục tiêu nào được báo cáo</string>
     <string name="bot_work_not_here">Lần chạy này không có trên thiết bị này hoặc đã kết thúc. Mở phiên của nó tại đây để theo dõi kế hoạch.</string>
-    <string name="bot_work_not_known">Lần chạy này chưa gửi kế hoạch nào. Kế hoạch sẽ hiện ở đây khi tác tử thay đổi nó lần tới.</string>
+    <string name="bot_work_not_known">Lần chạy này chưa gửi kế hoạch nào. Kế hoạch sẽ hiện ở đây khi tác nhân thay đổi nó lần tới.</string>
     <string name="bot_work_of">%1$d/%2$d</string>
     <string name="bot_work_on_device">Nếu phiên này có kế hoạch thì kế hoạch đó nằm trên %1$s.</string>
     <string name="bot_work_on_other_device">Nếu phiên này có kế hoạch thì kế hoạch đó nằm trên thiết bị khác.</string>
@@ -2093,7 +2093,7 @@
     <string name="clients">Máy khách</string>
     <string name="close">Đóng</string>
     <string name="cloud_aws_bills">AWS tính phí trực tiếp cho bạn, theo giá của họ. Không có gì đi qua URnetwork.</string>
-    <string name="cloud_aws_enclave_regions">Các enclave của AWS chỉ chạy ở US East (Ohio) và Europe (Ireland).</string>
+    <string name="cloud_aws_enclave_regions">Các vùng bảo mật của AWS chỉ chạy ở US East (Ohio) và Europe (Ireland).</string>
     <string name="cloud_aws_sign_in_console">Bạn đăng nhập AWS trong bảng điều khiển của chính AWS, không bao giờ trong ứng dụng này.</string>
     <string name="cloud_choose">Chọn</string>
     <string name="cloud_cost">Chi phí</string>
@@ -2118,9 +2118,9 @@
     <string name="cloud_google_bills">Google Cloud tính phí trực tiếp cho bạn, theo giá của họ. Không có gì đi qua URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Thông tin đăng nhập Google của bạn ở lại trên thiết bị này. URnetwork không bao giờ thấy nó.</string>
     <string name="cloud_key_keeps">Một khóa có thể khởi động, dừng, đổi kích thước và xóa những gì ứng dụng này tạo, đọc thông báo khởi động của máy, và thêm hoặc gỡ quyền truy cập của các thiết bị của bạn vào máy, ngoài ra không làm được gì khác, kể cả tạo máy mới. Khóa nằm trong chuỗi khóa của thiết bị này.</string>
-    <string name="cloud_kind_agents_enclave">Một enclave tác tử cho bạn</string>
+    <string name="cloud_kind_agents_enclave">Một vùng bảo mật tác nhân cho bạn</string>
     <string name="cloud_kind_indexer">Một trình lập chỉ mục</string>
-    <string name="cloud_kind_indexer_enclave">Enclave lập chỉ mục của mạng</string>
+    <string name="cloud_kind_indexer_enclave">Vùng bảo mật lập chỉ mục của mạng</string>
     <string name="cloud_label_sev_google">AP · Google Cloud. Các thiết bị của bạn kiểm tra báo cáo của chip và firmware; Google bảo đảm cho phần còn lại mà máy khởi động.</string>
     <string name="cloud_label_tdx">A1 · Google Cloud. Các thiết bị của bạn kiểm tra mọi thứ máy khởi động.</string>
     <string name="cloud_machines_none">Thiết bị này không quản lý máy đám mây nào.</string>
@@ -2134,7 +2134,7 @@
     <string name="cloud_make_evidence">Kiểm tra những gì máy chạy</string>
     <string name="cloud_make_invite">Lời mời dùng một lần</string>
     <string name="cloud_making_goes_on">Bạn có thể rời trang này. Quá trình thiết lập vẫn tiếp tục.</string>
-    <string name="cloud_making_keep_open">Hãy giữ ứng dụng mở cho đến khi enclave sẵn sàng. Nếu ứng dụng đóng, không thể hoàn tất enclave.</string>
+    <string name="cloud_making_keep_open">Hãy giữ ứng dụng mở cho đến khi vùng bảo mật sẵn sàng. Nếu ứng dụng đóng, không thể hoàn tất vùng bảo mật.</string>
     <string name="cloud_notice_deleted">Đã xóa.</string>
     <string name="cloud_notice_resized">Đã đổi kích thước máy.</string>
     <string name="cloud_notice_signed_in">Thiết bị này hiện có thể quản lý máy.</string>
@@ -2162,7 +2162,7 @@
     <string name="cloud_sees_vm">Một máy ảo tiêu chuẩn. Giống mọi máy chủ bạn thuê, %1$s có thể đọc bộ nhớ của máy, nơi chứa khóa cho thư và tìm kiếm của bạn. Ổ đĩa chỉ chứa dữ liệu đã niêm phong.</string>
     <string name="cloud_setup_empty">Chưa thể thiết lập đám mây nào từ thiết bị này.</string>
     <string name="cloud_setup_entry">Trong đám mây của riêng bạn</string>
-    <string name="cloud_setup_entry_line">Một trình lập chỉ mục hoặc enclave trong tài khoản Google Cloud hoặc AWS của bạn, tính phí ở đó.</string>
+    <string name="cloud_setup_entry_line">Một trình lập chỉ mục hoặc vùng bảo mật trong tài khoản Google Cloud hoặc AWS của bạn, tính phí ở đó.</string>
     <string name="cloud_setup_not_here">Hiện không thể thiết lập đám mây của riêng bạn trên thiết bị này.</string>
     <string name="cloud_setup_title">Chọn đám mây</string>
     <string name="cloud_setup_unavailable">Không đọc được các đám mây.</string>
@@ -2182,7 +2182,7 @@
     <string name="cloud_store_switch">Giữ bộ nhớ của mạng bạn</string>
     <string name="cloud_unfinished_line">Không thể hoàn tất enclave này. Nó có thể tốn tiền trong tài khoản %1$s của bạn cho đến khi bạn xóa.</string>
     <string name="cloud_unfinished_signin">Đăng nhập %1$s để xóa toàn bộ.</string>
-    <string name="cloud_unfinished_title">Còn lại một enclave chưa hoàn tất</string>
+    <string name="cloud_unfinished_title">Còn lại một vùng bảo mật chưa hoàn tất</string>
     <string name="cloud_waits_approval">Máy đang chờ bạn phê duyệt.</string>
     <string name="cloud_waits_console">Đang chờ stack của bạn</string>
     <string name="cloud_waits_console_line">Hãy phê duyệt trong bảng điều khiển AWS. Khi hoàn tất, mở Return to the app trong phần đầu ra.</string>
@@ -2200,8 +2200,8 @@
     <string name="compute_balance_unread">Không đọc được số dư.</string>
     <string name="compute_breakdown_empty">Không có gì để hiển thị.</string>
     <string name="compute_by_agent">Theo tác tử</string>
-    <string name="compute_by_agent_month">Tác tử chỉ hiển thị 30 ngày qua.</string>
-    <string name="compute_by_agent_week">Tác tử chỉ hiển thị 7 ngày qua.</string>
+    <string name="compute_by_agent_month">Tác nhân chỉ hiển thị 30 ngày qua.</string>
+    <string name="compute_by_agent_week">Tác nhân chỉ hiển thị 7 ngày qua.</string>
     <string name="compute_by_model">Theo mô hình</string>
     <string name="compute_charge_asked">Mô hình được yêu cầu là %1$s</string>
     <string name="compute_charge_overrun">Vượt khoản giữ chỗ %1$s</string>
@@ -2210,7 +2210,7 @@
     <string name="compute_cloud_checked">Thiết bị của bạn kiểm tra mọi thứ mà nó khởi động.</string>
     <string name="compute_cloud_partly_checked">Thiết bị của bạn kiểm tra báo cáo của chip và firmware. Google bảo đảm cho phần còn lại mà nó khởi động.</string>
     <string name="compute_credits_lowered">Mỗi lần đồng tiền này chỉ thanh toán được tối đa %1$s.</string>
-    <string name="compute_for_enclaves">Cho enclave</string>
+    <string name="compute_for_enclaves">Cho vùng bảo mật</string>
     <string name="compute_for_models">Cho mô hình</string>
     <string name="compute_for_named">Cho %1$s</string>
     <string name="compute_for_storage">Cho lưu trữ</string>
@@ -2222,10 +2222,11 @@
     <string name="compute_holder_notice">Người nắm giữ máy này có thể đọc mọi thứ trên thiết bị của bạn bằng một cuộc tấn công mà không phép kiểm tra nào phát hiện được.</string>
     <string name="compute_launch_already_running">Đang chạy sẵn</string>
     <string name="compute_launch_changed">Điều khoản của người bán đã thay đổi. Hãy kiểm tra rồi tiếp tục.</string>
-    <string name="compute_launch_failed">Chưa hoàn tất. Hãy kiểm tra các enclave của bạn rồi thử lại.</string>
+    <string name="compute_launch_failed">Chưa hoàn tất. Hãy kiểm tra các vùng bảo mật của bạn rồi thử lại.</string>
     <string name="compute_launch_machine">Máy</string>
-    <string name="compute_launch_name">Tên enclave</string>
-    <string name="compute_launch_name_needed">Hãy đặt tên cho enclave trước.</string>
+    <string name="compute_launch_name">Tên vùng bảo mật</string>
+    <string name="compute_launch_name_needed">Hãy đặt tên cho vùng bảo mật trước.</string>
+    <string name="compute_launch_no_room">Mạng dùng gói miễn phí không thể thuê máy tính đám mây của chúng tôi, vì các phê duyệt của mạng nằm trên thiết bị của chính bạn. Bạn có thể thiết lập một máy trong tài khoản Google Cloud hoặc AWS của chính mình.</string>
     <string name="compute_launch_no_sellers">Hiện không có người bán nào cung cấp máy này.</string>
     <string name="compute_launch_price">Giá</string>
     <string name="compute_launch_read_first">Hãy đọc nội dung ở trên trước.</string>
@@ -3142,10 +3143,10 @@
     <string name="go_app_add_module">Thêm mô-đun</string>
     <string name="go_app_add_module_body">Thao tác này thêm mô-đun chứa %1$s vào go.mod rồi dựng lại.</string>
     <string name="go_app_add_modules_body">Thao tác này thêm các mô-đun chứa những gói này vào go.mod rồi dựng lại: %1$s</string>
-    <string name="go_app_agent_built">%1$s đã dựng tệp này. Nó không được làm nhiều hơn lượt chạy của tác tử đó cho đến khi bạn cho phép tại đây.</string>
+    <string name="go_app_agent_built">%1$s đã dựng tệp này. Nó không được làm nhiều hơn lượt chạy của tác nhân đó cho đến khi bạn cho phép tại đây.</string>
     <string name="go_app_allowed_before">Đã cho phép trước đây</string>
     <string name="go_app_allowed_before_body">Đây là tệp mới nên không mục nào ở đây áp dụng cho nó. Hãy bật những gì nó được giữ lại.</string>
-    <string name="go_app_area_agents">Chạy tác tử.</string>
+    <string name="go_app_area_agents">Chạy tác nhân.</string>
     <string name="go_app_area_calendars">Đọc và thay đổi lịch.</string>
     <string name="go_app_area_dial">Kết nối với các thiết bị trong mạng của bạn.</string>
     <string name="go_app_area_dns">Đọc và thay đổi bản ghi DNS.</string>
@@ -3594,7 +3595,7 @@
     <string name="model_tiers_see">Xem ai có thể đọc</string>
     <string name="model_tiers_switch">Cho phép “%1$s”</string>
     <string name="model_tiers_title">Ai có thể đọc công việc của bạn</string>
-    <string name="model_tiers_waits">Tác tử của bạn đang chờ bạn xem ai có thể đọc công việc của bạn.</string>
+    <string name="model_tiers_waits">Tác nhân của bạn đang chờ bạn xem ai có thể đọc công việc của bạn.</string>
     <string name="models_allow">Mô hình được phép</string>
     <string name="models_allow_every">Mọi mô hình</string>
     <string name="models_allow_every_action">Cho phép mọi mô hình</string>
@@ -3614,7 +3615,7 @@
     <string name="models_exits_auto_country">URnetwork tại %1$s</string>
     <string name="models_exits_away">%1$s hiện không khả dụng. Lệnh gọi không bao giờ đi bằng đường khác: hãy chọn một đường.</string>
     <string name="models_exits_device">Thiết bị này</string>
-    <string name="models_exits_enclave">%1$s, enclave của bạn</string>
+    <string name="models_exits_enclave">%1$s, vùng bảo mật của bạn</string>
     <string name="models_exits_exit">%1$s, một lối ra của mạng của bạn</string>
     <string name="models_exits_not_chosen">Mặc định, vì bạn chưa chọn</string>
     <string name="models_exits_refused_egress_mode">Mạng của bạn không có lối ra tự động</string>
@@ -3622,7 +3623,7 @@
     <string name="models_exits_refused_policy">Chính sách của Nhóm bạn không cho phép điều này</string>
     <string name="models_exits_row">Rời đi từ</string>
     <string name="models_exits_sees_device">Công ty thấy địa chỉ của thiết bị này, qua VPN của bạn khi VPN đang bật</string>
-    <string name="models_exits_sees_enclave">Công ty thấy địa chỉ enclave của bạn</string>
+    <string name="models_exits_sees_enclave">Công ty thấy địa chỉ vùng bảo mật của bạn</string>
     <string name="models_exits_sees_exit">Công ty thấy địa chỉ của một lối ra, không phải của thiết bị này</string>
     <string name="models_exits_tee">Nhà cung cấp không bao giờ thấy địa chỉ của bạn: bộ môi giới của URnetwork gọi đến họ</string>
     <string name="models_exits_title">Lệnh gọi rời đi từ đâu</string>
@@ -4027,8 +4028,8 @@
     <string name="private_egress_network">kết nối internet qua URnetwork</string>
     <string name="private_egress_none">không truy cập được internet</string>
     <string name="private_ended">Chưa gửi gì cả</string>
-    <string name="private_ended_check">Kiểm tra trên thiết bị này không thành công. Tác tử của bạn có thể hỏi lại.</string>
-    <string name="private_ended_late">Yêu cầu đã hết hạn. Tác tử của bạn có thể hỏi lại.</string>
+    <string name="private_ended_check">Kiểm tra trên thiết bị này không thành công. Tác nhân của bạn có thể hỏi lại.</string>
+    <string name="private_ended_late">Yêu cầu đã hết hạn. Tác nhân của bạn có thể hỏi lại.</string>
     <string name="private_ended_run">Lượt chạy đã kết thúc hoặc điều nó yêu cầu đã thay đổi.</string>
     <string name="private_ends">kết thúc bằng %1$s</string>
     <string name="private_ends_with">Kết thúc bằng</string>
@@ -4050,7 +4051,7 @@
     <string name="private_none">Không có quyết định nào được lưu.</string>
     <string name="private_outside">Lượt chạy này đã đọc nội dung bên ngoài. Hãy kiểm tra đích đến.</string>
     <string name="private_prompt">Tác nhân yêu cầu bạn nhập thông tin riêng tư</string>
-    <string name="private_prompt_agent">Tác tử %1$s của bạn yêu cầu: %2$s</string>
+    <string name="private_prompt_agent">Tác nhân %1$s của bạn yêu cầu: %2$s</string>
     <string name="private_questions">Xem xét thông tin bí mật mới (%1$d)</string>
     <string name="private_recipients">Đã gửi đến</string>
     <string name="private_recommended">Đề xuất</string>
@@ -4188,8 +4189,8 @@
     <string name="programs_input_unfit">Không thể dùng nội dung này.</string>
     <string name="programs_inputs">Đầu vào</string>
     <string name="programs_left_out">Không được đưa vào</string>
-    <string name="programs_link_warning">Ai có liên kết cũng thấy tên chương trình, mô tả và tên mạng của bạn. Chỉ thành viên trong mạng của bạn đã đăng nhập mới xem được các tác tử và nhập chương trình, khi thiết bị đã xác minh cung cấp liên kết.</string>
-    <string name="programs_link_warning_accounts">Ai có liên kết cũng thấy tên chương trình, mô tả và tên mạng của bạn. Bất kỳ ai đăng nhập bằng tài khoản URnetwork, ở bất kỳ mạng nào, đều xem được các tác tử và nhập chương trình, khi thiết bị đã xác minh cung cấp liên kết.</string>
+    <string name="programs_link_warning">Ai có liên kết cũng thấy tên chương trình, mô tả và tên mạng của bạn. Chỉ thành viên trong mạng của bạn đã đăng nhập mới xem được các tác nhân và nhập chương trình, khi thiết bị đã xác minh cung cấp liên kết.</string>
+    <string name="programs_link_warning_accounts">Ai có liên kết cũng thấy tên chương trình, mô tả và tên mạng của bạn. Bất kỳ ai đăng nhập bằng tài khoản URnetwork, ở bất kỳ mạng nào, đều xem được các tác nhân và nhập chương trình, khi thiết bị đã xác minh cung cấp liên kết.</string>
     <string name="programs_local_month_saving">Đã tiết kiệm %1$s nhờ chờ trên thiết bị này trong tháng này (UTC)</string>
     <string name="programs_manifest">Chỉ chương trình và hướng dẫn</string>
     <string name="programs_merge">Hợp nhất và đẩy</string>
@@ -4284,7 +4285,7 @@
     <string name="programs_section_scheduled">Đã lên lịch</string>
     <string name="programs_served_by">Thiết bị cung cấp</string>
     <string name="programs_share_accounts_history">Khi đó bất kỳ ai có tài khoản URnetwork đều đọc được các phiên trước đây và tệp trong đó.</string>
-    <string name="programs_share_accounts_notice">Họ đọc được toàn bộ chỉ dẫn của từng tác tử. Tệp được chia sẻ đúng như đã viết: tên, địa chỉ, tên thư mục và ghi chú trong đó không bị xóa.</string>
+    <string name="programs_share_accounts_notice">Họ đọc được toàn bộ chỉ dẫn của từng tác nhân. Tệp được chia sẻ đúng như đã viết: tên, địa chỉ, tên thư mục và ghi chú trong đó không bị xóa.</string>
     <string name="programs_share_closed">Hiện không ai mở được: mạng của bạn đã tắt chia sẻ hoặc thiết bị này chưa đọc cài đặt đó</string>
     <string name="programs_share_held">Cài đặt mạng của bạn hiện chỉ cho thành viên mở liên kết này</string>
     <string name="programs_share_narrow">Chỉ thành viên</string>
@@ -4394,7 +4395,7 @@
     <string name="provider_key_make">Tạo khóa tại %1$s</string>
     <string name="provider_key_model_name">Tên mô hình</string>
     <string name="provider_key_needs_new">Cần khóa mới</string>
-    <string name="provider_key_no_tools">Không dùng được công cụ, nên tác tử không làm việc được với mô hình này</string>
+    <string name="provider_key_no_tools">Không dùng được công cụ, nên tác nhân không làm việc được với mô hình này</string>
     <string name="provider_key_not_reported">Không được báo cáo: %1$s</string>
     <string name="provider_key_open">Mở %1$s</string>
     <string name="provider_key_open_address">Địa chỉ này trả lời mà không cần khóa, nên chúng tôi không kiểm tra được khóa của bạn.</string>
@@ -4404,7 +4405,7 @@
     <string name="provider_key_raise">Nâng giới hạn</string>
     <string name="provider_key_raise_there">Nâng tại %1$s</string>
     <string name="provider_key_refused">%1$s đã từ chối khóa này.</string>
-    <string name="provider_key_remove_body">Các tác tử của bạn ngừng dùng khóa này. Khóa vẫn dùng được cho đến khi bạn xóa tại %1$s.</string>
+    <string name="provider_key_remove_body">Các tác nhân của bạn ngừng dùng khóa này. Khóa vẫn dùng được cho đến khi bạn xóa tại %1$s.</string>
     <string name="provider_key_remove_title">Gỡ khóa %1$s khỏi mọi thiết bị của bạn?</string>
     <string name="provider_key_replace_it">Thay khóa</string>
     <string name="provider_key_run_limit">Giới hạn tháng này của khóa %1$s đã hết.</string>
@@ -4428,7 +4429,7 @@
     <string name="provider_key_usage_none">Chưa dùng</string>
     <string name="provider_key_window">Cửa sổ ngữ cảnh, tính bằng token</string>
     <string name="provider_key_workspace">ID không gian làm việc</string>
-    <string name="provider_keys_about">Các tác tử của bạn có thể dùng mô hình bằng khóa riêng của bạn tại một nhà cung cấp. Nhà cung cấp tính tiền bạn, còn số dư điện toán của bạn không bị dùng.</string>
+    <string name="provider_keys_about">Các tác nhân của bạn có thể dùng mô hình bằng khóa riêng của bạn tại một nhà cung cấp. Nhà cung cấp tính tiền bạn, còn số dư điện toán của bạn không bị dùng.</string>
     <string name="provider_keys_add">Thêm khóa nhà cung cấp</string>
     <string name="provider_keys_add_address">Thêm địa chỉ khác</string>
     <string name="provider_keys_failed">Không đọc được khóa nhà cung cấp của bạn.</string>
@@ -5073,7 +5074,7 @@
     <string name="storage_devices_own">Mỗi thiết bị giữ bộ nhớ riêng. Ghép đôi để truy cập thiết bị này từ thiết bị kia, hoặc thiết lập bộ lập chỉ mục để dùng chung một bộ nhớ.</string>
     <string name="storage_enclave_cloud_aws">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong tài khoản AWS %1$s. Dữ liệu được niêm phong: Amazon chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
-    <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
+    <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên vùng bảo mật lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi.</string>
     <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được. Bạn chỉ có thể khôi phục bản sao khi bộ nhớ mạng của bạn còn nằm trên chính các thiết bị của bạn, không thể khi bộ nhớ đã ở trên máy chủ của chúng tôi.</string>
     <string name="storage_export_choose">Chọn thư mục</string>
@@ -5379,7 +5380,7 @@
     <string name="support_send_anyway">Vẫn gửi</string>
     <string name="support_sent_automatically">báo cáo tự động</string>
     <string name="support_sent_by_agent">do tác tử gửi</string>
-    <string name="support_sent_by_agent_approved">do tác tử gửi · bạn đã duyệt</string>
+    <string name="support_sent_by_agent_approved">do tác nhân gửi · bạn đã duyệt</string>
     <string name="support_status_closed">Đã đóng</string>
     <string name="support_status_fixed">Đã sửa</string>
     <string name="support_status_fixed_in">Đã sửa trong %1$s</string>
@@ -5565,9 +5566,9 @@
     <string name="team_oauth_clients">Ứng dụng khách OAuth</string>
     <string name="team_one_owner_advice">Nhóm này chỉ có một Chủ sở hữu. Nếu người đó mất thiết bị và không có khóa khôi phục, không ai có thể chỉ định Chủ sở hữu mới. Hãy đặt thêm người thứ hai làm Chủ sở hữu.</string>
     <string name="team_own_keys">Khóa nhà cung cấp riêng của thành viên</string>
-    <string name="team_own_keys_about">Thành viên có thể chạy tác tử bằng khóa từ tài khoản riêng của họ tại một nhà cung cấp. Khi đó nhà cung cấp tính phí cho họ, không phải cho nhóm.</string>
+    <string name="team_own_keys_about">Thành viên có thể chạy tác nhân bằng khóa từ tài khoản riêng của họ tại một nhà cung cấp. Khi đó nhà cung cấp tính phí cho họ, không phải cho nhóm.</string>
     <string name="team_own_keys_elsewhere">Quản trị viên có thể thay đổi mục này trên thiết bị khác.</string>
-    <string name="team_own_keys_off_effect">Tác tử chạy bằng khóa của thành viên sẽ dừng trước yêu cầu tiếp theo tới mô hình. Thành viên vẫn giữ khóa của họ và dùng lại được khi bạn bật mục này.</string>
+    <string name="team_own_keys_off_effect">Tác nhân chạy bằng khóa của thành viên sẽ dừng trước yêu cầu tiếp theo tới mô hình. Thành viên vẫn giữ khóa của họ và dùng lại được khi bạn bật mục này.</string>
     <string name="team_own_keys_off_title">Ngừng cho thành viên dùng khóa riêng của họ?</string>
     <string name="team_own_keys_some">Quy tắc của nhóm chỉ cho phép khóa của một số nhà cung cấp.</string>
     <string name="team_own_keys_who">Chủ sở hữu, quản trị viên hoặc quản trị viên mạng có thể thay đổi mục này.</string>
@@ -5958,7 +5959,7 @@
     <string name="templates_check_changes">Thay đổi kiểm tra</string>
     <string name="templates_checks">Kiểm tra</string>
     <string name="templates_costs">Tốn hơn mà không có lợi</string>
-    <string name="templates_create_enclave">Đang tạo enclave</string>
+    <string name="templates_create_enclave">Đang tạo vùng bảo mật</string>
     <string name="templates_draft_cost">Chi phí bổ sung mỗi lần chạy</string>
     <string name="templates_draft_description">Bản nháp: phần mô tả</string>
     <string name="templates_draft_dropped">Chưa đo: một lệnh trong bản nháp bị lỗi ở đây.</string>
@@ -5994,7 +5995,7 @@
     <string name="templates_no_checks_yet">Các kiểm tra chưa được chạy</string>
     <string name="templates_no_model">Không có mô hình nào được phép dùng cho công việc này.</string>
     <string name="templates_no_report">Chưa có đánh giá nào về quy tắc này</string>
-    <string name="templates_no_runner">Bạn chưa có enclave để chạy chương trình này.</string>
+    <string name="templates_no_runner">Bạn chưa có vùng bảo mật để chạy chương trình này.</string>
     <string name="templates_not_useful">Không hữu ích</string>
     <string name="templates_opened">Được mở trong %1$d trên %2$d lần chạy</string>
     <string name="templates_opened_clearer">Mô tả rõ hơn có thể giúp ích nhiều hơn</string>

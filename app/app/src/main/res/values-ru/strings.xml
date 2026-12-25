@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Машина</string>
     <string name="compute_launch_name">Название анклава</string>
     <string name="compute_launch_name_needed">Сначала назовите анклав.</string>
+    <string name="compute_launch_no_room">Сеть с бесплатным планом не может арендовать у нас облачный компьютер, потому что её одобрения остаются на ваших собственных устройствах. Вы можете настроить его в собственном аккаунте Google Cloud или AWS.</string>
     <string name="compute_launch_no_sellers">Сейчас ни один продавец не предлагает эту машину.</string>
     <string name="compute_launch_price">Цена</string>
     <string name="compute_launch_read_first">Сначала прочитайте текст выше.</string>

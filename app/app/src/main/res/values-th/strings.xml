@@ -2093,7 +2093,7 @@
     <string name="clients">ไคลเอ็นต์</string>
     <string name="close">ปิด</string>
     <string name="cloud_aws_bills">AWS เรียกเก็บเงินจากคุณโดยตรงตามราคาของตัวเอง ไม่มีสิ่งใดผ่าน URnetwork</string>
-    <string name="cloud_aws_enclave_regions">enclave ของ AWS ทำงานได้เฉพาะใน US East (Ohio) และ Europe (Ireland)</string>
+    <string name="cloud_aws_enclave_regions">เอนเคลฟของ AWS ทำงานได้เฉพาะใน US East (Ohio) และ Europe (Ireland)</string>
     <string name="cloud_aws_sign_in_console">คุณลงชื่อเข้าใช้ AWS ในคอนโซลของ AWS เอง ไม่ใช่ในแอปนี้</string>
     <string name="cloud_choose">เลือก</string>
     <string name="cloud_cost">ค่าใช้จ่าย</string>
@@ -2118,9 +2118,9 @@
     <string name="cloud_google_bills">Google Cloud เรียกเก็บเงินจากคุณโดยตรงตามราคาของตัวเอง ไม่มีสิ่งใดผ่าน URnetwork</string>
     <string name="cloud_google_sign_in_stays">การลงชื่อเข้าใช้ Google ของคุณอยู่บนอุปกรณ์นี้เท่านั้น URnetwork ไม่เห็นข้อมูลนั้นเลย</string>
     <string name="cloud_key_keeps">คีย์ที่เริ่ม หยุด ปรับขนาด และลบสิ่งที่แอปนี้สร้าง อ่านข้อความเริ่มต้นของเครื่อง และเพิ่มหรือนำสิทธิ์เข้าถึงเครื่องของอุปกรณ์คุณออกได้ และทำอย่างอื่นไม่ได้เลย แม้แต่สร้างเครื่องใหม่ คีย์นี้อยู่ในพวงกุญแจของอุปกรณ์นี้</string>
-    <string name="cloud_kind_agents_enclave">enclave สำหรับเอเจนต์ของคุณ</string>
+    <string name="cloud_kind_agents_enclave">เอนเคลฟสำหรับเอเจนต์ของคุณ</string>
     <string name="cloud_kind_indexer">ตัวทำดัชนี</string>
-    <string name="cloud_kind_indexer_enclave">enclave ตัวทำดัชนีของเครือข่าย</string>
+    <string name="cloud_kind_indexer_enclave">เอนเคลฟตัวทำดัชนีของเครือข่าย</string>
     <string name="cloud_label_sev_google">AP · Google Cloud อุปกรณ์ของคุณตรวจสอบรายงานของชิปและเฟิร์มแวร์ ส่วนที่เหลือที่เครื่องบูตนั้น Google เป็นผู้รับรอง</string>
     <string name="cloud_label_tdx">A1 · Google Cloud อุปกรณ์ของคุณตรวจสอบทุกอย่างที่เครื่องบูต</string>
     <string name="cloud_machines_none">อุปกรณ์นี้ไม่ได้จัดการเครื่องบนคลาวด์ใด</string>
@@ -2134,7 +2134,7 @@
     <string name="cloud_make_evidence">ตรวจสอบสิ่งที่เครื่องเรียกใช้</string>
     <string name="cloud_make_invite">คำเชิญแบบใช้ครั้งเดียว</string>
     <string name="cloud_making_goes_on">คุณออกจากหน้านี้ได้ การตั้งค่าจะดำเนินต่อไป</string>
-    <string name="cloud_making_keep_open">เปิดแอปค้างไว้จนกว่า enclave จะพร้อม หากแอปปิด จะทำ enclave ต่อให้เสร็จไม่ได้</string>
+    <string name="cloud_making_keep_open">เปิดแอปค้างไว้จนกว่าเอนเคลฟจะพร้อม หากแอปปิด จะทำเอนเคลฟต่อให้เสร็จไม่ได้</string>
     <string name="cloud_notice_deleted">ลบแล้ว</string>
     <string name="cloud_notice_resized">ปรับขนาดเครื่องแล้ว</string>
     <string name="cloud_notice_signed_in">อุปกรณ์นี้จัดการเครื่องได้แล้ว</string>
@@ -2162,7 +2162,7 @@
     <string name="cloud_sees_vm">VM มาตรฐาน เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป %1$s อ่านหน่วยความจำของเครื่องได้ ซึ่งเป็นที่อยู่ของคีย์สำหรับเมลและการค้นหาของคุณ ดิสก์มีเฉพาะข้อมูลที่ปิดผนึก</string>
     <string name="cloud_setup_empty">ยังไม่สามารถตั้งค่าคลาวด์จากอุปกรณ์นี้ได้</string>
     <string name="cloud_setup_entry">ในคลาวด์ของคุณเอง</string>
-    <string name="cloud_setup_entry_line">ตัวทำดัชนีหรือ enclave ในบัญชี Google Cloud หรือ AWS ของคุณ เรียกเก็บเงินที่นั่น</string>
+    <string name="cloud_setup_entry_line">ตัวทำดัชนีหรือเอนเคลฟในบัญชี Google Cloud หรือ AWS ของคุณ เรียกเก็บเงินที่นั่น</string>
     <string name="cloud_setup_not_here">ตอนนี้ยังตั้งค่าคลาวด์ของคุณเองบนอุปกรณ์นี้ไม่ได้</string>
     <string name="cloud_setup_title">เลือกคลาวด์</string>
     <string name="cloud_setup_unavailable">อ่านข้อมูลคลาวด์ไม่ได้</string>
@@ -2182,7 +2182,7 @@
     <string name="cloud_store_switch">เก็บที่เก็บข้อมูลของเครือข่ายคุณ</string>
     <string name="cloud_unfinished_line">ทำต่อให้เสร็จไม่ได้ และอาจมีค่าใช้จ่ายในบัญชี %1$s ของคุณจนกว่าคุณจะลบ</string>
     <string name="cloud_unfinished_signin">ลงชื่อเข้าใช้ %1$s เพื่อลบทั้งหมด</string>
-    <string name="cloud_unfinished_title">มี enclave ที่ยังไม่เสร็จค้างอยู่</string>
+    <string name="cloud_unfinished_title">มีเอนเคลฟที่ยังไม่เสร็จค้างอยู่</string>
     <string name="cloud_waits_approval">เครื่องกำลังรอการอนุมัติจากคุณ</string>
     <string name="cloud_waits_console">กำลังรอสแตกของคุณ</string>
     <string name="cloud_waits_console_line">อนุมัติในคอนโซล AWS เมื่อเสร็จแล้ว เปิด Return to the app ในเอาต์พุตของสแตก</string>
@@ -2210,7 +2210,7 @@
     <string name="compute_cloud_checked">อุปกรณ์ของคุณตรวจสอบทุกอย่างที่เครื่องนี้บูต</string>
     <string name="compute_cloud_partly_checked">อุปกรณ์ของคุณตรวจสอบรายงานจากชิปและเฟิร์มแวร์ของเครื่องนี้ Google รับรองส่วนที่เหลือที่เครื่องนี้บูต</string>
     <string name="compute_credits_lowered">เหรียญนี้ชำระได้สูงสุด %1$s ต่อครั้ง</string>
-    <string name="compute_for_enclaves">สำหรับ Enclave</string>
+    <string name="compute_for_enclaves">สำหรับเอนเคลฟ</string>
     <string name="compute_for_models">สำหรับโมเดล</string>
     <string name="compute_for_named">สำหรับ %1$s</string>
     <string name="compute_for_storage">สำหรับพื้นที่จัดเก็บ</string>
@@ -2222,10 +2222,11 @@
     <string name="compute_holder_notice">ผู้ที่ครอบครองเครื่องนี้อาจอ่านข้อมูลทั้งหมดในอุปกรณ์ของคุณได้ด้วยการโจมตีที่ไม่มีการตรวจสอบใดตรวจพบ</string>
     <string name="compute_launch_already_running">ทำงานอยู่แล้ว</string>
     <string name="compute_launch_changed">เงื่อนไขของผู้ขายเปลี่ยนไป โปรดตรวจสอบแล้วดำเนินการต่อ</string>
-    <string name="compute_launch_failed">ไม่สำเร็จ โปรดตรวจสอบ enclave ของคุณแล้วลองอีกครั้ง</string>
+    <string name="compute_launch_failed">ไม่สำเร็จ โปรดตรวจสอบเอนเคลฟของคุณแล้วลองอีกครั้ง</string>
     <string name="compute_launch_machine">เครื่อง</string>
-    <string name="compute_launch_name">ชื่อ enclave</string>
-    <string name="compute_launch_name_needed">ตั้งชื่อ enclave ก่อน</string>
+    <string name="compute_launch_name">ชื่อเอนเคลฟ</string>
+    <string name="compute_launch_name_needed">ตั้งชื่อเอนเคลฟก่อน</string>
+    <string name="compute_launch_no_room">เครือข่ายที่ใช้แพลนฟรีเช่าคอมพิวเตอร์คลาวด์จากเราไม่ได้ เพราะการอนุมัติของเครือข่ายอยู่ในอุปกรณ์ของคุณเอง คุณตั้งค่าเครื่องในบัญชี Google Cloud หรือ AWS ของคุณเองได้</string>
     <string name="compute_launch_no_sellers">ตอนนี้ไม่มีผู้ขายรายใดเสนอเครื่องนี้</string>
     <string name="compute_launch_price">ราคา</string>
     <string name="compute_launch_read_first">อ่านข้อความด้านบนก่อน</string>
@@ -3614,7 +3615,7 @@
     <string name="models_exits_auto_country">URnetwork ใน%1$s</string>
     <string name="models_exits_away">%1$s ไม่พร้อมใช้งาน การเรียกจะไม่ออกทางอื่นเด็ดขาด: โปรดเลือกเส้นทาง</string>
     <string name="models_exits_device">อุปกรณ์นี้</string>
-    <string name="models_exits_enclave">%1$s enclave ของคุณ</string>
+    <string name="models_exits_enclave">%1$s เอนเคลฟของคุณ</string>
     <string name="models_exits_exit">%1$s ทางออกของเครือข่ายคุณ</string>
     <string name="models_exits_not_chosen">ค่าเริ่มต้น เนื่องจากคุณยังไม่ได้เลือก</string>
     <string name="models_exits_refused_egress_mode">เครือข่ายของคุณไม่มีทางออกอัตโนมัติ</string>
@@ -3622,7 +3623,7 @@
     <string name="models_exits_refused_policy">นโยบายของทีมคุณไม่อนุญาต</string>
     <string name="models_exits_row">ออกจาก</string>
     <string name="models_exits_sees_device">บริษัทจะเห็นที่อยู่ของอุปกรณ์นี้ ผ่าน VPN ของคุณขณะที่เปิดอยู่</string>
-    <string name="models_exits_sees_enclave">บริษัทจะเห็นที่อยู่ของ enclave ของคุณ</string>
+    <string name="models_exits_sees_enclave">บริษัทจะเห็นที่อยู่ของเอนเคลฟของคุณ</string>
     <string name="models_exits_sees_exit">บริษัทจะเห็นที่อยู่ของทางออก ไม่ใช่ของอุปกรณ์นี้</string>
     <string name="models_exits_tee">ผู้ให้บริการจะไม่เห็นที่อยู่ของคุณ: ตัวกลางของ URnetwork เป็นผู้เรียก</string>
     <string name="models_exits_title">การเรียกออกจากที่ใด</string>

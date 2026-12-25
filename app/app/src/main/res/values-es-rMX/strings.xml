@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
+    <string name="compute_launch_no_room">Una red con el plan gratuito no puede rentar con nosotros una computadora en la nube, porque sus aprobaciones se quedan en tus propios dispositivos. Puedes configurar una en tu propia cuenta de Google Cloud o AWS.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>
@@ -5402,7 +5403,7 @@
     <string name="sync_device_location_with_oldest_provider">Sincronizar la ubicación del dispositivo con el proveedor conectado desde hace más tiempo</string>
     <string name="sync_device_location_with_provider">Sincronizar la ubicación del dispositivo con el proveedor</string>
     <string name="take_back_admitted">Otro dispositivo ya aprobó este, así que ya no puedes volver.</string>
-    <string name="take_back_machines">Este dispositivo tiene ordenadores en la nube o servidores. Quítalos primero y vuelve a intentarlo.</string>
+    <string name="take_back_machines">Este dispositivo tiene computadoras en la nube o servidores. Quítalos primero y vuelve a intentarlo.</string>
     <string name="take_back_opens">Después, el dispositivo anterior vuelve a abrirse aquí, con lo que tenía.</string>
     <string name="take_back_revoked">El dispositivo anterior se quitó de tu red, así que no puede volver.</string>
     <string name="take_back_shared">Otros usan el almacenamiento de este dispositivo. Quita primero sus dispositivos y vuelve a intentarlo.</string>

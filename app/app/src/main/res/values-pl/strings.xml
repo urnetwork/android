@@ -2226,6 +2226,7 @@
     <string name="compute_launch_machine">Maszyna</string>
     <string name="compute_launch_name">Nazwa enklawy</string>
     <string name="compute_launch_name_needed">Najpierw nazwij enklawę.</string>
+    <string name="compute_launch_no_room">Sieć z bezpłatnym planem nie może wynająć od nas komputera w chmurze, bo jej zatwierdzenia zostają na twoich własnych urządzeniach. Możesz skonfigurować taki komputer na własnym koncie Google Cloud lub AWS.</string>
     <string name="compute_launch_no_sellers">Żaden sprzedawca nie oferuje teraz tej maszyny.</string>
     <string name="compute_launch_price">Cena</string>
     <string name="compute_launch_read_first">Najpierw przeczytaj tekst powyżej.</string>
