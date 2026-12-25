@@ -249,6 +249,25 @@ class BurnerJsonTest {
     }
 
     @Test
+    fun theIndexerEnclavesNoticeIsItsWordsAndNeverDropped() {
+        val status = { fields: String -> BurnerJson.status("""{"ok":true,"status":{"enabled":true$fields}}""") }
+        assertEquals("", value(status("")).indexerNotice)
+        assertEquals("", value(status(""","indexer_notice":null""")).indexerNotice)
+        assertEquals(
+            "An indexer in an enclave at a synthetic provider was set up by dana.",
+            value(
+                status(
+                    ""","indexer_notice":{"enclave_id":"31000000-0000-0000-0000-000000000000","set_up_by_name":"dana","reads_from_ms":1,""" +
+                        """"text":"An indexer in an enclave at a synthetic provider was set up by dana."}""",
+                ),
+            ).indexerNotice,
+        )
+        for (notice in listOf("""{"enclave_id":"31000000-0000-0000-0000-000000000000"}""", """{"text":""}""", """{"text":7}""", "[]", "\"words\"")) {
+            assertEquals(notice, SidecarAnswers.CODE_MALFORMED_ANSWER, failure(status(""","indexer_notice":$notice""")).code)
+        }
+    }
+
+    @Test
     fun indexerStandingRequiresAnExplicitBooleanPair() {
         for (indexerFields in listOf(
             "",

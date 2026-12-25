@@ -401,6 +401,11 @@ private fun BurnerHomeList(
                 BurnerNoteLine(stringResource(id = R.string.burner_storage_full), color = Amber)
             }
         }
+        if (home.indexerNotice.isNotEmpty()) {
+            item(key = "indexer-notice") {
+                BurnerNoteLine(home.indexerNotice, color = TextMuted)
+            }
+        }
         // before the first address there is nothing to search
         if (home.create == null) {
             item(key = "search") {
@@ -1103,6 +1108,7 @@ private fun previewInbox(kind: BurnerInboxKind, address: String, unread: Int) = 
 private val previewHome = BurnerHome(
     indexer = BurnerIndexerLine.Standing,
     storageFull = false,
+    indexerNotice = "",
     inboxes = BurnerSection.Rows(
         listOf(
             previewInbox(BurnerInboxKind.ALL, "", 8),
