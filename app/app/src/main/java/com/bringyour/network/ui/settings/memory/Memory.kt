@@ -274,7 +274,7 @@ private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, on
         title = kindWord(row.kindId),
         onDismiss = onDone,
         foot = {
-            if (row.canChange && keptText(typed) != row.text) {
+            if (row.canChange && typed != row.text && keptText(typed) != row.text) {
                 KitButton(
                     KitAction(stringResource(R.string.save), enabled = canAct && keptText(typed).isNotEmpty()) {
                         asked = typed
