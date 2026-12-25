@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">इनमें अंतर सिर्फ़ उन वर्णों का है जो आपको दिखाई नहीं देते।</string>
     <string name="bot_file_waiting">सेव करने की प्रतीक्षा है</string>
     <string name="bot_file_wants">एक एजेंट इस फ़ाइल को बदलना चाहता है</string>
-    <string name="bot_file_warning">एक्सपोर्ट की गई फ़ाइलों को अब sidecar की सुरक्षा नहीं मिलती।</string>
+    <string name="bot_file_warning">एक्सपोर्ट की गई फ़ाइलों को अब URnetwork की सुरक्षा नहीं मिलती।</string>
     <string name="bot_file_which">कौन सी फ़ाइल?</string>
     <string name="bot_file_yours">आपका संस्करण</string>
     <string name="bot_harness_strength_explanation">छोटे मॉडल के लिए ज़्यादा संरचना और शक्तिशाली मॉडल के लिए कम।</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">%1$s में पुराना काम</string>
     <string name="bot_thr_blocked_answer">पहले कोई जवाब चुनें या लिखें।</string>
     <string name="bot_thr_blocked_busy">इसका रन यहाँ खुला नहीं है या काम कर रहा है।</string>
-    <string name="bot_thr_blocked_harness">%1$s पर sidecar वाला कोई harness खुला नहीं है।</string>
+    <string name="bot_thr_blocked_harness">%1$s पर URnetwork वाला कोई harness खुला नहीं है।</string>
     <string name="bot_thr_blocked_practice">चुनें कि इस रिपॉज़िटरी का काम कैसे पूरा हो।</string>
     <string name="bot_thr_blocked_session">इसका रन इस डिवाइस पर खुला नहीं है।</string>
     <string name="bot_thr_branches">ब्रांच</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">URnetwork के साथ इंटरनेट को सही तरीके से बनाएं</string>
     <string name="burner_add_copies">Cc और Bcc</string>
     <string name="burner_add_inbox">इनबॉक्स जोड़ें</string>
+    <string name="burner_address_bounces">अब से इस पते पर भेजे गए ईमेल भेजने वाले को लौट जाएँगे। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="burner_address_label">पता</string>
     <string name="burner_address_receives_until">%1$s तक मेल पाएगा</string>
     <string name="burner_all">सभी</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">मौजूदा मान · %1$s</string>
     <string name="burner_records_delegate">अपने DNS प्रदाता के यहाँ एक बदलाव करें। हम DKIM, MTA-STS और TLS रिपोर्ट सँभालेंगे। MX और DMARC आपके नियंत्रण में रहेंगे।</string>
     <string name="burner_records_delivery">डिलीवरी · मेल को रिसीवर तक पहुँचाती है</string>
-    <string name="burner_records_device">कुंजी बहाल करने के लिए %1$s पर sidecar खोलें। आपका मेल आता रहेगा।</string>
+    <string name="burner_records_device">कुंजी बहाल करने के लिए %1$s पर URnetwork खोलें। आपका मेल आता रहेगा।</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">अभी कोई मेल डोमेन नहीं है</string>
     <string name="burner_records_enable">मेल चालू करें</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google से लॉग इन करें</string>
     <string name="google_plan_credits">AI क्रेडिट चालू</string>
-    <string name="google_plan_footer">Google AI Google के अपने Antigravity में चलता है। sidecar आपके Google लॉगिन की जानकारी कभी नहीं देखता।</string>
+    <string name="google_plan_footer">Google AI Google के अपने Antigravity में चलता है। URnetwork आपके Google लॉगिन की जानकारी कभी नहीं देखता।</string>
     <string name="google_plan_identity">%1$s से साइन इन किया है</string>
     <string name="google_plan_missing">Antigravity नहीं मिला</string>
     <string name="google_plan_no_machine">कोई योग्य कंप्यूटर या एन्क्लेव उपलब्ध नहीं है।</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">आपकी टीम %1$s की अनुमति नहीं देती</string>
     <string name="models_tee_only">केवल TEE</string>
     <string name="models_tee_only_active">सिर्फ़ TEE चालू है</string>
-    <string name="models_tee_only_scope">सिर्फ़ आपके डिवाइस और सत्यापित हार्डवेयर पर मौजूद मॉडल ही sidecar के ज़रिए आपका काम पढ़ते हैं। आपके प्लान का इस्तेमाल नहीं होता और आपके कोडिंग टूल को कोई काम नहीं भेजा जाता। उन्हें ur से आपकी फ़ाइलें और ईमेल तभी मिलते हैं जब वे ur के ज़रिए मॉडल को कॉल करते हैं। आपके एजेंट सहायता टीम को लिखने से पहले आपसे पूछते हैं।</string>
+    <string name="models_tee_only_scope">सिर्फ़ आपके डिवाइस और सत्यापित हार्डवेयर पर मौजूद मॉडल ही URnetwork के ज़रिए आपका काम पढ़ते हैं। आपके प्लान का इस्तेमाल नहीं होता और आपके कोडिंग टूल को कोई काम नहीं भेजा जाता। उन्हें ur से आपकी फ़ाइलें और ईमेल तभी मिलते हैं जब वे ur के ज़रिए मॉडल को कॉल करते हैं। आपके एजेंट सहायता टीम को लिखने से पहले आपसे पूछते हैं।</string>
     <string name="models_title">मॉडल</string>
     <string name="models_unread">मॉडल पढ़े नहीं जा सके।</string>
     <string name="models_unreadable">ये सेटिंग पढ़ी नहीं जा सकीं, इसलिए किसी मॉडल की अनुमति नहीं है।</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">ऐप और मीडिया</string>
     <string name="skills_category_security">इन्फ़्रास्ट्रक्चर और सुरक्षा</string>
     <string name="skills_category_writing">व्यवसाय और लेखन</string>
-    <string name="skills_claude">Anthropic, Claude Code में इस मॉडल का समर्थन नहीं करता। Sidecar हर रिलीज़ में इसका परीक्षण करता है।</string>
+    <string name="skills_claude">Anthropic, Claude Code में इस मॉडल का समर्थन नहीं करता। URnetwork हर रिलीज़ में इसका परीक्षण करता है।</string>
     <string name="skills_commands">कमांड</string>
     <string name="skills_commit">संस्करण</string>
     <string name="skills_commits">कमिट</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">नेटवर्क बदलें</string>
     <string name="team_oauth_client_end_effect">इसे इस्तेमाल करने वाले प्रोग्राम इस टीम के साथ काम करना बंद कर देंगे।</string>
     <string name="team_oauth_clients">OAuth क्लाइंट</string>
+    <string name="team_one_owner_advice">इस टीम का सिर्फ़ एक मालिक है। अगर उनके डिवाइस खो जाएँ और उनके पास रिकवरी कुंजी न हो, तो कोई भी नया मालिक नहीं बना सकता। एक और व्यक्ति को भी मालिक बनाएँ।</string>
     <string name="team_own_role_addresses">%1$s डिवाइस के लिए जगह</string>
     <string name="team_own_role_addresses_about">इस भूमिका वाले डिवाइस को इसी रेंज से पता मिलता है। पता भूमिका साबित नहीं करता और कोई पहुँच नहीं देता।</string>
     <string name="team_own_role_devices">डिवाइस के लिए</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">आपके बाद बाकी रहने वाले हस्ताक्षर: %1$s</string>
     <string name="team_sign_on_approvals">इस डिवाइस को “स्वीकृतियाँ” में मंज़ूर या अस्वीकार करें।</string>
     <string name="team_sign_owed">हस्ताक्षर के लिए बाकी बदलाव</string>
+    <string name="team_sign_owner_needed">इस पर किसी मालिक को भी हस्ताक्षर करने होंगे।</string>
     <string name="team_sign_pending">इस डिवाइस पर हस्ताक्षर हो गए। हम यह पक्का नहीं कर पाए कि यह पहुँचा, इसलिए आपके ऑनलाइन होते ही इसे फिर से भेजा जाएगा।</string>
     <string name="team_sign_superseded">एक नया बदलाव इंतज़ार कर रहा है। इसके बजाय उस पर हस्ताक्षर करें।</string>
     <string name="team_sign_waits">आपने इस पर हस्ताक्षर कर दिए। काफ़ी दूसरे व्यवस्थापकों के हस्ताक्षर होने पर यह लागू होगा।</string>

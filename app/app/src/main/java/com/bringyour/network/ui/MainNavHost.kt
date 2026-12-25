@@ -247,6 +247,7 @@ import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsScreen
 import com.bringyour.network.ui.settings.connections.ConnectionsScreen
 import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
+import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
@@ -2480,6 +2481,18 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                composable<Route.LastingApprovals>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        LastingApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
                 composable<Route.PendingApprovals>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3107,6 +3120,7 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
     when (setting) {
         SidecarSetting.PendingApprovals -> navigate(Route.PendingApprovals)
         SidecarSetting.AutomaticApprovals -> navigate(Route.AutomaticApprovals)
+        SidecarSetting.LastingApprovals -> navigate(Route.LastingApprovals)
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)

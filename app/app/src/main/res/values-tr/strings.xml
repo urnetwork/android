@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Yalnızca görünmez karakterlerde farklılar.</string>
     <string name="bot_file_waiting">Kaydetmeyi bekliyor</string>
     <string name="bot_file_wants">Bir aracı bu dosyayı değiştirmek istiyor</string>
-    <string name="bot_file_warning">Dışa aktarılan dosyalar artık sidecar tarafından korunmaz.</string>
+    <string name="bot_file_warning">Dışa aktarılan dosyalar artık URnetwork tarafından korunmaz.</string>
     <string name="bot_file_which">Hangi dosya?</string>
     <string name="bot_file_yours">Sizin sürümünüz</string>
     <string name="bot_harness_strength_explanation">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">%1$s içindeki eski işler</string>
     <string name="bot_thr_blocked_answer">Önce bir yanıt seçin veya yazın.</string>
     <string name="bot_thr_blocked_busy">Çalışması burada açık değil veya şu anda çalışıyor.</string>
-    <string name="bot_thr_blocked_harness">%1$s üzerinde sidecar kullanan açık bir harness yok.</string>
+    <string name="bot_thr_blocked_harness">%1$s üzerinde URnetwork kullanan açık bir harness yok.</string>
     <string name="bot_thr_blocked_practice">Bu deponun işinin nasıl bitirileceğini seçin.</string>
     <string name="bot_thr_blocked_session">Çalışması bu cihazda açık değil.</string>
     <string name="bot_thr_branches">Dallar</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">URnetwork ile interneti doğru şekilde inşa edin</string>
     <string name="burner_add_copies">Cc ve Bcc</string>
     <string name="burner_add_inbox">Gelen kutusu ekle</string>
+    <string name="burner_address_bounces">Bu adrese gönderilen e-postalar artık gönderene geri dönecek. Bu geri alınamaz.</string>
     <string name="burner_address_label">Adres</string>
     <string name="burner_address_receives_until">%1$s tarihine kadar alır</string>
     <string name="burner_all">Tümü</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Geçerli değer · %1$s</string>
     <string name="burner_records_delegate">DNS sağlayıcınızda bir değişiklik yapın. DKIM, MTA-STS ve TLS raporlarını biz yönetiriz. MX ve DMARC sizde kalır.</string>
     <string name="burner_records_delivery">Teslim · postayı alıcıya yönlendirir</string>
-    <string name="burner_records_device">Anahtarı geri yüklemek için %1$s üzerinde sidecar uygulamasını açın. Postanız gelmeye devam eder.</string>
+    <string name="burner_records_device">Anahtarı geri yüklemek için %1$s üzerinde URnetwork uygulamasını açın. Postanız gelmeye devam eder.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Henüz posta alan adı yok</string>
     <string name="burner_records_enable">Postayı etkinleştir</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google ile giriş yap</string>
     <string name="google_plan_credits">Yapay zekâ kredileri açık</string>
-    <string name="google_plan_footer">Google AI, Google’ın kendi Antigravity uygulamasında çalışır. sidecar Google oturum bilgilerinizi asla görmez.</string>
+    <string name="google_plan_footer">Google AI, Google’ın kendi Antigravity uygulamasında çalışır. URnetwork Google oturum bilgilerinizi asla görmez.</string>
     <string name="google_plan_identity">%1$s olarak oturum açıldı</string>
     <string name="google_plan_missing">Antigravity bulunamadı</string>
     <string name="google_plan_no_machine">Uygun bilgisayar veya güvenli alan yok.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Ekibiniz %1$s kullanımına izin vermiyor</string>
     <string name="models_tee_only">Yalnızca TEE</string>
     <string name="models_tee_only_active">Yalnızca TEE açık</string>
-    <string name="models_tee_only_scope">Yalnızca cihazlarınızdaki ve doğrulanmış donanımdaki modeller çalışmanızı sidecar üzerinden okur. Abonelikleriniz kullanılmaz. Kodlama araçlarınıza görev gönderilmez. Dosyalarınızı ve e-postalarınızı ur üzerinden yalnızca modelleri ur üzerinden çağırdıklarında alırlar. Aracılarınız desteğe yazmadan önce izin ister.</string>
+    <string name="models_tee_only_scope">Yalnızca cihazlarınızdaki ve doğrulanmış donanımdaki modeller çalışmanızı URnetwork üzerinden okur. Abonelikleriniz kullanılmaz. Kodlama araçlarınıza görev gönderilmez. Dosyalarınızı ve e-postalarınızı ur üzerinden yalnızca modelleri ur üzerinden çağırdıklarında alırlar. Aracılarınız desteğe yazmadan önce izin ister.</string>
     <string name="models_title">Modeller</string>
     <string name="models_unread">Modeller okunamadı.</string>
     <string name="models_unreadable">Bu ayarlar okunamadı, bu yüzden hiçbir modele izin verilmiyor.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Uygulamalar ve medya</string>
     <string name="skills_category_security">Altyapı ve güvenlik</string>
     <string name="skills_category_writing">İş ve yazı</string>
-    <string name="skills_claude">Anthropic bu modeli Claude Code’da desteklemiyor. Sidecar her sürümde modeli test eder.</string>
+    <string name="skills_claude">Anthropic bu modeli Claude Code’da desteklemiyor. URnetwork her sürümde modeli test eder.</string>
     <string name="skills_commands">Komutlar</string>
     <string name="skills_commit">Sürüm</string>
     <string name="skills_commits">Commit’ler</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Ağı değiştir</string>
     <string name="team_oauth_client_end_effect">Bunu kullanan programlar bu ekiple çalışmayı bırakır.</string>
     <string name="team_oauth_clients">OAuth istemcileri</string>
+    <string name="team_one_owner_advice">Bu ekibin yalnızca bir sahibi var. Cihazlarını kaybederse ve kurtarma anahtarı yoksa kimse yeni bir sahip atayamaz. İkinci bir kişiyi de sahip yapın.</string>
     <string name="team_own_role_addresses">%1$s cihazlık yer</string>
     <string name="team_own_role_addresses_about">Bu roldeki cihazlar bu aralıktan bir adres alır. Adres rolü kanıtlamaz ve erişim vermez.</string>
     <string name="team_own_role_devices">Cihazlar için</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Sizin imzanızdan sonra eksik kalacak imza sayısı: %1$s</string>
     <string name="team_sign_on_approvals">Bu cihazı Onaylar bölümünde onaylayın veya reddedin.</string>
     <string name="team_sign_owed">İmzalanacak değişiklikler</string>
+    <string name="team_sign_owner_needed">Bir sahibin de imzalaması gerekiyor.</string>
     <string name="team_sign_pending">Bu cihazda imzalandı. Ulaştığını doğrulayamadık, bu yüzden çevrimiçi olduğunuzda yeniden gönderilir.</string>
     <string name="team_sign_superseded">Daha yeni bir değişiklik bekliyor. Onun yerine onu imzalayın.</string>
     <string name="team_sign_waits">Bunu imzaladınız. Yeterli sayıda başka yönetici de imzalayınca geçerli olur.</string>

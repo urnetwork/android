@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">两者的差别只在于你看不见的字符。</string>
     <string name="bot_file_waiting">等待保存</string>
     <string name="bot_file_wants">有个智能体想要更改此文件</string>
-    <string name="bot_file_warning">导出的文件将不再受 sidecar 保护。</string>
+    <string name="bot_file_warning">导出的文件将不再受 URnetwork 保护。</string>
     <string name="bot_file_which">哪个文件？</string>
     <string name="bot_file_yours">你的版本</string>
     <string name="bot_harness_strength_explanation">为较小的模型提供更多结构，为强大的模型提供更少结构。</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">%1$s 中较早的工作</string>
     <string name="bot_thr_blocked_answer">请先选择或填写答案。</string>
     <string name="bot_thr_blocked_busy">它的运行没有在这里打开，或正在工作。</string>
-    <string name="bot_thr_blocked_harness">%1$s 上没有打开使用 sidecar 的 harness。</string>
+    <string name="bot_thr_blocked_harness">%1$s 上没有打开使用 URnetwork 的 harness。</string>
     <string name="bot_thr_blocked_practice">选择如何完成这个仓库的工作。</string>
     <string name="bot_thr_blocked_session">它的运行没有在此设备上打开。</string>
     <string name="bot_thr_branches">分支</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">使用 URnetwork 以正确的方式构建互联网</string>
     <string name="burner_add_copies">抄送和密送</string>
     <string name="burner_add_inbox">添加收件箱</string>
+    <string name="burner_address_bounces">从现在起，发往此地址的邮件会被退回。此操作无法撤销。</string>
     <string name="burner_address_label">地址</string>
     <string name="burner_address_receives_until">接收至 %1$s</string>
     <string name="burner_all">全部</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">当前值 · %1$s</string>
     <string name="burner_records_delegate">只需在 DNS 服务商处更改一次。我们会维护 DKIM、MTA-STS 和 TLS 报告，MX 和 DMARC 仍由你管理。</string>
     <string name="burner_records_delivery">投递 · 将邮件发送给接收端</string>
-    <string name="burner_records_device">在 %1$s 上打开 sidecar 以恢复其密钥。你仍能收到邮件。</string>
+    <string name="burner_records_device">在 %1$s 上打开 URnetwork 以恢复其密钥。你仍能收到邮件。</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">暂无可显示的邮件域名</string>
     <string name="burner_records_enable">启用邮件</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">使用 Google 登录</string>
     <string name="google_plan_credits">AI 点数已开启</string>
-    <string name="google_plan_footer">Google AI 在 Google 自己的 Antigravity 中运行。sidecar 无法看到你的 Google 登录信息。</string>
+    <string name="google_plan_footer">Google AI 在 Google 自己的 Antigravity 中运行。URnetwork 无法看到你的 Google 登录信息。</string>
     <string name="google_plan_identity">已登录为 %1$s</string>
     <string name="google_plan_missing">未找到 Antigravity</string>
     <string name="google_plan_no_machine">没有可用的合格电脑或安全区。</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">你的团队不允许使用 %1$s</string>
     <string name="models_tee_only">仅限 TEE</string>
     <string name="models_tee_only_active">“仅限 TEE”已开启</string>
-    <string name="models_tee_only_scope">只有你的设备和已验证硬件上的模型能通过 sidecar 读取你的工作内容。系统不会使用你的订阅，也不会向你自己的编程工具发送任务。只有通过 ur 调用模型时，这些工具才能通过 ur 获取你的文件和邮件。智能体在联系支持团队之前会先征求你的同意。</string>
+    <string name="models_tee_only_scope">只有你的设备和已验证硬件上的模型能通过 URnetwork 读取你的工作内容。系统不会使用你的订阅，也不会向你自己的编程工具发送任务。只有通过 ur 调用模型时，这些工具才能通过 ur 获取你的文件和邮件。智能体在联系支持团队之前会先征求你的同意。</string>
     <string name="models_title">模型</string>
     <string name="models_unread">无法读取模型。</string>
     <string name="models_unreadable">无法读取这些设置，因此不允许任何模型。</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">应用与媒体</string>
     <string name="skills_category_security">基础设施与安全</string>
     <string name="skills_category_writing">商务与写作</string>
-    <string name="skills_claude">Anthropic 不支持在 Claude Code 中使用此模型。Sidecar 会在每次发布时进行测试。</string>
+    <string name="skills_claude">Anthropic 不支持在 Claude Code 中使用此模型。URnetwork 会在每次发布时进行测试。</string>
     <string name="skills_commands">命令</string>
     <string name="skills_commit">版本</string>
     <string name="skills_commits">Git 提交</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">切换网络</string>
     <string name="team_oauth_client_end_effect">使用它的程序将无法再用于此团队。</string>
     <string name="team_oauth_clients">OAuth 客户端</string>
+    <string name="team_one_owner_advice">此团队只有一位所有者。如果该所有者丢失了设备且没有恢复密钥，就没有人能指定新的所有者。请将另一个人也设为所有者。</string>
     <string name="team_own_role_addresses">可容纳 %1$s 台设备</string>
     <string name="team_own_role_addresses_about">此角色的设备会从此范围获得地址。地址不能证明角色，也不授予任何访问权限。</string>
     <string name="team_own_role_devices">适用于设备</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">你签名后还缺的签名数：%1$s</string>
     <string name="team_sign_on_approvals">请在“审批”中批准或拒绝此设备。</string>
     <string name="team_sign_owed">待签名的更改</string>
+    <string name="team_sign_owner_needed">还需要一位所有者签名。</string>
     <string name="team_sign_pending">已在此设备上签名。我们无法确认签名是否已送达，因此会在联网后再次发送。</string>
     <string name="team_sign_superseded">有一项更新的更改正在等待。请改为签名那一项。</string>
     <string name="team_sign_waits">你已签名。等足够多的其他管理员也签名后生效。</string>

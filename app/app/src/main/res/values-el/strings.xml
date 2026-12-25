@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Διαφέρουν μόνο σε αόρατους χαρακτήρες.</string>
     <string name="bot_file_waiting">Αναμονή για αποθήκευση</string>
     <string name="bot_file_wants">Ένας πράκτορας θέλει να αλλάξει αυτό το αρχείο</string>
-    <string name="bot_file_warning">Τα αρχεία που εξάγονται δεν προστατεύονται πλέον από το sidecar.</string>
+    <string name="bot_file_warning">Τα αρχεία που εξάγονται δεν προστατεύονται πλέον από το URnetwork.</string>
     <string name="bot_file_which">Ποιο αρχείο;</string>
     <string name="bot_file_yours">Η έκδοσή σας</string>
     <string name="bot_harness_strength_explanation">Περισσότερη δομή για μικρότερα μοντέλα, λιγότερη για ισχυρά.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Παλαιότερη εργασία στο %1$s</string>
     <string name="bot_thr_blocked_answer">Επιλέξτε ή γράψτε πρώτα μια απάντηση.</string>
     <string name="bot_thr_blocked_busy">Η εκτέλεσή του δεν είναι ανοιχτή εδώ ή εργάζεται.</string>
-    <string name="bot_thr_blocked_harness">Δεν υπάρχει ανοιχτό harness με sidecar στο %1$s.</string>
+    <string name="bot_thr_blocked_harness">Δεν υπάρχει ανοιχτό harness με URnetwork στο %1$s.</string>
     <string name="bot_thr_blocked_practice">Επιλέξτε πώς ολοκληρώνεται η εργασία αυτού του αποθετηρίου.</string>
     <string name="bot_thr_blocked_session">Η εκτέλεσή του δεν είναι ανοιχτή σε αυτή τη συσκευή.</string>
     <string name="bot_thr_branches">Κλάδοι</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Δημιουργήστε το Διαδίκτυο με τον σωστό τρόπο με το URnetwork</string>
     <string name="burner_add_copies">Κοιν. και κρυφή</string>
     <string name="burner_add_inbox">Προσθήκη εισερχομένων</string>
+    <string name="burner_address_bounces">Τα μηνύματα προς αυτή τη διεύθυνση θα επιστρέφονται από εδώ και πέρα. Δεν αναιρείται.</string>
     <string name="burner_address_label">Διεύθυνση</string>
     <string name="burner_address_receives_until">Λαμβάνει έως %1$s</string>
     <string name="burner_all">Όλα</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Τρέχουσα τιμή · %1$s</string>
     <string name="burner_records_delegate">Αλλάξτε μία ρύθμιση στον πάροχο DNS. Θα φροντίσουμε για DKIM, MTA-STS και αναφορές TLS. Τα MX και DMARC παραμένουν δικά σας.</string>
     <string name="burner_records_delivery">Παράδοση · κατευθύνει την αλληλογραφία στον παραλήπτη</string>
-    <string name="burner_records_device">Ανοίξτε το sidecar στο %1$s για επαναφορά του κλειδιού. Τα μηνύματα φτάνουν κανονικά.</string>
+    <string name="burner_records_device">Ανοίξτε το URnetwork στο %1$s για επαναφορά του κλειδιού. Τα μηνύματα φτάνουν κανονικά.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Δεν υπάρχουν ακόμη τομείς αλληλογραφίας</string>
     <string name="burner_records_enable">Ενεργοποίηση αλληλογραφίας</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Συνδέσου με Google</string>
     <string name="google_plan_credits">Μονάδες AI ενεργές</string>
-    <string name="google_plan_footer">Το Google AI εκτελείται στο Antigravity της Google. Το sidecar δεν βλέπει ποτέ τα στοιχεία σύνδεσης Google.</string>
+    <string name="google_plan_footer">Το Google AI εκτελείται στο Antigravity της Google. Το URnetwork δεν βλέπει ποτέ τα στοιχεία σύνδεσης Google.</string>
     <string name="google_plan_identity">Συνδεδεμένος ως %1$s</string>
     <string name="google_plan_missing">Το Antigravity δεν βρέθηκε</string>
     <string name="google_plan_no_machine">Δεν υπάρχει κατάλληλος υπολογιστής ή θύλακας.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>
     <string name="models_tee_only">Μόνο TEE</string>
     <string name="models_tee_only_active">Η επιλογή «Μόνο TEE» είναι ενεργή</string>
-    <string name="models_tee_only_scope">Μόνο μοντέλα στις συσκευές σου και σε επαληθευμένο υλικό διαβάζουν την εργασία σου μέσω sidecar. Οι συνδρομές σου δεν χρησιμοποιούνται. Τα εργαλεία προγραμματισμού σου δεν λαμβάνουν εργασίες και παίρνουν αρχεία και email μέσω ur μόνο όταν καλούν μοντέλα μέσω ur. Οι πράκτορές σου σε ρωτούν πριν γράψουν στην υποστήριξη.</string>
+    <string name="models_tee_only_scope">Μόνο μοντέλα στις συσκευές σου και σε επαληθευμένο υλικό διαβάζουν την εργασία σου μέσω URnetwork. Οι συνδρομές σου δεν χρησιμοποιούνται. Τα εργαλεία προγραμματισμού σου δεν λαμβάνουν εργασίες και παίρνουν αρχεία και email μέσω ur μόνο όταν καλούν μοντέλα μέσω ur. Οι πράκτορές σου σε ρωτούν πριν γράψουν στην υποστήριξη.</string>
     <string name="models_title">Μοντέλα</string>
     <string name="models_unread">Δεν ήταν δυνατή η ανάγνωση των μοντέλων.</string>
     <string name="models_unreadable">Αυτές οι ρυθμίσεις δεν διαβάζονται, οπότε δεν επιτρέπεται κανένα μοντέλο.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Εφαρμογές και πολυμέσα</string>
     <string name="skills_category_security">Υποδομές και ασφάλεια</string>
     <string name="skills_category_writing">Επιχειρήσεις και συγγραφή</string>
-    <string name="skills_claude">Η Anthropic δεν υποστηρίζει αυτό το μοντέλο στο Claude Code. Το Sidecar το δοκιμάζει σε κάθε έκδοση.</string>
+    <string name="skills_claude">Η Anthropic δεν υποστηρίζει αυτό το μοντέλο στο Claude Code. Το URnetwork το δοκιμάζει σε κάθε έκδοση.</string>
     <string name="skills_commands">Εντολές</string>
     <string name="skills_commit">Έκδοση</string>
     <string name="skills_commits">Commits</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Αλλαγή δικτύου</string>
     <string name="team_oauth_client_end_effect">Τα προγράμματα που το χρησιμοποιούν σταματούν να λειτουργούν με αυτή την ομάδα.</string>
     <string name="team_oauth_clients">Πελάτες OAuth</string>
+    <string name="team_one_owner_advice">Η ομάδα έχει μόνο έναν ιδιοκτήτη. Αν χάσει τις συσκευές του και δεν έχει κλειδί ανάκτησης, κανείς δεν μπορεί να ορίσει νέο ιδιοκτήτη. Ορίστε και δεύτερο άτομο ως ιδιοκτήτη.</string>
     <string name="team_own_role_addresses">Χώρος για %1$s συσκευές</string>
     <string name="team_own_role_addresses_about">Οι συσκευές με αυτόν τον ρόλο παίρνουν διεύθυνση από αυτό το εύρος. Δεν αποδεικνύει τον ρόλο και δεν δίνει πρόσβαση.</string>
     <string name="team_own_role_devices">Για συσκευές</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Υπογραφές που θα λείπουν μετά τη δική σας: %1$s</string>
     <string name="team_sign_on_approvals">Εγκρίνετε ή απορρίψτε αυτή τη συσκευή στις «Εγκρίσεις».</string>
     <string name="team_sign_owed">Αλλαγές προς υπογραφή</string>
+    <string name="team_sign_owner_needed">Πρέπει να το υπογράψει και ένας ιδιοκτήτης.</string>
     <string name="team_sign_pending">Υπογράφηκε σε αυτή τη συσκευή. Δεν μπορέσαμε να επιβεβαιώσουμε ότι έφτασε, γι’ αυτό θα σταλεί ξανά μόλις συνδεθείτε.</string>
     <string name="team_sign_superseded">Περιμένει μια νεότερη αλλαγή. Υπογράψτε εκείνη.</string>
     <string name="team_sign_waits">Το υπογράψατε. Ισχύει μόλις υπογράψουν και αρκετοί άλλοι διαχειριστές.</string>

@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">違いは見えない文字だけです。</string>
     <string name="bot_file_waiting">保存待ち</string>
     <string name="bot_file_wants">エージェントがこのファイルの変更を求めています</string>
-    <string name="bot_file_warning">書き出したファイルは sidecar で保護されなくなります。</string>
+    <string name="bot_file_warning">書き出したファイルは URnetwork で保護されなくなります。</string>
     <string name="bot_file_which">どのファイルですか？</string>
     <string name="bot_file_yours">自分の版</string>
     <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">%1$s の以前の作業</string>
     <string name="bot_thr_blocked_answer">先に回答を選ぶか入力してください。</string>
     <string name="bot_thr_blocked_busy">この実行はここで開かれていないか、作業中です。</string>
-    <string name="bot_thr_blocked_harness">%1$s で sidecar を使うハーネスが開かれていません。</string>
+    <string name="bot_thr_blocked_harness">%1$s で URnetwork を使うハーネスが開かれていません。</string>
     <string name="bot_thr_blocked_practice">このリポジトリの作業の完了方法を選んでください。</string>
     <string name="bot_thr_blocked_session">この実行はこのデバイスで開かれていません。</string>
     <string name="bot_thr_branches">ブランチ</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">URnetworkで正しい方法でインターネットを構築する</string>
     <string name="burner_add_copies">Cc と Bcc</string>
     <string name="burner_add_inbox">受信トレイを追加</string>
+    <string name="burner_address_bounces">今後、このアドレス宛てのメールは送信者に差し戻されます。この操作は取り消せません。</string>
     <string name="burner_address_label">アドレス</string>
     <string name="burner_address_receives_until">%1$sまで受信</string>
     <string name="burner_all">すべて</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">現在の値 · %1$s</string>
     <string name="burner_records_delegate">DNS 事業者で一度設定します。DKIM、MTA-STS、TLS レポートは当社が維持します。MX と DMARC は引き続きご自身で管理できます。</string>
     <string name="burner_records_delivery">配信 · メールを受信先に送る</string>
-    <string name="burner_records_device">%1$s で sidecar を開き、鍵を復元してください。メールは引き続き届きます。</string>
+    <string name="burner_records_device">%1$s で URnetwork を開き、鍵を復元してください。メールは引き続き届きます。</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">表示できるメールドメインはまだありません</string>
     <string name="burner_records_enable">メールを有効にする</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Googleでログイン</string>
     <string name="google_plan_credits">AI クレジット有効</string>
-    <string name="google_plan_footer">Google AI は Google の Antigravity で実行されます。sidecar は Google のログイン情報を参照できません。</string>
+    <string name="google_plan_footer">Google AI は Google の Antigravity で実行されます。URnetwork は Google のログイン情報を参照できません。</string>
     <string name="google_plan_identity">%1$s でログイン中</string>
     <string name="google_plan_missing">Antigravity が見つかりません</string>
     <string name="google_plan_no_machine">利用可能なパソコンやエンクレーブがありません。</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">チームは %1$s を許可していません</string>
     <string name="models_tee_only">TEE のみ</string>
     <string name="models_tee_only_active">「TEE のみ」がオンです</string>
-    <string name="models_tee_only_scope">sidecar 経由で作業内容を読めるのは、お使いのデバイスと検証済みハードウェア上のモデルだけです。個人のプランは使われず、お使いの開発ツールにタスクが送られることもありません。開発ツールが ur 経由でファイルやメールを取得できるのは、モデルの呼び出しが ur を経由する場合だけです。エージェントはサポートに連絡する前に許可を求めます。</string>
+    <string name="models_tee_only_scope">URnetwork 経由で作業内容を読めるのは、お使いのデバイスと検証済みハードウェア上のモデルだけです。個人のプランは使われず、お使いの開発ツールにタスクが送られることもありません。開発ツールが ur 経由でファイルやメールを取得できるのは、モデルの呼び出しが ur を経由する場合だけです。エージェントはサポートに連絡する前に許可を求めます。</string>
     <string name="models_title">モデル</string>
     <string name="models_unread">モデルを読み取れませんでした。</string>
     <string name="models_unreadable">この設定を読み取れないため、どのモデルも許可されていません。</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">アプリとメディア</string>
     <string name="skills_category_security">インフラとセキュリティ</string>
     <string name="skills_category_writing">ビジネスと文章作成</string>
-    <string name="skills_claude">Anthropic は Claude Code でこのモデルをサポートしていません。Sidecar がリリースごとにテストします。</string>
+    <string name="skills_claude">Anthropic は Claude Code でこのモデルをサポートしていません。URnetwork がリリースごとにテストします。</string>
     <string name="skills_commands">コマンド</string>
     <string name="skills_commit">バージョン</string>
     <string name="skills_commits">コミット</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">ネットワークを切り替える</string>
     <string name="team_oauth_client_end_effect">これを使うプログラムは、このチームで動かなくなります。</string>
     <string name="team_oauth_clients">OAuth クライアント</string>
+    <string name="team_one_owner_advice">このチームのオーナーは 1 人だけです。その人がデバイスを失い、リカバリーキーもない場合、誰も新しいオーナーを指名できません。もう 1 人もオーナーにしてください。</string>
     <string name="team_own_role_addresses">デバイス %1$s 台分</string>
     <string name="team_own_role_addresses_about">このロールのデバイスは、この範囲からアドレスを受け取ります。アドレスはロールの証明にはならず、アクセスも与えません。</string>
     <string name="team_own_role_devices">デバイス用</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">あなたの署名後に残る署名数: %1$s</string>
     <string name="team_sign_on_approvals">このデバイスは「承認」で承認または拒否してください。</string>
     <string name="team_sign_owed">署名待ちの変更</string>
+    <string name="team_sign_owner_needed">オーナーの署名も必要です。</string>
     <string name="team_sign_pending">このデバイスで署名しました。届いたことを確認できなかったため、オンラインになるともう一度送信されます。</string>
     <string name="team_sign_superseded">より新しい変更が待っています。そちらに署名してください。</string>
     <string name="team_sign_waits">署名しました。必要な数の他の管理者も署名すると有効になります。</string>
