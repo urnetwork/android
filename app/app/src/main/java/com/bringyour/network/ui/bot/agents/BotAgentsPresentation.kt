@@ -180,10 +180,16 @@ internal fun botAgentsHeard(agent: BotAgent, all: Boolean, me: String): List<Bot
     return items
 }
 
-/** A thread with [message] in it: a new one, or the message added in order, an id it holds already kept once. */
+/**
+ * A thread with [message] in it: a new one, or the message added in order.
+ * An id it holds already is kept once, as first shown; one shown while its
+ * sender's card was not read gives way to a read that has it.
+ */
 internal fun botAgentsWith(thread: BotAgentsThread?, message: BotAgentsMessage): BotAgentsThread {
     val held = thread ?: BotAgentsThread(message.thread, message.toAll, closed = false, messages = listOf())
-    if (held.messages.any { it.id == message.id }) return held
+    if (held.messages.any { it.id == message.id }) {
+        return held.copy(messages = held.messages.map { if (it.id == message.id && it.senderUnread) message else it })
+    }
     return held.copy(
         closed = held.closed || message.kind == KIND_CLOSE,
         messages = (held.messages + message).sortedWith(compareBy({ it.seq }, { it.createdMillis })),

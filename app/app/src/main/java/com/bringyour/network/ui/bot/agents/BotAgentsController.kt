@@ -70,6 +70,8 @@ internal data class BotAgentsMessage(
     val withheld: Boolean,
     val trust: BotAgentsTrust,
     val createdMillis: Long,
+    // not verified for want of the sender's card, which its store did not give: a later read may show it verified
+    val senderUnread: Boolean = false,
 )
 
 /** One of the person's threads, its messages oldest first. */

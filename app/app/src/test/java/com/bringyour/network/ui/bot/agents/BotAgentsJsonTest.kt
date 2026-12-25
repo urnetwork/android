@@ -152,6 +152,11 @@ class BotAgentsJsonTest {
         assertNull(BotAgentsJson.threadMessage("""{"thread":"","id":"m4","kind":"message","trust":"person"}"""))
         val untrusted = requireNotNull(BotAgentsJson.threadMessage("""{"thread":"t9","id":"m5","kind":"message","trust":"untrusted"}"""))
         assertFalse(untrusted.fromVerified)
+        assertFalse(untrusted.senderUnread)
+        val unread = requireNotNull(
+            BotAgentsJson.threadMessage("""{"thread":"t9","id":"m6","kind":"message","trust":"untrusted","sender_unread":true}"""),
+        )
+        assertTrue(unread.senderUnread)
     }
 
     @Test
