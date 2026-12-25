@@ -69,6 +69,7 @@ internal fun TeamScreen(
                         onMoveStorage = onMoveStorage,
                         onSupport = onSupport,
                         onChanged = { viewModel.overview.controller?.refresh() },
+                        onPlanOn = viewModel::setUpPaid,
                         onBack = back,
                     )
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)

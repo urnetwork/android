@@ -138,6 +138,7 @@ import com.bringyour.network.ui.account.team.TeamInviteLinks
 import com.bringyour.network.ui.account.team.TeamAskScreen
 import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
+import com.bringyour.network.ui.account.team.teamPlanWay
 import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
 import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
@@ -234,6 +235,7 @@ import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
 import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
+import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
@@ -646,6 +648,12 @@ private fun MainNavHostContent(
     val lostKeys: () -> Unit = remember(navController) {
         { navController.navigate(Route.LostKeys) { launchSingleTop = true } }
     }
+
+    // or here, where this would be the first device of a Team that nobody has paid for yet
+    val team: () -> Unit = remember(navController) {
+        { navController.navigate(Route.Team) { launchSingleTop = true } }
+    }
+    val teamPlan: @Composable () -> (() -> Unit)? = { teamPlanWay(team) }
 
     // what the question before a sign-out leads to instead
     val signOutLinks = remember(navController) {
@@ -1416,7 +1424,7 @@ private fun MainNavHostContent(
                                     },
                                 )
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,

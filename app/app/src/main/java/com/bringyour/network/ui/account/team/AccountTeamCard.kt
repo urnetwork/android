@@ -19,7 +19,7 @@ import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
-/** The Team part of Account's card (A3): the Team page's controller, for the name and the role alone. */
+/** The Team page's controller, for its name and the role on Account's card (A3), and for who may buy its plan. */
 @HiltViewModel
 internal class AccountTeamViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
     val team = sidecarPage(
@@ -36,6 +36,15 @@ internal fun AccountTeamCard(
     val team = viewModel.team.shown() ?: return
     AccountTeamIdentity(team.identity() ?: return, planAccountName)
 }
+
+/** [open] for whoever may buy this Team's plan, null for anybody else and while it isn't known. */
+@Composable
+internal fun teamPlanWay(
+    open: () -> Unit,
+    viewModel: AccountTeamViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
+): (() -> Unit)? = open.takeIf { viewModel.team.shown()?.buysPlan == true }
+
+internal val TeamUi.buysPlan: Boolean get() = sections.any { section -> section.rows.any { it.id == Sdk.SidecarTeamRowBilling } }
 
 /** The Team of this sign-in; [roleId] is "" where no device has verified it. */
 @Immutable
