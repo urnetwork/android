@@ -32,6 +32,7 @@ import com.bringyour.network.ui.burner.LiveCode
 import com.bringyour.network.ui.burner.MailCount
 import com.bringyour.network.ui.burner.MailReceiver
 import com.bringyour.network.ui.burner.MailTask
+import com.bringyour.network.ui.burner.NetworkMailRules
 import com.bringyour.network.ui.burner.category.CategoryActions
 import com.bringyour.network.ui.burner.category.CategoryAddress
 import com.bringyour.network.ui.burner.category.CategoryFrame
@@ -204,6 +205,22 @@ class BurnerScreenshotTest : ScreenshotTest() {
     // the approval makes no address by itself, and the page says so
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun addressWaits() = window("burner-home-address-waits-compact") { FirstRun(Sdk.SidecarAddressResultWaiting) }
+
+    // the network is older than mail's rules: an Owner turns addresses on, and it says what that stops
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailRulesTurnOn() = window("burner-home-rules-turn-on-compact") {
+        MailRules(NetworkMailRules(Sdk.SidecarMailRulesTurnOn, canTurnOn = true, pausesDevices = true, errorId = Sdk.SidecarMailRulesErrorFailed))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailRulesAskAdmin() = window("burner-home-rules-ask-admin-compact") { MailRules(NetworkMailRules(Sdk.SidecarMailRulesAskAdmin)) }
+
+    @Composable
+    private fun MailRules(rules: NetworkMailRules) = Home(
+        BurnerHomeUi(read = shown, body = Sdk.SidecarBurnerHomeOff, mailRules = rules),
+        outbox = null,
+        records = RecordsNeed(0, canTurnOn = true),
+    )
 
     @Composable
     private fun FirstRun(result: String = Sdk.SidecarAddressResultNone) {
