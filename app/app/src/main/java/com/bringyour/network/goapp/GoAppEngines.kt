@@ -51,7 +51,7 @@ class GoAppEngines(context: Context) {
             }
         }
 
-        // its process ended: each engine sees that on its socket, and Android starts the process again for the next
+        // its process ended: each engine sees that on its pipe, and Android starts the process again for the next
         override fun onServiceDisconnected(name: ComponentName) {
             synchronized(stateLock) {
                 service = null
@@ -63,9 +63,10 @@ class GoAppEngines(context: Context) {
      * Opens an engine that loads [page], the sdk's. Only one that is opened to build gets the [toolchain]'s files.
      */
     fun open(page: ByteArray, toolchain: Boolean, listener: Listener): Engine {
-        val (own, theirs) = ParcelFileDescriptor.createReliableSocketPair()
-        val engine = OpenEngine(own, theirs, toolchain, listener)
-        engine.socket.send(GoAppSocket.PAGE, page)
+        val (input, theirOutput) = ParcelFileDescriptor.createPipe()
+        val (theirInput, output) = ParcelFileDescriptor.createPipe()
+        val engine = OpenEngine(input, output, theirInput, theirOutput, toolchain, listener)
+        engine.pipe.send(GoAppProcessPipe.PAGE, page)
         synchronized(stateLock) {
             engines.add(engine)
             if (service == null) {
@@ -77,34 +78,33 @@ class GoAppEngines(context: Context) {
                 bound = context.bindService(Intent(context, GoAppEngineService::class.java), connection, Context.BIND_AUTO_CREATE)
                 if (!bound) {
                     waiting.clear()
-                    theirs.close()
+                    engine.closeTheirs()
                 }
             }
         }
         return engine
     }
 
-    // Hands the engine's end of the socket over. Holds stateLock.
+    // Hands the engine's end of the pipe over. Holds stateLock.
     private fun offer(engine: OpenEngine) {
         val message = Message.obtain(null, GoAppEngineService.OPEN)
         message.data = Bundle().apply {
-            putParcelable(GoAppEngineService.DESCRIPTOR, engine.theirs)
+            putParcelable(GoAppEngineService.INPUT, engine.theirInput)
+            putParcelable(GoAppEngineService.OUTPUT, engine.theirOutput)
             putBoolean(GoAppEngineService.TOOLCHAIN, engine.toolchain)
         }
         try {
             service?.send(message)
         } catch (_: RemoteException) {
-            // the process has just ended: closing the only copy of the engine's end says so
+            // the process has just ended: closing the only copies of the engine's end says so
         }
-        engine.theirs.close()
+        engine.closeTheirs()
     }
 
     private fun closed(engine: OpenEngine) {
         synchronized(stateLock) {
             engines.remove(engine)
-            if (waiting.remove(engine)) {
-                engine.theirs.close()
-            }
+            giveUp(engine)
             if (engines.isEmpty() && bound) {
                 bound = false
                 service = null
@@ -113,25 +113,35 @@ class GoAppEngines(context: Context) {
         }
     }
 
+    // Where the service hasn't got the engine's end yet, nobody else will close it. Holds stateLock.
+    private fun giveUp(engine: OpenEngine) {
+        if (waiting.remove(engine)) {
+            engine.closeTheirs()
+        }
+    }
+
     private inner class OpenEngine(
-        own: ParcelFileDescriptor,
-        val theirs: ParcelFileDescriptor,
+        input: ParcelFileDescriptor,
+        output: ParcelFileDescriptor,
+        val theirInput: ParcelFileDescriptor,
+        val theirOutput: ParcelFileDescriptor,
         val toolchain: Boolean,
         private val listener: Listener,
     ) : Engine {
         @Volatile
         private var closing = false
 
-        // both on the socket's reader
+        // both on the pipe's reader
         private var reason = GoAppEngineEnd.LOST
 
-        val socket = GoAppSocket(
-            own,
+        val pipe = GoAppProcessPipe(
+            input,
+            output,
             "goapp",
             received = { kind, bytes ->
-                if (kind == GoAppSocket.MESSAGE && !closing) {
+                if (kind == GoAppProcessPipe.MESSAGE && !closing) {
                     listener.received(bytes)
-                } else if (kind == GoAppSocket.ENDED) {
+                } else if (kind == GoAppProcessPipe.ENDED) {
                     reason = String(bytes)
                 }
             },
@@ -141,11 +151,19 @@ class GoAppEngines(context: Context) {
             },
         )
 
-        override fun send(message: ByteArray) = socket.send(GoAppSocket.MESSAGE, message)
+        override fun send(message: ByteArray) = pipe.send(GoAppProcessPipe.MESSAGE, message)
 
         override fun close() {
             closing = true
-            socket.close()
+            pipe.close()
+            synchronized(stateLock) {
+                giveUp(this)
+            }
+        }
+
+        fun closeTheirs() {
+            theirInput.close()
+            theirOutput.close()
         }
     }
 }
