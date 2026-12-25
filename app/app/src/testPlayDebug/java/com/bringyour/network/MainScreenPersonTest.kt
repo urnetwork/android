@@ -91,6 +91,9 @@ class PersonsScreen : ComponentActivity() {
     }
 }
 
+/** A payment sheet, which a library starts and which doesn't know the app's people. */
+class OpenSheet : ComponentActivity()
+
 /**
  * A main screen shows one person: a sign-in link's "Switch account" left the
  * last person's under the next one's, a Back away (MainScreens).
@@ -229,6 +232,49 @@ class MainScreenPersonTest {
             assertFalse(controller.get().isFinishing)
             assertTrue(letsItsWindowShow(controller.get()))
             assertNull(nextStart())
+        }
+    }
+
+    private fun watchingSheets(test: () -> Unit) {
+        val application = RuntimeEnvironment.getApplication()
+        val screens = PaymentScreens(PersonsScreen.signIn.map(::signedInPerson)) { it is OpenSheet }
+        application.registerActivityLifecycleCallbacks(screens)
+        try {
+            test()
+        } finally {
+            application.unregisterActivityLifecycleCallbacks(screens)
+        }
+    }
+
+    @Test
+    fun aPaymentSheetEndsAsAnotherSignsInAndNoOtherScreenDoes() {
+        watchingSheets {
+            PersonsScreen.watches = false
+            val sheet = Robolectric.buildActivity(OpenSheet::class.java).setup().pause()
+            val another = Robolectric.buildActivity(PersonsScreen::class.java).setup().pause()
+            // a renewed token and a plan bought are the same person's
+            PersonsScreen.signIn.value = signIn("a", pro = true)
+            PersonsScreen.signIn.value = null
+            assertFalse(sheet.get().isFinishing)
+            PersonsScreen.signIn.value = signIn("b")
+            assertTrue(sheet.get().isFinishing)
+            assertFalse(another.get().isFinishing)
+        }
+    }
+
+    // in a new process the sheet stands before anyone's sign-in is read
+    @Test
+    fun aPaymentSheetMadeAgainInANewProcessKnowsWhoseItIs() {
+        watchingSheets {
+            val saved = Bundle()
+            Robolectric.buildActivity(OpenSheet::class.java).setup().pause().stop().saveInstanceState(saved)
+            PersonsScreen.signIn.value = null
+            val sheet = Robolectric.buildActivity(OpenSheet::class.java).create(saved.deepCopy()).get()
+            PersonsScreen.signIn.value = signIn("a")
+            assertFalse(sheet.isFinishing)
+            PersonsScreen.signIn.value = signIn("b")
+            assertTrue(sheet.isFinishing)
+            assertTrue(Robolectric.buildActivity(OpenSheet::class.java).create(saved.deepCopy()).get().isFinishing)
         }
     }
 

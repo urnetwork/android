@@ -1506,6 +1506,9 @@ class MainApplication : Application(), Configuration.Provider {
             File(logRootDir(filesDir), APP_LOG_PROCESS_NAME)
         }
         super.onCreate()
+        // before any screen: the system can make a payment sheet again as the
+        // process starts, ahead of the application state
+        registerActivityLifecycleCallbacks(PaymentScreens(deviceManager.jwtFlow.map(::signedInPerson)))
 
         // the process that Go apps run in has none of the app: no sdk, no VPN, no sign-in
         if (GoAppEngineService.isItsProcess(this)) {
