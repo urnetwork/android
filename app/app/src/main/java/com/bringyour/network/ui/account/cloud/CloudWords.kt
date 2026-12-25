@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.cloud
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
@@ -96,23 +97,28 @@ internal fun cloudState(stateId: String): KitEnd.Status = when (stateId) {
 /** Why an act or a machine failed: the app's words for the ids it knows, else the cloud's own. */
 @Composable
 internal fun cloudError(errorId: String, text: String, cloudId: String): String {
-    val known = when (errorId) {
-        Sdk.SidecarCloudErrorNotOffered -> R.string.cloud_error_not_offered
-        Sdk.SidecarCloudErrorSignIn -> R.string.cloud_error_sign_in
-        Sdk.SidecarCloudErrorHoldsStore -> R.string.cloud_error_holds_store
-        Sdk.SidecarCloudErrorEnroll -> R.string.cloud_error_enroll
-        Sdk.SidecarCloudErrorConsole -> R.string.cloud_error_console
-        Sdk.SidecarCloudErrorRevokeFirst -> R.string.cloud_error_revoke_first
-        Sdk.SidecarCloudErrorEvidence -> R.string.cloud_error_evidence
-        Sdk.SidecarCloudErrorDenied -> R.string.cloud_error_denied
-        Sdk.SidecarCloudErrorNoBrowser -> R.string.cloud_error_no_browser
-        else -> null
-    }
+    val known = cloudErrorWord(errorId)
     return when {
         errorId == Sdk.SidecarCloudErrorAccessRemoved -> stringResource(R.string.cloud_error_access_removed, cloudName(cloudId))
-        known != null -> stringResource(known)
+        known != 0 -> stringResource(known)
         else -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
     }
+}
+
+/** The words of an id that needs no name in them, 0 for another one. */
+@StringRes
+internal fun cloudErrorWord(errorId: String): Int = when (errorId) {
+    Sdk.SidecarCloudErrorNotOffered -> R.string.cloud_error_not_offered
+    Sdk.SidecarCloudErrorSignIn -> R.string.cloud_error_sign_in
+    Sdk.SidecarCloudErrorHoldsStore -> R.string.cloud_error_holds_store
+    Sdk.SidecarCloudErrorEnroll -> R.string.cloud_error_enroll
+    Sdk.SidecarCloudErrorConsole -> R.string.cloud_error_console
+    Sdk.SidecarCloudErrorRevokeFirst -> R.string.cloud_error_revoke_first
+    Sdk.SidecarCloudErrorEvidence -> R.string.cloud_error_evidence
+    Sdk.SidecarCloudErrorDenied -> R.string.cloud_error_denied
+    Sdk.SidecarCloudErrorNoBrowser -> R.string.cloud_error_no_browser
+    Sdk.SidecarCloudErrorTierOff -> R.string.model_tiers_enclave_off
+    else -> 0
 }
 
 /** A choice of one of [ids], closed once it is made. */
