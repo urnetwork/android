@@ -35,6 +35,8 @@ class SidecarStatePresentationTest {
             SidecarHostState.Waiting("code") to R.string.waiting_code_now,
             SidecarHostState.Waiting("nobody") to R.string.waiting_nobody,
             SidecarHostState.Waiting("removed") to R.string.waiting_code_removed,
+            SidecarHostState.Waiting("restore") to R.string.storage_restore_under_way,
+            SidecarHostState.Waiting("restore_words") to R.string.storage_restore_needs_you,
             SidecarHostState.Waiting("a_newer_way") to R.string.waiting_for_approval,
             SidecarHostState.Offline("") to R.string.sidecar_state_offline,
             SidecarHostState.Offline("subprotocol_store_failed") to R.string.sidecar_state_store_failed,

@@ -70,7 +70,7 @@ internal interface SetUpActions {
 }
 
 @Composable
-internal fun SetUpScreen(viewModel: SetUpViewModel, onBack: () -> Unit) {
+internal fun SetUpScreen(viewModel: SetUpViewModel, onRestore: () -> Unit, onBack: () -> Unit) {
     SecureWindow()
     val context = LocalContext.current
     val title = stringResource(R.string.set_up_title)
@@ -84,7 +84,7 @@ internal fun SetUpScreen(viewModel: SetUpViewModel, onBack: () -> Unit) {
         screenLock = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure != false
         onPauseOrDispose {}
     }
-    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack, screenLock, viewModel.left.shown().orEmpty())
+    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack, screenLock, viewModel.left.shown().orEmpty(), viewModel.restore.shown(), onRestore)
 }
 
 /** The page in its frame: what is set up here, the 12 words, and what came of it. */
@@ -96,6 +96,8 @@ internal fun SetUpFrame(
     onBack: () -> Unit,
     screenLock: Boolean = true,
     left: List<LeftStorage> = emptyList(),
+    restore: RestoreUi? = null,
+    onRestore: () -> Unit = {},
 ) {
     val onThisDevice = stringResource(R.string.storage_on_this_device)
     val read = when {
@@ -112,7 +114,15 @@ internal fun SetUpFrame(
         val words = pageWords(read, host, empty = "", failed = "")
         KitColumn {
             read(read.shown, words, onRetry = {}, skeletonRows = 1) {
-                if (ui != null) content(ui, actions, onBack, screenLock, leaving) { leaving = it }
+                when {
+                    ui == null -> Unit
+                    // it stands in place of the set-up, which would write into the same store
+                    ui.stateId == Sdk.SidecarSetUpIntro && restore?.begun == true -> begunRestore(restore, onRestore)
+                    else -> content(ui, actions, onBack, screenLock, leaving) { leaving = it }
+                }
+                if (ui?.stateId == Sdk.SidecarSetUpIntro && restore?.offered == true) {
+                    block("restore") { KitButton(KitAction(stringResource(R.string.storage_restore), onClick = onRestore), KitWeight.Text) }
+                }
             }
             if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, onThisDevice, actions::deleteLeft)
         }
@@ -169,6 +179,11 @@ private fun KitColumnScope.content(
     }
     if (ui.offline) block("offline") { KitNote(stringResource(R.string.sidecar_state_no_connection), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
     if (ui.ended) block("done") { KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Secondary, fill = true) }
+}
+
+private fun KitColumnScope.begunRestore(restore: RestoreUi, onRestore: () -> Unit) {
+    line(if (restore.needsPerson) R.string.storage_restore_needs_you else R.string.storage_restore_under_way)
+    block("restore") { KitButton(KitAction(stringResource(R.string.continue_txt), onClick = onRestore), KitWeight.Primary, fill = true) }
 }
 
 private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {

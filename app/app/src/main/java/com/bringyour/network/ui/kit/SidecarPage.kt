@@ -392,6 +392,9 @@ internal val LocalSetUp = compositionLocalOf<(() -> Unit)?> { null }
 /** Opens the page of a device that waits to be let into its network. Null outside the main screen. */
 internal val LocalWaiting = compositionLocalOf<(() -> Unit)?> { null }
 
+/** Opens "Restore from an export", also for one that has begun. Null outside the main screen. */
+internal val LocalRestoreExport = compositionLocalOf<(() -> Unit)?> { null }
+
 /** Opens the page with the ways back for a device that lost its keys. Null outside the main screen. */
 internal val LocalLostKeys = compositionLocalOf<(() -> Unit)?> { null }
 
@@ -427,7 +430,7 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
         return LocalSetUp.current?.let { KitAction(stringResource(R.string.set_up_action), onClick = it) }
     }
     if (host is SidecarHostState.Waiting && !host.removed) {
-        return LocalWaiting.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
+        return (if (host.restores) LocalRestoreExport else LocalWaiting).current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
     }
     if (host.lostItsKeys()) {
         return LocalLostKeys.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }

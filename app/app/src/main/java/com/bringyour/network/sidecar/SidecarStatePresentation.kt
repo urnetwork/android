@@ -48,6 +48,8 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
             "code" -> R.string.waiting_code_now
             "nobody" -> R.string.waiting_nobody
             SidecarHostState.WAITING_REMOVED -> R.string.waiting_code_removed
+            SidecarHostState.WAITING_RESTORE -> R.string.storage_restore_under_way
+            SidecarHostState.WAITING_RESTORE_WORDS -> R.string.storage_restore_needs_you
             else -> R.string.waiting_for_approval
         },
     )
