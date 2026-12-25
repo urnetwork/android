@@ -258,12 +258,12 @@ private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, on
     val saving = asked != null && ui.actKey == row.key
     val failedId = if (asked != null && !saving && ui.failedKey == row.key) ui.failedId else ""
     // their own words stay, and they see what they would write over
-    val elsewhere = !saving && row.text != from && typed != from && typed.trim() != row.text
+    val elsewhere = !saving && row.text != from && typed != from && keptText(typed) != row.text
     val problemId = if (failedId.isEmpty() && elsewhere) Sdk.SidecarMemoryChanged else failedId
     val canAct = ui.canAct && !saving
     LaunchedEffect(row, asked, saving) {
         // the act's end alone says nothing: why it failed comes after it
-        if (!saving && row.text == asked?.trim()) {
+        if (!saving && row.text == asked?.let(::keptText)) {
             onDone()
         } else if (row.text != from && typed == from) {
             typed = row.text
@@ -274,9 +274,9 @@ private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, on
         title = kindWord(row.kindId),
         onDismiss = onDone,
         foot = {
-            if (row.canChange && typed != row.text) {
+            if (row.canChange && keptText(typed) != row.text) {
                 KitButton(
-                    KitAction(stringResource(R.string.save), enabled = canAct && typed.isNotBlank()) {
+                    KitAction(stringResource(R.string.save), enabled = canAct && keptText(typed).isNotEmpty()) {
                         asked = typed
                         from = row.text
                         actions.change(row.key, row.version, typed)
@@ -305,6 +305,11 @@ private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, on
         if (row.ambiguous) KitNote(stringResource(R.string.amp_ambiguous))
     }
 }
+
+/** [text] as the sdk keeps it: without the marks and controls that don't show, and without the blanks around it. */
+internal fun keptText(text: String): String = text.filterNot { it != '\n' && it != '\t' && (it.isISOControl() || it in DIRECTION_MARKS) }.trim()
+
+private const val DIRECTION_MARKS = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 
 @Composable
 private fun kindWord(kindId: String): String = when (kindId) {

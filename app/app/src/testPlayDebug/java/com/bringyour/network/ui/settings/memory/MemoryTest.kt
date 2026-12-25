@@ -120,4 +120,11 @@ class MemoryTest : ScreenshotTest() {
         compose.onNodeWithText("It changed since you opened it. This is how it is now.").assertExists()
         assertTrue(compose.onAllNodesWithText("Use four tabs", substring = true).fetchSemanticsNodes().isNotEmpty())
     }
+
+    // an Arabic or a Hebrew keyboard types marks that the sdk doesn't keep
+    @Test
+    fun aTextIsComparedAsItIsKept() {
+        assertEquals("Use tabs\n\tin Go", keptText(" \u200fUse\u0007 tabs\n\tin\u2069 Go\u061c "))
+        assertEquals("", keptText("\u200e \u202b"))
+    }
 }
