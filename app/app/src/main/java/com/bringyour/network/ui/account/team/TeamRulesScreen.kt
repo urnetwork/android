@@ -133,6 +133,18 @@ internal fun TeamRulesPage(viewModel: TeamViewModel, place: TeamPlace, onOpenApp
                 page.controller?.openOwnSessions(on)
             }
 
+            override fun openSign(key: String) {
+                page.controller?.openSign(key)
+            }
+
+            override fun confirmSign(id: Long) {
+                page.controller?.confirmSign(id)
+            }
+
+            override fun closeSign(id: Long) {
+                page.controller?.cancelSign(id)
+            }
+
             override fun newRule(request: Boolean) {
                 page.controller?.addRule(if (request) Sdk.SidecarTeamAccessRuleRequest else Sdk.SidecarTeamAccessRuleGrant)
             }
@@ -690,12 +702,15 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val signatures = change?.let { teamChangeSignatures(it) }.orEmpty()
     val notes = listOfNotNull(
         if (change?.compromised == true) stringResource(R.string.team_change_compromised) else null,
-        if (change?.recoveryWait == true) stringResource(R.string.team_change_recovery_wait) else null,
+        if (change?.recoveryWait != true) null else {
+            stringResource(if (change.recoveryOwner) R.string.team_change_recovery_wait_owner else R.string.team_change_recovery_wait)
+        },
     ) + change?.roles.orEmpty().filter { it.addressId.isNotEmpty() || it.devices.isNotEmpty() }.map { move ->
         // under the facts, whose lines are short
         listOfNotNull(teamSubjectName(move.person), teamDeviceNames(move.devices), teamAddressWarning(move.addressId)).joinToString("\n")
     }
-    val owner = if (change?.needsOwner == true) stringResource(R.string.team_sign_owner_needed) else null
+    // said once: at the foot where it is why this person can't sign yet
+    val owner = if (change?.needsOwner == true && change.reasonId != REASON_OWNER_FIRST) stringResource(R.string.team_sign_owner_needed) else null
     val ends = change?.endsMillis?.takeIf { 0 < it }?.let { stringResource(R.string.team_change_ends, pageDate(it, time = true)) }
     // one that this page can't say whole is nobody's to sign here, whatever the controller says
     val reasonId = if (change == null || change.sayable) change?.reasonId.orEmpty() else change.reasonId.ifEmpty { Sdk.SidecarTeamChangeNotShown }
@@ -714,6 +729,8 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
         REASON_SUPERSEDED -> stringResource(R.string.team_sign_superseded)
         REASON_ALL_ADMINS -> stringResource(R.string.team_sign_all_admins)
         REASON_ON_APPROVALS -> stringResource(R.string.team_sign_on_approvals)
+        REASON_NO_DEVICE -> stringResource(R.string.team_role_change_no_device)
+        REASON_OWNER_FIRST -> stringResource(R.string.team_sign_owner_needed)
         else -> teamReason(reasonId)
     }
     KitScreen(
@@ -764,6 +781,8 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
 private const val REASON_SUPERSEDED = "superseded"
 private const val REASON_ALL_ADMINS = "all_admins"
 private const val REASON_ON_APPROVALS = "on_approvals"
+private const val REASON_NO_DEVICE = "no_device"
+private const val REASON_OWNER_FIRST = "owner_first"
 
 /** Sign, and over it what the signature does or why it wasn't given. [sign] is null until the core has the question. */
 @Composable
@@ -902,6 +921,7 @@ internal fun teamRulesFailure(errorId: String): String = stringResource(
         Sdk.SidecarTeamOwnSessionsEnclavesOff -> R.string.team_rules_enclaves_off
         Sdk.SidecarTeamRulesNoPolicy -> R.string.team_rules_no_policy
         Sdk.SidecarViewNotBuilt -> R.string.coming_soon
+        UPDATE_REQUIRED -> R.string.sidecar_update_required
         else -> R.string.storage_act_refused
     },
 )

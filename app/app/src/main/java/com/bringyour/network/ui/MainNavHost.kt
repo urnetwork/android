@@ -2756,6 +2756,9 @@ fun MainNavContent(
                         onJoin = { if (shows()) navController.navigate(Route.TeamJoin) },
                         onAsk = { if (shows()) navController.navigate(Route.TeamAsk) },
                         onOpenApprovals = { if (shows()) navController.navigate(Route.PendingApprovals) },
+                        balance = subscriptionBalanceViewModel,
+                        onMoveStorage = { if (shows()) navController.navigate(Route.StorageMove(forTeam = true)) },
+                        onSupport = { if (shows()) openSupport() },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -2888,7 +2891,7 @@ fun MainNavContent(
                             links = CloudLinks(
                                 approvals = { navController.navigate(Route.PendingApprovals) },
                                 machines = { key -> navController.navigate(Route.CloudMachines(key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove) },
+                                moveStorage = { navController.navigate(Route.StorageMove()) },
                             ),
                         )
                     } else {
@@ -2907,7 +2910,7 @@ fun MainNavContent(
                             openKey = entry.toRoute<Route.CloudMachines>().key,
                             links = CloudMachineLinks(
                                 setup = { key, kindId -> navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove) },
+                                moveStorage = { navController.navigate(Route.StorageMove()) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -3188,7 +3191,7 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
-        "storage_move" -> Route.StorageMove
+        "storage_move" -> Route.StorageMove()
         "upgrade_for_balance", "upgrade_for_email" -> Route.Upgrade
         else -> null
     }

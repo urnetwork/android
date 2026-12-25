@@ -18,6 +18,7 @@ import com.bringyour.network.ui.account.cloud.CloudSetupViewModel
 import com.bringyour.network.ui.account.storage.StorageMoveViewModel
 import com.bringyour.network.ui.account.storage.StoragePairViewModel
 import com.bringyour.network.ui.account.storage.StorageViewModel
+import com.bringyour.network.ui.account.team.TeamPlanViewModel
 import com.bringyour.network.ui.account.team.TeamViewModel
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentsViewModel
@@ -69,6 +70,7 @@ class PagesStartTest {
         BurnerHomeViewModel::class.java, CategoryViewModel::class.java, MailListViewModel::class.java, RecordsViewModel::class.java, RulesViewModel::class.java,
         SupportViewModel::class.java, StorageViewModel::class.java, StoragePairViewModel::class.java, StorageMoveViewModel::class.java,
         CloudSetupViewModel::class.java, CloudMachinesViewModel::class.java, BridgeViewModel::class.java, TeamViewModel::class.java,
+        TeamPlanViewModel::class.java,
         ApprovalsViewModel::class.java, ConnectionsViewModel::class.java, OtherDevicesViewModel::class.java, DisclosuresViewModel::class.java,
     )
 

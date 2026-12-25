@@ -227,7 +227,8 @@ sealed class Route {
     @Serializable object Storage : Route()
     // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
     @Serializable object StoragePairing : Route()
-    @Serializable object StorageMove : Route()
+    // [forTeam] where a Team's purchase leads here first: its storage has to be with URnetwork
+    @Serializable data class StorageMove(val forTeam: Boolean = false) : Route()
     // The first run of Burner, Bot and Storage on the account's first device, from every page that waits for it
     @Serializable object SetUp : Route()
     // A device that waits to be let into its network: the number to compare, and the person's recovery code

@@ -29,6 +29,7 @@ import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.StateFlow
 
@@ -44,6 +45,10 @@ internal fun TeamScreen(
     onJoin: () -> Unit,
     onAsk: () -> Unit,
     onOpenApprovals: () -> Unit,
+    // for the page of the Team's plan: whether the sign-in can come back to what it pays for, and the pages a payment may need first
+    balance: SubscriptionBalanceViewModel,
+    onMoveStorage: () -> Unit,
+    onSupport: () -> Unit,
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -58,11 +63,20 @@ internal fun TeamScreen(
             {
                 when (place) {
                     TeamPlace.Overview -> Unit
+                    TeamPlace.Plan -> TeamPlanPage(
+                        team = viewModel.overview.snapshot?.accountId == Sdk.SidecarTeamAccountMember,
+                        balance = balance,
+                        onMoveStorage = onMoveStorage,
+                        onSupport = onSupport,
+                        onChanged = { viewModel.overview.controller?.refresh() },
+                        onBack = back,
+                    )
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
                     TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
+                    TeamPlace.OwnRole, TeamPlace.Rights -> TeamRoleEditPage(viewModel, place, back)
                     TeamPlace.Group -> TeamGroupPage(viewModel, back)
                     TeamPlace.Rules, TeamPlace.Rule, TeamPlace.WaitingChange, TeamPlace.Check -> TeamRulesPage(viewModel, place, onOpenApprovals, back)
                     TeamPlace.SignIn -> TeamSignInPage(viewModel, back)
@@ -94,10 +108,12 @@ internal interface TeamOverviewActions {
     fun add() = Unit
     fun join() = Unit
     fun ask() = Unit
+    fun plan() = Unit
     fun networks() = Unit
     fun services() = Unit
     fun deleteTeam() = Unit
     fun pay(allowed: Boolean) = Unit
+    fun ownKeys(allowed: Boolean) = Unit
 }
 
 @Composable
@@ -126,6 +142,8 @@ private fun TeamOverviewPage(
 
             override fun ask() = onAsk()
 
+            override fun plan() = viewModel.openFromTeam(TeamPlace.Plan)
+
             override fun networks() = viewModel.openFromTeam(TeamPlace.Networks)
 
             override fun services() = links.openUri(SERVICES_URL)
@@ -136,6 +154,10 @@ private fun TeamOverviewPage(
 
             override fun pay(allowed: Boolean) {
                 viewModel.overview.controller?.openCharges(allowed)
+            }
+
+            override fun ownKeys(allowed: Boolean) {
+                viewModel.overview.controller?.openOwnKeys(allowed)
             }
         }
     }
@@ -154,6 +176,14 @@ private fun TeamOverviewPage(
             body = stringResource(R.string.team_charges_off_effect),
             confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = { viewModel.overview.controller?.confirmCharges(change.id) }),
             onDismiss = { viewModel.overview.controller?.closeCharges(change.id) },
+        )
+    }
+    ui?.ownKeys?.change?.takeIf { it.stateId == Sdk.SidecarTeamStepConfirm }?.let { change ->
+        KitConfirm(
+            title = stringResource(R.string.team_own_keys_off_title),
+            body = stringResource(R.string.team_own_keys_off_effect),
+            confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = { viewModel.overview.controller?.confirmOwnKeys(change.id) }),
+            onDismiss = { viewModel.overview.controller?.closeOwnKeys(change.id) },
         )
     }
 }
@@ -199,7 +229,9 @@ internal fun TeamOverviewFrame(
                     group("ask") { KitRow(stringResource(R.string.team_ask), end = KitEnd.Go(), onClick = actions::ask) }
                 }
                 when (ui.accountId) {
-                    Sdk.SidecarTeamAccountPersonal -> block("plan") { TeamPlanInformation() }
+                    Sdk.SidecarTeamAccountPersonal -> group("plan") {
+                        KitRow(stringResource(R.string.team_plan_info), end = KitEnd.Go(), selected = selected == TeamPlace.Plan, onClick = actions::plan)
+                    }
                     Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
                     Sdk.SidecarTeamAccountMember -> member(ui, sections, selected, actions)
                 }
@@ -232,6 +264,7 @@ internal fun TeamOverviewFrame(
 internal fun teamSignInWords(read: PageRead): String? = when (read.errorId) {
     Sdk.SidecarTeamErrorSignedOut -> stringResource(R.string.sidecar_state_not_signed_in)
     Sdk.SidecarViewNotBuilt -> stringResource(R.string.coming_soon)
+    UPDATE_REQUIRED -> stringResource(R.string.sidecar_update_required)
     else -> null
 }
 
@@ -283,12 +316,18 @@ private fun KitColumnScope.member(
     }
     ui.sections.forEach { section ->
         // the sdk names every row that the role has, those without a page here too
-        val shown = section.rows.filter { it.id == Sdk.SidecarTeamRowCharges || teamRowTitle(it.id) != null }
+        val shown = section.rows.filter {
+            it.id == Sdk.SidecarTeamRowCharges || it.id == Sdk.SidecarTeamRowOwnKeys || teamRowTitle(it.id) != null
+        }
         if (shown.isEmpty()) return@forEach
         names[section.id]?.let { title(it, key = "title:" + section.id) }
         rows(shown, key = { "row:" + it.id }) { row ->
             if (row.id == Sdk.SidecarTeamRowCharges) {
                 ui.charges?.let { TeamChargesRow(it, actions::pay) }
+                return@rows
+            }
+            if (row.id == Sdk.SidecarTeamRowOwnKeys) {
+                ui.ownKeys?.let { TeamOwnKeysRow(it, actions::ownKeys) }
                 return@rows
             }
             val title = teamRowTitle(row.id) ?: return@rows
@@ -334,10 +373,39 @@ private fun TeamChargesRow(charges: TeamChargesUi, onPay: (Boolean) -> Unit) {
     )
 }
 
+/** Whether members may run agents on provider keys of their own. The sdk says who may change it: for anyone else the row only shows it. */
+@Composable
+private fun TeamOwnKeysRow(keys: TeamOwnKeysUi, onChange: (Boolean) -> Unit) {
+    val error = keys.change?.error
+    val now = when {
+        error != null -> teamRefusalText(error)
+        keys.reasonId == Sdk.SidecarTeamNotRole -> stringResource(R.string.team_own_keys_who)
+        keys.reasonId == Sdk.SidecarTeamNotHere -> stringResource(R.string.team_own_keys_elsewhere)
+        // the row's end says that a change is on its way
+        keys.reasonId == Sdk.SidecarTeamNotBusy -> null
+        else -> teamReason(keys.reasonId)
+    }
+    val some = if (keys.some && keys.reasonId != Sdk.SidecarTeamNotUnread) stringResource(R.string.team_own_keys_some) else null
+    val title = stringResource(R.string.team_own_keys)
+    KitRow(
+        title = title,
+        supporting = listOfNotNull(stringResource(R.string.team_own_keys_about), some, now).joinToString("\n"),
+        titleLines = KIT_WHOLE,
+        end = when (keys.reasonId) {
+            "" -> KitEnd.Switch(keys.allowed, onChange)
+            Sdk.SidecarTeamNotBusy -> KitEnd.Busy(title)
+            // it couldn't be read: neither on nor off
+            Sdk.SidecarTeamNotUnread -> KitEnd.None
+            else -> KitEnd.Value(stringResource(if (keys.allowed) R.string.on else R.string.off))
+        },
+    )
+}
+
 /** The name of a row that has a page in this app; null for any other, which stays out. */
 @StringRes
 internal fun teamRowTitle(id: String): Int? = when (id) {
     Sdk.SidecarTeamRowPeople -> R.string.team_people
+    Sdk.SidecarTeamRowBilling -> R.string.team_billing
     Sdk.SidecarTeamRowDevices -> R.string.devices
     Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
     Sdk.SidecarTeamRowAuthKeys -> R.string.team_auth_keys
@@ -353,6 +421,7 @@ internal fun teamRowTitle(id: String): Int? = when (id) {
 /** The place a row opens in Team; null for one that opens elsewhere in the app. */
 private fun teamRowPlace(id: String): TeamPlace? = when (id) {
     Sdk.SidecarTeamRowPeople -> TeamPlace.People
+    Sdk.SidecarTeamRowBilling -> TeamPlace.Plan
     Sdk.SidecarTeamRowWaiting -> TeamPlace.Waiting
     Sdk.SidecarTeamRowAuthKeys -> TeamPlace.AuthKeys
     Sdk.SidecarTeamRowOauthClients -> TeamPlace.OauthClients

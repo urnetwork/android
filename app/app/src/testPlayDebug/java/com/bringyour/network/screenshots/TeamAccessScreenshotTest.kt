@@ -64,6 +64,7 @@ import com.bringyour.network.ui.account.team.TeamSignUi
 import com.bringyour.network.ui.account.team.TeamSubject
 import com.bringyour.network.ui.account.team.TeamWaitingChange
 import com.bringyour.network.ui.account.team.TeamWaitingChangeFrame
+import com.bringyour.network.ui.account.team.UPDATE_REQUIRED
 import com.bringyour.network.ui.account.team.teamPort
 import com.bringyour.network.ui.account.team.teamRoleChangeTitle
 import com.bringyour.network.ui.account.team.teamRulesChangeAsked
@@ -347,6 +348,27 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
     fun mediumWaitingRemovalLargeTextRtl() = capture("team-change-device-medium-rtl") {
         TeamWaitingChangeFrame(rules(), deviceChange.key, host, rulesActions, onBack = {})
+    }
+
+    // no admin can stop an Owner's recovery, so the page never says that one can
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anOwnersRecoverySaysWhoCanStopIt() {
+        val waiting = mutableStateOf(deviceChange.copy(recoveryOwner = true))
+        compose.setContent { Window { TeamWaitingChangeFrame(rules().copy(waiting = listOf(waiting.value)), deviceChange.key, host, rulesActions, onBack = {}) } }
+        compose.onNodeWithText("Only an Owner or another device of this person can stop it", substring = true).assertExists()
+        waiting.value = deviceChange
+        compose.onNodeWithText("Only an Owner or another device of this person can stop it", substring = true).assertDoesNotExist()
+    }
+
+    // a program behind the app that is too old is no "Coming soon"
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anOlderProgramAsksForANewerVersion() {
+        val old = deviceChange.copy(reasonId = UPDATE_REQUIRED)
+        compose.setContent { Window { TeamWaitingChangeFrame(rules().copy(waiting = listOf(old)), old.key, host, rulesActions, onBack = {}) } }
+        compose.onNodeWithText("needs a newer version", substring = true).assertExists()
+        compose.onNodeWithText("Coming soon").assertDoesNotExist()
     }
 
     // one that this app can't show is listed, and nobody could sign it here

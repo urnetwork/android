@@ -45,6 +45,7 @@ import com.bringyour.network.ui.account.team.TeamNetworksActions
 import com.bringyour.network.ui.account.team.TeamNetworksFrame
 import com.bringyour.network.ui.account.team.TeamOverviewActions
 import com.bringyour.network.ui.account.team.TeamOverviewFrame
+import com.bringyour.network.ui.account.team.TeamOwnKeysUi
 import com.bringyour.network.ui.account.team.TeamPeopleActions
 import com.bringyour.network.ui.account.team.TeamPeopleFrame
 import com.bringyour.network.ui.account.team.TeamPeopleUi
@@ -183,6 +184,46 @@ class TeamScreenshotTest : ScreenshotTest() {
             )
         }
     }
+
+    // members' own provider keys (decision 1210): on for the providers that the rules allow, and the question before it is off
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactTeamStopsOwnKeys() = capture("team-own-keys-off-compact") {
+        DialogOver(page = { TeamOverviewFrame(ownKeys(""), host, selected = null, overview, onBack = {}) }) {
+            KitConfirmContent(
+                title = stringResource(R.string.team_own_keys_off_title),
+                body = stringResource(R.string.team_own_keys_off_effect),
+                confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = {}),
+                onDismiss = {},
+            )
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "de-rDE-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun compactOwnKeysOnAnotherDevice() = capture("team-own-keys-elsewhere-large-de") {
+        TeamOverviewFrame(ownKeys(Sdk.SidecarTeamNotHere), host, selected = null, overview, onBack = {})
+    }
+
+    // one that couldn't be read is neither on nor off, and says nothing of the rules
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun ownKeysThatWereNotReadShowNoSwitch() {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                TeamOverviewFrame(ownKeys(Sdk.SidecarTeamNotUnread), host, selected = null, overview, onBack = {})
+            }
+        }
+        compose.onNodeWithText("Members’ own provider keys").assertExists()
+        compose.onNodeWithText("Your team’s rules allow keys of some providers only.", substring = true).assertDoesNotExist()
+    }
+
+    private fun ownKeys(reasonId: String) = owners().copy(
+        attention = emptyList(),
+        sections = listOf(TeamSection(Sdk.SidecarTeamSectionSettings, listOf(entry(Sdk.SidecarTeamRowAuditLog), entry(Sdk.SidecarTeamRowOwnKeys)))),
+        showServices = false,
+        ownKeys = TeamOwnKeysUi(allowed = true, some = true, reasonId = reasonId, change = null),
+    )
 
     // what is lost for good stands under the question, before the name is typed (decision 1167)
     @Test

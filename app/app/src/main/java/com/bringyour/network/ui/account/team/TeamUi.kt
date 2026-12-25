@@ -33,6 +33,8 @@ internal data class TeamUi(
     val sections: List<TeamSection>,
     // what the row Sdk.SidecarTeamRowCharges shows
     val charges: TeamChargesUi?,
+    // what the row Sdk.SidecarTeamRowOwnKeys shows
+    val ownKeys: TeamOwnKeysUi? = null,
     val showAdd: Boolean,
     val addReasonId: String,
     val showJoin: Boolean,
@@ -66,6 +68,10 @@ internal data class TeamChargesUi(val allowed: Boolean, val reasonId: String, va
 
 @Immutable
 internal data class TeamChargesChange(val id: Long, val stateId: String, val error: TeamRefusal?)
+
+/** Whether the Team's rules let members use provider keys of their own, [some] for the keys of some providers alone. */
+@Immutable
+internal data class TeamOwnKeysUi(val allowed: Boolean, val some: Boolean, val reasonId: String, val change: TeamChargesChange?)
 
 @Immutable
 internal data class TeamNetwork(val id: String, val name: String, val roleId: String, val tierId: String, val current: Boolean)
@@ -118,6 +124,14 @@ internal fun teamController(controller: SidecarTeamViewController) = object : Ki
                 allowed = charges.allowed,
                 reasonId = charges.reasonId,
                 change = charges.change?.let { TeamChargesChange(it.id, it.stateId, teamRefusal(it.errorId, it.errorMessage)) },
+            )
+        },
+        ownKeys = snapshot.ownKeys?.let { keys ->
+            TeamOwnKeysUi(
+                allowed = keys.allowed,
+                some = keys.some,
+                reasonId = keys.reasonId,
+                change = keys.change?.let { TeamChargesChange(it.id, it.stateId, teamRefusal(it.errorId, "")) },
             )
         },
         showAdd = snapshot.showAdd,
@@ -186,6 +200,9 @@ internal fun TeamFormNote(text: String?) {
     if (text != null) KitNote(text, Modifier.padding(top = KitSpace.s))
 }
 
+/** What the program behind the app is too old for. The sdk names it Sdk.SidecarViewUpdateRequired from its next binding on. */
+internal const val UPDATE_REQUIRED = "update_required"
+
 /** Why a thing on a Team page can't be done now, in a row's supporting line; null where nothing is in the way. */
 @Composable
 internal fun teamReason(id: String): String? = when (id) {
@@ -194,6 +211,7 @@ internal fun teamReason(id: String): String? = when (id) {
     Sdk.SidecarTeamNotUnsigned -> stringResource(R.string.team_reason_unsigned)
     Sdk.SidecarTeamNotOffline -> stringResource(R.string.bot_agent_status_offline)
     Sdk.SidecarViewNotBuilt -> stringResource(R.string.coming_soon)
+    UPDATE_REQUIRED -> stringResource(R.string.sidecar_update_required)
     else -> stringResource(R.string.sidecar_state_unavailable)
 }
 
@@ -205,6 +223,7 @@ internal fun teamRefusalText(refusal: TeamRefusal): String = refusal.message.ifE
             Sdk.SidecarTeamErrorUnknown -> R.string.product_updates_email_outcome_unknown
             Sdk.SidecarTeamErrorChanged -> R.string.team_error_changed
             Sdk.SidecarTeamErrorSignedOut -> R.string.sidecar_state_not_signed_in
+            UPDATE_REQUIRED -> R.string.sidecar_update_required
             else -> R.string.storage_act_refused
         },
     )

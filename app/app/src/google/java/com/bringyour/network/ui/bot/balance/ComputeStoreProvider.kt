@@ -31,14 +31,14 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 
-/** Google Play, for the build it installed. [api] is the signed-in network's, which a purchase is reported with. */
+/** Google Play, for the build it installed, with [productIds] of it. [api] is the signed-in network's, which a purchase is reported with. */
 @Composable
-internal fun rememberPlanStore(api: () -> Api?): PlanStore? {
+internal fun rememberPlanStore(api: () -> Api?, productIds: List<String> = PRODUCTS): PlanStore? {
     val context = LocalContext.current
-    return remember(context) {
+    return remember(context, productIds) {
         generateSequence<Context>(context) { (it as? ContextWrapper)?.baseContext }
             .filterIsInstance<Activity>().firstOrNull()
-            ?.let { PlanPlayStore(it, api) }
+            ?.let { PlanPlayStore(it, api, productIds) }
     }
 }
 
@@ -47,15 +47,15 @@ private val PRODUCTS = listOf("compute.mini.monthly", "compute.pro.monthly", "co
 /** How long Play may take to connect before a press says that it didn't answer. */
 private val CONNECT_TIMEOUT = 20.seconds
 
-private class PlanPlayStore(private val activity: Activity, private val api: () -> Api?) : PlanStore {
+private class PlanPlayStore(private val activity: Activity, private val api: () -> Api?, private val productIds: List<String>) : PlanStore {
     private val app = activity.applicationContext
 
     override suspend fun read(): PlanStoreRead? = connected { client ->
-        val details = details(client, PRODUCTS) ?: return@connected null
+        val details = details(client, productIds) ?: return@connected null
         val owned = owned(client) ?: return@connected null
         PlanStoreRead(
             products = details.mapNotNull { product ->
-                monthly(product)?.let { PlanStoreRead.Product(product.productId, it.price) }
+                renewing(product)?.let { PlanStoreRead.Product(product.productId, it.price) }
             },
             subscriptions = owned.flatMap { purchase ->
                 purchase.products.map { productId ->
@@ -78,7 +78,7 @@ private class PlanPlayStore(private val activity: Activity, private val api: () 
             lost = { answer.complete(PlanStoreAnswer(Sdk.SidecarComputeOutcomeUnknown)) },
         ) { client ->
             val details = details(client, listOf(handoff.productId))?.singleOrNull() ?: return@connected null
-            val offer = monthly(details) ?: return@connected null
+            val offer = renewing(details) ?: return@connected null
             val item = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).setOfferToken(offer.token)
             val flow = BillingFlowParams.newBuilder().setObfuscatedAccountId(handoff.accountId)
             if (handoff.replaceProductId.isNotEmpty()) {
@@ -136,7 +136,7 @@ private class PlanPlayStore(private val activity: Activity, private val api: () 
     }
 
     override fun proofs(): List<PlanProof> = PurchaseReporter.entries(app)
-        .filter { it.productId in PRODUCTS }
+        .filter { it.productId in productIds }
         .map { proof(it.productId, it.purchaseToken) }
 
     private fun proof(productId: String, purchaseToken: String) = PlanProof(
@@ -174,10 +174,10 @@ private class PlanPlayStore(private val activity: Activity, private val api: () 
 
     private class Offer(val token: String, val price: String)
 
-    /** The product's one plan that renews each month at one price, with no trial or discount in it. */
-    private fun monthly(details: ProductDetails): Offer? =
+    /** The product's one plan that renews at one price, each month or, for a product of the year, each year. No trial or discount is in it. */
+    private fun renewing(details: ProductDetails): Offer? =
         details.subscriptionOfferDetails.orEmpty().singleOrNull { offer ->
-            offer.offerId == null && offer.pricingPhases.pricingPhaseList.singleOrNull()?.billingPeriod == "P1M"
+            offer.offerId == null && offer.pricingPhases.pricingPhaseList.singleOrNull()?.billingPeriod == planPeriod(details.productId)
         }?.let { Offer(it.offerToken, it.pricingPhases.pricingPhaseList.single().formattedPrice) }
 
     private suspend fun details(client: BillingClient, productIds: List<String>): List<ProductDetails>? {
