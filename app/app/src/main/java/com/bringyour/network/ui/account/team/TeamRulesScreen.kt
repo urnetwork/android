@@ -39,6 +39,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
@@ -455,7 +456,7 @@ private fun KitColumnScope.rulesHead(ui: TeamRulesUi, of: String, words: RulesWo
     }
     // over the rules, since a long list has no end to put it under
     listOfNotNull(words.kept, words.tests, words.savedBy).ifEmpty { null }?.let { note(it.joinToString("\n"), key = "policy") }
-    if (ui.showSearch) block("search") { TeamSearch(ui.query, words.search, actions::search) }
+    if (ui.showSearch) block("search") { KitListSearch(ui.query, words.search, actions::search) }
     if (ui.rules.rows.isEmpty()) block("none") { KitMessage(words.none) }
 }
 

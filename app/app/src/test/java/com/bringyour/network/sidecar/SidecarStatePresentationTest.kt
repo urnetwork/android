@@ -44,6 +44,7 @@ class SidecarStatePresentationTest {
             SidecarHostState.Revoked to R.string.sidecar_state_revoked,
             SidecarHostState.Unavailable("not_preview") to R.string.sidecar_state_not_preview,
             SidecarHostState.Unavailable("enroll_refused") to R.string.sidecar_state_enroll_refused,
+            SidecarHostState.Unavailable("team_unpaid") to R.string.sidecar_state_team_unpaid,
             SidecarHostState.Unavailable("no_connection") to R.string.sidecar_state_no_connection,
             SidecarHostState.Unavailable("no_answer") to R.string.sidecar_state_no_answer,
             SidecarHostState.Unavailable("keystore_failed") to R.string.sidecar_state_keystore_failed,
@@ -81,5 +82,7 @@ class SidecarStatePresentationTest {
             ),
         )
         assertEquals("", sidecarStateWords(SidecarHostState.Online).message)
+        // its line says the same already
+        assertEquals("", sidecarStateWords(SidecarHostState.Unavailable("team_unpaid", "This team has no plan yet.")).message)
     }
 }
