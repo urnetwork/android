@@ -44,6 +44,8 @@ internal data class BotAgentsUi(
     val inbox: BotAgentsPart<Unit> = BotAgentsPart.Loading,
     // the live updates did not start: what changes shows at the next read
     val liveFailed: Boolean = false,
+    // the requests that wait for the person were not all read yet: the feed may lack some
+    val approvalsUnread: Boolean = false,
     // the approvals a decision is on its way for
     val deciding: Set<String> = setOf(),
     val notice: BotAgentsNotice? = null,
@@ -493,11 +495,15 @@ internal class BotAgentsScreenModel(
             Read.APPROVALS -> opened.approvals { answer ->
                 deliver(answer) {
                     if (it is BotRead.Ok) {
-                        approvals = it.value
+                        val items = it.value.items
+                        approvals = items
                         val now = clock()
-                        it.value.forEach { approval -> approvalSeen.putIfAbsent(approval.approvalId, now) }
-                        approvalSeen.keys.retainAll(it.value.map { approval -> approval.approvalId }.toSet())
-                        ui = ui.copy(deciding = ui.deciding.filter { id -> it.value.any { a -> a.approvalId == id } }.toSet())
+                        items.forEach { approval -> approvalSeen.putIfAbsent(approval.approvalId, now) }
+                        approvalSeen.keys.retainAll(items.map { approval -> approval.approvalId }.toSet())
+                        ui = ui.copy(
+                            deciding = ui.deciding.filter { id -> items.any { a -> a.approvalId == id } }.toSet(),
+                            approvalsUnread = it.value.unread,
+                        )
                     }
                     render()
                 }

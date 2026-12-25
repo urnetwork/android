@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">От ваших агентов пока ничего</string>
     <string name="bot_agents_goes_to">Кому: %1$s</string>
     <string name="bot_agents_live_unavailable">Обновления в реальном времени остановились</string>
+    <string name="bot_agents_requests_unread">Запросы ваших агентов ещё читаются. Некоторых здесь может не хватать.</string>
     <string name="bot_agents_message_withheld">Скрыто: отправитель не подтверждён</string>
     <string name="bot_agents_needs_approval">Нужно ваше одобрение</string>
     <string name="bot_agents_none_active">Нет активных агентов</string>
