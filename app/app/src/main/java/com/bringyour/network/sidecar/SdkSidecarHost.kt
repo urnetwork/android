@@ -111,6 +111,13 @@ class SdkSidecarHost @Inject constructor(
     internal class BetaSignIn(val networkId: String, val binding: SidecarSignInBinding<Api>)
 
     private var fill: SidecarFillWindow? = null
+
+    /** What a mail that the person sent goes on in once they left the app. */
+    internal val sendWindow = SidecarSendWindow(
+        askTime = { SidecarSendJobService.ask(context) },
+        dropTime = { SidecarSendJobService.drop(context) },
+        setWindow = { budgetMillis -> tell { setWindow(Sdk.SidecarAppWindowSend, budgetMillis) } },
+    )
     private val searchSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeSession = MutableStateFlow<SdkSidecarSession?>(null)
 
@@ -202,6 +209,7 @@ class SdkSidecarHost @Inject constructor(
             coreState = snapshot.coreStateId, coreReason = snapshot.coreReasonId,
             sidecarId = snapshot.sidecarId, message = snapshot.message,
         )
+        sendWindow.follow(sending = snapshot.sendingMail)
     }
 
     // one the host has closed since the snapshot is none
@@ -452,6 +460,7 @@ class SdkSidecarHost @Inject constructor(
             SidecarActivityStarts {
                 gate.setForeground(true)
                 tell { setForeground(true) }
+                sendWindow.end()
             },
         )
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -461,8 +470,11 @@ class SdkSidecarHost @Inject constructor(
             }
 
             override fun onStop(owner: LifecycleOwner) {
+                val sending = host?.snapshot?.sendingMail == true
                 gate.setForeground(false)
                 tell { setForeground(false) }
+                // right after the pause, so that a mail on its way goes on
+                sendWindow.left(sending)
             }
         })
 
