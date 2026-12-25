@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -18,8 +19,10 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
+import com.bringyour.network.ui.burner.MailTask
 import com.bringyour.network.ui.burner.SecretText
 import com.bringyour.network.ui.burner.SecureWindow
+import com.bringyour.network.ui.burner.count
 import com.bringyour.network.ui.burner.mail.MailRowItem
 import com.bringyour.network.ui.burner.mail.rememberDays
 import com.bringyour.network.ui.burner.taskWords
@@ -37,6 +40,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitCopy
@@ -90,6 +94,12 @@ internal interface CategoryActions {
     fun rules(length: Int, capital: Boolean, digits: Boolean, symbols: Boolean) = Unit
     fun newPassword(): String = ""
     fun rotatePassword(note: String) = Unit
+
+    /** What being done with a login does, read before the person says so. */
+    fun reviewEnd(entryId: String) = Unit
+    fun endLogin(entryId: String, version: Long) = Unit
+    fun closeEnd() = Unit
+    fun putBack(entryId: String) = Unit
 }
 
 private class CategoryPageActions(private val viewModel: CategoryViewModel) : CategoryActions {
@@ -212,6 +222,22 @@ private class CategoryPageActions(private val viewModel: CategoryViewModel) : Ca
     override fun rotatePassword(note: String) {
         controller?.rotatePassword(note)
     }
+
+    override fun reviewEnd(entryId: String) {
+        controller?.reviewEnd(entryId)
+    }
+
+    override fun endLogin(entryId: String, version: Long) {
+        controller?.endLogin(entryId, version)
+    }
+
+    override fun closeEnd() {
+        controller?.closeEnd()
+    }
+
+    override fun putBack(entryId: String) {
+        controller?.putBack(entryId)
+    }
 }
 
 /** A category (B6) by its label. [addSite] opens the form of a new login over it (B8). */
@@ -248,7 +274,12 @@ internal fun CategoryScreen(
 @Composable
 private fun AskToUnlock(unlock: Unlock, actions: CategoryActions) {
     val context = LocalContext.current
-    val title = kitFacts(unlock.name.ifEmpty { null }, stringResource(secretWord(unlock.secret))).orEmpty()
+    // once for the whole of "Done with this login", which shows nothing
+    val title = if (unlock.secret == Sdk.SidecarMailSecretEnd) {
+        stringResource(R.string.burner_end_unlock, pageName(unlock.name))
+    } else {
+        kitFacts(unlock.name.ifEmpty { null }, stringResource(secretWord(unlock.secret))).orEmpty()
+    }
     LaunchedEffect(unlock.number) {
         actions.unlocked(unlock.number, BittensorDeviceAuthenticator.authenticate(context, title))
     }
@@ -301,6 +332,14 @@ internal fun CategoryFrame(
         val add = KitAction(stringResource(R.string.burner_category_add_site)) { actions.openLogin("") }
         val days = rememberDays()
         val archived = stringResource(R.string.burner_category_burned)
+        val trash = kitFacts(stringResource(R.string.burner_in_trash), count(ui?.trash?.size ?: 0)).orEmpty()
+        var trashShown by rememberSaveable { mutableStateOf(false) }
+        // one that came back to a burned address stands among the archived ones, and gets no mail
+        var returned by rememberSaveable { mutableStateOf("") }
+        val backBurned = stringResource(R.string.burner_login_back_burned).takeIf {
+            ui?.logins.orEmpty().any { it.key == returned && it.state == Sdk.SidecarMailLoginArchived }
+        }
+        val notPutBack = ui?.let { taskWords(it.trashTask, R.string.burner_category_write_unknown) { R.string.burner_unavailable } }
         KitColumn {
             if (said != null) note(said, key = "said")
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
@@ -308,6 +347,16 @@ internal fun CategoryFrame(
                 if (!uncategorized) addresses(ui)
                 if (!uncategorized || ui.name.isEmpty()) title(sites, key = "sites", action = add.takeIf { ui.canAddLogin })
                 logins(ui, actions) { day -> if (day == Sdk.SidecarMailLoginArchived) archived else days(day) }
+                (notPutBack ?: backBurned)?.let { note(it, key = "put-back") }
+                if (ui.trash.isNotEmpty()) {
+                    fold(trash, trashShown, key = "trash") { trashShown = !trashShown }
+                    if (trashShown) rows(ui.trash, key = { "trash:" + it.key }) { login ->
+                        TrashLine(login, ui.trashTask) {
+                            returned = login.key
+                            actions.putBack(login.key)
+                        }
+                    }
+                }
                 if (!uncategorized) {
                     title(inbox, key = "inbox")
                     mail(ui, open)
@@ -318,7 +367,7 @@ internal fun CategoryFrame(
     if (burning && ui != null) {
         KitConfirm(
             title = stringResource(R.string.burner_category_burn),
-            body = stringResource(R.string.burner_category_burn_line),
+            body = stringResource(R.string.burner_category_burn_line) + "\n" + stringResource(R.string.burner_address_bounces),
             confirm = KitAction(stringResource(R.string.burner_category_burn), danger = true) {
                 burning = false
                 actions.burn(ui.label)
@@ -434,7 +483,21 @@ private fun LoginCard(login: Login, ui: CategoryPageUi, actions: CategoryActions
         if (shown?.secret == Sdk.SidecarMailSecretNotes) {
             SecretRow(R.string.burner_notes, Sdk.SidecarMailSecretNotes, shown, actions, secret(Sdk.SidecarMailSecretNotes))
         }
+        if (login.canEnd) KitRow(title = stringResource(R.string.burner_login_done), end = KitEnd.Go(), onClick = { actions.reviewEnd(login.key) })
     }
+}
+
+/** A login that was deleted, and until when it can be put back. */
+@Composable
+private fun TrashLine(login: TrashedLogin, task: MailTask, putBack: () -> Unit) {
+    KitRow(
+        title = login.name.ifEmpty { pageAddress(login.address) },
+        supporting = kitFacts(
+            pageAddress(login.address).takeIf { login.name.isNotEmpty() && login.address.isNotEmpty() },
+            stringResource(R.string.burner_login_trash_ends, dateText(login.endsMillis)),
+        ),
+        end = KitEnd.Act(KitAction(stringResource(R.string.burner_put_back), enabled = login.canPutBack && !task.running, onClick = putBack)),
+    )
 }
 
 @Composable

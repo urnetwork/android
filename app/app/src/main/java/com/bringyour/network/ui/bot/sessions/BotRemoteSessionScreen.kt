@@ -225,7 +225,8 @@ internal fun remoteRequest(row: BotThreadRow, request: BotThreadRequest, ui: Bot
     return BotRunRequest(
         key = row.key,
         version = row.version,
-        kind = if (offered) request.method else "",
+        // the tiers' page is accepted on any device, and the run goes on where it is
+        kind = if (offered || request.method == Sdk.SidecarRunRequestModelTiers) request.method else "",
         purpose = request.purpose.takeIf { it in remotePurposes }.orEmpty(),
         untrusted = row.untrusted,
         title = request.title,

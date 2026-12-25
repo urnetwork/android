@@ -58,6 +58,8 @@ internal data class CloudSetupUi(
     val waitsForApproval: Boolean = false,
     val canTryAgain: Boolean = false,
     val notice: CloudNotice? = null,
+    // the page of who can read the work comes first
+    val needsTiers: Boolean = false,
 ) {
     val cloud: CloudOffer? get() = clouds.find { it.id == choice.cloudId }
 }
@@ -111,6 +113,10 @@ internal data class CloudMachine(
     val errorText: String = "",
     // an enclave whose making was cut off where it can't go on: it stays in the person's cloud until they delete it
     val isUnfinished: Boolean = false,
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
+    // that tier is switched off, so the enclave gets no new work
+    val tierOff: Boolean = false,
 )
 
 /** One step of the making. [stateId] is an Sdk.SidecarCloudMake{Done, Current, Waiting, Failed}. */
@@ -200,6 +206,7 @@ internal fun cloudSetupController(controller: SidecarCloudSetupViewController) =
             waitsForConsole = snapshot.waitsForConsole,
             waitsForApproval = snapshot.waitsForApproval,
             canTryAgain = snapshot.canTryAgain,
+            needsTiers = snapshot.needsTiers,
             notice = cloudNotice(snapshot.noticeId, snapshot.noticeErrorId, snapshot.noticeText),
         )
     }
@@ -253,4 +260,6 @@ private fun cloudMachine(machine: SidecarCloudMachine) = CloudMachine(
     errorId = machine.errorId,
     errorText = machine.errorText,
     isUnfinished = machine.isUnfinished,
+    tierId = machine.tierId,
+    tierOff = machine.tierOff,
 )

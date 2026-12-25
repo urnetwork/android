@@ -571,7 +571,8 @@ private fun BotRunHold(model: BotRunModel, actions: BotRunActions) {
     val words = when (model.holdReason) {
         Sdk.SidecarBotHoldReview -> R.string.attached_title
         Sdk.SidecarBotHoldTeam -> R.string.models_team_tee_floor
-        Sdk.SidecarBotHoldTeeOnly -> R.string.models_tee_only_active
+        Sdk.SidecarBotHoldTeamTierOff -> R.string.model_tiers_model_off_team
+        Sdk.SidecarBotHoldTierOff -> R.string.model_tiers_model_off
         Sdk.SidecarBotHoldRefused -> R.string.models_not_allowed
         else -> return
     }

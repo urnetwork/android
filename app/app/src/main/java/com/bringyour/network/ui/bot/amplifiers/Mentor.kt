@@ -49,7 +49,7 @@ internal data class MentorSuggestion(
 )
 
 @Immutable
-internal data class MentorTerms(val model: String, val price: String, val label: String, val workerLabel: String)
+internal data class MentorTerms(val model: String, val price: String, val label: String, val workerLabel: String, val tierId: String = "")
 
 internal fun mentorController(controller: SidecarMentorViewController) = object : KitController<SidecarMentorSnapshot, MentorUi> {
     override val viewController = controller
@@ -66,7 +66,7 @@ internal fun mentorController(controller: SidecarMentorViewController) = object 
         mentor = snapshot.mentor,
         default = snapshot.defaultMentor,
         suggestion = snapshot.suggestion?.let { MentorSuggestion(it.model, it.tag, it.projected, it.reason, it.tests, it.price) },
-        terms = snapshot.terms?.let { MentorTerms(it.model, it.price, it.label, it.workerLabel) },
+        terms = snapshot.terms?.let { MentorTerms(it.model, it.price, it.label, it.workerLabel, it.tierId) },
         review = snapshot.review.toUi(),
     )
 }

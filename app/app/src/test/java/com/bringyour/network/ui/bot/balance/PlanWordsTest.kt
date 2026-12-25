@@ -115,7 +115,7 @@ class PlanWordsTest {
             Sdk.SidecarComputeReasonCurrentPlan, Sdk.SidecarComputeReasonSmallerPlan,
             Sdk.SidecarComputeReasonBetaBuild, Sdk.SidecarComputeReasonNotSoldHere, Sdk.SidecarComputeReasonStoreMissing,
             Sdk.SidecarComputeReasonNameNeeded, Sdk.SidecarComputeReasonChooseSeller, Sdk.SidecarComputeReasonNoSellers,
-            Sdk.SidecarComputeReasonDisclosure, Sdk.SidecarComputeReasonNoCredits,
+            Sdk.SidecarComputeReasonNoCredits,
         )
         said.forEach { assertNotEquals(it, 0, planReasonWords(it)) }
         // the button's own spinner, a payment's words, and a request's

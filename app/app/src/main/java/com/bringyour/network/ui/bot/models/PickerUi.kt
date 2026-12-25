@@ -42,9 +42,8 @@ internal data class PickerUi(
     val searches: List<ModelSearchUi> = emptyList(),
     val sources: List<ModelSourceUi> = emptyList(),
     val canConnectGoogle: Boolean = false,
-    val teeOnly: Boolean = false,
-    val canSetTeeOnly: Boolean = false,
-    val teamTeeOnly: Boolean = false,
+    // how many tiers are off, whose models are not in the list
+    val tiersOffCount: Int = 0,
     val rulesUnreadable: Boolean = false,
     val confirm: ModelReviewUi? = null,
     val combination: CombinationUi? = null,
@@ -68,6 +67,8 @@ internal data class ModelRowUi(
     // a Sdk.SidecarModelGroup* value
     val group: String,
     val name: String,
+    // a Sdk.SidecarModelTier* value, the lower one of a pair
+    val tierId: String = "",
     // the catalog's name of each model the row stands for, a line each under the title
     val fullNames: List<String> = emptyList(),
     val price: String = "",
@@ -135,7 +136,7 @@ internal data class ModelSessionUi(
 )
 
 @Immutable
-internal data class ModelSearchUi(val key: String, val providerName: String, val label: String, val usdPerSearch: String, val disclosure: String)
+internal data class ModelSearchUi(val key: String, val providerName: String, val label: String, val usdPerSearch: String, val disclosure: String, val tierId: String = "")
 
 /** Where tags come from; one that [opens] is an address of ur.io, any other is only shown. */
 @Immutable
@@ -155,6 +156,7 @@ internal data class ModelMemberUi(
     val harness: String,
     val harnessMeasured: Boolean,
     val harnessMeasuredOn: String,
+    val tierId: String = "",
 )
 
 /** The question of a pick, whose companies the person is told of first. */
@@ -167,6 +169,7 @@ internal data class ModelReviewUi(
     val price: String,
     val privacy: String,
     val members: List<ModelMemberUi>,
+    val tierId: String = "",
 )
 
 /** T48. */
@@ -206,6 +209,7 @@ internal data class ModelAlternateUi(
     val price: String,
     val disclosure: String,
     val on: Boolean,
+    val tierId: String = "",
 )
 
 /** The [snapshot] as plain values: its rows are the changes to [previous]'s. */
@@ -217,13 +221,13 @@ internal fun pickerUi(snapshot: SidecarModelPickerSnapshot, previous: PickerUi?)
         rows = list.rows(previous?.rows, snapshot.rows::get, ::modelRow), more = kitMore(list.hasOlder, list.older),
         totalCount = list.totalCount.toInt(), hiddenCount = snapshot.hiddenCount.toInt(),
         searches = sdkValues(snapshot.search.len(), snapshot.search::get) {
-            ModelSearchUi(it.key, it.providerName, it.label, it.usdPerSearch, it.disclosure)
+            ModelSearchUi(it.key, it.providerName, it.label, it.usdPerSearch, it.disclosure, it.tierId)
         },
         sources = sdkValues(snapshot.sources.len(), snapshot.sources::get) { ModelSourceUi(it.source, it.priceDate, it.opens) },
-        canConnectGoogle = snapshot.canConnectGoogle, teeOnly = snapshot.teeOnly, canSetTeeOnly = snapshot.canSetTeeOnly,
-        teamTeeOnly = snapshot.teamTeeOnly, rulesUnreadable = snapshot.settingsUnreadable,
+        canConnectGoogle = snapshot.canConnectGoogle, tiersOffCount = snapshot.tiersOffCount.toInt(),
+        rulesUnreadable = snapshot.settingsUnreadable,
         confirm = snapshot.confirm?.let {
-            ModelReviewUi(it.revision, it.changed, it.name, it.price, it.privacy, modelMembers(it.members))
+            ModelReviewUi(it.revision, it.changed, it.name, it.price, it.privacy, modelMembers(it.members), it.tierId)
         },
         combination = snapshot.combination?.let(::combinationUi),
         saved = snapshot.saved, chosen = snapshot.chosen, errorAct = snapshot.errorAct, errorId = snapshot.errorId,
@@ -236,7 +240,7 @@ private fun modelRows(rows: SidecarModelRowList): List<ModelRowUi> = sdkValues(r
 internal fun modelStrings(list: StringList): List<String> = sdkValues(list.len(), list::get) { it }
 
 private fun modelRow(row: SidecarModelRow) = ModelRowUi(
-    key = row.key, revision = row.revision, group = row.group, name = row.name, fullNames = modelStrings(row.fullNames),
+    key = row.key, revision = row.revision, group = row.group, name = row.name, tierId = row.tierId, fullNames = modelStrings(row.fullNames),
     price = row.price, privacy = row.privacy,
     holder = row.holder, provider = row.provider, providerName = row.providerName, label = row.label, labelSigned = row.labelSigned,
     inputNanoUsd = row.inputNanoUsdPerMillion, outputNanoUsd = row.outputNanoUsdPerMillion, local = row.local, free = row.free,
@@ -258,7 +262,7 @@ private fun modelRow(row: SidecarModelRow) = ModelRowUi(
 private fun modelTag(tag: SidecarModelTag) = ModelTagUi(tag.state, tag.text, tag.detail, tag.measured)
 
 private fun modelMembers(members: SidecarModelMemberList): List<ModelMemberUi> = sdkValues(members.len(), members::get) {
-    ModelMemberUi(it.name, it.fullName, it.providerName, it.label, it.labelSigned, it.disclosure, it.harness, it.harnessMeasured, it.harnessMeasuredOn)
+    ModelMemberUi(it.name, it.fullName, it.providerName, it.label, it.labelSigned, it.disclosure, it.harness, it.harnessMeasured, it.harnessMeasuredOn, it.tierId)
 }
 
 private fun combinationUi(combination: SidecarModelCombination) = CombinationUi(
@@ -269,7 +273,7 @@ private fun combinationUi(combination: SidecarModelCombination) = CombinationUi(
     figures = combination.figures?.let(::modelFigures), reference = combination.reference?.let(::modelFigures),
     source = combination.source, priceDate = combination.priceDate,
     alternates = sdkValues(combination.alternates.len(), combination.alternates::get) {
-        ModelAlternateUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.price, it.disclosure, it.on)
+        ModelAlternateUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.price, it.disclosure, it.on, it.tierId)
     },
 )
 

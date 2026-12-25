@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -103,6 +104,7 @@ private fun KitColumnScope.providers(ui: ProvidersUi, folds: KitFolds, states: L
     ) { row ->
         KitRow(
             title = row.name,
+            pill = tierPill(row.tierId),
             // the state on its own line, then what it cost
             supporting = listOfNotNull(
                 stringResource(providerStateWords(row.state)),

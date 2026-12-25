@@ -22,6 +22,7 @@ import com.bringyour.network.ui.bot.programs.InstalledSkills
 import com.bringyour.network.ui.bot.programs.SkillsUi
 import com.bringyour.network.ui.bot.programs.skillsUi
 import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -68,6 +69,8 @@ internal fun BotHarnessesPage(
     onBack: () -> Unit,
     // null where no machine can be bought (T3)
     onCreate: (() -> Unit)?,
+    // the harness whose agents show first, "" for none
+    open: String = "",
 ) {
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
@@ -89,6 +92,7 @@ internal fun BotHarnessesPage(
         imports = skillsUi(),
         onImport = onImport,
         onSession = onSession,
+        open = open,
     )
 }
 
@@ -106,6 +110,7 @@ internal fun BotHarnessesFrame(
     imports: SkillsUi? = null,
     onImport: (name: String) -> Unit = {},
     onSession: (BotRemoteSessionRoute) -> Unit = {},
+    open: String = "",
 ) {
     val failed = stringResource(R.string.remote_harnesses_failed)
     val refused = stringResource(R.string.remote_harnesses_refused)
@@ -131,7 +136,7 @@ internal fun BotHarnessesFrame(
     )
     val count = if (ui == null) 0 else ui.deviceCount + ui.enclaveCount
     // the harness whose agents are open, "" for none
-    var openKey by rememberSaveable { mutableStateOf("") }
+    var openKey by rememberSaveable { mutableStateOf(open) }
     KitScreen(
         title = stringResource(R.string.bot_harnesses_title),
         onBack = onBack,
@@ -208,7 +213,13 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
     val count = row.agents.size
     KitRow(
         title = botHarnessName(row),
-        supporting = harnessDeniedWords(row.deniedBy) ?: if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
+        pill = tierPill(row.tierId),
+        supporting = when {
+            row.deniedBy.isNotEmpty() -> harnessDeniedWords(row.deniedBy)
+            row.tierOff -> stringResource(R.string.model_tiers_enclave_off)
+            count == 0 -> null
+            else -> pluralStringResource(R.plurals.bot_harnesses_agents, count, count)
+        },
         end = when (row.status) {
             "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
             "ready" -> KitEnd.Status(KitDot.Good, stringResource(R.string.remote_harnesses_state_reachable))

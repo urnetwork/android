@@ -17,8 +17,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.account.bridge.BridgeDeviceUi
+import com.bringyour.network.ui.account.bridge.BridgeHarnessUi
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
+import com.bringyour.network.ui.bot.attached.BotAttachedRunsRoute
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.bot.goapps.GoAppEditor
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesPage
@@ -30,6 +33,7 @@ import com.bringyour.network.ui.bot.programs.ProgramsRoutes
 import com.bringyour.network.ui.bot.programs.botProgramsScreens
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.Serializable
 
@@ -41,9 +45,26 @@ internal data class BotSessionListRoute(val query: String = "")
 @Serializable
 internal data object BotSwitchModelRoute
 
-/** T2, opened from T1's harness pill. */
+/** T2, opened from T1's harness pill, with the agents of the harness [open] over it. */
 @Serializable
-internal data object BotHarnessesRoute
+internal data class BotHarnessesRoute(val open: String = "")
+
+/** A harness that Bridge lists, opened in Bot: its session, the agents at work in it, or the runs of a connected one. */
+internal fun NavHostController.openHarness(row: BridgeHarnessUi, device: BridgeDeviceUi?) = when (row.openId) {
+    Sdk.SidecarBridgeOpenRun -> if (device?.whoseId == "this_device") {
+        navigate(Route.BotHome)
+        currentBackStackEntry?.savedStateHandle?.set(SHOWN_AGENT, row.agentId)
+    } else {
+        navigate(BotRemoteSessionRoute(row.harnessKey, row.agentId, row.runId, device?.name.orEmpty(), row.text.ifEmpty { row.name }))
+    }
+    Sdk.SidecarBridgeOpenAgents -> navigate(BotHarnessesRoute(row.harnessKey))
+    Sdk.SidecarBridgeOpenAttached -> navigate(BotAttachedRunsRoute(row.attachedRunId))
+    Sdk.SidecarBridgeOpenAttachedRuns -> navigate(BotAttachedRunsRoute())
+    else -> Unit
+}
+
+/** Where T1 reads the agent whose session a page of another tab opened. */
+internal const val SHOWN_AGENT = "shown_agent"
 
 /**
  * The run screen's model (T1), which holds the session T9 marks current and
@@ -168,7 +189,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
             },
         )
     }
-    botPage<BotHarnessesRoute> {
+    botPage<BotHarnessesRoute> { entry ->
         val plans = LocalPlanSheets.current
         BotHarnessesPage(
             viewModel = hiltViewModel(),
@@ -177,6 +198,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
             onSession = { navController.navigate(it) },
             onBack = { navController.popBackStack() },
             onCreate = plans?.let { { it.openEnclave(false) } },
+            open = entry.toRoute<BotHarnessesRoute>().open,
         )
     }
     botProgramsScreens(navController) { page ->
