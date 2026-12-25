@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">Massamail</string>
     <string name="burner_cleanup_capacity">%1$s van 5.000 geblokkeerd</string>
     <string name="burner_cleanup_cleaned">%1$s afzenders geblokkeerd</string>
+    <string name="burner_cleanup_contacts">Mensen in mijn contacten overslaan</string>
+    <string name="burner_cleanup_contacts_line">De e-mailadressen van je contacten worden op deze telefoon gelezen en verlaten die nooit.</string>
     <string name="burner_cleanup_count">Blokkeerwizard · %1$s afzenders controleren</string>
     <string name="burner_cleanup_delivery">Afmeldverzoek kon niet worden bezorgd</string>
     <string name="burner_cleanup_empty">Niets op te ruimen</string>

@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">بريد جماعي</string>
     <string name="burner_cleanup_capacity">تم حظر %1$s من 5,000</string>
     <string name="burner_cleanup_cleaned">عدد المرسلين المحظورين %1$s</string>
+    <string name="burner_cleanup_contacts">تجاهل الأشخاص في جهات اتصالي</string>
+    <string name="burner_cleanup_contacts_line">تُقرأ عناوين البريد الإلكتروني في جهات اتصالك على هذا الهاتف فقط ولا تغادره.</string>
     <string name="burner_cleanup_count">معالج الحظر · %1$s من المرسلين للمراجعة</string>
     <string name="burner_cleanup_delivery">تعذّر إيصال طلب إلغاء الاشتراك</string>
     <string name="burner_cleanup_empty">لا شيء لتنظيفه</string>

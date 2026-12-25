@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">ایمیل انبوه</string>
     <string name="burner_cleanup_capacity">%1$s از ۵٬۰۰۰ مسدود شده‌اند</string>
     <string name="burner_cleanup_cleaned">%1$s فرستنده مسدود شد</string>
+    <string name="burner_cleanup_contacts">افراد مخاطبین من کنار گذاشته شوند</string>
+    <string name="burner_cleanup_contacts_line">نشانی‌های ایمیل مخاطبین شما فقط در همین تلفن خوانده می‌شوند و از آن خارج نمی‌شوند.</string>
     <string name="burner_cleanup_count">راهنمای مسدودسازی · %1$s فرستنده برای بررسی</string>
     <string name="burner_cleanup_delivery">درخواست لغو اشتراک تحویل نشد</string>
     <string name="burner_cleanup_empty">چیزی برای پاک‌سازی نیست</string>

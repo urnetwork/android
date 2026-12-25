@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">Μαζική αλληλογραφία</string>
     <string name="burner_cleanup_capacity">%1$s αποκλεισμένοι από 5.000</string>
     <string name="burner_cleanup_cleaned">Αποκλείστηκαν %1$s αποστολείς</string>
+    <string name="burner_cleanup_contacts">Παράλειψη ατόμων από τις επαφές μου</string>
+    <string name="burner_cleanup_contacts_line">Οι διευθύνσεις email των επαφών σας διαβάζονται μόνο σε αυτό το τηλέφωνο και δεν φεύγουν από αυτό.</string>
     <string name="burner_cleanup_count">Οδηγός αποκλεισμού · %1$s αποστολείς για έλεγχο</string>
     <string name="burner_cleanup_delivery">Δεν παραδόθηκε το αίτημα κατάργησης εγγραφής</string>
     <string name="burner_cleanup_empty">Δεν υπάρχει κάτι για εκκαθάριση</string>

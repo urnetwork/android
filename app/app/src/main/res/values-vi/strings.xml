@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">Thư hàng loạt</string>
     <string name="burner_cleanup_capacity">Đã chặn %1$s trên 5.000</string>
     <string name="burner_cleanup_cleaned">Đã xử lý %1$s người gửi</string>
+    <string name="burner_cleanup_contacts">Bỏ qua những người trong danh bạ của tôi</string>
+    <string name="burner_cleanup_contacts_line">Địa chỉ email của danh bạ được đọc trên điện thoại này và không bao giờ rời khỏi máy.</string>
     <string name="burner_cleanup_count">Trình chặn · %1$s người gửi cần xem xét</string>
     <string name="burner_cleanup_delivery">Không gửi được yêu cầu hủy đăng ký</string>
     <string name="burner_cleanup_empty">Không có gì để dọn dẹp</string>

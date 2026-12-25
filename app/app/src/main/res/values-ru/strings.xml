@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">Массовая рассылка</string>
     <string name="burner_cleanup_capacity">Заблокировано %1$s из 5 000</string>
     <string name="burner_cleanup_cleaned">Заблокировано отправителей — %1$s</string>
+    <string name="burner_cleanup_contacts">Пропускать людей из моих контактов</string>
+    <string name="burner_cleanup_contacts_line">Адреса электронной почты ваших контактов читаются на этом телефоне и никогда его не покидают.</string>
     <string name="burner_cleanup_count">Мастер блокировки · проверить отправителей — %1$s</string>
     <string name="burner_cleanup_delivery">Не удалось доставить запрос на отписку</string>
     <string name="burner_cleanup_empty">Нечего очищать</string>

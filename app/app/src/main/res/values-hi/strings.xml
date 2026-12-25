@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">सामूहिक मेल</string>
     <string name="burner_cleanup_capacity">5,000 में से %1$s ब्लॉक हैं</string>
     <string name="burner_cleanup_cleaned">%1$s भेजने वाले ब्लॉक किए गए</string>
+    <string name="burner_cleanup_contacts">मेरे संपर्कों के लोगों को छोड़ दें</string>
+    <string name="burner_cleanup_contacts_line">आपके संपर्कों के ईमेल पते इसी फ़ोन पर पढ़े जाते हैं और इससे बाहर नहीं जाते।</string>
     <string name="burner_cleanup_count">ब्लॉक सहायक · %1$s भेजने वालों की समीक्षा करें</string>
     <string name="burner_cleanup_delivery">सदस्यता रद्द करने का अनुरोध नहीं पहुँच सका</string>
     <string name="burner_cleanup_empty">साफ़ करने के लिए कुछ नहीं है</string>

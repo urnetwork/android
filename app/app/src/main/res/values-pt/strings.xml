@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">Correio em massa</string>
     <string name="burner_cleanup_capacity">%1$s de 5000 bloqueados</string>
     <string name="burner_cleanup_cleaned">%1$s remetentes bloqueados</string>
+    <string name="burner_cleanup_contacts">Ignorar pessoas dos meus contactos</string>
+    <string name="burner_cleanup_contacts_line">Os endereços de email dos seus contactos são lidos neste telefone e nunca saem dele.</string>
     <string name="burner_cleanup_count">Assistente de bloqueio · %1$s remetentes a rever</string>
     <string name="burner_cleanup_delivery">Não foi possível entregar o pedido de cancelamento</string>
     <string name="burner_cleanup_empty">Nada a limpar</string>

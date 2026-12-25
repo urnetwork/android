@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">Massenmail</string>
     <string name="burner_cleanup_capacity">%1$s von 5.000 blockiert</string>
     <string name="burner_cleanup_cleaned">%1$s Absender blockiert</string>
+    <string name="burner_cleanup_contacts">Personen aus meinen Kontakten auslassen</string>
+    <string name="burner_cleanup_contacts_line">Die E-Mail-Adressen deiner Kontakte werden nur auf diesem Telefon gelesen und verlassen es nicht.</string>
     <string name="burner_cleanup_count">Blockierassistent · %1$s Absender prüfen</string>
     <string name="burner_cleanup_delivery">Abmeldeanfrage konnte nicht zugestellt werden</string>
     <string name="burner_cleanup_empty">Nichts aufzuräumen</string>

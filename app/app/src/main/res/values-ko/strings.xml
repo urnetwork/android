@@ -755,6 +755,8 @@
     <string name="burner_cleanup_bulk">대량 메일</string>
     <string name="burner_cleanup_capacity">5,000개 중 %1$s개 차단됨</string>
     <string name="burner_cleanup_cleaned">발신자 %1$s명 정리 완료</string>
+    <string name="burner_cleanup_contacts">내 연락처에 있는 사람 제외</string>
+    <string name="burner_cleanup_contacts_line">연락처의 이메일 주소는 이 휴대전화에서만 읽으며 밖으로 나가지 않습니다.</string>
     <string name="burner_cleanup_count">차단 도우미 · 검토할 발신자 %1$s명</string>
     <string name="burner_cleanup_delivery">구독 취소 요청을 전달하지 못했습니다</string>
     <string name="burner_cleanup_empty">정리할 항목 없음</string>
