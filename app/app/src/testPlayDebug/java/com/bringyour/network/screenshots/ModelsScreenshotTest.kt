@@ -126,7 +126,7 @@ class ModelsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aRefusedReset() {
-        val rows = listOf(ModelResetRowUi(Sdk.SidecarModelTaskChat, "Gemma 4 27B", "", local = true, free = true, price = "", privacy = "", disclosures = emptyList()))
+        val rows = listOf(ModelResetRowUi(Sdk.SidecarModelTaskChat, "Gemma 4 27B", local = true, free = true, price = "", privacy = "", disclosures = emptyList()))
         val review = ModelResetUi(PageRead(kitShown("content", "", false)), rows, revision = "r1", changed = false, saving = false)
         compose.setContent { URNetworkTheme { ModelReset(review, Sdk.SidecarModelErrorRefused, NoSettingsActions, SidecarHostState.Online) } }
         compose.onNodeWithText(NOT_ALLOWED).assertIsDisplayed()
