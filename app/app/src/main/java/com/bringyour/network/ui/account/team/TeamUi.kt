@@ -33,6 +33,8 @@ internal data class TeamUi(
     val sections: List<TeamSection>,
     // what the row Sdk.SidecarTeamRowCharges shows
     val charges: TeamChargesUi?,
+    // what the row Sdk.SidecarTeamRowOwnKeys shows
+    val ownKeys: TeamOwnKeysUi? = null,
     val showAdd: Boolean,
     val addReasonId: String,
     val showJoin: Boolean,
@@ -66,6 +68,10 @@ internal data class TeamChargesUi(val allowed: Boolean, val reasonId: String, va
 
 @Immutable
 internal data class TeamChargesChange(val id: Long, val stateId: String, val error: TeamRefusal?)
+
+/** Whether the Team's rules let members use provider keys of their own, [some] for the keys of some providers alone. */
+@Immutable
+internal data class TeamOwnKeysUi(val allowed: Boolean, val some: Boolean, val reasonId: String, val change: TeamChargesChange?)
 
 @Immutable
 internal data class TeamNetwork(val id: String, val name: String, val roleId: String, val tierId: String, val current: Boolean)
@@ -118,6 +124,14 @@ internal fun teamController(controller: SidecarTeamViewController) = object : Ki
                 allowed = charges.allowed,
                 reasonId = charges.reasonId,
                 change = charges.change?.let { TeamChargesChange(it.id, it.stateId, teamRefusal(it.errorId, it.errorMessage)) },
+            )
+        },
+        ownKeys = snapshot.ownKeys?.let { keys ->
+            TeamOwnKeysUi(
+                allowed = keys.allowed,
+                some = keys.some,
+                reasonId = keys.reasonId,
+                change = keys.change?.let { TeamChargesChange(it.id, it.stateId, teamRefusal(it.errorId, "")) },
             )
         },
         showAdd = snapshot.showAdd,

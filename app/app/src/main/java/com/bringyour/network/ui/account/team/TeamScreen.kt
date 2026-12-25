@@ -113,6 +113,7 @@ internal interface TeamOverviewActions {
     fun services() = Unit
     fun deleteTeam() = Unit
     fun pay(allowed: Boolean) = Unit
+    fun ownKeys(allowed: Boolean) = Unit
 }
 
 @Composable
@@ -154,6 +155,10 @@ private fun TeamOverviewPage(
             override fun pay(allowed: Boolean) {
                 viewModel.overview.controller?.openCharges(allowed)
             }
+
+            override fun ownKeys(allowed: Boolean) {
+                viewModel.overview.controller?.openOwnKeys(allowed)
+            }
         }
     }
     TeamOverviewFrame(ui, viewModel.hostState.now(), selected = viewModel.places.getOrNull(1), actions, onBack)
@@ -171,6 +176,14 @@ private fun TeamOverviewPage(
             body = stringResource(R.string.team_charges_off_effect),
             confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = { viewModel.overview.controller?.confirmCharges(change.id) }),
             onDismiss = { viewModel.overview.controller?.closeCharges(change.id) },
+        )
+    }
+    ui?.ownKeys?.change?.takeIf { it.stateId == Sdk.SidecarTeamStepConfirm }?.let { change ->
+        KitConfirm(
+            title = stringResource(R.string.team_own_keys_off_title),
+            body = stringResource(R.string.team_own_keys_off_effect),
+            confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = { viewModel.overview.controller?.confirmOwnKeys(change.id) }),
+            onDismiss = { viewModel.overview.controller?.closeOwnKeys(change.id) },
         )
     }
 }
@@ -303,12 +316,18 @@ private fun KitColumnScope.member(
     }
     ui.sections.forEach { section ->
         // the sdk names every row that the role has, those without a page here too
-        val shown = section.rows.filter { it.id == Sdk.SidecarTeamRowCharges || teamRowTitle(it.id) != null }
+        val shown = section.rows.filter {
+            it.id == Sdk.SidecarTeamRowCharges || it.id == Sdk.SidecarTeamRowOwnKeys || teamRowTitle(it.id) != null
+        }
         if (shown.isEmpty()) return@forEach
         names[section.id]?.let { title(it, key = "title:" + section.id) }
         rows(shown, key = { "row:" + it.id }) { row ->
             if (row.id == Sdk.SidecarTeamRowCharges) {
                 ui.charges?.let { TeamChargesRow(it, actions::pay) }
+                return@rows
+            }
+            if (row.id == Sdk.SidecarTeamRowOwnKeys) {
+                ui.ownKeys?.let { TeamOwnKeysRow(it, actions::ownKeys) }
                 return@rows
             }
             val title = teamRowTitle(row.id) ?: return@rows
@@ -350,6 +369,34 @@ private fun TeamChargesRow(charges: TeamChargesUi, onPay: (Boolean) -> Unit) {
             // it couldn't be read: neither on nor off
             Sdk.SidecarTeamNotUnread -> KitEnd.None
             else -> KitEnd.Value(stringResource(if (charges.allowed) R.string.on else R.string.off))
+        },
+    )
+}
+
+/** Whether members may run agents on provider keys of their own. The sdk says who may change it: for anyone else the row only shows it. */
+@Composable
+private fun TeamOwnKeysRow(keys: TeamOwnKeysUi, onChange: (Boolean) -> Unit) {
+    val error = keys.change?.error
+    val now = when {
+        error != null -> teamRefusalText(error)
+        keys.reasonId == Sdk.SidecarTeamNotRole -> stringResource(R.string.team_own_keys_who)
+        keys.reasonId == Sdk.SidecarTeamNotHere -> stringResource(R.string.team_own_keys_elsewhere)
+        // the row's end says that a change is on its way
+        keys.reasonId == Sdk.SidecarTeamNotBusy -> null
+        else -> teamReason(keys.reasonId)
+    }
+    val some = if (keys.some && keys.reasonId != Sdk.SidecarTeamNotUnread) stringResource(R.string.team_own_keys_some) else null
+    val title = stringResource(R.string.team_own_keys)
+    KitRow(
+        title = title,
+        supporting = listOfNotNull(stringResource(R.string.team_own_keys_about), some, now).joinToString("\n"),
+        titleLines = KIT_WHOLE,
+        end = when (keys.reasonId) {
+            "" -> KitEnd.Switch(keys.allowed, onChange)
+            Sdk.SidecarTeamNotBusy -> KitEnd.Busy(title)
+            // it couldn't be read: neither on nor off
+            Sdk.SidecarTeamNotUnread -> KitEnd.None
+            else -> KitEnd.Value(stringResource(if (keys.allowed) R.string.on else R.string.off))
         },
     )
 }
