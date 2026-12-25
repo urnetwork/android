@@ -5172,6 +5172,9 @@
     <string name="storage_merge_mail">Every message and saved login from both, once.</string>
     <string name="storage_merge_settings">Device names, tags and access rules are reviewed first. Only what’s approved is added.</string>
     <string name="storage_move_account">Moving your settings and your list of devices</string>
+    <string name="storage_move_ask_action">Move this device’s storage</string>
+    <string name="storage_move_ask_body">What’s on this device (%1$s) then joins what’s already there, encrypted so that only your devices can read it. Your network’s settings count. This device’s own rules, tags and groups don’t come over; you can still read them in a file.</string>
+    <string name="storage_move_ask_title">Move this device’s storage to URnetwork too?</string>
     <string name="storage_move_blocked_busy">Another move isn’t finished yet. Finish it first.</string>
     <string name="storage_move_blocked_device">Only %1$s can move it. Open URnetwork there and choose Team again.</string>
     <string name="storage_move_blocked_device_pro">Only %1$s can move it. Open URnetwork there and choose “%2$s” under Storage.</string>
@@ -5182,7 +5185,7 @@
     <string name="storage_move_blocked_room">Free up %1$s on this device first. The move needs the space for a short time.</string>
     <string name="storage_move_blocked_update">Update URnetwork on %1$s first.</string>
     <string name="storage_move_device_progress">%1$s of %2$s</string>
-    <string name="storage_move_device_waits">Starts when URnetwork is open there</string>
+    <string name="storage_move_device_waits">Starts once you agree there</string>
     <string name="storage_move_device_waits_payment">Starts once you’ve paid</string>
     <string name="storage_move_devices_title">Your devices</string>
     <string name="storage_move_done">Moved %1$s to %2$s</string>
@@ -5215,7 +5218,7 @@
     <string name="storage_move_offer_files_pro">Your mail, sessions and files follow right after. You can use everything meanwhile.</string>
     <string name="storage_move_offer_files_time">Your mail, sessions and files follow after you’ve paid. It takes about %1$s, and you can use everything meanwhile.</string>
     <string name="storage_move_offer_files_time_pro">Your mail, sessions and files follow right after. It takes about %1$s, and you can use everything meanwhile.</string>
-    <string name="storage_move_offer_follows">What’s on %1$s follows as soon as URnetwork is open there. Until then, everything on it goes on working as before. What was deleted on %1$s in the last 7 days can’t be restored after that.</string>
+    <string name="storage_move_offer_follows">What’s on %1$s follows once you open URnetwork there and agree. Until then, everything on it goes on working as before. What was deleted on %1$s in the last 7 days can’t be restored after that.</string>
     <string name="storage_move_offer_here">A Team’s settings, mail, sessions and files are kept with URnetwork. Your mail, sessions and files are encrypted so that only your devices can read them. They’re on this device now (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro includes %1$s with URnetwork. Your mail, sessions and files are encrypted so that only your devices can read them. They’re on this device now (%2$s).</string>
     <string name="storage_move_offer_included">%1$s of storage with URnetwork is included in your plan.</string>
