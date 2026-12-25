@@ -250,6 +250,8 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
         },
     ) {
         val about = approvalAbout(detail)
+        val claims = approvalClaims(detail)
+        val unchecked = stringResource(R.string.approval_claims_note)
         val safety = stringResource(R.string.team_wait_number)
         val devices = stringResource(R.string.approval_old_devices)
         val support = stringResource(R.string.approval_for_support)
@@ -260,6 +262,10 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
             // before the lines, or they stand under all of what they are about
             notes("warnings", warnings, KitTone.Caution)
             if (about.isNotEmpty()) group("about") { ApprovalFieldsCard(about) }
+            if (claims.isNotEmpty()) {
+                note(unchecked, key = "claims-note")
+                group("claims") { ApprovalFieldsCard(claims) }
+            }
             if (detail.safetyNumber.isNotEmpty()) {
                 title(safety, key = "safety-title")
                 group("safety") {
@@ -355,6 +361,14 @@ private fun approvalAbout(detail: ApprovalDetail): List<ApprovalField> = buildLi
     if (detail.asksPresence) add(aboutField(R.string.approval_field_confirm, stringResource(R.string.other_device_presence_required)))
     // that the run read outside content is a warning, and stands over all this
     addAll(detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal && !it.taints })
+}
+
+// what the request says of a new device, over the number that the person compares
+@Composable
+private fun approvalClaims(detail: ApprovalDetail): List<ApprovalField> = buildList {
+    if (detail.claimedDeviceName.isNotEmpty()) add(aboutField(R.string.name_label, detail.claimedDeviceName))
+    val whose = if (detail.claimedMemberMine) stringResource(R.string.approval_claims_yours) else detail.claimedMemberEmail
+    if (whose.isNotEmpty()) add(aboutField(R.string.approval_claims_whose, whose))
 }
 
 // an id tells a person nothing, and says to support which item it was

@@ -45,6 +45,7 @@ import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
@@ -414,6 +415,7 @@ private fun ColumnScope.BridgeDisclosed(@StringRes title: Int, lines: List<Strin
 private fun BridgeSearch(query: String, @StringRes label: Int, deviceId: String? = null, onSearch: (String) -> Unit) {
     // another device's endpoints start with an empty search
     var typed by rememberSaveable(deviceId, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query)) }
+    KitSearchAgain(query, { typed.text }, onSearch)
     KitSearch(
         value = typed,
         onChange = {

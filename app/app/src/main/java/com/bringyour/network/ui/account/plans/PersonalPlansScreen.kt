@@ -77,9 +77,10 @@ internal fun PlansScreen(
     val host by viewModel.host.collectAsState()
     val ui = viewModel.page.shown() ?: PersonalPlansUi(read = pageReadOf(host))
     if (googleOnly) {
-        // Google's Connect opens the machines once the plans are read
-        var asked by rememberSaveable { mutableStateOf(false) }
-        LaunchedEffect(ui.plans.isEmpty(), ui.machinesOpen) {
+        // Google's Connect opens the machines once the plans are read, and again for the controller after a long absence
+        val controller = viewModel.page.controller
+        var asked by remember(controller) { mutableStateOf(false) }
+        LaunchedEffect(controller, ui.plans.isEmpty(), ui.machinesOpen) {
             if (ui.machinesOpen) asked = true else if (asked) onBack() else viewModel.connect(Sdk.SidecarPersonalPlanGoogle)
         }
     }
@@ -232,6 +233,8 @@ private fun PlanMachines(ui: PersonalPlansUi, actions: PersonalPlansActions, hos
     val footer = stringResource(R.string.google_plan_footer)
     val links = LocalUriHandler.current
     var search by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    // the words outlive the app's process, the search doesn't
+    LaunchedEffect(Unit) { if (search.text.isNotEmpty()) actions.setMachineQuery(search.text) }
     KitColumn {
         if (ui.errorId.isNotEmpty()) {
             block("error") { PlanError(planErrorText(ui.errorId, google?.name ?: "Google AI", google?.company ?: "Google"), actions) }
@@ -255,7 +258,7 @@ private fun PlanMachines(ui: PersonalPlansUi, actions: PersonalPlansActions, hos
             more(if (ui.moreMachines) KitMore.Ready else KitMore.End, failed, "machines:more", actions::loadMoreMachines)
             if (ui.machines.any { !it.enclave && (it.state == Sdk.SidecarPlanMachineNotFound || it.state == Sdk.SidecarPlanMachineTooOld) }) {
                 group("install") {
-                    KitRow(stringResource(R.string.learn_more), end = KitEnd.Go(), onClick = { links.openUri("https://antigravity.google/docs/install/") })
+                    KitRow(stringResource(R.string.learn_more), end = KitEnd.Go(), onClick = { runCatching { links.openUri("https://antigravity.google/docs/install/") } })
                 }
             }
         }
@@ -396,7 +399,7 @@ private fun ColumnScope.PlanRelay(step: PlanStepUi, actions: PersonalPlansAction
     Text(step.address, style = KitType.code, color = TextPrimary)
     KitActions(
         listOf(
-            KitAction(stringResource(R.string.google_plan_open)) { links.openUri(step.address) },
+            KitAction(stringResource(R.string.google_plan_open)) { runCatching { links.openUri(step.address) } },
             KitAction(copied) { copy(copied, step.address, true) },
         ),
         step.machineName,

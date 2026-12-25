@@ -116,6 +116,13 @@ internal fun BotRemoteSessionScreen(
                     }
                 }
             }
+            // where a plan's progress would stand: whether there is one is only known there
+            if (ui?.follow == Sdk.SidecarThreadLive) {
+                KitNote(
+                    if (session.holder.isEmpty()) stringResource(R.string.bot_work_on_other_device)
+                    else stringResource(R.string.bot_work_on_device, holder),
+                )
+            }
             if (ui != null && ui.can.prompt && !known && ui.told.sentCount == 0L) KitNote(stringResource(R.string.bot_sessions_join_scope))
             if (ui != null) RemotePrompt(session, ui, actions)
         },

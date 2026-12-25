@@ -138,7 +138,7 @@ private fun KeyRemoved(ui: ProviderKeysUi, actions: ProviderKeysActions) {
         stringResource(R.string.provider_keys_removed, ui.removedName),
         action = if (ui.removedKeyPageUrl.isEmpty()) KitAction(stringResource(R.string.got_it), onClick = actions::clearError) else {
             KitAction(stringResource(R.string.provider_key_open, ui.removedName)) {
-                links.openUri(ui.removedKeyPageUrl)
+                runCatching { links.openUri(ui.removedKeyPageUrl) }
                 actions.clearError()
             }
         },

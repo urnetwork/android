@@ -76,6 +76,7 @@ internal data class BlockedUi(
     val rows: List<BlockedRow> = emptyList(),
     val more: KitMore = KitMore.End,
     val canSearch: Boolean = false,
+    val query: String = "",
     // an Sdk.SidecarMailBlockedFilter*
     val filter: String = "",
     // what the person's rules decided
@@ -174,6 +175,7 @@ internal fun blockedController(controller: SidecarMailBlockedViewController) =
             rows = snapshot.list.rows(previous?.rows, snapshot.rows::get, ::blockedRow),
             more = kitMore(snapshot.list.hasOlder, snapshot.list.older),
             canSearch = snapshot.canSearch,
+            query = snapshot.query,
             filter = snapshot.filter,
             ruleCount = snapshot.ruleCount.toInt(),
         )

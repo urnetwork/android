@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
@@ -28,11 +27,11 @@ import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFilters
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
@@ -133,15 +132,7 @@ internal fun BlockedFrame(
                 rows(ui.oldest, key = { "oldest:" + it.key }) { row -> BlockedLine(row) { openKey = row.key } }
                 if (ui.canSearch) {
                     block("search") {
-                        var query by remember { mutableStateOf(TextFieldValue()) }
-                        KitSearch(
-                            value = query,
-                            onChange = { next ->
-                                query = next
-                                actions.search(next.text)
-                            },
-                            label = stringResource(R.string.burner_search_title),
-                        )
+                        KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search)
                     }
                     block("filters") { BlockedFilters(ui, actions) }
                 }

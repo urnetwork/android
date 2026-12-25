@@ -34,6 +34,7 @@ internal data class MessageUi(
     val fileByteCount: Long = 0,
     val filesByKind: Boolean = false,
     val canSearchFiles: Boolean = false,
+    val fileQuery: String = "",
     val bar: List<MessageAct> = emptyList(),
     val menu: List<MessageAct> = emptyList(),
     // an Sdk.SidecarMailUnsubscribe*, and the refusal's id
@@ -142,6 +143,7 @@ internal fun messageController(controller: SidecarMailMessageViewController) =
             fileByteCount = snapshot.fileByteCount,
             filesByKind = snapshot.filesByKind,
             canSearchFiles = snapshot.canSearchFiles,
+            fileQuery = snapshot.fileQuery,
             bar = sdkValues(snapshot.bar.len(), snapshot.bar::get) { MessageAct(it.act, it.leaves) },
             menu = sdkValues(snapshot.menu.len(), snapshot.menu::get) { MessageAct(it.act, it.leaves) },
             unsubscribe = snapshot.unsubscribe.state,
