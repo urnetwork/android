@@ -28,6 +28,8 @@ internal data class TeamOwnRoleUi(
     val isNew: Boolean = false,
     // "" for a name that the policy takes
     val nameErrorId: String = "",
+    // why the last act on the role wasn't done: ROLE_HAS_RIGHTS
+    val errorId: String = "",
     // why the person can't change this half, "" where they can
     val editReasonId: String = "",
     val draft: TeamDraftUi = TeamDraftUi(),

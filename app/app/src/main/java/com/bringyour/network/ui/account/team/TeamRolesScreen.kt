@@ -100,14 +100,67 @@ internal fun TeamRolesPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun openRules(key: String) = viewModel.openRules(key)
 
             override fun openGroup(key: String) = viewModel.openGroup(key)
+
+            override fun newRole() = viewModel.newRole()
+
+            override fun editRole(key: String) = viewModel.editRole(key, TeamPlace.OwnRole)
+
+            override fun openRights(key: String) = viewModel.editRole(key, TeamPlace.Rights)
+
+            override fun removeRole(key: String) {
+                viewModel.roleEdit.controller?.openRole(key)
+                viewModel.roleEdit.controller?.removeRole()
+            }
+
+            override fun restoreRole(key: String) {
+                viewModel.roleEdit.controller?.openRole(key)
+                viewModel.roleEdit.controller?.restoreRole()
+            }
+
+            override fun discard() {
+                page.controller?.discardDraft()
+            }
+
+            override fun review() {
+                page.controller?.review()
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.closeChange(id)
+            }
+
+            override fun understood(id: Long, on: Boolean) {
+                page.controller?.setChangeUnderstood(id, on)
+            }
+
+            override fun removeCheck(id: Long, key: String) {
+                page.controller?.removeCheck(id, key)
+            }
+
+            override fun dropDeparted(id: Long) {
+                page.controller?.dropDeparted(id)
+            }
         }
     }
     LaunchedEffect(page.holder) { viewModel.rolesOpened() }
     val host = viewModel.hostState.now()
     // the list keeps its place while a role stands over it, and each role starts from its top
     val list = rememberSaveableStateHolder()
+    val review = ui?.change?.takeIf { it.isReview }
+    if (review != null) {
+        TeamRulesReviewFrame(review, actions)
+        return
+    }
     if (viewModel.places.last() == TeamPlace.Role) {
-        TeamRoleFrame(ui, host, actions, onBack)
+        // why the open role can't be taken out is its own controller's to say
+        val edited = viewModel.roleEdit.shown()
+        val role = ui?.role
+        val refused = if (role != null && role.key == edited?.key) edited.errorId else ""
+        TeamRoleFrame(ui?.copy(role = role?.copy(errorId = refused)), host, actions, onBack)
     } else {
         list.SaveableStateProvider(TeamPlace.Roles) { TeamRolesFrame(ui, host, actions, onBack) }
     }

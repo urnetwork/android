@@ -65,6 +65,7 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
     removed = change.removed.texts(),
     leftOut = sdkValues(change.leftOut.len(), change.leftOut::get) { TeamLeftOut(it.recordId, teamSubject(it.signer)) },
     errorId = change.errorId,
+    presenceId = change.presenceId,
     items = sdkValues(change.items.len(), change.items::get) { TeamChangeItem(it.markId, it.before, it.after, it.group, it.email) },
     gains = teamEffects(change.gains),
     loses = teamEffects(change.loses),
@@ -135,5 +136,6 @@ private fun teamGroupPerson(row: SidecarTeamGroupPersonRow) = TeamGroupPerson(
     memberId = row.memberId,
     me = row.me,
     gone = row.gone,
+    addressId = row.addressId,
     markId = row.markId,
 )

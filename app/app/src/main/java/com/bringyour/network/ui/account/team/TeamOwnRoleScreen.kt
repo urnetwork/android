@@ -41,6 +41,7 @@ import com.bringyour.network.ui.kit.kitTier
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.rememberKitAsked
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 
 /** What the pages of a Team's own role ask for. Only [confirmRights] and [confirmTurnOn] sign. */
@@ -64,6 +65,102 @@ internal interface TeamOwnRoleActions : TeamDraftActions {
 
     fun confirmTurnOn(id: Long) = Unit
     fun closeTurnOn(id: Long) = Unit
+}
+
+/** The page of one of the Team's own roles, or of its rights, over the controller they share. */
+@Composable
+internal fun TeamRoleEditPage(viewModel: TeamViewModel, place: TeamPlace, onBack: () -> Unit) {
+    val page = viewModel.roleEdit
+    val ui = page.shown()
+    val actions = remember(viewModel) {
+        object : TeamOwnRoleActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun name(text: String) {
+                page.controller?.setName(text)
+            }
+
+            override fun forPeople(on: Boolean) {
+                page.controller?.setForPeople(on)
+            }
+
+            override fun forDevices(on: Boolean) {
+                page.controller?.setForDevices(on)
+            }
+
+            override fun rangeSize(size: Long) {
+                page.controller?.setRangeSize(size)
+            }
+
+            override fun right(id: String, on: Boolean) {
+                page.controller?.setRight(id, on)
+            }
+
+            override fun holder(memberId: String, on: Boolean) {
+                page.controller?.setRightHolder(memberId, on)
+            }
+
+            override fun openRights() {
+                page.controller?.openRightsChange()
+            }
+
+            override fun confirmRights(id: Long) {
+                page.controller?.confirmRightsChange(id)
+            }
+
+            override fun closeRights(id: Long) {
+                page.controller?.cancelRightsChange(id)
+            }
+
+            override fun confirmTurnOn(id: Long) {
+                page.controller?.confirmTurnOn(id)
+            }
+
+            override fun closeTurnOn(id: Long) {
+                page.controller?.cancelTurnOn(id)
+                // without a yes there is no role to go on with
+                if (page.controller?.snapshot?.role == null) onBack()
+            }
+
+            override fun discard() {
+                page.controller?.discardDraft()
+            }
+
+            override fun review() {
+                page.controller?.review()
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.closeChange(id)
+            }
+
+            override fun understood(id: Long, on: Boolean) {
+                page.controller?.setChangeUnderstood(id, on)
+            }
+
+            override fun removeCheck(id: Long, key: String) {
+                page.controller?.removeCheck(id, key)
+            }
+
+            override fun dropDeparted(id: Long) {
+                page.controller?.dropDeparted(id)
+            }
+        }
+    }
+    LaunchedEffect(page.holder) { viewModel.roleEditOpened() }
+    val host = viewModel.hostState.now()
+    val review = ui?.change?.takeIf { it.isReview }
+    when {
+        review != null -> TeamRulesReviewFrame(review, actions)
+        place == TeamPlace.Rights -> TeamRightsFrame(ui, host, actions, onBack)
+        else -> TeamOwnRoleFrame(ui, host, actions, onBack)
+    }
 }
 
 // ---------------------------------------------------- the role's access half

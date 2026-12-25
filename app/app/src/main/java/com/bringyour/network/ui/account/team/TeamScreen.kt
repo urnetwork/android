@@ -76,6 +76,7 @@ internal fun TeamScreen(
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
                     TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
+                    TeamPlace.OwnRole, TeamPlace.Rights -> TeamRoleEditPage(viewModel, place, back)
                     TeamPlace.Group -> TeamGroupPage(viewModel, back)
                     TeamPlace.Rules, TeamPlace.Rule, TeamPlace.WaitingChange, TeamPlace.Check -> TeamRulesPage(viewModel, place, onOpenApprovals, back)
                     TeamPlace.SignIn -> TeamSignInPage(viewModel, back)

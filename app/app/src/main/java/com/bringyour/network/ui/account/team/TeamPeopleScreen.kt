@@ -93,12 +93,31 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
                 page.controller?.openRemoval(memberId)
             }
 
+            override fun changeRole(memberId: String) {
+                page.controller?.openRoleChange(memberId)
+            }
+
             override fun confirmRemoval(id: Long) {
                 page.controller?.confirmRemoval(id)
             }
 
             override fun closeRemoval(id: Long) {
                 page.controller?.cancelRemoval(id)
+            }
+        }
+    }
+    val role = remember(viewModel) {
+        object : TeamRoleChangeActions {
+            override fun choose(id: Long, roleId: String) {
+                page.controller?.chooseRole(id, roleId)
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmRoleChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.cancelRoleChange(id)
             }
         }
     }
@@ -110,6 +129,7 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
         TeamPeopleFrame(ui, host, actions, onBack)
     }
     ui?.removal?.let { TeamRemovalSheet(it, actions) }
+    ui?.roleChange?.let { TeamRoleChangeSheet(it, role) }
 }
 
 /** Every person of the Team in its frame, drawn from state alone. */

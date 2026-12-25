@@ -210,6 +210,7 @@ internal fun teamRolesController(controller: SidecarTeamRolesViewController) =
                         key = page.key,
                         row = page.row?.let(::teamRoleRow),
                         manages = page.manages.texts(),
+                        rights = if (page.row?.kindId == KIND_OWN) page.manages.texts() else emptyList(),
                         owners = page.owners.texts(),
                         rules = sdkValues(page.rules.len(), page.rules::get, ::teamRuleRow),
                     )
@@ -217,6 +218,9 @@ internal fun teamRolesController(controller: SidecarTeamRolesViewController) =
                 holderQuery = snapshot.holderQuery,
                 showHolderSearch = snapshot.holders.hasSearch(snapshot.holderQuery),
                 holders = snapshot.holders.toWindow(holders, KitNewest.First, snapshot.version),
+                editReasonId = snapshot.editReasonId,
+                draft = teamDraft(snapshot.draft),
+                change = snapshot.change?.let(::teamRulesChange),
             )
         }
     }
@@ -235,6 +239,10 @@ private fun teamRoleRow(row: SidecarTeamAccessRoleRow) = TeamRoleRow(
     deviceCount = row.deviceCount,
     ruleCount = row.ruleCount,
     rangeId = row.rangeId,
+    range = row.range,
+    rangeSize = row.rangeSize,
+    rangeTaken = row.rangeTaken,
+    markId = row.markId,
 )
 
 internal fun teamRuleRow(row: SidecarTeamAccessRuleRow) = TeamRuleRow(

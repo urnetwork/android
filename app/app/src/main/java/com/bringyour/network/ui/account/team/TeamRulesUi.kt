@@ -322,6 +322,9 @@ internal fun teamRulesController(controller: SidecarTeamRulesViewController) =
                 of = snapshot.role?.let(::teamAccessChoice),
                 rules = snapshot.list.toWindow(rules, KitNewest.First, snapshot.version),
                 waiting = sdkValues(snapshot.waiting.len(), snapshot.waiting::get, ::teamWaitingChange),
+                sign = snapshot.sign?.let {
+                    TeamSignUi(it.id, it.key, it.stateId, it.completes, it.signatureId, it.errorId, it.presenceId)
+                },
                 editReasonId = snapshot.editReasonId,
                 draft = teamDraft(snapshot.draft),
                 editor = snapshot.editor?.let(::teamRuleEditor),
@@ -374,7 +377,9 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     roleId = change.roleId,
     tags = change.tags.texts(),
     compromised = change.compromised,
-    roles = sdkValues(change.roles.len(), change.roles::get) { TeamRoleMove(teamSubject(it.person), it.beforeRoleId, it.afterRoleId) },
+    roles = sdkValues(change.roles.len(), change.roles::get) {
+        TeamRoleMove(teamSubject(it.person), it.beforeRoleId, it.afterRoleId, teamDevices(it.devices), it.addressId)
+    },
     neededBefore = change.neededBefore,
     neededAfter = change.neededAfter,
     signers = sdkValues(change.signers.len(), change.signers::get, ::teamSubject),
@@ -382,6 +387,11 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     neededCount = change.neededCount,
     endsMillis = change.endsMillis,
     recoveryWait = change.recoveryWait,
+    roleName = change.roleName,
+    needsOwner = change.needsOwner,
+    rightsBefore = change.rightsBefore.texts(),
+    rightsAfter = change.rightsAfter.texts(),
+    rights = sdkValues(change.people.len(), change.people::get, ::teamRightsMove),
     reasonId = change.reasonId,
 )
 

@@ -133,6 +133,18 @@ internal fun TeamRulesPage(viewModel: TeamViewModel, place: TeamPlace, onOpenApp
                 page.controller?.openOwnSessions(on)
             }
 
+            override fun openSign(key: String) {
+                page.controller?.openSign(key)
+            }
+
+            override fun confirmSign(id: Long) {
+                page.controller?.confirmSign(id)
+            }
+
+            override fun closeSign(id: Long) {
+                page.controller?.cancelSign(id)
+            }
+
             override fun newRule(request: Boolean) {
                 page.controller?.addRule(if (request) Sdk.SidecarTeamAccessRuleRequest else Sdk.SidecarTeamAccessRuleGrant)
             }
