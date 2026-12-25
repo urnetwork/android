@@ -1839,7 +1839,7 @@
     <string name="burner_outcome_cancelled">Zrušeno. Zpráva nebyla odeslána.</string>
     <string name="burner_outcome_deferred">Další pokus: %1$s.</string>
     <string name="burner_outcome_failed">Na %1$s se nepodařilo odeslat.</string>
-    <string name="burner_outcome_queued">Čeká, až ji odešle některý z vašich počítačů.</string>
+    <string name="burner_outcome_queued">Čeká, až ji odešle jiné z vašich zařízení.</string>
     <string name="burner_outcome_queued_here">Odesílání…</string>
     <string name="burner_outcome_queued_here_size">Odesílání… Nahraje se asi %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Zatím neodesláno. K odeslání je potřeba počítač, na kterém běží ur a je zapnutá pošta.</string>

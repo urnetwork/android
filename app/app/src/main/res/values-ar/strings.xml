@@ -1839,7 +1839,7 @@
     <string name="burner_outcome_cancelled">أُلغيت. لم تُرسل.</string>
     <string name="burner_outcome_deferred">إعادة الإرسال: %1$s.</string>
     <string name="burner_outcome_failed">تعذّر الإرسال إلى %1$s.</string>
-    <string name="burner_outcome_queued">في انتظار أن يرسلها أحد حواسيبك.</string>
+    <string name="burner_outcome_queued">في انتظار أن يرسلها جهاز آخر من أجهزتك.</string>
     <string name="burner_outcome_queued_here">جارٍ الإرسال…</string>
     <string name="burner_outcome_queued_here_size">جارٍ الإرسال… سيُرفع نحو %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">لم تُرسل بعد. يحتاج إرسالها إلى حاسوب يشغّل ur والبريد مفعّل عليه.</string>

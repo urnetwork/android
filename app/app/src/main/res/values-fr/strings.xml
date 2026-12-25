@@ -1839,7 +1839,7 @@
     <string name="burner_outcome_cancelled">Annulé. Il n’a pas été envoyé.</string>
     <string name="burner_outcome_deferred">Nouvel envoi : %1$s.</string>
     <string name="burner_outcome_failed">Impossible d’envoyer à %1$s.</string>
-    <string name="burner_outcome_queued">En attente qu’un de vos ordinateurs l’envoie.</string>
+    <string name="burner_outcome_queued">En attente qu’un autre de vos appareils l’envoie.</string>
     <string name="burner_outcome_queued_here">Envoi en cours…</string>
     <string name="burner_outcome_queued_here_size">Envoi en cours… Environ %1$s à transférer.</string>
     <string name="burner_outcome_queued_needs_computer">Pas encore envoyé. L’envoi nécessite un ordinateur exécutant ur, avec la messagerie activée.</string>

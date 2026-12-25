@@ -1839,7 +1839,7 @@
     <string name="burner_outcome_cancelled">취소했습니다. 보내지 않았습니다.</string>
     <string name="burner_outcome_deferred">다시 보내는 시각: %1$s</string>
     <string name="burner_outcome_failed">%1$s(으)로 보내지 못했습니다.</string>
-    <string name="burner_outcome_queued">내 컴퓨터 중 하나가 보내기를 기다리는 중입니다.</string>
+    <string name="burner_outcome_queued">내 다른 기기가 보내기를 기다리는 중입니다.</string>
     <string name="burner_outcome_queued_here">보내는 중…</string>
     <string name="burner_outcome_queued_here_size">보내는 중… 약 %1$s를 업로드합니다.</string>
     <string name="burner_outcome_queued_needs_computer">아직 보내지 못했습니다. 보내려면 ur을 실행하고 메일을 켠 컴퓨터가 필요합니다.</string>

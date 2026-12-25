@@ -1883,7 +1883,7 @@
     <string name="burner_outcome_cancelled">Canceled. It wasn’t sent.</string>
     <string name="burner_outcome_deferred">Sending again at %1$s.</string>
     <string name="burner_outcome_failed">Couldn’t send to %1$s.</string>
-    <string name="burner_outcome_queued">Waiting for one of your computers to send it.</string>
+    <string name="burner_outcome_queued">Waiting for another of your devices to send it.</string>
     <string name="burner_outcome_queued_here">Sending…</string>
     <string name="burner_outcome_queued_here_size">Sending… About %1$s to upload.</string>
     <string name="burner_outcome_queued_needs_computer">Not sent yet. Sending it needs a computer running ur, with mail turned on.</string>

@@ -1839,7 +1839,7 @@
     <string name="burner_outcome_cancelled">Đã hủy. Thư không được gửi.</string>
     <string name="burner_outcome_deferred">Sẽ gửi lại lúc %1$s.</string>
     <string name="burner_outcome_failed">Không gửi được đến %1$s.</string>
-    <string name="burner_outcome_queued">Đang chờ một trong các máy tính của bạn gửi.</string>
+    <string name="burner_outcome_queued">Đang chờ một thiết bị khác của bạn gửi.</string>
     <string name="burner_outcome_queued_here">Đang gửi…</string>
     <string name="burner_outcome_queued_here_size">Đang gửi… Sẽ tải lên khoảng %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Chưa gửi. Để gửi cần một máy tính đang chạy ur và đã bật thư.</string>
