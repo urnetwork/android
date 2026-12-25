@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">Tous les forfaits incluent routage IP, terminaison TLS, domaines personnalisés, messagerie et environnements connectés.</string>
     <string name="compute_tier_suggest">Garder votre messagerie active en continu et utiliser de plus grands modèles</string>
     <string name="compute_tier_switch">Le changement écrit %1$s jetons pour %2$s. La lecture du cache actuel coûte %3$s. Part en cache · %4$s</string>
-    <string name="compute_tier_team">Team partage un solde pour la messagerie, le stockage et la recherche et paie à l’usage.</string>
+    <string name="compute_tier_team">Team partage un solde pour la messagerie, la recherche et le stockage au-delà de ce qui est inclus, et paie à l’usage.</string>
     <string name="compute_tier_why">Les modèles distants et votre enclave de messagerie nécessitent du calcul.</string>
     <string name="compute_window_all">Depuis le début</string>
     <string name="compute_window_days">%1$s – %2$s, jours UTC</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Votre propre %1$s</string>
     <string name="model_tiers_company_own_device">Modèles locaux</string>
     <string name="model_tiers_company_plan">Votre forfait %1$s</string>
-    <string name="model_tiers_company_region">%1$s est désactivé dans l’EEE et au Royaume-Uni, car nous ne savons pas à qui appartiennent ses machines. Le propriétaire de votre réseau peut l’autoriser.</string>
+    <string name="model_tiers_company_region">%1$s n’est pas encore disponible pour votre réseau, car nous ne savons pas à qui appartiennent ses machines. Le propriétaire de votre réseau peut l’autoriser.</string>
     <string name="model_tiers_company_search">Recherche web par %1$s</string>
     <string name="model_tiers_enclave_off">Son niveau de confidentialité est désactivé, elle ne reçoit donc aucun nouveau travail.</string>
     <string name="model_tiers_last">Au moins un reste activé.</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">Économisez %1$d %%</string>
     <string name="plan_simultaneous">%1$d en cours en même temps</string>
     <string name="plan_steer">Guider</string>
+    <string name="plan_storage_beyond">Ce qui dépasse est payé avec les crédits de calcul.</string>
+    <string name="plan_storage_included">%1$s de stockage chez URnetwork</string>
+    <string name="plan_storage_pro">%1$s de stockage chez URnetwork, une fois le vôtre déplacé là-bas. Sur vos propres appareils, il est gratuit et sans limite.</string>
+    <string name="plan_storage_seat">%1$s de stockage chez URnetwork pour chaque place, partagé par l’équipe</string>
     <string name="plan_terms_first_year_price">%1$s la première année, puis %2$s/an. Annulable à tout moment.</string>
     <string name="plan_terms_yearly_billed_today">%1$s facturés aujourd’hui, puis chaque année. Annulable à tout moment.</string>
     <string name="plan_unanswered">Sans réponse</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Les programmes qui l’utilisent ne fonctionneront plus avec cette équipe.</string>
     <string name="team_oauth_clients">Clients OAuth</string>
     <string name="team_one_owner_advice">Cette équipe n’a qu’un seul propriétaire. S’il perd ses appareils et n’a pas de clé de récupération, personne ne pourra en nommer un nouveau. Nommez aussi une deuxième personne propriétaire.</string>
+    <string name="team_own_keys">Clés de fournisseur personnelles des membres</string>
+    <string name="team_own_keys_about">Les membres peuvent utiliser des agents avec une clé de leur propre compte chez un fournisseur. Le fournisseur les facture alors, et non l’équipe.</string>
+    <string name="team_own_keys_elsewhere">Un administrateur peut modifier ce réglage sur un autre appareil.</string>
+    <string name="team_own_keys_off_effect">Un agent qui utilise la clé d’un membre s’arrête avant sa prochaine requête à un modèle. Les membres gardent leurs clés et pourront les réutiliser quand vous réactiverez ce réglage.</string>
+    <string name="team_own_keys_off_title">Empêcher les membres d’utiliser leurs propres clés ?</string>
+    <string name="team_own_keys_some">Les règles de votre équipe n’autorisent que les clés de certains fournisseurs.</string>
+    <string name="team_own_keys_who">Un propriétaire, un administrateur ou un administrateur réseau peut modifier ce réglage.</string>
     <string name="team_own_role_addresses">Place pour %1$s appareils</string>
     <string name="team_own_role_addresses_about">Les appareils de ce rôle reçoivent une adresse de cette plage. Elle ne prouve pas le rôle et ne donne aucun accès.</string>
     <string name="team_own_role_devices">Pour les appareils</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">Retirer des places</string>
     <string name="team_seats_renewal">À partir du %1$s, elles sont facturées avec le forfait.</string>
     <string name="team_seats_stay">Les places retirées restent jusqu’au %1$s. Rien n’est remboursé.</string>
+    <string name="team_seats_storage_less">À partir du %1$s, %2$s de stockage sont inclus. Si vous stockez davantage, le reste est payé avec les crédits de calcul. Sans crédits, les nouveaux e-mails et fichiers ne sont pas acceptés.</string>
     <string name="team_seats_title">Places</string>
     <string name="team_seats_too_few">Nombre minimum de places : %1$d</string>
     <string name="team_seats_too_many">Un forfait ne peut pas avoir autant de places.</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">Vous avez signé. Le changement prendra effet quand assez d’autres administrateurs auront signé aussi.</string>
     <string name="team_standing">Ce réseau est maintenant une équipe. Reconnectez-vous pour voir ses membres et ses réglages.</string>
     <string name="team_storage_first">Une équipe garde ses réglages, ses e-mails, ses sessions et ses fichiers chez URnetwork. Les vôtres sont pour l’instant sur vos propres appareils. Vos réglages sont déplacés d’abord, et vous ne payez rien avant leur arrivée.</string>
+    <string name="team_storage_included">Stockage inclus : %1$s</string>
     <string name="team_switch_effect">Cela vous déconnecte de %1$s sur cet appareil. Vous pourrez y revenir.</string>
     <string name="team_sync">Synchronisation de l’annuaire</string>
     <string name="team_sync_new_token">Créer un nouveau jeton</string>

@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">Все планы включают IP-маршрутизацию, TLS на границе сети, свои домены, почту и подключённые среды.</string>
     <string name="compute_tier_suggest">Пользуйтесь почтой круглосуточно и запускайте более крупные модели</string>
     <string name="compute_tier_switch">При смене модели запись %1$s токенов стоит %2$s. Чтение текущего кэша стоит %3$s. Уже в кэше · %4$s</string>
-    <string name="compute_tier_team">Team использует общий баланс для почты, хранения и поиска с оплатой по факту.</string>
+    <string name="compute_tier_team">Team использует общий баланс для почты, поиска и хранилища сверх включённого, с оплатой по факту.</string>
     <string name="compute_tier_why">Для удалённых моделей и почтового анклава нужны вычислительные ресурсы.</string>
     <string name="compute_window_all">За всё время</string>
     <string name="compute_window_days">%1$s – %2$s, дни по UTC</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Ваш собственный %1$s</string>
     <string name="model_tiers_company_own_device">Локальные модели</string>
     <string name="model_tiers_company_plan">Ваш план %1$s</string>
-    <string name="model_tiers_company_region">%1$s отключено в ЕЭЗ и Великобритании: мы не знаем, кому принадлежат эти машины. Владелец вашей сети может разрешить его.</string>
+    <string name="model_tiers_company_region">%1$s пока недоступно для вашей сети: мы не знаем, кому принадлежат эти машины. Владелец вашей сети может разрешить его.</string>
     <string name="model_tiers_company_search">Поиск в интернете через %1$s</string>
     <string name="model_tiers_enclave_off">Его уровень конфиденциальности отключён, поэтому новой работы он не получает.</string>
     <string name="model_tiers_last">Хотя бы один остаётся включённым.</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">Экономия %1$d%%</string>
     <string name="plan_simultaneous">Одновременно выполняется %1$d</string>
     <string name="plan_steer">Дать указания</string>
+    <string name="plan_storage_beyond">Всё, что сверх этого, оплачивается вычислительными кредитами.</string>
+    <string name="plan_storage_included">%1$s хранилища в URnetwork</string>
+    <string name="plan_storage_pro">%1$s хранилища в URnetwork, когда вы перенесёте туда своё. На ваших собственных устройствах оно бесплатно и без ограничений.</string>
+    <string name="plan_storage_seat">%1$s хранилища в URnetwork на каждое место, общее для команды</string>
     <string name="plan_terms_first_year_price">%1$s за первый год, затем %2$s/год. Отменить можно в любой момент.</string>
     <string name="plan_terms_yearly_billed_today">%1$s списывается сегодня, затем каждый год. Отменить можно в любой момент.</string>
     <string name="plan_unanswered">Без ответа</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Программы, которые его используют, перестанут работать с этой командой.</string>
     <string name="team_oauth_clients">Клиенты OAuth</string>
     <string name="team_one_owner_advice">В этой команде только один владелец. Если он потеряет свои устройства и у него нет ключа восстановления, никто не сможет назначить нового. Сделайте владельцем ещё одного человека.</string>
+    <string name="team_own_keys">Собственные ключи провайдеров участников</string>
+    <string name="team_own_keys_about">Участники могут запускать агентов с ключом из собственного аккаунта у провайдера. Тогда провайдер выставляет счёт им, а не команде.</string>
+    <string name="team_own_keys_elsewhere">Администратор может изменить это на другом устройстве.</string>
+    <string name="team_own_keys_off_effect">Агент, который работает с ключом участника, остановится перед следующим запросом к модели. Ключи остаются у участников, и ими снова можно будет пользоваться, когда вы это включите.</string>
+    <string name="team_own_keys_off_title">Запретить участникам использовать собственные ключи?</string>
+    <string name="team_own_keys_some">Правила вашей команды разрешают ключи только некоторых провайдеров.</string>
+    <string name="team_own_keys_who">Это может изменить владелец, администратор или администратор сети.</string>
     <string name="team_own_role_addresses">Место для устройств: %1$s</string>
     <string name="team_own_role_addresses_about">Устройства с этой ролью получают адрес из этого диапазона. Он не доказывает роль и не даёт доступа.</string>
     <string name="team_own_role_devices">Для устройств</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">Убрать места</string>
     <string name="team_seats_renewal">С %1$s они оплачиваются вместе с тарифом.</string>
     <string name="team_seats_stay">Убранные места останутся до %1$s. Деньги не возвращаются.</string>
+    <string name="team_seats_storage_less">С %1$s в план входит %2$s хранилища. Если сохранено больше, остальное оплачивается вычислительными кредитами. Без кредитов новая почта и файлы не принимаются.</string>
     <string name="team_seats_title">Места</string>
     <string name="team_seats_too_few">Наименьшее нужное число мест: %1$d</string>
     <string name="team_seats_too_many">В одном тарифе не может быть столько мест.</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">Вы подписали. Изменение вступит в силу, когда подпишет достаточно других администраторов.</string>
     <string name="team_standing">Эта сеть теперь команда. Войдите снова, чтобы увидеть её участников и настройки.</string>
     <string name="team_storage_first">Настройки, почта, сеансы и файлы команды хранятся в URnetwork. Ваши сейчас на ваших собственных устройствах. Сначала переносятся ваши настройки, и до этого вы ничего не платите.</string>
+    <string name="team_storage_included">Хранилище в плане: %1$s</string>
     <string name="team_switch_effect">Вы выйдете из %1$s на этом устройстве. Можно переключиться обратно.</string>
     <string name="team_sync">Синхронизация каталога</string>
     <string name="team_sync_new_token">Создать новый токен</string>

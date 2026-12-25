@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">Όλα τα προγράμματα περιλαμβάνουν δρομολόγηση IP, άκρο TLS, δικούς σας τομείς, αλληλογραφία και συνδεδεμένα περιβάλλοντα.</string>
     <string name="compute_tier_suggest">Διατηρήστε την αλληλογραφία ενεργή όλο το 24ωρο και χρησιμοποιήστε μεγαλύτερα μοντέλα</string>
     <string name="compute_tier_switch">Η αλλαγή γράφει %1$s διακριτικά για %2$s. Η ανάγνωση της τρέχουσας μνήμης κοστίζει %3$s. Έως τώρα στην κρυφή μνήμη · %4$s</string>
-    <string name="compute_tier_team">Το Team μοιράζεται υπόλοιπο για αλληλογραφία, αποθήκευση και αναζήτηση και πληρώνει ανά χρήση.</string>
+    <string name="compute_tier_team">Το Team μοιράζεται υπόλοιπο για αλληλογραφία, αναζήτηση και αποθήκευση πέρα από όση περιλαμβάνεται και πληρώνει ανά χρήση.</string>
     <string name="compute_tier_why">Τα απομακρυσμένα μοντέλα και ο θύλακας αλληλογραφίας χρειάζονται υπολογιστική ισχύ.</string>
     <string name="compute_window_all">Συνολικά</string>
     <string name="compute_window_days">%1$s – %2$s, ημέρες UTC</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Το δικό σας %1$s</string>
     <string name="model_tiers_company_own_device">Τοπικά μοντέλα</string>
     <string name="model_tiers_company_plan">Το πρόγραμμά σας %1$s</string>
-    <string name="model_tiers_company_region">Το %1$s είναι ανενεργό στον ΕΟΧ και στο Ηνωμένο Βασίλειο, γιατί δεν γνωρίζουμε σε ποιον ανήκουν τα μηχανήματά του. Ο κάτοχος του δικτύου σας μπορεί να το επιτρέψει.</string>
+    <string name="model_tiers_company_region">Το %1$s δεν είναι ακόμη διαθέσιμο για το δίκτυό σας, γιατί δεν γνωρίζουμε σε ποιον ανήκουν τα μηχανήματά του. Ο κάτοχος του δικτύου σας μπορεί να το επιτρέψει.</string>
     <string name="model_tiers_company_search">Αναζήτηση στον ιστό από %1$s</string>
     <string name="model_tiers_enclave_off">Το επίπεδο απορρήτου του είναι ανενεργό, οπότε δεν λαμβάνει νέα εργασία.</string>
     <string name="model_tiers_last">Τουλάχιστον ένα μένει ενεργό.</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">Εξοικονόμηση %1$d%%</string>
     <string name="plan_simultaneous">Εκτελούνται ταυτόχρονα %1$d</string>
     <string name="plan_steer">Καθοδήγηση</string>
+    <string name="plan_storage_beyond">Ό,τι είναι πάνω από αυτό πληρώνεται από τις μονάδες υπολογισμού.</string>
+    <string name="plan_storage_included">%1$s χώρου αποθήκευσης στο URnetwork</string>
+    <string name="plan_storage_pro">%1$s χώρου αποθήκευσης στο URnetwork, μόλις μεταφέρετε εκεί τον δικό σας. Στις δικές σας συσκευές είναι δωρεάν και χωρίς όριο.</string>
+    <string name="plan_storage_seat">%1$s χώρου αποθήκευσης στο URnetwork για κάθε θέση, κοινός για όλη την ομάδα</string>
     <string name="plan_terms_first_year_price">%1$s για τον πρώτο χρόνο, μετά %2$s/έτος. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_terms_yearly_billed_today">%1$s χρεώνονται σήμερα, μετά κάθε χρόνο. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_unanswered">Χωρίς απάντηση</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Τα προγράμματα που το χρησιμοποιούν σταματούν να λειτουργούν με αυτή την ομάδα.</string>
     <string name="team_oauth_clients">Πελάτες OAuth</string>
     <string name="team_one_owner_advice">Η ομάδα έχει μόνο έναν ιδιοκτήτη. Αν χάσει τις συσκευές του και δεν έχει κλειδί ανάκτησης, κανείς δεν μπορεί να ορίσει νέο ιδιοκτήτη. Ορίστε και δεύτερο άτομο ως ιδιοκτήτη.</string>
+    <string name="team_own_keys">Κλειδιά παρόχων των ίδιων των μελών</string>
+    <string name="team_own_keys_about">Τα μέλη μπορούν να εκτελούν πράκτορες με κλειδί από τον δικό τους λογαριασμό σε έναν πάροχο. Ο πάροχος χρεώνει τότε εκείνα και όχι την ομάδα.</string>
+    <string name="team_own_keys_elsewhere">Ένας διαχειριστής μπορεί να το αλλάξει σε άλλη συσκευή.</string>
+    <string name="team_own_keys_off_effect">Ένας πράκτορας που εκτελείται με κλειδί μέλους σταματά πριν από το επόμενο αίτημά του σε μοντέλο. Τα μέλη κρατούν τα κλειδιά τους και μπορούν να τα χρησιμοποιήσουν ξανά μόλις το ενεργοποιήσετε.</string>
+    <string name="team_own_keys_off_title">Να μην μπορούν πλέον τα μέλη να χρησιμοποιούν δικά τους κλειδιά;</string>
+    <string name="team_own_keys_some">Οι κανόνες της ομάδας σας επιτρέπουν κλειδιά μόνο ορισμένων παρόχων.</string>
+    <string name="team_own_keys_who">Αυτό μπορεί να το αλλάξει ιδιοκτήτης, διαχειριστής ή διαχειριστής δικτύου.</string>
     <string name="team_own_role_addresses">Χώρος για %1$s συσκευές</string>
     <string name="team_own_role_addresses_about">Οι συσκευές με αυτόν τον ρόλο παίρνουν διεύθυνση από αυτό το εύρος. Δεν αποδεικνύει τον ρόλο και δεν δίνει πρόσβαση.</string>
     <string name="team_own_role_devices">Για συσκευές</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">Αφαίρεση θέσεων</string>
     <string name="team_seats_renewal">Από %1$s χρεώνονται μαζί με το πρόγραμμα.</string>
     <string name="team_seats_stay">Οι θέσεις που αφαιρείτε μένουν μέχρι %1$s. Δεν γίνεται επιστροφή χρημάτων.</string>
+    <string name="team_seats_storage_less">Από %1$s περιλαμβάνονται %2$s χώρου αποθήκευσης. Αν είναι αποθηκευμένα περισσότερα, τα υπόλοιπα πληρώνονται από τις μονάδες υπολογισμού. Χωρίς μονάδες, νέα μηνύματα και αρχεία δεν γίνονται δεκτά.</string>
     <string name="team_seats_title">Θέσεις</string>
     <string name="team_seats_too_few">Λιγότερες απαιτούμενες θέσεις: %1$d</string>
     <string name="team_seats_too_many">Ένα πρόγραμμα δεν μπορεί να έχει τόσες θέσεις.</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">Το υπογράψατε. Ισχύει μόλις υπογράψουν και αρκετοί άλλοι διαχειριστές.</string>
     <string name="team_standing">Αυτό το δίκτυο είναι πλέον ομάδα. Συνδεθείτε ξανά για να δείτε τα άτομα και τις ρυθμίσεις του.</string>
     <string name="team_storage_first">Μια ομάδα έχει τις ρυθμίσεις, τα μηνύματα, τις συνεδρίες και τα αρχεία της στο URnetwork. Τα δικά σας βρίσκονται τώρα στις δικές σας συσκευές. Πρώτα μετακινούνται οι ρυθμίσεις σας, και δεν πληρώνετε τίποτα πριν φτάσουν.</string>
+    <string name="team_storage_included">Χώρος αποθήκευσης που περιλαμβάνεται: %1$s</string>
     <string name="team_switch_effect">Έτσι αποσυνδέεστε από το %1$s σε αυτή τη συσκευή. Μπορείτε να επιστρέψετε.</string>
     <string name="team_sync">Συγχρονισμός καταλόγου</string>
     <string name="team_sync_new_token">Δημιουργία νέου διακριτικού</string>

@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">所有套餐均包含 IP 路由、TLS 边缘、自定义域名、邮件和已连接的运行环境。</string>
     <string name="compute_tier_suggest">全天运行邮件服务并使用更大的模型</string>
     <string name="compute_tier_switch">切换后写入 %1$s 个词元需要 %2$s。读取当前缓存需要 %3$s。已缓存 · %4$s</string>
-    <string name="compute_tier_team">Team 共享邮件、存储和搜索余额，按用量付费。</string>
+    <string name="compute_tier_team">Team 共享邮件、搜索以及超出包含量的存储余额，按用量付费。</string>
     <string name="compute_tier_why">远程模型和邮件安全区需要计算资源。</string>
     <string name="compute_window_all">全部时间</string>
     <string name="compute_window_days">%1$s – %2$s（UTC 日期）</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">你自己的 %1$s</string>
     <string name="model_tiers_company_own_device">本地模型</string>
     <string name="model_tiers_company_plan">你的 %1$s 套餐</string>
-    <string name="model_tiers_company_region">由于我们不知道 %1$s 的机器归谁所有，它在欧洲经济区和英国已关闭。你网络的所有者可以允许使用。</string>
+    <string name="model_tiers_company_region">由于我们不知道 %1$s 的机器归谁所有，它暂时不能用于你的网络。你网络的所有者可以允许使用。</string>
     <string name="model_tiers_company_search">%1$s 提供的网页搜索</string>
     <string name="model_tiers_enclave_off">其隐私级别已关闭，因此不会收到新工作。</string>
     <string name="model_tiers_last">至少保留一个开启。</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">省 %1$d%%</string>
     <string name="plan_simultaneous">%1$d 项同时运行</string>
     <string name="plan_steer">发送指示</string>
+    <string name="plan_storage_beyond">超出部分从计算点数中支付。</string>
+    <string name="plan_storage_included">%1$s URnetwork 存储空间</string>
+    <string name="plan_storage_pro">将你的存储移到 URnetwork 后，可使用 %1$s 存储空间。放在你自己的设备上则免费，且没有上限。</string>
+    <string name="plan_storage_seat">每个席位 %1$s URnetwork 存储空间，由团队共用</string>
     <string name="plan_terms_first_year_price">首年 %1$s，之后 %2$s/年。可随时取消。</string>
     <string name="plan_terms_yearly_billed_today">今天收取 %1$s，之后每年收取。可随时取消。</string>
     <string name="plan_unanswered">未回答</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">使用它的程序将无法再用于此团队。</string>
     <string name="team_oauth_clients">OAuth 客户端</string>
     <string name="team_one_owner_advice">此团队只有一位所有者。如果该所有者丢失了设备且没有恢复密钥，就没有人能指定新的所有者。请将另一个人也设为所有者。</string>
+    <string name="team_own_keys">成员自己的提供商密钥</string>
+    <string name="team_own_keys_about">成员可以用自己在提供商处的账户密钥运行智能体。此时提供商向成员本人收费，而不是向团队收费。</string>
+    <string name="team_own_keys_elsewhere">管理员可以在其他设备上更改此设置。</string>
+    <string name="team_own_keys_off_effect">使用成员密钥运行的智能体会在向模型发出下一次请求之前停止。成员仍保留自己的密钥，重新开启后可以继续使用。</string>
+    <string name="team_own_keys_off_title">停止让成员使用自己的密钥？</string>
+    <string name="team_own_keys_some">你的团队规则只允许使用部分提供商的密钥。</string>
+    <string name="team_own_keys_who">所有者、管理员或网络管理员可以更改此设置。</string>
     <string name="team_own_role_addresses">可容纳 %1$s 台设备</string>
     <string name="team_own_role_addresses_about">此角色的设备会从此范围获得地址。地址不能证明角色，也不授予任何访问权限。</string>
     <string name="team_own_role_devices">适用于设备</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">减少席位</string>
     <string name="team_seats_renewal">从 %1$s 起与套餐一起收费。</string>
     <string name="team_seats_stay">减少的席位保留到 %1$s。不退款。</string>
+    <string name="team_seats_storage_less">自 %1$s 起，包含 %2$s 存储空间。如果存储的内容更多，其余部分从计算点数中支付。没有点数时，不再接收新的邮件和文件。</string>
     <string name="team_seats_title">席位</string>
     <string name="team_seats_too_few">最少需要的席位数：%1$d</string>
     <string name="team_seats_too_many">超过了一个套餐可拥有的席位数。</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">你已签名。等足够多的其他管理员也签名后生效。</string>
     <string name="team_standing">此网络现在是团队。请重新登录以查看其成员和设置。</string>
     <string name="team_storage_first">团队的设置、邮件、会话和文件都放在 URnetwork。你的目前在你自己的设备上。先移动你的设置，在它们到达之前，你无需支付任何费用。</string>
+    <string name="team_storage_included">包含的存储空间：%1$s</string>
     <string name="team_switch_effect">这会在此设备上退出 %1$s。你可以再切换回来。</string>
     <string name="team_sync">目录同步</string>
     <string name="team_sync_new_token">创建新令牌</string>
