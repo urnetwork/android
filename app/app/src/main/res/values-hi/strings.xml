@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">अब इंतज़ार नहीं</string>
     <string name="bot_run_approval_elsewhere">अपने किसी दूसरे डिवाइस पर, प्रेज़ेंस की से, या ur approve से फ़ैसला करें। तब तक रन रुका रहता है।</string>
     <string name="bot_run_approval_title">मंज़ूरी चाहिए</string>
+    <string name="bot_run_approval_unsent">आपने जवाब दे दिया है, लेकिन आपका जवाब अभी भेजा नहीं गया है</string>
     <string name="bot_run_approve">मंज़ूर करें</string>
     <string name="bot_run_approved">मंज़ूर किया गया</string>
     <string name="bot_run_approved_auto">इस डिवाइस की जाँच ने अपने-आप मंज़ूर किया</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">लॉग में पहले का स्थान (वैकल्पिक)</string>
     <string name="other_device_inactive">निष्क्रिय</string>
     <string name="other_device_key">पंजीकृत कुंजी</string>
-    <string name="other_device_lose">इस डिवाइस के साथ खो सकता है</string>
     <string name="other_device_last_held">यह डिवाइस आखिरी बार आपके पास कब था?</string>
     <string name="other_device_live">सक्रिय</string>
+    <string name="other_device_lose">इस डिवाइस के साथ खो सकता है</string>
     <string name="other_device_lost">यह खो गया है</string>
     <string name="other_device_lost_effect">डिवाइस को कुछ नया नहीं मिलेगा और वह आपकी ओर से कोई काम नहीं कर सकेगा। पहले से डाउनलोड किया गया डेटा उसके पास रहेगा।</string>
     <string name="other_device_no_presence">मौजूदगी की जाँच नहीं होगी। पंजीकृत कुंजियाँ बनी रहेंगी।</string>

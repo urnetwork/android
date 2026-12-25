@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">لم يعد في الانتظار</string>
     <string name="bot_run_approval_elsewhere">اتخذ القرار على جهاز آخر من أجهزتك، أو بمفتاح حضور، أو باستخدام ur approve. ينتظر التشغيل حتى ذلك الحين.</string>
     <string name="bot_run_approval_title">مطلوب الموافقة</string>
+    <string name="bot_run_approval_unsent">لقد أجبت، لكن إجابتك لم تُرسل بعد</string>
     <string name="bot_run_approve">موافقة</string>
     <string name="bot_run_approved">تمت الموافقة</string>
     <string name="bot_run_approved_auto">تمت الموافقة تلقائيًا بواسطة فحص هذا الجهاز</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">موضع سابق في السجل (اختياري)</string>
     <string name="other_device_inactive">غير نشط</string>
     <string name="other_device_key">مفتاح مسجّل</string>
-    <string name="other_device_lose">قد يُفقد مع هذا الجهاز</string>
     <string name="other_device_last_held">متى كان هذا الجهاز بحوزتك آخر مرة؟</string>
     <string name="other_device_live">نشط</string>
+    <string name="other_device_lose">قد يُفقد مع هذا الجهاز</string>
     <string name="other_device_lost">فقدت الجهاز</string>
     <string name="other_device_lost_effect">لن يتلقى الجهاز أي شيء جديد ولن يتمكن من التصرف نيابة عنك. وسيحتفظ بما نزّله سابقًا.</string>
     <string name="other_device_no_presence">لا يلزم إثبات الحضور. تبقى المفاتيح المسجلة سارية.</string>

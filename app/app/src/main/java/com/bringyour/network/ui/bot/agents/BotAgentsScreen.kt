@@ -78,6 +78,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.bot.BotApprovalUnsent
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -642,6 +643,7 @@ private fun BotApprovalItem(
                     Text(stringResource(R.string.delivery_review_dont_send))
                 }
             }
+            if (approval.answerUnsent) BotApprovalUnsent()
             if (openDelivery != null) {
                 TextButton(enabled = !busy, onClick = { openDelivery(review.run) }) {
                     Text(stringResource(R.string.delivery_review_open))
@@ -678,6 +680,7 @@ private fun BotApprovalItem(
                 Text(stringResource(id = R.string.bot_run_deny), color = TextMuted)
             }
         }
+        if (approval.answerUnsent) BotApprovalUnsent()
         if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = TextMuted)
     }
 }

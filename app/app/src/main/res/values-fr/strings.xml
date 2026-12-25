@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">N’est plus en attente</string>
     <string name="bot_run_approval_elsewhere">Décidez sur un autre de vos appareils, avec une clé de présence ou avec ur approve. L’exécution attend jusque-là.</string>
     <string name="bot_run_approval_title">Approbation requise</string>
+    <string name="bot_run_approval_unsent">Vous avez répondu, mais votre réponse n’a pas encore été envoyée</string>
     <string name="bot_run_approve">Approuver</string>
     <string name="bot_run_approved">Approuvé</string>
     <string name="bot_run_approved_auto">Approuvé automatiquement par la vérification de cet appareil</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">Position antérieure dans le journal (facultatif)</string>
     <string name="other_device_inactive">Inactif</string>
     <string name="other_device_key">Clé enregistrée</string>
-    <string name="other_device_lose">Peut être perdu avec cet appareil</string>
     <string name="other_device_last_held">Quand avez-vous eu cet appareil pour la dernière fois ?</string>
     <string name="other_device_live">Actif</string>
+    <string name="other_device_lose">Peut être perdu avec cet appareil</string>
     <string name="other_device_lost">Je l’ai perdu</string>
     <string name="other_device_lost_effect">L’appareil ne recevra plus rien et ne pourra plus agir en votre nom. Il conserve ce qu’il a déjà téléchargé.</string>
     <string name="other_device_no_presence">Aucune vérification de présence. Les clés enregistrées restent valides.</string>

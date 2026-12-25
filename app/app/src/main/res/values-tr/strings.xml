@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Artık beklemiyor</string>
     <string name="bot_run_approval_elsewhere">Diğer cihazlarınızdan birinde, bir varlık anahtarıyla ya da ur approve ile karar verin. Çalıştırma o zamana kadar bekler.</string>
     <string name="bot_run_approval_title">Onay gerekiyor</string>
+    <string name="bot_run_approval_unsent">Yanıtladınız, ancak yanıtınız henüz gönderilmedi</string>
     <string name="bot_run_approve">Onayla</string>
     <string name="bot_run_approved">Onaylandı</string>
     <string name="bot_run_approved_auto">Bu cihazın denetimi tarafından otomatik olarak onaylandı</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">Günlükte daha eski bir konum (isteğe bağlı)</string>
     <string name="other_device_inactive">Etkin değil</string>
     <string name="other_device_key">Kayıtlı anahtar</string>
-    <string name="other_device_lose">Bu cihazla birlikte kaybolabilir</string>
     <string name="other_device_last_held">Bu cihaz en son ne zaman elinizdeydi?</string>
     <string name="other_device_live">Etkin</string>
+    <string name="other_device_lose">Bu cihazla birlikte kaybolabilir</string>
     <string name="other_device_lost">Cihazımı kaybettim</string>
     <string name="other_device_lost_effect">Cihaz yeni veri alamaz ve adınıza işlem yapamaz. Önceden indirdiği veriler cihazda kalır.</string>
     <string name="other_device_no_presence">Fiziksel varlık doğrulanmaz. Kayıtlı anahtarlar geçerliliğini korur.</string>

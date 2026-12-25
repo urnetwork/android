@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">ไม่ได้รออีกต่อไป</string>
     <string name="bot_run_approval_elsewhere">ตัดสินใจบนอุปกรณ์เครื่องอื่นของคุณ ด้วยคีย์ยืนยันตัวตน หรือด้วย ur approve การทำงานจะรอจนกว่าจะถึงตอนนั้น</string>
     <string name="bot_run_approval_title">ต้องได้รับการอนุมัติ</string>
+    <string name="bot_run_approval_unsent">คุณตอบแล้ว แต่คำตอบของคุณยังไม่ถูกส่ง</string>
     <string name="bot_run_approve">อนุมัติ</string>
     <string name="bot_run_approved">อนุมัติแล้ว</string>
     <string name="bot_run_approved_auto">อนุมัติโดยอัตโนมัติจากการตรวจสอบของอุปกรณ์นี้</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">ตำแหน่งก่อนหน้าในบันทึก (ไม่บังคับ)</string>
     <string name="other_device_inactive">ไม่ได้ใช้งาน</string>
     <string name="other_device_key">คีย์ที่ลงทะเบียน</string>
-    <string name="other_device_lose">อาจสูญหายไปพร้อมกับอุปกรณ์นี้</string>
     <string name="other_device_last_held">คุณมีอุปกรณ์นี้อยู่กับตัวครั้งสุดท้ายเมื่อใด</string>
     <string name="other_device_live">ใช้งานอยู่</string>
+    <string name="other_device_lose">อาจสูญหายไปพร้อมกับอุปกรณ์นี้</string>
     <string name="other_device_lost">อุปกรณ์สูญหาย</string>
     <string name="other_device_lost_effect">อุปกรณ์จะไม่ได้รับข้อมูลใหม่และจะดำเนินการแทนคุณไม่ได้ ข้อมูลที่ดาวน์โหลดแล้วจะยังอยู่ในอุปกรณ์</string>
     <string name="other_device_no_presence">ไม่มีการยืนยันตัวบุคคล คีย์ที่ลงทะเบียนไว้จะยังใช้ได้</string>

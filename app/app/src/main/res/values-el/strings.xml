@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Δεν περιμένει πλέον</string>
     <string name="bot_run_approval_elsewhere">Αποφασίστε σε άλλη συσκευή σας, με κλειδί παρουσίας ή με το ur approve. Η εκτέλεση περιμένει μέχρι τότε.</string>
     <string name="bot_run_approval_title">Απαιτείται έγκριση</string>
+    <string name="bot_run_approval_unsent">Απαντήσατε, αλλά η απάντησή σας δεν έχει σταλεί ακόμη</string>
     <string name="bot_run_approve">Έγκριση</string>
     <string name="bot_run_approved">Εγκρίθηκε</string>
     <string name="bot_run_approved_auto">Εγκρίθηκε αυτόματα από τον έλεγχο αυτής της συσκευής</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">Προγενέστερη θέση στο αρχείο καταγραφής (προαιρετικό)</string>
     <string name="other_device_inactive">Ανενεργή</string>
     <string name="other_device_key">Καταχωρισμένο κλειδί</string>
-    <string name="other_device_lose">Μπορεί να χαθεί μαζί με αυτή τη συσκευή</string>
     <string name="other_device_last_held">Πότε είχατε τελευταία φορά αυτή τη συσκευή;</string>
     <string name="other_device_live">Ενεργή</string>
+    <string name="other_device_lose">Μπορεί να χαθεί μαζί με αυτή τη συσκευή</string>
     <string name="other_device_lost">Χάθηκε</string>
     <string name="other_device_lost_effect">Η συσκευή δεν θα λαμβάνει νέα δεδομένα και δεν θα μπορεί να ενεργεί εκ μέρους σας. Διατηρεί όσα έχει ήδη κατεβάσει.</string>
     <string name="other_device_no_presence">Δεν γίνεται έλεγχος παρουσίας. Τα καταχωρισμένα κλειδιά παραμένουν ενεργά.</string>

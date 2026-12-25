@@ -187,7 +187,7 @@ private class SdkBotAgentsController(
             val decisions = (if (offered == null) listOf() else (0L until offered.len()).mapNotNull { offered.get(it) })
                 .filter { it == DECISION_APPROVE || it == DECISION_DENY }
                 .toSet()
-            if (decisions.isEmpty()) return@mapNotNull null
+            if (decisions.isEmpty() && !item.answerUnsent) return@mapNotNull null
             BotAgentsApproval(
                 approvalId = id,
                 review = review,
@@ -195,6 +195,7 @@ private class SdkBotAgentsController(
                 text = botSanitize(item.text.orEmpty()),
                 raisedMillis = item.raisedMillis.takeIf { 0 < it },
                 decisions = decisions,
+                answerUnsent = item.answerUnsent,
             )
         }
     }
