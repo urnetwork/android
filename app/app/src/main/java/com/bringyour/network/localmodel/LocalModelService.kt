@@ -26,15 +26,18 @@ class LocalModelService : Service() {
         val memoryByteCount = extras.getLong(MEMORY)
         LocalModelServer(
             connect = { received, ended -> AppProcessPipe(input, output, "localmodel-engine", received, ended) },
+            endProcess = ::endProcess,
             openEngine = { Sdk.newSidecarLocalEngine(BuildConfig.LOCAL_ENGINE_LIBRARY, memoryByteCount) },
         ).start()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        // no model is loaded any more. The process would stay, with whatever memory an answer that was cut still holds
-        Process.killProcess(Process.myPid())
+        // the app let go before a model came
+        endProcess()
     }
+
+    private fun endProcess() = Process.killProcess(Process.myPid())
 
     companion object {
         private const val MEMORY = "memory"

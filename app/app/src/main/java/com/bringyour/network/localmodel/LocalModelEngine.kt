@@ -4,13 +4,15 @@ import com.bringyour.sdk.SidecarLocalInferenceHost
 import com.bringyour.sdk.SidecarLocalInferenceListener
 import java.io.IOException
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
 
 /**
  * The sdk's engine for AI models on the phone, in a process of its own (LocalModelService). The VPN runs in the app's
  * process, which so loses nothing when a model takes too much memory or the engine crashes: only the answer ends, and the
- * next one loads the model again. The process is there while a model is loaded, and its memory goes with it.
+ * next one loads the model again. A process has one model, and there is one at a time: letting the model go ends the process,
+ * which frees its memory at once, and only then does [unload] return or another model load.
  *
  * [capabilities] is the sdk's text for this phone. The sdk calls from threads of its own, one request at a time on a model.
  */
@@ -18,6 +20,9 @@ internal class LocalModelEngine(private val capabilities: String, private val co
     private val stateLock = Any()
     private val models = HashMap<Long, Model>()
     private var lastHandle = 0L
+
+    private val linkLock = Any()
+    private var lastLink: Link? = null
 
     override fun capabilities(): String = capabilities
 
@@ -46,9 +51,15 @@ internal class LocalModelEngine(private val capabilities: String, private val co
         synchronized(stateLock) { models[handle] }?.cancel()
     }
 
-    /** At once, also in the middle of an answer. */
+    /** Returns once the model's memory is free, which doesn't take long in the middle of an answer either. */
     override fun unload(handle: Long) {
         synchronized(stateLock) { models.remove(handle) }?.close()
+    }
+
+    // one that a sign-in before this one still has goes first; what holds it lets it go as it closes
+    private fun openLink(path: String, settings: String): Link = synchronized(linkLock) {
+        if (lastLink?.awaitGone() == false) throw IOException(IN_USE)
+        Link(path, settings).also { lastLink = it }
     }
 
     private inner class Model(private val path: String, private val settings: String) {
@@ -60,7 +71,7 @@ internal class LocalModelEngine(private val capabilities: String, private val co
         fun loaded(): Link {
             val link = synchronized(stateLock) {
                 if (closed) throw IOException(LET_GO)
-                link?.takeUnless { it.isEnded } ?: Link(path, settings).also { link = it }
+                link?.takeUnless { it.isEnded } ?: openLink(path, settings).also { link = it }
             }
             link.awaitLoaded()
             return link
@@ -74,7 +85,10 @@ internal class LocalModelEngine(private val capabilities: String, private val co
             synchronized(stateLock) {
                 closed = true
                 link
-            }?.close()
+            }?.run {
+                close()
+                awaitGone()
+            }
         }
     }
 
@@ -89,6 +103,7 @@ internal class LocalModelEngine(private val capabilities: String, private val co
         // the first is the one that runs: a new one can come before the last one's DONE
         private val calls = ArrayDeque<Call>()
         private var ended = false
+        private val gone = CountDownLatch(1)
         private val pipe = connect(::received, ::ended)
 
         init {
@@ -114,6 +129,9 @@ internal class LocalModelEngine(private val capabilities: String, private val co
 
         fun close() = pipe.close()
 
+        /** Whether its process has ended, which the end of the pipe says: a process frees its memory before that. */
+        fun awaitGone(): Boolean = gone.await(GONE_SECONDS, TimeUnit.SECONDS)
+
         private fun received(kind: Int, bytes: ByteArray) {
             when (kind) {
                 LocalModelFrame.LOADED -> loading.complete(Unit)
@@ -134,6 +152,7 @@ internal class LocalModelEngine(private val capabilities: String, private val co
             }
             loading.completeExceptionally(IOException(LOST))
             left.forEach { it.done.completeExceptionally(IOException(LOST)) }
+            gone.countDown()
         }
     }
 
@@ -148,9 +167,11 @@ internal class LocalModelEngine(private val capabilities: String, private val co
 
     private companion object {
         const val LET_GO = "the model was let go"
+        const val IN_USE = "the phone runs another model"
         const val LOST = "the process of the model's engine ended"
 
         // as long as a computer's engine may take (sidecar's EngineLoadTimeout)
         const val LOAD_MINUTES = 5L
+        const val GONE_SECONDS = 5L
     }
 }
