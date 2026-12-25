@@ -51,9 +51,9 @@ internal fun <Handle : Any> deviceClockNotices(
     read: (Handle) -> String,
 ): Flow<DeviceClockNotice?> = open.flatMapLatest { handle ->
     if (handle == null) {
-        flowOf(null)
+        flowOf<DeviceClockNotice?>(null)
     } else {
-        flow {
+        flow<DeviceClockNotice?> {
             while (true) {
                 emit(runCatching { read(handle) }.getOrNull()?.let(::deviceClockNoticeOf))
                 delay(settings.readEvery)
