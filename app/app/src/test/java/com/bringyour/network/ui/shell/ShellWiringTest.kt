@@ -274,6 +274,8 @@ class ShellWiringTest {
         assertTrue(between(host, "openRateUrnetwork = if (sidecarShell) {", "},").contains("navController.navigate(Route.RateUrnetwork)"))
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
+        // that the network needs a newer version (decision 1264) stands over every tab, whichever the gate shows
+        assertTrue(between(host, "Column {", "ShellBarLine(").contains("ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
         // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
