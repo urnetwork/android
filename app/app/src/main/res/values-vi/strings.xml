@@ -5941,8 +5941,10 @@
     <string name="team_webhook_remove_effect">Nhật ký kiểm toán không còn được gửi đến đó.</string>
     <string name="team_webhooks">Webhook</string>
     <string name="templates">Mẫu</string>
+    <string name="templates_adds_skill">Thêm kỹ năng</string>
     <string name="templates_agents">Bản nháp: cách các tác nhân làm việc</string>
     <string name="templates_all_instructions">Đọc tất cả hướng dẫn</string>
+    <string name="templates_always_read">Luôn được đọc</string>
     <string name="templates_baseline">Trạng thái ban đầu</string>
     <string name="templates_beside">Đề xuất riêng</string>
     <string name="templates_branch">Nhánh</string>
@@ -5953,6 +5955,8 @@
     <string name="templates_costs">Tốn hơn mà không có lợi</string>
     <string name="templates_create_enclave">Đang tạo enclave</string>
     <string name="templates_draft_cost">Chi phí bổ sung mỗi lần chạy</string>
+    <string name="templates_draft_description">Bản nháp: phần mô tả</string>
+    <string name="templates_draft_dropped">Chưa đo: một lệnh trong bản nháp bị lỗi ở đây.</string>
     <string name="templates_draft_hint">Chọn mô hình tiên tiến để soạn đề xuất thay đổi quy tắc của bạn.</string>
     <string name="templates_draft_pull">Có một yêu cầu kéo nháp đang mở cho vấn đề này</string>
     <string name="templates_draft_settings">Chỉ thay đổi chế độ cài đặt bản nháp. Lịch của bạn vẫn giữ nguyên và không có tác vụ nào chạy ngay bây giờ.</string>
@@ -5973,6 +5977,7 @@
     <string name="templates_kept">Giữ nguyên</string>
     <string name="templates_languages">Ngôn ngữ</string>
     <string name="templates_margin">Biên dự kiến</string>
+    <string name="templates_measure">Đo quy tắc và kỹ năng</string>
     <string name="templates_measured">Đo trên</string>
     <string name="templates_merged">Đã hợp nhất</string>
     <string name="templates_minimum">Hiệu ứng nhỏ nhất có thể phát hiện</string>
@@ -5986,6 +5991,10 @@
     <string name="templates_no_report">Chưa có đánh giá nào về quy tắc này</string>
     <string name="templates_no_runner">Bạn chưa có enclave để chạy chương trình này.</string>
     <string name="templates_not_useful">Không hữu ích</string>
+    <string name="templates_opened">Được mở trong %1$d trên %2$d lần chạy</string>
+    <string name="templates_opened_clearer">Mô tả rõ hơn có thể giúp ích nhiều hơn</string>
+    <string name="templates_opened_gain">Trong các lần chạy đã mở kỹ năng: %1$s điểm phần trăm</string>
+    <string name="templates_opened_gain_note">Mô hình đã chọn những lần chạy đó, nên con số này không quyết định điều gì.</string>
     <string name="templates_over">Vượt giới hạn</string>
     <string name="templates_parked">Nhánh đang chờ được đọc: chương trình hoặc một tệp đã thay đổi trong lúc đó.</string>
     <string name="templates_pass_all">mọi lần chạy đều đạt ở %1$s tác vụ</string>
@@ -5995,21 +6004,40 @@
     <string name="templates_per_pass">Mỗi tác vụ đã giải quyết</string>
     <string name="templates_proposal">Chỉ để xem xét</string>
     <string name="templates_proposal_only">Chương trình đã thay đổi kể từ đó, nên bản cập nhật này là đề xuất để đọc. Không thể cài đặt.</string>
+    <string name="templates_rarely_opened">Hiếm khi được mở: nội dung chưa được đánh giá</string>
     <string name="templates_record">%1$s trên %2$s mục gần nhất đã sửa và hợp nhất, %3$s không hữu ích</string>
     <string name="templates_removes_rule">Loại bỏ quy tắc</string>
+    <string name="templates_removes_skill">Loại bỏ kỹ năng</string>
     <string name="templates_repo_draft">Bản nháp: nhu cầu của kho này</string>
     <string name="templates_resume">Tiếp tục</string>
     <string name="templates_runner_reviewer">Người đánh giá %1$s</string>
     <string name="templates_runs">Số lần chạy đã đo</string>
     <string name="templates_signed">Từ URnetwork, được ký cùng bản phát hành này</string>
+    <string name="templates_skill_wordings">Có và không có kỹ năng</string>
     <string name="templates_spread">Độ phân tán cách diễn đạt</string>
     <string name="templates_tasks">Tác vụ</string>
+    <string name="templates_teach">Dạy thư viện này cho các tác nhân của bạn</string>
+    <string name="templates_teach_add">Thêm tác vụ của riêng bạn trong %1$s.</string>
+    <string name="templates_teach_asks">Bạn sẽ được hỏi một lần trước khi chi hơn %1$s.</string>
+    <string name="templates_teach_cost">Khoảng %1$s cho %2$d lần chạy</string>
+    <string name="templates_teach_few">Chỉ còn %1$d tác vụ để đo, trong khi cần %2$d. Không có gì chạy và không tốn chi phí nào.</string>
+    <string name="templates_teach_has_skill">Kho đã có kỹ năng cho thư viện này. Hãy đo kỹ năng đó.</string>
+    <string name="templates_teach_library">Thư viện, lệnh hoặc công cụ nội bộ</string>
+    <string name="templates_teach_line">Trước tiên, các tác nhân của bạn thử mà không có trợ giúp. Sau đó một mô hình viết một kỹ năng từ mã nguồn của thư viện và các lần chạy thất bại, rồi kỹ năng đó được đo trên các tác vụ còn lại.</string>
+    <string name="templates_teach_model">Chọn mô hình viết kỹ năng.</string>
+    <string name="templates_teach_not_needed">Các tác nhân của bạn làm được mà không cần kỹ năng, nên không có kỹ năng nào được viết.</string>
+    <string name="templates_teach_not_used">Kho này không dùng thư viện đó.</string>
+    <string name="templates_teach_proposal">Nếu có ích, một yêu cầu kéo sẽ thêm kỹ năng và chờ bạn.</string>
+    <string name="templates_teach_split">Viết từ %1$d tác vụ, đo trên %2$d</string>
+    <string name="templates_teach_tasks">%1$d tác vụ từ các yêu cầu kéo đã hợp nhất có dùng thư viện này, %2$d tác vụ của bạn</string>
     <string name="templates_unavailable">Không có sẵn</string>
     <string name="templates_unsupported">Không hỗ trợ</string>
     <string name="templates_verdict_none">Không phát hiện khác biệt: có thể có ích hoặc gây hại tới %1$d điểm phần trăm</string>
     <string name="templates_verdict_points">%1$s: %2$s điểm phần trăm</string>
+    <string name="templates_with_skill">Khi có kỹ năng</string>
     <string name="templates_within">Trong giới hạn</string>
     <string name="templates_without_rule">Khi không có quy tắc</string>
+    <string name="templates_without_skill">Khi không có kỹ năng</string>
     <string name="templates_wordings">Có và không có quy tắc</string>
     <string name="test_animation">Thử hoạt ảnh</string>
     <string name="thanks_for_building_the_new_internet_with_us">Cảm ơn bạn đã cùng chúng tôi xây dựng internet mới</string>
@@ -6647,6 +6675,9 @@
     </plurals>
     <plurals name="team_roles_rule_count">
         <item quantity="other">%1$d quy tắc</item>
+    </plurals>
+    <plurals name="templates_opened_not_known">
+        <item quantity="other">%1$d lần chạy không để lại bản ghi</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">Tổng số giới thiệu: %1$d</item>

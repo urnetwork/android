@@ -5941,8 +5941,10 @@
     <string name="team_webhook_remove_effect">監査ログはそこに送信されなくなります。</string>
     <string name="team_webhooks">Webhook</string>
     <string name="templates">テンプレート</string>
+    <string name="templates_adds_skill">スキルを追加します</string>
     <string name="templates_agents">下書き：エージェントの作業方法</string>
     <string name="templates_all_instructions">すべての指示を読む</string>
+    <string name="templates_always_read">常に読まれます</string>
     <string name="templates_baseline">ベースライン</string>
     <string name="templates_beside">別途提案</string>
     <string name="templates_branch">ブランチ</string>
@@ -5953,6 +5955,8 @@
     <string name="templates_costs">コストが増え効果はなし</string>
     <string name="templates_create_enclave">エンクレーブを作成中</string>
     <string name="templates_draft_cost">実行ごとの追加費用</string>
+    <string name="templates_draft_description">下書き：説明</string>
+    <string name="templates_draft_dropped">測定していません：下書き内のコマンドがここでは失敗します。</string>
     <string name="templates_draft_hint">ルールの変更案を作成する最先端のモデルを選択してください。</string>
     <string name="templates_draft_pull">この問題の下書きプルリクエストが開いています</string>
     <string name="templates_draft_settings">下書きの設定だけを変更します。スケジュールは変わらず、今すぐ実行されるものはありません。</string>
@@ -5973,6 +5977,7 @@
     <string name="templates_kept">変更なし</string>
     <string name="templates_languages">言語</string>
     <string name="templates_margin">事前に決めた差</string>
+    <string name="templates_measure">ルールとスキルを測定</string>
     <string name="templates_measured">測定対象</string>
     <string name="templates_merged">マージ済み</string>
     <string name="templates_minimum">検出可能な最小効果</string>
@@ -5986,6 +5991,10 @@
     <string name="templates_no_report">このルールの評価はまだありません</string>
     <string name="templates_no_runner">これを実行するエンクレーブがまだありません。</string>
     <string name="templates_not_useful">役に立たない</string>
+    <string name="templates_opened">%2$d 回の実行のうち %1$d 回で開かれました</string>
+    <string name="templates_opened_clearer">説明をわかりやすくするほうが効果的かもしれません</string>
+    <string name="templates_opened_gain">開いた実行では：%1$s ポイント</string>
+    <string name="templates_opened_gain_note">これらの実行はモデルが選んだものなので、この数値で何かが決まることはありません。</string>
     <string name="templates_over">上限超過</string>
     <string name="templates_parked">ブランチは読まれるのを待っています。作業の間にプログラムかファイルが変更されました。</string>
     <string name="templates_pass_all">タスクの %1$s ですべての実行が合格</string>
@@ -5995,21 +6004,40 @@
     <string name="templates_per_pass">解決したタスクあたり</string>
     <string name="templates_proposal">確認のみ</string>
     <string name="templates_proposal_only">その後プログラムが変更されたため、このアップデートは読むための提案です。インストールはできません。</string>
+    <string name="templates_rarely_opened">ほとんど開かれませんでした：本文は評価されていません</string>
     <string name="templates_record">直近 %2$s 件のうち %1$s 件を修正してマージ、%3$s 件は役に立たない</string>
     <string name="templates_removes_rule">ルールを削除します</string>
+    <string name="templates_removes_skill">スキルを削除します</string>
     <string name="templates_repo_draft">下書き：このリポジトリに必要なもの</string>
     <string name="templates_resume">再開</string>
     <string name="templates_runner_reviewer">レビュアー %1$s</string>
     <string name="templates_runs">測定した実行数</string>
     <string name="templates_signed">URnetwork 提供、このリリースと一緒に署名済み</string>
+    <string name="templates_skill_wordings">スキルありとなし</string>
     <string name="templates_spread">表現によるばらつき</string>
     <string name="templates_tasks">タスク</string>
+    <string name="templates_teach">エージェントにこのライブラリを教える</string>
+    <string name="templates_teach_add">%1$s に自分のタスクを追加してください。</string>
+    <string name="templates_teach_asks">%1$s を超えて支出する前に一度だけ確認します。</string>
+    <string name="templates_teach_cost">%2$d 回の実行で約 %1$s</string>
+    <string name="templates_teach_few">測定に使えるタスクは %1$d 件しか残らず、%2$d 件必要です。何も実行されず、費用もかかりません。</string>
+    <string name="templates_teach_has_skill">リポジトリにはすでにこのためのスキルがあります。そのスキルを測定してください。</string>
+    <string name="templates_teach_library">ライブラリ、コマンド、または社内ツール</string>
+    <string name="templates_teach_line">まずエージェントが手助けなしで試します。次に、モデルがライブラリのソースと失敗した実行からスキルを1つ書き、残りのタスクで測定します。</string>
+    <string name="templates_teach_model">スキルを書くモデルを選択してください。</string>
+    <string name="templates_teach_not_needed">エージェントはスキルなしで対応できたため、スキルは作成されませんでした。</string>
+    <string name="templates_teach_not_used">このリポジトリでは使われていません。</string>
+    <string name="templates_teach_proposal">効果があれば、プルリクエストがスキルを追加し、あなたの確認を待ちます。</string>
+    <string name="templates_teach_split">%1$d 件のタスクから作成し、%2$d 件で測定</string>
+    <string name="templates_teach_tasks">これを使うマージ済みプルリクエストから %1$d 件、自分で追加したタスク %2$d 件</string>
     <string name="templates_unavailable">利用できません</string>
     <string name="templates_unsupported">非対応</string>
     <string name="templates_verdict_none">検出できる差なし：最大 %1$d ポイント、役に立つ可能性も悪影響の可能性もあります</string>
     <string name="templates_verdict_points">%1$s: %2$s ポイント</string>
+    <string name="templates_with_skill">スキルあり</string>
     <string name="templates_within">上限以内</string>
     <string name="templates_without_rule">ルールなし</string>
+    <string name="templates_without_skill">スキルなし</string>
     <string name="templates_wordings">ルールありとなし</string>
     <string name="test_animation">アニメーションをテスト</string>
     <string name="thanks_for_building_the_new_internet_with_us">新しいインターネットを私たちと共に構築していただきありがとうございます</string>
@@ -6647,6 +6675,9 @@
     </plurals>
     <plurals name="team_roles_rule_count">
         <item quantity="other">%1$d 件のルール</item>
+    </plurals>
+    <plurals name="templates_opened_not_known">
+        <item quantity="other">%1$d 回の実行で記録が残りませんでした</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">紹介合計: %1$d</item>
