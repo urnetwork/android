@@ -935,7 +935,7 @@ private fun TeamRulesText(title: String, rules: List<String>) {
 }
 
 @Composable
-private fun teamLeftOut(recordId: String): String = stringResource(
+internal fun teamLeftOut(recordId: String): String = stringResource(
     when (recordId) {
         "service_settings" -> R.string.team_rules_left_services
         "versioning_rules" -> R.string.team_rules_left_versions

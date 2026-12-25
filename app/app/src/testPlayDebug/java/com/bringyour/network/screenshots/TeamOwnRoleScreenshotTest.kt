@@ -7,11 +7,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -295,6 +299,30 @@ class TeamOwnRoleScreenshotTest : ScreenshotTest() {
         assertEquals(0, dropped)
         button("Discard").performClick()
         assertEquals(1, dropped)
+    }
+
+    // the field has the saved name again once the draft is gone, and what is typed stands until then
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDiscardedNameIsGoneFromTheField() {
+        val saved = own.copy(name = "Design", draft = TeamDraftUi())
+        val ui = mutableStateOf(saved)
+        val actions = object : TeamOwnRoleActions {
+            override fun name(text: String) {
+                ui.value = saved.copy(name = text, draft = TeamDraftUi(editCount = 1))
+            }
+        }
+        compose.setContent { Window { TeamOwnRoleFrame(ui.value, host, actions, onBack = {}) } }
+        val field = compose.onNode(hasSetTextAction())
+        field.performTextReplacement("Drawing")
+        compose.waitForIdle()
+        button("Discard").performClick()
+        compose.onAllNodes(hasText("Discard") and hasClickAction()).onLast().performClick()
+        compose.waitForIdle()
+        field.assertTextContains("Drawing")
+        ui.value = saved
+        compose.waitForIdle()
+        field.assertTextContains("Design")
     }
 
     // nobody signs before the end was on screen, nor for a right that this app has no name for

@@ -41,6 +41,7 @@ import com.bringyour.network.ui.account.team.TeamGroupAddContent
 import com.bringyour.network.ui.account.team.TeamGroupFrame
 import com.bringyour.network.ui.account.team.TeamGroupPerson
 import com.bringyour.network.ui.account.team.TeamGroupUi
+import com.bringyour.network.ui.account.team.TeamLeftOut
 import com.bringyour.network.ui.account.team.TeamNamedPerson
 import com.bringyour.network.ui.account.team.TeamNewRuleContent
 import com.bringyour.network.ui.account.team.TeamRuleEditActions
@@ -372,6 +373,20 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
         assertEquals(listOf(small.id), saved)
         ui.value = small.copy(canConfirm = false)
         button("Save").assertIsNotEnabled()
+    }
+
+    // what the save drops besides is part of what is agreed to
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theReviewSaysWhatIsLeftOut() {
+        val ui = mutableStateOf(small)
+        compose.setContent { Window { TeamRulesReviewFrame(ui.value, rulesActions) } }
+        compose.onNodeWithText("Left out").assertDoesNotExist()
+        ui.value = small.copy(leftOut = listOf(TeamLeftOut("service_settings", sam)))
+        compose.waitForIdle()
+        compose.onNodeWithText("Left out").assertExists()
+        compose.onNodeWithText("Service settings", substring = true).assertExists()
+        compose.onNodeWithText("These settings aren’t saved again", substring = true).assertExists()
     }
 
     // nobody saves what the page can't say

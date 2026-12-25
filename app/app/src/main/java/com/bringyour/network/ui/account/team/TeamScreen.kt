@@ -146,7 +146,10 @@ private fun TeamOverviewPage(
 
             override fun networks() = viewModel.openFromTeam(TeamPlace.Networks)
 
-            override fun services() = links.openUri(SERVICES_URL)
+            override fun services() {
+                // a device without a browser has nothing to open it with
+                runCatching { links.openUri(SERVICES_URL) }
+            }
 
             override fun deleteTeam() {
                 viewModel.overview.controller?.openDeletion()

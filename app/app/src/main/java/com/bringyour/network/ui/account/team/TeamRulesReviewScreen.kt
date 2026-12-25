@@ -26,6 +26,9 @@ import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
@@ -159,6 +162,8 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
     val people = stringResource(R.string.team_rules_people)
     val repos = stringResource(R.string.team_rules_repos, kitCount(change.repoCount))
     val rules = stringResource(R.string.team_rules_rules)
+    val leftOut = stringResource(R.string.approval_field_left_out)
+    val leftOutWhy = stringResource(R.string.team_rules_left_out)
     return {
         when {
             change.working -> block("reading") { KitSkeleton(4) }
@@ -219,6 +224,16 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
                     }
                 }
                 if (0 < change.repoCount) note(repos, key = "repos")
+                // the save drops what its signer may not sign, whatever the change itself is about
+                if (change.leftOut.isNotEmpty()) {
+                    title(leftOut, key = "title:left-out")
+                    note(leftOutWhy, key = "left-out:why")
+                    block("left-out") {
+                        KitGroup(Modifier.semantics { isSensitiveData = true }) {
+                            KitFacts(change.leftOut.map { KitFact(teamLeftOut(it.recordId), teamSubjectName(it.signer)) })
+                        }
+                    }
+                }
                 if (change.items.isNotEmpty()) {
                     title(rules, key = "title:rules")
                     change.items.forEachIndexed { index, item -> block("item:$index") { TeamChangeItemText(item) } }
