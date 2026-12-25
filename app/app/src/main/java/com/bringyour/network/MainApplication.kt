@@ -50,6 +50,7 @@ import com.bringyour.network.ui.login.toVerifySendError
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
 import com.bringyour.network.ui.shared.viewmodels.pendingSolanaPaymentStore
 import com.bringyour.network.ui.wallet.BittensorBridgeReturns
+import com.bringyour.sdk.CrashReportStore
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.LocalState
 import com.bringyour.sdk.LoginViewController
@@ -648,6 +649,17 @@ class MainApplication : Application(), Configuration.Provider {
 //    private var connectEnabled: Boolean = false
 
     private val mainHandler by lazy(LazyThreadSafetyMode.NONE) { Handler(mainLooper) }
+
+    // the crashes of earlier runs that the user has not answered about,
+    // opened on the startup thread (prepareSdkStartup)
+    @Volatile
+    private var crashReportStore: CrashReportStore? = null
+
+    /** The question after a crash, which the main screen draws. Main thread. */
+    val crashReportPrompt = CrashReportPrompt<NetworkSpace>(
+        post = { work -> mainHandler.post(work) },
+        openControls = { networkSpace, changed -> openCrashReportControls(crashReportStore, networkSpace, changed) },
+    )
 
     /**
      * The VPN start path's binder calls, off the main thread, one at a time in
@@ -1753,7 +1765,7 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * The sdk's own startup, on the startup thread (applicationStartup): the
      * memory profile rate, the log directory (gomobile's load), the earlier
-     * processes' exit reasons, the process memory limit and DNS preset catalog,
+     * processes' crashes and exit reasons, the process memory limit and DNS preset catalog,
      * the network country, the network space manager and the bundled space.
      * It reads and writes nothing the main thread reads before
      * initializeApplicationState: the provider's fields are volatile and the
@@ -1792,6 +1804,12 @@ class MainApplication : Application(), Configuration.Provider {
             Log.i(TAG, "migrated $migratedLogCount pre-upgrade log files into $processLogDir")
         }
 
+        // The crashes an earlier run left there, for the question on the main
+        // screen (CrashReports.kt): before the logs are pointed at the
+        // directory, which empties a large crash file.
+        val crashReports = openCrashReportStore(applicationContext, processLogDir)
+        crashReportStore = crashReports
+
         // gomobile binds Go's `error` return as a checked java exception, and
         // kotlin does not enforce checked exceptions -- so an unguarded call
         // compiles and then propagates out of Application.onCreate as an
@@ -1820,6 +1838,7 @@ class MainApplication : Application(), Configuration.Provider {
         // glog is pointed at its directory, so "send feedback with logs" carries
         // the lines (see ProcessExitDiagnostics).
         logProcessExitReasons(applicationContext, activityManager, diagnosticLog)
+        crashReports?.addNativeCrashes(applicationContext, activityManager)
 
         // Publish the applied limit so DeviceLocal uses the full allowance
         // without exceeding the memory-class clamp on smaller devices.
@@ -2277,6 +2296,8 @@ class MainApplication : Application(), Configuration.Provider {
         // in-app re-engagement keeps its state in the same space, and sends
         // its events on the same queue
         reengage.networkSpaceChanged(networkSpace, clientEventQueue)
+        // the crash question sends on this space's api
+        crashReportPrompt.networkSpaceChanged(networkSpace)
 
         loginVc = Sdk.newLoginViewController(api)
 

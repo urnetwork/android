@@ -750,6 +750,9 @@ private fun MainNavHostContent(
     // region picker; it never changes the region by itself
     CantReachRegionPrompt()
 
+    // after a crash, whether to send its report
+    CrashReportDialog()
+
     planViewModel.changePlanError?.let { changePlanError ->
         FoldSafeAlertDialog(
             onDismissRequest = { planViewModel.setChangePlanError(null) },
