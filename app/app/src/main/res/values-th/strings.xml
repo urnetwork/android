@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">ไม่สามารถเตรียมอุปกรณ์นี้ให้พร้อมเรียกใช้เอเจนต์ได้</string>
     <string name="bot_run_output">ผลลัพธ์</string>
     <string name="bot_run_output_start">ตั้งแต่ต้น</string>
+    <string name="bot_run_pick_model">เลือกโมเดลเพื่อเริ่มต้น</string>
     <string name="bot_run_placeholder">ส่งข้อความถึงเอเจนต์</string>
     <string name="bot_run_private">ส่วนตัว</string>
     <string name="bot_run_problem_reported">รายงานปัญหาแล้ว</string>

@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Toto zařízení se nepodařilo připravit ke spouštění agentů</string>
     <string name="bot_run_output">Výstup</string>
     <string name="bot_run_output_start">Od začátku</string>
+    <string name="bot_run_pick_model">Nejdřív vyberte model.</string>
     <string name="bot_run_placeholder">Napište agentovi</string>
     <string name="bot_run_private">Soukromé</string>
     <string name="bot_run_problem_reported">Nahlášen problém</string>

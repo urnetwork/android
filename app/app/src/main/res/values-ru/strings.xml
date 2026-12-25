@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Не удалось подготовить устройство к запуску агентов</string>
     <string name="bot_run_output">Вывод</string>
     <string name="bot_run_output_start">С начала</string>
+    <string name="bot_run_pick_model">Чтобы начать, выберите модель.</string>
     <string name="bot_run_placeholder">Сообщение агенту</string>
     <string name="bot_run_private">Конфиденциально</string>
     <string name="bot_run_problem_reported">Сообщение о проблеме</string>

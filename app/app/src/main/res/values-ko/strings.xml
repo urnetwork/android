@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">이 기기에서 에이전트를 실행할 준비를 하지 못했습니다</string>
     <string name="bot_run_output">출력</string>
     <string name="bot_run_output_start">처음부터</string>
+    <string name="bot_run_pick_model">시작하려면 모델을 선택하세요.</string>
     <string name="bot_run_placeholder">에이전트에게 메시지 보내기</string>
     <string name="bot_run_private">비공개</string>
     <string name="bot_run_problem_reported">문제가 보고됨</string>

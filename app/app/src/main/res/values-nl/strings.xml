@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Dit apparaat kon niet worden voorbereid om agents uit te voeren</string>
     <string name="bot_run_output">Uitvoer</string>
     <string name="bot_run_output_start">Vanaf het begin</string>
+    <string name="bot_run_pick_model">Kies een model om te beginnen.</string>
     <string name="bot_run_placeholder">Bericht aan de agent</string>
     <string name="bot_run_private">Privé</string>
     <string name="bot_run_problem_reported">Probleem gemeld</string>

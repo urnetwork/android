@@ -1140,6 +1140,7 @@
     <string name="bot_run_open_failed">Δεν ήταν δυνατή η προετοιμασία της συσκευής για την εκτέλεση πρακτόρων</string>
     <string name="bot_run_output">Έξοδος</string>
     <string name="bot_run_output_start">Από την αρχή</string>
+    <string name="bot_run_pick_model">Επιλέξτε ένα μοντέλο για να ξεκινήσετε.</string>
     <string name="bot_run_placeholder">Μήνυμα στον πράκτορα</string>
     <string name="bot_run_private">Ιδιωτικά</string>
     <string name="bot_run_problem_reported">Αναφέρθηκε πρόβλημα</string>
