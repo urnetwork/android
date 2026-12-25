@@ -293,6 +293,16 @@ internal interface StorageController {
     fun pair(action: StoragePairAction, current: () -> Boolean, answer: (StorageAnswer) -> Unit) =
         answer(StorageAnswer.Refused(STORAGE_UNAVAILABLE, ""))
 
+    /**
+     * This device's join of another store of its network, as it stands; [refresh] looks for the stores again. Null where
+     * it could not be read.
+     */
+    fun join(refresh: Boolean, answer: (StorageJoin?) -> Unit) = answer(null)
+
+    /** The person's word on the store [shown], whose number they compared: joined on a match, declined otherwise. */
+    fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean, answer: (StorageAnswer) -> Unit) =
+        answer(StorageAnswer.Refused(STORAGE_UNAVAILABLE, ""))
+
     fun setListener(listener: StorageListener?)
 
     fun close()

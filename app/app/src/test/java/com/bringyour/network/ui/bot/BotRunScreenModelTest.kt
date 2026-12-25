@@ -2,6 +2,9 @@ package com.bringyour.network.ui.bot
 
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.review.ApprovalFile
+import com.bringyour.network.ui.bot.review.ApprovalFiles
+import com.bringyour.network.ui.bot.review.ApprovalFilesShown
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -484,6 +487,26 @@ class BotRunScreenModelTest {
         assertEquals(before, controller.calls)
         assertTrue(model.ui.deciding.isEmpty())
         assertTrue(controller.decisions.isEmpty())
+    }
+
+    @Test
+    fun aMessageWithFilesIsApprovedOnItsCardOnlyOnceEachWasSeenWhole() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"approval_pending","agent":"a1","approvalId":"p1","kind":"support_send","text":"run's text","evidence":[],"tainted":false}""")
+        run()
+        val picture = ApprovalFile(0, "screen.png", 4_000, "bb", inText = false)
+        val files = ApprovalFiles("p1", listOf(picture), withheld = false, ApprovalFilesShown()) { _, answer -> answer(null) }
+        controller.approvalsAsked.removeFirst()(
+            BotRead.Ok(listOf(BotPendingApproval("p1", "request", "the message", setOf("approve", "deny"), files = files))),
+        )
+        run()
+        model.decide("p1", approve = true)
+        assertTrue(model.ui.deciding.isEmpty())
+        assertTrue(controller.decisions.isEmpty())
+        files.showed(picture)
+        model.decide("p1", approve = true)
+        assertEquals("decide p1 approve", controller.calls.last())
     }
 
     @Test

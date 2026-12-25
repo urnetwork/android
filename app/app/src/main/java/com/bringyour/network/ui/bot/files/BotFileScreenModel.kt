@@ -49,6 +49,7 @@ internal interface BotFilePort {
     fun find(query: String, advance: Boolean)
     fun save(choice: String)
     fun export(share: Boolean)
+    fun handOver(path: String, share: Boolean)
     fun back(discard: Boolean)
     fun checkpoint()
 }
@@ -122,6 +123,11 @@ internal class BotFileScreenModel {
     fun find(query: String, advance: Boolean) { active()?.find(query, advance) }
     fun save(choice: BotFileChoice = BotFileChoice.Save) { active()?.save(choice.wire) }
     fun export(share: Boolean) { active()?.export(share) }
+    /** Shares or exports a file the editor can't take, straight from its card. */
+    fun handOver(card: BotFileCard, share: Boolean) {
+        opening = null
+        active()?.handOver(card.path, share)
+    }
     fun back(discard: Boolean = false) {
         opening = null
         active()?.back(discard)

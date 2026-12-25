@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
+import kotlinx.coroutines.delay
 
 /**
  * Account › Storage (ST3): where the network's data lives, the quiet sync
@@ -64,7 +66,8 @@ import com.bringyour.network.ui.theme.URNetworkTheme
  * cache and the held store's format (ST4, StorageCapCard.kt), and a phone
  * island's backup switch (Q-UI-72), over the sdk's Storage(); a controller
  * that answers Coming draws the area's coming state.
- * Island holders can open Paired devices (ST18). Future work includes
+ * Island holders can open Paired devices (ST18) and join the network's store
+ * they found (ST7's first step). Future work includes
  * Export (ST5), Import (ST16), Keep offline, a grace's days and
  * Move now (ST14), and an enclave's countdown (ST17).
  */
@@ -86,6 +89,13 @@ internal fun StorageScreen(
     }
     val model = viewModel.model
     val ui = model.ui
+    // nothing tells of a join's progress, which waits on another device
+    LaunchedEffect(viewModel) {
+        while (true) {
+            delay(STORAGE_JOIN_READ_MILLIS)
+            model.readJoin()
+        }
+    }
     if (ui.view == StorageView.Coming) {
         ComingScreen(area = SidecarArea.STORAGE, onBack = onBack)
         return
@@ -102,6 +112,7 @@ internal fun StorageScreen(
             setCap = model::setCap,
             setCacheCap = model::setCacheCap,
             setFormat = model::setFormat,
+            judgeJoin = model::judgeJoin,
         ),
         onBack = onBack,
     )
@@ -116,7 +127,11 @@ internal class StorageActions(
     val setCap: (Long) -> Unit = {},
     val setCacheCap: (Long) -> Unit = {},
     val setFormat: (StorageFormat, StorageFormat) -> Unit = { _, _ -> },
+    val judgeJoin: (StorageJoinCandidate, Boolean) -> Unit = { _, _ -> },
 )
+
+// how often the screen reads a join again while it shows
+private const val STORAGE_JOIN_READ_MILLIS = 5_000L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -171,6 +186,11 @@ private fun StorageContent(
                 }
                 is StorageView.Ready -> {
                     item { StorageWhereCard(view.state) }
+                    ui.join?.let { join ->
+                        for (candidate in join.shown) {
+                            item { StorageJoinCard(join, candidate, enabled = ui.step == null, judge = actions.judgeJoin) }
+                        }
+                    }
                     item { com.bringyour.network.ui.bot.balance.ComputePlanSummary(storageOnly = true) }
                     storageDevicePart(view.state.status)?.let { part ->
                         item { StorageDevicePartCard(part, ui.step, actions) }

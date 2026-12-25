@@ -79,6 +79,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.bot.BotApprovalUnsent
+import com.bringyour.network.ui.bot.review.ApprovalFilesRows
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -660,18 +661,25 @@ private fun BotApprovalItem(
         host = "",
         tag = if (approval.action.isEmpty()) "" else stringResource(id = R.string.bot_agents_needs_approval),
         when_ = botAgentsAgo(item.atMillis, nowMillis),
-        body = approval.text,
+        // the row shortens a long text, and a message's files are approved only where each was shown whole
+        body = if (approval.files == null) approval.text else "",
         settings = settings,
         // the sdk does not say which agent asks (AN-106), so no agent's avatar
         icon = Icons.Outlined.PendingActions,
     )
+    approval.files?.let { files ->
+        Column(Modifier.padding(start = 42.dp, top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(approval.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+            if (!approval.answerUnsent) ApprovalFilesRows(files)
+        }
+    }
     Row(
         modifier = Modifier.padding(start = 42.dp, top = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (DECISION_APPROVE in approval.decisions) {
-            OutlinedButton(enabled = !busy, onClick = { actions.decide(approval.approvalId, approve = true) }) {
+            OutlinedButton(enabled = !busy && approval.files?.allShown != false, onClick = { actions.decide(approval.approvalId, approve = true) }) {
                 Text(stringResource(id = R.string.bot_run_approve))
             }
         }

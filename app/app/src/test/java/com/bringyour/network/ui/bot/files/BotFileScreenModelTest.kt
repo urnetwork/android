@@ -24,6 +24,8 @@ class BotFileScreenModelTest {
         override fun find(query: String, advance: Boolean) = Unit
         override fun save(choice: String) = Unit
         override fun export(share: Boolean) { exports++ }
+        val handed = mutableListOf<Pair<String, Boolean>>()
+        override fun handOver(path: String, share: Boolean) { handed += path to share }
         override fun back(discard: Boolean) = Unit
         override fun checkpoint() = Unit
     }
@@ -82,6 +84,21 @@ class BotFileScreenModelTest {
         assertEquals(0, window.exports)
         assertTrue(window.closed)
         assertEquals(BotFileUi(), model.ui.value)
+    }
+
+    @Test
+    fun aCardsShareReachesOnlyTheBoundDevice() {
+        val model = BotFileScreenModel()
+        val window = Port()
+        val card = BotFileCard("map.png", "map.png", "", 0, 0, "", "", "", "Can't be edited here yet", emptyList(), handOver = true)
+        model.bind(window)
+        model.handOver(card, share = true)
+        model.handOver(card, share = false)
+        assertEquals(listOf("map.png" to true, "map.png" to false), window.handed)
+        window.live = false
+        model.handOver(card, share = true)
+        assertEquals(2, window.handed.size)
+        assertTrue(window.closed)
     }
 
     @Test

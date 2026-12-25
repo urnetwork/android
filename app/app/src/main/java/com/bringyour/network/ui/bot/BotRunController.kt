@@ -4,6 +4,7 @@ import com.bringyour.network.ui.bot.amplifiers.NewAgentChoices
 
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.bot.models.modelsGlobMatch
+import com.bringyour.network.ui.bot.review.ApprovalFiles
 import com.bringyour.network.ui.bot.review.DeliveryRequest
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -249,6 +250,8 @@ internal data class BotPendingApproval(
     val review: DeliveryRequest? = null,
     // the person answered it on this device and the answer has not gone out yet: it takes no other decision
     val answerUnsent: Boolean = false,
+    // a message to support that names files: approved here only once the person saw each whole
+    val files: ApprovalFiles? = null,
 )
 
 /** A disclosure as Disclosures() has it in the app's language. */

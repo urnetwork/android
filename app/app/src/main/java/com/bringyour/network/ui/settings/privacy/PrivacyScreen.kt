@@ -100,6 +100,7 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             } else {
                 if (displayed.canRegister) PresenceRegistration(displayed) { model.register(displayed) }
                 PrivacyNotices(data.deviceOnly, data.rewritePending, data.rescanPending, data.teamDeliveryPending)
+                PriorCopies(data.caveats)
                 Text(stringResource(R.string.private_redacted), style = MaterialTheme.typography.titleLarge)
                 if (data.listUnavailable) {
                     Text(stringResource(R.string.sidecar_state_unavailable))
@@ -154,7 +155,7 @@ internal fun PresenceRegistration(displayed: PrivateReading, register: () -> Uni
     )
 }
 
-/** A previous recipient, recorded at the time of sending. */
+/** Each previous recipient, recorded at the time of sending: of one value, or of the value just redacted. */
 @Composable
 private fun PriorCopies(list: SidecarPrivacyCaveatList?) {
     if (list == null) return
@@ -299,6 +300,7 @@ internal fun RunPrivacy(
                 }
             }
             if (data.rewritePending) Text(stringResource(R.string.private_copies))
+            PriorCopies(data.caveats)
             Column(Modifier.weight(1f)) { content() }
         }
     }

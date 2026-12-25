@@ -17,8 +17,8 @@ internal sealed interface StorageView {
     data class Ready(val state: StorageState) : StorageView
 }
 
-/** What the person may change here (ST3, ST4). */
-internal enum class StorageAct { BACKUP, CAP, CACHE_CAP, FORMAT, PAIR }
+/** What the person may change here (ST3, ST4), pair (ST18) and join (ST7). */
+internal enum class StorageAct { BACKUP, CAP, CACHE_CAP, FORMAT, PAIR, JOIN }
 
 /** Where one act stands: the screen holds at most one at a time. */
 internal sealed interface StorageStep {
@@ -35,6 +35,8 @@ internal sealed interface StorageStep {
 internal data class StorageUi(
     val view: StorageView = StorageView.Loading,
     val step: StorageStep? = null,
+    // this island's join of the network's store, null while there is none to say anything of
+    val join: StorageJoin? = null,
 )
 
 /**
@@ -56,6 +58,8 @@ internal class StorageScreenModel(
     private var controller: StorageController? = null
     @Volatile private var visible = false
     private var generation = 0L
+    // the screen appeared and has not looked for the network's store since
+    private var joinDue = false
     @Volatile private var actGeneration = 0L
 
     /** Told by Storage(): the state is read again while the screen shows, else at its next appearance. */
@@ -88,6 +92,7 @@ internal class StorageScreenModel(
                 ui = ui.copy(step = null)
             }
             // Drop comparison numbers as the screen leaves the foreground.
+            ui = ui.copy(join = null)
             val state = (ui.view as? StorageView.Ready)?.state
             if (state?.pairingOpen == true || state?.pairings?.isNotEmpty() == true) {
                 ui = ui.copy(view = StorageView.Loading)
@@ -145,6 +150,31 @@ internal class StorageScreenModel(
         }
     }
 
+    /** The join as it stands now, which no listener tells: the screen asks again while it shows one. */
+    fun readJoin(refresh: Boolean = false) {
+        val target = controller ?: return
+        if (!visible || !island()) return
+        val readGeneration = generation
+        target.join(refresh) { answer ->
+            post {
+                if (readGeneration != generation) return@post
+                val joined = answer?.joined == true && ui.join?.joined != true
+                // a read that failed leaves what the person compares on the screen
+                if (answer != null) ui = ui.copy(join = answer)
+                if (joined && visible) appear()
+            }
+        }
+    }
+
+    /** The person's word on the store [shown], only while the screen still shows that number for it. */
+    fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean) {
+        val join = ui.join ?: return
+        if (!visible || ui.step != null || !island() || !shown.comparable || join.candidates.singleOrNull { it.holderId == shown.holderId } != shown) return
+        send(StorageAct.JOIN) { target, answer -> target.judgeJoin(shown, matches, answer) }
+    }
+
+    private fun island(): Boolean = (ui.view as? StorageView.Ready)?.state?.status?.mode == StorageMode.ISLAND
+
     fun refreshPairings() {
         if (visible) controller?.refresh()
     }
@@ -162,6 +192,7 @@ internal class StorageScreenModel(
 
     // a fresh read in the background, and the state as last read at once
     private fun appear() {
+        joinDue = true
         controller?.refresh()
         read()
     }
@@ -179,6 +210,13 @@ internal class StorageScreenModel(
                         is StorageRead.Ready -> StorageView.Ready(answer.state)
                     },
                 )
+                // the network's store in use has none left to join
+                if (!island()) {
+                    ui = ui.copy(join = null)
+                } else if (joinDue) {
+                    joinDue = false
+                    readJoin(refresh = true)
+                }
             }
         }
     }
@@ -199,6 +237,8 @@ internal class StorageScreenModel(
                     },
                 )
                 if (answer == StorageAnswer.Done && visible) read()
+                // a refusal too may have declined the store
+                if (act == StorageAct.JOIN) readJoin()
             }
         }
     }
