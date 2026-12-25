@@ -193,6 +193,7 @@ private fun waitingCodeLine(ui: WaitingUi): (@Composable () -> String)? = when (
         stringResource(R.string.waiting_code_counts_holder, waitingTime(ui.codeAtMillis), waitingDay(ui.codeUntilMillis))
     })
     Sdk.SidecarWaitingCodeAdmin -> ({ stringResource(R.string.waiting_code_admin) })
+    Sdk.SidecarWaitingCodeSignature -> ({ stringResource(R.string.waiting_code_signature) })
     Sdk.SidecarWaitingCodeAgain -> ({ stringResource(R.string.waiting_code_again) })
     Sdk.SidecarWaitingCodeStopped -> ({ stringResource(R.string.waiting_code_stopped) })
     Sdk.SidecarWaitingCodeExpired -> ({ stringResource(R.string.waiting_code_unanswered) })

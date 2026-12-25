@@ -11,6 +11,7 @@ import com.bringyour.sdk.SidecarTeamAccessSubjectList
 import com.bringyour.sdk.SidecarTeamGroupPersonRow
 import com.bringyour.sdk.SidecarTeamGroupSnapshot
 import com.bringyour.sdk.SidecarTeamGroupViewController
+import com.bringyour.sdk.SidecarTeamLeftOutList
 import com.bringyour.sdk.SidecarTeamRuleEditor
 import com.bringyour.sdk.SidecarTeamRulePart
 import com.bringyour.sdk.SidecarTeamRulePartList
@@ -55,6 +56,8 @@ private fun teamParts(parts: SidecarTeamRulePartList) = sdkValues(parts.len(), p
 
 private fun teamRulePart(part: SidecarTeamRulePart) = TeamRulePart(part.text, part.kindId, part.name, part.email, part.gone)
 
+private fun teamRecords(records: SidecarTeamLeftOutList) = sdkValues(records.len(), records::get) { TeamLeftOut(it.recordId, teamSubject(it.signer)) }
+
 private fun teamRuleProblem(problem: SidecarTeamRuleProblem) = TeamRuleProblem(problem.reasonId, problem.fieldId, problem.value, problem.rowKey)
 
 internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi(
@@ -63,7 +66,8 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
     stateId = change.stateId,
     added = change.added.texts(),
     removed = change.removed.texts(),
-    leftOut = sdkValues(change.leftOut.len(), change.leftOut::get) { TeamLeftOut(it.recordId, teamSubject(it.signer)) },
+    pending = teamRecords(change.pending),
+    leftOut = teamRecords(change.leftOut),
     errorId = change.errorId,
     presenceId = change.presenceId,
     items = sdkValues(change.items.len(), change.items::get) { TeamChangeItem(it.markId, it.before, it.after, it.group, it.email) },

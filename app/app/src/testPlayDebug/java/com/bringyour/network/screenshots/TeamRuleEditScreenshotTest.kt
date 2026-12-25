@@ -389,6 +389,29 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("These settings aren’t saved again", substring = true).assertExists()
     }
 
+    // the save also puts in force what somebody else changed: which settings, and whose change it was
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theReviewSaysWhatElseTheSavePutsInForce() {
+        val ui = mutableStateOf(small)
+        compose.setContent { Window { TeamRulesReviewFrame(ui.value, rulesActions) } }
+        compose.onNodeWithText("Saved with this").assertDoesNotExist()
+        for ((record, name) in listOf(
+            Sdk.SidecarTeamRecordServices to "Service settings",
+            Sdk.SidecarTeamRecordVersions to "Rules for earlier versions",
+            Sdk.SidecarTeamRecordPolicy to "Access rules",
+            Sdk.SidecarTeamRecordBridge to "The team’s Bridge addresses",
+            "later" to "Other settings",
+        )) {
+            ui.value = small.copy(pending = listOf(TeamLeftOut(record, sam)))
+            compose.waitForIdle()
+            compose.onNodeWithText("Saved with this").assertExists()
+            compose.onNodeWithText("Saving puts them in force too.", substring = true).assertExists()
+            compose.onNodeWithText(name, substring = true).assertExists()
+            button("Save").assertIsEnabled()
+        }
+    }
+
     // nobody saves what the page can't say
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
