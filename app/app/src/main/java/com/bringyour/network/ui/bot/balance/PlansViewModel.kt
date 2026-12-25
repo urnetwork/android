@@ -60,6 +60,7 @@ internal interface PlanSheetActions {
     fun openSupport()
     fun dismiss()
     fun refresh()
+    fun cancelStart()
     fun open(sheet: String, action: String)
     fun choose(plan: String)
     fun setCredits(credits: Long)
@@ -73,7 +74,6 @@ internal interface PlanSheetActions {
     fun chooseEnclave(enclaveId: String)
     fun searchSellers(search: String)
     fun moreSellers()
-    fun disclosureShown(disclosure: EnclaveDisclosure)
     fun openCloud(indexer: Boolean)
     fun manageRenewal(market: String)
 }
@@ -286,6 +286,7 @@ internal class PlansViewModel @Inject constructor(
         handoffApp?.openPage(url)
     }
 
+    override fun cancelStart() = act { cancelStart() }
     override fun setName(name: String) = act { setEnclaveName(name) }
     override fun setShape(shape: String) = act { setEnclaveShape(shape) }
     override fun chooseSeller(provider: String) = act { chooseSeller(provider) }
@@ -293,7 +294,6 @@ internal class PlansViewModel @Inject constructor(
     override fun chooseEnclave(enclaveId: String) = act { chooseEnclave(enclaveId) }
     override fun searchSellers(search: String) = act { searchSellers(search) }
     override fun moreSellers() = act { moreSellers() }
-    override fun disclosureShown(disclosure: EnclaveDisclosure) = act { disclosureShown(disclosure.id, disclosure.version) }
     override fun openCloud(indexer: Boolean) {
         dismiss()
         cloud(indexer)

@@ -9,6 +9,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitEnd
@@ -67,6 +68,7 @@ internal fun ProviderCards(ui: ProvidersUi, needsYouOnly: Boolean, open: (String
             told.forEach { row ->
                 KitRow(
                     title = row.name,
+                    pill = tierPill(row.tierId),
                     supporting = if (row.question) {
                         stringResource(R.string.overrun_asked, row.name)
                     } else {

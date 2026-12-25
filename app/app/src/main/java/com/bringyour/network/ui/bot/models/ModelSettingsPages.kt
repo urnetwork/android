@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -150,7 +151,11 @@ internal fun ModelAllowed(page: ModelAllowUi, actions: ModelSettingsActions, hos
         rows(page.rows, { it.key }) { row ->
             KitRow(
                 row.name,
-                supporting = modelLines(row.fullNames, kitFacts(row.providerName, if (row.local) stringResource(R.string.picker_free) else row.label)),
+                pill = tierPill(row.tierId),
+                supporting = modelLines(
+                    row.fullNames,
+                    kitFacts(row.providerName, if (row.local) stringResource(R.string.picker_free) else row.label.takeIf { row.tierId.isEmpty() }),
+                ),
                 titleLines = KIT_WHOLE,
                 enabled = !page.saving,
                 selected = row.allowed,

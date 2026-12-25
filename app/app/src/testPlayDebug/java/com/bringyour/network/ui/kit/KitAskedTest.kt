@@ -45,23 +45,16 @@ import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.agents.BotApproval
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
-import com.bringyour.network.ui.bot.attached.BotAttachedActions
-import com.bringyour.network.ui.bot.attached.BotAttachedDisclosure
-import com.bringyour.network.ui.bot.attached.BotAttachedSend
-import com.bringyour.network.ui.bot.attached.BotAttachedSendSheet
-import com.bringyour.network.ui.bot.attached.BotAttachedSession
-import com.bringyour.network.ui.bot.balance.EnclaveDisclosure
-import com.bringyour.network.ui.bot.balance.EnclaveLaunch
-import com.bringyour.network.ui.bot.balance.EnclaveTerms
-import com.bringyour.network.ui.bot.balance.PlanButton
-import com.bringyour.network.ui.bot.balance.PlanSheet
-import com.bringyour.network.ui.bot.balance.PlanSheetActions
-import com.bringyour.network.ui.bot.balance.PlansUi
 import com.bringyour.network.ui.bot.programs.ArchiveActions
 import com.bringyour.network.ui.bot.programs.ArchiveFrame
 import com.bringyour.network.ui.bot.programs.ArchiveUi
 import com.bringyour.network.ui.bot.programs.Proposal
 import com.bringyour.network.ui.bot.programs.ProposalAgent
+import com.bringyour.network.ui.bot.tiers.TierCompanyUi
+import com.bringyour.network.ui.bot.tiers.TierUi
+import com.bringyour.network.ui.bot.tiers.TiersActions
+import com.bringyour.network.ui.bot.tiers.TiersSheet
+import com.bringyour.network.ui.bot.tiers.TiersUi
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
@@ -75,7 +68,6 @@ import com.bringyour.network.ui.settings.approvals.ApprovalsUi
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
-import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -390,66 +382,69 @@ class KitAskedTest : ScreenshotTest() {
         approve.assertIsNotEnabled()
     }
 
-    private var exposed by mutableStateOf((1..60).map { "Exposed $it" })
+    private var companies by mutableStateOf((1..60).map { "Company $it" })
+    private var changed by mutableStateOf("The provider reads what you send.")
 
-    // the real sheet, in its window
-    private fun notice() = compose.setContent {
+    // the real sheet, in its window: who can read the person's work, over the act that waits for it
+    private fun tiers() = compose.setContent {
         URNetworkTheme {
-            BotAttachedSendSheet(
-                BotAttachedSend(
-                    5, "disclosure", session = BotAttachedSession("s1", "Studio", "", "web", "Claude Code"), disclosureShown = KitShown(KitBody.Content),
-                    disclosure = BotAttachedDisclosure("It reads the files of its folder.", exposed, private = listOf("Your other sessions"), asks = "It asks before a command."),
+            TiersSheet(
+                TiersUi(
+                    read = PageRead(KitShown(KitBody.Content)), textVersion = 5, canAccept = true, note = "Mail is read on your own devices.",
+                    tiers = listOf(
+                        TierUi(
+                            "not_private", Sdk.SidecarModelTierNotPrivate, changed, on = true,
+                            companies = companies.map { TierCompanyUi(it, it, Sdk.SidecarModelTierCompanyModel) },
+                        ),
+                    ),
                 ),
-                object : BotAttachedActions {
-                    override fun understand(version: Long) {
-                        decided += "understood $version"
-                    }
-
-                    override fun cancelSend() {
-                        decided += "cancel"
+                object : TiersActions {
+                    override fun accept(textVersion: Long) {
+                        decided += "accepted $textVersion"
                     }
                 },
+                SidecarHostState.Online,
+                onNotNow = { decided += "not now" },
             )
         }
     }
 
-    private val understand get() = compose.onNodeWithText("I understand")
+    private val goOn get() = compose.onNodeWithText("Continue")
 
     @Test
-    fun aLongNoticeIsAcceptedOnlyOnceItsEndWasShown() {
-        notice()
-        understand.assertIsNotEnabled().performClick()
-        compose.onNodeWithText("Cancel").performClick()
-        assertEquals(listOf("cancel"), decided)
+    fun whoCanReadItIsAcceptedOnlyOnceItsEndWasShown() {
+        tiers()
+        goOn.assertIsNotEnabled().performClick()
+        compose.onNodeWithText("Not now").performClick()
+        assertEquals(listOf("not now"), decided)
         more.assertIsDisplayed().performClick()
         more.assertDoesNotExist()
-        compose.onNodeWithText("It asks before a command.").assertIsDisplayed()
-        understand.assertIsEnabled().performClick()
-        assertEquals(listOf("cancel", "understood 5"), decided)
+        compose.onNodeWithText("Mail is read on your own devices.").assertIsDisplayed()
+        goOn.assertIsEnabled().performClick()
+        assertEquals(listOf("not now", "accepted 5"), decided)
         // its text changed while it was open
-        compose.runOnIdle { exposed = exposed + "Your calendar" }
-        understand.assertIsNotEnabled()
-        more.assertIsDisplayed()
+        compose.runOnIdle { changed = "The provider reads and keeps what you send." }
+        goOn.assertIsNotEnabled()
     }
 
     @Test
-    fun aShortNoticeIsAcceptedAtOnce() {
-        exposed = listOf("The task you send")
-        notice()
+    fun aShortPageIsAcceptedAtOnce() {
+        companies = listOf("Parallel")
+        tiers()
         more.assertDoesNotExist()
-        understand.assertIsEnabled()
+        goOn.assertIsEnabled()
     }
 
     // its title scrolls with it, so that something of it is left to read over the buttons
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
-    fun aNoticesEndIsReachedWithTheLargestTextInALowWindow() {
-        notice()
-        understand.assertIsNotEnabled()
+    fun itsEndIsReachedWithTheLargestTextInALowWindow() {
+        tiers()
+        goOn.assertIsNotEnabled()
         more.assertIsDisplayed().performClick()
         more.assertDoesNotExist()
-        compose.onNodeWithText("It asks before a command.").assertIsDisplayed()
-        understand.assertIsEnabled()
+        compose.onNodeWithText("Mail is read on your own devices.").assertIsDisplayed()
+        goOn.assertIsEnabled()
     }
 
     // the ids for support come after it
@@ -533,47 +528,5 @@ class KitAskedTest : ScreenshotTest() {
         assertEquals(listOf("accept 5"), decided)
         compose.runOnIdle { ui = ui.copy(proposal = proposal.copy(version = 6, agents = listOf(writer.copy(instructions = "$long.")))) }
         accept.assertIsNotEnabled()
-    }
-
-    // T3: the terms and the notice of someone else's machine, up to the press that starts it
-    @Test
-    fun anEnclavesTermsAreAcceptedOnlyOnceTheirEndWasShown() {
-        val notice = EnclaveDisclosure(
-            "enclave:hippius", 3, "S1", "Run your mail's index on this machine?", "Someone else holds this machine.",
-            (1..60).map { "What the enclave holds: $it" }, listOf("Your devices' keys"), shown = false,
-        )
-        val launch = EnclaveLaunch(
-            read = kitShown("content", "", false), indexer = true, name = "mail-indexer", shape = "cpu-1",
-            terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
-            disclosure = notice,
-        )
-        var ui by mutableStateOf(
-            PlansUi(
-                sheet = Sdk.SidecarComputeSheetTask, launch = launch,
-                button = PlanButton(Sdk.SidecarComputeActAcknowledge, Sdk.SidecarComputeButtonReady, offerId = "offer-1"),
-            ),
-        )
-        val actions = Proxy.newProxyInstance(PlanSheetActions::class.java.classLoader, arrayOf(PlanSheetActions::class.java)) { self, method, given ->
-            when (method.name) {
-                "next" -> {
-                    decided += "next ${given[0]}"
-                    null
-                }
-                // the sheet keeps its close, and asks whether it is still the same one's
-                "equals" -> self === given[0]
-                "hashCode" -> System.identityHashCode(self)
-                else -> null
-            }
-        } as PlanSheetActions
-        compose.setContent { URNetworkTheme { PlanSheet(ui, actions, webLinks = false) } }
-        understand.assertIsNotEnabled()
-        // the core notes that it was shown, which changes none of its words
-        compose.runOnIdle { ui = ui.copy(launch = launch.copy(disclosure = notice.copy(shown = true))) }
-        more.assertIsDisplayed().performClick()
-        more.assertDoesNotExist()
-        understand.assertIsEnabled().performClick()
-        assertEquals(listOf("next offer-1"), decided)
-        compose.runOnIdle { ui = ui.copy(launch = launch.copy(disclosure = notice)) }
-        understand.assertIsEnabled()
     }
 }

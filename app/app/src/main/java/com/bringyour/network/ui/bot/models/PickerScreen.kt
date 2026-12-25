@@ -22,6 +22,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitPillLine
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowIcon
 import com.bringyour.network.ui.kit.KitScreen
@@ -64,6 +66,8 @@ internal class PickerRoutes(
     val key: ((key: String) -> Unit)? = null,
     // T60
     val providers: (() -> Unit)? = null,
+    // who can read the work, with a switch for each tier
+    val tiers: (() -> Unit)? = null,
     // the review of a task for an open harness, by its offer
     val session: ((String) -> Unit)? = null,
 )
@@ -154,6 +158,15 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
             if (12 < ui.totalCount || ui.query.isNotEmpty()) block("search") { PickerSearch(ui.query, actions::setQuery) }
             models(ui, sections, folds, actions, routes, locale)
             more(ui.more, failed, onMore = actions::loadOlder)
+            if (0 < ui.tiersOffCount) {
+                group("tiers") {
+                    KitRow(
+                        pluralStringResource(R.plurals.model_tiers_off_count, ui.tiersOffCount, ui.tiersOffCount),
+                        end = if (routes.tiers == null) KitEnd.None else KitEnd.Go(),
+                        onClick = routes.tiers,
+                    )
+                }
+            }
             if (ui.canConnectGoogle && routes.google != null) {
                 group("google") {
                     KitRow(
@@ -170,8 +183,7 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
                 rows(ui.searches, { "search:" + it.key }) { SearchRow(it, locale) }
             }
         }
-        // TEE only is told once it is read: off is a claim about who reads the person's work
-        if (runs && !ui.read.isLoading) group("options") { PickerOptions(ui, actions, openMethod) }
+        if (runs) group("options") { PickerOptions(ui, actions, openMethod) }
     }
 }
 
@@ -247,7 +259,8 @@ private fun PickerRow(
                 modelWhyWords(row.whyId).takeIf { why && it != 0 }?.let { stringResource(it) },
                 kitFacts(
                     modelPriceWords(row, locale),
-                    if (row.local) null else row.privacy,
+                    // the pill says who can read it; a core that has none still says it in its own words
+                    if (row.local || row.tierId.isNotEmpty()) null else row.privacy,
                     row.holder,
                     if (row.anySeller) stringResource(R.string.models_any_seller) else null,
                     if (row.labelSigned) null else stringResource(R.string.models_unsigned),
@@ -255,6 +268,7 @@ private fun PickerRow(
                 row.reason.ifEmpty { null },
             ),
             titleLines = KIT_WHOLE,
+            pill = tierPill(row.tierId),
             selected = row.picked,
             enabled = row.canPick || fix != null,
             end = when {
@@ -340,6 +354,7 @@ private fun SessionRow(row: ModelRowUi, session: ModelSessionUi, routes: PickerR
             session.path,
             stringResource(R.string.models_unsigned),
         ),
+        pill = tierPill(row.tierId),
         enabled = open != null,
         end = if (open == null) KitEnd.None else KitEnd.Go(),
         onClick = open?.let { { it(session.offerId) } },
@@ -353,6 +368,7 @@ private fun SearchRow(search: ModelSearchUi, locale: Locale) {
     }
     KitRow(
         title = search.providerName,
+        pill = tierPill(search.tierId),
         supporting = search.disclosure.ifEmpty { null },
         end = if (nanoUsd == null) KitEnd.None else KitEnd.Value(kitMoney(nanoUsd, KitMoney.Exact, locale)),
     )
@@ -368,12 +384,6 @@ private fun PickerOptions(ui: PickerUi, actions: PickerActions, openMethod: () -
             end = KitEnd.Switch(ui.showAll, actions::setShowAll),
         )
     }
-    KitRow(
-        stringResource(R.string.models_tee_only),
-        supporting = stringResource(if (ui.teamTeeOnly) R.string.models_team_tee_floor else R.string.models_tee_only_scope),
-        enabled = ui.canSetTeeOnly && !ui.teamTeeOnly,
-        end = KitEnd.Switch(ui.teeOnly || ui.teamTeeOnly, actions::setTeeOnly),
-    )
     KitRow(stringResource(R.string.picker_method), end = KitEnd.Go(), onClick = openMethod)
 }
 
@@ -382,12 +392,13 @@ private fun PickerOptions(ui: PickerUi, actions: PickerActions, openMethod: () -
 private fun PickerConfirm(review: ModelReviewUi, task: String, actions: PickerActions) {
     KitConfirm(
         title = review.name,
-        body = kitFacts(review.price, review.privacy).orEmpty(),
+        body = kitFacts(review.price, if (review.tierId.isEmpty()) review.privacy else null).orEmpty(),
         confirm = KitAction(stringResource(R.string.picker_use_for, stringResource(modelTaskWords(task)))) {
             actions.confirmPick(review.revision)
         },
         onDismiss = actions::cancelPick,
         extra = {
+            tierPill(review.tierId)?.let { KitPillLine(null, it) }
             review.members.forEach { KitNote(modelMemberWords(it)) }
             if (review.changed) KitMessage(stringResource(R.string.models_changed))
         },

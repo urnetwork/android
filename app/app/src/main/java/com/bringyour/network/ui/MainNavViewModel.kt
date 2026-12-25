@@ -195,6 +195,8 @@ sealed class Route {
     @Serializable object BotModels : Route()
     // T49, from Settings and from the picker
     @Serializable object BotModelSettings : Route()
+    // who can read what a model is given, from Settings > Models and the picker
+    @Serializable object BotModelTiers : Route()
     // better settings for a model, found on this device: from Settings > Models
     @Serializable object BotTuning : Route()
     @Serializable object BotBalance : Route()

@@ -150,6 +150,8 @@ internal fun KitRow(
     // 0 for a title's own: whole beside a switch, else one, and two where the person reads large text
     titleLines: Int = 0,
     titleStyle: TextStyle = KitType.body,
+    // who can read what the row's thing is given, after its title
+    pill: KitPill? = null,
     // what a tap does, to a screen reader, where the title doesn't say it
     onClickLabel: String? = null,
     onClick: (() -> Unit)? = null,
@@ -171,11 +173,11 @@ internal fun KitRow(
         val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
         if (beside == null) {
-            KitRowText(title, titleStyle, lines, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, lines, supporting, supportingLines, supportingExtra, enabled) },
+                start = { KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, enabled) },
                 end = beside,
             )
         }
@@ -207,6 +209,7 @@ private fun KitRowText(
     title: String,
     titleStyle: TextStyle,
     titleLines: Int,
+    pill: KitPill?,
     supporting: String?,
     supportingLines: Int,
     supportingExtra: String?,
@@ -216,17 +219,20 @@ private fun KitRowText(
     Column(modifier) {
         // the supporting line, which says why, keeps its contrast
         val color = if (enabled) TextPrimary else TextMuted
-        if (titleStyle == KitType.command) {
-            KitCodeText(title, color = color)
-        } else {
-            KitText(
-                title,
-                style = titleStyle,
-                color = color,
-                maxLines = if (0 < titleLines) titleLines else kitTitleLines(LocalDensity.current.fontScale),
-                overflow = TextOverflow.Ellipsis,
-            )
+        val name: @Composable () -> Unit = {
+            if (titleStyle == KitType.command) {
+                KitCodeText(title, color = color)
+            } else {
+                KitText(
+                    title,
+                    style = titleStyle,
+                    color = color,
+                    maxLines = if (0 < titleLines) titleLines else kitTitleLines(LocalDensity.current.fontScale),
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
+        if (pill == null) name() else KitPillTitle(pill, title = name)
         // a controller's "" is no second line
         if (!supporting.isNullOrEmpty()) {
             if (supportingExtra.isNullOrEmpty()) {
@@ -434,7 +440,7 @@ internal fun KitNote(text: String, modifier: Modifier = Modifier, tone: KitTone 
 
 /** A label and its value. */
 @Immutable
-internal data class KitFact(val label: String, val value: String, val tone: KitTone? = null)
+internal data class KitFact(val label: String, val value: String, val tone: KitTone? = null, val pill: KitPill? = null)
 
 /**
  * Labels and their values, as one child of a [KitGroup]: the values stand in
@@ -452,7 +458,10 @@ internal fun KitFacts(facts: List<KitFact>, modifier: Modifier = Modifier) {
             KitSplitRow(
                 modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                 start = { KitText(fact.label, KitType.detail, TextMuted) },
-                end = { KitText(fact.value, KitType.detail, fact.tone?.text ?: TextPrimary) },
+                end = {
+                    val color = fact.tone?.text ?: TextPrimary
+                    if (fact.pill == null) KitText(fact.value, KitType.detail, color) else KitPillLine(fact.value, fact.pill, color = color)
+                },
             )
         }
     }

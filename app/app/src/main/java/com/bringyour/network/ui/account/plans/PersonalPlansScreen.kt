@@ -33,6 +33,7 @@ import com.bringyour.network.ui.account.keys.ProviderKeysViewModel
 import com.bringyour.network.ui.account.keys.isOver
 import com.bringyour.network.ui.account.keys.providerKeys
 import com.bringyour.network.ui.account.keys.providerKeysText
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
 import com.bringyour.network.ui.kit.KitButton
@@ -161,6 +162,7 @@ private fun KitColumnScope.planGroup(plan: PersonalPlanUi, ui: PersonalPlansUi, 
         val free = ui.step == null
         KitRow(
             title = plan.name,
+            pill = tierPill(plan.tierId),
             supporting = kitFacts(plan.account.ifEmpty { null }, planStateWords(plan, locale)),
             end = when {
                 ui.step?.plan == plan.key && ui.step.kind == Sdk.SidecarPersonalPlanStepSending -> KitEnd.Busy(stringResource(R.string.loading))

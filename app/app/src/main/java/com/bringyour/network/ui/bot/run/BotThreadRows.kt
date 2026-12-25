@@ -41,6 +41,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
 import com.bringyour.network.ui.bot.programs.waitedWords
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -50,6 +51,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitPillLine
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSpace
@@ -250,8 +252,8 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
                 RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.command)
             }
         }
-        // a search shows what it found only under the words the person accepted it with
-        if (tool.search != null && disclosure != null) SearchResults(tool.search, disclosure, links)
+        // a search shows what it found only with who saw it: its provider and tier, or from an older core the words the person accepted
+        if (tool.search != null && (tool.search.providerName.isNotEmpty() || disclosure != null)) SearchResults(tool.search, disclosure, links)
         if (open && tool.canReadOutput && 0 < tool.omittedLineCount) {
             KitRow(title = stringResource(R.string.bot_agents_show_all), end = KitEnd.Go(), onClick = { links.output(key) })
         }
@@ -334,7 +336,7 @@ private fun diffWords(lines: List<BotThreadDiffLine>, open: Boolean): AnnotatedS
 }
 
 @Composable
-private fun SearchResults(search: BotThreadSearch, disclosure: String, links: BotThreadLinks) {
+private fun SearchResults(search: BotThreadSearch, disclosure: String?, links: BotThreadLinks) {
     search.results.forEach { result ->
         KitRow(
             title = result.title.ifEmpty { result.url },
@@ -345,22 +347,33 @@ private fun SearchResults(search: BotThreadSearch, disclosure: String, links: Bo
         )
     }
     val cost = if (0 < search.nanoUsd) price(search.nanoUsd) else null
-    KitNote(kitFacts(disclosure, cost).orEmpty(), Modifier.padding(vertical = KitSpace.s))
+    val inset = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s)
+    if (search.providerName.isEmpty()) KitNote(kitFacts(disclosure, cost).orEmpty(), inset) else KitPillLine(pageName(search.providerName), tierPill(search.tierId), inset, after = cost)
 }
 
-/** After each answer: how its model was seen, what the answer cost and what the run did. */
+/** After each answer: its model with the tier that the call had, what it cost and what the run did. A tap says who ran it and what was checked. */
 @Composable
 private fun StatusRow(status: BotThreadStatus) {
     val words = kitFacts(
-        status.model,
-        modelSeenWords(status.label),
+        if (pill == null) kitFacts(status.model, checked) else null,
         if (0 < status.nanoUsd) stringResource(R.string.bot_run_cost_answer, price(status.nanoUsd)) else null,
         if (0 < status.runNanoUsd) stringResource(R.string.bot_run_cost_run, price(status.runNanoUsd)) else null,
         if (0 < status.mentorCount) stringResource(R.string.amp_mentor_count, status.mentorCount) else null,
         if (0 < status.mentorNanoUsd) price(status.mentorNanoUsd) else null,
         if (1 < status.attempt) stringResource(R.string.amp_attempt, status.attempt) else null,
     )
-    if (words != null) Text(words, style = KitType.detail, color = TextFaint)
+    val pill = tierPill(status.tierId)
+    val checked = modelSeenWords(status.label)
+    val more = if (pill == null) null else kitFacts(pageName(status.providerName).ifEmpty { null }, status.holder, checked)
+    var open by rememberSaveable { mutableStateOf(false) }
+    if (pill == null) {
+        if (words != null) Text(words, style = KitType.detail, color = TextFaint)
+        return
+    }
+    Column(Modifier.fillMaxWidth().expands(more != null, open) { open = !open }, verticalArrangement = Arrangement.Center) {
+        KitPillLine(status.model, pill, after = words, color = TextFaint)
+        if (open && more != null) Text(more, style = KitType.detail, color = TextFaint)
+    }
 }
 
 /** An approval that was decided, at the place it was asked. The ones that wait stand over the composer. */

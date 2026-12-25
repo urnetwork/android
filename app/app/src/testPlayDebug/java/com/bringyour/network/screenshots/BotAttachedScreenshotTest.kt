@@ -13,7 +13,6 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.attached.BotAttachedActions
 import com.bringyour.network.ui.bot.attached.BotAttachedCards
-import com.bringyour.network.ui.bot.attached.BotAttachedDisclosure
 import com.bringyour.network.ui.bot.attached.BotAttachedPanes
 import com.bringyour.network.ui.bot.attached.BotAttachedPrompt
 import com.bringyour.network.ui.bot.attached.BotAttachedRun
@@ -28,6 +27,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -96,24 +96,10 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun whatTheHarnessSends() = sheet("bot-attached-disclosure-compact", terms)
-
-    // longer than its place, it says so, and its acceptance waits for its end (decision 1156)
-    @Test
-    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
-    fun whatTheHarnessSendsInTheLargestText() = sheet("bot-attached-disclosure-large-font-compact", manyTerms)
-
-    @Test
-    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
-    fun whatTheHarnessSendsInALowWindow() = sheet("bot-attached-disclosure-large-font-compact-height", manyTerms)
-
-    @Test
-    @Config(qualifiers = WindowSizes.COMPACT)
     fun anAnswerIsForThePromptThatWasDrawn() {
         val said = mutableListOf<String>()
         val actions = object : BotAttachedActions {
             override fun answer(run: BotAttachedRun, prompt: BotAttachedPrompt, allow: Boolean) { said += "${run.key} ${prompt.id} $allow" }
-            override fun understand(version: Long) { said += "understand $version" }
         }
         val drawn = mutableStateOf(sample)
         compose.setContent { Window { Cards(drawn.value, actions) } }
@@ -201,27 +187,9 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
     )
 
     private val sessions = listOf(
-        BotAttachedSession("s1", "Studio", "acme/web", "web", "Claude Code", "Claude Opus 5", "high", "Asks before commands"),
+        BotAttachedSession("s1", "Studio", "acme/web", "web", "Claude Code", "Claude Opus 5", "high", "Asks before commands", tierId = Sdk.SidecarModelTierNotPrivate),
         BotAttachedSession("s2", "Laptop", "acme/api", "api", "Claude Code", "Claude Opus 5", "medium", "Asks before commands", busy = true),
     )
 
-    private val choice = BotAttachedSend(4, "choose", task = "Fix the login form", model = "Claude Opus 5", sessions = sessions, sessionCount = 2, disclosureShown = content)
-
-    private val terms = BotAttachedSend(
-        5, "disclosure", task = "Fix the login form", session = sessions[0], disclosureShown = content,
-        disclosure = BotAttachedDisclosure(
-            "Claude Code reads the task and the files of its folder, and sends what it reads to Anthropic.",
-            exposed = listOf("The task you send", "Files in ~/work/web that it opens"), private = listOf("Your other sessions"), asks = "It asks before it runs a command.",
-        ),
-    )
-
-    private val manyTerms = terms.copy(
-        disclosure = terms.disclosure?.copy(
-            exposed = listOf(
-                "The task you send", "Files in ~/work/web that it opens", "The output of the commands it runs", "The names of the branches and the last commits",
-                "The names of the tools and services this session has connected", "The pages it opens on the web and the searches it makes there",
-                "The errors of its tests, with the lines of code that they name",
-            ),
-        ),
-    )
+    private val choice = BotAttachedSend(4, "choose", task = "Fix the login form", model = "Claude Opus 5", sessions = sessions, sessionCount = 2)
 }

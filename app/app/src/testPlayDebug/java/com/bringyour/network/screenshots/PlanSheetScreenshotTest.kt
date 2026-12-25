@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.bot.balance.EnclaveDisclosure
 import com.bringyour.network.ui.bot.balance.EnclaveLaunch
 import com.bringyour.network.ui.bot.balance.EnclaveRow
 import com.bringyour.network.ui.bot.balance.EnclaveTerms
@@ -69,6 +68,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         override fun payAgain(purchaseId: Long) = Unit
         override fun openSupport() = Unit
         override fun dismiss() = Unit
+        override fun cancelStart() = Unit
         override fun refresh() = Unit
         override fun open(sheet: String, action: String) = Unit
         override fun choose(plan: String) = Unit
@@ -82,7 +82,6 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         override fun chooseEnclave(enclaveId: String) = Unit
         override fun searchSellers(search: String) = Unit
         override fun moreSellers() = Unit
-        override fun disclosureShown(disclosure: EnclaveDisclosure) = Unit
         override fun openCloud(indexer: Boolean) = Unit
         override fun manageRenewal(market: String) = Unit
     }
@@ -353,8 +352,8 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         ),
         shapes = listOf("cpu-1"),
         sellers = listOf(
-            SellerRow("cathedral", "cathedral", "Cathedral", "", "us-east", 6_000_000, 0),
-            SellerRow("hippius", "hippius", "Hippius", "S1", "eu-west", 8_000_000, 1_440_000_000),
+            SellerRow("cathedral", "cathedral", "Cathedral", "", "us-east", 6_000_000, 0, tierId = Sdk.SidecarModelTierLight),
+            SellerRow("hippius", "hippius", "Hippius", "S1", "eu-west", 8_000_000, 1_440_000_000, tierId = Sdk.SidecarModelTierLight),
         ),
     )
 
@@ -390,23 +389,6 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         choosing.copy(
             sheet = Sdk.SidecarComputeSheetIndexer, launch = launch,
             button = PlanButton(Sdk.SidecarComputeActReview, Sdk.SidecarComputeButtonOff, Sdk.SidecarComputeReasonChooseSeller),
-        ),
-    )
-
-    @Test
-    fun enclaveReview() = sheet(
-        "enclave-review",
-        choosing.copy(
-            sheet = Sdk.SidecarComputeSheetIndexer,
-            button = PlanButton(Sdk.SidecarComputeActAcknowledge, Sdk.SidecarComputeButtonReady),
-            launch = launch.copy(
-                state = Sdk.SidecarComputeLaunchReview, provider = "hippius",
-                terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
-                disclosure = EnclaveDisclosure(
-                    "enclave:hippius", 3, "S1", "Run your mail's index on this machine?", "Someone else holds this machine.",
-                    listOf("What the enclave holds in memory"), listOf("Your devices' keys"), shown = true,
-                ),
-            ),
         ),
     )
 

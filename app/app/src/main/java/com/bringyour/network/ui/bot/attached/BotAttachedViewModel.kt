@@ -30,9 +30,7 @@ internal interface BotAttachedActions {
     fun cancelSend() = Unit
     fun searchSessions(words: String) = Unit
     fun chooseSession(version: Long, session: BotAttachedSession) = Unit
-    fun understand(version: Long) = Unit
     fun resend(version: Long) = Unit
-    fun retryDisclosure() = Unit
 }
 
 /** The runs in harnesses open on the person's devices (T19 to T22): the sdk's controller, for the person signed in. */
@@ -72,8 +70,6 @@ class BotAttachedViewModel @Inject constructor(host: SidecarHost, access: Sideca
         override fun cancelSend() = controller?.cancelSend() ?: Unit
         override fun searchSessions(words: String) = controller?.searchSessions(words) ?: Unit
         override fun chooseSession(version: Long, session: BotAttachedSession) = controller?.chooseSession(version, session.key) ?: Unit
-        override fun understand(version: Long) = controller?.understand(version) ?: Unit
         override fun resend(version: Long) = controller?.resend(version) ?: Unit
-        override fun retryDisclosure() = controller?.retryDisclosure() ?: Unit
     }
 }

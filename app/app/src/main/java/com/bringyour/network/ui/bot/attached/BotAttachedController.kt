@@ -74,6 +74,8 @@ internal data class BotAttachedRun(
     val sending: String = "",
     val failedReason: String = "",
     val unsentText: String = "",
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 ) : KitRowValue {
     val ended: Boolean get() = state == "finished" || state == "failed" || state == "stopped"
 }
@@ -104,15 +106,11 @@ internal data class BotAttachedSend(
     val hasMore: Boolean = false,
     val harnesses: List<String> = emptyList(),
     val session: BotAttachedSession? = null,
-    // the harness's disclosure, whole; null until it is read
-    val disclosure: BotAttachedDisclosure? = null,
-    val disclosureShown: KitShown,
+    // the page of who can read the work comes first
+    val needsTiers: Boolean = false,
     val failedReason: String = "",
     val canResend: Boolean = false,
 )
-
-@Immutable
-internal data class BotAttachedDisclosure(val summary: String, val exposed: List<String>, val private: List<String>, val asks: String)
 
 @Immutable
 internal data class BotAttachedSession(
@@ -126,6 +124,8 @@ internal data class BotAttachedSession(
     // what it may do without asking, in the harness's words
     val permission: String = "",
     val busy: Boolean = false,
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 /** The sdk's controller of the runs in open harnesses (SidecarAttachedRunsViewController), which decides everything of T19 to T22. */
@@ -191,12 +191,12 @@ internal class SdkBotAttachedController(
         sending = run.sending,
         failedReason = run.failedReason,
         unsentText = run.unsentText,
+        tierId = run.tierId,
     )
 
     private fun send(send: SidecarAttachedSend): BotAttachedSend {
         val sessions = send.sessions
         val harnesses = send.harnesses
-        val read = send.disclosureRead
         return BotAttachedSend(
             version = send.version,
             step = send.step,
@@ -209,23 +209,13 @@ internal class SdkBotAttachedController(
             hasMore = send.hasMore,
             harnesses = sdkValues(harnesses.len(), harnesses::get) { it },
             session = send.session?.let(::session),
-            disclosure = send.disclosure?.let {
-                val exposed = it.exposed
-                val private = it.private
-                BotAttachedDisclosure(
-                    summary = it.summary,
-                    exposed = sdkValues(exposed.len(), exposed::get) { line -> line },
-                    private = sdkValues(private.len(), private::get) { line -> line },
-                    asks = it.asksText,
-                )
-            },
-            disclosureShown = kitShown(read.state, read.stale, read.canRetry),
+            needsTiers = send.needsTiers,
             failedReason = send.failedReason,
             canResend = send.canResend,
         )
     }
 
     private fun session(session: SidecarAttachedSession) = BotAttachedSession(
-        session.key, session.device, session.project, session.session, session.harness, session.modelName, session.effort, session.permission, session.busy,
+        session.key, session.device, session.project, session.session, session.harness, session.modelName, session.effort, session.permission, session.busy, session.tierId,
     )
 }

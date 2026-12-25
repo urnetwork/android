@@ -17,6 +17,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.burner.MailTask
 import com.bringyour.network.ui.burner.ReadPart
 import com.bringyour.network.ui.burner.category.dateText
@@ -30,6 +31,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitPillLine
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
@@ -235,7 +237,6 @@ private fun KitColumnScope.standing(
     if (ui.receiverProblem) block("problem") { KitMessage(stringResource(R.string.burner_indexer_problem), inCard = true) }
     ui.machines.forEach { machine ->
         group("machine:" + machine.enclaveId) { MachineRows(machine, ui, actions, places, onKeeper) }
-        if (machine.disclosure.isNotEmpty()) note(machine.disclosure, key = "disclosure:" + machine.enclaveId)
     }
     title(searchTitle, key = "search-title")
     rows(ui.search, key = { "search:" + it.sidecarId }) { device -> SearchRow(device, ui, actions) }
@@ -255,7 +256,11 @@ private fun MachineRows(
     val locale = LocalConfiguration.current.locales[0]
     KitRow(
         title = name,
-        supporting = kitFacts(machineState(machine), machine.shape, machine.provider, machine.label),
+        pill = tierPill(machine.tierId),
+        supporting = kitFacts(
+            machineState(machine), machine.shape, machine.provider, machine.label.takeIf { machine.tierId.isEmpty() },
+            if (machine.tierOff) stringResource(R.string.model_tiers_enclave_off) else null,
+        ),
         supportingLines = 3,
         end = if (busy) KitEnd.Busy(name) else KitEnd.Menu(machineActions(machine, ui, actions), name),
     )
@@ -426,7 +431,7 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
     }
     val locale = LocalConfiguration.current.locales[0]
     val keeper = ui.search.firstOrNull { it.sidecarId == review.keeperId }?.name
-    val disclosure = ui.machines.firstOrNull { it.provider == review.provider }?.disclosure
+    val tier = tierPill(ui.machines.firstOrNull { it.provider == review.provider }?.tierId.orEmpty())
     val (title, body, confirm) = when (review.kind) {
         Sdk.SidecarMailIndexerStop -> Triple(R.string.burner_indexer_stop, stringResource(R.string.burner_indexer_stop_line), R.string.burner_indexer_stop)
         Sdk.SidecarMailIndexerDelete ->
@@ -449,10 +454,10 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
         confirm = KitAction(stringResource(confirm), danger = danger, enabled = review.canConfirm) { actions.confirm(review.number) },
         onDismiss = actions::closeReview,
         busy = review.task.running || review.number == 0L && review.errorId.isEmpty(),
-        request = listOf(stringResource(title), body, review.name, disclosure.orEmpty()).joinToString("\n"),
+        request = listOf(stringResource(title), body, review.name).joinToString("\n"),
     ) {
         kitFacts(review.name, review.shape, review.provider, review.label)?.let { KitNote(it) }
-        if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on && !disclosure.isNullOrEmpty()) KitNote(disclosure)
+        if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on && tier != null) KitPillLine(null, tier)
         if (0 < review.commitmentNanoUsd) {
             KitNote(stringResource(R.string.burner_indexer_commitment, kitMoney(review.commitmentNanoUsd, KitMoney.Price, locale)))
         }

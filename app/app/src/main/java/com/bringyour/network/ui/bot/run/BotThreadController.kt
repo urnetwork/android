@@ -130,6 +130,9 @@ internal data class BotThreadSearch(
 @Immutable
 internal data class BotThreadSearchResult(val title: String, val url: String, val site: String, val excerpt: String = "")
 
+    val providerName: String = "",
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 @Immutable
 internal data class BotThreadStatus(
     val model: String = "",
@@ -146,6 +149,10 @@ internal data class BotThreadStatus(
 internal data class BotThreadApproval(
     val approvalId: String,
     // the whole of what is approved, unless it is [shortened], which this screen then can't approve
+    // the tier that the call had, a Sdk.SidecarModelTier* value, and who ran it
+    val tierId: String = "",
+    val providerName: String = "",
+    val holder: String = "",
     val text: String,
     val shortened: Boolean = false,
     // the same in the person's language, as far as this build has words for it
@@ -359,7 +366,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
                 val results = search.results
                 BotThreadSearch(
                     sdkValues(results.len(), results::get) { BotThreadSearchResult(it.title, it.url, it.site, it.excerpt) },
-                    search.nanoUsd, search.disclosureId,
+                    search.nanoUsd, search.disclosureId, search.providerName, search.tierId,
                 )
             },
             parkedOutcome = tool.parkedOutcome,
@@ -369,7 +376,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
         )
     }
     row.status?.let {
-        return BotThreadStatus(it.model, it.label, it.nanoUsd, it.runNanoUsd, it.mentorCount, it.mentorNanoUsd, it.attempt)
+        return BotThreadStatus(it.model, it.label, it.nanoUsd, it.runNanoUsd, it.mentorCount, it.mentorNanoUsd, it.attempt, it.tierId, it.providerName, it.holderText)
     }
     row.approval?.let {
         return BotThreadApproval(

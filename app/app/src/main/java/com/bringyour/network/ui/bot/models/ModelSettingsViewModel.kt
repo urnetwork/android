@@ -19,7 +19,6 @@ internal interface ModelSettingsActions {
     fun refresh()
     fun clearError()
     fun setDefaultEffort(name: String, effort: String)
-    fun setTeeOnly(teeOnly: Boolean)
     fun setCacheLonger(mode: String)
 
     fun setResidencyRule(rule: String)
@@ -53,7 +52,6 @@ internal class ModelSettingsViewModel @Inject constructor(access: SidecarSdkAcce
     override fun refresh() = act { refresh() }
     override fun clearError() = act { clearError() }
     override fun setDefaultEffort(name: String, effort: String) = act { setDefault(name, effort) }
-    override fun setTeeOnly(teeOnly: Boolean) = act { setTeeOnly(teeOnly) }
     override fun setCacheLonger(mode: String) = act { setCacheLonger(mode) }
     override fun setResidencyRule(rule: String) = act { setResidencyRule(rule) }
     override fun setResidencyPlace(place: String, on: Boolean) = act { setResidencyPlace(place, on) }

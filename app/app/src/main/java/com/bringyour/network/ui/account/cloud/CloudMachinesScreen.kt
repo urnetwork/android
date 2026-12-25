@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -138,6 +139,7 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
                 if (made.isNotEmpty()) rows(made, key = { it.key }) { machine ->
                     KitRow(
                         title = cloudKind(machine.kindId),
+                        pill = tierPill(machine.tierId),
                         supporting = kitFacts(cloudName(machine.cloudId), machine.regionId, machine.accountName),
                         end = cloudState(machine.stateId),
                         selected = machine.key == ui?.openKey,
@@ -252,7 +254,12 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
             read(shown, words, onRetry = actions::refresh) {
                 if (machine == null) return@read
                 group("state") {
-                    KitRow(title = cloudName(machine.cloudId), end = cloudState(machine.stateId))
+                    KitRow(
+                        title = cloudName(machine.cloudId),
+                        pill = tierPill(machine.tierId),
+                        supporting = if (machine.tierOff) stringResource(R.string.model_tiers_enclave_off) else null,
+                        end = cloudState(machine.stateId),
+                    )
                     KitFacts(cloudFacts(machine, kind = false))
                 }
                 label?.let { note(it, key = "label") }

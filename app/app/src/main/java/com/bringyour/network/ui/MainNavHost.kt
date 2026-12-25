@@ -160,6 +160,7 @@ import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.tuning.TuningScreen
+import com.bringyour.network.ui.bot.tiers.TiersScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -2049,6 +2050,7 @@ fun MainNavContent(
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
                             session = { offer = it },
                         ),
+                            tiers = { navController.navigate(Route.BotModelTiers) },
                         onTask = { navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", it) },
                     )
                     offer?.let { AttachedTask(it) { offer = null } }
@@ -2067,11 +2069,18 @@ fun MainNavContent(
                         },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
                         openTuning = { navController.navigate(Route.BotTuning) },
+                        openTiers = { navController.navigate(Route.BotModelTiers) },
                         openReviewer = { navController.navigate(BotProgramsPage.Reviewer()) },
                     )
                 }
                 composable<Route.BotTuning>(
                     enterTransition = NavigationAnimations.enterTransition(),
+                composable<Route.BotModelTiers>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { TiersScreen(onBack = { navController.popBackStack() }) }
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()

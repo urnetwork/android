@@ -454,6 +454,8 @@ internal data class BotRunRequestOption(
     // of a paid model, for a million tokens of each kind; null for none
     val price: BotRunModelPrice? = null,
     val label: String = option,
+    // of an answer that is a model, a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 @Immutable
@@ -509,6 +511,7 @@ internal class SdkBotRunRequestsController(
                                 if (!it.hasPrice) null else {
                                     BotRunModelPrice(it.model, it.inputNanoUsdPerMillion, it.cachedInputNanoUsdPerMillion, it.outputNanoUsdPerMillion)
                                 },
+                                tierId = it.tierId,
                             )
                         },
                         placeholder = request.placeholder,

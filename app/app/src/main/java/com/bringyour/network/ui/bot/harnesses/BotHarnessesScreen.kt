@@ -22,6 +22,7 @@ import com.bringyour.network.ui.bot.programs.InstalledSkills
 import com.bringyour.network.ui.bot.programs.SkillsUi
 import com.bringyour.network.ui.bot.programs.skillsUi
 import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -208,7 +209,13 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
     val count = row.agents.size
     KitRow(
         title = botHarnessName(row),
-        supporting = harnessDeniedWords(row.deniedBy) ?: if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
+        pill = tierPill(row.tierId),
+        supporting = when {
+            row.deniedBy.isNotEmpty() -> harnessDeniedWords(row.deniedBy)
+            row.tierOff -> stringResource(R.string.model_tiers_enclave_off)
+            count == 0 -> null
+            else -> pluralStringResource(R.plurals.bot_harnesses_agents, count, count)
+        },
         end = when (row.status) {
             "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
             "ready" -> KitEnd.Status(KitDot.Good, stringResource(R.string.remote_harnesses_state_reachable))

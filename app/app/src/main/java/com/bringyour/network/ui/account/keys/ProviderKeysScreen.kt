@@ -13,6 +13,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitChoice
@@ -115,6 +116,7 @@ private fun KeyRow(key: ProviderKeyUi, actions: ProviderKeysActions, locale: Loc
     val state = keyStateWords(key)
     KitRow(
         title = key.name,
+        pill = tierPill(key.tierId),
         supporting = kitFacts(state, keyMonthWords(key, locale)),
         enabled = free,
         end = if (key.canConnect) KitEnd.Act(KitAction(stringResource(R.string.plans_connect), enabled = free) { actions.connect(key.provider) }) else {

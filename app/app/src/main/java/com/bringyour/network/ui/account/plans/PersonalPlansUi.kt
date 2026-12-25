@@ -50,6 +50,8 @@ internal data class PersonalPlanUi(
     val apps: List<PlanAppUi> = emptyList(),
     val appsWarn: Boolean = false,
     val machines: List<PlanMachineUi> = emptyList(),
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 /** Another app on one of the person's computers. Only the switch of this device is turned here. */
@@ -124,6 +126,7 @@ private fun planUi(row: SidecarPersonalPlanRow) = PersonalPlanUi(
     apps = sdkValues(row.apps.len(), row.apps::get) { PlanAppUi(it.key, it.deviceName, it.here, it.harness, it.name, it.allowed) },
     appsWarn = row.appsWarn,
     machines = machinesUi(row.machines),
+    tierId = row.tierId,
 )
 
 private fun machinesUi(rows: SidecarPlanMachineRowList): List<PlanMachineUi> = sdkValues(rows.len(), rows::get, ::machineUi)

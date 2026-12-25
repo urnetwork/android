@@ -23,6 +23,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
 import com.bringyour.network.ui.bot.leftopen.botLeftOpenFailureWords
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -104,6 +105,7 @@ private fun BotAttachedRow(run: BotAttachedRun, selected: Boolean = false, onCli
     KitRow(
         selected = selected,
         title = run.task.ifEmpty { run.session },
+        pill = tierPill(run.tierId),
         supporting = kitFacts(run.device, run.harness, run.tool.takeIf { run.state == "working" }),
         supportingLines = 1,
         end = KitEnd.Status(botAttachedDot(run), botAttachedStateWords(run)),

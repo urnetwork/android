@@ -9,6 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -21,6 +25,8 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
 import com.bringyour.network.ui.bot.review.VerdictText
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
@@ -262,6 +268,8 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
     val failed = request.purpose == Sdk.SidecarRunPurposeModelFailure
     val cause = if (failed) threadFailedWords(request.code) else null
     val title = when {
+        // its model's tier was switched off while it ran
+        request.reason == "tier" -> stringResource(R.string.model_tiers_run_stopped)
         limit -> stringResource(R.string.plan_limit_title, request.plan)
         ofKey -> keyStopWords(request)
         failed && request.model.isNotEmpty() -> stringResource(R.string.bot_run_model_stopped, pageName(request.model))
@@ -297,6 +305,7 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                         KitRow(
                             // an answer is chosen by its words, and a paid model by its price
                             title = choiceWords(option),
+                            pill = tierPill(option.tierId),
                             titleLines = KIT_WHOLE,
                             enabled = enabled,
                             end = KitEnd.Go(),
@@ -333,6 +342,15 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 ),
                 body = listOfNotNull(body, stringResource(R.string.bot_run_notice_asks)).joinToString("\n\n"),
             )
+            // the run waits for the tiers' page, which its own session opens by itself
+            Sdk.SidecarRunRequestModelTiers -> {
+                var reading by rememberSaveable(request.key) { mutableStateOf(false) }
+                KitAttention(
+                    stringResource(R.string.model_tiers_waits),
+                    actions = listOf(KitAction(stringResource(R.string.model_tiers_see)) { reading = true }) + if (request.canCancel) listOf(cancel) else emptyList(),
+                )
+                if (reading) TiersOverAct(onNotNow = { reading = false }, onAccepted = { reading = false })
+            }
             // a connection is made on its own page, and one this build does not know is answered elsewhere
             else -> KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
         }

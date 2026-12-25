@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitAction
@@ -79,11 +80,13 @@ internal const val COMPUTE_WEB_PAGE = "https://ur.io/app/account/compute"
 @Composable
 internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean) {
     if (ui.sheet.isEmpty()) return
-    // an enclave's terms and its notice, up to the press that starts it
+    if (ui.launch?.needsTiers == true) {
+        TiersOverAct(onNotNow = actions::cancelStart)
+        return
+    }
+    // an enclave's terms, up to the press that starts it
     val launch = ui.launch?.takeIf { it.terms != null && it.state != Sdk.SidecarComputeLaunchStarted }
-    // that it was shown is no part of what it says
-    val disclosure = launch?.disclosure?.copy(shown = false)
-    val asked = if (launch == null) null else rememberKitAsked(remember(launch.terms, disclosure) { "${launch.terms}\n$disclosure" })
+    val asked = if (launch == null) null else rememberKitAsked(remember(launch.terms) { launch.terms.toString() })
     KitSheet(
         title = planSheetTitle(ui),
         onDismiss = actions::dismiss,
@@ -220,7 +223,7 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions, read: Boolean = tr
             return@Column
         }
         if (button.act.isNotEmpty()) {
-            val accepts = button.act == Sdk.SidecarComputeActAcknowledge || button.act == Sdk.SidecarComputeActStart
+            val accepts = button.act == Sdk.SidecarComputeActStart
             KitButton(
                 KitAction(planButtonWords(ui), enabled = button.ready && (read || !accepts)) { actions.next(button.offerId) },
                 KitWeight.Primary,
@@ -322,7 +325,6 @@ private fun planButtonWords(ui: PlansUi): String {
             Sdk.SidecarComputeActPage -> R.string.compute_pay_open_page
             Sdk.SidecarComputeActRetry -> R.string.retry
             Sdk.SidecarComputeActReview -> R.string.continue_txt
-            Sdk.SidecarComputeActAcknowledge -> R.string.bot_run_understand
             Sdk.SidecarComputeActStart -> R.string.compute_launch_start
             else -> R.string.continue_txt
         },

@@ -186,7 +186,8 @@ internal data class EnclaveLaunch(
     val shapes: List<String> = emptyList(),
     val sellers: List<SellerRow> = emptyList(),
     val terms: EnclaveTerms? = null,
-    val disclosure: EnclaveDisclosure? = null,
+    // the page of who can read the work comes first
+    val needsTiers: Boolean = false,
 )
 
 @Immutable
@@ -197,6 +198,9 @@ internal data class EnclaveRow(
     val chosen: Boolean,
     val reservedUntilMillis: Long = 0,
     val reserveLeftNanoUsd: Long = 0,
+    // a Sdk.SidecarModelTier* value, and that it is switched off, so that the enclave gets no new work
+    val tierId: String = "",
+    val tierOff: Boolean = false,
 )
 
 @Immutable
@@ -213,6 +217,9 @@ internal data class SellerRow(
     val cloud: String = "",
     val cloudHolder: String = "",
     val cloudLine: String = "",
+    val tierId: String = "",
+    // the person or the network turned its tier off: nothing can be started there
+    val tierOff: Boolean = false,
 )
 
 @Immutable
@@ -229,18 +236,7 @@ internal data class EnclaveTerms(
     val reserve: Boolean,
     val reserveNanoUsd: Long,
     val restart: Boolean,
-)
-
-@Immutable
-internal data class EnclaveDisclosure(
-    val id: String,
-    val version: Long,
-    val label: String,
-    val asks: String,
-    val summary: String,
-    val exposed: List<String>,
-    val private: List<String>,
-    val shown: Boolean,
+    val tierId: String = "",
 )
 
 /** What the controller asks the app to do. */
@@ -336,7 +332,7 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
     sellerCount = launch.sellerCount,
     enclaves = List(snapshot.enclaves.len().toInt()) { i ->
         snapshot.enclaves.get(i.toLong()).let {
-            EnclaveRow(it.enclaveId, it.name, it.running, it.chosen, it.reservedUntilMillis, it.reserveLeftNanoUsd)
+            EnclaveRow(it.enclaveId, it.name, it.running, it.chosen, it.reservedUntilMillis, it.reserveLeftNanoUsd, it.tierId, it.tierOff)
         }
     },
     shapes = strings(snapshot.shapes),
@@ -345,6 +341,7 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
             SellerRow(
                 key = it.key, provider = it.provider, name = it.providerName, label = it.label, regionClaim = it.regionClaim,
                 hourNanoUsd = it.hourNanoUsd, moreNanoUsd = it.moreNanoUsd, chosen = it.chosen, cloud = it.cloud, cloudHolder = it.cloudHolder, cloudLine = it.cloudLine,
+                tierId = it.tierId, tierOff = it.tierOff,
             )
         }
     },
@@ -352,12 +349,10 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
         EnclaveTerms(
             name = it.name, indexer = it.role == INDEXER, shape = it.shape, provider = it.provider, providerName = it.providerName,
             label = it.label, regionClaim = it.regionClaim, egress = it.egress, hourNanoUsd = it.hourNanoUsd, reserve = it.reserve,
-            reserveNanoUsd = it.reserveNanoUsd, restart = it.restart,
+            reserveNanoUsd = it.reserveNanoUsd, restart = it.restart, tierId = it.tierId,
         )
     },
-    disclosure = launch.disclosure?.let {
-        EnclaveDisclosure(it.id, it.version, it.label, it.asks, it.summary, strings(it.exposedLines), strings(it.privateLines), it.shown)
-    },
+    needsTiers = launch.needsTiers,
 )
 
 private fun planRows(rows: SidecarComputePlanRowList): List<PlanRow> = List(rows.len().toInt()) { i ->

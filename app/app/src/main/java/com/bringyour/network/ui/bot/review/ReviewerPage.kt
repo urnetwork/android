@@ -1,7 +1,9 @@
 package com.bringyour.network.ui.bot.review
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
@@ -13,12 +15,15 @@ import com.bringyour.network.ui.bot.programs.reviewAsks
 import com.bringyour.network.ui.bot.programs.reviewProblemWords
 import com.bringyour.network.ui.bot.programs.toUi
 import com.bringyour.network.ui.bot.programs.untrusted
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitPillLine
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -45,7 +50,7 @@ internal data class ReviewerUi(
 internal data class ReviewerChoice(val on: Boolean, val model: String)
 
 @Immutable
-internal data class ReviewerQuote(val choice: ReviewerChoice, val summary: String, val checkNanoUsd: Long, val label: String)
+internal data class ReviewerQuote(val choice: ReviewerChoice, val summary: String, val checkNanoUsd: Long, val label: String, val tierId: String = "")
 
 internal fun reviewerController(controller: SidecarReviewerViewController) = object : KitController<SidecarReviewerSnapshot, ReviewerUi> {
     override val viewController = controller
@@ -58,7 +63,7 @@ internal fun reviewerController(controller: SidecarReviewerViewController) = obj
         read = snapshot.read.toPage(),
         choice = snapshot.choice?.let { ReviewerChoice(it.on, it.model) },
         terms = snapshot.terms?.let {
-            ReviewerQuote(ReviewerChoice(it.choice.on, it.choice.model), it.summary, it.checkNanoUsd, it.label)
+            ReviewerQuote(ReviewerChoice(it.choice.on, it.choice.model), it.summary, it.checkNanoUsd, it.label, it.tierId)
         },
         review = snapshot.review.toUi(),
         acceptedModel = snapshot.acceptedModel,
@@ -140,7 +145,8 @@ internal fun ReviewerFrame(ui: ReviewerUi?, host: SidecarHostState, actions: Rev
 @Composable
 private fun QuoteRows(terms: ReviewerQuote) {
     val locale = LocalConfiguration.current.locales[0]
-    SentenceRow(terms.summary, terms.label)
+    SentenceRow(terms.summary, terms.label.takeIf { terms.tierId.isEmpty() })
+    tierPill(terms.tierId)?.let { KitPillLine(null, it, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s)) }
     if (terms.checkNanoUsd != 0L) {
         KitRow(
             title = stringResource(R.string.delivery_review_check),
