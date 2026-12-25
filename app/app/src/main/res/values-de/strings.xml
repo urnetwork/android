@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">Noch nichts von deinen Agenten</string>
     <string name="bot_agents_goes_to">An: %1$s</string>
     <string name="bot_agents_live_unavailable">Live-Updates angehalten</string>
+    <string name="bot_agents_requests_unread">Die Anfragen deiner Agenten werden noch gelesen. Einige können hier fehlen.</string>
     <string name="bot_agents_message_withheld">Zurückgehalten: Absender nicht verifiziert</string>
     <string name="bot_agents_needs_approval">Braucht deine Zustimmung</string>
     <string name="bot_agents_none_active">Keine Agenten aktiv</string>

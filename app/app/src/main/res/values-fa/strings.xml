@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">هنوز چیزی از عامل‌های شما نیامده</string>
     <string name="bot_agents_goes_to">به: %1$s</string>
     <string name="bot_agents_live_unavailable">به‌روزرسانی زنده متوقف شد</string>
+    <string name="bot_agents_requests_unread">درخواست‌های عامل‌های شما هنوز در حال خوانده شدن است. شاید بعضی از آن‌ها اینجا نباشد.</string>
     <string name="bot_agents_message_withheld">نگه داشته شد: فرستنده تأیید نشده است</string>
     <string name="bot_agents_needs_approval">به تأیید شما نیاز دارد</string>
     <string name="bot_agents_none_active">هیچ عاملی فعال نیست</string>

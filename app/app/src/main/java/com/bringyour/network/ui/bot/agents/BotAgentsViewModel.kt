@@ -176,10 +176,12 @@ private class SdkBotAgentsController(
         BotAgentsJson.inbox(sidecar.agents().inbox(BotAgentsJson.inboxRequest()))
     }
 
-    override fun approvals(answer: (BotRead<List<BotAgentsApproval>>) -> Unit) = read(answer) {
+    override fun approvals(answer: (BotRead<BotAgentsApprovals>) -> Unit) = read(answer) {
         val approvals = sidecar.approvals
         val list = approvals.pending ?: throw IllegalStateException()
-        (0L until list.len()).mapNotNull { i ->
+        // of the read just made; one that lacked requests is made again by the sdk, which then tells the listener
+        val unread = approvals.pendingUnread
+        val items = (0L until list.len()).mapNotNull { i ->
             val item = list.get(i) ?: return@mapNotNull null
             val id = item.approvalId?.idStr ?: return@mapNotNull null
             // an agent's request this device may decide; the device approvals are Account's
@@ -203,6 +205,7 @@ private class SdkBotAgentsController(
                 files = ApprovalFiles.of(item, approvals, worker, filesShown) { !closed && verified() },
             )
         }
+        BotAgentsApprovals(items, unread)
     }
 
     override fun graph(name: String, answer: (BotRead<BotAgentGraph?>) -> Unit) = read(answer) {
