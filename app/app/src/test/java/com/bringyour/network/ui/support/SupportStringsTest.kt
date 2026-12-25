@@ -68,8 +68,8 @@ class SupportStringsTest {
         assertEquals(22, all.size)
         val base = all.getValue("values")
         val strings = used("string").filter { it.startsWith("support_") || it == "waiting_for_approval" }
-        // 60 of the tab's own, and one it shares
-        assertEquals(61, strings.size)
+        // 75 of the tab's own, and one it shares
+        assertEquals(76, strings.size)
         for (id in strings) {
             val english = base.strings[id]
             assertNotNull(id, english)

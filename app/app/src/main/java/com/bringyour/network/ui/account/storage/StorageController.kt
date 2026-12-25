@@ -84,6 +84,8 @@ internal data class StorageStatus(
     val diskFreeByteCount: Long = 0,
     // the holder is at its cap and refuses what adds payload (ST2)
     val full: Boolean = false,
+    // the format the held store takes, and what it deletes under it (ST4)
+    val format: StorageFormat = StorageFormat(),
     // this device's cache of a store another device holds
     val cacheByteCount: Long = 0,
     // 0: unbounded
@@ -101,6 +103,19 @@ internal data class StorageStatus(
     val pairedCount: Int = 0,
     // a pairing waits for its number to be compared on both devices
     val pairingPending: Boolean = false,
+)
+
+/**
+ * The storage format of the store this device holds (ST4; `ur storage
+ * format2`): off until the person turns it on, and each deletion a choice of
+ * its own, off too, since what it deletes is gone for good.
+ */
+internal data class StorageFormat(
+    val on: Boolean = false,
+    // deletes what a file with versioning off held before
+    val purge: Boolean = false,
+    // deletes a removed history once its wait ends
+    val drop: Boolean = false,
 )
 
 /** A migration's state (§5.4's, as SidecarMigration.State names it). */
@@ -270,6 +285,10 @@ internal interface StorageController {
     /** A phone's switch for its island in the OS backup (ST3; Q-UI-72, QD-1563). */
     fun setBackup(enabled: Boolean, answer: (StorageAnswer) -> Unit)
 
+    /** The format of the store this device holds: the whole choice, a deletion left out turned off (ST4). */
+    fun setFormat(format: StorageFormat, answer: (StorageAnswer) -> Unit) =
+        answer(StorageAnswer.Refused(STORAGE_UNAVAILABLE, ""))
+
     /** A person's explicit pairing action on this resumed device. */
     fun pair(action: StoragePairAction, current: () -> Boolean, answer: (StorageAnswer) -> Unit) =
         answer(StorageAnswer.Refused(STORAGE_UNAVAILABLE, ""))
@@ -306,6 +325,9 @@ internal class ComingStorageController : StorageController {
         answer(StorageAnswer.Refused(STORAGE_NOT_BUILT, ""))
 
     override fun setBackup(enabled: Boolean, answer: (StorageAnswer) -> Unit) =
+        answer(StorageAnswer.Refused(STORAGE_NOT_BUILT, ""))
+
+    override fun setFormat(format: StorageFormat, answer: (StorageAnswer) -> Unit) =
         answer(StorageAnswer.Refused(STORAGE_NOT_BUILT, ""))
 
     override fun setListener(listener: StorageListener?) = Unit

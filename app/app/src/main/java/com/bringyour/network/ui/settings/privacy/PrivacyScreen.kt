@@ -99,7 +99,10 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
                 CircularProgressIndicator()
             } else {
                 if (displayed.canRegister) PresenceRegistration(displayed) { model.register(displayed) }
-                PrivacyNotices(data.deviceOnly, data.rewritePending, data.rescanPending, data.teamDeliveryPending)
+                PrivacyNotices(
+                    data.deviceOnly, data.rewritePending, data.rescanPending, data.teamDeliveryPending,
+                    unreached = data.unreached.isNotEmpty(),
+                )
                 PriorCopies(data.caveats)
                 Text(stringResource(R.string.private_redacted), style = MaterialTheme.typography.titleLarge)
                 if (data.listUnavailable) {
@@ -125,13 +128,23 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
     }
 }
 
-/** The SDK distinguishes local work, older copies, and notices still awaiting delivery. */
+/**
+ * The SDK distinguishes local work, older copies, and notices still awaiting delivery. After an answer that redacted
+ * a value it names the places no program reaches.
+ */
 @Composable
-internal fun PrivacyNotices(deviceOnly: Boolean, rewritePending: Boolean, rescanPending: Boolean, teamDeliveryPending: Boolean) {
+internal fun PrivacyNotices(
+    deviceOnly: Boolean,
+    rewritePending: Boolean,
+    rescanPending: Boolean,
+    teamDeliveryPending: Boolean,
+    unreached: Boolean = false,
+) {
     if (deviceOnly) Text(stringResource(R.string.private_local))
     if (rewritePending) Text(stringResource(R.string.private_copies))
     if (rescanPending) Text(stringResource(R.string.private_rescan))
     if (teamDeliveryPending) Text(stringResource(R.string.private_team_pending))
+    if (unreached) Text(stringResource(R.string.private_unreached))
 }
 
 /** A separate, unsaved confirmation before requesting any platform credential. */
@@ -300,6 +313,7 @@ internal fun RunPrivacy(
                 }
             }
             if (data.rewritePending) Text(stringResource(R.string.private_copies))
+            if (data.unreached.isNotEmpty()) Text(stringResource(R.string.private_unreached))
             PriorCopies(data.caveats)
             Column(Modifier.weight(1f)) { content() }
         }
@@ -311,7 +325,10 @@ internal fun RunPrivacy(
         title = { Text(stringResource(R.string.private_redact)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PreviewCounts(preview.placeCount, preview.runCount, preview.exportCount, preview.complete)
+                PreviewCounts(
+                    preview.placeCount, preview.runCount, preview.exportCount, preview.complete,
+                    notes = preview.memoryCount, threads = preview.threadCount, others = preview.otherCount,
+                )
                 if (preview.sample) {
                     for (i in 0L until preview.places.len()) {
                         val place = preview.places.get(i)
@@ -337,8 +354,18 @@ internal fun RunPrivacy(
 
 /** A partial preview must not imply that its counts are exhaustive. */
 @Composable
-internal fun PreviewCounts(places: Long, runs: Long, exports: Long, complete: Boolean) {
+internal fun PreviewCounts(
+    places: Long,
+    runs: Long,
+    exports: Long,
+    complete: Boolean,
+    notes: Long = 0,
+    threads: Long = 0,
+    others: Long = 0,
+) {
     Text(stringResource(R.string.private_counts, places, runs, exports))
+    // a value in the memory or a thread alone would read as one that stands nowhere
+    if (notes > 0 || threads > 0 || others > 0) Text(stringResource(R.string.private_counts_more, notes, threads, others))
     if (!complete) Text(stringResource(R.string.private_incomplete))
 }
 

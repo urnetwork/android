@@ -30,6 +30,9 @@ data class SupportScreenSettings(
     // the texts sent from this screen that are kept to show while their
     // messages wait in the sdk's outbox: 50, the sdk's OutboxDeviceMaxCount
     val sentTextMaxCount: Int,
+    // between two looks at an erasure of the person's own record that the
+    // device could not finish at once, in milliseconds: 5 s, while it shows
+    val eraseProgressMillis: Long,
 ) {
     companion object {
         fun default() = SupportScreenSettings(
@@ -41,6 +44,7 @@ data class SupportScreenSettings(
             badgeMaxCount = 99,
             fixedInMaxCharCount = 32,
             sentTextMaxCount = 50,
+            eraseProgressMillis = 5_000,
         )
     }
 }

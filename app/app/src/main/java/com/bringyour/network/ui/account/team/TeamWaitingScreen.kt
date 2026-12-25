@@ -89,6 +89,15 @@ private fun TeamAdmissionRow(
         Text(bidi.unicodeWrap(row.deviceId, TextDirectionHeuristics.LTR))
         Text(stringResource(R.string.team_people_member_id), style = MaterialTheme.typography.labelMedium)
         Text(bidi.unicodeWrap(row.memberId, TextDirectionHeuristics.LTR))
+        if (row.joinsAs.isNotEmpty()) {
+            val role = when (TeamInviteRole.of(row.joinsAs)) {
+                TeamInviteRole.Member -> R.string.team_people_role_member
+                TeamInviteRole.BillingAdmin -> R.string.team_people_role_billing_admin
+                TeamInviteRole.Auditor -> R.string.team_people_role_auditor
+                null -> R.string.team_people_role_unavailable
+            }
+            Text(stringResource(R.string.team_wait_joins_as, stringResource(role)))
+        }
         Text(stringResource(R.string.team_wait_number), style = MaterialTheme.typography.labelMedium)
         if (row.safetyNumber == null) {
             Text(stringResource(R.string.sidecar_state_unavailable))

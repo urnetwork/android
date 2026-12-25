@@ -14,7 +14,7 @@ import java.util.concurrent.ExecutorService
 /**
  * Storage() (DESIGN §18.5; sdk sidecar_storage.go) over one Sidecar the host
  * holds open: State() decoded into the app's types, Refresh, the listener,
- * pairing and the person’s cap and backup choices. Each
+ * pairing and the person’s cap, backup and format choices. Each
  * runs on [worker], never the main thread, since a gomobile call may wait on
  * the core; each answer is handed back as it is, and the screen model posts
  * it to the main thread. The Sidecar is the host's: this never closes it,
@@ -51,6 +51,9 @@ internal class SdkStorageController(
 
     override fun setBackup(enabled: Boolean, answer: (StorageAnswer) -> Unit) =
         act(answer) { storage, callback -> storage.setBackup(enabled, callback) }
+
+    override fun setFormat(format: StorageFormat, answer: (StorageAnswer) -> Unit) =
+        act(answer) { storage, callback -> storage.setFormat2(format.on, format.purge, format.drop, callback) }
 
     override fun pair(action: StoragePairAction, current: () -> Boolean, answer: (StorageAnswer) -> Unit) =
         worker.executeOrDrop {

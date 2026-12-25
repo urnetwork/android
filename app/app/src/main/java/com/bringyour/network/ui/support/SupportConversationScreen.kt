@@ -173,6 +173,7 @@ private fun SupportConversation(
                 .tabletReadableColumn(),
         ) {
             ui.banner?.let { SupportBannerLine(banner = it, retry = actions::retry) }
+            SupportRecordCards(cards = ui.records, open = ui.open, actions = actions)
             when (val body = ui.body) {
                 is SupportBody.Host -> SupportLines(words = body.words)
                 SupportBody.Loading -> SupportLoading()
@@ -667,6 +668,9 @@ internal object PreviewSupportActions : SupportActions {
     override fun clearReply() = Unit
     override fun requestDelete(entry: String) = Unit
     override fun confirmDelete() = Unit
+    override fun requestRecordErase(entry: String) = Unit
+    override fun confirmRecordErase() = Unit
+    override fun dismissRecord(entry: String) = Unit
     override fun sendAnyway() = Unit
     override fun dismissConfirm() = Unit
     override fun openAgents() = Unit
@@ -734,6 +738,26 @@ private fun SupportThreadPreview() {
             composer = SupportComposer.Open(previewDisclosure, ready = true),
         ),
         draft = "It drops again",
+    )
+}
+
+@Preview
+@Composable
+private fun SupportRecordPreview() {
+    val erasure = SupportErasure(
+        erasureId = "1", state = SupportErasureState.Waiting, entryCount = 4, erasedCount = 1, unreadCount = 0,
+        teamKeepsRow = true, error = "",
+    )
+    SupportPreview(
+        ui = SupportUi(
+            open = true,
+            body = SupportBody.Empty,
+            composer = SupportComposer.Open(previewDisclosure, ready = true),
+            records = listOf(
+                SupportRecordCard("100172", SupportRecordStep.Offered()),
+                SupportRecordCard("100171", SupportRecordStep.Answered(erasure)),
+            ),
+        ),
     )
 }
 

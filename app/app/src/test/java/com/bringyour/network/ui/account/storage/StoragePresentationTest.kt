@@ -101,6 +101,40 @@ class StoragePresentationTest {
     }
 
     @Test
+    fun aTypedCapIsItsBytesInAnyScriptAndNeverNoCapByMistake() {
+        assertEquals(96_000_000_000L, storageCapBytes("96"))
+        assertEquals(1_500_000_000L, storageCapBytes(" 1.5 "))
+        assertEquals(1_500_000_000L, storageCapBytes("1,5"))
+        assertEquals(12_500_000_000L, storageCapBytes("\u0661\u0662\u066B\u0665"))
+        // an empty field, a word, two fractions, a sign, nothing and more than a count holds
+        for (text in listOf("", " ", "0", "0.0000000001", "-5", "1.2.3", "1.000.000", "two", "5 GB", "1e3", ".", "99999999999")) {
+            assertNull(text, storageCapBytes(text))
+        }
+    }
+
+    @Test
+    fun aCapSavedAsItWasOpenedStaysWhatItWas() {
+        for (byteCount in listOf(1L, 1_000_000_000L, 2_147_483_648L, 50_000_000_000L, Long.MAX_VALUE)) {
+            assertEquals(byteCount, storageCapBytes(storageCapText(byteCount)))
+        }
+        assertEquals("50", storageCapText(50_000_000_000))
+        assertEquals("", storageCapText(0))
+    }
+
+    @Test
+    fun aFormatChangeAsksWhatItDoesAndADeletionTurnedOffAsksNothing() {
+        val off = StorageFormat()
+        val on = StorageFormat(on = true)
+        assertEquals(StorageFormatQuestion.ON, storageFormatQuestion(off, on))
+        assertEquals(StorageFormatQuestion.OFF, storageFormatQuestion(on.copy(purge = true, drop = true), off))
+        assertEquals(StorageFormatQuestion.PURGE, storageFormatQuestion(on.copy(drop = true), on.copy(purge = true, drop = true)))
+        assertEquals(StorageFormatQuestion.DROP, storageFormatQuestion(on, on.copy(drop = true)))
+        assertNull(storageFormatQuestion(on.copy(purge = true), on))
+        assertNull(storageFormatQuestion(on.copy(drop = true), on))
+        assertNull(storageFormatQuestion(on, on))
+    }
+
+    @Test
     fun theSyncStatusReadsOnlyAnotherHoldersQueue() {
         assertEquals(
             StorageSyncStatusInput("fixture-store", StorageHolderReachability.Offline, 12),

@@ -14,6 +14,8 @@ import kotlinx.serialization.encoding.CompositeDecoder
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.decodeStructure
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -327,6 +329,7 @@ private object StatusJson : DeserializationStrategy<BurnerMailStatus> {
         element<Boolean>("storage_full", isOptional = true)
         element("mail_indexer", JsonElement.serializer().descriptor, isOptional = true)
         element("mail_indexer_known", JsonElement.serializer().descriptor, isOptional = true)
+        element("indexer_notice", JsonElement.serializer().descriptor, isOptional = true)
     }
 
     override fun deserialize(decoder: Decoder): BurnerMailStatus = decoder.decodeStructure(descriptor) {
@@ -334,6 +337,7 @@ private object StatusJson : DeserializationStrategy<BurnerMailStatus> {
         var storageFull = false
         var indexer: Boolean? = null
         var indexerKnown = false
+        var indexerNotice = ""
         val seen = mutableSetOf<String>()
         var field = decodeElementIndex(descriptor)
         while (field != CompositeDecoder.DECODE_DONE) {
@@ -348,6 +352,9 @@ private object StatusJson : DeserializationStrategy<BurnerMailStatus> {
                 "mail_indexer_known" -> {
                     indexerKnown = decodeSerializableElement(descriptor, field, JsonElement.serializer()).explicitBoolean() == true
                 }
+                "indexer_notice" -> {
+                    indexerNotice = noticeText(decodeSerializableElement(descriptor, field, JsonElement.serializer()))
+                }
             }
             field = decodeElementIndex(descriptor)
         }
@@ -355,7 +362,15 @@ private object StatusJson : DeserializationStrategy<BurnerMailStatus> {
             enabled = requireNotNull(enabled) { "a status without enabled" },
             storageFull = storageFull,
             mailIndexer = indexer.takeIf { indexerKnown },
+            indexerNotice = indexerNotice,
         )
+    }
+
+    /** The notice's words. One that names an enclave without them is refused, never left out. */
+    private fun noticeText(notice: JsonElement): String {
+        if (notice is JsonNull) return ""
+        val text = (notice as? JsonObject)?.get("text") as? JsonPrimitive
+        return requireNotNull(text?.takeIf { it.isString && it.content.isNotBlank() }) { "an indexer notice without its words" }.content
     }
 }
 

@@ -29,6 +29,8 @@ class SupportScreenModelTest {
     private val posted = ArrayDeque<() -> Unit>()
     private val controllers = mutableListOf<FakeController>()
     private val imageReads = mutableListOf<Pair<List<String>, (List<SupportImage?>) -> Unit>>()
+    // what waits for time to pass
+    private val waits = ArrayDeque<() -> Unit>()
     private var readCount = 0
 
     private val ready = "support is not available in this release: reach support through the app's form"
@@ -46,6 +48,8 @@ class SupportScreenModelTest {
         val acks = ArrayDeque<(SidecarAnswer) -> Unit>()
         val sends = ArrayDeque<Pair<SupportOutgoing, (SupportSendAnswer) -> Unit>>()
         val deletes = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
+        val erases = ArrayDeque<Pair<String, (SupportRead<SupportErasure>) -> Unit>>()
+        val looks = ArrayDeque<Pair<String, (SupportRead<SupportErasure>) -> Unit>>()
         val logs = ArrayDeque<(SupportRead<SupportBundle>) -> Unit>()
         val agentReads = ArrayDeque<(SupportRead<SupportAgentSettings>) -> Unit>()
         val agentSets = ArrayDeque<Pair<Pair<SupportAgentSwitch, Boolean>, (SidecarAnswer) -> Unit>>()
@@ -86,6 +90,16 @@ class SupportScreenModelTest {
         override fun delete(entry: String, answer: (SidecarAnswer) -> Unit) {
             events.add("$name:delete:$entry")
             deletes.addLast(entry to answer)
+        }
+
+        override fun eraseRecord(entry: String, answer: (SupportRead<SupportErasure>) -> Unit) {
+            events.add("$name:erase:$entry")
+            erases.addLast(entry to answer)
+        }
+
+        override fun eraseRecordProgress(erasureId: String, answer: (SupportRead<SupportErasure>) -> Unit) {
+            events.add("$name:look:$erasureId")
+            looks.addLast(erasureId to answer)
         }
 
         override fun logs(answer: (SupportRead<SupportBundle>) -> Unit) {
@@ -131,6 +145,10 @@ class SupportScreenModelTest {
         },
         images = { uris, answer -> imageReads.add(uris to answer) },
         post = { posted.addLast(it) },
+        after = { millis, block ->
+            assertEquals(settings.eraseProgressMillis, millis)
+            waits.addLast(block)
+        },
         zone = { ZoneId.of("UTC") },
         settings = settings,
         onRead = { readCount += 1 },
@@ -1148,6 +1166,163 @@ class SupportScreenModelTest {
         assertEquals(SupportNotice.DeleteFailed("100171", "no_host"), model.ui.notice)
         assertEquals(setOf<String>(), model.ui.deleting)
         assertTrue(model.ui.body is SupportBody.Thread)
+    }
+
+    // ---- the person's own record of an item they deleted
+
+    private fun erasure(state: SupportErasureState, erased: Int = 0, error: String = "") = SupportErasure(
+        erasureId = "e1", state = state, entryCount = 3, erasedCount = erased, unreadCount = 0, teamKeepsRow = true, error = error,
+    )
+
+    private fun passTime() {
+        waits.removeFirst()()
+        runPosted()
+    }
+
+    /** A screen whose item the service deleted, the conversation read again. */
+    private fun deletedModel(): SupportScreenModel<FakeSidecar> {
+        val model = openModel(item("100171"))
+        model.requestDelete("100171")
+        model.confirmDelete()
+        controller.deletes.removeFirst().second(SidecarAnswer.Done(""))
+        runPosted()
+        answerConversation()
+        events.clear()
+        return model
+    }
+
+    private fun step(model: SupportScreenModel<FakeSidecar>) = model.ui.records.single().step
+
+    @Test
+    fun aDeleteOffersTheRecordNextAndErasesNothingOfItByItself() {
+        val model = deletedModel()
+        assertEquals(listOf(SupportRecordCard("100171", SupportRecordStep.Offered())), model.ui.records)
+        // the conversation is empty now, and the offer stands over it
+        assertEquals(SupportBody.Empty, model.ui.body)
+        assertNull(model.ui.confirm)
+        assertEquals(listOf<String>(), events)
+
+        // asked for, and left at its own question
+        model.requestRecordErase("100171")
+        assertEquals(SupportConfirm.EraseRecord("100171"), model.ui.confirm)
+        model.confirmDelete()
+        model.sendAnyway()
+        assertEquals(SupportConfirm.EraseRecord("100171"), model.ui.confirm)
+        model.dismissConfirm()
+        model.confirmRecordErase()
+        assertEquals(listOf<String>(), events)
+
+        model.dismissRecord("100171")
+        assertEquals(listOf<SupportRecordCard>(), model.ui.records)
+        model.requestRecordErase("100171")
+        assertNull(model.ui.confirm)
+    }
+
+    @Test
+    fun aDeleteThatFailedOffersNoErasure() {
+        val model = openModel()
+        model.requestDelete("100171")
+        model.confirmDelete()
+        controller.deletes.removeFirst().second(SidecarAnswer.Refused("error", "no_host"))
+        runPosted()
+        assertEquals(listOf<SupportRecordCard>(), model.ui.records)
+        // the record of an item support still holds is not the person's to erase here
+        model.requestRecordErase("100171")
+        assertNull(model.ui.confirm)
+    }
+
+    @Test
+    fun aConfirmedErasureShowsItsProgressUntilItEnds() {
+        val model = deletedModel()
+        model.requestRecordErase("100171")
+        model.confirmRecordErase()
+        assertEquals(SupportRecordStep.Asking, step(model))
+        // asked once while it runs, and its card stays
+        model.requestRecordErase("100171")
+        assertNull(model.ui.confirm)
+        model.dismissRecord("100171")
+        assertEquals(listOf("a#1:erase:100171"), events)
+
+        controller.erases.removeFirst().second(SupportRead.Ok(erasure(SupportErasureState.Waiting, erased = 1, error = "no route")))
+        runPosted()
+        assertEquals(SupportRecordStep.Answered(erasure(SupportErasureState.Waiting, erased = 1, error = "no route")), step(model))
+        assertEquals(listOf("a#1:erase:100171"), events)
+        passTime()
+        assertEquals(listOf("a#1:erase:100171", "a#1:look:e1"), events)
+        // a look that did not read says so and is taken again
+        controller.looks.removeFirst().second(SupportRead.Failed("busy"))
+        runPosted()
+        assertEquals(SupportRecordStep.Answered(erasure(SupportErasureState.Waiting, erased = 1, error = "no route"), "busy"), step(model))
+        passTime()
+        controller.looks.removeFirst().second(SupportRead.Ok(erasure(SupportErasureState.Done, erased = 3)))
+        runPosted()
+        assertEquals(SupportRecordStep.Answered(erasure(SupportErasureState.Done, erased = 3)), step(model))
+        assertEquals(0, waits.size)
+        assertFalse(model.ui.records.single().offers)
+        model.dismissRecord("100171")
+        assertEquals(listOf<SupportRecordCard>(), model.ui.records)
+    }
+
+    @Test
+    fun anErasureThatWasRefusedOrStoppedIsAskedForAgain() {
+        val model = deletedModel()
+        model.requestRecordErase("100171")
+        model.confirmRecordErase()
+        controller.erases.removeFirst().second(SupportRead.Failed("the record holds entries not yet sent"))
+        runPosted()
+        assertEquals(SupportRecordStep.Offered("the record holds entries not yet sent"), step(model))
+
+        model.requestRecordErase("100171")
+        model.confirmRecordErase()
+        controller.erases.removeFirst().second(SupportRead.Ok(erasure(SupportErasureState.Failed, erased = 2)))
+        runPosted()
+        assertEquals(SupportRecordStep.Answered(erasure(SupportErasureState.Failed, erased = 2)), step(model))
+        assertEquals(0, waits.size)
+        // it takes the rest, after its own question again
+        model.requestRecordErase("100171")
+        assertEquals(SupportConfirm.EraseRecord("100171"), model.ui.confirm)
+        model.confirmRecordErase()
+        assertEquals(listOf("a#1:erase:100171", "a#1:erase:100171", "a#1:erase:100171"), events)
+    }
+
+    @Test
+    fun aHiddenScreenLooksAtNoErasureAndItsNextAppearanceDoes() {
+        val model = deletedModel()
+        model.requestRecordErase("100171")
+        model.confirmRecordErase()
+        // the answer of a call that outlived the controller still counts
+        val first = controller
+        model.setVisible(false)
+        model.setSidecar(null)
+        first.erases.removeFirst().second(SupportRead.Ok(erasure(SupportErasureState.Erasing)))
+        runPosted()
+        assertEquals(SupportRecordStep.Answered(erasure(SupportErasureState.Erasing)), step(model))
+        events.clear()
+        passTime()
+        assertEquals(listOf<String>(), events)
+        assertEquals(0, waits.size)
+
+        model.setSidecar(FakeSidecar("a"))
+        assertEquals(listOf("a#2:open"), events)
+        model.setVisible(true)
+        assertEquals(1, controller.looks.size)
+        // one look at a time
+        model.retry()
+        assertEquals(1, controller.looks.size)
+    }
+
+    @Test
+    fun anotherPersonSeesNoCardOfTheFirst() {
+        val model = deletedModel()
+        model.requestRecordErase("100171")
+        model.confirmRecordErase()
+        val first = controller
+        model.setSidecar(FakeSidecar("b"))
+        assertEquals(listOf<SupportRecordCard>(), model.ui.records)
+        first.erases.removeFirst().second(SupportRead.Ok(erasure(SupportErasureState.Waiting)))
+        runPosted()
+        assertEquals(listOf<SupportRecordCard>(), model.ui.records)
+        assertEquals(0, waits.size)
     }
 
     // ---- what the person's agents may do
