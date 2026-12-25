@@ -40,6 +40,8 @@ internal fun outcomeLine(row: SentDomain): Pair<String, KitTone> {
         Sdk.SidecarMailOutcomeQueued -> stringResource(R.string.burner_outcome_queued) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueuedNeedsComputer -> stringResource(R.string.burner_outcome_queued_needs_computer) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueuedUnknown -> stringResource(R.string.burner_outcome_queued_unknown) to KitTone.Caution
+        // it may have arrived: never said to have failed
+        Sdk.SidecarMailOutcomeUnconfirmed -> stringResource(R.string.burner_outcome_unconfirmed, domain) to KitTone.Caution
         Sdk.SidecarMailOutcomeCancelled -> stringResource(R.string.burner_outcome_cancelled) to KitTone.Neutral
         Sdk.SidecarMailOutcomeDeferred -> if (row.retryAtMillis == 0L) {
             stringResource(R.string.burner_state_on_way) to KitTone.Caution
