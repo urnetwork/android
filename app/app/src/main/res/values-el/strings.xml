@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Τα δεδομένα σας βρίσκονται στο enclave του ευρετηριαστή σας, στον δίσκο του στην %1$s. Είναι σφραγισμένα: η %1$s βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_full_on_holder">Ο χώρος αποθήκευσης στο %1$s είναι γεμάτος</string>
     <string name="storage_hosted_line">Τα Pro και Team κρατούν ένα φιλοξενούμενο αντίγραφο του χώρου αποθήκευσής σας, κρυπτογραφημένο ώστε να το διαβάζουν μόνο οι συσκευές σας.</string>
+    <string name="storage_join_approve">Σε μια συσκευή που ήδη χρησιμοποιεί αυτόν τον χώρο, εγκρίνετε αυτή τη συσκευή και ελέγξτε ότι κάθε ψηφίο είναι ίδιο. Σε υπολογιστή, εκτελέστε: %1$s</string>
+    <string name="storage_join_declined">Οι αριθμοί δεν ταίριαζαν, οπότε αυτή η συσκευή κρατά τον δικό της χώρο αποθήκευσης.</string>
+    <string name="storage_join_hosted">Το δίκτυό σας έχει φιλοξενούμενο χώρο αποθήκευσης.</string>
+    <string name="storage_join_line">Αυτή η συσκευή τον χρησιμοποιεί μόλις συνδεθεί. Όσα κρατά τώρα μένουν εδώ μέχρι να τα μετακινήσετε.</string>
+    <string name="storage_join_on">Το δίκτυό σας κρατά τον χώρο αποθήκευσής του στο %1$s.</string>
+    <string name="storage_join_title">Σύνδεση στον χώρο αποθήκευσης του δικτύου σας</string>
+    <string name="storage_join_waiting">Αναμονή μέχρι ο χώρος αποθήκευσης να δεχτεί αυτή τη συσκευή</string>
     <string name="storage_on_cloud_vm_aws">Στο %1$s, το VM σας στον λογαριασμό AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Στο %1$s, το VM σας στο έργο Google Cloud %2$s</string>
     <string name="storage_on_indexer">Στο %1$s, τον ευρετηριαστή αποθήκευσής σας</string>

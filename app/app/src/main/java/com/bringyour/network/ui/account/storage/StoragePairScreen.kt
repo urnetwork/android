@@ -200,7 +200,7 @@ internal fun StoragePairScreen(onBack: () -> Unit, onChooseStore: (() -> Unit)? 
 }
 
 @Composable
-private fun pairingName(name: String, id: String): String {
+internal fun pairingName(name: String, id: String): String {
     val label = storagePlainName(name).ifBlank {
         stringResource(R.string.device) + " " + storagePlainName(id).takeLast(6)
     }

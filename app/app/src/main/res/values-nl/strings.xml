@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Je gegevens staan op je indexer-enclave, op de schijf ervan bij %1$s. Ze zijn verzegeld: %1$s ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_full_on_holder">Opslag vol op %1$s</string>
     <string name="storage_hosted_line">Pro en Team bewaren een gehoste kopie van je opslag, zo versleuteld dat alleen je apparaten hem kunnen lezen.</string>
+    <string name="storage_join_approve">Keur dit apparaat goed op een apparaat dat die opslag al gebruikt en controleer of elk cijfer gelijk is. Voer op een computer uit: %1$s</string>
+    <string name="storage_join_declined">De nummers kwamen niet overeen, dus dit apparaat houdt zijn eigen opslag.</string>
+    <string name="storage_join_hosted">Je netwerk heeft gehoste opslag.</string>
+    <string name="storage_join_line">Dit apparaat gebruikt die zodra het deelneemt. Wat het nu bewaart, blijft hier tot je het verplaatst.</string>
+    <string name="storage_join_on">Je netwerk bewaart zijn opslag op %1$s.</string>
+    <string name="storage_join_title">Neem deel aan de opslag van je netwerk</string>
+    <string name="storage_join_waiting">Wachten tot die opslag dit apparaat toelaat</string>
     <string name="storage_on_cloud_vm_aws">Op %1$s, je VM in AWS-account %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Op %1$s, je VM in Google Cloud-project %2$s</string>
     <string name="storage_on_indexer">Op %1$s, je opslagindexer</string>

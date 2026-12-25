@@ -86,6 +86,25 @@ internal class SdkStorageController(
             }.onFailure { answer(unavailable) }
         }
 
+    override fun join(refresh: Boolean, answer: (StorageJoin?) -> Unit) = worker.executeOrDrop {
+        val storage = storage()
+        if (storage == null) {
+            answer(null)
+            return@executeOrDrop
+        }
+        runCatching {
+            storage.getStoreJoin(refresh) { result, error ->
+                answer((sidecarAnswerOf(result, error) as? SidecarAnswer.Done)?.value?.let(::decodeStorageJoin))
+            }
+        }.onFailure { answer(null) }
+    }
+
+    override fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean, answer: (StorageAnswer) -> Unit) =
+        act(answer) { storage, callback ->
+            val holderId = Sdk.parseId(shown.holderId)
+            if (matches) storage.confirmStoreJoin(holderId, shown.safetyNumber, callback) else storage.declineStoreJoin(holderId, callback)
+        }
+
     override fun setListener(listener: StorageListener?) = worker.executeOrDrop {
         subs?.close()
         subs = null

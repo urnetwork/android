@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">你的数据保存在你的索引器安全飞地上，位于 %1$s 的磁盘中。它是密封的：%1$s 只能看到大小和时间，看不到内容。</string>
     <string name="storage_full_on_holder">%1$s 上的存储空间已满</string>
     <string name="storage_hosted_line">Pro 和 Team 会保留一份托管的存储副本，经过加密，只有你的设备能读取。</string>
+    <string name="storage_join_approve">在已使用该存储的设备上批准此设备，并核对每一位数字是否相同。在电脑上运行：%1$s</string>
+    <string name="storage_join_declined">数字不一致，因此此设备保留自己的存储。</string>
+    <string name="storage_join_hosted">您的网络有托管存储。</string>
+    <string name="storage_join_line">加入后，此设备将使用该存储。它现在保存的内容会留在这里，直到您移动它们。</string>
+    <string name="storage_join_on">您的网络将存储保存在 %1$s 上。</string>
+    <string name="storage_join_title">加入您网络的存储</string>
+    <string name="storage_join_waiting">正在等待该存储接纳此设备</string>
     <string name="storage_on_cloud_vm_aws">在 %1$s 上，你在 AWS 账户 %2$s 中的虚拟机</string>
     <string name="storage_on_cloud_vm_gcp">在 %1$s 上，你在 Google Cloud 项目 %2$s 中的虚拟机</string>
     <string name="storage_on_indexer">在 %1$s 上，你的存储索引器</string>

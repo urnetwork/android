@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Deine Daten liegen auf deiner Indexer-Enklave, auf ihrer Festplatte bei %1$s. Sie sind versiegelt: %1$s sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_full_on_holder">Speicher auf %1$s ist voll</string>
     <string name="storage_hosted_line">Pro und Team behalten eine gehostete Kopie deines Speichers, so verschlüsselt, dass nur deine Geräte sie lesen können.</string>
+    <string name="storage_join_approve">Bestätige dieses Gerät auf einem Gerät, das diesen Speicher schon nutzt, und prüfe, ob jede Ziffer gleich ist. Führe an einem Computer aus: %1$s</string>
+    <string name="storage_join_declined">Die Zahlen stimmten nicht überein, daher behält dieses Gerät seinen eigenen Speicher.</string>
+    <string name="storage_join_hosted">Dein Netzwerk hat gehosteten Speicher.</string>
+    <string name="storage_join_line">Dieses Gerät nutzt ihn nach dem Beitritt. Was es jetzt gespeichert hat, bleibt hier, bis du es verschiebst.</string>
+    <string name="storage_join_on">Dein Netzwerk hat seinen Speicher auf %1$s.</string>
+    <string name="storage_join_title">Dem Speicher deines Netzwerks beitreten</string>
+    <string name="storage_join_waiting">Warten, bis der Speicher dieses Gerät aufnimmt</string>
     <string name="storage_on_cloud_vm_aws">Auf %1$s, deiner VM im AWS-Konto %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Auf %1$s, deiner VM im Google-Cloud-Projekt %2$s</string>
     <string name="storage_on_indexer">Auf %1$s, deinem Speicher-Indexer</string>

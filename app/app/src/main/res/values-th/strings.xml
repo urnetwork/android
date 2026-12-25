@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">ข้อมูลของคุณอยู่บนเอนเคลฟตัวทำดัชนีของคุณ บนดิสก์ที่ %1$s ข้อมูลถูกปิดผนึก: %1$s เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_full_on_holder">พื้นที่จัดเก็บบน %1$s เต็มแล้ว</string>
     <string name="storage_hosted_line">Pro และ Team เก็บสำเนาที่จัดเก็บของคุณไว้บนโฮสต์ โดยเข้ารหัสให้มีเพียงอุปกรณ์ของคุณที่อ่านได้</string>
+    <string name="storage_join_approve">บนอุปกรณ์ที่ใช้พื้นที่นั้นอยู่แล้ว ให้อนุมัติอุปกรณ์นี้และตรวจว่าตัวเลขทุกหลักตรงกัน บนคอมพิวเตอร์ ให้เรียกใช้: %1$s</string>
+    <string name="storage_join_declined">ตัวเลขไม่ตรงกัน อุปกรณ์นี้จึงใช้พื้นที่จัดเก็บของตัวเองต่อไป</string>
+    <string name="storage_join_hosted">เครือข่ายของคุณมีพื้นที่จัดเก็บแบบโฮสต์</string>
+    <string name="storage_join_line">อุปกรณ์นี้จะใช้พื้นที่นั้นเมื่อเข้าร่วมแล้ว สิ่งที่เก็บไว้ตอนนี้จะอยู่ที่นี่จนกว่าคุณจะย้าย</string>
+    <string name="storage_join_on">เครือข่ายของคุณเก็บข้อมูลไว้บน %1$s</string>
+    <string name="storage_join_title">เข้าร่วมพื้นที่จัดเก็บของเครือข่าย</string>
+    <string name="storage_join_waiting">กำลังรอให้พื้นที่จัดเก็บนั้นรับอุปกรณ์นี้</string>
     <string name="storage_on_cloud_vm_aws">บน %1$s VM ของคุณในบัญชี AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">บน %1$s VM ของคุณในโปรเจกต์ Google Cloud %2$s</string>
     <string name="storage_on_indexer">บน %1$s ตัวทำดัชนีที่จัดเก็บของคุณ</string>

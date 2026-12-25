@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Ваши данные хранятся в анклаве вашего индексатора, на его диске у %1$s. Они запечатаны: %1$s видит размеры и время, но не содержимое.</string>
     <string name="storage_full_on_holder">Хранилище на %1$s заполнено</string>
     <string name="storage_hosted_line">Pro и Team хранят размещённую копию вашего хранилища, зашифрованную так, что прочитать её могут только ваши устройства.</string>
+    <string name="storage_join_approve">На устройстве, которое уже использует это хранилище, одобрите это устройство и проверьте, что все цифры совпадают. На компьютере выполните: %1$s</string>
+    <string name="storage_join_declined">Числа не совпали, поэтому это устройство сохраняет собственное хранилище.</string>
+    <string name="storage_join_hosted">У сети есть размещённое хранилище.</string>
+    <string name="storage_join_line">После подключения это устройство использует его. То, что оно хранит сейчас, остаётся здесь, пока вы это не перенесёте.</string>
+    <string name="storage_join_on">Хранилище сети находится на устройстве %1$s.</string>
+    <string name="storage_join_title">Подключиться к хранилищу сети</string>
+    <string name="storage_join_waiting">Ожидание, пока хранилище примет это устройство</string>
     <string name="storage_on_cloud_vm_aws">На %1$s, вашей ВМ в аккаунте AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">На %1$s, вашей ВМ в проекте Google Cloud %2$s</string>
     <string name="storage_on_indexer">На %1$s, вашем индексаторе хранилища</string>

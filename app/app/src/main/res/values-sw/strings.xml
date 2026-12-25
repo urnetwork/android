@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Data yako iko kwenye enclave ya kiindeksi chako, kwenye diski yake kwa %1$s. Imefungwa: %1$s huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_full_on_holder">Hifadhi imejaa kwenye %1$s</string>
     <string name="storage_hosted_line">Pro na Team huhifadhi nakala iliyopangishwa ya hifadhi yako, iliyosimbwa ili vifaa vyako pekee viweze kuisoma.</string>
+    <string name="storage_join_approve">Kwenye kifaa kinachotumia hifadhi hiyo tayari, idhinisha kifaa hiki na uhakikishe kila tarakimu ni sawa. Kwenye kompyuta, endesha: %1$s</string>
+    <string name="storage_join_declined">Nambari hazikulingana, kwa hivyo kifaa hiki kinabaki na hifadhi yake.</string>
+    <string name="storage_join_hosted">Mtandao wako una hifadhi inayopangishwa.</string>
+    <string name="storage_join_line">Kifaa hiki huitumia baada ya kujiunga. Kilichopo sasa hubaki hapa hadi ukihamishe.</string>
+    <string name="storage_join_on">Mtandao wako huweka hifadhi yake kwenye %1$s.</string>
+    <string name="storage_join_title">Jiunge na hifadhi ya mtandao wako</string>
+    <string name="storage_join_waiting">Inasubiri hifadhi hiyo ikubali kifaa hiki</string>
     <string name="storage_on_cloud_vm_aws">Kwenye %1$s, VM yako katika akaunti ya AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Kwenye %1$s, VM yako katika mradi wa Google Cloud %2$s</string>
     <string name="storage_on_indexer">Kwenye %1$s, kiindeksi chako cha hifadhi</string>

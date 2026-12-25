@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Vaše data jsou na enklávě vašeho indexeru, na jejím disku u %1$s. Jsou zapečetěná: %1$s vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_full_on_holder">Úložiště na %1$s je plné</string>
     <string name="storage_hosted_line">Pro a Team uchovávají hostovanou kopii vašeho úložiště, šifrovanou tak, aby ji mohla číst jen vaše zařízení.</string>
+    <string name="storage_join_approve">Na zařízení, které toto úložiště už používá, schvalte toto zařízení a zkontrolujte, že se shoduje každá číslice. Na počítači spusťte: %1$s</string>
+    <string name="storage_join_declined">Čísla se neshodovala, takže si toto zařízení ponechává vlastní úložiště.</string>
+    <string name="storage_join_hosted">Vaše síť má hostované úložiště.</string>
+    <string name="storage_join_line">Toto zařízení ho začne používat po připojení. Co má nyní, tu zůstane, dokud to nepřesunete.</string>
+    <string name="storage_join_on">Vaše síť má své úložiště na zařízení %1$s.</string>
+    <string name="storage_join_title">Připojte se k úložišti své sítě</string>
+    <string name="storage_join_waiting">Čeká se, až úložiště toto zařízení přijme</string>
     <string name="storage_on_cloud_vm_aws">Na %1$s, vašem virtuálním počítači v účtu AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Na %1$s, vašem virtuálním počítači v projektu Google Cloud %2$s</string>
     <string name="storage_on_indexer">Na %1$s, vašem indexeru úložiště</string>

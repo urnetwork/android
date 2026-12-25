@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">आपका डेटा आपके इंडेक्सर एन्क्लेव पर है, %1$s पर उसकी डिस्क में। यह सील है: %1$s इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_full_on_holder">%1$s पर स्टोरेज भर गया है</string>
     <string name="storage_hosted_line">Pro और Team आपके स्टोरेज की एक होस्टेड कॉपी रखते हैं, जो इस तरह एन्क्रिप्टेड है कि सिर्फ़ आपके डिवाइस उसे पढ़ सकें।</string>
+    <string name="storage_join_approve">जो डिवाइस पहले से वह स्टोरेज इस्तेमाल करता है, उस पर इस डिवाइस को मंज़ूरी दें और जाँचें कि हर अंक एक जैसा है। कंप्यूटर पर चलाएँ: %1$s</string>
+    <string name="storage_join_declined">नंबर मेल नहीं खाए, इसलिए यह डिवाइस अपना स्टोरेज रखता है।</string>
+    <string name="storage_join_hosted">आपके नेटवर्क के पास होस्ट किया गया स्टोरेज है।</string>
+    <string name="storage_join_line">जुड़ने के बाद यह डिवाइस इसका इस्तेमाल करता है। अभी इसमें जो है, वह आपके ले जाने तक यहीं रहता है।</string>
+    <string name="storage_join_on">आपका नेटवर्क अपना स्टोरेज %1$s पर रखता है।</string>
+    <string name="storage_join_title">अपने नेटवर्क के स्टोरेज से जुड़ें</string>
+    <string name="storage_join_waiting">उस स्टोरेज के इस डिवाइस को स्वीकार करने का इंतज़ार है</string>
     <string name="storage_on_cloud_vm_aws">%1$s पर, AWS खाते %2$s में आपकी VM</string>
     <string name="storage_on_cloud_vm_gcp">%1$s पर, Google Cloud प्रोजेक्ट %2$s में आपकी VM</string>
     <string name="storage_on_indexer">%1$s पर, आपका स्टोरेज इंडेक्सर</string>

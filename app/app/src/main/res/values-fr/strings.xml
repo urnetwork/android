@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Vos données sont sur votre enclave d\'indexation, sur son disque chez %1$s. Elles sont scellées : %1$s voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_full_on_holder">Stockage plein sur %1$s</string>
     <string name="storage_hosted_line">Pro et Team conservent une copie hébergée de votre stockage, chiffrée pour que seuls vos appareils puissent la lire.</string>
+    <string name="storage_join_approve">Sur un appareil qui utilise déjà ce stockage, approuvez cet appareil et vérifiez que chaque chiffre est identique. Sur un ordinateur, exécutez : %1$s</string>
+    <string name="storage_join_declined">Les numéros ne correspondaient pas : cet appareil garde donc son propre stockage.</string>
+    <string name="storage_join_hosted">Votre réseau dispose d’un stockage hébergé.</string>
+    <string name="storage_join_line">Cet appareil l’utilise dès qu’il l’a rejoint. Ce qu’il garde maintenant reste ici jusqu’à ce que vous le déplaciez.</string>
+    <string name="storage_join_on">Votre réseau conserve son stockage sur %1$s.</string>
+    <string name="storage_join_title">Rejoignez le stockage de votre réseau</string>
+    <string name="storage_join_waiting">En attente de l’admission de cet appareil par ce stockage</string>
     <string name="storage_on_cloud_vm_aws">Sur %1$s, votre VM dans le compte AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Sur %1$s, votre VM dans le projet Google Cloud %2$s</string>
     <string name="storage_on_indexer">Sur %1$s, votre indexeur de stockage</string>

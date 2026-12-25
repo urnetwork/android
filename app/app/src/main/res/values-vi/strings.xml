@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_full_on_holder">Bộ nhớ trên %1$s đã đầy</string>
     <string name="storage_hosted_line">Pro và Team giữ một bản sao được lưu trữ của bộ nhớ của bạn, được mã hóa để chỉ thiết bị của bạn đọc được.</string>
+    <string name="storage_join_approve">Trên thiết bị đã dùng bộ nhớ đó, hãy phê duyệt thiết bị này và kiểm tra mọi chữ số đều giống nhau. Trên máy tính, chạy: %1$s</string>
+    <string name="storage_join_declined">Các số không khớp, nên thiết bị này giữ bộ nhớ riêng.</string>
+    <string name="storage_join_hosted">Mạng của bạn có bộ nhớ được lưu trữ hộ.</string>
+    <string name="storage_join_line">Thiết bị này dùng bộ nhớ đó sau khi tham gia. Những gì đang lưu ở đây sẽ ở lại cho đến khi bạn chuyển đi.</string>
+    <string name="storage_join_on">Mạng của bạn lưu trữ dữ liệu trên %1$s.</string>
+    <string name="storage_join_title">Tham gia bộ nhớ của mạng</string>
+    <string name="storage_join_waiting">Đang chờ bộ nhớ đó chấp nhận thiết bị này</string>
     <string name="storage_on_cloud_vm_aws">Trên %1$s, VM của bạn trong tài khoản AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Trên %1$s, VM của bạn trong dự án Google Cloud %2$s</string>
     <string name="storage_on_indexer">Trên %1$s, trình lập chỉ mục lưu trữ của bạn</string>

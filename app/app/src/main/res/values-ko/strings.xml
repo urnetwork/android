@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">데이터는 %1$s에 있는 인덱서 엔클레이브의 디스크에 있습니다. 봉인되어 있어 %1$s는 크기와 시점만 볼 수 있고 내용은 볼 수 없습니다.</string>
     <string name="storage_full_on_holder">%1$s의 저장 공간이 가득 찼습니다</string>
     <string name="storage_hosted_line">Pro와 Team은 내 기기만 읽을 수 있도록 암호화한 저장 공간 사본을 호스팅합니다.</string>
+    <string name="storage_join_approve">그 저장소를 이미 사용하는 기기에서 이 기기를 승인하고 모든 숫자가 같은지 확인하세요. 컴퓨터에서는 다음을 실행하세요: %1$s</string>
+    <string name="storage_join_declined">숫자가 일치하지 않아 이 기기는 자체 저장소를 유지합니다.</string>
+    <string name="storage_join_hosted">네트워크에 호스팅 저장소가 있습니다.</string>
+    <string name="storage_join_line">참여하면 이 기기가 그 저장소를 사용합니다. 지금 보관 중인 것은 옮길 때까지 여기에 남습니다.</string>
+    <string name="storage_join_on">네트워크 저장소는 %1$s에 있습니다.</string>
+    <string name="storage_join_title">네트워크 저장소에 참여</string>
+    <string name="storage_join_waiting">저장소가 이 기기를 허용하기를 기다리는 중</string>
     <string name="storage_on_cloud_vm_aws">%1$s(AWS 계정 %2$s의 VM)에</string>
     <string name="storage_on_cloud_vm_gcp">%1$s(Google Cloud 프로젝트 %2$s의 VM)에</string>
     <string name="storage_on_indexer">%1$s(저장소 인덱서)에</string>

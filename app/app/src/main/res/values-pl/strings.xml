@@ -3228,6 +3228,13 @@
     <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_full_on_holder">Pamięć na %1$s jest pełna</string>
     <string name="storage_hosted_line">Pro i Team przechowują hostowaną kopię Twojej pamięci, zaszyfrowaną tak, by mogły ją odczytać tylko Twoje urządzenia.</string>
+    <string name="storage_join_approve">Na urządzeniu, które już używa tej pamięci, zatwierdź to urządzenie i sprawdź, czy każda cyfra jest taka sama. Na komputerze uruchom: %1$s</string>
+    <string name="storage_join_declined">Numery się nie zgadzały, więc to urządzenie zachowuje własną pamięć.</string>
+    <string name="storage_join_hosted">Twoja sieć ma hostowaną pamięć.</string>
+    <string name="storage_join_line">To urządzenie używa jej po dołączeniu. To, co teraz przechowuje, zostaje tutaj, dopóki tego nie przeniesiesz.</string>
+    <string name="storage_join_on">Twoja sieć przechowuje dane na urządzeniu %1$s.</string>
+    <string name="storage_join_title">Dołącz do pamięci swojej sieci</string>
+    <string name="storage_join_waiting">Czekanie, aż ta pamięć przyjmie to urządzenie</string>
     <string name="storage_on_cloud_vm_aws">Na %1$s, Twojej maszynie wirtualnej na koncie AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Na %1$s, Twojej maszynie wirtualnej w projekcie Google Cloud %2$s</string>
     <string name="storage_on_indexer">Na %1$s, Twoim indekserze magazynu</string>
