@@ -55,6 +55,7 @@ internal interface TeamPeopleActions {
     fun search(query: String) = Unit
     fun open(memberId: String) = Unit
     fun remove(memberId: String) = Unit
+    fun changeRole(memberId: String) = Unit
     fun confirmRemoval(id: Long) = Unit
     fun closeRemoval(id: Long) = Unit
 }
@@ -125,6 +126,7 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
     )
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
     val searchLabel = stringResource(R.string.team_people_search)
+    val oneOwner = if (ui?.oneOwner == true) stringResource(R.string.team_one_owner_advice) else null
     KitScreen(title = stringResource(R.string.team_people), onBack = onBack) {
         KitWindowList(
             window = ui?.people ?: noPeople,
@@ -134,6 +136,7 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
             onFollowing = actions::atNewest,
             head = {
                 ui?.owedMemberIds?.forEach { memberId -> block("owed:$memberId") { TeamRemovalOwed(memberId, ui, actions) } }
+                oneOwner?.let { note(it, key = "one-owner") }
                 if (ui?.showSearch == true) {
                     block("search") {
                         KitSearch(
@@ -213,6 +216,16 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
                         ),
                     )
                     KitFacts(listOf(KitFact(stringResource(R.string.team_people_member_id), pageAddress(person.key))))
+                }
+                if (open.roleReasonId != Sdk.SidecarTeamNotRole && open.roleReasonId != Sdk.SidecarTeamNotMe) {
+                    group("role") {
+                        KitRow(
+                            title = stringResource(R.string.team_role_change),
+                            supporting = if (open.roleReasonId == NOT_ADMITTED) stringResource(R.string.team_role_not_let_in) else teamReason(open.roleReasonId),
+                            enabled = open.roleReasonId.isEmpty(),
+                            onClick = { actions.changeRole(person.key) },
+                        )
+                    }
                 }
                 val offered = open.removeReasonId != Sdk.SidecarTeamNotRole && open.removeReasonId != Sdk.SidecarTeamNotMe
                 if (offered) {
@@ -311,6 +324,7 @@ internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi) {
                     ),
                 )
             }
+            if (removal.needsOwner) KitNote(stringResource(R.string.team_sign_owner_needed))
         }
     }
 }
