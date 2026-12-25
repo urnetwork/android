@@ -162,7 +162,7 @@ internal fun CleanupFrame(
         } else {
             null
         },
-        overflow = if (single) emptyList() else listOf(KitAction(history) { open(BurnerRoute.Blocked) }),
+        overflow = if (single) emptyList() else listOf(KitAction(history) { open(BurnerRoute.Blocked()) }),
         foot = if (!shows) null else ({ CleanupFoot(ui, card, actions, onBack) }),
     ) {
         KitColumn {
@@ -175,7 +175,7 @@ internal fun CleanupFrame(
                     Sdk.SidecarMailCleanupPageDone -> block("done") {
                         KitMessage(
                             stringResource(R.string.burner_cleanup_cleaned, count(ui.blockedCount)),
-                            action = KitAction(history) { open(BurnerRoute.Blocked) },
+                            action = KitAction(history) { open(BurnerRoute.Blocked()) },
                         )
                     }
                     else -> block("none") { KitMessage(words.empty) }

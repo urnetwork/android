@@ -63,9 +63,13 @@ sealed interface BurnerRoute {
     @Serializable
     data class BlockSender(val messageId: String) : BurnerRoute
 
-    // B25
+    // B25, on one of its filters, or on all of it with ""
     @Serializable
-    data object Blocked : BurnerRoute
+    data class Blocked(val filter: String = "") : BurnerRoute
+
+    // B18's Rules
+    @Serializable
+    data object Rules : BurnerRoute
 
     // one decision of B25 by its key, changed to choice
     @Serializable

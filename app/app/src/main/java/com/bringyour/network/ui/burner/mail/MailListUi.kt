@@ -112,6 +112,8 @@ internal data class MailRow(
     val spamReason: String = "",
     val spamPercent: Int = -1,
     val canNotSpam: Boolean = false,
+    // the rule that used this message's link to leave the list, "" for none
+    val unsubscribedRuleId: String = "",
 ) : KitRowValue {
     override fun toString() = "MailRow"
 }
@@ -194,6 +196,7 @@ internal fun mailRow(row: SidecarMailRow) = MailRow(
     spamReason = row.spamReason,
     spamPercent = row.spamPercent.toInt(),
     canNotSpam = row.canNotSpam,
+    unsubscribedRuleId = row.unsubscribedRuleId,
 )
 
 internal fun SidecarMailNotice.toUi() = MailNotice(number, change, state, undoes, canUndo, notLearned)

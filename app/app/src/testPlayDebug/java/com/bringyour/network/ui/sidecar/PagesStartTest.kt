@@ -35,6 +35,7 @@ import com.bringyour.network.ui.burner.BurnerHomeViewModel
 import com.bringyour.network.ui.burner.category.CategoryViewModel
 import com.bringyour.network.ui.burner.mail.MailListViewModel
 import com.bringyour.network.ui.burner.records.RecordsViewModel
+import com.bringyour.network.ui.burner.rules.RulesViewModel
 import com.bringyour.network.ui.settings.approvals.ApprovalsViewModel
 import com.bringyour.network.ui.settings.connections.ConnectionsViewModel
 import com.bringyour.network.ui.settings.devices.OtherDevicesViewModel
@@ -65,7 +66,7 @@ class PagesStartTest {
         BotRunViewModel::class.java, BotAgentsViewModel::class.java, BotAttachedViewModel::class.java, BotHarnessesViewModel::class.java,
         BotSessionsViewModel::class.java, BotLeftOpenViewModel::class.java, BotAgentInstructionsViewModel::class.java, AgentSettingsViewModel::class.java,
         ModelSettingsViewModel::class.java, PickerViewModel::class.java, ComputeBalanceViewModel::class.java, PlansViewModel::class.java,
-        BurnerHomeViewModel::class.java, CategoryViewModel::class.java, MailListViewModel::class.java, RecordsViewModel::class.java,
+        BurnerHomeViewModel::class.java, CategoryViewModel::class.java, MailListViewModel::class.java, RecordsViewModel::class.java, RulesViewModel::class.java,
         SupportViewModel::class.java, StorageViewModel::class.java, StoragePairViewModel::class.java, StorageMoveViewModel::class.java,
         CloudSetupViewModel::class.java, CloudMachinesViewModel::class.java, BridgeViewModel::class.java, TeamViewModel::class.java,
         ApprovalsViewModel::class.java, ConnectionsViewModel::class.java, OtherDevicesViewModel::class.java, DisclosuresViewModel::class.java,

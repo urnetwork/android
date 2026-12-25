@@ -54,6 +54,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.LinkSheet
+import com.bringyour.network.ui.burner.rules.mailRuleName
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -279,6 +280,17 @@ internal fun MessageFrame(
                 block("subject") { Subject(message.subject) }
                 block("from") { MessageFrom(message) { open(BurnerRoute.Category(message.category)) } }
                 standing(message)
+                mailRuleName(ui.unsubscribedRuleId)?.let { rule ->
+                    // what the rule did, and the way to undo it
+                    group("rule") {
+                        KitRow(
+                            title = stringResource(R.string.burner_cleanup_unsubscribed),
+                            supporting = stringResource(R.string.burner_rule_by, stringResource(rule)),
+                            end = KitEnd.Go(),
+                            onClick = { open(BurnerRoute.Blocked(Sdk.SidecarMailBlockedFilterRule)) },
+                        )
+                    }
+                }
                 unsubscribe(ui, actions)
                 if (message.code.isNotEmpty()) block("code") { CopyCode(message.code, message.codeText) }
                 webPictures(ui.webPictures, actions::loadPictures)

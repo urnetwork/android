@@ -79,7 +79,7 @@ class BurnerWiringTest {
             assertTrue(rule, field.contains(rule))
         }
         assertEquals(listOf<String>(), using(Regex("""TextFieldValue.*[Pp]assword|PasswordVisualTransformation""")))
-        for (page in listOf("category/CategoryScreen.kt", "category/NewCategoryScreen.kt", "senders/CleanupScreen.kt", "senders/BlockedScreen.kt")) {
+        for (page in listOf("category/CategoryScreen.kt", "category/NewCategoryScreen.kt", "senders/CleanupScreen.kt", "senders/BlockedScreen.kt", "rules/RulesScreen.kt")) {
             assertTrue(page, source(page).contains("    SecureWindow()\n"))
         }
     }

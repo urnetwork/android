@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner.senders
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,6 +21,7 @@ import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.LinkSheet
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.rules.mailRuleName
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -60,14 +62,18 @@ internal interface BlockedActions {
     fun filter(filter: String) = Unit
     fun more() = Unit
     fun unblock(key: String) = Unit
+
+    /** A list that a rule left: true keeps it from every rule, false gives it back to them. */
+    fun keep(key: String, keep: Boolean) = Unit
 }
 
 /** Every sender the person decided on (B25). */
 @Composable
-internal fun BlockedScreen(viewModel: BlockedViewModel, onBack: () -> Unit, open: (BurnerRoute) -> Unit) {
+internal fun BlockedScreen(filter: String, viewModel: BlockedViewModel, onBack: () -> Unit, open: (BurnerRoute) -> Unit) {
     SecureWindow()
     val page = viewModel.blocked
     val host by viewModel.hostState.collectAsState()
+    LaunchedEffect(page.holder, filter) { if (filter.isNotEmpty()) page.controller?.show(filter) }
     val actions = remember(viewModel) {
         object : BlockedActions {
             override fun refresh() {
@@ -88,6 +94,10 @@ internal fun BlockedScreen(viewModel: BlockedViewModel, onBack: () -> Unit, open
 
             override fun unblock(key: String) {
                 page.controller?.unblock(key)
+            }
+
+            override fun keep(key: String, keep: Boolean) {
+                page.controller?.keep(key, keep)
             }
         }
     }
@@ -154,11 +164,12 @@ internal fun BlockedFrame(
 @Composable
 private fun BlockedFilters(ui: BlockedUi, actions: BlockedActions) {
     KitFilters(
-        options = listOf(
+        options = listOfNotNull(
             KitOption(Sdk.SidecarMailBlockedFilterAll, stringResource(R.string.burner_all)),
             KitOption(Sdk.SidecarMailBlockedFilterBlocked, stringResource(R.string.blocked) + " " + count(ui.blockedCount)),
             KitOption(Sdk.SidecarMailBlockedFilterKept, stringResource(R.string.burner_cleanup_kept) + " " + count(ui.keptCount)),
             KitOption(Sdk.SidecarMailBlockedFilterUnblocked, stringResource(R.string.burner_cleanup_unblocked) + " " + count(ui.unblockedCount)),
+            if (ui.ruleCount == 0) null else KitOption(Sdk.SidecarMailBlockedFilterRule, stringResource(R.string.burner_rule_filter) + " " + count(ui.ruleCount)),
         ),
         selected = setOf(ui.filter),
         onToggle = actions::filter,
@@ -171,6 +182,7 @@ private fun BlockedLine(row: BlockedRow, onOpen: () -> Unit) {
         title = row.name,
         supporting = kitFacts(
             stringResource(stateWord(row.state)),
+            mailRuleName(row.ruleId)?.let { stringResource(R.string.burner_rule_by, stringResource(it)) },
             if (row.failureId.isEmpty()) null else stringResource(failureWord(row.failureId)),
             taskWords(row.task, R.string.burner_group_write_unknown) { R.string.burner_unavailable },
         ),
@@ -190,12 +202,14 @@ internal fun BlockedDetail(row: BlockedRow, onPage: (url: String) -> Unit) {
                 if (row.timeMillis == 0L) null else pageTime(row.timeMillis),
             ).orEmpty(),
         )
+        mailRuleName(row.ruleId)?.let { KitNote(stringResource(R.string.burner_rule_by, stringResource(it))) }
+        if (row.kept) KitNote(stringResource(R.string.burner_rule_kept))
         if (row.failureId.isNotEmpty()) KitNote(stringResource(failureWord(row.failureId)))
         if (row.canUnblock && row.kind == "list") KitNote(stringResource(R.string.burner_cleanup_warning))
         if (row.unsubscribeUrl.isNotEmpty()) {
             KitButton(KitAction(stringResource(R.string.burner_cleanup_website)) { onPage(row.unsubscribeUrl) }, KitWeight.Text)
         }
-        if (row.subscribeUrl.isNotEmpty() && row.canUnblock) {
+        if (row.subscribeUrl.isNotEmpty() && (row.canUnblock || row.canSubscribe)) {
             KitButton(KitAction(stringResource(R.string.burner_cleanup_subscribe)) { onPage(row.subscribeUrl) }, KitWeight.Text)
         }
     }
@@ -214,6 +228,16 @@ private fun BlockedFoot(
             KitAction(stringResource(R.string.burner_cleanup_unblock), enabled = canChange && !row.task.running) {
                 onClose()
                 actions.unblock(row.key)
+            },
+            KitWeight.Primary,
+            fill = true,
+        )
+    }
+    if (row.canKeep || row.kept) {
+        KitButton(
+            KitAction(stringResource(if (row.kept) R.string.burner_rule_let else R.string.burner_rule_keep), enabled = canChange && !row.task.running) {
+                onClose()
+                actions.keep(row.key, !row.kept)
             },
             KitWeight.Primary,
             fill = true,

@@ -36,8 +36,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.rules.mailRuleName
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitChip
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
@@ -93,12 +95,20 @@ internal fun MailRowItem(row: MailRow, selected: Boolean, onOpen: () -> Unit, on
                 if (row.flagged) {
                     Icon(Icons.Filled.Flag, stringResource(R.string.burner_flagged), Modifier.size(KitSpace.l), tint = Amber)
                 }
-                Text(mailTimeText(LocalContext.current, row.timeMillis, row.group), style = KitType.caption, color = TextMuted, maxLines = 1)
+                if (row.unsubscribedRuleId.isEmpty()) {
+                    Text(mailTimeText(LocalContext.current, row.timeMillis, row.group), style = KitType.caption, color = TextMuted, maxLines = 1)
+                } else {
+                    // a rule left this list with it: that is what there is to know of it now
+                    KitChip(stringResource(R.string.burner_cleanup_unsubscribed), KitTone.Good)
+                }
                 if (row.unread) Box(Modifier.size(KitSpace.dot).background(Pink, KitShape.full))
             }
             OneLine(row.subject.ifEmpty { stringResource(R.string.burner_no_subject) }, KitType.detail.copy(fontWeight = weight))
             if (row.snippet.isNotEmpty()) OneLine(row.snippet, KitType.detail.copy(color = TextMuted))
             MailFacts(row)
+            mailRuleName(row.unsubscribedRuleId)?.let {
+                Text(stringResource(R.string.burner_rule_by, stringResource(it)), style = KitType.caption, color = TextMuted)
+            }
             if (row.code.isNotEmpty() || onNotSpam != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s), verticalAlignment = Alignment.CenterVertically) {
                     if (row.code.isNotEmpty()) CopyCode(row.code, row.codeText)
