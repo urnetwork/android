@@ -430,6 +430,7 @@
     <string name="bot_file_export">Exportieren</string>
     <string name="bot_file_keep">Meine Version behalten</string>
     <string name="bot_file_merged">Änderungen zusammengeführt</string>
+    <string name="bot_file_open_in">In %1$s auf %2$s geöffnet</string>
     <string name="bot_file_redo">Wiederholen</string>
     <string name="bot_file_resolve">Hier lösen</string>
     <string name="bot_file_save_now">Jetzt speichern</string>

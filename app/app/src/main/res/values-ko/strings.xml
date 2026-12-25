@@ -430,6 +430,7 @@
     <string name="bot_file_export">내보내기</string>
     <string name="bot_file_keep">내 버전 유지</string>
     <string name="bot_file_merged">변경 사항 병합됨</string>
+    <string name="bot_file_open_in">%2$s의 %1$s에서 열려 있음</string>
     <string name="bot_file_redo">다시 실행</string>
     <string name="bot_file_resolve">여기에서 해결</string>
     <string name="bot_file_save_now">지금 저장</string>

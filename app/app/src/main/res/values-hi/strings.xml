@@ -430,6 +430,7 @@
     <string name="bot_file_export">एक्सपोर्ट करें</string>
     <string name="bot_file_keep">मेरा संस्करण रखें</string>
     <string name="bot_file_merged">बदलाव मर्ज हो गए</string>
+    <string name="bot_file_open_in">%2$s पर %1$s में खुला है</string>
     <string name="bot_file_redo">फिर से करें</string>
     <string name="bot_file_resolve">यहीं हल करें</string>
     <string name="bot_file_save_now">अभी सेव करें</string>

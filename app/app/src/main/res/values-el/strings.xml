@@ -430,6 +430,7 @@
     <string name="bot_file_export">Εξαγωγή</string>
     <string name="bot_file_keep">Διατήρηση της δικής μου έκδοσης</string>
     <string name="bot_file_merged">Οι αλλαγές συγχωνεύτηκαν</string>
+    <string name="bot_file_open_in">Ανοιχτό στο %1$s στο %2$s</string>
     <string name="bot_file_redo">Επανάληψη</string>
     <string name="bot_file_resolve">Επίλυση εδώ</string>
     <string name="bot_file_save_now">Αποθήκευση τώρα</string>

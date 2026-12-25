@@ -12,6 +12,11 @@ internal data class BotFileCard(
     val why: String,
     val readOnly: String,
     val drafts: List<String>,
+    /** The editor can't take the file, so Share and Export stand on its card. */
+    val handOver: Boolean = false,
+    /** The person's own editor that has the file now, and the device it is on; both empty for none. */
+    val openIn: String = "",
+    val openOn: String = "",
 )
 
 /** A selection carries the workspace only for a relative path. */

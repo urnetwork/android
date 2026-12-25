@@ -430,6 +430,7 @@
     <string name="bot_file_export">صدور</string>
     <string name="bot_file_keep">نسخهٔ من بماند</string>
     <string name="bot_file_merged">تغییرات ادغام شدند</string>
+    <string name="bot_file_open_in">باز در %1$s روی %2$s</string>
     <string name="bot_file_redo">انجام دوباره</string>
     <string name="bot_file_resolve">حل اختلاف در اینجا</string>
     <string name="bot_file_save_now">ذخیرهٔ فوری</string>

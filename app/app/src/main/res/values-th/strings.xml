@@ -430,6 +430,7 @@
     <string name="bot_file_export">ส่งออก</string>
     <string name="bot_file_keep">เก็บเวอร์ชันของฉัน</string>
     <string name="bot_file_merged">รวมการเปลี่ยนแปลงแล้ว</string>
+    <string name="bot_file_open_in">เปิดอยู่ใน %1$s บน %2$s</string>
     <string name="bot_file_redo">ทำซ้ำ</string>
     <string name="bot_file_resolve">แก้ไขที่นี่</string>
     <string name="bot_file_save_now">บันทึกเลย</string>

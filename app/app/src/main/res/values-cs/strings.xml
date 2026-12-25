@@ -430,6 +430,7 @@
     <string name="bot_file_export">Exportovat</string>
     <string name="bot_file_keep">Ponechat moji verzi</string>
     <string name="bot_file_merged">Změny sloučeny</string>
+    <string name="bot_file_open_in">Otevřeno v %1$s na %2$s</string>
     <string name="bot_file_redo">Znovu</string>
     <string name="bot_file_resolve">Vyřešit zde</string>
     <string name="bot_file_save_now">Uložit nyní</string>

@@ -430,6 +430,7 @@
     <string name="bot_file_export">Экспортировать</string>
     <string name="bot_file_keep">Оставить мою версию</string>
     <string name="bot_file_merged">Изменения объединены</string>
+    <string name="bot_file_open_in">Открыт в %1$s на %2$s</string>
     <string name="bot_file_redo">Повторить</string>
     <string name="bot_file_resolve">Разрешить здесь</string>
     <string name="bot_file_save_now">Сохранить сейчас</string>

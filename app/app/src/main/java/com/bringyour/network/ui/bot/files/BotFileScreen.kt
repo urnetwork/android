@@ -106,6 +106,7 @@ internal fun BotFileScreen(ui: BotFileUi, model: BotFileScreenModel, host: BotFi
 private fun BotFileResults(ui: BotFileUi, selection: BotFileSelection, model: BotFileScreenModel) {
     var words by remember(selection) { mutableStateOf(selection.query) }
     val reply = ui.cards
+    var handing by remember(reply) { mutableStateOf<Pair<BotFileCard, Int>?>(null) }
     if (reply?.items?.size != 1 || ui.list) {
         Text(stringResource(R.string.bot_file_which), style = MaterialTheme.typography.titleLarge)
     }
@@ -148,6 +149,13 @@ private fun BotFileResults(ui: BotFileUi, selection: BotFileSelection, model: Bo
                                 Text(stringResource(R.string.migration_bar_open))
                             }
                         }
+                        if (card.handOver && !ui.list) Row {
+                            listOf(R.string.share, R.string.bot_file_export).forEach { label ->
+                                TextButton(enabled = !ui.busy, onClick = { handing = card to label }) {
+                                    Text(stringResource(label))
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -156,6 +164,12 @@ private fun BotFileResults(ui: BotFileUi, selection: BotFileSelection, model: Bo
             TextButton(enabled = ui.canList, onClick = { model.search("", true) }) {
                 Text(stringResource(R.string.bot_run_show_more) + " (" + reply.more + ")")
             }
+        }
+    }
+    handing?.let { (card, action) ->
+        BotFileConfirm(action, R.string.bot_file_warning, dismiss = { handing = null }) {
+            handing = null
+            model.handOver(card, action == R.string.share)
         }
     }
 }
@@ -173,6 +187,7 @@ internal fun BotFileDetails(card: BotFileCard, namesOnly: Boolean = false) {
     if (card.preview.isNotEmpty()) Text(card.preview, fontFamily = FontFamily.Monospace)
     if (card.readOnly.isNotEmpty()) Text(stringResource(R.string.bot_file_cant_edit))
     if (card.drafts.isNotEmpty()) Text(stringResource(R.string.bot_file_draft))
+    if (card.openIn.isNotEmpty()) Text(stringResource(R.string.bot_file_open_in, card.openIn, card.openOn))
 }
 
 /** The change credit is the one the host saw at the version check. */
@@ -252,19 +267,22 @@ private fun BotFileActions(ui: BotFileUi, file: BotFileRevision, model: BotFileS
     }
     confirm?.let { action ->
         val discard = action == R.string.burner_discard
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(stringResource(action)) },
-            text = { Text(stringResource(if (discard) R.string.bot_file_draft else R.string.bot_file_warning)) },
-            dismissButton = {
-                TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) }
-            },
-            confirmButton = {
-                Button(onClick = {
-                    confirm = null
-                    if (discard) model.back(discard = true) else model.export(action == R.string.share)
-                }) { Text(stringResource(action)) }
-            },
-        )
+        val warning = if (discard) R.string.bot_file_draft else R.string.bot_file_warning
+        BotFileConfirm(action, warning, dismiss = { confirm = null }) {
+            confirm = null
+            if (discard) model.back(discard = true) else model.export(action == R.string.share)
+        }
     }
+}
+
+/** Nothing leaves sidecar, and no edit is dropped, before the person said so under its warning. */
+@Composable
+private fun BotFileConfirm(action: Int, warning: Int, dismiss: () -> Unit, confirm: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(stringResource(action)) },
+        text = { Text(stringResource(warning)) },
+        dismissButton = { TextButton(onClick = dismiss) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { Button(onClick = confirm) { Text(stringResource(action)) } },
+    )
 }
