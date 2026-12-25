@@ -3,6 +3,8 @@ package com.bringyour.network.ui.bot.run
 import androidx.compose.runtime.Immutable
 import com.bringyour.network.ui.bot.BotQuestionPart
 import com.bringyour.network.ui.bot.botQuestionParts
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.noModelUi
 import com.bringyour.network.ui.bot.review.DeliveryVerdict
 import com.bringyour.network.ui.bot.review.toVerdict
 import com.bringyour.network.ui.kit.KitController
@@ -30,6 +32,8 @@ internal data class BotRunUi(
     val session: BotRunSession? = null,
     // null while it is not known
     val model: BotRunModel? = null,
+    // of a person who has no model, while no session is open
+    val noModel: NoModelUi? = null,
     // what the next session starts with
     val next: BotRunNext = BotRunNext(),
     // null while they are not read
@@ -88,6 +92,8 @@ internal data class BotRunModel(
     // an Sdk.SidecarBotHold* value, and the model on this device that can be used instead
     val holdReason: String = "",
     val localModel: String = "",
+    // after Stop it may still finish its answer, which the person pays for
+    val stopCharged: Boolean = false,
 )
 
 /** [fallback] is another model that goes on where the first one fails, "" for none. */
@@ -155,7 +161,8 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
                 it.agentId, it.runId, it.name, it.state, it.running, it.cutOff, it.tainted, it.taskId, it.strengthId, it.contextTokens, it.contextWindow, it.contextPercent, it.contextNearFull,
             )
         },
-        model = snapshot.model?.let { BotRunModel(it.name, it.shortName, it.seen, it.holdReason, it.localModel) },
+        model = snapshot.model?.let { BotRunModel(it.name, it.shortName, it.seen, it.holdReason, it.localModel, it.stopCharged) },
+        noModel = noModelUi(snapshot.noModel),
         next = snapshot.next?.let { BotRunNext(it.fallback, it.singleAttempt) } ?: BotRunNext(),
         agentCount = if (snapshot.hasAgentCount) snapshot.agentCount else null,
         agentsWait = snapshot.agentsWait,

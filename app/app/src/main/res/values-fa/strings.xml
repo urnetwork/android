@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">با تأیید، این push یک بار به سرور Git فرستاده می‌شود.</string>
     <string name="approval_note_does_push_again">این نشست پیش‌تر هم دقیقاً همین push را خواسته است.</string>
     <string name="approval_note_does_raise_budget">پس از این می‌توان تا سقف بودجهٔ جدید خرج کرد.</string>
+    <string name="approval_note_does_recover_owner">دستگاه جدید سه روز پس از آغاز بازیابی دسترسی پیدا می‌کند، مگر اینکه یک مالک یا دستگاه دیگری از همین شخص جلوی آن را بگیرد.</string>
+    <string name="approval_note_does_recover_signed">دستگاه جدید وقتی دسترسی پیدا می‌کند که سه روز گذشته باشد و مدیران کافی امضا کرده باشند، مگر اینکه یک مالک یا مدیر جلوی آن را بگیرد.</string>
     <string name="approval_note_does_replace_commits">این push کامیت‌هایی را که اکنون روی سرور Git هستند جایگزین می‌کند.</string>
     <string name="approval_note_does_schedule">برنامه در این زمان‌ها بدون پرسش از شما و در محدودهٔ ذکرشده اجرا می‌شود، تا وقتی تغییر کند.</string>
     <string name="approval_note_does_scheduled">زمان‌بندی برنامه اینجا تأیید شما را می‌خواهد.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">اکنون بفرست تا مسیر را تغییر دهد</string>
     <string name="bot_run_stop">توقف</string>
     <string name="bot_run_stop_asking_away">دیگر در این نشست نپرس</string>
+    <string name="bot_run_stop_charged">اگر پاسخی را متوقف کنید، ممکن است مدل باز هم آن را تمام کند و شما هزینهٔ همهٔ آنچه می‌نویسد را می‌پردازید.</string>
     <string name="bot_run_stopped">متوقف شد</string>
     <string name="bot_run_thinking">در حال فکر</string>
     <string name="bot_run_this_device">این دستگاه</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">ارسال به %1$s حدود %2$s طول می‌کشد.</string>
     <string name="burner_check_taken">این نشانی قبلاً گرفته شده است.</string>
     <string name="burner_check_too_large">%1$s از دستگاه‌های شما فقط پیام‌های تا %2$s را می‌پذیرد و این یکی %3$s است. برای %1$s پیام کوچک‌تری بفرستید؛ این بر گیرندگان دیگر اثری ندارد.</string>
+    <string name="burner_check_upload">ارسال به %1$s حدود %2$s بارگذاری می‌کند، چون سرور آن نامه را تکه‌تکه نمی‌پذیرد.</string>
     <string name="burner_choose_from">یک نشانی انتخاب کنید</string>
     <string name="burner_cleanup_approval">تأیید نشد</string>
     <string name="burner_cleanup_background">در حال لغو %1$s اشتراک در پس‌زمینه</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">ارسال به %1$s ممکن نشد.</string>
     <string name="burner_outcome_queued">در انتظار اینکه یکی از رایانه‌های شما آن را بفرستد.</string>
     <string name="burner_outcome_queued_here">در حال ارسال…</string>
+    <string name="burner_outcome_queued_here_size">در حال ارسال… حدود %1$s بارگذاری می‌شود.</string>
     <string name="burner_outcome_queued_needs_computer">هنوز ارسال نشده است. برای ارسال آن به رایانه‌ای نیاز است که ur را اجرا کند و ایمیل در آن روشن باشد.</string>
     <string name="burner_outcome_queued_unknown">هنوز ارسال نشده است.</string>
     <string name="burner_outcome_readable">قابل خواندن برای یک سرور لبهٔ فعال URnetwork</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">همهٔ طرح‌ها شامل مسیریابی IP، لبهٔ TLS، دامنهٔ سفارشی، ایمیل و محیط‌های متصل هستند.</string>
     <string name="compute_tier_suggest">ایمیل را شبانه‌روزی اجرا و از مدل‌های بزرگ‌تر استفاده کنید</string>
     <string name="compute_tier_switch">با تغییر مدل، نوشتن %1$s توکن %2$s هزینه دارد. خواندن حافظهٔ نهان فعلی %3$s هزینه دارد. ذخیره‌شده تا کنون، %4$s</string>
-    <string name="compute_tier_team">طرح Team برای ایمیل، فضا و جست‌وجو موجودی مشترک دارد و به میزان مصرف می‌پردازد.</string>
+    <string name="compute_tier_team">طرح Team برای ایمیل، جست‌وجو و فضای بیش از مقدار شامل‌شده موجودی مشترک دارد و به میزان مصرف می‌پردازد.</string>
     <string name="compute_tier_why">مدل‌های راه دور و محیط ایمیل به پردازش نیاز دارند.</string>
     <string name="compute_window_all">از ابتدا</string>
     <string name="compute_window_days">%1$s – %2$s، روزهای UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">«مکان» را در تنظیمات سیستم روشن کنید تا برنامه‌ها بتوانند مکان را دریافت کنند.</string>
     <string name="mock_location_step_select_app">در گزینه‌های برنامه‌نویسان، روی «انتخاب برنامهٔ مکان ساختگی» بزنید و URnetwork را انتخاب کنید.</string>
     <string name="mock_location_waiting_for_provider">در انتظار مکان ارائه‌دهنده</string>
+    <string name="model_none_computer">استفاده از رایانهٔ دیگر خودتان</string>
+    <string name="model_none_download">دانلود یک مدل در این دستگاه</string>
+    <string name="model_none_network_rules">قوانین شبکهٔ شما هیچ‌یک از مدل‌های URnetwork را مجاز نمی‌دانند.</string>
+    <string name="model_none_own_settings">تنظیمات خودتان هیچ‌یک از مدل‌های URnetwork را مجاز نمی‌دانند.</string>
+    <string name="model_none_plans">اتصال اشتراک یا کلید ارائه‌دهندهٔ خودتان</string>
+    <string name="model_none_unread">اکنون نمی‌توان مدل‌های URnetwork را خواند. بعداً دوباره امتحان کنید.</string>
+    <string name="model_none_ways">آنچه اکنون می‌توانید استفاده کنید:</string>
+    <string name="model_none_yet">URnetwork هنوز مدلی از خودش ارائه نمی‌دهد.</string>
     <string name="model_tier_enterprise">حریم خصوصی سازمانی</string>
     <string name="model_tier_light">حریم خصوصی سبک</string>
     <string name="model_tier_not_private">غیرخصوصی</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">%1$s خود شما</string>
     <string name="model_tiers_company_own_device">مدل‌های محلی</string>
     <string name="model_tiers_company_plan">طرح %1$s شما</string>
-    <string name="model_tiers_company_region">%1$s در منطقهٔ اقتصادی اروپا و بریتانیا خاموش است، چون نمی‌دانیم دستگاه‌هایش مال چه کسی است. مالک شبکهٔ شما می‌تواند آن را مجاز کند.</string>
+    <string name="model_tiers_company_region">%1$s هنوز برای شبکهٔ شما در دسترس نیست، چون نمی‌دانیم دستگاه‌هایش مال چه کسی است. مالک شبکهٔ شما می‌تواند آن را مجاز کند.</string>
     <string name="model_tiers_company_search">جست‌وجوی وب با %1$s</string>
     <string name="model_tiers_enclave_off">سطح حریم خصوصی آن خاموش است، پس کار تازه‌ای نمی‌گیرد.</string>
     <string name="model_tiers_last">دست‌کم یکی روشن می‌ماند.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">%1$d%% صرفه‌جویی</string>
     <string name="plan_simultaneous">%1$d مورد هم‌زمان در حال اجرا</string>
     <string name="plan_steer">هدایت</string>
+    <string name="plan_storage_beyond">هزینهٔ بیش از آن از اعتبار پردازش پرداخت می‌شود.</string>
+    <string name="plan_storage_included">%1$s فضای ذخیره‌سازی نزد URnetwork</string>
+    <string name="plan_storage_pro">%1$s فضای ذخیره‌سازی نزد URnetwork، پس از آن‌که فضای خود را به آن‌جا منتقل کنید. روی دستگاه‌های خودتان رایگان و بدون محدودیت است.</string>
+    <string name="plan_storage_seat">%1$s فضای ذخیره‌سازی نزد URnetwork برای هر جایگاه، مشترک میان همهٔ تیم</string>
     <string name="plan_terms_first_year_price">%1$s برای سال اول، سپس %2$s در سال. هر زمان که بخواهید لغو کنید.</string>
     <string name="plan_terms_yearly_billed_today">%1$s امروز و سپس هر سال پرداخت می‌شود. هر زمان که بخواهید لغو کنید.</string>
     <string name="plan_unanswered">بدون پاسخ</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">تغییری که این برنامه نمی‌تواند نشان دهد</string>
     <string name="team_change_recovery">با کلید بازیابی</string>
     <string name="team_change_recovery_wait">با کلید بازیابی امضا شده است، پس هر چند مدیر هم که امضا کنند، زودتر از سه روز پس از آن اجرا نمی‌شود. تا آن زمان یک مدیر می‌تواند جلوی آن را بگیرد.</string>
+    <string name="team_change_recovery_wait_owner">با کد بازیابی یک مالک امضا شده است، پس سه روز بعد بدون امضای دیگری اجرا می‌شود. تا آن زمان فقط یک مالک یا دستگاه دیگری از همین شخص می‌تواند جلوی آن را بگیرد.</string>
     <string name="team_change_role">نقش</string>
     <string name="team_change_role_rights">حقوق یک نقش</string>
     <string name="team_change_roles">تغییر نقش‌ها</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">برنامه‌هایی که از آن استفاده می‌کنند دیگر با این تیم کار نمی‌کنند.</string>
     <string name="team_oauth_clients">کلاینت‌های OAuth</string>
     <string name="team_one_owner_advice">این تیم فقط یک مالک دارد. اگر دستگاه‌هایش را از دست بدهد و کلید بازیابی نداشته باشد، هیچ‌کس نمی‌تواند مالک جدیدی تعیین کند. یک نفر دیگر را هم مالک کنید.</string>
+    <string name="team_own_keys">کلیدهای ارائه‌دهندهٔ خود اعضا</string>
+    <string name="team_own_keys_about">اعضا می‌توانند عامل‌ها را با کلیدی از حساب خودشان نزد یک ارائه‌دهنده اجرا کنند. در این صورت ارائه‌دهنده از خود آن‌ها هزینه می‌گیرد، نه از تیم.</string>
+    <string name="team_own_keys_elsewhere">یک مدیر می‌تواند این را در دستگاه دیگری تغییر دهد.</string>
+    <string name="team_own_keys_off_effect">عاملی که با کلید یک عضو اجرا می‌شود، پیش از درخواست بعدی‌اش به مدل متوقف می‌شود. کلیدها نزد اعضا می‌مانند و وقتی این را روشن کنید دوباره می‌توانند از آن‌ها استفاده کنند.</string>
+    <string name="team_own_keys_off_title">جلوی استفادهٔ اعضا از کلیدهای خودشان گرفته شود؟</string>
+    <string name="team_own_keys_some">قوانین تیم شما فقط کلیدهای برخی ارائه‌دهندگان را مجاز می‌داند.</string>
+    <string name="team_own_keys_who">یک مالک، مدیر یا مدیر شبکه می‌تواند این را تغییر دهد.</string>
     <string name="team_own_role_addresses">جا برای %1$s دستگاه</string>
     <string name="team_own_role_addresses_about">دستگاه‌های این نقش نشانی‌ای از این بازه می‌گیرند. این نشانی نقش را ثابت نمی‌کند و دسترسی نمی‌دهد.</string>
     <string name="team_own_role_devices">برای دستگاه‌ها</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">حذف جایگاه</string>
     <string name="team_seats_renewal">از %1$s همراه طرح محاسبه می‌شوند.</string>
     <string name="team_seats_stay">جایگاه‌های حذف‌شده تا %1$s می‌مانند. پولی برگردانده نمی‌شود.</string>
+    <string name="team_seats_storage_less">از %1$s، %2$s فضای ذخیره‌سازی شامل طرح است. اگر بیشتر ذخیره شده باشد، هزینهٔ بقیه از اعتبار پردازش پرداخت می‌شود. بدون اعتبار، ایمیل و فایل جدید پذیرفته نمی‌شود.</string>
     <string name="team_seats_title">جایگاه‌ها</string>
     <string name="team_seats_too_few">کمترین تعداد جایگاه لازم: %1$d</string>
     <string name="team_seats_too_many">این تعداد بیش از جایگاه‌های مجاز یک طرح است.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">شما این را امضا کردید. وقتی مدیران دیگر هم به تعداد کافی امضا کنند، اعمال می‌شود.</string>
     <string name="team_standing">این شبکه اکنون یک تیم است. برای دیدن افراد و تنظیمات آن دوباره وارد شوید.</string>
     <string name="team_storage_first">تنظیمات، ایمیل‌ها، نشست‌ها و فایل‌های یک تیم نزد URnetwork است. مال شما اکنون روی دستگاه‌های خودتان است. اول تنظیماتتان منتقل می‌شود و پیش از رسیدن آن‌ها چیزی نمی‌پردازید.</string>
+    <string name="team_storage_included">فضای ذخیره‌سازی شامل‌شده: %1$s</string>
     <string name="team_switch_effect">با این کار در این دستگاه از %1$s خارج می‌شوید. می‌توانید برگردید.</string>
     <string name="team_sync">همگام‌سازی فهرست کاربران</string>
     <string name="team_sync_new_token">ساخت توکن تازه</string>

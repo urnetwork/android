@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.models.CombinationUi
@@ -29,8 +30,11 @@ import com.bringyour.network.ui.bot.models.ModelSettingsActions
 import com.bringyour.network.ui.bot.models.ModelSettingsFrame
 import com.bringyour.network.ui.bot.models.ModelSettingsUi
 import com.bringyour.network.ui.bot.models.ModelTagUi
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.NoModelWayUi
 import com.bringyour.network.ui.bot.models.PickerActions
 import com.bringyour.network.ui.bot.models.PickerFrame
+import com.bringyour.network.ui.bot.models.PickerRoutes
 import com.bringyour.network.ui.bot.models.PickerUi
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.PageRead
@@ -38,6 +42,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -123,6 +128,33 @@ class ModelsScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("Retry").assertIsDisplayed()
     }
 
+    /** In the list's place, without the words of an empty list or of an error. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWithoutAModel() {
+        val routes = PickerRoutes(plans = {}, computers = {})
+        draw("models-none") { PickerFrame(PickerUi(PageRead(kitShown("empty", "", false)), task = Sdk.SidecarModelTaskChat, noModel = noModelSample), NoPickerActions, onBack = {}, routes = routes) }
+        for (words in listOf("URnetwork has no models of its own to offer yet.", "What you can use now:", "Download a model to this device", "Download", "Use another of your computers")) {
+            compose.onNodeWithText(words).assertIsDisplayed()
+        }
+        compose.onNodeWithText("Chat").assertDoesNotExist()
+    }
+
+    /** Somebody who switched every tier off finds the switches here too. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWhoseOwnSettingsLeaveNoModel() {
+        var opened = 0
+        val routes = PickerRoutes(plans = {}, tiers = { opened += 1 })
+        val none = NoModelUi(Sdk.SidecarNoModelOwnSettings, listOf(NoModelWayUi(Sdk.SidecarNoModelWayPlans)))
+        draw("models-none-own-settings") {
+            PickerFrame(PickerUi(PageRead(kitShown("empty", "", false)), task = Sdk.SidecarModelTaskChat, tiersOffCount = 3, noModel = none), NoPickerActions, onBack = {}, routes = routes)
+        }
+        compose.onNodeWithText("Your own settings don’t allow any of URnetwork’s models.").assertIsDisplayed()
+        compose.onNodeWithText("3 tiers are off").performClick()
+        compose.runOnIdle { assertEquals(1, opened) }
+    }
+
     private fun picker(name: String, ui: PickerUi, host: SidecarHostState = SidecarHostState.Online) =
         draw(name) { PickerFrame(ui, NoPickerActions, onBack = {}, host = host) }
 
@@ -136,6 +168,14 @@ class ModelsScreenshotTest : ScreenshotTest() {
     }
 
     private companion object {
+        val noModelSample = NoModelUi(
+            Sdk.SidecarNoModelNoneYet,
+            listOf(
+                NoModelWayUi(Sdk.SidecarNoModelWayDownload, "local-gemma-4-e4b", "Gemma 4 E4B", 3_200_000_000),
+                NoModelWayUi(Sdk.SidecarNoModelWayPlans),
+                NoModelWayUi(Sdk.SidecarNoModelWayComputer),
+            ),
+        )
         val local = ModelRowUi(
             "gemma", "r1", Sdk.SidecarModelGroupEnterprise, "Gemma 4 27B", Sdk.SidecarModelTierEnterprise, listOf("local-gemma-4-27b"), local = true, free = true, picked = true,
             tag = ModelTagUi(Sdk.SidecarModelTagMeasured, "1×"), whyId = Sdk.SidecarModelWhyBest, rank = 1,

@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Al aprobar, este push se envía una vez al servidor de Git.</string>
     <string name="approval_note_does_push_again">Esta sesión ya pidió este mismo push antes.</string>
     <string name="approval_note_does_raise_budget">Después se podrá gastar hasta el nuevo presupuesto.</string>
+    <string name="approval_note_does_recover_owner">El dispositivo nuevo tendrá acceso tres días después de iniciarse la recuperación, a menos que la detenga un propietario u otro dispositivo de esta persona.</string>
+    <string name="approval_note_does_recover_signed">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, a menos que lo detenga un propietario o un administrador.</string>
     <string name="approval_note_does_replace_commits">Este push reemplaza commits que el servidor de Git tiene ahora.</string>
     <string name="approval_note_does_schedule">El programa se ejecuta a estas horas sin preguntarte, dentro de los límites indicados aquí, hasta que cambie.</string>
     <string name="approval_note_does_scheduled">La programación del programa pide aquí tu aprobación.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Enviar ahora para reorientar</string>
     <string name="bot_run_stop">Detener</string>
     <string name="bot_run_stop_asking_away">Dejar de preguntar en esta sesión</string>
+    <string name="bot_run_stop_charged">Si detienes una respuesta, es posible que el modelo la termine de todos modos, y pagas por todo lo que escriba.</string>
     <string name="bot_run_stopped">Detenido</string>
     <string name="bot_run_thinking">Razonamiento</string>
     <string name="bot_run_this_device">Este dispositivo</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Enviar a %1$s tarda aproximadamente %2$s.</string>
     <string name="burner_check_taken">Esa dirección ya está en uso.</string>
     <string name="burner_check_too_large">%1$s solo acepta de tus dispositivos mensajes de hasta %2$s, y este ocupa %3$s. Envía a %1$s un mensaje más pequeño; tus otros destinatarios no se ven afectados.</string>
+    <string name="burner_check_upload">Enviar a %1$s sube unos %2$s, porque su servidor no acepta el correo en partes.</string>
     <string name="burner_choose_from">Elige una dirección</string>
     <string name="burner_cleanup_approval">No se concedió la aprobación</string>
     <string name="burner_cleanup_background">Cancelando %1$s suscripciones en segundo plano</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">No se pudo enviar a %1$s.</string>
     <string name="burner_outcome_queued">A la espera de que uno de tus ordenadores lo envíe.</string>
     <string name="burner_outcome_queued_here">Enviando…</string>
+    <string name="burner_outcome_queued_here_size">Enviando… Se subirán unos %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Aún no se envió. Para enviarlo se necesita una computadora con ur en ejecución y el correo activado.</string>
     <string name="burner_outcome_queued_unknown">Aún no se envió.</string>
     <string name="burner_outcome_readable">Legible para un servidor perimetral activo de URnetwork</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Todos los planes incluyen enrutamiento IP, borde TLS, dominios propios, correo y entornos conectados.</string>
     <string name="compute_tier_suggest">Mantén tu correo activo las 24 horas y usa modelos más grandes</string>
     <string name="compute_tier_switch">El cambio escribe %1$s tokens por %2$s. Leer la caché actual cuesta %3$s. En caché hasta ahora · %4$s</string>
-    <string name="compute_tier_team">Team comparte saldo para correo, almacenamiento y búsqueda y paga por uso.</string>
+    <string name="compute_tier_team">Team comparte saldo para correo, búsqueda y el almacenamiento que supere el incluido, y paga por uso.</string>
     <string name="compute_tier_why">Los modelos remotos y tu enclave de correo necesitan cómputo.</string>
     <string name="compute_window_all">Desde el inicio</string>
     <string name="compute_window_days">%1$s – %2$s, días UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Activa la “Ubicación” en la configuración del sistema para que las apps puedan recibir la ubicación.</string>
     <string name="mock_location_step_select_app">En las opciones para desarrolladores, toca “Seleccionar app de ubicación simulada” y elige URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Esperando la ubicación de un proveedor</string>
+    <string name="model_none_computer">Usar otra de tus computadoras</string>
+    <string name="model_none_download">Descargar un modelo en este dispositivo</string>
+    <string name="model_none_network_rules">Las reglas de tu red no permiten ningún modelo de URnetwork.</string>
+    <string name="model_none_own_settings">Tu propia configuración no permite ningún modelo de URnetwork.</string>
+    <string name="model_none_plans">Conectar tu propio plan o clave de proveedor</string>
+    <string name="model_none_unread">En este momento no se pueden leer los modelos de URnetwork. Inténtalo más tarde.</string>
+    <string name="model_none_ways">Lo que puedes usar ahora:</string>
+    <string name="model_none_yet">URnetwork todavía no ofrece modelos propios.</string>
     <string name="model_tier_enterprise">Privacidad empresarial</string>
     <string name="model_tier_light">Privacidad ligera</string>
     <string name="model_tier_not_private">No privado</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Tu propio %1$s</string>
     <string name="model_tiers_company_own_device">Modelos locales</string>
     <string name="model_tiers_company_plan">Tu plan de %1$s</string>
-    <string name="model_tiers_company_region">%1$s está desactivado en el EEE y el Reino Unido, porque no sabemos de quién son sus máquinas. El propietario de tu red puede permitirlo.</string>
+    <string name="model_tiers_company_region">%1$s aún no está disponible para tu red, porque no sabemos de quién son sus máquinas. El propietario de tu red puede permitirlo.</string>
     <string name="model_tiers_company_search">Búsqueda web de %1$s</string>
     <string name="model_tiers_enclave_off">Su nivel de privacidad está desactivado, así que no recibe trabajo nuevo.</string>
     <string name="model_tiers_last">Al menos uno queda activado.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">Ahorra %1$d%%</string>
     <string name="plan_simultaneous">%1$d en ejecución simultánea</string>
     <string name="plan_steer">Dar indicaciones</string>
+    <string name="plan_storage_beyond">Lo que pase de ahí se paga con créditos de cómputo.</string>
+    <string name="plan_storage_included">%1$s de almacenamiento en URnetwork</string>
+    <string name="plan_storage_pro">%1$s de almacenamiento en URnetwork, una vez que traslades el tuyo allí. En tus propios dispositivos es gratis y no tiene límite.</string>
+    <string name="plan_storage_seat">%1$s de almacenamiento en URnetwork por cada plaza, compartido por el equipo</string>
     <string name="plan_terms_first_year_price">%1$s el primer año y después %2$s/año. Cancela cuando quieras.</string>
     <string name="plan_terms_yearly_billed_today">%1$s cobrados hoy y después cada año. Cancela cuando quieras.</string>
     <string name="plan_unanswered">Sin respuesta</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Un cambio que esta app no puede mostrar</string>
     <string name="team_change_recovery">Con una clave de recuperación</string>
     <string name="team_change_recovery_wait">Se firmó con una clave de recuperación, así que se aplica como mínimo tres días después, sin importar cuántos administradores firmen. Hasta entonces, un administrador puede detenerlo.</string>
+    <string name="team_change_recovery_wait_owner">Se firmó con el código de recuperación de un propietario, así que se aplica tres días después sin otra firma. Hasta entonces, solo puede detenerlo un propietario u otro dispositivo de esta persona.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Derechos de un rol</string>
     <string name="team_change_roles">Cambiar roles</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Los programas que lo usan dejan de funcionar con este equipo.</string>
     <string name="team_oauth_clients">Clientes OAuth</string>
     <string name="team_one_owner_advice">Este equipo tiene un solo propietario. Si pierde sus dispositivos y no tiene una clave de recuperación, nadie podrá nombrar a otro. Haz propietario también a una segunda persona.</string>
+    <string name="team_own_keys">Claves de proveedor propias de los miembros</string>
+    <string name="team_own_keys_about">Los miembros pueden usar agentes con una clave de su propia cuenta en un proveedor. En ese caso, el proveedor les cobra a ellos, no al equipo.</string>
+    <string name="team_own_keys_elsewhere">Un administrador puede cambiarlo en otro dispositivo.</string>
+    <string name="team_own_keys_off_effect">Un agente que funciona con la clave de un miembro se detiene antes de su siguiente solicitud a un modelo. Los miembros conservan sus claves y pueden volver a usarlas cuando actives esto.</string>
+    <string name="team_own_keys_off_title">¿Impedir que los miembros usen sus propias claves?</string>
+    <string name="team_own_keys_some">Las reglas de tu equipo solo permiten claves de algunos proveedores.</string>
+    <string name="team_own_keys_who">Un propietario, administrador o administrador de red puede cambiarlo.</string>
     <string name="team_own_role_addresses">Espacio para %1$s dispositivos</string>
     <string name="team_own_role_addresses_about">Los dispositivos de este rol reciben una dirección de este rango. No demuestra el rol ni da acceso.</string>
     <string name="team_own_role_devices">Para dispositivos</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Quitar plazas</string>
     <string name="team_seats_renewal">Desde el %1$s se cobran con el plan.</string>
     <string name="team_seats_stay">Las plazas quitadas siguen hasta el %1$s. No se reembolsa nada.</string>
+    <string name="team_seats_storage_less">Desde el %1$s se incluyen %2$s de almacenamiento. Si hay más guardado, el resto se paga con créditos de cómputo. Sin créditos no se aceptan correos ni archivos nuevos.</string>
     <string name="team_seats_title">Plazas</string>
     <string name="team_seats_too_few">Mínimo de plazas necesarias: %1$d</string>
     <string name="team_seats_too_many">Son más plazas de las que puede tener un plan.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Firmaste esto. Tendrá efecto cuando también hayan firmado suficientes administradores más.</string>
     <string name="team_standing">Esta red ahora es un equipo. Vuelve a iniciar sesión para ver sus personas y ajustes.</string>
     <string name="team_storage_first">Un equipo tiene su configuración, correo, sesiones y archivos en URnetwork. Los tuyos están ahora en tus propios dispositivos. Primero se traslada tu configuración, y no pagas nada antes de que llegue.</string>
+    <string name="team_storage_included">Almacenamiento incluido: %1$s</string>
     <string name="team_switch_effect">Esto cierra tu sesión en %1$s en este dispositivo. Puedes volver a cambiar.</string>
     <string name="team_sync">Sincronización de directorio</string>
     <string name="team_sync_new_token">Crear un token nuevo</string>

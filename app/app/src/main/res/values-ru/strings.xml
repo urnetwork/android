@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">После одобрения этот push будет один раз отправлен на сервер Git.</string>
     <string name="approval_note_does_push_again">Этот сеанс уже просил ровно такой же push.</string>
     <string name="approval_note_does_raise_budget">После этого можно будет потратить сумму до нового бюджета.</string>
+    <string name="approval_note_does_recover_owner">Новое устройство получит доступ через три дня после начала восстановления, если его не остановит владелец или другое устройство этого человека.</string>
+    <string name="approval_note_does_recover_signed">Новое устройство получит доступ, когда пройдут три дня и подпишет достаточно администраторов, если его не остановит владелец или администратор.</string>
     <string name="approval_note_does_replace_commits">Этот push заменяет коммиты, которые сейчас есть на сервере Git.</string>
     <string name="approval_note_does_schedule">Программа запускается в это время, не спрашивая вас, в указанных здесь пределах, пока не изменится.</string>
     <string name="approval_note_does_scheduled">Расписание программы требует здесь вашего одобрения.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Отправить сейчас, чтобы скорректировать</string>
     <string name="bot_run_stop">Остановить</string>
     <string name="bot_run_stop_asking_away">Больше не спрашивать в этом сеансе</string>
+    <string name="bot_run_stop_charged">Если остановить ответ, модель всё равно может его дописать, и вы заплатите за всё, что она напишет.</string>
     <string name="bot_run_stopped">Остановлено</string>
     <string name="bot_run_thinking">Размышления</string>
     <string name="bot_run_this_device">Это устройство</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Отправка на %1$s занимает примерно: %2$s.</string>
     <string name="burner_check_taken">Этот адрес уже занят.</string>
     <string name="burner_check_too_large">%1$s принимает с ваших устройств письма только до %2$s, а это — %3$s. Отправьте на %1$s письмо поменьше; других получателей это не касается.</string>
+    <string name="burner_check_upload">При отправке на %1$s выгружается около %2$s: тамошний сервер не принимает письма по частям.</string>
     <string name="burner_choose_from">Выберите адрес</string>
     <string name="burner_cleanup_approval">Разрешение не получено</string>
     <string name="burner_cleanup_background">В фоне отменяются подписки на рассылки (%1$s)</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">Не удалось отправить на %1$s.</string>
     <string name="burner_outcome_queued">Ждёт, когда его отправит один из ваших компьютеров.</string>
     <string name="burner_outcome_queued_here">Отправляется…</string>
+    <string name="burner_outcome_queued_here_size">Отправляется… Будет выгружено около %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Ещё не отправлено. Для отправки нужен компьютер, на котором запущен ur и включена почта.</string>
     <string name="burner_outcome_queued_unknown">Ещё не отправлено.</string>
     <string name="burner_outcome_readable">Активный пограничный сервер URnetwork может его прочитать</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Все планы включают IP-маршрутизацию, TLS на границе сети, свои домены, почту и подключённые среды.</string>
     <string name="compute_tier_suggest">Пользуйтесь почтой круглосуточно и запускайте более крупные модели</string>
     <string name="compute_tier_switch">При смене модели запись %1$s токенов стоит %2$s. Чтение текущего кэша стоит %3$s. Уже в кэше · %4$s</string>
-    <string name="compute_tier_team">Team использует общий баланс для почты, хранения и поиска с оплатой по факту.</string>
+    <string name="compute_tier_team">Team использует общий баланс для почты, поиска и хранилища сверх включённого, с оплатой по факту.</string>
     <string name="compute_tier_why">Для удалённых моделей и почтового анклава нужны вычислительные ресурсы.</string>
     <string name="compute_window_all">За всё время</string>
     <string name="compute_window_days">%1$s – %2$s, дни по UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Включите «Местоположение» в настройках системы, чтобы приложения могли получать местоположение.</string>
     <string name="mock_location_step_select_app">В параметрах разработчика нажмите «Выбрать приложение для фиктивных местоположений» и выберите URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Ожидание локации провайдера</string>
+    <string name="model_none_computer">Использовать другой ваш компьютер</string>
+    <string name="model_none_download">Скачать модель на это устройство</string>
+    <string name="model_none_network_rules">Правила вашей сети не разрешают ни одну из моделей URnetwork.</string>
+    <string name="model_none_own_settings">Ваши собственные настройки не разрешают ни одну из моделей URnetwork.</string>
+    <string name="model_none_plans">Подключить свой тариф или ключ провайдера</string>
+    <string name="model_none_unread">Сейчас не удаётся прочитать модели URnetwork. Повторите попытку позже.</string>
+    <string name="model_none_ways">Чем можно пользоваться сейчас:</string>
+    <string name="model_none_yet">URnetwork пока не предлагает собственных моделей.</string>
     <string name="model_tier_enterprise">Корпоративная конфиденциальность</string>
     <string name="model_tier_light">Лёгкая конфиденциальность</string>
     <string name="model_tier_not_private">Не конфиденциально</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Ваш собственный %1$s</string>
     <string name="model_tiers_company_own_device">Локальные модели</string>
     <string name="model_tiers_company_plan">Ваш план %1$s</string>
-    <string name="model_tiers_company_region">%1$s отключено в ЕЭЗ и Великобритании: мы не знаем, кому принадлежат эти машины. Владелец вашей сети может разрешить его.</string>
+    <string name="model_tiers_company_region">%1$s пока недоступно для вашей сети: мы не знаем, кому принадлежат эти машины. Владелец вашей сети может разрешить его.</string>
     <string name="model_tiers_company_search">Поиск в интернете через %1$s</string>
     <string name="model_tiers_enclave_off">Его уровень конфиденциальности отключён, поэтому новой работы он не получает.</string>
     <string name="model_tiers_last">Хотя бы один остаётся включённым.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">Экономия %1$d%%</string>
     <string name="plan_simultaneous">Одновременно выполняется %1$d</string>
     <string name="plan_steer">Дать указания</string>
+    <string name="plan_storage_beyond">Всё, что сверх этого, оплачивается вычислительными кредитами.</string>
+    <string name="plan_storage_included">%1$s хранилища в URnetwork</string>
+    <string name="plan_storage_pro">%1$s хранилища в URnetwork, когда вы перенесёте туда своё. На ваших собственных устройствах оно бесплатно и без ограничений.</string>
+    <string name="plan_storage_seat">%1$s хранилища в URnetwork на каждое место, общее для команды</string>
     <string name="plan_terms_first_year_price">%1$s за первый год, затем %2$s/год. Отменить можно в любой момент.</string>
     <string name="plan_terms_yearly_billed_today">%1$s списывается сегодня, затем каждый год. Отменить можно в любой момент.</string>
     <string name="plan_unanswered">Без ответа</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Изменение, которое это приложение не может показать</string>
     <string name="team_change_recovery">Ключом восстановления</string>
     <string name="team_change_recovery_wait">Подписано ключом восстановления, поэтому изменение вступит в силу не раньше чем через три дня после этого, сколько бы администраторов ни подписало. До тех пор администратор может его остановить.</string>
+    <string name="team_change_recovery_wait_owner">Изменение подписано кодом восстановления владельца, поэтому оно вступит в силу через три дня без других подписей. До этого остановить его может только владелец или другое устройство этого человека.</string>
     <string name="team_change_role">Роль</string>
     <string name="team_change_role_rights">Права роли</string>
     <string name="team_change_roles">Изменение ролей</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Программы, которые его используют, перестанут работать с этой командой.</string>
     <string name="team_oauth_clients">Клиенты OAuth</string>
     <string name="team_one_owner_advice">В этой команде только один владелец. Если он потеряет свои устройства и у него нет ключа восстановления, никто не сможет назначить нового. Сделайте владельцем ещё одного человека.</string>
+    <string name="team_own_keys">Собственные ключи провайдеров участников</string>
+    <string name="team_own_keys_about">Участники могут запускать агентов с ключом из собственного аккаунта у провайдера. Тогда провайдер выставляет счёт им, а не команде.</string>
+    <string name="team_own_keys_elsewhere">Администратор может изменить это на другом устройстве.</string>
+    <string name="team_own_keys_off_effect">Агент, который работает с ключом участника, остановится перед следующим запросом к модели. Ключи остаются у участников, и ими снова можно будет пользоваться, когда вы это включите.</string>
+    <string name="team_own_keys_off_title">Запретить участникам использовать собственные ключи?</string>
+    <string name="team_own_keys_some">Правила вашей команды разрешают ключи только некоторых провайдеров.</string>
+    <string name="team_own_keys_who">Это может изменить владелец, администратор или администратор сети.</string>
     <string name="team_own_role_addresses">Место для устройств: %1$s</string>
     <string name="team_own_role_addresses_about">Устройства с этой ролью получают адрес из этого диапазона. Он не доказывает роль и не даёт доступа.</string>
     <string name="team_own_role_devices">Для устройств</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Убрать места</string>
     <string name="team_seats_renewal">С %1$s они оплачиваются вместе с тарифом.</string>
     <string name="team_seats_stay">Убранные места останутся до %1$s. Деньги не возвращаются.</string>
+    <string name="team_seats_storage_less">С %1$s в план входит %2$s хранилища. Если сохранено больше, остальное оплачивается вычислительными кредитами. Без кредитов новая почта и файлы не принимаются.</string>
     <string name="team_seats_title">Места</string>
     <string name="team_seats_too_few">Наименьшее нужное число мест: %1$d</string>
     <string name="team_seats_too_many">В одном тарифе не может быть столько мест.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Вы подписали. Изменение вступит в силу, когда подпишет достаточно других администраторов.</string>
     <string name="team_standing">Эта сеть теперь команда. Войдите снова, чтобы увидеть её участников и настройки.</string>
     <string name="team_storage_first">Настройки, почта, сеансы и файлы команды хранятся в URnetwork. Ваши сейчас на ваших собственных устройствах. Сначала переносятся ваши настройки, и до этого вы ничего не платите.</string>
+    <string name="team_storage_included">Хранилище в плане: %1$s</string>
     <string name="team_switch_effect">Вы выйдете из %1$s на этом устройстве. Можно переключиться обратно.</string>
     <string name="team_sync">Синхронизация каталога</string>
     <string name="team_sync_new_token">Создать новый токен</string>

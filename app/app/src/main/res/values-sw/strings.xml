@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Ukiidhinisha, push hii inatumwa kwa seva ya Git mara moja.</string>
     <string name="approval_note_does_push_again">Kipindi hiki kiliwahi kuomba push hii hii.</string>
     <string name="approval_note_does_raise_budget">Baada ya hapo, matumizi yanaweza kufikia bajeti mpya.</string>
+    <string name="approval_note_does_recover_owner">Kifaa kipya kinapata ufikiaji siku tatu baada ya urejeshaji kuanza, isipokuwa mmiliki au kifaa kingine cha mtu huyu kiusimamishe.</string>
+    <string name="approval_note_does_recover_signed">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au msimamizi asimamishe.</string>
     <string name="approval_note_does_replace_commits">Push hii inabadilisha commit ambazo seva ya Git inazo sasa.</string>
     <string name="approval_note_does_schedule">Programu inaendeshwa nyakati hizi bila kukuuliza, ndani ya mipaka iliyotajwa hapa, hadi ibadilike.</string>
     <string name="approval_note_does_scheduled">Ratiba ya programu inaomba idhini yako hapa.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Tuma sasa ili kuelekeza</string>
     <string name="bot_run_stop">Simamisha</string>
     <string name="bot_run_stop_asking_away">Usiulize tena katika kipindi hiki</string>
+    <string name="bot_run_stop_charged">Ukisimamisha jibu, modeli bado inaweza kulimaliza, na unalipia kila inachoandika.</string>
     <string name="bot_run_stopped">Imesimamishwa</string>
     <string name="bot_run_thinking">Inafikiri</string>
     <string name="bot_run_this_device">Kifaa hiki</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Kutuma kwa %1$s huchukua takriban %2$s.</string>
     <string name="burner_check_taken">Anwani hiyo tayari imechukuliwa.</string>
     <string name="burner_check_too_large">%1$s hupokea kutoka vifaa vyako ujumbe wa hadi %2$s tu, na huu ni %3$s. Tuma %1$s ujumbe mdogo zaidi; wapokeaji wako wengine hawaathiriki.</string>
+    <string name="burner_check_upload">Kutuma kwa %1$s hupakia takriban %2$s, kwa sababu seva yake haipokei barua kwa vipande.</string>
     <string name="burner_choose_from">Chagua anwani</string>
     <string name="burner_cleanup_approval">Idhini haikutolewa</string>
     <string name="burner_cleanup_background">Inajiondoa kwenye orodha %1$s chinichini</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">Imeshindikana kutuma kwa %1$s.</string>
     <string name="burner_outcome_queued">Inasubiri mojawapo ya kompyuta zako kuutuma.</string>
     <string name="burner_outcome_queued_here">Inatumwa…</string>
+    <string name="burner_outcome_queued_here_size">Inatumwa… Takriban %1$s za kupakia.</string>
     <string name="burner_outcome_queued_needs_computer">Bado haujatumwa. Kuutuma kunahitaji kompyuta inayoendesha ur, barua pepe ikiwa imewashwa.</string>
     <string name="burner_outcome_queued_unknown">Bado haujatumwa.</string>
     <string name="burner_outcome_readable">Inaweza kusomwa na seva ya ukingo inayotumika ya URnetwork</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Mipango yote inajumuisha uelekezaji wa IP, ukingo wa TLS, vikoa maalumu, barua na mazingira yaliyounganishwa.</string>
     <string name="compute_tier_suggest">Endesha barua saa zote na utumie modeli kubwa zaidi</string>
     <string name="compute_tier_switch">Kubadilisha huandika tokeni %1$s kwa %2$s. Kusoma akiba ya sasa hugharimu %3$s. Kwenye akiba hadi sasa · %4$s</string>
-    <string name="compute_tier_team">Team hushiriki salio la barua, hifadhi na utafutaji na kulipa kwa matumizi.</string>
+    <string name="compute_tier_team">Team hushiriki salio la barua, utafutaji na hifadhi inayozidi iliyojumuishwa, na kulipa kwa matumizi.</string>
     <string name="compute_tier_why">Modeli za mbali na mazingira salama ya barua yanahitaji ukokotoaji.</string>
     <string name="compute_window_all">Tangu mwanzo</string>
     <string name="compute_window_days">%1$s – %2$s, siku za UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Washa “Mahali” katika mipangilio ya mfumo ili programu ziweze kupokea mahali.</string>
     <string name="mock_location_step_select_app">Katika chaguo za wasanidi programu, gusa “Chagua programu ya kuiga mahali” kisha uchague URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Inasubiri mahali pa mtoa huduma</string>
+    <string name="model_none_computer">Tumia kompyuta yako nyingine</string>
+    <string name="model_none_download">Pakua modeli kwenye kifaa hiki</string>
+    <string name="model_none_network_rules">Kanuni za mtandao wako haziruhusu modeli yoyote ya URnetwork.</string>
+    <string name="model_none_own_settings">Mipangilio yako mwenyewe hairuhusu modeli yoyote ya URnetwork.</string>
+    <string name="model_none_plans">Unganisha mpango wako au ufunguo wako wa mtoa huduma</string>
+    <string name="model_none_unread">Modeli za URnetwork haziwezi kusomwa sasa hivi. Jaribu tena baadaye.</string>
+    <string name="model_none_ways">Unachoweza kutumia sasa:</string>
+    <string name="model_none_yet">URnetwork bado haina modeli zake yenyewe za kutoa.</string>
     <string name="model_tier_enterprise">Faragha ya kampuni</string>
     <string name="model_tier_light">Faragha nyepesi</string>
     <string name="model_tier_not_private">Si faragha</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">%1$s yako mwenyewe</string>
     <string name="model_tiers_company_own_device">Modeli za hapa kwenye kifaa</string>
     <string name="model_tiers_company_plan">Mpango wako wa %1$s</string>
-    <string name="model_tiers_company_region">%1$s imezimwa katika EEA na Uingereza, kwa sababu hatujui nani anamiliki mashine zake. Mmiliki wa mtandao wako anaweza kuiruhusu.</string>
+    <string name="model_tiers_company_region">%1$s bado haipatikani kwa mtandao wako, kwa sababu hatujui nani anamiliki mashine zake. Mmiliki wa mtandao wako anaweza kuiruhusu.</string>
     <string name="model_tiers_company_search">Utafutaji wa wavuti kupitia %1$s</string>
     <string name="model_tiers_enclave_off">Kiwango chake cha faragha kimezimwa, kwa hiyo haipati kazi mpya.</string>
     <string name="model_tiers_last">Angalau kimoja hubaki kimewashwa.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">Okoa %1$d%%</string>
     <string name="plan_simultaneous">%1$d zinafanyika kwa wakati mmoja</string>
     <string name="plan_steer">Elekeza</string>
+    <string name="plan_storage_beyond">Kinachozidi hapo hulipwa kwa vitengo vya ukokotoaji.</string>
+    <string name="plan_storage_included">Hifadhi ya %1$s kwa URnetwork</string>
+    <string name="plan_storage_pro">Hifadhi ya %1$s kwa URnetwork, ukishahamishia yako huko. Kwenye vifaa vyako mwenyewe ni bure na haina kikomo.</string>
+    <string name="plan_storage_seat">Hifadhi ya %1$s kwa URnetwork kwa kila nafasi, inayotumiwa na timu nzima</string>
     <string name="plan_terms_first_year_price">%1$s kwa mwaka wako wa kwanza, kisha %2$s/mwaka. Ghairi wakati wowote.</string>
     <string name="plan_terms_yearly_billed_today">%1$s inatozwa leo, kisha kila mwaka. Ghairi wakati wowote.</string>
     <string name="plan_unanswered">Halijajibiwa</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Badiliko ambalo programu hii haiwezi kuonyesha</string>
     <string name="team_change_recovery">Kwa ufunguo wa urejeshaji</string>
     <string name="team_change_recovery_wait">Ilisainiwa kwa ufunguo wa urejeshaji, kwa hiyo itaanza kutumika siku tatu baadaye au zaidi, bila kujali wasimamizi wangapi wanasaini. Hadi wakati huo msimamizi anaweza kulisimamisha.</string>
+    <string name="team_change_recovery_wait_owner">Ilitiwa saini kwa msimbo wa urejeshaji wa mmiliki, kwa hiyo inaanza kutumika siku tatu baadaye bila saini nyingine. Hadi wakati huo, ni mmiliki au kifaa kingine cha mtu huyu pekee kinachoweza kuisimamisha.</string>
     <string name="team_change_role">Jukumu</string>
     <string name="team_change_role_rights">Haki za jukumu</string>
     <string name="team_change_roles">Badilisha majukumu</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Programu zinazokitumia zitaacha kufanya kazi na timu hii.</string>
     <string name="team_oauth_clients">Viteja vya OAuth</string>
     <string name="team_one_owner_advice">Timu hii ina mmiliki mmoja tu. Akipoteza vifaa vyake na hana ufunguo wa urejeshaji, hakuna anayeweza kuteua mmiliki mpya. Mfanye mtu wa pili kuwa mmiliki pia.</string>
+    <string name="team_own_keys">Funguo za watoa huduma za wanachama wenyewe</string>
+    <string name="team_own_keys_about">Wanachama wanaweza kuendesha mawakala kwa ufunguo wa akaunti yao wenyewe kwa mtoa huduma. Hapo mtoa huduma huwatoza wao, si timu.</string>
+    <string name="team_own_keys_elsewhere">Msimamizi anaweza kubadilisha hili kwenye kifaa kingine.</string>
+    <string name="team_own_keys_off_effect">Wakala anayetumia ufunguo wa mwanachama husimama kabla ya ombi lake linalofuata kwa modeli. Wanachama hubaki na funguo zao na wanaweza kuzitumia tena ukiwasha hili.</string>
+    <string name="team_own_keys_off_title">Ungependa kuzuia wanachama kutumia funguo zao wenyewe?</string>
+    <string name="team_own_keys_some">Kanuni za timu yako zinaruhusu funguo za baadhi ya watoa huduma pekee.</string>
+    <string name="team_own_keys_who">Mmiliki, msimamizi au msimamizi wa mtandao anaweza kubadilisha hili.</string>
     <string name="team_own_role_addresses">Nafasi ya vifaa %1$s</string>
     <string name="team_own_role_addresses_about">Vifaa vyenye jukumu hili hupata anwani kutoka masafa haya. Haithibitishi jukumu na haitoi ufikiaji.</string>
     <string name="team_own_role_devices">Kwa vifaa</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Ondoa nafasi</string>
     <string name="team_seats_renewal">Kuanzia %1$s, zinatozwa pamoja na mpango.</string>
     <string name="team_seats_stay">Nafasi zilizoondolewa zinabaki hadi %1$s. Hakuna kinachorejeshwa.</string>
+    <string name="team_seats_storage_less">Kuanzia %1$s, hifadhi ya %2$s imejumuishwa. Ikiwa kilichohifadhiwa ni zaidi, kinachobaki hulipwa kwa vitengo vya ukokotoaji. Bila vitengo, barua pepe na faili mpya hazipokelewi.</string>
     <string name="team_seats_title">Nafasi</string>
     <string name="team_seats_too_few">Idadi ndogo zaidi ya nafasi: %1$d</string>
     <string name="team_seats_too_many">Mpango hauwezi kuwa na nafasi nyingi hivyo.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Umetia saini. Litaanza kufanya kazi wasimamizi wengine wa kutosha wakitia saini pia.</string>
     <string name="team_standing">Mtandao huu sasa ni timu. Ingia tena ili uone watu na mipangilio yake.</string>
     <string name="team_storage_first">Timu huweka mipangilio, barua pepe, vipindi na faili zake kwa URnetwork. Zako sasa ziko kwenye vifaa vyako mwenyewe. Mipangilio yako inahamishwa kwanza, na hulipi chochote kabla haijafika.</string>
+    <string name="team_storage_included">Hifadhi iliyojumuishwa: %1$s</string>
     <string name="team_switch_effect">Hii itakuondoa kwenye %1$s kwenye kifaa hiki. Unaweza kurudi.</string>
     <string name="team_sync">Usawazishaji wa saraka</string>
     <string name="team_sync_new_token">Tengeneza tokeni mpya</string>

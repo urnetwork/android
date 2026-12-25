@@ -69,6 +69,9 @@ import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.models.NoModelWayRow
+import com.bringyour.network.ui.bot.models.NoModelWayUi
+import com.bringyour.network.ui.bot.models.noModel
 import com.bringyour.network.ui.bot.programs.count
 import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -127,9 +130,11 @@ internal class BotRunRoutes(
     val details: (() -> Unit)? = null,
     // the page of one of the person's own provider keys
     val key: ((key: String) -> Unit)? = null,
+    // where a plan or a provider key is connected
+    val plans: (() -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans)
 }
 
 /** What the person does with the run itself. */
@@ -213,7 +218,7 @@ internal fun BotRunFrame(
             }
             BotRunFoot(ui, takesMessage((ui?.read ?: pageReadOf(host)).shown.body), thread, draft, onDraft, actions)
         },
-    ) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
+    ) { BotRunTranscript(ui, host, thread, actions, links, disclosures, routes) }
 }
 
 /**
@@ -458,6 +463,7 @@ private fun BotRunTranscript(
     actions: BotRunActions,
     links: BotThreadLinks,
     disclosures: BotDisclosureWords,
+    routes: BotRunRoutes,
 ) {
     val ready = ui != null && ui.read.shown.body == KitBody.Content
     val read = ui?.read ?: pageReadOf(host)
@@ -467,6 +473,8 @@ private fun BotRunTranscript(
     val threadWords = KitReadWords(empty = empty, failed = failed, unavailable = stringResource(R.string.bot_run_gone_away))
     val trimmed = stringResource(R.string.bot_run_trimmed)
     val incomplete = stringResource(R.string.bot_run_incomplete)
+    val none = if (thread == null) ui?.noModel else null
+    val waysToAModel = stringResource(R.string.model_none_ways)
     val state = rememberKitWindowState()
     val ways = rememberCallLinks(links, state, thread?.window?.rows.orEmpty())
     KitWindowList(
@@ -481,6 +489,10 @@ private fun BotRunTranscript(
             when {
                 // what the device can't do is said over a transcript that is still here to read
                 !ready -> read(read.shown, hostWords, onRetry = actions::retry) {}
+                // what they write under it stays in its field
+                none != null -> noModel(none, waysToAModel, none.ways.filter { routes.way(it) != null }) {
+                    NoModelWayRow(it, onOpen = routes.way(it))
+                }
                 thread == null -> note(empty)
                 else -> read(thread.read.shown, threadWords, onRetry = actions::goToNewest) {}
             }
@@ -492,6 +504,15 @@ private fun BotRunTranscript(
         },
     ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), ways, disclosures) }
     if (thread != null) BotToNewest(state, actions::goToNewest)
+}
+
+/** The page that gives a person without a model one, null where there is none. */
+private fun BotRunRoutes.way(way: NoModelWayUi): (() -> Unit)? = when (way.wayId) {
+    // the list of models downloads it
+    Sdk.SidecarNoModelWayDownload -> models
+    Sdk.SidecarNoModelWayPlans -> plans
+    Sdk.SidecarNoModelWayComputer -> harnesses
+    else -> null
 }
 
 /** The way back to the newest row of a transcript, while the person reads above it. */
@@ -548,6 +569,7 @@ private fun BotRunFoot(
     val placeholder = if (name.isEmpty()) stringResource(R.string.bot_run_placeholder) else stringResource(R.string.bot_run_reply_to, name)
     if (0 < (ui?.draftOverByteCount ?: 0)) KitNote(stringResource(R.string.bot_run_too_long))
     if (!takesMessage && draft.text.isEmpty()) return
+    if (ui?.canStop == true && ui.model?.stopCharged == true) KitNote(stringResource(R.string.bot_run_stop_charged))
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             BotComposer(

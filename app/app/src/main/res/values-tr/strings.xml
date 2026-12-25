@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Onaylarsan bu push Git sunucusuna bir kez gönderilir.</string>
     <string name="approval_note_does_push_again">Bu oturum tam olarak bu push’u daha önce de istedi.</string>
     <string name="approval_note_does_raise_budget">Bundan sonra yeni bütçeye kadar harcama yapılabilir.</string>
+    <string name="approval_note_does_recover_owner">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, kurtarma başladıktan üç gün sonra erişim kazanır.</string>
+    <string name="approval_note_does_recover_signed">Bir sahip veya yönetici durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_replace_commits">Bu push, Git sunucusunda şu anda bulunan commit’leri değiştirir.</string>
     <string name="approval_note_does_schedule">Program, değişene kadar, burada belirtilen sınırlar içinde bu saatlerde size sormadan çalışır.</string>
     <string name="approval_note_does_scheduled">Programın takvimi burada onayını istiyor.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Yönlendirmek için şimdi gönder</string>
     <string name="bot_run_stop">Durdur</string>
     <string name="bot_run_stop_asking_away">Bu oturumda artık sorma</string>
+    <string name="bot_run_stop_charged">Bir yanıtı durdursanız bile model onu tamamlayabilir ve yazdığı her şey için ödeme yaparsınız.</string>
     <string name="bot_run_stopped">Durduruldu</string>
     <string name="bot_run_thinking">Düşünme</string>
     <string name="bot_run_this_device">Bu cihaz</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">%1$s adresine gönderme yaklaşık %2$s sürer.</string>
     <string name="burner_check_taken">Bu adres alınmış.</string>
     <string name="burner_check_too_large">%1$s, cihazlarınızdan yalnızca %2$s boyutuna kadar iletileri kabul ediyor; bu ileti %3$s. %1$s adresine daha küçük bir ileti gönderin; diğer alıcılarınız etkilenmez.</string>
+    <string name="burner_check_upload">%1$s adresine gönderme yaklaşık %2$s yükler; çünkü sunucusu postayı parça parça almaz.</string>
     <string name="burner_choose_from">Bir adres seçin</string>
     <string name="burner_cleanup_approval">Onay verilmedi</string>
     <string name="burner_cleanup_background">Arka planda %1$s abonelik iptal ediliyor</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">%1$s adresine gönderilemedi.</string>
     <string name="burner_outcome_queued">Bilgisayarlarınızdan birinin göndermesi bekleniyor.</string>
     <string name="burner_outcome_queued_here">Gönderiliyor…</string>
+    <string name="burner_outcome_queued_here_size">Gönderiliyor… Yaklaşık %1$s yüklenecek.</string>
     <string name="burner_outcome_queued_needs_computer">Henüz gönderilmedi. Göndermek için ur çalıştıran ve e-postası açık bir bilgisayar gerekir.</string>
     <string name="burner_outcome_queued_unknown">Henüz gönderilmedi.</string>
     <string name="burner_outcome_readable">Etkin bir URnetwork uç sunucusu okuyabilir</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Tüm planlara IP yönlendirme, TLS uç noktası, özel alan adları, posta ve bağlı ortamlar dahildir.</string>
     <string name="compute_tier_suggest">Postanı gün boyu çalıştır ve daha büyük modeller kullan</string>
     <string name="compute_tier_switch">Geçiş %1$s belirteci %2$s karşılığında yazar. Mevcut önbelleği okumak %3$s tutar. Şimdiye kadar önbellekte · %4$s</string>
-    <string name="compute_tier_team">Team posta, depolama ve arama için ortak bakiye kullanır ve kullandıkça öder.</string>
+    <string name="compute_tier_team">Team posta, arama ve dahil olanın üzerindeki depolama için ortak bakiye kullanır ve kullandıkça öder.</string>
     <string name="compute_tier_why">Uzak modeller ve posta enklavın işlem gücü gerektirir.</string>
     <string name="compute_window_all">Tüm zamanlar</string>
     <string name="compute_window_days">%1$s – %2$s, UTC günleri</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Uygulamaların konumu alabilmesi için sistem ayarlarından “Konum” seçeneğini açın.</string>
     <string name="mock_location_step_select_app">Geliştirici seçeneklerinde “Sahte konum uygulamasını seçin” öğesine dokunun ve URnetwork\'ü seçin.</string>
     <string name="mock_location_waiting_for_provider">Sağlayıcı konumu bekleniyor</string>
+    <string name="model_none_computer">Başka bir bilgisayarınızı kullanın</string>
+    <string name="model_none_download">Bu cihaza bir model indir</string>
+    <string name="model_none_network_rules">Ağınızın kuralları URnetwork modellerinin hiçbirine izin vermiyor.</string>
+    <string name="model_none_own_settings">Kendi ayarlarınız URnetwork modellerinin hiçbirine izin vermiyor.</string>
+    <string name="model_none_plans">Kendi planınızı veya sağlayıcı anahtarınızı bağlayın</string>
+    <string name="model_none_unread">URnetwork modelleri şu anda okunamıyor. Daha sonra tekrar deneyin.</string>
+    <string name="model_none_ways">Şimdi kullanabilecekleriniz:</string>
+    <string name="model_none_yet">URnetwork henüz kendi modellerini sunmuyor.</string>
     <string name="model_tier_enterprise">Kurumsal gizlilik</string>
     <string name="model_tier_light">Hafif gizlilik</string>
     <string name="model_tier_not_private">Gizli değil</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Kendi %1$s hesabınız</string>
     <string name="model_tiers_company_own_device">Yerel modeller</string>
     <string name="model_tiers_company_plan">%1$s planınız</string>
-    <string name="model_tiers_company_region">%1$s, makinelerinin kime ait olduğunu bilmediğimiz için AEA ve Birleşik Krallık’ta kapalı. Ağınızın sahibi buna izin verebilir.</string>
+    <string name="model_tiers_company_region">%1$s, makinelerinin kime ait olduğunu bilmediğimiz için ağınızda henüz kullanılamıyor. Ağınızın sahibi buna izin verebilir.</string>
     <string name="model_tiers_company_search">%1$s ile web araması</string>
     <string name="model_tiers_enclave_off">Gizlilik düzeyi kapalı olduğu için yeni iş almaz.</string>
     <string name="model_tiers_last">En az biri açık kalır.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">%%%1$d tasarruf</string>
     <string name="plan_simultaneous">%1$d tanesi aynı anda çalışıyor</string>
     <string name="plan_steer">Yönlendir</string>
+    <string name="plan_storage_beyond">Bunun üzeri işlem kredilerinden ödenir.</string>
+    <string name="plan_storage_included">URnetwork’te %1$s depolama</string>
+    <string name="plan_storage_pro">Depolamanızı oraya taşıdığınızda URnetwork’te %1$s depolama. Kendi cihazlarınızda ücretsizdir ve sınırı yoktur.</string>
+    <string name="plan_storage_seat">Her koltuk için URnetwork’te %1$s depolama, takımca ortak kullanılır</string>
     <string name="plan_terms_first_year_price">İlk yılınız için %1$s, ardından %2$s/yıl. İstediğiniz zaman iptal edin.</string>
     <string name="plan_terms_yearly_billed_today">Bugün ve sonrasında her yıl %1$s faturalandırılır. İstediğiniz zaman iptal edin.</string>
     <string name="plan_unanswered">Yanıtlanmadı</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Bu uygulamanın gösteremediği bir değişiklik</string>
     <string name="team_change_recovery">Kurtarma anahtarıyla</string>
     <string name="team_change_recovery_wait">Bir kurtarma anahtarıyla imzalandı; bu yüzden kaç yönetici imzalarsa imzalasın en erken üç gün sonra geçerli olur. O zamana kadar bir yönetici durdurabilir.</string>
+    <string name="team_change_recovery_wait_owner">Bir sahibin kurtarma koduyla imzalandı, bu yüzden başka imza olmadan üç gün sonra geçerli olur. O zamana kadar yalnızca bir sahip veya bu kişinin başka bir cihazı durdurabilir.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Bir rolün hakları</string>
     <string name="team_change_roles">Rolleri değiştirme</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Bunu kullanan programlar bu ekiple çalışmayı bırakır.</string>
     <string name="team_oauth_clients">OAuth istemcileri</string>
     <string name="team_one_owner_advice">Bu ekibin yalnızca bir sahibi var. Cihazlarını kaybederse ve kurtarma anahtarı yoksa kimse yeni bir sahip atayamaz. İkinci bir kişiyi de sahip yapın.</string>
+    <string name="team_own_keys">Üyelerin kendi sağlayıcı anahtarları</string>
+    <string name="team_own_keys_about">Üyeler, bir sağlayıcıdaki kendi hesaplarının anahtarıyla ajan çalıştırabilir. Bu durumda sağlayıcı ekibi değil, onları ücretlendirir.</string>
+    <string name="team_own_keys_elsewhere">Bir yönetici bunu başka bir cihazda değiştirebilir.</string>
+    <string name="team_own_keys_off_effect">Bir üyenin anahtarıyla çalışan ajan, modele göndereceği bir sonraki istekten önce durur. Anahtarlar üyelerde kalır ve bunu açtığınızda yeniden kullanılabilir.</string>
+    <string name="team_own_keys_off_title">Üyelerin kendi anahtarlarını kullanması durdurulsun mu?</string>
+    <string name="team_own_keys_some">Ekibinizin kuralları yalnızca bazı sağlayıcıların anahtarlarına izin veriyor.</string>
+    <string name="team_own_keys_who">Bunu bir sahip, yönetici veya ağ yöneticisi değiştirebilir.</string>
     <string name="team_own_role_addresses">%1$s cihazlık yer</string>
     <string name="team_own_role_addresses_about">Bu roldeki cihazlar bu aralıktan bir adres alır. Adres rolü kanıtlamaz ve erişim vermez.</string>
     <string name="team_own_role_devices">Cihazlar için</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Koltuk kaldır</string>
     <string name="team_seats_renewal">%1$s tarihinden itibaren planla birlikte ücretlendirilir.</string>
     <string name="team_seats_stay">Kaldırılan koltuklar %1$s tarihine kadar kalır. Para iadesi yapılmaz.</string>
+    <string name="team_seats_storage_less">%1$s tarihinden itibaren %2$s depolama dahildir. Daha fazlası saklanıyorsa gerisi işlem kredilerinden ödenir. Kredi yoksa yeni posta ve dosyalar kabul edilmez.</string>
     <string name="team_seats_title">Koltuklar</string>
     <string name="team_seats_too_few">Gereken en az koltuk: %1$d</string>
     <string name="team_seats_too_many">Bir planda bu kadar koltuk olamaz.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Bunu imzaladınız. Yeterli sayıda başka yönetici de imzalayınca geçerli olur.</string>
     <string name="team_standing">Bu ağ artık bir ekip. Kişilerini ve ayarlarını görmek için yeniden oturum açın.</string>
     <string name="team_storage_first">Bir takımın ayarları, e-postaları, oturumları ve dosyaları URnetwork’te durur. Sizinkiler şu anda kendi cihazlarınızda. Önce ayarlarınız taşınır ve ulaşmadan hiçbir şey ödemezsiniz.</string>
+    <string name="team_storage_included">Dahil olan depolama: %1$s</string>
     <string name="team_switch_effect">Bu işlem, bu cihazda %1$s oturumunuzu kapatır. Geri geçebilirsiniz.</string>
     <string name="team_sync">Dizin eşitleme</string>
     <string name="team_sync_new_token">Yeni belirteç oluştur</string>

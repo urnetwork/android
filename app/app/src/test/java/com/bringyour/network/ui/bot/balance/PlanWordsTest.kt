@@ -17,6 +17,7 @@ class PlanWordsTest {
         Sdk.SidecarComputeErrorGuestUnknown, Sdk.SidecarComputeErrorNoBrowser, Sdk.SidecarComputeErrorStore,
         Sdk.SidecarComputeErrorStoreMissing, Sdk.SidecarComputeErrorStorePending, Sdk.SidecarComputeErrorStoreOtherNetwork,
         Sdk.SidecarComputeErrorStoreOtherAccount, Sdk.SidecarComputeErrorStoreTwoPlans, Sdk.SidecarComputeErrorTermsChanged,
+        Sdk.SidecarComputeErrorOwnStorage,
     )
 
     @Test
@@ -25,6 +26,25 @@ class PlanWordsTest {
         words.forEach { assertNotEquals(0, it) }
         assertEquals(errors.size, words.toSet().size)
         assertEquals(7, planErrorWords("a later build's", 7))
+    }
+
+    /** Said before the press as after it: the network's storage is on the person's own devices. */
+    @Test
+    fun aPlanThatNeedsTheStorageWithUrnetworkSaysSo() {
+        assertEquals(R.string.plan_own_storage, planReasonWords(Sdk.SidecarComputeReasonOwnStorage))
+        assertEquals(R.string.plan_own_storage, planErrorWords(Sdk.SidecarComputeErrorOwnStorage, 0))
+    }
+
+    /** Pro's own storage counts once it was moved, and a Team's is for each seat. Nothing is said of a plan without any. */
+    @Test
+    fun aPlansStorageIsSaidAsThatPlanHasIt() {
+        val row = PlanRow("mini", "Compute Mini", compute = true, monthNanoUsd = 0, credits = 0, storageByteCount = 10_000_000_000)
+        val other = row.copy(compute = false)
+        assertEquals(R.string.plan_storage_included, planStorageOf(row))
+        assertEquals(R.string.plan_storage_pro, planStorageOf(other.copy(plan = "network_pro")))
+        assertEquals(R.string.plan_storage_seat, planStorageOf(other.copy(plan = "team")))
+        assertEquals(0, planStorageOf(row.copy(storageByteCount = 0)))
+        assertEquals(0, planStorageOf(other.copy(plan = "community")))
     }
 
     @Test

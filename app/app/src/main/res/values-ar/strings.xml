@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">الموافقة ترسل هذا الدفع إلى خادم Git مرة واحدة.</string>
     <string name="approval_note_does_push_again">سبق أن طلبت هذه الجلسة هذا الدفع نفسه.</string>
     <string name="approval_note_does_raise_budget">بعد ذلك يمكن إنفاق ما يصل إلى الميزانية الجديدة.</string>
+    <string name="approval_note_does_recover_owner">يحصل الجهاز الجديد على الوصول بعد ثلاثة أيام من بدء الاسترداد، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
+    <string name="approval_note_does_recover_signed">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو المشرفين.</string>
     <string name="approval_note_does_replace_commits">يستبدل هذا الدفع إيداعات موجودة الآن على خادم Git.</string>
     <string name="approval_note_does_schedule">يعمل البرنامج في هذه الأوقات دون أن يسألك، ضمن الحدود المذكورة هنا، إلى أن يتغيّر.</string>
     <string name="approval_note_does_scheduled">جدول البرنامج يطلب موافقتك هنا.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">أرسل الآن لتوجيهه</string>
     <string name="bot_run_stop">إيقاف</string>
     <string name="bot_run_stop_asking_away">التوقف عن السؤال في هذه الجلسة</string>
+    <string name="bot_run_stop_charged">إذا أوقفت إجابة، فقد يكملها النموذج مع ذلك، وتدفع مقابل كل ما يكتبه.</string>
     <string name="bot_run_stopped">تم الإيقاف</string>
     <string name="bot_run_thinking">التفكير</string>
     <string name="bot_run_this_device">هذا الجهاز</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">يستغرق الإرسال إلى %1$s نحو %2$s.</string>
     <string name="burner_check_taken">هذا العنوان مستخدم بالفعل.</string>
     <string name="burner_check_too_large">يقبل %1$s من أجهزتك رسائل لا تتجاوز %2$s، وحجم هذه الرسالة %3$s. أرسل إلى %1$s رسالة أصغر؛ لا يتأثر المستلمون الآخرون.</string>
+    <string name="burner_check_upload">يتطلب الإرسال إلى %1$s رفع نحو %2$s، لأن خادمه لا يستقبل البريد على أجزاء.</string>
     <string name="burner_choose_from">اختر عنوانًا</string>
     <string name="burner_cleanup_approval">لم تُمنح الموافقة</string>
     <string name="burner_cleanup_background">جارٍ إلغاء الاشتراك في %1$s من القوائم في الخلفية</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">تعذّر الإرسال إلى %1$s.</string>
     <string name="burner_outcome_queued">في انتظار أن يرسلها أحد حواسيبك.</string>
     <string name="burner_outcome_queued_here">جارٍ الإرسال…</string>
+    <string name="burner_outcome_queued_here_size">جارٍ الإرسال… سيُرفع نحو %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">لم تُرسل بعد. يحتاج إرسالها إلى حاسوب يشغّل ur والبريد مفعّل عليه.</string>
     <string name="burner_outcome_queued_unknown">لم تُرسل بعد.</string>
     <string name="burner_outcome_readable">يمكن لخادم حافة نشط من URnetwork قراءتها</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">تشمل كل الخطط توجيه IP وطرف TLS والنطاقات المخصصة والبريد وبيئات التشغيل المتصلة.</string>
     <string name="compute_tier_suggest">شغّل بريدك على مدار الساعة واستخدم نماذج أكبر</string>
     <string name="compute_tier_switch">يكتب التبديل %1$s رمز مقابل %2$s. قراءة الذاكرة المؤقتة الحالية تكلف %3$s. المخزّن حتى الآن، %4$s</string>
-    <string name="compute_tier_team">تشارك خطة Team رصيد البريد والتخزين والبحث وتدفع حسب الاستخدام.</string>
+    <string name="compute_tier_team">تتشارك خطة Team رصيدًا واحدًا للبريد والبحث والتخزين الذي يزيد على المشمول، وتدفع حسب الاستخدام.</string>
     <string name="compute_tier_why">تحتاج النماذج البعيدة وبيئة بريدك المعزولة إلى الحوسبة.</string>
     <string name="compute_window_all">منذ البداية</string>
     <string name="compute_window_days">%1$s – %2$s، بأيام UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">فعّل «الموقع الجغرافي» في إعدادات النظام حتى تتمكن التطبيقات من استقبال الموقع.</string>
     <string name="mock_location_step_select_app">في خيارات المطوّرين، انقر على «اختيار تطبيق الموقع الوهمي» ثم اختر URnetwork.</string>
     <string name="mock_location_waiting_for_provider">في انتظار موقع مزود الخدمة</string>
+    <string name="model_none_computer">استخدام جهاز كمبيوتر آخر من أجهزتك</string>
+    <string name="model_none_download">تنزيل نموذج إلى هذا الجهاز</string>
+    <string name="model_none_network_rules">لا تسمح قواعد شبكتك بأي من نماذج URnetwork.</string>
+    <string name="model_none_own_settings">لا تسمح إعداداتك بأي من نماذج URnetwork.</string>
+    <string name="model_none_plans">ربط اشتراكك أو مفتاح مزوّدك الخاص</string>
+    <string name="model_none_unread">تتعذّر قراءة نماذج URnetwork الآن. حاول مرة أخرى لاحقًا.</string>
+    <string name="model_none_ways">ما يمكنك استخدامه الآن:</string>
+    <string name="model_none_yet">لا تقدّم URnetwork نماذج خاصة بها حتى الآن.</string>
     <string name="model_tier_enterprise">خصوصية للمؤسسات</string>
     <string name="model_tier_light">خصوصية خفيفة</string>
     <string name="model_tier_not_private">غير خاص</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">%1$s الخاص بك</string>
     <string name="model_tiers_company_own_device">النماذج المحلية</string>
     <string name="model_tiers_company_plan">خطتك مع %1$s</string>
-    <string name="model_tiers_company_region">أُوقف %1$s في المنطقة الاقتصادية الأوروبية والمملكة المتحدة، لأننا لا نعرف من يملك أجهزته. يمكن لمالك شبكتك السماح به.</string>
+    <string name="model_tiers_company_region">%1$s غير متاح لشبكتك بعد، لأننا لا نعرف من يملك أجهزته. يمكن لمالك شبكتك السماح به.</string>
     <string name="model_tiers_company_search">البحث على الويب عبر %1$s</string>
     <string name="model_tiers_enclave_off">مستوى خصوصيتها متوقف، فلن تتلقى أي عمل جديد.</string>
     <string name="model_tiers_last">يبقى واحد على الأقل مفعّلًا.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">وفّر %1$d%%</string>
     <string name="plan_simultaneous">تعمل معًا الآن %1$d</string>
     <string name="plan_steer">توجيه</string>
+    <string name="plan_storage_beyond">ما يزيد على ذلك يُدفع من وحدات الحوسبة.</string>
+    <string name="plan_storage_included">%1$s من مساحة التخزين لدى URnetwork</string>
+    <string name="plan_storage_pro">%1$s من مساحة التخزين لدى URnetwork بعد أن تنقل تخزينك إليه. على أجهزتك أنت يبقى مجانيًا وبلا حد.</string>
+    <string name="plan_storage_seat">%1$s من مساحة التخزين لدى URnetwork لكل مقعد، يتشاركها الفريق</string>
     <string name="plan_terms_first_year_price">%1$s للسنة الأولى، ثم %2$s/سنة. ألغِ في أي وقت.</string>
     <string name="plan_terms_yearly_billed_today">%1$s يُحصَّل اليوم، ثم كل عام. ألغِ في أي وقت.</string>
     <string name="plan_unanswered">بلا إجابة</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">تغيير لا يستطيع هذا التطبيق عرضه</string>
     <string name="team_change_recovery">بمفتاح استرداد</string>
     <string name="team_change_recovery_wait">تم توقيعه بمفتاح استرداد، لذا لا يسري إلا بعد ثلاثة أيام من ذلك على الأقل، مهما كان عدد المشرفين الموقّعين. ويمكن لأي مشرف إيقافه حتى ذلك الحين.</string>
+    <string name="team_change_recovery_wait_owner">تم توقيعه برمز استرداد أحد المالكين، لذا يسري بعد ثلاثة أيام من دون توقيع آخر. وحتى ذلك الحين لا يمكن إيقافه إلا من أحد المالكين أو من جهاز آخر لهذا الشخص.</string>
     <string name="team_change_role">الدور</string>
     <string name="team_change_role_rights">حقوق دور</string>
     <string name="team_change_roles">تغيير الأدوار</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">تتوقف البرامج التي تستخدمه عن العمل مع هذا الفريق.</string>
     <string name="team_oauth_clients">عملاء OAuth</string>
     <string name="team_one_owner_advice">لهذا الفريق مالك واحد فقط. إذا فقد أجهزته ولم يكن لديه مفتاح استرداد، فلن يستطيع أحد تعيين مالك جديد. عيّن شخصًا ثانيًا مالكًا أيضًا.</string>
+    <string name="team_own_keys">مفاتيح المزوّدين الخاصة بالأعضاء</string>
+    <string name="team_own_keys_about">يمكن للأعضاء تشغيل الوكلاء بمفتاح من حسابهم الخاص لدى مزوّد. عندها يحاسبهم المزوّد هم، وليس الفريق.</string>
+    <string name="team_own_keys_elsewhere">يمكن لمشرف تغيير هذا على جهاز آخر.</string>
+    <string name="team_own_keys_off_effect">يتوقف الوكيل الذي يعمل بمفتاح عضو قبل طلبه التالي إلى نموذج. يحتفظ الأعضاء بمفاتيحهم، ويمكنهم استخدامها مجددًا عندما تشغّل هذا الإعداد.</string>
+    <string name="team_own_keys_off_title">هل تريد منع الأعضاء من استخدام مفاتيحهم الخاصة؟</string>
+    <string name="team_own_keys_some">لا تسمح قواعد فريقك إلا بمفاتيح بعض المزوّدين.</string>
+    <string name="team_own_keys_who">يمكن لمالك أو مشرف أو مشرف شبكة تغيير هذا.</string>
     <string name="team_own_role_addresses">متسع لعدد %1$s من الأجهزة</string>
     <string name="team_own_role_addresses_about">تحصل أجهزة هذا الدور على عنوان من هذا النطاق. لا يُثبت العنوان الدور ولا يمنح أي وصول.</string>
     <string name="team_own_role_devices">للأجهزة</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">إزالة مقاعد</string>
     <string name="team_seats_renewal">من %1$s تُحصَّل قيمتها مع الخطة.</string>
     <string name="team_seats_stay">تبقى المقاعد المُزالة حتى %1$s. لا يُسترد أي مبلغ.</string>
+    <string name="team_seats_storage_less">اعتبارًا من %1$s تشمل الخطة %2$s من مساحة التخزين. إذا خُزّن أكثر من ذلك، يُدفع الزائد من وحدات الحوسبة. ومن دون وحدات لا يُقبل بريد جديد ولا ملفات جديدة.</string>
     <string name="team_seats_title">المقاعد</string>
     <string name="team_seats_too_few">أقل عدد مطلوب من المقاعد: %1$d</string>
     <string name="team_seats_too_many">هذا العدد أكبر مما تسمح به الخطة.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">لقد وقّعت. يسري التغيير عندما يوقّع عدد كافٍ من المشرفين الآخرين أيضًا.</string>
     <string name="team_standing">أصبحت هذه الشبكة فريقًا. سجّل الدخول مجددًا لرؤية أعضائها وإعداداتها.</string>
     <string name="team_storage_first">يحتفظ الفريق بإعداداته وبريده وجلساته وملفاته لدى URnetwork. وهي الآن على أجهزتك أنت. تُنقل إعداداتك أولًا، ولن تدفع شيئًا قبل وصولها.</string>
+    <string name="team_storage_included">مساحة التخزين المشمولة: %1$s</string>
     <string name="team_switch_effect">سيؤدي هذا إلى تسجيل خروجك من %1$s على هذا الجهاز. يمكنك العودة لاحقًا.</string>
     <string name="team_sync">مزامنة الدليل</string>
     <string name="team_sync_new_token">إنشاء رمز جديد</string>

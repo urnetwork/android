@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.MainApplication
 import com.bringyour.network.sidecar.SidecarAppGate
@@ -14,17 +15,19 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitHolder
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.network.ui.wallet.PayoutKeyDeletion
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarTeamDeletedListener
+import com.bringyour.sdk.SidecarTeamGroupViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Networks, People, Person, Waiting, Add, AuthKeys, OauthClients, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Networks, People, Person, Waiting, Add, AuthKeys, OauthClients, Roles, Role, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -45,6 +48,10 @@ internal class TeamViewModel @Inject constructor(
     val overview = page({ sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController) { it.read }
     val people by lazy { page({ sidecar, api -> sidecar.openTeamPeopleViewController(api) }, ::teamPeopleController) { it.read } }
     val waiting by lazy { page({ sidecar, api -> sidecar.openTeamWaitingViewController(api) }, ::teamWaitingController) { it.read } }
+
+    val roles by lazy { page({ sidecar, api -> sidecar.openTeamRolesViewController(api) }, ::teamRolesController) { it.read } }
+
+    val rules by lazy { page({ sidecar, api -> sidecar.openTeamRulesViewController(api) }, ::teamRulesController) { it.read } }
 
     val domains by lazy { page({ sidecar, api -> sidecar.openTeamDomainsViewController(api) }, ::teamDomainsController) { it.read } }
 
@@ -69,6 +76,78 @@ internal class TeamViewModel @Inject constructor(
         people.controller?.openPerson(memberId) ?: return
         personHolder = people.holder
         open(TeamPlace.Person)
+    }
+
+    // the controller that holds the role whose page is open
+    private var roleHolder: KitHolder<*, *>? = null
+
+    fun openRole(key: String) {
+        roles.controller?.openRole(key) ?: return
+        roleHolder = roles.holder
+        open(TeamPlace.Role)
+    }
+
+    /** The people of the group whose page is open. */
+    var group by mutableStateOf<SidecarPage<*, SidecarTeamGroupViewController, TeamGroupUi>?>(null)
+        private set
+
+    fun openGroup(roleKey: String) {
+        group?.close()
+        group = sidecarPage(
+            viewModelScope,
+            host,
+            access,
+            { sidecar, api -> sidecar.openTeamGroupViewController(api, roleKey) },
+            ::teamGroupController,
+            enrolled = false,
+            isLoading = { it.read.isLoading },
+        )
+        open(TeamPlace.Group)
+    }
+
+    override fun onCleared() {
+        group?.close()
+    }
+
+    /** Leaves the page of a role that the controller which opened after a background doesn't hold. */
+    fun rolesOpened() {
+        if (places.last() == TeamPlace.Role && roles.holder != null && roles.holder !== roleHolder) places = places.dropLast(1)
+    }
+
+    /** The key of the role, group or tag whose rules alone are listed, "" for all. */
+    var rulesOf by mutableStateOf("")
+        private set
+
+    /** The rule and the waiting change whose pages are open. */
+    var ruleKey by mutableStateOf("")
+        private set
+    var changeKey by mutableStateOf("")
+        private set
+
+    fun listRules(of: String) {
+        rulesOf = of
+        rules.controller?.setRole(of)
+    }
+
+    /** Opens the access rules of one role, over its page. */
+    fun openRules(of: String) {
+        listRules(of)
+        open(TeamPlace.Rules)
+    }
+
+    fun openRule(key: String) {
+        ruleKey = key
+        open(TeamPlace.Rule)
+    }
+
+    fun openWaitingChange(key: String) {
+        changeKey = key
+        open(TeamPlace.WaitingChange)
+    }
+
+    /** A controller that opened since lists the rules that were asked for before it. */
+    fun rulesOpened() {
+        if (rulesOf.isNotEmpty()) rules.controller?.setRole(rulesOf)
     }
 
     /** The domain whose page is open. */
@@ -113,7 +192,20 @@ internal class TeamViewModel @Inject constructor(
     fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt) { overview.controller?.stayHere() }
 
     private fun leave(place: TeamPlace) {
-        if (place == TeamPlace.Person) people.controller?.closePerson()
+        when (place) {
+            TeamPlace.Person -> people.controller?.closePerson()
+            TeamPlace.Role -> roles.controller?.closeRole()
+            TeamPlace.Group -> {
+                group?.close()
+                group = null
+            }
+            // the next time it opens with every rule
+            TeamPlace.Rules -> {
+                listRules("")
+                rules.controller?.setQuery("")
+            }
+            else -> Unit
+        }
     }
 
     /**
@@ -161,7 +253,14 @@ internal class DeviceApprovalViewModel @Inject constructor(
  * what they would lose of it here. Never one that was asked for under another
  * sign-in: the controller that gave it ends with that one.
  */
-internal fun enterNetwork(context: Context, deviceManager: DeviceManager, byJwt: String, stayed: () -> Unit) {
+internal fun enterNetwork(
+    context: Context,
+    deviceManager: DeviceManager,
+    byJwt: String,
+    // the invitation this person joined the Team of [byJwt] with, for the device to ask with there; "" for none
+    invite: String = "",
+    stayed: () -> Unit,
+) {
     val application = context.applicationContext as? MainApplication ?: return
-    application.switchNetwork(deviceManager.device ?: return, byJwt, stayed)
+    application.switchNetwork(deviceManager.device ?: return, byJwt, invite, stayed)
 }

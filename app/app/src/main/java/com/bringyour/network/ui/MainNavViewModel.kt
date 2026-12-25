@@ -215,6 +215,8 @@ sealed class Route {
     @Serializable object Team : Route()
     // Joining a Team with an invitation (TM2), from Team or from the invitation's link. It carries nothing: the invitation is a secret
     @Serializable object TeamJoin : Route()
+    // Asking to be let into the Team as its newcomer's first device (TM2), from Team, S8 or by itself after joining. It carries nothing either
+    @Serializable object TeamAsk : Route()
     // The approval of the person's own new device (TM3), from Other devices: the answer of the sdk's OpenDeviceAdmission, and the device
     @Serializable data class DeviceApproval(val approvalId: String, val sidecarId: String) : Route()
     @Serializable object Bridge : Route()

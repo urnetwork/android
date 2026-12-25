@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Με την έγκριση αυτό το push στέλνεται μία φορά στον διακομιστή Git.</string>
     <string name="approval_note_does_push_again">Αυτή η συνεδρία έχει ζητήσει ξανά ακριβώς αυτό το push.</string>
     <string name="approval_note_does_raise_budget">Μετά από αυτό μπορεί να ξοδευτεί έως τον νέο προϋπολογισμό.</string>
+    <string name="approval_note_does_recover_owner">Η νέα συσκευή αποκτά πρόσβαση τρεις ημέρες μετά την έναρξη της ανάκτησης, εκτός αν τη σταματήσει ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
+    <string name="approval_note_does_recover_signed">Η νέα συσκευή αποκτά πρόσβαση όταν περάσουν τρεις ημέρες και υπογράψουν αρκετοί διαχειριστές, εκτός αν το σταματήσει ένας ιδιοκτήτης ή διαχειριστής.</string>
     <string name="approval_note_does_replace_commits">Αυτό το push αντικαθιστά commits που έχει τώρα ο διακομιστής Git.</string>
     <string name="approval_note_does_schedule">Το πρόγραμμα εκτελείται αυτές τις ώρες χωρίς να σας ρωτά, μέσα στα όρια που αναφέρονται εδώ, μέχρι να αλλάξει.</string>
     <string name="approval_note_does_scheduled">Το πρόγραμμα εκτέλεσης ζητά εδώ την έγκρισή σας.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Αποστολή τώρα για καθοδήγηση</string>
     <string name="bot_run_stop">Διακοπή</string>
     <string name="bot_run_stop_asking_away">Να μη γίνεται πια ερώτηση σε αυτή τη συνεδρία</string>
+    <string name="bot_run_stop_charged">Αν σταματήσετε μια απάντηση, το μοντέλο μπορεί να την ολοκληρώσει ούτως ή άλλως και πληρώνετε για όλα όσα γράφει.</string>
     <string name="bot_run_stopped">Διακόπηκε</string>
     <string name="bot_run_thinking">Σκέψη</string>
     <string name="bot_run_this_device">Αυτή η συσκευή</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Η αποστολή στο %1$s διαρκεί περίπου %2$s.</string>
     <string name="burner_check_taken">Αυτή η διεύθυνση χρησιμοποιείται ήδη.</string>
     <string name="burner_check_too_large">Το %1$s δέχεται από τις συσκευές σας μηνύματα μόνο έως %2$s, και αυτό είναι %3$s. Στείλτε στο %1$s μικρότερο μήνυμα· οι άλλοι παραλήπτες δεν επηρεάζονται.</string>
+    <string name="burner_check_upload">Η αποστολή στο %1$s μεταφορτώνει περίπου %2$s, επειδή ο διακομιστής του δεν δέχεται μηνύματα σε τμήματα.</string>
     <string name="burner_choose_from">Επιλέξτε διεύθυνση</string>
     <string name="burner_cleanup_approval">Δεν δόθηκε έγκριση</string>
     <string name="burner_cleanup_background">Κατάργηση %1$s εγγραφών στο παρασκήνιο</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">Δεν ήταν δυνατή η αποστολή στο %1$s.</string>
     <string name="burner_outcome_queued">Περιμένει έναν από τους υπολογιστές σας να το στείλει.</string>
     <string name="burner_outcome_queued_here">Γίνεται αποστολή…</string>
+    <string name="burner_outcome_queued_here_size">Γίνεται αποστολή… Θα μεταφορτωθούν περίπου %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Δεν στάλθηκε ακόμη. Για την αποστολή χρειάζεται υπολογιστής που εκτελεί το ur, με ενεργοποιημένη την αλληλογραφία.</string>
     <string name="burner_outcome_queued_unknown">Δεν στάλθηκε ακόμη.</string>
     <string name="burner_outcome_readable">Αναγνώσιμο από ενεργό ακραίο διακομιστή του URnetwork</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Όλα τα προγράμματα περιλαμβάνουν δρομολόγηση IP, άκρο TLS, δικούς σας τομείς, αλληλογραφία και συνδεδεμένα περιβάλλοντα.</string>
     <string name="compute_tier_suggest">Διατηρήστε την αλληλογραφία ενεργή όλο το 24ωρο και χρησιμοποιήστε μεγαλύτερα μοντέλα</string>
     <string name="compute_tier_switch">Η αλλαγή γράφει %1$s διακριτικά για %2$s. Η ανάγνωση της τρέχουσας μνήμης κοστίζει %3$s. Έως τώρα στην κρυφή μνήμη · %4$s</string>
-    <string name="compute_tier_team">Το Team μοιράζεται υπόλοιπο για αλληλογραφία, αποθήκευση και αναζήτηση και πληρώνει ανά χρήση.</string>
+    <string name="compute_tier_team">Το Team μοιράζεται υπόλοιπο για αλληλογραφία, αναζήτηση και αποθήκευση πέρα από όση περιλαμβάνεται και πληρώνει ανά χρήση.</string>
     <string name="compute_tier_why">Τα απομακρυσμένα μοντέλα και ο θύλακας αλληλογραφίας χρειάζονται υπολογιστική ισχύ.</string>
     <string name="compute_window_all">Συνολικά</string>
     <string name="compute_window_days">%1$s – %2$s, ημέρες UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Ενεργοποιήστε την «Τοποθεσία» στις ρυθμίσεις συστήματος, ώστε οι εφαρμογές να λαμβάνουν την τοποθεσία.</string>
     <string name="mock_location_step_select_app">Στις επιλογές προγραμματιστή, πατήστε «Επιλογή εφαρμογής εικονικής τοποθεσίας» και επιλέξτε URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Αναμονή για τοποθεσία παρόχου</string>
+    <string name="model_none_computer">Χρήση άλλου υπολογιστή σας</string>
+    <string name="model_none_download">Λήψη μοντέλου σε αυτή τη συσκευή</string>
+    <string name="model_none_network_rules">Οι κανόνες του δικτύου σας δεν επιτρέπουν κανένα μοντέλο του URnetwork.</string>
+    <string name="model_none_own_settings">Οι δικές σας ρυθμίσεις δεν επιτρέπουν κανένα μοντέλο του URnetwork.</string>
+    <string name="model_none_plans">Σύνδεση δικής σας συνδρομής ή κλειδιού παρόχου</string>
+    <string name="model_none_unread">Τα μοντέλα του URnetwork δεν μπορούν να διαβαστούν τώρα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="model_none_ways">Τι μπορείτε να χρησιμοποιήσετε τώρα:</string>
+    <string name="model_none_yet">Το URnetwork δεν προσφέρει ακόμη δικά του μοντέλα.</string>
     <string name="model_tier_enterprise">Εταιρικό απόρρητο</string>
     <string name="model_tier_light">Ελαφρύ απόρρητο</string>
     <string name="model_tier_not_private">Όχι ιδιωτικό</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Το δικό σας %1$s</string>
     <string name="model_tiers_company_own_device">Τοπικά μοντέλα</string>
     <string name="model_tiers_company_plan">Το πρόγραμμά σας %1$s</string>
-    <string name="model_tiers_company_region">Το %1$s είναι ανενεργό στον ΕΟΧ και στο Ηνωμένο Βασίλειο, γιατί δεν γνωρίζουμε σε ποιον ανήκουν τα μηχανήματά του. Ο κάτοχος του δικτύου σας μπορεί να το επιτρέψει.</string>
+    <string name="model_tiers_company_region">Το %1$s δεν είναι ακόμη διαθέσιμο για το δίκτυό σας, γιατί δεν γνωρίζουμε σε ποιον ανήκουν τα μηχανήματά του. Ο κάτοχος του δικτύου σας μπορεί να το επιτρέψει.</string>
     <string name="model_tiers_company_search">Αναζήτηση στον ιστό από %1$s</string>
     <string name="model_tiers_enclave_off">Το επίπεδο απορρήτου του είναι ανενεργό, οπότε δεν λαμβάνει νέα εργασία.</string>
     <string name="model_tiers_last">Τουλάχιστον ένα μένει ενεργό.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">Εξοικονόμηση %1$d%%</string>
     <string name="plan_simultaneous">Εκτελούνται ταυτόχρονα %1$d</string>
     <string name="plan_steer">Καθοδήγηση</string>
+    <string name="plan_storage_beyond">Ό,τι είναι πάνω από αυτό πληρώνεται από τις μονάδες υπολογισμού.</string>
+    <string name="plan_storage_included">%1$s χώρου αποθήκευσης στο URnetwork</string>
+    <string name="plan_storage_pro">%1$s χώρου αποθήκευσης στο URnetwork, μόλις μεταφέρετε εκεί τον δικό σας. Στις δικές σας συσκευές είναι δωρεάν και χωρίς όριο.</string>
+    <string name="plan_storage_seat">%1$s χώρου αποθήκευσης στο URnetwork για κάθε θέση, κοινός για όλη την ομάδα</string>
     <string name="plan_terms_first_year_price">%1$s για τον πρώτο χρόνο, μετά %2$s/έτος. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_terms_yearly_billed_today">%1$s χρεώνονται σήμερα, μετά κάθε χρόνο. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_unanswered">Χωρίς απάντηση</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Μια αλλαγή που δεν μπορεί να δείξει αυτή η εφαρμογή</string>
     <string name="team_change_recovery">Με κλειδί ανάκτησης</string>
     <string name="team_change_recovery_wait">Υπογράφηκε με κλειδί ανάκτησης, οπότε ισχύει το νωρίτερο τρεις ημέρες μετά, όσοι διαχειριστές κι αν υπογράψουν. Ως τότε μπορεί να τη σταματήσει ένας διαχειριστής.</string>
+    <string name="team_change_recovery_wait_owner">Υπογράφηκε με τον κωδικό ανάκτησης ενός ιδιοκτήτη, οπότε ισχύει τρεις ημέρες μετά χωρίς άλλη υπογραφή. Ως τότε μπορεί να το σταματήσει μόνο ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
     <string name="team_change_role">Ρόλος</string>
     <string name="team_change_role_rights">Δικαιώματα ενός ρόλου</string>
     <string name="team_change_roles">Αλλαγή ρόλων</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Τα προγράμματα που το χρησιμοποιούν σταματούν να λειτουργούν με αυτή την ομάδα.</string>
     <string name="team_oauth_clients">Πελάτες OAuth</string>
     <string name="team_one_owner_advice">Η ομάδα έχει μόνο έναν ιδιοκτήτη. Αν χάσει τις συσκευές του και δεν έχει κλειδί ανάκτησης, κανείς δεν μπορεί να ορίσει νέο ιδιοκτήτη. Ορίστε και δεύτερο άτομο ως ιδιοκτήτη.</string>
+    <string name="team_own_keys">Κλειδιά παρόχων των ίδιων των μελών</string>
+    <string name="team_own_keys_about">Τα μέλη μπορούν να εκτελούν πράκτορες με κλειδί από τον δικό τους λογαριασμό σε έναν πάροχο. Ο πάροχος χρεώνει τότε εκείνα και όχι την ομάδα.</string>
+    <string name="team_own_keys_elsewhere">Ένας διαχειριστής μπορεί να το αλλάξει σε άλλη συσκευή.</string>
+    <string name="team_own_keys_off_effect">Ένας πράκτορας που εκτελείται με κλειδί μέλους σταματά πριν από το επόμενο αίτημά του σε μοντέλο. Τα μέλη κρατούν τα κλειδιά τους και μπορούν να τα χρησιμοποιήσουν ξανά μόλις το ενεργοποιήσετε.</string>
+    <string name="team_own_keys_off_title">Να μην μπορούν πλέον τα μέλη να χρησιμοποιούν δικά τους κλειδιά;</string>
+    <string name="team_own_keys_some">Οι κανόνες της ομάδας σας επιτρέπουν κλειδιά μόνο ορισμένων παρόχων.</string>
+    <string name="team_own_keys_who">Αυτό μπορεί να το αλλάξει ιδιοκτήτης, διαχειριστής ή διαχειριστής δικτύου.</string>
     <string name="team_own_role_addresses">Χώρος για %1$s συσκευές</string>
     <string name="team_own_role_addresses_about">Οι συσκευές με αυτόν τον ρόλο παίρνουν διεύθυνση από αυτό το εύρος. Δεν αποδεικνύει τον ρόλο και δεν δίνει πρόσβαση.</string>
     <string name="team_own_role_devices">Για συσκευές</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Αφαίρεση θέσεων</string>
     <string name="team_seats_renewal">Από %1$s χρεώνονται μαζί με το πρόγραμμα.</string>
     <string name="team_seats_stay">Οι θέσεις που αφαιρείτε μένουν μέχρι %1$s. Δεν γίνεται επιστροφή χρημάτων.</string>
+    <string name="team_seats_storage_less">Από %1$s περιλαμβάνονται %2$s χώρου αποθήκευσης. Αν είναι αποθηκευμένα περισσότερα, τα υπόλοιπα πληρώνονται από τις μονάδες υπολογισμού. Χωρίς μονάδες, νέα μηνύματα και αρχεία δεν γίνονται δεκτά.</string>
     <string name="team_seats_title">Θέσεις</string>
     <string name="team_seats_too_few">Λιγότερες απαιτούμενες θέσεις: %1$d</string>
     <string name="team_seats_too_many">Ένα πρόγραμμα δεν μπορεί να έχει τόσες θέσεις.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Το υπογράψατε. Ισχύει μόλις υπογράψουν και αρκετοί άλλοι διαχειριστές.</string>
     <string name="team_standing">Αυτό το δίκτυο είναι πλέον ομάδα. Συνδεθείτε ξανά για να δείτε τα άτομα και τις ρυθμίσεις του.</string>
     <string name="team_storage_first">Μια ομάδα έχει τις ρυθμίσεις, τα μηνύματα, τις συνεδρίες και τα αρχεία της στο URnetwork. Τα δικά σας βρίσκονται τώρα στις δικές σας συσκευές. Πρώτα μετακινούνται οι ρυθμίσεις σας, και δεν πληρώνετε τίποτα πριν φτάσουν.</string>
+    <string name="team_storage_included">Χώρος αποθήκευσης που περιλαμβάνεται: %1$s</string>
     <string name="team_switch_effect">Έτσι αποσυνδέεστε από το %1$s σε αυτή τη συσκευή. Μπορείτε να επιστρέψετε.</string>
     <string name="team_sync">Συγχρονισμός καταλόγου</string>
     <string name="team_sync_new_token">Δημιουργία νέου διακριτικού</string>

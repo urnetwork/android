@@ -21,6 +21,16 @@ class PickerUiTest {
         assertEquals(R.string.models_pull_absent, modelFileErrorWords("download_absent"))
     }
 
+    // T4: a cause that this build doesn't know is said as one that couldn't be read
+    @Test
+    fun whyAPersonHasNoModel() {
+        assertEquals(R.string.model_none_yet, noModelWords("none_yet"))
+        assertEquals(R.string.model_none_network_rules, noModelWords("network_rules"))
+        assertEquals(R.string.model_none_own_settings, noModelWords("own_settings"))
+        assertEquals(R.string.model_none_unread, noModelWords("unread"))
+        assertEquals(R.string.model_none_unread, noModelWords("later"))
+    }
+
     // T62: the places are read over again only where a rule's own codes at their end are others
     @Test
     fun thePlacesAreHeldUntilARulesOwnCodesChange() {

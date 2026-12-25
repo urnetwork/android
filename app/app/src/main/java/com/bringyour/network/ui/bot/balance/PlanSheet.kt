@@ -356,16 +356,17 @@ private fun PlanChoice(ui: PlansUi, actions: PlanSheetActions) {
         ui.choices.forEach { row ->
             KitRow(
                 title = row.name,
-                supporting = kitFacts(
-                    planPriceWords(row),
-                    stringResource(R.string.compute_tier_monthly, kitCount(row.credits)),
-                ),
+                supporting = listOfNotNull(
+                    kitFacts(planPriceWords(row), stringResource(R.string.compute_tier_monthly, kitCount(row.credits))),
+                    planStorageWords(row),
+                ).joinToString("\n"),
                 end = if (row.current) KitEnd.Value(stringResource(R.string.compute_plan_yours)) else KitEnd.Choice(row.chosen),
                 selected = row.chosen,
                 onClick = if (row.current) null else ({ actions.choose(row.plan) }),
             )
         }
     }
+    if (ui.choices.any { 0 < it.storageByteCount }) KitNote(stringResource(R.string.plan_storage_beyond))
     PlanElsewhere(ui, actions::manageRenewal)
     PlanComparison(ui)
     if (ui.credits.sold) {
@@ -447,7 +448,10 @@ private fun PlanComparison(ui: PlansUi) {
                 listOfNotNull(
                     KitFact(stringResource(R.string.compute_tier_community_pro), stringResource(R.string.compute_tier_local)),
                     KitFact(kitFacts(ui.choices.map { it.name }).orEmpty(), stringResource(R.string.compute_tier_includes)),
-                    ui.plan("team")?.let { KitFact(it.name, stringResource(R.string.compute_tier_team)) },
+                    ui.plan("network_pro")?.let { pro -> planStorageWords(pro)?.let { KitFact(pro.name, it) } },
+                    ui.plan("team")?.let {
+                        KitFact(it.name, listOfNotNull(stringResource(R.string.compute_tier_team), planStorageWords(it)).joinToString("\n"))
+                    },
                     price(R.string.compute_service_enclaves, ui.enclaveMonthNanoUsd) {
                         stringResource(R.string.compute_per_month, kitMoney(it, KitMoney.Exact, locale))
                     },
@@ -462,7 +466,22 @@ private fun PlanComparison(ui: PlansUi) {
             )
         }
     }
-    if (open) KitNote(stringResource(R.string.compute_tier_shared))
+    if (open) {
+        KitNote(stringResource(R.string.compute_tier_shared))
+        // once on the page: the choices above have said it where they have storage of their own
+        if (ui.choices.none { 0 < it.storageByteCount } && listOf("network_pro", "team").any { 0 < (ui.plan(it)?.storageByteCount ?: 0) }) {
+            KitNote(stringResource(R.string.plan_storage_beyond))
+        }
+    }
+}
+
+/** The storage with URnetwork that a plan includes; null where it has none, or the service didn't say. */
+@Composable
+private fun planStorageWords(row: PlanRow): String? {
+    val words = planStorageOf(row)
+    if (words == 0) return null
+    val size = NumberFormat.getIntegerInstance(planLocale()).format(row.storageByteCount / 1_000_000_000)
+    return stringResource(words, stringResource(R.string.compute_tier_gigabytes, size))
 }
 
 /**

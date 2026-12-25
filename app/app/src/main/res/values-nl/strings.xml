@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Als je goedkeurt, wordt deze push één keer naar de Git-server gestuurd.</string>
     <string name="approval_note_does_push_again">Deze sessie heeft al eerder om precies deze push gevraagd.</string>
     <string name="approval_note_does_raise_budget">Daarna kan er tot het nieuwe budget worden uitgegeven.</string>
+    <string name="approval_note_does_recover_owner">Het nieuwe apparaat krijgt drie dagen na de start van het herstel toegang, tenzij een eigenaar of een ander apparaat van deze persoon het stopt.</string>
+    <string name="approval_note_does_recover_signed">Het nieuwe apparaat krijgt toegang zodra er drie dagen voorbij zijn en genoeg beheerders hebben ondertekend, tenzij een eigenaar of beheerder het stopt.</string>
     <string name="approval_note_does_replace_commits">Deze push vervangt commits die de Git-server nu heeft.</string>
     <string name="approval_note_does_schedule">Het programma draait op deze tijden zonder het je te vragen, binnen de grenzen die hier staan, tot het verandert.</string>
     <string name="approval_note_does_scheduled">Het schema van het programma vraagt hier je goedkeuring.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Nu sturen om bij te sturen</string>
     <string name="bot_run_stop">Stoppen</string>
     <string name="bot_run_stop_asking_away">Niet meer vragen in deze sessie</string>
+    <string name="bot_run_stop_charged">Als je een antwoord stopt, kan het model het toch afmaken, en je betaalt voor alles wat het schrijft.</string>
     <string name="bot_run_stopped">Gestopt</string>
     <string name="bot_run_thinking">Denkt na</string>
     <string name="bot_run_this_device">Dit apparaat</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Verzenden naar %1$s duurt ongeveer %2$s.</string>
     <string name="burner_check_taken">Dat adres is al bezet.</string>
     <string name="burner_check_too_large">%1$s accepteert van je apparaten alleen berichten tot %2$s, en dit is %3$s. Stuur %1$s een kleiner bericht; je andere ontvangers merken er niets van.</string>
+    <string name="burner_check_upload">Verzenden naar %1$s uploadt ongeveer %2$s, omdat de server daar geen e-mail in delen aanneemt.</string>
     <string name="burner_choose_from">Kies een adres</string>
     <string name="burner_cleanup_approval">Geen goedkeuring verleend</string>
     <string name="burner_cleanup_background">Op de achtergrond afmelden bij %1$s lijsten</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">Verzenden naar %1$s is niet gelukt.</string>
     <string name="burner_outcome_queued">Wacht tot een van je computers het verzendt.</string>
     <string name="burner_outcome_queued_here">Wordt verzonden…</string>
+    <string name="burner_outcome_queued_here_size">Wordt verzonden… Ongeveer %1$s te uploaden.</string>
     <string name="burner_outcome_queued_needs_computer">Nog niet verzonden. Voor het verzenden is een computer nodig waarop ur draait, met mail ingeschakeld.</string>
     <string name="burner_outcome_queued_unknown">Nog niet verzonden.</string>
     <string name="burner_outcome_readable">Leesbaar voor een actieve edgeserver van URnetwork</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Elk abonnement bevat IP-routering, TLS-edge, eigen domeinen, mail en gekoppelde omgevingen.</string>
     <string name="compute_tier_suggest">Laat je mail altijd draaien en gebruik grotere modellen</string>
     <string name="compute_tier_switch">Bij de wissel worden %1$s tokens geschreven voor %2$s. De huidige cache lezen kost %3$s. Tot nu toe in cache · %4$s</string>
-    <string name="compute_tier_team">Team deelt tegoed voor mail, opslag en zoeken en betaalt naar gebruik.</string>
+    <string name="compute_tier_team">Team deelt tegoed voor mail, zoeken en opslag boven wat inbegrepen is, en betaalt naar gebruik.</string>
     <string name="compute_tier_why">Externe modellen en je mailenclave hebben rekenkracht nodig.</string>
     <string name="compute_window_all">Altijd</string>
     <string name="compute_window_days">%1$s – %2$s, UTC-dagen</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Zet “Locatie” aan in de systeeminstellingen zodat apps de locatie kunnen ontvangen.</string>
     <string name="mock_location_step_select_app">Tik in de opties voor ontwikkelaars op “App voor neplocaties selecteren” en kies URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Wachten op een providerlocatie</string>
+    <string name="model_none_computer">Een andere computer van jou gebruiken</string>
+    <string name="model_none_download">Een model op dit apparaat downloaden</string>
+    <string name="model_none_network_rules">De regels van je netwerk staan geen enkel model van URnetwork toe.</string>
+    <string name="model_none_own_settings">Je eigen instellingen staan geen enkel model van URnetwork toe.</string>
+    <string name="model_none_plans">Je eigen abonnement of providersleutel verbinden</string>
+    <string name="model_none_unread">De modellen van URnetwork kunnen nu niet worden gelezen. Probeer het later opnieuw.</string>
+    <string name="model_none_ways">Dit kun je nu gebruiken:</string>
+    <string name="model_none_yet">URnetwork biedt nog geen eigen modellen aan.</string>
     <string name="model_tier_enterprise">Zakelijke privacy</string>
     <string name="model_tier_light">Lichte privacy</string>
     <string name="model_tier_not_private">Niet privé</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Je eigen %1$s</string>
     <string name="model_tiers_company_own_device">Lokale modellen</string>
     <string name="model_tiers_company_plan">Je %1$s-abonnement</string>
-    <string name="model_tiers_company_region">%1$s staat uit in de EER en het VK, omdat we niet weten van wie de machines zijn. De eigenaar van je netwerk kan het toestaan.</string>
+    <string name="model_tiers_company_region">%1$s is nog niet beschikbaar voor je netwerk, omdat we niet weten van wie de machines zijn. De eigenaar van je netwerk kan het toestaan.</string>
     <string name="model_tiers_company_search">Zoeken op het web via %1$s</string>
     <string name="model_tiers_enclave_off">Het privacyniveau staat uit, dus deze enclave krijgt geen nieuw werk.</string>
     <string name="model_tiers_last">Er blijft er minstens één aan.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">Bespaar %1$d%%</string>
     <string name="plan_simultaneous">%1$d tegelijk actief</string>
     <string name="plan_steer">Bijsturen</string>
+    <string name="plan_storage_beyond">Wat daarboven komt, wordt betaald met rekencredits.</string>
+    <string name="plan_storage_included">%1$s opslag bij URnetwork</string>
+    <string name="plan_storage_pro">%1$s opslag bij URnetwork, zodra je die van jou daarheen verplaatst. Op je eigen apparaten is opslag gratis en onbeperkt.</string>
+    <string name="plan_storage_seat">%1$s opslag bij URnetwork voor elke plaats, gedeeld door het team</string>
     <string name="plan_terms_first_year_price">%1$s voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wordt vandaag in rekening gebracht, daarna elk jaar. Altijd opzegbaar.</string>
     <string name="plan_unanswered">Onbeantwoord</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Een wijziging die deze app niet kan tonen</string>
     <string name="team_change_recovery">Met een herstelsleutel</string>
     <string name="team_change_recovery_wait">Dit is ondertekend met een herstelsleutel en gaat daarom op zijn vroegst drie dagen later in, hoeveel beheerders ook ondertekenen. Tot die tijd kan een beheerder het tegenhouden.</string>
+    <string name="team_change_recovery_wait_owner">Dit is ondertekend met de herstelcode van een eigenaar en gaat daarom drie dagen later in, zonder andere handtekening. Tot die tijd kan alleen een eigenaar of een ander apparaat van deze persoon het stoppen.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Rechten van een rol</string>
     <string name="team_change_roles">Rollen wijzigen</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Programma’s die dit gebruiken, werken niet meer met dit team.</string>
     <string name="team_oauth_clients">OAuth-clients</string>
     <string name="team_one_owner_advice">Dit team heeft maar één eigenaar. Als die de apparaten kwijtraakt en geen herstelsleutel heeft, kan niemand een nieuwe eigenaar aanwijzen. Maak ook een tweede persoon eigenaar.</string>
+    <string name="team_own_keys">Eigen providersleutels van leden</string>
+    <string name="team_own_keys_about">Leden kunnen agents gebruiken met een sleutel van hun eigen account bij een provider. De provider factureert dan aan hen, niet aan het team.</string>
+    <string name="team_own_keys_elsewhere">Een beheerder kan dit op een ander apparaat wijzigen.</string>
+    <string name="team_own_keys_off_effect">Een agent die op de sleutel van een lid draait, stopt vóór zijn volgende verzoek aan een model. Leden houden hun sleutels en kunnen ze weer gebruiken zodra je dit aanzet.</string>
+    <string name="team_own_keys_off_title">Leden hun eigen sleutels niet meer laten gebruiken?</string>
+    <string name="team_own_keys_some">De regels van je team staan alleen sleutels van sommige providers toe.</string>
+    <string name="team_own_keys_who">Een eigenaar, beheerder of netwerkbeheerder kan dit wijzigen.</string>
     <string name="team_own_role_addresses">Plaats voor %1$s apparaten</string>
     <string name="team_own_role_addresses_about">Apparaten met deze rol krijgen een adres uit dit bereik. Het bewijst de rol niet en geeft geen toegang.</string>
     <string name="team_own_role_devices">Voor apparaten</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Plaatsen verwijderen</string>
     <string name="team_seats_renewal">Vanaf %1$s worden ze met het abonnement in rekening gebracht.</string>
     <string name="team_seats_stay">Verwijderde plaatsen blijven tot %1$s. Je krijgt niets terug.</string>
+    <string name="team_seats_storage_less">Vanaf %1$s is %2$s opslag inbegrepen. Is er meer opgeslagen, dan wordt de rest betaald met rekencredits. Zonder credits worden nieuwe mail en bestanden niet aangenomen.</string>
     <string name="team_seats_title">Plaatsen</string>
     <string name="team_seats_too_few">Minste aantal plaatsen: %1$d</string>
     <string name="team_seats_too_many">Zoveel plaatsen kan een abonnement niet hebben.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Je hebt ondertekend. Het geldt zodra genoeg andere beheerders ook hebben ondertekend.</string>
     <string name="team_standing">Dit netwerk is nu een team. Meld je opnieuw aan om de mensen en instellingen te zien.</string>
     <string name="team_storage_first">Een team heeft zijn instellingen, mail, sessies en bestanden bij URnetwork. Die van jou staan nu op je eigen apparaten. Eerst worden je instellingen verplaatst, en je betaalt niets voordat ze zijn aangekomen.</string>
+    <string name="team_storage_included">Inbegrepen opslag: %1$s</string>
     <string name="team_switch_effect">Hiermee word je op dit apparaat afgemeld bij %1$s. Je kunt terugwisselen.</string>
     <string name="team_sync">Directorysynchronisatie</string>
     <string name="team_sync_new_token">Nieuw token maken</string>

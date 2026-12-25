@@ -48,11 +48,11 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     private val month = 1_799_928_000_000
     private val plans = listOf(
         PlanRow("community", "Community", compute = false, monthNanoUsd = 0, credits = 0, current = true, priceState = Sdk.SidecarComputePriceFree),
-        PlanRow("network_pro", "Pro", compute = false, monthNanoUsd = 5_000_000_000, credits = 0),
-        PlanRow("mini", "Compute Mini", compute = true, monthNanoUsd = 14_990_000_000, credits = 5, chosen = true),
-        PlanRow("pro", "Compute Pro", compute = true, monthNanoUsd = 29_990_000_000, credits = 15),
-        PlanRow("ultra", "Compute Ultra", compute = true, monthNanoUsd = 99_990_000_000, credits = 70),
-        PlanRow("team", "Team", compute = false, monthNanoUsd = 10_000_000_000, credits = 0),
+        PlanRow("network_pro", "Pro", compute = false, monthNanoUsd = 5_000_000_000, credits = 0, storageByteCount = 10_000_000_000),
+        PlanRow("mini", "Compute Mini", compute = true, monthNanoUsd = 14_990_000_000, credits = 5, chosen = true, storageByteCount = 10_000_000_000),
+        PlanRow("pro", "Compute Pro", compute = true, monthNanoUsd = 29_990_000_000, credits = 15, storageByteCount = 10_000_000_000),
+        PlanRow("ultra", "Compute Ultra", compute = true, monthNanoUsd = 99_990_000_000, credits = 70, storageByteCount = 10_000_000_000),
+        PlanRow("team", "Team", compute = false, monthNanoUsd = 10_000_000_000, credits = 0, storageByteCount = 10_000_000_000),
     )
     private val ready = PlanButton(Sdk.SidecarComputeActPlan, Sdk.SidecarComputeButtonReady, offerId = "offer", nanoUsd = 14_990_000_000)
     private val choosing = PlansUi(

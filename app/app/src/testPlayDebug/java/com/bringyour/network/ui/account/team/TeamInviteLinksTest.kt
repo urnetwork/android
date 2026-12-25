@@ -20,6 +20,28 @@ class TeamInviteLinksTest {
     @After
     fun drain() {
         TeamInviteLinks.take()
+        TeamInviteLinks.signedOut()
+    }
+
+    // a person's own, for the device they are signed in on: unlike a link's it goes with them
+    @Test
+    fun theInvitationThePersonJoinedWithEndsWithTheirSignIn() {
+        TeamInviteLinks.joined("ur-invite-aaaa-bbbb#cccc")
+        assertEquals("ur-invite-aaaa-bbbb#cccc", TeamInviteLinks.takeJoinedWith())
+        assertNull(TeamInviteLinks.takeJoinedWith())
+
+        TeamInviteLinks.deliver(Uri.parse("https://ur.io/c#ur-invite-eeee-ffff"))
+        TeamInviteLinks.joined("ur-invite-aaaa-bbbb#cccc")
+        TeamInviteLinks.signedOut()
+        assertNull(TeamInviteLinks.joinedWith.value)
+        assertEquals("ur-invite-eeee-ffff", TeamInviteLinks.waiting.value)
+    }
+
+    // a switch to a network that no invitation led to
+    @Test
+    fun noInvitationIsNone() {
+        TeamInviteLinks.joined("")
+        assertNull(TeamInviteLinks.joinedWith.value)
     }
 
     @Test

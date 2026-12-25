@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Mit deiner Zustimmung wird dieser Push einmal an den Git-Server gesendet.</string>
     <string name="approval_note_does_push_again">Diese Sitzung hat schon einmal um genau diesen Push gebeten.</string>
     <string name="approval_note_does_raise_budget">Danach kann bis zum neuen Budget ausgegeben werden.</string>
+    <string name="approval_note_does_recover_owner">Das neue Gerät bekommt drei Tage nach dem Start der Wiederherstellung Zugang, wenn kein Inhaber und kein anderes Gerät dieser Person sie stoppt.</string>
+    <string name="approval_note_does_recover_signed">Das neue Gerät bekommt Zugang, sobald drei Tage vergangen sind und genug Administratoren signiert haben, wenn kein Inhaber oder Administrator es stoppt.</string>
     <string name="approval_note_does_replace_commits">Dieser Push ersetzt Commits, die der Git-Server jetzt hat.</string>
     <string name="approval_note_does_schedule">Das Programm läuft zu diesen Zeiten, ohne dich zu fragen, in den hier genannten Grenzen, bis es sich ändert.</string>
     <string name="approval_note_does_scheduled">Der Zeitplan des Programms verlangt hier deine Zustimmung.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Jetzt senden, um umzusteuern</string>
     <string name="bot_run_stop">Anhalten</string>
     <string name="bot_run_stop_asking_away">In dieser Sitzung nicht mehr fragen</string>
+    <string name="bot_run_stop_charged">Wenn du eine Antwort anhältst, schreibt das Modell sie vielleicht trotzdem zu Ende, und du zahlst für alles, was es schreibt.</string>
     <string name="bot_run_stopped">Angehalten</string>
     <string name="bot_run_thinking">Denkt nach</string>
     <string name="bot_run_this_device">Dieses Gerät</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Das Senden an %1$s dauert etwa %2$s.</string>
     <string name="burner_check_taken">Diese Adresse ist schon vergeben.</string>
     <string name="burner_check_too_large">%1$s nimmt von deinen Geräten nur Nachrichten bis %2$s an, und diese hat %3$s. Schick %1$s eine kleinere Nachricht; deine anderen Empfänger sind nicht betroffen.</string>
+    <string name="burner_check_upload">Beim Senden an %1$s werden etwa %2$s hochgeladen, weil der dortige Server E-Mails nicht in Teilen annimmt.</string>
     <string name="burner_choose_from">Adresse auswählen</string>
     <string name="burner_cleanup_approval">Keine Genehmigung erteilt</string>
     <string name="burner_cleanup_background">%1$s Abmeldungen im Hintergrund</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">Senden an %1$s war nicht möglich.</string>
     <string name="burner_outcome_queued">Wartet darauf, dass einer deiner Computer sie sendet.</string>
     <string name="burner_outcome_queued_here">Wird gesendet …</string>
+    <string name="burner_outcome_queued_here_size">Wird gesendet … Etwa %1$s werden hochgeladen.</string>
     <string name="burner_outcome_queued_needs_computer">Noch nicht gesendet. Zum Senden wird ein Computer gebraucht, auf dem ur läuft und E-Mail aktiviert ist.</string>
     <string name="burner_outcome_queued_unknown">Noch nicht gesendet.</string>
     <string name="burner_outcome_readable">Für einen aktiven Edge-Server von URnetwork lesbar</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Alle Pläne enthalten IP-Routing, TLS-Edge, eigene Domains, E-Mail und verbundene Laufzeitumgebungen.</string>
     <string name="compute_tier_suggest">E-Mail rund um die Uhr betreiben und größere Modelle nutzen</string>
     <string name="compute_tier_switch">Beim Wechsel werden %1$s Token für %2$s geschrieben. Das Lesen des aktuellen Caches kostet %3$s. Bisher im Cache · %4$s</string>
-    <string name="compute_tier_team">Team teilt Guthaben für E-Mail, Speicher und Suche und zahlt nach Verbrauch.</string>
+    <string name="compute_tier_team">Team teilt Guthaben für E-Mail, Suche und Speicher über den enthaltenen hinaus und zahlt nach Verbrauch.</string>
     <string name="compute_tier_why">Entfernte Modelle und deine E-Mail-Enklave brauchen Rechenleistung.</string>
     <string name="compute_window_all">Gesamt</string>
     <string name="compute_window_days">%1$s – %2$s, Tage in UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">Aktiviere „Standort“ in den Systemeinstellungen, damit Apps den Standort empfangen können.</string>
     <string name="mock_location_step_select_app">Tippe in den Entwickleroptionen auf „App für simulierte Standorte auswählen“ und wähle URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Warten auf einen Anbieter-Standort</string>
+    <string name="model_none_computer">Einen anderen deiner Computer nutzen</string>
+    <string name="model_none_download">Ein Modell auf dieses Gerät laden</string>
+    <string name="model_none_network_rules">Die Regeln deines Netzwerks lassen kein Modell von URnetwork zu.</string>
+    <string name="model_none_own_settings">Deine eigenen Einstellungen lassen kein Modell von URnetwork zu.</string>
+    <string name="model_none_plans">Eigenes Abo oder eigenen Anbieterschlüssel verbinden</string>
+    <string name="model_none_unread">Die Modelle von URnetwork können gerade nicht gelesen werden. Versuch es später noch einmal.</string>
+    <string name="model_none_ways">Das kannst du jetzt nutzen:</string>
+    <string name="model_none_yet">URnetwork bietet noch keine eigenen Modelle an.</string>
     <string name="model_tier_enterprise">Datenschutz für Firmen</string>
     <string name="model_tier_light">Leichter Datenschutz</string>
     <string name="model_tier_not_private">Nicht privat</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Deine eigene %1$s</string>
     <string name="model_tiers_company_own_device">Lokale Modelle</string>
     <string name="model_tiers_company_plan">Dein %1$s-Abo</string>
-    <string name="model_tiers_company_region">%1$s ist im EWR und im Vereinigten Königreich ausgeschaltet, weil wir nicht wissen, wem die Maschinen gehören. Der Inhaber deines Netzwerks kann es erlauben.</string>
+    <string name="model_tiers_company_region">%1$s ist für dein Netzwerk noch nicht verfügbar, weil wir nicht wissen, wem die Maschinen gehören. Der Inhaber deines Netzwerks kann es erlauben.</string>
     <string name="model_tiers_company_search">Websuche über %1$s</string>
     <string name="model_tiers_enclave_off">Ihre Datenschutzstufe ist ausgeschaltet, daher bekommt sie keine neue Arbeit.</string>
     <string name="model_tiers_last">Mindestens eine bleibt eingeschaltet.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">%1$d %% sparen</string>
     <string name="plan_simultaneous">%1$d laufen gleichzeitig</string>
     <string name="plan_steer">Steuern</string>
+    <string name="plan_storage_beyond">Was darüber liegt, wird mit Rechenpunkten bezahlt.</string>
+    <string name="plan_storage_included">%1$s Speicher bei URnetwork</string>
+    <string name="plan_storage_pro">%1$s Speicher bei URnetwork, sobald du deinen dorthin verschiebst. Auf deinen eigenen Geräten ist er kostenlos und unbegrenzt.</string>
+    <string name="plan_storage_seat">%1$s Speicher bei URnetwork für jeden Platz, gemeinsam für das ganze Team</string>
     <string name="plan_terms_first_year_price">%1$s im ersten Jahr, danach %2$s/Jahr. Jederzeit kündbar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wird heute abgerechnet, danach jedes Jahr. Jederzeit kündbar.</string>
     <string name="plan_unanswered">Unbeantwortet</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Eine Änderung, die diese App nicht zeigen kann</string>
     <string name="team_change_recovery">Mit einem Wiederherstellungsschlüssel</string>
     <string name="team_change_recovery_wait">Die Änderung wurde mit einem Wiederherstellungsschlüssel unterschrieben. Sie gilt daher frühestens drei Tage danach, egal wie viele Administratoren unterschreiben. Bis dahin kann ein Administrator sie stoppen.</string>
+    <string name="team_change_recovery_wait_owner">Die Änderung wurde mit dem Wiederherstellungscode eines Inhabers signiert und gilt daher drei Tage danach ohne weitere Signatur. Bis dahin kann nur ein Inhaber oder ein anderes Gerät dieser Person sie stoppen.</string>
     <string name="team_change_role">Rolle</string>
     <string name="team_change_role_rights">Rechte einer Rolle</string>
     <string name="team_change_roles">Rollen ändern</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Programme, die ihn verwenden, funktionieren nicht mehr mit diesem Team.</string>
     <string name="team_oauth_clients">OAuth-Clients</string>
     <string name="team_one_owner_advice">Dieses Team hat nur einen Inhaber. Gehen dessen Geräte verloren und gibt es keinen Wiederherstellungsschlüssel, kann niemand einen neuen Inhaber ernennen. Mach auch eine zweite Person zum Inhaber.</string>
+    <string name="team_own_keys">Eigene Anbieterschlüssel der Mitglieder</string>
+    <string name="team_own_keys_about">Mitglieder können Agenten mit einem Schlüssel aus ihrem eigenen Konto bei einem Anbieter nutzen. Der Anbieter rechnet dann mit ihnen ab, nicht mit dem Team.</string>
+    <string name="team_own_keys_elsewhere">Ein Admin kann das auf einem anderen Gerät ändern.</string>
+    <string name="team_own_keys_off_effect">Ein Agent, der mit dem Schlüssel eines Mitglieds läuft, hält vor seiner nächsten Anfrage an ein Modell an. Die Mitglieder behalten ihre Schlüssel und können sie wieder nutzen, sobald du das einschaltest.</string>
+    <string name="team_own_keys_off_title">Mitglieder ihre eigenen Schlüssel nicht mehr nutzen lassen?</string>
+    <string name="team_own_keys_some">Die Regeln deines Teams erlauben nur Schlüssel von einigen Anbietern.</string>
+    <string name="team_own_keys_who">Ein Inhaber, Admin oder Netzwerkadmin kann das ändern.</string>
     <string name="team_own_role_addresses">Platz für %1$s Geräte</string>
     <string name="team_own_role_addresses_about">Geräte dieser Rolle bekommen eine Adresse aus diesem Bereich. Sie beweist die Rolle nicht und gibt keinen Zugriff.</string>
     <string name="team_own_role_devices">Für Geräte</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Plätze entfernen</string>
     <string name="team_seats_renewal">Ab %1$s werden sie mit dem Tarif abgerechnet.</string>
     <string name="team_seats_stay">Entfernte Plätze bleiben bis %1$s. Es wird nichts erstattet.</string>
+    <string name="team_seats_storage_less">Ab %1$s sind %2$s Speicher enthalten. Ist mehr gespeichert, wird der Rest mit Rechenpunkten bezahlt. Ohne Rechenpunkte werden neue E-Mails und Dateien nicht angenommen.</string>
     <string name="team_seats_title">Plätze</string>
     <string name="team_seats_too_few">So viele Plätze sind mindestens nötig: %1$d</string>
     <string name="team_seats_too_many">So viele Plätze kann ein Tarif nicht haben.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Du hast signiert. Die Änderung gilt, sobald genug andere Admins ebenfalls signiert haben.</string>
     <string name="team_standing">Dieses Netzwerk ist jetzt ein Team. Melde dich neu an, um seine Personen und Einstellungen zu sehen.</string>
     <string name="team_storage_first">Ein Team hat seine Einstellungen, E-Mails, Sitzungen und Dateien bei URnetwork. Deine sind jetzt auf deinen eigenen Geräten. Zuerst werden deine Einstellungen verschoben, und du zahlst nichts, bevor sie angekommen sind.</string>
+    <string name="team_storage_included">Enthaltener Speicher: %1$s</string>
     <string name="team_switch_effect">Damit wirst du auf diesem Gerät von %1$s abgemeldet. Du kannst zurückwechseln.</string>
     <string name="team_sync">Verzeichnissynchronisierung</string>
     <string name="team_sync_new_token">Neues Token erstellen</string>

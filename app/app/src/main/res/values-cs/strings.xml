@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Schválením se tento push jednou odešle na server Git.</string>
     <string name="approval_note_does_push_again">Tato relace už o přesně tento push žádala.</string>
     <string name="approval_note_does_raise_budget">Potom lze utratit až do výše nového rozpočtu.</string>
+    <string name="approval_note_does_recover_owner">Nové zařízení získá přístup tři dny po zahájení obnovy, pokud ji nezastaví vlastník nebo jiné zařízení této osoby.</string>
+    <string name="approval_note_does_recover_signed">Nové zařízení získá přístup, až uplynou tři dny a podepíše dost správců, pokud to nezastaví vlastník nebo správce.</string>
     <string name="approval_note_does_replace_commits">Tento push nahrazuje commity, které server Git teď má.</string>
     <string name="approval_note_does_schedule">Program se v těchto časech spouští bez dotazu, v mezích uvedených zde, dokud se nezmění.</string>
     <string name="approval_note_does_scheduled">Plán programu tu žádá o vaše schválení.</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">Odeslat hned a usměrnit</string>
     <string name="bot_run_stop">Zastavit</string>
     <string name="bot_run_stop_asking_away">V této relaci se už neptat</string>
+    <string name="bot_run_stop_charged">Když odpověď zastavíte, model ji přesto může dokončit a zaplatíte za vše, co napíše.</string>
     <string name="bot_run_stopped">Zastaveno</string>
     <string name="bot_run_thinking">Přemýšlení</string>
     <string name="bot_run_this_device">Toto zařízení</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">Odeslání na %1$s trvá asi %2$s.</string>
     <string name="burner_check_taken">Tato adresa je už obsazená.</string>
     <string name="burner_check_too_large">%1$s přijímá z vašich zařízení zprávy jen do %2$s a tato má %3$s. Pošlete na %1$s menší zprávu; ostatních příjemců se to netýká.</string>
+    <string name="burner_check_upload">Odeslání na %1$s nahraje asi %2$s, protože tamní server nepřijímá poštu po částech.</string>
     <string name="burner_choose_from">Vyberte adresu</string>
     <string name="burner_cleanup_approval">Schválení nebylo uděleno</string>
     <string name="burner_cleanup_background">Na pozadí se ruší %1$s odběrů</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">Na %1$s se nepodařilo odeslat.</string>
     <string name="burner_outcome_queued">Čeká, až ji odešle některý z vašich počítačů.</string>
     <string name="burner_outcome_queued_here">Odesílání…</string>
+    <string name="burner_outcome_queued_here_size">Odesílání… Nahraje se asi %1$s.</string>
     <string name="burner_outcome_queued_needs_computer">Zatím neodesláno. K odeslání je potřeba počítač, na kterém běží ur a je zapnutá pošta.</string>
     <string name="burner_outcome_queued_unknown">Zatím neodesláno.</string>
     <string name="burner_outcome_readable">Může ji číst aktivní okrajový server URnetwork</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">Všechny plány obsahují směrování IP, TLS edge, vlastní domény, poštu a připojená prostředí.</string>
     <string name="compute_tier_suggest">Provozujte poštu nepřetržitě a používejte větší modely</string>
     <string name="compute_tier_switch">Změna zapíše %1$s tokenů za %2$s. Čtení aktuální mezipaměti stojí %3$s. Dosud v mezipaměti · %4$s</string>
-    <string name="compute_tier_team">Team sdílí zůstatek na poštu, úložiště a hledání a platí podle využití.</string>
+    <string name="compute_tier_team">Team sdílí zůstatek na poštu, hledání a úložiště nad rámec zahrnutého a platí podle využití.</string>
     <string name="compute_tier_why">Vzdálené modely a poštovní enkláva potřebují výpočetní výkon.</string>
     <string name="compute_window_all">Celkem</string>
     <string name="compute_window_days">%1$s – %2$s, dny v UTC</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">V nastavení systému zapněte funkci „Poloha“, aby aplikace mohly polohu přijímat.</string>
     <string name="mock_location_step_select_app">V možnostech pro vývojáře klepněte na „Vybrat aplikaci pro simulovanou polohu“ a zvolte URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Čeká se na polohu poskytovatele</string>
+    <string name="model_none_computer">Použít jiný z vašich počítačů</string>
+    <string name="model_none_download">Stáhnout model do tohoto zařízení</string>
+    <string name="model_none_network_rules">Pravidla vaší sítě nepovolují žádný z modelů URnetwork.</string>
+    <string name="model_none_own_settings">Vaše vlastní nastavení nepovoluje žádný z modelů URnetwork.</string>
+    <string name="model_none_plans">Připojit vlastní předplatné nebo klíč poskytovatele</string>
+    <string name="model_none_unread">Modely URnetwork teď nelze načíst. Zkuste to později.</string>
+    <string name="model_none_ways">Co můžete používat už teď:</string>
+    <string name="model_none_yet">URnetwork zatím nenabízí žádné vlastní modely.</string>
     <string name="model_tier_enterprise">Firemní soukromí</string>
     <string name="model_tier_light">Lehčí soukromí</string>
     <string name="model_tier_not_private">Bez soukromí</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Váš vlastní %1$s</string>
     <string name="model_tiers_company_own_device">Místní modely</string>
     <string name="model_tiers_company_plan">Váš tarif %1$s</string>
-    <string name="model_tiers_company_region">%1$s je v EHP a ve Spojeném království vypnuto, protože nevíme, komu patří jeho stroje. Povolit to může vlastník vaší sítě.</string>
+    <string name="model_tiers_company_region">%1$s zatím není pro vaši síť k dispozici, protože nevíme, komu patří jeho stroje. Povolit to může vlastník vaší sítě.</string>
     <string name="model_tiers_company_search">Vyhledávání na webu přes %1$s</string>
     <string name="model_tiers_enclave_off">Její úroveň soukromí je vypnutá, takže nedostane žádnou novou práci.</string>
     <string name="model_tiers_last">Alespoň jedna zůstává zapnutá.</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">Ušetřete %1$d %%</string>
     <string name="plan_simultaneous">Souběžně běží %1$d</string>
     <string name="plan_steer">Usměrnit</string>
+    <string name="plan_storage_beyond">Co je nad to, platí se z výpočetních kreditů.</string>
+    <string name="plan_storage_included">%1$s úložiště u URnetwork</string>
+    <string name="plan_storage_pro">%1$s úložiště u URnetwork, jakmile tam své úložiště přesunete. Na vašich vlastních zařízeních je zdarma a bez omezení.</string>
+    <string name="plan_storage_seat">%1$s úložiště u URnetwork za každé místo, společně pro celý tým</string>
     <string name="plan_terms_first_year_price">%1$s za první rok, potom %2$s/rok. Zrušit můžete kdykoli.</string>
     <string name="plan_terms_yearly_billed_today">%1$s účtováno dnes, potom každý rok. Zrušit můžete kdykoli.</string>
     <string name="plan_unanswered">Bez odpovědi</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">Změna, kterou tato aplikace nedokáže zobrazit</string>
     <string name="team_change_recovery">Obnovovacím klíčem</string>
     <string name="team_change_recovery_wait">Podepsáno obnovovacím klíčem, proto změna začne platit nejdříve za tři dny od podpisu, ať podepíše kolik správců chce. Do té doby ji může správce zastavit.</string>
+    <string name="team_change_recovery_wait_owner">Podepsáno kódem pro obnovu vlastníka, proto začne platit za tři dny bez dalšího podpisu. Do té doby to může zastavit jen vlastník nebo jiné zařízení této osoby.</string>
     <string name="team_change_role">Role</string>
     <string name="team_change_role_rights">Práva role</string>
     <string name="team_change_roles">Změna rolí</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Programy, které ho používají, přestanou s tímto týmem fungovat.</string>
     <string name="team_oauth_clients">Klienti OAuth</string>
     <string name="team_one_owner_advice">Tento tým má jen jednoho vlastníka. Pokud přijde o svá zařízení a nemá obnovovací klíč, nikdo už nemůže určit nového vlastníka. Udělejte vlastníkem ještě někoho.</string>
+    <string name="team_own_keys">Vlastní klíče poskytovatelů členů</string>
+    <string name="team_own_keys_about">Členové můžou spouštět agenty s klíčem z vlastního účtu u poskytovatele. Poskytovatel pak účtuje jim, ne týmu.</string>
+    <string name="team_own_keys_elsewhere">Správce to může změnit na jiném zařízení.</string>
+    <string name="team_own_keys_off_effect">Agent, který běží s klíčem člena, se zastaví před dalším požadavkem na model. Klíče členům zůstanou a můžou je znovu použít, až to zapnete.</string>
+    <string name="team_own_keys_off_title">Zakázat členům používat vlastní klíče?</string>
+    <string name="team_own_keys_some">Pravidla vašeho týmu povolují jen klíče některých poskytovatelů.</string>
+    <string name="team_own_keys_who">Změnit to může vlastník, správce nebo správce sítě.</string>
     <string name="team_own_role_addresses">Místo pro zařízení: %1$s</string>
     <string name="team_own_role_addresses_about">Zařízení s touto rolí dostanou adresu z tohoto rozsahu. Roli nedokazuje a nedává žádný přístup.</string>
     <string name="team_own_role_devices">Pro zařízení</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">Odebrat místa</string>
     <string name="team_seats_renewal">Od %1$s se účtují s tarifem.</string>
     <string name="team_seats_stay">Odebraná místa zůstanou do %1$s. Nic se nevrací.</string>
+    <string name="team_seats_storage_less">Od %1$s je zahrnuto %2$s úložiště. Je-li uloženo víc, platí se zbytek z výpočetních kreditů. Bez kreditů se nová pošta ani soubory nepřijímají.</string>
     <string name="team_seats_title">Místa</string>
     <string name="team_seats_too_few">Nejmenší potřebný počet míst: %1$d</string>
     <string name="team_seats_too_many">Tolik míst jeden tarif mít nemůže.</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">Podepsali jste to. Začne to platit, až podepíše dost dalších správců.</string>
     <string name="team_standing">Tato síť je teď tým. Přihlaste se znovu, abyste viděli její lidi a nastavení.</string>
     <string name="team_storage_first">Tým má svá nastavení, poštu, relace a soubory u URnetwork. Vaše jsou teď na vašich vlastních zařízeních. Nejdřív se přesunou vaše nastavení, a dokud nedorazí, nic neplatíte.</string>
+    <string name="team_storage_included">Zahrnuté úložiště: %1$s</string>
     <string name="team_switch_effect">Tím se na tomto zařízení odhlásíte ze sítě %1$s. Můžete se přepnout zpět.</string>
     <string name="team_sync">Synchronizace adresáře</string>
     <string name="team_sync_new_token">Vytvořit nový token</string>

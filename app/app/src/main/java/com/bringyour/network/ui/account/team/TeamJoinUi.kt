@@ -34,7 +34,10 @@ internal data class TeamJoinUi(
     // Sdk.SidecarTeamStep*
     val stateId: String,
     val error: TeamRefusal?,
+    // what the invitation gave, "" where the server said none
     val roleId: String,
+    // every seat was taken: the person is in once one is free
+    val waitingForSeat: Boolean,
     // going to the Team, null until it is asked for
     val opening: TeamSwitchUi?,
 ) {
@@ -58,6 +61,7 @@ internal fun teamJoinController(controller: SidecarTeamJoinViewController) = obj
         stateId = snapshot.stateId,
         error = teamRefusal(snapshot.errorId, snapshot.errorMessage),
         roleId = snapshot.roleId,
+        waitingForSeat = snapshot.waitingForSeat,
         opening = snapshot.opening?.let { TeamSwitchUi("", it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage)) },
     )
 }
@@ -92,10 +96,19 @@ internal class TeamJoinViewModel @Inject constructor(
         page.controller?.join(invite.text)
     }
 
-    /** Lets go of an invitation that was used. */
-    fun forget() {
+    // the invitation that was used, for this device to ask with once it is in the Team. As secret as the field
+    private var joinedWith = ""
+
+    /** Lets go of an invitation that was used, but for the way into its Team. */
+    fun used() {
+        if (invite.text.isEmpty()) return
+        joinedWith = invite.text
         invite = TextFieldValue()
     }
 
-    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt) { page.controller?.stayHere() }
+    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt, joinedWith) { page.controller?.stayHere() }
+
+    override fun onCleared() {
+        joinedWith = ""
+    }
 }

@@ -19,6 +19,8 @@ import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
@@ -61,7 +63,7 @@ internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
     LaunchedEffect(link) { if (link != null) viewModel.takeLink() }
     LaunchedEffect(viewModel.page.controller) { viewModel.tell() }
     val joined = ui?.joined == true
-    LaunchedEffect(joined) { if (joined) viewModel.forget() }
+    LaunchedEffect(joined) { if (joined) viewModel.used() }
     val byJwt = ui?.opening?.byJwt.orEmpty()
     LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
     TeamJoinFrame(ui, viewModel.invite, actions, onBack)
@@ -88,7 +90,12 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
                 if (ui.joined) {
-                    block("joined") { KitMessage(stringResource(R.string.team_join_done)) }
+                    block("joined") {
+                        KitMessage(stringResource(if (ui.waitingForSeat) R.string.team_seat_waiting_self else R.string.team_join_done))
+                    }
+                    if (ui.roleId.isNotEmpty()) {
+                        group("role") { KitFacts(listOf(KitFact(stringResource(R.string.team_join_role), stringResource(teamRole(ui.roleId))))) }
+                    }
                     return@read
                 }
                 block("invite") {

@@ -58,7 +58,10 @@ internal fun AmplifiersFrame(
                             supporting = kitFacts(terms.label.takeIf { terms.tierId.isEmpty() }, terms.price),
                         )
                         if (terms.workerLabel.isNotEmpty()) {
-                            KitRow(title = untrusted(ui.worker), titleLines = KIT_WHOLE, supporting = terms.workerLabel)
+                            KitRow(
+                                title = untrusted(ui.worker), titleLines = KIT_WHOLE, pill = tierPill(terms.workerTierId),
+                                supporting = terms.workerLabel.takeIf { terms.workerTierId.isEmpty() },
+                            )
                         }
                     }
                     reviewAsks(ui.review, actions::refresh, actions::accept)

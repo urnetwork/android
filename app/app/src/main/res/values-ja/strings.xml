@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">承認すると、このプッシュがGitサーバーに一度だけ送信されます。</string>
     <string name="approval_note_does_push_again">このセッションは、まったく同じプッシュを以前にも求めています。</string>
     <string name="approval_note_does_raise_budget">承認後は、新しい予算まで使えるようになります。</string>
+    <string name="approval_note_does_recover_owner">オーナーまたはこの人の別のデバイスが止めないかぎり、復元の開始から3日後に新しいデバイスがアクセスできるようになります。</string>
+    <string name="approval_note_does_recover_signed">オーナーまたは管理者が止めないかぎり、3日が過ぎ、必要な数の管理者が署名すると、新しいデバイスがアクセスできるようになります。</string>
     <string name="approval_note_does_replace_commits">このプッシュは、Gitサーバーに今あるコミットを置き換えます。</string>
     <string name="approval_note_does_schedule">プログラムは、変更されるまで、ここに示す制限の範囲で、この時刻に確認なしで実行されます。</string>
     <string name="approval_note_does_scheduled">プログラムのスケジュールで、ここは承認が必要です。</string>
@@ -1172,6 +1174,7 @@
     <string name="bot_run_steer">今すぐ送信して方向を変える</string>
     <string name="bot_run_stop">停止</string>
     <string name="bot_run_stop_asking_away">このセッションでは今後確認しない</string>
+    <string name="bot_run_stop_charged">回答を停止しても、モデルが最後まで書き終えることがあり、書かれた分はすべて課金されます。</string>
     <string name="bot_run_stopped">停止しました</string>
     <string name="bot_run_thinking">思考</string>
     <string name="bot_run_this_device">このデバイス</string>
@@ -1524,6 +1527,7 @@
     <string name="burner_check_slow">%1$s への送信には約 %2$s かかります。</string>
     <string name="burner_check_taken">そのアドレスはすでに使われています。</string>
     <string name="burner_check_too_large">%1$s がお使いのデバイスから受け付けるのは %2$s までのメッセージで、このメッセージは %3$s です。%1$s には小さいメッセージを送ってください。ほかの宛先には影響しません。</string>
+    <string name="burner_check_upload">%1$s のサーバーはメールを分割して受け取れないため、送信時に約 %2$s をアップロードします。</string>
     <string name="burner_choose_from">アドレスを選択</string>
     <string name="burner_cleanup_approval">承認されませんでした</string>
     <string name="burner_cleanup_background">バックグラウンドで %1$s 件の登録を解除しています</string>
@@ -1788,6 +1792,7 @@
     <string name="burner_outcome_failed">%1$s に送信できませんでした。</string>
     <string name="burner_outcome_queued">お使いのコンピューターのいずれかが送信するのを待っています。</string>
     <string name="burner_outcome_queued_here">送信中…</string>
+    <string name="burner_outcome_queued_here_size">送信中… 約 %1$s をアップロードします。</string>
     <string name="burner_outcome_queued_needs_computer">まだ送信されていません。送信するには、ur を実行し、メールを有効にしたパソコンが必要です。</string>
     <string name="burner_outcome_queued_unknown">まだ送信されていません。</string>
     <string name="burner_outcome_readable">稼働中の URnetwork のエッジサーバーが読める状態</string>
@@ -2350,7 +2355,7 @@
     <string name="compute_tier_shared">全プランに IP ルーティング、TLS エッジ、独自ドメイン、メール、接続された実行環境が含まれます。</string>
     <string name="compute_tier_suggest">メールを常時稼働し、より大きなモデルを使う</string>
     <string name="compute_tier_switch">切り替えると %1$s トークンの書き込みに %2$s かかります。現在のキャッシュの読み取りは %3$s です。キャッシュ済み · %4$s</string>
-    <string name="compute_tier_team">Team はメール、保存、検索の残高を共有し、利用分を支払います。</string>
+    <string name="compute_tier_team">Team はメール、検索、含まれる量を超えるストレージの残高を共有し、利用分を支払います。</string>
     <string name="compute_tier_why">リモートモデルとメール用エンクレーブには計算リソースが必要です。</string>
     <string name="compute_window_all">全期間</string>
     <string name="compute_window_days">%1$s～%2$s（UTC の日付）</string>
@@ -3536,6 +3541,14 @@
     <string name="mock_location_step_location_services">アプリが位置情報を受け取れるように、システム設定で「位置情報」をオンにします。</string>
     <string name="mock_location_step_select_app">開発者向けオプションで「仮の現在地情報アプリを選択」をタップし、URnetwork を選択します。</string>
     <string name="mock_location_waiting_for_provider">プロバイダーの場所を待っています</string>
+    <string name="model_none_computer">ご自身の別のコンピューターを使う</string>
+    <string name="model_none_download">このデバイスにモデルをダウンロード</string>
+    <string name="model_none_network_rules">ネットワークのルールにより、URnetwork のモデルはどれも使えません。</string>
+    <string name="model_none_own_settings">ご自身の設定により、URnetwork のモデルはどれも使えません。</string>
+    <string name="model_none_plans">ご自身のプランまたはプロバイダーのキーを接続</string>
+    <string name="model_none_unread">現在 URnetwork のモデルを読み取れません。後でもう一度お試しください。</string>
+    <string name="model_none_ways">今使えるもの：</string>
+    <string name="model_none_yet">URnetwork 自身のモデルはまだ提供されていません。</string>
     <string name="model_tier_enterprise">企業レベルのプライバシー</string>
     <string name="model_tier_light">軽めのプライバシー</string>
     <string name="model_tier_not_private">プライバシーなし</string>
@@ -3547,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">ご自身の %1$s</string>
     <string name="model_tiers_company_own_device">ローカルモデル</string>
     <string name="model_tiers_company_plan">ご利用の %1$s プラン</string>
-    <string name="model_tiers_company_region">%1$s は、マシンの所有者がわからないため、EEA と英国ではオフです。ネットワークのオーナーが許可できます。</string>
+    <string name="model_tiers_company_region">%1$s は、マシンの所有者がわからないため、このネットワークではまだ使えません。ネットワークのオーナーが許可できます。</string>
     <string name="model_tiers_company_search">%1$s によるウェブ検索</string>
     <string name="model_tiers_enclave_off">プライバシー階層がオフのため、新しい作業は送られません。</string>
     <string name="model_tiers_last">少なくとも 1 つはオンのままです。</string>
@@ -3912,6 +3925,10 @@
     <string name="plan_save_percent">%1$d%%お得</string>
     <string name="plan_simultaneous">%1$d 件を同時に実行中</string>
     <string name="plan_steer">指示を送る</string>
+    <string name="plan_storage_beyond">これを超えた分は、コンピューティングクレジットから支払われます。</string>
+    <string name="plan_storage_included">URnetwork のストレージ %1$s</string>
+    <string name="plan_storage_pro">ストレージを URnetwork に移動すると %1$s まで使えます。あなた自身のデバイスにある間は無料で、上限はありません。</string>
+    <string name="plan_storage_seat">1 席につき URnetwork のストレージ %1$s（チームで共有）</string>
     <string name="plan_terms_first_year_price">最初の 1 年は %1$s、その後は %2$s/年。いつでもキャンセルできます。</string>
     <string name="plan_terms_yearly_billed_today">本日 %1$s を請求し、以降は毎年請求します。いつでもキャンセルできます。</string>
     <string name="plan_unanswered">未回答</string>
@@ -5383,6 +5400,7 @@
     <string name="team_change_other">このアプリでは表示できない変更</string>
     <string name="team_change_recovery">リカバリーキーを使用</string>
     <string name="team_change_recovery_wait">リカバリーキーで署名されているため、何人の管理者が署名しても、有効になるのは早くても 3 日後です。それまでは管理者が止められます。</string>
+    <string name="team_change_recovery_wait_owner">オーナーの復元コードで署名されているため、ほかの署名がなくても3日後に有効になります。それまでは、オーナーまたはこの人の別のデバイスだけが止められます。</string>
     <string name="team_change_role">ロール</string>
     <string name="team_change_role_rights">ロールの管理権限</string>
     <string name="team_change_roles">ロールの変更</string>
@@ -5443,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">これを使うプログラムは、このチームで動かなくなります。</string>
     <string name="team_oauth_clients">OAuth クライアント</string>
     <string name="team_one_owner_advice">このチームのオーナーは 1 人だけです。その人がデバイスを失い、リカバリーキーもない場合、誰も新しいオーナーを指名できません。もう 1 人もオーナーにしてください。</string>
+    <string name="team_own_keys">メンバー自身のプロバイダーキー</string>
+    <string name="team_own_keys_about">メンバーは、プロバイダーにある自分のアカウントのキーでエージェントを実行できます。その場合、請求先はチームではなくメンバー本人です。</string>
+    <string name="team_own_keys_elsewhere">管理者が別のデバイスで変更できます。</string>
+    <string name="team_own_keys_off_effect">メンバーのキーで動いているエージェントは、モデルへの次のリクエストの前に停止します。キーはメンバーの手元に残り、これをオンにすればまた使えます。</string>
+    <string name="team_own_keys_off_title">メンバーが自分のキーを使えないようにしますか？</string>
+    <string name="team_own_keys_some">チームのルールで使えるのは、一部のプロバイダーのキーだけです。</string>
+    <string name="team_own_keys_who">オーナー、管理者、またはネットワーク管理者が変更できます。</string>
     <string name="team_own_role_addresses">デバイス %1$s 台分</string>
     <string name="team_own_role_addresses_about">このロールのデバイスは、この範囲からアドレスを受け取ります。アドレスはロールの証明にはならず、アクセスも与えません。</string>
     <string name="team_own_role_devices">デバイス用</string>
@@ -5769,6 +5794,7 @@
     <string name="team_seats_remove">席を減らす</string>
     <string name="team_seats_renewal">%1$s からはプランと一緒に請求されます。</string>
     <string name="team_seats_stay">減らした席は %1$s まで使えます。返金はありません。</string>
+    <string name="team_seats_storage_less">%1$s から、含まれるストレージは %2$s になります。それより多く保存している場合、超えた分はコンピューティングクレジットから支払われます。クレジットがないと、新しいメールとファイルは受け付けられません。</string>
     <string name="team_seats_title">席</string>
     <string name="team_seats_too_few">必要な最少の席数: %1$d</string>
     <string name="team_seats_too_many">1つのプランの上限を超える席数です。</string>
@@ -5788,6 +5814,7 @@
     <string name="team_sign_waits">署名しました。必要な数の他の管理者も署名すると有効になります。</string>
     <string name="team_standing">このネットワークはチームになりました。メンバーと設定を見るには、もう一度サインインしてください。</string>
     <string name="team_storage_first">チームの設定、メール、セッション、ファイルは URnetwork に置かれます。あなたのものは今、あなた自身のデバイスにあります。まず設定を移動し、届くまで支払いは発生しません。</string>
+    <string name="team_storage_included">含まれるストレージ: %1$s</string>
     <string name="team_switch_effect">このデバイスで %1$s からサインアウトします。後で切り替えて戻せます。</string>
     <string name="team_sync">ディレクトリ同期</string>
     <string name="team_sync_new_token">新しいトークンを作成</string>

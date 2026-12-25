@@ -353,7 +353,7 @@ private fun teamWaitingReason(id: String): String? = when (id) {
 @Composable
 internal fun TeamSafetyNumber(groups: List<String>) {
     val name = stringResource(R.string.team_wait_number)
-    val number = remember(groups) { groups.chunked(GROUPS_PER_LINE).joinToString("\n") { it.joinToString(" ") } }
+    val number = remember(groups) { teamSafetyLines(groups) }
     KitText(
         number,
         KitType.code.copy(textDirection = TextDirection.Ltr),
@@ -363,5 +363,8 @@ internal fun TeamSafetyNumber(groups: List<String>) {
             .semantics { contentDescription = listOf(name, number).joinToString(" ") },
     )
 }
+
+/** A safety number's twelve groups as every page of both devices lays them out, so that the two are compared line by line. */
+internal fun teamSafetyLines(groups: List<String>): String = groups.chunked(GROUPS_PER_LINE).joinToString("\n") { it.joinToString(" ") }
 
 private const val GROUPS_PER_LINE = 4
