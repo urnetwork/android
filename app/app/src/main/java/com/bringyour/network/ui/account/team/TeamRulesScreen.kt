@@ -921,7 +921,7 @@ internal fun teamRulesFailure(errorId: String): String = stringResource(
         Sdk.SidecarTeamOwnSessionsEnclavesOff -> R.string.team_rules_enclaves_off
         Sdk.SidecarTeamRulesNoPolicy -> R.string.team_rules_no_policy
         Sdk.SidecarViewNotBuilt -> R.string.coming_soon
-        UPDATE_REQUIRED -> R.string.sidecar_update_required
+        Sdk.SidecarViewUpdateRequired -> R.string.sidecar_update_required
         else -> R.string.storage_act_refused
     },
 )
@@ -935,7 +935,7 @@ private fun TeamRulesText(title: String, rules: List<String>) {
 }
 
 @Composable
-private fun teamLeftOut(recordId: String): String = stringResource(
+internal fun teamLeftOut(recordId: String): String = stringResource(
     when (recordId) {
         "service_settings" -> R.string.team_rules_left_services
         "versioning_rules" -> R.string.team_rules_left_versions

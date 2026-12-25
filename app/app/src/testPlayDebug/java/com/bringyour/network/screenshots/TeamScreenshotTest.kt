@@ -1,11 +1,14 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
@@ -632,6 +635,29 @@ class TeamScreenshotTest : ScreenshotTest() {
         networksMore = false,
         switch = null,
     )
+
+    // the controller of a page that was away for long begins anew: the words that stand in the field are searched for again
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theSearchForPeopleOutlivesALongAbsence() {
+        val asked = mutableListOf<String>()
+        val ui = mutableStateOf(people(KitBody.Content, emptyList()).copy(showSearch = true))
+        val actions = object : TeamPeopleActions {
+            override fun search(query: String) {
+                asked += query
+                ui.value = ui.value.copy(query = query)
+            }
+        }
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) { TeamPeopleFrame(ui.value, host, actions, onBack = {}) }
+        }
+        compose.onNode(hasSetTextAction()).performTextInput("kim")
+        compose.waitForIdle()
+        assertEquals(listOf("kim"), asked)
+        ui.value = ui.value.copy(query = "")
+        compose.waitForIdle()
+        assertEquals(listOf("kim", "kim"), asked)
+    }
 
     private fun people(body: KitBody, people: List<TeamPerson>) = TeamPeopleUi(
         PageRead(KitShown(body)), window(people), showSearch = false, query = "", owedMemberIds = emptyList(), person = null, removal = null,

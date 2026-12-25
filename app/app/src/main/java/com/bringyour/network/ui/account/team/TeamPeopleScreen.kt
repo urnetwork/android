@@ -145,6 +145,8 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
         unavailable = teamSignInWords(read),
     )
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
+    // a controller that opened after a long absence searches for nothing, while the field still has its words
+    LaunchedEffect(ui?.query) { if (ui?.query?.isEmpty() == true && query.text.isNotEmpty()) actions.search(query.text) }
     val searchLabel = stringResource(R.string.team_people_search)
     val oneOwner = if (ui?.oneOwner == true) stringResource(R.string.team_one_owner_advice) else null
     KitScreen(title = stringResource(R.string.team_people), onBack = onBack) {

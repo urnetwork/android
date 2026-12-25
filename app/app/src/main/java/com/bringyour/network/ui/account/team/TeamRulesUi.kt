@@ -387,6 +387,7 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     neededCount = change.neededCount,
     endsMillis = change.endsMillis,
     recoveryWait = change.recoveryWait,
+    recoveryOwner = change.recoveryOwner,
     roleName = change.roleName,
     needsOwner = change.needsOwner,
     rightsBefore = change.rightsBefore.texts(),

@@ -64,7 +64,6 @@ import com.bringyour.network.ui.account.team.TeamSignUi
 import com.bringyour.network.ui.account.team.TeamSubject
 import com.bringyour.network.ui.account.team.TeamWaitingChange
 import com.bringyour.network.ui.account.team.TeamWaitingChangeFrame
-import com.bringyour.network.ui.account.team.UPDATE_REQUIRED
 import com.bringyour.network.ui.account.team.teamPort
 import com.bringyour.network.ui.account.team.teamRoleChangeTitle
 import com.bringyour.network.ui.account.team.teamRulesChangeAsked
@@ -365,7 +364,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anOlderProgramAsksForANewerVersion() {
-        val old = deviceChange.copy(reasonId = UPDATE_REQUIRED)
+        val old = deviceChange.copy(reasonId = Sdk.SidecarViewUpdateRequired)
         compose.setContent { Window { TeamWaitingChangeFrame(rules().copy(waiting = listOf(old)), old.key, host, rulesActions, onBack = {}) } }
         compose.onNodeWithText("needs a newer version", substring = true).assertExists()
         compose.onNodeWithText("Coming soon").assertDoesNotExist()

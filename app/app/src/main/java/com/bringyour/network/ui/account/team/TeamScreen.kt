@@ -146,7 +146,10 @@ private fun TeamOverviewPage(
 
             override fun networks() = viewModel.openFromTeam(TeamPlace.Networks)
 
-            override fun services() = links.openUri(SERVICES_URL)
+            override fun services() {
+                // a device without a browser has nothing to open it with
+                runCatching { links.openUri(SERVICES_URL) }
+            }
 
             override fun deleteTeam() {
                 viewModel.overview.controller?.openDeletion()
@@ -264,7 +267,7 @@ internal fun TeamOverviewFrame(
 internal fun teamSignInWords(read: PageRead): String? = when (read.errorId) {
     Sdk.SidecarTeamErrorSignedOut -> stringResource(R.string.sidecar_state_not_signed_in)
     Sdk.SidecarViewNotBuilt -> stringResource(R.string.coming_soon)
-    UPDATE_REQUIRED -> stringResource(R.string.sidecar_update_required)
+    Sdk.SidecarViewUpdateRequired -> stringResource(R.string.sidecar_update_required)
     else -> null
 }
 

@@ -8,6 +8,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -44,6 +45,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageDate
+import com.bringyour.network.ui.kit.rememberKitFormText
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -219,17 +221,13 @@ private fun teamAtMost(millis: Long): String =
 @Composable
 private fun teamExpires(millis: Long): String = if (millis == 0L) stringResource(R.string.never) else pageDate(millis, time = true)
 
-/** A name or a note that is being written, of the rule or the role with [key]. What stands in it is the person's while that is open. */
+/** A name or a note that is being written, of the rule or the role with [id]. It holds what the draft holds, also once that was discarded or began anew. */
 @Composable
-internal fun TeamDraftText(key: Any, text: String, label: String, lines: Int, enabled: Boolean = true, onText: (String) -> Unit) {
-    var typed by rememberSaveable(key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(text)) }
+internal fun TeamDraftText(id: Any, text: String, label: String, lines: Int, enabled: Boolean = true, onText: (String) -> Unit) = key(id) {
+    val words = rememberKitFormText(text)
     URTextInput(
-        value = typed,
-        onValueChange = {
-            val changed = it.text != typed.text
-            typed = it
-            if (changed) onText(it.text)
-        },
+        value = words.field,
+        onValueChange = { words.type(it, onText) },
         label = label,
         maxLines = lines,
         enabled = enabled,
