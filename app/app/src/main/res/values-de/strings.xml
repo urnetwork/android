@@ -6121,6 +6121,7 @@
     <string name="templates_runner_reviewer">Prüfer %1$s</string>
     <string name="templates_runs">Gemessene Läufe</string>
     <string name="templates_signed">Von URnetwork, mit dieser Version signiert</string>
+    <string name="templates_skill_reworded">Mit der Fähigkeit, anders formuliert</string>
     <string name="templates_skill_wordings">Mit und ohne die Fähigkeit</string>
     <string name="templates_spread">Streuung der Formulierungen</string>
     <string name="templates_tasks">Aufgaben</string>

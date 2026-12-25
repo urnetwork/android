@@ -6121,6 +6121,7 @@
     <string name="templates_runner_reviewer">Người đánh giá %1$s</string>
     <string name="templates_runs">Số lần chạy đã đo</string>
     <string name="templates_signed">Từ URnetwork, được ký cùng bản phát hành này</string>
+    <string name="templates_skill_reworded">Khi có kỹ năng, diễn đạt khác</string>
     <string name="templates_skill_wordings">Có và không có kỹ năng</string>
     <string name="templates_spread">Độ phân tán cách diễn đạt</string>
     <string name="templates_tasks">Tác vụ</string>

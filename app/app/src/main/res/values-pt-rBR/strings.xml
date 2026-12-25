@@ -6121,6 +6121,7 @@
     <string name="templates_runner_reviewer">Revisor %1$s</string>
     <string name="templates_runs">Execuções medidas</string>
     <string name="templates_signed">Da URnetwork, assinado com esta versão</string>
+    <string name="templates_skill_reworded">Com a competência, com outra redação</string>
     <string name="templates_skill_wordings">Com e sem a competência</string>
     <string name="templates_spread">Variação entre redações</string>
     <string name="templates_tasks">Tarefas</string>
