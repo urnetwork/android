@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -183,6 +184,8 @@ private fun KitColumnScope.newGroupForm(ui: NewGroupUi, actions: NewGroupActions
         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
             AddressField(ui.form, actions.address)
             var name by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+            // the page doesn't hear the name back, and a controller that follows another has none: it is told what stands here
+            LaunchedEffect(Unit) { if (name.text.isNotEmpty()) actions.editName(name.text) }
             URTextInput(
                 value = name,
                 onValueChange = { next ->

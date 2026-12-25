@@ -18,6 +18,8 @@ internal data class ImportUi(
     val packSha256: String = "",
     // the program that was added
     val programId: String = "",
+    // no document is picked, or its copy went away with the app
+    val unpicked: Boolean = false,
     // the document that was picked can't be read, before the sdk had it
     val failed: Boolean = false,
 )

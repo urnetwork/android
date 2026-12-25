@@ -12,6 +12,9 @@ import com.bringyour.sdk.SidecarProgramCountList
 import com.bringyour.sdk.SidecarProgramProposal
 import com.bringyour.sdk.SidecarProposalAgent
 
+/** Whether the written file is where the person said. */
+internal enum class ArchivePlace { Placing, Placed, Failed }
+
 /** T15 and T16: a program leaves this network, as a file or over a link (sdk, sidecar_program_archive_view_controller.go). */
 @Immutable
 internal data class ArchiveUi(
@@ -36,6 +39,8 @@ internal data class ArchiveUi(
     val contents: ArchiveContents? = null,
     // 0 before the file was written
     val writtenByteCount: Long = 0,
+    // of the written file, which goes where the person said
+    val place: ArchivePlace = ArchivePlace.Placed,
 ) {
     /** The part of the page that shows now. */
     val step: ArchiveStep

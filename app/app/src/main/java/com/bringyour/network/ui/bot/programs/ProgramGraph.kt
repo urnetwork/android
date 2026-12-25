@@ -112,7 +112,8 @@ internal fun ProgramGraphView(
     val least = cellWidth * LocalDensity.current.fontScale.coerceAtLeast(1f)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val columns = (maxWidth / least).toInt().coerceAtLeast(1)
-        LaunchedEffect(columns) { onColumns(columns) }
+        // a controller that follows another has no drawing before it is told the width too
+        LaunchedEffect(columns, graph == null) { onColumns(columns) }
         if (graph == null) {
             KitSkeleton(2)
             return@BoxWithConstraints

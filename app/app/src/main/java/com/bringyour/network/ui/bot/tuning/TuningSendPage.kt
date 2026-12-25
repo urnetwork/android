@@ -78,7 +78,19 @@ internal fun TuningSendPage(
                 }
                 block("name-line") { KitNote(stringResource(R.string.tuning_send_name_line)) }
             }
-            block("message") { FormField(message, send.text.ifEmpty { send.message }, actions::setText, maxLines = 6) }
+            block("message") {
+                // emptied, the field stays so: the first message goes then, as it says below
+                var emptied by remember(send.tuningId) { mutableStateOf(false) }
+                FormField(
+                    message,
+                    if (emptied) send.text else send.text.ifEmpty { send.message },
+                    {
+                        if (it.isEmpty()) emptied = true
+                        actions.setText(it)
+                    },
+                    maxLines = 6,
+                )
+            }
             title(all, "all")
             // the message as it goes, also while the field is empty
             block("sent-message") { KitCode(send.text.ifBlank { send.message }, words = true) }
