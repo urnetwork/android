@@ -326,6 +326,15 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
         ),
     )
 
+    // what others changed: the save puts some of it in force, and drops the rest
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactReviewPending() = drawReview("team-rules-review-pending-compact", others)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun expandedReviewPending() = drawReview("team-rules-review-pending-expanded", others)
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactReviewSaved() = drawReview("team-rules-review-saved-compact", review.copy(stateId = Sdk.SidecarTeamRulesStepDone, canConfirm = false))
@@ -623,6 +632,10 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
         // it fits on one screen
         val small = TeamRulesChangeUi(
             id = 6, changeId = CHANGE_EDITS, stateId = Sdk.SidecarTeamRulesStepConfirm, canConfirm = true, items = listOf(TeamChangeItem(MARK_REMOVED, before = BEFORE)),
+        )
+        val others = small.copy(
+            pending = listOf(TeamLeftOut(Sdk.SidecarTeamRecordVersions, sam), TeamLeftOut(Sdk.SidecarTeamRecordBridge, sam)),
+            leftOut = listOf(TeamLeftOut(Sdk.SidecarTeamRecordServices, TeamSubject(memberId = KIM, email = "kim@example.test"))),
         )
 
         val people = listOf(

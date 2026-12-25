@@ -22,6 +22,7 @@ class WaitingScreenshotTest : ScreenshotTest() {
         canEnterCode = true,
         codeWaitHours = 72,
     )
+    private val unsigned = waits.copy(canEnterCode = false, codeId = Sdk.SidecarWaitingCodeSignature)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -52,6 +53,15 @@ class WaitingScreenshotTest : ScreenshotTest() {
         "waiting-code-counts-compact",
         waits.copy(canEnterCode = false, codeId = Sdk.SidecarWaitingCodeCounts, codeAtMillis = 1_766_780_400_000),
     )
+
+    // the code alone isn't enough: somebody has to sign, and until then there is no time to name
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theCodeNeedsASignature() = draw("waiting-code-signature-compact", unsigned)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun theCodeNeedsASignatureInAWideWindow() = draw("waiting-code-signature-expanded", unsigned)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
