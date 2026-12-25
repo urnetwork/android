@@ -1075,7 +1075,7 @@
     <string name="bot_file_unseen">They differ only in characters you can’t see.</string>
     <string name="bot_file_waiting">Waiting to save</string>
     <string name="bot_file_wants">An agent wants to change this file</string>
-    <string name="bot_file_warning">Exported files are no longer protected by sidecar.</string>
+    <string name="bot_file_warning">Exported files are no longer protected by URnetwork.</string>
     <string name="bot_file_which">Which file?</string>
     <string name="bot_file_yours">Yours</string>
     <string name="bot_harness_strength_explanation">More structure for smaller models, less for strong ones.</string>
@@ -1269,7 +1269,7 @@
     <string name="bot_thr_backlog">Older work in %1$s</string>
     <string name="bot_thr_blocked_answer">Choose or write an answer first.</string>
     <string name="bot_thr_blocked_busy">Its run isn’t open here, or it’s working.</string>
-    <string name="bot_thr_blocked_harness">No harness with sidecar is open on %1$s.</string>
+    <string name="bot_thr_blocked_harness">No harness with URnetwork is open on %1$s.</string>
     <string name="bot_thr_blocked_practice">Choose how this repository’s work is finished.</string>
     <string name="bot_thr_blocked_session">Its run isn’t open on this device.</string>
     <string name="bot_thr_branches">Branches</string>
@@ -1467,6 +1467,7 @@
     <string name="build_right_description">Build the internet the right way with URnetwork</string>
     <string name="burner_add_copies">Cc and Bcc</string>
     <string name="burner_add_inbox">Add inbox</string>
+    <string name="burner_address_bounces">Mail to this address will bounce from now on. You can’t undo this.</string>
     <string name="burner_address_label">Address</string>
     <string name="burner_address_receives_until">Receives until %1$s</string>
     <string name="burner_all">All</string>
@@ -1854,7 +1855,7 @@
     <string name="burner_records_current">Current value · %1$s</string>
     <string name="burner_records_delegate">Your DNS host needs one change. We’ll maintain DKIM, MTA-STS and TLS reports. MX and DMARC stay yours.</string>
     <string name="burner_records_delivery">Delivery · directs mail to the receiver</string>
-    <string name="burner_records_device">Open sidecar on %1$s to restore its key. Your mail still arrives.</string>
+    <string name="burner_records_device">Open URnetwork on %1$s to restore its key. Your mail still arrives.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">No mail domains to show yet</string>
     <string name="burner_records_enable">Turn on mail</string>
@@ -3243,7 +3244,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Log in with Google</string>
     <string name="google_plan_credits">AI credits on</string>
-    <string name="google_plan_footer">Google AI runs in Google’s own Antigravity. sidecar never sees your Google login.</string>
+    <string name="google_plan_footer">Google AI runs in Google’s own Antigravity. URnetwork never sees your Google login.</string>
     <string name="google_plan_identity">Signed in as %1$s</string>
     <string name="google_plan_missing">Antigravity not found</string>
     <string name="google_plan_no_machine">No eligible computer or enclave is available.</string>
@@ -3623,7 +3624,7 @@
     <string name="models_team_unsupported_harness">Your team doesn’t allow %1$s</string>
     <string name="models_tee_only">TEE only</string>
     <string name="models_tee_only_active">TEE only is on</string>
-    <string name="models_tee_only_scope">Only models on your devices and in verified hardware read your work through sidecar. Your plans aren’t used, no task goes to your own harnesses, your harnesses get your files and mail through ur only when their model calls go through ur, and your agents ask before they write to support.</string>
+    <string name="models_tee_only_scope">Only models on your devices and in verified hardware read your work through URnetwork. Your plans aren’t used, no task goes to your own harnesses, your harnesses get your files and mail through ur only when their model calls go through ur, and your agents ask before they write to support.</string>
     <string name="models_title">Models</string>
     <string name="models_unread">The models couldn’t be read.</string>
     <string name="models_unreadable">These settings couldn’t be read, so no model is allowed.</string>
@@ -4848,7 +4849,7 @@
     <string name="skills_category_media">Apps and media</string>
     <string name="skills_category_security">Infrastructure and security</string>
     <string name="skills_category_writing">Business and writing</string>
-    <string name="skills_claude">Anthropic does not support this model in Claude Code. Sidecar tests it each release.</string>
+    <string name="skills_claude">Anthropic does not support this model in Claude Code. URnetwork tests it each release.</string>
     <string name="skills_commands">Commands</string>
     <string name="skills_commit">Version</string>
     <string name="skills_commits">Commits</string>
@@ -5450,6 +5451,7 @@
     <string name="team_network_switch">Switch network</string>
     <string name="team_oauth_client_end_effect">Programs that use it stop working with this team.</string>
     <string name="team_oauth_clients">OAuth clients</string>
+    <string name="team_one_owner_advice">This team has only one Owner. If they lose their devices and have no recovery key, nobody can name a new Owner. Make a second person an Owner too.</string>
     <string name="team_own_role_addresses">Room for %1$s devices</string>
     <string name="team_own_role_addresses_about">Devices of this role get an address from this range. It doesn’t prove the role, and gives no access.</string>
     <string name="team_own_role_devices">For devices</string>
@@ -5746,6 +5748,7 @@
     <string name="team_sign_missing">Signatures still missing after yours: %1$s</string>
     <string name="team_sign_on_approvals">Approve or deny this device in Approvals.</string>
     <string name="team_sign_owed">Changes to sign</string>
+    <string name="team_sign_owner_needed">An Owner has to sign it too.</string>
     <string name="team_sign_pending">Signed on this device. We couldn’t confirm that it arrived, so it’s sent again once you’re online.</string>
     <string name="team_sign_superseded">A newer change is waiting. Sign that one instead.</string>
     <string name="team_sign_waits">You signed this. It takes effect once enough other admins have signed too.</string>

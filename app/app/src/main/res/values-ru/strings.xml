@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Они различаются только невидимыми символами.</string>
     <string name="bot_file_waiting">Ожидание сохранения</string>
     <string name="bot_file_wants">Агент хочет изменить этот файл</string>
-    <string name="bot_file_warning">Экспортированные файлы больше не защищены sidecar.</string>
+    <string name="bot_file_warning">Экспортированные файлы больше не защищены URnetwork.</string>
     <string name="bot_file_which">Какой файл?</string>
     <string name="bot_file_yours">Ваша версия</string>
     <string name="bot_harness_strength_explanation">Больше структуры для небольших моделей, меньше для мощных.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Более старая работа в %1$s</string>
     <string name="bot_thr_blocked_answer">Сначала выберите или напишите ответ.</string>
     <string name="bot_thr_blocked_busy">Его запуск здесь не открыт или сейчас работает.</string>
-    <string name="bot_thr_blocked_harness">На %1$s не открыт ни один harness с sidecar.</string>
+    <string name="bot_thr_blocked_harness">На %1$s не открыт ни один harness с URnetwork.</string>
     <string name="bot_thr_blocked_practice">Выберите, как завершать работу этого репозитория.</string>
     <string name="bot_thr_blocked_session">Его запуск не открыт на этом устройстве.</string>
     <string name="bot_thr_branches">Ветки</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Стройте интернет правильно вместе с URnetwork</string>
     <string name="burner_add_copies">Копия и скрытая</string>
     <string name="burner_add_inbox">Добавить ящик</string>
+    <string name="burner_address_bounces">Теперь письма на этот адрес будут возвращаться отправителю. Это нельзя отменить.</string>
     <string name="burner_address_label">Адрес</string>
     <string name="burner_address_receives_until">Принимает до %1$s</string>
     <string name="burner_all">Все</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Текущее значение · %1$s</string>
     <string name="burner_records_delegate">Нужно одно изменение у поставщика DNS. Мы займёмся DKIM, MTA-STS и отчётами TLS. MX и DMARC останутся у вас.</string>
     <string name="burner_records_delivery">Доставка · направляет почту получателю</string>
-    <string name="burner_records_device">Откройте sidecar на %1$s для восстановления ключа. Почта продолжает поступать.</string>
+    <string name="burner_records_device">Откройте URnetwork на %1$s для восстановления ключа. Почта продолжает поступать.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Почтовых доменов пока нет</string>
     <string name="burner_records_enable">Включить почту</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Войти через Google</string>
     <string name="google_plan_credits">Кредиты ИИ включены</string>
-    <string name="google_plan_footer">Google AI работает в Antigravity от Google. sidecar не видит ваши данные входа Google.</string>
+    <string name="google_plan_footer">Google AI работает в Antigravity от Google. URnetwork не видит ваши данные входа Google.</string>
     <string name="google_plan_identity">Вход выполнен как %1$s</string>
     <string name="google_plan_missing">Antigravity не найден</string>
     <string name="google_plan_no_machine">Нет подходящего компьютера или анклава.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Ваша команда не разрешает использовать %1$s</string>
     <string name="models_tee_only">Только TEE</string>
     <string name="models_tee_only_active">Включён режим «Только TEE»</string>
-    <string name="models_tee_only_scope">Через sidecar вашу работу читают только модели на ваших устройствах и проверенном оборудовании. Ваши подписки не используются. Ваши инструменты разработки не получают задач и получают файлы и почту через ur, только если вызывают модели через ur. Агенты спрашивают разрешение перед обращением в поддержку.</string>
+    <string name="models_tee_only_scope">Через URnetwork вашу работу читают только модели на ваших устройствах и проверенном оборудовании. Ваши подписки не используются. Ваши инструменты разработки не получают задач и получают файлы и почту через ur, только если вызывают модели через ur. Агенты спрашивают разрешение перед обращением в поддержку.</string>
     <string name="models_title">Модели</string>
     <string name="models_unread">Не удалось прочитать модели.</string>
     <string name="models_unreadable">Эти настройки не читаются, поэтому ни одна модель не разрешена.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Приложения и медиа</string>
     <string name="skills_category_security">Инфраструктура и безопасность</string>
     <string name="skills_category_writing">Бизнес и тексты</string>
-    <string name="skills_claude">Anthropic не поддерживает эту модель в Claude Code. Sidecar проверяет её в каждом выпуске.</string>
+    <string name="skills_claude">Anthropic не поддерживает эту модель в Claude Code. URnetwork проверяет её в каждом выпуске.</string>
     <string name="skills_commands">Команды</string>
     <string name="skills_commit">Версия</string>
     <string name="skills_commits">Коммиты</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Сменить сеть</string>
     <string name="team_oauth_client_end_effect">Программы, которые его используют, перестанут работать с этой командой.</string>
     <string name="team_oauth_clients">Клиенты OAuth</string>
+    <string name="team_one_owner_advice">В этой команде только один владелец. Если он потеряет свои устройства и у него нет ключа восстановления, никто не сможет назначить нового. Сделайте владельцем ещё одного человека.</string>
     <string name="team_own_role_addresses">Место для устройств: %1$s</string>
     <string name="team_own_role_addresses_about">Устройства с этой ролью получают адрес из этого диапазона. Он не доказывает роль и не даёт доступа.</string>
     <string name="team_own_role_devices">Для устройств</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Подписей, которых не хватит после вашей: %1$s</string>
     <string name="team_sign_on_approvals">Одобрите или отклоните это устройство в разделе «Подтверждения».</string>
     <string name="team_sign_owed">Изменения, ожидающие подписи</string>
+    <string name="team_sign_owner_needed">Подписать должен и владелец.</string>
     <string name="team_sign_pending">Подписано на этом устройстве. Мы не смогли убедиться, что подпись дошла, поэтому она отправится снова, когда вы будете в сети.</string>
     <string name="team_sign_superseded">Ждёт более новое изменение. Подпишите его.</string>
     <string name="team_sign_waits">Вы подписали. Изменение вступит в силу, когда подпишет достаточно других администраторов.</string>

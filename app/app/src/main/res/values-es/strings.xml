@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Solo se diferencian en caracteres invisibles.</string>
     <string name="bot_file_waiting">Esperando para guardar</string>
     <string name="bot_file_wants">Un agente quiere modificar este archivo</string>
-    <string name="bot_file_warning">Los archivos exportados dejan de estar protegidos por sidecar.</string>
+    <string name="bot_file_warning">Los archivos exportados dejan de estar protegidos por URnetwork.</string>
     <string name="bot_file_which">¿Qué archivo?</string>
     <string name="bot_file_yours">Tu versión</string>
     <string name="bot_harness_strength_explanation">Más estructura para los modelos pequeños y menos para los potentes.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Trabajo anterior en %1$s</string>
     <string name="bot_thr_blocked_answer">Primero elige o escribe una respuesta.</string>
     <string name="bot_thr_blocked_busy">Su ejecución no está abierta aquí o está trabajando.</string>
-    <string name="bot_thr_blocked_harness">No hay ningún harness con sidecar abierto en %1$s.</string>
+    <string name="bot_thr_blocked_harness">No hay ningún harness con URnetwork abierto en %1$s.</string>
     <string name="bot_thr_blocked_practice">Elige cómo se termina el trabajo de este repositorio.</string>
     <string name="bot_thr_blocked_session">Su ejecución no está abierta en este dispositivo.</string>
     <string name="bot_thr_branches">Ramas</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Construye Internet de la manera correcta con URnetwork</string>
     <string name="burner_add_copies">Cc y Cco</string>
     <string name="burner_add_inbox">Añadir bandeja</string>
+    <string name="burner_address_bounces">A partir de ahora, los correos a esta dirección se devolverán al remitente. Esto no se puede deshacer.</string>
     <string name="burner_address_label">Dirección</string>
     <string name="burner_address_receives_until">Recibe hasta el %1$s</string>
     <string name="burner_all">Todos</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Valor actual · %1$s</string>
     <string name="burner_records_delegate">Haz un cambio en tu proveedor DNS. Mantendremos DKIM, MTA-STS y los informes TLS. MX y DMARC seguirán en tus manos.</string>
     <string name="burner_records_delivery">Entrega · dirige el correo al receptor</string>
-    <string name="burner_records_device">Abre sidecar en %1$s para restaurar su clave. El correo sigue llegando.</string>
+    <string name="burner_records_device">Abre URnetwork en %1$s para restaurar su clave. El correo sigue llegando.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Aún no hay dominios de correo</string>
     <string name="burner_records_enable">Activar correo</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Iniciar sesión con Google</string>
     <string name="google_plan_credits">Créditos de IA activados</string>
-    <string name="google_plan_footer">Google AI se ejecuta en Antigravity de Google. sidecar nunca ve tus credenciales de Google.</string>
+    <string name="google_plan_footer">Google AI se ejecuta en Antigravity de Google. URnetwork nunca ve tus credenciales de Google.</string>
     <string name="google_plan_identity">Sesión iniciada como %1$s</string>
     <string name="google_plan_missing">No se encontró Antigravity</string>
     <string name="google_plan_no_machine">No hay equipos ni enclaves aptos disponibles.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Tu equipo no permite %1$s</string>
     <string name="models_tee_only">Solo TEE</string>
     <string name="models_tee_only_active">Solo TEE está activado</string>
-    <string name="models_tee_only_scope">Solo los modelos en tus dispositivos y en hardware verificado leen tu trabajo a través de sidecar. No se usan tus suscripciones ni se envían tareas a tus herramientas de programación. Solo reciben tus archivos y tu correo por ur si llaman a los modelos a través de ur. Tus agentes te piden permiso antes de escribir al equipo de asistencia.</string>
+    <string name="models_tee_only_scope">Solo los modelos en tus dispositivos y en hardware verificado leen tu trabajo a través de URnetwork. No se usan tus suscripciones ni se envían tareas a tus herramientas de programación. Solo reciben tus archivos y tu correo por ur si llaman a los modelos a través de ur. Tus agentes te piden permiso antes de escribir al equipo de asistencia.</string>
     <string name="models_title">Modelos</string>
     <string name="models_unread">No se han podido leer los modelos.</string>
     <string name="models_unreadable">No se pudieron leer estos ajustes, así que no se permite ningún modelo.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Apps y multimedia</string>
     <string name="skills_category_security">Infraestructura y seguridad</string>
     <string name="skills_category_writing">Negocios y redacción</string>
-    <string name="skills_claude">Anthropic no admite este modelo en Claude Code. Sidecar lo prueba en cada versión.</string>
+    <string name="skills_claude">Anthropic no admite este modelo en Claude Code. URnetwork lo prueba en cada versión.</string>
     <string name="skills_commands">Comandos</string>
     <string name="skills_commit">Versión</string>
     <string name="skills_commits">Commits</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Cambiar de red</string>
     <string name="team_oauth_client_end_effect">Los programas que lo usan dejan de funcionar con este equipo.</string>
     <string name="team_oauth_clients">Clientes OAuth</string>
+    <string name="team_one_owner_advice">Este equipo tiene un solo propietario. Si pierde sus dispositivos y no tiene una clave de recuperación, nadie podrá nombrar a otro. Haz propietario también a una segunda persona.</string>
     <string name="team_own_role_addresses">Sitio para %1$s dispositivos</string>
     <string name="team_own_role_addresses_about">Los dispositivos de este rol reciben una dirección de este rango. No demuestra el rol ni da acceso.</string>
     <string name="team_own_role_devices">Para dispositivos</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Firmas que faltarán después de la tuya: %1$s</string>
     <string name="team_sign_on_approvals">Aprueba o rechaza este dispositivo en Aprobaciones.</string>
     <string name="team_sign_owed">Cambios por firmar</string>
+    <string name="team_sign_owner_needed">También tiene que firmarlo un propietario.</string>
     <string name="team_sign_pending">Firmado en este dispositivo. No pudimos confirmar que llegó, así que se enviará de nuevo cuando tengas conexión.</string>
     <string name="team_sign_superseded">Hay un cambio más reciente en espera. Firma ese.</string>
     <string name="team_sign_waits">Firmaste esto. Tendrá efecto cuando también hayan firmado suficientes administradores más.</string>

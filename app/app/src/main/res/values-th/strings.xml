@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">ต่างกันเฉพาะอักขระที่คุณมองไม่เห็น</string>
     <string name="bot_file_waiting">รอบันทึก</string>
     <string name="bot_file_wants">เอเจนต์ต้องการเปลี่ยนไฟล์นี้</string>
-    <string name="bot_file_warning">ไฟล์ที่ส่งออกจะไม่ได้รับการปกป้องจาก sidecar อีกต่อไป</string>
+    <string name="bot_file_warning">ไฟล์ที่ส่งออกจะไม่ได้รับการปกป้องจาก URnetwork อีกต่อไป</string>
     <string name="bot_file_which">ไฟล์ไหน</string>
     <string name="bot_file_yours">เวอร์ชันของคุณ</string>
     <string name="bot_harness_strength_explanation">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">งานเก่าใน %1$s</string>
     <string name="bot_thr_blocked_answer">เลือกหรือเขียนคำตอบก่อน</string>
     <string name="bot_thr_blocked_busy">การทำงานของรายการนี้ไม่ได้เปิดอยู่ที่นี่ หรือกำลังทำงาน</string>
-    <string name="bot_thr_blocked_harness">ไม่มี harness ที่ใช้ sidecar เปิดอยู่บน %1$s</string>
+    <string name="bot_thr_blocked_harness">ไม่มี harness ที่ใช้ URnetwork เปิดอยู่บน %1$s</string>
     <string name="bot_thr_blocked_practice">เลือกวิธีทำงานของที่เก็บนี้ให้เสร็จ</string>
     <string name="bot_thr_blocked_session">การทำงานของรายการนี้ไม่ได้เปิดอยู่บนอุปกรณ์นี้</string>
     <string name="bot_thr_branches">สาขา</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">สร้างโครงข่ายที่ถูกที่ถูกทางด้วย URnetwork</string>
     <string name="burner_add_copies">สำเนาและลับ</string>
     <string name="burner_add_inbox">เพิ่มกล่องจดหมาย</string>
+    <string name="burner_address_bounces">นับจากนี้ อีเมลที่ส่งมายังที่อยู่นี้จะถูกตีกลับ การดำเนินการนี้ย้อนกลับไม่ได้</string>
     <string name="burner_address_label">ที่อยู่</string>
     <string name="burner_address_receives_until">รับถึง %1$s</string>
     <string name="burner_all">ทั้งหมด</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">ค่าปัจจุบัน · %1$s</string>
     <string name="burner_records_delegate">เปลี่ยนการตั้งค่าที่ผู้ให้บริการ DNS ครั้งเดียว เราจะดูแล DKIM, MTA-STS และรายงาน TLS ส่วน MX และ DMARC ยังอยู่ในการควบคุมของคุณ</string>
     <string name="burner_records_delivery">การนำส่ง · ส่งอีเมลไปยังตัวรับ</string>
-    <string name="burner_records_device">เปิด sidecar บน %1$s เพื่อกู้คืนคีย์ คุณยังได้รับอีเมลตามปกติ</string>
+    <string name="burner_records_device">เปิด URnetwork บน %1$s เพื่อกู้คืนคีย์ คุณยังได้รับอีเมลตามปกติ</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">ยังไม่มีโดเมนอีเมลให้แสดง</string>
     <string name="burner_records_enable">เปิดอีเมล</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">เข้าสู่ระบบด้วยบัญชี Google</string>
     <string name="google_plan_credits">เปิดเครดิต AI</string>
-    <string name="google_plan_footer">Google AI ทำงานใน Antigravity ของ Google โดย sidecar ไม่เห็นข้อมูลลงชื่อเข้าใช้ Google ของคุณ</string>
+    <string name="google_plan_footer">Google AI ทำงานใน Antigravity ของ Google โดย URnetwork ไม่เห็นข้อมูลลงชื่อเข้าใช้ Google ของคุณ</string>
     <string name="google_plan_identity">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="google_plan_missing">ไม่พบ Antigravity</string>
     <string name="google_plan_no_machine">ไม่มีคอมพิวเตอร์หรือเอนเคลฟที่ใช้ได้</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">ทีมของคุณไม่อนุญาตให้ใช้ %1$s</string>
     <string name="models_tee_only">เฉพาะ TEE</string>
     <string name="models_tee_only_active">เปิดใช้เฉพาะ TEE อยู่</string>
-    <string name="models_tee_only_scope">เฉพาะโมเดลบนอุปกรณ์ของคุณและฮาร์ดแวร์ที่ผ่านการตรวจสอบเท่านั้นที่อ่านงานผ่าน sidecar ระบบจะไม่ใช้แพ็กเกจของคุณหรือส่งงานไปยังเครื่องมือเขียนโค้ดของคุณ เครื่องมือจะได้รับไฟล์และอีเมลผ่าน ur เฉพาะเมื่อเรียกโมเดลผ่าน ur เท่านั้น เอเจนต์จะขออนุญาตก่อนเขียนถึงฝ่ายสนับสนุน</string>
+    <string name="models_tee_only_scope">เฉพาะโมเดลบนอุปกรณ์ของคุณและฮาร์ดแวร์ที่ผ่านการตรวจสอบเท่านั้นที่อ่านงานผ่าน URnetwork ระบบจะไม่ใช้แพ็กเกจของคุณหรือส่งงานไปยังเครื่องมือเขียนโค้ดของคุณ เครื่องมือจะได้รับไฟล์และอีเมลผ่าน ur เฉพาะเมื่อเรียกโมเดลผ่าน ur เท่านั้น เอเจนต์จะขออนุญาตก่อนเขียนถึงฝ่ายสนับสนุน</string>
     <string name="models_title">โมเดล</string>
     <string name="models_unread">อ่านรายการโมเดลไม่ได้</string>
     <string name="models_unreadable">อ่านการตั้งค่านี้ไม่ได้ จึงไม่อนุญาตโมเดลใดเลย</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">แอปและสื่อ</string>
     <string name="skills_category_security">โครงสร้างพื้นฐานและความปลอดภัย</string>
     <string name="skills_category_writing">ธุรกิจและการเขียน</string>
-    <string name="skills_claude">Anthropic ไม่รองรับโมเดลนี้ใน Claude Code โดย Sidecar จะทดสอบทุกเวอร์ชัน</string>
+    <string name="skills_claude">Anthropic ไม่รองรับโมเดลนี้ใน Claude Code โดย URnetwork จะทดสอบทุกเวอร์ชัน</string>
     <string name="skills_commands">คำสั่ง</string>
     <string name="skills_commit">เวอร์ชัน</string>
     <string name="skills_commits">คอมมิต</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">สลับเครือข่าย</string>
     <string name="team_oauth_client_end_effect">โปรแกรมที่ใช้ไคลเอนต์นี้จะหยุดทำงานกับทีมนี้</string>
     <string name="team_oauth_clients">ไคลเอนต์ OAuth</string>
+    <string name="team_one_owner_advice">ทีมนี้มีเจ้าของเพียงคนเดียว หากเจ้าของทำอุปกรณ์หายและไม่มีคีย์กู้คืน จะไม่มีใครตั้งเจ้าของคนใหม่ได้ ตั้งคนที่สองเป็นเจ้าของด้วย</string>
     <string name="team_own_role_addresses">ที่สำหรับอุปกรณ์ %1$s เครื่อง</string>
     <string name="team_own_role_addresses_about">อุปกรณ์ในบทบาทนี้จะได้ที่อยู่จากช่วงนี้ ที่อยู่ไม่ได้พิสูจน์บทบาทและไม่ได้ให้สิทธิ์เข้าถึง</string>
     <string name="team_own_role_devices">สำหรับอุปกรณ์</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">จำนวนลายเซ็นที่ยังขาดหลังจากของคุณ: %1$s</string>
     <string name="team_sign_on_approvals">อนุมัติหรือปฏิเสธอุปกรณ์นี้ใน “การอนุมัติ”</string>
     <string name="team_sign_owed">การเปลี่ยนแปลงที่รอลงนาม</string>
+    <string name="team_sign_owner_needed">ต้องให้เจ้าของลงนามด้วย</string>
     <string name="team_sign_pending">ลงนามบนอุปกรณ์นี้แล้ว เรายืนยันไม่ได้ว่าส่งถึงแล้วหรือไม่ จึงจะส่งอีกครั้งเมื่อคุณออนไลน์</string>
     <string name="team_sign_superseded">มีการเปลี่ยนแปลงที่ใหม่กว่ารออยู่ ให้ลงนามรายการนั้นแทน</string>
     <string name="team_sign_waits">คุณลงนามแล้ว จะมีผลเมื่อผู้ดูแลระบบคนอื่นลงนามครบตามจำนวน</string>
