@@ -315,10 +315,10 @@
     <string name="approval_field_harness">بيئة التشغيل</string>
     <string name="approval_field_history">مع سجله</string>
     <string name="approval_field_holds_agents">الوكلاء</string>
-    <string name="approval_field_holds_file_reads">ملفات قرأتها العوامل</string>
+    <string name="approval_field_holds_file_reads">ملفات قرأها الوكلاء</string>
     <string name="approval_field_holds_files">الملفات</string>
     <string name="approval_field_holds_inputs">المدخلات</string>
-    <string name="approval_field_holds_links">روابط بين العوامل</string>
+    <string name="approval_field_holds_links">روابط بين الوكلاء</string>
     <string name="approval_field_holds_messages">الرسائل</string>
     <string name="approval_field_holds_other">وفيه أيضًا</string>
     <string name="approval_field_holds_searches">عمليات بحث على الويب</string>
@@ -359,7 +359,7 @@
     <string name="approval_field_month_budget">الميزانية الشهرية</string>
     <string name="approval_field_month_kept">حجز مبلغ شهر</string>
     <string name="approval_field_new_access">جديد: يمكنه أيضًا استخدام</string>
-    <string name="approval_field_new_agents">عوامل جديدة أو معدّلة</string>
+    <string name="approval_field_new_agents">وكلاء جدد أو معدّلون</string>
     <string name="approval_field_new_commits">الإيداعات الجديدة</string>
     <string name="approval_field_older_commits">إيداعات أقدم غير مدرجة</string>
     <string name="approval_field_open_routes">بعض الصفحات لا تتطلب تسجيل الدخول</string>
@@ -550,6 +550,10 @@
     <string name="approval_note_does_push">الموافقة ترسل هذا الدفع إلى خادم Git مرة واحدة.</string>
     <string name="approval_note_does_push_again">سبق أن طلبت هذه الجلسة هذا الدفع نفسه.</string>
     <string name="approval_note_does_raise_budget">بعد ذلك يمكن إنفاق ما يصل إلى الميزانية الجديدة.</string>
+    <string name="approval_note_does_recover_ask">استخدم شخص ما رمز الاسترداد الخاص بهذا الشخص. اسأله بطريقة أخرى عمّا إذا كان هو من فعل ذلك.</string>
+    <string name="approval_note_does_recover_cosign">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
+    <string name="approval_note_does_recover_from">يمكن للجهاز الحصول على الوصول بدءًا من %1$s.</string>
+    <string name="approval_note_does_recover_mine">استخدم شخص ما رمز الاسترداد الخاص بك. إذا لم تكن أنت، فيجب إيقاف ذلك قبل أن يحصل الجهاز على الوصول.</string>
     <string name="approval_note_does_recover_owner">يحصل الجهاز الجديد على الوصول بعد ثلاثة أيام من بدء الاسترداد، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
     <string name="approval_note_does_recover_signed">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو المشرفين.</string>
     <string name="approval_note_does_replace_commits">يستبدل هذا الدفع إيداعات موجودة الآن على خادم Git.</string>
@@ -646,7 +650,7 @@
     <string name="approval_word_may_connect">الاتصال به</string>
     <string name="approval_word_may_publish">النشر على هذا العنوان</string>
     <string name="approval_word_may_route">نقل البيانات إلى هذه العناوين</string>
-    <string name="approval_word_may_run_agents">بدء العوامل هناك والرد عليها</string>
+    <string name="approval_word_may_run_agents">بدء الوكلاء هناك والرد عليهم</string>
     <string name="approval_word_merge_push">دمج ودفع التغييرات</string>
     <string name="approval_word_monday">الاثنين</string>
     <string name="approval_word_network_members">أعضاء شبكتك</string>
@@ -690,7 +694,7 @@
     <string name="approval_word_ref_moves">يُنقل إلى إيداع آخر</string>
     <string name="approval_word_ref_new">جديد هناك</string>
     <string name="approval_word_ref_replaces">تُستبدل الإيداعات الموجودة هناك</string>
-    <string name="approval_word_runs_agents">تشغيل العوامل</string>
+    <string name="approval_word_runs_agents">تشغيل الوكلاء</string>
     <string name="approval_word_runs_search">البحث في بيانات شبكتك، وهو يحتفظ بنسخة منها</string>
     <string name="approval_word_same_family">من عائلة نموذج العامل نفسها. لا يُسمح بعائلة أخرى.</string>
     <string name="approval_word_same_program">قرأت جلسة أخرى من التطبيق نفسه محتوى من الخارج</string>
@@ -699,7 +703,7 @@
     <string name="approval_word_security">الأمان</string>
     <string name="approval_word_session_folder">مجلد الجلسة نفسها</string>
     <string name="approval_word_settings_changed">تغيّرت إعدادات الوكيل</string>
-    <string name="approval_word_share_preview">اسمه ووصفه وعدد عوامله وتاريخه، واسم شبكتك</string>
+    <string name="approval_word_share_preview">اسمه ووصفه وعدد وكلائه وتاريخه، واسم شبكتك</string>
     <string name="approval_word_signed_link">أي شخص لديه الرابط الموقّع</string>
     <string name="approval_word_sunday">الأحد</string>
     <string name="approval_word_tee_platform">داخل TEE يضم شيفرة المزوّد نفسه: أنت تثق بالمزوّد</string>
@@ -719,7 +723,7 @@
     <string name="approval_word_wednesday">الأربعاء</string>
     <string name="approval_word_yes">نعم</string>
     <string name="approvals_failed">تعذر تحميل الموافقات.</string>
-    <string name="approvals_lasting_admin">يمكن لمسؤول الشبكة سحب هذه الموافقة.</string>
+    <string name="approvals_lasting_admin">يمكن لأحد مشرفي الشبكة سحب هذه الموافقة.</string>
     <string name="approvals_lasting_approver">يمكن لمن وافق على هذا أن يسحبه.</string>
     <string name="approvals_lasting_ask">هل تريد سحب هذه الموافقة؟</string>
     <string name="approvals_lasting_ask_access">يفقد %1$s هذا الوصول. وللحصول عليه مجددًا، عليه أن يسألك.</string>
@@ -1090,7 +1094,7 @@
     <string name="bot_harness_strong">بيئة تشغيل قوية</string>
     <string name="bot_harness_weak">بيئة تشغيل خفيفة</string>
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
-    <string name="bot_harnesses_denied_feature">أوقفت شبكتك هذه الميزة. يمكن للمالك أو المسؤول تغيير ذلك.</string>
+    <string name="bot_harnesses_denied_feature">أوقفت شبكتك هذه الميزة. يمكن للمالك أو المشرف تغيير ذلك.</string>
     <string name="bot_harnesses_denied_policy">هذا غير متاح في شبكتك.</string>
     <string name="bot_harnesses_key_confirm">تسجيل مفتاح SSH</string>
     <string name="bot_harnesses_key_failed">لم يُسجَّل مفتاح SSH. حاول مرة أخرى.</string>
@@ -1946,7 +1950,7 @@
     <string name="burner_records_title">سجلات البريد</string>
     <string name="burner_records_tls">تقارير TLS · تكشف مشكلات التشفير</string>
     <string name="burner_records_unfinished">بدأ تشغيل البريد على الجهاز %1$s ولم يكتمل.</string>
-    <string name="burner_records_unfinished_elsewhere">شغّل البريد مرة أخرى على ذلك الجهاز، أو على جهاز المالك أو أحد المسؤولين.</string>
+    <string name="burner_records_unfinished_elsewhere">شغّل البريد مرة أخرى على ذلك الجهاز، أو على جهاز المالك أو أحد المشرفين.</string>
     <string name="burner_records_unfinished_unnamed">بدأ تشغيل البريد على جهاز آخر ولم يكتمل.</string>
     <string name="burner_records_unsigned">%1$s رسالة غير موقعة من %2$s في آخر ثلاثين يومًا</string>
     <string name="burner_records_wait">قد يستغرق ظهور السجل في كل مكان ساعة.</string>
@@ -1990,7 +1994,7 @@
     <string name="burner_rules_ask_admin">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد. اطلب من مالك هذه الشبكة أو أحد مشرفيها تشغيل العناوين.</string>
     <string name="burner_rules_failed">تعذّر تشغيل العناوين. حاول مرة أخرى.</string>
     <string name="burner_rules_older_devices">تتوقف الأجهزة التي تعمل بإصدار أقدم من URnetwork عن المزامنة حتى يتم تحديثها.</string>
-    <string name="burner_rules_policy">لا تمنحك سياسة شبكتك أي عنوان. يمكن للمالك أو المسؤول تغيير ذلك.</string>
+    <string name="burner_rules_policy">لا تمنحك سياسة شبكتك أي عنوان. يمكن للمالك أو المشرف تغيير ذلك.</string>
     <string name="burner_rules_turn_on">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد. شغّل العناوين مرة واحدة للجميع.</string>
     <string name="burner_rules_turn_on_button">تشغيل العناوين</string>
     <string name="burner_rules_wait">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد، لأن خوادم URnetwork ليست جاهزة لذلك. حاول مرة أخرى لاحقًا.</string>
@@ -2134,7 +2138,7 @@
     <string name="clients">العملاء</string>
     <string name="close">إغلاق</string>
     <string name="cloud_aws_bills">تُرسل AWS الفاتورة إليك مباشرة، بأسعارها الخاصة. لا يمر شيء عبر URnetwork.</string>
-    <string name="cloud_aws_enclave_regions">تعمل جيوبها الآمنة في US East (Ohio) وEurope (Ireland) فقط.</string>
+    <string name="cloud_aws_enclave_regions">تعمل بيئاتها المعزولة في US East (Ohio) وEurope (Ireland) فقط.</string>
     <string name="cloud_aws_sign_in_console">تسجّل الدخول إلى AWS في وحدة التحكم الخاصة بها، وليس في هذا التطبيق أبدًا.</string>
     <string name="cloud_choose">اختيار</string>
     <string name="cloud_cost">التكلفة</string>
@@ -2159,9 +2163,9 @@
     <string name="cloud_google_bills">تُرسل Google Cloud الفاتورة إليك مباشرة، بأسعارها الخاصة. لا يمر شيء عبر URnetwork.</string>
     <string name="cloud_google_sign_in_stays">يبقى تسجيل دخولك إلى Google على هذا الجهاز. لا يراه URnetwork أبدًا.</string>
     <string name="cloud_key_keeps">مفتاح يمكنه تشغيل ما ينشئه هذا التطبيق وإيقافه وتغيير حجمه وحذفه، وقراءة رسائل بدء تشغيل الجهاز، وإضافة وصول أجهزتك إليه أو إزالته، ولا شيء غير ذلك، ولا حتى إنشاء جهاز جديد. يبقى في سلسلة مفاتيح هذا الجهاز.</string>
-    <string name="cloud_kind_agents_enclave">جيب آمن لوكلائك</string>
+    <string name="cloud_kind_agents_enclave">بيئة معزولة لوكلائك</string>
     <string name="cloud_kind_indexer">مُفهرِس</string>
-    <string name="cloud_kind_indexer_enclave">الجيب الآمن للمُفهرِس الخاص بالشبكة</string>
+    <string name="cloud_kind_indexer_enclave">البيئة المعزولة للمُفهرِس الخاص بالشبكة</string>
     <string name="cloud_label_sev_google">AP · Google Cloud. تتحقق أجهزتك من تقرير شريحته وبرنامجه الثابت، وتضمن Google بقية ما يقلع به.</string>
     <string name="cloud_label_tdx">A1، Google Cloud. تتحقق أجهزتك من كل ما يقلع به.</string>
     <string name="cloud_machines_none">لا يدير هذا الجهاز أي جهاز سحابي.</string>
@@ -2175,7 +2179,7 @@
     <string name="cloud_make_evidence">التحقق مما يشغّله</string>
     <string name="cloud_make_invite">دعوة لمرة واحدة</string>
     <string name="cloud_making_goes_on">يمكنك مغادرة هذه الصفحة. يستمر الإعداد.</string>
-    <string name="cloud_making_keep_open">أبقِ التطبيق مفتوحًا حتى يصبح الجيب الآمن جاهزًا. إذا أُغلق التطبيق، فلا يمكن إكمال الجيب الآمن.</string>
+    <string name="cloud_making_keep_open">أبقِ التطبيق مفتوحًا حتى تصبح البيئة المعزولة جاهزة. إذا أُغلق التطبيق، فلا يمكن إكمال البيئة المعزولة.</string>
     <string name="cloud_notice_deleted">تم الحذف.</string>
     <string name="cloud_notice_resized">تم تغيير حجم الجهاز.</string>
     <string name="cloud_notice_signed_in">يمكن لهذا الجهاز الآن إدارته.</string>
@@ -2203,7 +2207,7 @@
     <string name="cloud_sees_vm">جهاز افتراضي عادي. كأي خادم تستأجره، يستطيع %1$s قراءة ذاكرته، حيث توجد مفاتيح بريدك وبحثك. لا يحتوي قرصه إلا على بيانات مختومة.</string>
     <string name="cloud_setup_empty">لا يمكن إعداد أي سحابة من هذا الجهاز بعد.</string>
     <string name="cloud_setup_entry">في سحابتك الخاصة</string>
-    <string name="cloud_setup_entry_line">مُفهرِس أو جيب آمن في حسابك على Google Cloud أو AWS، تُدفع فاتورته هناك.</string>
+    <string name="cloud_setup_entry_line">مُفهرِس أو بيئة معزولة في حسابك على Google Cloud أو AWS، تُدفع الفاتورة هناك.</string>
     <string name="cloud_setup_not_here">إعداد سحابتك الخاصة غير متاح على هذا الجهاز الآن.</string>
     <string name="cloud_setup_title">اختر سحابة</string>
     <string name="cloud_setup_unavailable">تعذّرت قراءة السحابات.</string>
@@ -2223,7 +2227,7 @@
     <string name="cloud_store_switch">الاحتفاظ بتخزين شبكتك</string>
     <string name="cloud_unfinished_line">لا يمكن إكماله. وقد يكلّفك مالًا في حسابك لدى %1$s إلى أن تحذفه.</string>
     <string name="cloud_unfinished_signin">سجّل الدخول إلى %1$s لحذفه بالكامل.</string>
-    <string name="cloud_unfinished_title">بقي جيب آمن غير مكتمل</string>
+    <string name="cloud_unfinished_title">بقيت بيئة معزولة غير مكتملة</string>
     <string name="cloud_waits_approval">الجهاز ينتظر موافقتك.</string>
     <string name="cloud_waits_console">في انتظار مكدّسك</string>
     <string name="cloud_waits_console_line">وافق عليه في وحدة تحكم AWS. عند انتهائه، افتح Return to the app في مخرجاته.</string>
@@ -2251,7 +2255,7 @@
     <string name="compute_cloud_checked">تتحقق أجهزتك من كل ما يشغّله.</string>
     <string name="compute_cloud_partly_checked">تتحقق أجهزتك من تقرير شريحته وبرنامجه الثابت. وتضمن Google بقية ما يشغّله.</string>
     <string name="compute_credits_lowered">تدفع هذه العملة %1$s كحد أقصى في المرة الواحدة.</string>
-    <string name="compute_for_enclaves">للإنكليفات</string>
+    <string name="compute_for_enclaves">للبيئات المعزولة</string>
     <string name="compute_for_models">للنماذج</string>
     <string name="compute_for_named">من أجل %1$s</string>
     <string name="compute_for_storage">للتخزين</string>
@@ -2267,6 +2271,7 @@
     <string name="compute_launch_machine">الجهاز</string>
     <string name="compute_launch_name">اسم البيئة المعزولة</string>
     <string name="compute_launch_name_needed">سمِّ البيئة المعزولة أولًا.</string>
+    <string name="compute_launch_no_room">لا يمكن لشبكة على الخطة المجانية استئجار حاسوب سحابي منّا، لأن موافقاتها تبقى على أجهزتك أنت. يمكنك إعداد واحد في حسابك على Google Cloud أو AWS.</string>
     <string name="compute_launch_no_sellers">لا يوجد بائع يعرض هذا الجهاز الآن.</string>
     <string name="compute_launch_price">السعر</string>
     <string name="compute_launch_read_first">اقرأ النص أعلاه أولًا.</string>
@@ -2351,12 +2356,12 @@
     <string name="compute_redeem_redeemed_recently">استردّت هذه الشبكة رمزًا مؤخرًا. حاول لاحقًا.</string>
     <string name="compute_redeemed">تمت إضافة %1$s. ينتهي في %2$s.</string>
     <string name="compute_refunded">بعد استرداد %1$s</string>
-    <string name="compute_request_body">يقرر مالكو شبكتك ومسؤولو الفوترة شأن الحوسبة. يرون اسمك وما يحتاج إليها والخطة.</string>
+    <string name="compute_request_body">يقرر مالكو شبكتك ومشرفو الفوترة شأن الحوسبة. يرون اسمك وما يحتاج إليها والخطة.</string>
     <string name="compute_request_failed">لم يُرسل الطلب. حاول مرة أخرى.</string>
     <string name="compute_request_from">يطلب %1$s خطة %2$s</string>
     <string name="compute_request_from_member">يطلب أحد الأعضاء خطة %1$s</string>
     <string name="compute_request_send">إرسال الطلب</string>
-    <string name="compute_request_sent">أُرسل إلى مالكي شبكتك ومسؤولي الفوترة.</string>
+    <string name="compute_request_sent">أُرسل إلى مالكي شبكتك ومشرفي الفوترة.</string>
     <string name="compute_reserve_failed">لم يُحفظ التغيير. حاول مرة أخرى.</string>
     <string name="compute_reserve_needs">يلزم %1$s إضافية للأيام الثلاثين القادمة.</string>
     <string name="compute_reserved">مبالغ محجوزة</string>
@@ -3272,7 +3277,7 @@
     <string name="go_app_new_full">مساحة تخزين شبكتك ممتلئة.</string>
     <string name="go_app_new_name">استخدم اسمًا أقصر، بدون / \\ : @ وبدون نقطة في البداية.</string>
     <string name="go_app_new_offline">لا يمكن الوصول إلى مساحة تخزين شبكتك الآن.</string>
-    <string name="go_app_new_team">على المالك أو المسؤول إنشاء أول مستودع خاص لفريقك.</string>
+    <string name="go_app_new_team">على المالك أو المشرف إنشاء أول مستودع خاص لفريقك.</string>
     <string name="go_app_no_source">أضف ملف Go وملف go.mod.</string>
     <string name="go_app_not_found">لا يوجد تطبيق Go هنا. تطبيق Go هو مجلد يحتوي على ملف go.mod.</string>
     <string name="go_app_nothing_allowed">لم تسمح بشيء بعد. سيسأل عندما يحتاج إلى شيء.</string>
@@ -4052,7 +4057,7 @@
     <string name="plans_error_expired">انتهت صلاحية تسجيل الدخول. وصّل مرة أخرى.</string>
     <string name="plans_error_no_copy">لا ينهي تسجيل الدخول هذا إلا جهاز يحتفظ به.</string>
     <string name="plans_error_not_ended">لا يزال تسجيل الدخول هذا لدى %1$s. افصله مرة أخرى.</string>
-    <string name="plans_error_stopped">هذه الحاوية المعزولة متوقفة.</string>
+    <string name="plans_error_stopped">هذه البيئة المعزولة متوقفة.</string>
     <string name="plans_failed">تعذّرت قراءة خططك.</string>
     <string name="plans_gateway_recorded">تحتفظ URnetwork بنسخة كاملة ومشفّرة من هذه الطلبات في خزنتك الخاصة.</string>
     <string name="plans_gateway_row">%1$s على %2$s</string>
@@ -4592,7 +4597,7 @@
     <string name="recovery_code_leave">هل تريد المغادرة من دون تفعيل هذا الرمز؟</string>
     <string name="recovery_code_leave_words">لن تعمل هذه الكلمات.</string>
     <string name="recovery_code_length">يتكون رمز الاسترداد من 12 كلمة.</string>
-    <string name="recovery_code_needs_admin">يجب أن يوافق مسؤول آخر على هذا الرمز. حتى ذلك الحين لن يكون مفعّلًا.</string>
+    <string name="recovery_code_needs_admin">يجب أن يوافق مشرف آخر على هذا الرمز. حتى ذلك الحين لن يكون مفعّلًا.</string>
     <string name="recovery_code_not_active">هذا الرمز غير مفعّل. أنشئ رمزًا جديدًا.</string>
     <string name="recovery_code_not_yours">هذا ليس رمز الاسترداد المفعّل لديك.</string>
     <string name="recovery_code_old_stays">يبقى رمزك القديم مفعّلًا.</string>
@@ -4902,6 +4907,7 @@
     <string name="sidecar_state_signing_in_again">جارٍ تسجيل دخول هذا الجهاز من جديد…</string>
     <string name="sidecar_state_starting">جارٍ البدء…</string>
     <string name="sidecar_state_store_failed">تعذّرت قراءة بعض ما حفظه هذا الجهاز. جارٍ المحاولة مرة أخرى…</string>
+    <string name="sidecar_state_team_unpaid">لم يُدفع ثمن هذا الفريق بعد. بعد شراء خطة Team يمكنك إعداد هذا الجهاز.</string>
     <string name="sidecar_state_unavailable">غير متاح حاليًا</string>
     <string name="sidecar_state_unenrolled">غير مُعدّ على هذا الجهاز</string>
     <string name="sidecar_thread_link_denied">لا يُسمح لهذا الجهاز بفتح الجلسات على %1$s.</string>
@@ -5169,7 +5175,7 @@
     <string name="storage_devices_own">يحتفظ كل جهاز من أجهزتك بتخزينه. اقرنها لتصل من أحدها إلى الآخر، أو أعدّ جهازًا يحفظ التخزين للجميع.</string>
     <string name="storage_enclave_cloud_aws">بياناتك موجودة على جهازك الافتراضي السري في حساب AWS %1$s. إنها مختومة: ترى Amazon أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_cloud_gcp">بياناتك موجودة على جهازك الافتراضي السري في مشروع Google Cloud %1$s. إنها مختومة: ترى Google أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
-    <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
+    <string name="storage_enclave_provider">بياناتك موجودة على البيئة المعزولة للمُفهرِس لديك، على قرصها لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
     <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله.</string>
     <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك. يمكنك استعادتها فقط ما دام تخزين شبكتك على أجهزتك أنت، لا بعد أن يصبح على خوادمنا.</string>
     <string name="storage_export_choose">اختيار مجلد</string>
@@ -5321,7 +5327,7 @@
     <string name="storage_old_row">مساحة تخزين الجهاز القديم</string>
     <string name="storage_on_cloud_vm_aws">على %1$s، جهازك الافتراضي في حساب AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">على %1$s، جهازك الافتراضي في مشروع Google Cloud %2$s</string>
-    <string name="storage_on_enclave">على جيبك الآمن للتخزين</string>
+    <string name="storage_on_enclave">على بيئتك المعزولة للتخزين</string>
     <string name="storage_on_indexer">على %1$s، مُفهرِس التخزين لديك</string>
     <string name="storage_on_this_device">على هذا الجهاز</string>
     <string name="storage_pair_act">إقران</string>

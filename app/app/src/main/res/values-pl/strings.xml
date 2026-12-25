@@ -550,6 +550,10 @@
     <string name="approval_note_does_push">Zatwierdzenie wysyła ten push na serwer Git, jeden raz.</string>
     <string name="approval_note_does_push_again">Ta sesja prosiła już wcześniej o dokładnie ten push.</string>
     <string name="approval_note_does_raise_budget">Potem można wydać kwotę do nowego budżetu.</string>
+    <string name="approval_note_does_recover_ask">Ktoś użył kodu odzyskiwania tej osoby. Zapytaj ją w inny sposób, czy to była ona.</string>
+    <string name="approval_note_does_recover_cosign">Nowe urządzenie dostanie dostęp, gdy miną trzy dni i podpisze się wystarczająco wielu administratorów, chyba że zatrzyma to właściciel lub inne urządzenie tej osoby.</string>
+    <string name="approval_note_does_recover_from">Urządzenie może dostać dostęp najwcześniej: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Ktoś użył Twojego kodu odzyskiwania. Jeśli to nie Ty, odzyskiwanie trzeba zatrzymać, zanim urządzenie dostanie dostęp.</string>
     <string name="approval_note_does_recover_owner">Nowe urządzenie dostanie dostęp trzy dni po rozpoczęciu odzyskiwania, chyba że zatrzyma je właściciel lub inne urządzenie tej osoby.</string>
     <string name="approval_note_does_recover_signed">Nowe urządzenie dostanie dostęp, gdy miną trzy dni i podpisze się wystarczająco wielu administratorów, chyba że zatrzyma to właściciel lub administrator.</string>
     <string name="approval_note_does_replace_commits">Ten push zastępuje commity, które serwer Git ma teraz.</string>
@@ -2267,6 +2271,7 @@
     <string name="compute_launch_machine">Maszyna</string>
     <string name="compute_launch_name">Nazwa enklawy</string>
     <string name="compute_launch_name_needed">Najpierw nazwij enklawę.</string>
+    <string name="compute_launch_no_room">Sieć z bezpłatnym planem nie może wynająć od nas komputera w chmurze, bo jej zatwierdzenia zostają na twoich własnych urządzeniach. Możesz skonfigurować taki komputer na własnym koncie Google Cloud lub AWS.</string>
     <string name="compute_launch_no_sellers">Żaden sprzedawca nie oferuje teraz tej maszyny.</string>
     <string name="compute_launch_price">Cena</string>
     <string name="compute_launch_read_first">Najpierw przeczytaj tekst powyżej.</string>
@@ -4902,6 +4907,7 @@
     <string name="sidecar_state_signing_in_again">Ponowne logowanie tego urządzenia…</string>
     <string name="sidecar_state_starting">Uruchamianie…</string>
     <string name="sidecar_state_store_failed">Części danych zapisanych na tym urządzeniu nie można odczytać. Ponawianie próby…</string>
+    <string name="sidecar_state_team_unpaid">Ten zespół nie jest jeszcze opłacony. Gdy będzie miał plan Team, skonfigurujesz to urządzenie.</string>
     <string name="sidecar_state_unavailable">Obecnie niedostępne</string>
     <string name="sidecar_state_unenrolled">Nie skonfigurowano na tym urządzeniu</string>
     <string name="sidecar_thread_link_denied">To urządzenie nie może otwierać sesji na urządzeniu %1$s.</string>

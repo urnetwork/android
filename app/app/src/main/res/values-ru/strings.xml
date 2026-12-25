@@ -550,6 +550,10 @@
     <string name="approval_note_does_push">После одобрения этот push будет один раз отправлен на сервер Git.</string>
     <string name="approval_note_does_push_again">Этот сеанс уже просил ровно такой же push.</string>
     <string name="approval_note_does_raise_budget">После этого можно будет потратить сумму до нового бюджета.</string>
+    <string name="approval_note_does_recover_ask">Кто-то использовал код восстановления этого человека. Спросите у него другим способом, он ли это был.</string>
+    <string name="approval_note_does_recover_cosign">Новое устройство получит доступ, когда пройдут три дня и подпишет достаточно администраторов, если его не остановит владелец или другое устройство этого человека.</string>
+    <string name="approval_note_does_recover_from">Устройство может получить доступ не раньше: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Кто-то использовал ваш код восстановления. Если это были не вы, восстановление нужно остановить, пока устройство не получило доступ.</string>
     <string name="approval_note_does_recover_owner">Новое устройство получит доступ через три дня после начала восстановления, если его не остановит владелец или другое устройство этого человека.</string>
     <string name="approval_note_does_recover_signed">Новое устройство получит доступ, когда пройдут три дня и подпишет достаточно администраторов, если его не остановит владелец или администратор.</string>
     <string name="approval_note_does_replace_commits">Этот push заменяет коммиты, которые сейчас есть на сервере Git.</string>
@@ -2267,6 +2271,7 @@
     <string name="compute_launch_machine">Машина</string>
     <string name="compute_launch_name">Название анклава</string>
     <string name="compute_launch_name_needed">Сначала назовите анклав.</string>
+    <string name="compute_launch_no_room">Сеть с бесплатным планом не может арендовать у нас облачный компьютер, потому что её одобрения остаются на ваших собственных устройствах. Вы можете настроить его в собственном аккаунте Google Cloud или AWS.</string>
     <string name="compute_launch_no_sellers">Сейчас ни один продавец не предлагает эту машину.</string>
     <string name="compute_launch_price">Цена</string>
     <string name="compute_launch_read_first">Сначала прочитайте текст выше.</string>
@@ -4902,6 +4907,7 @@
     <string name="sidecar_state_signing_in_again">Повторный вход на этом устройстве…</string>
     <string name="sidecar_state_starting">Запуск…</string>
     <string name="sidecar_state_store_failed">Часть сохранённых на этом устройстве данных не читается. Повторная попытка…</string>
+    <string name="sidecar_state_team_unpaid">Эта команда ещё не оплачена. Когда у неё будет тариф Team, вы сможете настроить это устройство.</string>
     <string name="sidecar_state_unavailable">Сейчас недоступно</string>
     <string name="sidecar_state_unenrolled">Не настроено на этом устройстве</string>
     <string name="sidecar_thread_link_denied">Этому устройству не разрешено открывать сеансы на устройстве %1$s.</string>

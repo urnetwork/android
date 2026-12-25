@@ -550,6 +550,10 @@
     <string name="approval_note_does_push">Schválením se tento push jednou odešle na server Git.</string>
     <string name="approval_note_does_push_again">Tato relace už o přesně tento push žádala.</string>
     <string name="approval_note_does_raise_budget">Potom lze utratit až do výše nového rozpočtu.</string>
+    <string name="approval_note_does_recover_ask">Někdo použil kód pro obnovu této osoby. Zeptejte se jí jiným způsobem, jestli to byla ona.</string>
+    <string name="approval_note_does_recover_cosign">Nové zařízení získá přístup, až uplynou tři dny a podepíše dost správců, pokud to nezastaví vlastník nebo jiné zařízení této osoby.</string>
+    <string name="approval_note_does_recover_from">Zařízení může získat přístup nejdříve: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Někdo použil váš kód pro obnovu. Pokud jste to nebyli vy, je potřeba obnovu zastavit, než zařízení získá přístup.</string>
     <string name="approval_note_does_recover_owner">Nové zařízení získá přístup tři dny po zahájení obnovy, pokud ji nezastaví vlastník nebo jiné zařízení této osoby.</string>
     <string name="approval_note_does_recover_signed">Nové zařízení získá přístup, až uplynou tři dny a podepíše dost správců, pokud to nezastaví vlastník nebo správce.</string>
     <string name="approval_note_does_replace_commits">Tento push nahrazuje commity, které server Git teď má.</string>
@@ -2267,6 +2271,7 @@
     <string name="compute_launch_machine">Stroj</string>
     <string name="compute_launch_name">Název enklávy</string>
     <string name="compute_launch_name_needed">Nejdřív enklávu pojmenujte.</string>
+    <string name="compute_launch_no_room">Síť s bezplatným plánem si od nás nemůže pronajmout cloudový počítač, protože její schválení zůstávají na vašich vlastních zařízeních. Můžete si ho nastavit ve vlastním účtu Google Cloud nebo AWS.</string>
     <string name="compute_launch_no_sellers">Tento stroj teď žádný prodejce nenabízí.</string>
     <string name="compute_launch_price">Cena</string>
     <string name="compute_launch_read_first">Nejdřív si přečtěte text výše.</string>
@@ -4902,6 +4907,7 @@
     <string name="sidecar_state_signing_in_again">Opětovné přihlašování tohoto zařízení…</string>
     <string name="sidecar_state_starting">Spouštění…</string>
     <string name="sidecar_state_store_failed">Část toho, co toto zařízení uložilo, nelze přečíst. Zkouší se to znovu…</string>
+    <string name="sidecar_state_team_unpaid">Tento tým ještě není zaplacený. Jakmile bude mít tarif Team, můžete toto zařízení nastavit.</string>
     <string name="sidecar_state_unavailable">Momentálně není k dispozici</string>
     <string name="sidecar_state_unenrolled">Na tomto zařízení není nastaveno</string>
     <string name="sidecar_thread_link_denied">Toto zařízení nesmí otevírat relace na zařízení %1$s.</string>
