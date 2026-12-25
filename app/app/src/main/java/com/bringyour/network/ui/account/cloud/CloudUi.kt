@@ -145,6 +145,8 @@ internal data class CloudMachinesUi(
     val canResize: Boolean = false,
     // an Sdk.SidecarCloudMachineAct*
     val actId: String = "",
+    // the start of the enclave that is open waits for the page of the privacy tiers
+    val needsTiers: Boolean = false,
     val notice: CloudNotice? = null,
     // the cloud lets this device in no more, so the person may have deleted the machine in the cloud's own console
     val canDeleteRemoved: Boolean = false,
@@ -234,6 +236,7 @@ internal fun cloudMachinesController(controller: SidecarCloudMachinesViewControl
             priceRead = snapshot.priceRead.toPage(),
             canResize = snapshot.canResize,
             actId = snapshot.actId,
+            needsTiers = snapshot.needsTiers,
             notice = cloudNotice(snapshot.noticeId, snapshot.noticeErrorId, snapshot.noticeText),
             canDeleteRemoved = snapshot.canDeleteRemoved,
         )
