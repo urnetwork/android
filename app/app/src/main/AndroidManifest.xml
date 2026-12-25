@@ -397,6 +397,13 @@
                 android:resource="@xml/burner_credentials" />
         </service>
 
+        <!-- keeps the process running for a mail that is being sent as the person leaves the app
+             (sidecar/SidecarSendWindow) -->
+        <service
+            android:name=".sidecar.SidecarSendJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- builds and runs the person's Go apps in a hidden web view, in a process of its
              own: its storage is apart from the app's, and the VPN service's process never
              loads it (goapp/GoAppEngineService) -->

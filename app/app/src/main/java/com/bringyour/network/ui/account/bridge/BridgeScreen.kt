@@ -10,6 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -19,6 +20,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.now
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -51,11 +54,13 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.kit.rememberKitWindowState
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 
@@ -86,15 +91,29 @@ internal interface BridgeActions {
     fun closeChange(id: Long) = Unit
     fun addRule(id: String) = Unit
     fun retryRule() = Unit
+    fun makeEnclave(version: Long) = Unit
+    fun cancelEnclave() = Unit
+    fun stopEnclave(enclave: BridgeEnclaveUi) = Unit
+    fun confirmStop(id: String) = Unit
+    fun cancelStop(id: String) = Unit
+    fun openHarness(row: BridgeHarnessUi) = Unit
 }
 
 /** The Bridge: its devices, and beside them what one of them offers, or everyone. */
 @Composable
-internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
+internal fun BridgeScreen(
+    viewModel: BridgeViewModel,
+    onBack: () -> Unit,
+    // a harness of the open device, in Bot
+    onHarness: (row: BridgeHarnessUi, device: BridgeDeviceUi?) -> Unit,
+    // T3, with a string resource that says why one tap wasn't enough, or 0
+    onNewEnclave: (why: Int) -> Unit,
+) {
     val ui = viewModel.bridge.shown()
     LaunchedEffect(viewModel.bridge.holder) { viewModel.bridgeOpened() }
     val host = viewModel.hostState.now()
-    val actions = remember(viewModel) { bridgeActions(viewModel) }
+    val openHarness by rememberUpdatedState { row: BridgeHarnessUi -> onHarness(row, ui?.device) }
+    val actions = remember(viewModel) { bridgeActions(viewModel) { openHarness(it) } }
     val place = viewModel.places.last()
     val back: () -> Unit = { if (!viewModel.back()) onBack() }
     BackHandler(enabled = 1 < viewModel.places.size, onBack = back)
@@ -113,11 +132,15 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
     ) {
         BridgeDevicesFrame(ui, host, actions, onBack)
     }
+    val new = ui?.newEnclave
+    LaunchedEffect(new?.openForm) { if (new != null && viewModel.takesForm(new.openForm)) onNewEnclave(enclaveFormWhy(new.whyFormId)) }
+    if (new?.needsTiers == true) TiersOverAct(onNotNow = actions::cancelEnclave)
+    ui?.enclave?.let { BridgeStopEnclave(it, onConfirm = { actions.confirmStop(it.id) }, onCancel = { actions.cancelStop(it.id) }) }
     if (ui != null) BridgeUse(ui.use, actions)
     if (ui != null) BridgeChange(ui, actions)
 }
 
-private fun bridgeActions(viewModel: BridgeViewModel) = object : BridgeActions {
+private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessUi) -> Unit) = object : BridgeActions {
     private val controller get() = viewModel.bridge.controller
 
     override fun refresh() {
@@ -208,6 +231,28 @@ private fun bridgeActions(viewModel: BridgeViewModel) = object : BridgeActions {
     override fun retryRule() {
         controller?.retryRule()
     }
+
+    override fun makeEnclave(version: Long) {
+        controller?.makeEnclave(version)
+    }
+
+    override fun cancelEnclave() {
+        controller?.cancelEnclave()
+    }
+
+    override fun stopEnclave(enclave: BridgeEnclaveUi) {
+        controller?.stopEnclave(enclave.id, enclave.version)
+    }
+
+    override fun confirmStop(id: String) {
+        controller?.confirmStopEnclave(id)
+    }
+
+    override fun cancelStop(id: String) {
+        controller?.cancelStopEnclave(id)
+    }
+
+    override fun openHarness(row: BridgeHarnessUi) = onHarness(row)
 }
 
 @Composable
@@ -221,7 +266,7 @@ private fun bridgeWords(ui: BridgeUi?, host: SidecarHostState) = pageWords(
 private val noDevices = KitWindow<BridgeDeviceUi>(emptyList(), KitNewest.First)
 private val noEntries = KitWindow<BridgeEntryUi>(emptyList(), KitNewest.First)
 
-/** BR1 in its frame: the network, and each of its devices with how much it offers. */
+/** BR1 in its frame: the network, each of its devices with what is on it, and a new enclave under them. */
 @Composable
 internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: BridgeActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
@@ -230,9 +275,25 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
     val ownOnly = stringResource(R.string.bridge_own_only)
     val incomplete = stringResource(R.string.bridge_list_truncated)
     var disclosing by rememberSaveable { mutableStateOf(false) }
-    KitScreen(title = stringResource(R.string.account_bridge), onBack = onBack) {
+    val new = ui?.newEnclave
+    val list = rememberKitWindowState()
+    // the row that a tap made is brought into view once
+    var madeShown by rememberSaveable { mutableStateOf("") }
+    val made = new?.madeKey.orEmpty()
+    val listed = made.isNotEmpty() && made != madeShown && ui?.devices?.rows.orEmpty().any { it.key == made }
+    LaunchedEffect(made, listed) {
+        if (!listed) return@LaunchedEffect
+        madeShown = made
+        list.show(made)
+    }
+    KitScreen(
+        title = stringResource(R.string.account_bridge),
+        onBack = onBack,
+        foot = if (new == null) null else ({ BridgeNewEnclave(new, onMake = actions::makeEnclave, onCancel = actions::cancelEnclave) }),
+    ) {
         KitWindowList(
             window = ui?.devices ?: noDevices,
+            state = list,
             failed = words.failed,
             onOlder = actions::moreDevices,
             onNewer = actions::earlierDevices,
@@ -257,10 +318,16 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
                 }
             },
         ) { device ->
+            val enclave = bridgeEnclaveState(device.enclaveStateId)
             KitRow(
                 title = device.shownName(),
-                supporting = device.facts(),
-                end = KitEnd.Go(bridgeStatus(device.statusId)?.let { stringResource(it) } ?: kitCount(device.offerCount)),
+                pill = tierPill(device.tierId),
+                supporting = listOfNotNull(device.facts(), device.runningApps()).joinToString("\n").ifEmpty { null },
+                end = when {
+                    enclave != null -> KitEnd.Go(enclave.first, enclave.second)
+                    device.enclaveStateId.isNotEmpty() -> KitEnd.Go()
+                    else -> KitEnd.Go(bridgeStatus(device.statusId)?.let { stringResource(it) } ?: kitCount(device.offerCount))
+                },
                 onClick = { actions.openDevice(device.key) },
             )
         }
@@ -366,6 +433,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val sections = bridgeSections()
     val none = stringResource(if (ui?.filterId.orEmpty().isEmpty() && ui?.query.orEmpty().isEmpty()) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
     val truncated = stringResource(R.string.bridge_list_truncated)
+    val harnesses = stringResource(R.string.bot_harnesses_title)
+    val enclave = stringResource(R.string.bridge_enclave)
     val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
     val updated = device?.updatedMillis?.takeIf { 0 < it }?.let { stringResource(R.string.widget_updated_ago, pageTime(it)) }
     KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack) {
@@ -385,6 +454,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     if (ui == null) return@read
                     if (device != null) group("device") { KitFacts(device.details()) }
                     if (updated != null) note(updated, key = "updated")
+                    ui.enclave?.let { shown -> enclave(enclave, shown) { actions.stopEnclave(shown) } }
+                    harnesses(harnesses, ui.harnesses, actions::openHarness)
                     ui.local?.let { local(it, actions) }
                     if (device?.truncated == true) note(truncated, key = "truncated")
                     if (ui.endpointsEmpty) note(none, key = "none")
@@ -667,12 +738,18 @@ private fun BridgeDeviceUi.shownName(): String = name.ifEmpty {
     else privateName.ifEmpty { stringResource(R.string.sessions_device_unknown) }
 }
 
-// whose it is, unless its name says so, and its address
+// whose it is, unless its name says so, its address, and what is on it
 @Composable
 private fun BridgeDeviceUi.facts(): String? = kitFacts(
     if (whoseId == THIS_DEVICE && name.isEmpty()) null else bridgeOwner(whoseId)?.let { stringResource(it) },
     address.takeIf { it.isNotEmpty() }?.let(::pageAddress),
+    bridgeHolds(holds, holdsMore),
 )
+
+// they belong to their device, and are no rows of their own
+@Composable
+private fun BridgeDeviceUi.runningApps(): String? =
+    if (goApps.isEmpty()) null else stringResource(R.string.bridge_go_apps, (goApps.map { pageName(it) } + bridgeMore(goAppsMore)).joinToString(", "))
 
 @Composable
 private fun BridgeDeviceUi.details(): List<KitFact> = listOfNotNull(

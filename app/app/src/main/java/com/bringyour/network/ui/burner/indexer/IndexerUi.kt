@@ -66,8 +66,10 @@ internal data class IndexerMachine(
     val shape: String = "",
     val provider: String = "",
     val label: String = "",
-    // the provider's one line, always shown with the machine
-    val disclosure: String = "",
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
+    // that tier is switched off, so the enclave gets no new work
+    val tierOff: Boolean = false,
     // 0 for not known
     val monthNanoUsd: Long = 0,
     val keeperId: String = "",
@@ -159,7 +161,8 @@ private fun indexerMachine(machine: SidecarMailIndexerMachine) = IndexerMachine(
     shape = machine.shape,
     provider = machine.provider,
     label = machine.label.ifEmpty { machine.badge },
-    disclosure = machine.disclosure,
+    tierId = machine.tierId,
+    tierOff = machine.tierOff,
     monthNanoUsd = machine.monthNanoUsd,
     keeperId = machine.keeperId,
     keeperName = machine.keeperName,

@@ -42,6 +42,8 @@ internal fun TeamScreen(
     onBack: () -> Unit,
     onOpenDevices: () -> Unit,
     onJoin: () -> Unit,
+    onAsk: () -> Unit,
+    onOpenApprovals: () -> Unit,
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -60,6 +62,9 @@ internal fun TeamScreen(
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
+                    TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
+                    TeamPlace.Group -> TeamGroupPage(viewModel, back)
+                    TeamPlace.Rules, TeamPlace.Rule, TeamPlace.WaitingChange, TeamPlace.Check -> TeamRulesPage(viewModel, place, onOpenApprovals, back)
                     TeamPlace.SignIn -> TeamSignInPage(viewModel, back)
                     TeamPlace.Domains, TeamPlace.Domain, TeamPlace.DomainMail -> TeamDomainsPage(viewModel, place, back)
                     TeamPlace.Audit, TeamPlace.Webhooks -> TeamAuditPage(viewModel, place, back)
@@ -67,7 +72,7 @@ internal fun TeamScreen(
             }
         },
         onCloseDetail = back,
-        list = { TeamOverviewPage(viewModel, onBack, onOpenDevices, onJoin) },
+        list = { TeamOverviewPage(viewModel, onBack, onOpenDevices, onJoin, onAsk) },
     )
 }
 
@@ -78,12 +83,17 @@ internal fun StateFlow<SidecarHostState>.now(): SidecarHostState {
     return state
 }
 
+/** The network runs, and this device is in it once an admin lets it in. */
+internal val SidecarHostState.waitsForAdmin: Boolean
+    get() = this is SidecarHostState.Waiting && by == Sdk.SidecarWaitingByAdmin
+
 /** What the Team page asks for. */
 internal interface TeamOverviewActions {
     fun refresh() = Unit
     fun open(rowId: String) = Unit
     fun add() = Unit
     fun join() = Unit
+    fun ask() = Unit
     fun networks() = Unit
     fun services() = Unit
     fun deleteTeam() = Unit
@@ -91,10 +101,16 @@ internal interface TeamOverviewActions {
 }
 
 @Composable
-private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpenDevices: () -> Unit, onJoin: () -> Unit) {
+private fun TeamOverviewPage(
+    viewModel: TeamViewModel,
+    onBack: () -> Unit,
+    onOpenDevices: () -> Unit,
+    onJoin: () -> Unit,
+    onAsk: () -> Unit,
+) {
     val ui = viewModel.overview.shown()
     val links = LocalUriHandler.current
-    val actions = remember(viewModel, links, onOpenDevices, onJoin) {
+    val actions = remember(viewModel, links, onOpenDevices, onJoin, onAsk) {
         object : TeamOverviewActions {
             override fun refresh() {
                 viewModel.overview.controller?.refresh()
@@ -107,6 +123,8 @@ private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpe
             override fun add() = viewModel.openFromTeam(TeamPlace.Add)
 
             override fun join() = onJoin()
+
+            override fun ask() = onAsk()
 
             override fun networks() = viewModel.openFromTeam(TeamPlace.Networks)
 
@@ -176,6 +194,10 @@ internal fun TeamOverviewFrame(
                 if (ui.showJoin) {
                     group("join") { KitRow(stringResource(R.string.team_join), end = KitEnd.Go(), onClick = actions::join) }
                 }
+                // an invited person's first device: their network is there, and it waits for somebody of the Team
+                if (ui.accountId == Sdk.SidecarTeamAccountMember && host.waitsForAdmin) {
+                    group("ask") { KitRow(stringResource(R.string.team_ask), end = KitEnd.Go(), onClick = actions::ask) }
+                }
                 when (ui.accountId) {
                     Sdk.SidecarTeamAccountPersonal -> block("plan") { TeamPlanInformation() }
                     Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
@@ -213,6 +235,11 @@ internal fun teamSignInWords(read: PageRead): String? = when (read.errorId) {
     else -> null
 }
 
+/** Changes that wait for this person's signature (plan/TEAM-ROLE-PAGES.md, section 2). */
+private const val ATTENTION_CHANGES = "changes"
+
+private val attentions = setOf(Sdk.SidecarTeamAttentionRemovals, Sdk.SidecarTeamAttentionWaiting, ATTENTION_CHANGES)
+
 private fun KitColumnScope.member(
     ui: TeamUi,
     // the sections' names; the people's needs none
@@ -220,11 +247,23 @@ private fun KitColumnScope.member(
     selected: TeamPlace?,
     actions: TeamOverviewActions,
 ) {
-    ui.attention.forEach { waits ->
+    // one that this app has no page for stays out, as a row does
+    ui.attention.filter { it.id in attentions }.forEach { waits ->
         block("waits:" + waits.id) {
             val removals = waits.id == Sdk.SidecarTeamAttentionRemovals
-            val name = stringResource(if (removals) R.string.team_removals_owed else R.string.waiting_for_approval)
-            val row = if (removals) Sdk.SidecarTeamRowPeople else Sdk.SidecarTeamRowWaiting
+            val name = stringResource(
+                when (waits.id) {
+                    Sdk.SidecarTeamAttentionRemovals -> R.string.team_removals_owed
+                    ATTENTION_CHANGES -> R.string.team_sign_owed
+                    else -> R.string.waiting_for_approval
+                },
+            )
+            val row = when (waits.id) {
+                Sdk.SidecarTeamAttentionRemovals -> Sdk.SidecarTeamRowPeople
+                // the changes that wait stand on top of the access rules
+                ATTENTION_CHANGES -> Sdk.SidecarTeamRowAccessRules
+                else -> Sdk.SidecarTeamRowWaiting
+            }
             KitAttention(
                 title = kitFacts(name, kitCount(waits.count)).orEmpty(),
                 body = if (removals) stringResource(R.string.team_removal_owed) else null,
@@ -303,6 +342,8 @@ internal fun teamRowTitle(id: String): Int? = when (id) {
     Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
     Sdk.SidecarTeamRowAuthKeys -> R.string.team_auth_keys
     Sdk.SidecarTeamRowOauthClients -> R.string.team_oauth_clients
+    Sdk.SidecarTeamRowRoles -> R.string.team_roles
+    Sdk.SidecarTeamRowAccessRules -> R.string.team_scope_policy
     Sdk.SidecarTeamRowIdentityProvider -> R.string.team_identity_provider
     Sdk.SidecarTeamRowCustomDomain -> R.string.team_custom_domain
     Sdk.SidecarTeamRowAuditLog -> R.string.team_audit_log
@@ -315,6 +356,8 @@ private fun teamRowPlace(id: String): TeamPlace? = when (id) {
     Sdk.SidecarTeamRowWaiting -> TeamPlace.Waiting
     Sdk.SidecarTeamRowAuthKeys -> TeamPlace.AuthKeys
     Sdk.SidecarTeamRowOauthClients -> TeamPlace.OauthClients
+    Sdk.SidecarTeamRowRoles -> TeamPlace.Roles
+    Sdk.SidecarTeamRowAccessRules -> TeamPlace.Rules
     Sdk.SidecarTeamRowIdentityProvider -> TeamPlace.SignIn
     Sdk.SidecarTeamRowCustomDomain -> TeamPlace.Domains
     Sdk.SidecarTeamRowAuditLog -> TeamPlace.Audit

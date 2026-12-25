@@ -43,6 +43,8 @@ internal class BotRunDestinations(
     val plan: (BotRunPlanRoute) -> Unit = {},
     // a machine in the person's own cloud, by its key
     val cloudMachine: (key: String) -> Unit = {},
+    // a message of the person's, by its id: the one that a file was found by
+    val mail: (messageId: String) -> Unit = {},
     // the Go app that a file of the source is of (T73)
     val build: ((path: String) -> Unit)? = null,
 )
@@ -61,7 +63,7 @@ internal fun BotRunScreen(
 ) {
     val file by viewModel.files.shown.collectAsStateWithLifecycle()
     if (!file.ui.closed) {
-        BotFileScreen(viewModel.files, viewModel.fileHost, destinations.build)
+        BotFileScreen(viewModel.files, viewModel.fileHost, destinations.build, destinations.mail)
         return
     }
     val context = LocalContext.current

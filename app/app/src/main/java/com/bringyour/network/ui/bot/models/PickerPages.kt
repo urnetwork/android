@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -62,7 +63,8 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
         group("what") {
             KitRow(
                 title = modelPriceWords(row, locale),
-                supporting = kitFacts(listOf(row.privacy, row.holder, row.reason) + row.efforts),
+                pill = tierPill(row.tierId),
+                supporting = kitFacts(listOf(if (row.tierId.isEmpty()) row.privacy else null, row.holder, row.reason) + row.efforts),
             )
             combination.members.forEach { MemberRow(it) }
         }
@@ -101,6 +103,7 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
             rows(combination.alternates, { "alternate:" + it.key }) { other ->
                 KitRow(
                     other.providerName.ifEmpty { other.name },
+                    pill = tierPill(other.tierId),
                     supporting = modelLines(other.fullNames, kitFacts(other.price, other.disclosure)),
                     end = KitEnd.Switch(other.on) { actions.setAlternate(other.key, it) },
                 )
@@ -128,6 +131,7 @@ private fun MemberRow(member: ModelMemberUi) {
     val label = stringResource(R.string.copy)
     KitRow(
         member.name,
+        pill = tierPill(member.tierId),
         supporting = modelLines(listOf(member.fullName).filter { it.isNotEmpty() }, modelMemberWords(member, named = false)),
         end = if (member.fullName.isEmpty()) KitEnd.None else KitEnd.Act(KitAction(label) { copy(member.name, member.fullName, false) }),
     )

@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -61,6 +62,7 @@ internal interface CloudSetupActions {
     fun setDisk(diskGib: Long) = Unit
     fun refreshPrice() = Unit
     fun create(price: CloudPrice) = Unit
+    fun cancelCreate() = Unit
     fun tryAgain() = Unit
     fun deleteMade() = Unit
     fun dismissNotice() = Unit
@@ -108,6 +110,7 @@ internal fun CloudSetupScreen(
             override fun setDisk(diskGib: Long) = ask { setDiskGib(diskGib) }
             override fun refreshPrice() = ask { refreshPrice() }
             override fun create(price: CloudPrice) = ask { create(price.version) }
+            override fun cancelCreate() = ask { cancelCreate() }
             override fun tryAgain() = ask { tryAgain() }
             override fun deleteMade() = ask { deleteMade() }
             override fun dismissNotice() = ask { dismissNotice() }
@@ -117,6 +120,7 @@ internal fun CloudSetupScreen(
     val making = ui?.machine?.takeIf { ui.stepId == Sdk.SidecarCloudSetupMaking }?.key.orEmpty()
     if (ui != null) LaunchedEffect(viewModel, making) { viewModel.made(making) }
     CloudSetupFrame(ui, host, actions, links, onBack)
+    if (ui?.needsTiers == true) TiersOverAct(onNotNow = actions::cancelCreate)
 }
 
 /** The page in its frame, drawn from state alone. */

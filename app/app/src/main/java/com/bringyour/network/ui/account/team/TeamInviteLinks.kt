@@ -23,6 +23,27 @@ internal object TeamInviteLinks {
 
     fun take(): String? = _waiting.value.also { _waiting.value = null }
 
+    private val _joinedWith = MutableStateFlow<String?>(null)
+
+    /**
+     * The invitation that the person signed in here joined this Team with: the
+     * server knows no more than its first part, and this device asks to be let
+     * in with the whole of it. The page that asks ([TeamAskScreen]) takes it once.
+     */
+    val joinedWith: StateFlow<String?> = _joinedWith.asStateFlow()
+
+    /** The person is in the Team that they joined with [invite], "" where they came another way. */
+    fun joined(invite: String) {
+        _joinedWith.value = invite.ifEmpty { null }
+    }
+
+    fun takeJoinedWith(): String? = _joinedWith.value.also { _joinedWith.value = null }
+
+    /** What the person who leaves joined with is not the next one's. A link's invitation waits for whoever signs in. */
+    fun signedOut() {
+        _joinedWith.value = null
+    }
+
     private const val INVITE_PREFIX = "ur-invite-"
     private const val MAX_LENGTH = 4096
 }

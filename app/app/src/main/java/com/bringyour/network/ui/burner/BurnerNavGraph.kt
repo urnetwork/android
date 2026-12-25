@@ -29,6 +29,7 @@ import com.bringyour.network.ui.burner.mail.MailPlace
 import com.bringyour.network.ui.burner.mail.MessageScreen
 import com.bringyour.network.ui.burner.mailtools.MailToolsScreen
 import com.bringyour.network.ui.burner.records.RecordsScreen
+import com.bringyour.network.ui.burner.rules.RulesScreen
 import com.bringyour.network.ui.burner.search.SearchScreen
 import com.bringyour.network.ui.burner.senders.BlockedScreen
 import com.bringyour.network.ui.burner.senders.CleanupPlace
@@ -111,7 +112,12 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
         val place = entry.toRoute<BurnerRoute.ChangeSender>().let { CleanupPlace.Change(it.key, it.choice) }
         CleanupScreen(place, hiltViewModel(), navController.backFrom<BurnerRoute.ChangeSender>(), open)
     }
-    burnerScreen<BurnerRoute.Blocked> { BlockedScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Blocked>(), open) }
+    burnerScreen<BurnerRoute.Blocked> { entry ->
+        BlockedScreen(entry.toRoute<BurnerRoute.Blocked>().filter, hiltViewModel(), navController.backFrom<BurnerRoute.Blocked>(), open)
+    }
+    burnerScreen<BurnerRoute.Rules> {
+        RulesScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Rules>(), open, openModels = { navController.navigate(Route.BotModels) })
+    }
     burnerScreen<BurnerRoute.Records> {
         RecordsScreen(
             hiltViewModel(), navController.backFrom<BurnerRoute.Records>(),
