@@ -87,6 +87,7 @@ class StorageJsonTest {
         assertEquals("fixture-store", status.holder)
         assertFalse(status.holderThis)
         assertFalse(status.holderReachable)
+        assertFalse(status.holderUnasked)
         assertEquals(12, status.queuedCount)
         assertEquals(400_000_000L, status.cacheByteCount)
         assertEquals(2_147_483_648L, status.cacheCapByteCount)
