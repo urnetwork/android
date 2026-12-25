@@ -21,7 +21,9 @@ internal data class StorageUi(
     // this phone started over and goes on in the storage of the device that where names
     val joinedAfterStartOver: Boolean = false,
     val part: StoragePart? = null,
+    // null while something else says more, as that this phone changes over to the network's store
     val sync: StorageSync? = null,
+    val moving: StorageMoving? = null,
     val fullHolderName: String = "",
     // null where this phone's store goes into no backup, which is then not spoken of
     val backup: StorageBackup? = null,
@@ -55,6 +57,10 @@ internal data class StoragePlace(
     val endsAtMillis: Long = 0,
     val graceEndsAtMillis: Long = 0,
 )
+
+/** This phone changes over to the network's store. [stateId] is an Sdk.SidecarStorageMoving*. */
+@Immutable
+internal data class StorageMoving(val stateId: String, val holderName: String = "")
 
 /** What of it this device holds. [id] is an Sdk.SidecarStoragePart*; a cap of 0 is none. */
 @Immutable
@@ -102,6 +108,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
                 )
             },
             sync = snapshot.sync?.let { StorageSync(it.stateId, it.holderName, it.queuedCount) },
+            moving = snapshot.moving?.let { StorageMoving(it.stateId, it.holderName) },
             fullHolderName = snapshot.fullHolderName,
             backup = snapshot.backup?.let { StorageBackup(it.on, it.applied) },
             keysMissing = snapshot.keysMissing,

@@ -161,6 +161,8 @@ private fun StorageList(
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
             }
+            // over the read, which fails meanwhile
+            ui?.moving?.let { moving -> block("moving") { KitMessage(storageMovingLine(moving), inCard = true) } }
             read(read.shown, words, onRetry = actions::refresh) {
                 if (ui == null) return@read
                 if (ui.keysMissing) block("keys") { KitAttention(stringResource(R.string.storage_keys_missing), emptyList()) }
@@ -260,6 +262,14 @@ internal fun storageSyncLine(sync: StorageSync): String {
         count == 0 -> stringResource(R.string.storage_sync_offline, pageName(sync.holderName))
         else -> pluralStringResource(R.plurals.storage_sync_offline_waiting, count, pageName(sync.holderName), count)
     }
+}
+
+/** Until this phone uses the network's store its reads and saves fail, and none is lost. */
+@Composable
+internal fun storageMovingLine(moving: StorageMoving): String = when (moving.stateId) {
+    Sdk.SidecarStorageMovingWaits -> stringResource(R.string.storage_moving_waits, pageName(moving.holderName))
+    Sdk.SidecarStorageMovingWaitsUnnamed -> stringResource(R.string.storage_moving_waits_unnamed)
+    else -> stringResource(R.string.storage_moving)
 }
 
 /** What the place means for the person's data: who else sees what of it, and until when it is there. */
