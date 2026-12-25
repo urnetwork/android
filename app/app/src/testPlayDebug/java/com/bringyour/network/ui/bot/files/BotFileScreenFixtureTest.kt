@@ -5,7 +5,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -56,6 +60,7 @@ class BotFileScreenFixtureTest {
             draw(if (choice.isEmpty()) editor.copy(version = 4, conflict = conflict) else editor.copy(version = 5))
         }
         override fun export(share: Boolean) { actions.add(if (share) "share" else "export") }
+        override fun handOver(path: String, share: Boolean) { actions.add((if (share) "share " else "export ") + path) }
     }
 
     private fun open() {
@@ -91,6 +96,34 @@ class BotFileScreenFixtureTest {
         compose.onNodeWithText("Share").performClick()
         compose.onNodeWithText("Cancel").performClick()
         compose.runOnIdle { assertTrue(actions.isEmpty()) }
+    }
+
+    /** A picture opens in no editor, so its card alone offers Share and Export, each under the warning. */
+    @Test
+    fun aPicturesCardHandsItOver() {
+        val reply = """{"cards":[{"path":"map.png","name":"map.png","location":"here","size":9,"kind":"image/png",
+            "read_only":"Can't be edited here yet","hand_over":true},{"path":"b.md","name":"b.md","location":"there","size":5,
+            "preview":"list","open_in":"vim","open_on":"dana-laptop"}]}"""
+        model.bind(fake)
+        val picker = BotFileHost(ApplicationProvider.getApplicationContext())
+        compose.setContent {
+            val ui by model.ui.collectAsState()
+            MaterialTheme { BotFileScreen(ui, model, picker) }
+        }
+        compose.runOnIdle { fake.draw(fake.screen.copy(cards = botFileCards(reply))) }
+        compose.onNodeWithText("Can’t be edited here yet").assertIsDisplayed()
+        compose.onNodeWithText("Open in vim on dana-laptop").assertIsDisplayed()
+        // the one Open is the text file's
+        compose.onNodeWithText("Open").assertIsDisplayed()
+        compose.onNodeWithText("Share").performClick()
+        compose.onNodeWithText("Exported files are no longer protected by sidecar.").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.runOnIdle { assertTrue(actions.isEmpty()) }
+        listOf("Share", "Export").forEach { action ->
+            compose.onNodeWithText(action).performClick()
+            compose.onNode(hasText(action) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        }
+        compose.runOnIdle { assertEquals(listOf("share map.png", "export map.png"), actions) }
     }
 
     @Test

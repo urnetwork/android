@@ -430,6 +430,7 @@
     <string name="bot_file_export">書き出す</string>
     <string name="bot_file_keep">自分の版を保持</string>
     <string name="bot_file_merged">変更を統合しました</string>
+    <string name="bot_file_open_in">%2$s の %1$s で開いています</string>
     <string name="bot_file_redo">やり直す</string>
     <string name="bot_file_resolve">ここで解決</string>
     <string name="bot_file_save_now">今すぐ保存</string>

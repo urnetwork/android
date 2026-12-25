@@ -34,6 +34,9 @@ internal fun botFileCards(reply: String): BotFileCards {
                 why = item.optString("why"),
                 readOnly = item.optString("read_only"),
                 drafts = item.listOfStrings("draft_ids"),
+                handOver = item.optBoolean("hand_over"),
+                openIn = item.optString("open_in"),
+                openOn = item.optString("open_on"),
             )
         },
         more = data.optInt("more"),
@@ -197,6 +200,7 @@ internal class BotFileSdk(
     override fun find(query: String, advance: Boolean) = controller.find(query, advance)
     override fun save(choice: String) = controller.save(choice)
     override fun export(share: Boolean) = controller.export(share)
+    override fun handOver(path: String, share: Boolean) = controller.handOver(path, share)
     override fun back(discard: Boolean) = controller.back(discard)
     override fun checkpoint() = controller.checkpoint()
 }

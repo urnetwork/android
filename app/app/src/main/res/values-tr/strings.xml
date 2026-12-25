@@ -430,6 +430,7 @@
     <string name="bot_file_export">Dışa aktar</string>
     <string name="bot_file_keep">Benim sürümümü koru</string>
     <string name="bot_file_merged">Değişiklikler birleştirildi</string>
+    <string name="bot_file_open_in">%2$s üzerinde %1$s ile açık</string>
     <string name="bot_file_redo">Yinele</string>
     <string name="bot_file_resolve">Burada çöz</string>
     <string name="bot_file_save_now">Şimdi kaydet</string>

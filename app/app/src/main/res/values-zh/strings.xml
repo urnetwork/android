@@ -430,6 +430,7 @@
     <string name="bot_file_export">导出</string>
     <string name="bot_file_keep">保留我的版本</string>
     <string name="bot_file_merged">已合并更改</string>
+    <string name="bot_file_open_in">已在 %2$s 上用 %1$s 打开</string>
     <string name="bot_file_redo">重做</string>
     <string name="bot_file_resolve">在此解决</string>
     <string name="bot_file_save_now">立即保存</string>

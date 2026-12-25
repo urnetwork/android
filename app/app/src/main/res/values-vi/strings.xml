@@ -430,6 +430,7 @@
     <string name="bot_file_export">Xuất</string>
     <string name="bot_file_keep">Giữ bản của tôi</string>
     <string name="bot_file_merged">Đã hợp nhất các thay đổi</string>
+    <string name="bot_file_open_in">Đang mở trong %1$s trên %2$s</string>
     <string name="bot_file_redo">Làm lại</string>
     <string name="bot_file_resolve">Giải quyết tại đây</string>
     <string name="bot_file_save_now">Lưu ngay</string>
