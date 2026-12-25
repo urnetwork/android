@@ -12,7 +12,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
@@ -33,11 +32,11 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
@@ -415,15 +414,7 @@ private fun KitColumnScope.logins(ui: CategoryPageUi, actions: CategoryActions, 
     }
     if (ui.canSearchLogins) {
         block("logins-search") {
-            var query by remember { mutableStateOf(TextFieldValue()) }
-            KitSearch(
-                value = query,
-                onChange = { next ->
-                    query = next
-                    actions.searchLogins(next.text)
-                },
-                label = stringResource(R.string.burner_search_title),
-            )
+            KitListSearch(ui.loginQuery, stringResource(R.string.burner_search_title), actions::searchLogins)
         }
     }
     var from = 0

@@ -43,7 +43,7 @@ internal fun PickerMethod(ui: PickerUi) {
                 title = modelDay(source.priceDate, locale) ?: source.source,
                 supporting = if (source.priceDate.isEmpty()) null else source.source,
                 end = if (source.opens) KitEnd.Go() else KitEnd.None,
-                onClick = if (source.opens) ({ links.openUri(source.source) }) else null,
+                onClick = if (source.opens) ({ runCatching { links.openUri(source.source) } }) else null,
             )
         }
     }

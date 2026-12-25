@@ -39,6 +39,7 @@ internal data class CategoryPageUi(
     // the headings the logins stand under and how many each has, none for a few
     val loginDays: List<LoginDay> = emptyList(),
     val canSearchLogins: Boolean = false,
+    val loginQuery: String = "",
     val canAddLogin: Boolean = false,
     val canEditLogins: Boolean = false,
     val unlock: Unlock? = null,
@@ -167,6 +168,7 @@ internal fun categoryController(controller: SidecarMailCategoryViewController) =
             loginCount = snapshot.loginCount.toInt(),
             loginDays = sdkValues(snapshot.loginDays.len(), snapshot.loginDays::get) { LoginDay(it.day, it.count.toInt()) },
             canSearchLogins = snapshot.canSearchLogins,
+            loginQuery = snapshot.loginQuery,
             canAddLogin = snapshot.canAddLogin,
             canEditLogins = snapshot.canEditLogins,
             unlock = snapshot.unlock?.let { Unlock(it.number, it.name, it.secret) },

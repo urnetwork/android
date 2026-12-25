@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.lifecycle.ViewModel
@@ -62,11 +61,11 @@ import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowIcon
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -488,15 +487,7 @@ private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions, onFile:
     }
     if (ui.canSearchFiles) {
         block("files-search") {
-            var query by remember { mutableStateOf(TextFieldValue()) }
-            KitSearch(
-                value = query,
-                onChange = { next ->
-                    query = next
-                    actions.searchFiles(next.text)
-                },
-                label = stringResource(R.string.burner_search_title),
-            )
+            KitListSearch(ui.fileQuery, stringResource(R.string.burner_search_title), actions::searchFiles)
         }
     }
     rows(ui.files, key = { "file:" + it.key }) { file ->
