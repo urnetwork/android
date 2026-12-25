@@ -851,7 +851,7 @@ private fun TeamRulesChangeSheet(change: TeamRulesChangeUi, actions: TeamRulesAc
 @Composable
 internal fun teamRulesChangeAsked(change: TeamRulesChangeUi): KitAsked<ScrollState>? =
     if (!change.asks) null else rememberKitAsked(
-        remember(change) { listOf(change.id, change.changeId, change.added, change.removed, change.leftOut).joinToString("\n") },
+        remember(change) { listOf(change.id, change.changeId, change.added, change.removed, change.leftOut, change.pending).joinToString("\n") },
     )
 
 @Composable
@@ -898,12 +898,15 @@ internal fun TeamRulesChangeContent(change: TeamRulesChangeUi) {
                 KitMessage(stringResource(teamRulesEffect(change.changeId) ?: R.string.team_change_not_shown))
                 TeamRulesText(stringResource(R.string.team_rules_added), change.added)
                 TeamRulesText(stringResource(R.string.team_rules_removed), change.removed)
+                if (change.pending.isNotEmpty()) {
+                    KitSectionTitle(stringResource(R.string.team_rules_pending_title))
+                    KitNote(stringResource(R.string.team_rules_pending))
+                    TeamRecords(change.pending)
+                }
                 if (change.leftOut.isNotEmpty()) {
                     KitSectionTitle(stringResource(R.string.approval_field_left_out))
                     KitNote(stringResource(R.string.team_rules_left_out))
-                    KitGroup(Modifier.semantics { isSensitiveData = true }) {
-                        KitFacts(change.leftOut.map { KitFact(teamLeftOut(it.recordId), teamSubjectName(it.signer)) })
-                    }
+                    TeamRecords(change.leftOut)
                 }
             }
             change.stateId == Sdk.SidecarTeamRulesStepDone -> KitMessage(stringResource(R.string.team_rules_saved))
@@ -935,11 +938,21 @@ private fun TeamRulesText(title: String, rules: List<String>) {
     rules.forEach { KitCode(it) }
 }
 
+/** Settings by their name, each with who changed it. */
 @Composable
-internal fun teamLeftOut(recordId: String): String = stringResource(
+internal fun TeamRecords(records: List<TeamLeftOut>) {
+    KitGroup(Modifier.semantics { isSensitiveData = true }) {
+        KitFacts(records.map { KitFact(teamRecordName(it.recordId), teamSubjectName(it.signer)) })
+    }
+}
+
+@Composable
+private fun teamRecordName(recordId: String): String = stringResource(
     when (recordId) {
-        "service_settings" -> R.string.team_rules_left_services
-        "versioning_rules" -> R.string.team_rules_left_versions
+        Sdk.SidecarTeamRecordServices -> R.string.team_rules_left_services
+        Sdk.SidecarTeamRecordVersions -> R.string.team_rules_left_versions
+        Sdk.SidecarTeamRecordPolicy -> R.string.team_scope_policy
+        Sdk.SidecarTeamRecordBridge -> R.string.team_rules_left_bridge
         else -> R.string.team_rules_left_other
     },
 )

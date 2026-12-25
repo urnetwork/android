@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -17,6 +18,7 @@ import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.GuestSettings
 import com.bringyour.network.ui.settings.SidecarSettings
@@ -132,6 +134,65 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
     fun approvalOfADeviceRightToLeft() = draw("settings-approval-device-rtl") { Approvals(approvals.copy(detail = newDevice)) }
+
+    // a recovery says whose code it was, what becomes of it, who can stop it, and from when its device can get in
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun recoveryByMyCode() = draw("settings-approval-recovery-mine-compact") { Recovery(recovery("does_recover_owner", mine = true)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun recoveryByMyCodeInAWideWindow() = draw("settings-approval-recovery-mine-expanded") { Recovery(recovery("does_recover_owner", mine = true)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun recoveryByAnOwnersCode() = draw("settings-approval-recovery-owner-compact") { Recovery(recovery("does_recover_owner")) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun recoveryByAnOwnersCodeInAWideWindow() = draw("settings-approval-recovery-owner-expanded") { Recovery(recovery("does_recover_owner")) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun recoveryByAnOwnersCodeThatNeedsASignature() = draw("settings-approval-recovery-cosign-compact") { Recovery(recovery("does_recover_cosign")) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun recoveryByAnOwnersCodeThatNeedsASignatureInAWideWindow() = draw("settings-approval-recovery-cosign-expanded") { Recovery(recovery("does_recover_cosign")) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun recoveryByAnotherPersonsCode() = draw("settings-approval-recovery-signed-compact") { Recovery(recovery("does_recover_signed")) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun recoveryByAnotherPersonsCodeInAWideWindow() = draw("settings-approval-recovery-signed-expanded") { Recovery(recovery("does_recover_signed")) }
+
+    // denying it doesn't stop it, since the same code let this device in
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun recoveryByTheCodeOfThisDevice() = draw("settings-approval-recovery-same-code-compact") { Recovery(recovery("does_recover_same_code", mine = true)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun recoveryByTheCodeOfThisDeviceInAWideWindow() = draw("settings-approval-recovery-same-code-expanded") { Recovery(recovery("does_recover_same_code", mine = true)) }
+
+    // a Team that isn't paid for: a page that needs this device set up leads whoever may buy to the plan, and anybody else tries again
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unpaidTeamForWhoeverMayBuy() = draw("team-unpaid-buy-compact") { UnpaidTeam(plan = {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun unpaidTeamForWhoeverMayBuyInAWideWindow() = draw("team-unpaid-buy-expanded") { UnpaidTeam(plan = {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unpaidTeamForAnybodyElse() = draw("team-unpaid-retry-compact") { UnpaidTeam(plan = null) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun unpaidTeamForAnybodyElseInAWideWindow() = draw("team-unpaid-retry-expanded") { UnpaidTeam(plan = null) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -280,6 +341,17 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private fun Approvals(ui: ApprovalsUi) = ApprovalsFrame(ui, SidecarHostState.Online, object : ApprovalsActions {}, onBack = {})
 
     @Composable
+    private fun Recovery(detail: ApprovalDetail) {
+        val row = ApprovalRow(detail.key, detail.kindId, "", "", detail.atMillis)
+        Approvals(approvals.copy(rows = window(listOf(row) + approvals.rows.rows), detail = detail))
+    }
+
+    @Composable
+    private fun UnpaidTeam(plan: (() -> Unit)?) = CompositionLocalProvider(LocalTeamPlan provides { plan }) {
+        ApprovalsFrame(null, SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_TEAM_UNPAID, retry = {}), object : ApprovalsActions {}, onBack = {})
+    }
+
+    @Composable
     private fun AutoApprovals(ui: AutoApprovalsUi) =
         AutoApprovalsFrame(ui, SidecarHostState.Online, object : AutoApprovalsActions {}, onBack = {})
 
@@ -375,6 +447,20 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         version = 1, key = "a", kindId = Sdk.SidecarApprovalKindAdmission, deviceName = "Mara’s laptop", deviceId = "0190-aa",
         atMillis = AT, safetyNumber = "12345 67890 11121 31415\n16171 81920 21222 32425", asksCompare = true,
         offersApprove = true, canDeny = true,
+    )
+
+    // the sentences as the sdk puts them together: [standsId] says who can stop it. Approve only takes the card away
+    private fun recovery(standsId: String, mine: Boolean = false) = ApprovalDetail(
+        version = 1, key = "f", kindId = Sdk.SidecarApprovalKindRecoveryWindow, approvalId = "0190-ff", deviceId = "0190-f0", memberId = "0190-f1",
+        claimedDeviceName = "Noor’s new phone", claimedMemberEmail = "noor@example.org", claimedMemberMine = mine, atMillis = AT,
+        page = ApprovalPage(
+            meanings = listOf(
+                ApprovalNote("", id = if (mine) "does_recover_mine" else "does_recover_ask"),
+                ApprovalNote("", id = standsId),
+                ApprovalNote("", id = "does_recover_from", values = listOf(ApprovalValue("time", Sdk.SidecarApprovalValueTime, number = AT + 72 * 3_600_000L))),
+            ),
+        ),
+        offersApprove = true, canApprove = true, canDeny = mine,
     )
 
     private val publish = ApprovalDetail(

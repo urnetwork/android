@@ -105,6 +105,9 @@ class WaitingTest : ScreenshotTest() {
             Sdk.SidecarWaitingCodeCountsByHolder to "Open it by Dec 30. Then enter your 12 words once more.",
             Sdk.SidecarWaitingCodeExpired to "Your network shows no answer to this request, and its seven days are over.",
             Sdk.SidecarWaitingCodeAdmin to "An admin must approve this device too.",
+            Sdk.SidecarWaitingCodeSignature to "An admin or another Owner has to sign before this device gets in.",
+            // somebody signed: the time is there again
+            Sdk.SidecarWaitingCodeCounts to "The app can stay closed. Then enter your 12 words once more.",
             Sdk.SidecarWaitingCodeStopped to "Another device stopped this. This device is still waiting.",
             Sdk.SidecarWaitingCodeEnded to "This didn’t go through. Enter your recovery code again.",
             Sdk.SidecarWaitingCodeOtherNetwork to "don’t use Burner or Bot on this device.",

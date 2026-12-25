@@ -66,6 +66,8 @@ internal data class TeamRulesChangeUi(
     // the rules that the save adds and takes out, as the policy writes them
     val added: List<String> = emptyList(),
     val removed: List<String> = emptyList(),
+    // what others changed: the save puts the first in force, which isn't yet, and drops the second
+    val pending: List<TeamLeftOut> = emptyList(),
     val leftOut: List<TeamLeftOut> = emptyList(),
     val errorId: String = "",
     // why the person's check didn't pass
@@ -151,7 +153,7 @@ internal data class TeamFailedCheck(
 @Immutable
 internal data class TeamNamedPerson(val email: String, val roleId: String = "", val deviceCount: Long = 0)
 
-/** Settings that the save leaves out, and who signed them. */
+/** Settings that the save puts in force with its own, or leaves out, and who changed them. */
 @Immutable
 internal data class TeamLeftOut(val recordId: String, val signer: TeamSubject)
 
