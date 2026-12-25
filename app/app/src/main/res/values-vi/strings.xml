@@ -2545,6 +2545,7 @@
     <string name="private_submit">Gửi</string>
     <string name="private_team_pending">Thông báo cho nhóm đang chờ xử lý. Chưa có thông báo nào được gửi.</string>
     <string name="private_title">Quyền riêng tư</string>
+    <string name="private_unverified">Chưa xác nhận. Chưa gửi gì cả. Hãy thử lại.</string>
     <string name="private_use_run">Dùng cho lượt chạy này</string>
     <string name="private_used_at">Dùng lần cuối lúc %1$s</string>
     <string name="pro_benefits_simple">Phiên bản tốt nhất của URnetwork.</string>

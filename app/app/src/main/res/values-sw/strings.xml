@@ -2545,6 +2545,7 @@
     <string name="private_submit">Wasilisha</string>
     <string name="private_team_pending">Arifa za timu zinasubiri. Hakuna arifa iliyotumwa.</string>
     <string name="private_title">Faragha</string>
+    <string name="private_unverified">Haijathibitishwa. Hakuna kilichotumwa. Jaribu tena.</string>
     <string name="private_use_run">Tumia katika utekelezaji huu</string>
     <string name="private_used_at">Ilitumika mwisho %1$s</string>
     <string name="pro_benefits_simple">Toleo bora zaidi la URnetwork.</string>

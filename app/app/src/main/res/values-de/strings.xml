@@ -2545,6 +2545,7 @@
     <string name="private_submit">Senden</string>
     <string name="private_team_pending">Teamhinweise stehen noch aus. Es wurde keiner gesendet.</string>
     <string name="private_title">Datenschutz</string>
+    <string name="private_unverified">Nicht bestätigt. Nichts wurde gesendet. Versuche es erneut.</string>
     <string name="private_use_run">Für diesen Lauf verwenden</string>
     <string name="private_used_at">Zuletzt verwendet am %1$s</string>
     <string name="pro_benefits_simple">Die beste Version von URnetwork.</string>

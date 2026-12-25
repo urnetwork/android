@@ -2545,6 +2545,7 @@
     <string name="private_submit">提交</string>
     <string name="private_team_pending">团队通知待发送。尚未发送任何通知。</string>
     <string name="private_title">隐私</string>
+    <string name="private_unverified">未确认。没有发送任何内容。请重试。</string>
     <string name="private_use_run">本次运行使用</string>
     <string name="private_used_at">上次使用于 %1$s</string>
     <string name="pro_benefits_simple">URnetwork 的最佳版本。</string>

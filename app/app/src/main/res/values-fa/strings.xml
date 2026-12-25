@@ -2545,6 +2545,7 @@
     <string name="private_submit">ارسال</string>
     <string name="private_team_pending">اعلان‌های تیم در انتظار هستند. هیچ اعلانی ارسال نشده است.</string>
     <string name="private_title">حریم خصوصی</string>
+    <string name="private_unverified">تأیید نشد. چیزی ارسال نشد. دوباره امتحان کنید.</string>
     <string name="private_use_run">استفاده برای این اجرا</string>
     <string name="private_used_at">آخرین استفاده در %1$s</string>
     <string name="pro_benefits_simple">بهترین نسخهٔ URnetwork.</string>

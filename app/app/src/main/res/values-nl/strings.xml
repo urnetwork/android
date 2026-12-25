@@ -2545,6 +2545,7 @@
     <string name="private_submit">Verzenden</string>
     <string name="private_team_pending">Teammeldingen staan in de wacht. Er is nog geen melding verstuurd.</string>
     <string name="private_title">Privacy</string>
+    <string name="private_unverified">Niet bevestigd. Er is niets verzonden. Probeer het opnieuw.</string>
     <string name="private_use_run">Voor deze uitvoering gebruiken</string>
     <string name="private_used_at">Laatst gebruikt op %1$s</string>
     <string name="pro_benefits_simple">De beste versie van URnetwork.</string>

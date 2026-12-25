@@ -148,4 +148,22 @@ class PrivacyScreensTest {
         }
         toggles.assertCountEquals(0)
     }
+
+    @Test
+    fun anUnconfirmedSubmitSaysThatNothingWasSent() {
+        val unverified = mutableStateOf(false)
+        compose.setContent {
+            Column {
+                PrivateInputHeader(
+                    false, "Fixture", "Test task", "POST", "https://example.invalid", "", "", "", "",
+                    unverified = unverified.value,
+                )
+            }
+        }
+        val notice = app.getString(R.string.private_unverified)
+        compose.onNodeWithText(notice).assertDoesNotExist()
+        compose.runOnIdle { unverified.value = true }
+        compose.onNodeWithText(notice).assertIsDisplayed()
+        compose.onNodeWithText("https://example.invalid").assertIsDisplayed()
+    }
 }
