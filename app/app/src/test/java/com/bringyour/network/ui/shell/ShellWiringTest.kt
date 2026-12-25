@@ -122,6 +122,13 @@ class ShellWiringTest {
         assertTrue(leaderboard.contains("onProtocolTabShown = consumeProtocolTabRequest,"))
         val team = between(accountGraph, "composable<Route.Team>(", "composable<Route.Bridge>(")
         assertTrue(team.contains("TeamScreen(navController = navController, entry = entry)"))
+        // the switcher and Join a Team, from Account's card (A3)
+        for ((route, page) in listOf("TeamNetworks" to "Networks", "TeamJoin" to "Join")) {
+            assertTrue(route, between(accountGraph, "composable<Route.$route>(", "\n                }\n")
+                .contains("TeamNetworksScreen(navController = navController, entry = entry, page = TeamNetworksPage.$page)"))
+            assertTrue(route, source("ui/account/team/AccountTeamCard.kt").contains("TeamNetworksPage.$page to Route.$route"))
+        }
+        assertTrue(source("ui/account/AccountScreen.kt").contains("AccountTeamCard(planAccountName = it, navigate = navigate)"))
         val bridge = between(accountGraph, "composable<Route.Bridge>(", "composable<Route.ConnectedApps>(")
         val openBridge = between(bridge, "if (sidecarShell) {", "} else {")
         assertTrue(openBridge.contains("BridgeScreen("))

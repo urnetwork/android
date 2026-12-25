@@ -49,6 +49,8 @@ class AndroidPendingAccountStore(context: Context) : PendingAccountStore {
                 phraseUnconfirmed = json.getBoolean("phrase_unconfirmed"),
                 clientPending = json.getBoolean("client_pending"),
                 createdAtMillis = json.getLong("created_at_millis"),
+                // one an older version saved is a created network's
+                newNetwork = json.optBoolean("new_network", true),
             )
         } catch (e: Exception) {
             null
@@ -63,6 +65,7 @@ class AndroidPendingAccountStore(context: Context) : PendingAccountStore {
                 .put("phrase_unconfirmed", account.phraseUnconfirmed)
                 .put("client_pending", account.clientPending)
                 .put("created_at_millis", account.createdAtMillis)
+                .put("new_network", account.newNetwork)
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.ENCRYPT_MODE, existingKey() ?: newKey())
             val sealed = cipher.doFinal(json.toString().toByteArray(Charsets.UTF_8))
