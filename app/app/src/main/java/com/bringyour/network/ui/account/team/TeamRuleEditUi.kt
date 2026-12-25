@@ -240,6 +240,8 @@ internal fun teamProblem(problem: TeamRuleProblem): String {
         "address_unconfirmed" -> stringResource(R.string.team_address_unconfirmed)
         "directory_group" -> stringResource(R.string.team_rule_bad_directory)
         "role_names_group" -> stringResource(R.string.team_rule_bad_role)
+        "name" -> stringResource(R.string.team_own_role_name_bad)
+        "role_has_rights" -> stringResource(R.string.team_own_role_has_rights)
         else -> stringResource(R.string.team_rule_bad_other)
     }
 }

@@ -59,6 +59,7 @@ internal fun planErrorWords(errorId: String, @StringRes other: Int): Int = when 
     Sdk.SidecarComputeErrorStoreOtherAccount -> R.string.compute_pay_store_other_account
     Sdk.SidecarComputeErrorStoreTwoPlans -> R.string.compute_pay_store_two
     Sdk.SidecarComputeErrorTermsChanged -> R.string.compute_launch_changed
+    Sdk.SidecarComputeErrorTierOff -> R.string.model_tiers_enclave_off
     else -> other
 }
 
