@@ -102,6 +102,14 @@ internal data class Move(
     // what this device's trash loses by it, and which of its agents have to be connected again
     val trashNames: List<String> = emptyList(),
     val reconnectNames: List<String> = emptyList(),
+    // those of them that can't deliver into this device's folders until then
+    val depositingNames: List<String> = emptyList(),
+    // step ask: who can read this device's folders once they're there, by the network's rules
+    val readerNames: List<String> = emptyList(),
+    // while it waits: the repo whose changes wait too, "" for none
+    val closedName: String = "",
+    // step lost: what the device brought that can't be kept, which the next yes gives up
+    val left: List<MoveLeft> = emptyList(),
     // what stays here because it couldn't be read or compared
     val keptByteCount: Long = 0,
     // why Support is offered, "" where the person or time can help it
@@ -136,6 +144,10 @@ internal data class MoveDevice(
     val pairedAtMillis: Long = 0,
 )
 
+/** A repo that can't be kept without the lost device: [keyless] where that alone can read it. [name] is "" for one not known here. */
+@Immutable
+internal data class MoveLeft(val key: String, val name: String = "", val keyless: Boolean = false)
+
 /** A repo that meets one of the destination's. [version] is what an answer names. */
 @Immutable
 internal data class MoveClash(
@@ -160,6 +172,8 @@ internal data class MoveRepo(
     val stateId: String = "",
     val byteCount: Long = 0,
     val text: String = "",
+    // changes to it wait until all of it has arrived
+    val wholeArrival: Boolean = false,
 ) : KitRowValue
 
 internal fun storageMoveController(controller: SidecarStorageMoveViewController) =
@@ -229,6 +243,10 @@ private fun move(move: SidecarStorageMove) = Move(
     monthNanoUsd = move.monthNanoUsd,
     trashNames = moveNames(move.trashNames),
     reconnectNames = moveNames(move.reconnectNames),
+    depositingNames = moveNames(move.depositingNames),
+    readerNames = moveNames(move.readerNames),
+    closedName = move.closedName,
+    left = move.left?.let { left -> sdkValues(left.len(), left::get) { MoveLeft(it.key, it.name, it.keyless) } }.orEmpty(),
     keptByteCount = move.keptByteCount,
     supportId = move.supportId,
     lostChanges = move.lostChanges,
@@ -269,4 +287,4 @@ private fun moveClash(clash: SidecarStorageMoveClash) = MoveClash(
     text = clash.text,
 )
 
-private fun moveRepo(row: SidecarStorageMoveRepoRow) = MoveRepo(row.key, row.name, row.kindId, row.stateId, row.byteCount, row.text)
+private fun moveRepo(row: SidecarStorageMoveRepoRow) = MoveRepo(row.key, row.name, row.kindId, row.stateId, row.byteCount, row.text, row.wholeArrival)

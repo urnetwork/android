@@ -245,6 +245,8 @@ internal fun StorageMoveFrame(
     val devices = stringResource(R.string.storage_move_devices_title)
     val notes = move?.let { moveNotes(it) }.orEmpty()
     val losses = move?.let { moveLosses(it) }.orEmpty()
+    val whole = wholeWords(ui)
+    val leftTitle = move?.let { leftTitle(it) }.orEmpty()
     val keepOpen = stringResource(R.string.storage_move_offer_keep_open)
     KitScreen(
         title = stringResource(
@@ -298,7 +300,7 @@ internal fun StorageMoveFrame(
                             }
                         }
                     } else if (move.stepId == Sdk.SidecarStorageMoveStepOffer) {
-                        block("offer") { MoveOffer(move, onRetry = actions::refresh) }
+                        block("offer") { MoveOffer(move, whole, onRetry = actions::refresh) }
                         if (move.blockedId.isEmpty()) {
                             block("offer-charge") {
                                 Text(
@@ -322,6 +324,10 @@ internal fun StorageMoveFrame(
                         support(move, links)
                     } else {
                         block("state") { MoveState(move) }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.left.isNotEmpty()) {
+                            title(leftTitle, key = "left-title")
+                            group("left") { move.left.forEach { LeftRow(it, move) } }
+                        }
                         moveAct(ui, move, actions, links)
                         support(move, links)
                         losses.forEach { text -> block("loss:$text") { KitMessage(text, inCard = true) } }
@@ -489,7 +495,7 @@ private fun offerAction(move: Move): String = stringResource(
  * Where it can't move from here, only why.
  */
 @Composable
-private fun MoveOffer(move: Move, onRetry: () -> Unit) {
+private fun MoveOffer(move: Move, whole: String?, onRetry: () -> Unit) {
     val pro = move.isForPro
     val blocked = blockedWords(move)
     val lines = if (blocked != null) listOfNotNull(offerThere(move), blocked) else offerLines(move, pro)
@@ -510,6 +516,7 @@ private fun MoveOffer(move: Move, onRetry: () -> Unit) {
                     }
                 }
                 if (move.needsSecond) Text(stringResource(R.string.storage_move_offer_second), style = KitType.body, color = TextPrimary)
+                if (whole != null) Text(whole, style = KitType.body, color = TextPrimary)
                 Text(stringResource(R.string.storage_move_offer_no_way_back), style = KitType.body, color = TextPrimary)
             }
             if (blocked != null) KitButton(KitAction(stringResource(R.string.retry), onClick = onRetry), KitWeight.Text)
@@ -543,6 +550,14 @@ private fun offerLines(move: Move, pro: Boolean): List<String> {
         *move.devices.filter { !it.isThisDevice && it.stateId == Sdk.SidecarStorageMoveDeviceWaiting }
             .map { stringResource(R.string.storage_move_offer_follows, deviceName(it)) }.toTypedArray(),
     )
+}
+
+/** The repos that take no changes until all of them has arrived, null for none. */
+@Composable
+private fun wholeWords(ui: StorageMoveUi?): String? {
+    if (ui?.move?.stepId != Sdk.SidecarStorageMoveStepOffer) return null
+    val names = ui.repos.rows.filter { it.wholeArrival }.map { repoName(it) }
+    return if (names.isEmpty()) null else stringResource(R.string.storage_move_whole_arrival, ListFormatter.getInstance(LocalConfiguration.current.locales[0]).format(names))
 }
 
 /** Which other device has the storage, where that alone can move it. */
@@ -667,6 +682,20 @@ private fun GoOnWithout(move: Move, idle: Boolean, busy: Boolean, actions: Stora
 @Composable
 internal fun GoOnWithoutQuestion(move: Move, onGoOn: () -> Unit, onDismiss: () -> Unit) {
     val device = pageName(move.doneByName)
+    if (move.left.isNotEmpty()) {
+        // the first yes was given, and the page names what can't be kept
+        val title = stringResource(R.string.storage_move_left_ask)
+        val body = stringResource(R.string.storage_move_left_body, device)
+        KitConfirmContent(
+            title = title,
+            body = body,
+            confirm = KitAction(stringResource(R.string.storage_move_lost_go_on), danger = true, onClick = onGoOn),
+            onDismiss = onDismiss,
+            request = listOf(title, body, move.left.joinToString("\n") { it.key }).joinToString("\n"),
+            cancel = stringResource(R.string.storage_move_lost_wait),
+        )
+        return
+    }
     val heard = waitingTime(move.heardAtMillis)
     val title = stringResource(R.string.storage_move_lost_title, device)
     val body = stringResource(R.string.storage_move_lost_body, device, heard)
@@ -684,6 +713,17 @@ internal fun GoOnWithoutQuestion(move: Move, onGoOn: () -> Unit, onDismiss: () -
         if (changes != null) KitText(changes, KitType.body, TextPrimary, Modifier.padding(bottom = KitSpace.s))
     }
 }
+
+/** The title over what can't be kept, "" for nothing. */
+@Composable
+private fun leftTitle(move: Move): String =
+    if (move.left.isEmpty()) "" else stringResource(R.string.storage_move_left_title, pageName(move.doneByName))
+
+@Composable
+private fun LeftRow(left: MoveLeft, move: Move) = KitRow(
+    title = pageName(left.name.ifEmpty { left.key }),
+    supporting = if (left.keyless) stringResource(R.string.storage_move_left_keyless, pageName(move.doneByName)) else stringResource(R.string.storage_move_left_broken),
+)
 
 @Composable
 private fun MoveState(move: Move) {
@@ -788,6 +828,8 @@ private fun moveNotes(move: Move): List<String> = listOfNotNull(
         move.stepId == Sdk.SidecarStorageMoveStepSettings -> stringResource(R.string.storage_move_settings)
         else -> null
     },
+    // it says the word "then", so it stands only under what the move waits for
+    if (move.closedName.isEmpty() || move.waitsForId.isEmpty()) null else stringResource(R.string.storage_move_closed, pageName(move.closedName)),
     if (move.noRoom && move.errorId != MOVE_ERROR_NO_ROOM) stringResource(R.string.storage_move_no_room) else null,
     when {
         move.stepId != Sdk.SidecarStorageMoveStepFailed || move.reasonId != MOVE_REASON_UPGRADE -> null
@@ -814,10 +856,17 @@ private fun moveLosses(move: Move): List<String> {
     val before = move.stepId == Sdk.SidecarStorageMoveStepAsk || move.stepId == Sdk.SidecarStorageMoveStepMoving &&
         move.phaseId != Sdk.SidecarStorageMovePhaseSwitch && move.phaseId != Sdk.SidecarStorageMovePhaseTogether
     val list = ListFormatter.getInstance(LocalConfiguration.current.locales[0])
+    val after = before || move.stepId == Sdk.SidecarStorageMoveStepDone
     return listOfNotNull(
         if (!before || move.trashNames.isEmpty()) null else stringResource(R.string.storage_move_trash, list.format(move.trashNames.map(::pageName))),
-        if (!before && move.stepId != Sdk.SidecarStorageMoveStepDone || move.reconnectNames.isEmpty()) null else {
+        if (!after || move.reconnectNames.isEmpty()) null else {
             stringResource(R.string.storage_move_reconnect, list.format(move.reconnectNames.map(::pageName)))
+        },
+        if (!after || move.depositingNames.isEmpty()) null else {
+            stringResource(R.string.storage_move_depositing, list.format(move.depositingNames.map(::pageName)))
+        },
+        if (move.stepId != Sdk.SidecarStorageMoveStepAsk || move.readerNames.isEmpty()) null else {
+            stringResource(R.string.storage_move_readers, list.format(move.readerNames.map(::pageName)))
         },
     )
 }
@@ -900,6 +949,9 @@ private fun repoKind(kindId: String): Int? = when (kindId) {
 }
 
 @Composable
+private fun repoName(repo: MoveRepo): String = repo.name.ifEmpty { stringResource(repoKind(repo.kindId) ?: R.string.storage_kind_files) }
+
+@Composable
 private fun RepoRow(repo: MoveRepo) {
     val state = when (repo.stateId) {
         Sdk.SidecarStorageMoveRepoMoving -> R.string.storage_repo_moving
@@ -912,7 +964,7 @@ private fun RepoRow(repo: MoveRepo) {
         else -> null
     }
     KitRow(
-        title = repo.name.ifEmpty { stringResource(repoKind(repo.kindId) ?: R.string.storage_kind_files) },
+        title = repoName(repo),
         supporting = kitFacts(repoKind(repo.kindId)?.let { stringResource(it) }, storageSize(repo.byteCount), repo.text.ifEmpty { null }),
         end = if (state == null) KitEnd.None else KitEnd.Value(stringResource(state)),
     )

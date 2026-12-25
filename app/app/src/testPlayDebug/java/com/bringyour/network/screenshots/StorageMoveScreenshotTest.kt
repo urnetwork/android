@@ -8,6 +8,7 @@ import com.bringyour.network.ui.account.storage.MOVE_ERROR_NO_ROOM
 import com.bringyour.network.ui.account.storage.MOVE_REASON_UPGRADE
 import com.bringyour.network.ui.account.storage.Move
 import com.bringyour.network.ui.account.storage.MoveDevice
+import com.bringyour.network.ui.account.storage.MoveLeft
 import com.bringyour.network.ui.account.storage.MovePlace
 import com.bringyour.network.ui.account.storage.MoveRepo
 import com.bringyour.network.ui.account.storage.StorageMoveActions
@@ -171,6 +172,25 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         second.copy(stepId = Sdk.SidecarStorageMoveStepAsk, movedByteCount = 0, remainingMillis = 0, canPause = false, canStart = true),
     )
 
+    @Test
+    fun theSecondDeviceAsksAgainForWhoCanRead() = draw(
+        "storage-to-hosted-second-ask-readers-compact",
+        second.copy(
+            stepId = Sdk.SidecarStorageMoveStepAsk, movedByteCount = 0, remainingMillis = 0, canPause = false, canStart = true,
+            reconnectNames = listOf("Codex", "backup agent"), depositingNames = listOf("backup agent"), readerNames = listOf("Mara’s laptop"),
+        ),
+    )
+
+    @Test
+    fun changesToOneFolderWait() = draw(
+        "storage-to-hosted-waits-closed-compact",
+        moving.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForServer, closedName = "notes"),
+    )
+
+    @Test
+    fun offerWithWhatArrivesWhole() =
+        draw("storage-to-hosted-offer-whole-compact", offer, rows = repos.rows.mapIndexed { i, row -> row.copy(wholeArrival = i == 0) })
+
     // this device's part, which follows the first one's
     @Test
     fun theSecondDeviceWaits() = draw("storage-to-hosted-second-wait-compact", second.copy(phaseId = Sdk.SidecarStorageMovePhaseWait))
@@ -244,6 +264,12 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     fun goingOnWithoutItInTheLargestText() = question("storage-to-hosted-lost-question-large-compact")
 
     @Test
+    fun notAllOfItCanBeKept() = draw("storage-to-hosted-lost-left-compact", lostLeft)
+
+    @Test
+    fun goingOnWithoutItsFoldersToo() = question("storage-to-hosted-lost-left-question-compact", lostLeft)
+
+    @Test
     fun failed() = draw("storage-to-hosted-failed-compact", failed)
 
     @Test
@@ -263,9 +289,12 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
 
     private fun draw(name: String, move: Move, rows: List<MoveRepo> = repos.rows) = capture(name) { Moving(move, rows) }
 
-    private fun question(name: String) = capture(name) {
-        DialogOver(page = { Moving(lost) }) { GoOnWithoutQuestion(lost, onGoOn = {}, onDismiss = {}) }
+    private fun question(name: String, move: Move = lost) = capture(name) {
+        DialogOver(page = { Moving(move) }) { GoOnWithoutQuestion(move, onGoOn = {}, onDismiss = {}) }
     }
+
+    private val lostLeft: Move
+        get() = lost.copy(left = listOf(MoveLeft("4d5b2c1e-7a90-4a3e-9a55-0d9f1c2b3a40", "photos"), MoveLeft("a1f0c3d2-1b2c-4d3e-8f90-112233445566", keyless = true)))
 
     private fun capture(name: String, page: @Composable () -> Unit) {
         compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { page() } }
