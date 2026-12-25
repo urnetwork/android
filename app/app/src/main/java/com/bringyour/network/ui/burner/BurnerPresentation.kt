@@ -80,6 +80,8 @@ internal sealed interface BurnerBanner {
 internal data class BurnerHome(
     val indexer: BurnerIndexerLine,
     val storageFull: Boolean,
+    // what the person is told of an indexer enclave that reads their mail, "" without one
+    val indexerNotice: String,
     val inboxes: BurnerSection<BurnerInboxRow>,
     // B2's Create your address, null once the person has one
     val create: BurnerAddressForm?,
@@ -251,6 +253,8 @@ internal fun burnerHome(facts: BurnerFacts, book: BurnerBook, settings: BurnerHo
     return BurnerHome(
         indexer = burnerIndexerLine(facts),
         storageFull = facts.status is BurnerLoad.Read && facts.status.value.storageFull,
+        // the name in it is a member's own
+        indexerNotice = burnerLine((facts.status as? BurnerLoad.Read)?.value?.indexerNotice.orEmpty()),
         inboxes = if (notMine != null) {
             BurnerSection.Failed(notMine.message)
         } else {

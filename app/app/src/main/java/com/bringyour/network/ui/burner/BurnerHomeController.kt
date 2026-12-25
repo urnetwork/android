@@ -182,6 +182,9 @@ internal data class BurnerMailStatus(
     val storageFull: Boolean,
     // Whether a mail indexer is set up, null when the SDK could not tell.
     val mailIndexer: Boolean?,
+    // What the person is told of an indexer enclave that reads their incoming mail (DESIGN-COMPUTE §11.10): who set
+    // it up, where it runs and from when it reads, in the sdk's words; "" without one.
+    val indexerNotice: String = "",
 )
 
 internal enum class BurnerIndexerState { ONLINE, BUSY, UNREACHABLE, UNKNOWN }

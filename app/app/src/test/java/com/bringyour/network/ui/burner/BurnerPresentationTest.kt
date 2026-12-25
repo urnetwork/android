@@ -67,7 +67,8 @@ class BurnerPresentationTest {
         indexer: Boolean? = false,
         enabled: Boolean = true,
         full: Boolean = false,
-    ) = BurnerLoad.Read(BurnerMailStatus(enabled = enabled, storageFull = full, mailIndexer = indexer))
+        notice: String = "",
+    ) = BurnerLoad.Read(BurnerMailStatus(enabled = enabled, storageFull = full, mailIndexer = indexer, indexerNotice = notice))
 
     private fun facts(
         book: BurnerBook? = book(),
@@ -699,5 +700,15 @@ class BurnerPresentationTest {
         assertTrue(home(facts(status = status(full = true))).storageFull)
         assertFalse(home(facts()).storageFull)
         assertFalse(home(facts(status = BurnerLoad.Loading)).storageFull)
+    }
+
+    @Test
+    fun anIndexerEnclaveThatReadsTheirMailIsToldOnOneLine() {
+        assertEquals("", home(facts()).indexerNotice)
+        assertEquals("", home(facts(status = BurnerLoad.Loading)).indexerNotice)
+        assertEquals(
+            "Set up by dana  on a device.",
+            home(facts(status = status(indexer = true, notice = "Set up by \u202edana\n on a device."))).indexerNotice,
+        )
     }
 }
