@@ -6043,8 +6043,10 @@
     <string name="team_webhook_remove_effect">บันทึกการตรวจสอบจะไม่ถูกส่งไปที่นั่นอีก</string>
     <string name="team_webhooks">เว็บฮุก</string>
     <string name="templates">เทมเพลต</string>
+    <string name="templates_adds_skill">เพิ่มทักษะ</string>
     <string name="templates_agents">ร่าง: วิธีทำงานของเอเจนต์</string>
     <string name="templates_all_instructions">อ่านคำสั่งทั้งหมด</string>
+    <string name="templates_always_read">อ่านทุกครั้ง</string>
     <string name="templates_baseline">สถานะเริ่มต้น</string>
     <string name="templates_beside">ข้อเสนอแยกต่างหาก</string>
     <string name="templates_branch">สาขา</string>
@@ -6055,6 +6057,8 @@
     <string name="templates_costs">แพงขึ้นโดยไม่มีประโยชน์</string>
     <string name="templates_create_enclave">กำลังสร้างเอนเคลฟ</string>
     <string name="templates_draft_cost">ค่าใช้จ่ายเพิ่มเติมต่อการเรียกใช้</string>
+    <string name="templates_draft_description">ร่าง: คำอธิบาย</string>
+    <string name="templates_draft_dropped">ไม่ได้วัด: คำสั่งในร่างใช้ไม่ได้ที่นี่</string>
     <string name="templates_draft_hint">เลือกโมเดลชั้นนำเพื่อร่างการเปลี่ยนแปลงกฎของคุณ</string>
     <string name="templates_draft_pull">มีคำขอดึงฉบับร่างเปิดอยู่สำหรับปัญหานี้</string>
     <string name="templates_draft_settings">เปลี่ยนเฉพาะการตั้งค่าฉบับร่าง กำหนดการยังคงเดิมและจะไม่มีการทำงานใดๆ ในตอนนี้</string>
@@ -6075,6 +6079,7 @@
     <string name="templates_kept">คงไว้ตามเดิม</string>
     <string name="templates_languages">ภาษา</string>
     <string name="templates_margin">ระยะที่วางแผนไว้</string>
+    <string name="templates_measure">วัดกฎและทักษะ</string>
     <string name="templates_measured">วัดจาก</string>
     <string name="templates_merged">ผสานแล้ว</string>
     <string name="templates_minimum">ผลที่ตรวจจับได้ต่ำสุด</string>
@@ -6088,6 +6093,10 @@
     <string name="templates_no_report">ยังไม่มีการประเมินกฎนี้</string>
     <string name="templates_no_runner">คุณยังไม่มีเอนเคลฟสำหรับเรียกใช้โปรแกรมนี้</string>
     <string name="templates_not_useful">ไม่มีประโยชน์</string>
+    <string name="templates_opened">เปิดใน %1$d จาก %2$d รอบการทำงาน</string>
+    <string name="templates_opened_clearer">คำอธิบายที่ชัดเจนขึ้นอาจช่วยได้มากกว่า</string>
+    <string name="templates_opened_gain">ในรอบที่เปิดทักษะนี้: %1$s จุดเปอร์เซ็นต์</string>
+    <string name="templates_opened_gain_note">โมเดลเป็นผู้เลือกรอบเหล่านี้ ตัวเลขนี้จึงไม่ใช้ตัดสินอะไร</string>
     <string name="templates_over">เกินขีดจำกัด</string>
     <string name="templates_parked">สาขาของงานนี้รอให้คุณอ่าน: โปรแกรมหรือไฟล์มีการเปลี่ยนแปลงในระหว่างนั้น</string>
     <string name="templates_pass_all">ผ่านทุกครั้งที่ทำงานใน %1$s ของงานทั้งหมด</string>
@@ -6097,21 +6106,40 @@
     <string name="templates_per_pass">ต่องานที่แก้ได้</string>
     <string name="templates_proposal">สำหรับตรวจทานเท่านั้น</string>
     <string name="templates_proposal_only">โปรแกรมเปลี่ยนไปหลังจากนั้น อัปเดตนี้จึงเป็นข้อเสนอสำหรับอ่าน ติดตั้งไม่ได้</string>
+    <string name="templates_rarely_opened">แทบไม่ถูกเปิด: ยังไม่ได้ตัดสินเนื้อหา</string>
     <string name="templates_record">จาก %2$s รายการล่าสุด แก้ไขและรวมแล้ว %1$s ไม่มีประโยชน์ %3$s</string>
     <string name="templates_removes_rule">นำกฎออก</string>
+    <string name="templates_removes_skill">นำทักษะออก</string>
     <string name="templates_repo_draft">ร่าง: สิ่งที่คลังนี้ต้องการ</string>
     <string name="templates_resume">ทำต่อ</string>
     <string name="templates_runner_reviewer">ผู้ตรวจสอบ %1$s</string>
     <string name="templates_runs">จำนวนการทำงานที่วัด</string>
     <string name="templates_signed">จาก URnetwork ลงนามพร้อมรุ่นนี้</string>
+    <string name="templates_skill_wordings">เมื่อมีและไม่มีทักษะ</string>
     <string name="templates_spread">ความแตกต่างของถ้อยคำ</string>
     <string name="templates_tasks">งาน</string>
+    <string name="templates_teach">สอนไลบรารีนี้ให้เอเจนต์ของคุณ</string>
+    <string name="templates_teach_add">เพิ่มงานของคุณเองใน %1$s</string>
+    <string name="templates_teach_asks">ระบบจะถามคุณหนึ่งครั้งก่อนใช้จ่ายเกิน %1$s</string>
+    <string name="templates_teach_cost">ประมาณ %1$s สำหรับ %2$d รอบ</string>
+    <string name="templates_teach_few">จะเหลืองานสำหรับวัดผลเพียง %1$d งาน แต่ต้องใช้ %2$d งาน จะไม่มีการทำงานหรือค่าใช้จ่ายใด ๆ</string>
+    <string name="templates_teach_has_skill">คลังนี้มีทักษะสำหรับไลบรารีนี้อยู่แล้ว ให้วัดทักษะนั้น</string>
+    <string name="templates_teach_library">ไลบรารี คำสั่ง หรือเครื่องมือภายใน</string>
+    <string name="templates_teach_line">เอเจนต์ของคุณจะลองทำโดยไม่มีตัวช่วยก่อน จากนั้นโมเดลจะเขียนทักษะหนึ่งรายการจากซอร์สของไลบรารีและรอบที่ล้มเหลว แล้ววัดผลกับงานอื่นที่เหลือ</string>
+    <string name="templates_teach_model">เลือกโมเดลที่จะเขียนทักษะ</string>
+    <string name="templates_teach_not_needed">เอเจนต์ของคุณทำได้โดยไม่ต้องมีทักษะ จึงไม่ได้เขียนทักษะขึ้น</string>
+    <string name="templates_teach_not_used">คลังนี้ไม่ได้ใช้ไลบรารีนี้</string>
+    <string name="templates_teach_proposal">หากช่วยได้ คำขอดึงจะเพิ่มทักษะและรอการตัดสินใจของคุณ</string>
+    <string name="templates_teach_split">เขียนจาก %1$d งาน วัดผลกับ %2$d งาน</string>
+    <string name="templates_teach_tasks">%1$d งานจากคำขอดึงที่ผสานแล้วซึ่งใช้ไลบรารีนี้ และ %2$d งานของคุณเอง</string>
     <string name="templates_unavailable">ไม่พร้อมใช้งาน</string>
     <string name="templates_unsupported">ไม่รองรับ</string>
     <string name="templates_verdict_none">ไม่พบความแตกต่าง: อาจช่วยหรือส่งผลเสียได้ถึง %1$d จุดเปอร์เซ็นต์</string>
     <string name="templates_verdict_points">%1$s: %2$s จุดเปอร์เซ็นต์</string>
+    <string name="templates_with_skill">เมื่อมีทักษะ</string>
     <string name="templates_within">อยู่ในขีดจำกัด</string>
     <string name="templates_without_rule">เมื่อไม่มีกฎ</string>
+    <string name="templates_without_skill">เมื่อไม่มีทักษะ</string>
     <string name="templates_wordings">เมื่อมีและไม่มีกฎ</string>
     <string name="test_animation">ทดสอบแอนิเมชัน</string>
     <string name="thanks_for_building_the_new_internet_with_us">ขอบคุณที่ช่วยกันสร้างอินเทอร์เน็ตใหม่กับเรา</string>
@@ -6822,6 +6850,9 @@
     </plurals>
     <plurals name="team_roles_rule_count">
         <item quantity="other">%1$d กฎ</item>
+    </plurals>
+    <plurals name="templates_opened_not_known">
+        <item quantity="other">%1$d รอบไม่มีบันทึก</item>
     </plurals>
     <plurals name="top200_claim_done_body">
         <item quantity="other">มีอุปกรณ์ %1$d เครื่องอยู่ในที่นี้</item>

@@ -6043,8 +6043,10 @@
     <string name="team_webhook_remove_effect">审计日志将不再发送到那里。</string>
     <string name="team_webhooks">Webhook</string>
     <string name="templates">模板</string>
+    <string name="templates_adds_skill">添加该技能</string>
     <string name="templates_agents">草稿：智能体的工作方式</string>
     <string name="templates_all_instructions">阅读全部指令</string>
+    <string name="templates_always_read">始终会读取</string>
     <string name="templates_baseline">基线</string>
     <string name="templates_beside">单独提议</string>
     <string name="templates_branch">分支</string>
@@ -6055,6 +6057,8 @@
     <string name="templates_costs">成本更高但没有收益</string>
     <string name="templates_create_enclave">正在创建飞地</string>
     <string name="templates_draft_cost">每次运行的额外费用</string>
+    <string name="templates_draft_description">草稿：其描述</string>
+    <string name="templates_draft_dropped">未测量：草稿中的某个命令在此处会失败。</string>
     <string name="templates_draft_hint">选择前沿模型来起草规则修改建议。</string>
     <string name="templates_draft_pull">已为此问题打开一个草稿拉取请求</string>
     <string name="templates_draft_settings">只更改草稿设置。计划保持不变，现在不会运行任何任务。</string>
@@ -6075,6 +6079,7 @@
     <string name="templates_kept">保持原样</string>
     <string name="templates_languages">语言</string>
     <string name="templates_margin">预设边界</string>
+    <string name="templates_measure">测量规则和技能</string>
     <string name="templates_measured">测量所用任务</string>
     <string name="templates_merged">已合并</string>
     <string name="templates_minimum">可检测的最小效应</string>
@@ -6088,6 +6093,10 @@
     <string name="templates_no_report">此规则尚无评估</string>
     <string name="templates_no_runner">你还没有可以运行它的飞地。</string>
     <string name="templates_not_useful">没有帮助</string>
+    <string name="templates_opened">在 %2$d 次运行中有 %1$d 次打开</string>
+    <string name="templates_opened_clearer">更清晰的描述可能更有帮助</string>
+    <string name="templates_opened_gain">在打开它的运行中：%1$s 个百分点</string>
+    <string name="templates_opened_gain_note">这些运行由模型自行选择，因此该数字不作为判断依据。</string>
     <string name="templates_over">超出上限</string>
     <string name="templates_parked">它的分支在等待你阅读：期间程序或某个文件发生了更改。</string>
     <string name="templates_pass_all">在 %1$s 的任务中，每次运行都通过</string>
@@ -6097,21 +6106,40 @@
     <string name="templates_per_pass">每个已解决任务</string>
     <string name="templates_proposal">仅供审核</string>
     <string name="templates_proposal_only">此后程序已被更改，因此此更新只是供你阅读的提议，无法安装。</string>
+    <string name="templates_rarely_opened">很少被打开：未评判其内容</string>
     <string name="templates_record">最近 %2$s 个中有 %1$s 个已修复并合并，%3$s 个没有帮助</string>
     <string name="templates_removes_rule">移除该规则</string>
+    <string name="templates_removes_skill">移除该技能</string>
     <string name="templates_repo_draft">草稿：此仓库的需求</string>
     <string name="templates_resume">恢复</string>
     <string name="templates_runner_reviewer">审核者 %1$s</string>
     <string name="templates_runs">测量的运行次数</string>
     <string name="templates_signed">由 URnetwork 提供，随此版本一起签名</string>
+    <string name="templates_skill_wordings">有该技能与没有该技能</string>
     <string name="templates_spread">措辞间的差异</string>
     <string name="templates_tasks">任务</string>
+    <string name="templates_teach">教你的智能体使用这个库</string>
+    <string name="templates_teach_add">在 %1$s 中添加你自己的任务。</string>
+    <string name="templates_teach_asks">支出超过 %1$s 前会询问你一次。</string>
+    <string name="templates_teach_cost">%2$d 次运行约 %1$s</string>
+    <string name="templates_teach_few">只剩 %1$d 个任务可用于测量，而需要 %2$d 个。不会运行任何内容，也不会产生费用。</string>
+    <string name="templates_teach_has_skill">仓库中已有针对它的技能。请测量该技能。</string>
+    <string name="templates_teach_library">库、命令或内部工具</string>
+    <string name="templates_teach_line">你的智能体先在没有帮助的情况下尝试。然后由模型根据该库的源代码和失败的运行编写一项技能，并在其余任务上测量。</string>
+    <string name="templates_teach_model">选择编写技能的模型。</string>
+    <string name="templates_teach_not_needed">你的智能体没有技能也能完成，因此未编写技能。</string>
+    <string name="templates_teach_not_used">此仓库未使用它。</string>
+    <string name="templates_teach_proposal">如果有帮助，会由拉取请求添加该技能并等待你处理。</string>
+    <string name="templates_teach_split">根据 %1$d 个任务编写，在 %2$d 个任务上测量</string>
+    <string name="templates_teach_tasks">%1$d 个任务来自使用它的已合并拉取请求，%2$d 个由你添加</string>
     <string name="templates_unavailable">不可用</string>
     <string name="templates_unsupported">不支持</string>
     <string name="templates_verdict_none">无可检测的差异：它可能有帮助，也可能有害，幅度最多 %1$d 个百分点</string>
     <string name="templates_verdict_points">%1$s：%2$s 个百分点</string>
+    <string name="templates_with_skill">有该技能时</string>
     <string name="templates_within">未超出上限</string>
     <string name="templates_without_rule">没有该规则时</string>
+    <string name="templates_without_skill">没有该技能时</string>
     <string name="templates_wordings">有该规则与没有该规则</string>
     <string name="test_animation">测试动画</string>
     <string name="thanks_for_building_the_new_internet_with_us">感谢您与我们一起构建新互联网</string>
@@ -6822,6 +6850,9 @@
     </plurals>
     <plurals name="team_roles_rule_count">
         <item quantity="other">%1$d 条规则</item>
+    </plurals>
+    <plurals name="templates_opened_not_known">
+        <item quantity="other">%1$d 次运行没有留下记录</item>
     </plurals>
     <plurals name="top200_claim_done_body">
         <item quantity="other">其中有 %1$d 台设备。</item>

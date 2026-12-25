@@ -11,7 +11,9 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBlock
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -20,6 +22,7 @@ import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
@@ -37,6 +40,8 @@ internal interface TemplatesActions {
     fun refresh() = Unit
     fun choose(key: String) = Unit
     fun repository(text: String) = Unit
+    fun teach(on: Boolean) = Unit
+    fun library(text: String) = Unit
     fun every(id: String) = Unit
     fun time(hour: Int, minute: Int) = Unit
     fun day(day: String, on: Boolean) = Unit
@@ -135,6 +140,8 @@ private class TemplatesText(
     val costs: String,
     val instructions: String,
     val each: String,
+    val teach: String,
+    val teachLine: String,
 )
 
 @Composable
@@ -148,6 +155,8 @@ private fun templatesText() = TemplatesText(
     costs = stringResource(R.string.programs_budget),
     instructions = stringResource(R.string.agent_prefs_instructions),
     each = stringResource(R.string.programs_template),
+    teach = stringResource(R.string.templates_teach),
+    teachLine = stringResource(R.string.templates_teach_line),
 )
 
 @Composable
@@ -174,9 +183,23 @@ private fun KitColumnScope.about(template: Template, changeId: String, text: Tem
 
 private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions) {
     if (form.changeId == Sdk.SidecarTemplateInstall) {
+        if (form.template?.canTeach == true) {
+            block("teach") {
+                KitChoice(
+                    options = listOf(KitOption(false, stringResource(R.string.templates_measure)), KitOption(true, stringResource(R.string.templates_teach))),
+                    selected = form.teach,
+                    onSelect = actions::teach,
+                )
+            }
+            if (form.teach) note(text.teachLine, key = "teach-line")
+        }
         block("repository") { FormField(stringResource(R.string.programs_repository), form.repository, actions::repository) }
+        if (form.teach) block("library") { FormField(stringResource(R.string.templates_teach_library), form.library, actions::library) }
     } else {
-        group("repository") { KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(form.repository))) }
+        group("repository") {
+            KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(form.repository)))
+            if (form.teach) KitRow(title = stringResource(R.string.templates_teach_library), end = KitEnd.Value(untrusted(form.library)))
+        }
     }
     val time = form.time
     if (time != null && form.changeId != Sdk.SidecarTemplateDrafts) {
@@ -194,8 +217,8 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
         group("drafts") {
             KitRow(
                 title = stringResource(R.string.templates_drafts),
-                supporting = stringResource(R.string.templates_draft_hint),
-                end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { stringResource(R.string.off) }),
+                supporting = stringResource(if (form.needsDraftModel) R.string.templates_teach_model else R.string.templates_draft_hint),
+                end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { if (form.teach) "" else stringResource(R.string.off) }),
                 onClick = { actions.draftModel(0) },
             )
         }
@@ -205,7 +228,14 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
 
 // all of what it will do: what stops it first, then what is accepted by itself, then each part whole
 private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: ReviewUi, text: TemplatesText, actions: TemplatesActions) {
-    if (plan.blockedId.isNotEmpty()) block("blocked") { KitMessage(blockedWords(plan)) }
+    if (plan.blockedId.isNotEmpty()) {
+        block("blocked", KitBlock.Note) {
+            KitMessage(blockedWords(plan))
+            if (plan.blockedId == Sdk.SidecarTemplateTeachTooFew) {
+                KitNote(stringResource(R.string.templates_teach_add, untrusted(plan.teach?.ownTasksPath.orEmpty())))
+            }
+        }
+    }
     group("what") {
         SentenceRow(untrusted(plan.repository), plan.base)
         if (plan.previous.isNotEmpty()) {
@@ -219,6 +249,10 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
             ),
             end = KitEnd.Value(plan.languages.joinToString()),
         )
+    }
+    plan.teach?.let {
+        title(text.teach)
+        group("teach") { TeachRows(it, tooFew = plan.blockedId == Sdk.SidecarTemplateTeachTooFew) }
     }
     reviewAsks(review, actions::refresh, actions::accept)
     if (changeId != Sdk.SidecarTemplateDrafts) {
@@ -265,6 +299,23 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
     }
     title(text.costs)
     group("costs") { CostRows(plan, review, actions) }
+}
+
+/** The library, the tasks it learns from and is measured on, what that costs, and the files it would propose; the last two not where too few tasks stop it. */
+@Composable
+private fun TeachRows(teach: TeachPlan, tooFew: Boolean) {
+    val locale = LocalConfiguration.current.locales[0]
+    SentenceRow(
+        untrusted(teach.library),
+        stringResource(R.string.templates_teach_tasks, teach.minedCount, teach.ownCount) + "\n" +
+            stringResource(R.string.templates_teach_split, teach.draftedFromCount, teach.measuredOnCount),
+    )
+    if (tooFew) return
+    SentenceRow(
+        stringResource(R.string.templates_teach_cost, kitMoney(teach.costNanoUsd, KitMoney.Exact, locale), teach.runCount),
+        if (teach.asksOverNanoUsd <= 0) null else stringResource(R.string.templates_teach_asks, kitMoney(teach.asksOverNanoUsd, KitMoney.Exact, locale)),
+    )
+    SentenceRow(stringResource(R.string.templates_teach_proposal), teach.skillPaths.joinToString("\n") { untrusted(it) })
 }
 
 /** Every amount the approval allows, and what comes on top of nothing the person saw. */
@@ -363,6 +414,9 @@ private fun blockedWords(plan: TemplatePlan): String = when (plan.blockedId) {
     Sdk.SidecarTemplateMissingPins -> stringResource(R.string.templates_missing_pins) + ": " + plan.missingPins.joinToString()
     Sdk.SidecarTemplateNoRunner -> stringResource(R.string.templates_no_runner)
     Sdk.SidecarTemplateNoModel -> stringResource(R.string.templates_no_model)
+    Sdk.SidecarTemplateTeachTooFew -> stringResource(R.string.templates_teach_few, plan.teach?.measuredOnCount ?: 0, plan.teach?.neededCount ?: 0)
+    Sdk.SidecarTemplateTeachNotUsed -> stringResource(R.string.templates_teach_not_used)
+    Sdk.SidecarTemplateTeachHasSkill -> stringResource(R.string.templates_teach_has_skill)
     else -> stringResource(R.string.templates_unavailable)
 }
 

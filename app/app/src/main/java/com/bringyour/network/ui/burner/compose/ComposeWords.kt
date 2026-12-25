@@ -26,6 +26,8 @@ internal fun sendLine(line: ComposeLine): Pair<String, KitTone> {
             stringResource(R.string.burner_check_too_large, domain, sizeText(line.cap), sizeText(line.size)) to KitTone.Danger
         Sdk.SidecarMailSendLineMaybeLarge ->
             stringResource(R.string.burner_check_maybe_large, domain, sizeText(line.cap), sizeText(line.size)) to KitTone.Caution
+        Sdk.SidecarMailSendLineUpload ->
+            stringResource(R.string.burner_check_upload, domain, sizeText(line.size)) to KitTone.Neutral
         else ->
             stringResource(R.string.burner_check_slow, domain, delayText(line.delayHourCount, line.delayMinuteCount)) to KitTone.Neutral
     }
@@ -37,7 +39,11 @@ internal fun outcomeLine(row: SentDomain): Pair<String, KitTone> {
     val domain = pageAddress(row.domain)
     return when (row.outcome) {
         Sdk.SidecarMailOutcomeSent -> stringResource(R.string.burner_state_sent) to KitTone.Good
-        Sdk.SidecarMailOutcomeQueuedHere -> stringResource(R.string.burner_outcome_queued_here) to KitTone.Caution
+        Sdk.SidecarMailOutcomeQueuedHere -> if (row.size == null) {
+            stringResource(R.string.burner_outcome_queued_here) to KitTone.Caution
+        } else {
+            stringResource(R.string.burner_outcome_queued_here_size, sizeText(row.size)) to KitTone.Caution
+        }
         Sdk.SidecarMailOutcomeQueued -> stringResource(R.string.burner_outcome_queued) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueuedNeedsComputer -> stringResource(R.string.burner_outcome_queued_needs_computer) to KitTone.Caution
         Sdk.SidecarMailOutcomeQueuedUnknown -> stringResource(R.string.burner_outcome_queued_unknown) to KitTone.Caution

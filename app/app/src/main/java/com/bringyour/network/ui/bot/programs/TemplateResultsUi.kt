@@ -84,8 +84,9 @@ internal data class ResultFastTests(
 internal data class ResultReport(
     val path: String,
     val sha256: String,
-    val effect: ResultEffect,
-    // without the rule first, then with it, then its other wordings
+    // null where nothing was measured: a taught library that needed no skill, or whose drafts were dropped
+    val effect: ResultEffect?,
+    // without the rule or skill first, then with it, then its other wordings
     val scores: List<ResultScore>,
     val model: String,
     val cli: String,
@@ -94,6 +95,24 @@ internal data class ResultReport(
     val totalRunCount: Long,
     val removal: ProgramPull?,
     val drafts: List<ResultDraft>,
+    // the skill's name, "" for a rule file, which is always read
+    val skill: String = "",
+    val alwaysRead: Boolean = false,
+    val droppedDraftCount: Int = 0,
+    // null where the repository's own rules or skills were measured
+    val taught: ResultTaught? = null,
+)
+
+/** A skill that was written for a library, and what became of it. */
+@Immutable
+internal data class ResultTaught(
+    val library: String,
+    // an Sdk.SidecarTemplateTeach* value: measured, not needed or dropped
+    val stateId: String,
+    val draftedFrom: List<String>,
+    val skillLines: List<DiffLine>,
+    // the pull request that adds it, which waits for the person
+    val addition: ProgramPull?,
 )
 
 /** A difference between the same tasks with a rule and without it. */
@@ -108,6 +127,8 @@ internal data class ResultEffect(
     val wordingSpread: Double,
     val margin: Double,
     val minimumPoints: Int,
+    // it helps, but was opened in under half its runs
+    val clearerDescription: Boolean = false,
 )
 
 @Immutable
@@ -117,14 +138,21 @@ internal data class ResultScore(
     val passAll: Double,
     // null where no run passed
     val perPass: ResultPerPass?,
+    // null for a rule file and for the runs without the skill
+    val openings: ResultOpenings? = null,
 )
+
+/** In how many of its runs a skill was opened; the runs it isn't known of are no part of the rate. */
+@Immutable
+internal data class ResultOpenings(val opened: Int, val known: Int, val notKnown: Int, val gainPoints: Int?)
 
 @Immutable
 internal data class ResultPerPass(val nanoUsd: Long, val minutes: Double)
 
 @Immutable
 internal data class ResultDraft(
-    val forAgents: Boolean,
+    // an Sdk.SidecarTemplateDraft* value: how the agents work, what the repository needs, or a skill's description
+    val kindId: String,
     val model: String,
     val effect: ResultEffect,
     val before: ResultScore,
@@ -181,7 +209,7 @@ private fun SidecarTemplateFinding.toUi() = ResultFinding(key, rule, place, mess
 private fun SidecarTemplateReport.toUi() = ResultReport(
     path = path,
     sha256 = sha256,
-    effect = effect.toUi(),
+    effect = effect?.toUi(),
     scores = sdkValues(scores.len(), scores::get, SidecarTemplateScore::toUi),
     model = model,
     cli = cli,
@@ -190,6 +218,12 @@ private fun SidecarTemplateReport.toUi() = ResultReport(
     totalRunCount = totalRunCount,
     removal = removal?.toUi(),
     drafts = sdkValues(drafts.len(), drafts::get, SidecarTemplateDraft::toUi),
+    skill = skill,
+    alwaysRead = alwaysRead,
+    droppedDraftCount = droppedDraftCount.toInt(),
+    taught = if (library.isEmpty()) null else {
+        ResultTaught(library, teachStateId, draftedFrom?.strings().orEmpty(), skillLines?.toUi().orEmpty(), addition?.toUi())
+    },
 )
 
 private fun SidecarTemplateEffect.toUi() = ResultEffect(
@@ -201,12 +235,21 @@ private fun SidecarTemplateEffect.toUi() = ResultEffect(
     wordingSpread = wordingSpread,
     margin = margin,
     minimumPoints = minimumPoints.toInt(),
+    clearerDescription = clearerDescription,
 )
 
-private fun SidecarTemplateScore.toUi() = ResultScore(text, pass, passAll, if (hasPerPass) ResultPerPass(nanoUsdPerPass, minutesPerPass) else null)
+private fun SidecarTemplateScore.toUi() = ResultScore(
+    text = text,
+    pass = pass,
+    passAll = passAll,
+    perPass = if (hasPerPass) ResultPerPass(nanoUsdPerPass, minutesPerPass) else null,
+    openings = openings?.let {
+        ResultOpenings(it.openedCount.toInt(), it.knownCount.toInt(), it.notKnownCount.toInt(), if (it.hasGain) it.gainPoints.toInt() else null)
+    },
+)
 
 private fun SidecarTemplateDraft.toUi() = ResultDraft(
-    forAgents = forAgents,
+    kindId = kindId,
     model = model,
     effect = effect.toUi(),
     before = before.toUi(),
