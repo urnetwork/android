@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
@@ -165,6 +166,9 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
     var open by rememberSaveable { mutableStateOf("") }
     var erasing by rememberSaveable { mutableStateOf("") }
     val held = ui?.counts.orEmpty().sumOf { it.second }
+    // one that is set stays to be cleared, however few are left
+    val canSearch = ui != null && (12 < held || 0 < held && (ui.query.isNotEmpty() || ui.kindId.isNotEmpty()))
+    KitSearchAgain(ui?.query.takeIf { canSearch }, { typed.text }) { actions.search(ui?.kindId.orEmpty(), it) }
     KitScreen(
         title = stringResource(R.string.amp_memory),
         onBack = onBack,
@@ -191,8 +195,8 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
                     }
                 }
                 problem?.let { note(it, key = "problem") }
-                if (ui != null && 12 < held) {
-                    if (1 < counts.size) {
+                if (ui != null && canSearch) {
+                    if (1 < counts.size || ui.kindId.isNotEmpty()) {
                         counts(counts, if (ui.kindId.isEmpty()) emptySet() else setOf(ui.kindId)) { kind ->
                             actions.search(if (kind == ui.kindId) "" else kind, typed.text)
                         }

@@ -29,6 +29,7 @@ import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
@@ -120,6 +121,7 @@ internal fun LastingApprovalsFrame(
         failed = stringResource(R.string.approvals_failed),
     )
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
+    KitSearchAgain(ui?.query?.takeIf { ui.large }, { query.text }, actions::search)
     val folds = rememberKitFolds((ui?.count ?: 0).toInt())
     val text = lastingText(ui)
     val selectedKey = ui?.selected?.key
