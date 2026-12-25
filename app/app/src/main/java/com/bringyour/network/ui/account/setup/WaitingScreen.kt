@@ -51,8 +51,8 @@ internal interface WaitingActions {
 }
 
 @Composable
-internal fun WaitingScreen(viewModel: WaitingViewModel, onTakeBack: () -> Unit, onBack: () -> Unit) {
-    WaitingFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel, onTakeBack, onBack)
+internal fun WaitingScreen(viewModel: WaitingViewModel, onTakeBack: () -> Unit, onAsk: () -> Unit, onBack: () -> Unit) {
+    WaitingFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel, onTakeBack, onAsk, onBack)
 }
 
 /** The page in its frame: who lets this device in, the number they compare, and the person's own way in by their recovery code. */
@@ -63,6 +63,7 @@ internal fun WaitingFrame(
     code: TypedCode,
     actions: WaitingActions,
     onTakeBack: () -> Unit = {},
+    onAsk: () -> Unit = {},
     onBack: () -> Unit,
 ) {
     // it runs: back to the page that waited for it
@@ -80,6 +81,10 @@ internal fun WaitingFrame(
         KitColumn {
             read(read.shown, words, onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, code, actions, opened) { opened = true }
+                // whoever was invited to a Team and has the invitation asks its sender (TM2)
+                if (ui?.stateId == Sdk.SidecarWaitingToBeLetIn && ui.byId == Sdk.SidecarWaitingByAdmin) {
+                    block("ask") { KitButton(KitAction(stringResource(R.string.team_ask), onClick = onAsk), KitWeight.Text) }
+                }
                 if (ui?.hasOldDevice == true) {
                     block("old") { KitButton(KitAction(stringResource(R.string.take_back_title), onClick = onTakeBack), KitWeight.Text) }
                 }

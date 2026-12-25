@@ -130,6 +130,7 @@ import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
 import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
+import com.bringyour.network.ui.account.team.TeamAskScreen
 import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
 import com.bringyour.network.ui.api_error.ApiErrorScreen
@@ -664,13 +665,31 @@ private fun MainNavHostContent(
     // an invitation to a Team, opened from its link: the page that joins takes it, once (TM2)
     val teamInvite by TeamInviteLinks.waiting.collectAsState()
     LaunchedEffect(teamInvite) {
-        if (teamInvite == null || navController.currentDestination?.hasRoute<Route.TeamJoin>() == true) {
+        val shown = navController.currentDestination
+        // either page takes the invitation into its own field
+        if (teamInvite == null || shown?.hasRoute<Route.TeamJoin>() == true || shown?.hasRoute<Route.TeamAsk>() == true) {
             return@LaunchedEffect
         }
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
         }
+    }
+
+    val openTeamAsk = {
+        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+        navController.navigate(Route.TeamAsk) {
+            launchSingleTop = true
+        }
+    }
+
+    // whoever joined a Team here and opened it: this device asks to be let in with the same invitation (TM2)
+    val teamJoinedWith by TeamInviteLinks.joinedWith.collectAsState()
+    LaunchedEffect(teamJoinedWith, sidecarShell) {
+        if (teamJoinedWith == null || !sidecarShell || navController.currentDestination?.hasRoute<Route.TeamAsk>() == true) {
+            return@LaunchedEffect
+        }
+        openTeamAsk()
     }
 
     // a link to one of the app's sections (Q-UI-34), once it is known which
@@ -1373,6 +1392,7 @@ private fun MainNavHostContent(
                                         openFeedbackSurvey()
                                     }
                                 },
+                                openTeamAsk = openTeamAsk,
                             )
                             }
                             }
@@ -1694,6 +1714,8 @@ fun MainNavContent(
     openFeedbackSurvey: () -> Unit = {},
     // the support channel, for Account › Beta's Send feedback
     openSupport: () -> Unit = {},
+    // a Team's page on which this device asks to be let in (TM2)
+    openTeamAsk: () -> Unit = {},
     accountViewModel: AccountViewModel = hiltViewModel<AccountViewModel>(),
     profileViewModel: ProfileViewModel = hiltViewModel<ProfileViewModel>(),
     accountPointsViewModel: AccountPointsViewModel = hiltViewModel<AccountPointsViewModel>(),
@@ -2167,6 +2189,7 @@ fun MainNavContent(
                     WaitingScreen(
                         viewModel = hiltViewModel(),
                         onTakeBack = { navController.navigate(Route.TakeBack()) { launchSingleTop = true } },
+                        onAsk = openTeamAsk,
                         onBack = { navController.popBackStack() },
                     )
                 } else {
@@ -2681,6 +2704,8 @@ fun MainNavContent(
                         onBack = { if (shows()) navController.popBackStack() },
                         onOpenDevices = { if (shows()) navController.navigate(Route.ManageDevices) },
                         onJoin = { if (shows()) navController.navigate(Route.TeamJoin) },
+                        onAsk = { if (shows()) navController.navigate(Route.TeamAsk) },
+                        onOpenApprovals = { if (shows()) navController.navigate(Route.PendingApprovals) },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -2691,6 +2716,18 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.TeamAsk>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    // it leaves by itself where the Sidecar's pages close, once
+                    TeamAskScreen(
+                        viewModel = hiltViewModel(entry),
+                        onBack = { if (navController.currentBackStackEntry === entry) navController.popBackStack() },
+                    )
                 }
                 composable<Route.DeviceApproval>(
                     enterTransition = NavigationAnimations.enterTransition(),
