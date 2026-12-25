@@ -78,6 +78,8 @@ internal data class BlockedUi(
     val canSearch: Boolean = false,
     // an Sdk.SidecarMailBlockedFilter*
     val filter: String = "",
+    // what the person's rules decided
+    val ruleCount: Int = 0,
 )
 
 @Immutable
@@ -93,6 +95,13 @@ internal data class BlockedRow(
     val subscribeUrl: String = "",
     val canUnblock: Boolean = false,
     val changeTo: String = "",
+    // the rule that left the list, "" for the person's own decision
+    val ruleId: String = "",
+    // the list's own page joins it again
+    val canSubscribe: Boolean = false,
+    // the rules can be told to keep it from now on, and were
+    val canKeep: Boolean = false,
+    val kept: Boolean = false,
     val task: MailTask = MailTask(),
 ) : KitRowValue {
     override fun toString() = "BlockedRow"
@@ -166,6 +175,7 @@ internal fun blockedController(controller: SidecarMailBlockedViewController) =
             more = kitMore(snapshot.list.hasOlder, snapshot.list.older),
             canSearch = snapshot.canSearch,
             filter = snapshot.filter,
+            ruleCount = snapshot.ruleCount.toInt(),
         )
     }
 
@@ -180,5 +190,9 @@ private fun blockedRow(row: SidecarMailBlocked) = BlockedRow(
     subscribeUrl = row.subscribeUrl,
     canUnblock = row.canUnblock,
     changeTo = row.changeTo,
+    ruleId = row.ruleId,
+    canSubscribe = row.canSubscribe,
+    canKeep = row.canKeep,
+    kept = row.kept,
     task = row.task?.toUi() ?: MailTask(),
 )

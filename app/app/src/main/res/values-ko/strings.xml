@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">승인하면 이 푸시가 Git 서버에 한 번 전송됩니다.</string>
     <string name="approval_note_does_push_again">이 세션은 전에도 똑같은 푸시를 요청했습니다.</string>
     <string name="approval_note_does_raise_budget">이후에는 새 예산까지 쓸 수 있습니다.</string>
+    <string name="approval_note_does_recover_owner">소유자나 이 사람의 다른 기기가 중지하지 않으면 복구가 시작된 지 3일 후에 새 기기가 접근하게 됩니다.</string>
+    <string name="approval_note_does_recover_signed">소유자나 관리자가 중지하지 않으면 3일이 지나고 필요한 수의 관리자가 서명했을 때 새 기기가 접근하게 됩니다.</string>
     <string name="approval_note_does_replace_commits">이 푸시는 Git 서버에 지금 있는 커밋을 대체합니다.</string>
     <string name="approval_note_does_schedule">프로그램이 바뀔 때까지, 여기에 적힌 한도 안에서 이 시간에 묻지 않고 실행됩니다.</string>
     <string name="approval_note_does_scheduled">프로그램 일정에 따라 여기서 승인이 필요합니다.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">이 앱에서 표시할 수 없는 변경</string>
     <string name="team_change_recovery">복구 키 사용</string>
     <string name="team_change_recovery_wait">복구 키로 서명했으므로, 관리자가 몇 명 서명하든 빨라도 3일 뒤에 적용됩니다. 그때까지는 관리자가 중단할 수 있습니다.</string>
+    <string name="team_change_recovery_wait_owner">소유자의 복구 코드로 서명되었으므로 다른 서명 없이 3일 후에 적용됩니다. 그때까지는 소유자나 이 사람의 다른 기기만 중지할 수 있습니다.</string>
     <string name="team_change_role">역할</string>
     <string name="team_change_role_rights">역할의 관리 권한</string>
     <string name="team_change_roles">역할 변경</string>

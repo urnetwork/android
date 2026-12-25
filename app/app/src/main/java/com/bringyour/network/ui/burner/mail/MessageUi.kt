@@ -40,6 +40,8 @@ internal data class MessageUi(
     val unsubscribe: String = "",
     val canUnsubscribe: Boolean = false,
     val unsubscribeErrorId: String = "",
+    // the rule that left the list with this message, "" for none
+    val unsubscribedRuleId: String = "",
     val notice: MailNotice? = null,
 )
 
@@ -145,6 +147,7 @@ internal fun messageController(controller: SidecarMailMessageViewController) =
             unsubscribe = snapshot.unsubscribe.state,
             canUnsubscribe = snapshot.unsubscribe.canSend,
             unsubscribeErrorId = snapshot.unsubscribe.errorId,
+            unsubscribedRuleId = snapshot.unsubscribedRuleId,
             notice = snapshot.notice?.toUi(),
         )
     }

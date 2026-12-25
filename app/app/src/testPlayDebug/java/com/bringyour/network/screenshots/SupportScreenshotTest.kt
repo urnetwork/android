@@ -14,6 +14,7 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.shell.ShellBar
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.ShellUpdateLine
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.support.SupportActions
 import com.bringyour.network.ui.support.SupportAgents
@@ -62,6 +63,15 @@ class SupportScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun migrationBarExpanded() = drawBar("shell-expanded")
+
+    /** Over it, and over every tab, that the network needs a newer version (decision 1264). */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun updateRequired() = drawBar("shell-update-compact", updateRequired = true)
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun updateRequiredLargeTextRtl() = drawBar("shell-update-large-rtl", updateRequired = true)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -172,10 +182,11 @@ class SupportScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private fun drawBar(name: String) {
+    private fun drawBar(name: String, updateRequired: Boolean = false) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) {
                 Column {
+                    ShellUpdateLine(updateRequired) {}
                     ShellBarLine(bar) {}
                     Support(conversation, "")
                 }

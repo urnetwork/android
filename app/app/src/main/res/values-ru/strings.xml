@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">После одобрения этот push будет один раз отправлен на сервер Git.</string>
     <string name="approval_note_does_push_again">Этот сеанс уже просил ровно такой же push.</string>
     <string name="approval_note_does_raise_budget">После этого можно будет потратить сумму до нового бюджета.</string>
+    <string name="approval_note_does_recover_owner">Новое устройство получит доступ через три дня после начала восстановления, если его не остановит владелец или другое устройство этого человека.</string>
+    <string name="approval_note_does_recover_signed">Новое устройство получит доступ, когда пройдут три дня и подпишет достаточно администраторов, если его не остановит владелец или администратор.</string>
     <string name="approval_note_does_replace_commits">Этот push заменяет коммиты, которые сейчас есть на сервере Git.</string>
     <string name="approval_note_does_schedule">Программа запускается в это время, не спрашивая вас, в указанных здесь пределах, пока не изменится.</string>
     <string name="approval_note_does_scheduled">Расписание программы требует здесь вашего одобрения.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">Изменение, которое это приложение не может показать</string>
     <string name="team_change_recovery">Ключом восстановления</string>
     <string name="team_change_recovery_wait">Подписано ключом восстановления, поэтому изменение вступит в силу не раньше чем через три дня после этого, сколько бы администраторов ни подписало. До тех пор администратор может его остановить.</string>
+    <string name="team_change_recovery_wait_owner">Изменение подписано кодом восстановления владельца, поэтому оно вступит в силу через три дня без других подписей. До этого остановить его может только владелец или другое устройство этого человека.</string>
     <string name="team_change_role">Роль</string>
     <string name="team_change_role_rights">Права роли</string>
     <string name="team_change_roles">Изменение ролей</string>

@@ -340,7 +340,8 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     // every row, as the sdk's settingsRows gives them. The picture has no Model providers: that row waits for the app's own list of them
     private val settingRows = listOf(
         Sdk.SidecarShellGroupApprovals to listOf(
-            Sdk.SidecarShellRowPendingApprovals, Sdk.SidecarShellRowAutomaticApprovals, Sdk.SidecarShellRowModelProviders,
+            Sdk.SidecarShellRowPendingApprovals, Sdk.SidecarShellRowAutomaticApprovals, Sdk.SidecarShellRowLastingApprovals,
+            Sdk.SidecarShellRowModelProviders,
         ),
         Sdk.SidecarShellGroupPrivacy to listOf(Sdk.SidecarShellRowPrivacy, Sdk.SidecarShellRowDisclosures),
         Sdk.SidecarShellGroupDevices to listOf(

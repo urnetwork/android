@@ -1,21 +1,16 @@
 package com.bringyour.network.ui.bot.balance
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -33,7 +28,6 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSkeleton
-import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -46,7 +40,7 @@ import com.bringyour.sdk.Sdk
 internal fun EnclaveLaunchBody(ui: PlansUi, launch: EnclaveLaunch, actions: PlanSheetActions) {
     when {
         launch.state == Sdk.SidecarComputeLaunchStarted -> Unit
-        launch.terms != null -> EnclaveReview(launch, launch.terms, actions)
+        launch.terms != null -> EnclaveReview(launch.terms)
         launch.read.body == KitBody.Skeleton -> KitSkeleton(3)
         launch.read.body != KitBody.Content && launch.sellers.isEmpty() -> {
             KitMessage(
@@ -72,13 +66,17 @@ private fun EnclaveChoice(ui: PlansUi, launch: EnclaveLaunch, actions: PlanSheet
             rows.forEach { enclave ->
                 KitRow(
                     title = enclave.name,
-                    supporting = if (enclave.reservedUntilMillis == 0L) null else {
-                        stringResource(
-                            R.string.compute_tier_reserved,
-                            planDate(enclave.reservedUntilMillis, locale),
-                            kitMoney(enclave.reserveLeftNanoUsd, KitMoney.Exact, locale),
-                        )
-                    },
+                    pill = tierPill(enclave.tierId),
+                    supporting = listOfNotNull(
+                        if (enclave.reservedUntilMillis == 0L) null else {
+                            stringResource(
+                                R.string.compute_tier_reserved,
+                                planDate(enclave.reservedUntilMillis, locale),
+                                kitMoney(enclave.reserveLeftNanoUsd, KitMoney.Exact, locale),
+                            )
+                        },
+                        if (enclave.tierOff) stringResource(R.string.model_tiers_enclave_off) else null,
+                    ).joinToString("\n"),
                     end = if (enclave.running) KitEnd.None else KitEnd.Choice(enclave.chosen),
                     selected = enclave.chosen,
                     onClick = if (enclave.running) null else ({ actions.chooseEnclave(if (enclave.chosen) "" else enclave.id) }),
@@ -156,19 +154,24 @@ private fun SellerLine(seller: SellerRow, indexer: Boolean, actions: PlanSheetAc
         stringResource(R.string.compute_tier_more, kitMoney(seller.moreNanoUsd, KitMoney.Exact, locale))
     }
     val claim = if (seller.regionClaim.isEmpty()) null else stringResource(R.string.compute_holder_claim, seller.regionClaim)
+    val off = if (seller.tierOff) stringResource(R.string.model_tiers_model_off) else null
     if (seller.cloud.isNotEmpty()) {
         KitRow(
             title = kitFacts(seller.label, seller.cloudHolder.ifEmpty { null }).orEmpty(),
-            supporting = kitFacts(hour, more, claim, stringResource(cloudWords(seller.cloudLine))),
+            pill = tierPill(seller.tierId),
+            supporting = kitFacts(hour, more, claim, stringResource(cloudWords(seller.cloudLine)), off),
             end = KitEnd.Go(),
+            enabled = !seller.tierOff,
             onClick = { actions.openCloud(indexer) },
         )
         return
     }
     KitRow(
         title = seller.name,
-        supporting = kitFacts(hour, more, claim, stringResource(holderWords(seller.provider))),
+        pill = tierPill(seller.tierId),
+        supporting = kitFacts(hour, more, claim, stringResource(holderWords(seller.provider)), off),
         end = KitEnd.Choice(seller.chosen),
+        enabled = !seller.tierOff,
         selected = seller.chosen,
         onClick = { actions.chooseSeller(seller.provider) },
     )
@@ -186,7 +189,7 @@ private fun holderWords(provider: String): Int =
 
 /** The terms the device answered. The button starts these and nothing else. */
 @Composable
-private fun EnclaveReview(launch: EnclaveLaunch, terms: EnclaveTerms, actions: PlanSheetActions) {
+private fun EnclaveReview(terms: EnclaveTerms) {
     val locale = planLocale()
     KitGroup {
         KitFacts(
@@ -195,7 +198,12 @@ private fun EnclaveReview(launch: EnclaveLaunch, terms: EnclaveTerms, actions: P
                 KitFact(stringResource(R.string.compute_launch_machine), terms.shape),
                 KitFact(
                     stringResource(R.string.compute_launch_sellers),
-                    kitFacts(terms.providerName, terms.label.ifEmpty { null }, if (terms.provider == CATHEDRAL) null else stringResource(R.string.models_holder)).orEmpty(),
+                    kitFacts(
+                        terms.providerName,
+                        terms.label.takeIf { it.isNotEmpty() && terms.tierId.isEmpty() },
+                        if (terms.provider == CATHEDRAL) null else stringResource(R.string.models_holder),
+                    ).orEmpty(),
+                    pill = tierPill(terms.tierId),
                 ),
                 KitFact(
                     stringResource(R.string.compute_launch_price),
@@ -209,28 +217,6 @@ private fun EnclaveReview(launch: EnclaveLaunch, terms: EnclaveTerms, actions: P
     // who could read what runs there is what the person decides by, so it is no quiet note
     DecisionLine(stringResource(holderWords(terms.provider)))
     if (terms.indexer && terms.provider != CATHEDRAL) DecisionLine(stringResource(R.string.compute_holder_indexer))
-    val disclosure = launch.disclosure ?: return
-    LaunchedEffect(disclosure.id, disclosure.version) { actions.disclosureShown(disclosure) }
-    KitGroup { DisclosureText(disclosure) }
-}
-
-/** The policy's disclosure whole: its question, what it says, what could be exposed and what stays private. Its edition goes to the record alone. */
-@Composable
-private fun DisclosureText(disclosure: EnclaveDisclosure) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
-        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
-    ) {
-        listOf(disclosure.asks, disclosure.summary).filter { it.isNotBlank() }.forEach { DecisionLine(it) }
-        if (disclosure.exposed.isNotEmpty()) {
-            KitSectionTitle(stringResource(R.string.bot_run_exposed))
-            disclosure.exposed.forEach { DecisionLine(it) }
-        }
-        if (disclosure.private.isNotEmpty()) {
-            KitSectionTitle(stringResource(R.string.bot_run_private))
-            disclosure.private.forEach { DecisionLine(it) }
-        }
-    }
 }
 
 @Composable

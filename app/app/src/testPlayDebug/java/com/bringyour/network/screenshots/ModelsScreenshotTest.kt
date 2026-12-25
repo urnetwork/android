@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.models.CombinationUi
@@ -29,8 +30,11 @@ import com.bringyour.network.ui.bot.models.ModelSettingsActions
 import com.bringyour.network.ui.bot.models.ModelSettingsFrame
 import com.bringyour.network.ui.bot.models.ModelSettingsUi
 import com.bringyour.network.ui.bot.models.ModelTagUi
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.NoModelWayUi
 import com.bringyour.network.ui.bot.models.PickerActions
 import com.bringyour.network.ui.bot.models.PickerFrame
+import com.bringyour.network.ui.bot.models.PickerRoutes
 import com.bringyour.network.ui.bot.models.PickerUi
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.PageRead
@@ -38,6 +42,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -119,8 +124,35 @@ class ModelsScreenshotTest : ScreenshotTest() {
         val host = cannotRun {}
         picker("models-unavailable", PickerUi(read = pageReadOf(host), task = Sdk.SidecarModelTaskChat), host)
         compose.onAllNodesWithText("Couldn’t set this up on this device").assertCountEquals(1)
-        for (words in listOf("Chat", "TEE only", "How tags are made")) compose.onNodeWithText(words).assertDoesNotExist()
+        for (words in listOf("Chat", "How tags are made")) compose.onNodeWithText(words).assertDoesNotExist()
         compose.onNodeWithText("Retry").assertIsDisplayed()
+    }
+
+    /** In the list's place, without the words of an empty list or of an error. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWithoutAModel() {
+        val routes = PickerRoutes(plans = {}, computers = {})
+        draw("models-none") { PickerFrame(PickerUi(PageRead(kitShown("empty", "", false)), task = Sdk.SidecarModelTaskChat, noModel = noModelSample), NoPickerActions, onBack = {}, routes = routes) }
+        for (words in listOf("URnetwork has no models of its own to offer yet.", "What you can use now:", "Download a model to this device", "Download", "Use another of your computers")) {
+            compose.onNodeWithText(words).assertIsDisplayed()
+        }
+        compose.onNodeWithText("Chat").assertDoesNotExist()
+    }
+
+    /** Somebody who switched every tier off finds the switches here too. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWhoseOwnSettingsLeaveNoModel() {
+        var opened = 0
+        val routes = PickerRoutes(plans = {}, tiers = { opened += 1 })
+        val none = NoModelUi(Sdk.SidecarNoModelOwnSettings, listOf(NoModelWayUi(Sdk.SidecarNoModelWayPlans)))
+        draw("models-none-own-settings") {
+            PickerFrame(PickerUi(PageRead(kitShown("empty", "", false)), task = Sdk.SidecarModelTaskChat, tiersOffCount = 3, noModel = none), NoPickerActions, onBack = {}, routes = routes)
+        }
+        compose.onNodeWithText("Your own settings don’t allow any of URnetwork’s models.").assertIsDisplayed()
+        compose.onNodeWithText("3 tiers are off").performClick()
+        compose.runOnIdle { assertEquals(1, opened) }
     }
 
     private fun picker(name: String, ui: PickerUi, host: SidecarHostState = SidecarHostState.Online) =
@@ -136,16 +168,24 @@ class ModelsScreenshotTest : ScreenshotTest() {
     }
 
     private companion object {
+        val noModelSample = NoModelUi(
+            Sdk.SidecarNoModelNoneYet,
+            listOf(
+                NoModelWayUi(Sdk.SidecarNoModelWayDownload, "local-gemma-4-e4b", "Gemma 4 E4B", 3_200_000_000),
+                NoModelWayUi(Sdk.SidecarNoModelWayPlans),
+                NoModelWayUi(Sdk.SidecarNoModelWayComputer),
+            ),
+        )
         val local = ModelRowUi(
-            "gemma", "r1", Sdk.SidecarModelGroupDevice, "Gemma 4 27B", listOf("local-gemma-4-27b"), local = true, free = true, picked = true,
+            "gemma", "r1", Sdk.SidecarModelGroupEnterprise, "Gemma 4 27B", Sdk.SidecarModelTierEnterprise, listOf("local-gemma-4-27b"), local = true, free = true, picked = true,
             tag = ModelTagUi(Sdk.SidecarModelTagMeasured, "1×"), whyId = Sdk.SidecarModelWhyBest, rank = 1,
         )
         val pair = ModelRowUi(
-            "gemma+mentor:r2", "r1", Sdk.SidecarModelGroupTee, "Gemma 4 27B with DeepSeek R2", listOf("local-gemma-4-27b", "northwind-deepseek-r2-tee-high"),
+            "gemma+mentor:r2", "r1", Sdk.SidecarModelGroupLight, "Gemma 4 27B with DeepSeek R2", Sdk.SidecarModelTierLight, listOf("local-gemma-4-27b", "northwind-deepseek-r2-tee-high"),
             price = "$0.02 a task", privacy = "Northwind sees what it reviews", tag = ModelTagUi(Sdk.SidecarModelTagProjected, "3.2×", "Solved 74 of 100 like it"), tagOpen = true,
         )
         val remote = ModelRowUi(
-            "r2", "r1", Sdk.SidecarModelGroupTee, "DeepSeek R2", listOf("northwind-deepseek-r2-tee-high"), providerName = "Northwind", label = "AP",
+            "r2", "r1", Sdk.SidecarModelGroupLight, "DeepSeek R2", Sdk.SidecarModelTierLight, listOf("northwind-deepseek-r2-tee-high"), providerName = "Northwind", label = "AP",
             inputNanoUsd = 270_000_000, outputNanoUsd = 1_100_000_000, privacy = "In a TEE at northwind · AP", tag = ModelTagUi(Sdk.SidecarModelTagMeasured, "2.4×"),
         )
         val sample = PickerUi(
@@ -156,15 +196,15 @@ class ModelsScreenshotTest : ScreenshotTest() {
             recommended = listOf(local),
             rows = listOf(
                 local, pair, remote,
-                remote.copy(key = "off", name = "Qwen4 Coder", fullNames = listOf("contoso-qwen4-coder"), canPick = false, reason = "Your team's rules turned it off", tag = ModelTagUi()),
+                remote.copy(key = "off", name = "Qwen4 Coder", fullNames = listOf("contoso-qwen4-coder"), group = Sdk.SidecarModelGroupNotPrivate, tierId = Sdk.SidecarModelTierNotPrivate, canPick = false, reason = "Your team's rules turned it off", tag = ModelTagUi()),
                 ModelRowUi(
-                    "phi", "r1", Sdk.SidecarModelGroupDevice, "phi-5-mini", local = true, free = true, canPick = false,
+                    "phi", "r1", Sdk.SidecarModelGroupEnterprise, "phi-5-mini", Sdk.SidecarModelTierEnterprise, local = true, free = true, canPick = false,
                     onDevice = ModelFileUi(Sdk.SidecarModelFileDownloading, 2_400_000_000, 41),
                 ),
             ),
             totalCount = 5,
             hiddenCount = 3,
-            canSetTeeOnly = true,
+            tiersOffCount = 1,
         )
         val combination = CombinationUi(
             row = pair,
@@ -213,7 +253,6 @@ private object NoPickerActions : PickerActions {
     override fun pick(row: ModelRowUi) = Unit
     override fun confirmPick(revision: String) = Unit
     override fun cancelPick() = Unit
-    override fun setTeeOnly(teeOnly: Boolean) = Unit
     override fun setAnySeller(key: String, anySeller: Boolean) = Unit
     override fun setAlternate(key: String, on: Boolean) = Unit
     override fun download(key: String) = Unit
@@ -225,7 +264,6 @@ private object NoSettingsActions : ModelSettingsActions {
     override fun refresh() = Unit
     override fun clearError() = Unit
     override fun setDefaultEffort(name: String, effort: String) = Unit
-    override fun setTeeOnly(teeOnly: Boolean) = Unit
     override fun setCacheLonger(mode: String) = Unit
     override fun setResidencyRule(rule: String) = Unit
     override fun setResidencyPlace(place: String, on: Boolean) = Unit

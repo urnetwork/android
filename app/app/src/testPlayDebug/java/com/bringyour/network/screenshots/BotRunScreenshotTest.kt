@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
@@ -29,6 +31,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.NoModelWayUi
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotQuestionOption
 import com.bringyour.network.ui.bot.BotQuestionPart
@@ -69,6 +73,7 @@ import com.bringyour.network.ui.bot.run.BotThreadDiff
 import com.bringyour.network.ui.bot.run.BotThreadDiffLine
 import com.bringyour.network.ui.bot.run.BotThreadLine
 import com.bringyour.network.ui.bot.run.BotThreadLinks
+import com.bringyour.network.ui.bot.run.BotThreadMail
 import com.bringyour.network.ui.bot.run.BotThreadOpen
 import com.bringyour.network.ui.bot.run.BotThreadPart
 import com.bringyour.network.ui.bot.run.BotThreadPlan
@@ -411,6 +416,37 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("Go on"), said) }
     }
 
+    // T1: the ways to a model stand over the field, which keeps what the person wrote
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWithoutAModel() {
+        page("bot-run-no-model-compact", noSession.copy(model = null, noModel = noModel), thread = null, draft = TextFieldValue("Fix the login"))
+        for (words in listOf("What you can use now:", "Connect your own plan or provider key", "Use another of your computers", "Fix the login")) {
+            compose.onNodeWithText(words).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun aPersonWithoutAModelInLargeTextRtl() =
+        page("bot-run-no-model-large-rtl", noSession.copy(model = null, noModel = noModel), thread = null, draft = TextFieldValue("Fix the login"))
+
+    // decision 1283: only while an answer is written, and only for a private model that URnetwork sells
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatStopDoesNotSave() {
+        val charged = run.model?.copy(stopCharged = true)
+        var ui by mutableStateOf(run.copy(model = charged))
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, thread) } }
+        compose.captureWindow("bot-run-stop-charged-compact")
+        val words = "If you stop an answer, the model may still finish it, and you pay for all it writes."
+        compose.onNodeWithText(words).assertIsDisplayed()
+        ui = run.copy(model = charged, canStop = false, canQueue = false)
+        compose.onNodeWithText(words).assertDoesNotExist()
+        ui = run
+        compose.onNodeWithText(words).assertDoesNotExist()
+    }
+
     @Composable
     private fun Frame(
         ui: BotRunUi?,
@@ -502,6 +538,15 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     private val noSession = run.copy(session = null, canStop = false, canQueue = false)
 
+    private val noModel = NoModelUi(
+        Sdk.SidecarNoModelOwnSettings,
+        listOf(
+            NoModelWayUi(Sdk.SidecarNoModelWayDownload, "local-gemma-4-e4b", "Gemma 4 E4B", 3_200_000_000),
+            NoModelWayUi(Sdk.SidecarNoModelWayPlans),
+            NoModelWayUi(Sdk.SidecarNoModelWayComputer),
+        ),
+    )
+
     private fun row(key: String, kind: String, part: BotThreadPart? = null, person: Boolean = false) = BotThreadRow(key, 1, kind, now, person = person, part = part)
 
     private val rows = listOf(
@@ -519,6 +564,10 @@ class BotRunScreenshotTest : ScreenshotTest() {
             ),
         ),
         row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground)),
+        row(
+            "11", Sdk.SidecarThreadTool,
+            BotThreadTool("mail_read", "m1", Sdk.SidecarThreadToolDone, 40, mail = BotThreadMail("sam@net.example", "Marta", "Your lease")),
+        ),
         row(
             "7", Sdk.SidecarThreadPlan,
             BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),

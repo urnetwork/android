@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Onaylarsan bu push Git sunucusuna bir kez gönderilir.</string>
     <string name="approval_note_does_push_again">Bu oturum tam olarak bu push’u daha önce de istedi.</string>
     <string name="approval_note_does_raise_budget">Bundan sonra yeni bütçeye kadar harcama yapılabilir.</string>
+    <string name="approval_note_does_recover_owner">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, kurtarma başladıktan üç gün sonra erişim kazanır.</string>
+    <string name="approval_note_does_recover_signed">Bir sahip veya yönetici durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_replace_commits">Bu push, Git sunucusunda şu anda bulunan commit’leri değiştirir.</string>
     <string name="approval_note_does_schedule">Program, değişene kadar, burada belirtilen sınırlar içinde bu saatlerde size sormadan çalışır.</string>
     <string name="approval_note_does_scheduled">Programın takvimi burada onayını istiyor.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">Bu uygulamanın gösteremediği bir değişiklik</string>
     <string name="team_change_recovery">Kurtarma anahtarıyla</string>
     <string name="team_change_recovery_wait">Bir kurtarma anahtarıyla imzalandı; bu yüzden kaç yönetici imzalarsa imzalasın en erken üç gün sonra geçerli olur. O zamana kadar bir yönetici durdurabilir.</string>
+    <string name="team_change_recovery_wait_owner">Bir sahibin kurtarma koduyla imzalandı, bu yüzden başka imza olmadan üç gün sonra geçerli olur. O zamana kadar yalnızca bir sahip veya bu kişinin başka bir cihazı durdurabilir.</string>
     <string name="team_change_role">Rol</string>
     <string name="team_change_role_rights">Bir rolün hakları</string>
     <string name="team_change_roles">Rolleri değiştirme</string>

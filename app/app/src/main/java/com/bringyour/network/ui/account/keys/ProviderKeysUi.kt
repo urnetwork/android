@@ -63,6 +63,8 @@ internal data class ProviderKeyUi(
     val canRemove: Boolean = false,
     val canChoose: Boolean = false,
     val canCheck: Boolean = false,
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 /** What a model costs for a million tokens, and what its fields begin with. */
@@ -173,6 +175,7 @@ private fun keyUi(row: SidecarProviderKeyRow) = ProviderKeyUi(
     unsettledNanoUsd = row.unsettledNanoUsd, unconfirmedNoLimit = row.unconfirmedNoLimit, unconfirmedLimitNanoUsd = row.unconfirmedLimitNanoUsd,
     unconfirmedModelCount = row.unconfirmedModelCount, keyPageUrl = row.keyPageUrl, canConnect = row.canConnect, canReplace = row.canReplace,
     canRemove = row.canRemove, canChoose = row.canChoose, canCheck = row.canCheck,
+    tierId = row.tierId,
 )
 
 private fun modelsUi(rows: SidecarProviderKeyModelRowList): List<KeyModelUi> = sdkValues(rows.len(), rows::get, ::modelUi)

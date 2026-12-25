@@ -145,6 +145,15 @@ class ShellWiringTest {
         assertTrue(join.contains("TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })"))
         assertTrue(source("ui/MainNavViewModel.kt").contains("@Serializable object TeamJoin : Route()"))
         assertTrue(between(host, "LaunchedEffect(teamInvite) {", "\n    }\n").contains("navController.navigate(Route.TeamJoin) {"))
+        // asking to be let in: the invitation follows the person into the Team they joined with it, once they are signed in there,
+        // ends with that sign-in, and is in no route either
+        assertTrue(source("ui/MainNavViewModel.kt").contains("@Serializable object TeamAsk : Route()"))
+        assertTrue(between(host, "LaunchedEffect(teamJoinedWith, sidecarShell) {", "\n    }\n").contains("openTeamAsk()"))
+        assertTrue(between(host, "val openTeamAsk = {", "\n    }\n").contains("navController.navigate(Route.TeamAsk) {"))
+        val application = source("MainApplication.kt")
+        val switched = between(application, "private fun signInToNetwork(", "openSignInScreen()")
+        assertTrue(between(switched, "if (completion is LoginClientCompletion.Ready) {", "}").contains("TeamInviteLinks.joined(invite)"))
+        assertTrue(between(application, "private fun logoutInternal() {", "clearSignedOutNetworkState(").contains("TeamInviteLinks.signedOut()"))
         val bridge = between(accountGraph, "composable<Route.Bridge>(", "composable<Route.ConnectedApps>(")
         val openBridge = between(bridge, "if (sidecarShell) {", "} else {")
         assertTrue(openBridge.contains("BridgeScreen("))
@@ -274,6 +283,8 @@ class ShellWiringTest {
         assertTrue(between(host, "openRateUrnetwork = if (sidecarShell) {", "},").contains("navController.navigate(Route.RateUrnetwork)"))
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
+        // that the network needs a newer version (decision 1264) stands over every tab, whichever the gate shows
+        assertTrue(between(host, "Column {", "ShellBarLine(").contains("ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
         // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in

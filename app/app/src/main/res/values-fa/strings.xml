@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">با تأیید، این push یک بار به سرور Git فرستاده می‌شود.</string>
     <string name="approval_note_does_push_again">این نشست پیش‌تر هم دقیقاً همین push را خواسته است.</string>
     <string name="approval_note_does_raise_budget">پس از این می‌توان تا سقف بودجهٔ جدید خرج کرد.</string>
+    <string name="approval_note_does_recover_owner">دستگاه جدید سه روز پس از آغاز بازیابی دسترسی پیدا می‌کند، مگر اینکه یک مالک یا دستگاه دیگری از همین شخص جلوی آن را بگیرد.</string>
+    <string name="approval_note_does_recover_signed">دستگاه جدید وقتی دسترسی پیدا می‌کند که سه روز گذشته باشد و مدیران کافی امضا کرده باشند، مگر اینکه یک مالک یا مدیر جلوی آن را بگیرد.</string>
     <string name="approval_note_does_replace_commits">این push کامیت‌هایی را که اکنون روی سرور Git هستند جایگزین می‌کند.</string>
     <string name="approval_note_does_schedule">برنامه در این زمان‌ها بدون پرسش از شما و در محدودهٔ ذکرشده اجرا می‌شود، تا وقتی تغییر کند.</string>
     <string name="approval_note_does_scheduled">زمان‌بندی برنامه اینجا تأیید شما را می‌خواهد.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">تغییری که این برنامه نمی‌تواند نشان دهد</string>
     <string name="team_change_recovery">با کلید بازیابی</string>
     <string name="team_change_recovery_wait">با کلید بازیابی امضا شده است، پس هر چند مدیر هم که امضا کنند، زودتر از سه روز پس از آن اجرا نمی‌شود. تا آن زمان یک مدیر می‌تواند جلوی آن را بگیرد.</string>
+    <string name="team_change_recovery_wait_owner">با کد بازیابی یک مالک امضا شده است، پس سه روز بعد بدون امضای دیگری اجرا می‌شود. تا آن زمان فقط یک مالک یا دستگاه دیگری از همین شخص می‌تواند جلوی آن را بگیرد.</string>
     <string name="team_change_role">نقش</string>
     <string name="team_change_role_rights">حقوق یک نقش</string>
     <string name="team_change_roles">تغییر نقش‌ها</string>

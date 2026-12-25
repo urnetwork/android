@@ -10,6 +10,7 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamPeopleSnapshot
 import com.bringyour.sdk.SidecarTeamPeopleViewController
 import com.bringyour.sdk.SidecarTeamPersonRow
@@ -26,6 +27,8 @@ internal data class TeamPeopleUi(
     val owedMemberIds: List<String>,
     val person: TeamPersonUi?,
     val removal: TeamRemovalUi?,
+    // nobody could name a new Owner if this one lost their devices, and this person can change that
+    val oneOwner: Boolean = false,
 )
 
 @Immutable
@@ -44,7 +47,12 @@ internal data class TeamPerson(
 
 /** The open person; [removeReasonId] is "" where removing them is offered. */
 @Immutable
-internal data class TeamPersonUi(val person: TeamPerson, val removeReasonId: String)
+internal data class TeamPersonUi(
+    val person: TeamPerson,
+    val removeReasonId: String,
+    // why their role can't be changed here, "" where it can
+    val roleReasonId: String = Sdk.SidecarTeamNotRole,
+)
 
 @Immutable
 internal data class TeamRemovalUi(
@@ -61,6 +69,8 @@ internal data class TeamRemovalUi(
     val signatureId: String,
     val keyStillAdmits: Boolean,
     val error: TeamRefusal?,
+    // no Owner has signed yet, with this person's own signature counted, and one has to
+    val needsOwner: Boolean = false,
 )
 
 internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =

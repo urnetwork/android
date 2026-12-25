@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Nếu bạn duyệt, lần push này được gửi đến máy chủ Git một lần.</string>
     <string name="approval_note_does_push_again">Phiên này từng xin đúng lần push này.</string>
     <string name="approval_note_does_raise_budget">Sau đó có thể chi tiêu đến mức ngân sách mới.</string>
+    <string name="approval_note_does_recover_owner">Thiết bị mới có quyền truy cập ba ngày sau khi bắt đầu khôi phục, trừ khi một Chủ sở hữu hoặc thiết bị khác của người này dừng việc đó.</string>
+    <string name="approval_note_does_recover_signed">Thiết bị mới có quyền truy cập khi đã qua ba ngày và đủ số quản trị viên đã ký, trừ khi một Chủ sở hữu hoặc quản trị viên dừng việc đó.</string>
     <string name="approval_note_does_replace_commits">Lần push này thay thế các commit mà máy chủ Git đang có.</string>
     <string name="approval_note_does_schedule">Chương trình chạy vào những giờ này mà không hỏi bạn, trong giới hạn nêu ở đây, cho đến khi nó thay đổi.</string>
     <string name="approval_note_does_scheduled">Lịch của chương trình cần bạn duyệt ở đây.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">Một thay đổi mà ứng dụng này không hiện được</string>
     <string name="team_change_recovery">Bằng khóa khôi phục</string>
     <string name="team_change_recovery_wait">Thay đổi này được ký bằng khóa khôi phục, nên sớm nhất ba ngày sau mới có hiệu lực, dù có bao nhiêu quản trị viên ký. Trước lúc đó, một quản trị viên có thể dừng nó.</string>
+    <string name="team_change_recovery_wait_owner">Thay đổi này được ký bằng mã khôi phục của một Chủ sở hữu nên có hiệu lực sau ba ngày mà không cần chữ ký khác. Cho đến lúc đó, chỉ một Chủ sở hữu hoặc thiết bị khác của người này mới có thể dừng.</string>
     <string name="team_change_role">Vai trò</string>
     <string name="team_change_role_rights">Quyền của một vai trò</string>
     <string name="team_change_roles">Thay đổi vai trò</string>

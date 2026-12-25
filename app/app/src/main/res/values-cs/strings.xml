@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Schválením se tento push jednou odešle na server Git.</string>
     <string name="approval_note_does_push_again">Tato relace už o přesně tento push žádala.</string>
     <string name="approval_note_does_raise_budget">Potom lze utratit až do výše nového rozpočtu.</string>
+    <string name="approval_note_does_recover_owner">Nové zařízení získá přístup tři dny po zahájení obnovy, pokud ji nezastaví vlastník nebo jiné zařízení této osoby.</string>
+    <string name="approval_note_does_recover_signed">Nové zařízení získá přístup, až uplynou tři dny a podepíše dost správců, pokud to nezastaví vlastník nebo správce.</string>
     <string name="approval_note_does_replace_commits">Tento push nahrazuje commity, které server Git teď má.</string>
     <string name="approval_note_does_schedule">Program se v těchto časech spouští bez dotazu, v mezích uvedených zde, dokud se nezmění.</string>
     <string name="approval_note_does_scheduled">Plán programu tu žádá o vaše schválení.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">Změna, kterou tato aplikace nedokáže zobrazit</string>
     <string name="team_change_recovery">Obnovovacím klíčem</string>
     <string name="team_change_recovery_wait">Podepsáno obnovovacím klíčem, proto změna začne platit nejdříve za tři dny od podpisu, ať podepíše kolik správců chce. Do té doby ji může správce zastavit.</string>
+    <string name="team_change_recovery_wait_owner">Podepsáno kódem pro obnovu vlastníka, proto začne platit za tři dny bez dalšího podpisu. Do té doby to může zastavit jen vlastník nebo jiné zařízení této osoby.</string>
     <string name="team_change_role">Role</string>
     <string name="team_change_role_rights">Práva role</string>
     <string name="team_change_roles">Změna rolí</string>

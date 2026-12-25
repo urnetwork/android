@@ -42,6 +42,10 @@ internal fun modelTaskExample(task: String): Int = when (task) {
 }
 
 internal fun modelGroupWords(group: String): Int = when (group) {
+    Sdk.SidecarModelGroupEnterprise -> R.string.model_tier_enterprise
+    Sdk.SidecarModelGroupLight -> R.string.model_tier_light
+    Sdk.SidecarModelGroupNotPrivate -> R.string.model_tier_not_private
+    // the groups of a device whose core is older than the tiers
     Sdk.SidecarModelGroupDevice -> R.string.picker_group_device
     Sdk.SidecarModelGroupTee -> R.string.picker_group_tee
     Sdk.SidecarModelGroupPlans -> R.string.picker_group_plans
@@ -73,17 +77,22 @@ internal fun modelErrorWords(errorAct: String, errorId: String): Int = when {
 internal fun modelFileErrorWords(errorId: String): Int = when (errorId) {
     "download_corrupt" -> R.string.models_pull_corrupt
     "download_unavailable" -> R.string.models_pull_unavailable
+    "download_absent" -> R.string.models_pull_absent
     "download_no_space" -> R.string.models_pull_no_space
     "model_refused" -> R.string.models_pull_refused
     else -> R.string.models_pull_failed
 }
 
+/** Why the phone runs no model itself. That it couldn't be found out is no claim about the phone. */
+internal fun modelLocalNoneWords(localNoneId: String): Int =
+    if (localNoneId == Sdk.SidecarModelLocalNoneUnread) R.string.models_local_none_unread else R.string.models_local_none
+
 internal fun modelSessionWords(state: String): Int = when (state) {
     Sdk.SidecarModelSessionIdle -> R.string.bot_agent_status_idle
     Sdk.SidecarModelSessionBusy -> R.string.attached_busy
     Sdk.SidecarModelSessionClosed -> R.string.bot_agent_status_offline
-    Sdk.SidecarModelSessionTeamTeeOnly -> R.string.models_team_tee_floor
-    Sdk.SidecarModelSessionTeeOnly -> R.string.models_tee_only_active
+    Sdk.SidecarModelSessionTeamTierOff -> R.string.model_tiers_model_off_team
+    Sdk.SidecarModelSessionTierOff -> R.string.model_tiers_model_off
     Sdk.SidecarModelSessionTeamNotAllowed -> R.string.models_team_unsupported_harness
     Sdk.SidecarModelSessionNotAllowed -> R.string.models_not_allowed
     else -> R.string.sidecar_state_unavailable

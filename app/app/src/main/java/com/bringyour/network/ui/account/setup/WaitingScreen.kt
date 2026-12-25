@@ -51,8 +51,8 @@ internal interface WaitingActions {
 }
 
 @Composable
-internal fun WaitingScreen(viewModel: WaitingViewModel, onTakeBack: () -> Unit, onBack: () -> Unit) {
-    WaitingFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel, onTakeBack, onBack)
+internal fun WaitingScreen(viewModel: WaitingViewModel, onTakeBack: () -> Unit, onAsk: () -> Unit, onBack: () -> Unit) {
+    WaitingFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel, onTakeBack, onAsk, onBack)
 }
 
 /** The page in its frame: who lets this device in, the number they compare, and the person's own way in by their recovery code. */
@@ -63,6 +63,7 @@ internal fun WaitingFrame(
     code: TypedCode,
     actions: WaitingActions,
     onTakeBack: () -> Unit = {},
+    onAsk: () -> Unit = {},
     onBack: () -> Unit,
 ) {
     // it runs: back to the page that waited for it
@@ -71,7 +72,7 @@ internal fun WaitingFrame(
     val read = when {
         ui != null && (ui.stateId == Sdk.SidecarWaitingToBeLetIn || ui.stateId == Sdk.SidecarWaitingLetIn) -> PageRead(KitShown(KitBody.Content))
         // the host's own line for this state leads here
-        host is SidecarHostState.Waiting && !host.removed || host == SidecarHostState.Online -> PageRead(KitShown(KitBody.Skeleton))
+        host is SidecarHostState.Waiting && !host.removed && !host.restores || host == SidecarHostState.Online -> PageRead(KitShown(KitBody.Skeleton))
         // nobody started the network, or this device was removed: the host says it, and what to do
         else -> pageReadOf(host)
     }
@@ -80,6 +81,10 @@ internal fun WaitingFrame(
         KitColumn {
             read(read.shown, words, onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, code, actions, opened) { opened = true }
+                // whoever was invited to a Team and has the invitation asks its sender (TM2)
+                if (ui?.stateId == Sdk.SidecarWaitingToBeLetIn && ui.byId == Sdk.SidecarWaitingByAdmin) {
+                    block("ask") { KitButton(KitAction(stringResource(R.string.team_ask), onClick = onAsk), KitWeight.Text) }
+                }
                 if (ui?.hasOldDevice == true) {
                     block("old") { KitButton(KitAction(stringResource(R.string.take_back_title), onClick = onTakeBack), KitWeight.Text) }
                 }
@@ -197,7 +202,7 @@ private fun waitingCodeLine(ui: WaitingUi): (@Composable () -> String)? = when (
 
 /** The day and the time on this device's clock: three days ahead, so never the time alone. */
 @Composable
-private fun waitingTime(millis: Long): String = DateUtils.formatDateTime(
+internal fun waitingTime(millis: Long): String = DateUtils.formatDateTime(
     LocalContext.current,
     millis,
     DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR,

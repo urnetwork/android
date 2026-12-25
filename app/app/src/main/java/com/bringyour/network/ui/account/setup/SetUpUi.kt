@@ -112,6 +112,16 @@ internal class SetUpViewModel @Inject constructor(host: SidecarHost, access: Sid
         followsEnrollment = false,
     )
 
+    // an export can take the place of the set-up while nothing is stored here
+    val restore = sidecarPage(
+        host,
+        access,
+        { sidecar, api -> sidecar.openStorageRestoreViewController(api) },
+        ::restoreController,
+        enrolled = false,
+        followsEnrollment = false,
+    )
+
     // what an earlier sign-out left on this phone
     val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
 

@@ -46,6 +46,10 @@ internal data class CategoryPageUi(
     val form: LoginForm? = null,
     val addressRotation: AddressRotation? = null,
     val passwordRotation: PasswordRotation? = null,
+    val end: LoginEnd? = null,
+    // the logins deleted in the last days, the last one first
+    val trash: List<TrashedLogin> = emptyList(),
+    val trashTask: MailTask = MailTask(),
     val usedEntryId: String = "",
     val usedRead: PageRead? = null,
     val used: List<String> = emptyList(),
@@ -77,6 +81,8 @@ internal data class Login(
     val hasCode: Boolean = false,
     val hasPasskey: Boolean = false,
     val canRotate: Boolean = false,
+    // the person can be done with it, in one act
+    val canEnd: Boolean = false,
     // what BurnerRoute.Category opens it alone by, "" in a category's own list
     val pageKey: String = "",
 ) : KitRowValue {
@@ -177,6 +183,9 @@ internal fun categoryController(controller: SidecarMailCategoryViewController) =
                     it.canRotate, it.task.toUi(),
                 )
             },
+            end = snapshot.end?.let(::loginEnd),
+            trash = snapshot.trash?.let { trash -> sdkValues(trash.len(), trash::get, ::trashedLogin) }.orEmpty(),
+            trashTask = snapshot.trashTask?.toUi() ?: MailTask(),
             usedEntryId = snapshot.usedEntryId,
             usedRead = snapshot.usedRead?.toPage(),
             used = snapshot.used?.let { used -> sdkValues(used.len(), used::get) { it.domain } }.orEmpty(),
@@ -197,6 +206,7 @@ internal fun login(login: SidecarMailLogin) = Login(
     hasCode = login.hasCode,
     hasPasskey = login.hasPasskey,
     canRotate = login.canRotate,
+    canEnd = login.canEnd,
     pageKey = login.pageKey,
 )
 

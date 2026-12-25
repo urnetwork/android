@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">الموافقة ترسل هذا الدفع إلى خادم Git مرة واحدة.</string>
     <string name="approval_note_does_push_again">سبق أن طلبت هذه الجلسة هذا الدفع نفسه.</string>
     <string name="approval_note_does_raise_budget">بعد ذلك يمكن إنفاق ما يصل إلى الميزانية الجديدة.</string>
+    <string name="approval_note_does_recover_owner">يحصل الجهاز الجديد على الوصول بعد ثلاثة أيام من بدء الاسترداد، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
+    <string name="approval_note_does_recover_signed">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو المشرفين.</string>
     <string name="approval_note_does_replace_commits">يستبدل هذا الدفع إيداعات موجودة الآن على خادم Git.</string>
     <string name="approval_note_does_schedule">يعمل البرنامج في هذه الأوقات دون أن يسألك، ضمن الحدود المذكورة هنا، إلى أن يتغيّر.</string>
     <string name="approval_note_does_scheduled">جدول البرنامج يطلب موافقتك هنا.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">تغيير لا يستطيع هذا التطبيق عرضه</string>
     <string name="team_change_recovery">بمفتاح استرداد</string>
     <string name="team_change_recovery_wait">تم توقيعه بمفتاح استرداد، لذا لا يسري إلا بعد ثلاثة أيام من ذلك على الأقل، مهما كان عدد المشرفين الموقّعين. ويمكن لأي مشرف إيقافه حتى ذلك الحين.</string>
+    <string name="team_change_recovery_wait_owner">تم توقيعه برمز استرداد أحد المالكين، لذا يسري بعد ثلاثة أيام من دون توقيع آخر. وحتى ذلك الحين لا يمكن إيقافه إلا من أحد المالكين أو من جهاز آخر لهذا الشخص.</string>
     <string name="team_change_role">الدور</string>
     <string name="team_change_role_rights">حقوق دور</string>
     <string name="team_change_roles">تغيير الأدوار</string>

@@ -51,6 +51,17 @@ class SidecarHostWiringTest {
         assertTrue(open.contains("presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner)"))
     }
 
+    // SidecarLocalEngine.kt: with it a person has a model without an account; a build of F-Droid's has none
+    @Test
+    fun theHostIsGivenTheEngineThatTheAppCarries() {
+        val start = between(source("sidecar/SdkSidecarHost.kt"), "    fun start() {", "\n    }\n")
+        assertTrue(start.contains("sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)"))
+        val build = moduleFile("build.gradle").readText()
+        val none = build.indexOf("ext.localEngineLibrary = ''")
+        assertTrue(0 <= none && none < build.indexOf("/*build:google*/apply from: 'local-engine.gradle'"))
+        assertTrue(moduleFile("local-engine.gradle").readText().contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
+    }
+
     @Test
     fun theHostIsToldOfTheShellTheDeviceTheForegroundTheUnlockTheClockAndTheMemory() {
         val host = source("sidecar/SdkSidecarHost.kt")
@@ -101,7 +112,7 @@ class SidecarHostWiringTest {
     fun onlyAShortageOfMemoryEndsThePause() {
         val memory = between(source("sidecar/SdkSidecarHost.kt"), "    private fun followResources() {", "\n    }\n")
         // UI_HIDDEN and BACKGROUND come each time the person leaves
-        assertTrue(memory.contains("if (ComponentCallbacks2.TRIM_MEMORY_MODERATE <= level) onLowMemory()"))
+        assertTrue(memory.contains("if (level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL || ComponentCallbacks2.TRIM_MEMORY_MODERATE <= level) onLowMemory()"))
         assertTrue(memory.contains("override fun onLowMemory() = tell { lowMemory() }"))
     }
 

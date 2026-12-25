@@ -42,6 +42,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
 import androidx.work.WorkManager
 import com.bringyour.network.goapp.GoAppEngineService
+import com.bringyour.network.localmodel.LocalModelService
 import com.bringyour.network.location.MockLocationController
 import com.bringyour.network.location.MockLocationFeeder
 import com.bringyour.network.ui.login.SignInNotices
@@ -1410,6 +1411,10 @@ class MainApplication : Application(), Configuration.Provider {
 
         // the process that Go apps run in has none of the app: no sdk, no VPN, no sign-in
         if (GoAppEngineService.isItsProcess(this)) {
+            return
+        }
+        // the process that a model on the phone runs in has the sdk's engine, and none of the app either
+        if (LocalModelService.isItsProcess(this)) {
             return
         }
         if (!isCredentialStorageUnlocked()) {
@@ -3390,20 +3395,25 @@ class MainApplication : Application(), Configuration.Provider {
      * [byJwt] in (Team, DESIGN-UI.md A3 and TM2), as a switch of accounts
      * does. The sign-in screen shows meanwhile. Where that would lose or leave
      * something of the first network here, the person is asked, and [stayed]
-     * hears that they keep it. Main thread.
+     * hears that they keep it. [invite] is what they joined the other one with,
+     * "" for none: it goes with them once they are in it, and nowhere else.
+     * Main thread.
      */
-    internal fun switchNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, byJwt: String, stayed: () -> Unit) {
+    internal fun switchNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, byJwt: String, invite: String, stayed: () -> Unit) {
         if (byJwt.isEmpty() || !signOutApplies(signedOutDevice, device)) return
-        leaveForAnother(stayed) { signInToNetwork(byJwt) }
+        leaveForAnother(stayed) { signInToNetwork(byJwt, invite) }
     }
 
-    private fun signInToNetwork(byJwt: String) {
+    private fun signInToNetwork(byJwt: String, invite: String) {
         beginLoginRequest()?.let { request ->
             val switch = NetworkSwitch(byJwt, request)
             networkSwitch.value = switch
             authenticateNetworkSession(request, byJwt, newNetwork = false) { completion ->
                 // one that is done is over for a sign-in screen that opens later
-                if (completion is LoginClientCompletion.Ready) networkSwitch.compareAndSet(switch, null)
+                if (completion is LoginClientCompletion.Ready) {
+                    networkSwitch.compareAndSet(switch, null)
+                    com.bringyour.network.ui.account.team.TeamInviteLinks.joined(invite)
+                }
                 switch.completion.value = completion
             }
         }
@@ -3441,6 +3451,7 @@ class MainApplication : Application(), Configuration.Provider {
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()
+        com.bringyour.network.ui.account.team.TeamInviteLinks.signedOut()
         com.bringyour.network.ui.wallet.BittensorKeyScreenRequests.clear()
         androidx.core.app.NotificationManagerCompat.from(this).cancel(
             com.bringyour.network.ui.wallet.BittensorKeyReminderNotice.NOTIFICATION_ID

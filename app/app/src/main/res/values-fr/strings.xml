@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">En approuvant, ce push est envoyé une fois au serveur Git.</string>
     <string name="approval_note_does_push_again">Cette session a déjà demandé exactement ce push.</string>
     <string name="approval_note_does_raise_budget">Ensuite, il sera possible de dépenser jusqu’au nouveau budget.</string>
+    <string name="approval_note_does_recover_owner">Le nouvel appareil aura accès trois jours après le début de la récupération, sauf si un propriétaire ou un autre appareil de cette personne l’arrête.</string>
+    <string name="approval_note_does_recover_signed">Le nouvel appareil aura accès une fois trois jours passés et assez de signatures d’administrateurs réunies, sauf si un propriétaire ou un administrateur l’arrête.</string>
     <string name="approval_note_does_replace_commits">Ce push remplace des commits que le serveur Git a actuellement.</string>
     <string name="approval_note_does_schedule">Le programme s’exécute à ces heures sans vous demander, dans les limites indiquées ici, jusqu’à ce qu’il change.</string>
     <string name="approval_note_does_scheduled">La planification du programme demande ici votre accord.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">Un changement que cette app ne peut pas afficher</string>
     <string name="team_change_recovery">Avec une clé de récupération</string>
     <string name="team_change_recovery_wait">Le changement a été signé avec une clé de récupération : il prend donc effet au plus tôt trois jours après, quel que soit le nombre d’administrateurs qui signent. D’ici là, un administrateur peut l’arrêter.</string>
+    <string name="team_change_recovery_wait_owner">Le changement a été signé avec le code de récupération d’un propriétaire : il prend donc effet trois jours après, sans autre signature. D’ici là, seul un propriétaire ou un autre appareil de cette personne peut l’arrêter.</string>
     <string name="team_change_role">Rôle</string>
     <string name="team_change_role_rights">Droits d’un rôle</string>
     <string name="team_change_roles">Changer des rôles</string>

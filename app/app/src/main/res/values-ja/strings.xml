@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">承認すると、このプッシュがGitサーバーに一度だけ送信されます。</string>
     <string name="approval_note_does_push_again">このセッションは、まったく同じプッシュを以前にも求めています。</string>
     <string name="approval_note_does_raise_budget">承認後は、新しい予算まで使えるようになります。</string>
+    <string name="approval_note_does_recover_owner">オーナーまたはこの人の別のデバイスが止めないかぎり、復元の開始から3日後に新しいデバイスがアクセスできるようになります。</string>
+    <string name="approval_note_does_recover_signed">オーナーまたは管理者が止めないかぎり、3日が過ぎ、必要な数の管理者が署名すると、新しいデバイスがアクセスできるようになります。</string>
     <string name="approval_note_does_replace_commits">このプッシュは、Gitサーバーに今あるコミットを置き換えます。</string>
     <string name="approval_note_does_schedule">プログラムは、変更されるまで、ここに示す制限の範囲で、この時刻に確認なしで実行されます。</string>
     <string name="approval_note_does_scheduled">プログラムのスケジュールで、ここは承認が必要です。</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">このアプリでは表示できない変更</string>
     <string name="team_change_recovery">リカバリーキーを使用</string>
     <string name="team_change_recovery_wait">リカバリーキーで署名されているため、何人の管理者が署名しても、有効になるのは早くても 3 日後です。それまでは管理者が止められます。</string>
+    <string name="team_change_recovery_wait_owner">オーナーの復元コードで署名されているため、ほかの署名がなくても3日後に有効になります。それまでは、オーナーまたはこの人の別のデバイスだけが止められます。</string>
     <string name="team_change_role">ロール</string>
     <string name="team_change_role_rights">ロールの管理権限</string>
     <string name="team_change_roles">ロールの変更</string>

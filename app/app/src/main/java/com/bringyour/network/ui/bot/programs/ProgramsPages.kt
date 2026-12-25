@@ -436,8 +436,8 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
         },
         ::templatesController, isLoading = { it.read.isLoading },
     )
-    // the review a model is picked for, and of what
-    var picking by rememberSaveable { mutableLongStateOf(0) }
+    // the review a model is picked for, 0 for the choices before one, -1 while none is picked, and of what
+    var picking by rememberSaveable { mutableLongStateOf(-1) }
     var reviewing by rememberSaveable { mutableStateOf(false) }
     val actions = remember(page) {
         object : TemplatesActions {
@@ -446,6 +446,8 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
             override fun refresh() { controller?.refresh() }
             override fun choose(key: String) { controller?.choose(key) }
             override fun repository(text: String) { controller?.setRepository(text) }
+            override fun teach(on: Boolean) { controller?.setTeach(on) }
+            override fun library(text: String) { controller?.setLibrary(text) }
             override fun every(id: String) { controller?.setEvery(id) }
             override fun time(hour: Int, minute: Int) { controller?.setTime(hour.toLong(), minute.toLong()) }
             override fun day(day: String, on: Boolean) { controller?.setDay(day, on) }
@@ -469,13 +471,13 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
     }
     val version = picking
     when {
-        version == 0L -> TemplatesFrame(page.shown(), pages.host(), actions, routes::back)
-        reviewing -> TemplateReviewerPage(pages, onBack = { picking = 0 }) { model, quote ->
-            picking = 0
+        version < 0 -> TemplatesFrame(page.shown(), pages.host(), actions, routes::back)
+        reviewing -> TemplateReviewerPage(pages, onBack = { picking = -1 }) { model, quote ->
+            picking = -1
             page.controller?.setReviewer(version, model, quote)
         }
-        else -> PickModel(task = "", onBack = { picking = 0 }) { model ->
-            picking = 0
+        else -> PickModel(task = "", onBack = { picking = -1 }) { model ->
+            picking = -1
             page.controller?.setDraftModel(version, model)
         }
     }

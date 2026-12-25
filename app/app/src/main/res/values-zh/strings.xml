@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">批准后，此推送会向 Git 服务器发送一次。</string>
     <string name="approval_note_does_push_again">此会话之前请求过完全相同的推送。</string>
     <string name="approval_note_does_raise_budget">之后最多可以花到新的预算。</string>
+    <string name="approval_note_does_recover_owner">除非所有者或此人的另一台设备将其停止，否则新设备将在恢复开始三天后获得访问权限。</string>
+    <string name="approval_note_does_recover_signed">除非所有者或管理员将其停止，否则在三天过后并且有足够的管理员签名时，新设备将获得访问权限。</string>
     <string name="approval_note_does_replace_commits">此推送会替换 Git 服务器上现有的提交。</string>
     <string name="approval_note_does_schedule">程序会在这些时间、在此处所列的限制内自动运行，不再询问你，直到程序发生更改。</string>
     <string name="approval_note_does_scheduled">程序的计划在此需要你批准。</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">此应用无法显示的更改</string>
     <string name="team_change_recovery">使用恢复密钥</string>
     <string name="team_change_recovery_wait">这是用恢复密钥签名的，因此无论有多少管理员签名，最早也要三天后才会生效。在此之前，管理员可以阻止它。</string>
+    <string name="team_change_recovery_wait_owner">此更改由所有者的恢复码签名，因此三天后无需其他签名即可生效。在此之前，只有所有者或此人的另一台设备可以将其停止。</string>
     <string name="team_change_role">角色</string>
     <string name="team_change_role_rights">角色的管理权限</string>
     <string name="team_change_roles">更改角色</string>

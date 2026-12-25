@@ -545,6 +545,8 @@
     <string name="approval_note_does_push">Ao aprovar, este push é enviado uma vez ao servidor Git.</string>
     <string name="approval_note_does_push_again">Esta sessão já pediu exatamente este push antes.</string>
     <string name="approval_note_does_raise_budget">Depois disto, é possível gastar até o novo orçamento.</string>
+    <string name="approval_note_does_recover_owner">O novo dispositivo passa a ter acesso três dias após o início da recuperação, a menos que um proprietário ou outro dispositivo desta pessoa a interrompa.</string>
+    <string name="approval_note_does_recover_signed">O novo dispositivo passa a ter acesso quando passarem três dias e administradores suficientes tiverem assinado, a menos que um proprietário ou administrador o impeça.</string>
     <string name="approval_note_does_replace_commits">Este push substitui commits que o servidor Git tem agora.</string>
     <string name="approval_note_does_schedule">O programa é executado nestes horários sem perguntar a você, dentro dos limites indicados aqui, até mudar.</string>
     <string name="approval_note_does_scheduled">A programação do programa pede sua aprovação aqui.</string>
@@ -5394,6 +5396,7 @@
     <string name="team_change_other">Uma mudança que este app não consegue mostrar</string>
     <string name="team_change_recovery">Com uma chave de recuperação</string>
     <string name="team_change_recovery_wait">Foi assinada com uma chave de recuperação, então só passa a valer três dias depois, no mínimo, não importa quantos administradores assinem. Até lá, um administrador pode impedi-la.</string>
+    <string name="team_change_recovery_wait_owner">Foi assinado com o código de recuperação de um proprietário, por isso entra em vigor três dias depois, sem outra assinatura. Até lá, só um proprietário ou outro dispositivo desta pessoa pode impedir isso.</string>
     <string name="team_change_role">Função</string>
     <string name="team_change_role_rights">Direitos de uma função</string>
     <string name="team_change_roles">Mudar funções</string>

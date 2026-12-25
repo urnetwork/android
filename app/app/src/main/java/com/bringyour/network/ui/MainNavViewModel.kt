@@ -144,6 +144,7 @@ sealed class Route {
     @Serializable object CalendarLinks : Route()
     @Serializable object ConnectedServices : Route()
     @Serializable object AutomaticApprovals : Route()
+    @Serializable object LastingApprovals : Route()
     @Serializable object PendingApprovals : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
@@ -195,6 +196,8 @@ sealed class Route {
     @Serializable object BotModels : Route()
     // T49, from Settings and from the picker
     @Serializable object BotModelSettings : Route()
+    // who can read what a model is given, from Settings > Models and the picker
+    @Serializable object BotModelTiers : Route()
     // better settings for a model, found on this device: from Settings > Models
     @Serializable object BotTuning : Route()
     @Serializable object BotBalance : Route()
@@ -212,6 +215,8 @@ sealed class Route {
     @Serializable object Team : Route()
     // Joining a Team with an invitation (TM2), from Team or from the invitation's link. It carries nothing: the invitation is a secret
     @Serializable object TeamJoin : Route()
+    // Asking to be let into the Team as its newcomer's first device (TM2), from Team, S8 or by itself after joining. It carries nothing either
+    @Serializable object TeamAsk : Route()
     // The approval of the person's own new device (TM3), from Other devices: the answer of the sdk's OpenDeviceAdmission, and the device
     @Serializable data class DeviceApproval(val approvalId: String, val sidecarId: String) : Route()
     @Serializable object Bridge : Route()
@@ -227,6 +232,8 @@ sealed class Route {
     @Serializable object SetUp : Route()
     // A device that waits to be let into its network: the number to compare, and the person's recovery code
     @Serializable object Waiting : Route()
+    // The free plan's storage from an export and the 12 words, from the set-up page and from every page that waits for it
+    @Serializable object RestoreExport : Route()
     // The ways back for a device that lost its keys, and back to the old device once it started new (DESIGN.md 5.9)
     @Serializable object LostKeys : Route()
     // sidecarId: of the kept device that a row of Storage leads to, "" for whichever the recovery code opens

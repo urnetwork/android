@@ -29,8 +29,8 @@ internal data class ModelSettingsUi(
     val unreadableReason: String = "",
     val picks: List<ModelPickUi> = emptyList(),
     val default: ModelDefaultUi = ModelDefaultUi(),
-    val teeOnly: Boolean = false,
-    val teamTeeOnly: Boolean = false,
+    // how many tiers are off
+    val tiersOffCount: Int = 0,
     val cache: ModelCacheUi? = null,
     val allowsEvery: Boolean = true,
     val allowedCount: Int = 0,
@@ -63,6 +63,8 @@ internal data class ModelPickUi(
     val mentor: String,
     val local: Boolean,
     val unavailable: Boolean,
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 @Immutable
@@ -74,6 +76,7 @@ internal data class ModelDefaultUi(
     val effort: String = "",
     val efforts: List<String> = emptyList(),
     val unavailable: Boolean = false,
+    val tierId: String = "",
 )
 
 /** [mode] is a Sdk.SidecarModelCache* value; [line] is the core's own. */
@@ -109,6 +112,7 @@ internal data class ModelAllowRowUi(
     val local: Boolean,
     val allowed: Boolean,
     val nameCount: Int,
+    val tierId: String = "",
 )
 
 /** How calls leave, for every company with "" as [provider], or for one. */
@@ -149,6 +153,7 @@ internal data class ModelResetRowUi(
     val local: Boolean,
     val free: Boolean,
     val disclosures: List<String>,
+    val tierId: String = "",
 )
 
 internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: ModelSettingsUi?): ModelSettingsUi {
@@ -162,15 +167,14 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         unreadable = snapshot.unreadable,
         unreadableReason = snapshot.unreadableReason,
         picks = sdkValues(snapshot.picks.len(), snapshot.picks::get) {
-            ModelPickUi(it.task, it.uses, it.worker, it.mentor, it.local, it.unavailable)
+            ModelPickUi(it.task, it.uses, it.worker, it.mentor, it.local, it.unavailable, it.tierId)
         },
         default = if (default == null) {
             ModelDefaultUi()
         } else {
-            ModelDefaultUi(default.uses, default.key, default.name, default.local, default.effort, modelStrings(default.efforts), default.unavailable)
+            ModelDefaultUi(default.uses, default.key, default.name, default.local, default.effort, modelStrings(default.efforts), default.unavailable, default.tierId)
         },
-        teeOnly = snapshot.teeOnly,
-        teamTeeOnly = snapshot.teamTeeOnly,
+        tiersOffCount = snapshot.tiersOffCount.toInt(),
         cache = if (snapshot.canSetCache) {
             ModelCacheUi(
                 snapshot.cacheLonger, snapshot.cacheLine,
@@ -215,7 +219,7 @@ private fun residencyUi(residency: SidecarModelResidency) = ModelResidencyUi(res
 private fun allowUi(page: SidecarModelAllowPage, previous: ModelAllowUi?) = ModelAllowUi(
     query = page.query,
     rows = page.list.rows(previous?.rows, page.rows::get) {
-        ModelAllowRowUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.label, it.local, it.allowed, it.nameCount.toInt())
+        ModelAllowRowUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.label, it.local, it.allowed, it.nameCount.toInt(), it.tierId)
     },
     more = kitMore(page.list.hasOlder, page.list.older),
     totalCount = page.list.totalCount.toInt(),
@@ -238,7 +242,7 @@ private fun exitsUi(page: SidecarModelExitsPage) = ModelExitsUi(
 private fun resetUi(review: SidecarModelResetReview) = ModelResetUi(
     read = review.read.toPage(),
     rows = sdkValues(review.rows.len(), review.rows::get) {
-        ModelResetRowUi(it.task, it.name, it.price, it.privacy, it.local, it.free, modelStrings(it.disclosures))
+        ModelResetRowUi(it.task, it.name, it.price, it.privacy, it.local, it.free, modelStrings(it.disclosures), it.tierId)
     },
     revision = review.revision,
     changed = review.changed,

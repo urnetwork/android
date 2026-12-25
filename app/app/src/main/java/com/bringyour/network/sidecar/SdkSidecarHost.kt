@@ -440,6 +440,7 @@ class SdkSidecarHost @Inject constructor(
             it.setConnectHost(AndroidConnectHost(context, sidecarAccountAuthorizer(context)))
             it.setCloudKeyHost(AndroidCloudKeyHost(context))
             it.setGoAppEngineHost(SdkGoAppEngineHost(context))
+            sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             it.setLocale(languageTagOf(context.resources.configuration))
         }
         gate.handShells { shell -> tell { setShell((shell as? SdkSidecarShell)?.controller) } }
@@ -596,15 +597,16 @@ class SdkSidecarHost @Inject constructor(
 
     /**
      * The person's language, and a shortage of memory: before Android 14 a
-     * background process hears that as a trim from MODERATE up, and
-     * TRIM_MEMORY_BACKGROUND only says that the app left the screen, which is
-     * what the pause is for.
+     * background process hears that as a trim from MODERATE up, and a running
+     * one as RUNNING_CRITICAL, where a model on the phone that nobody uses is
+     * let go. TRIM_MEMORY_BACKGROUND only says that the app left the screen,
+     * which is what the pause is for.
      */
     private fun followResources() {
         context.registerComponentCallbacks(object : ComponentCallbacks2 {
             override fun onTrimMemory(level: Int) {
                 @Suppress("DEPRECATION")
-                if (ComponentCallbacks2.TRIM_MEMORY_MODERATE <= level) onLowMemory()
+                if (level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL || ComponentCallbacks2.TRIM_MEMORY_MODERATE <= level) onLowMemory()
             }
 
             @Deprecated("the platform's own")

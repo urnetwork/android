@@ -69,21 +69,34 @@ import com.bringyour.network.ui.theme.TextMuted
 @Composable
 internal fun ShellBarLine(bar: ShellBar?, onOpen: (screenId: String) -> Unit) {
     if (bar == null) return
+    ShellLine(
+        shellBarWords(bar),
+        shellBarAct(bar.actionId)?.let { act -> KitAction(stringResource(act), onClick = { onOpen(bar.screenId) }) },
+        color = if (bar.kindId == "skipped") TextMuted else Color.Unspecified,
+    )
+}
+
+/**
+ * The network needs a newer version than this one (decision 1264): a line
+ * above every tab that stays until the app is updated. It closes nothing, so
+ * what still works stays in reach.
+ */
+@Composable
+internal fun ShellUpdateLine(required: Boolean, onUpdate: () -> Unit) {
+    if (!required) return
+    ShellLine(stringResource(R.string.sidecar_update_required), KitAction(stringResource(R.string.update), onClick = onUpdate))
+}
+
+@Composable
+private fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unspecified) {
     KitFrame(KitSurface.Page) {
         Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.padding(horizontal = KitSpace.l).semantics { liveRegion = LiveRegionMode.Polite },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    shellBarWords(bar),
-                    style = KitType.detail,
-                    color = if (bar.kindId == "skipped") TextMuted else Color.Unspecified,
-                    modifier = Modifier.weight(1f).padding(vertical = KitSpace.s),
-                )
-                shellBarAct(bar.actionId)?.let { act ->
-                    KitButton(KitAction(stringResource(act), onClick = { onOpen(bar.screenId) }), KitWeight.Text)
-                }
+                Text(words, style = KitType.detail, color = color, modifier = Modifier.weight(1f).padding(vertical = KitSpace.s))
+                if (act != null) KitButton(act, KitWeight.Text)
             }
         }
     }

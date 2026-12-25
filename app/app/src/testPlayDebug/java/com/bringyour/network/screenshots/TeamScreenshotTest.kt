@@ -95,7 +95,6 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aRowWithoutAPageStaysOut() {
-        assertNull(teamRowTitle(Sdk.SidecarTeamRowAccessRules))
         assertNull(teamRowTitle("made_up_row"))
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
@@ -105,6 +104,43 @@ class TeamScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("OAuth clients").assertExists()
         compose.onNodeWithText("Billing").assertDoesNotExist()
         compose.onNodeWithText("made_up_row").assertDoesNotExist()
+    }
+
+    // nor is something that waits for the person, whose id this app doesn't know, somebody's device
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anAttentionWithoutAPageStaysOut() {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                TeamOverviewFrame(owners().copy(attention = listOf(TeamWaits("made_up", 2))), host, selected = null, overview, onBack = {})
+            }
+        }
+        compose.onNodeWithText("Example Team").assertExists()
+        compose.onNodeWithText("Waiting for approval", substring = true).assertDoesNotExist()
+    }
+
+    // an invited person's first device: the Team is there, and the device isn't in it yet (TM2)
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactNewcomersTeam() = capture("team-overview-newcomer-compact") {
+        TeamOverviewFrame(
+            owners().copy(
+                roleId = Sdk.SidecarTeamRoleMember,
+                seats = null,
+                attention = emptyList(),
+                sections = listOf(
+                    TeamSection(Sdk.SidecarTeamSectionPeople, listOf(entry(Sdk.SidecarTeamRowDevices, 1))),
+                    TeamSection(Sdk.SidecarTeamSectionAccess, listOf(entry(Sdk.SidecarTeamRowAuthKeys))),
+                ),
+                showAdd = false,
+                showServices = false,
+                showDelete = false,
+            ),
+            SidecarHostState.Waiting(Sdk.SidecarWaitingByAdmin),
+            selected = null,
+            overview,
+            onBack = {},
+        )
     }
 
     // a person who is no admin has their own rows, and no more
@@ -346,6 +382,17 @@ class TeamScreenshotTest : ScreenshotTest() {
     }
 
     @Test
+    @Config(qualifiers = "de-" + WindowSizes.COMPACT)
+    fun compactJoinedWithoutASeat() = capture("team-joined-no-seat-german-compact") {
+        TeamJoinFrame(
+            join().copy(stateId = Sdk.SidecarTeamStepDone, canJoin = false, roleId = Sdk.SidecarTeamRoleBillingAdmin, waitingForSeat = true),
+            TextFieldValue(),
+            object : TeamJoinActions {},
+            onBack = {},
+        )
+    }
+
+    @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
     fun mediumJoinRefusedLargeTextRtl() = capture("team-join-refused-medium-rtl") { JoinRefused() }
 
@@ -477,7 +524,7 @@ class TeamScreenshotTest : ScreenshotTest() {
 
     private fun join() = TeamJoinUi(
         content, addresses = listOf("alex@example.test"), networkName = "alex", signInReasonId = "", inviteErrorId = "", canJoin = true,
-        stateId = "", error = null, roleId = "", opening = null,
+        stateId = "", error = null, roleId = "", waitingForSeat = false, opening = null,
     )
 
     private fun domains() = TeamDomainsUi(
@@ -515,8 +562,9 @@ class TeamScreenshotTest : ScreenshotTest() {
                 listOf(
                     entry(Sdk.SidecarTeamRowAuthKeys),
                     entry(Sdk.SidecarTeamRowOauthClients),
-                    // rows that the sdk has and this app has no page for
+                    entry(Sdk.SidecarTeamRowRoles),
                     entry(Sdk.SidecarTeamRowAccessRules),
+                    // one that a newer sdk has and this app has no page for
                     entry("made_up_row"),
                 ),
             ),
