@@ -2881,7 +2881,7 @@ fun MainNavContent(
                                         !shows() -> Unit
                                         // the purchase is under this page, which it led to
                                         planId == com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam -> navController.popBackStack()
-                                        plan == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
+                                        plan.ifEmpty { planId } == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
                                         else -> navController.navigate(Route.Team)
                                     }
                                 },
