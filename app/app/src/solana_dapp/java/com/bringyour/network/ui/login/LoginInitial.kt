@@ -586,7 +586,11 @@ fun LoginInitial(
                             setAuthCodeLoginSheetVisible(true)
                         },
                         onSeedphraseLogin = onSeedphraseLogin,
-                        onInstantAccountCreate = onInstantAccountCreate
+                        onInstantAccountCreate = onInstantAccountCreate,
+                        // a provider that is switched off: no sign-in starts
+                        onSsoOff = { provider ->
+                            setLoginError(context.getString(R.string.sign_in_method_off, context.getString(provider.nameRes)))
+                        }
                     )
 
                     // optional: how the app reaches URnetwork (ingress dns)
@@ -640,6 +644,7 @@ fun LoginInitialActions(
     launchAuthCodeLoginSheet: () -> Unit,
     onSeedphraseLogin: () -> Unit,
     onInstantAccountCreate: () -> Unit,
+    onSsoOff: (SsoSignInMethod) -> Unit = {},
 ) {
     val isLoginInProgress = userAuthInProgress || googleAuthInProgress || appleAuthInProgress || microsoftAuthInProgress || xAuthInProgress || solanaAuthInProgress || bittensorAuthInProgress
 
@@ -678,7 +683,9 @@ fun LoginInitialActions(
                     authCodeLoginMethod(onClick = launchAuthCodeLoginSheet, tile = true),
                     bittensorLoginMethod(onClick = onBittensorLogin, processing = bittensorAuthInProgress, tile = true)
                 ),
-                enabled = !isLoginInProgress
+                enabled = !isLoginInProgress,
+                ssoOff = ssoStack.off,
+                onSsoOff = onSsoOff
             )
 
             Spacer(modifier = Modifier.height(16.dp))

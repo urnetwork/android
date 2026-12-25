@@ -59,8 +59,9 @@ object SsoButtonMetrics {
     // the provider's logo, and the gap between it and the label
     val logoSize = 18.dp
     val logoGap = 8.dp
-    // a button that cannot be pressed (another sign-in runs) keeps its white
-    // and fades, so a black logo never sinks into a grey disabled fill
+    // a button that cannot be pressed (another sign-in runs), or whose
+    // provider is switched off, keeps its white and fades, so a black logo
+    // never sinks into a grey disabled fill
     const val DISABLED_ALPHA = 0.5f
     // the label is buttonTextStyle's size; a long translation shrinks down to
     // this rather than wrap, so every button keeps one line and one height
@@ -70,7 +71,8 @@ object SsoButtonMetrics {
 /**
  * One single sign-on button: [provider]'s logo and "Sign in with <provider>"
  * on the shared look. [processing] shows the spinner at the end and takes no
- * press; a button not [enabled] fades.
+ * press; a button not [enabled] fades. The button of a provider that is
+ * switched off ([off]) fades and still takes the press, which says so.
  */
 @Composable
 fun SsoSignInButton(
@@ -79,6 +81,7 @@ fun SsoSignInButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     processing: Boolean = false,
+    off: Boolean = false,
 ) {
     val shape = RoundedCornerShape(SsoButtonMetrics.cornerRadius)
     Button(
@@ -100,7 +103,7 @@ fun SsoSignInButton(
                 shape = RoundedCornerShape(SsoButtonMetrics.cornerRadius + SsoButtonMetrics.focusRingOutset),
                 outset = SsoButtonMetrics.focusRingOutset,
             )
-            .alpha(if (enabled || processing) 1f else SsoButtonMetrics.DISABLED_ALPHA)
+            .alpha(if (processing || enabled && !off) 1f else SsoButtonMetrics.DISABLED_ALPHA)
             .testTag("sso.${provider.method}"),
     ) {
         Box(
@@ -154,7 +157,7 @@ private fun SsoSignInButtonsPreview() {
             SsoSignInButton(provider = SsoSignInMethod.GOOGLE, onClick = {})
             SsoSignInButton(provider = SsoSignInMethod.APPLE, onClick = {}, processing = true)
             SsoSignInButton(provider = SsoSignInMethod.MICROSOFT, onClick = {}, enabled = false)
-            SsoSignInButton(provider = SsoSignInMethod.X, onClick = {})
+            SsoSignInButton(provider = SsoSignInMethod.X, onClick = {}, off = true)
         }
     }
 }

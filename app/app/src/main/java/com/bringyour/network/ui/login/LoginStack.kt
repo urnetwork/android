@@ -84,6 +84,10 @@ fun LoginStack(
     tiles: List<LoginMethod>,
     enabled: Boolean,
     leading: List<LoginMethod> = listOf(),
+    // the single sign-on providers switched off for now: greyed, and a press
+    // on one runs this instead of its sign-in
+    ssoOff: Set<SsoSignInMethod> = setOf(),
+    onSsoOff: (SsoSignInMethod) -> Unit = {},
 ) {
     val leadingPills = leading.take(FULL_WIDTH_MAX)
     val trailingPills = full.take(FULL_WIDTH_MAX - leadingPills.size)
@@ -95,11 +99,13 @@ fun LoginStack(
 
         sso.forEachIndexed { index, method ->
             if (index > 0 || leadingPills.isNotEmpty()) Spacer(modifier = Modifier.height(16.dp))
+            val off = method.provider in ssoOff
             SsoSignInButton(
                 provider = method.provider,
-                onClick = method.onClick,
+                onClick = if (off) ({ onSsoOff(method.provider) }) else method.onClick,
                 enabled = enabled,
                 processing = method.processing,
+                off = off,
             )
         }
 
