@@ -253,6 +253,24 @@ class SupportJsonTest {
     }
 
     @Test
+    fun anErasureIsReadAsTheSdkNamesItAndNoStateIsTakenForDone() {
+        // EraseRecord's and EraseRecordProgress's answer, as the core's SupportRecordErasure is written
+        assertEquals(
+            SupportErasure(
+                erasureId = "0199aa00-0000-7000-8000-000000000001", state = SupportErasureState.Waiting, entryCount = 4, erasedCount = 1,
+                unreadCount = 2, teamKeepsRow = true, error = "no route",
+            ),
+            value(SupportJson.erasure("""{"erasure_id":"0199aa00-0000-7000-8000-000000000001","entry":"100171","state":"waiting","step":"planned","entry_count":4,"erased_count":1,"unread_count":2,"log_id":"0199aa00-0000-7000-8000-000000000002","team_keeps_row":true,"next_try_ms":1796083200000,"error":"no route"}""")),
+        )
+        for ((state, read) in listOf("erasing" to SupportErasureState.Erasing, "done" to SupportErasureState.Done, "failed" to SupportErasureState.Failed)) {
+            assertEquals(read, value(SupportJson.erasure("""{"erasure_id":"1","state":"$state","entry_count":0,"erased_count":0,"team_keeps_row":false}""")).state)
+        }
+        for (other in listOf("", "null", "{}", """{"erasure_id":"1"}""", """{"erasure_id":"1","state":"erased"}""", """{"state":"done"}""")) {
+            failed(SupportJson.erasure(other))
+        }
+    }
+
+    @Test
     fun sendsRequestNamesOnlyWhatThePersonChose() {
         assertEquals(
             """{"text":"hello"}""",

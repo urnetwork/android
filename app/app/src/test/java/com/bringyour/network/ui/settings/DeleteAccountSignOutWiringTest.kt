@@ -35,6 +35,10 @@ class DeleteAccountSignOutWiringTest {
         val check = deleteAccount.indexOf("!session.begin(signedOutDevice")
         assertTrue(check in (capture + 1) until ask)
         assertTrue(deleteAccount.contains("accountDeletionSession !== session"))
+        // nothing can end a sign-in at another company once the account is gone
+        val ended = deleteAccount.indexOf("val ended = connections.end(anyway)")
+        val refused = deleteAccount.indexOf("if (!ended || !session.begin(signedOutDevice")
+        assertTrue(deleteAccount, ended in (capture + 1) until refused && refused < ask)
         assertTrue(deleteAccount.contains("onSuccess(signedOutDevice, deletedNetworkId)"))
         assertFalse(deleteAccount.contains("teamDelete("))
     }

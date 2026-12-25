@@ -75,6 +75,9 @@ internal sealed interface SupportConfirm {
     data class Secret(val message: SupportOutgoing, val detail: String) : SupportConfirm
 
     data class Delete(val entry: String) : SupportConfirm
+
+    // the person's own record of an item they deleted at support
+    data class EraseRecord(val entry: String) : SupportConfirm
 }
 
 /** The Support tab's screens, as the person sees them. */
@@ -93,6 +96,8 @@ internal data class SupportUi(
     val confirm: SupportConfirm? = null,
     // the items being deleted
     val deleting: Set<String> = setOf(),
+    // the person's own records of the items they deleted
+    val records: List<SupportRecordCard> = listOf(),
 )
 
 /** Reads chosen images into what is sent, off the main thread; answers once, on any thread. */
@@ -126,6 +131,7 @@ internal class SupportScreenModel<S : Any>(
     private val openController: (sidecar: S, listener: SupportControllerListener) -> SupportController,
     private val images: SupportImageReader,
     private val post: (() -> Unit) -> Unit,
+    after: (millis: Long, block: () -> Unit) -> Unit,
     private val zone: () -> ZoneId,
     private val settings: SupportScreenSettings,
     // the conversation was read, so its replies are
@@ -188,6 +194,13 @@ internal class SupportScreenModel<S : Any>(
     private var attachOpenings = 0L
     private var confirm: SupportConfirm? = null
     private var deleting = setOf<String>()
+    private val erasures = SupportRecordErasures(
+        watching = { if (visible && !closed) controller else null },
+        post = post,
+        after = after,
+        settings = settings,
+        changed = ::render,
+    )
 
     /** Where the sidecar host stands. */
     fun setHost(next: SidecarHostState) {
@@ -459,7 +472,29 @@ internal class SupportScreenModel<S : Any>(
         }
     }
 
-    /** Cancel, or a dialog dismissed: nothing is sent or deleted, and the draft stays. */
+    /** Erase my record of it too, on a deleted item's card: asks first, apart from the delete. */
+    fun requestRecordErase(entry: String) {
+        if (controller == null || !erasures.offers(entry)) {
+            return
+        }
+        confirm = SupportConfirm.EraseRecord(entry)
+        render()
+    }
+
+    fun confirmRecordErase() {
+        val asked = confirm as? SupportConfirm.EraseRecord ?: return
+        confirm = null
+        controller?.let { erasures.erase(asked.entry, it) }
+        render()
+    }
+
+    /** Not now, or Close, on a deleted item's card. */
+    fun dismissRecord(entry: String) {
+        erasures.dismiss(entry)
+        render()
+    }
+
+    /** Cancel, or a dialog dismissed: nothing is sent, deleted or erased, and the draft stays. */
     fun dismissConfirm() {
         confirm = null
         render()
@@ -600,9 +635,11 @@ internal class SupportScreenModel<S : Any>(
         sheet = null
         confirm = null
         deleting = setOf()
+        erasures.forget()
     }
 
     private fun refresh() {
+        erasures.resume()
         wake()
         readConversation()
         readDisclosure()
@@ -925,6 +962,7 @@ internal class SupportScreenModel<S : Any>(
             if (replyTo == entry) {
                 replyTo = ""
             }
+            erasures.offer(entry)
             readConversation()
         } else {
             notice = SupportNotice.DeleteFailed(entry, messageOf(answer))
@@ -1016,6 +1054,7 @@ internal class SupportScreenModel<S : Any>(
             sheet = sheet,
             confirm = confirm,
             deleting = deleting,
+            records = erasures.cards,
         )
     }
 }

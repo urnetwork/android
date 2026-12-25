@@ -15,6 +15,7 @@ import com.bringyour.sdk.SidecarDisclosuresListener
 import com.bringyour.sdk.SidecarSupportListener
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.ZoneId
 import java.util.concurrent.ExecutorService
@@ -26,7 +27,7 @@ import javax.inject.Inject
  * the open Sidecar, the screen's visibility and the photo picker's images.
  *
  * The sdk's support calls block (they read and write the sealed store, and a
- * delete waits for the service), so each runs on a worker thread and its
+ * delete or an erasure waits for the service), so each runs on a worker thread and its
  * answer is posted to the main thread. What the person writes and attaches
  * lives here, in memory, and is never saved or logged.
  */
@@ -53,6 +54,12 @@ class SupportViewModel @Inject constructor(
         },
         images = SupportImageFiles(context.contentResolver, worker, settings),
         post = { block -> viewModelScope.launch { block() } },
+        after = { millis, block ->
+            viewModelScope.launch {
+                delay(millis)
+                block()
+            }
+        },
         zone = { ZoneId.systemDefault() },
         settings = settings,
         onRead = presence::read,
@@ -84,6 +91,9 @@ class SupportViewModel @Inject constructor(
         override fun clearReply() = model.clearReply()
         override fun requestDelete(entry: String) = model.requestDelete(entry)
         override fun confirmDelete() = model.confirmDelete()
+        override fun requestRecordErase(entry: String) = model.requestRecordErase(entry)
+        override fun confirmRecordErase() = model.confirmRecordErase()
+        override fun dismissRecord(entry: String) = model.dismissRecord(entry)
         override fun sendAnyway() = model.sendAnyway()
         override fun dismissConfirm() = model.dismissConfirm()
         override fun openAgents() = model.openAgents()
@@ -134,6 +144,9 @@ internal interface SupportActions {
     fun clearReply()
     fun requestDelete(entry: String)
     fun confirmDelete()
+    fun requestRecordErase(entry: String)
+    fun confirmRecordErase()
+    fun dismissRecord(entry: String)
     fun sendAnyway()
     fun dismissConfirm()
     fun openAgents()
@@ -211,6 +224,12 @@ private class SdkSupportController(
 
     override fun delete(entry: String, answer: (SidecarAnswer) -> Unit) =
         act(answer) { sidecar.support().delete(entry) }
+
+    override fun eraseRecord(entry: String, answer: (SupportRead<SupportErasure>) -> Unit) =
+        read(answer) { SupportJson.erasure(sidecar.support().eraseRecord(entry)) }
+
+    override fun eraseRecordProgress(erasureId: String, answer: (SupportRead<SupportErasure>) -> Unit) =
+        read(answer) { SupportJson.erasure(sidecar.support().eraseRecordProgress(erasureId)) }
 
     override fun logs(answer: (SupportRead<SupportBundle>) -> Unit) =
         read(answer) { SupportJson.bundle(sidecar.support().logs("")) }
