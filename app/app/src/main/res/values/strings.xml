@@ -2363,6 +2363,7 @@
     <string name="other_device_earlier">Earlier log position (optional)</string>
     <string name="other_device_inactive">Inactive</string>
     <string name="other_device_key">Registered key</string>
+    <string name="other_device_lose">May be lost with this device</string>
     <string name="other_device_last_held">When did you last have this device?</string>
     <string name="other_device_live">Active</string>
     <string name="other_device_lost">It’s lost</string>

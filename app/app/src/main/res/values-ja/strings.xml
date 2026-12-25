@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">以前のログ位置（任意）</string>
     <string name="other_device_inactive">休止中</string>
     <string name="other_device_key">登録済みのキー</string>
+    <string name="other_device_lose">このデバイスとともに失われる可能性があります</string>
     <string name="other_device_last_held">このデバイスが最後に手元にあったのはいつですか？</string>
     <string name="other_device_live">有効</string>
     <string name="other_device_lost">紛失した</string>

@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">موقعیت قبلی در گزارش (اختیاری)</string>
     <string name="other_device_inactive">غیرفعال</string>
     <string name="other_device_key">کلید ثبت‌شده</string>
+    <string name="other_device_lose">ممکن است همراه این دستگاه از دست برود</string>
     <string name="other_device_last_held">آخرین بار چه زمانی این دستگاه در اختیار شما بود؟</string>
     <string name="other_device_live">فعال</string>
     <string name="other_device_lost">دستگاه گم شده است</string>

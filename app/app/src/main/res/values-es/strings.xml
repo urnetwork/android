@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Posición anterior en el registro (opcional)</string>
     <string name="other_device_inactive">Inactivo</string>
     <string name="other_device_key">Llave registrada</string>
+    <string name="other_device_lose">Puede perderse con este dispositivo</string>
     <string name="other_device_last_held">¿Cuándo tuviste este dispositivo por última vez?</string>
     <string name="other_device_live">Activo</string>
     <string name="other_device_lost">Lo perdí</string>

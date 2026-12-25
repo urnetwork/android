@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Frühere Protokollposition (optional)</string>
     <string name="other_device_inactive">Inaktiv</string>
     <string name="other_device_key">Registrierter Schlüssel</string>
+    <string name="other_device_lose">Geht möglicherweise mit diesem Gerät verloren</string>
     <string name="other_device_last_held">Wann hattest du dieses Gerät zuletzt?</string>
     <string name="other_device_live">Aktiv</string>
     <string name="other_device_lost">Es ist verloren gegangen</string>

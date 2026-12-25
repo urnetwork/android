@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">이전 로그 위치(선택 사항)</string>
     <string name="other_device_inactive">비활성</string>
     <string name="other_device_key">등록된 키</string>
+    <string name="other_device_lose">이 기기와 함께 손실될 수 있습니다</string>
     <string name="other_device_last_held">이 기기를 마지막으로 가지고 있던 때는 언제인가요?</string>
     <string name="other_device_live">활성</string>
     <string name="other_device_lost">기기를 분실했어요</string>

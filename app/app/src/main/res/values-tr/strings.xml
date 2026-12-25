@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">Günlükte daha eski bir konum (isteğe bağlı)</string>
     <string name="other_device_inactive">Etkin değil</string>
     <string name="other_device_key">Kayıtlı anahtar</string>
+    <string name="other_device_lose">Bu cihazla birlikte kaybolabilir</string>
     <string name="other_device_last_held">Bu cihaz en son ne zaman elinizdeydi?</string>
     <string name="other_device_live">Etkin</string>
     <string name="other_device_lost">Cihazımı kaybettim</string>

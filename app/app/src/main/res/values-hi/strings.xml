@@ -2309,6 +2309,7 @@
     <string name="other_device_earlier">लॉग में पहले का स्थान (वैकल्पिक)</string>
     <string name="other_device_inactive">निष्क्रिय</string>
     <string name="other_device_key">पंजीकृत कुंजी</string>
+    <string name="other_device_lose">इस डिवाइस के साथ खो सकता है</string>
     <string name="other_device_last_held">यह डिवाइस आखिरी बार आपके पास कब था?</string>
     <string name="other_device_live">सक्रिय</string>
     <string name="other_device_lost">यह खो गया है</string>
