@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">已不再等待</string>
     <string name="bot_run_approval_elsewhere">请在你的其他设备上、用在场密钥或用 ur approve 做决定。在此之前运行会等待。</string>
     <string name="bot_run_approval_title">需要批准</string>
+    <string name="bot_run_approval_unsent">你已作出答复，但尚未发送</string>
     <string name="bot_run_approve">批准</string>
     <string name="bot_run_approved">已批准</string>
     <string name="bot_run_approved_auto">已由此设备的检查自动批准</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">群发邮件</string>
     <string name="burner_cleanup_capacity">已屏蔽 %1$s 个，上限 5,000 个</string>
     <string name="burner_cleanup_cleaned">已清理 %1$s 个发件人</string>
+    <string name="burner_cleanup_contacts">跳过我通讯录中的人</string>
+    <string name="burner_cleanup_contacts_line">通讯录中的电子邮件地址仅在此手机上读取，绝不会离开手机。</string>
     <string name="burner_cleanup_count">屏蔽向导 · 待查看 %1$s 个发件人</string>
     <string name="burner_cleanup_delivery">无法送达退订请求</string>
     <string name="burner_cleanup_empty">无需清理</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">更早的日志位置（可选）</string>
     <string name="other_device_inactive">不活跃</string>
     <string name="other_device_key">已注册的密钥</string>
-    <string name="other_device_lose">可能会随此设备一起丢失</string>
     <string name="other_device_last_held">你最后一次持有这台设备是什么时候？</string>
     <string name="other_device_live">活跃</string>
+    <string name="other_device_lose">可能会随此设备一起丢失</string>
     <string name="other_device_lost">设备已丢失</string>
     <string name="other_device_lost_effect">设备将无法接收新数据，也无法代你操作。已下载的数据仍会保留。</string>
     <string name="other_device_no_presence">不验证本人在场。已注册的密钥仍然有效。</string>

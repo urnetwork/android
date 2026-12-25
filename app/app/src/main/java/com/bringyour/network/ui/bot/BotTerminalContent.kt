@@ -40,7 +40,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
@@ -403,6 +405,17 @@ internal fun botBadgeId(assurance: BotAssurance): Int? = when (assurance) {
     BotAssurance.UNKNOWN -> null
 }
 
+/** What stands in place of the decisions of a request the person answered here, until the answer goes out. */
+@Composable
+internal fun BotApprovalUnsent() {
+    Text(
+        stringResource(id = R.string.bot_run_approval_unsent),
+        style = MaterialTheme.typography.bodySmall,
+        color = TextMuted,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
+}
+
 @Composable
 private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, actions: BotRunActions) {
     val item = ui.decidable[entry.approvalId]
@@ -430,6 +443,7 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
             fontFamily = FontFamily.Monospace,
         )
         when {
+            entry.state.isEmpty() && item?.answerUnsent == true -> BotApprovalUnsent()
             entry.state.isEmpty() && item != null && review != null -> {
                 val deciding = entry.approvalId in ui.deciding
                 if (BotRunScreenModel.DECISION_APPROVE in item.decisions) {

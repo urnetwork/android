@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Больше не ожидает</string>
     <string name="bot_run_approval_elsewhere">Решите на другом своём устройстве, ключом присутствия или командой ur approve. До тех пор запуск ждёт.</string>
     <string name="bot_run_approval_title">Требуется одобрение</string>
+    <string name="bot_run_approval_unsent">Вы ответили, но ваш ответ ещё не отправлен</string>
     <string name="bot_run_approve">Одобрить</string>
     <string name="bot_run_approved">Одобрено</string>
     <string name="bot_run_approved_auto">Одобрено автоматически проверкой этого устройства</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Массовая рассылка</string>
     <string name="burner_cleanup_capacity">Заблокировано %1$s из 5 000</string>
     <string name="burner_cleanup_cleaned">Заблокировано отправителей — %1$s</string>
+    <string name="burner_cleanup_contacts">Пропускать людей из моих контактов</string>
+    <string name="burner_cleanup_contacts_line">Адреса электронной почты ваших контактов читаются на этом телефоне и никогда его не покидают.</string>
     <string name="burner_cleanup_count">Мастер блокировки · проверить отправителей — %1$s</string>
     <string name="burner_cleanup_delivery">Не удалось доставить запрос на отписку</string>
     <string name="burner_cleanup_empty">Нечего очищать</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Более ранняя позиция в логах (необязательно)</string>
     <string name="other_device_inactive">Неактивно</string>
     <string name="other_device_key">Зарегистрированный ключ</string>
-    <string name="other_device_lose">Может быть потеряно вместе с этим устройством</string>
     <string name="other_device_last_held">Когда это устройство в последний раз было у вас?</string>
     <string name="other_device_live">Активно</string>
+    <string name="other_device_lose">Может быть потеряно вместе с этим устройством</string>
     <string name="other_device_lost">Устройство потеряно</string>
     <string name="other_device_lost_effect">Устройство перестанет получать новые данные и действовать от вашего имени. Скачанные ранее данные на нём останутся.</string>
     <string name="other_device_no_presence">Проверка присутствия не выполняется. Зарегистрированные ключи останутся действительными.</string>

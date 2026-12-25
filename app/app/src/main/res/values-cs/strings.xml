@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Už nečeká</string>
     <string name="bot_run_approval_elsewhere">Rozhodněte na jiném svém zařízení, klíčem přítomnosti nebo příkazem ur approve. Do té doby běh čeká.</string>
     <string name="bot_run_approval_title">Vyžaduje schválení</string>
+    <string name="bot_run_approval_unsent">Odpověděli jste, ale vaše odpověď ještě nebyla odeslána</string>
     <string name="bot_run_approve">Schválit</string>
     <string name="bot_run_approved">Schváleno</string>
     <string name="bot_run_approved_auto">Schváleno automaticky kontrolou tohoto zařízení</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Hromadná pošta</string>
     <string name="burner_cleanup_capacity">Blokováno %1$s z 5 000</string>
     <string name="burner_cleanup_cleaned">Počet zablokovaných odesílatelů je %1$s</string>
+    <string name="burner_cleanup_contacts">Vynechat lidi z mých kontaktů</string>
+    <string name="burner_cleanup_contacts_line">E-mailové adresy vašich kontaktů se čtou jen v tomto telefonu a neopustí ho.</string>
     <string name="burner_cleanup_count">Průvodce blokováním · %1$s odesílatelů ke kontrole</string>
     <string name="burner_cleanup_delivery">Žádost o zrušení odběru se nepodařilo doručit</string>
     <string name="burner_cleanup_empty">Není co uklízet</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Dřívější pozice v protokolu (volitelné)</string>
     <string name="other_device_inactive">Neaktivní</string>
     <string name="other_device_key">Registrovaný klíč</string>
-    <string name="other_device_lose">Může být s tímto zařízením ztraceno</string>
     <string name="other_device_last_held">Kdy jste toto zařízení měli naposledy?</string>
     <string name="other_device_live">Aktivní</string>
+    <string name="other_device_lose">Může být s tímto zařízením ztraceno</string>
     <string name="other_device_lost">Zařízení je ztracené</string>
     <string name="other_device_lost_effect">Zařízení již nic nového neobdrží a nemůže jednat vaším jménem. Již stažená data mu zůstanou.</string>
     <string name="other_device_no_presence">Přítomnost se neověřuje. Registrované klíče zůstanou platné.</string>

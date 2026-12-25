@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.burner.actions
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -55,11 +58,24 @@ internal fun CleanupEntryPoints(
     val visit = burnerMailVisit()?.takeIf { it.memberId == memberId } ?: return
     var start by remember(visit, place) { mutableStateOf<CleanupStart?>(null) }
     var count by remember(visit, place) { mutableStateOf<Int?>(null) }
-    LaunchedEffect(visit, place, start) {
+    val context = LocalContext.current
+    val contacts = remember(context) { PhoneContacts(context.applicationContext) }
+    var contactsAllowed by remember(contacts) { mutableStateOf(contacts.allowed()) }
+    var contactsAsked by remember(contacts) { mutableStateOf(false) }
+    val askContacts = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        contactsAsked = true
+        contactsAllowed = granted
+    }
+    LaunchedEffect(visit, place, start, contactsAllowed) {
         if (start != null) return@LaunchedEffect
         count = null
         val address = visit.book()?.addresses?.singleOrNull { it.mine && place.address.equals(it.address, true) }
-        if (address != null && allowed()) count = if (spam) 0 else SdkCleanup(visit).count()
+        if (address != null && allowed()) {
+            val cleanup = SdkCleanup(visit)
+            // before the count and before any batch, so no contact is ever counted or shown
+            contacts.addresses()?.let { cleanup.contacts(it) }
+            count = if (spam) 0 else cleanup.count()
+        }
     }
     val n = count ?: return
     TextButton(
@@ -76,6 +92,16 @@ internal fun CleanupEntryPoints(
     if (!spam) {
         TextButton(onClick = { if (visit.current() && allowed()) start = CleanupStart.History }) {
             Text(stringResource(R.string.burner_cleanup_history))
+        }
+        if (!contactsAllowed && !contactsAsked) {
+            TextButton(onClick = { askContacts.launch(PhoneContacts.PERMISSION) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.burner_cleanup_contacts))
+            }
+            Text(
+                stringResource(R.string.burner_cleanup_contacts_line),
+                modifier = Modifier.padding(horizontal = 12.dp),
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
     }
     start?.let { request -> CleanupDialog(visit, request, onClose = { start = null }) }

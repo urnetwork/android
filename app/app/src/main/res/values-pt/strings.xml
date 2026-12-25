@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Já não está a aguardar</string>
     <string name="bot_run_approval_elsewhere">Decida noutro dos seus dispositivos, com uma chave de presença ou com ur approve. A execução aguarda até lá.</string>
     <string name="bot_run_approval_title">Aprovação necessária</string>
+    <string name="bot_run_approval_unsent">Você respondeu, mas sua resposta ainda não foi enviada</string>
     <string name="bot_run_approve">Aprovar</string>
     <string name="bot_run_approved">Aprovado</string>
     <string name="bot_run_approved_auto">Aprovado automaticamente pela verificação deste dispositivo</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Correio em massa</string>
     <string name="burner_cleanup_capacity">%1$s de 5000 bloqueados</string>
     <string name="burner_cleanup_cleaned">%1$s remetentes bloqueados</string>
+    <string name="burner_cleanup_contacts">Ignorar pessoas dos meus contactos</string>
+    <string name="burner_cleanup_contacts_line">Os endereços de email dos seus contactos são lidos neste telefone e nunca saem dele.</string>
     <string name="burner_cleanup_count">Assistente de bloqueio · %1$s remetentes a rever</string>
     <string name="burner_cleanup_delivery">Não foi possível entregar o pedido de cancelamento</string>
     <string name="burner_cleanup_empty">Nada a limpar</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Posição anterior no registro (opcional)</string>
     <string name="other_device_inactive">Inativo</string>
     <string name="other_device_key">Chave registrada</string>
-    <string name="other_device_lose">Pode perder-se com este dispositivo</string>
     <string name="other_device_last_held">Quando foi a última vez que você esteve com este dispositivo?</string>
     <string name="other_device_live">Ativo</string>
+    <string name="other_device_lose">Pode perder-se com este dispositivo</string>
     <string name="other_device_lost">Perdi o dispositivo</string>
     <string name="other_device_lost_effect">O dispositivo não receberá novos dados nem poderá agir em seu nome. Os dados já baixados serão mantidos.</string>
     <string name="other_device_no_presence">Sem verificação de presença. As chaves registradas continuarão válidas.</string>

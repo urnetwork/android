@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Không còn chờ nữa</string>
     <string name="bot_run_approval_elsewhere">Hãy quyết định trên một thiết bị khác của bạn, bằng khóa hiện diện hoặc bằng ur approve. Lần chạy sẽ chờ đến lúc đó.</string>
     <string name="bot_run_approval_title">Cần phê duyệt</string>
+    <string name="bot_run_approval_unsent">Bạn đã trả lời, nhưng câu trả lời của bạn chưa được gửi</string>
     <string name="bot_run_approve">Phê duyệt</string>
     <string name="bot_run_approved">Đã phê duyệt</string>
     <string name="bot_run_approved_auto">Được phê duyệt tự động bởi bước kiểm tra của thiết bị này</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Thư hàng loạt</string>
     <string name="burner_cleanup_capacity">Đã chặn %1$s trên 5.000</string>
     <string name="burner_cleanup_cleaned">Đã xử lý %1$s người gửi</string>
+    <string name="burner_cleanup_contacts">Bỏ qua những người trong danh bạ của tôi</string>
+    <string name="burner_cleanup_contacts_line">Địa chỉ email của danh bạ được đọc trên điện thoại này và không bao giờ rời khỏi máy.</string>
     <string name="burner_cleanup_count">Trình chặn · %1$s người gửi cần xem xét</string>
     <string name="burner_cleanup_delivery">Không gửi được yêu cầu hủy đăng ký</string>
     <string name="burner_cleanup_empty">Không có gì để dọn dẹp</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Vị trí trước đó trong nhật ký (không bắt buộc)</string>
     <string name="other_device_inactive">Không hoạt động</string>
     <string name="other_device_key">Khóa đã đăng ký</string>
-    <string name="other_device_lose">Có thể bị mất cùng thiết bị này</string>
     <string name="other_device_last_held">Lần cuối bạn giữ thiết bị này là khi nào?</string>
     <string name="other_device_live">Đang hoạt động</string>
+    <string name="other_device_lose">Có thể bị mất cùng thiết bị này</string>
     <string name="other_device_lost">Tôi đã làm mất thiết bị</string>
     <string name="other_device_lost_effect">Thiết bị sẽ không nhận dữ liệu mới và không thể hành động thay bạn. Dữ liệu đã tải xuống vẫn còn trên thiết bị.</string>
     <string name="other_device_no_presence">Không kiểm tra sự hiện diện. Các khóa đã đăng ký vẫn có hiệu lực.</string>

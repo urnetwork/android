@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Wacht niet meer</string>
     <string name="bot_run_approval_elsewhere">Beslis op een ander apparaat van je, met een aanwezigheidssleutel of met ur approve. Tot dan wacht de run.</string>
     <string name="bot_run_approval_title">Goedkeuring nodig</string>
+    <string name="bot_run_approval_unsent">Je hebt geantwoord, maar je antwoord is nog niet verzonden</string>
     <string name="bot_run_approve">Goedkeuren</string>
     <string name="bot_run_approved">Goedgekeurd</string>
     <string name="bot_run_approved_auto">Automatisch goedgekeurd door de controle van dit apparaat</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Massamail</string>
     <string name="burner_cleanup_capacity">%1$s van 5.000 geblokkeerd</string>
     <string name="burner_cleanup_cleaned">%1$s afzenders geblokkeerd</string>
+    <string name="burner_cleanup_contacts">Mensen in mijn contacten overslaan</string>
+    <string name="burner_cleanup_contacts_line">De e-mailadressen van je contacten worden op deze telefoon gelezen en verlaten die nooit.</string>
     <string name="burner_cleanup_count">Blokkeerwizard · %1$s afzenders controleren</string>
     <string name="burner_cleanup_delivery">Afmeldverzoek kon niet worden bezorgd</string>
     <string name="burner_cleanup_empty">Niets op te ruimen</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Eerdere positie in het logboek (optioneel)</string>
     <string name="other_device_inactive">Inactief</string>
     <string name="other_device_key">Geregistreerde sleutel</string>
-    <string name="other_device_lose">Gaat mogelijk verloren met dit apparaat</string>
     <string name="other_device_last_held">Wanneer had je dit apparaat voor het laatst?</string>
     <string name="other_device_live">Actief</string>
+    <string name="other_device_lose">Gaat mogelijk verloren met dit apparaat</string>
     <string name="other_device_lost">Ik ben het kwijt</string>
     <string name="other_device_lost_effect">Het apparaat ontvangt niets nieuws meer en kan niet meer namens je handelen. Eerder gedownloade gegevens blijven erop staan.</string>
     <string name="other_device_no_presence">Geen aanwezigheidscontrole. Geregistreerde sleutels blijven geldig.</string>

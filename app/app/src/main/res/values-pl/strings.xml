@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Już nie czeka</string>
     <string name="bot_run_approval_elsewhere">Zdecyduj na innym swoim urządzeniu, kluczem obecności lub poleceniem ur approve. Do tego czasu uruchomienie czeka.</string>
     <string name="bot_run_approval_title">Wymagane zatwierdzenie</string>
+    <string name="bot_run_approval_unsent">Odpowiedź udzielona, ale jeszcze nie została wysłana</string>
     <string name="bot_run_approve">Zatwierdź</string>
     <string name="bot_run_approved">Zatwierdzono</string>
     <string name="bot_run_approved_auto">Zatwierdzono automatycznie przez kontrolę tego urządzenia</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Poczta masowa</string>
     <string name="burner_cleanup_capacity">Zablokowano %1$s z 5000</string>
     <string name="burner_cleanup_cleaned">Liczba zablokowanych nadawców wynosi %1$s</string>
+    <string name="burner_cleanup_contacts">Pomijaj osoby z moich kontaktów</string>
+    <string name="burner_cleanup_contacts_line">Adresy e-mail Twoich kontaktów są odczytywane na tym telefonie i nigdy go nie opuszczają.</string>
     <string name="burner_cleanup_count">Kreator blokowania · %1$s nadawców do sprawdzenia</string>
     <string name="burner_cleanup_delivery">Nie udało się dostarczyć prośby o wypisanie</string>
     <string name="burner_cleanup_empty">Nie ma nic do uporządkowania</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Wcześniejsza pozycja w dzienniku (opcjonalnie)</string>
     <string name="other_device_inactive">Nieaktywne</string>
     <string name="other_device_key">Zarejestrowany klucz</string>
-    <string name="other_device_lose">Może zostać utracone razem z tym urządzeniem</string>
     <string name="other_device_last_held">Kiedy ostatnio to urządzenie było w Twoim posiadaniu?</string>
     <string name="other_device_live">Aktywne</string>
+    <string name="other_device_lose">Może zostać utracone razem z tym urządzeniem</string>
     <string name="other_device_lost">Urządzenie zaginęło</string>
     <string name="other_device_lost_effect">Urządzenie nie otrzyma nowych danych i nie będzie działać w Twoim imieniu. Zachowa już pobrane dane.</string>
     <string name="other_device_no_presence">Obecność nie jest sprawdzana. Zarejestrowane klucze pozostają ważne.</string>

@@ -507,6 +507,7 @@
     <string name="bot_run_approval_closed">No longer waiting</string>
     <string name="bot_run_approval_elsewhere">Decide on another of your devices, with a presence key, or with ur approve. The run waits until then.</string>
     <string name="bot_run_approval_title">Approval needed</string>
+    <string name="bot_run_approval_unsent">You answered, but your answer hasn’t been sent yet</string>
     <string name="bot_run_approve">Approve</string>
     <string name="bot_run_approved">Approved</string>
     <string name="bot_run_approved_auto">Approved automatically by this device’s check</string>
@@ -799,6 +800,8 @@
     <string name="burner_cleanup_bulk">Bulk mail</string>
     <string name="burner_cleanup_capacity">%1$s blocked of 5,000</string>
     <string name="burner_cleanup_cleaned">Cleaned up %1$s senders</string>
+    <string name="burner_cleanup_contacts">Leave out people in my contacts</string>
+    <string name="burner_cleanup_contacts_line">Your contacts’ email addresses are read on this phone and never leave it.</string>
     <string name="burner_cleanup_count">Block Wizard · %1$s senders to review</string>
     <string name="burner_cleanup_delivery">Couldn’t deliver the unsubscribe request</string>
     <string name="burner_cleanup_empty">Nothing to clean up</string>
@@ -2363,9 +2366,9 @@
     <string name="other_device_earlier">Earlier log position (optional)</string>
     <string name="other_device_inactive">Inactive</string>
     <string name="other_device_key">Registered key</string>
-    <string name="other_device_lose">May be lost with this device</string>
     <string name="other_device_last_held">When did you last have this device?</string>
     <string name="other_device_live">Active</string>
+    <string name="other_device_lose">May be lost with this device</string>
     <string name="other_device_lost">It’s lost</string>
     <string name="other_device_lost_effect">The device will receive nothing new and cannot act for you. It keeps what it already downloaded.</string>
     <string name="other_device_no_presence">No presence check. Registered keys stay in place.</string>

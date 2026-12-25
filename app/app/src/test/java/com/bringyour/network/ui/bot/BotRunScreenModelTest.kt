@@ -468,6 +468,25 @@ class BotRunScreenModelTest {
     }
 
     @Test
+    fun anAnswerThatHasNotGoneOutIsSaidOnItsCardAndTakesNoOther() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"approval_pending","agent":"a1","approvalId":"p1","kind":"send","text":"run's text","evidence":[],"tainted":false}""")
+        run()
+        controller.approvalsAsked.removeFirst()(
+            BotRead.Ok(listOf(BotPendingApproval("p1", "send", "send mail to sam", setOf(), answerUnsent = true))),
+        )
+        run()
+        // not the card of a request that another device answers
+        assertTrue(model.ui.decidable.getValue("p1").answerUnsent)
+        val before = controller.calls.toList()
+        model.decide("p1", approve = false)
+        assertEquals(before, controller.calls)
+        assertTrue(model.ui.deciding.isEmpty())
+        assertTrue(controller.decisions.isEmpty())
+    }
+
+    @Test
     fun aDisclosureIsReadAtTheVersionAskedAndAcknowledgedAsShown() {
         openRun()
         startSession()

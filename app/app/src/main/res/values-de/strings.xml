@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Wartet nicht mehr</string>
     <string name="bot_run_approval_elsewhere">Entscheide auf einem anderen deiner Geräte, mit einem Anwesenheitsschlüssel oder mit ur approve. Bis dahin wartet der Lauf.</string>
     <string name="bot_run_approval_title">Freigabe erforderlich</string>
+    <string name="bot_run_approval_unsent">Du hast geantwortet, aber deine Antwort wurde noch nicht gesendet</string>
     <string name="bot_run_approve">Freigeben</string>
     <string name="bot_run_approved">Freigegeben</string>
     <string name="bot_run_approved_auto">Automatisch freigegeben durch die Prüfung dieses Geräts</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Massenmail</string>
     <string name="burner_cleanup_capacity">%1$s von 5.000 blockiert</string>
     <string name="burner_cleanup_cleaned">%1$s Absender blockiert</string>
+    <string name="burner_cleanup_contacts">Personen aus meinen Kontakten auslassen</string>
+    <string name="burner_cleanup_contacts_line">Die E-Mail-Adressen deiner Kontakte werden nur auf diesem Telefon gelesen und verlassen es nicht.</string>
     <string name="burner_cleanup_count">Blockierassistent · %1$s Absender prüfen</string>
     <string name="burner_cleanup_delivery">Abmeldeanfrage konnte nicht zugestellt werden</string>
     <string name="burner_cleanup_empty">Nichts aufzuräumen</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Frühere Protokollposition (optional)</string>
     <string name="other_device_inactive">Inaktiv</string>
     <string name="other_device_key">Registrierter Schlüssel</string>
-    <string name="other_device_lose">Geht möglicherweise mit diesem Gerät verloren</string>
     <string name="other_device_last_held">Wann hattest du dieses Gerät zuletzt?</string>
     <string name="other_device_live">Aktiv</string>
+    <string name="other_device_lose">Geht möglicherweise mit diesem Gerät verloren</string>
     <string name="other_device_lost">Es ist verloren gegangen</string>
     <string name="other_device_lost_effect">Das Gerät erhält keine neuen Daten und kann nicht mehr in deinem Namen handeln. Bereits heruntergeladene Daten bleiben erhalten.</string>
     <string name="other_device_no_presence">Keine Anwesenheitsprüfung. Registrierte Schlüssel bleiben gültig.</string>

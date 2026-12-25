@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">待機は終了しました</string>
     <string name="bot_run_approval_elsewhere">別のデバイス、プレゼンスキー、または ur approve で決定してください。それまで実行は待機します。</string>
     <string name="bot_run_approval_title">承認が必要です</string>
+    <string name="bot_run_approval_unsent">回答済みですが、回答はまだ送信されていません</string>
     <string name="bot_run_approve">承認</string>
     <string name="bot_run_approved">承認済み</string>
     <string name="bot_run_approved_auto">このデバイスのチェックにより自動承認されました</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">一括送信メール</string>
     <string name="burner_cleanup_capacity">5,000 件中 %1$s 件をブロック済み</string>
     <string name="burner_cleanup_cleaned">%1$s 件の送信者を整理しました</string>
+    <string name="burner_cleanup_contacts">連絡先の相手を除外する</string>
+    <string name="burner_cleanup_contacts_line">連絡先のメールアドレスはこのスマートフォンでのみ読み取られ、外部に送信されません。</string>
     <string name="burner_cleanup_count">ブロックウィザード · %1$s 件の送信者を確認</string>
     <string name="burner_cleanup_delivery">登録解除のリクエストを配信できませんでした</string>
     <string name="burner_cleanup_empty">整理するものはありません</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">以前のログ位置（任意）</string>
     <string name="other_device_inactive">休止中</string>
     <string name="other_device_key">登録済みのキー</string>
-    <string name="other_device_lose">このデバイスとともに失われる可能性があります</string>
     <string name="other_device_last_held">このデバイスが最後に手元にあったのはいつですか？</string>
     <string name="other_device_live">有効</string>
+    <string name="other_device_lose">このデバイスとともに失われる可能性があります</string>
     <string name="other_device_lost">紛失した</string>
     <string name="other_device_lost_effect">このデバイスは新しいデータを受信できず、あなたに代わって操作することもできなくなります。ダウンロード済みのデータは残ります。</string>
     <string name="other_device_no_presence">立ち会いの確認はありません。登録済みのキーは引き続き有効です。</string>

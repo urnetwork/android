@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">دیگر منتظر نیست</string>
     <string name="bot_run_approval_elsewhere">روی یکی دیگر از دستگاه‌هایتان، با کلید حضور یا با ur approve تصمیم بگیرید. اجرا تا آن زمان منتظر می‌ماند.</string>
     <string name="bot_run_approval_title">نیاز به تأیید</string>
+    <string name="bot_run_approval_unsent">پاسخ دادید، اما پاسخ شما هنوز ارسال نشده است</string>
     <string name="bot_run_approve">تأیید</string>
     <string name="bot_run_approved">تأیید شد</string>
     <string name="bot_run_approved_auto">به‌طور خودکار با بررسی این دستگاه تأیید شد</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">ایمیل انبوه</string>
     <string name="burner_cleanup_capacity">%1$s از ۵٬۰۰۰ مسدود شده‌اند</string>
     <string name="burner_cleanup_cleaned">%1$s فرستنده مسدود شد</string>
+    <string name="burner_cleanup_contacts">افراد مخاطبین من کنار گذاشته شوند</string>
+    <string name="burner_cleanup_contacts_line">نشانی‌های ایمیل مخاطبین شما فقط در همین تلفن خوانده می‌شوند و از آن خارج نمی‌شوند.</string>
     <string name="burner_cleanup_count">راهنمای مسدودسازی · %1$s فرستنده برای بررسی</string>
     <string name="burner_cleanup_delivery">درخواست لغو اشتراک تحویل نشد</string>
     <string name="burner_cleanup_empty">چیزی برای پاک‌سازی نیست</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">موقعیت قبلی در گزارش (اختیاری)</string>
     <string name="other_device_inactive">غیرفعال</string>
     <string name="other_device_key">کلید ثبت‌شده</string>
-    <string name="other_device_lose">ممکن است همراه این دستگاه از دست برود</string>
     <string name="other_device_last_held">آخرین بار چه زمانی این دستگاه در اختیار شما بود؟</string>
     <string name="other_device_live">فعال</string>
+    <string name="other_device_lose">ممکن است همراه این دستگاه از دست برود</string>
     <string name="other_device_lost">دستگاه گم شده است</string>
     <string name="other_device_lost_effect">دستگاه دیگر دادهٔ تازه‌ای دریافت نمی‌کند و نمی‌تواند از طرف شما کاری انجام دهد. آنچه قبلاً دریافت کرده است باقی می‌ماند.</string>
     <string name="other_device_no_presence">حضور بررسی نمی‌شود. کلیدهای ثبت‌شده معتبر می‌مانند.</string>

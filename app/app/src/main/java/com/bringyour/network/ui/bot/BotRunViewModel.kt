@@ -442,6 +442,7 @@ private class SdkBotRunController(
                     kind = item.kind.orEmpty(),
                     text = botSanitize(item.text.orEmpty()),
                     decisions = if (decisions == null) setOf() else (0L until decisions.len()).map { decisions.get(it) }.toSet(),
+                    answerUnsent = item.answerUnsent,
                 )
             },
         )

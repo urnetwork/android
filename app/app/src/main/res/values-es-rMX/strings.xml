@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">Ya no está en espera</string>
     <string name="bot_run_approval_elsewhere">Decide en otro de tus dispositivos, con una llave de presencia o con ur approve. La ejecución espera hasta entonces.</string>
     <string name="bot_run_approval_title">Se necesita aprobación</string>
+    <string name="bot_run_approval_unsent">Respondiste, pero tu respuesta aún no se ha enviado</string>
     <string name="bot_run_approve">Aprobar</string>
     <string name="bot_run_approved">Aprobado</string>
     <string name="bot_run_approved_auto">Aprobado automáticamente por la comprobación de este dispositivo</string>
@@ -754,6 +755,8 @@
     <string name="burner_cleanup_bulk">Correo masivo</string>
     <string name="burner_cleanup_capacity">%1$s de 5000 bloqueados</string>
     <string name="burner_cleanup_cleaned">Se han bloqueado %1$s remitentes</string>
+    <string name="burner_cleanup_contacts">Omitir a las personas de mis contactos</string>
+    <string name="burner_cleanup_contacts_line">Las direcciones de correo de tus contactos se leen en este teléfono y no salen de él.</string>
     <string name="burner_cleanup_count">Asistente de bloqueo · %1$s remitentes por revisar</string>
     <string name="burner_cleanup_delivery">No se pudo enviar la solicitud de baja</string>
     <string name="burner_cleanup_empty">Nada que limpiar</string>
@@ -2309,9 +2312,9 @@
     <string name="other_device_earlier">Posición anterior en el registro (opcional)</string>
     <string name="other_device_inactive">Inactivo</string>
     <string name="other_device_key">Llave registrada</string>
-    <string name="other_device_lose">Puede perderse con este dispositivo</string>
     <string name="other_device_last_held">¿Cuándo tuviste este dispositivo por última vez?</string>
     <string name="other_device_live">Activo</string>
+    <string name="other_device_lose">Puede perderse con este dispositivo</string>
     <string name="other_device_lost">Lo perdí</string>
     <string name="other_device_lost_effect">El dispositivo no recibirá nada nuevo ni podrá actuar en tu nombre. Conservará lo que ya descargó.</string>
     <string name="other_device_no_presence">No se verifica la presencia. Las llaves registradas seguirán vigentes.</string>
