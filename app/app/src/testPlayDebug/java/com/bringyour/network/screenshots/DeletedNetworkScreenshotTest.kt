@@ -73,8 +73,23 @@ class DeletedNetworkScreenshotTest : ScreenshotTest() {
         assertEquals(listOf("dismiss one"), done)
     }
 
+    // what goes stands last, and is read before it goes (decision 1155). Leaving it for later never waits
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun nothingIsErasedBeforeAllOfItWasShown() {
+        show(offer)
+        val erase = compose.onNodeWithText("Erase from this device")
+        erase.assertIsNotEnabled()
+        compose.onNodeWithText("Not now").assertIsEnabled()
+        compose.onNodeWithText("More below").performClick()
+        compose.onNodeWithText("More below").assertDoesNotExist()
+        erase.assertIsEnabled().performClick()
+        assertEquals(listOf("erase one"), done)
+    }
+
     // a tap names the network that the page was about
     @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun eachButtonNamesTheNetworkOnThePage() {
         show(offer)
         compose.onNodeWithText("Erase from this device").assertIsEnabled().performClick()
