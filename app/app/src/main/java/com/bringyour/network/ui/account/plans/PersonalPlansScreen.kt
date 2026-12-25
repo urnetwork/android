@@ -77,9 +77,10 @@ internal fun PlansScreen(
     val host by viewModel.host.collectAsState()
     val ui = viewModel.page.shown() ?: PersonalPlansUi(read = pageReadOf(host))
     if (googleOnly) {
-        // Google's Connect opens the machines once the plans are read
-        var asked by rememberSaveable { mutableStateOf(false) }
-        LaunchedEffect(ui.plans.isEmpty(), ui.machinesOpen) {
+        // Google's Connect opens the machines once the plans are read, and again for the controller after a long absence
+        val controller = viewModel.page.controller
+        var asked by remember(controller) { mutableStateOf(false) }
+        LaunchedEffect(controller, ui.plans.isEmpty(), ui.machinesOpen) {
             if (ui.machinesOpen) asked = true else if (asked) onBack() else viewModel.connect(Sdk.SidecarPersonalPlanGoogle)
         }
     }
