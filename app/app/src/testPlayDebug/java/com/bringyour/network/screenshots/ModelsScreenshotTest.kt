@@ -7,6 +7,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.models.ModelReset
+import com.bringyour.network.ui.bot.models.ModelResetRowUi
+import com.bringyour.network.ui.bot.models.ModelResetUi
+import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.models.CombinationUi
 import com.bringyour.network.ui.bot.models.ModelAllowRowUi
@@ -101,6 +105,33 @@ class ModelsScreenshotTest : ScreenshotTest() {
         ),
     )
 
+    /** What a save was refused for is said on the page that stays open. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aRefusedSaveOfTheAllowed() {
+        settings(
+            "models-allowed-refused",
+            settingsSample.copy(
+                allow = ModelAllowUi(
+                    "", listOf(ModelAllowRowUi("a", "Gemma 4 27B", listOf("local-gemma-4-27b"), "", "", local = true, allowed = true, nameCount = 1)),
+                    KitMore.End, 1, 1, 64, canSave = true, saving = false,
+                ),
+                errorAct = Sdk.SidecarModelActAllow, errorId = Sdk.SidecarModelErrorRefused,
+            ),
+        )
+        compose.onNodeWithText(NOT_ALLOWED).assertIsDisplayed()
+    }
+
+    /** The same over the review of a reset. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aRefusedReset() {
+        val rows = listOf(ModelResetRowUi(Sdk.SidecarModelTaskChat, "Gemma 4 27B", "", local = true, free = true, price = "", privacy = "", disclosures = emptyList()))
+        val review = ModelResetUi(PageRead(kitShown("content", "", false)), rows, revision = "r1", changed = false, saving = false)
+        compose.setContent { URNetworkTheme { ModelReset(review, Sdk.SidecarModelErrorRefused, NoSettingsActions, SidecarHostState.Online) } }
+        compose.onNodeWithText(NOT_ALLOWED).assertIsDisplayed()
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun exits() = settings(
@@ -159,7 +190,7 @@ class ModelsScreenshotTest : ScreenshotTest() {
         draw(name) { PickerFrame(ui, NoPickerActions, onBack = {}, host = host) }
 
     private fun settings(name: String, ui: ModelSettingsUi) = draw(name) {
-        ModelSettingsFrame(ui, NoSettingsActions, onBack = {}, openPicker = {}, openDefault = {}, openPlans = {}, openReviewer = {})
+        ModelSettingsFrame(ui, NoSettingsActions, onBack = {}, openPicker = {}, openTiers = {}, openDefault = {}, openPlans = {}, openReviewer = {})
     }
 
     private fun draw(name: String, content: @Composable () -> Unit) {
@@ -168,6 +199,8 @@ class ModelsScreenshotTest : ScreenshotTest() {
     }
 
     private companion object {
+        const val NOT_ALLOWED = "Not allowed"
+
         val noModelSample = NoModelUi(
             Sdk.SidecarNoModelNoneYet,
             listOf(
