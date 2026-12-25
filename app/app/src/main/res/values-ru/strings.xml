@@ -454,21 +454,21 @@
     <string name="approval_key_adding">Добавлен здесь. Заработает, когда сеть его запишет.</string>
     <string name="approval_key_failed">Ключ подтверждения сейчас недоступен. Ничего не изменилось. Повторите попытку.</string>
     <string name="approval_key_locked_out_pin">Слишком много попыток. Заблокируйте устройство, разблокируйте его PIN-кодом, графическим ключом или паролем и повторите попытку.</string>
-    <string name="approval_key_lost">Ключа подтверждения больше нет на этом устройстве, поэтому оно не может подтверждать. Удалите его на другом своём устройстве, где есть ключ подтверждения, а затем добавьте здесь новый.</string>
+    <string name="approval_key_lost">Ключа подтверждения больше нет на этом устройстве, поэтому оно не может одобрять. Удалите его на другом своём устройстве, где есть ключ подтверждения, а затем добавьте здесь новый.</string>
     <string name="approval_key_no_fingerprint">Эта версия Android может проверить здесь только отпечаток пальца, а он не настроен. Добавьте его в Настройках и повторите попытку.</string>
     <string name="approval_key_no_screen_lock">На этом устройстве нет блокировки экрана, поэтому оно не может проверить, что это вы. Включите её в Настройках и повторите попытку.</string>
-    <string name="approval_key_none_lock">С ключом это устройство само подтверждает изменения, проверив ваш отпечаток пальца, лицо или блокировку экрана.</string>
-    <string name="approval_key_only_device">Если это ваше единственное устройство, после этого вы не сможете ничего подтверждать до одного года.</string>
+    <string name="approval_key_none_lock">С ключом это устройство само одобряет изменения, проверив ваш отпечаток пальца, лицо или блокировку экрана.</string>
+    <string name="approval_key_only_device">Если это ваше единственное устройство, после этого вы не сможете ничего одобрять в течение срока до одного года.</string>
     <string name="approval_key_reason_change">Подтвердить изменение в вашей сети</string>
     <string name="approval_key_reason_input">Отправить введённое</string>
     <string name="approval_key_reason_revoke">Отозвать доступ другого устройства</string>
     <string name="approval_key_refused">Не подтверждено. Ничего не изменилось. Можно повторить попытку.</string>
     <string name="approval_key_remove">Удалить ключ подтверждения</string>
-    <string name="approval_key_remove_body">То устройство больше не сможет подтверждать им. Новый ключ можно добавить позже.</string>
+    <string name="approval_key_remove_body">То устройство больше не сможет одобрять им. Новый ключ можно добавить позже.</string>
     <string name="approval_key_removing">Удалён здесь. Перестанет действовать, когда сеть это запишет.</string>
     <string name="approval_key_screen_lock">Если отключить блокировку экрана, этот ключ пропадёт, и заменить его можно будет только с другого устройства.</string>
     <string name="approval_key_title">Ключ подтверждения</string>
-    <string name="approval_key_unsupported">Это устройство не может хранить ключ подтверждения. Подтверждайте на другом своём устройстве.</string>
+    <string name="approval_key_unsupported">Это устройство не может хранить ключ подтверждения. Одобряйте на другом своём устройстве.</string>
     <string name="approval_key_until">Действует до %1$s.</string>
     <string name="approval_kind_admission_alarm">Добавлено устройство</string>
     <string name="approval_kind_admissions_near_cap">Старые браузерные устройства для удаления</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">Устройство может получить доступ не раньше: %1$s.</string>
     <string name="approval_note_does_recover_mine">Кто-то использовал ваш код восстановления. Если это были не вы, восстановление нужно остановить, пока устройство не получило доступ.</string>
     <string name="approval_note_does_recover_owner">Новое устройство получит доступ через три дня после начала восстановления, если его не остановит владелец или другое устройство этого человека.</string>
-    <string name="approval_note_does_recover_same_code">Это устройство получило доступ по тому же коду восстановления, поэтому отклонение не остановит это восстановление. Новому устройству тогда понадобится ещё и подпись администратора. Остановить восстановление может другой владелец.</string>
+    <string name="approval_note_does_recover_same_code">Это устройство получило доступ по одному из кодов восстановления этого человека, поэтому отклонение не остановит это восстановление. Новому устройству тогда понадобится ещё и подпись администратора. Остановить восстановление может другой владелец или устройство этого человека, получившее доступ другим способом.</string>
     <string name="approval_note_does_recover_signed">Новое устройство получит доступ, когда пройдут три дня и подпишет достаточно администраторов, если его не остановит владелец или администратор.</string>
     <string name="approval_note_does_replace_commits">Этот push заменяет коммиты, которые сейчас есть на сервере Git.</string>
     <string name="approval_note_does_schedule">Программа запускается в это время, не спрашивая вас, в указанных здесь пределах, пока не изменится.</string>
@@ -607,7 +607,7 @@
     <string name="approval_note_support_files">Файлы из этого сообщения нельзя показать здесь.</string>
     <string name="approval_note_support_readers">Это сообщение прочитают поддержка URnetwork и компании, названные в её уведомлении.</string>
     <string name="approval_note_support_readers_person">Это сообщение прочитает человек из команды поддержки URnetwork.</string>
-    <string name="approval_note_support_readers_triage">Это сообщение прочитают человек из команды поддержки URnetwork, ИИ-агент и поставщик его модели.</string>
+    <string name="approval_note_support_readers_triage">Это сообщение прочитают человек из команды поддержки URnetwork, ИИ-агент и провайдер его модели.</string>
     <string name="approval_old_devices">Устройства для удаления</string>
     <string name="approval_outcome_cosign">Подписано. Нужна подпись ещё одного администратора.</string>
     <string name="approval_outcome_not_here">Это устройство не может записать решение. Используйте другое.</string>
@@ -661,7 +661,7 @@
     <string name="approval_word_no_end">Без срока</string>
     <string name="approval_word_nobody">Никому</string>
     <string name="approval_word_none">Нет</string>
-    <string name="approval_word_not_in_tee">не в TEE: поставщик может это прочитать</string>
+    <string name="approval_word_not_in_tee">не в TEE: провайдер может это прочитать</string>
     <string name="approval_word_not_read">Не удалось прочитать на этом устройстве</string>
     <string name="approval_word_nothing_first">Ничего: всё актуально, конфликтов нет</string>
     <string name="approval_word_off">Выкл.</string>
@@ -1115,7 +1115,7 @@
     <string name="bot_run_agents_active">Активные агенты: %1$d</string>
     <string name="bot_run_agents_waiting">Активные агенты: %1$d. Один ждёт вас.</string>
     <string name="bot_run_another_model">Другая модель</string>
-    <string name="bot_run_another_provider">Другой поставщик</string>
+    <string name="bot_run_another_provider">Другой провайдер</string>
     <string name="bot_run_answer_failed">Ваш ответ не принят</string>
     <string name="bot_run_answer_on_more">Ответьте на устройстве %1$s, %2$s или на другом своём устройстве</string>
     <string name="bot_run_answer_on_one">Ответьте на устройстве %1$s</string>
@@ -1131,8 +1131,8 @@
     <string name="bot_run_approved_auto">Одобрено автоматически проверкой этого устройства</string>
     <string name="bot_run_ask">Что вы хотите сделать?</string>
     <string name="bot_run_badge_local">на этом устройстве</string>
-    <string name="bot_run_badge_none">не в TEE: поставщик может это прочитать</string>
-    <string name="bot_run_badge_provider">доверенный поставщик</string>
+    <string name="bot_run_badge_none">не в TEE: провайдер может это прочитать</string>
+    <string name="bot_run_badge_provider">доверенный провайдер</string>
     <string name="bot_run_badge_tee">в TEE</string>
     <string name="bot_run_badge_tee_holder">в TEE, держатель известен</string>
     <string name="bot_run_carries_on">Агент тем временем продолжает работу.</string>
@@ -1648,7 +1648,7 @@
     <string name="burner_end_burn">Сжечь %1$s</string>
     <string name="burner_end_burn_failed">Не удалось сжечь адрес. Данные для входа останутся, пока он не сожжён.</string>
     <string name="burner_end_burned">Адрес сожжён</string>
-    <string name="burner_end_confirm">Сжечь адрес и удалить данные</string>
+    <string name="burner_end_confirm">Сжечь адрес и удалить данные для входа</string>
     <string name="burner_end_confirm_kept">Удалить данные для входа</string>
     <string name="burner_end_delete">Переместить данные для входа в корзину на 30 дней</string>
     <string name="burner_end_delete_failed">Не удалось переместить данные для входа в корзину.</string>
@@ -1729,7 +1729,7 @@
     <string name="burner_indexer_commitment">Для него уже отложено %1$s. Это не изменится.</string>
     <string name="burner_indexer_delete">Удалить индексатор</string>
     <string name="burner_indexer_delete_line">Он остановится, а его имя и настройки будут удалены. Отменить это нельзя.</string>
-    <string name="burner_indexer_disclosure">Сначала прочтите и примите в Настройках уведомление этого поставщика.</string>
+    <string name="burner_indexer_disclosure">Сначала прочтите и примите в Настройках уведомление этого провайдера.</string>
     <string name="burner_indexer_keeper">Хранитель</string>
     <string name="burner_indexer_keeper_line">Ваше всегда включённое устройство, которое перезапустит этот индексатор, если его машина будет потеряна.</string>
     <string name="burner_indexer_keeper_refused">Это устройство не может быть хранителем.</string>
@@ -2163,7 +2163,7 @@
     <string name="cloud_google_asks">Google попросит разрешить этому приложению управлять вашим Google Cloud. Оно использует это только на этом устройстве, только до конца настройки, и ничего не сохраняет. После этого у приложения остаётся лишь ограниченный ключ, чтобы запускать, останавливать, менять размер или удалять то, что оно настроило.</string>
     <string name="cloud_google_bills">Google Cloud выставляет счёт вам напрямую, по своим ценам. Ничего не проходит через URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Ваш вход в Google остаётся на этом устройстве. URnetwork его никогда не видит.</string>
-    <string name="cloud_key_keeps">Ключ, который может запускать, останавливать, менять размер и удалять созданное этим приложением, читать сообщения запуска машины, добавлять и убирать доступ ваших устройств к ней, и больше ничего, даже создать новую машину. Он остаётся в связке ключей этого устройства.</string>
+    <string name="cloud_key_keeps">Ключ, который может запускать, останавливать, менять размер и удалять созданное этим приложением, читать сообщения запуска машины, добавлять и убирать доступ ваших устройств к ней, и больше ничего: даже создать новую машину он не может. Он остаётся в связке ключей этого устройства.</string>
     <string name="cloud_kind_agents_enclave">Анклав агентов для вас</string>
     <string name="cloud_kind_indexer">Индексатор</string>
     <string name="cloud_kind_indexer_enclave">Анклав-индексатор сети</string>
@@ -2294,8 +2294,8 @@
     <string name="compute_monthly_stripe">Оплата картой на ur.io: изменить или отменить можно там.</string>
     <string name="compute_next_spent">Вы израсходовали вычислительные кредиты этого месяца · %1$s. В %2$s каждый месяц · %3$s.</string>
     <string name="compute_no_charges">Пока ничего не потрачено.</string>
-    <string name="compute_other_off">%1$s не продлится. Его оплаченные дни добавятся к %2$s.</string>
-    <string name="compute_other_renews">%1$s всё ещё продлится %2$s</string>
+    <string name="compute_other_off">%1$s не будет продлён. Его оплаченные дни добавятся к %2$s.</string>
+    <string name="compute_other_renews">%1$s по-прежнему будет продлён %2$s</string>
     <string name="compute_pay_added">Оплачено. Баланс пополнен на %1$s.</string>
     <string name="compute_pay_adding">Оплачено. Зачисление может занять несколько минут.</string>
     <string name="compute_pay_again">Оплатить ещё раз</string>
@@ -2392,8 +2392,8 @@
     <string name="compute_storage_reserve">Зарезервировано на хранение данных</string>
     <string name="compute_takes_over_app_store">Дни %1$s до %2$s добавятся к этому тарифу. После покупки отключите его продление в App Store.</string>
     <string name="compute_takes_over_ended">Дни %1$s до %2$s добавятся к этому тарифу.</string>
-    <string name="compute_takes_over_google_play">%1$s в Google Play не продлится, а его дни до %2$s добавятся к этому тарифу.</string>
-    <string name="compute_takes_over_stripe">%1$s с оплатой картой на ur.io не продлится, а его дни до %2$s добавятся к этому тарифу.</string>
+    <string name="compute_takes_over_google_play">%1$s в Google Play не будет продлён, а его дни до %2$s добавятся к этому тарифу.</string>
+    <string name="compute_takes_over_stripe">%1$s с оплатой картой на ur.io не будет продлён, а его дни до %2$s добавятся к этому тарифу.</string>
     <string name="compute_tier_ask">Спросить администратора</string>
     <string name="compute_tier_bot">Попробуйте Bot бесплатно с локальной моделью на этом устройстве</string>
     <string name="compute_tier_burner">Настройте Burner для своего адреса на своих устройствах</string>
@@ -3330,7 +3330,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Войти через Google</string>
     <string name="google_plan_credits">Кредиты ИИ включены</string>
-    <string name="google_plan_footer">Google AI работает в Antigravity от Google. URnetwork не видит ваши данные входа Google.</string>
+    <string name="google_plan_footer">Google AI работает в Antigravity от Google. URnetwork никогда не видит ваши данные для входа в Google.</string>
     <string name="google_plan_identity">Вход выполнен как %1$s</string>
     <string name="google_plan_missing">Antigravity не найден</string>
     <string name="google_plan_no_machine">Нет подходящего компьютера или анклава.</string>
@@ -3576,7 +3576,7 @@
     <string name="lost_keys_start_back">Вы можете вернуться к старому устройству с помощью кода восстановления, пока другое устройство не одобрит это. После этого всё, что оно хранило здесь, будет потеряно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
     <string name="lost_keys_start_back_pass">Вы можете вернуться к старому устройству с помощью старой парольной фразы, пока другое устройство не одобрит это. После этого всё, что оно хранило здесь, будет потеряно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
     <string name="lost_keys_start_body">То, что оно хранило для этой сети, будет потеряно. Если это ваше единственное устройство, будет потеряно и всё, что могло открыть только оно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
-    <string name="lost_keys_start_changed">Изменилось то, кто может одобрить это устройство. Проверьте выше и попробуйте снова.</string>
+    <string name="lost_keys_start_changed">Список тех, кто может одобрить это устройство, изменился. Посмотрите выше и попробуйте снова.</string>
     <string name="lost_keys_start_failed">Ничего не изменилось. Попробуйте ещё раз.</string>
     <string name="lost_keys_start_kept">Исключение — хранилище, которое было только на этом устройстве: оно останется здесь, пока вы его не удалите. Если вы вернётесь, здесь останется и то, что это устройство к тому времени сохранит.</string>
     <string name="lost_keys_start_title">Начать заново на этом устройстве?</string>
@@ -3719,7 +3719,7 @@
     <string name="models_residency">Где могут работать модели</string>
     <string name="models_residency_anywhere">Где угодно</string>
     <string name="models_residency_custodian">Только на машинах, которыми владеет компания с известным названием</string>
-    <string name="models_residency_line">Ограничения исключают анонимных держателей и поставщиков без TEE. Слова продавца о местоположении его машин никогда не служат доказательством.</string>
+    <string name="models_residency_line">Ограничения исключают анонимных держателей и провайдеров без TEE. Слова продавца о местоположении его машин никогда не служат доказательством.</string>
     <string name="models_residency_off_holder">Отключает модели от %1$s: не названа компания, которой принадлежат их машины.</string>
     <string name="models_residency_off_tee">Отключает модели от %1$s: они работают не в TEE.</string>
     <string name="models_team_rule">Правило вашей команды</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Неактивно</string>
     <string name="other_device_key">Зарегистрированный ключ</string>
     <string name="other_device_keys_removed">Ключи, удаляемые вместе с ним</string>
-    <string name="other_device_kind_delegation">Выданное разрешение</string>
+    <string name="other_device_kind_delegation">Разрешение, которое оно выдало</string>
     <string name="other_device_kind_recovery">Вход для восстановления</string>
     <string name="other_device_kind_share">Общая папка</string>
     <string name="other_device_last_held">Когда это устройство в последний раз было у вас?</string>
@@ -3893,7 +3893,7 @@
     <string name="overrun_calls_none">За последние 30 дней ни один вызов не превысил бюджет.</string>
     <string name="overrun_calls_unread">Не удалось прочитать вызовы.</string>
     <string name="overrun_ceiling">Лимит устройства</string>
-    <string name="overrun_changed">Поставщик изменился или не удалось проверить выбор. Проверьте снова.</string>
+    <string name="overrun_changed">Провайдер изменился или не удалось проверить выбор. Проверьте снова.</string>
     <string name="overrun_charged">Счёт %1$s на %2$s. Превышение %3$s · %4$s</string>
     <string name="overrun_daily">Дневной бюджет</string>
     <string name="overrun_effects">При отключении %1$s запросы перейдут к выбранным альтернативам или остановятся.</string>
@@ -3904,8 +3904,8 @@
     <string name="overrun_monthly">Месячный бюджет</string>
     <string name="overrun_moves">%1$s переходит к %2$s</string>
     <string name="overrun_never">Ни разу не начислено сверх бюджета</string>
-    <string name="overrun_none">Нет остановленных или приостановленных поставщиков.</string>
-    <string name="overrun_notice">За запрос %1$s · в статье «%2$s» оставалось %3$s.</string>
+    <string name="overrun_none">Нет остановленных или приостановленных провайдеров.</string>
+    <string name="overrun_notice">За вызов %1$s · в статье «%2$s» оставалось %3$s.</string>
     <string name="overrun_pause_title">%1$s приостановлен для вашей сети</string>
     <string name="overrun_paused">Приостановлен после двух превышений без ответа</string>
     <string name="overrun_policy">Политика</string>
@@ -3920,11 +3920,11 @@
     <string name="overrun_stop_unknown">Сейчас его нельзя остановить отсюда: это устройство не может определить, что изменится.</string>
     <string name="overrun_stops">%1$s останавливается</string>
     <string name="overrun_tagged">Устройство с меткой</string>
-    <string name="overrun_title">Поставщики моделей</string>
+    <string name="overrun_title">Провайдеры моделей</string>
     <string name="overrun_title_admin">Счёт %1$s превысил бюджет</string>
     <string name="overrun_title_member">Счёт %1$s превысил ваш бюджет</string>
     <string name="overrun_total">За 30 дней · превышений %1$d · всего сверх бюджета %2$s</string>
-    <string name="overrun_unread">Не удалось прочитать список поставщиков.</string>
+    <string name="overrun_unread">Не удалось прочитать список провайдеров.</string>
     <string name="paid_in_usdc_on_solana">Оплата в USDC в сети Solana.</string>
     <string name="participate">Участвовать</string>
     <string name="participate_intro">Участвуйте в сети и получите бесплатный доступ к версии для сообщества.</string>
@@ -4050,7 +4050,7 @@
     <string name="plans_continue_to">Перейти к %1$s</string>
     <string name="plans_device_code">Откройте %1$s в любом браузере и введите этот код:</string>
     <string name="plans_disconnect">Отключить</string>
-    <string name="plans_disconnect_body">Вход в %1$s завершится на всех ваших устройствах и будет удалён.</string>
+    <string name="plans_disconnect_body">Вы выйдете из аккаунта %1$s на всех своих устройствах, и данные для входа будут удалены.</string>
     <string name="plans_disconnect_title">Отключить %1$s?</string>
     <string name="plans_error_closed">Страница %1$s была закрыта до завершения входа.</string>
     <string name="plans_error_code">Это не код от Google. Скопируйте его ещё раз.</string>
@@ -5217,7 +5217,7 @@
     <string name="storage_merge_settings">Имена устройств, метки и правила доступа сначала проверяются. Добавляется только одобренное.</string>
     <string name="storage_move_account">Переносятся ваши настройки и список устройств</string>
     <string name="storage_move_ask_action">Перенести хранилище этого устройства</string>
-    <string name="storage_move_ask_body">То, что есть на этом устройстве (%1$s), добавится тогда к тому, что там уже есть, и будет зашифровано так, что прочитать это смогут только ваши устройства. Действуют настройки вашей сети. Собственные правила, теги и группы этого устройства не переносятся; их по-прежнему можно прочитать в файле.</string>
+    <string name="storage_move_ask_body">То, что есть на этом устройстве (%1$s), добавится тогда к тому, что там уже есть, и будет зашифровано так, что прочитать это смогут только ваши устройства. Действуют настройки вашей сети. Собственные правила, метки и группы этого устройства не переносятся; их по-прежнему можно прочитать в файле.</string>
     <string name="storage_move_ask_title">Перенести в URnetwork и хранилище этого устройства?</string>
     <string name="storage_move_blocked_busy">Другой перенос ещё не закончен. Сначала завершите его.</string>
     <string name="storage_move_blocked_device">Перенести его может только устройство %1$s. Откройте там URnetwork и снова выберите Team.</string>
@@ -6023,7 +6023,7 @@
     <string name="team_sign_superseded">Ждёт более новое изменение. Подпишите его.</string>
     <string name="team_sign_waits">Вы подписали. Изменение вступит в силу, когда подпишет достаточно других администраторов.</string>
     <string name="team_standing">Эта сеть теперь команда. Войдите снова, чтобы увидеть её участников и настройки.</string>
-    <string name="team_storage_first">Настройки, почта, сеансы и файлы команды хранятся в URnetwork. Ваши сейчас на ваших собственных устройствах. Сначала переносятся ваши настройки, и до этого вы ничего не платите.</string>
+    <string name="team_storage_first">Настройки, почта, сеансы и файлы команды хранятся в URnetwork. Ваши сейчас на ваших собственных устройствах. Сначала переносятся ваши настройки, и пока они не перенесены, вы ничего не платите.</string>
     <string name="team_storage_included">Хранилище в плане: %1$s</string>
     <string name="team_switch_effect">Вы выйдете из %1$s на этом устройстве. Можно переключиться обратно.</string>
     <string name="team_sync">Синхронизация каталога</string>
@@ -6349,7 +6349,7 @@
     <string name="tuning_pays_balance">Каждый вызов оплачивается с вашего баланса вычислений.</string>
     <string name="tuning_pays_computer">Модель работает на этом устройстве, поэтому её вызовы бесплатны.</string>
     <string name="tuning_pays_device">Модель работает на устройстве %1$s, поэтому её вызовы бесплатны.</string>
-    <string name="tuning_pays_key">Каждый вызов провайдер списывает по вашему ключу.</string>
+    <string name="tuning_pays_key">За каждый вызов провайдер списывает оплату по вашему ключу.</string>
     <string name="tuning_pays_plan">Каждый вызов учитывается в лимитах %1$s.</string>
     <string name="tuning_release_settings">Настройки версии</string>
     <string name="tuning_runs">Запуски: %1$s примерно из %2$s</string>
@@ -6458,7 +6458,7 @@
     <string name="wait_for_refresh">Дождаться обновления</string>
     <string name="waiting_ask_admin">Попросите владельца, администратора или ИТ-администратора одобрить это устройство. Сверьте с ним этот номер:</string>
     <string name="waiting_code_admin">Ваш код принят. Это устройство должен одобрить и администратор.</string>
-    <string name="waiting_code_after">Ваш код восстановления одобрит это устройство через %1$d ч. До этого другие ваши устройства могут это остановить. Тогда код понадобится ещё раз.</string>
+    <string name="waiting_code_after">Ваш код восстановления одобрит это устройство через %1$d ч. До этого другие ваши устройства могут это остановить. Когда это время пройдёт, код понадобится ещё раз.</string>
     <string name="waiting_code_again">Чтобы завершить, введите код восстановления ещё раз.</string>
     <string name="waiting_code_counts">Это устройство будет одобрено %1$s, если другое устройство это не остановит. Приложение может оставаться закрытым. Затем введите свои 12 слов ещё раз.</string>
     <string name="waiting_code_counts_holder">Это устройство будет одобрено начиная с %1$s, как только приложение будет открыто на устройстве, где находится ваше хранилище, если другое устройство это не остановит. Откройте его там не позднее %2$s. Затем введите свои 12 слов ещё раз.</string>
@@ -6477,7 +6477,7 @@
     <string name="waiting_for_this_exit_through_extender">Ожидание этого выхода через экстендер %1$s.</string>
     <string name="waiting_let_in">Это устройство одобрено. Идёт настройка…</string>
     <string name="waiting_line_admin">Это устройство должен одобрить администратор.</string>
-    <string name="waiting_line_device">Это устройство должно одобрить другое ваше устройство.</string>
+    <string name="waiting_line_device">Это устройство нужно одобрить на другом вашем устройстве.</string>
     <string name="waiting_look_again">Проверить ещё раз</string>
     <string name="waiting_no_number">Номер появится, когда будет подключение.</string>
     <string name="waiting_nobody">Никто не может одобрить это устройство: ни на одном другом устройстве не выполнен вход, и кода восстановления нет. Остальная часть приложения работает как прежде.</string>

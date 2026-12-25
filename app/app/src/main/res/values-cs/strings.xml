@@ -403,7 +403,7 @@
     <string name="approval_field_review_cost_most">Jedna kontrola stojí nejvýše</string>
     <string name="approval_field_review_hold">Rezervováno na dvě kontroly při každém spuštění</string>
     <string name="approval_field_reviewer">Kontrolor</string>
-    <string name="approval_field_run_budget">Rozpočet na běh</string>
+    <string name="approval_field_run_budget">Rozpočet na spuštění</string>
     <string name="approval_field_run_id">ID běhu</string>
     <string name="approval_field_runs_at">Kdy</string>
     <string name="approval_field_runs_every">Spouští se každých (hodin)</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">Zařízení může získat přístup nejdříve: %1$s.</string>
     <string name="approval_note_does_recover_mine">Někdo použil váš kód pro obnovu. Pokud jste to nebyli vy, je potřeba obnovu zastavit, než zařízení získá přístup.</string>
     <string name="approval_note_does_recover_owner">Nové zařízení získá přístup tři dny po zahájení obnovy, pokud ji nezastaví vlastník nebo jiné zařízení této osoby.</string>
-    <string name="approval_note_does_recover_same_code">Toto zařízení získalo přístup stejným kódem pro obnovu, takže zamítnutí tuto obnovu nezastaví. Nové zařízení pak bude potřebovat i podpis správce. Zastavit ji může jiný vlastník.</string>
+    <string name="approval_note_does_recover_same_code">Toto zařízení získalo přístup jedním z kódů pro obnovu této osoby, takže zamítnutí tuto obnovu nezastaví. Nové zařízení pak bude potřebovat i podpis správce. Zastavit ji může jiný vlastník nebo zařízení této osoby, které získalo přístup jinak.</string>
     <string name="approval_note_does_recover_signed">Nové zařízení získá přístup, až uplynou tři dny a podepíše dost správců, pokud to nezastaví vlastník nebo správce.</string>
     <string name="approval_note_does_replace_commits">Tento push nahrazuje commity, které server Git teď má.</string>
     <string name="approval_note_does_schedule">Program se v těchto časech spouští bez dotazu, v mezích uvedených zde, dokud se nezmění.</string>
@@ -736,7 +736,7 @@
     <string name="approvals_lasting_done">Odvoláno</string>
     <string name="approvals_lasting_done_untold">Odvoláno. Vaše ostatní zařízení to zatím neukazují.</string>
     <string name="approvals_lasting_elsewhere">Odvolejte to na zařízení %1$s.</string>
-    <string name="approvals_lasting_empty">Nic není povoleno na delší dobu než jednou.</string>
+    <string name="approvals_lasting_empty">Nic není povoleno na víc než jedno použití.</string>
     <string name="approvals_lasting_ended">Už nepovoleno</string>
     <string name="approvals_lasting_ended_on">Odvoláno na zařízení %1$s, %2$s</string>
     <string name="approvals_lasting_for">Pro %1$s</string>
@@ -745,7 +745,7 @@
     <string name="approvals_lasting_no_end">Dokud ho neodvoláte</string>
     <string name="approvals_lasting_no_record">Tohle jste nastavili vy</string>
     <string name="approvals_lasting_not_confirmed">Váš klíč to nepotvrdil, takže se nic neodvolalo.</string>
-    <string name="approvals_lasting_note">Co jste povolili na delší dobu než jednou. Když něco odvoláte, agenti se vás musí znovu zeptat.</string>
+    <string name="approvals_lasting_note">Co jste povolili na víc než jedno použití. Když něco odvoláte, agenti se vás musí znovu zeptat.</string>
     <string name="approvals_lasting_on">Schváleno na zařízení %1$s</string>
     <string name="approvals_lasting_own_key">Schváleno klíčem v zařízení %1$s</string>
     <string name="approvals_lasting_route">Přístup do soukromé sítě</string>
@@ -1648,7 +1648,7 @@
     <string name="burner_end_burn">Spálit %1$s</string>
     <string name="burner_end_burn_failed">Adresu se nepodařilo spálit. Přihlašovací údaje zůstanou, dokud se to nepovede.</string>
     <string name="burner_end_burned">Adresa spálena</string>
-    <string name="burner_end_confirm">Spálit adresu a smazat údaje</string>
+    <string name="burner_end_confirm">Spálit adresu a smazat přihlašovací údaje</string>
     <string name="burner_end_confirm_kept">Smazat přihlašovací údaje</string>
     <string name="burner_end_delete">Přesunout přihlašovací údaje na 30 dní do koše</string>
     <string name="burner_end_delete_failed">Přihlašovací údaje se nepodařilo přesunout do koše.</string>
@@ -2063,9 +2063,9 @@
     <string name="burner_trash_clock_device">Zprávy zůstávají v koši déle než 30 dní: hodiny zařízení %1$s jdou napřed. Nastavte na něm správný čas.</string>
     <string name="burner_trash_clock_other">Zprávy zůstávají v koši déle než 30 dní: hodiny vašeho druhého zařízení jdou napřed. Nastavte na něm správný čas.</string>
     <string name="burner_trash_failed">Zprávy zůstávají v koši déle než 30 dní: smazání se nepodařilo. Aplikace to zkouší znovu každých pár minut.</string>
-    <string name="burner_trash_offline">Zprávy zůstávají v koši déle než 30 dní: toto zařízení se k nám nedostalo. Připojte ho k internetu.</string>
-    <string name="burner_trash_offline_device">Zprávy zůstávají v koši déle než 30 dní: zařízení %1$s se k nám nedostalo. Připojte ho k internetu.</string>
-    <string name="burner_trash_offline_other">Zprávy zůstávají v koši déle než 30 dní: vaše druhé zařízení se k nám nedostalo. Připojte ho k internetu.</string>
+    <string name="burner_trash_offline">Zprávy zůstávají v koši déle než 30 dní: toto zařízení se s námi nespojilo. Připojte ho k internetu.</string>
+    <string name="burner_trash_offline_device">Zprávy zůstávají v koši déle než 30 dní: zařízení %1$s se s námi nespojilo. Připojte ho k internetu.</string>
+    <string name="burner_trash_offline_other">Zprávy zůstávají v koši déle než 30 dní: vaše druhé zařízení se s námi nespojilo. Připojte ho k internetu.</string>
     <string name="burner_trash_queued">Zprávy zůstávají v koši déle než 30 dní: jedna změna v poště ještě není uložená. Připojte všechna svá zařízení k internetu.</string>
     <string name="burner_trash_unreadable">Zprávy zůstávají v koši déle než 30 dní: část vaší pošty nejde přečíst. Aktualizujte aplikaci na všech svých zařízeních.</string>
     <string name="burner_unavailable">Pošta teď není dostupná.</string>
@@ -2154,7 +2154,7 @@
     <string name="cloud_error_console">Zařízení, které se připojilo, není stroj, který jste vytvořili, a proto nebylo schváleno.</string>
     <string name="cloud_error_denied">Tento stroj jste zamítli.</string>
     <string name="cloud_error_enroll">Stroj se včas nepřipojil k vaší síti.</string>
-    <string name="cloud_error_evidence">Stroj neprošel kontrolou toho, co na něm běží, a nebude schválen.</string>
+    <string name="cloud_error_evidence">Toto zařízení zkontrolovalo, co na stroji běží, a stroj neprošel. Nebude schválen.</string>
     <string name="cloud_error_holds_store">Je na něm úložiště vaší sítě. Nejprve je přesuňte.</string>
     <string name="cloud_error_no_browser">K přihlášení je potřeba prohlížeč a toto zařízení žádný nemá.</string>
     <string name="cloud_error_not_offered">Tohle tam pro vaši síť není dostupné.</string>
@@ -3573,8 +3573,8 @@
     <string name="lost_keys_open">Otevřít</string>
     <string name="lost_keys_open_failed">Nepovedlo se to. Zkuste to znovu.</string>
     <string name="lost_keys_start">Začít znovu</string>
-    <string name="lost_keys_start_back">Ke starému zařízení se můžete vrátit pomocí kódu pro obnovu, dokud toto zařízení neschválí jiné. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
-    <string name="lost_keys_start_back_pass">Ke starému zařízení se můžete vrátit pomocí starého hesla, dokud toto zařízení neschválí jiné. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
+    <string name="lost_keys_start_back">Ke starému zařízení se můžete vrátit pomocí kódu pro obnovu, dokud toto zařízení nebude schváleno z jiného zařízení. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
+    <string name="lost_keys_start_back_pass">Ke starému zařízení se můžete vrátit pomocí starého hesla, dokud toto zařízení nebude schváleno z jiného zařízení. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
     <string name="lost_keys_start_body">Co si pro tuto síť uložilo, je ztraceno. Pokud je to vaše jediné zařízení, je ztraceno i vše, co mohlo otevřít jen ono. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
     <string name="lost_keys_start_changed">Změnilo se, kdo může toto zařízení schválit. Podívejte se výše a zkuste to znovu.</string>
     <string name="lost_keys_start_failed">Nic se nezměnilo. Zkuste to znovu.</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Neaktivní</string>
     <string name="other_device_key">Registrovaný klíč</string>
     <string name="other_device_keys_removed">Klíče odebrané spolu s ním</string>
-    <string name="other_device_kind_delegation">Udělené oprávnění</string>
+    <string name="other_device_kind_delegation">Oprávnění, které udělilo</string>
     <string name="other_device_kind_recovery">Přihlášení pro obnovu</string>
     <string name="other_device_kind_share">Sdílená složka</string>
     <string name="other_device_last_held">Kdy jste toto zařízení měli naposledy?</string>
@@ -3894,7 +3894,7 @@
     <string name="overrun_calls_unread">Volání se nepodařilo načíst.</string>
     <string name="overrun_ceiling">Strop zařízení</string>
     <string name="overrun_changed">Poskytovatel se změnil nebo volbu nelze ověřit. Zkontrolujte ji znovu.</string>
-    <string name="overrun_charged">%1$s účtoval %2$s. Navíc %3$s · %4$s</string>
+    <string name="overrun_charged">%1$s účtoval %2$s. Nad rozpočet %3$s · %4$s</string>
     <string name="overrun_daily">Denní rozpočet</string>
     <string name="overrun_effects">Zastavením %1$s se volání přesunou k vašim alternativám nebo se zastaví.</string>
     <string name="overrun_hardware">Ověřený hardware</string>
@@ -4092,7 +4092,7 @@
     <string name="post_quantum_no_exits">%1$s: momentálně žádné postkvantové výstupy</string>
     <string name="post_quantum_no_exits_pick_location">Vybrat jiné umístění</string>
     <string name="post_quantum_no_exits_turn_off">Vypnout postkvantové šifrování</string>
-    <string name="private_add_key">Přidat klíč pro schvalování</string>
+    <string name="private_add_key">Přidat schvalovací klíč</string>
     <string name="private_add_key_confirm">Přidat do tohoto zařízení klíč pro potvrzování souhlasu po ověření vaší totožnosti?</string>
     <string name="private_address_http">Tato adresa není šifrovaná. Co napíšete, může cestou někdo přečíst.</string>
     <string name="private_address_letters">Tato adresa obsahuje písmena, která se mohou podobat jiným. Zkontrolujte ji písmeno po písmenu.</string>
@@ -5169,7 +5169,7 @@
     <string name="storage_clash_name">Stejný název už v cíli je</string>
     <string name="storage_clash_no_admin">Toto zařízení to nesmí přesunout</string>
     <string name="storage_clash_singleton">Vaše síť může mít jen jedno takové</string>
-    <string name="storage_clash_skip_means">Zůstane jen na %1$s, dokud ho tam nepřesunete nebo nesmažete</string>
+    <string name="storage_clash_skip_means">Zůstane jen na %1$s, dokud ho odtamtud nepřesunete nebo nesmažete</string>
     <string name="storage_clash_skip_means_here">Zůstane jen na tomto zařízení, dokud ho tu nepřesunete nebo nesmažete</string>
     <string name="storage_cloud_vm_memory_aws">AWS může číst paměť tohoto virtuálního počítače jako u každého pronajatého serveru, ale co ukládá, zůstává zapečetěné.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud může číst paměť tohoto virtuálního počítače jako u každého pronajatého serveru, ale co ukládá, zůstává zapečetěné.</string>
@@ -5268,7 +5268,7 @@
     <string name="storage_move_offer_included">Váš tarif zahrnuje %1$s úložiště u URnetwork.</string>
     <string name="storage_move_offer_keep_open">Nechte URnetwork na tomto zařízení otevřené, dokud to nebude hotové. Pokud se zavře, přesun bude pokračovat, až ho znovu otevřete.</string>
     <string name="storage_move_offer_let_in">Zařízení %1$s dostane plný přístup: bude moci číst všechnu vaši poštu, relace a soubory. Chcete-li to vzít zpět, zařízení odeberete.</string>
-    <string name="storage_move_offer_no_charge">Do URnetwork nic neodejde, dokud nezvolíte „%1$s“, a nic neplatíte, dokud vaše nastavení nedorazí. Pokud tam skončíte, zůstanou u URnetwork a vaše pošta, relace a soubory zůstanou na tomto zařízení.</string>
+    <string name="storage_move_offer_no_charge">Do URnetwork nic neodejde, dokud nezvolíte „%1$s“, a nic neplatíte, dokud vaše nastavení nedorazí. Pokud v tu chvíli přestanete, nastavení zůstanou u URnetwork a vaše pošta, relace a soubory zůstanou na tomto zařízení.</string>
     <string name="storage_move_offer_no_way_back">Aplikace ho zatím neumějí přesunout zpět na vaše vlastní zařízení.</string>
     <string name="storage_move_offer_nothing_yet">Do URnetwork nic neodejde, dokud nezvolíte „%1$s“.</string>
     <string name="storage_move_offer_paired">Spárováno %1$s</string>
@@ -5297,7 +5297,7 @@
     <string name="storage_move_stopped_there">Přesun se zastavil na zařízení %1$s. Pokud chcete pokračovat, otevřete tam URnetwork.</string>
     <string name="storage_move_support">Kontaktovat podporu</string>
     <string name="storage_move_support_text">Přesun mého úložiště k URnetwork se zastavil na zařízení %1$s. Důvod: %2$s</string>
-    <string name="storage_move_switch">Toto zařízení právě přechází, což trvá asi minutu. Můžete vše číst. Co teď napíšete, se uloží tady a odešle se potom.</string>
+    <string name="storage_move_switch">Toto zařízení právě přechází na nové úložiště, což trvá asi minutu. Můžete vše číst. Co teď napíšete, se uloží tady a odešle se potom.</string>
     <string name="storage_move_title">Přesun úložiště</string>
     <string name="storage_move_to_here">Z %1$s na toto zařízení</string>
     <string name="storage_move_to_urnetwork">Přesunout k URnetwork</string>
@@ -5315,8 +5315,8 @@
     <string name="storage_move_wait_room">Toto zařízení je skoro plné. Uvolněte trochu místa a přesun bude pokračovat.</string>
     <string name="storage_move_wait_room_there">Zařízení %1$s je skoro plné. Uvolněte tam trochu místa a přesun bude pokračovat.</string>
     <string name="storage_move_wait_server">URnetwork teď neodpovídá. Další pokus proběhne sám.</string>
-    <string name="storage_move_wait_session">Toto zařízení přejde, až bude tato relace pozastavená nebo dokončená: %1$s</string>
-    <string name="storage_move_wait_session_more">Toto zařízení přejde, až budou tyto relace pozastavené nebo dokončené: %1$s a ještě %2$d</string>
+    <string name="storage_move_wait_session">Toto zařízení přejde na nové úložiště, až bude tato relace pozastavená nebo dokončená: %1$s</string>
+    <string name="storage_move_wait_session_more">Toto zařízení přejde na nové úložiště, až budou tyto relace pozastavené nebo dokončené: %1$s a ještě %2$d</string>
     <string name="storage_move_wait_unmetered">Čeká se na Wi-Fi, aby se nepoužívala vaše mobilní data. Zbývá odeslat: %1$s.</string>
     <string name="storage_move_where">Kam</string>
     <string name="storage_move_which">Který přesun</string>
@@ -6477,7 +6477,7 @@
     <string name="waiting_for_this_exit_through_extender">Čeká se na tento výstup přes extender %1$s.</string>
     <string name="waiting_let_in">Toto zařízení bylo schváleno. Nastavuje se…</string>
     <string name="waiting_line_admin">Toto zařízení musí schválit správce.</string>
-    <string name="waiting_line_device">Toto zařízení musí schválit jiné z vašich zařízení.</string>
+    <string name="waiting_line_device">Toto zařízení je potřeba schválit na jiném z vašich zařízení.</string>
     <string name="waiting_look_again">Podívat se znovu</string>
     <string name="waiting_no_number">Číslo se zobrazí, jakmile budete připojeni.</string>
     <string name="waiting_nobody">Toto zařízení nemůže nikdo schválit: žádné jiné zařízení není přihlášené a neexistuje kód pro obnovu. Zbytek aplikace funguje jako dřív.</string>

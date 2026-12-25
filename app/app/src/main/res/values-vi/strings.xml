@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">Thiết bị có thể có quyền truy cập từ %1$s.</string>
     <string name="approval_note_does_recover_mine">Ai đó đã dùng mã khôi phục của bạn. Nếu không phải bạn, việc khôi phục phải được dừng trước khi thiết bị có quyền truy cập.</string>
     <string name="approval_note_does_recover_owner">Thiết bị mới có quyền truy cập ba ngày sau khi bắt đầu khôi phục, trừ khi một Chủ sở hữu hoặc thiết bị khác của người này dừng việc đó.</string>
-    <string name="approval_note_does_recover_same_code">Thiết bị này có quyền truy cập nhờ cùng mã khôi phục đó, nên việc từ chối không dừng lần khôi phục này. Khi đó thiết bị mới còn cần chữ ký của một quản trị viên. Một Chủ sở hữu khác có thể dừng việc này.</string>
+    <string name="approval_note_does_recover_same_code">Thiết bị này có quyền truy cập nhờ một trong các mã khôi phục của người này, nên việc từ chối không dừng lần khôi phục này. Khi đó thiết bị mới còn cần chữ ký của một quản trị viên. Một Chủ sở hữu khác có thể dừng việc này, hoặc một thiết bị của người này đã được cấp quyền truy cập theo cách khác.</string>
     <string name="approval_note_does_recover_signed">Thiết bị mới có quyền truy cập khi đã qua ba ngày và đủ số quản trị viên đã ký, trừ khi một Chủ sở hữu hoặc quản trị viên dừng việc đó.</string>
     <string name="approval_note_does_replace_commits">Lần push này thay thế các commit mà máy chủ Git đang có.</string>
     <string name="approval_note_does_schedule">Chương trình chạy vào những giờ này mà không hỏi bạn, trong giới hạn nêu ở đây, cho đến khi nó thay đổi.</string>
@@ -736,7 +736,7 @@
     <string name="approvals_lasting_done">Đã thu hồi</string>
     <string name="approvals_lasting_done_untold">Đã thu hồi. Các thiết bị khác của bạn chưa hiển thị điều này.</string>
     <string name="approvals_lasting_elsewhere">Hãy thu hồi mục này trên %1$s.</string>
-    <string name="approvals_lasting_empty">Không có gì được cho phép nhiều hơn một lần.</string>
+    <string name="approvals_lasting_empty">Không có gì được phép dùng quá một lần.</string>
     <string name="approvals_lasting_ended">Không còn được phép</string>
     <string name="approvals_lasting_ended_on">Đã thu hồi trên %1$s, %2$s</string>
     <string name="approvals_lasting_for">Cho %1$s</string>
@@ -745,7 +745,7 @@
     <string name="approvals_lasting_no_end">Cho đến khi bạn thu hồi</string>
     <string name="approvals_lasting_no_record">Bạn đã tự thiết lập mục này</string>
     <string name="approvals_lasting_not_confirmed">Khóa của bạn chưa xác nhận việc này nên chưa thu hồi gì.</string>
-    <string name="approvals_lasting_note">Những gì bạn đã cho phép nhiều hơn một lần. Nếu bạn thu hồi, tác nhân của bạn phải hỏi lại.</string>
+    <string name="approvals_lasting_note">Những gì bạn cho phép dùng quá một lần. Nếu bạn thu hồi, tác nhân của bạn phải hỏi lại.</string>
     <string name="approvals_lasting_on">Đã phê duyệt trên %1$s</string>
     <string name="approvals_lasting_own_key">Đã phê duyệt bằng khóa trên %1$s</string>
     <string name="approvals_lasting_route">Truy cập mạng riêng</string>
@@ -2276,7 +2276,7 @@
     <string name="compute_launch_no_sellers">Hiện không có người bán nào cung cấp máy này.</string>
     <string name="compute_launch_price">Giá</string>
     <string name="compute_launch_read_first">Hãy đọc nội dung ở trên trước.</string>
-    <string name="compute_launch_reserve">Đặt trước tháng này</string>
+    <string name="compute_launch_reserve">Dành trước tháng này</string>
     <string name="compute_launch_seller">Hãy chọn người bán trước.</string>
     <string name="compute_launch_sellers">Người bán</string>
     <string name="compute_launch_start">Khởi động</string>
@@ -3330,7 +3330,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Đăng nhập bằng Google</string>
     <string name="google_plan_credits">Đã bật tín dụng AI</string>
-    <string name="google_plan_footer">Google AI chạy trong Antigravity của Google. URnetwork không thấy thông tin đăng nhập Google của bạn.</string>
+    <string name="google_plan_footer">Google AI chạy trong Antigravity của chính Google. URnetwork không bao giờ thấy thông tin đăng nhập Google của bạn.</string>
     <string name="google_plan_identity">Đã đăng nhập bằng %1$s</string>
     <string name="google_plan_missing">Không tìm thấy Antigravity</string>
     <string name="google_plan_no_machine">Không có máy tính hay vùng bảo mật phù hợp.</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Không hoạt động</string>
     <string name="other_device_key">Khóa đã đăng ký</string>
     <string name="other_device_keys_removed">Khóa bị gỡ cùng</string>
-    <string name="other_device_kind_delegation">Quyền đã cấp</string>
+    <string name="other_device_kind_delegation">Quyền mà thiết bị đã cấp</string>
     <string name="other_device_kind_recovery">Đăng nhập khôi phục</string>
     <string name="other_device_kind_share">Thư mục được chia sẻ</string>
     <string name="other_device_last_held">Lần cuối bạn giữ thiết bị này là khi nào?</string>
@@ -3905,7 +3905,7 @@
     <string name="overrun_moves">%1$s chuyển sang %2$s</string>
     <string name="overrun_never">Chưa từng tính phí vượt ngân sách</string>
     <string name="overrun_none">Không có nhà cung cấp nào bị dừng hoặc tạm dừng.</string>
-    <string name="overrun_notice">Lệnh gọi %1$s · %2$s còn %3$s.</string>
+    <string name="overrun_notice">Lượt gọi %1$s · khi đó %2$s còn %3$s.</string>
     <string name="overrun_pause_title">%1$s tạm dừng trên mạng của bạn</string>
     <string name="overrun_paused">Tạm dừng sau hai lần vượt ngân sách trước khi có câu trả lời</string>
     <string name="overrun_policy">Chính sách</string>
@@ -4594,7 +4594,7 @@
     <string name="recovery_code_checksum">Các từ này không tạo thành mã khôi phục hợp lệ. Hãy kiểm tra từng từ và thứ tự.</string>
     <string name="recovery_code_create">Tạo mã khôi phục</string>
     <string name="recovery_code_create_new">Tạo mã mới</string>
-    <string name="recovery_code_free_plan">12 từ này mở thư và phiên trên thiết bị này nếu nó mất khóa. Chúng không thể lấy lại nếu bạn làm mất thiết bị.</string>
+    <string name="recovery_code_free_plan">12 từ này mở thư và phiên trên thiết bị này nếu nó mất khóa. Nếu bạn làm mất thiết bị, các từ này không thể khôi phục thư và phiên đó.</string>
     <string name="recovery_code_leave">Rời khỏi mà không bật mã này?</string>
     <string name="recovery_code_leave_words">Những từ này sẽ không dùng được.</string>
     <string name="recovery_code_length">Mã khôi phục có 12 từ.</string>
@@ -4908,7 +4908,7 @@
     <string name="sidecar_state_signing_in_again">Đang đăng nhập lại thiết bị này…</string>
     <string name="sidecar_state_starting">Đang khởi động…</string>
     <string name="sidecar_state_store_failed">Không đọc được một phần dữ liệu thiết bị này đã lưu. Đang thử lại…</string>
-    <string name="sidecar_state_team_unpaid">Nhóm này chưa được thanh toán. Khi nhóm có gói Team, bạn có thể thiết lập thiết bị này.</string>
+    <string name="sidecar_state_team_unpaid">Phí của nhóm này chưa được thanh toán. Khi nhóm có gói Team, bạn có thể thiết lập thiết bị này.</string>
     <string name="sidecar_state_unavailable">Hiện không khả dụng</string>
     <string name="sidecar_state_unenrolled">Chưa được thiết lập trên thiết bị này</string>
     <string name="sidecar_thread_link_denied">Thiết bị này không được phép mở phiên trên %1$s.</string>
@@ -5221,7 +5221,7 @@
     <string name="storage_move_ask_title">Chuyển cả bộ nhớ của thiết bị này đến URnetwork?</string>
     <string name="storage_move_blocked_busy">Một lần chuyển khác chưa xong. Hãy hoàn tất nó trước.</string>
     <string name="storage_move_blocked_device">Chỉ %1$s mới chuyển được. Hãy mở URnetwork ở đó và chọn lại Team.</string>
-    <string name="storage_move_blocked_device_pro">Chỉ %1$s mới chuyển được. Hãy mở URnetwork ở đó và chọn “%2$s” trong mục Bộ nhớ.</string>
+    <string name="storage_move_blocked_device_pro">Chỉ %1$s mới chuyển được. Hãy mở URnetwork ở đó và chọn “%2$s” trong mục Lưu trữ.</string>
     <string name="storage_move_blocked_let_in">Hãy cho %1$s vào mạng của bạn trước, hoặc gỡ thiết bị đó.</string>
     <string name="storage_move_blocked_owner">Chỉ chủ sở hữu của mạng này mới chuyển được bộ nhớ của mạng.</string>
     <string name="storage_move_blocked_refused">URnetwork không thể nhận bộ nhớ này. Không mất gì cả, và nó vẫn ở nguyên chỗ cũ.</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">Từ bỏ lần khôi phục này?</string>
     <string name="storage_restore_giving_up">Đang xóa phần đã khôi phục</string>
     <string name="storage_restore_in_use_app">Thiết bị này đã có bộ nhớ lưu trữ, hoặc một chương trình khác đang mở nó. Không có gì thay đổi.</string>
-    <string name="storage_restore_indexer_app">Bản xuất này đến từ bộ lập chỉ mục lưu trữ. Không thể khôi phục nó vào thiết bị này.</string>
+    <string name="storage_restore_indexer_app">Bản xuất này đến từ trình lập chỉ mục lưu trữ. Không thể khôi phục nó vào thiết bị này.</string>
     <string name="storage_restore_known_app">Thiết bị này đã có trong bản xuất này, nên không thể khôi phục ở đây.</string>
     <string name="storage_restore_lapsed">Yêu cầu này đã hết hạn. Hãy nhập 12 từ của bạn để yêu cầu lại. Ba ngày sẽ tính lại từ đầu.</string>
     <string name="storage_restore_made">Bản xuất này được tạo vào %1$s. Mọi thứ mới hơn sẽ mất.</string>
@@ -5766,7 +5766,7 @@
     <string name="team_right_left_role">Không còn trong vai trò này nhưng vẫn có quyền quản lý</string>
     <string name="team_right_loses">Mất: %1$s</string>
     <string name="team_right_needs_read">Đi kèm với mọi quyền khác.</string>
-    <string name="team_right_no_admin">Chỉ Chủ sở hữu và Quản trị viên mới cấp quyền.</string>
+    <string name="team_right_no_admin">Chỉ Chủ sở hữu và Quản trị viên mới cấp quyền quản lý.</string>
     <string name="team_right_no_device">Chưa có thiết bị nào của họ trong mạng của nhóm.</string>
     <string name="team_right_no_people">Vai trò chỉ dành cho thiết bị không có quyền quản lý.</string>
     <string name="team_right_not_saved">Hãy lưu vai trò trước.</string>
@@ -5937,7 +5937,7 @@
     <string name="team_rules_new">Quy tắc mới</string>
     <string name="team_rules_new_access">Cho người khác truy cập thứ gì đó</string>
     <string name="team_rules_new_request">Cho người khác xin quyền truy cập</string>
-    <string name="team_rules_no_policy">Chính sách mà mọi nhóm bắt đầu với nó cho phép việc này. Có thể thay đổi khi nhóm có chính sách riêng.</string>
+    <string name="team_rules_no_policy">Chính sách ban đầu của mọi nhóm cho phép việc này. Có thể thay đổi khi nhóm có chính sách riêng.</string>
     <string name="team_rules_not_here">Thiết bị này không thể lưu quy tắc truy cập của nhóm. Hãy dùng thiết bị khác.</string>
     <string name="team_rules_not_let_in">Chưa được cho vào</string>
     <string name="team_rules_of">Hiện quy tắc cho</string>
@@ -5983,7 +5983,7 @@
     <string name="team_rules_why_own_devices">Quy tắc chỉ cho mỗi người truy cập thiết bị của chính họ.</string>
     <string name="team_rules_why_rule">Quy tắc này cho phép.</string>
     <string name="team_rules_why_sealed">Có người đã phê duyệt một yêu cầu ở đây, nhưng thiết bị này không đọc được yêu cầu đó cho phép gì.</string>
-    <string name="team_rules_why_shared">Quy tắc chỉ mở cổng này khi thiết bị kia đang chia sẻ một dịch vụ trên đó, và thiết bị này không thấy được điều đó.</string>
+    <string name="team_rules_why_shared">Quy tắc chỉ mở cổng này khi thiết bị kia đang chia sẻ một dịch vụ trên đó, và thiết bị này không thấy được thiết bị kia có đang chia sẻ hay không.</string>
     <string name="team_scope_all">Mọi thứ</string>
     <string name="team_scope_policy">Quy tắc truy cập</string>
     <string name="team_seat_waiting">Đang chờ chỗ</string>
@@ -6458,7 +6458,7 @@
     <string name="wait_for_refresh">Chờ làm mới</string>
     <string name="waiting_ask_admin">Hãy nhờ chủ sở hữu, quản trị viên hoặc quản trị viên CNTT phê duyệt thiết bị này. Đối chiếu số này với họ:</string>
     <string name="waiting_code_admin">Mã của bạn đã được chấp nhận. Quản trị viên cũng phải phê duyệt thiết bị này.</string>
-    <string name="waiting_code_after">Mã khôi phục của bạn sẽ phê duyệt thiết bị này sau %1$d giờ. Cho đến lúc đó, các thiết bị khác của bạn có thể chặn việc này. Khi đó bạn sẽ cần mã một lần nữa.</string>
+    <string name="waiting_code_after">Mã khôi phục của bạn sẽ phê duyệt thiết bị này sau %1$d giờ. Cho đến lúc đó, các thiết bị khác của bạn có thể chặn việc này. Hết thời gian đó, bạn sẽ cần mã một lần nữa.</string>
     <string name="waiting_code_again">Nhập mã khôi phục một lần nữa để hoàn tất.</string>
     <string name="waiting_code_counts">Thiết bị này sẽ được phê duyệt vào %1$s, trừ khi một thiết bị khác chặn lại. Ứng dụng có thể vẫn đóng. Sau đó hãy nhập 12 từ của bạn một lần nữa.</string>
     <string name="waiting_code_counts_holder">Thiết bị này sẽ được phê duyệt từ %1$s, ngay khi ứng dụng mở trên thiết bị giữ bộ nhớ lưu trữ của bạn, trừ khi một thiết bị khác chặn lại. Hãy mở ứng dụng ở đó chậm nhất vào %2$s. Sau đó hãy nhập 12 từ của bạn một lần nữa.</string>
@@ -6642,7 +6642,7 @@
         <item quantity="other">%1$d trang web</item>
     </plurals>
     <plurals name="burner_trash_unerased">
-        <item quantity="other">Không xóa hết được %1$d thư đã xóa. Ứng dụng sẽ thử lại mỗi ngày.</item>
+        <item quantity="other">Không thể xóa hoàn toàn %1$d thư đã xóa. Ứng dụng sẽ thử lại mỗi ngày.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">%1$d thư chưa đọc</item>

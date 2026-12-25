@@ -286,7 +286,7 @@
     <string name="approval_field_device_id">Kitambulisho cha kifaa</string>
     <string name="approval_field_disclosure">Taarifa unayokubali</string>
     <string name="approval_field_does_first">Kwanza</string>
-    <string name="approval_field_drafts_cost">Gharama ya ziada kwa kila utekelezaji</string>
+    <string name="approval_field_drafts_cost">Gharama ya ziada kwa kila uendeshaji</string>
     <string name="approval_field_drafts_model">Modeli ya rasimu</string>
     <string name="approval_field_due_after">Muda wa kumaliza baada ya kuanza (dakika)</string>
     <string name="approval_field_effect">Kinachobadilika</string>
@@ -401,7 +401,7 @@
     <string name="approval_field_result">Matokeo</string>
     <string name="approval_field_review_cost">Gharama ya ukaguzi</string>
     <string name="approval_field_review_cost_most">Gharama ya juu ya ukaguzi mmoja</string>
-    <string name="approval_field_review_hold">Kiasi kilichotengwa kwa ukaguzi mara mbili kwa kila utekelezaji</string>
+    <string name="approval_field_review_hold">Kiasi kilichotengwa kwa ukaguzi mara mbili kwa kila uendeshaji</string>
     <string name="approval_field_reviewer">Mkaguzi</string>
     <string name="approval_field_run_budget">Bajeti kwa kila uendeshaji</string>
     <string name="approval_field_run_id">Kitambulisho cha uendeshaji</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">Kifaa kinaweza kupata ufikiaji kuanzia %1$s.</string>
     <string name="approval_note_does_recover_mine">Mtu fulani ametumia msimbo wako wa urejeshaji. Ikiwa si wewe, urejeshaji lazima usimamishwe kabla kifaa hakijapata ufikiaji.</string>
     <string name="approval_note_does_recover_owner">Kifaa kipya kinapata ufikiaji siku tatu baada ya urejeshaji kuanza, isipokuwa mmiliki au kifaa kingine cha mtu huyu kiusimamishe.</string>
-    <string name="approval_note_does_recover_same_code">Kifaa hiki kilipata ufikiaji kwa msimbo uleule wa urejeshaji, kwa hiyo kukataa hakusimamishi urejeshaji huu. Baada ya hapo kifaa kipya kitahitaji pia saini ya msimamizi. Mmiliki mwingine anaweza kuusimamisha.</string>
+    <string name="approval_note_does_recover_same_code">Kifaa hiki kilipata ufikiaji kwa mojawapo ya misimbo ya urejeshaji ya mtu huyu, kwa hiyo kukataa hakusimamishi urejeshaji huu. Baada ya hapo kifaa kipya kitahitaji pia saini ya msimamizi. Mmiliki mwingine anaweza kuusimamisha, au kifaa cha mtu huyu kilichopata ufikiaji kwa njia nyingine.</string>
     <string name="approval_note_does_recover_signed">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au msimamizi asimamishe.</string>
     <string name="approval_note_does_replace_commits">Push hii inabadilisha commit ambazo seva ya Git inazo sasa.</string>
     <string name="approval_note_does_schedule">Programu inaendeshwa nyakati hizi bila kukuuliza, ndani ya mipaka iliyotajwa hapa, hadi ibadilike.</string>
@@ -1745,7 +1745,7 @@
     <string name="burner_indexer_problem">Hakiwezi kupokea barua pepe kwa sasa.</string>
     <string name="burner_indexer_receives">Hupokea barua pepe za %1$s</string>
     <string name="burner_indexer_reserve">Tenga kila mwezi</string>
-    <string name="burner_indexer_reserve_line">Hutengwa kutoka salio lako kwa kiindeksi hiki pekee. Kikisimama mapema, salio linarudi.</string>
+    <string name="burner_indexer_reserve_line">Hutengwa kutoka salio lako kwa kiindeksi hiki pekee. Kikisimama mapema, kiasi kilichobaki kinarudi.</string>
     <string name="burner_indexer_reserved">Imetengwa hadi %1$s</string>
     <string name="burner_indexer_running">Kinafanya kazi</string>
     <string name="burner_indexer_set_up">Weka</string>
@@ -2140,7 +2140,7 @@
     <string name="close">Funga</string>
     <string name="cloud_aws_bills">AWS hukutoza moja kwa moja, kwa bei zake. Hakuna kinachopitia URnetwork.</string>
     <string name="cloud_aws_enclave_regions">Enclave zake huendeshwa katika US East (Ohio) na Europe (Ireland) pekee.</string>
-    <string name="cloud_aws_sign_in_console">Unaingia kwenye AWS kupitia dashibodi yake yenyewe, kamwe si katika programu hii.</string>
+    <string name="cloud_aws_sign_in_console">Unaingia kwenye AWS kupitia konsoli yake yenyewe, kamwe si katika programu hii.</string>
     <string name="cloud_choose">Chagua</string>
     <string name="cloud_cost">Gharama</string>
     <string name="cloud_cost_month">Takriban %1$s kwa mwezi</string>
@@ -2276,7 +2276,7 @@
     <string name="compute_launch_no_sellers">Hakuna muuzaji anayetoa mashine hii kwa sasa.</string>
     <string name="compute_launch_price">Bei</string>
     <string name="compute_launch_read_first">Soma kwanza maandishi yaliyo hapo juu.</string>
-    <string name="compute_launch_reserve">Hifadhi nafasi ya mwezi huu</string>
+    <string name="compute_launch_reserve">Tenga fedha za mwezi huu</string>
     <string name="compute_launch_seller">Chagua muuzaji kwanza.</string>
     <string name="compute_launch_sellers">Muuzaji</string>
     <string name="compute_launch_start">Anzisha</string>
@@ -2291,7 +2291,7 @@
     <string name="compute_may_not_buy">Ni Mmiliki au msimamizi wa malipo pekee anayeweza kuongeza salio.</string>
     <string name="compute_monthly_app_store">Hutozwa kupitia App Store: ubadilishe au uumalize huko.</string>
     <string name="compute_monthly_google_play">Hutozwa kupitia Google Play: ubadilishe au uumalize huko.</string>
-    <string name="compute_monthly_stripe">Hulipwa kwa kadi kwenye ur.io: ibadilishe au uikomeshe huko.</string>
+    <string name="compute_monthly_stripe">Hulipwa kwa kadi kwenye ur.io: ubadilishe au uukomeshe huko.</string>
     <string name="compute_next_spent">Umetumia vitengo %1$s vya ukokotoaji vya mwezi huu. %2$s ina %3$s kila mwezi.</string>
     <string name="compute_no_charges">Hakuna kilichotumika bado.</string>
     <string name="compute_other_off">%1$s haitajisasisha. Siku zake zilizolipiwa zinaongezwa kwenye %2$s.</string>
@@ -2304,7 +2304,7 @@
     <string name="compute_pay_check">Angalia tena</string>
     <string name="compute_pay_check_failed">Haikuweza kuangaliwa sasa. Jaribu tena baada ya muda mfupi.</string>
     <string name="compute_pay_close_page">Ikiwa ukurasa wa malipo bado umefunguliwa kwenye kivinjari chako, ufunge. Malipo ya hapo yanatozwa kando.</string>
-    <string name="compute_pay_credit_came">Salio limeongezwa kwenye mizani.</string>
+    <string name="compute_pay_credit_came">Fedha zimeongezwa kwenye salio.</string>
     <string name="compute_pay_daily_limit">Mtandao huu hauwezi kuongeza salio zaidi leo. Jaribu tena kesho.</string>
     <string name="compute_pay_failed">Huduma ya malipo haikujibu. Jaribu tena.</string>
     <string name="compute_pay_guest">Ongeza njia ya kuingia ili uweze kurudi kwa unachonunua.</string>
@@ -2389,7 +2389,7 @@
     <string name="compute_state_low">Salio liko chini.</string>
     <string name="compute_state_suspended">Kompyuta imesimamishwa: modeli za mbali zinakataliwa na enclave zimesimamishwa hadi salio liongezwe.</string>
     <string name="compute_storage_move_files">Faili hizi ni za kusoma tu. Ili kuzihamishia kwenye visiwa vya hifadhi vya ndani, endesha amri ya %1$s kwenye kompyuta yako.</string>
-    <string name="compute_storage_reserve">Imehifadhiwa kwa utunzaji wa hifadhi</string>
+    <string name="compute_storage_reserve">Imetengwa kwa utunzaji wa hifadhi</string>
     <string name="compute_takes_over_app_store">Siku za %1$s hadi %2$s zinaongezwa kwenye mpango huu. Baada ya kununua, sitisha usasishaji wake katika App Store.</string>
     <string name="compute_takes_over_ended">Siku za %1$s hadi %2$s zinaongezwa kwenye mpango huu.</string>
     <string name="compute_takes_over_google_play">%1$s katika Google Play haitajisasisha, na siku zake hadi %2$s zinaongezwa kwenye mpango huu.</string>
@@ -2416,8 +2416,8 @@
     <string name="compute_tier_prorated">Ongezeko la %1$s kwa mwezi kwa uwiano</string>
     <string name="compute_tier_raise">Ongeza kikomo kwenye wavuti</string>
     <string name="compute_tier_renews">Husasishwa %1$s</string>
-    <string name="compute_tier_reserve">Hifadhi kwa mwezi huu · %1$s kwa siku 30</string>
-    <string name="compute_tier_reserved">Imehifadhiwa hadi %1$s · %2$s</string>
+    <string name="compute_tier_reserve">Tenga fedha za mwezi huu · %1$s kwa siku 30</string>
+    <string name="compute_tier_reserved">Imetengwa hadi %1$s · %2$s</string>
     <string name="compute_tier_retention">Faili zilizohifadhiwa zinaweza kubaki hadi siku 30 baada ya kuzifuta au salio lako kuisha. Gharama hiyo hutengwa sasa, na hurudi kadiri unavyohifadhi kidogo.</string>
     <string name="compute_tier_return">Mazingira haya pekee hutumia akiba. Yakisimama mapema utarudishiwa salio.</string>
     <string name="compute_tier_shared">Mipango yote inajumuisha uelekezaji wa IP, ukingo wa TLS, vikoa maalumu, barua na mazingira yaliyounganishwa.</string>
@@ -2621,9 +2621,9 @@
     <string name="delete_account_effect">Utapoteza uwezo wa kuingia, uanachama katika kila timu na mtandao wako binafsi ikiwa unao. Timu zitabaki.</string>
     <string name="delete_account_last_owner">Fungua %1$s (%2$s) na umfanye mwanachama mwingine kuwa mmiliki kabla ya kufuta akaunti yako.</string>
     <string name="delete_account_save_first">Hifadhi kwanza unachotaka kubaki nacho. Nakala iliyohamishwa nje hubaki imesimbwa, na hakuna kinachoweza kuifungua akaunti ikishafutwa.</string>
-    <string name="delete_account_storage_either">Ikiwa mtandao wako binafsi una barua pepe, maelezo ya kuingia yaliyohifadhiwa, vipindi vya boti au faili, utazipoteza kabisa: kile URnetwork inachohifadhi na kilicho kwenye kifaa hiki kinafutwa, na programu haitaweza tena kufungua kilicho kwenye vifaa vyako vingine.</string>
-    <string name="delete_account_storage_hosted">Barua pepe zako, maelezo ya kuingia yaliyohifadhiwa, vipindi vya boti na faili zako kwenye URnetwork hufutwa kabisa. Hakuna anayeweza kuzirudisha.</string>
-    <string name="delete_account_storage_own_devices">Barua pepe zako, maelezo ya kuingia yaliyohifadhiwa, vipindi vya boti na faili zako ziko kwenye vifaa vyako mwenyewe, na URnetwork haina nakala. Kufuta akaunti kunazifuta kabisa kwenye kifaa hiki. Kwenye vifaa vyako vingine zinabaki hadi uzifute huko, lakini programu haitaweza kuzifungua tena.</string>
+    <string name="delete_account_storage_either">Ikiwa mtandao wako binafsi una barua pepe, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot au faili, utazipoteza kabisa: kile URnetwork inachohifadhi na kilicho kwenye kifaa hiki kinafutwa, na programu haitaweza tena kufungua kilicho kwenye vifaa vyako vingine.</string>
+    <string name="delete_account_storage_hosted">Barua pepe zako, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot na faili zako kwenye URnetwork hufutwa kabisa. Hakuna anayeweza kuzirudisha.</string>
+    <string name="delete_account_storage_own_devices">Barua pepe zako, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot na faili zako ziko kwenye vifaa vyako mwenyewe, na URnetwork haina nakala. Kufuta akaunti kunazifuta kabisa kwenye kifaa hiki. Kwenye vifaa vyako vingine zinabaki hadi uzifute huko, lakini programu haitaweza kuzifungua tena.</string>
     <string name="delete_account_subscription_app_store">Usajili wako wa App Store utasasishwa %1$s.</string>
     <string name="delete_account_subscription_cancelled">Kufuta akaunti yako kunaghairi usajili huu, na muda wowote uliobaki unapotea.</string>
     <string name="delete_account_subscription_google_play">Usajili wako wa Google Play utasasishwa %1$s.</string>
@@ -3223,7 +3223,7 @@
     <string name="go_app_asks_offline">Unaweza kujibu %1$s ikiwashwa.</string>
     <string name="go_app_asks_on">Swali linatoka kwenye %1$s.</string>
     <string name="go_app_budget_bad">Weka kiasi, kama 2.50.</string>
-    <string name="go_app_budget_body">Kiasi ambacho %1$s inaweza kutumia kwa siku kwenye miundo ya AI, utafutaji wa wavuti na enclave. Hutoka kwenye salio lako.</string>
+    <string name="go_app_budget_body">Kiasi ambacho %1$s inaweza kutumia kwa siku kwenye modeli za AI, utafutaji wa wavuti na enclave. Hutoka kwenye salio lako.</string>
     <string name="go_app_budget_field">USD kwa siku</string>
     <string name="go_app_budget_none">Hakuna, kwa hiyo haiwezi kutumia pesa</string>
     <string name="go_app_build">Jenga</string>
@@ -3249,7 +3249,7 @@
     <string name="go_app_error_name">Kifaa au huduma nyingine ina anwani hii.</string>
     <string name="go_app_error_newer">Faili hii inahitaji toleo jipya zaidi la programu.</string>
     <string name="go_app_error_offline">Kifaa hicho kimezimwa.</string>
-    <string name="go_app_error_rules">Sheria za mtandao wako haziruhusu hili.</string>
+    <string name="go_app_error_rules">Kanuni za mtandao wako haziruhusu hili.</string>
     <string name="go_app_errors">Hitilafu</string>
     <string name="go_app_errors_no_file">Hakuna faili</string>
     <string name="go_app_errors_none_found">Hakuna hitilafu inayolingana na “%1$s”.</string>
@@ -3693,7 +3693,7 @@
     <string name="models_exits_sees_device">Kampuni inaona anwani ya kifaa hiki, kupitia VPN yako ikiwa imewashwa</string>
     <string name="models_exits_sees_enclave">Kampuni inaona anwani ya enclave yako</string>
     <string name="models_exits_sees_exit">Kampuni inaona anwani ya njia ya kutoka, si ya kifaa hiki</string>
-    <string name="models_exits_tee">Mtoa huduma haoni kamwe anwani yako: wakala wa URnetwork ndiye huiita</string>
+    <string name="models_exits_tee">Mtoa huduma haoni kamwe anwani yako: dalali wa URnetwork ndiye humwita</string>
     <string name="models_exits_title">Maombi yanatoka wapi</string>
     <string name="models_exits_unknown">Njia ambayo programu hii haiwezi kuonyesha bado</string>
     <string name="models_harnesses">Kwenye harness zako</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Hakitumiki</string>
     <string name="other_device_key">Ufunguo uliosajiliwa</string>
     <string name="other_device_keys_removed">Funguo zinazoondolewa pamoja nacho</string>
-    <string name="other_device_kind_delegation">Ruhusa iliyotolewa</string>
+    <string name="other_device_kind_delegation">Ruhusa ambayo kifaa kilitoa</string>
     <string name="other_device_kind_recovery">Kuingia kwa urejeshaji</string>
     <string name="other_device_kind_share">Folda iliyoshirikiwa</string>
     <string name="other_device_last_held">Ulikuwa na kifaa hiki kwa mara ya mwisho lini?</string>
@@ -3894,7 +3894,7 @@
     <string name="overrun_calls_unread">Miito haikuweza kusomwa.</string>
     <string name="overrun_ceiling">Kikomo cha kifaa</string>
     <string name="overrun_changed">Mtoa huduma amebadilika au chaguo halikuthibitishwa. Kagua tena.</string>
-    <string name="overrun_charged">%1$s ametoza %2$s. Ziada %3$s · %4$s</string>
+    <string name="overrun_charged">%1$s ametoza %2$s. Imezidi bajeti kwa %3$s · %4$s</string>
     <string name="overrun_daily">Bajeti ya siku</string>
     <string name="overrun_effects">Ukimzuia %1$s, maombi yatahamishiwa kwa watoa huduma wengine uliowachagua au yatasimama.</string>
     <string name="overrun_hardware">Vifaa vilivyothibitishwa</string>
@@ -3905,7 +3905,7 @@
     <string name="overrun_moves">%1$s inahamia %2$s</string>
     <string name="overrun_never">Haijawahi kutoza zaidi ya bajeti</string>
     <string name="overrun_none">Hakuna watoa modeli waliosimamishwa au kusitishwa.</string>
-    <string name="overrun_notice">Ombi la %1$s · %2$s ilikuwa imebaki %3$s.</string>
+    <string name="overrun_notice">Mwito wa %1$s · %2$s ilikuwa imebaki %3$s.</string>
     <string name="overrun_pause_title">%1$s amesitishwa kwenye mtandao wako</string>
     <string name="overrun_paused">Imesitishwa baada ya kuzidi bajeti mara mbili bila jibu</string>
     <string name="overrun_policy">Sera</string>
@@ -3914,7 +3914,7 @@
     <string name="overrun_resume">Tumia tena</string>
     <string name="overrun_resume_ask">Utumie %1$s tena?</string>
     <string name="overrun_served">Imetumika %1$s · Iliyotajwa %2$s</string>
-    <string name="overrun_since">%1$s · mara %2$d juu ya bajeti tangu jibu</string>
+    <string name="overrun_since">%1$s · bajeti imevukwa mara %2$d tangu jibu lako</string>
     <string name="overrun_stop">Acha kutumia</string>
     <string name="overrun_stop_ask">Uache kutumia %1$s?</string>
     <string name="overrun_stop_unknown">Haiwezi kusimamishwa kutoka hapa sasa: kifaa hiki hakiwezi kujua nini kingebadilika.</string>
@@ -3923,7 +3923,7 @@
     <string name="overrun_title">Watoa modeli</string>
     <string name="overrun_title_admin">%1$s ametoza zaidi ya bajeti</string>
     <string name="overrun_title_member">%1$s amezidi bajeti yako</string>
-    <string name="overrun_total">Siku 30 zilizopita · mara %1$d juu ya bajeti · ziada %2$s</string>
+    <string name="overrun_total">Siku 30 zilizopita · bajeti imevukwa mara %1$d · jumla ya ziada %2$s</string>
     <string name="overrun_unread">Watoa modeli hawakuweza kusomwa.</string>
     <string name="paid_in_usdc_on_solana">Hulipwa kwa USDC kwenye Solana.</string>
     <string name="participate">Shiriki</string>
@@ -4092,7 +4092,7 @@
     <string name="post_quantum_no_exits">Hakuna njia za kutoka za baada ya kwantamu katika %1$s kwa sasa</string>
     <string name="post_quantum_no_exits_pick_location">Chagua eneo lingine</string>
     <string name="post_quantum_no_exits_turn_off">Zima usimbaji fiche wa baada ya kwantamu</string>
-    <string name="private_add_key">Ongeza ufunguo wa kuidhinisha</string>
+    <string name="private_add_key">Ongeza ufunguo wa idhini</string>
     <string name="private_add_key_confirm">Je, ungependa kuongeza ufunguo kwenye kifaa hiki ili kuthibitisha idhini kwa kuhakiki utambulisho wako?</string>
     <string name="private_address_http">Anwani hii haijasimbwa. Unachoandika kinaweza kusomwa njiani.</string>
     <string name="private_address_letters">Anwani hii ina herufi zinazoweza kufanana na nyingine. Ikague herufi kwa herufi.</string>
@@ -4810,7 +4810,7 @@
     <string name="set_up_error_failed">Imeshindwa kuweka mipangilio ya Burner na Bot. Jaribu tena.</string>
     <string name="set_up_error_presence">Hatukuweza kuthibitisha kuwa ni wewe. Jaribu tena.</string>
     <string name="set_up_error_sign_in">Ingia tena ili uweke mipangilio ya Burner na Bot.</string>
-    <string name="set_up_free_plan">Kwenye mpango wako, kila kifaa huhifadhi barua pepe na vipindi vyake. Haviwi pamoja kati ya vifaa. Ukipoteza kifaa hiki au ukifuta programu, vitapotea.</string>
+    <string name="set_up_free_plan">Kwenye mpango wako, kila kifaa huhifadhi barua pepe na vipindi vyake. Havishirikiwi kati ya vifaa. Ukipoteza kifaa hiki au ukifuta programu, vitapotea.</string>
     <string name="set_up_intro">Kifaa hiki hutengeneza funguo za barua pepe, manenosiri na vipindi vyako vya Bot. URnetwork haiwezi kuzisoma wala kuzirejesha.</string>
     <string name="set_up_later">Baadaye</string>
     <string name="set_up_later_text">Ukipoteza ufikiaji kwenye vifaa vyako vyote, hakuna kinachoweza kurejeshwa bila maneno haya.</string>
@@ -4943,7 +4943,7 @@
     <string name="sign_out_found_again">Ukiingia tena kwenye mtandao huu hapa utapata kila kitu tena.</string>
     <string name="sign_out_last_device">Hiki ndicho kifaa chako pekee, na huna msimbo wa urejeshaji. Ukitoka, hutaweza kutumia Burner na Bot kwenye akaunti hii tena.</string>
     <string name="sign_out_leave">Toka na uache hapa</string>
-    <string name="sign_out_offline">Uko nje ya mtandao, kwa hivyo kifaa hiki kinabaki kuwa mojawapo ya vifaa vyako. Funguo zake na kilichohifadhi vinabaki hapa, na utavikuta ukiingia tena hapa. Ili kuondoa kifaa hiki, toka ukiwa mtandaoni.</string>
+    <string name="sign_out_offline">Uko nje ya mtandao, kwa hivyo kifaa hiki kinabaki kuwa mojawapo ya vifaa vyako. Funguo zake na vilivyohifadhiwa ndani yake vinabaki hapa, na utavikuta ukiingia tena hapa. Ili kuondoa kifaa hiki, toka ukiwa mtandaoni.</string>
     <string name="sign_out_storage_delete">Futa hifadhi na utoke</string>
     <string name="sign_out_storage_elsewhere">Hifadhi ya mtandao wako iko kwenye %1$s. Inabaki huko.</string>
     <string name="sign_out_storage_hosted">URnetwork inatunza hifadhi ya mtandao wako. Inabaki huko.</string>
@@ -5217,7 +5217,7 @@
     <string name="storage_merge_settings">Majina ya vifaa, lebo na kanuni za ufikiaji hukaguliwa kwanza. Kilichoidhinishwa pekee ndicho huongezwa.</string>
     <string name="storage_move_account">Mipangilio yako na orodha ya vifaa vyako vinahamishwa</string>
     <string name="storage_move_ask_action">Hamisha hifadhi ya kifaa hiki</string>
-    <string name="storage_move_ask_body">Kilicho kwenye kifaa hiki (%1$s) kitajiunga na kilichopo huko tayari, kikiwa kimesimbwa kwa njia fiche ili vifaa vyako pekee viweze kukisoma. Mipangilio ya mtandao wako ndiyo inayotumika. Sheria, lebo na vikundi vya kifaa hiki chenyewe havihamishwi; bado unaweza kuvisoma kwenye faili.</string>
+    <string name="storage_move_ask_body">Kilicho kwenye kifaa hiki (%1$s) kitajiunga na kilichopo huko tayari, kikiwa kimesimbwa kwa njia fiche ili vifaa vyako pekee viweze kukisoma. Mipangilio ya mtandao wako ndiyo inayotumika. Kanuni, lebo na vikundi vya kifaa hiki chenyewe havihamishwi; bado unaweza kuvisoma kwenye faili.</string>
     <string name="storage_move_ask_title">Uhamishe pia hifadhi ya kifaa hiki kwenda URnetwork?</string>
     <string name="storage_move_blocked_busy">Uhamisho mwingine haujamalizika bado. Ukamilishe kwanza.</string>
     <string name="storage_move_blocked_device">Ni %1$s pekee kinachoweza kuihamisha. Fungua URnetwork huko na uchague Team tena.</string>
@@ -5297,12 +5297,12 @@
     <string name="storage_move_stopped_there">Uhamisho umesimama kwenye %1$s. Fungua URnetwork huko ili kuendelea.</string>
     <string name="storage_move_support">Wasiliana na Usaidizi</string>
     <string name="storage_move_support_text">Uhamisho wa hifadhi yangu kwenda URnetwork umesimama kwenye %1$s. Sababu: %2$s</string>
-    <string name="storage_move_switch">Kifaa hiki kinabadilika, jambo linalochukua takriban dakika moja. Unaweza kusoma kila kitu. Unachoandika sasa kinahifadhiwa hapa na kutumwa baadaye.</string>
+    <string name="storage_move_switch">Kifaa hiki kinahamia kwenye hifadhi mpya, jambo linalochukua takriban dakika moja. Unaweza kusoma kila kitu. Unachoandika sasa kinahifadhiwa hapa na kutumwa baadaye.</string>
     <string name="storage_move_title">Hamisha hifadhi</string>
     <string name="storage_move_to_here">Kutoka %1$s hadi kifaa hiki</string>
     <string name="storage_move_to_urnetwork">Hamishia URnetwork</string>
     <string name="storage_move_together">Vipindi, mawakala na barua pepe zako vinaunganishwa pamoja</string>
-    <string name="storage_move_trash">Hivi bado viko kwenye tupio la kifaa hiki na haviwezi kurejeshwa kifaa kikishabadilika: %1$s. Rejesha sasa unachotaka kubaki nacho.</string>
+    <string name="storage_move_trash">Hivi bado viko kwenye tupio la kifaa hiki na haviwezi kurejeshwa kifaa kikishahamia kwenye hifadhi mpya: %1$s. Rejesha sasa unachotaka kubaki nacho.</string>
     <string name="storage_move_unpaid">Mipangilio yako na orodha ya vifaa vyako sasa viko kwa URnetwork. Barua pepe, vipindi na faili zako zinabaki kwenye kifaa hiki hadi ulipie Team. Kila kitu kinafanya kazi kama awali.</string>
     <string name="storage_move_unpaid_action">Endelea kwenye malipo</string>
     <string name="storage_move_unpaid_there">Mipangilio yako na orodha ya vifaa vyako sasa viko kwa URnetwork. Barua pepe, vipindi na faili zako zinabaki kwenye %1$s hadi ulipie Team. Kila kitu kinafanya kazi kama awali.</string>
@@ -5315,8 +5315,8 @@
     <string name="storage_move_wait_room">Kifaa hiki kinakaribia kujaa. Achia nafasi kidogo, na uhamisho utaendelea.</string>
     <string name="storage_move_wait_room_there">%1$s kinakaribia kujaa. Achia nafasi kidogo huko, na uhamisho utaendelea.</string>
     <string name="storage_move_wait_server">URnetwork haijibu kwa sasa. Itajaribu tena yenyewe.</string>
-    <string name="storage_move_wait_session">Kifaa hiki kitabadilika kipindi hiki kikisitishwa au kikimalizika: %1$s</string>
-    <string name="storage_move_wait_session_more">Kifaa hiki kitabadilika vipindi hivi vikisitishwa au vikimalizika: %1$s na vingine %2$d</string>
+    <string name="storage_move_wait_session">Kifaa hiki kitahamia kwenye hifadhi mpya kipindi hiki kikisitishwa au kikimalizika: %1$s</string>
+    <string name="storage_move_wait_session_more">Kifaa hiki kitahamia kwenye hifadhi mpya vipindi hivi vikisitishwa au vikimalizika: %1$s na vingine %2$d</string>
     <string name="storage_move_wait_unmetered">Inasubiri Wi-Fi ili data yako ya simu isitumike. Bado kutumwa: %1$s.</string>
     <string name="storage_move_where">Wapi</string>
     <string name="storage_move_which">Uhamisho upi</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">Ungependa kuacha urejeshaji huu?</string>
     <string name="storage_restore_giving_up">Inaondoa kilichorejeshwa</string>
     <string name="storage_restore_in_use_app">Kifaa hiki tayari kina hifadhi, au programu nyingine imeifungua. Hakuna kilichobadilishwa.</string>
-    <string name="storage_restore_indexer_app">Uhamishaji huu umetoka kwenye kielezo cha hifadhi. Hauwezi kurejeshwa kwenye kifaa hiki.</string>
+    <string name="storage_restore_indexer_app">Uhamishaji huu umetoka kwenye kiindeksi cha hifadhi. Hauwezi kurejeshwa kwenye kifaa hiki.</string>
     <string name="storage_restore_known_app">Kifaa hiki tayari kimo kwenye uhamishaji huu, kwa hivyo hauwezi kurejeshwa hapa.</string>
     <string name="storage_restore_lapsed">Muda wa ombi hili umekwisha. Weka maneno yako 12 ili kuomba tena. Siku tatu zinaanza upya.</string>
     <string name="storage_restore_made">Uhamishaji huu ulifanywa %1$s. Kila kitu kipya zaidi kitapotea.</string>
@@ -5389,7 +5389,7 @@
     <string name="storage_restore_none_left">Sina kifaa kingine kilichobaki. Hivi vinapoteza ufikiaji wao.</string>
     <string name="storage_restore_open_app">Acha programu ikiwa wazi hadi imalize. Ikifungwa, chagua uhamishaji uleule nayo itaendelea.</string>
     <string name="storage_restore_other_device_app">Ikiwa bado una kifaa kingine, fungua programu huko na uidhinishe hiki badala yake. Hilo halichukui siku tatu.</string>
-    <string name="storage_restore_other_export">Urejeshaji wa uhamishaji mwingine, au kwa maneno mengine, ulisimama kwenye kifaa hiki. Endelea na huo, au uuache kwanza.</string>
+    <string name="storage_restore_other_export">Urejeshaji wa uhamishaji mwingine, au uliotumia maneno 12 tofauti, ulisimama kwenye kifaa hiki. Endelea na huo, au uuache kwanza.</string>
     <string name="storage_restore_retry">Haikufaulu. Jaribu tena.</string>
     <string name="storage_restore_room">Inahitaji %1$s. Kifaa hiki kina %2$s zilizo wazi.</string>
     <string name="storage_restore_running">Inarejesha hifadhi yako</string>
@@ -5594,7 +5594,7 @@
     <string name="team_auth_keys">Funguo za uthibitishaji</string>
     <string name="team_auth_private_key">Ufunguo wa faragha</string>
     <string name="team_billing">Malipo</string>
-    <string name="team_change_compromised">Kifaa kilipotea au kiliibwa, kwa hiyo kilichosaini nacho kimezuiwa.</string>
+    <string name="team_change_compromised">Kifaa kilipotea au kiliibwa, kwa hiyo yale kiliyotia saini pia yamezuiwa.</string>
     <string name="team_change_device_admit">Ruhusu kifaa kiingie</string>
     <string name="team_change_device_revoke">Ondoa kifaa</string>
     <string name="team_change_ends">Itaisha yenyewe: %1$s</string>
@@ -5633,7 +5633,7 @@
     <string name="team_delete_effect">Kufuta %1$s huondoa data yake na ufikiaji wa wanachama wote. Kila mtu atabaki na akaunti yake.</string>
     <string name="team_delete_failed">Imeshindikana kuthibitisha kufutwa kwa timu. Kagua ufikiaji wako kabla ya kujaribu tena.</string>
     <string name="team_delete_key_warning">Kufuta timu kutaondoa ufunguo wake wa Bittensor usio na nakala rudufu kwenye kifaa hiki. URnetwork haiwezi kuurejesha.</string>
-    <string name="team_delete_storage">Barua pepe za timu, maelezo ya kuingia yaliyohifadhiwa, vipindi vya boti na faili kwenye URnetwork hufutwa kabisa. Hakuna anayeweza kuzirudisha.</string>
+    <string name="team_delete_storage">Barua pepe za timu, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot na faili kwenye URnetwork hufutwa kabisa. Hakuna anayeweza kuzirudisha.</string>
     <string name="team_domain_add">Ongeza kikoa</string>
     <string name="team_domain_add_note">Kisha ongeza rekodi zake za DNS mahali uliponunua kikoa.</string>
     <string name="team_domain_failing">Rekodi za DNS hazipo. Kitaondolewa: %1$s.</string>
@@ -5679,7 +5679,7 @@
     <string name="team_own_role_addresses_about">Vifaa vyenye jukumu hili hupata anwani kutoka masafa haya. Haithibitishi jukumu na haitoi ufikiaji.</string>
     <string name="team_own_role_devices">Kwa vifaa</string>
     <string name="team_own_role_for_one">Jukumu ni kwa watu, kwa vifaa au kwa vyote viwili.</string>
-    <string name="team_own_role_halves">Mtu anayeongezwa kwenye jukumu hupata ufikiaji wake mara moja. Hupata haki zake wamiliki na wasimamizi wakishatia saini tu.</string>
+    <string name="team_own_role_halves">Mtu anayeongezwa kwenye jukumu hupata ufikiaji wake mara moja. Hupata haki zake pale tu wamiliki na wasimamizi wanapokuwa wametia saini.</string>
     <string name="team_own_role_has_rights">Kwanza waondolee haki wote walio nazo.</string>
     <string name="team_own_role_name_bad">Jukumu haliwezi kuwa na jina hili.</string>
     <string name="team_own_role_name_first">Kwanza lipe jukumu jina halali.</string>
@@ -5736,7 +5736,7 @@
     <string name="team_provider_issuer">URL ya mtoaji</string>
     <string name="team_provider_none">Hakuna mtoa huduma aliyeunganishwa</string>
     <string name="team_provider_note">Watu huingia kupitia mtoa huduma wako. Kifaa kipya bado kinasubiri idhini.</string>
-    <string name="team_provider_required">Unahitajika kuingia</string>
+    <string name="team_provider_required">Inahitajika ili kuingia</string>
     <string name="team_qr_code">Msimbo wa QR</string>
     <string name="team_reason_role">Jukumu lako halijumuishi hili.</string>
     <string name="team_reason_unsigned">Inahitaji kifaa kinachoweza kuidhinisha mabadiliko.</string>

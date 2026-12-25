@@ -207,7 +207,7 @@
     <string name="approval_act_alias_create">E-posta adresi oluşturma</string>
     <string name="approval_act_alias_delete">E-posta adresini silme</string>
     <string name="approval_act_calendar_write">Takvimi değiştirme</string>
-    <string name="approval_act_compute_budget_raise">İşlem bütçesini artırma</string>
+    <string name="approval_act_compute_budget_raise">Hesaplama bütçesini artırma</string>
     <string name="approval_act_delivery_review">Başarısız incelemeye rağmen gönderme</string>
     <string name="approval_act_dns_delete">DNS kaydını silme</string>
     <string name="approval_act_dns_set">DNS kaydını değiştirme</string>
@@ -472,7 +472,7 @@
     <string name="approval_key_until">Geçerlilik sonu: %1$s.</string>
     <string name="approval_kind_admission_alarm">Bir cihaz eklendi</string>
     <string name="approval_kind_admissions_near_cap">Kaldırılacak eski tarayıcı cihazları</string>
-    <string name="approval_kind_recovery_rebind">Kurtarma oturumu değişti</string>
+    <string name="approval_kind_recovery_rebind">Kurtarma girişi değişti</string>
     <string name="approval_kind_recovery_unseen">Kurtarmayla cihaz eklendi</string>
     <string name="approval_kind_recovery_window">Kurtarma başladı</string>
     <string name="approval_kind_revocation_proposal">Cihaz kaldırma imzanızı gerektiriyor</string>
@@ -550,12 +550,12 @@
     <string name="approval_note_does_push">Onaylarsanız bu push Git sunucusuna bir kez gönderilir.</string>
     <string name="approval_note_does_push_again">Bu oturum tam olarak bu push’u daha önce de istedi.</string>
     <string name="approval_note_does_raise_budget">Bundan sonra yeni bütçeye kadar harcama yapılabilir.</string>
-    <string name="approval_note_does_recover_ask">Biri bu kişinin kurtarma kodunu kullandı. Bunu kendisinin yapıp yapmadığını ona başka bir yoldan sor.</string>
+    <string name="approval_note_does_recover_ask">Biri bu kişinin kurtarma kodunu kullandı. Bunu kendisinin yapıp yapmadığını ona başka bir yoldan sorun.</string>
     <string name="approval_note_does_recover_cosign">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_recover_from">Cihazın erişim kazanabileceği en erken zaman: %1$s.</string>
-    <string name="approval_note_does_recover_mine">Biri kurtarma kodunu kullandı. Bu sen değilsen kurtarmanın, cihaz erişim kazanmadan önce durdurulması gerekir.</string>
+    <string name="approval_note_does_recover_mine">Biri kurtarma kodunuzu kullandı. Bu siz değilseniz kurtarmanın, cihaz erişim kazanmadan önce durdurulması gerekir.</string>
     <string name="approval_note_does_recover_owner">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, kurtarma başladıktan üç gün sonra erişim kazanır.</string>
-    <string name="approval_note_does_recover_same_code">Bu cihaz aynı kurtarma koduyla erişim kazandı, bu yüzden reddetmek bu kurtarmayı durdurmaz. Reddederseniz yeni cihaz için bir yöneticinin imzası da gerekir. Başka bir sahip kurtarmayı durdurabilir.</string>
+    <string name="approval_note_does_recover_same_code">Bu cihaz bu kişinin kurtarma kodlarından biriyle erişim kazandı, bu yüzden reddetmek bu kurtarmayı durdurmaz. Reddederseniz yeni cihaz için bir yöneticinin imzası da gerekir. Başka bir sahip veya bu kişinin başka bir yolla erişim kazanmış bir cihazı kurtarmayı durdurabilir.</string>
     <string name="approval_note_does_recover_signed">Bir sahip veya yönetici durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_replace_commits">Bu push, Git sunucusunda şu anda bulunan commit’leri değiştirir.</string>
     <string name="approval_note_does_schedule">Program, değişene kadar, burada belirtilen sınırlar içinde bu saatlerde size sormadan çalışır.</string>
@@ -618,7 +618,7 @@
     <string name="approval_word_afterwards">Süren işten sonra</string>
     <string name="approval_word_all_work">Siz iptal edene kadar, bundan sonra bu depodaki tüm işler</string>
     <string name="approval_word_any_account">URnetwork hesabı olan herkes</string>
-    <string name="approval_word_any_connection">Her şifreli bağlantı, URnetwork oturumu olmadan</string>
+    <string name="approval_word_any_connection">Her şifreli bağlantı, URnetwork girişi olmadan</string>
     <string name="approval_word_asks_later">Daha sonra sorar</string>
     <string name="approval_word_blocker">Engelleyici sorun</string>
     <string name="approval_word_bug">Sorun</string>
@@ -2147,7 +2147,7 @@
     <string name="cloud_delete_ask">Bu makine silinsin mi?</string>
     <string name="cloud_delete_made">Oluşturulanları sil</string>
     <string name="cloud_delete_means">Bu işlem, bulutunuzdaki makineyi ve diskini siler. Geri alınamaz.</string>
-    <string name="cloud_delete_store_too">Depoyu da sil</string>
+    <string name="cloud_delete_store_too">Depolama alanını da sil</string>
     <string name="cloud_deleted_in_console">Bulutun konsolunda zaten sildim</string>
     <string name="cloud_disk">Disk</string>
     <string name="cloud_error_access_removed">Bu cihazın erişimi %1$s içinde kaldırıldı. Yeniden yönetmek için buradan oturum açın.</string>
@@ -3151,7 +3151,7 @@
     <string name="git_own_note">%1$s sunucusundaki Git’e yalnızca bu cihazın kendi bağlantısı ulaşıyor. O zaman sunucu, bu cihazın kendi internet adresini görebilir.</string>
     <string name="git_own_used">Bu cihazın kendi bağlantısıyla ulaşılıyor.</string>
     <string name="git_passphrase">Anahtar parolası</string>
-    <string name="git_passphrase_note">Yalnızca anahtarının parolası varsa. Saklanmaz.</string>
+    <string name="git_passphrase_note">Yalnızca anahtarınızın parolası varsa. Saklanmaz.</string>
     <string name="git_person">Ad ve e-posta</string>
     <string name="git_person_choose">Seç</string>
     <string name="git_person_mail">Git sunucuları bu adrese bir doğrulama e-postası gönderir, bu yüzden adresin e-posta alması gerekir.</string>
@@ -3573,9 +3573,9 @@
     <string name="lost_keys_open">Aç</string>
     <string name="lost_keys_open_failed">Olmadı. Tekrar deneyin.</string>
     <string name="lost_keys_start">Yeniden başla</string>
-    <string name="lost_keys_start_back">Başka bir cihaz bu cihazı onaylayana kadar kurtarma kodunuzla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
-    <string name="lost_keys_start_back_pass">Başka bir cihaz bu cihazı onaylayana kadar eski parolanızla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
-    <string name="lost_keys_start_body">Bu ağ için sakladıkları kaybolur. Bu tek cihazınızsa yalnızca onun açabildiği her şey de kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
+    <string name="lost_keys_start_back">Başka bir cihaz bu cihazı onaylayana kadar kurtarma kodunuzla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, siz iznini kaldırana kadar listenizde kalır.</string>
+    <string name="lost_keys_start_back_pass">Başka bir cihaz bu cihazı onaylayana kadar eski parolanızla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, siz iznini kaldırana kadar listenizde kalır.</string>
+    <string name="lost_keys_start_body">Bu ağ için sakladıkları kaybolur. Bu tek cihazınızsa yalnızca onun açabildiği her şey de kaybolur. Eski cihaz, siz iznini kaldırana kadar listenizde kalır.</string>
     <string name="lost_keys_start_changed">Bu cihazı kimin onaylayabileceği değişti. Yukarıya bakın, sonra tekrar deneyin.</string>
     <string name="lost_keys_start_failed">Hiçbir şey değişmedi. Tekrar deneyin.</string>
     <string name="lost_keys_start_kept">Bunun istisnası, yalnızca bu cihazda olan depolama alanıdır: siz silene kadar burada kalır. Geri dönerseniz, bu cihazın o zamana kadar depoladıkları da burada kalır.</string>
@@ -3836,8 +3836,8 @@
     <string name="other_device_inactive">Etkin değil</string>
     <string name="other_device_key">Kayıtlı anahtar</string>
     <string name="other_device_keys_removed">Birlikte kaldırılan anahtarlar</string>
-    <string name="other_device_kind_delegation">Verilen izin</string>
-    <string name="other_device_kind_recovery">Kurtarma oturumu</string>
+    <string name="other_device_kind_delegation">Verdiği izin</string>
+    <string name="other_device_kind_recovery">Kurtarma girişi</string>
     <string name="other_device_kind_share">Paylaşılan klasör</string>
     <string name="other_device_last_held">Bu cihaz en son ne zaman elinizdeydi?</string>
     <string name="other_device_live">Etkin</string>
@@ -3894,7 +3894,7 @@
     <string name="overrun_calls_unread">Çağrılar okunamadı.</string>
     <string name="overrun_ceiling">Cihaz tavanı</string>
     <string name="overrun_changed">Sağlayıcı değişti veya seçim doğrulanamadı. Tekrar inceleyin.</string>
-    <string name="overrun_charged">%1$s için %2$s alındı. Aşım %3$s · %4$s</string>
+    <string name="overrun_charged">%1$s %2$s ücret aldı. Aşım %3$s · %4$s</string>
     <string name="overrun_daily">Günlük bütçe</string>
     <string name="overrun_effects">%1$s durdurulursa çağrılar belirlediğiniz alternatiflere gider veya durur.</string>
     <string name="overrun_hardware">Doğrulanmış donanım</string>
@@ -3905,7 +3905,7 @@
     <string name="overrun_moves">%1$s artık %2$s üzerinden çalışır</string>
     <string name="overrun_never">Hiçbir zaman bütçeyi aşan ücret alınmadı</string>
     <string name="overrun_none">Durdurulan veya duraklatılan sağlayıcı yok.</string>
-    <string name="overrun_notice">Çağrı ücreti %1$s · %2$s için kalan %3$s.</string>
+    <string name="overrun_notice">Çağrı ücreti %1$s · o sırada %2$s için kalan %3$s.</string>
     <string name="overrun_pause_title">%1$s ağınızda duraklatıldı</string>
     <string name="overrun_paused">Yanıt gelmeden iki aşım olunca duraklatıldı</string>
     <string name="overrun_policy">Politika</string>
@@ -4908,7 +4908,7 @@
     <string name="sidecar_state_signing_in_again">Bu cihazda yeniden giriş yapılıyor…</string>
     <string name="sidecar_state_starting">Başlatılıyor…</string>
     <string name="sidecar_state_store_failed">Bu cihazın kaydettiklerinin bir kısmı okunamıyor. Yeniden deneniyor…</string>
-    <string name="sidecar_state_team_unpaid">Bu takımın ödemesi henüz yapılmadı. Team planı alındığında bu cihazı kurabilirsiniz.</string>
+    <string name="sidecar_state_team_unpaid">Bu ekibin ödemesi henüz yapılmadı. Team planı alındığında bu cihazı kurabilirsiniz.</string>
     <string name="sidecar_state_unavailable">Şu anda kullanılamıyor</string>
     <string name="sidecar_state_unenrolled">Bu cihazda kurulmadı</string>
     <string name="sidecar_thread_link_denied">Bu cihazın %1$s cihazında oturum açmasına izin verilmiyor.</string>
@@ -5173,12 +5173,12 @@
     <string name="storage_clash_skip_means_here">Burada taşıyana veya silene kadar yalnızca bu cihazda kalır</string>
     <string name="storage_cloud_vm_memory_aws">AWS, kiralık her sunucuda olduğu gibi o VM’nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud, kiralık her sunucuda olduğu gibi o VM’nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
-    <string name="storage_devices_own">Her cihazınız kendi depolamasını tutar. Birinden diğerine ulaşmak için eşleştirin veya hepsi için tek depolama tutmak üzere bir depo dizinleyici kurun.</string>
+    <string name="storage_devices_own">Her cihazınız kendi depolamasını tutar. Birinden diğerine ulaşmak için eşleştirin veya hepsi için tek depolama tutmak üzere bir depolama dizinleyicisi kurun.</string>
     <string name="storage_enclave_cloud_aws">Verileriniz AWS hesabı %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Amazon boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_enclave_provider">Verileriniz dizinleyici enklavınızda, %1$s üzerindeki diskinde durur. Mühürlüdür: %1$s boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_ends_on">Taşımazsanız bu depolama %1$s tarihinde sona erer.</string>
-    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar. Yalnızca ağınızın depolaması kendi cihazlarınızdayken geri yükleyebilirsiniz; sunucularımıza geçtikten sonra yükleyemezsiniz.</string>
+    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar. Yalnızca ağınızın depolaması kendi cihazlarınızdayken geri yükleyebilirsiniz; sunucularımıza geçtikten sonra geri yükleyemezsiniz.</string>
     <string name="storage_export_choose">Klasör seç</string>
     <string name="storage_export_copying">Kopyalanıyor</string>
     <string name="storage_export_done">Dışa aktarıldı · %1$s</string>
@@ -5192,7 +5192,7 @@
     <string name="storage_hosted">Barındırılan depolama</string>
     <string name="storage_hosted_line">İşlem planları ve Team, depolamanızın barındırılan bir kopyasını yalnızca cihazlarınızın okuyabileceği şekilde şifreli tutar.</string>
     <string name="storage_included">%1$s / %2$s dahil</string>
-    <string name="storage_indexer">Depo dizinleyici</string>
+    <string name="storage_indexer">Depolama dizinleyicisi</string>
     <string name="storage_kept_shared">Başkaları da kullandığı için burada kalıyor.</string>
     <string name="storage_kept_unread">Şu anda okunamadığı için burada kalıyor. Daha sonra tekrar deneyin.</string>
     <string name="storage_key_no_device">Özel depolamanızın anahtarını taşıyan başka bir cihazınızı bilmiyoruz. Diğer cihazlarınızı açın: birinde anahtar hâlâ olabilir.</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">Bu geri yüklemeden vazgeçilsin mi?</string>
     <string name="storage_restore_giving_up">Geri yüklenenler kaldırılıyor</string>
     <string name="storage_restore_in_use_app">Bu cihazda zaten depolama var ya da başka bir program onu açık tutuyor. Hiçbir şey değişmedi.</string>
-    <string name="storage_restore_indexer_app">Bu dışa aktarım bir depo dizinleyiciden geliyor. Bu cihaza geri yüklenemez.</string>
+    <string name="storage_restore_indexer_app">Bu dışa aktarım bir depolama dizinleyicisinden geliyor. Bu cihaza geri yüklenemez.</string>
     <string name="storage_restore_known_app">Bu cihaz zaten bu dışa aktarımda, bu yüzden burada geri yüklenemez.</string>
     <string name="storage_restore_lapsed">Bu isteğin süresi doldu. Yeniden istemek için 12 kelimenizi girin. Üç gün baştan başlar.</string>
     <string name="storage_restore_made">Bu dışa aktarım %1$s tarihinde yapıldı. Daha yeni olan her şey kaybolacak.</string>
@@ -5724,7 +5724,7 @@
     <string name="team_plan_on_web">Ek koltuklar ur.io’da satılır.</string>
     <string name="team_plan_other_team">Başka bir ağı zaten ekip yaptınız. Bir kişi bunu bir kez yapabilir.</string>
     <string name="team_plan_payment_due">Son ödeme başarısız oldu. Koltukları değiştirmek için ödeme yöntemini güncelleyin.</string>
-    <string name="team_plan_pro_beside">UR Pro’nuz devam eder ve sayılmaz. Team planı açılınca onu sonlandırın, yoksa ikisine de ödeme yaparsınız.</string>
+    <string name="team_plan_pro_beside">UR Pro’nuz devam eder ve bedeli mahsup edilmez. Team planı açılınca onu sonlandırın, yoksa ikisine de ödeme yaparsınız.</string>
     <string name="team_plan_pro_ends">UR Pro’nuz sona erer. Kullanılmayan süresi, %1$s, bir sonraki Team faturanızdan düşülür.</string>
     <string name="team_plan_pro_ends_no_amount">UR Pro’nuz sona erer. Kullanılmayan süresi bir sonraki Team faturanızdan düşülür.</string>
     <string name="team_plan_pro_goes_on">UR Pro’nuzun kullanılmayan süresi, %1$s, bir sonraki Team faturanızdan düşülür. Siz Apple aboneliklerinizden sonlandırana kadar Apple ücretini almaya devam eder.</string>
@@ -5776,7 +5776,7 @@
     <string name="team_right_policy">Erişim kurallarını, grupları, etiketleri, rolleri ve DNS’i değiştirme</string>
     <string name="team_right_read">Ekibin ayarlarını, cihazlarını ve denetim günlüğünü görme</string>
     <string name="team_right_review">Hakları incele</string>
-    <string name="team_right_too_few">Ekipte bunu imzalayabilecek çok az kişi var.</string>
+    <string name="team_right_too_few">Ekipte bunu imzalayabilecek yeterli sayıda kişi yok.</string>
     <string name="team_role_change">Rolü değiştir</string>
     <string name="team_role_change_done">Rol değiştirildi.</string>
     <string name="team_role_change_invites">Gönderdiği açık davetler de sona erer.</string>
@@ -6020,7 +6020,7 @@
     <string name="team_sign_owed">İmzalanacak değişiklikler</string>
     <string name="team_sign_owner_needed">Bir sahibin de imzalaması gerekiyor.</string>
     <string name="team_sign_pending">Bu cihazda imzalandı. Ulaştığını doğrulayamadık, bu yüzden çevrimiçi olduğunuzda yeniden gönderilir.</string>
-    <string name="team_sign_superseded">Daha yeni bir değişiklik bekliyor. Onun yerine onu imzalayın.</string>
+    <string name="team_sign_superseded">Daha yeni bir değişiklik bekliyor. Bunun yerine onu imzalayın.</string>
     <string name="team_sign_waits">Bunu imzaladınız. Yeterli sayıda başka yönetici de imzalayınca geçerli olur.</string>
     <string name="team_standing">Bu ağ artık bir ekip. Kişilerini ve ayarlarını görmek için yeniden oturum açın.</string>
     <string name="team_storage_first">Bir ekibin ayarları, e-postaları, oturumları ve dosyaları URnetwork’te durur. Sizinkiler şu anda kendi cihazlarınızda. Önce ayarlarınız taşınır ve ulaşmadan hiçbir şey ödemezsiniz.</string>
@@ -6040,7 +6040,7 @@
     <string name="team_wait_leave">Bir cihazı henüz reddedemezsiniz. Bunu tanımıyorsanız olduğu gibi bırakın. Biri onaylayana kadar erişemez.</string>
     <string name="team_wait_matches">Aynı. Onayla</string>
     <string name="team_wait_no_match">Aynı değil</string>
-    <string name="team_wait_no_match_warning">Onaylama. Başka biri girmeye çalışıyor olabilir.</string>
+    <string name="team_wait_no_match_warning">Onaylamayın. Başka biri girmeye çalışıyor olabilir.</string>
     <string name="team_wait_no_number">Henüz güvenlik numarası yok, bu yüzden karşılaştırılacak bir şey yok.</string>
     <string name="team_wait_number">Güvenlik numarası</string>
     <string name="team_wait_other">Bu cihazı bir sahip, yönetici veya BT yöneticisi onaylamalı.</string>

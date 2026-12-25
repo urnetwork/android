@@ -401,7 +401,7 @@
     <string name="approval_field_result">Wynik</string>
     <string name="approval_field_review_cost">Koszt sprawdzenia</string>
     <string name="approval_field_review_cost_most">Jedno sprawdzenie kosztuje najwyżej</string>
-    <string name="approval_field_review_hold">Rezerwa na dwie kontrole przy każdym uruchomieniu</string>
+    <string name="approval_field_review_hold">Rezerwa na dwa sprawdzenia przy każdym uruchomieniu</string>
     <string name="approval_field_reviewer">Recenzent</string>
     <string name="approval_field_run_budget">Budżet na uruchomienie</string>
     <string name="approval_field_run_id">Identyfikator uruchomienia</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">Urządzenie może dostać dostęp najwcześniej: %1$s.</string>
     <string name="approval_note_does_recover_mine">Ktoś użył Twojego kodu odzyskiwania. Jeśli to nie Ty, odzyskiwanie trzeba zatrzymać, zanim urządzenie dostanie dostęp.</string>
     <string name="approval_note_does_recover_owner">Nowe urządzenie dostanie dostęp trzy dni po rozpoczęciu odzyskiwania, chyba że zatrzyma je właściciel lub inne urządzenie tej osoby.</string>
-    <string name="approval_note_does_recover_same_code">To urządzenie dostało dostęp za pomocą tego samego kodu odzyskiwania, więc odrzucenie nie zatrzyma tego odzyskiwania. Nowe urządzenie będzie wtedy potrzebować też podpisu administratora. Inny właściciel może je zatrzymać.</string>
+    <string name="approval_note_does_recover_same_code">To urządzenie dostało dostęp za pomocą jednego z kodów odzyskiwania tej osoby, więc odrzucenie nie zatrzyma tego odzyskiwania. Nowe urządzenie będzie wtedy potrzebować też podpisu administratora. Odzyskiwanie może zatrzymać inny właściciel lub urządzenie tej osoby, które dostało dostęp w inny sposób.</string>
     <string name="approval_note_does_recover_signed">Nowe urządzenie dostanie dostęp, gdy miną trzy dni i podpisze się wystarczająco wielu administratorów, chyba że zatrzyma to właściciel lub administrator.</string>
     <string name="approval_note_does_replace_commits">Ten push zastępuje commity, które serwer Git ma teraz.</string>
     <string name="approval_note_does_schedule">Program działa w tych porach bez pytania, w podanych tu granicach, dopóki się nie zmieni.</string>
@@ -727,7 +727,7 @@
     <string name="approvals_lasting_admin">Może to cofnąć administrator sieci.</string>
     <string name="approvals_lasting_approver">Może to cofnąć osoba, która to zatwierdziła.</string>
     <string name="approvals_lasting_ask">Cofnąć to zatwierdzenie?</string>
-    <string name="approvals_lasting_ask_access">%1$s traci ten dostęp. Aby go odzyskać, urządzenie musi zapytać.</string>
+    <string name="approvals_lasting_ask_access">%1$s traci ten dostęp. Aby go odzyskać, urządzenie musi Cię o niego poprosić.</string>
     <string name="approvals_lasting_ask_body">Od teraz agent znowu będzie pytać. To, co już zrobił, pozostaje bez zmian.</string>
     <string name="approvals_lasting_ask_network">Druga sieć i Twoja nie będą już mogły łączyć się w ten sposób.</string>
     <string name="approvals_lasting_cloud">Mogą go używać także agenci na Twoich komputerach w chmurze</string>
@@ -2291,7 +2291,7 @@
     <string name="compute_may_not_buy">Środki może dodać tylko właściciel lub administrator rozliczeń.</string>
     <string name="compute_monthly_app_store">Rozliczany przez App Store: zmień go lub zakończ tam.</string>
     <string name="compute_monthly_google_play">Rozliczany przez Google Play: zmień go lub zakończ tam.</string>
-    <string name="compute_monthly_stripe">Płatność kartą na ur.io: zmień go lub zakończ tam.</string>
+    <string name="compute_monthly_stripe">Płatność kartą na ur.io: zmień plan lub zakończ go tam.</string>
     <string name="compute_next_spent">Kredyty obliczeniowe z tego miesiąca zostały wykorzystane · %1$s. %2$s ma co miesiąc · %3$s.</string>
     <string name="compute_no_charges">Jeszcze nic nie wydano.</string>
     <string name="compute_other_off">%1$s nie odnowi się. Jego opłacone dni zostaną dodane do planu %2$s.</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Nieaktywne</string>
     <string name="other_device_key">Zarejestrowany klucz</string>
     <string name="other_device_keys_removed">Klucze usuwane razem z nim</string>
-    <string name="other_device_kind_delegation">Udzielone uprawnienie</string>
+    <string name="other_device_kind_delegation">Uprawnienie, którego udzieliło</string>
     <string name="other_device_kind_recovery">Logowanie do odzyskiwania</string>
     <string name="other_device_kind_share">Folder udostępniony</string>
     <string name="other_device_last_held">Kiedy ostatnio to urządzenie było w Twoim posiadaniu?</string>
@@ -4050,7 +4050,7 @@
     <string name="plans_continue_to">Przejdź do %1$s</string>
     <string name="plans_device_code">Otwórz %1$s w dowolnej przeglądarce i wpisz ten kod:</string>
     <string name="plans_disconnect">Rozłącz</string>
-    <string name="plans_disconnect_body">To zakończy logowanie w %1$s na wszystkich Twoich urządzeniach i je usunie.</string>
+    <string name="plans_disconnect_body">To wyloguje Cię z konta %1$s na wszystkich Twoich urządzeniach i usunie dane logowania.</string>
     <string name="plans_disconnect_title">Rozłączyć %1$s?</string>
     <string name="plans_error_closed">Strona %1$s została zamknięta przed końcem logowania.</string>
     <string name="plans_error_code">To nie jest kod od Google. Skopiuj go ponownie.</string>
@@ -5169,8 +5169,8 @@
     <string name="storage_clash_name">Ta nazwa już jest w miejscu docelowym</string>
     <string name="storage_clash_no_admin">To urządzenie nie może tego przenieść</string>
     <string name="storage_clash_singleton">Twoja sieć może mieć tylko jedno takie</string>
-    <string name="storage_clash_skip_means">Zostaje tylko na %1$s, dopóki go tam nie przeniesiesz lub nie usuniesz</string>
-    <string name="storage_clash_skip_means_here">Zostaje tylko na tym urządzeniu, dopóki go tu nie przeniesiesz lub nie usuniesz</string>
+    <string name="storage_clash_skip_means">Zostaje tylko na %1$s, dopóki go stamtąd nie przeniesiesz lub nie usuniesz</string>
+    <string name="storage_clash_skip_means_here">Zostaje tylko na tym urządzeniu, dopóki go stąd nie przeniesiesz lub nie usuniesz</string>
     <string name="storage_cloud_vm_memory_aws">AWS może odczytać pamięć tej maszyny wirtualnej, jak każdego wynajętego serwera, a to, co przechowuje, pozostaje zapieczętowane.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud może odczytać pamięć tej maszyny wirtualnej, jak każdego wynajętego serwera, a to, co przechowuje, pozostaje zapieczętowane.</string>
     <string name="storage_devices_own">Każde urządzenie trzyma własne dane. Sparuj je, aby sięgać z jednego do drugiego, albo ustaw indekser magazynu, by mieć jeden magazyn dla wszystkich.</string>
@@ -5221,7 +5221,7 @@
     <string name="storage_move_ask_title">Przenieść do URnetwork także pamięć tego urządzenia?</string>
     <string name="storage_move_blocked_busy">Inne przenoszenie jeszcze się nie skończyło. Najpierw je dokończ.</string>
     <string name="storage_move_blocked_device">Może ją przenieść tylko urządzenie %1$s. Otwórz tam URnetwork i ponownie wybierz Team.</string>
-    <string name="storage_move_blocked_device_pro">Może ją przenieść tylko urządzenie %1$s. Otwórz tam URnetwork i wybierz „%2$s” w sekcji Pamięć.</string>
+    <string name="storage_move_blocked_device_pro">Może ją przenieść tylko urządzenie %1$s. Otwórz tam URnetwork i wybierz „%2$s” w sekcji Przechowywanie.</string>
     <string name="storage_move_blocked_let_in">Najpierw wpuść urządzenie %1$s do swojej sieci albo je usuń.</string>
     <string name="storage_move_blocked_owner">Pamięć tej sieci może przenieść tylko jej właściciel.</string>
     <string name="storage_move_blocked_refused">URnetwork nie może przejąć tej pamięci. Nic nie zginęło i zostaje tam, gdzie jest.</string>
@@ -5282,9 +5282,9 @@
     <string name="storage_move_open_there">Otwórz URnetwork na urządzeniu %1$s i nie zamykaj, dopóki Twoja pamięć nie zostanie przeniesiona.</string>
     <string name="storage_move_pause">Wstrzymaj</string>
     <string name="storage_move_pause_session">Wstrzymaj</string>
-    <string name="storage_move_readmit">Agenty i serwery wpuszczane tylko przez stary magazyn trzeba dopuścić ponownie.</string>
+    <string name="storage_move_readmit">Agentów i serwery, które wpuszczała tylko stara pamięć, trzeba dopuścić ponownie.</string>
     <string name="storage_move_reconnect">Potem połącz ponownie: %1$s</string>
-    <string name="storage_move_removed_body">Na tym urządzeniu usunięto %1$s, ale to urządzenie jest nadal na liście Twojej sieci. Czy ma też opuścić sieć?</string>
+    <string name="storage_move_removed_body">Na tym urządzeniu usunięto urządzenie %1$s, ale nadal jest ono na liście Twojej sieci. Czy ma też opuścić Twoją sieć?</string>
     <string name="storage_move_removed_keep">Zostaw w sieci</string>
     <string name="storage_move_removed_remove">Usuń</string>
     <string name="storage_move_removed_title">Urządzenie %1$s jest nadal w Twojej sieci</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">Zrezygnować z tego przywracania?</string>
     <string name="storage_restore_giving_up">Usuwanie tego, co przywrócono</string>
     <string name="storage_restore_in_use_app">Na tym urządzeniu jest już pamięć albo ma ją otwartą inny program. Nic się nie zmieniło.</string>
-    <string name="storage_restore_indexer_app">Ten eksport pochodzi z indeksera magazynu. Nie można go przywrócić na tym urządzeniu.</string>
+    <string name="storage_restore_indexer_app">Ten eksport pochodzi z indeksera pamięci. Nie można go przywrócić na tym urządzeniu.</string>
     <string name="storage_restore_known_app">To urządzenie jest już w tym eksporcie, więc nie można go tu przywrócić.</string>
     <string name="storage_restore_lapsed">Ta prośba wygasła. Wpisz swoje 12 słów, aby poprosić ponownie. Trzy dni liczą się od nowa.</string>
     <string name="storage_restore_made">Ten eksport powstał %1$s. Wszystko, co nowsze, przepadnie.</string>
@@ -5717,7 +5717,7 @@
     <string name="team_plan_first_seats">Pierwsze miejsca razem: %1$d</string>
     <string name="team_plan_from_before">Ten plan pochodzi sprzed sprzedaży miejsc. Jego cena zależy od liczby osób w zespole.</string>
     <string name="team_plan_further_seat">Każde kolejne miejsce</string>
-    <string name="team_plan_in_store">Za te miejsca rozlicza sklep. Skończą się wraz z jego subskrypcją.</string>
+    <string name="team_plan_in_store">Te miejsca rozlicza sklep. Skończą się wraz z jego subskrypcją.</string>
     <string name="team_plan_info">O planie Team</string>
     <string name="team_plan_least">Nie można usunąć więcej miejsc. Pozostałe są używane lub należą do planu.</string>
     <string name="team_plan_none">Ten zespół nie ma planu. Obowiązują go limity Community.</string>
@@ -6458,7 +6458,7 @@
     <string name="wait_for_refresh">Poczekaj na odnowienie</string>
     <string name="waiting_ask_admin">Poproś właściciela, administratora lub administratora IT o zatwierdzenie tego urządzenia. Porównajcie ten numer:</string>
     <string name="waiting_code_admin">Twój kod został przyjęty. To urządzenie musi zatwierdzić także administrator.</string>
-    <string name="waiting_code_after">Twój kod odzyskiwania zatwierdzi to urządzenie po %1$d godzinach. Do tego czasu inne Twoje urządzenia mogą to zatrzymać. Wtedy kod będzie potrzebny jeszcze raz.</string>
+    <string name="waiting_code_after">Twój kod odzyskiwania zatwierdzi to urządzenie po %1$d godzinach. Do tego czasu inne Twoje urządzenia mogą to zatrzymać. Po tym czasie kod będzie potrzebny jeszcze raz.</string>
     <string name="waiting_code_again">Aby zakończyć, wpisz kod odzyskiwania jeszcze raz.</string>
     <string name="waiting_code_counts">To urządzenie zostanie zatwierdzone %1$s, chyba że inne urządzenie to zatrzyma. Aplikacja może pozostać zamknięta. Potem wpisz swoje 12 słów jeszcze raz.</string>
     <string name="waiting_code_counts_holder">To urządzenie zostanie zatwierdzone od %1$s, gdy tylko aplikacja będzie otwarta na urządzeniu, które przechowuje Twoją pamięć, chyba że inne urządzenie to zatrzyma. Otwórz ją tam najpóźniej %2$s. Potem wpisz swoje 12 słów jeszcze raz.</string>
@@ -6477,7 +6477,7 @@
     <string name="waiting_for_this_exit_through_extender">Oczekiwanie na to wyjście przez extender %1$s.</string>
     <string name="waiting_let_in">To urządzenie zostało zatwierdzone. Trwa konfiguracja…</string>
     <string name="waiting_line_admin">To urządzenie musi zatwierdzić administrator.</string>
-    <string name="waiting_line_device">To urządzenie musi zatwierdzić inne z Twoich urządzeń.</string>
+    <string name="waiting_line_device">To urządzenie trzeba zatwierdzić na innym z Twoich urządzeń.</string>
     <string name="waiting_look_again">Sprawdź ponownie</string>
     <string name="waiting_no_number">Numer pojawi się po nawiązaniu połączenia.</string>
     <string name="waiting_nobody">Nikt nie może zatwierdzić tego urządzenia: żadne inne urządzenie nie jest zalogowane i nie ma kodu odzyskiwania. Reszta aplikacji działa jak dotąd.</string>

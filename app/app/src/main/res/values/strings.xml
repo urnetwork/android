@@ -556,7 +556,7 @@
     <string name="approval_note_does_recover_from">The device can get in from %1$s.</string>
     <string name="approval_note_does_recover_mine">Somebody used your recovery code. If it wasn’t you, it has to be stopped before the device gets in.</string>
     <string name="approval_note_does_recover_owner">The new device gets in three days after the recovery started, unless an Owner or another device of this person stops it.</string>
-    <string name="approval_note_does_recover_same_code">This device got in with the same recovery code, so denying doesn’t stop this recovery. The new device then also needs an admin’s signature. Another Owner can stop it.</string>
+    <string name="approval_note_does_recover_same_code">This device got in with one of this person’s recovery codes, so denying doesn’t stop this recovery. The new device then also needs an admin’s signature. Another Owner can stop it, or a device of this person that got in another way.</string>
     <string name="approval_note_does_recover_signed">The new device gets in once three days have passed and enough admins have signed, unless an Owner or an admin stops it.</string>
     <string name="approval_note_does_replace_commits">This push replaces commits that the git host has now.</string>
     <string name="approval_note_does_schedule">The program runs at these times without asking you, within the limits named here, until it changes.</string>
@@ -6033,7 +6033,14 @@
     <string name="team_rules_test_remove">Remove the test</string>
     <string name="team_rules_test_unknown">This device can’t run a test: %1$s</string>
     <string name="team_rules_tests">Tests that run before each save: %1$s</string>
+    <string name="team_rules_tests_fail">A test in the policy fails, so nothing can be saved. Change the test or the rule first.</string>
     <string name="team_rules_unknown">This device can’t tell</string>
+    <string name="team_rules_unlock">People can approve what an agent on their own computer asks for with that computer’s unlock.</string>
+    <string name="team_rules_unlock_ask_off">A computer’s unlock then approves nothing, open requests included. Those stay open for the person’s other devices.</string>
+    <string name="team_rules_unlock_ask_on">People can then approve with their computer’s unlock. It counts for the one request that they see.</string>
+    <string name="team_rules_unlock_note">This is Windows Hello, Touch ID or the computer’s password, for one request at a time. When it’s off, another device of the person has to approve.</string>
+    <string name="team_rules_unlock_on_except">Some rules name their own proofs, and those take no unlock. The switch doesn’t change them.</string>
+    <string name="team_rules_unlock_some">Some rules still take a computer’s unlock. The switch doesn’t change them.</string>
     <string name="team_rules_unsaved">Changes not saved: %1$s</string>
     <string name="team_rules_via">Only through</string>
     <string name="team_rules_warn_admins">No admin can reach these anymore: %1$s</string>

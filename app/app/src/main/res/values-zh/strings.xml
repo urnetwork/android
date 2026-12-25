@@ -207,7 +207,7 @@
     <string name="approval_act_alias_create">创建邮箱地址</string>
     <string name="approval_act_alias_delete">删除邮箱地址</string>
     <string name="approval_act_calendar_write">更改日历</string>
-    <string name="approval_act_compute_budget_raise">提高计算预算</string>
+    <string name="approval_act_compute_budget_raise">提高算力预算</string>
     <string name="approval_act_delivery_review">审核未通过仍发送</string>
     <string name="approval_act_dns_delete">删除 DNS 记录</string>
     <string name="approval_act_dns_set">更改 DNS 记录</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">该设备最早可在以下时间获得访问权限：%1$s。</string>
     <string name="approval_note_does_recover_mine">有人使用了你的恢复码。如果不是你本人，必须在该设备获得访问权限之前停止恢复。</string>
     <string name="approval_note_does_recover_owner">除非所有者或此人的另一台设备将其停止，否则新设备将在恢复开始三天后获得访问权限。</string>
-    <string name="approval_note_does_recover_same_code">此设备是用同一个恢复码获得访问权限的，因此拒绝并不会停止这次恢复。拒绝后，新设备还需要一位管理员签名。另一位所有者可以停止恢复。</string>
+    <string name="approval_note_does_recover_same_code">此设备是用此人的一个恢复码获得访问权限的，因此拒绝并不会停止这次恢复。拒绝后，新设备还需要一位管理员签名。另一位所有者可以停止恢复，此人以其他方式获得访问权限的设备也可以。</string>
     <string name="approval_note_does_recover_signed">除非所有者或管理员将其停止，否则在三天过后并且有足够的管理员签名时，新设备将获得访问权限。</string>
     <string name="approval_note_does_replace_commits">此推送会替换 Git 服务器上现有的提交。</string>
     <string name="approval_note_does_schedule">程序会在这些时间、在此处所列的限制内自动运行，不再询问你，直到程序发生更改。</string>
@@ -736,7 +736,7 @@
     <string name="approvals_lasting_done">已收回</string>
     <string name="approvals_lasting_done_untold">已收回。你的其他设备尚未显示。</string>
     <string name="approvals_lasting_elsewhere">请在 %1$s 上收回。</string>
-    <string name="approvals_lasting_empty">没有任何事项被允许不止一次。</string>
+    <string name="approvals_lasting_empty">没有不限于一次的批准。</string>
     <string name="approvals_lasting_ended">不再允许</string>
     <string name="approvals_lasting_ended_on">已在 %1$s 上收回，%2$s</string>
     <string name="approvals_lasting_for">用于 %1$s</string>
@@ -745,7 +745,7 @@
     <string name="approvals_lasting_no_end">直到你收回</string>
     <string name="approvals_lasting_no_record">这是你自己设置的</string>
     <string name="approvals_lasting_not_confirmed">你的密钥未确认此操作，因此未收回任何内容。</string>
-    <string name="approvals_lasting_note">你允许了不止一次的事项。收回后，你的智能体必须重新询问。</string>
+    <string name="approvals_lasting_note">你允许的、不限于一次的事项。收回后，你的智能体必须重新询问。</string>
     <string name="approvals_lasting_on">已在 %1$s 上批准</string>
     <string name="approvals_lasting_own_key">已使用 %1$s 上的密钥批准</string>
     <string name="approvals_lasting_route">访问专用网络</string>
@@ -2621,9 +2621,9 @@
     <string name="delete_account_effect">你将无法登录，并失去所有团队成员资格和个人网络（如有）。各团队将保留。</string>
     <string name="delete_account_last_owner">删除账户前，请打开 %1$s（%2$s）并将其他成员设为所有者。</string>
     <string name="delete_account_save_first">请先保存你想保留的内容。导出的副本仍是加密的，账户删除后任何方式都无法打开它。</string>
-    <string name="delete_account_storage_either">如果你的个人网络中有邮件、已保存的登录信息、机器人会话或文件，你将永久失去它们：URnetwork 存储的内容和此设备上的内容会被删除，你其他设备上的内容应用也无法再打开。</string>
-    <string name="delete_account_storage_hosted">你在 URnetwork 上的邮件、已保存的登录信息、机器人会话和文件将被永久删除。任何人都无法恢复。</string>
-    <string name="delete_account_storage_own_devices">你的邮件、已保存的登录信息、机器人会话和文件都在你自己的设备上，URnetwork 没有副本。删除账户会将它们从此设备上永久清除。你的其他设备上的内容会保留，直到你在那里清除，但应用将无法再打开它们。</string>
+    <string name="delete_account_storage_either">如果你的个人网络中有邮件、已保存的登录信息、Bot 会话或文件，你将永久失去它们：URnetwork 存储的内容和此设备上的内容会被删除，你其他设备上的内容应用也无法再打开。</string>
+    <string name="delete_account_storage_hosted">你在 URnetwork 上的邮件、已保存的登录信息、Bot 会话和文件将被永久删除。任何人都无法恢复。</string>
+    <string name="delete_account_storage_own_devices">你的邮件、已保存的登录信息、Bot 会话和文件都在你自己的设备上，URnetwork 没有副本。删除账户会将它们从此设备上永久清除。你的其他设备上的内容会保留，直到你在那里清除，但应用将无法再打开它们。</string>
     <string name="delete_account_subscription_app_store">你的 App Store 订阅将于 %1$s 续订。</string>
     <string name="delete_account_subscription_cancelled">删除账户会取消此订阅，剩余时长将作废。</string>
     <string name="delete_account_subscription_google_play">你的 Google Play 订阅将于 %1$s 续订。</string>
@@ -3693,7 +3693,7 @@
     <string name="models_exits_sees_device">对方公司会看到此设备的地址（VPN 开启时经由你的 VPN）</string>
     <string name="models_exits_sees_enclave">对方公司会看到你的安全飞地的地址</string>
     <string name="models_exits_sees_exit">对方公司看到的是出口的地址，而不是此设备的</string>
-    <string name="models_exits_tee">提供方永远看不到你的地址：由 URnetwork 的中介调用它</string>
+    <string name="models_exits_tee">提供商永远看不到你的地址：由 URnetwork 的中介调用它</string>
     <string name="models_exits_title">调用从哪里发出</string>
     <string name="models_exits_unknown">此应用尚无法显示的方式</string>
     <string name="models_harnesses">在你的 harness 中</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">不活跃</string>
     <string name="other_device_key">已注册的密钥</string>
     <string name="other_device_keys_removed">一并移除的密钥</string>
-    <string name="other_device_kind_delegation">已授予的权限</string>
+    <string name="other_device_kind_delegation">该设备授予的权限</string>
     <string name="other_device_kind_recovery">恢复登录方式</string>
     <string name="other_device_kind_share">共享文件夹</string>
     <string name="other_device_last_held">你最后一次持有这台设备是什么时候？</string>
@@ -4092,7 +4092,7 @@
     <string name="post_quantum_no_exits">%1$s 目前没有后量子出口</string>
     <string name="post_quantum_no_exits_pick_location">选择其他位置</string>
     <string name="post_quantum_no_exits_turn_off">关闭后量子加密</string>
-    <string name="private_add_key">添加审批密钥</string>
+    <string name="private_add_key">添加批准密钥</string>
     <string name="private_add_key_confirm">要在此设备上添加密钥，以便通过身份验证确认审批吗？</string>
     <string name="private_address_http">此地址未加密。你输入的内容可能在途中被他人读取。</string>
     <string name="private_address_letters">此地址含有可能与其他字母相似的字母。请逐个字母核对。</string>
@@ -4942,14 +4942,14 @@
     <string name="sign_out_failed">未能退出登录。没有任何更改。请重试。</string>
     <string name="sign_out_found_again">再次在这里登录此网络时，一切都可以找到。</string>
     <string name="sign_out_last_device">这是你唯一的设备，而且你没有恢复码。如果退出登录，你将无法再在此账户上使用 Burner 和 Bot。</string>
-    <string name="sign_out_leave">退出登录并留在这里</string>
+    <string name="sign_out_leave">退出登录，一切留在这里</string>
     <string name="sign_out_offline">你处于离线状态，所以此设备仍是你的设备之一。它的密钥和存储的内容都留在这里，下次在这里登录时可以找到。要移除此设备，请在联网时退出登录。</string>
     <string name="sign_out_storage_delete">删除存储并退出登录</string>
     <string name="sign_out_storage_elsewhere">你的网络存储在 %1$s 上，会继续留在那里。</string>
     <string name="sign_out_storage_hosted">URnetwork 保管着你的网络存储，会继续留在那里。</string>
     <string name="sign_out_storage_moving">你的存储正在迁移。完成后，此设备就可以离开你的网络。你仍可以退出登录，并把一切留在这里。</string>
     <string name="sign_out_storage_own">只有此设备使用此网络的存储。退出登录会将其永久删除：文件、邮件、已保存的登录信息和会话。URnetwork 没有副本。</string>
-    <string name="sign_out_storage_shared">其他设备或用户正在使用此设备上的网络存储：%1$s。因此此设备必须留在你的网络中。你仍可以退出登录，并把一切留在这里。</string>
+    <string name="sign_out_storage_shared">其他设备或用户正在使用你的网络在此设备上的存储：%1$s。因此此设备必须留在你的网络中。你仍可以退出登录，并把一切留在这里。</string>
     <string name="sign_out_storage_shared_reach">在你重新登录之前，它们无法访问该存储。</string>
     <string name="sign_out_storage_title">删除此网络的存储？</string>
     <string name="sign_out_storage_unreadable">无法读取此设备上的存储。如果退出登录，它会留在这里，你网络中的其他设备可能仍需要它。再次在这里登录此网络时可以找到它。如果没有其他设备，你需要恢复码才能打开它。</string>
@@ -5169,8 +5169,8 @@
     <string name="storage_clash_name">目标处已有此名称</string>
     <string name="storage_clash_no_admin">此设备无权移动它</string>
     <string name="storage_clash_singleton">你的网络只能有一个</string>
-    <string name="storage_clash_skip_means">在你移动或删除之前，仅留在 %1$s 上</string>
-    <string name="storage_clash_skip_means_here">在你移动或删除之前，仅留在这台设备上</string>
+    <string name="storage_clash_skip_means">仅留在 %1$s 上，直到你在那里移动或删除它</string>
+    <string name="storage_clash_skip_means_here">仅留在这台设备上，直到你在这里移动或删除它</string>
     <string name="storage_cloud_vm_memory_aws">与任何租用的服务器一样，AWS 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
     <string name="storage_cloud_vm_memory_gcp">与任何租用的服务器一样，Google Cloud 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
     <string name="storage_devices_own">你的每台设备各自保存数据。配对后可从一台访问另一台，或设置存储索引器让所有设备共用一份存储。</string>
@@ -5386,7 +5386,7 @@
     <string name="storage_restore_needs_you">从导出文件的恢复正在等你操作。</string>
     <string name="storage_restore_no_room_app">此设备没有空间存放此导出。请腾出一些空间后重试。</string>
     <string name="storage_restore_no_words">创建此导出时你还没有 12 个词，因此它们无法打开它。只有其中列出的设备可以。</string>
-    <string name="storage_restore_none_left">我没有其他设备了。以上设备将失去访问权限。</string>
+    <string name="storage_restore_none_left">我没有其他设备了。这些设备将失去访问权限。</string>
     <string name="storage_restore_open_app">完成之前请保持应用打开。如果应用关闭，选择同一份导出即可继续。</string>
     <string name="storage_restore_other_device_app">如果你还有其他设备，请改为在上面打开应用并准许此设备。这样无需等待三天。</string>
     <string name="storage_restore_other_export">此设备上有一次使用其他导出或其他词的恢复中断了。请先继续那次恢复，或放弃它。</string>
@@ -5633,7 +5633,7 @@
     <string name="team_delete_effect">删除 %1$s 会移除团队数据和所有成员的访问权限。每个人的账户都会保留。</string>
     <string name="team_delete_failed">无法确认团队是否已删除。请先检查访问权限再重试。</string>
     <string name="team_delete_key_warning">删除团队会从此设备移除其未备份的 Bittensor 密钥。URnetwork 无法恢复该密钥。</string>
-    <string name="team_delete_storage">团队在 URnetwork 上的邮件、已保存的登录信息、机器人会话和文件将被永久删除。任何人都无法恢复。</string>
+    <string name="team_delete_storage">团队在 URnetwork 上的邮件、已保存的登录信息、Bot 会话和文件将被永久删除。任何人都无法恢复。</string>
     <string name="team_domain_add">添加域名</string>
     <string name="team_domain_add_note">接下来，在购买域名的服务商处添加其 DNS 记录。</string>
     <string name="team_domain_failing">缺少 DNS 记录。移除时间：%1$s。</string>
@@ -6020,7 +6020,7 @@
     <string name="team_sign_owed">待签名的更改</string>
     <string name="team_sign_owner_needed">还需要一位所有者签名。</string>
     <string name="team_sign_pending">已在此设备上签名。我们无法确认签名是否已送达，因此会在联网后再次发送。</string>
-    <string name="team_sign_superseded">有一项更新的更改正在等待。请改为签名那一项。</string>
+    <string name="team_sign_superseded">有一项更新的更改正在等待。请改为对那一项签名。</string>
     <string name="team_sign_waits">你已签名。等足够多的其他管理员也签名后生效。</string>
     <string name="team_standing">此网络现在是团队。请重新登录以查看其成员和设置。</string>
     <string name="team_storage_first">团队的设置、邮件、会话和文件都放在 URnetwork。你的目前在你自己的设备上。先移动你的设置，在它们到达之前，你无需支付任何费用。</string>

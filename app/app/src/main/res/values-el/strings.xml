@@ -131,7 +131,7 @@
     <string name="amp_failed">Ο έλεγχος απέτυχε</string>
     <string name="amp_fallback">Εφεδρικό μοντέλο</string>
     <string name="amp_future_runs">Αποθηκεύεται νέα έκδοση για τις επόμενες εκτελέσεις. Οι παράλληλες προσπάθειες χρειάζονται δοκιμή για την επιλογή αποτελέσματος και επαρκή προϋπολογισμό για όλες τις προσπάθειες.</string>
-    <string name="amp_goal">Εξηγεί πρώτα τι κατάλαβε, ρωτά μόνο για δικές σου επιλογές και ελέγχει το αποτέλεσμα με βάση τον στόχο.</string>
+    <string name="amp_goal">Εξηγεί πρώτα τι κατάλαβε, ρωτά μόνο για δικές σας επιλογές και ελέγχει το αποτέλεσμα με βάση τον στόχο.</string>
     <string name="amp_guardrails">Εντοπίζει λανθασμένες κλήσεις εργαλείων και βρόχους πριν κοστίσουν.</string>
     <string name="amp_left_open">Παραμένουν ανοιχτά</string>
     <string name="amp_memory">Μνήμη</string>
@@ -475,7 +475,7 @@
     <string name="approval_kind_recovery_rebind">Άλλαξε η σύνδεση ανάκτησης</string>
     <string name="approval_kind_recovery_unseen">Προστέθηκε συσκευή μέσω ανάκτησης</string>
     <string name="approval_kind_recovery_window">Ξεκίνησε ανάκτηση</string>
-    <string name="approval_kind_revocation_proposal">Η αφαίρεση συσκευής χρειάζεται υπογραφή</string>
+    <string name="approval_kind_revocation_proposal">Η αφαίρεση συσκευής χρειάζεται την υπογραφή σας</string>
     <string name="approval_more_below">Περισσότερα παρακάτω</string>
     <string name="approval_note_act_done">Η συσκευή %1$s έχει ήδη κάνει ακριβώς αυτή την ενέργεια (%2$s), πριν συνεχιστεί η συνεδρία εδώ. Αν την εγκρίνετε, θα γίνει ξανά.</string>
     <string name="approval_note_act_done_similar">Η συσκευή %1$s έχει ήδη κάνει μια ενέργεια αυτού του είδους (%2$s), πριν συνεχιστεί η συνεδρία εδώ. Αυτή μπορεί να είναι η ίδια. Αν την εγκρίνετε, μπορεί να γίνει δύο φορές.</string>
@@ -529,7 +529,7 @@
     <string name="approval_note_does_finish_work">Με την έγκριση αυτή η δουλειά συγχωνεύεται και ανεβαίνει όπως λέει το σχέδιο εδώ.</string>
     <string name="approval_note_does_git_cloud">Οι πράκτορες στους υπολογιστές σας στο cloud μπορούν από τώρα να διαβάζουν αυτό το αποθετήριο. Ό,τι διαβάζουν εκεί μπορεί να φτάσει στο διαδίκτυο.</string>
     <string name="approval_note_does_git_list">Οι πράκτορές σας μπορούν από τώρα να διαβάζουν αυτό το αποθετήριο, μέχρι να το αφαιρέσετε από τη λίστα σας. Θα ερωτάστε ακόμη για κάθε push.</string>
-    <string name="approval_note_does_git_run">Αυτό το αποθετήριο είναι στη λίστα σας, αλλά δεν το επιλέξατε για αυτό το προγραμματισμένο πρόγραμμα. Με την έγκριση επιτρέπεται για αυτή την εκτέλεση. Για να επιτρέπεται πάντα, αλλάξτε το πρόγραμμα εκτέλεσης.</string>
+    <string name="approval_note_does_git_run">Αυτό το αποθετήριο είναι στη λίστα σας, αλλά δεν το επιλέξατε για αυτό το προγραμματισμένο πρόγραμμα. Με την έγκριση επιτρέπεται για αυτή την εκτέλεση. Για να επιτρέπεται πάντα, αλλάξτε το χρονοδιάγραμμα του προγράμματος.</string>
     <string name="approval_note_does_git_session">Αυτό το αποθετήριο είναι στη λίστα σας, αλλά η συνεδρία έχει διαβάσει κείμενο από έξω, που μπορεί να παραπλανήσει έναν πράκτορα. Με την έγκριση επιτρέπεται για αυτή τη συνεδρία.</string>
     <string name="approval_note_does_git_use">Ένας πράκτορας ζητά να χρησιμοποιήσει το αποθετήριο Git που αναφέρεται εδώ.</string>
     <string name="approval_note_does_host_runs">Αλλάζει αρχεία που λένε στον διακομιστή Git τι να εκτελέσει.</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">Η συσκευή μπορεί να αποκτήσει πρόσβαση από: %1$s.</string>
     <string name="approval_note_does_recover_mine">Κάποιος χρησιμοποίησε τον κωδικό ανάκτησής σας. Αν δεν ήσασταν εσείς, η ανάκτηση πρέπει να σταματήσει πριν αποκτήσει πρόσβαση η συσκευή.</string>
     <string name="approval_note_does_recover_owner">Η νέα συσκευή αποκτά πρόσβαση τρεις ημέρες μετά την έναρξη της ανάκτησης, εκτός αν τη σταματήσει ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
-    <string name="approval_note_does_recover_same_code">Αυτή η συσκευή απέκτησε πρόσβαση με τον ίδιο κωδικό ανάκτησης, οπότε η απόρριψη δεν σταματά αυτή την ανάκτηση. Η νέα συσκευή θα χρειάζεται τότε και την υπογραφή ενός διαχειριστή. Άλλος ιδιοκτήτης μπορεί να τη σταματήσει.</string>
+    <string name="approval_note_does_recover_same_code">Αυτή η συσκευή απέκτησε πρόσβαση με έναν από τους κωδικούς ανάκτησης αυτού του ατόμου, οπότε η απόρριψη δεν σταματά αυτή την ανάκτηση. Η νέα συσκευή θα χρειάζεται τότε και την υπογραφή ενός διαχειριστή. Μπορεί να τη σταματήσει άλλος ιδιοκτήτης ή μια συσκευή αυτού του ατόμου που απέκτησε πρόσβαση με άλλον τρόπο.</string>
     <string name="approval_note_does_recover_signed">Η νέα συσκευή αποκτά πρόσβαση όταν περάσουν τρεις ημέρες και υπογράψουν αρκετοί διαχειριστές, εκτός αν το σταματήσει ένας ιδιοκτήτης ή διαχειριστής.</string>
     <string name="approval_note_does_replace_commits">Αυτό το push αντικαθιστά commits που έχει τώρα ο διακομιστής Git.</string>
     <string name="approval_note_does_schedule">Το πρόγραμμα εκτελείται αυτές τις ώρες χωρίς να σας ρωτά, μέσα στα όρια που αναφέρονται εδώ, μέχρι να αλλάξει.</string>
@@ -700,7 +700,7 @@
     <string name="approval_word_same_family">Ίδια οικογένεια με το μοντέλο εργασίας. Δεν επιτρέπεται άλλη.</string>
     <string name="approval_word_same_program">Άλλη συνεδρία της ίδιας εφαρμογής διάβασε εξωτερικό περιεχόμενο</string>
     <string name="approval_word_saturday">Σάββατο</string>
-    <string name="approval_word_scheduled">Το πρόγραμμα εκτέλεσης ζητά εδώ την έγκρισή σας</string>
+    <string name="approval_word_scheduled">Το χρονοδιάγραμμα του προγράμματος ζητά εδώ την έγκρισή σας</string>
     <string name="approval_word_security">Ασφάλεια</string>
     <string name="approval_word_session_folder">Ο φάκελος της συνεδρίας</string>
     <string name="approval_word_settings_changed">Οι ρυθμίσεις του πράκτορα άλλαξαν</string>
@@ -1648,7 +1648,7 @@
     <string name="burner_end_burn">Κάψιμο του %1$s</string>
     <string name="burner_end_burn_failed">Δεν ήταν δυνατό το κάψιμο της διεύθυνσης. Τα στοιχεία σύνδεσης μένουν μέχρι να γίνει.</string>
     <string name="burner_end_burned">Η διεύθυνση κάηκε</string>
-    <string name="burner_end_confirm">Κάψιμο διεύθυνσης και διαγραφή στοιχείων</string>
+    <string name="burner_end_confirm">Κάψιμο διεύθυνσης και διαγραφή στοιχείων σύνδεσης</string>
     <string name="burner_end_confirm_kept">Διαγραφή στοιχείων σύνδεσης</string>
     <string name="burner_end_delete">Μετακίνηση των στοιχείων σύνδεσης στον κάδο για 30 ημέρες</string>
     <string name="burner_end_delete_failed">Δεν ήταν δυνατή η μετακίνηση των στοιχείων σύνδεσης στον κάδο.</string>
@@ -1724,7 +1724,7 @@
     <string name="burner_inbox_settings_failed">Τα εισερχόμενα δημιουργήθηκαν. Οι ρυθμίσεις τους δεν αποθηκεύτηκαν.</string>
     <string name="burner_inboxes">Εισερχόμενα</string>
     <string name="burner_indexer">Ευρετηριαστής</string>
-    <string name="burner_indexer_ask">Ζητήστε από έναν κάτοχο ή διαχειριστή του δικτύου να ρυθμίσει έναν.</string>
+    <string name="burner_indexer_ask">Ζητήστε από έναν ιδιοκτήτη ή διαχειριστή του δικτύου να ρυθμίσει έναν.</string>
     <string name="burner_indexer_busy">Ευρετηριαστής απασχολημένος</string>
     <string name="burner_indexer_commitment">Έχουν ήδη δεσμευτεί %1$s για αυτόν. Αυτό δεν αλλάζει.</string>
     <string name="burner_indexer_delete">Διαγραφή του ευρετηριαστή</string>
@@ -1883,14 +1883,14 @@
     <string name="burner_provider_store_explain">Ένας υπολογιστής με ur μπορεί να διατηρεί την αλληλογραφία και τα αρχεία του δικτύου στον δίσκο του και να λαμβάνει μηνύματα όλο το εικοσιτετράωρο. Οι άλλες συσκευές συνδέονται με διατερματική κρυπτογράφηση.</string>
     <string name="burner_provider_store_free">Διαθέσιμος χώρος %1$s</string>
     <string name="burner_provider_store_refused">Δεν επιβεβαιώθηκε ο ευρετηριαστής αποθήκευσης. Ελέγξτε τον υπολογιστή και τα δικαιώματά σας πριν δοκιμάσετε ξανά.</string>
-    <string name="burner_provider_store_restricted">Μόνο ο κάτοχος δικτύου Community χωρίς ευρετηριαστή αποθήκευσης μπορεί να τον ρυθμίσει εδώ.</string>
+    <string name="burner_provider_store_restricted">Μόνο ο ιδιοκτήτης δικτύου Community χωρίς ευρετηριαστή αποθήκευσης μπορεί να τον ρυθμίσει εδώ.</string>
     <string name="burner_provider_store_title">Επιλέξτε ευρετηριαστή αποθήκευσης</string>
     <string name="burner_provider_store_unavailable">Το Burner δεν μπόρεσε να επαληθεύσει κατάλληλο υπολογιστή. Ελέγξτε αν ο δέκτης είναι συνδεδεμένος και σε σύζευξη με αυτή τη συσκευή.</string>
     <string name="burner_provider_store_warning">Αυτός ο υπολογιστής θα φιλοξενεί τα δεδομένα του δικτύου. Ελέγξτε κάθε μεταφορά ξεχωριστά. Αφήστε τον ενεργό για να συνδέονται οι άλλες συσκευές.</string>
     <string name="burner_provider_verify">Ξεκλειδώστε για να χρησιμοποιήσετε το κλειδί πρόσβασης</string>
     <string name="burner_put_back">Επαναφορά</string>
     <string name="burner_quote_line">Στις %1$s, ο/η %2$s έγραψε:</string>
-    <string name="burner_records_admin">Ένας κάτοχος ή διαχειριστής μπορεί να το διορθώσει</string>
+    <string name="burner_records_admin">Ένας ιδιοκτήτης ή διαχειριστής μπορεί να το διορθώσει</string>
     <string name="burner_records_approve">Ενίσχυση με την έγκρισή μου</string>
     <string name="burner_records_changed">Αυτό άλλαξε από τότε που το ανοίξατε. Ελέγξτε το ξανά.</string>
     <string name="burner_records_check">Έλεγχος τώρα</string>
@@ -1951,7 +1951,7 @@
     <string name="burner_records_title">Εγγραφές αλληλογραφίας</string>
     <string name="burner_records_tls">Αναφορές TLS · εντοπίζουν προβλήματα κρυπτογράφησης</string>
     <string name="burner_records_unfinished">Στη συσκευή %1$s ξεκίνησε η ενεργοποίηση της αλληλογραφίας, αλλά δεν ολοκληρώθηκε.</string>
-    <string name="burner_records_unfinished_elsewhere">Ενεργοποιήστε ξανά την αλληλογραφία σε εκείνη τη συσκευή ή στη συσκευή ενός κατόχου ή διαχειριστή.</string>
+    <string name="burner_records_unfinished_elsewhere">Ενεργοποιήστε ξανά την αλληλογραφία σε εκείνη τη συσκευή ή στη συσκευή ενός ιδιοκτήτη ή διαχειριστή.</string>
     <string name="burner_records_unfinished_unnamed">Σε άλλη συσκευή ξεκίνησε η ενεργοποίηση της αλληλογραφίας, αλλά δεν ολοκληρώθηκε.</string>
     <string name="burner_records_unsigned">%1$s ανυπόγραφα μηνύματα από %2$s τις τελευταίες 30 ημέρες</string>
     <string name="burner_records_wait">Μια εγγραφή μπορεί να χρειαστεί μια ώρα για να εμφανιστεί παντού.</string>
@@ -2151,14 +2151,14 @@
     <string name="cloud_deleted_in_console">Τον έχω ήδη διαγράψει στην κονσόλα του cloud</string>
     <string name="cloud_disk">Δίσκος</string>
     <string name="cloud_error_access_removed">Η πρόσβαση αυτής της συσκευής καταργήθηκε στο %1$s. Συνδεθείτε εδώ για να το διαχειριστείτε ξανά.</string>
-    <string name="cloud_error_console">Η συσκευή που συνδέθηκε δεν είναι το μηχάνημα που δημιούργησες, γι’ αυτό δεν εγκρίθηκε.</string>
+    <string name="cloud_error_console">Η συσκευή που συνδέθηκε δεν είναι το μηχάνημα που δημιουργήσατε, γι’ αυτό δεν εγκρίθηκε.</string>
     <string name="cloud_error_denied">Απέρριψες αυτό το μηχάνημα.</string>
     <string name="cloud_error_enroll">Το μηχάνημα δεν συνδέθηκε εγκαίρως στο δίκτυό σας.</string>
     <string name="cloud_error_evidence">Το μηχάνημα δεν πέρασε τον έλεγχο της συσκευής σας για το τι εκτελεί και δεν θα εγκριθεί.</string>
     <string name="cloud_error_holds_store">Σε αυτό βρίσκεται ο αποθηκευτικός χώρος του δικτύου σας. Μετακινήστε τον πρώτα.</string>
     <string name="cloud_error_no_browser">Η σύνδεση χρειάζεται πρόγραμμα περιήγησης και αυτή η συσκευή δεν έχει.</string>
     <string name="cloud_error_not_offered">Αυτό δεν προσφέρεται εκεί για το δίκτυό σας.</string>
-    <string name="cloud_error_revoke_first">Ανακάλεσε αυτή τη συσκευή στις Συσκευές πριν τη διαγράψεις.</string>
+    <string name="cloud_error_revoke_first">Ανακαλέστε αυτή τη συσκευή στις Συσκευές πριν τη διαγράψετε.</string>
     <string name="cloud_error_sign_in">Αυτή η συσκευή δεν έχει συνδεθεί για να το διαχειρίζεται.</string>
     <string name="cloud_google_asks">Η Google θα ζητήσει να επιτρέψετε σε αυτή την εφαρμογή να διαχειρίζεται το Google Cloud σας. Το χρησιμοποιεί μόνο σε αυτή τη συσκευή, μόνο μέχρι να τελειώσει η ρύθμιση, και δεν κρατά τίποτα από αυτό. Μετά η εφαρμογή έχει μόνο ένα περιορισμένο κλειδί για εκκίνηση, διακοπή, αλλαγή μεγέθους ή διαγραφή όσων ρύθμισε.</string>
     <string name="cloud_google_bills">Το Google Cloud σάς χρεώνει απευθείας, με τις δικές του τιμές. Τίποτα δεν περνά από το URnetwork.</string>
@@ -2179,7 +2179,7 @@
     <string name="cloud_make_enroll">Σύνδεση στο δίκτυό σας</string>
     <string name="cloud_make_evidence">Έλεγχος του τι εκτελεί</string>
     <string name="cloud_make_invite">Πρόσκληση μίας χρήσης</string>
-    <string name="cloud_making_goes_on">Μπορείς να φύγεις από αυτή τη σελίδα. Η ρύθμιση συνεχίζεται.</string>
+    <string name="cloud_making_goes_on">Μπορείτε να φύγετε από αυτή τη σελίδα. Η ρύθμιση συνεχίζεται.</string>
     <string name="cloud_making_keep_open">Κρατήστε την εφαρμογή ανοιχτή μέχρι να είναι έτοιμος ο θύλακας. Αν κλείσει η εφαρμογή, ο θύλακας δεν μπορεί να ολοκληρωθεί.</string>
     <string name="cloud_notice_deleted">Διαγράφηκε.</string>
     <string name="cloud_notice_resized">Το μέγεθος του μηχανήματος άλλαξε.</string>
@@ -2194,7 +2194,7 @@
     <string name="cloud_project_search">Αναζήτηση έργων</string>
     <string name="cloud_projects_more">Υπάρχουν κι άλλα έργα. Κάντε αναζήτηση για να βρείτε το δικό σας.</string>
     <string name="cloud_projects_no_match">Κανένα έργο δεν ταιριάζει.</string>
-    <string name="cloud_projects_none">Δεν υπάρχουν έργα Google Cloud σε αυτόν τον λογαριασμό. Δημιούργησε ένα στο Google Cloud και συνδέσου ξανά.</string>
+    <string name="cloud_projects_none">Δεν υπάρχουν έργα Google Cloud σε αυτόν τον λογαριασμό. Δημιουργήστε ένα στο Google Cloud και συνδεθείτε ξανά.</string>
     <string name="cloud_region">Περιοχή</string>
     <string name="cloud_region_compare">Σύγκριση περιοχών</string>
     <string name="cloud_region_connection">Η AWS θα δει τη σύνδεση της συσκευής σε κάθε περιοχή για τη μέτρηση της καθυστέρησης.</string>
@@ -2231,7 +2231,7 @@
     <string name="cloud_unfinished_title">Έχει μείνει ένας ημιτελής θύλακας</string>
     <string name="cloud_waits_approval">Το μηχάνημα περιμένει την έγκρισή σας.</string>
     <string name="cloud_waits_console">Αναμονή για το stack σας</string>
-    <string name="cloud_waits_console_line">Έγκρινέ το στην κονσόλα AWS. Όταν ολοκληρωθεί, άνοιξε το Return to the app στα Outputs του.</string>
+    <string name="cloud_waits_console_line">Εγκρίνετέ το στην κονσόλα AWS. Όταν ολοκληρωθεί, ανοίξτε το Return to the app στα Outputs του.</string>
     <string name="code">Κωδικός</string>
     <string name="collapsed">Συμπτυγμένο</string>
     <string name="coming_soon">Έρχεται σύντομα</string>
@@ -2276,7 +2276,7 @@
     <string name="compute_launch_no_sellers">Κανένας πωλητής δεν προσφέρει αυτό το μηχάνημα τώρα.</string>
     <string name="compute_launch_price">Τιμή</string>
     <string name="compute_launch_read_first">Διαβάστε πρώτα το παραπάνω κείμενο.</string>
-    <string name="compute_launch_reserve">Κράτηση αυτού του μήνα</string>
+    <string name="compute_launch_reserve">Δέσμευση για αυτόν τον μήνα</string>
     <string name="compute_launch_seller">Επιλέξτε πρώτα έναν πωλητή.</string>
     <string name="compute_launch_sellers">Πωλητής</string>
     <string name="compute_launch_start">Εκκίνηση</string>
@@ -2288,7 +2288,7 @@
     <string name="compute_limit_up_to">Αυτό ξεπερνά το όριο αυτού του δικτύου. Μπορείτε να προσθέσετε έως %1$s τώρα.</string>
     <string name="compute_local_wait_saving">Εξοικονόμηση με αναμονή σε αυτή τη συσκευή</string>
     <string name="compute_manage_failed">Η σελίδα δεν άνοιξε. Δοκιμάστε ξανά.</string>
-    <string name="compute_may_not_buy">Μόνο ο Κάτοχος ή ένας Διαχειριστής χρεώσεων μπορεί να προσθέσει πίστωση.</string>
+    <string name="compute_may_not_buy">Μόνο ο Ιδιοκτήτης ή ένας Διαχειριστής χρεώσεων μπορεί να προσθέσει πίστωση.</string>
     <string name="compute_monthly_app_store">Χρεώνεται μέσω του App Store: αλλάξτε ή τερματίστε το εκεί.</string>
     <string name="compute_monthly_google_play">Χρεώνεται μέσω του Google Play: αλλάξτε ή τερματίστε το εκεί.</string>
     <string name="compute_monthly_stripe">Χρεώνεται με κάρτα στο ur.io: αλλάξτε το ή τερματίστε το εκεί.</string>
@@ -2371,7 +2371,7 @@
     <string name="compute_search_accept_failed">Οι όροι δεν έγιναν αποδεκτοί. Δοκιμάστε ξανά.</string>
     <string name="compute_search_accepted">Έγινε αποδεκτό στις %1$s.</string>
     <string name="compute_search_changed">Οι όροι άλλαξαν. Η αναζήτηση λειτουργεί με την αποδεκτή έκδοση μέχρι να αποδεχτείτε αυτήν.</string>
-    <string name="compute_search_not_accepted">Η αναζήτηση στο web είναι απενεργοποιημένη μέχρι ο Κάτοχος ή ένας Διαχειριστής να αποδεχτεί τους όρους.</string>
+    <string name="compute_search_not_accepted">Η αναζήτηση στο web είναι απενεργοποιημένη μέχρι ο Ιδιοκτήτης ή ένας Διαχειριστής να αποδεχτεί τους όρους.</string>
     <string name="compute_search_terms_changed">Οι όροι άλλαξαν ενώ τους διαβάζατε. Διαβάστε το νέο κείμενο πριν αποδεχτείτε.</string>
     <string name="compute_search_title">Όροι αναζήτησης στο web</string>
     <string name="compute_sellers_more">Εμφάνιση περισσότερων πωλητών</string>
@@ -2495,7 +2495,7 @@
     <string name="connections_no_services">Το δίκτυό σας δεν προσφέρει υπηρεσίες για σύνδεση.</string>
     <string name="connections_none">Δεν υπάρχουν συνδεδεμένες υπηρεσίες.</string>
     <string name="connections_not_revoked">Δεν χρησιμοποιείται πλέον, αλλά η υπηρεσία δεν επιβεβαίωσε τη λήξη της πρόσβασης. Μπορείτε να την αφαιρέσετε εδώ και μετά να τερματίσετε την πρόσβαση στην υπηρεσία.</string>
-    <string name="connections_provider_page">Διαχείριση πρόσβασης στην υπηρεσία</string>
+    <string name="connections_provider_page">Διαχείριση της πρόσβασης στη σελίδα της υπηρεσίας</string>
     <string name="connections_read_first">Διαβάστε πρώτα τι βλέπει η υπηρεσία</string>
     <string name="connections_read_first_body">Επιβεβαιώστε την ενημέρωση για την υπηρεσία και συνεχίστε στη σύνδεση.</string>
     <string name="connections_refused">Δεν ολοκληρώθηκε.</string>
@@ -2619,7 +2619,7 @@
     <string name="delete_account">Διαγραφή λογαριασμού</string>
     <string name="delete_account_action">Διαγραφή του λογαριασμού μου</string>
     <string name="delete_account_effect">Θα χάσετε τη σύνδεσή σας, τη συμμετοχή σας σε όλες τις ομάδες και το προσωπικό σας δίκτυο, αν έχετε. Οι ομάδες θα παραμείνουν.</string>
-    <string name="delete_account_last_owner">Ανοίξτε το %1$s (%2$s) και ορίστε άλλο μέλος ως κάτοχο πριν διαγράψετε τον λογαριασμό σας.</string>
+    <string name="delete_account_last_owner">Ανοίξτε το %1$s (%2$s) και ορίστε άλλο μέλος ως ιδιοκτήτη πριν διαγράψετε τον λογαριασμό σας.</string>
     <string name="delete_account_save_first">Αποθηκεύστε πρώτα ό,τι θέλετε να κρατήσετε. Ένα εξαγόμενο αντίγραφο μένει κρυπτογραφημένο και τίποτα δεν μπορεί να το ανοίξει αφού διαγραφεί ο λογαριασμός.</string>
     <string name="delete_account_storage_either">Αν το προσωπικό σας δίκτυο έχει μηνύματα, αποθηκευμένα στοιχεία σύνδεσης, συνεδρίες bot ή αρχεία, τα χάνετε οριστικά: ό,τι αποθηκεύει το URnetwork και ό,τι βρίσκεται σε αυτή τη συσκευή διαγράφεται, και ό,τι βρίσκεται στις άλλες συσκευές σας δεν θα μπορεί πια να το ανοίξει η εφαρμογή.</string>
     <string name="delete_account_storage_hosted">Τα μηνύματα, τα αποθηκευμένα στοιχεία σύνδεσης, οι συνεδρίες bot και τα αρχεία σας στο URnetwork διαγράφονται οριστικά. Κανείς δεν μπορεί να τα επαναφέρει.</string>
@@ -3451,7 +3451,7 @@
     <string name="kept_delete_ask">Διαγραφή αυτού του φακέλου;</string>
     <string name="kept_delete_note">Όλα όσα περιέχει διαγράφονται και δεν μπορούν να επανέλθουν. Αυτά δεν είναι αποθηκευμένα πουθενά αλλού:</string>
     <string name="kept_deleted">Διαγράφηκε: %1$s</string>
-    <string name="kept_disk_low">Αυτή η συσκευή έχει λίγο χώρο ακόμη. Διαγράψτε έναν φάκελο που δεν χρειάζεστε πια.</string>
+    <string name="kept_disk_low">Σε αυτή τη συσκευή απομένει λίγος χώρος. Διαγράψτε έναν φάκελο που δεν χρειάζεστε πια.</string>
     <string name="kept_empty">Όλα είναι αποθηκευμένα.</string>
     <string name="kept_former">Από δίκτυο που έχει αφήσει αυτή η συσκευή</string>
     <string name="kept_gone">Ούτε ο φάκελος υπάρχει πια, αφού όλα όσα περιείχε είναι αποθηκευμένα.</string>
@@ -3723,7 +3723,7 @@
     <string name="models_residency_off_holder">Απενεργοποιεί μοντέλα από %1$s: δεν κατονομάζεται εταιρεία που κατέχει τα μηχανήματά τους.</string>
     <string name="models_residency_off_tee">Απενεργοποιεί μοντέλα από %1$s: δεν εκτελούνται σε TEE.</string>
     <string name="models_team_rule">Ο κανόνας της ομάδας σας</string>
-    <string name="models_team_tee_floor">Η ομάδα σου επιτρέπει μοντέλα σε TEE ή στη συσκευή σου</string>
+    <string name="models_team_tee_floor">Η ομάδα σας επιτρέπει μοντέλα σε TEE ή στη συσκευή σας</string>
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>
     <string name="models_tee_only">Μόνο TEE</string>
     <string name="models_tee_only_active">Η επιλογή «Μόνο TEE» είναι ενεργή</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Ανενεργή</string>
     <string name="other_device_key">Καταχωρισμένο κλειδί</string>
     <string name="other_device_keys_removed">Κλειδιά που αφαιρούνται μαζί</string>
-    <string name="other_device_kind_delegation">Παραχωρημένη άδεια</string>
+    <string name="other_device_kind_delegation">Άδεια που έδωσε</string>
     <string name="other_device_kind_recovery">Σύνδεση ανάκτησης</string>
     <string name="other_device_kind_share">Κοινόχρηστος φάκελος</string>
     <string name="other_device_last_held">Πότε είχατε τελευταία φορά αυτή τη συσκευή;</string>
@@ -3905,7 +3905,7 @@
     <string name="overrun_moves">Το %1$s μεταφέρεται σε %2$s</string>
     <string name="overrun_never">Καμία χρέωση πάνω από τον προϋπολογισμό</string>
     <string name="overrun_none">Δεν υπάρχουν πάροχοι σε διακοπή ή παύση.</string>
-    <string name="overrun_notice">Κλήση %1$s · %2$s με υπόλοιπο %3$s.</string>
+    <string name="overrun_notice">%1$s για μια κλήση · %2$s είχε υπόλοιπο %3$s.</string>
     <string name="overrun_pause_title">Παύση του %1$s στο δίκτυο</string>
     <string name="overrun_paused">Παύση μετά από δύο υπερβάσεις χωρίς απάντηση</string>
     <string name="overrun_policy">Πολιτική</string>
@@ -3923,7 +3923,7 @@
     <string name="overrun_title">Πάροχοι μοντέλων</string>
     <string name="overrun_title_admin">Ο πάροχος %1$s υπερέβη προϋπολογισμό</string>
     <string name="overrun_title_member">Ο πάροχος %1$s υπερέβη τον προϋπολογισμό σας</string>
-    <string name="overrun_total">Τελευταίες 30 ημέρες · %1$d υπερβάσεις · σύνολο %2$s</string>
+    <string name="overrun_total">Τελευταίες 30 ημέρες · %1$d υπερβάσεις · συνολική υπέρβαση %2$s</string>
     <string name="overrun_unread">Δεν ήταν δυνατή η ανάγνωση των παρόχων.</string>
     <string name="paid_in_usdc_on_solana">Πληρωμή σε USDC στο Solana.</string>
     <string name="participate">Συμμετοχή</string>
@@ -4908,7 +4908,7 @@
     <string name="sidecar_state_signing_in_again">Επανασύνδεση αυτής της συσκευής…</string>
     <string name="sidecar_state_starting">Εκκίνηση…</string>
     <string name="sidecar_state_store_failed">Κάποια από όσα αποθήκευσε αυτή η συσκευή δεν μπορούν να διαβαστούν. Νέα προσπάθεια…</string>
-    <string name="sidecar_state_team_unpaid">Αυτή η ομάδα δεν έχει πληρωθεί ακόμη. Μόλις αποκτήσει το πρόγραμμα Team, μπορείτε να ρυθμίσετε αυτή τη συσκευή.</string>
+    <string name="sidecar_state_team_unpaid">Δεν έχει γίνει ακόμη πληρωμή για αυτή την ομάδα. Μόλις αποκτήσει το πρόγραμμα Team, μπορείτε να ρυθμίσετε αυτή τη συσκευή.</string>
     <string name="sidecar_state_unavailable">Δεν είναι διαθέσιμο αυτή τη στιγμή</string>
     <string name="sidecar_state_unenrolled">Δεν έχει ρυθμιστεί σε αυτή τη συσκευή</string>
     <string name="sidecar_thread_link_denied">Αυτή η συσκευή δεν επιτρέπεται να ανοίγει συνεδρίες στη συσκευή %1$s.</string>
@@ -4942,7 +4942,7 @@
     <string name="sign_out_failed">Δεν αποσυνδεθήκατε. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
     <string name="sign_out_found_again">Θα τα βρείτε όλα ξανά όταν συνδεθείτε εδώ σε αυτό το δίκτυο.</string>
     <string name="sign_out_last_device">Αυτή είναι η μοναδική σας συσκευή και δεν έχετε κωδικό ανάκτησης. Αν αποσυνδεθείτε, δεν θα μπορείτε να χρησιμοποιήσετε ξανά το Burner και το Bot σε αυτόν τον λογαριασμό.</string>
-    <string name="sign_out_leave">Αποσύνδεση και παραμονή εδώ</string>
+    <string name="sign_out_leave">Αποσύνδεση και διατήρηση εδώ</string>
     <string name="sign_out_offline">Είστε εκτός σύνδεσης, οπότε αυτή η συσκευή παραμένει μία από τις συσκευές σας. Τα κλειδιά της και όσα αποθηκεύει μένουν εδώ και θα τα βρείτε στην επόμενη σύνδεση εδώ. Για να αφαιρέσετε αυτή τη συσκευή, αποσυνδεθείτε όταν έχετε σύνδεση στο διαδίκτυο.</string>
     <string name="sign_out_storage_delete">Διαγραφή χώρου αποθήκευσης και αποσύνδεση</string>
     <string name="sign_out_storage_elsewhere">Ο χώρος αποθήκευσης του δικτύου σας βρίσκεται στη συσκευή %1$s. Μένει εκεί.</string>
@@ -5178,7 +5178,7 @@
     <string name="storage_enclave_cloud_gcp">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στο έργο Google Cloud %1$s. Είναι σφραγισμένα: η Google βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_provider">Τα δεδομένα σας βρίσκονται στον θύλακα του ευρετηριαστή σας, στον δίσκο του στην %1$s. Είναι σφραγισμένα: η %1$s βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_ends_on">Αυτός ο χώρος λήγει στις %1$s, εκτός αν τον μετακινήσετε.</string>
-    <string name="storage_export_about">Ένα σφραγισμένο αντίγραφο όλου του χώρου του δικτύου σας σε φάκελο που επιλέγετε. Μένει κρυπτογραφημένο και ανοίγει μόνο με τα κλειδιά του δικτύου σας. Μπορείτε να το επαναφέρετε μόνο όσο ο χώρος του δικτύου σας βρίσκεται στις δικές σας συσκευές, όχι αφού βρεθεί στους διακομιστές μας.</string>
+    <string name="storage_export_about">Ένα σφραγισμένο αντίγραφο όλου του χώρου αποθήκευσης του δικτύου σας σε φάκελο που επιλέγετε. Μένει κρυπτογραφημένο και ανοίγει μόνο με τα κλειδιά του δικτύου σας. Μπορείτε να το επαναφέρετε μόνο όσο ο χώρος αποθήκευσης του δικτύου σας βρίσκεται στις δικές σας συσκευές, όχι αφού βρεθεί στους διακομιστές μας.</string>
     <string name="storage_export_choose">Επιλογή φακέλου</string>
     <string name="storage_export_copying">Αντιγραφή</string>
     <string name="storage_export_done">Έγινε εξαγωγή · %1$s</string>
@@ -5221,7 +5221,7 @@
     <string name="storage_move_ask_title">Μετακίνηση και του χώρου αποθήκευσης αυτής της συσκευής στο URnetwork;</string>
     <string name="storage_move_blocked_busy">Μια άλλη μετακίνηση δεν έχει τελειώσει ακόμη. Ολοκληρώστε την πρώτα.</string>
     <string name="storage_move_blocked_device">Μόνο η συσκευή %1$s μπορεί να τον μετακινήσει. Ανοίξτε εκεί το URnetwork και επιλέξτε ξανά Team.</string>
-    <string name="storage_move_blocked_device_pro">Μόνο η συσκευή %1$s μπορεί να τον μετακινήσει. Ανοίξτε εκεί το URnetwork και επιλέξτε «%2$s» στην ενότητα Χώρος αποθήκευσης.</string>
+    <string name="storage_move_blocked_device_pro">Μόνο η συσκευή %1$s μπορεί να τον μετακινήσει. Ανοίξτε εκεί το URnetwork και επιλέξτε «%2$s» στην ενότητα Αποθήκευση.</string>
     <string name="storage_move_blocked_let_in">Βάλτε πρώτα τη συσκευή %1$s στο δίκτυό σας ή καταργήστε την.</string>
     <string name="storage_move_blocked_owner">Μόνο ένας ιδιοκτήτης αυτού του δικτύου μπορεί να μετακινήσει τον χώρο αποθήκευσής του.</string>
     <string name="storage_move_blocked_refused">Το URnetwork δεν μπορεί να αναλάβει αυτόν τον χώρο αποθήκευσης. Δεν χάθηκε τίποτα και μένει εκεί που είναι.</string>
@@ -5297,7 +5297,7 @@
     <string name="storage_move_stopped_there">Η μετακίνηση σταμάτησε στη συσκευή %1$s. Ανοίξτε εκεί το URnetwork για να συνεχίσει.</string>
     <string name="storage_move_support">Επικοινωνία με την υποστήριξη</string>
     <string name="storage_move_support_text">Η μετακίνηση του χώρου αποθήκευσής μου στο URnetwork σταμάτησε στη συσκευή %1$s. Αιτία: %2$s</string>
-    <string name="storage_move_switch">Αυτή η συσκευή αλλάζει τώρα, κάτι που διαρκεί περίπου ένα λεπτό. Μπορείτε να διαβάζετε τα πάντα. Ό,τι γράφετε τώρα αποθηκεύεται εδώ και αποστέλλεται μετά.</string>
+    <string name="storage_move_switch">Αυτή η συσκευή περνά τώρα στον νέο χώρο αποθήκευσης, κάτι που διαρκεί περίπου ένα λεπτό. Μπορείτε να διαβάζετε τα πάντα. Ό,τι γράφετε τώρα αποθηκεύεται εδώ και αποστέλλεται μετά.</string>
     <string name="storage_move_title">Μετακίνηση χώρου</string>
     <string name="storage_move_to_here">Από %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_to_urnetwork">Μετακίνηση στο URnetwork</string>
@@ -5315,8 +5315,8 @@
     <string name="storage_move_wait_room">Αυτή η συσκευή είναι σχεδόν γεμάτη. Ελευθερώστε λίγο χώρο και η μετακίνηση συνεχίζεται.</string>
     <string name="storage_move_wait_room_there">Η συσκευή %1$s είναι σχεδόν γεμάτη. Ελευθερώστε εκεί λίγο χώρο και η μετακίνηση συνεχίζεται.</string>
     <string name="storage_move_wait_server">Το URnetwork δεν απαντά αυτήν τη στιγμή. Γίνεται αυτόματα νέα προσπάθεια.</string>
-    <string name="storage_move_wait_session">Αυτή η συσκευή αλλάζει μόλις τεθεί σε παύση ή ολοκληρωθεί αυτή η συνεδρία: %1$s</string>
-    <string name="storage_move_wait_session_more">Αυτή η συσκευή αλλάζει μόλις τεθούν σε παύση ή ολοκληρωθούν αυτές οι συνεδρίες: %1$s και άλλες %2$d</string>
+    <string name="storage_move_wait_session">Αυτή η συσκευή περνά στον νέο χώρο αποθήκευσης μόλις τεθεί σε παύση ή ολοκληρωθεί αυτή η συνεδρία: %1$s</string>
+    <string name="storage_move_wait_session_more">Αυτή η συσκευή περνά στον νέο χώρο αποθήκευσης μόλις τεθούν σε παύση ή ολοκληρωθούν αυτές οι συνεδρίες: %1$s και άλλες %2$d</string>
     <string name="storage_move_wait_unmetered">Αναμονή για Wi-Fi, ώστε να μη χρησιμοποιηθούν τα δεδομένα κινητής σας. Απομένουν για αποστολή: %1$s.</string>
     <string name="storage_move_where">Πού</string>
     <string name="storage_move_which">Ποια μετακίνηση</string>
@@ -5623,7 +5623,7 @@
     <string name="team_charges_off_effect">Η απενεργοποίηση τερματίζει και όσα έχουν ήδη αποδεχτεί τα μέλη. Η επανενεργοποίηση δεν τα επαναφέρει. Οι ιστότοποι που απαιτούν πληρωμή από τους επισκέπτες δεν θα ανοίγουν για την ομάδα σας. Ένας ιστότοπος που είναι ανοιχτός τώρα μπορεί να χρειαστεί περίπου 10 λεπτά για να σταματήσει.</string>
     <string name="team_charges_off_title">Να σταματήσει η πληρωμή για ιστότοπους άλλων;</string>
     <string name="team_charges_who">Αυτό μπορεί να το αλλάξει ιδιοκτήτης, διαχειριστής ή διαχειριστής χρεώσεων.</string>
-    <string name="team_create_continuity">Αναβάθμισε το προσωπικό σου δίκτυο. Οι συσκευές, οι διευθύνσεις και η αλληλογραφία του παραμένουν σε αυτό και γίνεσαι ο πρώτος κάτοχος.</string>
+    <string name="team_create_continuity">Αναβαθμίστε το προσωπικό σας δίκτυο. Οι συσκευές, οι διευθύνσεις και η αλληλογραφία του παραμένουν σε αυτό και γίνεστε ο πρώτος ιδιοκτήτης.</string>
     <string name="team_create_credit">Κατά την αναβάθμιση προσωπικού δικτύου, οι αχρησιμοποίητες ημέρες Pro πιστώνονται.</string>
     <string name="team_create_features">Προσθέστε άτομα και συσκευές, δώστε σε κάθε ρόλο δικό του εύρος διευθύνσεων και χρησιμοποιήστε δική σας σύνδεση και τομέα. Κάθε θέση αυξάνει τα όρια της ομάδας περίπου κατά τα όρια ενός προγράμματος Pro.</string>
     <string name="team_create_seats">Η συνδρομή Google Play περιλαμβάνει τρεις θέσεις. Πρόσθετες θέσεις πωλούνται στο ur.io.</string>
@@ -5750,8 +5750,8 @@
     <string name="team_remove_devices">Συσκευές που χάνουν την πρόσβαση</string>
     <string name="team_remove_effect">Χάνει την πρόσβαση στην ομάδα σε όλες τις συσκευές. Κρατά τον δικό του λογαριασμό.</string>
     <string name="team_remove_invites">Λήγουν και οι ανοιχτές προσκλήσεις που έστειλε ή έλαβε.</string>
-    <string name="team_remove_key_admits">Ένα αντίγραφο κλειδιού μπορεί ακόμη να προσθέσει συσκευή μέχρι να λήξει το κλειδί.</string>
-    <string name="team_remove_pending">Υπογράφηκε σε αυτή τη συσκευή. Ισχύει μόλις συνδεθείτε.</string>
+    <string name="team_remove_key_admits">Ένα αντίγραφο κλειδιού ελέγχου ταυτότητας μπορεί ακόμη να προσθέσει συσκευή μέχρι να λήξει το κλειδί.</string>
+    <string name="team_remove_pending">Υπογράφηκε σε αυτή τη συσκευή. Ισχύει μόλις συνδεθείτε στο διαδίκτυο.</string>
     <string name="team_remove_projects">Έργα που παίρνουν νέο κλειδί</string>
     <string name="team_removed">Αφαιρέθηκε. Η πρόσβαση έληξε.</string>
     <string name="team_right_access_only">Έχει την πρόσβαση, όχι τα δικαιώματα</string>
@@ -6019,7 +6019,7 @@
     <string name="team_sign_on_approvals">Εγκρίνετε ή απορρίψτε αυτή τη συσκευή στις «Εγκρίσεις».</string>
     <string name="team_sign_owed">Αλλαγές προς υπογραφή</string>
     <string name="team_sign_owner_needed">Πρέπει να το υπογράψει και ένας ιδιοκτήτης.</string>
-    <string name="team_sign_pending">Υπογράφηκε σε αυτή τη συσκευή. Δεν μπορέσαμε να επιβεβαιώσουμε ότι έφτασε, γι’ αυτό θα σταλεί ξανά μόλις συνδεθείτε.</string>
+    <string name="team_sign_pending">Υπογράφηκε σε αυτή τη συσκευή. Δεν μπορέσαμε να επιβεβαιώσουμε ότι έφτασε, γι’ αυτό θα σταλεί ξανά μόλις συνδεθείτε στο διαδίκτυο.</string>
     <string name="team_sign_superseded">Περιμένει μια νεότερη αλλαγή. Υπογράψτε εκείνη.</string>
     <string name="team_sign_waits">Το υπογράψατε. Ισχύει μόλις υπογράψουν και αρκετοί άλλοι διαχειριστές.</string>
     <string name="team_standing">Αυτό το δίκτυο είναι πλέον ομάδα. Συνδεθείτε ξανά για να δείτε τα άτομα και τις ρυθμίσεις του.</string>

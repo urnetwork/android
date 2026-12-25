@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">El dispositivo podrá tener acceso a partir de: %1$s.</string>
     <string name="approval_note_does_recover_mine">Alguien usó tu código de recuperación. Si no fuiste tú, hay que detener la recuperación antes de que el dispositivo tenga acceso.</string>
     <string name="approval_note_does_recover_owner">El dispositivo nuevo tendrá acceso tres días después de iniciarse la recuperación, a menos que la detenga un propietario u otro dispositivo de esta persona.</string>
-    <string name="approval_note_does_recover_same_code">Este dispositivo obtuvo acceso con el mismo código de recuperación, así que denegarla no detiene esta recuperación. El dispositivo nuevo necesitará entonces también la firma de un administrador. Otro propietario puede detenerla.</string>
+    <string name="approval_note_does_recover_same_code">Este dispositivo obtuvo acceso con uno de los códigos de recuperación de esta persona, así que denegarla no detiene esta recuperación. El dispositivo nuevo necesitará entonces también la firma de un administrador. Puede detenerla otro propietario o un dispositivo de esta persona que haya obtenido acceso de otra forma.</string>
     <string name="approval_note_does_recover_signed">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, a menos que lo detenga un propietario o un administrador.</string>
     <string name="approval_note_does_replace_commits">Este push reemplaza commits que el servidor de Git tiene ahora.</string>
     <string name="approval_note_does_schedule">El programa se ejecuta a estas horas sin preguntarte, dentro de los límites indicados aquí, hasta que cambie.</string>
@@ -2147,7 +2147,7 @@
     <string name="cloud_delete_ask">¿Eliminar esta máquina?</string>
     <string name="cloud_delete_made">Eliminar lo que se creó</string>
     <string name="cloud_delete_means">Esto elimina la máquina y su disco en tu nube. No se puede deshacer.</string>
-    <string name="cloud_delete_store_too">Eliminar también el almacén</string>
+    <string name="cloud_delete_store_too">Eliminar también el almacenamiento</string>
     <string name="cloud_deleted_in_console">Ya lo eliminé en la consola de la nube</string>
     <string name="cloud_disk">Disco</string>
     <string name="cloud_error_access_removed">El acceso de este dispositivo se retiró en %1$s. Inicia sesión aquí para volver a gestionarla.</string>
@@ -3188,7 +3188,7 @@
     <string name="git_removed">Se quitó %1$s</string>
     <string name="git_repositories">Repositorios</string>
     <string name="git_repositories_none">Aún no hay repositorios. Un agente te pregunta antes de usar uno.</string>
-    <string name="git_repositories_note">Tus agentes pueden leer un repositorio de esta lista sin preguntar. Cada push te lo seguirá preguntando.</string>
+    <string name="git_repositories_note">Tus agentes pueden leer un repositorio de esta lista sin preguntar. Se te seguirá preguntando antes de cada push.</string>
     <string name="git_repository_add">Agregar un repositorio</string>
     <string name="git_repository_remove_ask">¿Quitar este repositorio?</string>
     <string name="git_repository_remove_copies">Una copia en una sesión abierta se queda ahí hasta que cierres o elimines la sesión.</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">Inactivo</string>
     <string name="other_device_key">Llave registrada</string>
     <string name="other_device_keys_removed">Llaves que se quitan también</string>
-    <string name="other_device_kind_delegation">Permiso concedido</string>
+    <string name="other_device_kind_delegation">Permiso que concedió</string>
     <string name="other_device_kind_recovery">Inicio de sesión de recuperación</string>
     <string name="other_device_kind_share">Carpeta compartida</string>
     <string name="other_device_last_held">¿Cuándo tuviste este dispositivo por última vez?</string>
@@ -4092,7 +4092,7 @@
     <string name="post_quantum_no_exits">No hay salidas poscuánticas en %1$s por el momento</string>
     <string name="post_quantum_no_exits_pick_location">Elegir otra ubicación</string>
     <string name="post_quantum_no_exits_turn_off">Desactivar el cifrado poscuántico</string>
-    <string name="private_add_key">Agregar una clave de aprobación</string>
+    <string name="private_add_key">Agregar una llave de aprobación</string>
     <string name="private_add_key_confirm">¿Agregar una clave en este dispositivo para confirmar aprobaciones al verificar tu identidad?</string>
     <string name="private_address_http">Esta dirección no está cifrada. Alguien podría leer por el camino lo que escribas.</string>
     <string name="private_address_letters">Esta dirección tiene letras que pueden parecer otras. Compruébala letra por letra.</string>
@@ -4908,7 +4908,7 @@
     <string name="sidecar_state_signing_in_again">Volviendo a iniciar sesión en este dispositivo…</string>
     <string name="sidecar_state_starting">Iniciando…</string>
     <string name="sidecar_state_store_failed">No se puede leer parte de lo que guardó este dispositivo. Reintentando…</string>
-    <string name="sidecar_state_team_unpaid">Este equipo aún no está pagado. Cuando tenga un plan Team, podrás configurar este dispositivo.</string>
+    <string name="sidecar_state_team_unpaid">Nadie ha pagado aún por este equipo. Cuando tenga un plan Team, podrás configurar este dispositivo.</string>
     <string name="sidecar_state_unavailable">No disponible en este momento</string>
     <string name="sidecar_state_unenrolled">No configurado en este dispositivo</string>
     <string name="sidecar_thread_link_denied">Este dispositivo no puede abrir sesiones en %1$s.</string>
@@ -5268,7 +5268,7 @@
     <string name="storage_move_offer_included">Tu plan incluye %1$s de almacenamiento con URnetwork.</string>
     <string name="storage_move_offer_keep_open">Deja URnetwork abierto en este dispositivo hasta que termine. Si se cierra, continúa cuando lo abras de nuevo.</string>
     <string name="storage_move_offer_let_in">%1$s obtiene acceso completo: podrá leer todo tu correo, tus sesiones y tus archivos. Para revertirlo, tienes que quitar el dispositivo.</string>
-    <string name="storage_move_offer_no_charge">Nada va a URnetwork hasta que elijas «%1$s», y no pagas nada antes de que hayan llegado tus ajustes. Si te detienes ahí, se quedan con URnetwork, y tu correo, tus sesiones y tus archivos se quedan en este dispositivo.</string>
+    <string name="storage_move_offer_no_charge">Nada va a URnetwork hasta que elijas «%1$s», y no pagas nada antes de que hayan llegado tus ajustes. Si te detienes ahí, tus ajustes se quedan en URnetwork, y tu correo, tus sesiones y tus archivos se quedan en este dispositivo.</string>
     <string name="storage_move_offer_no_way_back">Las apps todavía no pueden devolverlo a tus propios dispositivos.</string>
     <string name="storage_move_offer_nothing_yet">Nada va a URnetwork hasta que elijas «%1$s».</string>
     <string name="storage_move_offer_paired">Vinculado el %1$s</string>
@@ -5297,12 +5297,12 @@
     <string name="storage_move_stopped_there">El traslado se detuvo en %1$s. Abre URnetwork allí para continuar.</string>
     <string name="storage_move_support">Contactar con soporte</string>
     <string name="storage_move_support_text">El traslado de mi almacenamiento a URnetwork se detuvo en %1$s. Motivo: %2$s</string>
-    <string name="storage_move_switch">Este dispositivo está cambiando, lo que tarda alrededor de un minuto. Puedes leerlo todo. Lo que escribas ahora se guarda aquí y se envía después.</string>
+    <string name="storage_move_switch">Este dispositivo está pasando al nuevo almacenamiento, lo que tarda alrededor de un minuto. Puedes leerlo todo. Lo que escribas ahora se guarda aquí y se envía después.</string>
     <string name="storage_move_title">Mover almacenamiento</string>
     <string name="storage_move_to_here">De %1$s a este dispositivo</string>
     <string name="storage_move_to_urnetwork">Mover a URnetwork</string>
     <string name="storage_move_together">Reuniendo tus sesiones, agentes y correo</string>
-    <string name="storage_move_trash">Esto sigue en la papelera de este dispositivo y no se podrá restaurar cuando haya cambiado: %1$s. Restaura ahora lo que quieras conservar.</string>
+    <string name="storage_move_trash">Esto sigue en la papelera de este dispositivo y no se podrá restaurar cuando el dispositivo haya pasado al nuevo almacenamiento: %1$s. Restaura ahora lo que quieras conservar.</string>
     <string name="storage_move_unpaid">Tus ajustes y tu lista de dispositivos ya están con URnetwork. Tu correo, tus sesiones y tus archivos se quedan en este dispositivo hasta que hayas pagado el Team. Todo funciona como antes.</string>
     <string name="storage_move_unpaid_action">Continuar al pago</string>
     <string name="storage_move_unpaid_there">Tus ajustes y tu lista de dispositivos ya están con URnetwork. Tu correo, tus sesiones y tus archivos se quedan en %1$s hasta que hayas pagado el Team. Todo funciona como antes.</string>
@@ -5315,8 +5315,8 @@
     <string name="storage_move_wait_room">Este dispositivo está casi lleno. Libera algo de espacio y el traslado continúa.</string>
     <string name="storage_move_wait_room_there">%1$s está casi lleno. Libera algo de espacio allí y el traslado continúa.</string>
     <string name="storage_move_wait_server">URnetwork no responde ahora mismo. Se vuelve a intentar automáticamente.</string>
-    <string name="storage_move_wait_session">Este dispositivo cambia cuando esta sesión esté en pausa o terminada: %1$s</string>
-    <string name="storage_move_wait_session_more">Este dispositivo cambia cuando estas sesiones estén en pausa o terminadas: %1$s y %2$d más</string>
+    <string name="storage_move_wait_session">Este dispositivo pasará al nuevo almacenamiento cuando esta sesión esté en pausa o terminada: %1$s</string>
+    <string name="storage_move_wait_session_more">Este dispositivo pasará al nuevo almacenamiento cuando estas sesiones estén en pausa o terminadas: %1$s y %2$d más</string>
     <string name="storage_move_wait_unmetered">Esperando una red Wi-Fi para no usar tus datos móviles. Falta por enviar: %1$s.</string>
     <string name="storage_move_where">Adónde</string>
     <string name="storage_move_which">Qué traslado</string>
@@ -5724,7 +5724,7 @@
     <string name="team_plan_on_web">Las plazas adicionales se venden en ur.io.</string>
     <string name="team_plan_other_team">Ya convertiste otra red en un equipo. Cada persona puede hacerlo una vez.</string>
     <string name="team_plan_payment_due">El último pago falló. Actualiza el método de pago para cambiar las plazas.</string>
-    <string name="team_plan_pro_beside">Tu UR Pro continúa y no se abona. Cancélalo cuando el plan Team esté activo; si no, pagarás los dos.</string>
+    <string name="team_plan_pro_beside">Tu UR Pro continúa y su valor no se descuenta. Cancélalo cuando el plan Team esté activo; si no, pagarás los dos.</string>
     <string name="team_plan_pro_ends">Tu UR Pro termina. Su tiempo sin usar, %1$s, se descuenta de tu próxima factura de Team.</string>
     <string name="team_plan_pro_ends_no_amount">Tu UR Pro termina. Su tiempo sin usar se descuenta de tu próxima factura de Team.</string>
     <string name="team_plan_pro_goes_on">El tiempo sin usar de tu UR Pro, %1$s, se descuenta de tu próxima factura de Team. Apple lo sigue cobrando hasta que lo canceles en tus suscripciones de Apple.</string>
@@ -5776,7 +5776,7 @@
     <string name="team_right_policy">Cambiar las reglas de acceso, los grupos, las etiquetas, los roles y el DNS</string>
     <string name="team_right_read">Ver los ajustes, los dispositivos y el registro de auditoría del equipo</string>
     <string name="team_right_review">Revisar los derechos</string>
-    <string name="team_right_too_few">Muy pocas personas del equipo podrían firmar esto.</string>
+    <string name="team_right_too_few">No hay suficientes personas en el equipo que puedan firmar esto.</string>
     <string name="team_role_change">Cambiar rol</string>
     <string name="team_role_change_done">Se cambió el rol.</string>
     <string name="team_role_change_invites">También terminan las invitaciones abiertas que envió.</string>
@@ -5786,7 +5786,7 @@
     <string name="team_role_change_no_device">Todavía no tiene ningún dispositivo en el equipo, así que no puede ser administrador.</string>
     <string name="team_role_change_replaces">Otro cambio espera firmas. Este ocupa su lugar.</string>
     <string name="team_role_change_signatures">Administradores que deben firmar: %1$s, incluido tú. Nada cambia hasta que lo hagan.</string>
-    <string name="team_role_change_too_few">No hay suficientes administradores más que puedan firmar esto.</string>
+    <string name="team_role_change_too_few">No hay suficientes administradores, aparte de ti, que puedan firmar esto.</string>
     <string name="team_role_directory">Lo administra el proveedor de identidad</string>
     <string name="team_role_empty">Nadie tiene este rol.</string>
     <string name="team_role_gone">La política ya no lo contiene.</string>
@@ -6021,7 +6021,7 @@
     <string name="team_sign_owner_needed">También tiene que firmarlo un propietario.</string>
     <string name="team_sign_pending">Firmado en este dispositivo. No pudimos confirmar que llegó, así que se enviará de nuevo cuando tengas conexión.</string>
     <string name="team_sign_superseded">Hay un cambio más reciente en espera. Firma ese.</string>
-    <string name="team_sign_waits">Firmaste esto. Tendrá efecto cuando también hayan firmado suficientes administradores más.</string>
+    <string name="team_sign_waits">Firmaste esto. Tendrá efecto cuando también haya firmado un número suficiente de otros administradores.</string>
     <string name="team_standing">Esta red ahora es un equipo. Vuelve a iniciar sesión para ver sus personas y ajustes.</string>
     <string name="team_storage_first">Un equipo tiene su configuración, correo, sesiones y archivos en URnetwork. Los tuyos están ahora en tus propios dispositivos. Primero se traslada tu configuración, y no pagas nada antes de que llegue.</string>
     <string name="team_storage_included">Almacenamiento incluido: %1$s</string>

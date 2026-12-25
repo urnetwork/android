@@ -286,7 +286,7 @@
     <string name="approval_field_device_id">डिवाइस आईडी</string>
     <string name="approval_field_disclosure">वह सूचना जिसे आप स्वीकार करते हैं</string>
     <string name="approval_field_does_first">पहले</string>
-    <string name="approval_field_drafts_cost">हर बार चलाने की अतिरिक्त लागत</string>
+    <string name="approval_field_drafts_cost">हर रन की अतिरिक्त लागत</string>
     <string name="approval_field_drafts_model">ड्राफ़्ट के लिए मॉडल</string>
     <string name="approval_field_due_after">शुरू होने के बाद समय-सीमा (मिनट)</string>
     <string name="approval_field_effect">यह क्या बदलेगा</string>
@@ -458,7 +458,7 @@
     <string name="approval_key_no_fingerprint">Android का यह वर्शन इसके लिए केवल फ़िंगरप्रिंट जाँच सकता है, और कोई फ़िंगरप्रिंट सेट नहीं है। सेटिंग में एक जोड़ें, फिर दोबारा कोशिश करें।</string>
     <string name="approval_key_no_screen_lock">इस डिवाइस पर स्क्रीन लॉक नहीं है, इसलिए यह आपकी पहचान नहीं जाँच सकता। सेटिंग में स्क्रीन लॉक चालू करें, फिर दोबारा कोशिश करें।</string>
     <string name="approval_key_none_lock">कुंजी होने पर यह डिवाइस आपका फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक जाँचकर खुद बदलावों को मंज़ूरी दे सकता है।</string>
-    <string name="approval_key_only_device">अगर यह आपका इकलौता डिवाइस है, तो उसके बाद आप एक साल तक कुछ भी मंज़ूर नहीं कर पाएँगे।</string>
+    <string name="approval_key_only_device">अगर यह आपका इकलौता डिवाइस है, तो उसके बाद आप ज़्यादा से ज़्यादा एक साल तक कुछ भी मंज़ूर नहीं कर पाएँगे।</string>
     <string name="approval_key_reason_change">अपने नेटवर्क में बदलाव की पुष्टि करें</string>
     <string name="approval_key_reason_input">आपने जो टाइप किया उसे भेजें</string>
     <string name="approval_key_reason_revoke">दूसरे डिवाइस की पहुँच रद्द करें</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">डिवाइस को इस समय से एक्सेस मिल सकता है: %1$s।</string>
     <string name="approval_note_does_recover_mine">किसी ने आपके रिकवरी कोड का इस्तेमाल किया है। अगर वह आप नहीं थे, तो डिवाइस को एक्सेस मिलने से पहले रिकवरी को रोकना होगा।</string>
     <string name="approval_note_does_recover_owner">रिकवरी शुरू होने के तीन दिन बाद नए डिवाइस को एक्सेस मिल जाता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
-    <string name="approval_note_does_recover_same_code">इस डिवाइस को इसी रिकवरी कोड से एक्सेस मिला था, इसलिए अस्वीकार करने से यह रिकवरी नहीं रुकती। उसके बाद नए डिवाइस को किसी व्यवस्थापक के हस्ताक्षर की भी ज़रूरत होगी। कोई दूसरा मालिक इसे रोक सकता है।</string>
+    <string name="approval_note_does_recover_same_code">इस डिवाइस को इस व्यक्ति के एक रिकवरी कोड से एक्सेस मिला था, इसलिए अस्वीकार करने से यह रिकवरी नहीं रुकती। उसके बाद नए डिवाइस को किसी व्यवस्थापक के हस्ताक्षर की भी ज़रूरत होगी। कोई दूसरा मालिक इसे रोक सकता है, या इसी व्यक्ति का ऐसा डिवाइस जिसे किसी और तरीके से एक्सेस मिला हो।</string>
     <string name="approval_note_does_recover_signed">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या व्यवस्थापक इसे न रोके।</string>
     <string name="approval_note_does_replace_commits">यह push उन कमिट को बदल देता है जो अभी Git सर्वर पर हैं।</string>
     <string name="approval_note_does_schedule">प्रोग्राम इन समयों पर, यहाँ बताई गई सीमाओं में, आपसे पूछे बिना चलता है, जब तक वह बदले नहीं।</string>
@@ -1102,7 +1102,7 @@
     <string name="bot_harnesses_key_fingerprint">SHA-256 फ़िंगरप्रिंट</string>
     <string name="bot_harnesses_key_registered">SSH कुंजी पंजीकृत हुई</string>
     <string name="bot_harnesses_key_review">SSH कुंजी की जाँच करें</string>
-    <string name="bot_harnesses_key_scope">दूरस्थ परिवेशों से आउटगोइंग कनेक्शन के लिए। पंजीकरण से दूसरे डिवाइस का ऐक्सेस नहीं मिलता।</string>
+    <string name="bot_harnesses_key_scope">दूरस्थ परिवेशों से आउटगोइंग कनेक्शन के लिए। पंजीकरण से दूसरे डिवाइस का एक्सेस नहीं मिलता।</string>
     <string name="bot_harnesses_no_match">कोई मिलता-जुलता हार्नेस नहीं।</string>
     <string name="bot_harnesses_not_ready">तैयार नहीं</string>
     <string name="bot_harnesses_ready">तैयार</string>
@@ -1455,7 +1455,7 @@
     <string name="bridge_port_map">पोर्ट मैपिंग</string>
     <string name="bridge_publish_unavailable">प्रकाशित करने की सहमति की पुष्टि नहीं हो सकी</string>
     <string name="bridge_reachable">पहुँच योग्य</string>
-    <string name="bridge_request_unavailable">इस एंडपॉइंट के लिए ऐक्सेस अनुरोध उपलब्ध नहीं हैं।</string>
+    <string name="bridge_request_unavailable">इस एंडपॉइंट के लिए एक्सेस अनुरोध उपलब्ध नहीं हैं।</string>
     <string name="bridge_rule_add">यह नियम जोड़ें</string>
     <string name="bridge_rule_added">नियम जोड़ा गया।</string>
     <string name="bridge_rule_none">कोई एक नियम इसे नहीं खोलेगा।</string>
@@ -1796,7 +1796,7 @@
     <string name="burner_mail_pauses_locked">ऐप लॉक रहने तक मेल रुका रहता है।</string>
     <string name="burner_mail_starts_at">मेल %1$s से आएगा। तब तक भेजने वाले फिर कोशिश करते हैं।</string>
     <string name="burner_mail_tools">ईमेल टूल</string>
-    <string name="burner_mail_tools_checking_access">ईमेल टूल का ऐक्सेस जाँचा जा रहा है</string>
+    <string name="burner_mail_tools_checking_access">ईमेल टूल का एक्सेस जाँचा जा रहा है</string>
     <string name="burner_mail_tools_events">मेल से इवेंट जोड़ें</string>
     <string name="burner_mail_tools_unsubscribe">एक टैप में सदस्यता छोड़ें</string>
     <string name="burner_mail_turn_off_here">इस डिवाइस पर मेल बंद करें?</string>
@@ -2147,7 +2147,7 @@
     <string name="cloud_delete_ask">यह मशीन हटाएँ?</string>
     <string name="cloud_delete_made">जो बनाया गया उसे हटाएँ</string>
     <string name="cloud_delete_means">इससे आपके क्लाउड में मशीन और उसकी डिस्क हट जाती है। इसे वापस नहीं लाया जा सकता।</string>
-    <string name="cloud_delete_store_too">स्टोर भी हटाएँ</string>
+    <string name="cloud_delete_store_too">स्टोरेज भी हटाएँ</string>
     <string name="cloud_deleted_in_console">मैं इसे क्लाउड के कंसोल में पहले ही हटा चुका/चुकी हूँ</string>
     <string name="cloud_disk">डिस्क</string>
     <string name="cloud_error_access_removed">%1$s में इस डिवाइस की पहुँच हटा दी गई है। इसे फिर से प्रबंधित करने के लिए यहाँ साइन इन करें।</string>
@@ -2158,7 +2158,7 @@
     <string name="cloud_error_holds_store">आपके नेटवर्क का स्टोरेज इसी पर है। पहले उसे ले जाएँ।</string>
     <string name="cloud_error_no_browser">साइन इन के लिए ब्राउज़र चाहिए और इस डिवाइस पर कोई नहीं है।</string>
     <string name="cloud_error_not_offered">यह वहाँ आपके नेटवर्क के लिए उपलब्ध नहीं है।</string>
-    <string name="cloud_error_revoke_first">हटाने से पहले इस डिवाइस को डिवाइस में निरस्त करें।</string>
+    <string name="cloud_error_revoke_first">हटाने से पहले “डिवाइस” में इस डिवाइस को निरस्त करें।</string>
     <string name="cloud_error_sign_in">इसे प्रबंधित करने के लिए यह डिवाइस साइन इन नहीं है।</string>
     <string name="cloud_google_asks">Google पूछेगा कि क्या यह ऐप आपका Google Cloud प्रबंधित कर सकता है। ऐप इसका उपयोग केवल इस डिवाइस पर, केवल सेटअप पूरा होने तक करता है और कुछ भी नहीं रखता। उसके बाद ऐप के पास केवल एक सीमित कुंजी रहती है, जिससे वह अपने सेट किए हुए को शुरू, बंद, आकार बदल या हटा सकता है।</string>
     <string name="cloud_google_bills">Google Cloud आपसे सीधे, अपनी कीमतों पर बिल लेता है। URnetwork से होकर कुछ नहीं जाता।</string>
@@ -2304,7 +2304,7 @@
     <string name="compute_pay_check">फिर से जाँचें</string>
     <string name="compute_pay_check_failed">अभी जाँच नहीं हो सकी। थोड़ी देर में फिर कोशिश करें।</string>
     <string name="compute_pay_close_page">अगर आपके ब्राउज़र में भुगतान पेज अब भी खुला है, तो उसे बंद कर दें। वहाँ किए गए भुगतान का शुल्क अलग से लिया जाएगा।</string>
-    <string name="compute_pay_credit_came">शेष राशि में क्रेडिट जुड़ गया।</string>
+    <string name="compute_pay_credit_came">बैलेंस में क्रेडिट जुड़ गया।</string>
     <string name="compute_pay_daily_limit">यह नेटवर्क आज और क्रेडिट नहीं जोड़ सकता। कल फिर कोशिश करें।</string>
     <string name="compute_pay_failed">भुगतान सेवा ने जवाब नहीं दिया। फिर कोशिश करें।</string>
     <string name="compute_pay_guest">साइन इन जोड़ें, ताकि आप जो खरीदें उस तक फिर पहुंच सकें।</string>
@@ -2357,7 +2357,7 @@
     <string name="compute_redeem_redeemed_recently">इस नेटवर्क ने हाल ही में एक कोड रिडीम किया है। बाद में फिर कोशिश करें।</string>
     <string name="compute_redeemed">%1$s जोड़ा गया। यह %2$s को समाप्त होगा।</string>
     <string name="compute_refunded">%1$s रिफ़ंड के बाद</string>
-    <string name="compute_request_body">कंप्यूट का फ़ैसला आपके नेटवर्क के मालिक और बिलिंग व्यवस्थापक करते हैं। उन्हें आपका नाम, इसकी ज़रूरत किसे है और प्लान दिखता है।</string>
+    <string name="compute_request_body">कंप्यूट का फ़ैसला आपके नेटवर्क के मालिक और बिलिंग व्यवस्थापक करते हैं। उन्हें आपका नाम, इसकी ज़रूरत किस काम के लिए है और प्लान दिखता है।</string>
     <string name="compute_request_failed">अनुरोध नहीं भेजा गया। फिर कोशिश करें।</string>
     <string name="compute_request_from">%1$s ने %2$s माँगा है</string>
     <string name="compute_request_from_member">एक सदस्य ने %1$s माँगा है</string>
@@ -3646,7 +3646,7 @@
     <string name="model_tiers_admin_off_unnamed">किसी व्यवस्थापक ने इसे आपकी टीम के लिए बंद कर दिया है।</string>
     <string name="model_tiers_changed">यह पेज बदल गया है। इसे फिर से पढ़ें।</string>
     <string name="model_tiers_company_harness">आपका कनेक्ट किया हुआ %1$s</string>
-    <string name="model_tiers_company_key">आपकी अपनी प्रोवाइडर कुंजियाँ</string>
+    <string name="model_tiers_company_key">आपकी अपनी प्रदाता कुंजियाँ</string>
     <string name="model_tiers_company_own_cloud">आपका अपना %1$s</string>
     <string name="model_tiers_company_own_device">लोकल मॉडल</string>
     <string name="model_tiers_company_plan">आपका %1$s प्लान</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">निष्क्रिय</string>
     <string name="other_device_key">पंजीकृत कुंजी</string>
     <string name="other_device_keys_removed">इसके साथ हटने वाली कुंजियाँ</string>
-    <string name="other_device_kind_delegation">दी गई अनुमति</string>
+    <string name="other_device_kind_delegation">इसकी दी हुई अनुमति</string>
     <string name="other_device_kind_recovery">रिकवरी साइन-इन</string>
     <string name="other_device_kind_share">साझा फ़ोल्डर</string>
     <string name="other_device_last_held">यह डिवाइस आखिरी बार आपके पास कब था?</string>
@@ -3894,7 +3894,7 @@
     <string name="overrun_calls_unread">कॉल पढ़ी नहीं जा सकीं।</string>
     <string name="overrun_ceiling">डिवाइस की सीमा</string>
     <string name="overrun_changed">प्रदाता बदल गया या चयन सत्यापित नहीं हुआ। फिर जाँचें।</string>
-    <string name="overrun_charged">%1$s ने %2$s लिए। %3$s अतिरिक्त · %4$s</string>
+    <string name="overrun_charged">%1$s ने %2$s लिए। बजट से %3$s ज़्यादा · %4$s</string>
     <string name="overrun_daily">दैनिक बजट</string>
     <string name="overrun_effects">%1$s रोकने पर कॉल चुने गए दूसरे प्रदाताओं पर जाएँगे या रुक जाएँगे।</string>
     <string name="overrun_hardware">सत्यापित हार्डवेयर</string>
@@ -3914,7 +3914,7 @@
     <string name="overrun_resume">फिर उपयोग करें</string>
     <string name="overrun_resume_ask">%1$s का फिर से उपयोग करें?</string>
     <string name="overrun_served">इस्तेमाल %1$s · घोषित %2$s</string>
-    <string name="overrun_since">%1$s · जवाब के बाद %2$d बार अधिक</string>
+    <string name="overrun_since">%1$s · आपके जवाब के बाद बजट %2$d बार पार हुआ</string>
     <string name="overrun_stop">उपयोग रोकें</string>
     <string name="overrun_stop_ask">%1$s का उपयोग बंद करें?</string>
     <string name="overrun_stop_unknown">इसे अभी यहां से रोका नहीं जा सकता: यह डिवाइस नहीं बता सकता कि रोकने से क्या बदलेगा।</string>
@@ -3923,7 +3923,7 @@
     <string name="overrun_title">मॉडल प्रदाता</string>
     <string name="overrun_title_admin">%1$s का शुल्क बजट से अधिक है</string>
     <string name="overrun_title_member">%1$s ने आपका बजट पार किया</string>
-    <string name="overrun_total">पिछले 30 दिन · %1$d बार अधिक · कुल अतिरिक्त %2$s</string>
+    <string name="overrun_total">पिछले 30 दिन · बजट %1$d बार पार हुआ · बजट से कुल %2$s ज़्यादा</string>
     <string name="overrun_unread">प्रदाता पढ़े नहीं जा सके।</string>
     <string name="paid_in_usdc_on_solana">Solana पर USDC में भुगतान।</string>
     <string name="participate">भाग लें</string>
@@ -4092,7 +4092,7 @@
     <string name="post_quantum_no_exits">%1$s में अभी कोई पोस्ट-क्वांटम एग्ज़िट नहीं है</string>
     <string name="post_quantum_no_exits_pick_location">दूसरा स्थान चुनें</string>
     <string name="post_quantum_no_exits_turn_off">पोस्ट-क्वांटम एन्क्रिप्शन बंद करें</string>
-    <string name="private_add_key">स्वीकृति कुंजी जोड़ें</string>
+    <string name="private_add_key">मंज़ूरी की कुंजी जोड़ें</string>
     <string name="private_add_key_confirm">अपनी पहचान की पुष्टि करके अनुरोध स्वीकार करने के लिए इस डिवाइस पर कुंजी जोड़ें?</string>
     <string name="private_address_http">यह पता एन्क्रिप्टेड नहीं है। आप जो लिखेंगे, उसे रास्ते में कोई पढ़ सकता है।</string>
     <string name="private_address_letters">इस पते में ऐसे अक्षर हैं जो दूसरों जैसे दिख सकते हैं। इसे एक-एक अक्षर करके जाँचें।</string>
@@ -4359,7 +4359,7 @@
     <string name="programs_schedule_paused_approval">रुका हुआ: आपकी मंज़ूरी अब इस प्रोग्राम पर लागू नहीं होती, जैसे कि प्रोग्राम बदल जाने के कारण। शेड्यूल खोलें और उसकी फिर से पुष्टि करें।</string>
     <string name="programs_schedule_paused_balance">रुका हुआ: कोई कंप्यूट बैलेंस नहीं बचा है। बैलेंस जोड़ें, फिर शेड्यूल खोलें और उसकी फिर से पुष्टि करें।</string>
     <string name="programs_schedule_paused_budget">रुका हुआ: इस शेड्यूल का बजट खत्म हो गया है। शेड्यूल खोलें, बजट बढ़ाएँ और उसकी फिर से पुष्टि करें।</string>
-    <string name="programs_schedule_paused_model">रुका हुआ: इस प्रोग्राम के AI मॉडल का इस्तेमाल नहीं किया जा सकता। अपना ऐक्सेस, कुंजी या प्लान जाँचें, या कोई दूसरा मॉडल चुनें। फिर शेड्यूल खोलें और उसकी फिर से पुष्टि करें।</string>
+    <string name="programs_schedule_paused_model">रुका हुआ: इस प्रोग्राम के AI मॉडल का इस्तेमाल नहीं किया जा सकता। अपना एक्सेस, कुंजी या प्लान जाँचें, या कोई दूसरा मॉडल चुनें। फिर शेड्यूल खोलें और उसकी फिर से पुष्टि करें।</string>
     <string name="programs_schedule_paused_program">रुका हुआ: यह प्रोग्राम अपनी मौजूदा स्थिति में शुरू नहीं हो सकता। इसके टूल और यह जो माँगता है उसे जाँचें, फिर शेड्यूल खोलें और उसकी फिर से पुष्टि करें।</string>
     <string name="programs_schedule_skipped_busy">%1$s के लिए तय रन छोड़ दिया गया, क्योंकि पिछला रन अभी चल रहा था।</string>
     <string name="programs_schedule_skipped_late">%1$s के लिए तय रन छोड़ दिया गया: इसका डिवाइस बंद या ऑफ़लाइन था, या उस पर URnetwork खुला नहीं था।</string>
@@ -5169,11 +5169,11 @@
     <string name="storage_clash_name">गंतव्य पर यह नाम पहले से है</string>
     <string name="storage_clash_no_admin">यह डिवाइस इसे नहीं ले जा सकता</string>
     <string name="storage_clash_singleton">आपका नेटवर्क इसका एक ही रखता है</string>
-    <string name="storage_clash_skip_means">यह सिर्फ़ %1$s पर रहेगा, जब तक आप इसे वहाँ से न हटाएँ या मिटाएँ</string>
-    <string name="storage_clash_skip_means_here">यह सिर्फ़ इस डिवाइस पर रहेगा, जब तक आप इसे यहाँ से न हटाएँ या मिटाएँ</string>
+    <string name="storage_clash_skip_means">यह सिर्फ़ %1$s पर रहेगा, जब तक आप इसे वहाँ से कहीं और न ले जाएँ या न मिटाएँ</string>
+    <string name="storage_clash_skip_means_here">यह सिर्फ़ इस डिवाइस पर रहेगा, जब तक आप इसे यहाँ से कहीं और न ले जाएँ या न मिटाएँ</string>
     <string name="storage_cloud_vm_memory_aws">AWS उस VM की मेमोरी पढ़ सकता है, किसी भी किराए के सर्वर की तरह, जबकि उसमें स्टोर किया गया डेटा सील रहता है।</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud उस VM की मेमोरी पढ़ सकता है, किसी भी किराए के सर्वर की तरह, जबकि उसमें स्टोर किया गया डेटा सील रहता है।</string>
-    <string name="storage_devices_own">आपका हर डिवाइस अपना स्टोरेज रखता है। एक से दूसरे तक पहुँचने के लिए इन्हें जोड़ें, या सबके लिए एक स्टोरेज रखने को स्टोर इंडेक्सर सेट करें।</string>
+    <string name="storage_devices_own">आपका हर डिवाइस अपना स्टोरेज रखता है। एक से दूसरे तक पहुँचने के लिए इन्हें जोड़ें, या सबके लिए एक स्टोरेज रखने को स्टोरेज इंडेक्सर सेट करें।</string>
     <string name="storage_enclave_cloud_aws">आपका डेटा AWS खाते %1$s में आपकी गोपनीय VM पर है। यह सील है: Amazon इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_cloud_gcp">आपका डेटा Google Cloud प्रोजेक्ट %1$s में आपकी गोपनीय VM पर है। यह सील है: Google इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_provider">आपका डेटा आपके इंडेक्सर एन्क्लेव पर है, %1$s पर उसकी डिस्क में। यह सील है: %1$s इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
@@ -5192,7 +5192,7 @@
     <string name="storage_hosted">होस्टेड स्टोरेज</string>
     <string name="storage_hosted_line">कंप्यूट प्लान और Team आपके स्टोरेज की एक होस्टेड कॉपी रखते हैं, जो इस तरह एन्क्रिप्टेड है कि सिर्फ़ आपके डिवाइस उसे पढ़ सकें।</string>
     <string name="storage_included">शामिल %2$s में से %1$s</string>
-    <string name="storage_indexer">स्टोर इंडेक्सर</string>
+    <string name="storage_indexer">स्टोरेज इंडेक्सर</string>
     <string name="storage_kept_shared">दूसरे लोग इसे इस्तेमाल करते हैं, इसलिए यह यहीं रहेगा।</string>
     <string name="storage_kept_unread">इसे अभी पढ़ा नहीं जा सकता, इसलिए यह यहीं रहेगा। बाद में दोबारा कोशिश करें।</string>
     <string name="storage_key_no_device">हमें आपके किसी दूसरे डिवाइस की जानकारी नहीं है जिसके पास आपके निजी स्टोरेज की कुंजी हो। अपने दूसरे डिवाइस खोलें: हो सकता है कि उनमें से किसी के पास वह अब भी हो।</string>
@@ -5289,7 +5289,7 @@
     <string name="storage_move_removed_remove">इसे हटाएँ</string>
     <string name="storage_move_removed_title">%1$s अब भी आपके नेटवर्क में है</string>
     <string name="storage_move_room">वहाँ जगह</string>
-    <string name="storage_move_settings">नेटवर्क की सेटिंग उस व्यक्ति का इंतज़ार कर रही है जो उन्हें बदल सकता है। बाकी उनके बिना जाता है।</string>
+    <string name="storage_move_settings">नेटवर्क की सेटिंग उस व्यक्ति का इंतज़ार कर रही हैं जो उन्हें बदल सकता है। बाकी उनके बिना जाता है।</string>
     <string name="storage_move_size">आकार</string>
     <string name="storage_move_still_works">जो अभी नहीं ले जाया गया, वह इस डिवाइस पर रहेगा और पहले की तरह काम करेगा।</string>
     <string name="storage_move_still_works_there">जो अभी नहीं ले जाया गया, वह %1$s पर रहेगा और पहले की तरह काम करेगा।</string>
@@ -5297,12 +5297,12 @@
     <string name="storage_move_stopped_there">ले जाना %1$s पर रुक गया। आगे बढ़ने के लिए वहाँ URnetwork खोलें।</string>
     <string name="storage_move_support">सहायता से संपर्क करें</string>
     <string name="storage_move_support_text">मेरा स्टोरेज URnetwork पर ले जाना %1$s पर रुक गया। कारण: %2$s</string>
-    <string name="storage_move_switch">यह डिवाइस बदल रहा है, जिसमें करीब एक मिनट लगता है। आप सब कुछ पढ़ सकते हैं। अभी जो लिखेंगे वह यहाँ सहेजा जाएगा और बाद में भेजा जाएगा।</string>
+    <string name="storage_move_switch">यह डिवाइस नए स्टोरेज पर जा रहा है, जिसमें करीब एक मिनट लगता है। आप सब कुछ पढ़ सकते हैं। अभी जो लिखेंगे वह यहाँ सहेजा जाएगा और बाद में भेजा जाएगा।</string>
     <string name="storage_move_title">स्टोरेज ले जाएँ</string>
     <string name="storage_move_to_here">%1$s से इस डिवाइस पर</string>
     <string name="storage_move_to_urnetwork">URnetwork पर ले जाएँ</string>
     <string name="storage_move_together">आपके सत्र, एजेंट और मेल एक साथ लाए जा रहे हैं</string>
-    <string name="storage_move_trash">ये अब भी इस डिवाइस के ट्रैश में हैं और डिवाइस बदलने के बाद वापस नहीं लाए जा सकते: %1$s। जो रखना चाहते हैं, उसे अभी वापस लाएँ।</string>
+    <string name="storage_move_trash">ये अब भी इस डिवाइस के ट्रैश में हैं और डिवाइस के नए स्टोरेज पर जाने के बाद वापस नहीं लाए जा सकते: %1$s। जो रखना चाहते हैं, उसे अभी वापस लाएँ।</string>
     <string name="storage_move_unpaid">आपकी सेटिंग और डिवाइस की सूची अब URnetwork के पास हैं। जब तक आप Team का भुगतान नहीं करते, आपके मेल, सत्र और फ़ाइलें इस डिवाइस पर रहेंगी। सब कुछ पहले की तरह काम करता है।</string>
     <string name="storage_move_unpaid_action">भुगतान पर जाएँ</string>
     <string name="storage_move_unpaid_there">आपकी सेटिंग और डिवाइस की सूची अब URnetwork के पास हैं। जब तक आप Team का भुगतान नहीं करते, आपके मेल, सत्र और फ़ाइलें %1$s पर रहेंगी। सब कुछ पहले की तरह काम करता है।</string>
@@ -5315,8 +5315,8 @@
     <string name="storage_move_wait_room">यह डिवाइस लगभग भर गया है। थोड़ी जगह खाली करें, फिर काम आगे बढ़ेगा।</string>
     <string name="storage_move_wait_room_there">%1$s लगभग भर गया है। वहाँ थोड़ी जगह खाली करें, फिर काम आगे बढ़ेगा।</string>
     <string name="storage_move_wait_server">URnetwork अभी जवाब नहीं दे रहा। यह अपने-आप फिर कोशिश करेगा।</string>
-    <string name="storage_move_wait_session">यह सत्र रुकने या पूरा होने पर यह डिवाइस बदल जाएगा: %1$s</string>
-    <string name="storage_move_wait_session_more">ये सत्र रुकने या पूरे होने पर यह डिवाइस बदल जाएगा: %1$s और %2$d अन्य</string>
+    <string name="storage_move_wait_session">यह सत्र रुकने या पूरा होने पर यह डिवाइस नए स्टोरेज पर चला जाएगा: %1$s</string>
+    <string name="storage_move_wait_session_more">ये सत्र रुकने या पूरे होने पर यह डिवाइस नए स्टोरेज पर चला जाएगा: %1$s और %2$d अन्य</string>
     <string name="storage_move_wait_unmetered">Wi-Fi का इंतज़ार है, ताकि आपका मोबाइल डेटा खर्च न हो। भेजना बाकी: %1$s।</string>
     <string name="storage_move_where">कहाँ</string>
     <string name="storage_move_which">कौन सा</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">क्या इसे वापस लाना छोड़ना है?</string>
     <string name="storage_restore_giving_up">जो वापस लाया गया था, उसे हटाया जा रहा है</string>
     <string name="storage_restore_in_use_app">इस डिवाइस पर पहले से स्टोरेज है, या किसी दूसरे प्रोग्राम ने उसे खोल रखा है। कुछ नहीं बदला।</string>
-    <string name="storage_restore_indexer_app">यह एक्सपोर्ट एक स्टोर इंडेक्सर का है। इसे इस डिवाइस पर वापस नहीं लाया जा सकता।</string>
+    <string name="storage_restore_indexer_app">यह एक्सपोर्ट एक स्टोरेज इंडेक्सर का है। इसे इस डिवाइस पर वापस नहीं लाया जा सकता।</string>
     <string name="storage_restore_known_app">यह डिवाइस इस एक्सपोर्ट में पहले से है, इसलिए इसे यहाँ वापस नहीं लाया जा सकता।</string>
     <string name="storage_restore_lapsed">इस अनुरोध का समय निकल गया। फिर से अनुरोध करने के लिए अपने 12 शब्द डालें। तीन दिन नए सिरे से शुरू होंगे।</string>
     <string name="storage_restore_made">यह एक्सपोर्ट %1$s को बना था। इससे नया सब कुछ चला जाएगा।</string>
@@ -5724,7 +5724,7 @@
     <string name="team_plan_on_web">और सीटें ur.io पर मिलती हैं।</string>
     <string name="team_plan_other_team">आप पहले ही एक दूसरे नेटवर्क को टीम बना चुके हैं। एक व्यक्ति यह एक बार कर सकता है।</string>
     <string name="team_plan_payment_due">पिछला भुगतान नहीं हो पाया। सीटें बदलने के लिए भुगतान का तरीका अपडेट करें।</string>
-    <string name="team_plan_pro_beside">आपका UR Pro जारी रहता है और उसका पैसा नहीं घटता। Team प्लान चालू होने पर इसे खत्म करें, वरना आप दोनों के लिए भुगतान करेंगे।</string>
+    <string name="team_plan_pro_beside">आपका UR Pro जारी रहता है और उसकी रकम Team के भुगतान से नहीं घटाई जाती। Team प्लान चालू होने पर इसे खत्म करें, वरना आप दोनों के लिए भुगतान करेंगे।</string>
     <string name="team_plan_pro_ends">आपका UR Pro खत्म हो जाता है। उसका बचा हुआ समय, %1$s, आपके अगले Team बिल से घटाया जाता है।</string>
     <string name="team_plan_pro_ends_no_amount">आपका UR Pro खत्म हो जाता है। उसका बचा हुआ समय आपके अगले Team बिल से घटाया जाता है।</string>
     <string name="team_plan_pro_goes_on">आपके UR Pro का बचा हुआ समय, %1$s, आपके अगले Team बिल से घटाया जाता है। जब तक आप इसे Apple सदस्यताओं में खत्म नहीं करते, Apple इसका शुल्क लेता रहता है।</string>
@@ -5748,9 +5748,9 @@
     <string name="team_remove">टीम से हटाएँ</string>
     <string name="team_remove_agents">टीम में बने रहने वाले एजेंट</string>
     <string name="team_remove_devices">पहुँच खोने वाले डिवाइस</string>
-    <string name="team_remove_effect">उनके सभी डिवाइस पर इस टीम की पहुँच खत्म हो जाएगी। उनका अपना अकाउंट बना रहेगा।</string>
+    <string name="team_remove_effect">उनके सभी डिवाइस पर इस टीम तक उनकी पहुँच खत्म हो जाएगी। उनका अपना अकाउंट बना रहेगा।</string>
     <string name="team_remove_invites">उनके भेजे या पाए हुए खुले निमंत्रण भी खत्म हो जाएँगे।</string>
-    <string name="team_remove_key_admits">ऑथ कुंजी की कॉपी, कुंजी की समय-सीमा खत्म होने तक डिवाइस जोड़ सकती है।</string>
+    <string name="team_remove_key_admits">प्रमाणीकरण कुंजी की कॉपी, कुंजी की समय-सीमा खत्म होने तक डिवाइस जोड़ सकती है।</string>
     <string name="team_remove_pending">इस डिवाइस पर हस्ताक्षर हो गए। आपके ऑनलाइन होते ही लागू होगा।</string>
     <string name="team_remove_projects">नई कुंजी पाने वाले प्रोजेक्ट</string>
     <string name="team_removed">हटा दिया गया। उनकी पहुँच खत्म हो गई।</string>
@@ -6021,7 +6021,7 @@
     <string name="team_sign_owner_needed">इस पर किसी मालिक को भी हस्ताक्षर करने होंगे।</string>
     <string name="team_sign_pending">इस डिवाइस पर हस्ताक्षर हो गए। हम यह पक्का नहीं कर पाए कि यह पहुँचा, इसलिए आपके ऑनलाइन होते ही इसे फिर से भेजा जाएगा।</string>
     <string name="team_sign_superseded">एक नया बदलाव इंतज़ार कर रहा है। इसके बजाय उस पर हस्ताक्षर करें।</string>
-    <string name="team_sign_waits">आपने इस पर हस्ताक्षर कर दिए। काफ़ी दूसरे व्यवस्थापकों के हस्ताक्षर होने पर यह लागू होगा।</string>
+    <string name="team_sign_waits">आपने इस पर हस्ताक्षर कर दिए। पर्याप्त संख्या में दूसरे व्यवस्थापकों के भी हस्ताक्षर करने पर यह लागू होगा।</string>
     <string name="team_standing">यह नेटवर्क अब एक टीम है। इसके लोग और सेटिंग्स देखने के लिए फिर से साइन इन करें।</string>
     <string name="team_storage_first">टीम की सेटिंग, मेल, सत्र और फ़ाइलें URnetwork के पास रहती हैं। आपकी अभी आपके अपने डिवाइस पर हैं। पहले आपकी सेटिंग ले जाई जाती हैं, और उनके पहुँचने से पहले आपको कुछ नहीं देना है।</string>
     <string name="team_storage_included">शामिल स्टोरेज: %1$s</string>

@@ -522,8 +522,8 @@
     <string name="approval_note_does_attached_task">کل کار به نشستی روی آن دستگاه می‌رود. با طرح شما و مجوزهای آن دستگاه اجرا می‌شود.</string>
     <string name="approval_note_does_call_service">این با حساب شما به سرویسی می‌رود که وصل کرده‌اید.</string>
     <string name="approval_note_does_create_address">با تأیید، این نشانی ساخته می‌شود.</string>
-    <string name="approval_note_does_create_enclave">این یک دستگاه خصوصی در فضای ابری می‌سازد.</string>
-    <string name="approval_note_does_delete_enclave">دستگاه با هر چه در آن است نابود و تنظیماتش پاک می‌شود.</string>
+    <string name="approval_note_does_create_enclave">این یک ماشین خصوصی در فضای ابری می‌سازد.</string>
+    <string name="approval_note_does_delete_enclave">ماشین با هر چه در آن است نابود و تنظیماتش پاک می‌شود.</string>
     <string name="approval_note_does_delete_record">همهٔ رکوردهایی را که این نام و نوع را دارند حذف می‌کند.</string>
     <string name="approval_note_does_delete_ref">این push یک شاخه یا برچسب را روی سرور Git حذف می‌کند.</string>
     <string name="approval_note_does_finish_work">با تأیید، این کار طبق برنامهٔ اینجا ادغام و فرستاده می‌شود.</string>
@@ -555,7 +555,7 @@
     <string name="approval_note_does_recover_from">دستگاه از این زمان می‌تواند دسترسی پیدا کند: %1$s.</string>
     <string name="approval_note_does_recover_mine">کسی از کد بازیابی شما استفاده کرده است. اگر شما نبوده‌اید، باید پیش از آنکه دستگاه دسترسی پیدا کند جلوی آن گرفته شود.</string>
     <string name="approval_note_does_recover_owner">دستگاه جدید سه روز پس از آغاز بازیابی دسترسی پیدا می‌کند، مگر اینکه یک مالک یا دستگاه دیگری از همین شخص جلوی آن را بگیرد.</string>
-    <string name="approval_note_does_recover_same_code">این دستگاه با همین کد بازیابی دسترسی پیدا کرده است، پس رد کردن این بازیابی را متوقف نمی‌کند. دستگاه جدید پس از آن به امضای یک مدیر هم نیاز دارد. مالک دیگری می‌تواند آن را متوقف کند.</string>
+    <string name="approval_note_does_recover_same_code">این دستگاه با یکی از کدهای بازیابی این شخص دسترسی پیدا کرده است، پس رد کردن این بازیابی را متوقف نمی‌کند. دستگاه جدید پس از آن به امضای یک مدیر هم نیاز دارد. مالک دیگری یا دستگاهی از همین شخص که به روش دیگری دسترسی پیدا کرده است می‌تواند آن را متوقف کند.</string>
     <string name="approval_note_does_recover_signed">دستگاه جدید وقتی دسترسی پیدا می‌کند که سه روز گذشته باشد و مدیران کافی امضا کرده باشند، مگر اینکه یک مالک یا مدیر جلوی آن را بگیرد.</string>
     <string name="approval_note_does_replace_commits">این push کامیت‌هایی را که اکنون روی سرور Git هستند جایگزین می‌کند.</string>
     <string name="approval_note_does_schedule">برنامه در این زمان‌ها بدون پرسش از شما و در محدودهٔ ذکرشده اجرا می‌شود، تا وقتی تغییر کند.</string>
@@ -1733,7 +1733,7 @@
     <string name="burner_indexer_keeper">نگهبان</string>
     <string name="burner_indexer_keeper_line">دستگاهی همیشه‌روشن از شما که اگر ماشین این نمایه‌ساز از دست برود، دوباره راه‌اندازی‌اش می‌کند.</string>
     <string name="burner_indexer_keeper_refused">آن دستگاه نمی‌تواند نگهبان باشد.</string>
-    <string name="burner_indexer_lost">متوقف‌شده: دستگاه آن از دست رفت</string>
+    <string name="burner_indexer_lost">متوقف‌شده: ماشین آن از دست رفت</string>
     <string name="burner_indexer_mail_allow">اجازه بدهید ایمیل شما را بخواند</string>
     <string name="burner_indexer_mail_allow_line">آن‌گاه می‌تواند همه‌چیز را در صندوق ایمیل شما بخواند و جستجو کند، اکنون و بعداً.</string>
     <string name="burner_indexer_mail_stop">دیگر ایمیل شما را نخواند</string>
@@ -2063,9 +2063,9 @@
     <string name="burner_trash_clock_device">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: ساعت %1$s جلو است. آن را در همان دستگاه روی زمان درست تنظیم کنید.</string>
     <string name="burner_trash_clock_other">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: ساعت دستگاه دیگر شما جلو است. آن را در همان دستگاه روی زمان درست تنظیم کنید.</string>
     <string name="burner_trash_failed">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: پاک‌کردنشان ناموفق بود. برنامه هر چند دقیقه دوباره تلاش می‌کند.</string>
-    <string name="burner_trash_offline">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: این دستگاه به ما نرسیده است. آن را به اینترنت وصل کنید.</string>
-    <string name="burner_trash_offline_device">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: %1$s به ما نرسیده است. آن را به اینترنت وصل کنید.</string>
-    <string name="burner_trash_offline_other">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: دستگاه دیگر شما به ما نرسیده است. آن را به اینترنت وصل کنید.</string>
+    <string name="burner_trash_offline">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: این دستگاه نتوانسته است با ما ارتباط برقرار کند. آن را به اینترنت وصل کنید.</string>
+    <string name="burner_trash_offline_device">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: %1$s نتوانسته است با ما ارتباط برقرار کند. آن را به اینترنت وصل کنید.</string>
+    <string name="burner_trash_offline_other">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: دستگاه دیگر شما نتوانسته است با ما ارتباط برقرار کند. آن را به اینترنت وصل کنید.</string>
     <string name="burner_trash_queued">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: تغییری در ایمیل شما هنوز ذخیره نشده است. همهٔ دستگاه‌هایتان را آنلاین کنید.</string>
     <string name="burner_trash_unreadable">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: بخشی از ایمیل شما خوانده نمی‌شود. برنامه را در همهٔ دستگاه‌هایتان به‌روز کنید.</string>
     <string name="burner_unavailable">ایمیل اکنون در دسترس نیست.</string>
@@ -2147,7 +2147,7 @@
     <string name="cloud_delete_ask">این ماشین حذف شود؟</string>
     <string name="cloud_delete_made">حذف آنچه ساخته شد</string>
     <string name="cloud_delete_means">این کار ماشین و دیسک آن را در ابر شما حذف می‌کند. قابل بازگشت نیست.</string>
-    <string name="cloud_delete_store_too">حذف مخزن هم</string>
+    <string name="cloud_delete_store_too">فضای ذخیره‌سازی هم حذف شود</string>
     <string name="cloud_deleted_in_console">آن را قبلاً در کنسول ابر حذف کرده‌ام</string>
     <string name="cloud_disk">دیسک</string>
     <string name="cloud_error_access_removed">دسترسی این دستگاه در %1$s حذف شده است. برای مدیریت دوباره، اینجا وارد شوید.</string>
@@ -2621,9 +2621,9 @@
     <string name="delete_account_effect">دسترسی به حساب، عضویت در همهٔ تیم‌ها و شبکهٔ شخصی خود را در صورت وجود از دست می‌دهید. تیم‌ها باقی می‌مانند.</string>
     <string name="delete_account_last_owner">پیش از حذف حساب، %1$s (%2$s) را باز کنید و عضو دیگری را مالک کنید.</string>
     <string name="delete_account_save_first">اول آنچه را می‌خواهید نگه دارید ذخیره کنید. نسخهٔ برون‌بری‌شده رمزگذاری‌شده می‌ماند و پس از حذف حساب هیچ‌چیز نمی‌تواند آن را باز کند.</string>
-    <string name="delete_account_storage_either">اگر شبکهٔ شخصی شما ایمیل، اطلاعات ورود ذخیره‌شده، نشست ربات یا فایل دارد، آن‌ها را برای همیشه از دست می‌دهید: آنچه URnetwork ذخیره کرده و آنچه روی این دستگاه است حذف می‌شود و برنامه دیگر نمی‌تواند آنچه را روی دستگاه‌های دیگرتان است باز کند.</string>
-    <string name="delete_account_storage_hosted">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های ربات و فایل‌های شما در URnetwork برای همیشه حذف می‌شوند. هیچ‌کس نمی‌تواند آن‌ها را برگرداند.</string>
-    <string name="delete_account_storage_own_devices">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های ربات و فایل‌های شما روی دستگاه‌های خودتان است و URnetwork نسخه‌ای از آن‌ها ندارد. حذف حساب آن‌ها را برای همیشه از این دستگاه پاک می‌کند. روی دستگاه‌های دیگرتان می‌مانند تا آنجا پاکشان کنید، اما برنامه دیگر نمی‌تواند بازشان کند.</string>
+    <string name="delete_account_storage_either">اگر شبکهٔ شخصی شما ایمیل، اطلاعات ورود ذخیره‌شده، نشست Bot یا فایل دارد، آن‌ها را برای همیشه از دست می‌دهید: آنچه URnetwork ذخیره کرده و آنچه روی این دستگاه است حذف می‌شود و برنامه دیگر نمی‌تواند آنچه را روی دستگاه‌های دیگرتان است باز کند.</string>
+    <string name="delete_account_storage_hosted">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های Bot و فایل‌های شما در URnetwork برای همیشه حذف می‌شوند. هیچ‌کس نمی‌تواند آن‌ها را برگرداند.</string>
+    <string name="delete_account_storage_own_devices">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های Bot و فایل‌های شما روی دستگاه‌های خودتان است و URnetwork نسخه‌ای از آن‌ها ندارد. حذف حساب آن‌ها را برای همیشه از این دستگاه پاک می‌کند. روی دستگاه‌های دیگرتان می‌مانند تا آنجا پاکشان کنید، اما برنامه دیگر نمی‌تواند بازشان کند.</string>
     <string name="delete_account_subscription_app_store">اشتراک App Store شما در %1$s تمدید می‌شود.</string>
     <string name="delete_account_subscription_cancelled">حذف حساب این اشتراک را لغو می‌کند و زمان باقی‌ماندهٔ آن از بین می‌رود.</string>
     <string name="delete_account_subscription_google_play">اشتراک Google Play شما در %1$s تمدید می‌شود.</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">غیرفعال</string>
     <string name="other_device_key">کلید ثبت‌شده</string>
     <string name="other_device_keys_removed">کلیدهایی که همراه آن حذف می‌شوند</string>
-    <string name="other_device_kind_delegation">اجازه داده‌شده</string>
+    <string name="other_device_kind_delegation">اجازه‌ای که داده است</string>
     <string name="other_device_kind_recovery">ورود بازیابی</string>
     <string name="other_device_kind_share">پوشه مشترک</string>
     <string name="other_device_last_held">آخرین بار چه زمانی این دستگاه در اختیار شما بود؟</string>
@@ -3894,7 +3894,7 @@
     <string name="overrun_calls_unread">فراخوانی‌ها خوانده نشدند.</string>
     <string name="overrun_ceiling">سقف دستگاه</string>
     <string name="overrun_changed">ارائه‌دهنده تغییر کرده یا انتخاب تأیید نشد. دوباره بررسی کنید.</string>
-    <string name="overrun_charged">هزینهٔ %1$s برابر %2$s. اضافه %3$s، %4$s</string>
+    <string name="overrun_charged">هزینهٔ %1$s برابر %2$s. %3$s بیش از بودجه، %4$s</string>
     <string name="overrun_daily">بودجهٔ روزانه</string>
     <string name="overrun_effects">با توقف %1$s درخواست‌ها به گزینه‌های دیگر شما منتقل یا متوقف می‌شوند.</string>
     <string name="overrun_hardware">سخت‌افزار تأییدشده</string>
@@ -3905,7 +3905,7 @@
     <string name="overrun_moves">%1$s به %2$s می‌رود</string>
     <string name="overrun_never">هرگز بیش از بودجه هزینه نگرفته</string>
     <string name="overrun_none">هیچ ارائه‌دهنده‌ای متوقف یا موقتاً متوقف نیست.</string>
-    <string name="overrun_notice">درخواست %1$s، ماندهٔ %2$s برابر %3$s بود.</string>
+    <string name="overrun_notice">فراخوانی %1$s، ماندهٔ %2$s برابر %3$s بود.</string>
     <string name="overrun_pause_title">%1$s برای شبکهٔ شما متوقف شده</string>
     <string name="overrun_paused">پس از دو بار عبور از بودجه پیش از پاسخ متوقف شد</string>
     <string name="overrun_policy">سیاست</string>
@@ -3914,7 +3914,7 @@
     <string name="overrun_resume">استفادهٔ دوباره</string>
     <string name="overrun_resume_ask">دوباره از %1$s استفاده شود؟</string>
     <string name="overrun_served">اجرا %1$s، اعلام %2$s</string>
-    <string name="overrun_since">%1$s، %2$d بار عبور پس از پاسخ</string>
+    <string name="overrun_since">%1$s، %2$d بار عبور از بودجه پس از پاسخ شما</string>
     <string name="overrun_stop">توقف استفاده</string>
     <string name="overrun_stop_ask">استفاده از %1$s متوقف شود؟</string>
     <string name="overrun_stop_unknown">اکنون از اینجا نمی‌توان آن را متوقف کرد: این دستگاه نمی‌تواند بگوید توقف چه چیزی را تغییر می‌دهد.</string>
@@ -3923,7 +3923,7 @@
     <string name="overrun_title">ارائه‌دهندگان مدل</string>
     <string name="overrun_title_admin">هزینهٔ %1$s از بودجه گذشت</string>
     <string name="overrun_title_member">هزینهٔ %1$s از بودجهٔ شما گذشت</string>
-    <string name="overrun_total">سی روز گذشته، %1$d بار عبور، جمع اضافه %2$s</string>
+    <string name="overrun_total">سی روز گذشته، %1$d بار عبور از بودجه، جمع مبلغ اضافه %2$s</string>
     <string name="overrun_unread">ارائه‌دهندگان خوانده نشدند.</string>
     <string name="paid_in_usdc_on_solana">پرداخت با USDC روی Solana.</string>
     <string name="participate">مشارکت</string>
@@ -5169,8 +5169,8 @@
     <string name="storage_clash_name">این نام در مقصد هست</string>
     <string name="storage_clash_no_admin">این دستگاه اجازهٔ انتقال آن را ندارد</string>
     <string name="storage_clash_singleton">شبکهٔ شما فقط یکی از این را نگه می‌دارد</string>
-    <string name="storage_clash_skip_means">تا وقتی آن را آنجا منتقل یا حذف نکنید فقط روی %1$s می‌ماند</string>
-    <string name="storage_clash_skip_means_here">تا وقتی آن را اینجا منتقل یا حذف نکنید فقط روی این دستگاه می‌ماند</string>
+    <string name="storage_clash_skip_means">تا وقتی آن را از آنجا منتقل یا حذف نکنید فقط روی %1$s می‌ماند</string>
+    <string name="storage_clash_skip_means_here">تا وقتی آن را از اینجا منتقل یا حذف نکنید فقط روی این دستگاه می‌ماند</string>
     <string name="storage_cloud_vm_memory_aws">AWS می‌تواند حافظهٔ آن ماشین مجازی را بخواند، مثل هر سرور اجاره‌ای، اما آنچه ذخیره می‌کند مهروموم می‌ماند.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud می‌تواند حافظهٔ آن ماشین مجازی را بخواند، مثل هر سرور اجاره‌ای، اما آنچه ذخیره می‌کند مهروموم می‌ماند.</string>
     <string name="storage_devices_own">هر دستگاه شما ذخیرهٔ خودش را نگه می‌دارد. آن‌ها را جفت کنید تا از یکی به دیگری برسید، یا یک نمایه‌ساز ذخیره راه بیندازید تا همه یک ذخیره داشته باشند.</string>
@@ -5178,7 +5178,7 @@
     <string name="storage_enclave_cloud_gcp">داده‌های شما روی ماشین مجازی محرمانهٔ شما در پروژهٔ Google Cloud %1$s است. مهروموم است: Google اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_enclave_provider">داده‌های شما روی محفظهٔ امن نمایه‌ساز شماست، روی دیسک آن نزد %1$s. مهروموم است: %1$s اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_ends_on">این ذخیره در %1$s پایان می‌یابد مگر آن را منتقل کنید.</string>
-    <string name="storage_export_about">یک رونوشت مهرشده از همهٔ ذخیرهٔ شبکه‌تان در پوشه‌ای که برمی‌گزینید. رمزنگاری‌شده می‌ماند و فقط کلیدهای شبکهٔ شما بازش می‌کنند. فقط تا زمانی می‌توانید آن را بازیابی کنید که ذخیرهٔ شبکه‌تان روی دستگاه‌های خودتان است، نه پس از آنکه روی سرورهای ما باشد.</string>
+    <string name="storage_export_about">یک رونوشت مهرشده از همهٔ فضای ذخیره‌سازی شبکه‌تان در پوشه‌ای که برمی‌گزینید. رمزنگاری‌شده می‌ماند و فقط کلیدهای شبکهٔ شما بازش می‌کنند. فقط تا زمانی می‌توانید آن را بازیابی کنید که فضای ذخیره‌سازی شبکه‌تان روی دستگاه‌های خودتان است، نه پس از آنکه روی سرورهای ما باشد.</string>
     <string name="storage_export_choose">انتخاب پوشه</string>
     <string name="storage_export_copying">در حال رونوشت</string>
     <string name="storage_export_done">برون‌بری شد: %1$s</string>
@@ -5221,7 +5221,7 @@
     <string name="storage_move_ask_title">فضای ذخیره‌سازی این دستگاه هم به URnetwork منتقل شود؟</string>
     <string name="storage_move_blocked_busy">انتقال دیگری هنوز تمام نشده است. ابتدا آن را تمام کنید.</string>
     <string name="storage_move_blocked_device">فقط %1$s می‌تواند آن را منتقل کند. URnetwork را آنجا باز کنید و دوباره Team را انتخاب کنید.</string>
-    <string name="storage_move_blocked_device_pro">فقط %1$s می‌تواند آن را منتقل کند. URnetwork را آنجا باز کنید و در بخش ذخیره‌سازی «%2$s» را انتخاب کنید.</string>
+    <string name="storage_move_blocked_device_pro">فقط %1$s می‌تواند آن را منتقل کند. URnetwork را آنجا باز کنید و در بخش فضای ذخیره‌سازی «%2$s» را انتخاب کنید.</string>
     <string name="storage_move_blocked_let_in">ابتدا %1$s را به شبکهٔ خود راه دهید یا آن را حذف کنید.</string>
     <string name="storage_move_blocked_owner">فقط مالک این شبکه می‌تواند فضای ذخیره‌سازی آن را منتقل کند.</string>
     <string name="storage_move_blocked_refused">URnetwork نمی‌تواند این فضای ذخیره‌سازی را تحویل بگیرد. چیزی از دست نرفته و همان‌جا که هست می‌ماند.</string>
@@ -5254,7 +5254,7 @@
     <string name="storage_move_no_room">در مقصد جای کافی نیست</string>
     <string name="storage_move_none">چیزی برای انتقال نیست</string>
     <string name="storage_move_not_here">این انتقال از این دستگاه انجام نمی‌شود</string>
-    <string name="storage_move_not_on_phone">این گوشی هنوز نمی‌تواند ذخیره‌اش را منتقل کند. روی همین گوشی می‌ماند.</string>
+    <string name="storage_move_not_on_phone">این گوشی هنوز نمی‌تواند فضای ذخیره‌سازی‌اش را منتقل کند. این فضا روی همین گوشی می‌ماند.</string>
     <string name="storage_move_now">انتقال %1$s</string>
     <string name="storage_move_offer_action">انتقال و ادامه</string>
     <string name="storage_move_offer_cost">هزینهٔ بیش از آن از اعتبار شما پرداخت می‌شود: حدود %1$s در ماه.</string>
@@ -5281,8 +5281,8 @@
     <string name="storage_move_offer_title_pro">انتقال فضای ذخیره‌سازی شما به URnetwork</string>
     <string name="storage_move_open_there">URnetwork را روی %1$s باز کنید و تا انتقال کامل فضای ذخیره‌سازی باز نگه دارید.</string>
     <string name="storage_move_pause">مکث</string>
-    <string name="storage_move_pause_session">مکث آن</string>
-    <string name="storage_move_readmit">عامل‌ها و سرورهایی که فقط ذخیرهٔ قبلی می‌پذیرفت باید دوباره پذیرفته شوند.</string>
+    <string name="storage_move_pause_session">مکث</string>
+    <string name="storage_move_readmit">عامل‌ها و سرورهایی که فقط فضای ذخیره‌سازی قبلی می‌پذیرفت باید دوباره پذیرفته شوند.</string>
     <string name="storage_move_reconnect">پس از آن این‌ها را دوباره متصل کنید: %1$s</string>
     <string name="storage_move_removed_body">شما %1$s را روی این دستگاه حذف کرده‌اید، اما هنوز در فهرست شبکهٔ شماست. از شبکهٔ شما هم خارج شود؟</string>
     <string name="storage_move_removed_keep">نگه داشتن در شبکه</string>
@@ -5297,12 +5297,12 @@
     <string name="storage_move_stopped_there">انتقال روی %1$s متوقف شد. برای ادامه، URnetwork را آنجا باز کنید.</string>
     <string name="storage_move_support">تماس با پشتیبانی</string>
     <string name="storage_move_support_text">انتقال فضای ذخیره‌سازی من به URnetwork روی %1$s متوقف شد. دلیل: %2$s</string>
-    <string name="storage_move_switch">این دستگاه در حال تغییر است و حدود یک دقیقه طول می‌کشد. می‌توانید همه‌چیز را بخوانید. آنچه اکنون می‌نویسید اینجا ذخیره و پس از آن ارسال می‌شود.</string>
-    <string name="storage_move_title">انتقال ذخیره</string>
+    <string name="storage_move_switch">این دستگاه در حال رفتن به فضای ذخیره‌سازی جدید است و حدود یک دقیقه طول می‌کشد. می‌توانید همه‌چیز را بخوانید. آنچه اکنون می‌نویسید اینجا ذخیره و پس از آن ارسال می‌شود.</string>
+    <string name="storage_move_title">انتقال فضای ذخیره‌سازی</string>
     <string name="storage_move_to_here">از %1$s به این دستگاه</string>
     <string name="storage_move_to_urnetwork">انتقال به URnetwork</string>
     <string name="storage_move_together">در حال یکی کردن نشست‌ها، عامل‌ها و ایمیل شما</string>
-    <string name="storage_move_trash">این‌ها هنوز در زباله‌دان این دستگاه هستند و پس از تغییر دستگاه قابل بازیابی نیستند: %1$s. آنچه را می‌خواهید نگه دارید همین حالا بازیابی کنید.</string>
+    <string name="storage_move_trash">این‌ها هنوز در زباله‌دان این دستگاه هستند و پس از رفتن دستگاه به فضای ذخیره‌سازی جدید قابل بازیابی نیستند: %1$s. آنچه را می‌خواهید نگه دارید همین حالا بازیابی کنید.</string>
     <string name="storage_move_unpaid">تنظیمات و فهرست دستگاه‌های شما اکنون نزد URnetwork هستند. ایمیل، نشست‌ها و فایل‌های شما تا وقتی هزینهٔ Team را پرداخت نکنید روی این دستگاه می‌مانند. همه‌چیز مثل قبل کار می‌کند.</string>
     <string name="storage_move_unpaid_action">ادامه به پرداخت</string>
     <string name="storage_move_unpaid_there">تنظیمات و فهرست دستگاه‌های شما اکنون نزد URnetwork هستند. ایمیل، نشست‌ها و فایل‌های شما تا وقتی هزینهٔ Team را پرداخت نکنید روی %1$s می‌مانند. همه‌چیز مثل قبل کار می‌کند.</string>
@@ -5315,8 +5315,8 @@
     <string name="storage_move_wait_room">این دستگاه تقریباً پر است. کمی فضا خالی کنید تا انتقال ادامه یابد.</string>
     <string name="storage_move_wait_room_there">%1$s تقریباً پر است. آنجا کمی فضا خالی کنید تا انتقال ادامه یابد.</string>
     <string name="storage_move_wait_server">URnetwork اکنون پاسخ نمی‌دهد. خودکار دوباره تلاش می‌شود.</string>
-    <string name="storage_move_wait_session">این دستگاه وقتی این نشست مکث یا تمام شود تغییر می‌کند: %1$s</string>
-    <string name="storage_move_wait_session_more">این دستگاه وقتی این نشست‌ها مکث یا تمام شوند تغییر می‌کند: %1$s و %2$d مورد دیگر</string>
+    <string name="storage_move_wait_session">وقتی این نشست مکث یا تمام شود، این دستگاه به فضای ذخیره‌سازی جدید می‌رود: %1$s</string>
+    <string name="storage_move_wait_session_more">وقتی این نشست‌ها مکث یا تمام شوند، این دستگاه به فضای ذخیره‌سازی جدید می‌رود: %1$s و %2$d مورد دیگر</string>
     <string name="storage_move_wait_unmetered">در انتظار Wi-Fi تا دادهٔ تلفن همراهتان مصرف نشود. مانده برای ارسال: %1$s.</string>
     <string name="storage_move_where">به کجا</string>
     <string name="storage_move_which">کدام انتقال</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">از این بازیابی دست می‌کشید؟</string>
     <string name="storage_restore_giving_up">آنچه بازیابی شده بود برداشته می‌شود</string>
     <string name="storage_restore_in_use_app">این دستگاه از پیش فضای ذخیره‌سازی دارد، یا برنامهٔ دیگری آن را باز کرده است. چیزی تغییر نکرد.</string>
-    <string name="storage_restore_indexer_app">این برون‌بری از یک نمایه‌ساز ذخیره است و روی این دستگاه بازیابی نمی‌شود.</string>
+    <string name="storage_restore_indexer_app">این برون‌بری از یک نمایه‌ساز فضای ذخیره‌سازی است و روی این دستگاه بازیابی نمی‌شود.</string>
     <string name="storage_restore_known_app">این دستگاه از پیش در این برون‌بری هست، پس اینجا بازیابی نمی‌شود.</string>
     <string name="storage_restore_lapsed">مهلت این درخواست تمام شد. برای درخواست دوباره 12 واژهٔ خود را وارد کنید. سه روز از نو آغاز می‌شود.</string>
     <string name="storage_restore_made">این برون‌بری در %1$s ساخته شده است. هرچه تازه‌تر باشد از دست می‌رود.</string>
@@ -5633,7 +5633,7 @@
     <string name="team_delete_effect">حذف %1$s داده‌های تیم و دسترسی همهٔ اعضا را از بین می‌برد. حساب هر نفر باقی می‌ماند.</string>
     <string name="team_delete_failed">حذف تیم تأیید نشد. پیش از تلاش دوباره، دسترسی خود را بررسی کنید.</string>
     <string name="team_delete_key_warning">با حذف تیم، کلید ذخیره‌نشدهٔ Bittensor آن از این دستگاه پاک می‌شود. URnetwork نمی‌تواند آن را بازیابی کند.</string>
-    <string name="team_delete_storage">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های ربات و فایل‌های تیم در URnetwork برای همیشه حذف می‌شوند. هیچ‌کس نمی‌تواند آن‌ها را برگرداند.</string>
+    <string name="team_delete_storage">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های Bot و فایل‌های تیم در URnetwork برای همیشه حذف می‌شوند. هیچ‌کس نمی‌تواند آن‌ها را برگرداند.</string>
     <string name="team_domain_add">افزودن دامنه</string>
     <string name="team_domain_add_note">سپس رکوردهای DNS آن را در جایی که دامنه را خریده‌اید اضافه می‌کنید.</string>
     <string name="team_domain_failing">رکوردهای DNS نیستند. زمان حذف: %1$s.</string>
@@ -5776,7 +5776,7 @@
     <string name="team_right_policy">تغییر قوانین دسترسی، گروه‌ها، برچسب‌ها، نقش‌ها و DNS</string>
     <string name="team_right_read">دیدن تنظیمات، دستگاه‌ها و گزارش ممیزی تیم</string>
     <string name="team_right_review">بررسی حقوق</string>
-    <string name="team_right_too_few">افراد بسیار کمی در تیم می‌توانند این را امضا کنند.</string>
+    <string name="team_right_too_few">تعداد افرادی که در تیم می‌توانند این را امضا کنند کافی نیست.</string>
     <string name="team_role_change">تغییر نقش</string>
     <string name="team_role_change_done">نقش تغییر کرد.</string>
     <string name="team_role_change_invites">دعوت‌های بازی که فرستاده هم پایان می‌یابد.</string>

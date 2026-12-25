@@ -286,7 +286,7 @@
     <string name="approval_field_device_id">รหัสอุปกรณ์</string>
     <string name="approval_field_disclosure">ข้อมูลเปิดเผยที่คุณยอมรับ</string>
     <string name="approval_field_does_first">ขั้นแรก</string>
-    <string name="approval_field_drafts_cost">ค่าใช้จ่ายเพิ่มเติมต่อการเรียกใช้</string>
+    <string name="approval_field_drafts_cost">ค่าใช้จ่ายเพิ่มเติมต่อการรัน</string>
     <string name="approval_field_drafts_model">โมเดลสำหรับร่าง</string>
     <string name="approval_field_due_after">ครบกำหนดหลังเริ่ม (นาที)</string>
     <string name="approval_field_effect">สิ่งที่จะเปลี่ยน</string>
@@ -401,7 +401,7 @@
     <string name="approval_field_result">ผลลัพธ์</string>
     <string name="approval_field_review_cost">ค่าใช้จ่ายในการตรวจ</string>
     <string name="approval_field_review_cost_most">ค่าตรวจต่อครั้งไม่เกิน</string>
-    <string name="approval_field_review_hold">เงินสำรองสำหรับการตรวจสอบสองครั้งต่อการทำงานหนึ่งรอบ</string>
+    <string name="approval_field_review_hold">เงินสำรองสำหรับการตรวจสอบสองครั้งต่อการรัน</string>
     <string name="approval_field_reviewer">ผู้ตรวจสอบ</string>
     <string name="approval_field_run_budget">งบต่อการรัน</string>
     <string name="approval_field_run_id">รหัสการทำงาน</string>
@@ -555,11 +555,11 @@
     <string name="approval_note_does_recover_from">อุปกรณ์จะเข้าถึงได้ตั้งแต่ %1$s</string>
     <string name="approval_note_does_recover_mine">มีคนใช้รหัสกู้คืนของคุณ หากไม่ใช่คุณ ต้องหยุดการกู้คืนก่อนที่อุปกรณ์จะเข้าถึงได้</string>
     <string name="approval_note_does_recover_owner">อุปกรณ์ใหม่จะเข้าถึงได้สามวันหลังเริ่มการกู้คืน เว้นแต่เจ้าของหรืออุปกรณ์อื่นของบุคคลนี้จะหยุดไว้</string>
-    <string name="approval_note_does_recover_same_code">อุปกรณ์นี้เข้าถึงได้ด้วยรหัสกู้คืนเดียวกัน การปฏิเสธจึงไม่หยุดการกู้คืนนี้ แต่อุปกรณ์ใหม่จะต้องมีลายเซ็นของผู้ดูแลระบบด้วย เจ้าของคนอื่นหยุดการกู้คืนนี้ได้</string>
+    <string name="approval_note_does_recover_same_code">อุปกรณ์นี้เข้าถึงได้ด้วยรหัสกู้คืนรหัสหนึ่งของบุคคลนี้ การปฏิเสธจึงไม่หยุดการกู้คืนนี้ แต่อุปกรณ์ใหม่จะต้องมีลายเซ็นของผู้ดูแลระบบด้วย เจ้าของคนอื่นหยุดการกู้คืนนี้ได้ หรืออุปกรณ์ของบุคคลนี้ที่เข้าถึงได้ด้วยวิธีอื่นก็หยุดได้</string>
     <string name="approval_note_does_recover_signed">อุปกรณ์ใหม่จะเข้าถึงได้เมื่อครบสามวันและมีผู้ดูแลระบบลงนามเพียงพอ เว้นแต่เจ้าของหรือผู้ดูแลระบบจะหยุดไว้</string>
     <string name="approval_note_does_replace_commits">การพุชนี้แทนที่คอมมิตที่เซิร์ฟเวอร์ Git มีอยู่ตอนนี้</string>
     <string name="approval_note_does_schedule">โปรแกรมจะทำงานตามเวลาเหล่านี้โดยไม่ถามคุณ ภายในขอบเขตที่ระบุไว้ที่นี่ จนกว่าจะมีการเปลี่ยนแปลง</string>
-    <string name="approval_note_does_scheduled">กำหนดการของโปรแกรมขอการอนุมัติจากคุณตรงนี้</string>
+    <string name="approval_note_does_scheduled">กำหนดเวลาของโปรแกรมขอการอนุมัติจากคุณตรงนี้</string>
     <string name="approval_note_does_send_device">สิ่งนี้จะส่งไปยังอุปกรณ์ที่ระบุไว้ที่นี่</string>
     <string name="approval_note_does_send_enclave">สิ่งนี้จะเข้าไปในเอนเคลฟที่ระบุไว้ที่นี่</string>
     <string name="approval_note_does_send_mail">เมื่ออนุมัติ อีเมลนี้จะถูกส่ง</string>
@@ -700,7 +700,7 @@
     <string name="approval_word_same_family">ตระกูลเดียวกับโมเดลทำงาน ที่นี่ไม่อนุญาตให้ใช้ตระกูลอื่น</string>
     <string name="approval_word_same_program">เซสชันอื่นของแอปเดียวกันอ่านเนื้อหาจากภายนอก</string>
     <string name="approval_word_saturday">วันเสาร์</string>
-    <string name="approval_word_scheduled">กำหนดการของโปรแกรมขอการอนุมัติจากคุณตรงนี้</string>
+    <string name="approval_word_scheduled">กำหนดเวลาของโปรแกรมขอการอนุมัติจากคุณตรงนี้</string>
     <string name="approval_word_security">ความปลอดภัย</string>
     <string name="approval_word_session_folder">โฟลเดอร์ของเซสชัน</string>
     <string name="approval_word_settings_changed">การตั้งค่าของเอเจนต์เปลี่ยนไป</string>
@@ -736,7 +736,7 @@
     <string name="approvals_lasting_done">เพิกถอนแล้ว</string>
     <string name="approvals_lasting_done_untold">เพิกถอนแล้ว อุปกรณ์อื่นของคุณยังไม่แสดงข้อมูลนี้</string>
     <string name="approvals_lasting_elsewhere">เพิกถอนรายการนี้บน %1$s</string>
-    <string name="approvals_lasting_empty">ไม่มีสิ่งใดที่อนุญาตไว้มากกว่าหนึ่งครั้ง</string>
+    <string name="approvals_lasting_empty">ไม่มีสิ่งใดที่อนุญาตให้ใช้ได้เกินหนึ่งครั้ง</string>
     <string name="approvals_lasting_ended">ไม่อนุญาตแล้ว</string>
     <string name="approvals_lasting_ended_on">เพิกถอนบน %1$s, %2$s</string>
     <string name="approvals_lasting_for">สำหรับ %1$s</string>
@@ -744,10 +744,10 @@
     <string name="approvals_lasting_networks">เครือข่ายอื่น</string>
     <string name="approvals_lasting_no_end">จนกว่าคุณจะเพิกถอน</string>
     <string name="approvals_lasting_no_record">คุณตั้งค่านี้เอง</string>
-    <string name="approvals_lasting_not_confirmed">กุญแจของคุณไม่ได้ยืนยันรายการนี้ จึงยังไม่ได้เพิกถอนสิ่งใด</string>
-    <string name="approvals_lasting_note">สิ่งที่คุณอนุญาตไว้มากกว่าหนึ่งครั้ง หากเพิกถอน เอเจนต์ของคุณจะต้องถามอีกครั้ง</string>
+    <string name="approvals_lasting_not_confirmed">คีย์ของคุณไม่ได้ยืนยันรายการนี้ จึงยังไม่ได้เพิกถอนสิ่งใด</string>
+    <string name="approvals_lasting_note">สิ่งที่คุณอนุญาตให้ใช้ได้เกินหนึ่งครั้ง หากเพิกถอน เอเจนต์ของคุณจะต้องถามอีกครั้ง</string>
     <string name="approvals_lasting_on">อนุมัติบน %1$s</string>
-    <string name="approvals_lasting_own_key">อนุมัติด้วยกุญแจบน %1$s</string>
+    <string name="approvals_lasting_own_key">อนุมัติด้วยคีย์บน %1$s</string>
     <string name="approvals_lasting_route">เข้าถึงเครือข่ายส่วนตัว</string>
     <string name="approvals_lasting_search">ค้นหาการอนุมัติ</string>
     <string name="approvals_lasting_several">ใช้ได้หลายครั้ง</string>
@@ -2158,7 +2158,7 @@
     <string name="cloud_error_holds_store">ที่เก็บข้อมูลของเครือข่ายคุณอยู่ในเครื่องนี้ โปรดย้ายก่อน</string>
     <string name="cloud_error_no_browser">การลงชื่อเข้าใช้ต้องใช้เบราว์เซอร์ แต่อุปกรณ์นี้ไม่มี</string>
     <string name="cloud_error_not_offered">ที่นั่นไม่มีบริการนี้สำหรับเครือข่ายของคุณ</string>
-    <string name="cloud_error_revoke_first">เพิกถอนอุปกรณ์นี้ในอุปกรณ์ก่อนลบ</string>
+    <string name="cloud_error_revoke_first">เพิกถอนอุปกรณ์นี้ใน “อุปกรณ์” ก่อนลบ</string>
     <string name="cloud_error_sign_in">อุปกรณ์นี้ยังไม่ได้ลงชื่อเข้าใช้เพื่อจัดการ</string>
     <string name="cloud_google_asks">Google จะขอให้อนุญาตแอปนี้จัดการ Google Cloud ของคุณ แอปใช้สิทธิ์นี้บนอุปกรณ์นี้เท่านั้น จนกว่าการตั้งค่าจะเสร็จเท่านั้น และไม่เก็บไว้เลย หลังจากนั้นแอปจะมีเพียงคีย์แบบจำกัดสำหรับเริ่ม หยุด ปรับขนาด หรือลบสิ่งที่แอปตั้งค่าไว้</string>
     <string name="cloud_google_bills">Google Cloud เรียกเก็บเงินจากคุณโดยตรงตามราคาของตัวเอง ไม่มีสิ่งใดผ่าน URnetwork</string>
@@ -3330,7 +3330,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">เข้าสู่ระบบด้วยบัญชี Google</string>
     <string name="google_plan_credits">เปิดเครดิต AI</string>
-    <string name="google_plan_footer">Google AI ทำงานใน Antigravity ของ Google โดย URnetwork ไม่เห็นข้อมูลลงชื่อเข้าใช้ Google ของคุณ</string>
+    <string name="google_plan_footer">Google AI ทำงานใน Antigravity ของ Google เอง โดย URnetwork จะไม่เห็นข้อมูลลงชื่อเข้าใช้ Google ของคุณเลย</string>
     <string name="google_plan_identity">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="google_plan_missing">ไม่พบ Antigravity</string>
     <string name="google_plan_no_machine">ไม่มีคอมพิวเตอร์หรือเอนเคลฟที่ใช้ได้</string>
@@ -3693,7 +3693,7 @@
     <string name="models_exits_sees_device">บริษัทจะเห็นที่อยู่ของอุปกรณ์นี้ ผ่าน VPN ของคุณขณะที่เปิดอยู่</string>
     <string name="models_exits_sees_enclave">บริษัทจะเห็นที่อยู่ของเอนเคลฟของคุณ</string>
     <string name="models_exits_sees_exit">บริษัทจะเห็นที่อยู่ของทางออก ไม่ใช่ของอุปกรณ์นี้</string>
-    <string name="models_exits_tee">ผู้ให้บริการจะไม่เห็นที่อยู่ของคุณ: ตัวกลางของ URnetwork เป็นผู้เรียก</string>
+    <string name="models_exits_tee">ผู้ให้บริการจะไม่เห็นที่อยู่ของคุณเลย: ตัวกลางของ URnetwork เป็นผู้เรียก</string>
     <string name="models_exits_title">การเรียกออกจากที่ใด</string>
     <string name="models_exits_unknown">เส้นทางที่แอปนี้ยังแสดงไม่ได้</string>
     <string name="models_harnesses">ใน harness ของคุณ</string>
@@ -3836,7 +3836,7 @@
     <string name="other_device_inactive">ไม่ได้ใช้งาน</string>
     <string name="other_device_key">คีย์ที่ลงทะเบียน</string>
     <string name="other_device_keys_removed">คีย์ที่จะถูกนำออกพร้อมกัน</string>
-    <string name="other_device_kind_delegation">สิทธิ์ที่มอบให้</string>
+    <string name="other_device_kind_delegation">สิทธิ์ที่อุปกรณ์นั้นมอบให้</string>
     <string name="other_device_kind_recovery">การลงชื่อเข้าใช้สำหรับกู้คืน</string>
     <string name="other_device_kind_share">โฟลเดอร์ที่แชร์</string>
     <string name="other_device_last_held">คุณมีอุปกรณ์นี้อยู่กับตัวครั้งสุดท้ายเมื่อใด</string>
@@ -3905,7 +3905,7 @@
     <string name="overrun_moves">ย้าย %1$s ไปยัง %2$s</string>
     <string name="overrun_never">ไม่เคยเรียกเก็บเงินเกินงบ</string>
     <string name="overrun_none">ไม่มีผู้ให้บริการที่หยุดหรือพักอยู่</string>
-    <string name="overrun_notice">คำขอ %1$s · %2$s เหลือ %3$s</string>
+    <string name="overrun_notice">การเรียก %1$s · ตอนนั้น %2$s เหลือ %3$s</string>
     <string name="overrun_pause_title">หยุด %1$s ชั่วคราวในเครือข่ายของคุณ</string>
     <string name="overrun_paused">หยุดชั่วคราวเพราะเกินงบสองครั้งก่อนมีคำตอบ</string>
     <string name="overrun_policy">นโยบาย</string>
@@ -4092,7 +4092,7 @@
     <string name="post_quantum_no_exits">ขณะนี้ไม่มีทางออกแบบโพสต์ควอนตัมใน %1$s</string>
     <string name="post_quantum_no_exits_pick_location">เลือกตำแหน่งอื่น</string>
     <string name="post_quantum_no_exits_turn_off">ปิดการเข้ารหัสแบบโพสต์ควอนตัม</string>
-    <string name="private_add_key">เพิ่มคีย์สำหรับการอนุมัติ</string>
+    <string name="private_add_key">เพิ่มคีย์อนุมัติ</string>
     <string name="private_add_key_confirm">เพิ่มคีย์ในอุปกรณ์นี้เพื่อยืนยันการอนุมัติด้วยการยืนยันตัวตนของคุณไหม</string>
     <string name="private_address_http">ที่อยู่นี้ไม่ได้เข้ารหัส สิ่งที่คุณพิมพ์อาจถูกอ่านระหว่างทาง</string>
     <string name="private_address_letters">ที่อยู่นี้มีตัวอักษรที่อาจดูเหมือนตัวอื่น ตรวจดูทีละตัวอักษร</string>
@@ -5178,7 +5178,7 @@
     <string name="storage_enclave_cloud_gcp">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในโปรเจกต์ Google Cloud %1$s ข้อมูลถูกปิดผนึก: Google เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_enclave_provider">ข้อมูลของคุณอยู่บนเอนเคลฟตัวทำดัชนีของคุณ บนดิสก์ที่ %1$s ข้อมูลถูกปิดผนึก: %1$s เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_ends_on">ที่เก็บข้อมูลนี้จะสิ้นสุดวันที่ %1$s เว้นแต่คุณจะย้าย</string>
-    <string name="storage_export_about">สำเนาที่ผนึกไว้ของที่เก็บข้อมูลทั้งหมดของเครือข่ายในโฟลเดอร์ที่คุณเลือก ยังคงเข้ารหัสอยู่ มีเพียงกุญแจของเครือข่ายที่เปิดได้ คุณกู้คืนสำเนานี้ได้เฉพาะเมื่อที่เก็บข้อมูลของเครือข่ายอยู่บนอุปกรณ์ของคุณเองเท่านั้น เมื่อไปอยู่บนเซิร์ฟเวอร์ของเราแล้วจะกู้คืนไม่ได้</string>
+    <string name="storage_export_about">สำเนาที่ผนึกไว้ของพื้นที่จัดเก็บทั้งหมดของเครือข่ายในโฟลเดอร์ที่คุณเลือก ยังคงเข้ารหัสอยู่ มีเพียงคีย์ของเครือข่ายที่เปิดได้ คุณกู้คืนสำเนานี้ได้เฉพาะเมื่อพื้นที่จัดเก็บของเครือข่ายอยู่บนอุปกรณ์ของคุณเองเท่านั้น เมื่อไปอยู่บนเซิร์ฟเวอร์ของเราแล้วจะกู้คืนไม่ได้</string>
     <string name="storage_export_choose">เลือกโฟลเดอร์</string>
     <string name="storage_export_copying">กำลังคัดลอก</string>
     <string name="storage_export_done">ส่งออกแล้ว · %1$s</string>
@@ -5253,8 +5253,8 @@
     <string name="storage_move_lost_wait">รอต่อไป</string>
     <string name="storage_move_no_room">ปลายทางมีพื้นที่ไม่พอ</string>
     <string name="storage_move_none">ไม่มีอะไรให้ย้าย</string>
-    <string name="storage_move_not_here">ย้ายจากอุปกรณ์นี้ไม่ได้</string>
-    <string name="storage_move_not_on_phone">โทรศัพท์เครื่องนี้ยังย้ายที่เก็บข้อมูลไม่ได้ ข้อมูลจะอยู่บนโทรศัพท์เครื่องนี้ต่อไป</string>
+    <string name="storage_move_not_here">ไม่สามารถดำเนินการย้ายนี้จากอุปกรณ์นี้ได้</string>
+    <string name="storage_move_not_on_phone">โทรศัพท์เครื่องนี้ยังย้ายพื้นที่จัดเก็บของตัวเองไม่ได้ ข้อมูลจะอยู่บนโทรศัพท์เครื่องนี้ต่อไป</string>
     <string name="storage_move_now">กำลังย้าย %1$s</string>
     <string name="storage_move_offer_action">ย้ายและดำเนินการต่อ</string>
     <string name="storage_move_offer_cost">ส่วนที่เกินจากนั้นจ่ายจากเครดิตของคุณ ประมาณ %1$s ต่อเดือน</string>
@@ -5282,7 +5282,7 @@
     <string name="storage_move_open_there">เปิด URnetwork ใน %1$s และเปิดไว้จนกว่าพื้นที่จัดเก็บของคุณจะย้ายเสร็จ</string>
     <string name="storage_move_pause">หยุดชั่วคราว</string>
     <string name="storage_move_pause_session">หยุดชั่วคราว</string>
-    <string name="storage_move_readmit">เอเจนต์และเซิร์ฟเวอร์ที่ที่เก็บเดิมเท่านั้นเคยอนุญาตต้องได้รับอนุญาตอีกครั้ง</string>
+    <string name="storage_move_readmit">เอเจนต์และเซิร์ฟเวอร์ที่มีเพียงพื้นที่จัดเก็บเดิมอนุญาตไว้ ต้องได้รับอนุญาตอีกครั้ง</string>
     <string name="storage_move_reconnect">เชื่อมต่อรายการเหล่านี้อีกครั้งในภายหลัง: %1$s</string>
     <string name="storage_move_removed_body">คุณนำ %1$s ออกในอุปกรณ์นี้แล้ว แต่ยังอยู่ในรายการของเครือข่ายของคุณ จะให้ออกจากเครือข่ายของคุณด้วยไหม</string>
     <string name="storage_move_removed_keep">เก็บไว้ในเครือข่าย</string>
@@ -5298,7 +5298,7 @@
     <string name="storage_move_support">ติดต่อฝ่ายสนับสนุน</string>
     <string name="storage_move_support_text">การย้ายพื้นที่จัดเก็บของฉันไปที่ URnetwork หยุดลงที่ %1$s เหตุผล: %2$s</string>
     <string name="storage_move_switch">อุปกรณ์นี้กำลังสลับ ใช้เวลาประมาณหนึ่งนาที คุณอ่านทุกอย่างได้ สิ่งที่คุณเขียนตอนนี้จะบันทึกไว้ที่นี่และส่งในภายหลัง</string>
-    <string name="storage_move_title">ย้ายที่เก็บข้อมูล</string>
+    <string name="storage_move_title">ย้ายพื้นที่จัดเก็บ</string>
     <string name="storage_move_to_here">จาก %1$s ไปยังอุปกรณ์นี้</string>
     <string name="storage_move_to_urnetwork">ย้ายไปที่ URnetwork</string>
     <string name="storage_move_together">กำลังรวมเซสชัน เอเจนต์ และอีเมลของคุณ</string>
@@ -5376,7 +5376,7 @@
     <string name="storage_restore_give_up_title">ล้มเลิกการกู้คืนนี้ไหม</string>
     <string name="storage_restore_giving_up">กำลังลบสิ่งที่กู้คืนไว้</string>
     <string name="storage_restore_in_use_app">อุปกรณ์นี้มีพื้นที่จัดเก็บอยู่แล้ว หรือโปรแกรมอื่นกำลังเปิดอยู่ ไม่มีอะไรเปลี่ยนแปลง</string>
-    <string name="storage_restore_indexer_app">ข้อมูลนี้ส่งออกจากตัวจัดทำดัชนีที่เก็บข้อมูล จึงกู้คืนลงในอุปกรณ์นี้ไม่ได้</string>
+    <string name="storage_restore_indexer_app">ข้อมูลนี้ส่งออกจากตัวทำดัชนีพื้นที่จัดเก็บ จึงกู้คืนลงในอุปกรณ์นี้ไม่ได้</string>
     <string name="storage_restore_known_app">อุปกรณ์นี้อยู่ในข้อมูลที่ส่งออกชุดนี้อยู่แล้ว จึงกู้คืนที่นี่ไม่ได้</string>
     <string name="storage_restore_lapsed">คำขอนี้หมดอายุแล้ว ป้อนคำ 12 คำของคุณเพื่อขออีกครั้ง โดยจะเริ่มนับสามวันใหม่</string>
     <string name="storage_restore_made">ข้อมูลนี้ส่งออกเมื่อ %1$s ทุกอย่างที่ใหม่กว่านั้นจะหายไป</string>
@@ -5670,11 +5670,11 @@
     <string name="team_one_owner_advice">ทีมนี้มีเจ้าของเพียงคนเดียว หากเจ้าของทำอุปกรณ์หายและไม่มีคีย์กู้คืน จะไม่มีใครตั้งเจ้าของคนใหม่ได้ ตั้งคนที่สองเป็นเจ้าของด้วย</string>
     <string name="team_own_keys">คีย์ผู้ให้บริการของสมาชิกเอง</string>
     <string name="team_own_keys_about">สมาชิกใช้เอเจนต์ด้วยคีย์จากบัญชีของตัวเองที่ผู้ให้บริการได้ ผู้ให้บริการจะเรียกเก็บเงินจากสมาชิก ไม่ใช่จากทีม</string>
-    <string name="team_own_keys_elsewhere">ผู้ดูแลเปลี่ยนการตั้งค่านี้ได้บนอุปกรณ์เครื่องอื่น</string>
+    <string name="team_own_keys_elsewhere">ผู้ดูแลระบบเปลี่ยนการตั้งค่านี้ได้บนอุปกรณ์เครื่องอื่น</string>
     <string name="team_own_keys_off_effect">เอเจนต์ที่ทำงานด้วยคีย์ของสมาชิกจะหยุดก่อนส่งคำขอถัดไปไปยังโมเดล สมาชิกยังมีคีย์ของตัวเองและใช้ได้อีกเมื่อคุณเปิดการตั้งค่านี้</string>
     <string name="team_own_keys_off_title">ไม่ให้สมาชิกใช้คีย์ของตัวเองอีกไหม</string>
     <string name="team_own_keys_some">กฎของทีมคุณอนุญาตเฉพาะคีย์ของผู้ให้บริการบางรายเท่านั้น</string>
-    <string name="team_own_keys_who">เจ้าของ ผู้ดูแล หรือผู้ดูแลเครือข่ายเปลี่ยนการตั้งค่านี้ได้</string>
+    <string name="team_own_keys_who">เจ้าของ ผู้ดูแลระบบ หรือผู้ดูแลเครือข่ายเปลี่ยนการตั้งค่านี้ได้</string>
     <string name="team_own_role_addresses">ที่สำหรับอุปกรณ์ %1$s เครื่อง</string>
     <string name="team_own_role_addresses_about">อุปกรณ์ในบทบาทนี้จะได้ที่อยู่จากช่วงนี้ ที่อยู่ไม่ได้พิสูจน์บทบาทและไม่ได้ให้สิทธิ์เข้าถึง</string>
     <string name="team_own_role_devices">สำหรับอุปกรณ์</string>
@@ -5724,7 +5724,7 @@
     <string name="team_plan_on_web">ซื้อที่นั่งเพิ่มได้ที่ ur.io</string>
     <string name="team_plan_other_team">คุณเปลี่ยนเครือข่ายอื่นเป็นทีมไปแล้ว แต่ละคนทำได้ครั้งเดียว</string>
     <string name="team_plan_payment_due">การชำระเงินครั้งล่าสุดไม่สำเร็จ อัปเดตวิธีชำระเงินเพื่อเปลี่ยนจำนวนที่นั่ง</string>
-    <string name="team_plan_pro_beside">UR Pro ของคุณจะใช้งานต่อและไม่เป็นเครดิต ยกเลิกเมื่อแพ็กเกจ Team เปิดใช้แล้ว ไม่เช่นนั้นคุณจะจ่ายทั้งสองอย่าง</string>
+    <string name="team_plan_pro_beside">UR Pro ของคุณจะใช้งานต่อและจะไม่นำมูลค่ามาหักให้ ยกเลิกเมื่อแพ็กเกจ Team เปิดใช้แล้ว ไม่เช่นนั้นคุณจะจ่ายทั้งสองอย่าง</string>
     <string name="team_plan_pro_ends">UR Pro ของคุณจะสิ้นสุดลง มูลค่าเวลาที่ยังไม่ได้ใช้ %1$s จะหักจากบิล Team ครั้งถัดไป</string>
     <string name="team_plan_pro_ends_no_amount">UR Pro ของคุณจะสิ้นสุดลง มูลค่าเวลาที่ยังไม่ได้ใช้จะหักจากบิล Team ครั้งถัดไป</string>
     <string name="team_plan_pro_goes_on">มูลค่าเวลาที่ยังไม่ได้ใช้ของ UR Pro %1$s จะหักจากบิล Team ครั้งถัดไป Apple จะเรียกเก็บเงินต่อไปจนกว่าคุณจะยกเลิกในการสมัครของ Apple</string>
@@ -6043,7 +6043,7 @@
     <string name="team_wait_no_match_warning">อย่าอนุมัติ อาจมีคนอื่นกำลังพยายามเข้ามา</string>
     <string name="team_wait_no_number">ยังไม่มีหมายเลขความปลอดภัย จึงไม่มีอะไรให้เปรียบเทียบ</string>
     <string name="team_wait_number">หมายเลขความปลอดภัย</string>
-    <string name="team_wait_other">เจ้าของ ผู้ดูแล หรือผู้ดูแลไอทีต้องอนุมัติอุปกรณ์นี้</string>
+    <string name="team_wait_other">เจ้าของ ผู้ดูแลระบบ หรือผู้ดูแลไอทีต้องอนุมัติอุปกรณ์นี้</string>
     <string name="team_wait_own_device">อุปกรณ์เครื่องใหม่ของคุณ</string>
     <string name="team_wait_question">อุปกรณ์เครื่องใหม่แสดงหมายเลขนี้ไหม</string>
     <string name="team_wait_reads_all">ผู้ที่ถืออุปกรณ์นั้นจะอ่านอีเมล รหัสผ่าน และเซสชันบอตของคุณได้</string>
@@ -6456,7 +6456,7 @@
     <string name="vpn_notification_protected">ได้รับการป้องกัน · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN หยุดทำงานทุกครั้งที่เริ่มต้น URnetwork จะลองต่อไปแต่ห่างขึ้น</string>
     <string name="wait_for_refresh">รอการรีเฟรช</string>
-    <string name="waiting_ask_admin">ขอให้เจ้าของ ผู้ดูแล หรือผู้ดูแลไอทีอนุมัติอุปกรณ์นี้ เทียบหมายเลขนี้กับบุคคลนั้น:</string>
+    <string name="waiting_ask_admin">ขอให้เจ้าของ ผู้ดูแลระบบ หรือผู้ดูแลไอทีอนุมัติอุปกรณ์นี้ เทียบหมายเลขนี้กับบุคคลนั้น:</string>
     <string name="waiting_code_admin">รับรหัสของคุณแล้ว ผู้ดูแลระบบต้องอนุมัติอุปกรณ์นี้ด้วย</string>
     <string name="waiting_code_after">รหัสกู้คืนของคุณจะอนุมัติอุปกรณ์นี้หลังจาก %1$d ชั่วโมง ก่อนถึงเวลานั้นอุปกรณ์อื่นของคุณหยุดได้ เมื่อถึงตอนนั้นคุณจะต้องใช้รหัสอีกครั้ง</string>
     <string name="waiting_code_again">ป้อนรหัสกู้คืนของคุณอีกครั้งเพื่อให้เสร็จสิ้น</string>
@@ -6642,7 +6642,7 @@
         <item quantity="other">%1$d เว็บไซต์</item>
     </plurals>
     <plurals name="burner_trash_unerased">
-        <item quantity="other">ลบข้อความที่ทิ้งไปแล้ว %1$d ข้อความได้ไม่หมด แอปจะลองใหม่ทุกวัน</item>
+        <item quantity="other">ลบข้อความที่ทิ้งไปแล้ว %1$d ข้อความอย่างสมบูรณ์ไม่ได้ แอปจะลองใหม่ทุกวัน</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">ข้อความที่ยังไม่ได้อ่าน %1$d รายการ</item>
