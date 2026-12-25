@@ -2159,7 +2159,11 @@ fun MainNavContent(
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) {
                 if (sidecarShell) {
-                    SetUpScreen(viewModel = hiltViewModel(), onRestore = restoreExport, onBack = { navController.popBackStack() })
+                    SetUpScreen(
+                        viewModel = hiltViewModel(),
+                        onRestore = { navController.navigate(Route.RestoreExport) { launchSingleTop = true } },
+                        onBack = { navController.popBackStack() },
+                    )
                 } else {
                     LaunchedEffect(navController) { navController.popBackStack() }
                 }
