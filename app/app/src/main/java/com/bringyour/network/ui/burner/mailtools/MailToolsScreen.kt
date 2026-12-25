@@ -4,12 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
@@ -23,11 +20,11 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
@@ -129,15 +126,7 @@ private fun Inboxes(ui: MailToolsUi?, host: SidecarHostState, actions: MailTools
         read(read.shown, words, onRetry = actions::refresh) {
             if (ui?.canSearch == true) {
                 block("search") {
-                    var query by remember { mutableStateOf(TextFieldValue()) }
-                    KitSearch(
-                        value = query,
-                        onChange = { next ->
-                            query = next
-                            actions.search(next.text)
-                        },
-                        label = stringResource(R.string.burner_search_title),
-                    )
+                    KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search)
                 }
             }
             rows(ui?.inboxes.orEmpty(), key = { it.key }) { inbox ->

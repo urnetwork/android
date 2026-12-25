@@ -19,6 +19,7 @@ internal data class MailToolsUi(
     val inboxes: List<ToolsInbox> = emptyList(),
     val moreInboxes: KitMore = KitMore.End,
     val canSearch: Boolean = false,
+    val query: String = "",
     // an Sdk.SidecarMailTools*, for the inbox that was chosen
     val target: String = "",
     val address: String = "",
@@ -69,6 +70,7 @@ internal fun mailToolsController(controller: SidecarMailToolsViewController) =
             },
             moreInboxes = kitMore(snapshot.list.hasOlder, snapshot.list.older),
             canSearch = snapshot.canSearch,
+            query = snapshot.query,
             target = snapshot.target,
             address = snapshot.address,
             name = snapshot.name,
