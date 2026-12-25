@@ -5,8 +5,8 @@ import com.bringyour.network.sidecar.SidecarAnswer
 /**
  * What the Support tab's screens (S1 to S3) ask of one open Sidecar: its
  * Support() and the support:urnetwork disclosure (the sdk's
- * sidecar_support_conversation.go, sidecar_support_notify.go and
- * sidecar_disclosures.go). Every call returns at once and answers once, on
+ * sidecar_support_conversation.go, sidecar_support_erase.go,
+ * sidecar_support_notify.go and sidecar_disclosures.go). Every call returns at once and answers once, on
  * any thread; [SupportScreenModel] posts each answer to the main thread.
  *
  * Nothing here names a `com.bringyour.sdk` type, so a JVM test drives the
@@ -40,6 +40,13 @@ internal interface SupportController {
 
     // removes the item's messages and attachments at the service
     fun delete(entry: String, answer: (SidecarAnswer) -> Unit)
+
+    // erases the person's own record of an item they deleted, which stays in
+    // their vault else: a second act, called once they confirmed it apart
+    fun eraseRecord(entry: String, answer: (SupportRead<SupportErasure>) -> Unit)
+
+    // how far an erasure eraseRecord began has gone
+    fun eraseRecordProgress(erasureId: String, answer: (SupportRead<SupportErasure>) -> Unit)
 
     // the support bundle a new message would carry, whole
     fun logs(answer: (SupportRead<SupportBundle>) -> Unit)

@@ -21,8 +21,8 @@ internal const val SUPPORT_DISCLOSURE_ID = "support:urnetwork"
 
 /**
  * The sdk's support answers and the requests it takes, as JSON text
- * (sidecar_support_conversation.go, sidecar_support_notify.go,
- * sidecar_disclosures.go). A field the sdk leaves out takes its default, and
+ * (sidecar_support_conversation.go, sidecar_support_erase.go,
+ * sidecar_support_notify.go, sidecar_disclosures.go). A field the sdk leaves out takes its default, and
  * a list it writes as null is empty. Text that is not the answer it should be
  * is a failed read, never an empty conversation.
  */
@@ -188,6 +188,28 @@ internal object SupportJson {
         )
     }.getOrNull()
 
+    /** EraseRecord's and EraseRecordProgress's answer. A state the app does not know is a failed read, never done. */
+    fun erasure(json: String): SupportRead<SupportErasure> = read {
+        val erasure = SidecarJson.decodeFromString<ErasureJson>(checkedSidecarReply(json))
+        val state = when (erasure.state) {
+            "waiting" -> SupportErasureState.Waiting
+            "erasing" -> SupportErasureState.Erasing
+            "done" -> SupportErasureState.Done
+            "failed" -> SupportErasureState.Failed
+            else -> throw IllegalArgumentException("an erasure in no known state")
+        }
+        require(erasure.erasureId.isNotEmpty()) { "an erasure without an id" }
+        SupportErasure(
+            erasureId = erasure.erasureId,
+            state = state,
+            entryCount = erasure.entryCount,
+            erasedCount = erasure.erasedCount.coerceIn(0, erasure.entryCount.coerceAtLeast(0)),
+            unreadCount = erasure.unreadCount,
+            teamKeepsRow = erasure.teamKeepsRow,
+            error = erasure.error,
+        )
+    }
+
     private fun <T> read(decode: () -> T): SupportRead<T> = try {
         SupportRead.Ok(decode())
     } catch (e: Exception) {
@@ -284,6 +306,17 @@ private class SendAnswerJson(
 private class SendResultJson(
     @SerialName("Outcome") @JsonNames("outcome") val outcome: String = "",
     @SerialName("ClientRef") @JsonNames("client_ref") val clientRef: String = "",
+)
+
+@Serializable
+private class ErasureJson(
+    @SerialName("erasure_id") val erasureId: String = "",
+    val state: String = "",
+    @SerialName("entry_count") val entryCount: Int = 0,
+    @SerialName("erased_count") val erasedCount: Int = 0,
+    @SerialName("unread_count") val unreadCount: Int = 0,
+    @SerialName("team_keeps_row") val teamKeepsRow: Boolean = false,
+    val error: String = "",
 )
 
 @Serializable

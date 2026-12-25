@@ -88,6 +88,8 @@ class SupportWiringTest {
             "act(answer) { sidecar.ackDisclosure(SUPPORT_DISCLOSURE_ID) }",
             "SupportJson.send(sidecar.support().send(SupportJson.sendRequest(message)))",
             "act(answer) { sidecar.support().delete(entry) }",
+            "read(answer) { SupportJson.erasure(sidecar.support().eraseRecord(entry)) }",
+            "read(answer) { SupportJson.erasure(sidecar.support().eraseRecordProgress(erasureId)) }",
             "read(answer) { SupportJson.bundle(sidecar.support().logs(\"\")) }",
             "read(answer) { SupportJson.agents(sidecar.support().settings()) }",
             "act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(moved, on)) }",
@@ -120,6 +122,19 @@ class SupportWiringTest {
         for (text in listOf("disclosure.summary", "lines = disclosure.exposedLines", "lines = disclosure.privateLines")) {
             assertTrue(text, sheet.indexOf(text) in 0 until sheet.indexOf("actions::acknowledge"))
         }
+    }
+
+    @Test
+    fun theRecordIsErasedByItsOwnDialogsButtonAlone() {
+        // Delete erases nothing of the person's own, and the card's button only asks
+        val buttons = supportFiles.sumOf { Regex("""actions::confirmRecordErase""").findAll(it.readText()).count() }
+        assertEquals(1, buttons)
+        val dialog = between(source("ui/support/SupportSheets.kt"), "is SupportConfirm.EraseRecord ->", "\n        )\n")
+        assertTrue(dialog.contains("TextButton(onClick = actions::confirmRecordErase)"))
+        // what a Team keeps is said before the act
+        assertTrue(dialog.indexOf("R.string.support_record_team") in 0 until dialog.indexOf("actions::confirmRecordErase"))
+        assertTrue(source("ui/support/SupportRecordCards.kt").contains("onClick = { actions.requestRecordErase(card.entry) }"))
+        assertTrue(source("ui/support/SupportConversationScreen.kt").contains("SupportRecordCards(cards = ui.records,"))
     }
 
     @Test

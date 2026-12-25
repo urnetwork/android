@@ -151,6 +151,28 @@ internal fun SupportConfirmHost(confirm: SupportConfirm?, actions: SupportAction
                 }
             },
         )
+        is SupportConfirm.EraseRecord -> FoldSafeAlertDialog(
+            onDismissRequest = actions::dismissConfirm,
+            title = { Text(stringResource(id = R.string.support_record_title, confirm.entry)) },
+            text = {
+                Column {
+                    Text(stringResource(id = R.string.support_record_text))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    // said before the act too: only its answer tells whether the person is in a Team
+                    Text(stringResource(id = R.string.support_record_team), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = actions::confirmRecordErase) {
+                    Text(stringResource(id = R.string.support_record_confirm), color = TextDanger)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = actions::dismissConfirm) {
+                    Text(stringResource(id = R.string.cancel))
+                }
+            },
+        )
     }
 }
 
