@@ -5,15 +5,22 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextReplacement
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -43,5 +50,47 @@ class MemoryTest : ScreenshotTest() {
             ui = held(12, "")
         }
         field.assertDoesNotExist()
+    }
+
+    // the sheet stays with the person's words until the change is kept, and says why it wasn't
+    @Test
+    fun aRefusedChangeKeepsWhatThePersonWrote() {
+        val asked = mutableListOf<String>()
+        val actions = object : MemoryActions {
+            override fun change(key: String, version: Long, text: String) { asked += "$key:$version:$text" }
+        }
+        fun row(version: Long, text: String) = MemoryRow(
+            "p1", version, Sdk.SidecarMemoryPreference, text, why = "", how = "", passedCheck = "", ambiguous = false, timeMillis = 0, canChange = true,
+        )
+        fun held(row: MemoryRow) = MemoryUi(
+            read = PageRead(kitShown("content", "", false)), enabled = true, canAct = true, counts = listOf(Sdk.SidecarMemoryPreference to 1),
+            window = KitWindow(listOf(row), KitNewest.First),
+        )
+        val before = held(row(1, "Use tabs"))
+        var ui by mutableStateOf(before)
+        compose.setContent { URNetworkTheme { MemoryFrame(ui, SidecarHostState.Online, actions, onBack = {}) } }
+        compose.onNodeWithText("Use tabs").performClick()
+        val field = compose.onNode(hasSetTextAction())
+        field.performTextReplacement("Use spaces")
+        compose.onNodeWithText("Save").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf("p1:1:Use spaces"), asked)
+            ui = before.copy(failedKey = "p1", failedId = Sdk.SidecarMemoryTextInvalid)
+        }
+        field.assertTextContains("Use spaces")
+        assertTrue(compose.onAllNodesWithText("Too long, or empty.").fetchSemanticsNodes().isNotEmpty())
+
+        // changed elsewhere meanwhile: both are there to compare
+        compose.onNodeWithText("Save").performClick()
+        compose.runOnIdle { ui = held(row(2, "Use two tabs")).copy(failedKey = "p1", failedId = Sdk.SidecarMemoryChanged) }
+        field.assertTextContains("Use spaces")
+        assertTrue(compose.onAllNodesWithText("Use two tabs", substring = true).fetchSemanticsNodes().isNotEmpty())
+
+        compose.onNodeWithText("Save").performClick()
+        compose.runOnIdle { ui = held(row(2, "Use two tabs")).copy(canAct = false, actId = Sdk.SidecarMemoryActChange, actKey = "p1") }
+        field.assertTextContains("Use spaces")
+        compose.runOnIdle { ui = held(row(3, "Use spaces")) }
+        field.assertDoesNotExist()
+        assertEquals(listOf("p1:1:Use spaces", "p1:1:Use spaces", "p1:2:Use spaces"), asked)
     }
 }

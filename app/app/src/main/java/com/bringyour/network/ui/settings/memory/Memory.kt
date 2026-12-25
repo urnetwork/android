@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.memory
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,6 +66,8 @@ internal data class MemoryUi(
     val canAct: Boolean = false,
     val actId: String = "",
     val actKey: String = "",
+    // the last act that was not done: its row, and why
+    val failedKey: String = "",
     val failedId: String = "",
     val window: KitWindow<MemoryRow> = KitWindow(emptyList(), KitNewest.First),
 )
@@ -108,6 +111,7 @@ internal fun memoryController(controller: SidecarMemoryViewController) = object 
             canAct = snapshot.canAct,
             actId = snapshot.act,
             actKey = snapshot.actKey,
+            failedKey = snapshot.failedKey,
             failedId = snapshot.failedReason,
             window = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
         )
@@ -226,7 +230,7 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
         }
     }
     val row = ui?.window?.rows?.firstOrNull { it.key == open }
-    if (row != null) MemorySheet(row, ui.canAct, actions) { open = "" }
+    if (row != null) MemorySheet(row, ui, actions) { open = "" }
     if (erasing.isNotEmpty()) {
         KitConfirm(
             title = stringResource(R.string.amp_erase_all_title),
@@ -240,10 +244,32 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
     }
 }
 
-/** All of one thing: a preference can be changed, checked evidence only erased. */
+/**
+ * All of one thing: a preference can be changed, checked evidence only erased.
+ * The sheet stays until a change is kept, so that a refused one loses nothing.
+ */
 @Composable
-private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions, onDone: () -> Unit) {
-    var typed by rememberSaveable(row.key, row.version) { mutableStateOf(row.text) }
+private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, onDone: () -> Unit) {
+    var typed by rememberSaveable(row.key) { mutableStateOf(row.text) }
+    // the text that the person began from
+    var from by rememberSaveable(row.key) { mutableStateOf(row.text) }
+    // what they asked to save, null before that, and whether the controller took it up
+    var asked by rememberSaveable(row.key) { mutableStateOf<String?>(null) }
+    var begun by rememberSaveable(row.key) { mutableStateOf(false) }
+    val saving = asked != null && ui.actKey == row.key
+    val failedId = if (asked != null && !saving && ui.failedKey == row.key) ui.failedId else ""
+    val canAct = ui.canAct && !saving
+    LaunchedEffect(row, asked, saving, failedId) {
+        if (saving) begun = true
+        val kept = !saving && failedId.isEmpty() && (begun || row.text == asked?.trim())
+        if (asked != null && kept) {
+            onDone()
+        } else if (row.text != from) {
+            // changed elsewhere: words of the person's own stay
+            if (typed == from) typed = row.text
+            from = row.text
+        }
+    }
     KitSheet(
         title = kindWord(row.kindId),
         onDismiss = onDone,
@@ -251,11 +277,13 @@ private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions,
             if (row.canChange && typed != row.text) {
                 KitButton(
                     KitAction(stringResource(R.string.save), enabled = canAct && typed.isNotBlank()) {
+                        asked = typed
+                        begun = false
                         actions.change(row.key, row.version, typed)
-                        onDone()
                     },
                     KitWeight.Primary,
                     fill = true,
+                    busy = saving,
                 )
             } else {
                 KitButton(
@@ -271,6 +299,8 @@ private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions,
     ) {
         KitNote(stringResource(R.string.bot_run_untrusted_text))
         if (row.canChange) FormField(stringResource(R.string.amp_preference), typed, { typed = it }, maxLines = 8) else ReviewText(untrusted(row.text))
+        memoryProblem(failedId)?.let { KitNote(it) }
+        if (failedId == Sdk.SidecarMemoryChanged) ReviewText(untrusted(row.text))
         listOf(row.why, row.how, row.passedCheck).filter { it.isNotEmpty() }.forEach { ReviewText(untrusted(it)) }
         if (row.ambiguous) KitNote(stringResource(R.string.amp_ambiguous))
     }
