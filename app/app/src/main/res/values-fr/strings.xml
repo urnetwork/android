@@ -3388,6 +3388,16 @@
     <string name="team_plan_services">Planifiez votre projet avec nous</string>
     <string name="team_preapproved_keys">Les clés préapprouvées sont indisponibles.</string>
     <string name="team_qr_code">Code QR</string>
+    <string name="team_remove_agents">Agents de cette personne qui restent : %1$s</string>
+    <string name="team_remove_anyway">J’ai lu ceci. Retirer quand même.</string>
+    <string name="team_remove_devices">Appareils qui perdent l’accès : %1$s</string>
+    <string name="team_remove_failed">Cette personne n’a pas été retirée.</string>
+    <string name="team_remove_keeps">Ses appareils ne reçoivent plus rien de nouveau de ce réseau. Ils gardent ce qu’ils ont déjà téléchargé.</string>
+    <string name="team_remove_owed">Cette personne ne peut plus se connecter, mais le retrait n’est pas encore signé.</string>
+    <string name="team_remove_person">Retirer %1$s</string>
+    <string name="team_remove_services">La copie que le réseau garde de ses connexions aux services associés est supprimée. Google et Microsoft ne sont pas prévenus.</string>
+    <string name="team_remove_signatures">Administrateurs qui doivent signer : %1$s. Le retrait prend effet une fois qu’ils ont signé.</string>
+    <string name="team_remove_waits">Signé ici. Le retrait prend effet une fois que les autres administrateurs ont signé aussi.</string>
     <string name="team_roles_rules">Rôles et règles d’accès</string>
     <string name="team_wait_all">Tout approuver</string>
     <string name="team_wait_compare">J’ai comparé le numéro de sécurité avec celui de l’autre appareil.</string>

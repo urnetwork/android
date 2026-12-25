@@ -3388,6 +3388,16 @@
     <string name="team_plan_services">วางแผนกับเรา</string>
     <string name="team_preapproved_keys">คีย์ที่อนุมัติล่วงหน้ายังไม่พร้อมใช้งาน</string>
     <string name="team_qr_code">คิวอาร์โค้ด</string>
+    <string name="team_remove_agents">เอเจนต์ของคนนี้ที่ยังอยู่: %1$s</string>
+    <string name="team_remove_anyway">ฉันอ่านแล้ว นำออกต่อไป</string>
+    <string name="team_remove_devices">อุปกรณ์ที่จะเข้าถึงไม่ได้อีก: %1$s</string>
+    <string name="team_remove_failed">คนนี้ไม่ได้ถูกนำออก</string>
+    <string name="team_remove_keeps">อุปกรณ์ของคนนี้จะไม่ได้รับสิ่งใหม่จากเครือข่ายนี้ แต่ยังเก็บสิ่งที่ดาวน์โหลดไว้แล้ว</string>
+    <string name="team_remove_owed">คนนี้ลงชื่อเข้าใช้ไม่ได้แล้ว แต่การนำออกยังไม่ได้ลงนาม</string>
+    <string name="team_remove_person">นำ %1$s ออก</string>
+    <string name="team_remove_services">สำเนาการลงชื่อเข้าใช้บริการที่เชื่อมต่อของคนนี้จะถูกลบออกจากเครือข่าย โดยไม่มีการแจ้ง Google และ Microsoft</string>
+    <string name="team_remove_signatures">ผู้ดูแลที่ต้องลงนาม: %1$s การนำออกจะมีผลเมื่อทุกคนลงนามแล้ว</string>
+    <string name="team_remove_waits">ลงนามที่นี่แล้ว การนำออกจะมีผลเมื่อผู้ดูแลคนอื่นลงนามด้วย</string>
     <string name="team_roles_rules">บทบาทและกฎการเข้าถึง</string>
     <string name="team_wait_all">อนุมัติทั้งหมด</string>
     <string name="team_wait_compare">ฉันเปรียบเทียบหมายเลขความปลอดภัยกับอุปกรณ์อีกเครื่องแล้ว</string>

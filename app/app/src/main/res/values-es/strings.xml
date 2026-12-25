@@ -3388,6 +3388,16 @@
     <string name="team_plan_services">Planifica con nosotros</string>
     <string name="team_preapproved_keys">Las claves preaprobadas no están disponibles.</string>
     <string name="team_qr_code">Código QR</string>
+    <string name="team_remove_agents">Agentes suyos que se quedan: %1$s</string>
+    <string name="team_remove_anyway">Lo he leído. Quitar de todos modos.</string>
+    <string name="team_remove_devices">Dispositivos que pierden el acceso: %1$s</string>
+    <string name="team_remove_failed">No se quitó a esta persona.</string>
+    <string name="team_remove_keeps">Sus dispositivos no reciben nada nuevo de esta red. Conservan lo que ya descargaron.</string>
+    <string name="team_remove_owed">Ya no puede iniciar sesión, pero la eliminación aún no está firmada.</string>
+    <string name="team_remove_person">Quitar a %1$s</string>
+    <string name="team_remove_services">Se borra la copia que la red tiene de sus inicios de sesión en servicios conectados. No se avisa a Google ni a Microsoft.</string>
+    <string name="team_remove_signatures">Administradores que deben firmar: %1$s. Surte efecto cuando hayan firmado.</string>
+    <string name="team_remove_waits">Firmado aquí. Surte efecto cuando firmen también los demás administradores.</string>
     <string name="team_roles_rules">Roles y reglas de acceso</string>
     <string name="team_wait_all">Aprobar todo</string>
     <string name="team_wait_compare">Comparé el número de seguridad con el del otro dispositivo.</string>

@@ -3388,6 +3388,16 @@
     <string name="team_plan_services">함께 계획하기</string>
     <string name="team_preapproved_keys">사전 승인된 키는 사용할 수 없습니다.</string>
     <string name="team_qr_code">QR 코드</string>
+    <string name="team_remove_agents">남는 이 사람의 에이전트: %1$s</string>
+    <string name="team_remove_anyway">내용을 읽었습니다. 그래도 제거합니다.</string>
+    <string name="team_remove_devices">액세스를 잃는 기기: %1$s</string>
+    <string name="team_remove_failed">이 사람은 제거되지 않았습니다.</string>
+    <string name="team_remove_keeps">이 사람의 기기는 이 네트워크에서 새로운 것을 받지 않습니다. 이미 다운로드한 것은 그대로 남습니다.</string>
+    <string name="team_remove_owed">이 사람은 더 이상 로그인할 수 없지만 제거가 아직 서명되지 않았습니다.</string>
+    <string name="team_remove_person">%1$s 제거</string>
+    <string name="team_remove_services">연결된 서비스 로그인 정보의 네트워크 사본이 삭제됩니다. Google과 Microsoft에는 알리지 않습니다.</string>
+    <string name="team_remove_signatures">서명해야 하는 관리자: %1$s. 모두 서명하면 제거가 적용됩니다.</string>
+    <string name="team_remove_waits">여기서 서명했습니다. 다른 관리자도 서명하면 제거가 적용됩니다.</string>
     <string name="team_roles_rules">역할 및 액세스 규칙</string>
     <string name="team_wait_all">모두 승인</string>
     <string name="team_wait_compare">다른 기기에 표시된 안전 번호와 대조했습니다.</string>

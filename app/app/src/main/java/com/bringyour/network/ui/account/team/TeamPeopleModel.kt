@@ -212,6 +212,9 @@ internal class TeamPeopleModel<Authority : Any>(private val current: (Authority)
         return begin(page.cursors.dropLast(1), retain = true)
     }
 
+    /** The page on the screen as it is now, once somebody of it was removed. */
+    fun reload(): TeamPeopleRequest<Authority>? = pageForNavigation()?.let { begin(it.cursors, retain = true) }
+
     fun retry(): TeamPeopleRequest<Authority>? {
         if (pending != null || state.status != TeamPeopleStatus.Unavailable) return null
         val page = authorizedPage()

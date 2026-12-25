@@ -3388,6 +3388,16 @@
     <string name="team_plan_services">Lên kế hoạch cùng chúng tôi</string>
     <string name="team_preapproved_keys">Khóa được phê duyệt trước hiện không khả dụng.</string>
     <string name="team_qr_code">Mã QR</string>
+    <string name="team_remove_agents">Tác nhân của người này được giữ lại: %1$s</string>
+    <string name="team_remove_anyway">Tôi đã đọc. Vẫn xóa.</string>
+    <string name="team_remove_devices">Thiết bị mất quyền truy cập: %1$s</string>
+    <string name="team_remove_failed">Người này chưa bị xóa.</string>
+    <string name="team_remove_keeps">Thiết bị của người này không nhận thêm gì mới từ mạng này. Chúng vẫn giữ những gì đã tải xuống.</string>
+    <string name="team_remove_owed">Người này không đăng nhập được nữa, nhưng việc xóa chưa được ký.</string>
+    <string name="team_remove_person">Xóa %1$s</string>
+    <string name="team_remove_services">Bản sao đăng nhập của người này vào các dịch vụ đã kết nối sẽ bị xóa khỏi mạng. Google và Microsoft không được thông báo.</string>
+    <string name="team_remove_signatures">Số quản trị viên phải ký: %1$s. Việc xóa có hiệu lực khi họ đã ký.</string>
+    <string name="team_remove_waits">Đã ký tại đây. Việc xóa có hiệu lực khi các quản trị viên khác cũng ký.</string>
     <string name="team_roles_rules">Vai trò và quy tắc truy cập</string>
     <string name="team_wait_all">Phê duyệt tất cả</string>
     <string name="team_wait_compare">Tôi đã đối chiếu số an toàn với số trên thiết bị kia.</string>

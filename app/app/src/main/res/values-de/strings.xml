@@ -3388,6 +3388,16 @@
     <string name="team_plan_services">Gemeinsam mit uns planen</string>
     <string name="team_preapproved_keys">Vorab genehmigte Schlüssel sind nicht verfügbar.</string>
     <string name="team_qr_code">QR-Code</string>
+    <string name="team_remove_agents">Agenten dieser Person, die bleiben: %1$s</string>
+    <string name="team_remove_anyway">Ich habe das gelesen. Trotzdem entfernen.</string>
+    <string name="team_remove_devices">Geräte, die den Zugriff verlieren: %1$s</string>
+    <string name="team_remove_failed">Diese Person wurde nicht entfernt.</string>
+    <string name="team_remove_keeps">Die Geräte dieser Person erhalten nichts Neues mehr aus diesem Netzwerk. Was sie schon heruntergeladen haben, behalten sie.</string>
+    <string name="team_remove_owed">Die Anmeldung ist schon gesperrt, aber die Entfernung ist noch nicht unterschrieben.</string>
+    <string name="team_remove_person">%1$s entfernen</string>
+    <string name="team_remove_services">Die Kopie der Anmeldungen dieser Person bei verbundenen Diensten wird im Netzwerk gelöscht. Google und Microsoft werden nicht informiert.</string>
+    <string name="team_remove_signatures">Admins, die unterschreiben müssen: %1$s. Die Entfernung gilt, sobald alle unterschrieben haben.</string>
+    <string name="team_remove_waits">Hier unterschrieben. Die Entfernung gilt, sobald auch die anderen Admins unterschrieben haben.</string>
     <string name="team_roles_rules">Rollen und Zugriffsregeln</string>
     <string name="team_wait_all">Alle genehmigen</string>
     <string name="team_wait_compare">Ich habe die Sicherheitsnummer mit der auf dem anderen Gerät verglichen.</string>
