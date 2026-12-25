@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">ここではまだ編集できません</string>
     <string name="bot_file_changed">%1$s に変更</string>
     <string name="bot_file_changed_by">%1$s に %2$s が変更</string>
+    <string name="bot_file_changed_by_on">%1$s に %2$s が %3$s で変更</string>
+    <string name="bot_file_changed_now">たった今変更</string>
+    <string name="bot_file_changed_now_by">たった今 %1$s が変更</string>
+    <string name="bot_file_changed_now_by_on">たった今 %1$s が %2$s で変更</string>
+    <string name="bot_file_changed_now_you">たった今あなたが変更</string>
+    <string name="bot_file_changed_now_you_on">たった今あなたが %1$s で変更</string>
+    <string name="bot_file_changed_you">%1$s にあなたが変更</string>
+    <string name="bot_file_changed_you_on">%1$s にあなたが %2$s で変更</string>
     <string name="bot_file_conflict">編集中にファイルが変更されました</string>
     <string name="bot_file_copy">自分の版をコピーとして保存</string>
     <string name="bot_file_copy_line">自分の版は隣の新しいファイルに保存されます。相手の版は残ります。</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">エージェントがこのファイルの変更を求めています</string>
     <string name="bot_file_warning">書き出したファイルは URnetwork で保護されなくなります。</string>
     <string name="bot_file_which">どのファイルですか？</string>
+    <string name="bot_file_why_mail">%3$sに%1$sが「%2$s」と書きました</string>
+    <string name="bot_file_why_mail_you">%2$sにあなたが「%1$s」と書きました</string>
     <string name="bot_file_yours">自分の版</string>
     <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
     <string name="bot_harness_strong">強いハーネス</string>
@@ -1162,6 +1172,7 @@
     <string name="bot_run_steer">今すぐ送信して方向を変える</string>
     <string name="bot_run_stop">停止</string>
     <string name="bot_run_stop_asking_away">このセッションでは今後確認しない</string>
+    <string name="bot_run_stop_charged">回答を停止しても、モデルが最後まで書き終えることがあり、書かれた分はすべて課金されます。</string>
     <string name="bot_run_stopped">停止しました</string>
     <string name="bot_run_thinking">思考</string>
     <string name="bot_run_this_device">このデバイス</string>
@@ -1355,11 +1366,28 @@
     <string name="bridge_confirm_ports">確認するまで、ほかのデバイスにこれらのポートは表示されません。</string>
     <string name="bridge_destination">宛先</string>
     <string name="bridge_device_suspended">デバイスは一時停止中です</string>
+    <string name="bridge_enclave">エンクレーブ</string>
+    <string name="bridge_enclave_balance">エンクレーブをもう 1 つ増やすと、残高は 1 日もちません。クレジットを追加するか、小さいマシンを選んでください。</string>
+    <string name="bridge_enclave_disclosure">データの扱いについての販売者の説明が変わりました。エンクレーブを作成する前に読んでください。</string>
+    <string name="bridge_enclave_failed">失敗</string>
+    <string name="bridge_enclave_month">1 か月分として %1$s を確保します</string>
+    <string name="bridge_enclave_no_machine">販売者には今このマシンがありません。別のマシンを選んでください。</string>
+    <string name="bridge_enclave_price">価格が上がりました。エンクレーブを作成する前に確認してください。</string>
+    <string name="bridge_enclave_running">稼働中</string>
+    <string name="bridge_enclave_seller">販売者</string>
+    <string name="bridge_enclave_stop">停止</string>
+    <string name="bridge_enclave_stop_body">エージェントがリポジトリにプッシュしていない作業は失われます。</string>
+    <string name="bridge_enclave_stop_title">このエンクレーブを停止しますか？</string>
+    <string name="bridge_enclave_stopped">停止中</string>
+    <string name="bridge_enclave_tier">この販売者のプライバシー階層はオフです。別の販売者を選ぶか、その階層をもう一度オンにしてください。</string>
+    <string name="bridge_enclave_waits">ほかのお使いのデバイスでの承認を待っています。</string>
     <string name="bridge_endpoints">エンドポイント</string>
     <string name="bridge_field_full">このリストはいっぱいです。</string>
     <string name="bridge_field_held">すでにリストにあります。</string>
     <string name="bridge_field_invalid">入力内容を確認してください。</string>
     <string name="bridge_forward">ポート転送</string>
+    <string name="bridge_go_apps">Go アプリ: %1$s</string>
+    <string name="bridge_harness">実行環境</string>
     <string name="bridge_label_scope">ポートのラベルと DNS-SD の種類を置き換えます。両方を空にするとラベルが消去され、既定の種類に戻ります。</string>
     <string name="bridge_list_truncated">一部のエンドポイントは表示されません</string>
     <string name="bridge_list_unavailable">このデバイスの一覧は利用できません</string>
@@ -1367,6 +1395,7 @@
     <string name="bridge_live_updates">リアルタイム更新</string>
     <string name="bridge_member_device">メンバーのデバイス</string>
     <string name="bridge_named_socket">名前付きソケット</string>
+    <string name="bridge_new_enclave">新しいエンクレーブ</string>
     <string name="bridge_no_devices">デバイスは一覧にありません</string>
     <string name="bridge_no_endpoints">エンドポイントは一覧にありません</string>
     <string name="bridge_no_matching">一致する公開済みエンドポイントはありません。</string>
@@ -1881,6 +1910,30 @@
     <string name="burner_rotate_stop_now">以前のアドレスを今すぐ停止</string>
     <string name="burner_rotate_update_site">このサイトでアドレスを変更してください</string>
     <string name="burner_rotate_update_sites">これらのサイトでアドレスを変更してください</string>
+    <string name="burner_rule_after">その後は1日に1回確認し、もう尋ねません。いつでもオフにできます。</string>
+    <string name="burner_rule_by">あなたのルール：%1$s</string>
+    <string name="burner_rule_changed">リストの内容が変わりました。オンにする前にもう一度確認してください。</string>
+    <string name="burner_rule_checking">メールを確認しています：%1$d/%2$d</string>
+    <string name="burner_rule_failed">うまくいきませんでした。もう一度お試しください。</string>
+    <string name="burner_rule_filter">ルールによるもの</string>
+    <string name="burner_rule_get_model">このデバイス用のモデルをダウンロード</string>
+    <string name="burner_rule_keep">このリストを残す</string>
+    <string name="burner_rule_kept">このリストは残します</string>
+    <string name="burner_rule_last_run">前回の確認：%1$s</string>
+    <string name="burner_rule_leave">このリストを登録解除</string>
+    <string name="burner_rule_let">ルールに任せる</string>
+    <string name="burner_rule_model_unread">このデバイスでAIモデルを実行できるかどうかを確認できませんでした。</string>
+    <string name="burner_rule_never">個人からのメール、領収書、サインインコード、カテゴリ、グループには決して触れません。</string>
+    <string name="burner_rule_no_model">このデバイスではモデルを実行できません。実行できるご自分のデバイスでルールをオンにしてください。</string>
+    <string name="burner_rule_no_model_on">このルールはこのデバイスでは動きません。ほかのデバイスで動きます。</string>
+    <string name="burner_rule_none_today">今日登録解除するリストはありません。</string>
+    <string name="burner_rule_preview_line">残したいものは外してください。</string>
+    <string name="burner_rule_preview_title">今日登録解除されるリスト</string>
+    <string name="burner_rule_private">判断するのはご自分のデバイス上のモデルです。このためにメールの内容がデバイスの外に出ることはありません。</string>
+    <string name="burner_rule_see_lists">対象のリストを見る</string>
+    <string name="burner_rule_unopened_lists">一度も開かないメーリングリストを登録解除する</string>
+    <string name="burner_rule_unopened_lists_line">%2$d日間に%1$d通以上届き、1通も開いていないメーリングリストが対象です。1日に最大%3$d件です。</string>
+    <string name="burner_rules">ルール</string>
     <string name="burner_search_all">すべての受信トレイを検索</string>
     <string name="burner_search_close_match">類似する結果</string>
     <string name="burner_search_device_offline">%1$s はオフラインです</string>
@@ -3484,6 +3537,14 @@
     <string name="mock_location_step_location_services">アプリが位置情報を受け取れるように、システム設定で「位置情報」をオンにします。</string>
     <string name="mock_location_step_select_app">開発者向けオプションで「仮の現在地情報アプリを選択」をタップし、URnetwork を選択します。</string>
     <string name="mock_location_waiting_for_provider">プロバイダーの場所を待っています</string>
+    <string name="model_none_computer">ご自身の別のコンピューターを使う</string>
+    <string name="model_none_download">このデバイスにモデルをダウンロード</string>
+    <string name="model_none_network_rules">ネットワークのルールにより、URnetwork のモデルはどれも使えません。</string>
+    <string name="model_none_own_settings">ご自身の設定により、URnetwork のモデルはどれも使えません。</string>
+    <string name="model_none_plans">ご自身のプランまたはプロバイダーのキーを接続</string>
+    <string name="model_none_unread">現在 URnetwork のモデルを読み取れません。後でもう一度お試しください。</string>
+    <string name="model_none_ways">今使えるもの：</string>
+    <string name="model_none_yet">URnetwork 自身のモデルはまだ提供されていません。</string>
     <string name="model_tier_enterprise">企業レベルのプライバシー</string>
     <string name="model_tier_light">軽めのプライバシー</string>
     <string name="model_tier_not_private">プライバシーなし</string>
@@ -3577,6 +3638,7 @@
     <string name="models_unread">モデルを読み取れませんでした。</string>
     <string name="models_unreadable">この設定を読み取れないため、どのモデルも許可されていません。</string>
     <string name="models_unsigned">署名付きの提供元による保証なし</string>
+    <string name="monthly">月払い</string>
     <string name="multiple_ips">複数のIP</string>
     <string name="multiplier">倍率</string>
     <string name="name_label">名前</string>
@@ -3851,6 +3913,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/月 · 年1回請求</string>
     <string name="plan_offer">任意の作業</string>
     <string name="plan_other">その他</string>
+    <string name="plan_own_storage">このネットワークの設定とファイルは、あなた自身のデバイスにあります。このプランではそれらを URnetwork に置く必要がありますが、まだ移動できません。</string>
     <string name="plan_price_per_month">%1$s/月</string>
     <string name="plan_price_per_year">%1$s/年</string>
     <string name="plan_recommended">おすすめ</string>
@@ -4780,6 +4843,8 @@
     <string name="site_payment_error_plan_unavailable">このプランは現在ご利用いただけません。後でもう一度お試しください。</string>
     <string name="site_save_your_seedphrase">シードフレーズを保存</string>
     <string name="site_sub_cancel">サブスクリプションを解約</string>
+    <string name="site_sub_ends_on">%1$sに終了</string>
+    <string name="site_sub_renews_on">%1$sに更新</string>
     <string name="skills_an_hour">1 時間あたり %1$s</string>
     <string name="skills_before">変更前 %1$s</string>
     <string name="skills_binary">バイナリファイル</string>
@@ -4980,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">データは Google Cloud プロジェクト %1$s のコンフィデンシャル VM にあります。封印されているため、Google に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_enclave_provider">データはインデクサーエンクレーブの、%1$s にあるディスク上にあります。封印されているため、%1$s に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_ends_on">移動しない場合、このストレージは %1$s に終了します。</string>
-    <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。</string>
+    <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。復元できるのは、ネットワークのストレージがご自分のデバイスにある間だけです。私たちのサーバーに移った後は復元できません。</string>
     <string name="storage_export_choose">フォルダーを選ぶ</string>
     <string name="storage_export_copying">コピー中</string>
     <string name="storage_export_done">書き出しました · %1$s</string>
@@ -5404,6 +5469,7 @@
     <string name="team_own_roles_turn_on">チーム独自のロールを有効にしますか？</string>
     <string name="team_own_roles_turn_on_about">後で無効に戻すことはできません。</string>
     <string name="team_own_roles_turn_on_devices">次のデバイスは、更新するまで一時停止します</string>
+    <string name="team_own_roles_turn_on_more">ここに表示されていないデバイスも一時停止します。</string>
     <string name="team_own_roles_turn_on_removals">それまで、これらのデバイスには、チームから誰が削除されたかが伝わりません。</string>
     <string name="team_people">メンバー</string>
     <string name="team_people_empty">表示するメンバーがいません</string>
@@ -5422,7 +5488,27 @@
     <string name="team_people_signed_role">署名済みの役割</string>
     <string name="team_people_you">あなた</string>
     <string name="team_person_no_email">メールアドレスなし</string>
+    <string name="team_plan_becomes_team">プランが終了しても、ネットワークはずっとチームのままです。</string>
+    <string name="team_plan_buy">Team プランを購入</string>
+    <string name="team_plan_failed">Team プランを読み込めませんでした。</string>
+    <string name="team_plan_first_seats">最初の%1$d席をまとめて</string>
+    <string name="team_plan_from_before">このプランは席の販売が始まる前のものです。料金はチームの人数で決まります。</string>
+    <string name="team_plan_further_seat">追加1席ごと</string>
+    <string name="team_plan_in_store">これらの席はストアが請求しています。ストアのサブスクリプションとともに終了します。</string>
+    <string name="team_plan_info">Team プランについて</string>
+    <string name="team_plan_least">これ以上席を減らせません。残りは使用中か、プランに含まれています。</string>
+    <string name="team_plan_none">このチームにはプランがありません。Community の上限が適用されます。</string>
+    <string name="team_plan_on_web">追加の席は ur.io で購入できます。</string>
+    <string name="team_plan_other_team">すでに別のネットワークをチームにしています。これは1人1回までです。</string>
+    <string name="team_plan_payment_due">前回の支払いに失敗しました。席を変更するには支払い方法を更新してください。</string>
+    <string name="team_plan_pro_beside">UR Pro はそのまま続き、充当されません。Team プランが有効になったら終了してください。終了しないと両方の料金がかかります。</string>
+    <string name="team_plan_pro_ends">UR Pro は終了します。未使用分の %1$s は、次回の Team の請求から差し引かれます。</string>
+    <string name="team_plan_pro_ends_no_amount">UR Pro は終了します。未使用分は、次回の Team の請求から差し引かれます。</string>
+    <string name="team_plan_pro_goes_on">UR Pro の未使用分 %1$s は、次回の Team の請求から差し引かれます。Apple のサブスクリプションで終了するまで、Apple からの請求は続きます。</string>
     <string name="team_plan_services">一緒に計画する</string>
+    <string name="team_plan_transfer_billed">チームのその月のデータを使い切ると、以降の転送は 1 TiB あたり %1$s です。</string>
+    <string name="team_plan_transfer_stops">チームのその月のデータを使い切ると、翌月まで転送が止まります。</string>
+    <string name="team_plan_transfer_stops_month">チームのその月のデータを使い切ると、翌月まで転送が止まります。月払いのプランなら、1 TiB あたり %1$s で続けられます。</string>
     <string name="team_provider_connect">プロバイダーを接続</string>
     <string name="team_provider_issuer">発行者の URL</string>
     <string name="team_provider_none">接続中のプロバイダーはありません</string>
@@ -5674,9 +5760,29 @@
     <string name="team_rules_why_shared">このルールがポートを開くのは、相手のデバイスがそこでサービスを共有している間だけです。共有しているかどうかは、このデバイスからは確認できません。</string>
     <string name="team_scope_all">すべて</string>
     <string name="team_scope_policy">アクセスルール</string>
+    <string name="team_seat_waiting">席待ち</string>
     <string name="team_seat_waiting_self">チームに空席がありません。席が空くか追加されると、アクセスできるようになります。</string>
+    <string name="team_seats_add">席を追加</string>
+    <string name="team_seats_after">変更後の席数: %1$d</string>
+    <string name="team_seats_busy">席の別の変更がまだ進行中です。少ししてからもう一度お試しください。</string>
+    <string name="team_seats_changed">席数または料金が変わりました。確認してから続けてください。</string>
+    <string name="team_seats_charge_now">今回の請求額: %1$s</string>
+    <string name="team_seats_for_waiting">待っている全員分の席を追加</string>
+    <string name="team_seats_from">%1$s からの席数: %2$d</string>
     <string name="team_seats_full">空席がありません。招待を承諾した人は、席が空くか追加されるまで待ちます。</string>
+    <string name="team_seats_in_use">使用中の席: %1$d。先にメンバーを外してください。</string>
+    <string name="team_seats_no_charge">今は請求されません。</string>
+    <string name="team_seats_now">現在の席数: %1$d</string>
+    <string name="team_seats_pay">%1$s を支払う</string>
+    <string name="team_seats_refused">カードが拒否されました。請求はなく、席数もそのままです。</string>
+    <string name="team_seats_remove">席を減らす</string>
+    <string name="team_seats_renewal">%1$s からはプランと一緒に請求されます。</string>
+    <string name="team_seats_stay">減らした席は %1$s まで使えます。返金はありません。</string>
+    <string name="team_seats_title">席</string>
+    <string name="team_seats_too_few">必要な最少の席数: %1$d</string>
+    <string name="team_seats_too_many">1つのプランの上限を超える席数です。</string>
     <string name="team_seats_used">%2$d 席中 %1$d 席を使用中</string>
+    <string name="team_seats_waiting">席待ち: %1$d</string>
     <string name="team_secret_once">今すぐコピーしてください。表示は一度だけです。</string>
     <string name="team_sign">署名する</string>
     <string name="team_sign_all_admins">この変更の後は、管理者に関する以降のすべての変更に管理者全員の署名が必要になります。そうなると管理者を誰も削除できなくなるため、署名できません。</string>
@@ -5690,6 +5796,7 @@
     <string name="team_sign_superseded">より新しい変更が待っています。そちらに署名してください。</string>
     <string name="team_sign_waits">署名しました。必要な数の他の管理者も署名すると有効になります。</string>
     <string name="team_standing">このネットワークはチームになりました。メンバーと設定を見るには、もう一度サインインしてください。</string>
+    <string name="team_storage_first">チームの設定、メール、セッション、ファイルは URnetwork に置かれます。あなたのものは今、あなた自身のデバイスにあります。まず設定を移動し、届くまで支払いは発生しません。</string>
     <string name="team_switch_effect">このデバイスで %1$s からサインアウトします。後で切り替えて戻せます。</string>
     <string name="team_sync">ディレクトリ同期</string>
     <string name="team_sync_new_token">新しいトークンを作成</string>
@@ -6103,6 +6210,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Xのサインイン方法を追加しました</string>
     <string name="x_sign_in_unavailable">X でのサインインはまだご利用いただけません。別の方法でサインインしてください。</string>
+    <string name="yearly">年払い</string>
     <string name="yes">はい</string>
     <string name="you_get_free_data_every_day">毎日無料のデータを受け取れます。</string>
     <string name="you_re_premium">あなたはプレミアムです。</string>
@@ -6131,6 +6239,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+%1$d 件の返信</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="other">削除したメールからさらに%1$d件</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">エージェント %1$d 個</item>
@@ -6168,6 +6279,9 @@
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d 件スキップ</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">ほか %1$d 件</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">添付ファイル %1$d 件</item>
     </plurals>
@@ -6179,6 +6293,21 @@
     </plurals>
     <plurals name="burner_group_people">
         <item quantity="other">%1$d 人</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="other">%1$d 件のリストを登録解除済み</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="other">%1$d 通、最新は %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="other">今日 %1$d 件</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="other">オンにして %1$d 件を登録解除</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="other">%1$d 件オン</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d サイト</item>

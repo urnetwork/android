@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Zatím nelze upravit zde</string>
     <string name="bot_file_changed">Změněno %1$s</string>
     <string name="bot_file_changed_by">Změněno %1$s, autor: %2$s</string>
+    <string name="bot_file_changed_by_on">Změněno %1$s, autor: %2$s, zařízení: %3$s</string>
+    <string name="bot_file_changed_now">Změněno právě teď</string>
+    <string name="bot_file_changed_now_by">Změněno právě teď, autor: %1$s</string>
+    <string name="bot_file_changed_now_by_on">Změněno právě teď, autor: %1$s, zařízení: %2$s</string>
+    <string name="bot_file_changed_now_you">Právě teď změněno vámi</string>
+    <string name="bot_file_changed_now_you_on">Právě teď změněno vámi na zařízení %1$s</string>
+    <string name="bot_file_changed_you">Změněno vámi %1$s</string>
+    <string name="bot_file_changed_you_on">Změněno vámi %1$s na zařízení %2$s</string>
     <string name="bot_file_conflict">Soubor se během úprav změnil</string>
     <string name="bot_file_copy">Uložit moji verzi jako kopii</string>
     <string name="bot_file_copy_line">Vaše verze se uloží do nového souboru vedle. Druhá zůstane.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Agent chce tento soubor změnit</string>
     <string name="bot_file_warning">Exportované soubory již URnetwork nechrání.</string>
     <string name="bot_file_which">Který soubor?</string>
+    <string name="bot_file_why_mail">%1$s – „%2$s“, %3$s</string>
+    <string name="bot_file_why_mail_you">Vaše slova „%1$s“, %2$s</string>
     <string name="bot_file_yours">Vaše verze</string>
     <string name="bot_harness_strength_explanation">Více struktury pro menší modely, méně pro ty silné.</string>
     <string name="bot_harness_strong">Silné běhové prostředí</string>
@@ -1162,6 +1172,7 @@
     <string name="bot_run_steer">Odeslat hned a usměrnit</string>
     <string name="bot_run_stop">Zastavit</string>
     <string name="bot_run_stop_asking_away">V této relaci se už neptat</string>
+    <string name="bot_run_stop_charged">Když odpověď zastavíte, model ji přesto může dokončit a zaplatíte za vše, co napíše.</string>
     <string name="bot_run_stopped">Zastaveno</string>
     <string name="bot_run_thinking">Přemýšlení</string>
     <string name="bot_run_this_device">Toto zařízení</string>
@@ -1355,11 +1366,28 @@
     <string name="bridge_confirm_ports">Ostatní zařízení tyto porty neuvidí, dokud je nepotvrdíte.</string>
     <string name="bridge_destination">Cíl</string>
     <string name="bridge_device_suspended">Zařízení je pozastaveno</string>
+    <string name="bridge_enclave">Enkláva</string>
+    <string name="bridge_enclave_balance">S další enklávou by váš zůstatek nevydržel ani den. Dobijte kredit, nebo vyberte menší stroj.</string>
+    <string name="bridge_enclave_disclosure">Změnilo se, co prodejce uvádí o vašich datech. Než enklávu vytvoříte, přečtěte si to.</string>
+    <string name="bridge_enclave_failed">Selhala</string>
+    <string name="bridge_enclave_month">Na měsíc se odloží %1$s</string>
+    <string name="bridge_enclave_no_machine">Prodejce teď tento stroj nemá. Vyberte jiný.</string>
+    <string name="bridge_enclave_price">Cena stoupla. Než enklávu vytvoříte, podívejte se na ni.</string>
+    <string name="bridge_enclave_running">Běží</string>
+    <string name="bridge_enclave_seller">Prodejce</string>
+    <string name="bridge_enclave_stop">Zastavit</string>
+    <string name="bridge_enclave_stop_body">Práce, kterou vaši agenti neodeslali do repozitáře, se ztratí.</string>
+    <string name="bridge_enclave_stop_title">Zastavit tuto enklávu?</string>
+    <string name="bridge_enclave_stopped">Zastavená</string>
+    <string name="bridge_enclave_tier">Úroveň soukromí tohoto prodejce je vypnutá. Vyberte jiného prodejce, nebo úroveň znovu zapněte.</string>
+    <string name="bridge_enclave_waits">Čeká na schválení na jiném z vašich zařízení.</string>
     <string name="bridge_endpoints">Koncové body</string>
     <string name="bridge_field_full">Tento seznam je plný.</string>
     <string name="bridge_field_held">Už je v seznamu.</string>
     <string name="bridge_field_invalid">Zkontrolujte, co jste zadali.</string>
     <string name="bridge_forward">Přesměrování portu</string>
+    <string name="bridge_go_apps">Aplikace v Go: %1$s</string>
+    <string name="bridge_harness">Běhové prostředí</string>
     <string name="bridge_label_scope">Nahradí se popisek portu a typ DNS-SD. Ponecháte-li obě pole prázdná, popisek se smaže a obnoví se výchozí typ.</string>
     <string name="bridge_list_truncated">Některé koncové body se nezobrazují</string>
     <string name="bridge_list_unavailable">Seznam tohoto zařízení není k dispozici</string>
@@ -1367,6 +1395,7 @@
     <string name="bridge_live_updates">Živé aktualizace</string>
     <string name="bridge_member_device">Zařízení člena</string>
     <string name="bridge_named_socket">Pojmenovaný soket</string>
+    <string name="bridge_new_enclave">Nová enkláva</string>
     <string name="bridge_no_devices">V seznamu nejsou žádná zařízení</string>
     <string name="bridge_no_endpoints">V seznamu nejsou žádné koncové body</string>
     <string name="bridge_no_matching">Žádné odpovídající zveřejněné koncové body.</string>
@@ -1881,6 +1910,30 @@
     <string name="burner_rotate_stop_now">Zastavit starou adresu hned</string>
     <string name="burner_rotate_update_site">Změňte si na tomto webu adresu</string>
     <string name="burner_rotate_update_sites">Změňte si na těchto webech adresu</string>
+    <string name="burner_rule_after">Potom se dívá jednou denně a už se neptá. Kdykoli je můžete vypnout.</string>
+    <string name="burner_rule_by">Vaše pravidlo: %1$s</string>
+    <string name="burner_rule_changed">Vaše seznamy se změnily. Než pravidlo zapnete, podívejte se znovu.</string>
+    <string name="burner_rule_checking">Prochází se vaše pošta: %1$d z %2$d</string>
+    <string name="burner_rule_failed">Nepovedlo se to. Zkuste to znovu.</string>
+    <string name="burner_rule_filter">Podle pravidla</string>
+    <string name="burner_rule_get_model">Stáhnout model do tohoto zařízení</string>
+    <string name="burner_rule_keep">Ponechat tento seznam</string>
+    <string name="burner_rule_kept">Tento seznam si ponecháváte</string>
+    <string name="burner_rule_last_run">Poslední kontrola: %1$s</string>
+    <string name="burner_rule_leave">Zrušit odběr tohoto seznamu</string>
+    <string name="burner_rule_let">Nechat rozhodnout pravidlo</string>
+    <string name="burner_rule_model_unread">Nepodařilo se ověřit, zda na tomto zařízení mohou běžet modely AI.</string>
+    <string name="burner_rule_never">Nikdy se nedotkne pošty od lidí, účtenek, přihlašovacích kódů, kategorií ani skupin.</string>
+    <string name="burner_rule_no_model">Na tomto zařízení nemůže model běžet. Zapněte pravidlo na některém ze svých zařízení, kde to jde.</string>
+    <string name="burner_rule_no_model_on">Na tomto zařízení pravidlo neběží. Běží na vašich ostatních zařízeních.</string>
+    <string name="burner_rule_none_today">Dnes není žádný seznam, který by opustilo.</string>
+    <string name="burner_rule_preview_line">Vyjměte ty, které si chcete nechat.</string>
+    <string name="burner_rule_preview_title">Seznamy, které by dnes opustilo</string>
+    <string name="burner_rule_private">Rozhoduje model na vašem vlastním zařízení. Nic z vaší pošty kvůli tomu zařízení neopustí.</string>
+    <string name="burner_rule_see_lists">Zobrazit seznamy</string>
+    <string name="burner_rule_unopened_lists">Rušit odběr seznamů, které nikdy neotvírám</string>
+    <string name="burner_rule_unopened_lists_line">Seznamy, které vám za %2$d dní poslaly aspoň %1$d e-maily a žádný jste neotevřeli. Nejvýše %3$d denně.</string>
+    <string name="burner_rules">Pravidla</string>
     <string name="burner_search_all">Hledat ve všech schránkách</string>
     <string name="burner_search_close_match">Podobná shoda</string>
     <string name="burner_search_device_offline">%1$s je offline</string>
@@ -3484,6 +3537,14 @@
     <string name="mock_location_step_location_services">V nastavení systému zapněte funkci „Poloha“, aby aplikace mohly polohu přijímat.</string>
     <string name="mock_location_step_select_app">V možnostech pro vývojáře klepněte na „Vybrat aplikaci pro simulovanou polohu“ a zvolte URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Čeká se na polohu poskytovatele</string>
+    <string name="model_none_computer">Použít jiný z vašich počítačů</string>
+    <string name="model_none_download">Stáhnout model do tohoto zařízení</string>
+    <string name="model_none_network_rules">Pravidla vaší sítě nepovolují žádný z modelů URnetwork.</string>
+    <string name="model_none_own_settings">Vaše vlastní nastavení nepovoluje žádný z modelů URnetwork.</string>
+    <string name="model_none_plans">Připojit vlastní předplatné nebo klíč poskytovatele</string>
+    <string name="model_none_unread">Modely URnetwork teď nelze načíst. Zkuste to později.</string>
+    <string name="model_none_ways">Co můžete používat už teď:</string>
+    <string name="model_none_yet">URnetwork zatím nenabízí žádné vlastní modely.</string>
     <string name="model_tier_enterprise">Firemní soukromí</string>
     <string name="model_tier_light">Lehčí soukromí</string>
     <string name="model_tier_not_private">Bez soukromí</string>
@@ -3577,6 +3638,7 @@
     <string name="models_unread">Modely se nepodařilo načíst.</string>
     <string name="models_unreadable">Tato nastavení nejdou přečíst, takže není povolen žádný model.</string>
     <string name="models_unsigned">Nepotvrzuje ho žádný podepsaný zdroj</string>
+    <string name="monthly">Měsíčně</string>
     <string name="multiple_ips">Více IP adres</string>
     <string name="multiplier">Násobitel</string>
     <string name="name_label">Jméno</string>
@@ -3851,6 +3913,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/měsíc · účtováno jednou ročně</string>
     <string name="plan_offer">Volitelná práce</string>
     <string name="plan_other">Jiná odpověď</string>
+    <string name="plan_own_storage">Nastavení a soubory této sítě jsou na vašich vlastních zařízeních. Tento plán je potřebuje mít u URnetwork a přesunout je zatím nejde.</string>
     <string name="plan_price_per_month">%1$s/měsíc</string>
     <string name="plan_price_per_year">%1$s/rok</string>
     <string name="plan_recommended">Doporučeno</string>
@@ -4780,6 +4843,8 @@
     <string name="site_payment_error_plan_unavailable">Tento tarif teď není k dispozici. Zkuste to později.</string>
     <string name="site_save_your_seedphrase">Uložte si seedphrase</string>
     <string name="site_sub_cancel">Zrušit předplatné</string>
+    <string name="site_sub_ends_on">Končí %1$s</string>
+    <string name="site_sub_renews_on">Obnoví se %1$s</string>
     <string name="skills_an_hour">%1$s za hodinu</string>
     <string name="skills_before">dříve %1$s</string>
     <string name="skills_binary">Binární soubor</string>
@@ -4980,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Vaše data jsou na vašem důvěrném virtuálním počítači v projektu Google Cloud %1$s. Jsou zapečetěná: Google vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_enclave_provider">Vaše data jsou na enklávě vašeho indexeru, na jejím disku u %1$s. Jsou zapečetěná: %1$s vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_ends_on">Toto úložiště končí %1$s, pokud ho nepřesunete.</string>
-    <string name="storage_export_about">Zapečetěná kopie celého úložiště vaší sítě ve složce, kterou zvolíte. Zůstává šifrovaná, takže ji otevřou jen klíče vaší sítě.</string>
+    <string name="storage_export_about">Zapečetěná kopie celého úložiště vaší sítě ve složce, kterou zvolíte. Zůstává šifrovaná, takže ji otevřou jen klíče vaší sítě. Obnovit ji můžete, jen dokud je úložiště vaší sítě na vašich vlastních zařízeních, ne když už je na našich serverech.</string>
     <string name="storage_export_choose">Vybrat složku</string>
     <string name="storage_export_copying">Kopíruje se</string>
     <string name="storage_export_done">Exportováno · %1$s</string>
@@ -5404,6 +5469,7 @@
     <string name="team_own_roles_turn_on">Zapnout vlastní role týmu?</string>
     <string name="team_own_roles_turn_on_about">Tohle už nejde vypnout.</string>
     <string name="team_own_roles_turn_on_devices">Tato zařízení se pozastaví, dokud se neaktualizují</string>
+    <string name="team_own_roles_turn_on_more">Pozastaví se i další zařízení, která tu nejsou uvedena.</string>
     <string name="team_own_roles_turn_on_removals">Do té doby se tato zařízení nedozvědí, kdo byl z týmu odebrán.</string>
     <string name="team_people">Lidé</string>
     <string name="team_people_empty">Nejsou zde žádní lidé k zobrazení</string>
@@ -5422,7 +5488,27 @@
     <string name="team_people_signed_role">Podepsaná role</string>
     <string name="team_people_you">Vy</string>
     <string name="team_person_no_email">Bez e-mailové adresy</string>
+    <string name="team_plan_becomes_team">Síť zůstane týmem natrvalo, i když její tarif skončí.</string>
+    <string name="team_plan_buy">Koupit tarif Team</string>
+    <string name="team_plan_failed">Tarif Team se nepodařilo načíst.</string>
+    <string name="team_plan_first_seats">První místa dohromady: %1$d</string>
+    <string name="team_plan_from_before">Tento tarif je z doby, kdy se místa neprodávala. Jeho cena se řídí počtem lidí v týmu.</string>
+    <string name="team_plan_further_seat">Každé další místo</string>
+    <string name="team_plan_in_store">Tato místa účtuje obchod a skončí s jeho předplatným.</string>
+    <string name="team_plan_info">O tarifu Team</string>
+    <string name="team_plan_least">Další místa odebrat nejde. Zbývající se používají nebo patří k tarifu.</string>
+    <string name="team_plan_none">Tento tým nemá tarif. Platí pro něj limity Community.</string>
+    <string name="team_plan_on_web">Další místa se prodávají na ur.io.</string>
+    <string name="team_plan_other_team">Už jste na tým změnili jinou síť. Jeden člověk to může udělat jen jednou.</string>
+    <string name="team_plan_payment_due">Poslední platba selhala. Chcete-li změnit místa, aktualizujte platební metodu.</string>
+    <string name="team_plan_pro_beside">Vaše UR Pro běží dál a nezapočítává se. Ukončete ho, jakmile bude tarif Team aktivní, jinak budete platit obojí.</string>
+    <string name="team_plan_pro_ends">Vaše UR Pro skončí. Nevyužitý čas v hodnotě %1$s se odečte z příštího účtu za Team.</string>
+    <string name="team_plan_pro_ends_no_amount">Vaše UR Pro skončí. Nevyužitý čas se odečte z příštího účtu za Team.</string>
+    <string name="team_plan_pro_goes_on">Nevyužitý čas vašeho UR Pro v hodnotě %1$s se odečte z příštího účtu za Team. Apple ho účtuje dál, dokud ho neukončíte v předplatných Apple.</string>
     <string name="team_plan_services">Naplánujte to s námi</string>
+    <string name="team_plan_transfer_billed">Až tým vyčerpá data na daný měsíc, přenos pokračuje za %1$s za TiB.</string>
+    <string name="team_plan_transfer_stops">Až tým vyčerpá data na daný měsíc, přenos se zastaví do dalšího měsíce.</string>
+    <string name="team_plan_transfer_stops_month">Až tým vyčerpá data na daný měsíc, přenos se zastaví do dalšího měsíce. S měsíčním tarifem pokračuje za %1$s za TiB.</string>
     <string name="team_provider_connect">Připojit poskytovatele</string>
     <string name="team_provider_issuer">URL vydavatele</string>
     <string name="team_provider_none">Žádný poskytovatel není připojen</string>
@@ -5674,9 +5760,29 @@
     <string name="team_rules_why_shared">Pravidlo otevírá tento port jen tehdy, když na něm zařízení sdílí službu, a toto zařízení nevidí, zda ji sdílí.</string>
     <string name="team_scope_all">Vše</string>
     <string name="team_scope_policy">Pravidla přístupu</string>
+    <string name="team_seat_waiting">Čeká na místo</string>
     <string name="team_seat_waiting_self">Všechna místa v týmu jsou obsazená. Přístup získáte, až se některé uvolní nebo přibude.</string>
+    <string name="team_seats_add">Přidat místa</string>
+    <string name="team_seats_after">Místa po změně: %1$d</string>
+    <string name="team_seats_busy">Ještě probíhá jiná změna míst. Zkuste to za chvíli znovu.</string>
+    <string name="team_seats_changed">Místa nebo jejich cena se změnily. Zkontrolujte je a pokračujte.</string>
+    <string name="team_seats_charge_now">Účtuje se teď: %1$s</string>
+    <string name="team_seats_for_waiting">Přidat místa pro všechny, kdo čekají</string>
+    <string name="team_seats_from">Místa od %1$s: %2$d</string>
     <string name="team_seats_full">Všechna místa jsou obsazená. Kdo pozvánku přijme, čeká, až se některé uvolní nebo přibude.</string>
+    <string name="team_seats_in_use">Používaná místa: %1$d. Nejdřív odeberte člověka.</string>
+    <string name="team_seats_no_charge">Teď se nic neúčtuje.</string>
+    <string name="team_seats_now">Místa teď: %1$d</string>
+    <string name="team_seats_pay">Zaplatit %1$s</string>
+    <string name="team_seats_refused">Karta byla zamítnuta. Nic se neúčtovalo a místa zůstala stejná.</string>
+    <string name="team_seats_remove">Odebrat místa</string>
+    <string name="team_seats_renewal">Od %1$s se účtují s tarifem.</string>
+    <string name="team_seats_stay">Odebraná místa zůstanou do %1$s. Nic se nevrací.</string>
+    <string name="team_seats_title">Místa</string>
+    <string name="team_seats_too_few">Nejmenší potřebný počet míst: %1$d</string>
+    <string name="team_seats_too_many">Tolik míst jeden tarif mít nemůže.</string>
     <string name="team_seats_used">Využito míst: %1$d z %2$d</string>
+    <string name="team_seats_waiting">Čekají na místo: %1$d</string>
     <string name="team_secret_once">Zkopírujte si to teď. Zobrazí se jen jednou.</string>
     <string name="team_sign">Podepsat</string>
     <string name="team_sign_all_admins">Potom by každou další změnu správců museli podepsat všichni správci. Žádného z nich by pak nešlo odebrat, proto to nelze podepsat.</string>
@@ -5690,6 +5796,7 @@
     <string name="team_sign_superseded">Čeká novější změna. Podepište místo této ji.</string>
     <string name="team_sign_waits">Podepsali jste to. Začne to platit, až podepíše dost dalších správců.</string>
     <string name="team_standing">Tato síť je teď tým. Přihlaste se znovu, abyste viděli její lidi a nastavení.</string>
+    <string name="team_storage_first">Tým má svá nastavení, poštu, relace a soubory u URnetwork. Vaše jsou teď na vašich vlastních zařízeních. Nejdřív se přesunou vaše nastavení, a dokud nedorazí, nic neplatíte.</string>
     <string name="team_switch_effect">Tím se na tomto zařízení odhlásíte ze sítě %1$s. Můžete se přepnout zpět.</string>
     <string name="team_sync">Synchronizace adresáře</string>
     <string name="team_sync_new_token">Vytvořit nový token</string>
@@ -6103,6 +6210,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Způsob přihlášení X byl přidán</string>
     <string name="x_sign_in_unavailable">Přihlášení pomocí X zatím není k dispozici. Zkuste se přihlásit jinak.</string>
+    <string name="yearly">Ročně</string>
     <string name="yes">Ano</string>
     <string name="you_get_free_data_every_day">Každý den dostáváte data zdarma.</string>
     <string name="you_re_premium">Jste prémium.</string>
@@ -6152,6 +6260,12 @@
         <item quantity="few">+%1$d další odpovědi</item>
         <item quantity="many">+%1$d další odpovědi</item>
         <item quantity="other">+%1$d dalších odpovědí</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="one">%1$d další ze smazané pošty</item>
+        <item quantity="few">%1$d další ze smazané pošty</item>
+        <item quantity="many">%1$d dalšího ze smazané pošty</item>
+        <item quantity="other">%1$d dalších ze smazané pošty</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
@@ -6225,6 +6339,12 @@
         <item quantity="many">%1$d přeskočeno</item>
         <item quantity="other">%1$d přeskočeno</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d další</item>
+        <item quantity="few">%1$d další</item>
+        <item quantity="many">%1$d dalšího</item>
+        <item quantity="other">%1$d dalších</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d příloha</item>
         <item quantity="few">%1$d přílohy</item>
@@ -6248,6 +6368,36 @@
         <item quantity="few">%1$d lidé</item>
         <item quantity="many">%1$d člověka</item>
         <item quantity="other">%1$d lidí</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="one">Odběr zrušen u %1$d seznamu</item>
+        <item quantity="few">Odběr zrušen u %1$d seznamů</item>
+        <item quantity="many">Odběr zrušen u %1$d seznamu</item>
+        <item quantity="other">Odběr zrušen u %1$d seznamů</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="one">%1$d e-mail, poslední %2$s</item>
+        <item quantity="few">%1$d e-maily, poslední %2$s</item>
+        <item quantity="many">%1$d e-mailu, poslední %2$s</item>
+        <item quantity="other">%1$d e-mailů, poslední %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="one">%1$d dnes</item>
+        <item quantity="few">%1$d dnes</item>
+        <item quantity="many">%1$d dnes</item>
+        <item quantity="other">%1$d dnes</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="one">Zapnout a opustit %1$d seznam</item>
+        <item quantity="few">Zapnout a opustit %1$d seznamy</item>
+        <item quantity="many">Zapnout a opustit %1$d seznamu</item>
+        <item quantity="other">Zapnout a opustit %1$d seznamů</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="one">%1$d zapnuté</item>
+        <item quantity="few">%1$d zapnutá</item>
+        <item quantity="many">%1$d zapnutého</item>
+        <item quantity="other">%1$d zapnutých</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="one">%1$d web</item>

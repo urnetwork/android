@@ -1008,6 +1008,14 @@
     <string name="bot_file_cant_edit">Chưa thể chỉnh sửa tại đây</string>
     <string name="bot_file_changed">Thay đổi %1$s</string>
     <string name="bot_file_changed_by">%2$s thay đổi %1$s</string>
+    <string name="bot_file_changed_by_on">%2$s thay đổi %1$s trên %3$s</string>
+    <string name="bot_file_changed_now">Vừa thay đổi</string>
+    <string name="bot_file_changed_now_by">%1$s vừa thay đổi</string>
+    <string name="bot_file_changed_now_by_on">%1$s vừa thay đổi trên %2$s</string>
+    <string name="bot_file_changed_now_you">Bạn vừa thay đổi</string>
+    <string name="bot_file_changed_now_you_on">Bạn vừa thay đổi trên %1$s</string>
+    <string name="bot_file_changed_you">Bạn thay đổi %1$s</string>
+    <string name="bot_file_changed_you_on">Bạn thay đổi %1$s trên %2$s</string>
     <string name="bot_file_conflict">Tệp đã thay đổi trong lúc chỉnh sửa</string>
     <string name="bot_file_copy">Lưu bản của tôi dưới dạng bản sao</string>
     <string name="bot_file_copy_line">Bản của bạn được lưu vào một tệp mới bên cạnh. Bản kia vẫn giữ nguyên.</string>
@@ -1034,6 +1042,8 @@
     <string name="bot_file_wants">Một tác nhân muốn thay đổi tệp này</string>
     <string name="bot_file_warning">Các tệp đã xuất sẽ không còn được URnetwork bảo vệ.</string>
     <string name="bot_file_which">Tệp nào?</string>
+    <string name="bot_file_why_mail">%1$s đã viết “%2$s” vào %3$s</string>
+    <string name="bot_file_why_mail_you">Bạn đã viết “%1$s” vào %2$s</string>
     <string name="bot_file_yours">Bản của bạn</string>
     <string name="bot_harness_strength_explanation">Thêm cấu trúc cho mô hình nhỏ, giảm cấu trúc cho mô hình mạnh.</string>
     <string name="bot_harness_strong">Môi trường thực thi mạnh</string>
@@ -1162,6 +1172,7 @@
     <string name="bot_run_steer">Gửi ngay để điều hướng</string>
     <string name="bot_run_stop">Dừng</string>
     <string name="bot_run_stop_asking_away">Không hỏi lại trong phiên này</string>
+    <string name="bot_run_stop_charged">Nếu bạn dừng một câu trả lời, mô hình vẫn có thể viết xong, và bạn trả tiền cho mọi thứ nó viết.</string>
     <string name="bot_run_stopped">Đã dừng</string>
     <string name="bot_run_thinking">Suy nghĩ</string>
     <string name="bot_run_this_device">Thiết bị này</string>
@@ -1355,11 +1366,28 @@
     <string name="bridge_confirm_ports">Thiết bị khác không thấy các cổng này cho đến khi bạn xác nhận.</string>
     <string name="bridge_destination">Đích đến</string>
     <string name="bridge_device_suspended">Thiết bị đã bị tạm ngưng</string>
+    <string name="bridge_enclave">Vùng bảo mật</string>
+    <string name="bridge_enclave_balance">Thêm một vùng bảo mật nữa thì số dư của bạn không đủ cho một ngày. Hãy nạp thêm hoặc chọn máy nhỏ hơn.</string>
+    <string name="bridge_enclave_disclosure">Những gì người bán nói về dữ liệu của bạn đã thay đổi. Hãy đọc trước khi tạo vùng bảo mật.</string>
+    <string name="bridge_enclave_failed">Thất bại</string>
+    <string name="bridge_enclave_month">%1$s được để riêng cho cả tháng</string>
+    <string name="bridge_enclave_no_machine">Người bán hiện không có máy này. Hãy chọn máy khác.</string>
+    <string name="bridge_enclave_price">Giá đã tăng. Hãy xem lại trước khi tạo vùng bảo mật.</string>
+    <string name="bridge_enclave_running">Đang chạy</string>
+    <string name="bridge_enclave_seller">Người bán</string>
+    <string name="bridge_enclave_stop">Dừng</string>
+    <string name="bridge_enclave_stop_body">Công việc mà các tác nhân của bạn chưa đẩy lên kho sẽ bị mất.</string>
+    <string name="bridge_enclave_stop_title">Dừng vùng bảo mật này?</string>
+    <string name="bridge_enclave_stopped">Đã dừng</string>
+    <string name="bridge_enclave_tier">Mức riêng tư của người bán này đang tắt. Hãy chọn người bán khác hoặc bật lại mức đó.</string>
+    <string name="bridge_enclave_waits">Đang chờ bạn phê duyệt trên một thiết bị khác của bạn.</string>
     <string name="bridge_endpoints">Điểm cuối</string>
     <string name="bridge_field_full">Danh sách này đã đầy.</string>
     <string name="bridge_field_held">Đã có trong danh sách.</string>
     <string name="bridge_field_invalid">Hãy kiểm tra nội dung đã nhập.</string>
     <string name="bridge_forward">Chuyển tiếp cổng</string>
+    <string name="bridge_go_apps">Ứng dụng Go: %1$s</string>
+    <string name="bridge_harness">Môi trường thực thi</string>
     <string name="bridge_label_scope">Nhãn cổng và loại DNS-SD sẽ được thay thế. Để trống cả hai trường để xóa nhãn và khôi phục loại mặc định.</string>
     <string name="bridge_list_truncated">Một số điểm cuối không được hiển thị</string>
     <string name="bridge_list_unavailable">Không xem được danh sách của thiết bị này</string>
@@ -1367,6 +1395,7 @@
     <string name="bridge_live_updates">Cập nhật trực tiếp</string>
     <string name="bridge_member_device">Thiết bị của thành viên</string>
     <string name="bridge_named_socket">Socket có tên</string>
+    <string name="bridge_new_enclave">Vùng bảo mật mới</string>
     <string name="bridge_no_devices">Không có thiết bị nào trong danh sách</string>
     <string name="bridge_no_endpoints">Không có điểm cuối nào trong danh sách</string>
     <string name="bridge_no_matching">Không có điểm cuối đã công bố nào phù hợp.</string>
@@ -1881,6 +1910,30 @@
     <string name="burner_rotate_stop_now">Dừng địa chỉ cũ ngay</string>
     <string name="burner_rotate_update_site">Đổi địa chỉ của bạn ở trang này</string>
     <string name="burner_rotate_update_sites">Đổi địa chỉ của bạn ở các trang này</string>
+    <string name="burner_rule_after">Sau đó, quy tắc kiểm tra mỗi ngày một lần và không hỏi lại. Bạn có thể tắt bất cứ lúc nào.</string>
+    <string name="burner_rule_by">Quy tắc của bạn: %1$s</string>
+    <string name="burner_rule_changed">Các danh sách của bạn đã thay đổi. Hãy xem lại trước khi bật.</string>
+    <string name="burner_rule_checking">Đang xem thư của bạn: %1$d/%2$d</string>
+    <string name="burner_rule_failed">Không thành công. Hãy thử lại.</string>
+    <string name="burner_rule_filter">Theo quy tắc</string>
+    <string name="burner_rule_get_model">Tải mô hình về thiết bị này</string>
+    <string name="burner_rule_keep">Giữ danh sách này</string>
+    <string name="burner_rule_kept">Bạn giữ danh sách này</string>
+    <string name="burner_rule_last_run">Kiểm tra lần cuối: %1$s</string>
+    <string name="burner_rule_leave">Hủy đăng ký danh sách này</string>
+    <string name="burner_rule_let">Để quy tắc quyết định</string>
+    <string name="burner_rule_model_unread">Không kiểm tra được mô hình AI có chạy được trên thiết bị này hay không.</string>
+    <string name="burner_rule_never">Quy tắc không bao giờ đụng đến thư cá nhân, biên nhận, mã đăng nhập, danh mục hay nhóm.</string>
+    <string name="burner_rule_no_model">Thiết bị này không chạy được mô hình. Hãy bật quy tắc từ một thiết bị khác của bạn chạy được.</string>
+    <string name="burner_rule_no_model_on">Quy tắc không chạy trên thiết bị này. Quy tắc chạy trên các thiết bị khác của bạn.</string>
+    <string name="burner_rule_none_today">Hôm nay không có danh sách nào để rời.</string>
+    <string name="burner_rule_preview_line">Bỏ ra những danh sách bạn muốn giữ.</string>
+    <string name="burner_rule_preview_title">Các danh sách sẽ rời hôm nay</string>
+    <string name="burner_rule_private">Một mô hình trên chính thiết bị của bạn quyết định. Không có gì trong thư của bạn rời khỏi thiết bị cho việc này.</string>
+    <string name="burner_rule_see_lists">Xem các danh sách</string>
+    <string name="burner_rule_unopened_lists">Hủy đăng ký các danh sách tôi không bao giờ mở</string>
+    <string name="burner_rule_unopened_lists_line">Các danh sách đã gửi cho bạn ít nhất %1$d email trong %2$d ngày mà bạn không mở email nào. Tối đa %3$d danh sách mỗi ngày.</string>
+    <string name="burner_rules">Quy tắc</string>
     <string name="burner_search_all">Tìm trong mọi hộp thư</string>
     <string name="burner_search_close_match">Gần khớp</string>
     <string name="burner_search_device_offline">%1$s đang ngoại tuyến</string>
@@ -3484,6 +3537,14 @@
     <string name="mock_location_step_location_services">Bật “Vị trí” trong cài đặt hệ thống để các ứng dụng có thể nhận vị trí.</string>
     <string name="mock_location_step_select_app">Trong tùy chọn cho nhà phát triển, nhấn vào “Chọn ứng dụng vị trí mô phỏng” rồi chọn URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Đang chờ vị trí nhà cung cấp</string>
+    <string name="model_none_computer">Dùng máy tính khác của bạn</string>
+    <string name="model_none_download">Tải một mô hình về thiết bị này</string>
+    <string name="model_none_network_rules">Quy tắc của mạng không cho phép mô hình nào của URnetwork.</string>
+    <string name="model_none_own_settings">Cài đặt của chính bạn không cho phép mô hình nào của URnetwork.</string>
+    <string name="model_none_plans">Kết nối gói hoặc khóa nhà cung cấp của riêng bạn</string>
+    <string name="model_none_unread">Hiện không đọc được các mô hình của URnetwork. Hãy thử lại sau.</string>
+    <string name="model_none_ways">Những gì bạn có thể dùng ngay:</string>
+    <string name="model_none_yet">URnetwork chưa có mô hình nào của riêng mình.</string>
     <string name="model_tier_enterprise">Riêng tư doanh nghiệp</string>
     <string name="model_tier_light">Riêng tư nhẹ</string>
     <string name="model_tier_not_private">Không riêng tư</string>
@@ -3577,6 +3638,7 @@
     <string name="models_unread">Không đọc được các mô hình.</string>
     <string name="models_unreadable">Không đọc được các cài đặt này nên không mô hình nào được phép.</string>
     <string name="models_unsigned">Không có nguồn đã ký nào bảo chứng</string>
+    <string name="monthly">Hằng tháng</string>
     <string name="multiple_ips">Nhiều IP</string>
     <string name="multiplier">Hệ số nhân</string>
     <string name="name_label">Tên</string>
@@ -3851,6 +3913,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/tháng · thanh toán mỗi năm một lần</string>
     <string name="plan_offer">Công việc tùy chọn</string>
     <string name="plan_other">Khác</string>
+    <string name="plan_own_storage">Cài đặt và tệp của mạng này nằm trên thiết bị của chính bạn. Gói này cần chúng ở URnetwork, và hiện chưa thể chuyển được.</string>
     <string name="plan_price_per_month">%1$s/tháng</string>
     <string name="plan_price_per_year">%1$s/năm</string>
     <string name="plan_recommended">Đề xuất</string>
@@ -4780,6 +4843,8 @@
     <string name="site_payment_error_plan_unavailable">Gói này hiện không khả dụng. Hãy thử lại sau.</string>
     <string name="site_save_your_seedphrase">Lưu seedphrase của bạn</string>
     <string name="site_sub_cancel">Hủy đăng ký</string>
+    <string name="site_sub_ends_on">Kết thúc vào %1$s</string>
+    <string name="site_sub_renews_on">Gia hạn vào %1$s</string>
     <string name="skills_an_hour">%1$s mỗi giờ</string>
     <string name="skills_before">trước đây %1$s</string>
     <string name="skills_binary">Tệp nhị phân</string>
@@ -4980,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi.</string>
-    <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được.</string>
+    <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được. Bạn chỉ có thể khôi phục bản sao khi bộ nhớ mạng của bạn còn nằm trên chính các thiết bị của bạn, không thể khi bộ nhớ đã ở trên máy chủ của chúng tôi.</string>
     <string name="storage_export_choose">Chọn thư mục</string>
     <string name="storage_export_copying">Đang sao chép</string>
     <string name="storage_export_done">Đã xuất · %1$s</string>
@@ -5404,6 +5469,7 @@
     <string name="team_own_roles_turn_on">Bật vai trò riêng của nhóm?</string>
     <string name="team_own_roles_turn_on_about">Không thể tắt lại mục này.</string>
     <string name="team_own_roles_turn_on_devices">Các thiết bị này tạm dừng cho đến khi được cập nhật</string>
+    <string name="team_own_roles_turn_on_more">Có thêm thiết bị khác cũng tạm dừng ngoài những thiết bị nêu ở đây.</string>
     <string name="team_own_roles_turn_on_removals">Cho đến lúc đó, các thiết bị này không biết ai đã bị xóa khỏi nhóm.</string>
     <string name="team_people">Thành viên</string>
     <string name="team_people_empty">Không có thành viên để hiển thị</string>
@@ -5422,7 +5488,27 @@
     <string name="team_people_signed_role">Vai trò đã ký</string>
     <string name="team_people_you">Bạn</string>
     <string name="team_person_no_email">Không có địa chỉ email</string>
+    <string name="team_plan_becomes_team">Mạng sẽ luôn là một nhóm, kể cả khi gói kết thúc.</string>
+    <string name="team_plan_buy">Mua gói Team</string>
+    <string name="team_plan_failed">Không đọc được gói Team.</string>
+    <string name="team_plan_first_seats">%1$d chỗ đầu tiên, tính chung</string>
+    <string name="team_plan_from_before">Gói này có từ trước khi bán chỗ. Giá tính theo số người trong nhóm.</string>
+    <string name="team_plan_further_seat">Mỗi chỗ thêm</string>
+    <string name="team_plan_in_store">Cửa hàng tính phí các chỗ này. Chúng kết thúc cùng gói đăng ký ở đó.</string>
+    <string name="team_plan_info">Giới thiệu về gói Team</string>
+    <string name="team_plan_least">Không thể bớt thêm chỗ. Các chỗ còn lại đang được dùng hoặc thuộc gói.</string>
+    <string name="team_plan_none">Nhóm này không có gói. Áp dụng hạn mức của Community.</string>
+    <string name="team_plan_on_web">Mua thêm chỗ trên ur.io.</string>
+    <string name="team_plan_other_team">Bạn đã chuyển một mạng khác thành nhóm. Mỗi người chỉ làm được một lần.</string>
+    <string name="team_plan_payment_due">Lần thanh toán gần nhất không thành công. Hãy cập nhật phương thức thanh toán để thay đổi số chỗ.</string>
+    <string name="team_plan_pro_beside">UR Pro của bạn vẫn tiếp tục và không được tính vào gói. Hãy kết thúc nó khi gói Team đã bật, nếu không bạn sẽ trả cho cả hai.</string>
+    <string name="team_plan_pro_ends">UR Pro của bạn sẽ kết thúc. Thời gian chưa dùng, %1$s, được trừ vào hóa đơn Team tiếp theo.</string>
+    <string name="team_plan_pro_ends_no_amount">UR Pro của bạn sẽ kết thúc. Thời gian chưa dùng được trừ vào hóa đơn Team tiếp theo.</string>
+    <string name="team_plan_pro_goes_on">Thời gian chưa dùng của UR Pro, %1$s, được trừ vào hóa đơn Team tiếp theo. Apple vẫn tính phí cho đến khi bạn kết thúc trong phần đăng ký của Apple.</string>
     <string name="team_plan_services">Lên kế hoạch cùng chúng tôi</string>
+    <string name="team_plan_transfer_billed">Khi dùng hết dữ liệu tháng của nhóm, việc truyền dữ liệu tiếp tục với giá %1$s mỗi TiB.</string>
+    <string name="team_plan_transfer_stops">Khi dùng hết dữ liệu tháng của nhóm, việc truyền dữ liệu sẽ dừng đến tháng sau.</string>
+    <string name="team_plan_transfer_stops_month">Khi dùng hết dữ liệu tháng của nhóm, việc truyền dữ liệu sẽ dừng đến tháng sau. Với gói theo tháng, việc truyền vẫn tiếp tục với giá %1$s mỗi TiB.</string>
     <string name="team_provider_connect">Kết nối nhà cung cấp</string>
     <string name="team_provider_issuer">URL của bên phát hành</string>
     <string name="team_provider_none">Chưa kết nối nhà cung cấp nào</string>
@@ -5674,9 +5760,29 @@
     <string name="team_rules_why_shared">Quy tắc chỉ mở cổng này khi thiết bị kia đang chia sẻ một dịch vụ trên đó, và thiết bị này không thấy được điều đó.</string>
     <string name="team_scope_all">Mọi thứ</string>
     <string name="team_scope_policy">Quy tắc truy cập</string>
+    <string name="team_seat_waiting">Đang chờ chỗ</string>
     <string name="team_seat_waiting_self">Tất cả chỗ trong nhóm đã đầy. Bạn sẽ có quyền truy cập khi có chỗ trống hoặc chỗ mới.</string>
+    <string name="team_seats_add">Thêm chỗ</string>
+    <string name="team_seats_after">Số chỗ sau thay đổi: %1$d</string>
+    <string name="team_seats_busy">Một thay đổi khác về số chỗ vẫn đang chạy. Hãy thử lại sau giây lát.</string>
+    <string name="team_seats_changed">Số chỗ hoặc giá đã thay đổi. Hãy kiểm tra rồi tiếp tục.</string>
+    <string name="team_seats_charge_now">Tính phí ngay: %1$s</string>
+    <string name="team_seats_for_waiting">Thêm chỗ cho mọi người đang chờ</string>
+    <string name="team_seats_from">Số chỗ từ %1$s: %2$d</string>
     <string name="team_seats_full">Tất cả chỗ đã đầy. Người nhận lời mời sẽ chờ đến khi có chỗ trống hoặc chỗ mới.</string>
+    <string name="team_seats_in_use">Số chỗ đang dùng: %1$d. Hãy xóa một người trước.</string>
+    <string name="team_seats_no_charge">Hiện chưa tính phí.</string>
+    <string name="team_seats_now">Số chỗ hiện tại: %1$d</string>
+    <string name="team_seats_pay">Trả %1$s</string>
+    <string name="team_seats_refused">Thẻ bị từ chối. Không có khoản nào bị tính và số chỗ giữ nguyên.</string>
+    <string name="team_seats_remove">Bớt chỗ</string>
+    <string name="team_seats_renewal">Từ %1$s, chúng được tính phí cùng gói.</string>
+    <string name="team_seats_stay">Các chỗ đã bớt vẫn còn đến %1$s. Không hoàn tiền.</string>
+    <string name="team_seats_title">Chỗ</string>
+    <string name="team_seats_too_few">Số chỗ tối thiểu: %1$d</string>
+    <string name="team_seats_too_many">Một gói không thể có nhiều chỗ như vậy.</string>
     <string name="team_seats_used">Đã dùng %1$d trên %2$d chỗ</string>
+    <string name="team_seats_waiting">Đang chờ chỗ: %1$d</string>
     <string name="team_secret_once">Hãy sao chép ngay. Chỉ hiển thị một lần.</string>
     <string name="team_sign">Ký</string>
     <string name="team_sign_all_admins">Sau thay đổi này, mọi quản trị viên đều phải ký từng thay đổi về quản trị viên. Khi đó không thể xóa ai trong số họ, nên không thể ký.</string>
@@ -5690,6 +5796,7 @@
     <string name="team_sign_superseded">Có một thay đổi mới hơn đang chờ. Hãy ký thay đổi đó.</string>
     <string name="team_sign_waits">Bạn đã ký. Thay đổi có hiệu lực khi đủ quản trị viên khác cũng ký.</string>
     <string name="team_standing">Mạng này giờ là một nhóm. Hãy đăng nhập lại để xem thành viên và cài đặt.</string>
+    <string name="team_storage_first">Một nhóm giữ cài đặt, thư, phiên và tệp ở URnetwork. Của bạn hiện nằm trên thiết bị của chính bạn. Cài đặt của bạn được chuyển trước, và bạn không trả gì trước khi chúng đến nơi.</string>
     <string name="team_switch_effect">Thao tác này sẽ đăng xuất bạn khỏi %1$s trên thiết bị này. Bạn có thể chuyển lại.</string>
     <string name="team_sync">Đồng bộ danh bạ</string>
     <string name="team_sync_new_token">Tạo mã thông báo mới</string>
@@ -6103,6 +6210,7 @@
     <string name="x">X</string>
     <string name="x_sign_in_method_added">Đã thêm phương thức đăng nhập X</string>
     <string name="x_sign_in_unavailable">Đăng nhập bằng X chưa khả dụng. Hãy thử cách đăng nhập khác.</string>
+    <string name="yearly">Hằng năm</string>
     <string name="yes">Có</string>
     <string name="you_get_free_data_every_day">Bạn nhận dữ liệu miễn phí mỗi ngày.</string>
     <string name="you_re_premium">Bạn là thành viên cao cấp.</string>
@@ -6131,6 +6239,9 @@
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="other">+%1$d phản hồi khác</item>
+    </plurals>
+    <plurals name="bot_file_deleted_mail">
+        <item quantity="other">Thêm %1$d mục từ email đã xóa</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d tác tử</item>
@@ -6168,6 +6279,9 @@
     <plurals name="bot_work_skipped">
         <item quantity="other">đã bỏ qua %1$d</item>
     </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">%1$d mục khác</item>
+    </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">%1$d tệp đính kèm</item>
     </plurals>
@@ -6179,6 +6293,21 @@
     </plurals>
     <plurals name="burner_group_people">
         <item quantity="other">%1$d người</item>
+    </plurals>
+    <plurals name="burner_rule_done">
+        <item quantity="other">Đã hủy đăng ký %1$d danh sách</item>
+    </plurals>
+    <plurals name="burner_rule_sender_line">
+        <item quantity="other">%1$d email, lần cuối %2$s</item>
+    </plurals>
+    <plurals name="burner_rule_today">
+        <item quantity="other">%1$d hôm nay</item>
+    </plurals>
+    <plurals name="burner_rule_turn_on_count">
+        <item quantity="other">Bật và rời %1$d danh sách</item>
+    </plurals>
+    <plurals name="burner_rules_on">
+        <item quantity="other">%1$d đang bật</item>
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d trang web</item>
