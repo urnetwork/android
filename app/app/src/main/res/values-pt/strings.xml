@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">Ainda nada dos seus agentes</string>
     <string name="bot_agents_goes_to">Para: %1$s</string>
     <string name="bot_agents_live_unavailable">As atualizações em direto pararam</string>
+    <string name="bot_agents_requests_unread">Os pedidos dos seus agentes ainda estão a ser lidos. Podem faltar alguns aqui.</string>
     <string name="bot_agents_message_withheld">Retida: o remetente não está verificado</string>
     <string name="bot_agents_needs_approval">Precisa da sua aprovação</string>
     <string name="bot_agents_none_active">Nenhum agente ativo</string>

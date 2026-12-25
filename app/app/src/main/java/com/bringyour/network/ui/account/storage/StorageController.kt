@@ -93,6 +93,8 @@ internal data class StorageStatus(
     // changes in the write queue, not yet at the holder: the quiet sync status
     val queuedCount: Int = 0,
     val holderReachable: Boolean = false,
+    // nobody asked the holder since the app started, so it is not known to be offline
+    val holderUnasked: Boolean = false,
     // content outside the current store: the migration bar's bytes; 0 no bar
     val migrationByteCount: Long = 0,
     // the migrations listed

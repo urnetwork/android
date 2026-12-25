@@ -196,10 +196,10 @@ internal fun storageSyncStatusInput(status: StorageStatus?): StorageSyncStatusIn
     if (status.mode != StorageMode.NETWORK || status.holderThis) return null
     return StorageSyncStatusInput(
         holderName = status.holder,
-        holderReachability = if (status.holderReachable) {
-            StorageHolderReachability.Reachable
-        } else {
-            StorageHolderReachability.Offline
+        holderReachability = when {
+            status.holderReachable -> StorageHolderReachability.Reachable
+            status.holderUnasked -> StorageHolderReachability.Unasked
+            else -> StorageHolderReachability.Offline
         },
         queuedCount = status.queuedCount,
     )

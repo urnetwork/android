@@ -144,6 +144,13 @@ class StoragePresentationTest {
             StorageSyncStatusInput("fixture-store", StorageHolderReachability.Reachable, 0),
             storageSyncStatusInput(network.copy(holderReachable = true)),
         )
+        // while the app starts nobody asked the holder yet: what waits is shown, and no holder as offline
+        val starting = network.copy(holderUnasked = true)
+        assertNull(presentStorageSyncStatus(storageSyncStatusInput(starting)))
+        assertEquals(
+            StorageSyncStatusPresentation.Waiting("fixture-store", 12),
+            presentStorageSyncStatus(storageSyncStatusInput(starting.copy(queuedCount = 12))),
+        )
         // the footer draws nothing for a reachable holder with nothing waiting
         assertNull(presentStorageSyncStatus(storageSyncStatusInput(network.copy(holderReachable = true))))
         assertNull(storageSyncStatusInput(network.copy(holderThis = true, queuedCount = 3)))

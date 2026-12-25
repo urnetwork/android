@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">لا شيء من وكلائك بعد</string>
     <string name="bot_agents_goes_to">إلى: %1$s</string>
     <string name="bot_agents_live_unavailable">توقفت التحديثات المباشرة</string>
+    <string name="bot_agents_requests_unread">ما زلنا نقرأ طلبات وكلائك. قد ينقص بعضها هنا.</string>
     <string name="bot_agents_message_withheld">محجوبة: المرسل غير موثَّق</string>
     <string name="bot_agents_needs_approval">يحتاج إلى موافقتك</string>
     <string name="bot_agents_none_active">لا يوجد وكلاء نشطون</string>

@@ -434,6 +434,7 @@
     <string name="bot_agents_feed_empty">Nothing from your agents yet</string>
     <string name="bot_agents_goes_to">To: %1$s</string>
     <string name="bot_agents_live_unavailable">Live updates stopped</string>
+    <string name="bot_agents_requests_unread">Still reading your agents\' requests. Some may be missing here.</string>
     <string name="bot_agents_message_withheld">Withheld: the sender isn’t verified</string>
     <string name="bot_agents_needs_approval">Needs your approval</string>
     <string name="bot_agents_none_active">No agents are active</string>

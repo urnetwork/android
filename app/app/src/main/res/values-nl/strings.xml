@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">Nog niets van je agents</string>
     <string name="bot_agents_goes_to">Aan: %1$s</string>
     <string name="bot_agents_live_unavailable">Live-updates gestopt</string>
+    <string name="bot_agents_requests_unread">De verzoeken van je agents worden nog gelezen. Hier kunnen er nog een paar ontbreken.</string>
     <string name="bot_agents_message_withheld">Achtergehouden: afzender niet geverifieerd</string>
     <string name="bot_agents_needs_approval">Wacht op je goedkeuring</string>
     <string name="bot_agents_none_active">Geen actieve agents</string>

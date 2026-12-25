@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">Ajanlarınızdan henüz bir şey yok</string>
     <string name="bot_agents_goes_to">Alıcı: %1$s</string>
     <string name="bot_agents_live_unavailable">Canlı güncellemeler durdu</string>
+    <string name="bot_agents_requests_unread">Ajanlarınızın istekleri hâlâ okunuyor. Bazıları burada eksik olabilir.</string>
     <string name="bot_agents_message_withheld">Gizlendi: gönderen doğrulanmadı</string>
     <string name="bot_agents_needs_approval">Onayınız gerekiyor</string>
     <string name="bot_agents_none_active">Etkin ajan yok</string>

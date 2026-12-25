@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">Rien de vos agents pour l’instant</string>
     <string name="bot_agents_goes_to">À : %1$s</string>
     <string name="bot_agents_live_unavailable">Les mises à jour en direct se sont arrêtées</string>
+    <string name="bot_agents_requests_unread">Lecture des demandes de vos agents en cours. Il peut en manquer ici.</string>
     <string name="bot_agents_message_withheld">Masqué : l’expéditeur n’est pas vérifié</string>
     <string name="bot_agents_needs_approval">Nécessite votre approbation</string>
     <string name="bot_agents_none_active">Aucun agent actif</string>

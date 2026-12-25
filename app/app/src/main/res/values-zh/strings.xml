@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">你的智能体暂无动态</string>
     <string name="bot_agents_goes_to">发给：%1$s</string>
     <string name="bot_agents_live_unavailable">实时更新已停止</string>
+    <string name="bot_agents_requests_unread">仍在读取你的智能体的请求，这里可能缺少一部分。</string>
     <string name="bot_agents_message_withheld">已隐藏：发送者未经验证</string>
     <string name="bot_agents_needs_approval">需要你的批准</string>
     <string name="bot_agents_none_active">没有活跃的智能体</string>

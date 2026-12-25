@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">エージェントからの更新はまだありません</string>
     <string name="bot_agents_goes_to">宛先: %1$s</string>
     <string name="bot_agents_live_unavailable">ライブ更新が停止しました</string>
+    <string name="bot_agents_requests_unread">エージェントからのリクエストをまだ読み込んでいます。ここにないものがあるかもしれません。</string>
     <string name="bot_agents_message_withheld">非表示: 送信者が確認されていません</string>
     <string name="bot_agents_needs_approval">承認が必要です</string>
     <string name="bot_agents_none_active">稼働中のエージェントはありません</string>

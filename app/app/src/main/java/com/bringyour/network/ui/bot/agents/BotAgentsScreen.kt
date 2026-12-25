@@ -316,6 +316,14 @@ private fun BotAgentsBody(
                 onAction = actions::retry,
             )
         }
+        if (ui.approvalsUnread) {
+            Text(
+                stringResource(id = R.string.bot_agents_requests_unread),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
         when (val notice = ui.notice) {
             null -> Unit
             is BotAgentsNotice.NotSent -> BotAgentsLine(

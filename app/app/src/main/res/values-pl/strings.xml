@@ -391,6 +391,7 @@
     <string name="bot_agents_feed_empty">Na razie nic od Twoich agentów</string>
     <string name="bot_agents_goes_to">Do: %1$s</string>
     <string name="bot_agents_live_unavailable">Aktualizacje na żywo zatrzymały się</string>
+    <string name="bot_agents_requests_unread">Prośby Twoich agentów są jeszcze odczytywane. Niektórych może tu brakować.</string>
     <string name="bot_agents_message_withheld">Ukryto: nadawca niezweryfikowany</string>
     <string name="bot_agents_needs_approval">Wymaga Twojej zgody</string>
     <string name="bot_agents_none_active">Brak aktywnych agentów</string>
