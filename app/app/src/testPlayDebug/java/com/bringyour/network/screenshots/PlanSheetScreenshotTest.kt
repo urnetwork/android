@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -366,6 +368,21 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
             button = PlanButton(Sdk.SidecarComputeActReview, Sdk.SidecarComputeButtonOff, Sdk.SidecarComputeReasonChooseSeller),
         ),
     )
+
+    /** We rent no enclave to a network whose storage is on its own devices: it says so once, over the way to its own cloud. */
+    @Test
+    fun enclaveNoRoom() {
+        sheet(
+            "enclave-no-room",
+            choosing.copy(
+                sheet = Sdk.SidecarComputeSheetIndexer,
+                launch = launch.copy(sellerCount = 0, sellersReason = Sdk.SidecarComputeReasonNoRoom, enclaves = emptyList(), sellers = emptyList()),
+                button = PlanButton(Sdk.SidecarComputeActReview, Sdk.SidecarComputeButtonOff, Sdk.SidecarComputeReasonNoRoom),
+            ),
+        )
+        compose.onAllNodesWithText("So you can’t rent an enclave here", substring = true).assertCountEquals(1)
+        compose.onAllNodesWithText("No seller offers this machine right now.").assertCountEquals(0)
+    }
 
     /** The text was read and accepted: the last press starts it and sets the month aside. */
     @Test

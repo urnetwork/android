@@ -555,10 +555,11 @@
     <string name="approval_note_does_recover_from">Η συσκευή μπορεί να αποκτήσει πρόσβαση από: %1$s.</string>
     <string name="approval_note_does_recover_mine">Κάποιος χρησιμοποίησε τον κωδικό ανάκτησής σας. Αν δεν ήσασταν εσείς, η ανάκτηση πρέπει να σταματήσει πριν αποκτήσει πρόσβαση η συσκευή.</string>
     <string name="approval_note_does_recover_owner">Η νέα συσκευή αποκτά πρόσβαση τρεις ημέρες μετά την έναρξη της ανάκτησης, εκτός αν τη σταματήσει ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
+    <string name="approval_note_does_recover_same_code">Αυτή η συσκευή απέκτησε πρόσβαση με τον ίδιο κωδικό ανάκτησης, οπότε η απόρριψη δεν σταματά αυτή την ανάκτηση. Η νέα συσκευή θα χρειάζεται τότε και την υπογραφή ενός διαχειριστή. Άλλος ιδιοκτήτης μπορεί να τη σταματήσει.</string>
     <string name="approval_note_does_recover_signed">Η νέα συσκευή αποκτά πρόσβαση όταν περάσουν τρεις ημέρες και υπογράψουν αρκετοί διαχειριστές, εκτός αν το σταματήσει ένας ιδιοκτήτης ή διαχειριστής.</string>
     <string name="approval_note_does_replace_commits">Αυτό το push αντικαθιστά commits που έχει τώρα ο διακομιστής Git.</string>
     <string name="approval_note_does_schedule">Το πρόγραμμα εκτελείται αυτές τις ώρες χωρίς να σας ρωτά, μέσα στα όρια που αναφέρονται εδώ, μέχρι να αλλάξει.</string>
-    <string name="approval_note_does_scheduled">Το πρόγραμμα εκτέλεσης ζητά εδώ την έγκρισή σας.</string>
+    <string name="approval_note_does_scheduled">Το χρονοδιάγραμμα του προγράμματος ζητά εδώ την έγκρισή σας.</string>
     <string name="approval_note_does_send_device">Πηγαίνει στη συσκευή που αναφέρεται εδώ.</string>
     <string name="approval_note_does_send_enclave">Πηγαίνει στον θύλακα που αναφέρεται εδώ.</string>
     <string name="approval_note_does_send_mail">Με την έγκριση στέλνεται αυτό το email.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Μηχάνημα</string>
     <string name="compute_launch_name">Όνομα θύλακα</string>
     <string name="compute_launch_name_needed">Δώστε πρώτα όνομα στον θύλακα.</string>
-    <string name="compute_launch_no_room">Ένα δίκτυο με δωρεάν πλάνο δεν μπορεί να νοικιάσει από εμάς υπολογιστή στο cloud, γιατί οι εγκρίσεις του μένουν στις δικές σας συσκευές. Μπορείτε να ρυθμίσετε έναν στον δικό σας λογαριασμό Google Cloud ή AWS.</string>
+    <string name="compute_launch_no_room">Οι ρυθμίσεις και τα αρχεία αυτού του δικτύου βρίσκονται στις δικές σας συσκευές. Γι’ αυτό δεν μπορείτε να νοικιάσετε θύλακα εδώ, αλλά μπορείτε να χρησιμοποιήσετε έναν στο δικό σας cloud.</string>
     <string name="compute_launch_no_sellers">Κανένας πωλητής δεν προσφέρει αυτό το μηχάνημα τώρα.</string>
     <string name="compute_launch_price">Τιμή</string>
     <string name="compute_launch_read_first">Διαβάστε πρώτα το παραπάνω κείμενο.</string>
@@ -2361,7 +2362,7 @@
     <string name="compute_request_from">Ο χρήστης %1$s ζητά %2$s</string>
     <string name="compute_request_from_member">Ένα μέλος ζητά %1$s</string>
     <string name="compute_request_send">Αποστολή αιτήματος</string>
-    <string name="compute_request_sent">Στάλθηκε στους Κατόχους και τους Διαχειριστές χρεώσεων του δικτύου σας.</string>
+    <string name="compute_request_sent">Στάλθηκε στους Ιδιοκτήτες και τους Διαχειριστές χρεώσεων του δικτύου σας.</string>
     <string name="compute_reserve_failed">Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
     <string name="compute_reserve_needs">Χρειάζονται ακόμη %1$s για τις επόμενες 30 ημέρες.</string>
     <string name="compute_reserved">Δεσμευμένα</string>
@@ -2376,7 +2377,7 @@
     <string name="compute_sellers_more">Εμφάνιση περισσότερων πωλητών</string>
     <string name="compute_sellers_search">Αναζήτηση πωλητών</string>
     <string name="compute_service_adjustments">Προσαρμογές</string>
-    <string name="compute_service_enclaves">Enclaves</string>
+    <string name="compute_service_enclaves">Θύλακες</string>
     <string name="compute_service_inference">Συμπερασμός</string>
     <string name="compute_service_other">Άλλα</string>
     <string name="compute_service_web_search">Αναζήτηση στο web</string>
@@ -2384,9 +2385,9 @@
     <string name="compute_spend_unread">Δεν ήταν δυνατή η ανάγνωση των δαπανών.</string>
     <string name="compute_spent">Δαπανήθηκαν %1$s</string>
     <string name="compute_state_closed">Ο λογαριασμός υπολογιστικής ισχύος αυτού του δικτύου έχει κλείσει.</string>
-    <string name="compute_state_grace">Το υπόλοιπο εξαντλήθηκε: νέες κλήσεις μοντέλων και αναζητήσεις απορρίπτονται και τα ενεργά enclaves σταματούν σταδιακά.</string>
+    <string name="compute_state_grace">Το υπόλοιπο εξαντλήθηκε: νέες κλήσεις μοντέλων και αναζητήσεις απορρίπτονται και οι ενεργοί θύλακες σταματούν σταδιακά.</string>
     <string name="compute_state_low">Το υπόλοιπο είναι χαμηλό.</string>
-    <string name="compute_state_suspended">Η υπολογιστική ισχύς έχει ανασταλεί: τα απομακρυσμένα μοντέλα απορρίπτονται και τα enclaves σταματούν μέχρι να προστεθεί πίστωση.</string>
+    <string name="compute_state_suspended">Η υπολογιστική ισχύς έχει ανασταλεί: τα απομακρυσμένα μοντέλα απορρίπτονται και οι θύλακες σταματούν μέχρι να προστεθεί πίστωση.</string>
     <string name="compute_storage_move_files">Τα αρχεία είναι μόνο για ανάγνωση. Για να τα μεταφέρετε σε τοπικές νησίδες αποθήκευσης, εκτελέστε την εντολή %1$s στον υπολογιστή σας.</string>
     <string name="compute_storage_reserve">Δεσμευμένο για διατήρηση αποθήκευσης</string>
     <string name="compute_takes_over_app_store">Οι ημέρες του %1$s έως %2$s προστίθενται σε αυτό το πρόγραμμα. Μετά την αγορά, τερματίστε την ανανέωσή του στο App Store.</string>
@@ -4301,7 +4302,7 @@
     <string name="programs_partial">Δεν ήταν δυνατή η ανάγνωση ορισμένων λεπτομερειών των προγραμμάτων σας.</string>
     <string name="programs_pause">Αναμονή έγκρισης</string>
     <string name="programs_place_device">Άλλη συσκευή</string>
-    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_enclave">Θύλακας</string>
     <string name="programs_plan">Πλάνο</string>
     <string name="programs_plan_elsewhere">Το εκτελεί άλλη συσκευή, που έχει τα ονόματα των στοιχείων.</string>
     <string name="programs_plan_next">Επόμενα</string>
@@ -4316,7 +4317,7 @@
     <string name="programs_prompt">Από προτροπή</string>
     <string name="programs_propose">Πρόταση αλλαγών</string>
     <string name="programs_pull_request">Ενημέρωση αιτήματος έλξης</string>
-    <string name="programs_reach_unread">Δεν ήταν δυνατή η ανάγνωση όσων μπορεί να χρησιμοποιεί και να ξοδεύει τώρα αυτός ο προγραμματισμός. Ό,τι δεν καταχωρίσετε ξανά δεν θα επιτρέπεται πλέον.</string>
+    <string name="programs_reach_unread">Δεν ήταν δυνατή η ανάγνωση όσων μπορεί να χρησιμοποιεί και να ξοδεύει τώρα αυτό το χρονοδιάγραμμα. Ό,τι δεν καταχωρίσετε ξανά δεν θα επιτρέπεται πλέον.</string>
     <string name="programs_recipients">Παραλήπτες</string>
     <string name="programs_refine_approval">Η βελτιωμένη εκτέλεση ζητά έγκριση πριν από κάθε εξωτερική ενέργεια.</string>
     <string name="programs_refine_copies">Κάθε εκτέλεση δοκιμάζεται σε αντίγραφα χωρίς εξωτερικές ενέργειες και μετά εκτελείται μία φορά κανονικά.</string>
@@ -4400,7 +4401,7 @@
     <string name="programs_unread_files">Αρχεία που καμία σάρωση δεν μπορεί να διαβάσει</string>
     <string name="programs_unschedule">Κατάργηση προγραμματισμού</string>
     <string name="programs_unschedule_body">Δεν θα ξεκινά πλέον μόνο του. Οι εκτελέσεις και τα αρχεία του παραμένουν.</string>
-    <string name="programs_unschedule_title">Κατάργηση του προγραμματισμού του %1$s;</string>
+    <string name="programs_unschedule_title">Κατάργηση του χρονοδιαγράμματος του %1$s;</string>
     <string name="programs_weekly">Κάθε εβδομάδα</string>
     <string name="programs_weekly_at">%1$s στις %2$s</string>
     <string name="programs_when">Πότε</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">Το δίκτυο δεν έχει ενεργοποιήσει τους υπολογιστές στο cloud, που χρειάζονται εδώ.</string>
     <string name="team_rules_gains">Ποιος αποκτά πρόσβαση</string>
     <string name="team_rules_kept">Η πολιτική έχει και μέρη που δεν φαίνονται εδώ. Μένουν όπως είναι: %1$s</string>
+    <string name="team_rules_left_bridge">Οι διευθύνσεις Bridge της ομάδας</string>
     <string name="team_rules_left_other">Άλλες ρυθμίσεις</string>
     <string name="team_rules_left_out">Αυτές οι ρυθμίσεις δεν αποθηκεύονται ξανά, επειδή το άτομο που τις υπέγραψε δεν μπορεί πια να τις αλλάξει.</string>
     <string name="team_rules_left_services">Ρυθμίσεις υπηρεσιών</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">Απενεργοποίηση για όλους</string>
     <string name="team_rules_own_sessions_off">Όταν είναι ανενεργό, κανείς δεν μπορεί να παρακολουθεί ή να κατευθύνει μια συνεδρία που εκτελείται σε άλλη συσκευή του ή σε υπολογιστή του στο cloud. Οι συσκευές του συγχρονίζουν ακόμη τις δικές του συνεδρίες, οπότε μπορεί να τις διαβάζει και να τις συνεχίζει εκεί.</string>
     <string name="team_rules_own_sessions_some">Οι κανόνες το επιτρέπουν μόνο σε ορισμένα άτομα.</string>
+    <string name="team_rules_pending">Κάποιος άλλος άλλαξε αυτές τις ρυθμίσεις. Δεν ισχύουν ακόμη. Με την αποθήκευση τίθενται κι αυτές σε ισχύ.</string>
+    <string name="team_rules_pending_title">Αποθηκεύονται μαζί</string>
     <string name="team_rules_people">Αναφέρονται για πρώτη φορά</string>
     <string name="team_rules_ports">Θύρες %1$s</string>
     <string name="team_rules_protocol">Πρωτόκολλο</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Ο κωδικός ανάκτησης δεν ταιριάζει με αυτό που δείχνει ο διακομιστής. Μην τον εισαγάγετε ξανά και μη χρησιμοποιείτε το Burner ή το Bot σε αυτή τη συσκευή.</string>
     <string name="waiting_code_refused">Ο κωδικός ανάκτησης δεν μπορεί να εγκρίνει αυτή τη συσκευή αυτή τη στιγμή.</string>
     <string name="waiting_code_removed">Αυτή η συσκευή αφαιρέθηκε από το δίκτυό σας. Συνδεθείτε ξανά σε αυτή και μετά εισαγάγετε τις 12 λέξεις σας.</string>
+    <string name="waiting_code_signature">Πριν αποκτήσει πρόσβαση αυτή η συσκευή, πρέπει να υπογράψει ένας διαχειριστής ή άλλος ιδιοκτήτης. Ζητήστε το από έναν από αυτούς.</string>
     <string name="waiting_code_stopped">Άλλη συσκευή το σταμάτησε. Αυτή η συσκευή περιμένει ακόμη.</string>
     <string name="waiting_code_unanswered">Το δίκτυό σας δεν δείχνει καμία απάντηση σε αυτό το αίτημα και οι επτά ημέρες του πέρασαν. Κάντε νέο έλεγχο ή εισαγάγετε τις 12 λέξεις σας για νέο αίτημα. Οι τρεις ημέρες ξεκινούν από την αρχή.</string>
     <string name="waiting_device_not_provable">Αυτή η συσκευή δεν μπορεί να εγκριθεί. Αποσυνδεθείτε σε αυτήν και συνδεθείτε ξανά.</string>
@@ -6680,8 +6685,8 @@
         <item quantity="other">Το δωρεάν πρόγραμμά σας συνδέει %1$d συσκευές ταυτόχρονα. Αναβαθμίστε σε UR Pro για να συνδέσετε περισσότερες ή αποσυνδέστε το URnetwork σε άλλη συσκευή.</item>
     </plurals>
     <plurals name="compute_at_risk_enclaves">
-        <item quantity="one">%1$d enclave θα σταματούσε αν εξαντληθεί το υπόλοιπο</item>
-        <item quantity="other">%1$d enclaves θα σταματούσαν αν εξαντληθεί το υπόλοιπο</item>
+        <item quantity="one">%1$d θύλακας θα σταματούσε αν εξαντληθεί το υπόλοιπο</item>
+        <item quantity="other">%1$d θύλακες θα σταματούσαν αν εξαντληθεί το υπόλοιπο</item>
     </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Τοπικά μοντέλα δωρεάν · %1$d απομακρυσμένο μοντέλο</item>

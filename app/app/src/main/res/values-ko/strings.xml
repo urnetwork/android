@@ -226,7 +226,7 @@
     <string name="approval_act_mail_tls_unauthenticated">확인되지 않은 서버로 메일 보내기</string>
     <string name="approval_act_mail_unsubscribe">메일 수신 거부</string>
     <string name="approval_act_payment">결제하기</string>
-    <string name="approval_act_program_schedule">프로그램 예약</string>
+    <string name="approval_act_program_schedule">프로그램 일정 설정</string>
     <string name="approval_act_program_share">프로그램 공유</string>
     <string name="approval_act_publish">사이트 게시</string>
     <string name="approval_act_restore">파일 복원</string>
@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">기기가 접근할 수 있는 가장 이른 시각: %1$s.</string>
     <string name="approval_note_does_recover_mine">누군가 내 복구 코드를 사용했습니다. 본인이 아니라면 기기가 접근하기 전에 복구를 중지해야 합니다.</string>
     <string name="approval_note_does_recover_owner">소유자나 이 사람의 다른 기기가 중지하지 않으면 복구가 시작된 지 3일 후에 새 기기가 접근하게 됩니다.</string>
+    <string name="approval_note_does_recover_same_code">이 기기는 같은 복구 코드로 접근 권한을 얻었으므로 거부해도 이 복구가 중지되지 않습니다. 거부하면 새 기기에 관리자의 서명도 필요해집니다. 다른 소유자는 복구를 중지할 수 있습니다.</string>
     <string name="approval_note_does_recover_signed">소유자나 관리자가 중지하지 않으면 3일이 지나고 필요한 수의 관리자가 서명했을 때 새 기기가 접근하게 됩니다.</string>
     <string name="approval_note_does_replace_commits">이 푸시는 Git 서버에 지금 있는 커밋을 대체합니다.</string>
     <string name="approval_note_does_schedule">프로그램이 바뀔 때까지, 여기에 적힌 한도 안에서 이 시간에 묻지 않고 실행됩니다.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">기기</string>
     <string name="compute_launch_name">엔클레이브 이름</string>
     <string name="compute_launch_name_needed">먼저 엔클레이브 이름을 입력하세요.</string>
-    <string name="compute_launch_no_room">무료 플랜 네트워크는 승인이 내 기기에만 남아 있으므로 URnetwork에서 클라우드 컴퓨터를 빌릴 수 없습니다. 내 Google Cloud 또는 AWS 계정에는 설정할 수 있습니다.</string>
+    <string name="compute_launch_no_room">이 네트워크의 설정과 파일은 내 기기에 있습니다. 그래서 여기서는 엔클레이브를 빌릴 수 없지만, 내 클라우드의 엔클레이브는 사용할 수 있습니다.</string>
     <string name="compute_launch_no_sellers">지금 이 기기를 제공하는 판매자가 없습니다.</string>
     <string name="compute_launch_price">가격</string>
     <string name="compute_launch_read_first">먼저 위의 내용을 읽어 주세요.</string>
@@ -4316,7 +4317,7 @@
     <string name="programs_prompt">프롬프트에서</string>
     <string name="programs_propose">변경 제안</string>
     <string name="programs_pull_request">풀 리퀘스트 업데이트</string>
-    <string name="programs_reach_unread">이 예약이 지금 사용하고 지출할 수 있는 범위를 읽을 수 없었습니다. 다시 입력하지 않은 항목은 더 이상 허용되지 않습니다.</string>
+    <string name="programs_reach_unread">이 일정이 지금 사용하고 지출할 수 있는 범위를 읽을 수 없었습니다. 다시 입력하지 않은 항목은 더 이상 허용되지 않습니다.</string>
     <string name="programs_recipients">받는 사람</string>
     <string name="programs_refine_approval">개선된 실행은 외부 작업을 할 때마다 승인을 요청합니다.</string>
     <string name="programs_refine_copies">각 실행은 외부에 영향을 주지 않는 복사본에서 시험한 뒤 실제로 한 번 실행됩니다.</string>
@@ -4400,7 +4401,7 @@
     <string name="programs_unread_files">어떤 검사로도 읽을 수 없는 파일</string>
     <string name="programs_unschedule">예약 삭제</string>
     <string name="programs_unschedule_body">더 이상 자동으로 시작되지 않습니다. 실행 기록과 파일은 남습니다.</string>
-    <string name="programs_unschedule_title">%1$s의 예약을 삭제할까요?</string>
+    <string name="programs_unschedule_title">%1$s의 일정을 삭제할까요?</string>
     <string name="programs_weekly">매주</string>
     <string name="programs_weekly_at">매주 %1$s %2$s</string>
     <string name="programs_when">실행 시점</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">이 기능에 필요한 클라우드 컴퓨터가 네트워크에서 켜져 있지 않습니다.</string>
     <string name="team_rules_gains">접근 권한을 얻는 사람</string>
     <string name="team_rules_kept">정책에는 여기에 표시되지 않는 부분도 있습니다. 그대로 유지됩니다: %1$s</string>
+    <string name="team_rules_left_bridge">팀의 Bridge 주소</string>
     <string name="team_rules_left_other">기타 설정</string>
     <string name="team_rules_left_out">이 설정은 다시 저장되지 않습니다. 서명한 사람이 더 이상 변경할 수 없기 때문입니다.</string>
     <string name="team_rules_left_services">서비스 설정</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">모두에게 끄기</string>
     <string name="team_rules_own_sessions_off">꺼져 있으면 자신의 다른 기기나 클라우드 컴퓨터에서 실행 중인 세션을 지켜보거나 지시할 수 없습니다. 자신의 세션은 계속 기기 간에 동기화되므로, 그곳에서 읽고 이어 갈 수 있습니다.</string>
     <string name="team_rules_own_sessions_some">규칙은 일부 사람에게만 이를 허용합니다.</string>
+    <string name="team_rules_pending">다른 사람이 변경한 설정이며 아직 적용되지 않았습니다. 저장하면 이 설정도 적용됩니다.</string>
+    <string name="team_rules_pending_title">함께 저장되는 항목</string>
     <string name="team_rules_people">처음으로 지정된 사람</string>
     <string name="team_rules_ports">포트 %1$s</string>
     <string name="team_rules_protocol">프로토콜</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">복구 코드가 서버에 표시된 내용과 일치하지 않습니다. 다시 입력하지 말고 이 기기에서 Burner나 Bot을 사용하지 마세요.</string>
     <string name="waiting_code_refused">지금은 복구 코드로 이 기기를 승인할 수 없습니다.</string>
     <string name="waiting_code_removed">이 기기가 네트워크에서 제거되었습니다. 이 기기에서 다시 로그인한 다음 12개 단어를 입력하세요.</string>
+    <string name="waiting_code_signature">이 기기가 접근 권한을 얻으려면 관리자나 다른 소유자가 서명해야 합니다. 그중 한 명에게 요청하세요.</string>
     <string name="waiting_code_stopped">다른 기기가 이를 중지했습니다. 이 기기는 아직 대기 중입니다.</string>
     <string name="waiting_code_unanswered">네트워크에 이 요청에 대한 응답이 없고 7일이 지났습니다. 다시 확인하거나 12개 단어를 입력해 새로 요청하세요. 3일이 처음부터 다시 시작됩니다.</string>
     <string name="waiting_device_not_provable">이 기기는 승인할 수 없습니다. 그 기기에서 로그아웃한 후 다시 로그인하세요.</string>

@@ -378,7 +378,7 @@
     <string name="approval_field_project">Project</string>
     <string name="approval_field_protection">Bescherming</string>
     <string name="approval_field_protocols">Protocollen</string>
-    <string name="approval_field_provider">Aanbieder</string>
+    <string name="approval_field_provider">Provider</string>
     <string name="approval_field_query">Toegevoegd aan het adres</string>
     <string name="approval_field_raised">Aangevraagd</string>
     <string name="approval_field_reaches">Kan bereiken</string>
@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">Het apparaat kan toegang krijgen vanaf %1$s.</string>
     <string name="approval_note_does_recover_mine">Iemand heeft je herstelcode gebruikt. Was jij het niet, dan moet het herstel worden gestopt voordat het apparaat toegang krijgt.</string>
     <string name="approval_note_does_recover_owner">Het nieuwe apparaat krijgt drie dagen na de start van het herstel toegang, tenzij een eigenaar of een ander apparaat van deze persoon het stopt.</string>
+    <string name="approval_note_does_recover_same_code">Dit apparaat heeft met dezelfde herstelcode toegang gekregen, dus weigeren stopt dit herstel niet. Het nieuwe apparaat heeft dan ook de handtekening van een beheerder nodig. Een andere eigenaar kan het stoppen.</string>
     <string name="approval_note_does_recover_signed">Het nieuwe apparaat krijgt toegang zodra er drie dagen voorbij zijn en genoeg beheerders hebben ondertekend, tenzij een eigenaar of beheerder het stopt.</string>
     <string name="approval_note_does_replace_commits">Deze push vervangt commits die de Git-server nu heeft.</string>
     <string name="approval_note_does_schedule">Het programma draait op deze tijden zonder het je te vragen, binnen de grenzen die hier staan, tot het verandert.</string>
@@ -568,7 +569,7 @@
     <string name="approval_note_does_share_in">Daarna kan een ander netwerk bereiken wat hier staat.</string>
     <string name="approval_note_does_share_out">Daarna kan je apparaat een ander netwerk bereiken.</string>
     <string name="approval_note_does_share_program">Wie de link heeft, ziet het programma zoals het nu is, niet wat je later verandert.</string>
-    <string name="approval_note_does_straight">Het verkeer gaat rechtstreeks van de aanbieder naar internet. Die kan zien welke adressen worden bereikt.</string>
+    <string name="approval_note_does_straight">Het verkeer gaat rechtstreeks van de provider naar internet. Die kan zien welke adressen worden bereikt.</string>
     <string name="approval_note_does_support">Als je goedkeurt, gaat dit bericht naar support.</string>
     <string name="approval_note_does_unsubscribe">Dit vraagt de lijst om niet meer te mailen naar het adres waar het bericht binnenkwam. De lijst komt verder niets te weten, ook je IP-adres niet.</string>
     <string name="approval_note_does_write_events">Als je goedkeurt, worden alleen de afspraken met de schakelaar aan geschreven.</string>
@@ -606,7 +607,7 @@
     <string name="approval_note_support_files">De bestanden in dit bericht kunnen hier niet worden getoond.</string>
     <string name="approval_note_support_readers">Support van URnetwork en de bedrijven in de kennisgeving lezen dit bericht.</string>
     <string name="approval_note_support_readers_person">Iemand van het supportteam van URnetwork leest dit bericht.</string>
-    <string name="approval_note_support_readers_triage">Iemand van het supportteam van URnetwork, de AI-agent en de aanbieder van zijn model lezen dit bericht.</string>
+    <string name="approval_note_support_readers_triage">Iemand van het supportteam van URnetwork, de AI-agent en de provider van zijn model lezen dit bericht.</string>
     <string name="approval_old_devices">Te verwijderen apparaten</string>
     <string name="approval_outcome_cosign">Ondertekend. Een andere beheerder moet ook ondertekenen.</string>
     <string name="approval_outcome_not_here">Dit apparaat kan de beslissing niet vastleggen. Gebruik een ander apparaat.</string>
@@ -641,7 +642,7 @@
     <string name="approval_word_internet_exits">Via URnetwork</string>
     <string name="approval_word_internet_listed">Alleen de hier genoemde sites</string>
     <string name="approval_word_internet_none">Geen</string>
-    <string name="approval_word_internet_straight">Rechtstreeks van de aanbieder</string>
+    <string name="approval_word_internet_straight">Rechtstreeks van de provider</string>
     <string name="approval_word_into_running">Midden in het lopende werk</string>
     <string name="approval_word_invited">Uitgenodigde accounts</string>
     <string name="approval_word_it_decides">Het andere apparaat beslist</string>
@@ -1114,7 +1115,7 @@
     <string name="bot_run_agents_active">Actieve agents: %1$d</string>
     <string name="bot_run_agents_waiting">Actieve agents: %1$d. Eén wacht op jou.</string>
     <string name="bot_run_another_model">Een ander model</string>
-    <string name="bot_run_another_provider">Een andere aanbieder</string>
+    <string name="bot_run_another_provider">Een andere provider</string>
     <string name="bot_run_answer_failed">Je antwoord is niet verwerkt</string>
     <string name="bot_run_answer_on_more">Antwoord op %1$s, %2$s of een ander apparaat van je</string>
     <string name="bot_run_answer_on_one">Antwoord op %1$s</string>
@@ -1728,7 +1729,7 @@
     <string name="burner_indexer_commitment">Er is al %1$s voor apart gezet. Dat verandert hierdoor niet.</string>
     <string name="burner_indexer_delete">Indexer verwijderen</string>
     <string name="burner_indexer_delete_line">Die stopt, en de naam en instellingen worden verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
-    <string name="burner_indexer_disclosure">Lees en accepteer eerst de verklaring van deze aanbieder in Instellingen.</string>
+    <string name="burner_indexer_disclosure">Lees en accepteer eerst de verklaring van deze provider in Instellingen.</string>
     <string name="burner_indexer_keeper">Beheerder</string>
     <string name="burner_indexer_keeper_line">Een apparaat van jou dat altijd aan staat en deze indexer herstart als de machine wegvalt.</string>
     <string name="burner_indexer_keeper_refused">Dat apparaat kan niet de beheerder zijn.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Naam van de enclave</string>
     <string name="compute_launch_name_needed">Geef de enclave eerst een naam.</string>
-    <string name="compute_launch_no_room">Een netwerk met het gratis abonnement kan bij ons geen cloudcomputer huren, omdat de goedkeuringen ervan op je eigen apparaten blijven. Je kunt er een instellen in je eigen Google Cloud- of AWS-account.</string>
+    <string name="compute_launch_no_room">De instellingen en bestanden van dit netwerk staan op je eigen apparaten. Daarom kun je hier geen enclave huren, maar wel een in je eigen cloud gebruiken.</string>
     <string name="compute_launch_no_sellers">Geen verkoper biedt deze machine nu aan.</string>
     <string name="compute_launch_price">Prijs</string>
     <string name="compute_launch_read_first">Lees eerst de tekst hierboven.</string>
@@ -3159,7 +3160,7 @@
     <string name="git_person_note">De commits van je agenten dragen deze naam en dit adres. Iedereen die een repository kan lezen, ziet ze.</string>
     <string name="git_person_wait">Naam voor commits</string>
     <string name="git_person_wait_note">Een agent wil committen. Kies de naam en het adres die je commits dragen.</string>
-    <string name="git_provider_keys">Sleutels van aanbieders</string>
+    <string name="git_provider_keys">Sleutels van providers</string>
     <string name="git_refused_address">Dat is geen Git-adres. Schrijf het als git@host:owner/name.</string>
     <string name="git_refused_address_not_ssh">Git-servers zijn alleen via SSH te bereiken. Schrijf het adres als git@host:owner/name.</string>
     <string name="git_refused_cant_read">Deze versie kan niet lezen wat hier is opgeslagen. Werk URnetwork bij.</string>
@@ -3692,7 +3693,7 @@
     <string name="models_exits_sees_device">Het bedrijf ziet het adres van dit apparaat, via je VPN zolang die aan staat</string>
     <string name="models_exits_sees_enclave">Het bedrijf ziet het adres van je enclave</string>
     <string name="models_exits_sees_exit">Het bedrijf ziet het adres van een uitgang, niet dat van dit apparaat</string>
-    <string name="models_exits_tee">De aanbieder ziet je adres nooit: de broker van URnetwork roept hem aan</string>
+    <string name="models_exits_tee">De provider ziet je adres nooit: de broker van URnetwork roept hem aan</string>
     <string name="models_exits_title">Waarvandaan aanroepen vertrekken</string>
     <string name="models_exits_unknown">Een route die deze app nog niet kan tonen</string>
     <string name="models_harnesses">In je harnesses</string>
@@ -3718,7 +3719,7 @@
     <string name="models_residency">Waar modellen mogen draaien</string>
     <string name="models_residency_anywhere">Overal</string>
     <string name="models_residency_custodian">Alleen op machines in handen van een bij naam genoemd bedrijf</string>
-    <string name="models_residency_line">Beperkingen sluiten anonieme houders en aanbieders zonder TEE uit. De eigen opgave van de verkoper over de locatie van zijn machines geldt nooit als bewijs.</string>
+    <string name="models_residency_line">Beperkingen sluiten anonieme houders en providers zonder TEE uit. De eigen opgave van de verkoper over de locatie van zijn machines geldt nooit als bewijs.</string>
     <string name="models_residency_off_holder">Zet modellen van %1$s uit: er is geen bedrijf genoemd dat hun machines beheert.</string>
     <string name="models_residency_off_tee">Zet modellen van %1$s uit: ze draaien niet in een TEE.</string>
     <string name="models_team_rule">De regel van je team</string>
@@ -3903,8 +3904,8 @@
     <string name="overrun_monthly">Maandbudget</string>
     <string name="overrun_moves">%1$s verhuist naar %2$s</string>
     <string name="overrun_never">Nooit meer dan het budget gerekend</string>
-    <string name="overrun_none">Geen gestopte of gepauzeerde aanbieders.</string>
-    <string name="overrun_notice">%1$s voor een oproep · %2$s had nog %3$s.</string>
+    <string name="overrun_none">Geen gestopte of gepauzeerde providers.</string>
+    <string name="overrun_notice">%1$s voor een aanroep · %2$s had nog %3$s.</string>
     <string name="overrun_pause_title">%1$s is gepauzeerd voor je netwerk</string>
     <string name="overrun_paused">Gepauzeerd na twee overschrijdingen zonder antwoord</string>
     <string name="overrun_policy">Beleid</string>
@@ -3923,7 +3924,7 @@
     <string name="overrun_title_admin">%1$s ging over een budget</string>
     <string name="overrun_title_member">%1$s ging over je budget</string>
     <string name="overrun_total">Afgelopen 30 dagen · %1$d overschrijdingen · totaal %2$s extra</string>
-    <string name="overrun_unread">De aanbieders konden niet worden gelezen.</string>
+    <string name="overrun_unread">De providers konden niet worden gelezen.</string>
     <string name="paid_in_usdc_on_solana">Betaald in USDC op Solana.</string>
     <string name="participate">Deelnemen</string>
     <string name="participate_intro">Neem deel aan het netwerk en krijg gratis toegang tot de community-editie.</string>
@@ -3955,7 +3956,7 @@
     <string name="peer_count_other">%d peers</string>
     <string name="pending_data_key">In behandeling</string>
     <string name="periodic_product_updates">Periodieke productupdates</string>
-    <string name="picker_alternates">Andere aanbieders van dit model</string>
+    <string name="picker_alternates">Andere providers van dit model</string>
     <string name="picker_build">Grote projecten</string>
     <string name="picker_build_example">Een groot softwareproject bouwen</string>
     <string name="picker_cant">Kan dit niet</string>
@@ -3968,7 +3969,7 @@
     <string name="picker_group_device">Op dit apparaat</string>
     <string name="picker_group_gone">Niet meer aangeboden</string>
     <string name="picker_group_plans">In je abonnementen</string>
-    <string name="picker_group_providers">Van aanbieders</string>
+    <string name="picker_group_providers">Van providers</string>
     <string name="picker_group_tee">In geverifieerde hardware</string>
     <string name="picker_hard_bug">Lastige bugs</string>
     <string name="picker_hard_bug_example">Een lastige fout opsporen</string>
@@ -5621,7 +5622,7 @@
     <string name="team_charges_off_done">Sites die nu open zijn, stoppen binnen ongeveer 10 minuten.</string>
     <string name="team_charges_off_effect">Uitzetten beëindigt ook waar leden al mee akkoord gingen. Weer aanzetten brengt dat niet terug. Sites waar bezoekers moeten betalen, gaan voor je team niet open. Een site die nu open is, kan ongeveer 10 minuten nodig hebben om te stoppen.</string>
     <string name="team_charges_off_title">Niet meer betalen voor sites van anderen?</string>
-    <string name="team_charges_who">Een eigenaar, beheerder of facturatiebeheerder kan dit wijzigen.</string>
+    <string name="team_charges_who">Een eigenaar, beheerder of factuurbeheerder kan dit wijzigen.</string>
     <string name="team_create_continuity">Upgrade je bestaande persoonlijke netwerk. Apparaten, adressen en e-mail blijven behouden en jij wordt de eerste eigenaar.</string>
     <string name="team_create_credit">Ongebruikte Pro-dagen worden verrekend bij het upgraden van een persoonlijk netwerk.</string>
     <string name="team_create_features">Voeg mensen en apparaten toe, geef elke rol een eigen adresbereik en gebruik je eigen aanmelding en domein. Elke plaats verhoogt de teamlimieten met ongeveer de limieten van één Pro-abonnement.</string>
@@ -5699,7 +5700,7 @@
     <string name="team_people_pending">In afwachting</string>
     <string name="team_people_role_admin">Beheerder</string>
     <string name="team_people_role_auditor">Auditor</string>
-    <string name="team_people_role_billing_admin">Facturatiebeheerder</string>
+    <string name="team_people_role_billing_admin">Factuurbeheerder</string>
     <string name="team_people_role_it_admin">IT-beheerder</string>
     <string name="team_people_role_member">Lid</string>
     <string name="team_people_role_network_admin">Netwerkbeheerder</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">Het netwerk heeft cloudcomputers niet aangezet, en die zijn hiervoor nodig.</string>
     <string name="team_rules_gains">Wie toegang krijgt</string>
     <string name="team_rules_kept">Het beleid heeft ook delen die hier niet te zien zijn. Die blijven zoals ze zijn: %1$s</string>
+    <string name="team_rules_left_bridge">Bridge-adressen van het team</string>
     <string name="team_rules_left_other">Andere instellingen</string>
     <string name="team_rules_left_out">Deze instellingen worden niet opnieuw opgeslagen, omdat de persoon die ze heeft ondertekend ze niet meer mag wijzigen.</string>
     <string name="team_rules_left_services">Dienstinstellingen</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">Voor iedereen uitzetten</string>
     <string name="team_rules_own_sessions_off">Als dit uit staat, kan iemand een sessie die op een ander eigen apparaat of een cloudcomputer draait niet volgen of sturen. De eigen sessies worden nog wel gesynchroniseerd, zodat die daar te lezen zijn en verder kunnen.</string>
     <string name="team_rules_own_sessions_some">De regels staan dit alleen voor sommige mensen toe.</string>
+    <string name="team_rules_pending">Iemand anders heeft deze instellingen gewijzigd. Ze gelden nog niet. Als je opslaat, gaan ze ook in.</string>
+    <string name="team_rules_pending_title">Wordt mee opgeslagen</string>
     <string name="team_rules_people">Voor het eerst genoemd</string>
     <string name="team_rules_ports">Poorten %1$s</string>
     <string name="team_rules_protocol">Protocol</string>
@@ -6338,19 +6342,19 @@
     <string name="tuning_pause_outage">Het model antwoordt niet</string>
     <string name="tuning_pause_plan">Wacht op de limiet van je abonnement</string>
     <string name="tuning_pause_plan_until">Wacht op de limiet van je abonnement tot %1$s</string>
-    <string name="tuning_pause_refused">De aanbieder weigerde het model of de sleutel</string>
+    <string name="tuning_pause_refused">De provider weigerde het model of de sleutel</string>
     <string name="tuning_pause_restarted">Gepauzeerd omdat de app is gesloten</string>
     <string name="tuning_pause_stopped">Je hebt het gestopt</string>
     <string name="tuning_pause_turn">Wacht tot de andere afstemming klaar is</string>
     <string name="tuning_pays_balance">Elke aanroep gaat van je rekentegoed af.</string>
     <string name="tuning_pays_computer">Het model draait op dit apparaat, dus de aanroepen kosten niets.</string>
     <string name="tuning_pays_device">Het model draait op %1$s, dus de aanroepen kosten niets.</string>
-    <string name="tuning_pays_key">De aanbieder brengt elke aanroep in rekening op je sleutel.</string>
+    <string name="tuning_pays_key">De provider brengt elke aanroep in rekening op je sleutel.</string>
     <string name="tuning_pays_plan">Elke aanroep telt mee voor de limieten van %1$s.</string>
     <string name="tuning_release_settings">De instellingen van de versie</string>
     <string name="tuning_runs">Uitvoeringen: %1$s van ongeveer %2$s</string>
     <string name="tuning_send_all">Alles wat wordt verstuurd</string>
-    <string name="tuning_send_line">Hieruit kunnen betere instellingen voor iedereen komen. Je sleutel, het label ervan en het adres van je aanbieder zitten er nooit in.</string>
+    <string name="tuning_send_line">Hieruit kunnen betere instellingen voor iedereen komen. Je sleutel, het label ervan en het adres van je provider zitten er nooit in.</string>
     <string name="tuning_send_message">Bericht</string>
     <string name="tuning_send_name">Naam van het model meesturen</string>
     <string name="tuning_send_name_line">Deze naam staat niet op onze lijst en is dus misschien van jou. Zonder de naam kan het resultaat anderen niet helpen.</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Je herstelcode komt niet overeen met wat de server toont. Voer hem niet opnieuw in en gebruik Burner en Bot niet op dit apparaat.</string>
     <string name="waiting_code_refused">Je herstelcode kan dit apparaat nu niet toelaten.</string>
     <string name="waiting_code_removed">Dit apparaat is uit je netwerk verwijderd. Meld je er opnieuw op aan en voer dan je 12 woorden in.</string>
+    <string name="waiting_code_signature">Een beheerder of een andere eigenaar moet ondertekenen voordat dit apparaat toegang krijgt. Vraag het een van hen.</string>
     <string name="waiting_code_stopped">Een ander apparaat heeft dit gestopt. Dit apparaat wacht nog steeds.</string>
     <string name="waiting_code_unanswered">Je netwerk toont geen antwoord op dit verzoek en de zeven dagen zijn voorbij. Kijk opnieuw, of voer je 12 woorden in om een nieuw verzoek te doen. De drie dagen beginnen opnieuw.</string>
     <string name="waiting_device_not_provable">Dit apparaat kan niet worden goedgekeurd. Meld je daar af en weer aan.</string>

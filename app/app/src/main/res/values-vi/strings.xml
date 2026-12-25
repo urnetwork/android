@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">Thiết bị có thể có quyền truy cập từ %1$s.</string>
     <string name="approval_note_does_recover_mine">Ai đó đã dùng mã khôi phục của bạn. Nếu không phải bạn, việc khôi phục phải được dừng trước khi thiết bị có quyền truy cập.</string>
     <string name="approval_note_does_recover_owner">Thiết bị mới có quyền truy cập ba ngày sau khi bắt đầu khôi phục, trừ khi một Chủ sở hữu hoặc thiết bị khác của người này dừng việc đó.</string>
+    <string name="approval_note_does_recover_same_code">Thiết bị này có quyền truy cập nhờ cùng mã khôi phục đó, nên việc từ chối không dừng lần khôi phục này. Khi đó thiết bị mới còn cần chữ ký của một quản trị viên. Một Chủ sở hữu khác có thể dừng việc này.</string>
     <string name="approval_note_does_recover_signed">Thiết bị mới có quyền truy cập khi đã qua ba ngày và đủ số quản trị viên đã ký, trừ khi một Chủ sở hữu hoặc quản trị viên dừng việc đó.</string>
     <string name="approval_note_does_replace_commits">Lần push này thay thế các commit mà máy chủ Git đang có.</string>
     <string name="approval_note_does_schedule">Chương trình chạy vào những giờ này mà không hỏi bạn, trong giới hạn nêu ở đây, cho đến khi nó thay đổi.</string>
@@ -978,7 +979,7 @@
     <string name="blocks">Khối</string>
     <string name="bonus_referral_code_label">Mã giới thiệu thưởng</string>
     <string name="bot_agent_addresses">Địa chỉ</string>
-    <string name="bot_agent_gone">Tác tử này không còn khả dụng</string>
+    <string name="bot_agent_gone">Tác nhân này không còn khả dụng</string>
     <string name="bot_agent_harness">Môi trường thực thi</string>
     <string name="bot_agent_host">Máy chủ</string>
     <string name="bot_agent_message">Nhắn cho %1$s</string>
@@ -1004,16 +1005,16 @@
     <string name="bot_agent_task">Tác vụ</string>
     <string name="bot_agent_thread">Cuộc trò chuyện</string>
     <string name="bot_agent_threads">Cuộc trò chuyện</string>
-    <string name="bot_agents_all_agents">Tất cả tác tử</string>
+    <string name="bot_agents_all_agents">Tất cả tác nhân</string>
     <string name="bot_agents_closed">Đã đóng</string>
-    <string name="bot_agents_compose_hint">Nhắn cho tất cả tác tử, hoặc @ để nhắc một tác tử</string>
-    <string name="bot_agents_feed_empty">Chưa có gì từ các tác tử của bạn</string>
+    <string name="bot_agents_compose_hint">Nhắn cho tất cả tác nhân, hoặc @ để nhắc một tác nhân</string>
+    <string name="bot_agents_feed_empty">Chưa có gì từ các tác nhân của bạn</string>
     <string name="bot_agents_goes_to">Gửi tới: %1$s</string>
     <string name="bot_agents_live_unavailable">Cập nhật trực tiếp đã dừng</string>
     <string name="bot_agents_message_withheld">Đã ẩn: người gửi chưa được xác minh</string>
     <string name="bot_agents_needs_approval">Cần bạn phê duyệt</string>
     <string name="bot_agents_no_match">Không có gì khớp ở đây.</string>
-    <string name="bot_agents_none_active">Không có tác tử nào đang hoạt động</string>
+    <string name="bot_agents_none_active">Không có tác nhân nào đang hoạt động</string>
     <string name="bot_agents_not_sent">Tin nhắn của bạn chưa được gửi</string>
     <string name="bot_agents_not_sent_to">Chưa gửi tới %1$s</string>
     <string name="bot_agents_search">Tìm tác nhân và tin nhắn</string>
@@ -1021,8 +1022,8 @@
     <string name="bot_agents_show_all">Hiện tất cả</string>
     <string name="bot_agents_started_by">Được khởi chạy bởi %1$s</string>
     <string name="bot_agents_summary_tag">Tóm tắt</string>
-    <string name="bot_agents_title">Tác tử</string>
-    <string name="bot_agents_to_unknown">Không có tác tử này: %1$s</string>
+    <string name="bot_agents_title">Tác nhân</string>
+    <string name="bot_agents_to_unknown">Không có tác nhân này: %1$s</string>
     <string name="bot_agents_too_long">Quá dài để gửi</string>
     <string name="bot_agents_unverified">Chưa xác minh</string>
     <string name="bot_agents_you">Bạn</string>
@@ -1108,11 +1109,11 @@
     <string name="bot_harnesses_search">Tìm harness và tác nhân</string>
     <string name="bot_harnesses_title">Harness</string>
     <string name="bot_harnesses_working">Đang làm việc</string>
-    <string name="bot_programs_line">Mọi chương trình tác tử của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
+    <string name="bot_programs_line">Mọi chương trình tác nhân của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
     <string name="bot_programs_title">Chương trình</string>
     <string name="bot_question_answer_by">Trả lời trước %1$s</string>
-    <string name="bot_run_agents_active">Tác tử đang hoạt động: %1$d</string>
-    <string name="bot_run_agents_waiting">Tác tử đang hoạt động: %1$d. Một tác tử đang chờ bạn.</string>
+    <string name="bot_run_agents_active">Tác nhân đang hoạt động: %1$d</string>
+    <string name="bot_run_agents_waiting">Tác nhân đang hoạt động: %1$d. Một tác nhân đang chờ bạn.</string>
     <string name="bot_run_another_model">Mô hình khác</string>
     <string name="bot_run_another_provider">Nhà cung cấp khác</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
@@ -1192,11 +1193,11 @@
     <string name="bot_run_notes_unavailable">Một số ghi chú của lần chạy này không được lưu. Không truy cập được bộ nhớ.</string>
     <string name="bot_run_notice_asks">Lần chạy cần bạn đọc một thông báo trước khi tiếp tục</string>
     <string name="bot_run_notice_unread">Không thể đọc thông báo này tại đây</string>
-    <string name="bot_run_open_failed">Không thể chuẩn bị thiết bị này để chạy tác tử</string>
+    <string name="bot_run_open_failed">Không thể chuẩn bị thiết bị này để chạy tác nhân</string>
     <string name="bot_run_output">Kết quả</string>
     <string name="bot_run_output_start">Từ đầu</string>
     <string name="bot_run_pick_model">Chọn một mô hình để bắt đầu.</string>
-    <string name="bot_run_placeholder">Nhắn cho tác tử</string>
+    <string name="bot_run_placeholder">Nhắn cho tác nhân</string>
     <string name="bot_run_private">Riêng tư</string>
     <string name="bot_run_problem_reported">Đã báo cáo sự cố</string>
     <string name="bot_run_provider_for">Dùng %1$s cho %2$s?</string>
@@ -1206,7 +1207,7 @@
     <string name="bot_run_reply_to">Trả lời %1$s</string>
     <string name="bot_run_request_answered">Đã trả lời</string>
     <string name="bot_run_request_elsewhere">Có thể trả lời yêu cầu này trên thiết bị khác</string>
-    <string name="bot_run_request_title">Tác tử hỏi</string>
+    <string name="bot_run_request_title">Tác nhân hỏi</string>
     <string name="bot_run_retrying">Đang thử lại: %1$d/%2$d</string>
     <string name="bot_run_run_failed">Lần chạy kết thúc do lỗi</string>
     <string name="bot_run_send_failed">Tin nhắn của bạn chưa được gửi</string>
@@ -1267,9 +1268,9 @@
     <string name="bot_sessions_switch_held">Một thiết bị khác đang dùng phiên này.</string>
     <string name="bot_sessions_switch_limited">Phiên này chứa dữ liệu hạn chế sử dụng, nên tiếp tục với nhãn hạn chế sử dụng.</string>
     <string name="bot_sessions_switch_line">Thiết bị này tiếp tục phiên từ tin nhắn cuối cùng, và lịch sử vẫn giữ nguyên.</string>
-    <string name="bot_sessions_switch_live">Tác tử của phiên vẫn đang làm việc, nên chưa thể chuyển sang cho đến khi nó dừng.</string>
+    <string name="bot_sessions_switch_live">Tác nhân của phiên vẫn đang làm việc, nên chưa thể chuyển sang cho đến khi nó dừng.</string>
     <string name="bot_sessions_switch_live_on">Đang làm việc trên %1$s. Bạn có thể chuyển khi phiên này rảnh.</string>
-    <string name="bot_sessions_switch_live_unknown">Không đọc được tác tử của phiên còn đang làm việc hay không, nên hiện chưa thể chuyển sang.</string>
+    <string name="bot_sessions_switch_live_unknown">Không đọc được tác nhân của phiên còn đang làm việc hay không, nên hiện chưa thể chuyển sang.</string>
     <string name="bot_sessions_switch_model_elsewhere">Phiên này dùng %1$s, mô hình mà thiết bị này không chạy được. Hãy chọn một mô hình thiết bị này được dùng.</string>
     <string name="bot_sessions_switch_not_found">Phiên này không có trên thiết bị này.</string>
     <string name="bot_sessions_switch_not_held">Phần cuối của phiên này không có trên thiết bị này, nên không thể tiếp tục ở đây.</string>
@@ -1713,7 +1714,7 @@
     <string name="burner_in_spam">Trong Thư rác</string>
     <string name="burner_in_trash">Trong Thùng rác</string>
     <string name="burner_inbox_admin">Quản trị. Thư gửi đến %1$s và %2$s vào đây.</string>
-    <string name="burner_inbox_agent">Một trong các tác tử của bạn</string>
+    <string name="burner_inbox_agent">Một trong các tác nhân của bạn</string>
     <string name="burner_inbox_delete">Xóa địa chỉ</string>
     <string name="burner_inbox_delete_line">Thư mới gửi đến %1$s sẽ bị từ chối. Thư bạn đã có vẫn còn.</string>
     <string name="burner_inbox_delete_only">Đây là địa chỉ duy nhất của bạn.</string>
@@ -2225,7 +2226,7 @@
     <string name="cloud_stopped_by">%1$s đã dừng máy: %2$s</string>
     <string name="cloud_store_line">Bộ nhớ được chuyển từ thiết bị này sang đó.</string>
     <string name="cloud_store_switch">Giữ bộ nhớ của mạng bạn</string>
-    <string name="cloud_unfinished_line">Không thể hoàn tất enclave này. Nó có thể tốn tiền trong tài khoản %1$s của bạn cho đến khi bạn xóa.</string>
+    <string name="cloud_unfinished_line">Không thể hoàn tất vùng bảo mật này. Nó có thể tốn tiền trong tài khoản %1$s của bạn cho đến khi bạn xóa.</string>
     <string name="cloud_unfinished_signin">Đăng nhập %1$s để xóa toàn bộ.</string>
     <string name="cloud_unfinished_title">Còn lại một vùng bảo mật chưa hoàn tất</string>
     <string name="cloud_waits_approval">Máy đang chờ bạn phê duyệt.</string>
@@ -2244,7 +2245,7 @@
     <string name="compute_balance_as_of">Số dư tính đến %1$s</string>
     <string name="compute_balance_unread">Không đọc được số dư.</string>
     <string name="compute_breakdown_empty">Không có gì để hiển thị.</string>
-    <string name="compute_by_agent">Theo tác tử</string>
+    <string name="compute_by_agent">Theo tác nhân</string>
     <string name="compute_by_agent_month">Tác nhân chỉ hiển thị 30 ngày qua.</string>
     <string name="compute_by_agent_week">Tác nhân chỉ hiển thị 7 ngày qua.</string>
     <string name="compute_by_model">Theo mô hình</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Máy</string>
     <string name="compute_launch_name">Tên vùng bảo mật</string>
     <string name="compute_launch_name_needed">Hãy đặt tên cho vùng bảo mật trước.</string>
-    <string name="compute_launch_no_room">Mạng dùng gói miễn phí không thể thuê máy tính đám mây của chúng tôi, vì các phê duyệt của mạng nằm trên thiết bị của chính bạn. Bạn có thể thiết lập một máy trong tài khoản Google Cloud hoặc AWS của chính mình.</string>
+    <string name="compute_launch_no_room">Cài đặt và tệp của mạng này nằm trên thiết bị của chính bạn. Vì vậy bạn không thể thuê vùng bảo mật ở đây, nhưng có thể dùng một vùng trong đám mây của riêng bạn.</string>
     <string name="compute_launch_no_sellers">Hiện không có người bán nào cung cấp máy này.</string>
     <string name="compute_launch_price">Giá</string>
     <string name="compute_launch_read_first">Hãy đọc nội dung ở trên trước.</string>
@@ -2376,7 +2377,7 @@
     <string name="compute_sellers_more">Hiện thêm người bán</string>
     <string name="compute_sellers_search">Tìm người bán</string>
     <string name="compute_service_adjustments">Điều chỉnh</string>
-    <string name="compute_service_enclaves">Enclave</string>
+    <string name="compute_service_enclaves">Vùng bảo mật</string>
     <string name="compute_service_inference">Suy luận</string>
     <string name="compute_service_other">Khác</string>
     <string name="compute_service_web_search">Tìm kiếm web</string>
@@ -2384,9 +2385,9 @@
     <string name="compute_spend_unread">Không đọc được chi tiêu.</string>
     <string name="compute_spent">Đã dùng %1$s</string>
     <string name="compute_state_closed">Tài khoản điện toán của mạng này đã đóng.</string>
-    <string name="compute_state_grace">Đã hết số dư: các lệnh gọi mô hình và tìm kiếm mới bị từ chối, các enclave đang chạy sẽ dần dừng.</string>
+    <string name="compute_state_grace">Đã hết số dư: các lệnh gọi mô hình và tìm kiếm mới bị từ chối, các vùng bảo mật đang chạy sẽ dần dừng.</string>
     <string name="compute_state_low">Số dư sắp hết.</string>
-    <string name="compute_state_suspended">Điện toán đang bị tạm ngưng: các mô hình từ xa bị từ chối và enclave bị dừng cho đến khi nạp thêm tín dụng.</string>
+    <string name="compute_state_suspended">Điện toán đang bị tạm ngưng: các mô hình từ xa bị từ chối và vùng bảo mật bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="compute_storage_move_files">Các tệp này ở chế độ chỉ đọc. Để chuyển chúng sang vùng lưu trữ cục bộ, hãy chạy lệnh %1$s trên máy tính.</string>
     <string name="compute_storage_reserve">Dành trước cho việc lưu giữ dữ liệu</string>
     <string name="compute_takes_over_app_store">Số ngày của %1$s đến %2$s được cộng vào gói này. Sau khi mua, hãy dừng gia hạn gói đó trong App Store.</string>
@@ -5423,7 +5424,7 @@
     <string name="suggested_remote_dns_servers">Máy chủ DNS từ xa được đề xuất</string>
     <string name="suggested_remote_dns_servers_description">Đề xuất cho quốc gia đang kết nối được đánh dấu bằng màu của quốc gia đó. Bật một đề xuất sẽ thêm nó vào máy chủ DNS từ xa.</string>
     <string name="support">Hỗ trợ</string>
-    <string name="support_agents">Các tác tử của bạn</string>
+    <string name="support_agents">Các tác nhân của bạn</string>
     <string name="support_agents_logs">Có thể đính kèm gói hỗ trợ</string>
     <string name="support_agents_policy">Chính sách mạng của bạn giữ mục này ở trạng thái tắt.</string>
     <string name="support_agents_write">Có thể viết cho bộ phận hỗ trợ</string>
@@ -5480,7 +5481,7 @@
     <string name="support_secret_title">Nội dung này có thể chứa bí mật</string>
     <string name="support_send_anyway">Vẫn gửi</string>
     <string name="support_sent_automatically">báo cáo tự động</string>
-    <string name="support_sent_by_agent">do tác tử gửi</string>
+    <string name="support_sent_by_agent">do tác nhân gửi</string>
     <string name="support_sent_by_agent_approved">do tác nhân gửi · bạn đã duyệt</string>
     <string name="support_status_closed">Đã đóng</string>
     <string name="support_status_fixed">Đã sửa</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">Mạng chưa bật máy tính đám mây, thứ cần cho việc này.</string>
     <string name="team_rules_gains">Ai được truy cập</string>
     <string name="team_rules_kept">Chính sách còn có những phần không hiển thị ở đây. Chúng vẫn giữ nguyên: %1$s</string>
+    <string name="team_rules_left_bridge">Địa chỉ Bridge của nhóm</string>
     <string name="team_rules_left_other">Cài đặt khác</string>
     <string name="team_rules_left_out">Các cài đặt này không được lưu lại, vì người đã ký chúng không còn được thay đổi chúng.</string>
     <string name="team_rules_left_services">Cài đặt dịch vụ</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">Tắt với mọi người</string>
     <string name="team_rules_own_sessions_off">Khi tắt, một người không thể theo dõi hay điều khiển phiên đang chạy trên thiết bị khác hoặc máy tính đám mây của họ. Các thiết bị của họ vẫn đồng bộ phiên của chính họ, nên họ có thể đọc và tiếp tục ở đó.</string>
     <string name="team_rules_own_sessions_some">Quy tắc chỉ cho một số người làm việc này.</string>
+    <string name="team_rules_pending">Người khác đã thay đổi các cài đặt này. Chúng chưa có hiệu lực. Khi bạn lưu, chúng cũng có hiệu lực.</string>
+    <string name="team_rules_pending_title">Được lưu cùng lúc</string>
     <string name="team_rules_people">Được nêu tên lần đầu</string>
     <string name="team_rules_ports">Cổng %1$s</string>
     <string name="team_rules_protocol">Giao thức</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Mã khôi phục của bạn không khớp với những gì máy chủ hiển thị. Đừng nhập lại mã, và đừng dùng Burner hay Bot trên thiết bị này.</string>
     <string name="waiting_code_refused">Hiện tại mã khôi phục của bạn không thể phê duyệt thiết bị này.</string>
     <string name="waiting_code_removed">Thiết bị này đã bị xóa khỏi mạng của bạn. Hãy đăng nhập lại trên thiết bị này, rồi nhập 12 từ của bạn.</string>
+    <string name="waiting_code_signature">Một quản trị viên hoặc Chủ sở hữu khác phải ký thì thiết bị này mới có quyền truy cập. Hãy nhờ một trong số họ.</string>
     <string name="waiting_code_stopped">Một thiết bị khác đã chặn việc này. Thiết bị này vẫn đang chờ.</string>
     <string name="waiting_code_unanswered">Mạng của bạn không cho thấy câu trả lời nào cho yêu cầu này, và bảy ngày của nó đã qua. Kiểm tra lại, hoặc nhập 12 từ của bạn để gửi yêu cầu mới. Ba ngày sẽ được tính lại từ đầu.</string>
     <string name="waiting_device_not_provable">Không thể phê duyệt thiết bị này. Hãy đăng xuất trên thiết bị đó rồi đăng nhập lại.</string>
@@ -6568,7 +6573,7 @@
         <item quantity="other">Thêm %1$d mục từ email đã xóa</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
-        <item quantity="other">%1$d tác tử</item>
+        <item quantity="other">%1$d tác nhân</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="other">%1$d mục cần xem</item>
@@ -6646,7 +6651,7 @@
         <item quantity="other">Gói miễn phí của bạn kết nối %1$d thiết bị cùng lúc. Nâng cấp lên UR Pro để kết nối thêm, hoặc ngắt kết nối URnetwork trên một thiết bị khác.</item>
     </plurals>
     <plurals name="compute_at_risk_enclaves">
-        <item quantity="other">%1$d enclave sẽ dừng nếu hết số dư</item>
+        <item quantity="other">%1$d vùng bảo mật sẽ dừng nếu hết số dư</item>
     </plurals>
     <plurals name="compute_inference_models">
         <item quantity="other">Mô hình cục bộ miễn phí · %1$d mô hình từ xa</item>

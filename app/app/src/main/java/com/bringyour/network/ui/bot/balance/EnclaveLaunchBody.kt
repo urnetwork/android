@@ -116,7 +116,9 @@ private fun EnclaveChoice(ui: PlansUi, launch: EnclaveLaunch, actions: PlanSheet
         )
     }
     if (launch.sellers.isEmpty()) {
-        KitMessage(stringResource(R.string.compute_launch_no_sellers), inCard = true)
+        // a network whose storage is on its own devices is rented none by us, whoever sells
+        val noRoom = launch.sellersReason == Sdk.SidecarComputeReasonNoRoom
+        KitMessage(stringResource(if (noRoom) R.string.compute_launch_no_room else R.string.compute_launch_no_sellers), inCard = true)
     } else {
         KitGroup { launch.sellers.forEach { SellerLine(it, launch.indexer, actions) } }
     }

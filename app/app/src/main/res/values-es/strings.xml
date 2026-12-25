@@ -529,7 +529,7 @@
     <string name="approval_note_does_finish_work">Al aprobar, este trabajo se fusiona y se sube como dice el plan de aquí.</string>
     <string name="approval_note_does_git_cloud">Los agentes de tus ordenadores en la nube pueden leer este repositorio desde ahora. Lo que lean allí puede llegar a internet.</string>
     <string name="approval_note_does_git_list">Tus agentes pueden leer este repositorio desde ahora, hasta que lo quites de tu lista. Cada push te lo seguirá preguntando.</string>
-    <string name="approval_note_does_git_run">Este repositorio está en tu lista, pero no lo elegiste para este programa programado. Al aprobar, lo permites para esta ejecución. Para permitirlo siempre, cambia el horario del programa.</string>
+    <string name="approval_note_does_git_run">Este repositorio está en tu lista, pero no lo elegiste para este programa programado. Al aprobar, lo permites para esta ejecución. Para permitirlo siempre, cambia la programación del programa.</string>
     <string name="approval_note_does_git_session">Este repositorio está en tu lista, pero la sesión ha leído texto de fuera, que puede engañar a un agente. Al aprobar, lo permites para esta sesión.</string>
     <string name="approval_note_does_git_use">Un agente pide usar el repositorio de Git indicado aquí.</string>
     <string name="approval_note_does_host_runs">Cambia archivos que le dicen al servidor de Git qué ejecutar.</string>
@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">El dispositivo podrá tener acceso a partir de: %1$s.</string>
     <string name="approval_note_does_recover_mine">Alguien ha usado tu código de recuperación. Si no has sido tú, hay que detener la recuperación antes de que el dispositivo tenga acceso.</string>
     <string name="approval_note_does_recover_owner">El dispositivo nuevo tendrá acceso tres días después de iniciarse la recuperación, salvo que la detenga un propietario u otro dispositivo de esta persona.</string>
+    <string name="approval_note_does_recover_same_code">Este dispositivo obtuvo acceso con el mismo código de recuperación, así que denegarla no detiene esta recuperación. El dispositivo nuevo necesitará entonces también la firma de un administrador. Otro propietario puede detenerla.</string>
     <string name="approval_note_does_recover_signed">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, salvo que lo detenga un propietario o un administrador.</string>
     <string name="approval_note_does_replace_commits">Este push reemplaza commits que el servidor de Git tiene ahora.</string>
     <string name="approval_note_does_schedule">El programa se ejecuta a estas horas sin preguntarte, dentro de los límites indicados aquí, hasta que cambie.</string>
@@ -626,7 +627,7 @@
     <string name="approval_word_chosen_for_you">elegido automáticamente</string>
     <string name="approval_word_conflict">Conflicto por resolver</string>
     <string name="approval_word_crosses">Un comando en ese dispositivo recibe el contenido de esta ejecución</string>
-    <string name="approval_word_draft_settings">Solo cambian los ajustes de los borradores. Tu horario se mantiene y no se ejecuta nada ahora.</string>
+    <string name="approval_word_draft_settings">Solo cambian los ajustes de los borradores. Tu programación se mantiene y no se ejecuta nada ahora.</string>
     <string name="approval_word_every_day">Todos los días</string>
     <string name="approval_word_everyone">Público</string>
     <string name="approval_word_feature">Idea</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
-    <string name="compute_launch_no_room">Una red con el plan gratuito no puede alquilar con nosotros un ordenador en la nube, porque sus aprobaciones se quedan en tus propios dispositivos. Puedes configurar uno en tu propia cuenta de Google Cloud o AWS.</string>
+    <string name="compute_launch_no_room">Los ajustes y los archivos de esta red están en tus propios dispositivos. Por eso no puedes alquilar un enclave aquí, pero puedes usar uno en tu propia nube.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>
@@ -4353,13 +4354,13 @@
     <string name="programs_schedule_failed_unfinished">La ejecución prevista para %1$s terminó antes de completarse.</string>
     <string name="programs_schedule_interrupted">La última ejecución se detuvo al cerrarse la app.</string>
     <string name="programs_schedule_notice">Las acciones fuera de la autorización o posteriores a datos no fiables pausan la ejecución y te avisan.</string>
-    <string name="programs_schedule_notice_failed">Falló una ejecución programada. El horario continúa.</string>
-    <string name="programs_schedule_notice_paused">El horario está en pausa. Abre el programa para ver qué hacer.</string>
-    <string name="programs_schedule_paused_approval">En pausa: tu autorización ya no cubre este programa, por ejemplo, porque el programa ha cambiado. Abre el horario y confírmalo de nuevo.</string>
-    <string name="programs_schedule_paused_balance">En pausa: no queda saldo de cómputo. Añade saldo y, después, abre el horario y confírmalo de nuevo.</string>
-    <string name="programs_schedule_paused_budget">En pausa: el presupuesto de este horario se ha agotado. Abre el horario, aumenta el presupuesto y confírmalo de nuevo.</string>
-    <string name="programs_schedule_paused_model">En pausa: no se puede usar el modelo de IA de este programa. Revisa tu acceso, tu clave o tu plan, o elige otro modelo. Después, abre el horario y confírmalo de nuevo.</string>
-    <string name="programs_schedule_paused_program">En pausa: este programa no puede iniciarse tal como está. Revisa sus herramientas y lo que pide y, después, abre el horario y confírmalo de nuevo.</string>
+    <string name="programs_schedule_notice_failed">Falló una ejecución programada. La programación continúa.</string>
+    <string name="programs_schedule_notice_paused">La programación está en pausa. Abre el programa para ver qué hacer.</string>
+    <string name="programs_schedule_paused_approval">En pausa: tu autorización ya no cubre este programa, por ejemplo, porque el programa ha cambiado. Abre la programación y confírmala de nuevo.</string>
+    <string name="programs_schedule_paused_balance">En pausa: no queda saldo de cómputo. Añade saldo y, después, abre la programación y confírmala de nuevo.</string>
+    <string name="programs_schedule_paused_budget">En pausa: el presupuesto de esta programación se ha agotado. Abre la programación, aumenta el presupuesto y confírmala de nuevo.</string>
+    <string name="programs_schedule_paused_model">En pausa: no se puede usar el modelo de IA de este programa. Revisa tu acceso, tu clave o tu plan, o elige otro modelo. Después, abre la programación y confírmala de nuevo.</string>
+    <string name="programs_schedule_paused_program">En pausa: este programa no puede iniciarse tal como está. Revisa sus herramientas y lo que pide y, después, abre la programación y confírmala de nuevo.</string>
     <string name="programs_schedule_skipped_busy">Se omitió la ejecución prevista para %1$s porque una anterior seguía en curso.</string>
     <string name="programs_schedule_skipped_late">Se omitió la ejecución prevista para %1$s: su dispositivo estaba apagado o sin conexión, o URnetwork no estaba abierto en él.</string>
     <string name="programs_schedule_skipped_limit">Se omitió la ejecución prevista para %1$s porque este programa había llegado a su límite diario de ejecuciones programadas.</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">La red no ha activado los ordenadores en la nube, que esto necesita.</string>
     <string name="team_rules_gains">Quién obtiene acceso</string>
     <string name="team_rules_kept">La política también tiene partes que aquí no se muestran. Se quedan como están: %1$s</string>
+    <string name="team_rules_left_bridge">Direcciones de Bridge del equipo</string>
     <string name="team_rules_left_other">Otros ajustes</string>
     <string name="team_rules_left_out">Estos ajustes no se vuelven a guardar, porque la persona que los firmó ya no puede cambiarlos.</string>
     <string name="team_rules_left_services">Ajustes de servicios</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">Desactivar para todos</string>
     <string name="team_rules_own_sessions_off">Cuando está desactivado, una persona no puede seguir ni dirigir una sesión que se ejecuta en otro de sus dispositivos u ordenadores en la nube. Sus dispositivos siguen sincronizando sus propias sesiones, así que puede leerlas y continuarlas allí.</string>
     <string name="team_rules_own_sessions_some">Las reglas solo se lo permiten a algunas personas.</string>
+    <string name="team_rules_pending">Otra persona cambió estos ajustes. Aún no están en vigor. Al guardar, también entran en vigor.</string>
+    <string name="team_rules_pending_title">Se guarda también</string>
     <string name="team_rules_people">Nombrados por primera vez</string>
     <string name="team_rules_ports">Puertos %1$s</string>
     <string name="team_rules_protocol">Protocolo</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Tu código de recuperación no coincide con lo que muestra el servidor. No vuelvas a introducirlo y no uses Burner ni Bot en este dispositivo.</string>
     <string name="waiting_code_refused">Tu código de recuperación no puede aprobar este dispositivo en este momento.</string>
     <string name="waiting_code_removed">Este dispositivo se ha quitado de tu red. Vuelve a iniciar sesión en él y luego introduce tus 12 palabras.</string>
+    <string name="waiting_code_signature">Un administrador u otro propietario tiene que firmar antes de que este dispositivo obtenga acceso. Pídeselo a uno de ellos.</string>
     <string name="waiting_code_stopped">Otro dispositivo lo ha detenido. Este dispositivo sigue esperando.</string>
     <string name="waiting_code_unanswered">Tu red no muestra ninguna respuesta a esta solicitud y sus siete días han pasado. Vuelve a mirar o introduce tus 12 palabras para pedirlo de nuevo. Los tres días empiezan de nuevo.</string>
     <string name="waiting_device_not_provable">Este dispositivo no se puede aprobar. Cierra la sesión en él e iníciala otra vez.</string>

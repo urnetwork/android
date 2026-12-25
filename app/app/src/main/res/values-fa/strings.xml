@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">دستگاه از این زمان می‌تواند دسترسی پیدا کند: %1$s.</string>
     <string name="approval_note_does_recover_mine">کسی از کد بازیابی شما استفاده کرده است. اگر شما نبوده‌اید، باید پیش از آنکه دستگاه دسترسی پیدا کند جلوی آن گرفته شود.</string>
     <string name="approval_note_does_recover_owner">دستگاه جدید سه روز پس از آغاز بازیابی دسترسی پیدا می‌کند، مگر اینکه یک مالک یا دستگاه دیگری از همین شخص جلوی آن را بگیرد.</string>
+    <string name="approval_note_does_recover_same_code">این دستگاه با همین کد بازیابی دسترسی پیدا کرده است، پس رد کردن این بازیابی را متوقف نمی‌کند. دستگاه جدید پس از آن به امضای یک مدیر هم نیاز دارد. مالک دیگری می‌تواند آن را متوقف کند.</string>
     <string name="approval_note_does_recover_signed">دستگاه جدید وقتی دسترسی پیدا می‌کند که سه روز گذشته باشد و مدیران کافی امضا کرده باشند، مگر اینکه یک مالک یا مدیر جلوی آن را بگیرد.</string>
     <string name="approval_note_does_replace_commits">این push کامیت‌هایی را که اکنون روی سرور Git هستند جایگزین می‌کند.</string>
     <string name="approval_note_does_schedule">برنامه در این زمان‌ها بدون پرسش از شما و در محدودهٔ ذکرشده اجرا می‌شود، تا وقتی تغییر کند.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">ماشین</string>
     <string name="compute_launch_name">نام محفظه</string>
     <string name="compute_launch_name_needed">ابتدا برای محفظه نامی بگذارید.</string>
-    <string name="compute_launch_no_room">شبکه‌ای با طرح رایگان نمی‌تواند از ما رایانهٔ ابری اجاره کند، چون تأییدهایش روی دستگاه‌های خودتان می‌ماند. می‌توانید یکی را در حساب Google Cloud یا AWS خودتان راه‌اندازی کنید.</string>
+    <string name="compute_launch_no_room">تنظیمات و فایل‌های این شبکه روی دستگاه‌های خودتان است. به همین دلیل نمی‌توانید اینجا محفظهٔ امن اجاره کنید، اما می‌توانید از محفظهٔ امنی در ابر خودتان استفاده کنید.</string>
     <string name="compute_launch_no_sellers">اکنون هیچ فروشنده‌ای این ماشین را ارائه نمی‌کند.</string>
     <string name="compute_launch_price">قیمت</string>
     <string name="compute_launch_read_first">ابتدا متن بالا را بخوانید.</string>
@@ -2402,7 +2403,7 @@
     <string name="compute_tier_credits">%1$s اعتبار</string>
     <string name="compute_tier_expiry">اعتبار تا یک سال پس از آخرین افزایش موجودی معتبر است.</string>
     <string name="compute_tier_gigabytes">%1$s گیگابایت</string>
-    <string name="compute_tier_includes">شامل Pro و محیط ایزولهٔ ایمیل برای کل ماه</string>
+    <string name="compute_tier_includes">شامل Pro و محفظهٔ امن ایمیل برای کل ماه</string>
     <string name="compute_tier_indexer">cpu-1، در Compute Mini گنجانده شده</string>
     <string name="compute_tier_local">ابر شخصی یا اعتبار برای ایمیل · مدل‌ها و فضاهای ذخیره‌سازی محلی مستقل · پرداخت به ازای جست‌وجوی وب</string>
     <string name="compute_tier_monthly">هر ماه %1$s اعتبار پردازش</string>
@@ -2418,12 +2419,12 @@
     <string name="compute_tier_reserve">رزرو این ماه، %1$s برای سی روز</string>
     <string name="compute_tier_reserved">رزرو تا %1$s: %2$s</string>
     <string name="compute_tier_retention">فایل‌های ذخیره‌شده ممکن است تا ۳۰ روز پس از حذف یا تمام شدن موجودی شما بمانند. هزینهٔ آن از حالا کنار گذاشته می‌شود و هرچه کمتر ذخیره کنید برمی‌گردد.</string>
-    <string name="compute_tier_return">تنها این محیط از رزرو استفاده می‌کند. اگر زودتر متوقف شود باقیمانده برمی‌گردد.</string>
+    <string name="compute_tier_return">تنها این محفظهٔ امن از مبلغ رزروشده استفاده می‌کند. اگر زودتر متوقف شود، باقیمانده به شما برمی‌گردد.</string>
     <string name="compute_tier_shared">همهٔ طرح‌ها شامل مسیریابی IP، لبهٔ TLS، دامنهٔ سفارشی، ایمیل و محیط‌های متصل هستند.</string>
     <string name="compute_tier_suggest">ایمیل را شبانه‌روزی اجرا و از مدل‌های بزرگ‌تر استفاده کنید</string>
     <string name="compute_tier_switch">با تغییر مدل، نوشتن %1$s توکن %2$s هزینه دارد. خواندن حافظهٔ نهان فعلی %3$s هزینه دارد. ذخیره‌شده تا کنون، %4$s</string>
     <string name="compute_tier_team">طرح Team برای ایمیل، جست‌وجو و فضای بیش از مقدار شامل‌شده موجودی مشترک دارد و به میزان مصرف می‌پردازد.</string>
-    <string name="compute_tier_why">مدل‌های راه دور و محیط ایمیل به پردازش نیاز دارند.</string>
+    <string name="compute_tier_why">مدل‌های راه دور و محفظهٔ امن ایمیل شما به پردازش نیاز دارند.</string>
     <string name="compute_window_all">از ابتدا</string>
     <string name="compute_window_days">%1$s – %2$s، روزهای UTC</string>
     <string name="compute_window_month">سی روز گذشته</string>
@@ -3332,16 +3333,16 @@
     <string name="google_plan_footer">Google AI در Antigravity خود Google اجرا می‌شود. URnetwork هرگز اطلاعات ورود Google را نمی‌بیند.</string>
     <string name="google_plan_identity">ورود با %1$s</string>
     <string name="google_plan_missing">Antigravity پیدا نشد</string>
-    <string name="google_plan_no_machine">رایانه یا محیط امن واجد شرایط موجود نیست.</string>
+    <string name="google_plan_no_machine">رایانه یا محفظهٔ امن واجد شرایطی موجود نیست.</string>
     <string name="google_plan_old">به‌روزرسانی Antigravity</string>
     <string name="google_plan_open">باز کردن</string>
     <string name="google_plan_open_signin">این نشانی را باز کنید و وارد شوید</string>
     <string name="google_plan_paste">کد نمایش‌یافته توسط Google را جای‌گذاری کنید</string>
     <string name="google_plan_remaining">مانده %1$s، بازنشانی %2$s</string>
-    <string name="google_plan_restart">پس از راه‌اندازی دوبارهٔ محیط امن وارد شوید.</string>
+    <string name="google_plan_restart">محفظهٔ امن شما دوباره راه‌اندازی شده است؛ دوباره وارد شوید.</string>
     <string name="google_plan_sandbox">محیط ایزوله %1$s</string>
     <string name="google_plan_setup">راه‌اندازی</string>
-    <string name="google_plan_setup_warning">فرمان نصب Google را در محیط امن شما اجرا می‌کند.</string>
+    <string name="google_plan_setup_warning">فرمان نصب Google را در محفظهٔ امن شما اجرا می‌کند.</string>
     <string name="google_plan_signed_out">وارد نشده‌اید</string>
     <string name="google_plan_title">Google AI</string>
     <string name="google_plan_version">Antigravity %1$s</string>
@@ -3890,7 +3891,7 @@
     <string name="overrun_answered">قبلاً پاسخ داده شده</string>
     <string name="overrun_asked">دربارهٔ ادامهٔ استفاده از %1$s از مدیران شبکه پرسیده شد.</string>
     <string name="overrun_calls_none">در سی روز گذشته هیچ فراخوانی از بودجه نگذشت.</string>
-    <string name="overrun_calls_unread">فراخوان‌ها خوانده نشدند.</string>
+    <string name="overrun_calls_unread">فراخوانی‌ها خوانده نشدند.</string>
     <string name="overrun_ceiling">سقف دستگاه</string>
     <string name="overrun_changed">ارائه‌دهنده تغییر کرده یا انتخاب تأیید نشد. دوباره بررسی کنید.</string>
     <string name="overrun_charged">هزینهٔ %1$s برابر %2$s. اضافه %3$s، %4$s</string>
@@ -3898,7 +3899,7 @@
     <string name="overrun_effects">با توقف %1$s درخواست‌ها به گزینه‌های دیگر شما منتقل یا متوقف می‌شوند.</string>
     <string name="overrun_hardware">سخت‌افزار تأییدشده</string>
     <string name="overrun_keep">ادامهٔ استفاده</string>
-    <string name="overrun_keep_effect">فراخوان‌های شبکهٔ شما می‌توانند به %1$s بروند. اگر یکی دوباره از بودجه بگذرد، به شما گفته می‌شود.</string>
+    <string name="overrun_keep_effect">فراخوانی‌های شبکهٔ شما می‌توانند به %1$s بروند. اگر یکی دوباره از بودجه بگذرد، به شما گفته می‌شود.</string>
     <string name="overrun_kept">پس از عبور از بودجه حفظ شد</string>
     <string name="overrun_monthly">بودجهٔ ماهانه</string>
     <string name="overrun_moves">%1$s به %2$s می‌رود</string>
@@ -4994,7 +4995,7 @@
     <string name="skills_idle">توقف پس از چند دقیقه بیکاری</string>
     <string name="skills_import">درون‌ریزی</string>
     <string name="skills_imports_failed">موارد درون‌ریزی‌شدهٔ شما بارگیری نشد.</string>
-    <string name="skills_intro">مهارت‌های آماده برای عامل‌های شما که هرکدام با یک لمس در محیط امن خود راه‌اندازی می‌شود</string>
+    <string name="skills_intro">مهارت‌های آماده برای عامل‌های شما که هرکدام با یک لمس در محفظهٔ امن خود راه‌اندازی می‌شود</string>
     <string name="skills_items_off">خاموش</string>
     <string name="skills_items_on">روشن</string>
     <string name="skills_keep">نگه‌داشتن</string>
@@ -5021,7 +5022,7 @@
     <string name="skills_pull">باز کردن درخواست ادغام</string>
     <string name="skills_raise">افزایش سقف این ماه</string>
     <string name="skills_reach">دسترسی‌های مورد درون‌ریزی‌شده</string>
-    <string name="skills_remove">محیط امن و تصویر تنظیمات حذف می‌شود. سابقه برنامه، شاخه‌ها و درخواست‌های ادغام باز می‌مانند.</string>
+    <string name="skills_remove">محفظهٔ امن و تصویر تنظیمات آن حذف می‌شود. سابقهٔ برنامه، شاخه‌ها و درخواست‌های ادغامِ باز باقی می‌مانند.</string>
     <string name="skills_retry">گام ناموفق را پس از بررسی دوبارهٔ مجوزها و هزینه‌ها تکرار کنید.</string>
     <string name="skills_runtime">سایت‌های مورداستفاده هنگام اجرا</string>
     <string name="skills_search">جستجوی مهارت‌ها</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">شبکه رایانه‌های ابری را که برای این لازم است روشن نکرده است.</string>
     <string name="team_rules_gains">چه کسی دسترسی می‌گیرد</string>
     <string name="team_rules_kept">سیاست بخش‌هایی هم دارد که اینجا نشان داده نمی‌شوند. همان‌طور که هستند می‌مانند: %1$s</string>
+    <string name="team_rules_left_bridge">نشانی‌های Bridge تیم</string>
     <string name="team_rules_left_other">تنظیمات دیگر</string>
     <string name="team_rules_left_out">این تنظیمات دوباره ذخیره نمی‌شوند، چون کسی که آن‌ها را امضا کرده دیگر اجازهٔ تغییرشان را ندارد.</string>
     <string name="team_rules_left_services">تنظیمات سرویس‌ها</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">خاموش کردن برای همه</string>
     <string name="team_rules_own_sessions_off">وقتی این خاموش است، کسی نمی‌تواند نشستی را که روی دستگاه دیگر یا رایانهٔ ابری خودش اجرا می‌شود دنبال یا هدایت کند. دستگاه‌هایش همچنان نشست‌های خودش را همگام می‌کنند، پس می‌تواند آن‌ها را آنجا بخواند و ادامه دهد.</string>
     <string name="team_rules_own_sessions_some">قوانین فقط به بعضی افراد این اجازه را می‌دهند.</string>
+    <string name="team_rules_pending">شخص دیگری این تنظیمات را تغییر داده است. هنوز اجرا نمی‌شوند. با ذخیره کردن، آن‌ها هم اجرا می‌شوند.</string>
+    <string name="team_rules_pending_title">همراه این ذخیره می‌شود</string>
     <string name="team_rules_people">برای نخستین بار نام برده شده</string>
     <string name="team_rules_ports">درگاه‌های %1$s</string>
     <string name="team_rules_protocol">پروتکل</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">کد بازیابی شما با آنچه سرور نشان می‌دهد مطابقت ندارد. دوباره آن را وارد نکنید و در این دستگاه از Burner یا Bot استفاده نکنید.</string>
     <string name="waiting_code_refused">کد بازیابی شما اکنون نمی‌تواند این دستگاه را تأیید کند.</string>
     <string name="waiting_code_removed">این دستگاه از شبکهٔ شما حذف شد. دوباره روی آن وارد شوید و سپس 12 واژهٔ خود را وارد کنید.</string>
+    <string name="waiting_code_signature">پیش از آنکه این دستگاه دسترسی پیدا کند، یک مدیر یا مالک دیگری باید امضا کند. از یکی از آن‌ها بخواهید.</string>
     <string name="waiting_code_stopped">دستگاه دیگری جلوی این کار را گرفت. این دستگاه هنوز در انتظار است.</string>
     <string name="waiting_code_unanswered">شبکهٔ شما پاسخی به این درخواست نشان نمی‌دهد و هفت روز آن گذشته است. دوباره بررسی کنید یا برای درخواست تازه 12 واژهٔ خود را وارد کنید. سه روز از نو شروع می‌شود.</string>
     <string name="waiting_device_not_provable">این دستگاه را نمی‌توان تأیید کرد. در آن از حساب خارج شوید و دوباره وارد شوید.</string>

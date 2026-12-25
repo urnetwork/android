@@ -84,12 +84,12 @@
     <string name="agent_prefs_byte_count">%1$d / %2$d B</string>
     <string name="agent_prefs_changed">Son değişiklik</string>
     <string name="agent_prefs_day">Gün seçin</string>
-    <string name="agent_prefs_deadline_help">Kendi süresi olmayan çalıştırmalarda geçerlidir. Aracı tahminine göre daha kısa bir süre önerebilir.</string>
+    <string name="agent_prefs_deadline_help">Kendi süresi olmayan çalıştırmalarda geçerlidir. Ajan, tahminine göre daha kısa bir süre önerebilir.</string>
     <string name="agent_prefs_digest">Açık işlerin haftalık özeti</string>
     <string name="agent_prefs_digest_day">Gün</string>
     <string name="agent_prefs_digest_help">Yalnızca son özetten beri yapılan değişiklikler.</string>
     <string name="agent_prefs_digest_time">Saat</string>
-    <string name="agent_prefs_explanation">Her çalıştırma talimatlarınızla başlar. Bunlar ve tercihleriniz belirtilen modele gönderilir. Aracı deponun AGENTS.md dosyasını da okur ve yalnızca kendi cihazlarınızdan veya temiz çalıştırmalardan geliyorsa güvenir.</string>
+    <string name="agent_prefs_explanation">Her çalıştırma talimatlarınızla başlar. Bunlar ve tercihleriniz belirtilen modele gönderilir. Ajan, deponun AGENTS.md dosyasını da okur ve yalnızca kendi cihazlarınızdan veya temiz çalıştırmalardan geliyorsa güvenir.</string>
     <string name="agent_prefs_folders">Klasörler</string>
     <string name="agent_prefs_folders_help">Bu klasörlerdeki dosyalar aranabilmeleri için ada göre dizinlenir. Depolar birleştirilmemiş işler için kontrol edilir. Dışarıdan bir şey okunmaz.</string>
     <string name="agent_prefs_hedge">İlk sözcükler gecikirse paralel istek</string>
@@ -139,7 +139,7 @@
     <string name="amp_memory_line">Denetlenen çalıştırmalarda işe yarayanları bir sonraki sefer için hatırlar.</string>
     <string name="amp_mentor">Mentor</string>
     <string name="amp_mentor_count">Mentor × %1$d</string>
-    <string name="amp_mentor_line">Daha güçlü bir modelle eşleştirin. Küçük bir ücretle takılan aracıya yardım eder ve işi teslimden önce denetler.</string>
+    <string name="amp_mentor_line">Daha güçlü bir modelle eşleştirin. Küçük bir ücretle takılan ajana yardım eder ve işi teslimden önce denetler.</string>
     <string name="amp_no_mentor">Mentor yok</string>
     <string name="amp_none_found">Hatırlananlar arasında “%1$s” ile eşleşen bir şey yok.</string>
     <string name="amp_nothing_remembered">Henüz hatırlanan bir şey yok</string>
@@ -365,7 +365,7 @@
     <string name="approval_field_open_routes">Bazı sayfalar oturum açmadan görülür</string>
     <string name="approval_field_other_network">Diğer ağ</string>
     <string name="approval_field_path">Yol</string>
-    <string name="approval_field_pause_limit">Yanıtını bekler (dakika)</string>
+    <string name="approval_field_pause_limit">Yanıtınızı bekler (dakika)</string>
     <string name="approval_field_permissions">İzinler</string>
     <string name="approval_field_plain_letters">Adının düz harflerle yazılışı</string>
     <string name="approval_field_port">Bağlantı noktası</string>
@@ -527,7 +527,7 @@
     <string name="approval_note_does_delete_record">Bu ada ve türe sahip tüm kayıtları siler.</string>
     <string name="approval_note_does_delete_ref">Bu push, Git sunucusunda bir dalı veya etiketi siler.</string>
     <string name="approval_note_does_finish_work">Onaylarsanız bu iş buradaki plana göre birleştirilip gönderilir.</string>
-    <string name="approval_note_does_git_cloud">Bulut bilgisayarlarındaki ajanlar bundan sonra bu depoyu okuyabilir. Orada okudukları internete ulaşabilir.</string>
+    <string name="approval_note_does_git_cloud">Bulut bilgisayarlarınızdaki ajanlar bundan sonra bu depoyu okuyabilir. Orada okudukları internete ulaşabilir.</string>
     <string name="approval_note_does_git_list">Ajanlarınız, siz listenizden çıkarana kadar bundan sonra bu depoyu okuyabilir. Her push yine size sorulur.</string>
     <string name="approval_note_does_git_run">Bu depo listenizde, ancak onu bu zamanlanmış program için seçmediniz. Onaylarsanız bu çalışma için izin verilir. Her çalışmada izin vermek için programın zamanlamasını değiştirin.</string>
     <string name="approval_note_does_git_session">Bu depo listenizde, ancak oturum dışarıdan metin okudu ve bu bir ajanı yanıltabilir. Onaylarsanız bu oturum için izin verilir.</string>
@@ -545,7 +545,7 @@
     <string name="approval_note_does_manage_agents">Bu cihaz oradaki ajanlara görev verebilir, onları yönlendirebilir ve durdurabilir. Ajanlar sponsorlarının bütçesini harcar. Yeni ajan başlatamaz, kabuk açamaz.</string>
     <string name="approval_note_does_move_tag">Bu push, Git sunucusunda şu anda bulunan bir etiketi taşır.</string>
     <string name="approval_note_does_open_address">Ajan bu adresi kendisi oluşturdu. Site, ajanın içine yazdığı her şeyle birlikte adresin tamamını alır.</string>
-    <string name="approval_note_does_own_cloud">Ücreti kendi bulut hesabından alınır.</string>
+    <string name="approval_note_does_own_cloud">Ücreti kendi bulut hesabınızdan alınır.</string>
     <string name="approval_note_does_price_unknown">Fiyatı burada bilinmiyor.</string>
     <string name="approval_note_does_push">Onaylarsanız bu push Git sunucusuna bir kez gönderilir.</string>
     <string name="approval_note_does_push_again">Bu oturum tam olarak bu push’u daha önce de istedi.</string>
@@ -555,10 +555,11 @@
     <string name="approval_note_does_recover_from">Cihazın erişim kazanabileceği en erken zaman: %1$s.</string>
     <string name="approval_note_does_recover_mine">Biri kurtarma kodunu kullandı. Bu sen değilsen kurtarmanın, cihaz erişim kazanmadan önce durdurulması gerekir.</string>
     <string name="approval_note_does_recover_owner">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, kurtarma başladıktan üç gün sonra erişim kazanır.</string>
+    <string name="approval_note_does_recover_same_code">Bu cihaz aynı kurtarma koduyla erişim kazandı, bu yüzden reddetmek bu kurtarmayı durdurmaz. Reddederseniz yeni cihaz için bir yöneticinin imzası da gerekir. Başka bir sahip kurtarmayı durdurabilir.</string>
     <string name="approval_note_does_recover_signed">Bir sahip veya yönetici durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_replace_commits">Bu push, Git sunucusunda şu anda bulunan commit’leri değiştirir.</string>
     <string name="approval_note_does_schedule">Program, değişene kadar, burada belirtilen sınırlar içinde bu saatlerde size sormadan çalışır.</string>
-    <string name="approval_note_does_scheduled">Programın takvimi burada onayını istiyor.</string>
+    <string name="approval_note_does_scheduled">Programın zamanlaması burada onayınızı istiyor.</string>
     <string name="approval_note_does_send_device">Bu, burada adı geçen cihaza gider.</string>
     <string name="approval_note_does_send_enclave">Bu, burada adı geçen enklava gider.</string>
     <string name="approval_note_does_send_mail">Onaylarsanız bu e-posta gönderilir.</string>
@@ -566,8 +567,8 @@
     <string name="approval_note_does_send_reviewed">İnceleme bunu geçirmedi. Onaylasanız da genelde gereken diğer onaylar yine gerekir.</string>
     <string name="approval_note_does_set_record">Bu ada ve türe sahip tüm kayıtların yerini alır.</string>
     <string name="approval_note_does_share_in">Bundan sonra başka bir ağ burada adı geçenlere erişebilir.</string>
-    <string name="approval_note_does_share_out">Bundan sonra cihazın başka bir ağa erişebilir.</string>
-    <string name="approval_note_does_share_program">Bağlantıya sahip olanlar programı şimdiki hâliyle görür, sonraki değişikliklerini görmez.</string>
+    <string name="approval_note_does_share_out">Bundan sonra cihazınız başka bir ağa erişebilir.</string>
+    <string name="approval_note_does_share_program">Bağlantıya sahip olanlar programı şimdiki hâliyle görür, sonraki değişikliklerinizi görmez.</string>
     <string name="approval_note_does_straight">Trafiği internete doğrudan sağlayıcısından çıkar. Sağlayıcı hangi adreslere eriştiğini görebilir.</string>
     <string name="approval_note_does_support">Onaylarsanız bu mesaj desteğe gönderilir.</string>
     <string name="approval_note_does_unsubscribe">Listeden, iletinin geldiği adrese artık yazmaması istenir. Liste başka hiçbir şey öğrenmez, IP adresini bile.</string>
@@ -653,7 +654,7 @@
     <string name="approval_word_may_run_agents">Orada ajan başlatma ve onlara yanıt verme</string>
     <string name="approval_word_merge_push">Birleştir ve gönder</string>
     <string name="approval_word_monday">Pazartesi</string>
-    <string name="approval_word_network_members">Ağının üyeleri</string>
+    <string name="approval_word_network_members">Ağınızın üyeleri</string>
     <string name="approval_word_new_session">Yeni oturum</string>
     <string name="approval_word_new_task">Yeni bir görev olarak</string>
     <string name="approval_word_no">Hayır</string>
@@ -695,11 +696,11 @@
     <string name="approval_word_ref_new">Orada yeni</string>
     <string name="approval_word_ref_replaces">Oradaki commit’ler değiştirilir</string>
     <string name="approval_word_runs_agents">Ajan çalıştırma</string>
-    <string name="approval_word_runs_search">Bir kopyasını tuttuğu ağ verilerinde arama</string>
+    <string name="approval_word_runs_search">Bir kopyasını tuttuğu ağınızın verilerinde arama</string>
     <string name="approval_word_same_family">Çalışan modelle aynı aileden. Burada başka bir aileye izin verilmiyor.</string>
     <string name="approval_word_same_program">Aynı uygulamanın başka bir oturumu dışarıdan içerik okudu</string>
     <string name="approval_word_saturday">Cumartesi</string>
-    <string name="approval_word_scheduled">Programın takvimi burada onayını istiyor</string>
+    <string name="approval_word_scheduled">Programın zamanlaması burada onayınızı istiyor</string>
     <string name="approval_word_security">Güvenlik</string>
     <string name="approval_word_session_folder">Oturumun kendi klasörü</string>
     <string name="approval_word_settings_changed">Ajanın ayarları değişti</string>
@@ -729,8 +730,8 @@
     <string name="approvals_lasting_ask_access">%1$s bu erişimi kaybeder. Yeniden almak için size sorması gerekir.</string>
     <string name="approvals_lasting_ask_body">Bundan sonra ajanınız size yeniden sorar. Şimdiye kadar yaptıkları olduğu gibi kalır.</string>
     <string name="approvals_lasting_ask_network">Diğer ağ ve sizin ağınız artık bu yolla birbirine erişemez.</string>
-    <string name="approvals_lasting_cloud">Bulut bilgisayarlarındaki ajanlar da kullanabilir</string>
-    <string name="approvals_lasting_cut">Burada gösterilmeyen daha eski onayların var.</string>
+    <string name="approvals_lasting_cloud">Bulut bilgisayarlarınızdaki ajanlar da kullanabilir</string>
+    <string name="approvals_lasting_cut">Burada gösterilmeyen daha eski onaylarınız var.</string>
     <string name="approvals_lasting_device">Bunu başka bir cihazınızda geri alın. Bu cihazda yapılamaz.</string>
     <string name="approvals_lasting_done">Geri alındı</string>
     <string name="approvals_lasting_done_untold">Geri alındı. Diğer cihazlarınız bunu henüz göstermiyor.</string>
@@ -743,7 +744,7 @@
     <string name="approvals_lasting_networks">Diğer ağlar</string>
     <string name="approvals_lasting_no_end">Siz geri alana kadar</string>
     <string name="approvals_lasting_no_record">Bunu siz ayarladınız</string>
-    <string name="approvals_lasting_not_confirmed">Anahtarın bunu onaylamadı, bu yüzden hiçbir şey geri alınmadı.</string>
+    <string name="approvals_lasting_not_confirmed">Anahtarınız bunu onaylamadı, bu yüzden hiçbir şey geri alınmadı.</string>
     <string name="approvals_lasting_note">Bir defadan fazlası için izin verdikleriniz. Birini geri alırsanız ajanlarınızın yeniden sorması gerekir.</string>
     <string name="approvals_lasting_on">%1$s üzerinde onaylandı</string>
     <string name="approvals_lasting_own_key">%1$s üzerindeki anahtarla onaylandı</string>
@@ -1036,7 +1037,7 @@
     <string name="bot_deadline_extend">Uzat</string>
     <string name="bot_deadline_first">İlk aşama</string>
     <string name="bot_deadline_later">Daha sonra</string>
-    <string name="bot_deadline_maximum">Aracının önerebileceği en uzun süre</string>
+    <string name="bot_deadline_maximum">Ajanın önerebileceği en uzun süre</string>
     <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Geri taşı</string>
     <string name="bot_deadline_move_up">Yukarı taşı</string>
@@ -1084,7 +1085,7 @@
     <string name="bot_file_theirs">Diğer sürüm</string>
     <string name="bot_file_unseen">Yalnızca görünmez karakterlerde farklılar.</string>
     <string name="bot_file_waiting">Kaydetmeyi bekliyor</string>
-    <string name="bot_file_wants">Bir aracı bu dosyayı değiştirmek istiyor</string>
+    <string name="bot_file_wants">Bir ajan bu dosyayı değiştirmek istiyor</string>
     <string name="bot_file_warning">Dışa aktarılan dosyalar artık URnetwork tarafından korunmaz.</string>
     <string name="bot_file_which">Hangi dosya?</string>
     <string name="bot_file_why_mail">%1$s, %3$s tarihinde “%2$s” yazdı</string>
@@ -1248,7 +1249,7 @@
     <string name="bot_sessions_in_use_here">Bu cihazda kullanımda</string>
     <string name="bot_sessions_join">Katıl</string>
     <string name="bot_sessions_join_holder">%1$s üzerinde kullanımda</string>
-    <string name="bot_sessions_join_scope">Mesajları izleyin ve talimat gönderin. Aracı meşgulse talimatınız bekler.</string>
+    <string name="bot_sessions_join_scope">Mesajları izleyin ve talimat gönderin. Ajan meşgulse talimatınız bekler.</string>
     <string name="bot_sessions_leave">Ayrıl</string>
     <string name="bot_sessions_list_failed">Oturumlar okunamadı.</string>
     <string name="bot_sessions_no_harness">Bu cihaz ajan çalıştırmaya hazır olduğunda oturumlar burada görünür.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Makine</string>
     <string name="compute_launch_name">Enklav adı</string>
     <string name="compute_launch_name_needed">Önce enklava bir ad verin.</string>
-    <string name="compute_launch_no_room">Ücretsiz plandaki bir ağ bizden bulut bilgisayarı kiralayamaz, çünkü onayları kendi cihazlarınızda kalır. Kendi Google Cloud veya AWS hesabınızda bir tane kurabilirsiniz.</string>
+    <string name="compute_launch_no_room">Bu ağın ayarları ve dosyaları kendi cihazlarınızda. Bu yüzden burada enklav kiralayamazsınız, ama kendi bulutunuzdakini kullanabilirsiniz.</string>
     <string name="compute_launch_no_sellers">Şu anda bu makineyi sunan satıcı yok.</string>
     <string name="compute_launch_price">Fiyat</string>
     <string name="compute_launch_read_first">Önce yukarıdaki metni okuyun.</string>
@@ -2376,7 +2377,7 @@
     <string name="compute_sellers_more">Daha fazla satıcı göster</string>
     <string name="compute_sellers_search">Satıcı ara</string>
     <string name="compute_service_adjustments">Düzeltmeler</string>
-    <string name="compute_service_enclaves">Enclave\'ler</string>
+    <string name="compute_service_enclaves">Enklavlar</string>
     <string name="compute_service_inference">Çıkarım</string>
     <string name="compute_service_other">Diğer</string>
     <string name="compute_service_web_search">Web araması</string>
@@ -2384,9 +2385,9 @@
     <string name="compute_spend_unread">Harcama okunamadı.</string>
     <string name="compute_spent">%1$s harcandı</string>
     <string name="compute_state_closed">Bu ağın hesaplama hesabı kapatıldı.</string>
-    <string name="compute_state_grace">Bakiye bitti: yeni model çağrıları ve aramalar reddediliyor, çalışan enclave\'ler yavaşça duruyor.</string>
+    <string name="compute_state_grace">Bakiye bitti: yeni model çağrıları ve aramalar reddediliyor, çalışan enklavlar kademeli olarak duruyor.</string>
     <string name="compute_state_low">Bakiye düşük.</string>
-    <string name="compute_state_suspended">Hesaplama askıya alındı: kredi eklenene kadar uzak modeller reddedilir ve enclave\'ler durdurulur.</string>
+    <string name="compute_state_suspended">Hesaplama askıya alındı: kredi eklenene kadar uzak modeller reddedilir ve enklavlar durdurulur.</string>
     <string name="compute_storage_move_files">Bu dosyalar salt okunurdur. Dosyaları yerel depolama adalarına taşımak için bilgisayarınızda %1$s komutunu çalıştırın.</string>
     <string name="compute_storage_reserve">Depolamanın saklanması için ayrıldı</string>
     <string name="compute_takes_over_app_store">%1$s planının %2$s tarihine kadar olan günleri bu plana eklenecek. Satın aldıktan sonra App Store’da yenilemesini sonlandırın.</string>
@@ -3120,12 +3121,12 @@
     <string name="git_key">SSH anahtarı</string>
     <string name="git_key_add">SSH anahtarı ekle</string>
     <string name="git_key_bring">Kendi anahtarımı kullan</string>
-    <string name="git_key_bring_note">Dosya veya kopyalanmış metin olarak kendi özel anahtarın.</string>
+    <string name="git_key_bring_note">Dosya veya kopyalanmış metin olarak kendi özel anahtarınız.</string>
     <string name="git_key_brought">Bu anahtarı siz getirdiniz, bu yüzden başka yerde de kullanılıyor olabilir.</string>
     <string name="git_key_choose">Bir anahtar seç</string>
     <string name="git_key_chosen">Hazır: %1$s</string>
     <string name="git_key_first">Önce bir SSH anahtarı</string>
-    <string name="git_key_first_note">%1$s bir SSH anahtarıyla açılır ve henüz bir anahtarın yok.</string>
+    <string name="git_key_first_note">%1$s bir SSH anahtarıyla açılır ve henüz bir anahtarınız yok.</string>
     <string name="git_key_former">%1$s cihazında bu anahtar vardı ve o cihaz artık sizin değil. Anahtarı değiştirin, sonra eskisini her sunucudan kaldırın.</string>
     <string name="git_key_former_unnamed">Artık sizin olmayan bir cihazda bu anahtar vardı. Anahtarı değiştirin, sonra eskisini her sunucudan kaldırın.</string>
     <string name="git_key_make">Anahtar oluştur</string>
@@ -3156,7 +3157,7 @@
     <string name="git_person_mail">Git sunucuları bu adrese bir doğrulama e-postası gönderir, bu yüzden adresin e-posta alması gerekir.</string>
     <string name="git_person_needed">Gerekli</string>
     <string name="git_person_none">Ayarlanmadı</string>
-    <string name="git_person_note">Ajanlarının commit’leri bu adı ve adresi taşır. Bir depoyu okuyabilen herkes bunları görür.</string>
+    <string name="git_person_note">Ajanlarınızın commit’leri bu adı ve adresi taşır. Bir depoyu okuyabilen herkes bunları görür.</string>
     <string name="git_person_wait">Commit’ler için ad</string>
     <string name="git_person_wait_note">Bir ajan commit yapmak istiyor. Commit’lerinizin taşıyacağı adı ve adresi seçin.</string>
     <string name="git_provider_keys">Sağlayıcı anahtarları</string>
@@ -3332,16 +3333,16 @@
     <string name="google_plan_footer">Google AI, Google’ın kendi Antigravity uygulamasında çalışır. URnetwork Google oturum bilgilerinizi asla görmez.</string>
     <string name="google_plan_identity">%1$s olarak oturum açıldı</string>
     <string name="google_plan_missing">Antigravity bulunamadı</string>
-    <string name="google_plan_no_machine">Uygun bilgisayar veya güvenli alan yok.</string>
+    <string name="google_plan_no_machine">Uygun bilgisayar veya enklav yok.</string>
     <string name="google_plan_old">Antigravity’yi güncelle</string>
     <string name="google_plan_open">Aç</string>
     <string name="google_plan_open_signin">Bu adresi açıp oturum açın</string>
     <string name="google_plan_paste">Google’ın gösterdiği kodu yapıştırın</string>
     <string name="google_plan_remaining">Kalan %1$s · Sıfırlama %2$s</string>
-    <string name="google_plan_restart">Güvenli alanınız yeniden başlatıldığı için tekrar oturum açın.</string>
+    <string name="google_plan_restart">Enklavınız yeniden başlatıldığı için tekrar oturum açın.</string>
     <string name="google_plan_sandbox">Korumalı alan %1$s</string>
     <string name="google_plan_setup">Kur</string>
-    <string name="google_plan_setup_warning">Google kurulum komutunu güvenli alanınızda çalıştırır.</string>
+    <string name="google_plan_setup_warning">Google kurulum komutunu enklavınızda çalıştırır.</string>
     <string name="google_plan_signed_out">Oturum açılmadı</string>
     <string name="google_plan_title">Google AI</string>
     <string name="google_plan_version">Antigravity %1$s</string>
@@ -3886,7 +3887,7 @@
     <string name="overrun_active">Kullanımda</string>
     <string name="overrun_admins">Ağ yöneticileriniz karar verir</string>
     <string name="overrun_again">%1$s tekrar bütçeyi aştı</string>
-    <string name="overrun_agent">Aracı</string>
+    <string name="overrun_agent">Ajan</string>
     <string name="overrun_answered">Zaten yanıtlandı</string>
     <string name="overrun_asked">Ağ yöneticilerine %1$s kullanılmaya devam edilsin mi diye soruldu.</string>
     <string name="overrun_calls_none">Son 30 günde hiçbir çağrı bütçeyi aşmadı.</string>
@@ -4001,7 +4002,7 @@
     <string name="plan">Plan</string>
     <string name="plan_account_name">Hesap: %1$s</string>
     <string name="plan_after">Önceki adımlar</string>
-    <string name="plan_agent_proposal">Aracının önerisi</string>
+    <string name="plan_agent_proposal">Ajanın önerisi</string>
     <string name="plan_assumption">Varsayım</string>
     <string name="plan_billed_monthly_cancel_anytime">Aylık faturalandırılır · istediğiniz zaman iptal edin</string>
     <string name="plan_billed_yearly_price_for_country">Yılda bir kez faturalandırılır · %1$s için fiyat</string>
@@ -4134,7 +4135,7 @@
     <string name="private_no_matches">Eşleşme yok.</string>
     <string name="private_none">Kayıtlı karar yok.</string>
     <string name="private_outside">Bu çalıştırmada dış içerik okundu. Hedefi kontrol edin.</string>
-    <string name="private_prompt">Aracınız özel bilgi istiyor</string>
+    <string name="private_prompt">Ajanınız özel bilgi istiyor</string>
     <string name="private_prompt_agent">%1$s adlı ajanınız şunu istiyor: %2$s</string>
     <string name="private_questions">Yeni gizli bilgileri incele (%1$d)</string>
     <string name="private_recipients">Gönderildiği yer</string>
@@ -4254,7 +4255,7 @@
     <string name="programs_edit">Düzenle</string>
     <string name="programs_empty">Henüz program yok</string>
     <string name="programs_export">Dışa aktar</string>
-    <string name="programs_external">Harici aracılar</string>
+    <string name="programs_external">Harici ajanlar</string>
     <string name="programs_failed">Programlarınız yüklenemedi.</string>
     <string name="programs_favorite">Favori</string>
     <string name="programs_file_digest">SHA-256</string>
@@ -4301,7 +4302,7 @@
     <string name="programs_partial">Programlarınızın bazı ayrıntıları okunamadı.</string>
     <string name="programs_pause">Onay bekleme</string>
     <string name="programs_place_device">Başka bir cihaz</string>
-    <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_enclave">Enklav</string>
     <string name="programs_plan">Plan</string>
     <string name="programs_plan_elsewhere">Bunu başka bir cihaz çalıştırıyor ve öğelerin adları orada.</string>
     <string name="programs_plan_next">Sıradaki</string>
@@ -4348,14 +4349,14 @@
     <string name="programs_schedule">Zamanla</string>
     <string name="programs_schedule_failed_plan_limit">%1$s için planlanan çalıştırma başarısız oldu: AI planınız sınırına ulaşmıştı.</string>
     <string name="programs_schedule_failed_provider">%1$s için planlanan çalıştırma başarısız oldu: AI modeline ulaşılamadı.</string>
-    <string name="programs_schedule_failed_spend_limit">%1$s için planlanan çalıştırma başarısız oldu: Harcama sınırını aşacaktı.</string>
-    <string name="programs_schedule_failed_unanswered">%1$s için planlanan çalıştırma durduruldu: Yanıtını çok uzun süre bekledi.</string>
+    <string name="programs_schedule_failed_spend_limit">%1$s için planlanan çalıştırma başarısız oldu: Harcama sınırınızı aşacaktı.</string>
+    <string name="programs_schedule_failed_unanswered">%1$s için planlanan çalıştırma durduruldu: Yanıtınızı çok uzun süre bekledi.</string>
     <string name="programs_schedule_failed_unfinished">%1$s için planlanan çalıştırma tamamlanmadan sona erdi.</string>
     <string name="programs_schedule_interrupted">Son çalıştırma, uygulama kapandığında durdu.</string>
     <string name="programs_schedule_notice">Onay dışı veya güvenilmeyen girdi sonrası eylemler çalışmayı duraklatır ve size bildirim gönderir.</string>
     <string name="programs_schedule_notice_failed">Zamanlanmış bir çalıştırma başarısız oldu. Zamanlama devam ediyor.</string>
     <string name="programs_schedule_notice_paused">Zamanlama duraklatıldı. Ne yapacağınızı görmek için programı açın.</string>
-    <string name="programs_schedule_paused_approval">Duraklatıldı: Onayın artık bu programı kapsamıyor, örneğin program değiştiği için. Zamanlamayı aç ve yeniden onayla.</string>
+    <string name="programs_schedule_paused_approval">Duraklatıldı: Onayınız artık bu programı kapsamıyor, örneğin program değiştiği için. Zamanlamayı açın ve yeniden onaylayın.</string>
     <string name="programs_schedule_paused_balance">Duraklatıldı: Hesaplama bakiyesi kalmadı. Bakiye ekleyin, ardından zamanlamayı açın ve yeniden onaylayın.</string>
     <string name="programs_schedule_paused_budget">Duraklatıldı: Bu zamanlamanın bütçesi tükendi. Zamanlamayı açın, bütçeyi artırın ve yeniden onaylayın.</string>
     <string name="programs_schedule_paused_model">Duraklatıldı: Bu programın AI modeli kullanılamıyor. Erişiminizi, anahtarınızı veya planınızı kontrol edin ya da başka bir model seçin. Ardından zamanlamayı açın ve yeniden onaylayın.</string>
@@ -4387,7 +4388,7 @@
     <string name="programs_smaller_line">Bir model, hedefin gerektirdiği ajanları ve talimatları seçer. Önce siz incelersiniz.</string>
     <string name="programs_stays_in_file">Dosyada kalır</string>
     <string name="programs_still_needs">Hâlâ gerekli: %1$s</string>
-    <string name="programs_stop_local">Yalnız bu cihazda çalışan aracıları durdur.</string>
+    <string name="programs_stop_local">Yalnız bu cihazda çalışan ajanları durdur.</string>
     <string name="programs_stop_title">%1$s durdurulsun mu?</string>
     <string name="programs_target">Hedef dal</string>
     <string name="programs_template">Her çekme isteği için dokunmanız gerekir. main dalına doğrudan gönderim yoktur.</string>
@@ -4994,7 +4995,7 @@
     <string name="skills_idle">Boşta geçen dakika sonrası durdur</string>
     <string name="skills_import">İçe aktar</string>
     <string name="skills_imports_failed">İçe aktardıklarınız yüklenemedi.</string>
-    <string name="skills_intro">Aracılarınız için hazır beceriler. Her birini tek dokunuşla kendi güvenli alanında kurun.</string>
+    <string name="skills_intro">Ajanlarınız için hazır beceriler. Her birini tek dokunuşla kendi enklavında kurun.</string>
     <string name="skills_items_off">Kapalı</string>
     <string name="skills_items_on">Açık</string>
     <string name="skills_keep">Sakla</string>
@@ -5021,7 +5022,7 @@
     <string name="skills_pull">Birleştirme isteği aç</string>
     <string name="skills_raise">Bu ayın sınırını yükselt</string>
     <string name="skills_reach">İçe aktarılan öğenin erişebildikleri</string>
-    <string name="skills_remove">Güvenli alan ve kurulum anlık görüntüsü kaldırılır. Program geçmişi, dallar ve açık çekme istekleri korunur.</string>
+    <string name="skills_remove">Enklavı ve kurulum anlık görüntüsü kaldırılır. Program geçmişi, dallar ve açık çekme istekleri korunur.</string>
     <string name="skills_retry">İzinleri ve maliyetleri yeniden denetleyip başarısız adımı tekrar dene.</string>
     <string name="skills_runtime">Çalışırken kullanılan siteler</string>
     <string name="skills_search">Becerilerde ara</string>
@@ -5336,7 +5337,7 @@
     <string name="storage_pair_choose">Depolama dizinleyicisi seç</string>
     <string name="storage_pair_compare">Karşılaştır</string>
     <string name="storage_pair_ended">Eşleştirme sona erdi</string>
-    <string name="storage_pair_intro">Eşleştirilen cihazlar birbirinin hizmet ve aracılarına erişebilir ve postayı alan cihazdan okuyabilir. Her cihaz kendi depolama alanını korur. Uygulamayı iki cihazda da açık tutun.</string>
+    <string name="storage_pair_intro">Eşleştirilen cihazlar birbirinin hizmet ve ajanlarına erişebilir ve postayı alan cihazdan okuyabilir. Her cihaz kendi depolama alanını korur. Uygulamayı iki cihazda da açık tutun.</string>
     <string name="storage_pair_mail">Postanızı alır</string>
     <string name="storage_pair_match">Numaralar aynı</string>
     <string name="storage_pair_mismatch">Eşleşmiyor</string>
@@ -5601,7 +5602,7 @@
     <string name="team_change_gone">Bu değişiklik artık beklemiyor.</string>
     <string name="team_change_member_admit">Bir kişiyi içeri alma</string>
     <string name="team_change_needed">İmzalaması gereken yönetici sayısı</string>
-    <string name="team_change_not_counted">İmzan bu değişiklik için sayılmıyor.</string>
+    <string name="team_change_not_counted">İmzanız bu değişiklik için sayılmıyor.</string>
     <string name="team_change_not_shown">Bu uygulama değişikliğin tamamını gösteremiyor, bu yüzden burada kabul edemezsiniz. Uygulamayı güncelleyin.</string>
     <string name="team_change_other">Bu uygulamanın gösteremediği bir değişiklik</string>
     <string name="team_change_recovery">Kurtarma anahtarıyla</string>
@@ -5611,15 +5612,15 @@
     <string name="team_change_role_rights">Bir rolün hakları</string>
     <string name="team_change_roles">Rolleri değiştirme</string>
     <string name="team_change_signatures">%1$s/%2$s imza</string>
-    <string name="team_change_signed">Bunu bu cihazda imzaladın.</string>
+    <string name="team_change_signed">Bunu bu cihazda imzaladınız.</string>
     <string name="team_change_suspend">Erişimi askıya alma</string>
     <string name="team_change_tags">Etiketler</string>
     <string name="team_change_takes">Bu tür değişiklikler için ekibin yöneticilerinin imzası gerekir: %1$s/%2$s.</string>
     <string name="team_change_unsuspend">Askıyı kaldırma</string>
     <string name="team_charges">Başkalarının sitelerindeki veriler için öde</string>
-    <string name="team_charges_about">Bazı siteler ziyaretçilerden kendi verileri için ödeme ister. Ekibinden biri kabul ettiğinde ekip öder. Ekibinin kendi siteleri etkilenmez.</string>
+    <string name="team_charges_about">Bazı siteler ziyaretçilerden kendi verileri için ödeme ister. Ekibinizden biri kabul ettiğinde ekip öder. Ekibinizin kendi siteleri etkilenmez.</string>
     <string name="team_charges_off_done">Şu anda açık olan siteler yaklaşık 10 dakika içinde durur.</string>
-    <string name="team_charges_off_effect">Kapatmak, üyelerin daha önce kabul ettiklerini de sona erdirir. Yeniden açmak bunları geri getirmez. Ziyaretçinin ödemesini şart koşan siteler ekibin için açılmaz. Şu anda açık olan bir sitenin durması yaklaşık 10 dakika sürebilir.</string>
+    <string name="team_charges_off_effect">Kapatmak, üyelerin daha önce kabul ettiklerini de sona erdirir. Yeniden açmak bunları geri getirmez. Ziyaretçinin ödemesini şart koşan siteler ekibiniz için açılmaz. Şu anda açık olan bir sitenin durması yaklaşık 10 dakika sürebilir.</string>
     <string name="team_charges_off_title">Başkalarının siteleri için ödeme durdurulsun mu?</string>
     <string name="team_charges_who">Bunu bir sahip, yönetici veya faturalandırma yöneticisi değiştirebilir.</string>
     <string name="team_create_continuity">Mevcut kişisel ağını yükselt. Cihazlar, adresler ve postalar aynı ağda kalır ve ağın ilk sahibi olursun.</string>
@@ -5686,7 +5687,7 @@
     <string name="team_own_role_new">Yeni rol</string>
     <string name="team_own_role_people">Kişiler için</string>
     <string name="team_own_role_remove">Rolü kaldır</string>
-    <string name="team_own_role_shared">Ad, kişiler, cihazlar ve adresler, erişim kurallarındaki diğer değişikliklerinle birlikte kaydedilir.</string>
+    <string name="team_own_role_shared">Ad, kişiler, cihazlar ve adresler, erişim kurallarındaki diğer değişikliklerinizle birlikte kaydedilir.</string>
     <string name="team_own_roles">Ekibin kendi rolleri</string>
     <string name="team_own_roles_turn_on">Ekibin kendi rolleri açılsın mı?</string>
     <string name="team_own_roles_turn_on_about">Bu bir daha kapatılamaz.</string>
@@ -5724,9 +5725,9 @@
     <string name="team_plan_other_team">Başka bir ağı zaten ekip yaptınız. Bir kişi bunu bir kez yapabilir.</string>
     <string name="team_plan_payment_due">Son ödeme başarısız oldu. Koltukları değiştirmek için ödeme yöntemini güncelleyin.</string>
     <string name="team_plan_pro_beside">UR Pro’nuz devam eder ve sayılmaz. Team planı açılınca onu sonlandırın, yoksa ikisine de ödeme yaparsınız.</string>
-    <string name="team_plan_pro_ends">UR Pro’n sona erer. Kullanılmayan süresi, %1$s, bir sonraki Team faturandan düşülür.</string>
-    <string name="team_plan_pro_ends_no_amount">UR Pro’n sona erer. Kullanılmayan süresi bir sonraki Team faturandan düşülür.</string>
-    <string name="team_plan_pro_goes_on">UR Pro’nun kullanılmayan süresi, %1$s, bir sonraki Team faturandan düşülür. Apple aboneliklerinden sonlandırana kadar Apple ücretini almaya devam eder.</string>
+    <string name="team_plan_pro_ends">UR Pro’nuz sona erer. Kullanılmayan süresi, %1$s, bir sonraki Team faturanızdan düşülür.</string>
+    <string name="team_plan_pro_ends_no_amount">UR Pro’nuz sona erer. Kullanılmayan süresi bir sonraki Team faturanızdan düşülür.</string>
+    <string name="team_plan_pro_goes_on">UR Pro’nuzun kullanılmayan süresi, %1$s, bir sonraki Team faturanızdan düşülür. Siz Apple aboneliklerinizden sonlandırana kadar Apple ücretini almaya devam eder.</string>
     <string name="team_plan_services">Bizimle planlayın</string>
     <string name="team_plan_transfer_billed">Ekibin o aya ait verisi bitince aktarım TiB başına %1$s karşılığında devam eder.</string>
     <string name="team_plan_transfer_stops">Ekibin o aya ait verisi bitince aktarım bir sonraki aya kadar durur.</string>
@@ -5823,7 +5824,7 @@
     <string name="team_rule_admins">Yöneticiler</string>
     <string name="team_rule_auditors">Denetçiler</string>
     <string name="team_rule_bad_approvers">Ekibin planı iki değil, bir onaya izin veriyor.</string>
-    <string name="team_rule_bad_directory">Bu grubu kimlik sağlayıcın yönetiyor.</string>
+    <string name="team_rule_bad_directory">Bu grubu kimlik sağlayıcınız yönetiyor.</string>
     <string name="team_rule_bad_empty">Kimin için olduğunu, neye erişileceğini ve neye izin verdiğini seçin.</string>
     <string name="team_rule_bad_group">Ekipte böyle bir grup yok: %1$s</string>
     <string name="team_rule_bad_limit">Ekibin planında başka kural veya grup için yer yok.</string>
@@ -5843,7 +5844,7 @@
     <string name="team_rule_comment">İlkedeki yorum</string>
     <string name="team_rule_conflict">Başkası da değiştirdi</string>
     <string name="team_rule_conflict_changed">Bu kuralı başkası da değiştirdi. Bu sizin sürümünüz. Diğeri de listede.</string>
-    <string name="team_rule_conflict_removed">Bu kuralı kaldırdın, bu arada başkası onu değiştirdi. Diğer sürüm hâlâ geçerli.</string>
+    <string name="team_rule_conflict_removed">Bu kuralı kaldırdınız, bu arada başkası onu değiştirdi. Diğer sürüm hâlâ geçerli.</string>
     <string name="team_rule_date">Tarih seç</string>
     <string name="team_rule_every_port">Her bağlantı noktası</string>
     <string name="team_rule_everyone">Ekipteki herkes</string>
@@ -5896,9 +5897,9 @@
     <string name="team_rules_blocked">Bu henüz kaydedilemez</string>
     <string name="team_rules_change">Erişim kuralları değiştirilsin mi?</string>
     <string name="team_rules_changed">Hiçbir şey kaydedilmedi. Erişim kuralları değişti ya da zaten böyle diyor. Yeniden bakın.</string>
-    <string name="team_rules_changed_draft">Erişim kurallarını önce başkası kaydetti, bu yüzden hiçbir şey kaydedilmedi. Değişikliklerin hâlâ burada.</string>
+    <string name="team_rules_changed_draft">Erişim kurallarını önce başkası kaydetti, bu yüzden hiçbir şey kaydedilmedi. Değişiklikleriniz hâlâ burada.</string>
     <string name="team_rules_check">Erişimi denetle</string>
-    <string name="team_rules_check_about">Bir rolün, grubun, etiketin veya cihazın bir cihazdaki bağlantı noktasına erişip erişemediğini gör. Yanıt, bu cihazın en son denetlediği erişim kurallarına göredir.</string>
+    <string name="team_rules_check_about">Bir rolün, grubun, etiketin veya cihazın bir cihazdaki bağlantı noktasına erişip erişemediğini görün. Yanıt, bu cihazın en son denetlediği erişim kurallarına göredir.</string>
     <string name="team_rules_check_failed">Bu denetlenemedi. Yeniden deneyin.</string>
     <string name="team_rules_check_host">Erişilecek cihaz</string>
     <string name="team_rules_check_run">Denetle</string>
@@ -5910,7 +5911,7 @@
     <string name="team_rules_departed">Kurallarda ekipten ayrılmış kişiler var</string>
     <string name="team_rules_departed_drop">Onları kurallardan çıkar</string>
     <string name="team_rules_discard_body">Ekibin erişim kuralları olduğu gibi kalır.</string>
-    <string name="team_rules_discard_title">Değişikliklerinden vazgeçilsin mi?</string>
+    <string name="team_rules_discard_title">Değişikliklerinizden vazgeçilsin mi?</string>
     <string name="team_rules_effect_approve">İstekleri onaylama, %1$s: %2$s</string>
     <string name="team_rules_effect_approve_own">Kendi isteklerini onaylama, %1$s: %2$s</string>
     <string name="team_rules_effect_ask">İsteme, %1$s: %2$s</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">Ağ, bunun için gereken bulut bilgisayarlarını açmamış.</string>
     <string name="team_rules_gains">Erişim kazananlar</string>
     <string name="team_rules_kept">İlkede burada gösterilmeyen bölümler de var. Olduğu gibi kalırlar: %1$s</string>
+    <string name="team_rules_left_bridge">Ekibin Bridge adresleri</string>
     <string name="team_rules_left_other">Diğer ayarlar</string>
     <string name="team_rules_left_out">Bu ayarlar yeniden kaydedilmiyor, çünkü onları imzalayan kişi artık değiştiremez.</string>
     <string name="team_rules_left_services">Hizmet ayarları</string>
@@ -5945,12 +5947,14 @@
     <string name="team_rules_own_sessions_nobody">Herkes için kapat</string>
     <string name="team_rules_own_sessions_off">Bu kapalıyken kimse başka bir cihazında veya bulut bilgisayarında çalışan bir oturumu izleyemez veya yönlendiremez. Kişinin cihazları kendi oturumlarını eşitlemeyi sürdürür; bu yüzden onları orada okuyup sürdürebilir.</string>
     <string name="team_rules_own_sessions_some">Kurallar buna yalnızca bazı kişiler için izin veriyor.</string>
+    <string name="team_rules_pending">Bu ayarları başka biri değiştirdi. Henüz geçerli değiller. Kaydettiğinizde onlar da geçerli olur.</string>
+    <string name="team_rules_pending_title">Bununla birlikte kaydedilir</string>
     <string name="team_rules_people">İlk kez adı geçenler</string>
     <string name="team_rules_ports">Bağlantı noktaları: %1$s</string>
     <string name="team_rules_protocol">Protokol</string>
     <string name="team_rules_removed">Kaldırılan kurallar</string>
     <string name="team_rules_repos">Bundan sonra diğer cihazların okuyabileceği depolar: %1$s</string>
-    <string name="team_rules_review">Değişikliklerini incele</string>
+    <string name="team_rules_review">Değişikliklerinizi incele</string>
     <string name="team_rules_rules">Kurallar</string>
     <string name="team_rules_same">Kurallar zaten böyle diyor. Kaydedilecek bir şey yoktu.</string>
     <string name="team_rules_saved">Kaydedildi. Her cihaz yeni kuralları alır almaz uygular.</string>
@@ -6040,17 +6044,17 @@
     <string name="team_wait_no_number">Henüz güvenlik numarası yok, bu yüzden karşılaştırılacak bir şey yok.</string>
     <string name="team_wait_number">Güvenlik numarası</string>
     <string name="team_wait_other">Bu cihazı bir sahip, yönetici veya BT yöneticisi onaylamalı.</string>
-    <string name="team_wait_own_device">Yeni cihazın</string>
+    <string name="team_wait_own_device">Yeni cihazınız</string>
     <string name="team_wait_question">Yeni cihaz bu numarayı gösteriyor mu?</string>
-    <string name="team_wait_reads_all">O cihaz kimdeyse e-postalarını, parolalarını ve bot oturumlarını okuyabilir.</string>
-    <string name="team_wait_reads_mail">O cihaz kimdeyse e-postalarını ve parolalarını okuyabilir.</string>
+    <string name="team_wait_reads_all">O cihaz kimdeyse e-postalarınızı, parolalarınızı ve bot oturumlarınızı okuyabilir.</string>
+    <string name="team_wait_reads_mail">O cihaz kimdeyse e-postalarınızı ve parolalarınızı okuyabilir.</string>
     <string name="team_webhook_add">Web kancası ekle</string>
     <string name="team_webhook_failing">Şu zamandan beri başarısız: %1$s</string>
     <string name="team_webhook_remove_effect">Denetim günlüğü artık oraya gönderilmez.</string>
     <string name="team_webhooks">Web kancaları</string>
     <string name="templates">Şablonlar</string>
     <string name="templates_adds_skill">Beceriyi ekler</string>
-    <string name="templates_agents">Taslak: aracıların çalışma şekli</string>
+    <string name="templates_agents">Taslak: ajanların çalışma şekli</string>
     <string name="templates_all_instructions">Tüm talimatları oku</string>
     <string name="templates_always_read">Her zaman okunur</string>
     <string name="templates_baseline">Başlangıç durumu</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Kurtarma kodunuz sunucunun gösterdiğiyle eşleşmiyor. Kodu bir daha girmeyin ve bu cihazda Burner veya Bot kullanmayın.</string>
     <string name="waiting_code_refused">Kurtarma kodunuz şu anda bu cihazı onaylayamıyor.</string>
     <string name="waiting_code_removed">Bu cihaz ağınızdan kaldırıldı. Bu cihazda yeniden oturum açın, ardından 12 kelimenizi girin.</string>
+    <string name="waiting_code_signature">Bu cihaz erişim kazanmadan önce bir yöneticinin veya başka bir sahibin imzalaması gerekir. Bunu onlardan birinden isteyin.</string>
     <string name="waiting_code_stopped">Başka bir cihaz bunu durdurdu. Bu cihaz hâlâ bekliyor.</string>
     <string name="waiting_code_unanswered">Ağınız bu isteğe bir yanıt göstermiyor ve yedi günü geçti. Yeniden bakın ya da yeni bir istek göndermek için 12 kelimenizi girin. Üç gün baştan başlar.</string>
     <string name="waiting_device_not_provable">Bu cihaz onaylanamıyor. O cihazda oturumu kapatın ve yeniden oturum açın.</string>
@@ -6680,8 +6685,8 @@
         <item quantity="other">Ücretsiz planınızla aynı anda %1$d cihaz bağlanabilir. Daha fazlasını bağlamak için UR Pro\'ya yükseltin veya başka bir cihazda URnetwork bağlantısını kesin.</item>
     </plurals>
     <plurals name="compute_at_risk_enclaves">
-        <item quantity="one">Bakiye biterse %1$d enclave durur</item>
-        <item quantity="other">Bakiye biterse %1$d enclave durur</item>
+        <item quantity="one">Bakiye biterse %1$d enklav durur</item>
+        <item quantity="other">Bakiye biterse %1$d enklav durur</item>
     </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Yerel modeller ücretsiz · %1$d uzak model</item>
@@ -6820,8 +6825,8 @@
         <item quantity="other">%2$s çalıştırmasında %1$d yeni gizli bilgi: geçmişten gizlensin mi?</item>
     </plurals>
     <plurals name="program_status_agents_running">
-        <item quantity="one">%1$d aracı çalışıyor</item>
-        <item quantity="other">%1$d aracı çalışıyor</item>
+        <item quantity="one">%1$d ajan çalışıyor</item>
+        <item quantity="other">%1$d ajan çalışıyor</item>
     </plurals>
     <plurals name="program_status_extra_runs">
         <item quantity="one">+%1$d çalıştırma</item>
@@ -6844,8 +6849,8 @@
         <item quantity="other">%1$d görünmez karakter</item>
     </plurals>
     <plurals name="programs_row_agents">
-        <item quantity="one">%2$d aracıdan %1$d tanesi çalışıyor</item>
-        <item quantity="other">%2$d aracıdan %1$d tanesi çalışıyor</item>
+        <item quantity="one">%2$d ajandan %1$d tanesi çalışıyor</item>
+        <item quantity="other">%2$d ajandan %1$d tanesi çalışıyor</item>
     </plurals>
     <plurals name="provider_count">
         <item quantity="one">%1$d sağlayıcı</item>

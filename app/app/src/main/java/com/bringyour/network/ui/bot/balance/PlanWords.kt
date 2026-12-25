@@ -76,7 +76,7 @@ internal fun planReasonWords(reason: String): Int = when (reason) {
     Sdk.SidecarComputeReasonNameNeeded -> R.string.compute_launch_name_needed
     Sdk.SidecarComputeReasonChooseSeller -> R.string.compute_launch_seller
     Sdk.SidecarComputeReasonNoSellers -> R.string.compute_launch_no_sellers
-    // loading shows on the button, and a purchase or a sent request says its own
+    // loading shows on the button, a purchase or a sent request says its own, and what we can't rent stands in the sellers' place
     else -> 0
 }
 

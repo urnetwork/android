@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">يمكن للجهاز الحصول على الوصول بدءًا من %1$s.</string>
     <string name="approval_note_does_recover_mine">استخدم شخص ما رمز الاسترداد الخاص بك. إذا لم تكن أنت، فيجب إيقاف ذلك قبل أن يحصل الجهاز على الوصول.</string>
     <string name="approval_note_does_recover_owner">يحصل الجهاز الجديد على الوصول بعد ثلاثة أيام من بدء الاسترداد، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
+    <string name="approval_note_does_recover_same_code">حصل هذا الجهاز على الوصول برمز الاسترداد نفسه، لذا لا يؤدي الرفض إلى إيقاف هذا الاسترداد. بعد الرفض يحتاج الجهاز الجديد أيضًا إلى توقيع أحد المشرفين. ويمكن لمالك آخر إيقافه.</string>
     <string name="approval_note_does_recover_signed">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو المشرفين.</string>
     <string name="approval_note_does_replace_commits">يستبدل هذا الدفع إيداعات موجودة الآن على خادم Git.</string>
     <string name="approval_note_does_schedule">يعمل البرنامج في هذه الأوقات دون أن يسألك، ضمن الحدود المذكورة هنا، إلى أن يتغيّر.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">الجهاز</string>
     <string name="compute_launch_name">اسم البيئة المعزولة</string>
     <string name="compute_launch_name_needed">سمِّ البيئة المعزولة أولًا.</string>
-    <string name="compute_launch_no_room">لا يمكن لشبكة على الخطة المجانية استئجار حاسوب سحابي منّا، لأن موافقاتها تبقى على أجهزتك أنت. يمكنك إعداد واحد في حسابك على Google Cloud أو AWS.</string>
+    <string name="compute_launch_no_room">إعدادات هذه الشبكة وملفاتها موجودة على أجهزتك أنت. لذلك لا يمكنك استئجار بيئة معزولة هنا، لكن يمكنك استخدام واحدة في سحابتك الخاصة.</string>
     <string name="compute_launch_no_sellers">لا يوجد بائع يعرض هذا الجهاز الآن.</string>
     <string name="compute_launch_price">السعر</string>
     <string name="compute_launch_read_first">اقرأ النص أعلاه أولًا.</string>
@@ -2376,7 +2377,7 @@
     <string name="compute_sellers_more">عرض مزيد من البائعين</string>
     <string name="compute_sellers_search">البحث عن بائعين</string>
     <string name="compute_service_adjustments">تعديلات</string>
-    <string name="compute_service_enclaves">الإنكليفات</string>
+    <string name="compute_service_enclaves">البيئات المعزولة</string>
     <string name="compute_service_inference">الاستدلال</string>
     <string name="compute_service_other">أخرى</string>
     <string name="compute_service_web_search">البحث على الويب</string>
@@ -2384,9 +2385,9 @@
     <string name="compute_spend_unread">تعذّرت قراءة الإنفاق.</string>
     <string name="compute_spent">تم إنفاق %1$s</string>
     <string name="compute_state_closed">حساب الحوسبة لهذه الشبكة مغلق.</string>
-    <string name="compute_state_grace">نفد الرصيد: تُرفض الطلبات الجديدة للنماذج وعمليات البحث، وتتوقف الإنكليفات العاملة تدريجيًا.</string>
+    <string name="compute_state_grace">نفد الرصيد: تُرفض الطلبات الجديدة للنماذج وعمليات البحث، وتتوقف البيئات المعزولة العاملة تدريجيًا.</string>
     <string name="compute_state_low">الرصيد منخفض.</string>
-    <string name="compute_state_suspended">الحوسبة معلّقة: تُرفض النماذج البعيدة وتتوقف الإنكليفات حتى يُضاف رصيد.</string>
+    <string name="compute_state_suspended">الحوسبة معلّقة: تُرفض النماذج البعيدة وتتوقف البيئات المعزولة حتى يُضاف رصيد.</string>
     <string name="compute_storage_move_files">هذه الملفات للقراءة فقط. لنقلها إلى مساحات تخزين محلية معزولة، شغّل %1$s على جهاز الكمبيوتر.</string>
     <string name="compute_storage_reserve">محجوز للاحتفاظ بالملفات المخزّنة</string>
     <string name="compute_takes_over_app_store">تُضاف أيام %1$s حتى %2$s إلى هذه الخطة. بعد الشراء، أوقف تجديده في App Store.</string>
@@ -3889,8 +3890,8 @@
     <string name="overrun_agent">الوكيل</string>
     <string name="overrun_answered">تم الرد بالفعل</string>
     <string name="overrun_asked">سُئل مشرفو الشبكة عن متابعة استخدام %1$s.</string>
-    <string name="overrun_calls_none">لم تتجاوز أي مكالمة ميزانيتها في آخر ثلاثين يومًا.</string>
-    <string name="overrun_calls_unread">تعذّرت قراءة المكالمات.</string>
+    <string name="overrun_calls_none">لم يتجاوز أي استدعاء الميزانية في آخر ثلاثين يومًا.</string>
+    <string name="overrun_calls_unread">تعذّرت قراءة الاستدعاءات.</string>
     <string name="overrun_ceiling">سقف الجهاز</string>
     <string name="overrun_changed">تغير الموفر أو تعذر التحقق من الاختيار. راجعه مجددًا.</string>
     <string name="overrun_charged">رسوم %1$s بلغت %2$s. التجاوز %3$s، %4$s</string>
@@ -3898,7 +3899,7 @@
     <string name="overrun_effects">يؤدي إيقاف %1$s إلى نقل الطلبات لموفرين حددتهم أو إيقافها.</string>
     <string name="overrun_hardware">أجهزة موثقة</string>
     <string name="overrun_keep">متابعة الاستخدام</string>
-    <string name="overrun_keep_effect">يمكن أن تذهب مكالمات شبكتك إلى %1$s. وإذا تجاوزت إحداها الميزانية مجددًا فسيتم إعلامك.</string>
+    <string name="overrun_keep_effect">يمكن أن تذهب استدعاءات شبكتك إلى %1$s. وإذا تجاوز أحدها الميزانية مجددًا فسيتم إعلامك.</string>
     <string name="overrun_kept">تم الإبقاء عليه بعد تجاوز</string>
     <string name="overrun_monthly">الميزانية الشهرية</string>
     <string name="overrun_moves">ينتقل %1$s إلى %2$s</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">لم تُفعّل الشبكة الحواسيب السحابية، وهي لازمة لهذا.</string>
     <string name="team_rules_gains">من يحصل على الوصول</string>
     <string name="team_rules_kept">في السياسة أيضًا أجزاء لا تظهر هنا، وتبقى كما هي: %1$s</string>
+    <string name="team_rules_left_bridge">عناوين Bridge الخاصة بالفريق</string>
     <string name="team_rules_left_other">إعدادات أخرى</string>
     <string name="team_rules_left_out">لن تُحفظ هذه الإعدادات مجددًا، لأن الشخص الذي وقّعها لم يعد يحق له تغييرها.</string>
     <string name="team_rules_left_services">إعدادات الخدمات</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">الإيقاف للجميع</string>
     <string name="team_rules_own_sessions_off">عند إيقاف هذا، لا يمكن للشخص متابعة جلسة تعمل على جهاز آخر من أجهزته أو على حاسوب سحابي له ولا توجيهها. وتستمر أجهزته في مزامنة جلساته الخاصة، فيمكنه قراءتها ومتابعتها هناك.</string>
     <string name="team_rules_own_sessions_some">لا تسمح القواعد بذلك إلا لبعض الأشخاص.</string>
+    <string name="team_rules_pending">غيّر شخص آخر هذه الإعدادات، وهي ليست سارية بعد. سيجعلها الحفظ سارية أيضًا.</string>
+    <string name="team_rules_pending_title">يُحفظ مع هذا التغيير</string>
     <string name="team_rules_people">مذكورون للمرة الأولى</string>
     <string name="team_rules_ports">المنافذ %1$s</string>
     <string name="team_rules_protocol">البروتوكول</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">رمز الاسترداد الخاص بك لا يطابق ما يعرضه الخادم. لا تدخله مرة أخرى، ولا تستخدم Burner أو Bot على هذا الجهاز.</string>
     <string name="waiting_code_refused">لا يمكن لرمز الاسترداد الموافقة على هذا الجهاز الآن.</string>
     <string name="waiting_code_removed">تمت إزالة هذا الجهاز من شبكتك. سجّل الدخول عليه مرة أخرى، ثم أدخل كلماتك الـ 12.</string>
+    <string name="waiting_code_signature">يجب أن يوقّع مشرف أو مالك آخر قبل أن يحصل هذا الجهاز على الوصول. اطلب ذلك من أحدهم.</string>
     <string name="waiting_code_stopped">أوقف جهاز آخر ذلك. ما زال هذا الجهاز في الانتظار.</string>
     <string name="waiting_code_unanswered">لا تُظهر شبكتك أي رد على هذا الطلب، وقد انقضت أيامه السبعة. تحقق مرة أخرى، أو أدخل كلماتك الـ 12 لتقديم طلب جديد. وتبدأ الأيام الثلاثة من جديد.</string>
     <string name="waiting_device_not_provable">لا يمكن الموافقة على هذا الجهاز. سجّل الخروج عليه، ثم سجّل الدخول من جديد.</string>
@@ -6816,12 +6821,12 @@
         <item quantity="other">تتيح خطتك المجانية توصيل %1$d جهاز في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
     </plurals>
     <plurals name="compute_at_risk_enclaves">
-        <item quantity="zero">سيتوقف %1$d إنكليف إذا نفد الرصيد</item>
-        <item quantity="one">سيتوقف إنكليف واحد إذا نفد الرصيد</item>
-        <item quantity="two">سيتوقف إنكليفان إذا نفد الرصيد</item>
-        <item quantity="few">ستتوقف %1$d إنكليفات إذا نفد الرصيد</item>
-        <item quantity="many">سيتوقف %1$d إنكليفًا إذا نفد الرصيد</item>
-        <item quantity="other">سيتوقف %1$d إنكليف إذا نفد الرصيد</item>
+        <item quantity="zero">ستتوقف %1$d بيئة معزولة إذا نفد الرصيد</item>
+        <item quantity="one">ستتوقف بيئة معزولة واحدة إذا نفد الرصيد</item>
+        <item quantity="two">ستتوقف بيئتان معزولتان إذا نفد الرصيد</item>
+        <item quantity="few">ستتوقف %1$d بيئات معزولة إذا نفد الرصيد</item>
+        <item quantity="many">ستتوقف %1$d بيئة معزولة إذا نفد الرصيد</item>
+        <item quantity="other">ستتوقف %1$d بيئة معزولة إذا نفد الرصيد</item>
     </plurals>
     <plurals name="compute_inference_models">
         <item quantity="zero">النماذج المحلية مجانية، %1$d نموذج بعيد</item>

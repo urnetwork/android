@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">Kifaa kinaweza kupata ufikiaji kuanzia %1$s.</string>
     <string name="approval_note_does_recover_mine">Mtu fulani ametumia msimbo wako wa urejeshaji. Ikiwa si wewe, urejeshaji lazima usimamishwe kabla kifaa hakijapata ufikiaji.</string>
     <string name="approval_note_does_recover_owner">Kifaa kipya kinapata ufikiaji siku tatu baada ya urejeshaji kuanza, isipokuwa mmiliki au kifaa kingine cha mtu huyu kiusimamishe.</string>
+    <string name="approval_note_does_recover_same_code">Kifaa hiki kilipata ufikiaji kwa msimbo uleule wa urejeshaji, kwa hiyo kukataa hakusimamishi urejeshaji huu. Baada ya hapo kifaa kipya kitahitaji pia saini ya msimamizi. Mmiliki mwingine anaweza kuusimamisha.</string>
     <string name="approval_note_does_recover_signed">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au msimamizi asimamishe.</string>
     <string name="approval_note_does_replace_commits">Push hii inabadilisha commit ambazo seva ya Git inazo sasa.</string>
     <string name="approval_note_does_schedule">Programu inaendeshwa nyakati hizi bila kukuuliza, ndani ya mipaka iliyotajwa hapa, hadi ibadilike.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Mashine</string>
     <string name="compute_launch_name">Jina la enclave</string>
     <string name="compute_launch_name_needed">Ipe enclave jina kwanza.</string>
-    <string name="compute_launch_no_room">Mtandao wenye mpango wa bila malipo hauwezi kukodi kompyuta ya wingu kutoka kwetu, kwa sababu idhini zake hubaki kwenye vifaa vyako mwenyewe. Unaweza kuweka moja katika akaunti yako mwenyewe ya Google Cloud au AWS.</string>
+    <string name="compute_launch_no_room">Mipangilio na faili za mtandao huu ziko kwenye vifaa vyako mwenyewe. Kwa hiyo huwezi kukodi enclave hapa, lakini unaweza kutumia iliyo katika wingu lako mwenyewe.</string>
     <string name="compute_launch_no_sellers">Hakuna muuzaji anayetoa mashine hii kwa sasa.</string>
     <string name="compute_launch_price">Bei</string>
     <string name="compute_launch_read_first">Soma kwanza maandishi yaliyo hapo juu.</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">Mtandao haujawasha kompyuta za wingu, zinazohitajika kwa hili.</string>
     <string name="team_rules_gains">Nani anapata ufikiaji</string>
     <string name="team_rules_kept">Sera pia ina sehemu ambazo hazionyeshwi hapa. Zinabaki kama zilivyo: %1$s</string>
+    <string name="team_rules_left_bridge">Anwani za Bridge za timu</string>
     <string name="team_rules_left_other">Mipangilio mingine</string>
     <string name="team_rules_left_out">Mipangilio hii haihifadhiwi tena, kwa sababu mtu aliyeisaini hawezi tena kuibadilisha.</string>
     <string name="team_rules_left_services">Mipangilio ya huduma</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">Zima kwa wote</string>
     <string name="team_rules_own_sessions_off">Hii ikiwa imezimwa, mtu hawezi kutazama au kuongoza kipindi kinachoendeshwa kwenye kifaa chake kingine au kompyuta yake ya wingu. Vifaa vyake bado vinasawazisha vipindi vyake mwenyewe, kwa hiyo anaweza kuvisoma na kuviendeleza huko.</string>
     <string name="team_rules_own_sessions_some">Kanuni zinaruhusu baadhi ya watu tu kufanya hivi.</string>
+    <string name="team_rules_pending">Mtu mwingine amebadilisha mipangilio hii. Bado haijaanza kutumika. Ukihifadhi, nayo itaanza kutumika.</string>
+    <string name="team_rules_pending_title">Vinahifadhiwa pamoja</string>
     <string name="team_rules_people">Wametajwa kwa mara ya kwanza</string>
     <string name="team_rules_ports">Malango %1$s</string>
     <string name="team_rules_protocol">Itifaki</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Msimbo wako wa urejeshaji haulingani na kile ambacho seva inaonyesha. Usiuweke tena, na usitumie Burner au Bot kwenye kifaa hiki.</string>
     <string name="waiting_code_refused">Msimbo wako wa urejeshaji hauwezi kuidhinisha kifaa hiki kwa sasa.</string>
     <string name="waiting_code_removed">Kifaa hiki kimeondolewa kwenye mtandao wako. Ingia tena kwenye kifaa hiki, kisha weka maneno yako 12.</string>
+    <string name="waiting_code_signature">Msimamizi au mmiliki mwingine lazima asaini kabla kifaa hiki hakijapata ufikiaji. Mwombe mmoja wao.</string>
     <string name="waiting_code_stopped">Kifaa kingine kimesimamisha hili. Kifaa hiki bado kinasubiri.</string>
     <string name="waiting_code_unanswered">Mtandao wako hauonyeshi jibu la ombi hili, na siku zake saba zimepita. Angalia tena, au weka maneno yako 12 ili kuomba upya. Siku tatu zinaanza upya.</string>
     <string name="waiting_device_not_provable">Kifaa hiki hakiwezi kuidhinishwa. Ondoka kwenye akaunti huko, kisha uingie tena.</string>

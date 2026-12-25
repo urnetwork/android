@@ -555,6 +555,7 @@
     <string name="approval_note_does_recover_from">O dispositivo pode passar a ter acesso a partir de: %1$s.</string>
     <string name="approval_note_does_recover_mine">Alguém usou seu código de recuperação. Se não foi você, a recuperação precisa ser interrompida antes que o dispositivo tenha acesso.</string>
     <string name="approval_note_does_recover_owner">O novo dispositivo passa a ter acesso três dias após o início da recuperação, a menos que um proprietário ou outro dispositivo desta pessoa a interrompa.</string>
+    <string name="approval_note_does_recover_same_code">Este dispositivo obteve acesso com o mesmo código de recuperação, por isso negar não interrompe esta recuperação. O novo dispositivo passa então a precisar também da assinatura de um administrador. Outro proprietário pode interrompê-la.</string>
     <string name="approval_note_does_recover_signed">O novo dispositivo passa a ter acesso quando passarem três dias e administradores suficientes tiverem assinado, a menos que um proprietário ou administrador o impeça.</string>
     <string name="approval_note_does_replace_commits">Este push substitui commits que o servidor Git tem agora.</string>
     <string name="approval_note_does_schedule">O programa é executado nestes horários sem perguntar a você, dentro dos limites indicados aqui, até mudar.</string>
@@ -2271,7 +2272,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nome do enclave</string>
     <string name="compute_launch_name_needed">Primeiro, dê um nome ao enclave.</string>
-    <string name="compute_launch_no_room">Uma rede no plano gratuito não pode alugar conosco um computador na nuvem, porque as aprovações dela ficam nos seus próprios dispositivos. Você pode configurar um na sua própria conta do Google Cloud ou da AWS.</string>
+    <string name="compute_launch_no_room">As configurações e os arquivos desta rede estão nos seus próprios dispositivos. Por isso, você não pode alugar um enclave aqui, mas pode usar um na sua própria nuvem.</string>
     <string name="compute_launch_no_sellers">Nenhum vendedor oferece esta máquina no momento.</string>
     <string name="compute_launch_price">Preço</string>
     <string name="compute_launch_read_first">Leia primeiro o texto acima.</string>
@@ -5621,7 +5622,7 @@
     <string name="team_charges_off_done">Os sites abertos agora param em cerca de 10 minutos.</string>
     <string name="team_charges_off_effect">Desativar também encerra o que os membros já aceitaram. Ativar de novo não traz isso de volta. Sites que exigem que o visitante pague não vão abrir para a sua equipe. Um site que está aberto agora pode levar cerca de 10 minutos para parar.</string>
     <string name="team_charges_off_title">Parar de pagar pelos sites de outras pessoas?</string>
-    <string name="team_charges_who">Um proprietário, administrador ou administrador de cobrança pode mudar isso.</string>
+    <string name="team_charges_who">Um proprietário, administrador ou administrador de faturamento pode mudar isso.</string>
     <string name="team_create_continuity">Atualize sua rede pessoal sem mudar de rede. Os dispositivos, endereços e e-mails são mantidos e você se torna o primeiro proprietário.</string>
     <string name="team_create_credit">Os dias não utilizados do Pro viram crédito quando uma rede pessoal muda de plano.</string>
     <string name="team_create_features">Adicione pessoas e dispositivos, atribua a cada função uma faixa de endereços e use seu próprio login e domínio. Cada vaga aumenta os limites da equipe em cerca do equivalente a um plano Pro.</string>
@@ -5699,7 +5700,7 @@
     <string name="team_people_pending">Pendente</string>
     <string name="team_people_role_admin">Administrador</string>
     <string name="team_people_role_auditor">Auditor</string>
-    <string name="team_people_role_billing_admin">Administrador de cobrança</string>
+    <string name="team_people_role_billing_admin">Administrador de faturamento</string>
     <string name="team_people_role_it_admin">Administrador de TI</string>
     <string name="team_people_role_member">Membro</string>
     <string name="team_people_role_network_admin">Administrador de rede</string>
@@ -5925,6 +5926,7 @@
     <string name="team_rules_enclaves_off">A rede não ativou os computadores na nuvem, que isto exige.</string>
     <string name="team_rules_gains">Quem ganha acesso</string>
     <string name="team_rules_kept">A política também tem partes que não aparecem aqui. Elas ficam como estão: %1$s</string>
+    <string name="team_rules_left_bridge">Endereços do Bridge da equipe</string>
     <string name="team_rules_left_other">Outras configurações</string>
     <string name="team_rules_left_out">Estas configurações não são salvas de novo, porque a pessoa que as assinou não pode mais mudá-las.</string>
     <string name="team_rules_left_services">Configurações dos serviços</string>
@@ -5945,6 +5947,8 @@
     <string name="team_rules_own_sessions_nobody">Desativar para todos</string>
     <string name="team_rules_own_sessions_off">Quando está desativado, uma pessoa não pode acompanhar nem conduzir uma sessão que roda em outro dos seus dispositivos ou computadores na nuvem. Os dispositivos dela continuam sincronizando as próprias sessões, então ela pode lê-las e continuá-las ali.</string>
     <string name="team_rules_own_sessions_some">As regras só permitem isso a algumas pessoas.</string>
+    <string name="team_rules_pending">Outra pessoa mudou estas configurações. Elas ainda não estão em vigor. Ao salvar, elas também entram em vigor.</string>
+    <string name="team_rules_pending_title">Salvo junto</string>
     <string name="team_rules_people">Citados pela primeira vez</string>
     <string name="team_rules_ports">Portas %1$s</string>
     <string name="team_rules_protocol">Protocolo</string>
@@ -6464,6 +6468,7 @@
     <string name="waiting_code_other_network">Seu código de recuperação não corresponde ao que o servidor mostra. Não o digite de novo e não use o Burner nem o Bot neste dispositivo.</string>
     <string name="waiting_code_refused">Seu código de recuperação não pode aprovar este dispositivo no momento.</string>
     <string name="waiting_code_removed">Este dispositivo foi removido da sua rede. Entre de novo nele e depois digite suas 12 palavras.</string>
+    <string name="waiting_code_signature">Um administrador ou outro proprietário precisa assinar antes que este dispositivo tenha acesso. Peça a um deles.</string>
     <string name="waiting_code_stopped">Outro dispositivo impediu isso. Este dispositivo continua aguardando.</string>
     <string name="waiting_code_unanswered">Sua rede não mostra nenhuma resposta a esta solicitação, e os sete dias dela já passaram. Verifique de novo ou digite suas 12 palavras para fazer uma nova solicitação. Os três dias recomeçam.</string>
     <string name="waiting_device_not_provable">Este dispositivo não pode ser aprovado. Saia da conta nele e entre de novo.</string>
