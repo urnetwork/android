@@ -199,7 +199,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     override fun problem(programId: String, key: String) = navController.navigate(BotLeftOpenRoute(programId = programId, itemKey = key))
                     override fun memory() = navController.navigate(SettingsMemoryRoute)
                     override fun approvals() = navController.navigate(Route.PendingApprovals)
-                    override fun moveStorage() = navController.navigate(Route.StorageMove)
+                    override fun moveStorage() = navController.navigate(Route.StorageMove())
                     override fun open(page: BotProgramsPage) = navController.navigate(page)
                 },
             )

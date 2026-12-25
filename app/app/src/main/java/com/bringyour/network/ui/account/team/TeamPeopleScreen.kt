@@ -172,6 +172,7 @@ private fun TeamPerson.facts(): String? = kitFacts(
     teamPersonId(email, key),
     stringResource(teamRole(roleId)),
     if (pending) stringResource(R.string.team_people_pending) else null,
+    if (waitingForSeat) stringResource(R.string.team_seat_waiting) else null,
 )
 
 /** A person the server removed, whose devices keep their access until this person signs it. */
@@ -213,6 +214,7 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
                             if (person.me) stringResource(R.string.team_people_you) else null,
                             if (person.roleSigned) stringResource(R.string.team_people_signed_role) else null,
                             if (person.pending) stringResource(R.string.team_people_pending) else null,
+                            if (person.waitingForSeat) stringResource(R.string.team_seat_waiting) else null,
                         ),
                     )
                     KitFacts(listOf(KitFact(stringResource(R.string.team_people_member_id), pageAddress(person.key))))

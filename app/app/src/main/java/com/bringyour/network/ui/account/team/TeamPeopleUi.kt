@@ -42,6 +42,8 @@ internal data class TeamPerson(
     val roleSigned: Boolean,
     // signed in through the identity provider, and waits for an admin
     val pending: Boolean,
+    // joined while every seat was taken: they get access once one is free or added
+    val waitingForSeat: Boolean = false,
     val me: Boolean,
 ) : KitRowValue
 
@@ -95,7 +97,7 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
         }
     }
 
-private fun teamPerson(row: SidecarTeamPersonRow) = TeamPerson(row.key, row.email, row.roleId, row.roleSigned, row.pending, row.me)
+private fun teamPerson(row: SidecarTeamPersonRow) = TeamPerson(row.key, row.email, row.roleId, row.roleSigned, row.pending, row.waitingForSeat, row.me)
 
 private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     id = removal.id,

@@ -24,11 +24,14 @@ internal interface PlanStore {
 }
 
 internal class PlanStoreRead(val products: List<Product>, val subscriptions: List<Subscription>) {
-    /** A product sold by the month at one price, in the store's own words. */
+    /** A product sold by the month or the year at one price, in the store's own words. */
     class Product(val productId: String, val price: String)
 
     class Subscription(val productId: String, val accountId: String, val pending: Boolean)
 }
+
+/** How often a product is billed, as a store writes it. What it is called and what it charges have to agree, or it isn't sold here. */
+internal fun planPeriod(productId: String): String = if (productId.endsWith(".yearly")) "P1Y" else "P1M"
 
 /** How the store's sheet ended: a Sdk.SidecarComputeOutcome* value, with the proof of a purchase it finished. */
 internal class PlanStoreAnswer(val outcome: String, val proof: PlanProof? = null)

@@ -29,6 +29,7 @@ import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.StateFlow
 
@@ -44,6 +45,10 @@ internal fun TeamScreen(
     onJoin: () -> Unit,
     onAsk: () -> Unit,
     onOpenApprovals: () -> Unit,
+    // for the page of the Team's plan: whether the sign-in can come back to what it pays for, and the pages a payment may need first
+    balance: SubscriptionBalanceViewModel,
+    onMoveStorage: () -> Unit,
+    onSupport: () -> Unit,
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -58,6 +63,14 @@ internal fun TeamScreen(
             {
                 when (place) {
                     TeamPlace.Overview -> Unit
+                    TeamPlace.Plan -> TeamPlanPage(
+                        team = viewModel.overview.snapshot?.accountId == Sdk.SidecarTeamAccountMember,
+                        balance = balance,
+                        onMoveStorage = onMoveStorage,
+                        onSupport = onSupport,
+                        onChanged = { viewModel.overview.controller?.refresh() },
+                        onBack = back,
+                    )
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
@@ -94,6 +107,7 @@ internal interface TeamOverviewActions {
     fun add() = Unit
     fun join() = Unit
     fun ask() = Unit
+    fun plan() = Unit
     fun networks() = Unit
     fun services() = Unit
     fun deleteTeam() = Unit
@@ -125,6 +139,8 @@ private fun TeamOverviewPage(
             override fun join() = onJoin()
 
             override fun ask() = onAsk()
+
+            override fun plan() = viewModel.openFromTeam(TeamPlace.Plan)
 
             override fun networks() = viewModel.openFromTeam(TeamPlace.Networks)
 
@@ -199,7 +215,9 @@ internal fun TeamOverviewFrame(
                     group("ask") { KitRow(stringResource(R.string.team_ask), end = KitEnd.Go(), onClick = actions::ask) }
                 }
                 when (ui.accountId) {
-                    Sdk.SidecarTeamAccountPersonal -> block("plan") { TeamPlanInformation() }
+                    Sdk.SidecarTeamAccountPersonal -> group("plan") {
+                        KitRow(stringResource(R.string.team_plan_info), end = KitEnd.Go(), selected = selected == TeamPlace.Plan, onClick = actions::plan)
+                    }
                     Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
                     Sdk.SidecarTeamAccountMember -> member(ui, sections, selected, actions)
                 }
@@ -232,6 +250,7 @@ internal fun TeamOverviewFrame(
 internal fun teamSignInWords(read: PageRead): String? = when (read.errorId) {
     Sdk.SidecarTeamErrorSignedOut -> stringResource(R.string.sidecar_state_not_signed_in)
     Sdk.SidecarViewNotBuilt -> stringResource(R.string.coming_soon)
+    UPDATE_REQUIRED -> stringResource(R.string.sidecar_update_required)
     else -> null
 }
 
@@ -338,6 +357,7 @@ private fun TeamChargesRow(charges: TeamChargesUi, onPay: (Boolean) -> Unit) {
 @StringRes
 internal fun teamRowTitle(id: String): Int? = when (id) {
     Sdk.SidecarTeamRowPeople -> R.string.team_people
+    Sdk.SidecarTeamRowBilling -> R.string.team_billing
     Sdk.SidecarTeamRowDevices -> R.string.devices
     Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
     Sdk.SidecarTeamRowAuthKeys -> R.string.team_auth_keys
@@ -353,6 +373,7 @@ internal fun teamRowTitle(id: String): Int? = when (id) {
 /** The place a row opens in Team; null for one that opens elsewhere in the app. */
 private fun teamRowPlace(id: String): TeamPlace? = when (id) {
     Sdk.SidecarTeamRowPeople -> TeamPlace.People
+    Sdk.SidecarTeamRowBilling -> TeamPlace.Plan
     Sdk.SidecarTeamRowWaiting -> TeamPlace.Waiting
     Sdk.SidecarTeamRowAuthKeys -> TeamPlace.AuthKeys
     Sdk.SidecarTeamRowOauthClients -> TeamPlace.OauthClients
