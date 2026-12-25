@@ -464,6 +464,7 @@
     <string name="bot_run_approval_closed">待機は終了しました</string>
     <string name="bot_run_approval_elsewhere">別のデバイス、プレゼンスキー、または ur approve で決定してください。それまで実行は待機します。</string>
     <string name="bot_run_approval_title">承認が必要です</string>
+    <string name="bot_run_approval_unsent">回答済みですが、回答はまだ送信されていません</string>
     <string name="bot_run_approve">承認</string>
     <string name="bot_run_approved">承認済み</string>
     <string name="bot_run_approved_auto">このデバイスのチェックにより自動承認されました</string>
@@ -2309,9 +2310,9 @@
     <string name="other_device_earlier">以前のログ位置（任意）</string>
     <string name="other_device_inactive">休止中</string>
     <string name="other_device_key">登録済みのキー</string>
-    <string name="other_device_lose">このデバイスとともに失われる可能性があります</string>
     <string name="other_device_last_held">このデバイスが最後に手元にあったのはいつですか？</string>
     <string name="other_device_live">有効</string>
+    <string name="other_device_lose">このデバイスとともに失われる可能性があります</string>
     <string name="other_device_lost">紛失した</string>
     <string name="other_device_lost_effect">このデバイスは新しいデータを受信できず、あなたに代わって操作することもできなくなります。ダウンロード済みのデータは残ります。</string>
     <string name="other_device_no_presence">立ち会いの確認はありません。登録済みのキーは引き続き有効です。</string>

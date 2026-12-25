@@ -247,6 +247,8 @@ internal data class BotPendingApproval(
     // approve, deny or revoke: what this device may decide
     val decisions: Set<String>,
     val review: DeliveryRequest? = null,
+    // the person answered it on this device and the answer has not gone out yet: it takes no other decision
+    val answerUnsent: Boolean = false,
 )
 
 /** A disclosure as Disclosures() has it in the app's language. */

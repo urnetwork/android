@@ -309,6 +309,21 @@ class BotAgentsScreenModelTest {
     }
 
     @Test
+    fun anAnswerThatHasNotGoneOutStaysInTheFeedAndTakesNoOther() {
+        bind()
+        model.show(BotAgentsPages.FEED)
+        fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
+        val answered = BotAgentsApproval("p1", "git push origin main", "", raisedMillis = null, decisions = setOf(), answerUnsent = true)
+        fake.answer("approvals", BotRead.Ok(listOf(answered)))
+        drain()
+        val item = model.ui.feed.first { it is BotAgentsFeedItem.Approval } as BotAgentsFeedItem.Approval
+        assertTrue(item.approval.answerUnsent)
+        model.decide("p1", approve = false)
+        assertTrue(model.ui.deciding.isEmpty())
+        assertEquals(0, fake.waiting("decide:p1:deny"))
+    }
+
+    @Test
     fun showAllAddsTheOfflineAndRetiredAgents() {
         bind()
         ready(agent("lint"), agent("docs", BotAgentState.OFFLINE))

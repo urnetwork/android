@@ -120,7 +120,8 @@ internal data class BotRunUi(
     val sending: Boolean = false,
     val sheet: BotRunSheet? = null,
     val notice: BotRunNotice? = null,
-    // the approvals this device may decide, by id, as GetPending lists them
+    // the approvals this device may decide, by id, as GetPending lists them, and those the person answered on it
+    // whose answer has not gone out yet
     val decidable: Map<String, BotPendingApproval> = mapOf(),
     val deciding: Set<String> = setOf(),
     // the dialogs whose answer is on its way
@@ -1169,7 +1170,7 @@ internal class BotRunScreenModel<S : Any>(
             sheet = sheet,
             notice = notice,
             decidable = pending.filterKeys { it in asked }.filterValues {
-                DECISION_APPROVE in it.decisions || DECISION_DENY in it.decisions
+                DECISION_APPROVE in it.decisions || DECISION_DENY in it.decisions || it.answerUnsent
             },
             deciding = deciding,
             answering = answering,

@@ -93,6 +93,9 @@ internal data class BotAgentsApproval(
     // approve and deny, those this device may decide
     val decisions: Set<String>,
     val review: DeliveryRequest? = null,
+    // the person answered it on this device and the answer has not gone out yet: it takes no other
+    // decision, and leaves the list once the answer went
+    val answerUnsent: Boolean = false,
 )
 
 /** One of an agent's runs in the network's history. */
