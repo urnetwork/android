@@ -51,6 +51,8 @@ internal data class ComposeUi(
     val refused: Boolean = false,
     val errorId: String = "",
     val maybeSent: Boolean = false,
+    // written anew from one that was never confirmed: it could arrive twice
+    val again: Boolean = false,
     val canSend: Boolean = false,
     val canEdit: Boolean = false,
     val canDiscard: Boolean = false,
@@ -141,11 +143,15 @@ internal data class ComposeSent(
     val domains: List<SentDomain> = emptyList(),
     val inside: List<String> = emptyList(),
     val insideDelivered: Boolean = false,
+    // this app sends it, and only while it is open
+    val keepOpen: Boolean = false,
     // it waits for a computer to send it, and can be taken back
     val canCancel: Boolean = false,
     val cancelling: Boolean = false,
     // why the last try to take it back failed, "" for no failure
     val cancelErrorId: String = "",
+    // a domain never said whether it took it: the person can write to it once more
+    val canSendAgain: Boolean = false,
     // its line in the Outbox can go
     val canRemove: Boolean = false,
 )
@@ -200,6 +206,7 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             refused = snapshot.refused,
             errorId = snapshot.errorId,
             maybeSent = snapshot.maybeSent,
+            again = snapshot.again,
             canSend = snapshot.canSend,
             canEdit = snapshot.canEdit,
             canDiscard = snapshot.canDiscard,
@@ -251,9 +258,11 @@ private fun sent(sent: SidecarMailSent) = ComposeSent(
     },
     inside = sdkValues(sent.inside.len(), sent.inside::get) { it },
     insideDelivered = sent.insideDelivered,
+    keepOpen = sent.keepOpen,
     canCancel = sent.canCancel,
     cancelling = sent.cancelling,
     cancelErrorId = sent.cancelErrorId,
+    canSendAgain = sent.canSendAgain,
     canRemove = sent.canRemove,
 )
 

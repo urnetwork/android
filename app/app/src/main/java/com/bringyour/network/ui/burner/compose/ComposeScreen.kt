@@ -184,6 +184,9 @@ internal interface ComposeActions {
     fun discard() = Unit
     fun retryOutcomes() = Unit
     fun cancelSend() = Unit
+
+    /** Fills in the same message anew; nothing goes until the person presses Send. */
+    fun sendAgain() = Unit
 }
 
 /** A message being written, an answer or one sent on, and what became of it once it went. */
@@ -294,6 +297,10 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
 
     override fun cancelSend() {
         controller?.cancelSend()
+    }
+
+    override fun sendAgain() {
+        controller?.sendAgain()
     }
 }
 
@@ -461,7 +468,7 @@ private fun ColumnScope.SendFoot(ui: ComposeUi, picks: ComposePicks, actions: Co
     if (ui.canEdit) KitButton(KitAction(stringResource(R.string.burner_edit_message), onClick = actions::edit), KitWeight.Text)
 }
 
-/** Done, and beside it the way to take back a message that still waits for a computer. */
+/** Done, and beside it what the person can still do: take back what waits for a computer, or send again what was never confirmed. */
 @Composable
 private fun ColumnScope.SentFoot(sent: ComposeSent, actions: ComposeActions, onBack: () -> Unit) {
     if (sent.cancelErrorId.isNotEmpty()) {
@@ -476,7 +483,9 @@ private fun ColumnScope.SentFoot(sent: ComposeSent, actions: ComposeActions, onB
         }
     }
     val done = KitAction(stringResource(R.string.done), onClick = onBack)
-    if (sent.canCancel || sent.cancelling) {
+    val again = KitAction(stringResource(R.string.burner_send_again), onClick = actions::sendAgain)
+    val waits = sent.canCancel || sent.cancelling
+    if (waits) {
         KitButtonPair(
             secondary = {
                 KitButton(
@@ -486,6 +495,12 @@ private fun ColumnScope.SentFoot(sent: ComposeSent, actions: ComposeActions, onB
                     busy = sent.cancelling,
                 )
             },
+            primary = { KitButton(done, KitWeight.Primary, fill = true) },
+        )
+        if (sent.canSendAgain) KitButton(again, KitWeight.Text)
+    } else if (sent.canSendAgain) {
+        KitButtonPair(
+            secondary = { KitButton(again, KitWeight.Secondary, fill = true) },
             primary = { KitButton(done, KitWeight.Primary, fill = true) },
         )
     } else {
@@ -498,6 +513,11 @@ private fun SendLines(ui: ComposeUi, actions: ComposeActions) {
     when {
         ui.onApproval -> SendWords(stringResource(R.string.waiting_for_approval), KitTone.Caution, stringResource(R.string.burner_approval_sends))
         ui.waiting -> SendWords(stringResource(R.string.burner_waiting), KitTone.Caution, stringResource(R.string.burner_waiting_line))
+        ui.again -> {
+            // that this try sent nothing is sure here
+            if (ui.refused) SendWords(stringResource(R.string.burner_not_sent), KitTone.Danger, stringResource(sendRefusal(ui.errorId)))
+            SendWords(stringResource(R.string.burner_send_again_twice), KitTone.Caution)
+        }
         ui.maybeSent -> SendWords(stringResource(R.string.burner_maybe_sent), KitTone.Caution)
         ui.refused -> SendWords(stringResource(R.string.burner_not_sent), KitTone.Danger, stringResource(sendRefusal(ui.errorId)))
     }
@@ -573,6 +593,9 @@ private fun KitColumnScope.sentLines(sent: ComposeSent, host: SidecarHostState, 
             // the label stays with the message (DESIGN.md I-11)
             readable = row.readable,
         )
+    }
+    if (sent.keepOpen) {
+        block("keep_open") { KitNote(stringResource(R.string.burner_send_keep_open)) }
     }
     if (sent.inside.isNotEmpty()) {
         group("inside") {

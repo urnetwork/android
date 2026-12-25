@@ -38,6 +38,14 @@ class GoAppProcessWiringTest {
         assertEquals(listOf("MainApplication.kt", "SdkSidecarHost.kt"), users.map { it.name }.sorted().toList())
     }
 
+    // two pipes in memory and the web view's messages are all that joins a Go app to its app
+    @Test
+    fun noSocketJoinsItToTheApp() {
+        val files = File(sources, "goapp").listFiles { file -> file.extension == "kt" }!!
+        assertTrue(files.any { it.readText().contains("ParcelFileDescriptor.createPipe()") })
+        assertEquals(emptyList<String>(), files.filter { Regex("SocketPair|Socket\\(").containsMatchIn(it.readText()) }.map { it.name })
+    }
+
     @Test
     fun theWebViewLetsNothingIn() {
         val webView = source("goapp/GoAppWebView")

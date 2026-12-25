@@ -266,9 +266,11 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.ShellUpdateLine
 import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.openAppUpdate
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
@@ -1292,7 +1294,8 @@ private fun MainNavHostContent(
                             }
 
                             Column {
-                            // the migration bar above every tab's content (ST1)
+                            // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
+                            ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }

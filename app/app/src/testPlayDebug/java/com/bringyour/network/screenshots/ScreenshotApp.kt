@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalCursorBlinkEnabled
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.isRoot
@@ -163,6 +164,8 @@ internal fun AppWindow(
     CompositionLocalProvider(
         LocalWindowLayout provides windowLayout,
         LocalViewModelStoreOwner provides viewModels,
+        // a cursor that is always there: one that blinks gives a picture by chance, and a drawn field in a dialog may never come to rest
+        LocalCursorBlinkEnabled provides false,
     ) {
         URNetworkTheme {
             val navigation = shellNavigation(windowLayout, TopLevelTabs.titled(tabs == TopLevelTabs.open), tabs.size)

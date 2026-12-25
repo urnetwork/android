@@ -509,6 +509,21 @@ class BurnerScreenshotTest : ScreenshotTest() {
         Compose(sent(Sdk.SidecarMailOutboxCancelled, Sdk.SidecarMailOutcomeCancelled) { copy(canRemove = true) })
     }
 
+    /** The other side took it and never answered: it may have arrived. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun sentUnconfirmed() = window("burner-sent-unconfirmed-compact") { Compose(neverConfirmed) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun sentUnconfirmedLargeFont() = window("burner-sent-unconfirmed-large-font-compact") { Compose(neverConfirmed) }
+
+    /** The same message anew, before the person sends it a second time. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeAgain() = window("burner-compose-again-compact") {
+        Compose(draft.copy(again = true, maybeSent = true, canSend = true, canDiscard = true))
+    }
+
+    private val neverConfirmed get() = sent(Sdk.SidecarMailOutboxUnconfirmed, Sdk.SidecarMailOutcomeUnconfirmed) { copy(canSendAgain = true, canRemove = true) }
+
     private val sentWaiting get() = sent(Sdk.SidecarMailOutboxOnWay, Sdk.SidecarMailOutcomeQueuedNeedsComputer) { copy(canCancel = true) }
 
     private fun sent(state: String, outcome: String, more: ComposeSent.() -> ComposeSent) = draft.copy(

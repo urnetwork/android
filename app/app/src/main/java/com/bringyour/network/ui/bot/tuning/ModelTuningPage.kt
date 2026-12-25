@@ -64,22 +64,33 @@ internal fun ModelTuningPage(ui: ModelTuningUi, actions: ModelTuningActions, ope
     }
     val locale = LocalConfiguration.current.locales[0]
     val gone = stringResource(R.string.picker_group_gone)
-    val words = pageWords(ui.read, host, empty = gone, failed = stringResource(R.string.models_unread))
+    val away = tuningAwayWords(ui.read.errorId, ui.device)
+    val words = pageWords(ui.read, host, empty = gone, failed = away ?: stringResource(R.string.models_unread), unavailable = away)
     val current = stringResource(R.string.overrun_active)
     KitColumn {
         if (named) title(ui.name, "name")
         if (ui.fullName.isNotEmpty()) note(ui.fullName, "full")
+        ui.device?.let { group("device") { DeviceRow(it) } }
         failed(ui, actions)
         read(ui.read.shown, words, actions::refresh) {
             block("state") { TuningState(ui, actions, locale) }
             ui.result?.let { result(it, ui.state, locale) }
             title(current, "current")
             group("settings") { InUse(ui, actions, locale) }
-            if (ui.tuningId.isNotEmpty() && ui.state != Sdk.SidecarTuningRunning) {
-                group("forget") { ForgetRow(ui, actions) }
-            }
+            if (ui.canForget || ui.act == Sdk.SidecarTuningActForget) group("forget") { ForgetRow(ui, actions) }
         }
     }
+}
+
+/** The other computer that runs what the page shows, and whether it answers. */
+@Composable
+private fun DeviceRow(device: TuningDeviceUi) {
+    val away = device.status == Sdk.SidecarHarnessNotAnswering
+    KitRow(
+        title = tuningDeviceName(device),
+        supporting = stringResource(R.string.bot_agent_runs_on),
+        end = if (away) KitEnd.Status(KitDot.Offline, tuningDeviceStatus(device.status)) else KitEnd.None,
+    )
 }
 
 /** Why the last act wasn't done, until the person has read it. A form over the page says its own, and so does the limit's field. */
@@ -110,10 +121,10 @@ private fun TuningState(ui: ModelTuningUi, actions: ModelTuningActions, locale: 
                     KitWeight.Secondary, fill = true, busy = ui.act == Sdk.SidecarTuningActStop,
                 )
             }
-            Sdk.SidecarTuningPaused -> GoOn(ui, actions)
+            Sdk.SidecarTuningPaused -> GoOn(ui, actions, locale)
             Sdk.SidecarTuningReady -> {
                 KitNote(stringResource(R.string.tuning_line))
-                tuningPaysWords(ui.pays, ui.planName)?.let { KitNote(it) }
+                tuningPaysWords(ui.pays, ui.planName, ui.device)?.let { KitNote(it) }
             }
             else -> Verdict(ui, actions)
         }
@@ -143,16 +154,19 @@ private fun ProgressCard(ui: ModelTuningUi, progress: TuningProgressUi, locale: 
                 kitProgress(progress.runs.toLong(), 0, (progress.runs + progress.likelyRuns).toLong()),
                 if (running) KitDot.Working else KitDot.Waiting,
                 tuningProgressWords(progress, running, locale),
-                activity = if (running) null else tuningPauseWords(ui.pauseId, ui.untilMillis, locale),
+                activity = if (running) null else tuningPauseWords(ui.pauseId, ui.untilMillis, ui.device, locale),
             )
         }
     }
 }
 
-/** Goes on with a paused tuning, under a higher limit where it reached the one it had. */
+/** Goes on with a paused tuning, under a higher limit where it reached the one it had. What that costs stands over it. */
 @Composable
-private fun GoOn(ui: ModelTuningUi, actions: ModelTuningActions) {
+private fun GoOn(ui: ModelTuningUi, actions: ModelTuningActions, locale: Locale) {
     if (ui.act != Sdk.SidecarTuningActGoOn && !ui.canGoOn) return
+    ui.progress?.takeIf { it.charged && 0 < it.mostNanoUsd }?.let {
+        KitGroup { KitFacts(listOf(KitFact(stringResource(R.string.tuning_cost_left), aboutMostMoney(it.likelyNanoUsd, it.mostNanoUsd, locale)))) }
+    }
     var limit by rememberSaveable(ui.tuningId, ui.goOnLimitText) { mutableStateOf(ui.goOnLimitText) }
     if (ui.needsLimit) {
         // another suggestion is another field: this one keeps its own text
@@ -365,8 +379,8 @@ internal fun ColumnScope.StartForm(
             KitMessage(it, action = KitAction(stringResource(R.string.retry), onClick = actions::openStart))
             return@Column
         }
-        KitGroup { KitFacts(startFacts(start, locale)) }
-        tuningPaysWords(ui.pays, ui.planName)?.let { KitNote(it) }
+        KitGroup { KitFacts(startFacts(ui, start, locale)) }
+        tuningPaysWords(ui.pays, ui.planName, ui.device)?.let { KitNote(it) }
         if (start.guess) KitNote(stringResource(R.string.tuning_guess))
         LimitField(start.charged, limit, invalid = ui.failedReason == Sdk.SidecarTuningLimitInvalid, onLimit)
         KitNote(stringResource(R.string.tuning_covers))
@@ -382,18 +396,16 @@ private fun KeepOpen(pausesAway: Boolean, charged: Boolean) {
     if (charged) KitNote(stringResource(R.string.tuning_away_paid))
 }
 
+/** "About $3.30, at most $9". */
 @Composable
-private fun startFacts(start: TuningStartUi, locale: Locale): List<KitFact> = buildList {
+private fun aboutMostMoney(likelyNanoUsd: Long, mostNanoUsd: Long, locale: Locale): String =
+    stringResource(R.string.tuning_about_most, kitMoney(likelyNanoUsd, KitMoney.Balance, locale), kitMoney(mostNanoUsd, KitMoney.Balance, locale))
+
+@Composable
+private fun startFacts(ui: ModelTuningUi, start: TuningStartUi, locale: Locale): List<KitFact> = buildList {
+    ui.device?.let { add(KitFact(stringResource(R.string.bot_agent_runs_on), tuningDeviceName(it))) }
     if (start.charged) {
-        add(
-            KitFact(
-                stringResource(R.string.cloud_cost),
-                stringResource(
-                    R.string.tuning_about_most,
-                    kitMoney(start.likelyNanoUsd, KitMoney.Balance, locale), kitMoney(start.mostNanoUsd, KitMoney.Balance, locale),
-                ),
-            ),
-        )
+        add(KitFact(stringResource(R.string.cloud_cost), aboutMostMoney(start.likelyNanoUsd, start.mostNanoUsd, locale)))
     }
     if (0 < start.likelySeconds) {
         add(KitFact(stringResource(R.string.programs_time), stringResource(R.string.tuning_about, workDuration(start.likelySeconds, locale))))
