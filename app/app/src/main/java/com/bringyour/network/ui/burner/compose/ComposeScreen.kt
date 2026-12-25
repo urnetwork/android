@@ -594,6 +594,9 @@ private fun KitColumnScope.sentLines(sent: ComposeSent, host: SidecarHostState, 
             readable = row.readable,
         )
     }
+    if (sent.keepOpen) {
+        block("keep_open") { KitNote(stringResource(R.string.burner_send_keep_open)) }
+    }
     if (sent.inside.isNotEmpty()) {
         group("inside") {
             OutcomeRow(
