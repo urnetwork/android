@@ -180,6 +180,10 @@
     <string name="appearance_light">ライト</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Appleのサインイン方法を追加しました</string>
+    <string name="approval_file_again">もう一度開く</string>
+    <string name="approval_file_failed">このファイルを表示できないため、ここではメッセージを承認できません。</string>
+    <string name="approval_file_open">開く</string>
+    <string name="approval_files_first">承認する前に各ファイルを開いてください。</string>
     <string name="apps">アプリ</string>
     <string name="are_you_sure_delete_account">本当にアカウントを削除しますか？</string>
     <string name="are_you_sure_you_want_to_remove">%1$s をサインイン方法から削除してもよろしいですか？</string>
@@ -3225,6 +3229,13 @@
     <string name="storage_enclave_provider">データはインデクサーエンクレーブの、%1$s にあるディスク上にあります。封印されているため、%1$s に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_full_on_holder">%1$s のストレージがいっぱいです</string>
     <string name="storage_hosted_line">Pro と Team は、あなたのデバイスだけが読めるよう暗号化したストレージのコピーをホストします。</string>
+    <string name="storage_join_approve">そのストレージをすでに使っているデバイスで、このデバイスを承認し、すべての数字が同じか確認してください。コンピューターでは次を実行します: %1$s</string>
+    <string name="storage_join_declined">番号が一致しなかったため、このデバイスは自身のストレージを使い続けます。</string>
+    <string name="storage_join_hosted">ネットワークにはホスト型ストレージがあります。</string>
+    <string name="storage_join_line">参加すると、このデバイスはそのストレージを使います。今保存しているものは、移動するまでここに残ります。</string>
+    <string name="storage_join_on">ネットワークのストレージは%1$sにあります。</string>
+    <string name="storage_join_title">ネットワークのストレージに参加</string>
+    <string name="storage_join_waiting">そのストレージがこのデバイスを受け入れるのを待っています</string>
     <string name="storage_on_cloud_vm_aws">%1$s（AWS アカウント %2$s の VM）上</string>
     <string name="storage_on_cloud_vm_gcp">%1$s（Google Cloud プロジェクト %2$s の VM）上</string>
     <string name="storage_on_indexer">%1$s（ストレージインデクサー）上</string>

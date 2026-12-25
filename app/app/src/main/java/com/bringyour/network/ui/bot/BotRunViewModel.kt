@@ -28,6 +28,8 @@ import com.bringyour.network.ui.bot.files.BotFileSdk
 import com.bringyour.network.ui.bot.limit.ComingPlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitScreenModel
+import com.bringyour.network.ui.bot.review.ApprovalFiles
+import com.bringyour.network.ui.bot.review.ApprovalFilesShown
 import com.bringyour.network.ui.bot.review.DELIVERY_REVIEW
 import com.bringyour.network.ui.bot.review.DeliveryRequest
 import com.bringyour.sdk.Sdk
@@ -420,6 +422,8 @@ private class SdkBotRunController(
         BotRunJson.balance(sidecar.compute().balance())?.let { BotRead.Ok(it) } ?: BotRead.Failed("")
     }
 
+    private val filesShown = ApprovalFilesShown()
+
     override fun pendingApprovals(answer: (BotRead<List<BotPendingApproval>>) -> Unit) = read(answer) {
         val approvals = sidecar.approvals
         val list = approvals.pending
@@ -443,6 +447,7 @@ private class SdkBotRunController(
                     text = botSanitize(item.text.orEmpty()),
                     decisions = if (decisions == null) setOf() else (0L until decisions.len()).map { decisions.get(it) }.toSet(),
                     answerUnsent = item.answerUnsent,
+                    files = ApprovalFiles.of(item, approvals, worker, filesShown) { !closed && access.sidecar.value === sidecar },
                 )
             },
         )

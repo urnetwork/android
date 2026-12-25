@@ -277,6 +277,7 @@ internal class BotAgentsScreenModel(
         if (review !== item.review) return
         val decision = if (approve) DECISION_APPROVE else DECISION_DENY
         if (approvalId in ui.deciding || decision !in item.decisions) return
+        if (approve && item.files?.allShown == false) return
         val asked = generation
         ui = ui.copy(deciding = ui.deciding + approvalId, notice = null)
         val complete: (BotRead<Unit>) -> Unit = { answer ->

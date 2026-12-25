@@ -180,6 +180,10 @@
     <string name="appearance_light">Claro</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Método de inicio de sesión de Apple añadido</string>
+    <string name="approval_file_again">Abrir de nuevo</string>
+    <string name="approval_file_failed">Este archivo no se puede mostrar, así que no puedes aprobar el mensaje aquí.</string>
+    <string name="approval_file_open">Abrir</string>
+    <string name="approval_files_first">Abre cada archivo antes de aprobar.</string>
     <string name="apps">Apps</string>
     <string name="are_you_sure_delete_account">¿Está seguro de que desea eliminar su cuenta?</string>
     <string name="are_you_sure_you_want_to_remove">¿Seguro que quieres eliminar %1$s como método de inicio de sesión?</string>
@@ -3225,6 +3229,13 @@
     <string name="storage_enclave_provider">Tus datos están en tu enclave indexador, en su disco en %1$s. Están sellados: %1$s ve sus tamaños y tiempos, nunca su contenido.</string>
     <string name="storage_full_on_holder">Almacenamiento lleno en %1$s</string>
     <string name="storage_hosted_line">Pro y Team guardan una copia alojada de tu almacenamiento, cifrada para que solo tus dispositivos puedan leerla.</string>
+    <string name="storage_join_approve">En un dispositivo que ya use ese almacenamiento, aprueba este dispositivo y comprueba que cada dígito sea igual. En un ordenador, ejecuta: %1$s</string>
+    <string name="storage_join_declined">Los números no coincidían, así que este dispositivo conserva su propio almacenamiento.</string>
+    <string name="storage_join_hosted">Tu red tiene almacenamiento alojado.</string>
+    <string name="storage_join_line">Este dispositivo lo usa cuando se une. Lo que guarda ahora se queda aquí hasta que lo muevas.</string>
+    <string name="storage_join_on">Tu red guarda su almacenamiento en %1$s.</string>
+    <string name="storage_join_title">Únete al almacenamiento de tu red</string>
+    <string name="storage_join_waiting">Esperando a que ese almacenamiento admita este dispositivo</string>
     <string name="storage_on_cloud_vm_aws">En %1$s, tu VM en la cuenta de AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">En %1$s, tu VM en el proyecto de Google Cloud %2$s</string>
     <string name="storage_on_indexer">En %1$s, tu indexador de almacenamiento</string>

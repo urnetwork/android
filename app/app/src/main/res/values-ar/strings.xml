@@ -180,6 +180,10 @@
     <string name="appearance_light">فاتح</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">تمت إضافة طريقة تسجيل الدخول عبر Apple</string>
+    <string name="approval_file_again">فتح مرة أخرى</string>
+    <string name="approval_file_failed">لا يمكن عرض هذا الملف، لذا لا يمكنك الموافقة على الرسالة هنا.</string>
+    <string name="approval_file_open">فتح</string>
+    <string name="approval_files_first">افتح كل ملف قبل أن توافق.</string>
     <string name="apps">التطبيقات</string>
     <string name="are_you_sure_delete_account">هل أنت متأكد أنك تريد حذف حسابك؟</string>
     <string name="are_you_sure_you_want_to_remove">هل أنت متأكد أنك تريد إزالة %1$s كطريقة لتسجيل الدخول؟</string>
@@ -3225,6 +3229,13 @@
     <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
     <string name="storage_full_on_holder">التخزين ممتلئ على %1$s</string>
     <string name="storage_hosted_line">تحتفظ خطتا Pro وTeam بنسخة مستضافة من مساحة التخزين لديك، مشفّرة بحيث لا تقرؤها إلا أجهزتك.</string>
+    <string name="storage_join_approve">على جهاز يستخدم هذا التخزين بالفعل، وافق على هذا الجهاز وتحقق من تطابق كل رقم. على الكمبيوتر، شغّل: %1$s</string>
+    <string name="storage_join_declined">لم تتطابق الأرقام، لذا يحتفظ هذا الجهاز بتخزينه الخاص.</string>
+    <string name="storage_join_hosted">لدى شبكتك تخزين مستضاف.</string>
+    <string name="storage_join_line">يستخدمه هذا الجهاز بعد الانضمام. ما يحتفظ به الآن يبقى هنا حتى تنقله.</string>
+    <string name="storage_join_on">تحتفظ شبكتك بتخزينها على %1$s.</string>
+    <string name="storage_join_title">انضم إلى تخزين شبكتك</string>
+    <string name="storage_join_waiting">في انتظار أن يقبل ذلك التخزين هذا الجهاز</string>
     <string name="storage_on_cloud_vm_aws">على %1$s، جهازك الافتراضي في حساب AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">على %1$s، جهازك الافتراضي في مشروع Google Cloud %2$s</string>
     <string name="storage_on_indexer">على %1$s، مُفهرِس التخزين لديك</string>

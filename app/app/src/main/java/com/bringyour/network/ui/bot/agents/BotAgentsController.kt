@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.agents
 
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.review.ApprovalFiles
 import com.bringyour.network.ui.bot.review.DeliveryRequest
 
 /*
@@ -96,6 +97,8 @@ internal data class BotAgentsApproval(
     // the person answered it on this device and the answer has not gone out yet: it takes no other
     // decision, and leaves the list once the answer went
     val answerUnsent: Boolean = false,
+    // a message to support that names files: approved here only once the person saw each whole
+    val files: ApprovalFiles? = null,
 )
 
 /** One of an agent's runs in the network's history. */

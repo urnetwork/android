@@ -13,6 +13,8 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
 import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.botSanitize
+import com.bringyour.network.ui.bot.review.ApprovalFiles
+import com.bringyour.network.ui.bot.review.ApprovalFilesShown
 import com.bringyour.network.ui.bot.review.DELIVERY_REVIEW
 import com.bringyour.network.ui.bot.review.DeliveryRequest
 import com.bringyour.sdk.Sdk
@@ -154,6 +156,8 @@ private class SdkBotAgentsController(
     private val lock = Any()
     private var subs: SidecarSubs? = null
 
+    private val filesShown = ApprovalFilesShown()
+
     @Volatile
     private var closed = false
 
@@ -196,6 +200,7 @@ private class SdkBotAgentsController(
                 raisedMillis = item.raisedMillis.takeIf { 0 < it },
                 decisions = decisions,
                 answerUnsent = item.answerUnsent,
+                files = ApprovalFiles.of(item, approvals, worker, filesShown) { !closed && verified() },
             )
         }
     }

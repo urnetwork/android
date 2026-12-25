@@ -180,6 +180,10 @@
     <string name="appearance_light">روشن</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">روش ورود با Apple اضافه شد</string>
+    <string name="approval_file_again">باز کردن دوباره</string>
+    <string name="approval_file_failed">این فایل قابل نمایش نیست، پس نمی‌توانید پیام را اینجا تأیید کنید.</string>
+    <string name="approval_file_open">باز کردن</string>
+    <string name="approval_files_first">پیش از تأیید، همهٔ فایل‌ها را باز کنید.</string>
     <string name="apps">برنامه‌ها</string>
     <string name="are_you_sure_delete_account">آیا مطمئن هستید که می‌خواهید حساب خود را حذف کنید؟</string>
     <string name="are_you_sure_you_want_to_remove">آیا مطمئن هستید که می‌خواهید %1$s را از روش‌های ورود حذف کنید؟</string>
@@ -3225,6 +3229,13 @@
     <string name="storage_enclave_provider">داده‌های شما روی انکلیو نمایه‌ساز شماست، روی دیسک آن نزد %1$s. مهروموم است: %1$s اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_full_on_holder">فضای ذخیره‌سازی روی %1$s پر است</string>
     <string name="storage_hosted_line">Pro و Team یک نسخهٔ میزبانی‌شده از فضای ذخیره‌سازی شما نگه می‌دارند، رمزگذاری‌شده تا فقط دستگاه‌های شما بتوانند آن را بخوانند.</string>
+    <string name="storage_join_approve">در دستگاهی که از این فضا استفاده می‌کند، این دستگاه را تأیید کنید و بررسی کنید که همهٔ رقم‌ها یکی باشند. در رایانه اجرا کنید: %1$s</string>
+    <string name="storage_join_declined">عددها یکی نبودند، پس این دستگاه فضای ذخیره‌سازی خودش را نگه می‌دارد.</string>
+    <string name="storage_join_hosted">شبکهٔ شما فضای ذخیره‌سازی میزبانی‌شده دارد.</string>
+    <string name="storage_join_line">این دستگاه پس از پیوستن از آن استفاده می‌کند. آنچه اکنون نگه می‌دارد تا وقتی منتقلش کنید همین‌جا می‌ماند.</string>
+    <string name="storage_join_on">شبکهٔ شما فضای ذخیره‌سازی خود را روی %1$s نگه می‌دارد.</string>
+    <string name="storage_join_title">به فضای ذخیره‌سازی شبکهٔ خود بپیوندید</string>
+    <string name="storage_join_waiting">در انتظار پذیرفته‌شدن این دستگاه در آن فضا</string>
     <string name="storage_on_cloud_vm_aws">روی %1$s، ماشین مجازی شما در حساب AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">روی %1$s، ماشین مجازی شما در پروژهٔ Google Cloud %2$s</string>
     <string name="storage_on_indexer">روی %1$s، نمایه‌ساز ذخیره‌سازی شما</string>
