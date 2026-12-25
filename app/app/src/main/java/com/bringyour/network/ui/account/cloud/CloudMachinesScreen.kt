@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
@@ -46,6 +47,7 @@ internal interface CloudMachinesActions {
     fun close() = Unit
     fun signInHere(machine: CloudMachine) = Unit
     fun start(machine: CloudMachine) = Unit
+    fun cancelStart() = Unit
     fun stop(machine: CloudMachine) = Unit
     fun setSize(sizeId: String, diskGib: Long) = Unit
     fun resize(price: CloudPrice) = Unit
@@ -77,6 +79,7 @@ internal fun CloudMachinesScreen(viewModel: CloudMachinesViewModel, openKey: Str
             override fun close() = ask { closeMachine() }
             override fun signInHere(machine: CloudMachine) = ask { signInHere(machine.key) }
             override fun start(machine: CloudMachine) = ask { startMachine(machine.key) }
+            override fun cancelStart() = ask { cancelStart() }
             override fun stop(machine: CloudMachine) = ask { stopMachine(machine.key) }
             override fun setSize(sizeId: String, diskGib: Long) = ask { setSize(sizeId, diskGib) }
             override fun resize(price: CloudPrice) = ask { resize(price.version) }
@@ -94,6 +97,7 @@ internal fun CloudMachinesScreen(viewModel: CloudMachinesViewModel, openKey: Str
         }
     }
     CloudMachinesFrame(ui, host, actions, links, onBack)
+    if (ui?.needsTiers == true) TiersOverAct(onNotNow = actions::cancelStart)
 }
 
 /** The page in its frame, drawn from state alone. */
