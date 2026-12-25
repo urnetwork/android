@@ -89,8 +89,35 @@ class MemoryTest : ScreenshotTest() {
         compose.onNodeWithText("Save").performClick()
         compose.runOnIdle { ui = held(row(2, "Use two tabs")).copy(canAct = false, actId = Sdk.SidecarMemoryActChange, actKey = "p1") }
         field.assertTextContains("Use spaces")
+        // the act is over before its failure is told
+        compose.runOnIdle { ui = held(row(2, "Use two tabs")) }
+        field.assertTextContains("Use spaces")
         compose.runOnIdle { ui = held(row(3, "Use spaces")) }
         field.assertDoesNotExist()
         assertEquals(listOf("p1:1:Use spaces", "p1:1:Use spaces", "p1:2:Use spaces"), asked)
+    }
+
+    // changed elsewhere while the person writes: they see it before they write over it
+    @Test
+    fun aChangeFromElsewhereIsSeenBeforeItIsWrittenOver() {
+        fun held(version: Long, text: String) = MemoryUi(
+            read = PageRead(kitShown("content", "", false)), enabled = true, canAct = true, counts = listOf(Sdk.SidecarMemoryPreference to 1),
+            window = KitWindow(
+                listOf(MemoryRow("p1", version, Sdk.SidecarMemoryPreference, text, why = "", how = "", passedCheck = "", ambiguous = false, timeMillis = 0, canChange = true)),
+                KitNewest.First,
+            ),
+        )
+        var ui by mutableStateOf(held(1, "Use tabs"))
+        compose.setContent { URNetworkTheme { MemoryFrame(ui, SidecarHostState.Online, object : MemoryActions {}, onBack = {}) } }
+        compose.onNodeWithText("Use tabs").performClick()
+        val field = compose.onNode(hasSetTextAction())
+        compose.runOnIdle { ui = held(2, "Use two tabs") }
+        field.assertTextContains("Use two tabs")
+        field.performTextReplacement("Use spaces")
+        compose.onNodeWithText("It changed since you opened it. This is how it is now.").assertDoesNotExist()
+        compose.runOnIdle { ui = held(3, "Use four tabs") }
+        field.assertTextContains("Use spaces")
+        compose.onNodeWithText("It changed since you opened it. This is how it is now.").assertExists()
+        assertTrue(compose.onAllNodesWithText("Use four tabs", substring = true).fetchSemanticsNodes().isNotEmpty())
     }
 }

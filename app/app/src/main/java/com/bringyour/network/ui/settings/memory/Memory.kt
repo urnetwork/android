@@ -251,22 +251,22 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
 @Composable
 private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, onDone: () -> Unit) {
     var typed by rememberSaveable(row.key) { mutableStateOf(row.text) }
-    // the text that the person began from
+    // the text that the person began from, or last saw beside their own
     var from by rememberSaveable(row.key) { mutableStateOf(row.text) }
-    // what they asked to save, null before that, and whether the controller took it up
+    // what they asked to save, null before that
     var asked by rememberSaveable(row.key) { mutableStateOf<String?>(null) }
-    var begun by rememberSaveable(row.key) { mutableStateOf(false) }
     val saving = asked != null && ui.actKey == row.key
     val failedId = if (asked != null && !saving && ui.failedKey == row.key) ui.failedId else ""
+    // their own words stay, and they see what they would write over
+    val elsewhere = !saving && row.text != from && typed != from && typed.trim() != row.text
+    val problemId = if (failedId.isEmpty() && elsewhere) Sdk.SidecarMemoryChanged else failedId
     val canAct = ui.canAct && !saving
-    LaunchedEffect(row, asked, saving, failedId) {
-        if (saving) begun = true
-        val kept = !saving && failedId.isEmpty() && (begun || row.text == asked?.trim())
-        if (asked != null && kept) {
+    LaunchedEffect(row, asked, saving) {
+        // the act's end alone says nothing: why it failed comes after it
+        if (!saving && row.text == asked?.trim()) {
             onDone()
-        } else if (row.text != from) {
-            // changed elsewhere: words of the person's own stay
-            if (typed == from) typed = row.text
+        } else if (row.text != from && typed == from) {
+            typed = row.text
             from = row.text
         }
     }
@@ -278,7 +278,7 @@ private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, on
                 KitButton(
                     KitAction(stringResource(R.string.save), enabled = canAct && typed.isNotBlank()) {
                         asked = typed
-                        begun = false
+                        from = row.text
                         actions.change(row.key, row.version, typed)
                     },
                     KitWeight.Primary,
@@ -299,8 +299,8 @@ private fun MemorySheet(row: MemoryRow, ui: MemoryUi, actions: MemoryActions, on
     ) {
         KitNote(stringResource(R.string.bot_run_untrusted_text))
         if (row.canChange) FormField(stringResource(R.string.amp_preference), typed, { typed = it }, maxLines = 8) else ReviewText(untrusted(row.text))
-        memoryProblem(failedId)?.let { KitNote(it) }
-        if (failedId == Sdk.SidecarMemoryChanged) ReviewText(untrusted(row.text))
+        memoryProblem(problemId)?.let { KitNote(it) }
+        if (problemId == Sdk.SidecarMemoryChanged) ReviewText(untrusted(row.text))
         listOf(row.why, row.how, row.passedCheck).filter { it.isNotEmpty() }.forEach { ReviewText(untrusted(it)) }
         if (row.ambiguous) KitNote(stringResource(R.string.amp_ambiguous))
     }
