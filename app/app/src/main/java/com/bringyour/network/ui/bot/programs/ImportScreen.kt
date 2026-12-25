@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -36,9 +37,14 @@ internal interface ImportActions {
     fun pick() = Unit
 }
 
-/** T17 in its frame, drawn from state alone: what the file holds, each agent on its own card, and Add. */
+/**
+ * T17 in its frame, drawn from state alone: what the file holds, each agent on
+ * its own card, and Add. [away] is the host's state while there is no
+ * controller to read the file: the page says that.
+ */
 @Composable
-internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Unit) {
+internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Unit, away: SidecarHostState? = null) {
+    if (away != null) return AwayFrame(stringResource(R.string.programs_import), away, onBack)
     val file = ui.file
     var picking by rememberSaveable { mutableStateOf("") }
     val text = ImportText(

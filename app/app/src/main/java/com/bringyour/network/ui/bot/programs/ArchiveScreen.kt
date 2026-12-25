@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAskedPage
@@ -79,9 +80,14 @@ internal interface ArchiveActions {
     fun back() = Unit
 }
 
-/** T15 and T16 in their frame, drawn from state alone. Each step replaces the one before it on the same page. */
+/**
+ * T15 and T16 in their frame, drawn from state alone. Each step replaces the
+ * one before it on the same page. [away] is the host's state while there is no
+ * controller to choose anything with: the page says that, and offers nothing.
+ */
 @Composable
-internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActions, onBack: () -> Unit) {
+internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActions, onBack: () -> Unit, away: SidecarHostState? = null) {
+    if (away != null) return AwayFrame(stringResource(if (sharing) R.string.share else R.string.programs_export), away, onBack)
     val title = stringResource(if (sharing) R.string.share else R.string.programs_export)
     val text = archiveText()
     var edited by rememberSaveable { mutableStateOf("") }

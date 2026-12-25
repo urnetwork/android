@@ -301,7 +301,8 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
     )
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val ui = page.shown() ?: ArchiveUi()
+    val shown = page.shown()
+    val ui = shown ?: ArchiveUi()
     // the review whose file is being placed: a pick for another one writes nothing
     var exporting by rememberSaveable { mutableLongStateOf(0) }
     var file by remember { mutableStateOf<ProgramFile?>(null) }
@@ -355,7 +356,7 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
             override fun back() { controller?.back() }
         }
     }
-    ArchiveFrame(ui, sharing, actions, routes::back)
+    ArchiveFrame(ui, sharing, actions, routes::back, away = pages.host().takeIf { shown == null })
 }
 
 /** A link handed to the system's sheet, whose choice is the person's. */
@@ -408,7 +409,8 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
             override fun pick() { choose() }
         }
     }
-    val ui = page.shown() ?: ImportUi()
+    val shown = page.shown()
+    val ui = shown ?: ImportUi()
     if (ui.packSha256.isNotEmpty()) {
         // a skill or a pack of them: the same bytes, reviewed as an import (T56)
         SkillGetPane(
@@ -419,7 +421,7 @@ internal fun ImportPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
         ) { sidecar, api -> sidecar.openSkillFileViewController(api, picked.path, ui.packSha256) }
         return
     }
-    ImportFrame(ui, actions, routes::back)
+    ImportFrame(ui, actions, routes::back, away = pages.host().takeIf { shown == null })
 }
 
 /** T50, T51, and T14's update and drafts of a template it was installed from. */
