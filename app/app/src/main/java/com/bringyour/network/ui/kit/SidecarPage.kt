@@ -398,6 +398,12 @@ internal val LocalRestoreExport = compositionLocalOf<(() -> Unit)?> { null }
 /** Opens the page with the ways back for a device that lost its keys. Null outside the main screen. */
 internal val LocalLostKeys = compositionLocalOf<(() -> Unit)?> { null }
 
+/**
+ * Opens the Team's page, which sells its plan. What is asked where it is needed answers null for a person who
+ * can't buy it. Null outside the main screen.
+ */
+internal val LocalTeamPlan = compositionLocalOf<(@Composable () -> (() -> Unit)?)?> { null }
+
 private fun SidecarHostState.lostItsKeys(): Boolean =
     this is SidecarHostState.Unenrolled && reason == SidecarHostState.CORE_REASON_KEYSTORE_LOST
 
@@ -425,6 +431,10 @@ internal fun pageHostLine(host: SidecarHostState): String {
 /** What a person can do under [pageHostLine]. A new sign-in asks first, since the app signs them out for it. */
 @Composable
 internal fun pageHostAction(host: SidecarHostState): KitAction? {
+    // trying again is for whoever waits until somebody else has bought it
+    if (host is SidecarHostState.Unavailable && host.teamUnpaid) {
+        LocalTeamPlan.current?.invoke()?.let { return KitAction(stringResource(R.string.team_plan_buy), onClick = it) }
+    }
     host.retry()?.let { return KitAction(stringResource(R.string.retry), onClick = it) }
     if (host is SidecarHostState.SetUp && !host.asked) {
         return LocalSetUp.current?.let { KitAction(stringResource(R.string.set_up_action), onClick = it) }

@@ -104,6 +104,8 @@ internal fun TeamPlanPage(
     onSupport: () -> Unit,
     // the plan or its seats are others now
     onChanged: () -> Unit,
+    // the Team has its plan
+    onPlanOn: () -> Unit,
     onBack: () -> Unit,
 ) {
     val viewModel = hiltViewModel<TeamPlanViewModel>()
@@ -142,6 +144,8 @@ internal fun TeamPlanPage(
         if (bought) balance.refreshSubscriptionBalance()
         if (bought || changed) onChanged()
     }
+    val planOn = ui?.planOn == true
+    LaunchedEffect(planOn) { if (planOn) onPlanOn() }
     val openSupport by rememberUpdatedState(onSupport)
     val actions = remember(viewModel) {
         object : TeamPlanActions {

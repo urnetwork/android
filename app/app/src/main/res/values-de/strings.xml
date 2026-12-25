@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Mit deiner Zustimmung wird dieser Push einmal an den Git-Server gesendet.</string>
     <string name="approval_note_does_push_again">Diese Sitzung hat schon einmal um genau diesen Push gebeten.</string>
     <string name="approval_note_does_raise_budget">Danach kann bis zum neuen Budget ausgegeben werden.</string>
+    <string name="approval_note_does_recover_ask">Jemand hat den Wiederherstellungscode dieser Person benutzt. Frag sie auf einem anderen Weg, ob sie es war.</string>
+    <string name="approval_note_does_recover_cosign">Das neue Gerät bekommt Zugang, sobald drei Tage vergangen sind und genug Administratoren signiert haben, wenn kein Inhaber und kein anderes Gerät dieser Person es stoppt.</string>
+    <string name="approval_note_does_recover_from">Das Gerät kann frühestens zu diesem Zeitpunkt Zugang bekommen: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Jemand hat deinen Wiederherstellungscode benutzt. Wenn du es nicht warst, muss die Wiederherstellung gestoppt werden, bevor das Gerät Zugang bekommt.</string>
     <string name="approval_note_does_recover_owner">Das neue Gerät bekommt drei Tage nach dem Start der Wiederherstellung Zugang, wenn kein Inhaber und kein anderes Gerät dieser Person sie stoppt.</string>
     <string name="approval_note_does_recover_signed">Das neue Gerät bekommt Zugang, sobald drei Tage vergangen sind und genug Administratoren signiert haben, wenn kein Inhaber oder Administrator es stoppt.</string>
     <string name="approval_note_does_replace_commits">Dieser Push ersetzt Commits, die der Git-Server jetzt hat.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">Dieses Gerät wird erneut angemeldet…</string>
     <string name="sidecar_state_starting">Wird gestartet…</string>
     <string name="sidecar_state_store_failed">Einiges, was dieses Gerät gespeichert hat, kann nicht gelesen werden. Neuer Versuch…</string>
+    <string name="sidecar_state_team_unpaid">Dieses Team ist noch nicht bezahlt. Sobald es einen Team-Tarif hat, kannst du dieses Gerät einrichten.</string>
     <string name="sidecar_state_unavailable">Gerade nicht verfügbar</string>
     <string name="sidecar_state_unenrolled">Auf diesem Gerät nicht eingerichtet</string>
     <string name="sidecar_thread_link_denied">Dieses Gerät darf keine Sitzungen auf %1$s öffnen.</string>

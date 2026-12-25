@@ -546,6 +546,10 @@
     <string name="approval_note_does_push">Approving sends this push to the git host, once.</string>
     <string name="approval_note_does_push_again">This session has asked for this same push before.</string>
     <string name="approval_note_does_raise_budget">Up to the new budget can be spent after this.</string>
+    <string name="approval_note_does_recover_ask">Somebody used this person’s recovery code. Ask them in another way whether it was them.</string>
+    <string name="approval_note_does_recover_cosign">The new device gets in once three days have passed and enough admins have signed, unless an Owner or another device of this person stops it.</string>
+    <string name="approval_note_does_recover_from">The device can get in from %1$s.</string>
+    <string name="approval_note_does_recover_mine">Somebody used your recovery code. If it wasn’t you, it has to be stopped before the device gets in.</string>
     <string name="approval_note_does_recover_owner">The new device gets in three days after the recovery started, unless an Owner or another device of this person stops it.</string>
     <string name="approval_note_does_recover_signed">The new device gets in once three days have passed and enough admins have signed, unless an Owner or an admin stops it.</string>
     <string name="approval_note_does_replace_commits">This push replaces commits that the git host has now.</string>
@@ -4874,6 +4878,7 @@
     <string name="sidecar_state_signing_in_again">Signing this device in again…</string>
     <string name="sidecar_state_starting">Starting…</string>
     <string name="sidecar_state_store_failed">Some of what this device saved can’t be read. Trying again…</string>
+    <string name="sidecar_state_team_unpaid">This team isn’t paid for yet. Once it has a Team plan, you can set up this device.</string>
     <string name="sidecar_state_unavailable">Not available right now</string>
     <string name="sidecar_state_unenrolled">Not set up on this device</string>
     <string name="sidecar_thread_link_denied">This device may not open sessions on %1$s.</string>

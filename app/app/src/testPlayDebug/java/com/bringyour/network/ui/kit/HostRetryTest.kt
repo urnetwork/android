@@ -52,6 +52,31 @@ class HostRetryTest : ScreenshotTest() {
         }
     }
 
+    /** Whoever may buy the Team's plan is led to it, and anybody else tries again. */
+    @Test
+    fun anUnpaidTeamLeadsWhoeverMayBuyToItsPlan() {
+        var opened = 0
+        var tried = 0
+        var way: (() -> Unit)? by mutableStateOf(null)
+        val host = SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_TEAM_UNPAID, retry = { tried += 1 })
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalTeamPlan provides { way }) {
+                    val read = pageReadOf(host)
+                    val words = pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read.")
+                    KitColumn { read(read.shown, words, onRetry = {}) {} }
+                }
+            }
+        }
+        compose.onNodeWithText("This team isn’t paid for yet. Once it has a Team plan, you can set up this device.").assertExists()
+        compose.onNodeWithText("Retry").performClick()
+        compose.runOnIdle { assertEquals(1 to 0, tried to opened) }
+        compose.runOnIdle { way = { opened += 1 } }
+        compose.onAllNodes(hasClickAction()).assertCountEquals(1)
+        compose.onNodeWithText("Buy the Team plan").performClick()
+        compose.runOnIdle { assertEquals(1 to 1, tried to opened) }
+    }
+
     /** A device that lost its keys leads to the ways back, where the main screen has that page. */
     @Test
     fun lostKeysLeadToTheirPage() {

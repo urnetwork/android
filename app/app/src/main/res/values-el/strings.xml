@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Με την έγκριση αυτό το push στέλνεται μία φορά στον διακομιστή Git.</string>
     <string name="approval_note_does_push_again">Αυτή η συνεδρία έχει ζητήσει ξανά ακριβώς αυτό το push.</string>
     <string name="approval_note_does_raise_budget">Μετά από αυτό μπορεί να ξοδευτεί έως τον νέο προϋπολογισμό.</string>
+    <string name="approval_note_does_recover_ask">Κάποιος χρησιμοποίησε τον κωδικό ανάκτησης αυτού του ατόμου. Ρωτήστε το με άλλον τρόπο αν ήταν εκείνο.</string>
+    <string name="approval_note_does_recover_cosign">Η νέα συσκευή αποκτά πρόσβαση όταν περάσουν τρεις ημέρες και υπογράψουν αρκετοί διαχειριστές, εκτός αν το σταματήσει ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
+    <string name="approval_note_does_recover_from">Η συσκευή μπορεί να αποκτήσει πρόσβαση από: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Κάποιος χρησιμοποίησε τον κωδικό ανάκτησής σας. Αν δεν ήσασταν εσείς, η ανάκτηση πρέπει να σταματήσει πριν αποκτήσει πρόσβαση η συσκευή.</string>
     <string name="approval_note_does_recover_owner">Η νέα συσκευή αποκτά πρόσβαση τρεις ημέρες μετά την έναρξη της ανάκτησης, εκτός αν τη σταματήσει ένας ιδιοκτήτης ή άλλη συσκευή αυτού του ατόμου.</string>
     <string name="approval_note_does_recover_signed">Η νέα συσκευή αποκτά πρόσβαση όταν περάσουν τρεις ημέρες και υπογράψουν αρκετοί διαχειριστές, εκτός αν το σταματήσει ένας ιδιοκτήτης ή διαχειριστής.</string>
     <string name="approval_note_does_replace_commits">Αυτό το push αντικαθιστά commits που έχει τώρα ο διακομιστής Git.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">Επανασύνδεση αυτής της συσκευής…</string>
     <string name="sidecar_state_starting">Εκκίνηση…</string>
     <string name="sidecar_state_store_failed">Κάποια από όσα αποθήκευσε αυτή η συσκευή δεν μπορούν να διαβαστούν. Νέα προσπάθεια…</string>
+    <string name="sidecar_state_team_unpaid">Αυτή η ομάδα δεν έχει πληρωθεί ακόμη. Μόλις αποκτήσει το πρόγραμμα Team, μπορείτε να ρυθμίσετε αυτή τη συσκευή.</string>
     <string name="sidecar_state_unavailable">Δεν είναι διαθέσιμο αυτή τη στιγμή</string>
     <string name="sidecar_state_unenrolled">Δεν έχει ρυθμιστεί σε αυτή τη συσκευή</string>
     <string name="sidecar_thread_link_denied">Αυτή η συσκευή δεν επιτρέπεται να ανοίγει συνεδρίες στη συσκευή %1$s.</string>

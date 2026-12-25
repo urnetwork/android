@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">الموافقة ترسل هذا الدفع إلى خادم Git مرة واحدة.</string>
     <string name="approval_note_does_push_again">سبق أن طلبت هذه الجلسة هذا الدفع نفسه.</string>
     <string name="approval_note_does_raise_budget">بعد ذلك يمكن إنفاق ما يصل إلى الميزانية الجديدة.</string>
+    <string name="approval_note_does_recover_ask">استخدم شخص ما رمز الاسترداد الخاص بهذا الشخص. اسأله بطريقة أخرى عمّا إذا كان هو من فعل ذلك.</string>
+    <string name="approval_note_does_recover_cosign">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
+    <string name="approval_note_does_recover_from">يمكن للجهاز الحصول على الوصول بدءًا من %1$s.</string>
+    <string name="approval_note_does_recover_mine">استخدم شخص ما رمز الاسترداد الخاص بك. إذا لم تكن أنت، فيجب إيقاف ذلك قبل أن يحصل الجهاز على الوصول.</string>
     <string name="approval_note_does_recover_owner">يحصل الجهاز الجديد على الوصول بعد ثلاثة أيام من بدء الاسترداد، ما لم يوقفه أحد المالكين أو جهاز آخر لهذا الشخص.</string>
     <string name="approval_note_does_recover_signed">يحصل الجهاز الجديد على الوصول بعد مرور ثلاثة أيام وتوقيع عدد كافٍ من المشرفين، ما لم يوقفه أحد المالكين أو المشرفين.</string>
     <string name="approval_note_does_replace_commits">يستبدل هذا الدفع إيداعات موجودة الآن على خادم Git.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">جارٍ تسجيل دخول هذا الجهاز من جديد…</string>
     <string name="sidecar_state_starting">جارٍ البدء…</string>
     <string name="sidecar_state_store_failed">تعذّرت قراءة بعض ما حفظه هذا الجهاز. جارٍ المحاولة مرة أخرى…</string>
+    <string name="sidecar_state_team_unpaid">لم يُدفع ثمن هذا الفريق بعد. بعد شراء خطة Team يمكنك إعداد هذا الجهاز.</string>
     <string name="sidecar_state_unavailable">غير متاح حاليًا</string>
     <string name="sidecar_state_unenrolled">غير مُعدّ على هذا الجهاز</string>
     <string name="sidecar_thread_link_denied">لا يُسمح لهذا الجهاز بفتح الجلسات على %1$s.</string>

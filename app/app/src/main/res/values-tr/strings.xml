@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Onaylarsan bu push Git sunucusuna bir kez gönderilir.</string>
     <string name="approval_note_does_push_again">Bu oturum tam olarak bu push’u daha önce de istedi.</string>
     <string name="approval_note_does_raise_budget">Bundan sonra yeni bütçeye kadar harcama yapılabilir.</string>
+    <string name="approval_note_does_recover_ask">Biri bu kişinin kurtarma kodunu kullandı. Bunu kendisinin yapıp yapmadığını ona başka bir yoldan sor.</string>
+    <string name="approval_note_does_recover_cosign">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
+    <string name="approval_note_does_recover_from">Cihazın erişim kazanabileceği en erken zaman: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Biri kurtarma kodunu kullandı. Bu sen değilsen kurtarmanın, cihaz erişim kazanmadan önce durdurulması gerekir.</string>
     <string name="approval_note_does_recover_owner">Bir sahip veya bu kişinin başka bir cihazı durdurmazsa yeni cihaz, kurtarma başladıktan üç gün sonra erişim kazanır.</string>
     <string name="approval_note_does_recover_signed">Bir sahip veya yönetici durdurmazsa yeni cihaz, üç gün geçip yeterli sayıda yönetici imzaladığında erişim kazanır.</string>
     <string name="approval_note_does_replace_commits">Bu push, Git sunucusunda şu anda bulunan commit’leri değiştirir.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">Bu cihazda yeniden giriş yapılıyor…</string>
     <string name="sidecar_state_starting">Başlatılıyor…</string>
     <string name="sidecar_state_store_failed">Bu cihazın kaydettiklerinin bir kısmı okunamıyor. Yeniden deneniyor…</string>
+    <string name="sidecar_state_team_unpaid">Bu takımın ödemesi henüz yapılmadı. Team planı alındığında bu cihazı kurabilirsiniz.</string>
     <string name="sidecar_state_unavailable">Şu anda kullanılamıyor</string>
     <string name="sidecar_state_unenrolled">Bu cihazda kurulmadı</string>
     <string name="sidecar_thread_link_denied">Bu cihazın %1$s cihazında oturum açmasına izin verilmiyor.</string>

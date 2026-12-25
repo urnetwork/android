@@ -25,6 +25,7 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
@@ -300,7 +301,7 @@ internal fun TeamRightsFrame(ui: TeamOwnRoleUi?, host: SidecarHostState, actions
                     )
                 }
                 title(holders, key = "title:holders")
-                if (kitTier(ui.holders.size) == KitTier.Large) block("holders:search") { TeamSearch(query, search) { query = it } }
+                if (kitTier(ui.holders.size) == KitTier.Large) block("holders:search") { KitListSearch(query, search) { query = it } }
                 if (shown.isEmpty()) block("holders:none") { KitMessage(if (ui.holders.isEmpty()) nobody else noMatch, inCard = true) }
                 rows(shown, key = { "holder:" + it.memberId }) { holder -> TeamRightHolderRow(holder, actions) }
             }

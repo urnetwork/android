@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">承認すると、このプッシュがGitサーバーに一度だけ送信されます。</string>
     <string name="approval_note_does_push_again">このセッションは、まったく同じプッシュを以前にも求めています。</string>
     <string name="approval_note_does_raise_budget">承認後は、新しい予算まで使えるようになります。</string>
+    <string name="approval_note_does_recover_ask">だれかがこの人の復元コードを使いました。本人が使ったのかどうか、別の方法で本人に確認してください。</string>
+    <string name="approval_note_does_recover_cosign">オーナーまたはこの人の別のデバイスが止めないかぎり、3日が過ぎ、必要な数の管理者が署名すると、新しいデバイスがアクセスできるようになります。</string>
+    <string name="approval_note_does_recover_from">デバイスがアクセスできるようになるのは、早くて %1$s です。</string>
+    <string name="approval_note_does_recover_mine">だれかがあなたの復元コードを使いました。心当たりがない場合は、デバイスがアクセスできるようになる前に復元を止める必要があります。</string>
     <string name="approval_note_does_recover_owner">オーナーまたはこの人の別のデバイスが止めないかぎり、復元の開始から3日後に新しいデバイスがアクセスできるようになります。</string>
     <string name="approval_note_does_recover_signed">オーナーまたは管理者が止めないかぎり、3日が過ぎ、必要な数の管理者が署名すると、新しいデバイスがアクセスできるようになります。</string>
     <string name="approval_note_does_replace_commits">このプッシュは、Gitサーバーに今あるコミットを置き換えます。</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">このデバイスで再度サインインしています…</string>
     <string name="sidecar_state_starting">起動中…</string>
     <string name="sidecar_state_store_failed">このデバイスに保存されたデータの一部を読み取れません。再試行しています…</string>
+    <string name="sidecar_state_team_unpaid">このチームはまだ支払われていません。Team プランを購入すると、このデバイスを設定できます。</string>
     <string name="sidecar_state_unavailable">現在は利用できません</string>
     <string name="sidecar_state_unenrolled">このデバイスでは設定されていません</string>
     <string name="sidecar_thread_link_denied">このデバイスには %1$s のセッションを開く権限がありません。</string>

@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">เมื่ออนุมัติ การพุชนี้จะถูกส่งไปยังเซิร์ฟเวอร์ Git หนึ่งครั้ง</string>
     <string name="approval_note_does_push_again">เซสชันนี้เคยขอการพุชเดียวกันนี้มาก่อน</string>
     <string name="approval_note_does_raise_budget">หลังจากนี้จะใช้จ่ายได้ถึงงบประมาณใหม่</string>
+    <string name="approval_note_does_recover_ask">มีคนใช้รหัสกู้คืนของบุคคลนี้ โปรดถามเจ้าตัวด้วยวิธีอื่นว่าเป็นเขาเองหรือไม่</string>
+    <string name="approval_note_does_recover_cosign">อุปกรณ์ใหม่จะเข้าถึงได้เมื่อครบสามวันและมีผู้ดูแลระบบลงนามเพียงพอ เว้นแต่เจ้าของหรืออุปกรณ์อื่นของบุคคลนี้จะหยุดไว้</string>
+    <string name="approval_note_does_recover_from">อุปกรณ์จะเข้าถึงได้ตั้งแต่ %1$s</string>
+    <string name="approval_note_does_recover_mine">มีคนใช้รหัสกู้คืนของคุณ หากไม่ใช่คุณ ต้องหยุดการกู้คืนก่อนที่อุปกรณ์จะเข้าถึงได้</string>
     <string name="approval_note_does_recover_owner">อุปกรณ์ใหม่จะเข้าถึงได้สามวันหลังเริ่มการกู้คืน เว้นแต่เจ้าของหรืออุปกรณ์อื่นของบุคคลนี้จะหยุดไว้</string>
     <string name="approval_note_does_recover_signed">อุปกรณ์ใหม่จะเข้าถึงได้เมื่อครบสามวันและมีผู้ดูแลระบบลงนามเพียงพอ เว้นแต่เจ้าของหรือผู้ดูแลระบบจะหยุดไว้</string>
     <string name="approval_note_does_replace_commits">การพุชนี้แทนที่คอมมิตที่เซิร์ฟเวอร์ Git มีอยู่ตอนนี้</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">กำลังลงชื่อเข้าใช้อุปกรณ์นี้อีกครั้ง…</string>
     <string name="sidecar_state_starting">กำลังเริ่ม…</string>
     <string name="sidecar_state_store_failed">อ่านข้อมูลบางส่วนที่อุปกรณ์นี้บันทึกไว้ไม่ได้ กำลังลองอีกครั้ง…</string>
+    <string name="sidecar_state_team_unpaid">ทีมนี้ยังไม่ได้ชำระเงิน เมื่อมีแพ็กเกจ Team แล้ว คุณจะตั้งค่าอุปกรณ์นี้ได้</string>
     <string name="sidecar_state_unavailable">ไม่พร้อมใช้งานในขณะนี้</string>
     <string name="sidecar_state_unenrolled">ยังไม่ได้ตั้งค่าในอุปกรณ์นี้</string>
     <string name="sidecar_thread_link_denied">อุปกรณ์นี้ไม่ได้รับอนุญาตให้เปิดเซสชันบน %1$s</string>

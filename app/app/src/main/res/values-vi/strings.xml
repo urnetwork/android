@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Nếu bạn duyệt, lần push này được gửi đến máy chủ Git một lần.</string>
     <string name="approval_note_does_push_again">Phiên này từng xin đúng lần push này.</string>
     <string name="approval_note_does_raise_budget">Sau đó có thể chi tiêu đến mức ngân sách mới.</string>
+    <string name="approval_note_does_recover_ask">Ai đó đã dùng mã khôi phục của người này. Hãy hỏi họ bằng cách khác xem có phải chính họ không.</string>
+    <string name="approval_note_does_recover_cosign">Thiết bị mới có quyền truy cập khi đã qua ba ngày và đủ số quản trị viên đã ký, trừ khi một Chủ sở hữu hoặc thiết bị khác của người này dừng việc đó.</string>
+    <string name="approval_note_does_recover_from">Thiết bị có thể có quyền truy cập từ %1$s.</string>
+    <string name="approval_note_does_recover_mine">Ai đó đã dùng mã khôi phục của bạn. Nếu không phải bạn, việc khôi phục phải được dừng trước khi thiết bị có quyền truy cập.</string>
     <string name="approval_note_does_recover_owner">Thiết bị mới có quyền truy cập ba ngày sau khi bắt đầu khôi phục, trừ khi một Chủ sở hữu hoặc thiết bị khác của người này dừng việc đó.</string>
     <string name="approval_note_does_recover_signed">Thiết bị mới có quyền truy cập khi đã qua ba ngày và đủ số quản trị viên đã ký, trừ khi một Chủ sở hữu hoặc quản trị viên dừng việc đó.</string>
     <string name="approval_note_does_replace_commits">Lần push này thay thế các commit mà máy chủ Git đang có.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">Đang đăng nhập lại thiết bị này…</string>
     <string name="sidecar_state_starting">Đang khởi động…</string>
     <string name="sidecar_state_store_failed">Không đọc được một phần dữ liệu thiết bị này đã lưu. Đang thử lại…</string>
+    <string name="sidecar_state_team_unpaid">Nhóm này chưa được thanh toán. Khi nhóm có gói Team, bạn có thể thiết lập thiết bị này.</string>
     <string name="sidecar_state_unavailable">Hiện không khả dụng</string>
     <string name="sidecar_state_unenrolled">Chưa được thiết lập trên thiết bị này</string>
     <string name="sidecar_thread_link_denied">Thiết bị này không được phép mở phiên trên %1$s.</string>

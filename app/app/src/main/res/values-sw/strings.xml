@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Ukiidhinisha, push hii inatumwa kwa seva ya Git mara moja.</string>
     <string name="approval_note_does_push_again">Kipindi hiki kiliwahi kuomba push hii hii.</string>
     <string name="approval_note_does_raise_budget">Baada ya hapo, matumizi yanaweza kufikia bajeti mpya.</string>
+    <string name="approval_note_does_recover_ask">Mtu fulani ametumia msimbo wa urejeshaji wa mtu huyu. Muulize kwa njia nyingine kama ni yeye.</string>
+    <string name="approval_note_does_recover_cosign">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au kifaa kingine cha mtu huyu kisimamishe.</string>
+    <string name="approval_note_does_recover_from">Kifaa kinaweza kupata ufikiaji kuanzia %1$s.</string>
+    <string name="approval_note_does_recover_mine">Mtu fulani ametumia msimbo wako wa urejeshaji. Ikiwa si wewe, urejeshaji lazima usimamishwe kabla kifaa hakijapata ufikiaji.</string>
     <string name="approval_note_does_recover_owner">Kifaa kipya kinapata ufikiaji siku tatu baada ya urejeshaji kuanza, isipokuwa mmiliki au kifaa kingine cha mtu huyu kiusimamishe.</string>
     <string name="approval_note_does_recover_signed">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au msimamizi asimamishe.</string>
     <string name="approval_note_does_replace_commits">Push hii inabadilisha commit ambazo seva ya Git inazo sasa.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">Inaingia tena kwenye kifaa hiki…</string>
     <string name="sidecar_state_starting">Inaanza…</string>
     <string name="sidecar_state_store_failed">Baadhi ya vitu ambavyo kifaa hiki kilihifadhi haviwezi kusomwa. Inajaribu tena…</string>
+    <string name="sidecar_state_team_unpaid">Timu hii bado haijalipiwa. Ikishakuwa na mpango wa Team, unaweza kuweka kifaa hiki.</string>
     <string name="sidecar_state_unavailable">Haipatikani kwa sasa</string>
     <string name="sidecar_state_unenrolled">Haijawekwa kwenye kifaa hiki</string>
     <string name="sidecar_thread_link_denied">Kifaa hiki hakiruhusiwi kufungua vipindi kwenye %1$s.</string>

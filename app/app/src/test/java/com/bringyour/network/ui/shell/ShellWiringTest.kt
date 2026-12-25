@@ -211,6 +211,7 @@ class ShellWiringTest {
             assertTrue(page.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         }
         assertTrue(host.contains("LocalLostKeys provides lostKeys"))
+        assertTrue(host.contains("LocalTeamPlan provides teamPlan"))
     }
 
     // signing out leaves the network first; a sign-in that ended by itself deletes nothing (D-UI-151, D-UI-76)

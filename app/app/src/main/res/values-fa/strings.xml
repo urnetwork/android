@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">با تأیید، این push یک بار به سرور Git فرستاده می‌شود.</string>
     <string name="approval_note_does_push_again">این نشست پیش‌تر هم دقیقاً همین push را خواسته است.</string>
     <string name="approval_note_does_raise_budget">پس از این می‌توان تا سقف بودجهٔ جدید خرج کرد.</string>
+    <string name="approval_note_does_recover_ask">کسی از کد بازیابی این شخص استفاده کرده است. از راه دیگری از خودش بپرسید که آیا کار او بوده است.</string>
+    <string name="approval_note_does_recover_cosign">دستگاه جدید وقتی دسترسی پیدا می‌کند که سه روز گذشته باشد و مدیران کافی امضا کرده باشند، مگر اینکه یک مالک یا دستگاه دیگری از همین شخص جلوی آن را بگیرد.</string>
+    <string name="approval_note_does_recover_from">دستگاه از این زمان می‌تواند دسترسی پیدا کند: %1$s.</string>
+    <string name="approval_note_does_recover_mine">کسی از کد بازیابی شما استفاده کرده است. اگر شما نبوده‌اید، باید پیش از آنکه دستگاه دسترسی پیدا کند جلوی آن گرفته شود.</string>
     <string name="approval_note_does_recover_owner">دستگاه جدید سه روز پس از آغاز بازیابی دسترسی پیدا می‌کند، مگر اینکه یک مالک یا دستگاه دیگری از همین شخص جلوی آن را بگیرد.</string>
     <string name="approval_note_does_recover_signed">دستگاه جدید وقتی دسترسی پیدا می‌کند که سه روز گذشته باشد و مدیران کافی امضا کرده باشند، مگر اینکه یک مالک یا مدیر جلوی آن را بگیرد.</string>
     <string name="approval_note_does_replace_commits">این push کامیت‌هایی را که اکنون روی سرور Git هستند جایگزین می‌کند.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">در حال ورود دوباره این دستگاه…</string>
     <string name="sidecar_state_starting">در حال راه‌اندازی…</string>
     <string name="sidecar_state_store_failed">بخشی از آنچه این دستگاه ذخیره کرده خوانده نمی‌شود. در حال تلاش دوباره…</string>
+    <string name="sidecar_state_team_unpaid">هزینهٔ این تیم هنوز پرداخت نشده است. وقتی طرح Team داشته باشد، می‌توانید این دستگاه را راه‌اندازی کنید.</string>
     <string name="sidecar_state_unavailable">در حال حاضر در دسترس نیست</string>
     <string name="sidecar_state_unenrolled">در این دستگاه پیکربندی نشده است</string>
     <string name="sidecar_thread_link_denied">این دستگاه اجازهٔ باز کردن نشست‌ها در %1$s را ندارد.</string>

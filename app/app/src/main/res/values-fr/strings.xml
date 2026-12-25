@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">En approuvant, ce push est envoyé une fois au serveur Git.</string>
     <string name="approval_note_does_push_again">Cette session a déjà demandé exactement ce push.</string>
     <string name="approval_note_does_raise_budget">Ensuite, il sera possible de dépenser jusqu’au nouveau budget.</string>
+    <string name="approval_note_does_recover_ask">Quelqu’un a utilisé le code de récupération de cette personne. Demandez-lui par un autre moyen si c’était bien elle.</string>
+    <string name="approval_note_does_recover_cosign">Le nouvel appareil aura accès une fois trois jours passés et assez de signatures d’administrateurs réunies, sauf si un propriétaire ou un autre appareil de cette personne l’arrête.</string>
+    <string name="approval_note_does_recover_from">L’appareil pourra avoir accès à partir de : %1$s.</string>
+    <string name="approval_note_does_recover_mine">Quelqu’un a utilisé votre code de récupération. Si ce n’était pas vous, il faut arrêter la récupération avant que l’appareil ait accès.</string>
     <string name="approval_note_does_recover_owner">Le nouvel appareil aura accès trois jours après le début de la récupération, sauf si un propriétaire ou un autre appareil de cette personne l’arrête.</string>
     <string name="approval_note_does_recover_signed">Le nouvel appareil aura accès une fois trois jours passés et assez de signatures d’administrateurs réunies, sauf si un propriétaire ou un administrateur l’arrête.</string>
     <string name="approval_note_does_replace_commits">Ce push remplace des commits que le serveur Git a actuellement.</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">Reconnexion de cet appareil…</string>
     <string name="sidecar_state_starting">Démarrage…</string>
     <string name="sidecar_state_store_failed">Une partie de ce que cet appareil a enregistré est illisible. Nouvelle tentative…</string>
+    <string name="sidecar_state_team_unpaid">Cette équipe n’est pas encore payée. Dès qu’elle aura un forfait Team, vous pourrez configurer cet appareil.</string>
     <string name="sidecar_state_unavailable">Indisponible pour le moment</string>
     <string name="sidecar_state_unenrolled">Non configuré sur cet appareil</string>
     <string name="sidecar_thread_link_denied">Cet appareil n’est pas autorisé à ouvrir des sessions sur %1$s.</string>

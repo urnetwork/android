@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">批准后，此推送会向 Git 服务器发送一次。</string>
     <string name="approval_note_does_push_again">此会话之前请求过完全相同的推送。</string>
     <string name="approval_note_does_raise_budget">之后最多可以花到新的预算。</string>
+    <string name="approval_note_does_recover_ask">有人使用了此人的恢复码。请通过其他方式向其本人确认是否是本人所为。</string>
+    <string name="approval_note_does_recover_cosign">除非所有者或此人的另一台设备将其停止，否则在三天过后并且有足够的管理员签名时，新设备将获得访问权限。</string>
+    <string name="approval_note_does_recover_from">该设备最早可在以下时间获得访问权限：%1$s。</string>
+    <string name="approval_note_does_recover_mine">有人使用了你的恢复码。如果不是你本人，必须在该设备获得访问权限之前停止恢复。</string>
     <string name="approval_note_does_recover_owner">除非所有者或此人的另一台设备将其停止，否则新设备将在恢复开始三天后获得访问权限。</string>
     <string name="approval_note_does_recover_signed">除非所有者或管理员将其停止，否则在三天过后并且有足够的管理员签名时，新设备将获得访问权限。</string>
     <string name="approval_note_does_replace_commits">此推送会替换 Git 服务器上现有的提交。</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">正在重新登录此设备…</string>
     <string name="sidecar_state_starting">正在启动…</string>
     <string name="sidecar_state_store_failed">此设备保存的部分数据无法读取。正在重试…</string>
+    <string name="sidecar_state_team_unpaid">此团队尚未付款。拥有 Team 套餐后，你就可以设置此设备。</string>
     <string name="sidecar_state_unavailable">暂时不可用</string>
     <string name="sidecar_state_unenrolled">尚未在此设备上设置</string>
     <string name="sidecar_thread_link_denied">此设备无权打开 %1$s 上的会话。</string>

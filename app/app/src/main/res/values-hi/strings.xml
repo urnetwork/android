@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">मंज़ूरी देने पर यह push एक बार Git सर्वर को भेजा जाता है।</string>
     <string name="approval_note_does_push_again">यह सत्र ठीक यही push पहले भी माँग चुका है।</string>
     <string name="approval_note_does_raise_budget">इसके बाद नए बजट तक खर्च किया जा सकता है।</string>
+    <string name="approval_note_does_recover_ask">किसी ने इस व्यक्ति के रिकवरी कोड का इस्तेमाल किया है। किसी दूसरे तरीके से उनसे पूछें कि क्या वह वही थे।</string>
+    <string name="approval_note_does_recover_cosign">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
+    <string name="approval_note_does_recover_from">डिवाइस को इस समय से एक्सेस मिल सकता है: %1$s।</string>
+    <string name="approval_note_does_recover_mine">किसी ने आपके रिकवरी कोड का इस्तेमाल किया है। अगर वह आप नहीं थे, तो डिवाइस को एक्सेस मिलने से पहले रिकवरी को रोकना होगा।</string>
     <string name="approval_note_does_recover_owner">रिकवरी शुरू होने के तीन दिन बाद नए डिवाइस को एक्सेस मिल जाता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
     <string name="approval_note_does_recover_signed">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या व्यवस्थापक इसे न रोके।</string>
     <string name="approval_note_does_replace_commits">यह push उन कमिट को बदल देता है जो अभी Git सर्वर पर हैं।</string>
@@ -4814,6 +4818,7 @@
     <string name="sidecar_state_signing_in_again">यह डिवाइस फिर से साइन इन हो रहा है…</string>
     <string name="sidecar_state_starting">शुरू हो रहा है…</string>
     <string name="sidecar_state_store_failed">इस डिवाइस ने जो सहेजा है उसका कुछ हिस्सा पढ़ा नहीं जा सकता। फिर से कोशिश की जा रही है…</string>
+    <string name="sidecar_state_team_unpaid">इस टीम का भुगतान अभी नहीं हुआ है। Team प्लान मिलने के बाद आप यह डिवाइस सेट अप कर सकते हैं।</string>
     <string name="sidecar_state_unavailable">अभी उपलब्ध नहीं है</string>
     <string name="sidecar_state_unenrolled">इस डिवाइस पर सेट अप नहीं है</string>
     <string name="sidecar_thread_link_denied">इस डिवाइस को %1$s पर सत्र खोलने की अनुमति नहीं है।</string>
