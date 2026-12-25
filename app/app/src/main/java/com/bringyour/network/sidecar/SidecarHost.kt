@@ -77,9 +77,12 @@ sealed interface SidecarHostState {
     // the network runs and this device isn't in it: the waiting page says who
     // lets it in, and takes the recovery code; by is a SidecarWaitingBy* id of
     // the sdk, "" while that isn't known, and WAITING_REMOVED for a device its
-    // code let in and another device removed since, which only a new sign-in helps
+    // code let in and another device removed since, which only a new sign-in helps.
+    // WAITING_RESTORE and WAITING_RESTORE_WORDS are a restore from an export that
+    // has begun, which has a page of its own; the second needs the person now
     data class Waiting(val by: String, val signIn: SidecarSignInAct? = null) : SidecarHostState {
         val removed: Boolean get() = by == WAITING_REMOVED
+        val restores: Boolean get() = by == WAITING_RESTORE || by == WAITING_RESTORE_WORDS
     }
 
     // the core's offline, with its reason (subprotocol_store_failed, or none)
@@ -152,6 +155,8 @@ sealed interface SidecarHostState {
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
 
         const val WAITING_REMOVED = "removed"
+        const val WAITING_RESTORE = "restore"
+        const val WAITING_RESTORE_WORDS = "restore_words"
     }
 }
 

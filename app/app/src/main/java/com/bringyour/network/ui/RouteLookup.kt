@@ -107,6 +107,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.StorageMove, Route.StorageMove.serializer()),
     named(Route.SetUp, Route.SetUp.serializer()),
     named(Route.Waiting, Route.Waiting.serializer()),
+    named(Route.RestoreExport, Route.RestoreExport.serializer()),
     named(Route.LostKeys, Route.LostKeys.serializer()),
     named(Route.Beta, Route.Beta.serializer()),
     named(Route.BetaBurner, Route.BetaBurner.serializer()),
