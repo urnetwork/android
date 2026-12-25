@@ -550,6 +550,7 @@
     <string name="approval_note_does_recover_from">डिवाइस को इस समय से एक्सेस मिल सकता है: %1$s।</string>
     <string name="approval_note_does_recover_mine">किसी ने आपके रिकवरी कोड का इस्तेमाल किया है। अगर वह आप नहीं थे, तो डिवाइस को एक्सेस मिलने से पहले रिकवरी को रोकना होगा।</string>
     <string name="approval_note_does_recover_owner">रिकवरी शुरू होने के तीन दिन बाद नए डिवाइस को एक्सेस मिल जाता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
+    <string name="approval_note_does_recover_same_code">इस डिवाइस को इसी रिकवरी कोड से एक्सेस मिला था, इसलिए अस्वीकार करने से यह रिकवरी नहीं रुकती। उसके बाद नए डिवाइस को किसी व्यवस्थापक के हस्ताक्षर की भी ज़रूरत होगी। कोई दूसरा मालिक इसे रोक सकता है।</string>
     <string name="approval_note_does_recover_signed">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या व्यवस्थापक इसे न रोके।</string>
     <string name="approval_note_does_replace_commits">यह push उन कमिट को बदल देता है जो अभी Git सर्वर पर हैं।</string>
     <string name="approval_note_does_schedule">प्रोग्राम इन समयों पर, यहाँ बताई गई सीमाओं में, आपसे पूछे बिना चलता है, जब तक वह बदले नहीं।</string>
@@ -2226,7 +2227,7 @@
     <string name="compute_launch_machine">मशीन</string>
     <string name="compute_launch_name">एन्क्लेव का नाम</string>
     <string name="compute_launch_name_needed">पहले एन्क्लेव को नाम दें।</string>
-    <string name="compute_launch_no_room">मुफ़्त प्लान वाला नेटवर्क हमसे क्लाउड कंप्यूटर किराए पर नहीं ले सकता, क्योंकि उसकी स्वीकृतियाँ आपके अपने डिवाइस पर रहती हैं। आप अपने Google Cloud या AWS खाते में एक सेट अप कर सकते हैं।</string>
+    <string name="compute_launch_no_room">इस नेटवर्क की सेटिंग और फ़ाइलें आपके अपने डिवाइस पर हैं। इसलिए आप यहाँ एन्क्लेव किराये पर नहीं ले सकते, लेकिन अपने क्लाउड में एक इस्तेमाल कर सकते हैं।</string>
     <string name="compute_launch_no_sellers">अभी कोई विक्रेता यह मशीन नहीं दे रहा है।</string>
     <string name="compute_launch_price">कीमत</string>
     <string name="compute_launch_read_first">पहले ऊपर का टेक्स्ट पढ़ें।</string>
@@ -4902,7 +4903,7 @@
     <string name="skills_idle">निष्क्रियता के मिनटों के बाद रोकें</string>
     <string name="skills_import">आयात करें</string>
     <string name="skills_imports_failed">आपके आयात लोड नहीं हो सके।</string>
-    <string name="skills_intro">आपके एजेंट के लिए तैयार कौशल। हर कौशल एक टैप में अपने अलग एनक्लेव में सेट होता है।</string>
+    <string name="skills_intro">आपके एजेंट के लिए तैयार कौशल। हर कौशल एक टैप में अपने अलग एन्क्लेव में सेट होता है।</string>
     <string name="skills_items_off">बंद</string>
     <string name="skills_items_on">चालू</string>
     <string name="skills_keep">रखें</string>
@@ -4929,7 +4930,7 @@
     <string name="skills_pull">पुल अनुरोध खोलें</string>
     <string name="skills_raise">इस महीने की सीमा बढ़ाएँ</string>
     <string name="skills_reach">आयात की पहुँच</string>
-    <string name="skills_remove">इसका एनक्लेव और सेटअप स्नैपशॉट हट जाएगा। प्रोग्राम का इतिहास, ब्रांच और खुले पुल अनुरोध बने रहेंगे।</string>
+    <string name="skills_remove">इसका एन्क्लेव और सेटअप स्नैपशॉट हट जाएगा। प्रोग्राम का इतिहास, ब्रांच और खुले पुल अनुरोध बने रहेंगे।</string>
     <string name="skills_retry">अनुमतियाँ और खर्च फिर जाँचकर विफल चरण दोहराएँ।</string>
     <string name="skills_runtime">चलते समय इस्तेमाल की गई साइटें</string>
     <string name="skills_search">कौशल खोजें</string>
@@ -5823,6 +5824,7 @@
     <string name="team_rules_enclaves_off">नेटवर्क ने क्लाउड कंप्यूटर चालू नहीं किए हैं, जो इसके लिए ज़रूरी हैं।</string>
     <string name="team_rules_gains">किसे पहुँच मिलती है</string>
     <string name="team_rules_kept">नीति में ऐसे हिस्से भी हैं जो यहाँ नहीं दिखते। वे जैसे हैं वैसे ही रहेंगे: %1$s</string>
+    <string name="team_rules_left_bridge">टीम के Bridge पते</string>
     <string name="team_rules_left_other">दूसरी सेटिंग</string>
     <string name="team_rules_left_out">ये सेटिंग फिर से सहेजी नहीं जातीं, क्योंकि जिसने इन पर हस्ताक्षर किए थे वह अब इन्हें नहीं बदल सकता।</string>
     <string name="team_rules_left_services">सेवाओं की सेटिंग</string>
@@ -5843,6 +5845,8 @@
     <string name="team_rules_own_sessions_nobody">सबके लिए बंद करें</string>
     <string name="team_rules_own_sessions_off">यह बंद होने पर कोई व्यक्ति अपने किसी दूसरे डिवाइस या क्लाउड कंप्यूटर पर चल रहे सत्र को देख या चला नहीं सकता। उसके डिवाइस उसके अपने सत्र फिर भी सिंक करते हैं, इसलिए वह उन्हें वहाँ पढ़ और आगे बढ़ा सकता है।</string>
     <string name="team_rules_own_sessions_some">नियम केवल कुछ लोगों को यह करने देते हैं।</string>
+    <string name="team_rules_pending">ये सेटिंग किसी और ने बदली हैं। ये अभी लागू नहीं हैं। सहेजने पर ये भी लागू हो जाएँगी।</string>
+    <string name="team_rules_pending_title">इसके साथ सहेजा जाएगा</string>
     <string name="team_rules_people">पहली बार शामिल किए गए</string>
     <string name="team_rules_ports">पोर्ट %1$s</string>
     <string name="team_rules_protocol">प्रोटोकॉल</string>
@@ -6292,6 +6296,7 @@
     <string name="waiting_code_other_network">आपका रिकवरी कोड उससे मेल नहीं खाता जो सर्वर दिखा रहा है। इसे फिर से न डालें, और इस डिवाइस पर Burner या Bot का इस्तेमाल न करें।</string>
     <string name="waiting_code_refused">आपका रिकवरी कोड अभी इस डिवाइस को मंज़ूरी नहीं दे सकता।</string>
     <string name="waiting_code_removed">यह डिवाइस आपके नेटवर्क से हटा दिया गया। इस पर फिर से साइन इन करें, फिर अपने 12 शब्द डालें।</string>
+    <string name="waiting_code_signature">इस डिवाइस को एक्सेस मिलने से पहले किसी व्यवस्थापक या दूसरे मालिक को हस्ताक्षर करने होंगे। उनमें से किसी से कहें।</string>
     <string name="waiting_code_stopped">किसी दूसरे डिवाइस ने इसे रोक दिया। यह डिवाइस अब भी इंतज़ार कर रहा है।</string>
     <string name="waiting_code_unanswered">आपका नेटवर्क इस अनुरोध का कोई जवाब नहीं दिखाता और इसके सात दिन पूरे हो गए हैं। फिर से देखें या नया अनुरोध करने के लिए अपने 12 शब्द डालें। तीन दिन फिर से शुरू होते हैं।</string>
     <string name="waiting_device_not_provable">इस डिवाइस को मंज़ूरी नहीं दी जा सकती। उस पर साइन आउट करें और फिर से साइन इन करें।</string>

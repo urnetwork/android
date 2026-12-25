@@ -550,6 +550,7 @@
     <string name="approval_note_does_recover_from">Urządzenie może dostać dostęp najwcześniej: %1$s.</string>
     <string name="approval_note_does_recover_mine">Ktoś użył Twojego kodu odzyskiwania. Jeśli to nie Ty, odzyskiwanie trzeba zatrzymać, zanim urządzenie dostanie dostęp.</string>
     <string name="approval_note_does_recover_owner">Nowe urządzenie dostanie dostęp trzy dni po rozpoczęciu odzyskiwania, chyba że zatrzyma je właściciel lub inne urządzenie tej osoby.</string>
+    <string name="approval_note_does_recover_same_code">To urządzenie dostało dostęp za pomocą tego samego kodu odzyskiwania, więc odrzucenie nie zatrzyma tego odzyskiwania. Nowe urządzenie będzie wtedy potrzebować też podpisu administratora. Inny właściciel może je zatrzymać.</string>
     <string name="approval_note_does_recover_signed">Nowe urządzenie dostanie dostęp, gdy miną trzy dni i podpisze się wystarczająco wielu administratorów, chyba że zatrzyma to właściciel lub administrator.</string>
     <string name="approval_note_does_replace_commits">Ten push zastępuje commity, które serwer Git ma teraz.</string>
     <string name="approval_note_does_schedule">Program działa w tych porach bez pytania, w podanych tu granicach, dopóki się nie zmieni.</string>
@@ -2226,7 +2227,7 @@
     <string name="compute_launch_machine">Maszyna</string>
     <string name="compute_launch_name">Nazwa enklawy</string>
     <string name="compute_launch_name_needed">Najpierw nazwij enklawę.</string>
-    <string name="compute_launch_no_room">Sieć z bezpłatnym planem nie może wynająć od nas komputera w chmurze, bo jej zatwierdzenia zostają na twoich własnych urządzeniach. Możesz skonfigurować taki komputer na własnym koncie Google Cloud lub AWS.</string>
+    <string name="compute_launch_no_room">Ustawienia i pliki tej sieci są na Twoich własnych urządzeniach. Dlatego nie możesz tu wynająć enklawy, ale możesz użyć enklawy we własnej chmurze.</string>
     <string name="compute_launch_no_sellers">Żaden sprzedawca nie oferuje teraz tej maszyny.</string>
     <string name="compute_launch_price">Cena</string>
     <string name="compute_launch_read_first">Najpierw przeczytaj tekst powyżej.</string>
@@ -2566,9 +2567,9 @@
     <string name="delete_account_effect">Utracisz możliwość logowania, członkostwo we wszystkich zespołach i własną sieć, jeśli ją masz. Zespoły pozostaną.</string>
     <string name="delete_account_last_owner">Otwórz %1$s (%2$s) i nadaj innemu członkowi rolę właściciela przed usunięciem konta.</string>
     <string name="delete_account_save_first">Najpierw zapisz to, co chcesz zachować. Wyeksportowana kopia pozostaje zaszyfrowana i po usunięciu konta nic jej nie otworzy.</string>
-    <string name="delete_account_storage_either">Jeśli w twojej sieci osobistej są poczta, zapisane loginy, sesje bota lub pliki, stracisz je na zawsze: to, co przechowuje URnetwork, i to, co jest na tym urządzeniu, zostanie usunięte, a tego, co jest na innych twoich urządzeniach, aplikacja nie będzie już mogła otworzyć.</string>
+    <string name="delete_account_storage_either">Jeśli w Twojej sieci osobistej są poczta, zapisane loginy, sesje bota lub pliki, stracisz je na zawsze: to, co przechowuje URnetwork, i to, co jest na tym urządzeniu, zostanie usunięte, a tego, co jest na innych Twoich urządzeniach, aplikacja nie będzie już mogła otworzyć.</string>
     <string name="delete_account_storage_hosted">Twoja poczta, zapisane loginy, sesje bota i pliki w URnetwork zostaną trwale usunięte. Nikt nie może ich przywrócić.</string>
-    <string name="delete_account_storage_own_devices">Twoja poczta, zapisane loginy, sesje bota i pliki są na twoich własnych urządzeniach, a URnetwork nie ma ich kopii. Usunięcie konta trwale kasuje je z tego urządzenia. Na innych twoich urządzeniach zostaną, dopóki ich tam nie skasujesz, ale aplikacja nie będzie już mogła ich otworzyć.</string>
+    <string name="delete_account_storage_own_devices">Twoja poczta, zapisane loginy, sesje bota i pliki są na Twoich własnych urządzeniach, a URnetwork nie ma ich kopii. Usunięcie konta trwale kasuje je z tego urządzenia. Na innych Twoich urządzeniach zostaną, dopóki ich tam nie skasujesz, ale aplikacja nie będzie już mogła ich otworzyć.</string>
     <string name="delete_account_subscription_app_store">Twoja subskrypcja w App Store odnowi się %1$s.</string>
     <string name="delete_account_subscription_cancelled">Usunięcie konta anuluje tę subskrypcję, a pozostały czas przepada.</string>
     <string name="delete_account_subscription_google_play">Twoja subskrypcja w Google Play odnowi się %1$s.</string>
@@ -3939,7 +3940,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mies. · płatne raz w roku</string>
     <string name="plan_offer">Praca opcjonalna</string>
     <string name="plan_other">Inna odpowiedź</string>
-    <string name="plan_own_storage">Ustawienia i pliki tej sieci są na twoich własnych urządzeniach. Ten plan wymaga, żeby były w URnetwork, a przenieść ich jeszcze nie można.</string>
+    <string name="plan_own_storage">Ustawienia i pliki tej sieci są na Twoich własnych urządzeniach. Ten plan wymaga, żeby były w URnetwork, a przenieść ich jeszcze nie można.</string>
     <string name="plan_price_per_month">%1$s/mies.</string>
     <string name="plan_price_per_year">%1$s/rok</string>
     <string name="plan_recommended">Zalecane</string>
@@ -3949,7 +3950,7 @@
     <string name="plan_steer">Pokieruj</string>
     <string name="plan_storage_beyond">To, co ponad to, opłacane jest z kredytów obliczeniowych.</string>
     <string name="plan_storage_included">%1$s miejsca na dane w URnetwork</string>
-    <string name="plan_storage_pro">%1$s miejsca na dane w URnetwork, gdy przeniesiesz tam swoje dane. Na twoich własnych urządzeniach jest bezpłatne i bez limitu.</string>
+    <string name="plan_storage_pro">%1$s miejsca na dane w URnetwork, gdy przeniesiesz tam swoje dane. Na Twoich własnych urządzeniach jest bezpłatne i bez limitu.</string>
     <string name="plan_storage_seat">%1$s miejsca na dane w URnetwork na każde miejsce, wspólne dla zespołu</string>
     <string name="plan_terms_first_year_price">%1$s za pierwszy rok, potem %2$s/rok. Anuluj w dowolnym momencie.</string>
     <string name="plan_terms_yearly_billed_today">%1$s płatne dziś, potem co roku. Anuluj w dowolnym momencie.</string>
@@ -5076,7 +5077,7 @@
     <string name="storage_enclave_cloud_gcp">Twoje dane są na Twojej poufnej maszynie wirtualnej w projekcie Google Cloud %1$s. Są zapieczętowane: Google widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_ends_on">Ta pamięć kończy się %1$s, chyba że ją przeniesiesz.</string>
-    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci. Możesz ją przywrócić tylko, dopóki pamięć twojej sieci jest na twoich własnych urządzeniach, a nie gdy jest już na naszych serwerach.</string>
+    <string name="storage_export_about">Zapieczętowana kopia całej pamięci Twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze Twojej sieci. Możesz ją przywrócić tylko, dopóki pamięć Twojej sieci jest na Twoich własnych urządzeniach, a nie gdy jest już na naszych serwerach.</string>
     <string name="storage_export_choose">Wybierz folder</string>
     <string name="storage_export_copying">Kopiowanie</string>
     <string name="storage_export_done">Wyeksportowano · %1$s</string>
@@ -5226,7 +5227,7 @@
     <string name="storage_old_row">Pamięć starego urządzenia</string>
     <string name="storage_on_cloud_vm_aws">Na %1$s, Twojej maszynie wirtualnej na koncie AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Na %1$s, Twojej maszynie wirtualnej w projekcie Google Cloud %2$s</string>
-    <string name="storage_on_enclave">W twojej enklawie magazynu</string>
+    <string name="storage_on_enclave">W Twojej enklawie magazynu</string>
     <string name="storage_on_indexer">Na %1$s, Twoim indekserze magazynu</string>
     <string name="storage_on_this_device">Na tym urządzeniu</string>
     <string name="storage_pair_act">Sparuj</string>
@@ -5236,7 +5237,7 @@
     <string name="storage_pair_compare">Porównaj</string>
     <string name="storage_pair_ended">Parowanie zakończone</string>
     <string name="storage_pair_intro">Sparowane urządzenia mają dostęp do swoich usług i agentów oraz czytają pocztę na urządzeniu, które ją odbiera. Każde zachowuje własną pamięć. Nie zamykaj aplikacji na żadnym z nich.</string>
-    <string name="storage_pair_mail">Odbiera twoją pocztę</string>
+    <string name="storage_pair_mail">Odbiera Twoją pocztę</string>
     <string name="storage_pair_match">Numery są zgodne</string>
     <string name="storage_pair_mismatch">Nie są zgodne</string>
     <string name="storage_pair_nearby">Gotowe do sparowania</string>
@@ -5307,7 +5308,7 @@
     <string name="storage_use">Użyj tej pamięci</string>
     <string name="storage_used_now">Teraz używane: %1$s</string>
     <string name="storage_where_devices">Twoje dane są na Twoich urządzeniach, a jeśli kopia zapasowa jest włączona, także w zaszyfrowanej kopii telefonu w Apple lub Google.</string>
-    <string name="storage_where_devices_only">Twoje dane są na twoich urządzeniach.</string>
+    <string name="storage_where_devices_only">Twoje dane są na Twoich urządzeniach.</string>
     <string name="storage_where_not_known">Nie wiadomo jeszcze, gdzie znajdują się Twoje dane.</string>
     <string name="store_paywall_pay_crypto">Zapłać kryptowalutą na ur.io</string>
     <string name="store_paywall_redeem_gift_code">Zrealizuj kod podarunkowy</string>
@@ -5515,9 +5516,9 @@
     <string name="team_change_takes">Takie zmiany wymagają podpisów administratorów zespołu: %1$s z %2$s.</string>
     <string name="team_change_unsuspend">Zakończenie zawieszenia</string>
     <string name="team_charges">Płać za dane w cudzych witrynach</string>
-    <string name="team_charges_about">Niektóre witryny proszą odwiedzających o płacenie za własne dane. Gdy ktoś z twojego zespołu się zgodzi, płaci zespół. Własnych witryn zespołu to nie dotyczy.</string>
+    <string name="team_charges_about">Niektóre witryny proszą odwiedzających o płacenie za własne dane. Gdy ktoś z Twojego zespołu się zgodzi, płaci zespół. Własnych witryn zespołu to nie dotyczy.</string>
     <string name="team_charges_off_done">Witryny otwarte teraz zatrzymają się w ciągu około 10 minut.</string>
-    <string name="team_charges_off_effect">Wyłączenie kończy też to, na co członkowie już się zgodzili. Ponowne włączenie tego nie przywraca. Witryny, które wymagają płatności od odwiedzających, nie otworzą się twojemu zespołowi. Witryna otwarta teraz może zatrzymać się dopiero po około 10 minutach.</string>
+    <string name="team_charges_off_effect">Wyłączenie kończy też to, na co członkowie już się zgodzili. Ponowne włączenie tego nie przywraca. Witryny, które wymagają płatności od odwiedzających, nie otworzą się Twojemu zespołowi. Witryna otwarta teraz może zatrzymać się dopiero po około 10 minutach.</string>
     <string name="team_charges_off_title">Przestać płacić za cudze witryny?</string>
     <string name="team_charges_who">Może to zmienić właściciel, administrator lub administrator rozliczeń.</string>
     <string name="team_create_continuity">Zmień plan swojej sieci osobistej. Urządzenia, adresy i poczta pozostaną w sieci, a Ty zostaniesz jej pierwszym właścicielem.</string>
@@ -5823,6 +5824,7 @@
     <string name="team_rules_enclaves_off">Sieć nie włączyła komputerów w chmurze, które są do tego potrzebne.</string>
     <string name="team_rules_gains">Kto dostaje dostęp</string>
     <string name="team_rules_kept">Zasady mają też części, których tu nie widać. Pozostaną takie, jakie są: %1$s</string>
+    <string name="team_rules_left_bridge">Adresy Bridge zespołu</string>
     <string name="team_rules_left_other">Inne ustawienia</string>
     <string name="team_rules_left_out">Te ustawienia nie zostaną zapisane ponownie, bo osoba, która je podpisała, nie może już ich zmieniać.</string>
     <string name="team_rules_left_services">Ustawienia usług</string>
@@ -5843,6 +5845,8 @@
     <string name="team_rules_own_sessions_nobody">Wyłącz dla wszystkich</string>
     <string name="team_rules_own_sessions_off">Gdy to jest wyłączone, nikt nie może śledzić ani prowadzić sesji, która działa na innym z jego urządzeń lub komputerów w chmurze. Własne sesje nadal synchronizują się między urządzeniami, więc można je tam czytać i kontynuować.</string>
     <string name="team_rules_own_sessions_some">Reguły pozwalają na to tylko niektórym osobom.</string>
+    <string name="team_rules_pending">Te ustawienia zmienił ktoś inny. Jeszcze nie obowiązują. Po zapisaniu też zaczną obowiązywać.</string>
+    <string name="team_rules_pending_title">Zapisuje się też</string>
     <string name="team_rules_people">Wymienione po raz pierwszy</string>
     <string name="team_rules_ports">Porty %1$s</string>
     <string name="team_rules_protocol">Protokół</string>
@@ -5917,7 +5921,7 @@
     <string name="team_sign_superseded">Czeka nowsza zmiana. Podpisz tamtą.</string>
     <string name="team_sign_waits">Podpisano. Zmiana zadziała, gdy podpisze też wystarczająco wielu innych administratorów.</string>
     <string name="team_standing">Ta sieć jest teraz zespołem. Zaloguj się ponownie, aby zobaczyć jej osoby i ustawienia.</string>
-    <string name="team_storage_first">Zespół ma swoje ustawienia, pocztę, sesje i pliki w URnetwork. Twoje są teraz na twoich własnych urządzeniach. Najpierw zostaną przeniesione twoje ustawienia i dopóki nie dotrą, nic nie płacisz.</string>
+    <string name="team_storage_first">Zespół ma swoje ustawienia, pocztę, sesje i pliki w URnetwork. Twoje są teraz na Twoich własnych urządzeniach. Najpierw zostaną przeniesione Twoje ustawienia i dopóki nie dotrą, nic nie płacisz.</string>
     <string name="team_storage_included">Miejsce na dane w planie: %1$s</string>
     <string name="team_switch_effect">Spowoduje to wylogowanie z sieci %1$s na tym urządzeniu. Możesz przełączyć się z powrotem.</string>
     <string name="team_sync">Synchronizacja katalogu</string>
@@ -5940,8 +5944,8 @@
     <string name="team_wait_other">To urządzenie musi zatwierdzić właściciel, administrator lub administrator IT.</string>
     <string name="team_wait_own_device">Twoje nowe urządzenie</string>
     <string name="team_wait_question">Czy nowe urządzenie pokazuje ten numer?</string>
-    <string name="team_wait_reads_all">Kto ma to urządzenie, będzie mógł czytać twoją pocztę, hasła i sesje bota.</string>
-    <string name="team_wait_reads_mail">Kto ma to urządzenie, będzie mógł czytać twoją pocztę i hasła.</string>
+    <string name="team_wait_reads_all">Kto ma to urządzenie, będzie mógł czytać Twoją pocztę, hasła i sesje bota.</string>
+    <string name="team_wait_reads_mail">Kto ma to urządzenie, będzie mógł czytać Twoją pocztę i hasła.</string>
     <string name="team_webhook_add">Dodaj webhook</string>
     <string name="team_webhook_failing">Nie działa od: %1$s</string>
     <string name="team_webhook_remove_effect">Dziennik audytu nie będzie już tam wysyłany.</string>
@@ -6292,6 +6296,7 @@
     <string name="waiting_code_other_network">Twój kod odzyskiwania nie zgadza się z tym, co pokazuje serwer. Nie wpisuj go ponownie i nie używaj na tym urządzeniu Burner ani Bot.</string>
     <string name="waiting_code_refused">Twój kod odzyskiwania nie może teraz zatwierdzić tego urządzenia.</string>
     <string name="waiting_code_removed">To urządzenie zostało usunięte z Twojej sieci. Zaloguj się na nim ponownie, a potem wpisz swoje 12 słów.</string>
+    <string name="waiting_code_signature">Zanim to urządzenie dostanie dostęp, musi podpisać administrator lub inny właściciel. Poproś o to jedną z tych osób.</string>
     <string name="waiting_code_stopped">Inne urządzenie to zatrzymało. To urządzenie nadal czeka.</string>
     <string name="waiting_code_unanswered">Twoja sieć nie pokazuje odpowiedzi na tę prośbę, a jej siedem dni minęło. Sprawdź ponownie albo wpisz swoje 12 słów, aby poprosić od nowa. Trzy dni zaczynają się od nowa.</string>
     <string name="waiting_device_not_provable">Tego urządzenia nie można zatwierdzić. Wyloguj się na nim i zaloguj ponownie.</string>

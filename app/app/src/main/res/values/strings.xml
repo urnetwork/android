@@ -551,6 +551,7 @@
     <string name="approval_note_does_recover_from">The device can get in from %1$s.</string>
     <string name="approval_note_does_recover_mine">Somebody used your recovery code. If it wasn’t you, it has to be stopped before the device gets in.</string>
     <string name="approval_note_does_recover_owner">The new device gets in three days after the recovery started, unless an Owner or another device of this person stops it.</string>
+    <string name="approval_note_does_recover_same_code">This device got in with the same recovery code, so denying doesn’t stop this recovery. The new device then also needs an admin’s signature. Another Owner can stop it.</string>
     <string name="approval_note_does_recover_signed">The new device gets in once three days have passed and enough admins have signed, unless an Owner or an admin stops it.</string>
     <string name="approval_note_does_replace_commits">This push replaces commits that the git host has now.</string>
     <string name="approval_note_does_schedule">The program runs at these times without asking you, within the limits named here, until it changes.</string>
@@ -2272,7 +2273,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Enclave name</string>
     <string name="compute_launch_name_needed">Name the enclave first.</string>
-    <string name="compute_launch_no_room">A free network can’t rent a cloud computer from us, because its approvals stay on your own devices. You can set one up in your own Google Cloud or AWS account.</string>
+    <string name="compute_launch_no_room">This network’s settings and files are on your own devices. So you can’t rent an enclave here, but you can use one in your own cloud.</string>
     <string name="compute_launch_no_sellers">No seller offers this machine right now.</string>
     <string name="compute_launch_price">Price</string>
     <string name="compute_launch_read_first">Read the text above first.</string>
@@ -5889,6 +5890,7 @@
     <string name="team_rules_enclaves_off">The network hasn’t turned on cloud computers, which this needs.</string>
     <string name="team_rules_gains">Who gets access</string>
     <string name="team_rules_kept">The policy also has parts that aren’t shown here. They stay as they are: %1$s</string>
+    <string name="team_rules_left_bridge">The team’s Bridge addresses</string>
     <string name="team_rules_left_other">Other settings</string>
     <string name="team_rules_left_out">These settings aren’t saved again, because the person who signed them may no longer change them.</string>
     <string name="team_rules_left_services">Service settings</string>
@@ -5909,6 +5911,8 @@
     <string name="team_rules_own_sessions_nobody">Turn off for everyone</string>
     <string name="team_rules_own_sessions_off">When this is off, a person can’t watch or steer a session that runs on another of their devices or cloud computers. Their devices still sync their own sessions, so they can read them and continue them there.</string>
     <string name="team_rules_own_sessions_some">The rules let only some people do this.</string>
+    <string name="team_rules_pending">Someone else changed these settings. They aren’t in force yet. Saving puts them in force too.</string>
+    <string name="team_rules_pending_title">Saved with this</string>
     <string name="team_rules_people">Named for the first time</string>
     <string name="team_rules_ports">Ports %1$s</string>
     <string name="team_rules_protocol">Protocol</string>
@@ -6366,6 +6370,7 @@
     <string name="waiting_code_other_network">Your recovery code doesn’t match what the server shows. Don’t enter it again, and don’t use Burner or Bot on this device.</string>
     <string name="waiting_code_refused">Your recovery code can’t let this device in right now.</string>
     <string name="waiting_code_removed">This device was removed from your network. Sign in on it again, then enter your 12 words.</string>
+    <string name="waiting_code_signature">An admin or another Owner has to sign before this device gets in. Ask one of them.</string>
     <string name="waiting_code_stopped">Another device stopped this. This device is still waiting.</string>
     <string name="waiting_code_unanswered">Your network shows no answer to this request, and its seven days are over. Look again, or enter your 12 words to ask anew. The three days start over.</string>
     <string name="waiting_device_not_provable">This device can’t be approved. Sign out there, and sign in again.</string>
