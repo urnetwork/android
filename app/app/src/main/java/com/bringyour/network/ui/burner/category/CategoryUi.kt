@@ -223,6 +223,7 @@ internal data class NewCategoryUi(
     val choices: List<CategoryChoice> = emptyList(),
     val moreChoices: KitMore = KitMore.End,
     val canSearch: Boolean = false,
+    val query: String = "",
 )
 
 @Immutable
@@ -259,5 +260,6 @@ internal fun newCategoryController(controller: SidecarNewCategoryViewController)
             choices = snapshot.choiceList.rows(previous?.choices, snapshot.choices::get) { CategoryChoice(it.key, it.name, it.address) },
             moreChoices = kitMore(snapshot.choiceList.hasOlder, snapshot.choiceList.older),
             canSearch = snapshot.canSearch,
+            query = snapshot.query,
         )
     }

@@ -46,6 +46,7 @@ import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSearchAgain
 import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
@@ -121,6 +122,7 @@ internal fun ProgramsFrame(
     var stopping by remember { mutableStateOf<ProgramItem?>(null) }
     var newGoApp by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
+    KitSearchAgain(ui?.search?.takeIf { ui.canSearch }, { query.text }, actions::search)
     val names = programGroupNames()
     val partial = stringResource(R.string.programs_partial)
     val none = stringResource(R.string.programs_none_found, ui?.search.orEmpty())
