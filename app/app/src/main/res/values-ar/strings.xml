@@ -3387,6 +3387,16 @@
     <string name="team_plan_services">خطّط معنا</string>
     <string name="team_preapproved_keys">المفاتيح المعتمدة مسبقًا غير متاحة.</string>
     <string name="team_qr_code">رمز QR</string>
+    <string name="team_remove_agents">وكلاؤه الذين يبقون: %1$s</string>
+    <string name="team_remove_anyway">قرأت هذا. أزل هذا الشخص رغم ذلك.</string>
+    <string name="team_remove_devices">الأجهزة التي تفقد الوصول: %1$s</string>
+    <string name="team_remove_failed">لم تتم إزالة هذا الشخص.</string>
+    <string name="team_remove_keeps">لن تتلقى أجهزته أي جديد من هذه الشبكة، لكنها تحتفظ بما نزّلته من قبل.</string>
+    <string name="team_remove_owed">لم يعد بإمكانه تسجيل الدخول، لكن الإزالة لم تُوقَّع بعد.</string>
+    <string name="team_remove_person">إزالة %1$s</string>
+    <string name="team_remove_services">تُحذف نسخة الشبكة من عمليات تسجيل دخوله إلى الخدمات المتصلة. لا يتم إبلاغ Google وMicrosoft.</string>
+    <string name="team_remove_signatures">عدد المسؤولين الذين يجب أن يوقّعوا: %1$s. تسري الإزالة بعد توقيعهم.</string>
+    <string name="team_remove_waits">تم التوقيع هنا. تسري الإزالة بعد توقيع المسؤولين الآخرين.</string>
     <string name="team_roles_rules">الأدوار وقواعد الوصول</string>
     <string name="team_wait_all">الموافقة على الكل</string>
     <string name="team_wait_compare">قارنت رقم الأمان بالرقم الظاهر على الجهاز الآخر.</string>

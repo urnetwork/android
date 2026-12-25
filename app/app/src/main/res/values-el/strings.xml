@@ -3387,6 +3387,16 @@
     <string name="team_plan_services">Σχεδιάστε το μαζί μας</string>
     <string name="team_preapproved_keys">Τα προεγκεκριμένα κλειδιά δεν είναι διαθέσιμα.</string>
     <string name="team_qr_code">Κωδικός QR</string>
+    <string name="team_remove_agents">Πράκτορες του ατόμου που παραμένουν: %1$s</string>
+    <string name="team_remove_anyway">Το διάβασα. Αφαίρεση παρ’ όλα αυτά.</string>
+    <string name="team_remove_devices">Συσκευές που χάνουν την πρόσβαση: %1$s</string>
+    <string name="team_remove_failed">Το άτομο δεν αφαιρέθηκε.</string>
+    <string name="team_remove_keeps">Οι συσκευές του ατόμου δεν λαμβάνουν τίποτα νέο από αυτό το δίκτυο. Κρατούν όσα έχουν ήδη κατεβάσει.</string>
+    <string name="team_remove_owed">Δεν μπορεί πια να συνδεθεί, αλλά η αφαίρεση δεν έχει υπογραφεί ακόμα.</string>
+    <string name="team_remove_person">Αφαίρεση: %1$s</string>
+    <string name="team_remove_services">Το αντίγραφο των συνδέσεων του ατόμου σε συνδεδεμένες υπηρεσίες διαγράφεται από το δίκτυο. Η Google και η Microsoft δεν ενημερώνονται.</string>
+    <string name="team_remove_signatures">Διαχειριστές που πρέπει να υπογράψουν: %1$s. Η αφαίρεση ισχύει μόλις υπογράψουν.</string>
+    <string name="team_remove_waits">Υπογράφηκε εδώ. Η αφαίρεση ισχύει μόλις υπογράψουν και οι άλλοι διαχειριστές.</string>
     <string name="team_roles_rules">Ρόλοι και κανόνες πρόσβασης</string>
     <string name="team_wait_all">Έγκριση όλων</string>
     <string name="team_wait_compare">Συνέκρινα τον αριθμό ασφαλείας με εκείνον της άλλης συσκευής.</string>

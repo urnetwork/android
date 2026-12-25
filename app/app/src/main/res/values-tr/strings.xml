@@ -3387,6 +3387,16 @@
     <string name="team_plan_services">Bizimle planlayın</string>
     <string name="team_preapproved_keys">Önceden onaylanmış anahtarlar kullanılamıyor.</string>
     <string name="team_qr_code">QR kodu</string>
+    <string name="team_remove_agents">Bu kişinin kalan aracıları: %1$s</string>
+    <string name="team_remove_anyway">Bunu okudum. Yine de kaldır.</string>
+    <string name="team_remove_devices">Erişimini kaybeden cihazlar: %1$s</string>
+    <string name="team_remove_failed">Bu kişi kaldırılmadı.</string>
+    <string name="team_remove_keeps">Bu kişinin cihazları bu ağdan yeni bir şey almaz. Daha önce indirdikleri onlarda kalır.</string>
+    <string name="team_remove_owed">Bu kişi artık oturum açamaz, ancak kaldırma henüz imzalanmadı.</string>
+    <string name="team_remove_person">Kaldır: %1$s</string>
+    <string name="team_remove_services">Bu kişinin bağlı hizmetlerdeki oturumlarının ağdaki kopyası silinir. Google ve Microsoft’a bildirilmez.</string>
+    <string name="team_remove_signatures">İmzalaması gereken yöneticiler: %1$s. Kaldırma, onlar imzaladığında geçerli olur.</string>
+    <string name="team_remove_waits">Burada imzalandı. Kaldırma, diğer yöneticiler de imzaladığında geçerli olur.</string>
     <string name="team_roles_rules">Roller ve erişim kuralları</string>
     <string name="team_wait_all">Tümünü onayla</string>
     <string name="team_wait_compare">Güvenlik numarasını diğer cihazdaki numarayla karşılaştırdım.</string>

@@ -3387,6 +3387,16 @@
     <string name="team_plan_services">Zaplanuj to z nami</string>
     <string name="team_preapproved_keys">Wstępnie zatwierdzone klucze są niedostępne.</string>
     <string name="team_qr_code">Kod QR</string>
+    <string name="team_remove_agents">Agenci tej osoby, którzy zostają: %1$s</string>
+    <string name="team_remove_anyway">Przeczytano. Usuń mimo to.</string>
+    <string name="team_remove_devices">Urządzenia, które stracą dostęp: %1$s</string>
+    <string name="team_remove_failed">Ta osoba nie została usunięta.</string>
+    <string name="team_remove_keeps">Urządzenia tej osoby nie dostaną już nic nowego z tej sieci. Zachowają to, co już pobrały.</string>
+    <string name="team_remove_owed">Ta osoba nie może się już zalogować, ale usunięcie nie jest jeszcze podpisane.</string>
+    <string name="team_remove_person">Usuń: %1$s</string>
+    <string name="team_remove_services">Kopia logowań tej osoby do połączonych usług zostaje usunięta z sieci. Google i Microsoft nie są powiadamiane.</string>
+    <string name="team_remove_signatures">Administratorzy, którzy muszą podpisać: %1$s. Usunięcie zacznie obowiązywać po ich podpisach.</string>
+    <string name="team_remove_waits">Podpisano tutaj. Usunięcie zacznie obowiązywać, gdy podpiszą też pozostali administratorzy.</string>
     <string name="team_roles_rules">Role i reguły dostępu</string>
     <string name="team_wait_all">Zatwierdź wszystkie</string>
     <string name="team_wait_compare">Numer bezpieczeństwa zgadza się z numerem na drugim urządzeniu.</string>

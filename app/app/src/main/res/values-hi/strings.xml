@@ -3387,6 +3387,16 @@
     <string name="team_plan_services">हमारे साथ योजना बनाएँ</string>
     <string name="team_preapproved_keys">पहले से स्वीकृत कुंजियाँ उपलब्ध नहीं हैं।</string>
     <string name="team_qr_code">QR कोड</string>
+    <string name="team_remove_agents">इनके जो एजेंट बने रहेंगे: %1$s</string>
+    <string name="team_remove_anyway">मैंने यह पढ़ लिया है। फिर भी हटाएँ।</string>
+    <string name="team_remove_devices">एक्सेस खोने वाले डिवाइस: %1$s</string>
+    <string name="team_remove_failed">इन्हें नहीं हटाया गया।</string>
+    <string name="team_remove_keeps">इनके डिवाइस को इस नेटवर्क से कुछ नया नहीं मिलेगा। जो वे डाउनलोड कर चुके हैं, वह उनके पास रहेगा।</string>
+    <string name="team_remove_owed">ये अब साइन इन नहीं कर सकते, पर हटाने पर अभी हस्ताक्षर नहीं हुए हैं।</string>
+    <string name="team_remove_person">%1$s को हटाएँ</string>
+    <string name="team_remove_services">कनेक्ट की गई सेवाओं में इनके साइन-इन की नेटवर्क वाली कॉपी मिटा दी जाती है। Google और Microsoft को नहीं बताया जाता।</string>
+    <string name="team_remove_signatures">जिन एडमिन को हस्ताक्षर करने हैं: %1$s। उनके हस्ताक्षर के बाद हटाना लागू होता है।</string>
+    <string name="team_remove_waits">यहाँ हस्ताक्षर हो गए। दूसरे एडमिन के हस्ताक्षर के बाद हटाना लागू होगा।</string>
     <string name="team_roles_rules">भूमिकाएँ और एक्सेस के नियम</string>
     <string name="team_wait_all">सभी को मंज़ूरी दें</string>
     <string name="team_wait_compare">मैंने सुरक्षा नंबर का दूसरे डिवाइस के नंबर से मिलान किया है।</string>

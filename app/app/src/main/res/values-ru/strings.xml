@@ -3387,6 +3387,16 @@
     <string name="team_plan_services">Спланируйте вместе с нами</string>
     <string name="team_preapproved_keys">Предварительно одобренные ключи недоступны.</string>
     <string name="team_qr_code">QR-код</string>
+    <string name="team_remove_agents">Агенты этого человека, которые останутся: %1$s</string>
+    <string name="team_remove_anyway">Я прочитал(а) это. Всё равно удалить.</string>
+    <string name="team_remove_devices">Устройства, которые потеряют доступ: %1$s</string>
+    <string name="team_remove_failed">Этот человек не удалён.</string>
+    <string name="team_remove_keeps">Устройства этого человека больше не получат из сети ничего нового. Уже скачанное у них останется.</string>
+    <string name="team_remove_owed">Войти этот человек уже не может, но удаление ещё не подписано.</string>
+    <string name="team_remove_person">Удалить: %1$s</string>
+    <string name="team_remove_services">Копия входов этого человека в подключённые службы удаляется из сети. Google и Microsoft не уведомляются.</string>
+    <string name="team_remove_signatures">Администраторы, которые должны подписать: %1$s. Удаление вступит в силу после их подписей.</string>
+    <string name="team_remove_waits">Здесь подписано. Удаление вступит в силу, когда подпишут и другие администраторы.</string>
     <string name="team_roles_rules">Роли и правила доступа</string>
     <string name="team_wait_all">Одобрить все</string>
     <string name="team_wait_compare">Я сверил(а) номер безопасности с номером на другом устройстве.</string>

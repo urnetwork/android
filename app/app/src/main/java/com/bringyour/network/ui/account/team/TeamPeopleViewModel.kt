@@ -70,6 +70,36 @@ internal class TeamPeopleViewModel @Inject constructor(
         send = ::deleteTeam,
     )
 
+    override val memberRemoval = TeamMemberRemoval(
+        current = { destinationCurrent() && home.section == TeamSection.People && hasAdminStanding },
+        recheck = { granted ->
+            val check = standing
+            if (check == null) withdrawAdmin() else check.refresh(granted)
+        },
+        plan = { person, finish -> removal(finish) { source, scope -> source.planRemoval(access, scope, person.id) } },
+        send = { person, loseInboxes, finish ->
+            removal(finish) { source, scope -> source.removeMember(access, scope, person.id, loseInboxes) }
+        },
+        changed = { request(model::reload) },
+    )
+
+    private fun removal(
+        finish: (TeamRemovalAnswer) -> Unit,
+        act: (TeamPeopleOrigin, SidecarCredentialScope) -> TeamRemovalAnswer,
+    ) {
+        val source = origin
+        val scope = homeScope
+        if (source == null || scope == null) {
+            finish(TeamRemovalAnswer.Refused(""))
+            return
+        }
+        viewModelScope.launch {
+            val answer = withContext(Dispatchers.IO) { act(source, scope) }
+            // another account's screen hears nothing of this one's removal
+            if (origin === source) finish(answer)
+        }
+    }
+
     private fun deleteTeam(
         target: TeamDeleteTarget,
         keyReview: PayoutKeyDeletion?,
@@ -190,13 +220,14 @@ internal class TeamPeopleViewModel @Inject constructor(
                 teamDeletion.observe(proof.owner)
             }
         }, visible = {
-            destinationCurrent() && (home.section == TeamSection.Overview || overview.ui.needsAdmin)
+            destinationCurrent() && (home.section == TeamSection.Overview || home.section == TeamSection.People || overview.ui.needsAdmin)
         })
     }
 
     private fun withdrawAdmin() {
         adminProof = null
         teamDeletion.observe(null)
+        memberRemoval.cancel()
         if (overview.ui.needsAdmin) {
             overview.leaveAdmin()
             waitingJob?.cancel()
@@ -210,6 +241,7 @@ internal class TeamPeopleViewModel @Inject constructor(
 
     override fun back(): Boolean {
         if (!destinationCurrent() || !overview.back()) return false
+        memberRemoval.clear()
         reader?.cancel()
         waitingJob?.cancel()
         admissions.clear()
@@ -358,6 +390,7 @@ internal class TeamPeopleViewModel @Inject constructor(
         standing = null
         adminProof = null
         teamDeletion.observe(null)
+        memberRemoval.clear()
         waitingJob?.cancel()
         waitingJob = null
         admissions.clear()
@@ -455,6 +488,18 @@ private class TeamPeopleOrigin(
     }
 
     fun sameSignIn(): Boolean = signIn.current
+
+    fun planRemoval(access: SidecarSdkAccess, expected: SidecarCredentialScope, memberId: String): TeamRemovalAnswer =
+        removal(access, expected) { decodeTeamRemovalPlan(sidecar.team().planRemoveMember(teamRemovalRequestJson(memberId))) }
+
+    fun removeMember(access: SidecarSdkAccess, expected: SidecarCredentialScope, memberId: String, loseInboxes: Boolean): TeamRemovalAnswer =
+        removal(access, expected) { decodeTeamRemoval(sidecar.team().removeMember(teamRemovalRequestJson(memberId, loseInboxes))) }
+
+    // the signed role is read again where the work runs, since the tap waited for this thread
+    private fun removal(access: SidecarSdkAccess, expected: SidecarCredentialScope, act: () -> TeamRemovalAnswer): TeamRemovalAnswer {
+        if (adminStanding(access, expected) == null) return TeamRemovalAnswer.Refused("")
+        return runCatching(act).getOrDefault(TeamRemovalAnswer.Refused(""))
+    }
 
     fun deleteTeam(target: TeamDeleteTarget, complete: (TeamDeleteFailure?) -> Unit) {
         if (!current() || !hasCurrentCredential()) {
