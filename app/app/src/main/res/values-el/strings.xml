@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">Ελεγκτής %1$s</string>
     <string name="templates_runs">Εκτελέσεις που μετρήθηκαν</string>
     <string name="templates_signed">Από την URnetwork, με υπογραφή μαζί με αυτή την έκδοση</string>
+    <string name="templates_skill_reworded">Με τη δεξιότητα, με άλλη διατύπωση</string>
     <string name="templates_skill_wordings">Με και χωρίς τη δεξιότητα</string>
     <string name="templates_spread">Εύρος διατυπώσεων</string>
     <string name="templates_tasks">Εργασίες</string>

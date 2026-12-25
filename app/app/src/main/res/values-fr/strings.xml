@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">Vérificateur %1$s</string>
     <string name="templates_runs">Exécutions mesurées</string>
     <string name="templates_signed">Par URnetwork, signé avec cette version</string>
+    <string name="templates_skill_reworded">Avec la compétence, formulée autrement</string>
     <string name="templates_skill_wordings">Avec et sans la compétence</string>
     <string name="templates_spread">Écart entre formulations</string>
     <string name="templates_tasks">Tâches</string>

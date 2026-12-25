@@ -7,6 +7,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToNode
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -114,6 +120,19 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
     // a skill that few runs opened: no verdict on its text, and the draft of a better description
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templateReportSkill() = page("bot-template-report-skill-compact") { Results(skillReport, reporting = true) }
+
+    // the runs that had the skill in other words are named so: none of them shows the skill's file
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateReportReworded() {
+        val report = skillReport.report!!
+        val scores = report.scores + listOf(after.copy(text = SKILL, pass = 0.71), after.copy(text = SKILL, pass = 0.73))
+        page("bot-template-report-reworded-compact") { Results(skillReport.copy(report = report.copy(scores = scores)), reporting = true) }
+        for (pass in listOf("71%", "73%")) {
+            compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(pass))
+            compose.onAllNodesWithText("With the skill, reworded", substring = true).onFirst().assertExists()
+            compose.onAllNodesWithText("Take one limiter for each caller", substring = true).assertCountEquals(0)
+        }
+    }
 
     // a skill that was written for a library, and the pull request that adds it
     @Test @Config(qualifiers = WindowSizes.COMPACT)

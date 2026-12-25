@@ -6085,6 +6085,7 @@
     <string name="templates_runner_reviewer">Reviewer %1$s</string>
     <string name="templates_runs">Runs measured</string>
     <string name="templates_signed">From URnetwork, signed with this release</string>
+    <string name="templates_skill_reworded">With the skill, reworded</string>
     <string name="templates_skill_wordings">With and without the skill</string>
     <string name="templates_spread">Wording spread</string>
     <string name="templates_tasks">Tasks</string>
