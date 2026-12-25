@@ -111,7 +111,13 @@ internal data class BotThreadTool(
     val needs: String = "",
     val needsOf: String = "",
     val callId: String = "",
+    // the email that the call read
+    val mail: BotThreadMail? = null,
 ) : BotThreadPart
+
+/** An email that an agent read: the inbox it came to, who sent it and its subject, which are other people's words. */
+@Immutable
+internal data class BotThreadMail(val address: String, val sender: String, val subject: String)
 
 @Immutable
 internal data class BotThreadDiff(val lines: List<BotThreadDiffLine>, val addedCount: Long, val removedCount: Long, val omittedLineCount: Long = 0)
@@ -124,15 +130,15 @@ internal data class BotThreadSearch(
     val results: List<BotThreadSearchResult>,
     val nanoUsd: Long = 0,
     val disclosureId: String = "",
+    val providerName: String = "",
+    // a Sdk.SidecarModelTier* value
+    val tierId: String = "",
 )
 
 /** [url] is an https link that opens when the person asks, or "". */
 @Immutable
 internal data class BotThreadSearchResult(val title: String, val url: String, val site: String, val excerpt: String = "")
 
-    val providerName: String = "",
-    // a Sdk.SidecarModelTier* value
-    val tierId: String = "",
 @Immutable
 internal data class BotThreadStatus(
     val model: String = "",
@@ -143,16 +149,16 @@ internal data class BotThreadStatus(
     val mentorCount: Long = 0,
     val mentorNanoUsd: Long = 0,
     val attempt: Long = 0,
+    // the tier that the call had, a Sdk.SidecarModelTier* value, and who ran it
+    val tierId: String = "",
+    val providerName: String = "",
+    val holder: String = "",
 ) : BotThreadPart
 
 @Immutable
 internal data class BotThreadApproval(
     val approvalId: String,
     // the whole of what is approved, unless it is [shortened], which this screen then can't approve
-    // the tier that the call had, a Sdk.SidecarModelTier* value, and who ran it
-    val tierId: String = "",
-    val providerName: String = "",
-    val holder: String = "",
     val text: String,
     val shortened: Boolean = false,
     // the same in the person's language, as far as this build has words for it
@@ -373,6 +379,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             needs = tool.needs,
             needsOf = tool.needsOf,
             callId = tool.callId,
+            mail = tool.mail?.let { BotThreadMail(it.address, it.sender, it.subject) },
         )
     }
     row.status?.let {

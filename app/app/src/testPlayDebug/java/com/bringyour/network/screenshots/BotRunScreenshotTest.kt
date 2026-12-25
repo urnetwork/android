@@ -69,6 +69,7 @@ import com.bringyour.network.ui.bot.run.BotThreadDiff
 import com.bringyour.network.ui.bot.run.BotThreadDiffLine
 import com.bringyour.network.ui.bot.run.BotThreadLine
 import com.bringyour.network.ui.bot.run.BotThreadLinks
+import com.bringyour.network.ui.bot.run.BotThreadMail
 import com.bringyour.network.ui.bot.run.BotThreadOpen
 import com.bringyour.network.ui.bot.run.BotThreadPart
 import com.bringyour.network.ui.bot.run.BotThreadPlan
@@ -519,6 +520,10 @@ class BotRunScreenshotTest : ScreenshotTest() {
             ),
         ),
         row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground)),
+        row(
+            "11", Sdk.SidecarThreadTool,
+            BotThreadTool("mail_read", "m1", Sdk.SidecarThreadToolDone, 40, mail = BotThreadMail("sam@net.example", "Marta", "Your lease")),
+        ),
         row(
             "7", Sdk.SidecarThreadPlan,
             BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),

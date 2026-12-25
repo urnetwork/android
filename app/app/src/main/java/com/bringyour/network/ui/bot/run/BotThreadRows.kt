@@ -242,6 +242,7 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
                 Text(callWords(tool), Modifier.weight(1f), style = KitType.command, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
                 ToolState(tool)
             }
+            tool.mail?.let { MailRead(it) }
             toolLine(tool, links.device)?.let { Text(it, style = KitType.detail, color = TextMuted) }
             tool.diff?.let { diff ->
                 KitTabText(remember(lines, open) { diffWords(lines, open) }, KitType.command, TextMuted)
@@ -260,13 +261,21 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
     }
 }
 
+/** Whose inbox it is in, by its address in EVS, then the sender and the subject: a message's id says nothing to a person. */
+@Composable
+private fun MailRead(mail: BotThreadMail) {
+    if (mail.address.isNotEmpty()) Text(pageAddress("ur://mail/" + mail.address), style = KitType.command, color = TextMuted)
+    kitFacts(pageName(mail.sender), pageName(mail.subject))?.let { Text(it, style = KitType.command, color = TextPrimary) }
+}
+
 @Composable
 private fun callWords(tool: BotThreadTool): AnnotatedString {
     val name = BlueMedium
-    return remember(tool.name, tool.summary, name) {
+    val summary = if (tool.mail == null) tool.summary else ""
+    return remember(tool.name, summary, name) {
         buildAnnotatedString {
             withStyle(SpanStyle(color = name)) { append(tool.name) }
-            if (tool.summary.isNotEmpty()) append("  " + tool.summary)
+            if (summary.isNotEmpty()) append("  " + summary)
         }
     }
 }
@@ -354,6 +363,10 @@ private fun SearchResults(search: BotThreadSearch, disclosure: String?, links: B
 /** After each answer: its model with the tier that the call had, what it cost and what the run did. A tap says who ran it and what was checked. */
 @Composable
 private fun StatusRow(status: BotThreadStatus) {
+    val pill = tierPill(status.tierId)
+    val checked = modelSeenWords(status.label)
+    val more = if (pill == null) null else kitFacts(pageName(status.providerName).ifEmpty { null }, status.holder, checked)
+    var open by rememberSaveable { mutableStateOf(false) }
     val words = kitFacts(
         if (pill == null) kitFacts(status.model, checked) else null,
         if (0 < status.nanoUsd) stringResource(R.string.bot_run_cost_answer, price(status.nanoUsd)) else null,
@@ -362,10 +375,6 @@ private fun StatusRow(status: BotThreadStatus) {
         if (0 < status.mentorNanoUsd) price(status.mentorNanoUsd) else null,
         if (1 < status.attempt) stringResource(R.string.amp_attempt, status.attempt) else null,
     )
-    val pill = tierPill(status.tierId)
-    val checked = modelSeenWords(status.label)
-    val more = if (pill == null) null else kitFacts(pageName(status.providerName).ifEmpty { null }, status.holder, checked)
-    var open by rememberSaveable { mutableStateOf(false) }
     if (pill == null) {
         if (words != null) Text(words, style = KitType.detail, color = TextFaint)
         return
