@@ -1459,6 +1459,13 @@
     <string name="delete">削除</string>
     <string name="delete_account">アカウントを削除</string>
     <string name="delete_account_action">自分のアカウントを削除</string>
+    <string name="delete_account_connections">アカウントを削除すると、次のサインインも終了します:</string>
+    <string name="delete_account_connections_anyway">このまま削除</string>
+    <string name="delete_account_connections_check_failed">連携中のサービスを読み込めませんでした。アカウントを削除するとサインインを終了できなくなるため、もう一度お試しください。</string>
+    <string name="delete_account_connections_checking">連携中のサービスを確認しています…</string>
+    <string name="delete_account_connections_not_ended">次のサインインを終了できなかったため、アカウントはまだ削除されていません。もう一度試すか、このまま削除してください。このまま削除した場合、しばらく使われないと終了します:</string>
+    <string name="delete_account_connections_page">%1$s のページで URnetwork のアクセス権を削除</string>
+    <string name="delete_account_connections_row">%1$s（%2$s）</string>
     <string name="delete_account_effect">サインインできなくなり、すべてのチームから退会し、個人ネットワークがあれば削除されます。チームは残ります。</string>
     <string name="delete_account_last_owner">アカウントを削除する前に %1$s（%2$s）を開き、他のメンバーをオーナーにしてください。</string>
     <string name="delete_account_subscription_app_store">App Store のサブスクリプションは %1$s に更新されます。</string>

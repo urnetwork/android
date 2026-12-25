@@ -1459,6 +1459,13 @@
     <string name="delete">Löschen</string>
     <string name="delete_account">Konto löschen</string>
     <string name="delete_account_action">Mein Konto löschen</string>
+    <string name="delete_account_connections">Wenn du dein Konto löschst, enden auch diese Anmeldungen:</string>
+    <string name="delete_account_connections_anyway">Trotzdem löschen</string>
+    <string name="delete_account_connections_check_failed">Deine verbundenen Dienste konnten nicht gelesen werden. Versuch es noch einmal, denn ist dein Konto erst gelöscht, kann nichts ihre Anmeldungen beenden.</string>
+    <string name="delete_account_connections_checking">Deine verbundenen Dienste werden geprüft…</string>
+    <string name="delete_account_connections_not_ended">Dein Konto ist noch nicht gelöscht, weil diese Anmeldungen nicht beendet werden konnten. Versuch es noch einmal oder lösche das Konto trotzdem. Dann enden sie, wenn sie eine Zeit lang nicht benutzt werden:</string>
+    <string name="delete_account_connections_page">Zugriff von URnetwork auf der Seite von %1$s entfernen</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Du verlierst deinen Zugang, alle Teammitgliedschaften und dein persönliches Netzwerk, falls vorhanden. Die Teams bleiben bestehen.</string>
     <string name="delete_account_last_owner">Öffne %1$s (%2$s) und mache vor dem Löschen deines Kontos ein anderes Mitglied zum Inhaber.</string>
     <string name="delete_account_subscription_app_store">Dein App-Store-Abo verlängert sich am %1$s.</string>

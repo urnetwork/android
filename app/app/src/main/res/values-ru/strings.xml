@@ -1459,6 +1459,13 @@
     <string name="delete">Удалить</string>
     <string name="delete_account">Удалить аккаунт</string>
     <string name="delete_account_action">Удалить мой аккаунт</string>
+    <string name="delete_account_connections">При удалении аккаунта завершатся и эти входы:</string>
+    <string name="delete_account_connections_anyway">Всё равно удалить</string>
+    <string name="delete_account_connections_check_failed">Не удалось прочитать подключённые сервисы. Попробуйте ещё раз: когда аккаунт удалён, завершить входы в них уже нельзя.</string>
+    <string name="delete_account_connections_checking">Проверяем подключённые сервисы…</string>
+    <string name="delete_account_connections_not_ended">Аккаунт ещё не удалён, потому что не удалось завершить эти входы. Попробуйте ещё раз или всё равно удалите аккаунт, и они завершатся, если какое-то время не использовать их:</string>
+    <string name="delete_account_connections_page">Удалить доступ URnetwork на странице %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Вы потеряете вход в аккаунт, членство во всех командах и личную сеть, если она есть. Команды останутся.</string>
     <string name="delete_account_last_owner">Откройте %1$s (%2$s) и назначьте другого владельца перед удалением аккаунта.</string>
     <string name="delete_account_subscription_app_store">Продление вашей подписки в App Store: %1$s.</string>

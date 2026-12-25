@@ -32,6 +32,8 @@ import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.TAG
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.openLiveReadings
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.provideIndicatorDotColorFor
 import com.bringyour.network.ui.shared.models.provideIndicatorRingColorFor
@@ -49,11 +51,13 @@ import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
 import com.bringyour.sdk.RemoveAuthArgs
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.StripeCreateCustomerPortalArgs
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -89,6 +93,7 @@ internal fun readNotificationPermission(
 class SettingsViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
     private val providePauseState: ProvidePauseState,
+    private val sidecars: SidecarSdkAccess,
     @ApplicationContext private val context: Context
 ): ViewModel(), DefaultLifecycleObserver {
 
@@ -155,6 +160,41 @@ class SettingsViewModel @Inject constructor(
     private val _deleteAccountWarning = MutableStateFlow(DeleteAccountWarning())
     val deleteAccountWarning: StateFlow<DeleteAccountWarning> = _deleteAccountWarning
 
+    // The sign-ins at other companies that go with the account, which this
+    // device ends before it asks for the deletion (DeleteAccountConnections)
+    private var accountDeletionConnections: AccountDeletionConnections? = null
+    private var accountDeletionConnectionsCheck: Job? = null
+    private val _deleteAccountConnections =
+        MutableStateFlow<DeleteAccountConnections>(DeleteAccountConnections.Checking)
+    val deleteAccountConnections: StateFlow<DeleteAccountConnections> = _deleteAccountConnections
+
+    /**
+     * This device's Sidecar for the dialog's calls, or null on one that holds
+     * no sign-in: it runs none, or never joined the network. One of another
+     * sign-in than the app's throws.
+     */
+    private fun deletionSidecar(): Sidecar? {
+        val sidecar = sidecars.sidecar.value ?: return null
+        check(sidecars.teamSignIn(sidecar)?.current == true) { "the Sidecar is of another sign-in" }
+        return sidecar.takeUnless { it.state == SidecarHostState.CORE_STATE_UNENROLLED }
+    }
+
+    private fun openDeletionConnections() {
+        var opened: AccountDeletionConnections? = null
+        val connections = AccountDeletionConnections(
+            readPlan = { withContext(Dispatchers.IO) { deletionSidecar()?.connections()?.leavePlan() } },
+            leave = { planJson, anyway ->
+                withContext(Dispatchers.IO) {
+                    checkNotNull(deletionSidecar()) { "the Sidecar closed" }.connections().leave(planJson, anyway)
+                }
+            },
+            publish = { shown -> if (accountDeletionConnections === opened) _deleteAccountConnections.value = shown },
+        )
+        opened = connections
+        accountDeletionConnections = connections
+        accountDeletionConnectionsCheck = viewModelScope.launch { connections.check() }
+    }
+
     /**
      * Opens the delete dialog's warning: the sdk's controller on the device's
      * api, which checks the network's subscriptions (start). Without an api
@@ -192,6 +232,7 @@ class SettingsViewModel @Inject constructor(
             },
             start = { opened.start() },
         )
+        openDeletionConnections()
     }
 
     private fun closeAccountDeletion() {
@@ -204,6 +245,10 @@ class SettingsViewModel @Inject constructor(
         accountDeletionVc = null
         accountDeletionSession = null
         _deleteAccountWarning.value = DeleteAccountWarning()
+        accountDeletionConnectionsCheck?.cancel()
+        accountDeletionConnectionsCheck = null
+        accountDeletionConnections = null
+        _deleteAccountConnections.value = DeleteAccountConnections.Checking
     }
 
     /**
@@ -589,42 +634,58 @@ class SettingsViewModel @Inject constructor(
      * account signed in (MainApplication.logout(signedOutDevice)). A server
      * refusal (an error in the result) or a transport error runs `onFailure`
      * with the failed outcome, and the user stays signed in and may retry.
+     *
+     * The sign-ins at other companies end first, since nothing can end one
+     * once the account is gone (DESIGN.md 7.5). While one stands the server
+     * is not asked, and the dialog stays open and names it, unless the user
+     * goes on `anyway`.
      */
     val deleteAccount: (
         onSuccess: (signedOutDevice: DeviceLocal, deletedNetworkId: String?) -> Unit,
         onFailure: (DeleteAccountOutcome.Failed) -> Unit,
-    ) -> Unit = delete@{ onSuccess, onFailure ->
+        anyway: Boolean,
+    ) -> Unit = delete@{ onSuccess, onFailure, anyway ->
         val signedOutDevice = deviceManager.device
         val session = accountDeletionSession
-        if (!_showDeleteAccountDialog.value || session == null || signedOutDevice == null ||
-            !session.begin(signedOutDevice, deviceManager.deviceGeneration, deviceManager.jwtFlow.value, _deleteAccountWarning.value.checking)
+        val connections = accountDeletionConnections
+        if (!_showDeleteAccountDialog.value || session == null || connections == null || signedOutDevice == null ||
+            _isDeletingAccount.value || _deleteAccountWarning.value.checking || !deletionCurrent()
         ) {
             dismissStaleDeletion()
             return@delete
         }
         _isDeletingAccount.value = true
-        signedOutDevice.api.networkDelete { result, exception ->
-            val error = result?.error
-            val outcome = DeleteAccountOutcome.of(
-                exception = exception,
-                resultPresent = result != null,
-                resultHasError = error != null,
-                resultErrorMessage = error?.message,
-                resultErrorCode = error?.code,
-                teamNetworkId = error?.teamNetworkId,
-                teamNetworkName = error?.teamNetworkName,
-            )
-            val deletedNetworkId = result?.deletedNetworkId
-            viewModelScope.launch {
-                if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
-                if (!deletionCurrent()) {
-                    dismissStaleDeletion()
-                    return@launch
-                }
+        viewModelScope.launch {
+            val ended = connections.end(anyway)
+            if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
+            if (!ended || !session.begin(signedOutDevice, deviceManager.deviceGeneration, deviceManager.jwtFlow.value, _deleteAccountWarning.value.checking)) {
                 _isDeletingAccount.value = false
-                when (outcome) {
-                    is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
-                    is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                dismissStaleDeletion()
+                return@launch
+            }
+            signedOutDevice.api.networkDelete { result, exception ->
+                val error = result?.error
+                val outcome = DeleteAccountOutcome.of(
+                    exception = exception,
+                    resultPresent = result != null,
+                    resultHasError = error != null,
+                    resultErrorMessage = error?.message,
+                    resultErrorCode = error?.code,
+                    teamNetworkId = error?.teamNetworkId,
+                    teamNetworkName = error?.teamNetworkName,
+                )
+                val deletedNetworkId = result?.deletedNetworkId
+                viewModelScope.launch {
+                    if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
+                    if (!deletionCurrent()) {
+                        dismissStaleDeletion()
+                        return@launch
+                    }
+                    _isDeletingAccount.value = false
+                    when (outcome) {
+                        is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
+                        is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                    }
                 }
             }
         }

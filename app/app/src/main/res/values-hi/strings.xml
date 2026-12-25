@@ -1459,6 +1459,13 @@
     <string name="delete">डिलीट करें</string>
     <string name="delete_account">अकाउंट डिलीट करें</string>
     <string name="delete_account_action">मेरा खाता मिटाएँ</string>
+    <string name="delete_account_connections">अकाउंट डिलीट करने पर ये साइन-इन भी खत्म हो जाते हैं:</string>
+    <string name="delete_account_connections_anyway">फिर भी डिलीट करें</string>
+    <string name="delete_account_connections_check_failed">आपकी कनेक्टेड सेवाएँ पढ़ी नहीं जा सकीं। फिर से कोशिश करें, क्योंकि अकाउंट डिलीट होने के बाद उनके साइन-इन कोई खत्म नहीं कर सकता।</string>
+    <string name="delete_account_connections_checking">आपकी कनेक्टेड सेवाएँ जाँची जा रही हैं…</string>
+    <string name="delete_account_connections_not_ended">आपका अकाउंट अभी डिलीट नहीं हुआ है, क्योंकि ये साइन-इन खत्म नहीं हो सके। फिर से कोशिश करें, या फिर भी अकाउंट डिलीट करें और कुछ समय इस्तेमाल न होने पर ये खत्म हो जाएँगे:</string>
+    <string name="delete_account_connections_page">%1$s के पेज पर URnetwork का एक्सेस हटाएँ</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">आपका साइन-इन, सभी टीमों की सदस्यता और आपका निजी नेटवर्क, अगर है, हट जाएँगे। टीमें बनी रहेंगी।</string>
     <string name="delete_account_last_owner">खाता मिटाने से पहले %1$s (%2$s) खोलें और किसी दूसरे सदस्य को मालिक बनाएँ।</string>
     <string name="delete_account_subscription_app_store">आपकी App Store सदस्यता %1$s को नवीनीकृत होगी।</string>

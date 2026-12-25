@@ -1459,6 +1459,13 @@
     <string name="delete">删除</string>
     <string name="delete_account">删除账户</string>
     <string name="delete_account_action">删除我的账户</string>
+    <string name="delete_account_connections">删除账户也会结束以下登录：</string>
+    <string name="delete_account_connections_anyway">仍然删除</string>
+    <string name="delete_account_connections_check_failed">无法读取已连接的服务。请重试，因为账户删除后，将无法再结束这些服务的登录。</string>
+    <string name="delete_account_connections_checking">正在检查已连接的服务…</string>
+    <string name="delete_account_connections_not_ended">你的账户尚未删除，因为以下登录未能结束。请重试，或仍然删除账户，它们会在一段时间不使用后失效：</string>
+    <string name="delete_account_connections_page">在 %1$s 的页面上移除 URnetwork 的访问权限</string>
+    <string name="delete_account_connections_row">%1$s（%2$s）</string>
     <string name="delete_account_effect">你将无法登录，并失去所有团队成员资格和个人网络（如有）。各团队将保留。</string>
     <string name="delete_account_last_owner">删除账户前，请打开 %1$s（%2$s）并将其他成员设为所有者。</string>
     <string name="delete_account_subscription_app_store">你的 App Store 订阅将于 %1$s 续订。</string>

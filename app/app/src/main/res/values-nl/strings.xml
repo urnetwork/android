@@ -1459,6 +1459,13 @@
     <string name="delete">Verwijderen</string>
     <string name="delete_account">Verwijder Account</string>
     <string name="delete_account_action">Mijn account verwijderen</string>
+    <string name="delete_account_connections">Als je je account verwijdert, eindigen ook deze aanmeldingen:</string>
+    <string name="delete_account_connections_anyway">Toch verwijderen</string>
+    <string name="delete_account_connections_check_failed">Je gekoppelde diensten konden niet worden gelezen. Probeer het opnieuw, want als je account weg is, kan niets hun aanmeldingen nog beëindigen.</string>
+    <string name="delete_account_connections_checking">Je gekoppelde diensten worden gecontroleerd…</string>
+    <string name="delete_account_connections_not_ended">Je account is nog niet verwijderd, omdat deze aanmeldingen niet konden worden beëindigd. Probeer het opnieuw of verwijder het toch. Dan eindigen ze als ze een tijd niet worden gebruikt:</string>
+    <string name="delete_account_connections_page">Toegang van URnetwork verwijderen op de pagina van %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Je verliest je toegang, je lidmaatschap van alle teams en je persoonlijke netwerk als je dat hebt. De teams blijven bestaan.</string>
     <string name="delete_account_last_owner">Open %1$s (%2$s) en maak een ander lid eigenaar voordat je je account verwijdert.</string>
     <string name="delete_account_subscription_app_store">Je App Store-abonnement wordt verlengd op %1$s.</string>

@@ -1459,6 +1459,13 @@
     <string name="delete">Eliminar</string>
     <string name="delete_account">Eliminar cuenta</string>
     <string name="delete_account_action">Eliminar mi cuenta</string>
+    <string name="delete_account_connections">Al eliminar tu cuenta también terminan estos inicios de sesión:</string>
+    <string name="delete_account_connections_anyway">Eliminar de todos modos</string>
+    <string name="delete_account_connections_check_failed">No se pudieron leer tus servicios conectados. Inténtalo de nuevo, porque nada puede terminar sus inicios de sesión una vez eliminada la cuenta.</string>
+    <string name="delete_account_connections_checking">Verificando tus servicios conectados…</string>
+    <string name="delete_account_connections_not_ended">Tu cuenta aún no se eliminó porque no se pudieron terminar estos inicios de sesión. Inténtalo de nuevo o elimínala de todos modos y terminarán tras un tiempo sin uso:</string>
+    <string name="delete_account_connections_page">Quitar el acceso de URnetwork en la página de %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Perderás el acceso a tu cuenta, la pertenencia a todos los equipos y tu red personal si la tienes. Los equipos seguirán existiendo.</string>
     <string name="delete_account_last_owner">Abre %1$s (%2$s) y nombra propietario a otro miembro antes de eliminar tu cuenta.</string>
     <string name="delete_account_subscription_app_store">Tu suscripción de App Store se renueva el %1$s.</string>

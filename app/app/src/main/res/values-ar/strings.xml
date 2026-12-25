@@ -1459,6 +1459,13 @@
     <string name="delete">حذف</string>
     <string name="delete_account">حذف الحساب</string>
     <string name="delete_account_action">حذف حسابي</string>
+    <string name="delete_account_connections">حذف حسابك ينهي أيضًا عمليات تسجيل الدخول هذه:</string>
+    <string name="delete_account_connections_anyway">حذف على أي حال</string>
+    <string name="delete_account_connections_check_failed">تعذّرت قراءة خدماتك المتصلة. حاول مرة أخرى، فلا شيء يمكنه إنهاء تسجيل الدخول إليها بعد حذف حسابك.</string>
+    <string name="delete_account_connections_checking">جارٍ التحقق من خدماتك المتصلة…</string>
+    <string name="delete_account_connections_not_ended">حسابك لم يُحذف بعد، لأن عمليات تسجيل الدخول هذه لم تنتهِ. حاول مرة أخرى، أو احذف حسابك على أي حال وستنتهي بعد فترة من عدم الاستخدام:</string>
+    <string name="delete_account_connections_page">أزِل وصول URnetwork على صفحة %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">ستفقد تسجيل الدخول وعضويتك في كل الفرق وشبكتك الشخصية إن وجدت. ستبقى الفرق.</string>
     <string name="delete_account_last_owner">افتح %1$s (%2$s) وعيّن عضوًا آخر مالكًا قبل حذف حسابك.</string>
     <string name="delete_account_subscription_app_store">يتجدد اشتراكك في App Store في %1$s.</string>

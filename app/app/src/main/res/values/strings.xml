@@ -1508,6 +1508,13 @@
     <string name="delete">Delete</string>
     <string name="delete_account">Delete Account</string>
     <string name="delete_account_action">Delete my account</string>
+    <string name="delete_account_connections">Deleting your account also ends these sign-ins:</string>
+    <string name="delete_account_connections_anyway">Delete anyway</string>
+    <string name="delete_account_connections_check_failed">Couldn’t read your connected services. Try again, since nothing can end their sign-ins once your account is gone.</string>
+    <string name="delete_account_connections_checking">Checking your connected services…</string>
+    <string name="delete_account_connections_not_ended">Your account isn’t deleted yet, because these sign-ins couldn’t be ended. Try again, or delete it anyway and they end after a time unused:</string>
+    <string name="delete_account_connections_page">Remove URnetwork’s access on %1$s’s page</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">You’ll lose your sign-in, your membership in every Team and your personal network if you have one. The Teams will remain.</string>
     <string name="delete_account_last_owner">Open %1$s (%2$s) and make another member an Owner before deleting your account.</string>
     <string name="delete_account_subscription_app_store">Your App Store subscription renews on %1$s.</string>

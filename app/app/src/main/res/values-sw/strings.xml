@@ -1459,6 +1459,13 @@
     <string name="delete">Futa</string>
     <string name="delete_account">Futa akaunti</string>
     <string name="delete_account_action">Futa akaunti yangu</string>
+    <string name="delete_account_connections">Kufuta akaunti yako pia kunakatisha uingiaji huu:</string>
+    <string name="delete_account_connections_anyway">Futa hata hivyo</string>
+    <string name="delete_account_connections_check_failed">Imeshindwa kusoma huduma zako zilizounganishwa. Jaribu tena, kwa kuwa hakuna kinachoweza kukatisha uingiaji wake akaunti ikishafutwa.</string>
+    <string name="delete_account_connections_checking">Inakagua huduma zako zilizounganishwa…</string>
+    <string name="delete_account_connections_not_ended">Akaunti yako bado haijafutwa, kwa sababu uingiaji huu haukuweza kukatishwa. Jaribu tena, au ifute hata hivyo na utaisha baada ya muda bila kutumika:</string>
+    <string name="delete_account_connections_page">Ondoa ufikiaji wa URnetwork kwenye ukurasa wa %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Utapoteza uwezo wa kuingia, uanachama katika kila timu na mtandao wako binafsi ikiwa unao. Timu zitabaki.</string>
     <string name="delete_account_last_owner">Fungua %1$s (%2$s) na umfanye mwanachama mwingine kuwa mmiliki kabla ya kufuta akaunti yako.</string>
     <string name="delete_account_subscription_app_store">Usajili wako wa App Store utasasishwa %1$s.</string>

@@ -1459,6 +1459,13 @@
     <string name="delete">삭제</string>
     <string name="delete_account">계정 삭제</string>
     <string name="delete_account_action">내 계정 삭제</string>
+    <string name="delete_account_connections">계정을 삭제하면 다음 로그인도 종료됩니다:</string>
+    <string name="delete_account_connections_anyway">그래도 삭제</string>
+    <string name="delete_account_connections_check_failed">연결된 서비스를 읽을 수 없습니다. 계정이 삭제되면 해당 로그인을 종료할 방법이 없으니 다시 시도하세요.</string>
+    <string name="delete_account_connections_checking">연결된 서비스를 확인하는 중…</string>
+    <string name="delete_account_connections_not_ended">다음 로그인을 종료하지 못해 계정이 아직 삭제되지 않았습니다. 다시 시도하거나 그래도 삭제하세요. 그러면 한동안 사용하지 않을 때 종료됩니다:</string>
+    <string name="delete_account_connections_page">%1$s 페이지에서 URnetwork 액세스 삭제</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">로그인할 수 없게 되고 모든 팀에서 탈퇴하며 개인 네트워크가 있다면 삭제됩니다. 팀은 유지됩니다.</string>
     <string name="delete_account_last_owner">계정을 삭제하기 전에 %1$s(%2$s)을 열고 다른 멤버를 소유자로 지정하세요.</string>
     <string name="delete_account_subscription_app_store">App Store 구독이 %1$s에 갱신됩니다.</string>

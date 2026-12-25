@@ -1459,6 +1459,13 @@
     <string name="delete">Odstranit</string>
     <string name="delete_account">Odstranit účet</string>
     <string name="delete_account_action">Smazat můj účet</string>
+    <string name="delete_account_connections">Smazáním účtu skončí i tato přihlášení:</string>
+    <string name="delete_account_connections_anyway">Přesto smazat</string>
+    <string name="delete_account_connections_check_failed">Připojené služby se nepodařilo načíst. Zkuste to znovu, protože po smazání účtu už jejich přihlášení nic neukončí.</string>
+    <string name="delete_account_connections_checking">Kontrolujeme vaše připojené služby…</string>
+    <string name="delete_account_connections_not_ended">Účet zatím není smazaný, protože tato přihlášení se nepodařilo ukončit. Zkuste to znovu, nebo účet přesto smažte a přihlášení skončí, až se nějakou dobu nepoužijí:</string>
+    <string name="delete_account_connections_page">Odebrat přístup URnetwork na stránce %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Přijdete o přihlášení, členství ve všech týmech a případnou osobní síť. Týmy zůstanou zachovány.</string>
     <string name="delete_account_last_owner">Otevřete %1$s (%2$s) a před smazáním účtu určete jako vlastníka dalšího člena.</string>
     <string name="delete_account_subscription_app_store">Vaše předplatné v App Storu se obnoví %1$s.</string>

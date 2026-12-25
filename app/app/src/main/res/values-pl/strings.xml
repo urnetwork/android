@@ -1459,6 +1459,13 @@
     <string name="delete">Usuń</string>
     <string name="delete_account">Usuń konto</string>
     <string name="delete_account_action">Usuń moje konto</string>
+    <string name="delete_account_connections">Usunięcie konta kończy też te logowania:</string>
+    <string name="delete_account_connections_anyway">Usuń mimo to</string>
+    <string name="delete_account_connections_check_failed">Nie udało się odczytać połączonych usług. Spróbuj ponownie, bo po usunięciu konta nic nie zakończy ich logowań.</string>
+    <string name="delete_account_connections_checking">Sprawdzanie połączonych usług…</string>
+    <string name="delete_account_connections_not_ended">Konto nie zostało jeszcze usunięte, bo nie udało się zakończyć tych logowań. Spróbuj ponownie albo usuń je mimo to, a logowania wygasną po pewnym czasie bez użycia:</string>
+    <string name="delete_account_connections_page">Usuń dostęp URnetwork na stronie %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Utracisz możliwość logowania, członkostwo we wszystkich zespołach i własną sieć, jeśli ją masz. Zespoły pozostaną.</string>
     <string name="delete_account_last_owner">Otwórz %1$s (%2$s) i nadaj innemu członkowi rolę właściciela przed usunięciem konta.</string>
     <string name="delete_account_subscription_app_store">Twoja subskrypcja w App Store odnowi się %1$s.</string>

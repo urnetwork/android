@@ -1459,6 +1459,13 @@
     <string name="delete">Xóa</string>
     <string name="delete_account">Xóa tài khoản</string>
     <string name="delete_account_action">Xóa tài khoản của tôi</string>
+    <string name="delete_account_connections">Xóa tài khoản cũng kết thúc các lượt đăng nhập này:</string>
+    <string name="delete_account_connections_anyway">Vẫn xóa</string>
+    <string name="delete_account_connections_check_failed">Không thể đọc các dịch vụ đã kết nối của bạn. Hãy thử lại, vì không gì có thể kết thúc các lượt đăng nhập đó khi tài khoản đã bị xóa.</string>
+    <string name="delete_account_connections_checking">Đang kiểm tra các dịch vụ đã kết nối của bạn…</string>
+    <string name="delete_account_connections_not_ended">Tài khoản của bạn chưa bị xóa vì không thể kết thúc các lượt đăng nhập này. Hãy thử lại, hoặc vẫn xóa tài khoản và chúng sẽ kết thúc sau một thời gian không dùng:</string>
+    <string name="delete_account_connections_page">Gỡ quyền truy cập của URnetwork trên trang của %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Bạn sẽ mất quyền đăng nhập, tư cách thành viên trong mọi nhóm và mạng cá nhân nếu có. Các nhóm vẫn tồn tại.</string>
     <string name="delete_account_last_owner">Mở %1$s (%2$s) và chỉ định thành viên khác làm chủ sở hữu trước khi xóa tài khoản.</string>
     <string name="delete_account_subscription_app_store">Gói đăng ký App Store của bạn sẽ gia hạn vào %1$s.</string>

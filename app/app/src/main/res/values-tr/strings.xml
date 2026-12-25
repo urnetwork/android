@@ -1459,6 +1459,13 @@
     <string name="delete">Sil</string>
     <string name="delete_account">Hesabı sil</string>
     <string name="delete_account_action">Hesabımı sil</string>
+    <string name="delete_account_connections">Hesabınızı silmek şu oturumları da sonlandırır:</string>
+    <string name="delete_account_connections_anyway">Yine de sil</string>
+    <string name="delete_account_connections_check_failed">Bağlı hizmetleriniz okunamadı. Yeniden deneyin, çünkü hesabınız silindikten sonra oturumlarını hiçbir şey sonlandıramaz.</string>
+    <string name="delete_account_connections_checking">Bağlı hizmetleriniz kontrol ediliyor…</string>
+    <string name="delete_account_connections_not_ended">Şu oturumlar sonlandırılamadığı için hesabınız henüz silinmedi. Yeniden deneyin ya da yine de silin; bir süre kullanılmayınca sona ererler:</string>
+    <string name="delete_account_connections_page">URnetwork erişimini %1$s sayfasında kaldırın</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Oturum açma hakkınızı, tüm ekip üyeliklerinizi ve varsa kişisel ağınızı kaybedersiniz. Ekipler kalır.</string>
     <string name="delete_account_last_owner">Hesabınızı silmeden önce %1$s (%2$s) ekibini açıp başka bir üyeyi Sahip yapın.</string>
     <string name="delete_account_subscription_app_store">App Store aboneliğiniz %1$s tarihinde yenilenecek.</string>

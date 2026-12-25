@@ -1459,6 +1459,13 @@
     <string name="delete">Supprimer</string>
     <string name="delete_account">Supprimer le compte</string>
     <string name="delete_account_action">Supprimer mon compte</string>
+    <string name="delete_account_connections">Supprimer votre compte met aussi fin à ces connexions :</string>
+    <string name="delete_account_connections_anyway">Supprimer quand même</string>
+    <string name="delete_account_connections_check_failed">Impossible de lire vos services connectés. Réessayez, car rien ne peut mettre fin à leurs connexions une fois votre compte supprimé.</string>
+    <string name="delete_account_connections_checking">Vérification de vos services connectés…</string>
+    <string name="delete_account_connections_not_ended">Votre compte n’est pas encore supprimé, car ces connexions n’ont pas pu être arrêtées. Réessayez, ou supprimez-le quand même : elles prendront fin après un temps sans utilisation :</string>
+    <string name="delete_account_connections_page">Retirer l’accès d’URnetwork sur la page de %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Vous perdrez votre accès, votre appartenance à toutes les équipes et votre éventuel réseau personnel. Les équipes resteront en place.</string>
     <string name="delete_account_last_owner">Ouvrez %1$s (%2$s) et désignez un autre membre comme propriétaire avant de supprimer votre compte.</string>
     <string name="delete_account_subscription_app_store">Votre abonnement App Store sera renouvelé le %1$s.</string>

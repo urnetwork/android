@@ -1459,6 +1459,13 @@
     <string name="delete">Διαγραφή</string>
     <string name="delete_account">Διαγραφή λογαριασμού</string>
     <string name="delete_account_action">Διαγραφή του λογαριασμού μου</string>
+    <string name="delete_account_connections">Η διαγραφή του λογαριασμού σας τερματίζει και αυτές τις συνδέσεις:</string>
+    <string name="delete_account_connections_anyway">Διαγραφή ούτως ή άλλως</string>
+    <string name="delete_account_connections_check_failed">Δεν ήταν δυνατή η ανάγνωση των συνδεδεμένων υπηρεσιών σας. Δοκιμάστε ξανά, γιατί μετά τη διαγραφή του λογαριασμού τίποτα δεν μπορεί να τερματίσει τις συνδέσεις τους.</string>
+    <string name="delete_account_connections_checking">Έλεγχος των συνδεδεμένων υπηρεσιών σας…</string>
+    <string name="delete_account_connections_not_ended">Ο λογαριασμός σας δεν έχει διαγραφεί ακόμη, επειδή αυτές οι συνδέσεις δεν τερματίστηκαν. Δοκιμάστε ξανά ή διαγράψτε τον ούτως ή άλλως και θα λήξουν αφού μείνουν αχρησιμοποίητες:</string>
+    <string name="delete_account_connections_page">Καταργήστε την πρόσβαση του URnetwork στη σελίδα του %1$s</string>
+    <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Θα χάσετε τη σύνδεσή σας, τη συμμετοχή σας σε όλες τις ομάδες και το προσωπικό σας δίκτυο, αν έχετε. Οι ομάδες θα παραμείνουν.</string>
     <string name="delete_account_last_owner">Ανοίξτε το %1$s (%2$s) και ορίστε άλλο μέλος ως κάτοχο πριν διαγράψετε τον λογαριασμό σας.</string>
     <string name="delete_account_subscription_app_store">Η συνδρομή σας στο App Store ανανεώνεται στις %1$s.</string>
