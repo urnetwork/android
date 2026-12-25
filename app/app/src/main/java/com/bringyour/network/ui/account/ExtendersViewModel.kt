@@ -37,6 +37,7 @@ import javax.inject.Inject
 class ExtendersViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
     private val networkSpaceManagerProvider: NetworkSpaceManagerProvider,
+    private val changes: ExtenderChanges,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
@@ -63,7 +64,30 @@ class ExtendersViewModel @Inject constructor(
 
         override fun resetExtenders(): ExtenderSettingsUi? =
             controllerOwner.controller?.let { settingsUi(it.resetExtenders()) }
-    })
+
+        override fun saveSettings(dnsName: String, gossipUrl: String, hosts: List<String>): ExtenderSettingsUi? =
+            controllerOwner.controller?.let { settingsUi(it.setSettings(dnsName, gossipUrl, listToSdkStringList(hosts))) }
+
+        override fun savePrivateExtender(ip: String, secret: String): Boolean {
+            val vc = controllerOwner.controller
+            if (vc != null) {
+                vc.setPrivateExtender(ip, secret)
+            } else {
+                val space = networkSpace() ?: return false
+                space.setPrivateExtender(ip, secret)
+            }
+            return true
+        }
+
+        override fun importShare(text: String, useSettings: Boolean): ExtenderImportUi? =
+            controllerOwner.controller?.importShare(text, useSettings)?.let {
+                ExtenderImportUi(
+                    ok = it.ok,
+                    errorKey = it.error,
+                    importedCount = it.importedCount.toInt(),
+                )
+            }
+    }, changes)
 
     /** The effective settings, or null while there is no device to read them from. */
     var settings: ExtenderSettingsUi?
@@ -73,9 +97,9 @@ class ExtendersViewModel @Inject constructor(
     val privateExtender: ExtenderPrivateUi
         get() = form.privateExtender
 
-    /** Whether a reset is running (ExtenderFormModel.resetting). */
-    val resettingExtenders: Boolean
-        get() = form.resetting
+    /** The change of the extenders that runs now, this screen's or another's. */
+    val changing: ExtenderChange?
+        get() = changes.running
 
     /** Whether the form can be edited at all: signed out there is no device. */
     var editable by mutableStateOf(false)
@@ -130,14 +154,15 @@ class ExtendersViewModel @Inject constructor(
     }
 
     /**
-     * Saves the three settings and republishes what they resolved to. An empty
-     * field means the derived default, so clearing a box is how a user goes
-     * back to it; the sdk restarts the space's network client in place.
+     * Saves the three settings and shows what they resolved to. An empty field
+     * means the derived default, so clearing a box is how a user goes back to
+     * it; the sdk restarts the space's network client in place. As every
+     * change here it runs off the main thread, one at a time and to its end
+     * (ExtenderChanges): [onEnd] hears on the main thread whether it was made,
+     * also when the screen has gone.
      */
-    fun saveSettings(dnsName: String, gossipUrl: String, hosts: List<String>): Boolean {
-        val vc = controllerOwner.controller ?: return false
-        settings = settingsUi(vc.setSettings(dnsName.trim(), gossipUrl.trim(), listToSdkStringList(hosts)))
-        return true
+    fun saveSettings(dnsName: String, gossipUrl: String, hosts: List<String>, onEnd: (Boolean) -> Unit) {
+        form.saveSettings(dnsName.trim(), gossipUrl.trim(), hosts, onEnd)
     }
 
     /**
@@ -145,35 +170,22 @@ class ExtendersViewModel @Inject constructor(
      * through the sdk's one rule (ExtenderViewController.setPrivateExtender,
      * NetworkSpace.setPrivateExtender with no controller): both fields
      * trimmed, a blank address clears it and hands discovery back, and a save
-     * that changes nothing writes nothing. False with no space to save on.
+     * that changes nothing writes nothing. [onEnd] gets false with no space to
+     * save on.
      */
-    fun savePrivateExtender(ip: String, secret: String): Boolean {
-        val vc = controllerOwner.controller
-        if (vc != null) {
-            vc.setPrivateExtender(ip, secret)
-        } else {
-            val space = networkSpace() ?: return false
-            space.setPrivateExtender(ip, secret)
-        }
-        form.reloadPrivateExtender()
-        return true
+    fun savePrivateExtender(ip: String, secret: String, onEnd: (Boolean) -> Unit) {
+        form.savePrivateExtender(ip, secret, onEnd)
     }
 
     /**
      * Resets the extenders of the device's space (EXTENDER.md E7): the hosts
      * and the private extender a user added are removed, everything learned
      * about extenders is cleared, and the space relearns as on a first run.
-     * The sdk's reset can take seconds and runs off the main thread. Then the
-     * form shows the defaults it leaves and [onReset] runs, on the main
-     * thread. Nothing runs without a device to reset through or while a reset
-     * is running, and [onReset] does not once the screen has gone.
+     * The form shows the defaults the reset leaves, and [onEnd] gets false
+     * when there was no device to reset through.
      */
-    fun resetExtenders(onReset: () -> Unit) {
-        viewModelScope.launch {
-            if (form.reset()) {
-                onReset()
-            }
-        }
+    fun resetExtenders(onEnd: (Boolean) -> Unit) {
+        form.reset(onEnd)
     }
 
     /** The share payload of this space (K7). */
@@ -205,24 +217,13 @@ class ExtendersViewModel @Inject constructor(
         )
     }
 
-    /** Applies a payload (K7). */
-    fun importShare(text: String, useSettings: Boolean): ExtenderImportUi {
-        val vc = controllerOwner.controller
-            ?: return ExtenderImportUi(errorKey = IMPORT_ERROR_INVALID)
-        val result = vc.importShare(text, useSettings)
-            ?: return ExtenderImportUi(errorKey = IMPORT_ERROR_INVALID)
-        if (result.ok) {
-            // an import with settings replaces the dns name and the gossip
-            // url, so the form must not keep showing the old ones. Its
-            // bootstrap DoH servers reload when the extenders screen shows
-            // again (ExtendersScreen).
-            settings = settingsUi(vc.settings)
-        }
-        return ExtenderImportUi(
-            ok = result.ok,
-            errorKey = result.error,
-            importedCount = result.importedCount.toInt(),
-        )
+    /**
+     * Applies a payload (K7). An import with settings replaces the dns name
+     * and the gossip url, which the form then shows, and the bootstrap DoH
+     * servers, which the extenders screen loads again.
+     */
+    fun importShare(text: String, useSettings: Boolean, onEnd: (ExtenderImportUi?) -> Unit) {
+        form.importShare(text, useSettings, onEnd)
     }
 
     private fun networkSpace(): NetworkSpace? =

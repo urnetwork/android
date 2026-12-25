@@ -1,10 +1,9 @@
 package com.bringyour.network.ui.account
 
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -45,6 +44,25 @@ class ExtenderFormModelTest {
             privateExtender = ExtenderPrivateUi()
             return settings
         }
+
+        // the other changes are ExtenderChangesTest's
+        override fun saveSettings(dnsName: String, gossipUrl: String, hosts: List<String>): ExtenderSettingsUi? =
+            throw UnsupportedOperationException()
+
+        override fun savePrivateExtender(ip: String, secret: String): Boolean =
+            throw UnsupportedOperationException()
+
+        override fun importShare(text: String, useSettings: Boolean): ExtenderImportUi? =
+            throw UnsupportedOperationException()
+    }
+
+    // a change here runs in place: ExtenderChangesTest has the threads
+    private val changes = ExtenderChanges(CoroutineScope(Dispatchers.Unconfined), Dispatchers.Unconfined)
+
+    private fun resetThrough(form: ExtenderFormModel): Boolean? {
+        var answer: Boolean? = null
+        form.reset { answer = it }
+        return answer
     }
 
     // the derived defaults of a network.example space
@@ -71,7 +89,7 @@ class ExtenderFormModelTest {
 
     // a screen's view model as it opens: the controller reads the settings,
     // and the private extender is read from the space
-    private fun openOn(space: FakeSpace) = ExtenderFormModel(space).apply {
+    private fun openOn(space: FakeSpace) = ExtenderFormModel(space, changes).apply {
         showSettings(space.readSettings())
         reloadPrivateExtender()
     }
@@ -139,7 +157,7 @@ class ExtenderFormModelTest {
     @Test
     fun aFormThatNeverHadAControllerShowsNoSettings() {
         val space = FakeSpace(settings = defaults, controllerOpen = false)
-        val form = ExtenderFormModel(space)
+        val form = ExtenderFormModel(space, changes)
 
         form.reload()
 
@@ -166,7 +184,7 @@ class ExtenderFormModelTest {
         val form = openOn(space)
         assertEquals(savedPrivateExtender, form.privateExtender)
 
-        assertTrue(runBlocking { form.reset() })
+        assertEquals(true, resetThrough(form))
 
         assertEquals(1, space.resetCount)
         assertEquals(reset, form.settings)
@@ -191,7 +209,7 @@ class ExtenderFormModelTest {
         // signed out there is no device to reset through: the screen shows
         // no confirmation of a reset that did not happen
         space.controllerOpen = false
-        assertFalse(runBlocking { form.reset() })
+        assertEquals(false, resetThrough(form))
 
         assertEquals(0, space.resetCount)
         assertEquals(imported, form.settings)

@@ -10,9 +10,10 @@ import org.junit.Test
  * The Reset extenders action of the Extenders section (EXTENDER.md E7), read
  * from the sources: the row opens a confirmation, only the confirmation's
  * warning button resets, the reset goes through the view model to the sdk
- * controller, and the strings it shows are in the catalogs. The compose tree
+ * controller, and the strings it shows are in the catalogs; and what the
+ * section offers while a change of the extenders runs. The compose tree
  * itself needs a device to run, which these JVM tests do not have; the form's
- * behavior is ExtenderFormModelTest's.
+ * behavior is ExtenderFormModelTest's, and the changes' ExtenderChangesTest's.
  */
 class ResetExtendersWiringTest {
     companion object {
@@ -52,7 +53,7 @@ class ResetExtendersWiringTest {
         // there to reset through
         val rowCall = between(screen, "text = stringResource(id = R.string.reset_extenders),", "HorizontalDivider()")
         assertTrue(rowCall.contains("onClick = { showResetDialog = true },"))
-        assertTrue(rowCall.contains("enabled = viewModel.editable,"))
+        assertTrue(rowCall.contains("enabled = viewModel.editable && "))
         assertTrue(!rowCall.contains("viewModel.resetExtenders"))
 
         // the confirmation says what goes and resets from its warning button
@@ -66,42 +67,57 @@ class ResetExtendersWiringTest {
         // shows what is left and the user is told
         val confirmed = between(screen, "onConfirm = {", "\n        )\n")
         assertTrue(confirmed.contains("showResetDialog = false"))
-        val resetCall = confirmed.indexOf("viewModel.resetExtenders {")
+        val resetCall = confirmed.indexOf("viewModel.resetExtenders { reset ->")
         assertTrue(0 <= resetCall)
-        val toast = confirmed.indexOf("R.string.extenders_reset_done")
+        val filled = between(confirmed, "if (reset) {", "\n                    }\n")
+        assertTrue(filled.contains("viewModel.settings?.let(fillSettings)"))
+        val toast = confirmed.indexOf("tell(reset, R.string.extenders_reset_done)")
         assertTrue(resetCall < toast)
         assertTrue(confirmed.indexOf("viewModel.settings?.let(fillSettings)") in resetCall..toast)
         assertTrue(confirmed.indexOf("fillPrivateExtender(viewModel.privateExtender)") in resetCall..toast)
     }
 
     @Test
-    fun whileAResetRunsItsRowIsBusyAndNothingElseIsSaved() {
+    fun whileAChangeRunsItsButtonIsBusyAndNoOtherIsOffered() {
         val screen = moduleFile("$ACCOUNT_DIR/ExtendersScreen.kt").readText()
-        val resetRow = between(screen, "text = stringResource(id = R.string.reset_extenders),", "HorizontalDivider()")
-        assertTrue(resetRow.contains("processing = viewModel.resettingExtenders,"))
+        assertTrue(screen.contains("val changeOffered = changing == null && !controlDohViewModel.saving"))
         val row = between(screen, "private fun ExtenderActionRow(", "\n}\n")
         assertTrue(row.contains("enabled = enabled && !processing"))
         assertTrue(between(row, "if (processing) {", "} else {").contains("CircularProgressIndicator("))
 
-        // the sdk holds a save until the reset has ended, on the thread that
-        // asks for it
-        val saveSettings = between(screen, "viewModel.saveSettings(", ") { style ->")
-        assertTrue(saveSettings.contains("enabled = viewModel.editable && !viewModel.resettingExtenders,"))
-        val savePrivateExtender = between(screen, "viewModel.savePrivateExtender(", ") { style ->")
-        assertTrue(savePrivateExtender.contains("enabled = !viewModel.resettingExtenders,"))
+        val saveSettings = between(screen, "viewModel.saveSettings(", "Text(stringResource(id = R.string.save)")
+        assertTrue(saveSettings.contains("tell(saved, R.string.extender_settings_saved)"))
+        assertTrue(saveSettings.contains("enabled = viewModel.editable && changeOffered,"))
+        assertTrue(saveSettings.contains("isProcessing = changing == ExtenderChange.SETTINGS,"))
+
+        val savePrivateExtender = between(screen, "viewModel.savePrivateExtender(", "Text(stringResource(id = R.string.save)")
+        assertTrue(savePrivateExtender.contains("tell(saved, R.string.extender_settings_saved)"))
+        assertTrue(savePrivateExtender.contains("enabled = changeOffered,"))
+        assertTrue(savePrivateExtender.contains("isProcessing = changing == ExtenderChange.PRIVATE_EXTENDER,"))
+
         val importRow = between(screen, "text = stringResource(id = R.string.import_extenders),", "HorizontalDivider()")
-        assertTrue(importRow.contains("enabled = !viewModel.resettingExtenders,"))
+        assertTrue(importRow.contains("enabled = changeOffered,"))
+        assertTrue(importRow.contains("processing = changing == ExtenderChange.IMPORT,"))
+
+        val resetRow = between(screen, "text = stringResource(id = R.string.reset_extenders),", "HorizontalDivider()")
+        assertTrue(resetRow.contains("enabled = viewModel.editable && changeOffered,"))
+        assertTrue(resetRow.contains("processing = changing == ExtenderChange.RESET,"))
+
+        val doh = between(screen, "ControlDohSettingsBlock(", "\n            )\n")
+        assertTrue(doh.contains("&& changing == null,"))
     }
 
     @Test
-    fun theViewModelResetsThroughTheSdkController() {
-        val viewModel = moduleFile("$ACCOUNT_DIR/ExtendersViewModel.kt").readText()
-        assertTrue(viewModel.contains("controllerOwner.controller?.let { settingsUi(it.resetExtenders()) }"))
-        // the only call of the sdk's reset is the form's, off the main thread
-        assertEquals(1, Regex("it\\.resetExtenders\\(\\)").findAll(viewModel).count())
-        val reset = between(viewModel, "fun resetExtenders(onReset: () -> Unit) {", "\n    }\n")
-        assertTrue(reset.contains("viewModelScope.launch {"))
-        assertTrue(reset.indexOf("if (form.reset()) {") in 0 until reset.indexOf("onReset()"))
+    fun anImportIsBusyAndTellsItsOutcomeAlsoAfterItsScreen() {
+        val screen = moduleFile("$ACCOUNT_DIR/ImportExtendersScreen.kt").readText()
+        assertTrue(screen.contains("val changeOffered = changing == null"))
+        assertTrue(screen.contains("onDispose { gone.set(true) }"))
+        val runImport = between(screen, "viewModel.importShare(payload, withSettings) { result ->", "\n    }\n")
+        assertTrue(runImport.contains("result == null -> context.getString(R.string.something_went_wrong)"))
+        assertTrue(between(runImport, "if (gone.get()) {", "} else {").contains("Toast.makeText(context.applicationContext, outcome,"))
+        assertTrue(screen.contains("isProcessing = changing == ExtenderChange.IMPORT,"))
+        // the three sources, the switch and the import itself
+        assertEquals(5, Regex("enabled = changeOffered,").findAll(screen).count())
     }
 
     @Test
