@@ -9,7 +9,9 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -22,36 +24,54 @@ class LocalModelEngineTest {
     @get:Rule
     val limit: Timeout = Timeout.seconds(20)
 
-    /** Both ends of one pipe: each end's thread runs what the other sent, and then that it's over. */
+    /** Both ends of one pipe: each end's thread runs what the other sent, and then that it's over. The second is the engine's. */
     private class Pipe {
         private val ends = List(2) { Executors.newSingleThreadExecutor() }
         private val received = List(2) { CompletableFuture<(Int, ByteArray) -> Unit>() }
         private val ended = List(2) { CompletableFuture<() -> Unit>() }
+
+        private val told = List(2) { AtomicBoolean() }
+
+        /** What a process that ended had still to say is never read. */
+        @Volatile
+        var isProcessGone = false
 
         fun end(own: Int): LocalModelConnect = { received, ended ->
             this.received[own].complete(received)
             this.ended[own].complete(ended)
             object : AppProcessEnd {
                 override fun send(kind: Int, bytes: ByteArray) {
-                    runCatching { ends[1 - own].execute { this@Pipe.received[1 - own].get()(kind, bytes) } }
+                    if (own == 1 && isProcessGone) return
+                    ends[1 - own].execute { this@Pipe.received[1 - own].get()(kind, bytes) }
                 }
 
-                override fun close() = cut()
+                override fun close() = hangUp(1 - own)
             }
         }
 
-        /** As when either process ends. */
-        fun cut() = ends.forEachIndexed { index, end ->
-            runCatching { end.execute { ended[index].get()() } }
-            end.shutdown()
+        // an end that hears of it closes its own side after that
+        private fun hangUp(end: Int) {
+            if (told[end].getAndSet(true)) return
+            ends[end].execute {
+                ended[end].get()()
+                hangUp(1 - end)
+            }
         }
+
+        /** As when Android ends the engine's process. */
+        fun loseProcess() {
+            isProcessGone = true
+            told[1].set(true)
+            hangUp(0)
+        }
+
+        fun close() = ends.forEach { it.shutdownNow() }
     }
 
     private class Engine : SidecarLocalInferenceHost {
         val told = CopyOnWriteArrayList<String>()
         val answering = CountDownLatch(1)
         val stopped = CountDownLatch(1)
-        val unloaded = CountDownLatch(1)
 
         override fun capabilities() = "the engine's own"
 
@@ -80,22 +100,26 @@ class LocalModelEngineTest {
             stopped.countDown()
         }
 
-        override fun unload(handle: Long) {
-            told += "unload $handle"
-            stopped.countDown()
-            unloaded.countDown()
-        }
+        override fun unload(handle: Long) = error("the process ends instead")
     }
 
     private val pipes = CopyOnWriteArrayList<Pipe>()
     private val engine = Engine()
     private val host = LocalModelEngine("this phone's") { received, ended ->
         val pipe = Pipe().also(pipes::add)
-        LocalModelServer(pipe.end(1)) { engine }.start()
+        val endProcess = {
+            pipe.isProcessGone = true
+            engine.told += "the process ends"
+            engine.stopped.countDown()
+        }
+        LocalModelServer(pipe.end(1), endProcess) { engine }.start()
         pipe.end(0)(received, ended)
     }
     private val events = CopyOnWriteArrayList<String>()
     private val listener = SidecarLocalInferenceListener { events += it }
+
+    @After
+    fun closePipes() = pipes.forEach(Pipe::close)
 
     @Test
     fun aModelLoadsAnswersInOrderAndGoes() {
@@ -105,8 +129,8 @@ class LocalModelEngineTest {
         host.generate(handle, "two", listener)
         assertEquals(listOf("a", "b", "end", "a", "b", "end"), events)
         host.unload(handle)
-        engine.unloaded.await()
-        assertEquals(listOf("load models/e2b {}", "generate 7 one", "generate 7 two", "unload 7"), engine.told)
+        // no wait here: the memory is free once unload returns
+        assertEquals(listOf("load models/e2b {}", "generate 7 one", "generate 7 two", "the process ends"), engine.told)
         assertThrows(IOException::class.java) { host.generate(handle, "three", listener) }
         assertEquals("a model that was let go opened its process again", 1, pipes.size)
     }
@@ -115,7 +139,18 @@ class LocalModelEngineTest {
     fun aRefusedLoadSaysWhyAndLeavesNoProcess() {
         val refusal = assertThrows(IOException::class.java) { host.load("torn", "{}") }
         assertEquals("the file is torn", refusal.message)
-        assertEquals(listOf("load torn {}"), engine.told)
+        assertEquals(listOf("load torn {}", "the process ends"), engine.told)
+    }
+
+    // two models never have their memory at the same time, whatever asks for the second
+    @Test
+    fun aSecondModelLoadsOnceTheProcessOfTheFirstHasEnded() {
+        val first = host.load("models/e2b", "{}")
+        val second = CompletableFuture<Long>()
+        thread { second.complete(host.load("models/e4b", "{}")) }
+        host.unload(first)
+        host.generate(second.get(10, TimeUnit.SECONDS), "one", listener)
+        assertEquals(listOf("load models/e2b {}", "the process ends", "load models/e4b {}", "generate 7 one"), engine.told)
     }
 
     @Test
@@ -144,7 +179,7 @@ class LocalModelEngineTest {
         val failure = CompletableFuture<Throwable?>()
         thread { failure.complete(runCatching { host.generate(handle, "long", listener) }.exceptionOrNull()) }
         engine.answering.await()
-        pipes.single().cut()
+        pipes.single().loseProcess()
         assertTrue(failure.get(10, TimeUnit.SECONDS) is IOException)
         events.clear()
         host.generate(handle, "one", listener)
@@ -160,7 +195,7 @@ class LocalModelEngineTest {
         thread { failure.complete(runCatching { host.generate(handle, "long", listener) }.exceptionOrNull()) }
         engine.answering.await()
         host.unload(handle)
+        assertEquals("the process ends", engine.told.last())
         assertTrue(failure.get(10, TimeUnit.SECONDS) is IOException)
-        assertTrue(engine.unloaded.await(10, TimeUnit.SECONDS))
     }
 }

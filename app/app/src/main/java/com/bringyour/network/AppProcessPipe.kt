@@ -22,8 +22,8 @@ internal interface AppProcessEnd {
  * carries at most a megabyte at a time, and a Go app's file is larger.
  *
  * [send] and [close] return at once, on any thread: a writer of its own sends, so nobody waits for the other process.
- * [received] and then, once, [ended] run on the reader's thread. Each end closes its own writing side, and ends when the
- * other's is closed, by [close] or with its process.
+ * [received] and then, once, [ended] run on the reader's thread. Each end closes its own writing side, after [ended] at the
+ * latest, and ends when the other's is closed, by [close] or with its process.
  */
 internal class AppProcessPipe(
     private val input: ParcelFileDescriptor,
@@ -40,8 +40,11 @@ internal class AppProcessPipe(
         thread(name = "$name-out", isDaemon = true) { write() }
         thread(name = "$name-in", isDaemon = true) {
             read()
-            frames.put(END)
-            ended()
+            try {
+                ended()
+            } finally {
+                frames.put(END)
+            }
         }
     }
 

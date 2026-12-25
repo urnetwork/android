@@ -112,7 +112,7 @@ class SidecarHostWiringTest {
     fun onlyAShortageOfMemoryEndsThePause() {
         val memory = between(source("sidecar/SdkSidecarHost.kt"), "    private fun followResources() {", "\n    }\n")
         // UI_HIDDEN and BACKGROUND come each time the person leaves
-        assertTrue(memory.contains("if (ComponentCallbacks2.TRIM_MEMORY_MODERATE <= level) onLowMemory()"))
+        assertTrue(memory.contains("if (level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL || ComponentCallbacks2.TRIM_MEMORY_MODERATE <= level) onLowMemory()"))
         assertTrue(memory.contains("override fun onLowMemory() = tell { lowMemory() }"))
     }
 
