@@ -50,6 +50,23 @@ class KitFormTextTest : ScreenshotTest() {
     }
 
     @Test
+    fun aControllerThatDropsTheBlanksAtItsEndsTakesNoneFromTheField() {
+        val words = KitFormText("ab c")
+        words.type(TextFieldValue("ab ")) {}
+        words.hear("ab")
+        assertEquals("ab ", words.field.text)
+        words.type(TextFieldValue("ab d")) {}
+        words.type(TextFieldValue("ab d ")) {}
+        words.type(TextFieldValue("ab d e")) {}
+        // the first two came back as one
+        words.hear("ab d")
+        words.hear("ab d e")
+        assertEquals("ab d e", words.field.text)
+        words.hear("ab")
+        assertEquals("ab", words.field.text)
+    }
+
+    @Test
     fun movingInAFieldTellsNothing() {
         val words = KitFormText("ab")
         val told = mutableListOf<String>()

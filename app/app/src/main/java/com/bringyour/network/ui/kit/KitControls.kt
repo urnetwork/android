@@ -382,9 +382,11 @@ internal class KitFormText(held: String) {
     }
 
     fun hear(held: String) {
-        val at = told.indexOf(held)
+        // some controllers drop the blanks at its ends, which stay while the person types on
+        val words = held.trim()
+        val at = told.indexOfFirst { it.trim() == words }
         when {
-            held == field.text -> told.clear()
+            words == field.text.trim() -> told.clear()
             0 <= at -> told.subList(0, at + 1).clear()
             else -> fill(held)
         }
