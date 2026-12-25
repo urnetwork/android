@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Sözleşme muhasebesi ve paket başına engelleme kararları. Hedef IP adreslerini içerir</string>
     <string name="dev_log_verbosity_warning">“Ayrıntılı” ve üzeri düzeylerde günlükler, gönderdiğiniz trafiğin hedef IP adreslerini ve portlarını içerir. Bunları paylaşmak için “Maskelenmiş günlükleri dışa aktar” seçeneğini kullanın; ham paket bu cihazdan çıkmamalıdır.</string>
     <string name="dev_log_verbosity_warning_title">Günlükler gerçek trafiğinizi kaydediyor</string>
-    <string name="dev_measure_none">Henüz sağlayıcı arızası yok. Bir arıza oluşturmak için aşağıda bir çıkışı dondurun.</string>
     <string name="dev_measurements">Ölçümler</string>
     <string name="dev_measurements_detail">Bir sağlayıcı arızasının maliyeti. Sıfırlayın, bir test çalıştırın, sonucu okuyun.</string>
     <string name="dev_no_exits">Çıkış yok. Önce bağlanın.</string>
+    <string name="dev_no_provider_failures">Henüz sağlayıcı arızası yok.</string>
     <string name="dev_open_tools">Geliştirici araçlarını aç</string>
     <string name="dev_probes">Yoklamalar</string>
     <string name="dev_probes_detail">Bu oturumdaki uygunluk yoklamaları</string>

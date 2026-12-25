@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">การบัญชีสัญญาและการตัดสินใจบล็อกรายแพ็กเก็ต รวมที่อยู่ IP ปลายทาง</string>
     <string name="dev_log_verbosity_warning">ตั้งแต่ระดับละเอียดขึ้นไป ล็อกจะมีที่อยู่ IP และพอร์ตปลายทางของทราฟฟิกที่คุณส่ง ใช้ “ส่งออกล็อกที่ปกปิดข้อมูล” เพื่อแชร์ ชุดข้อมูลดิบไม่ควรออกไปจากอุปกรณ์นี้</string>
     <string name="dev_log_verbosity_warning_title">ล็อกกำลังบันทึกทราฟฟิกจริงของคุณ</string>
-    <string name="dev_measure_none">ยังไม่มีความล้มเหลวของผู้ให้บริการ ทำให้ทางออกด้านล่างค้างเพื่อสร้างความล้มเหลวขึ้นมาหนึ่งครั้ง</string>
     <string name="dev_measurements">การวัดผล</string>
     <string name="dev_measurements_detail">ความล้มเหลวของผู้ให้บริการหนึ่งครั้งมีต้นทุนเท่าใด รีเซ็ต รันการทดสอบ แล้วอ่านผล</string>
     <string name="dev_no_exits">ไม่มีทางออก โปรดเชื่อมต่อก่อน</string>
+    <string name="dev_no_provider_failures">ยังไม่มีความล้มเหลวของผู้ให้บริการ</string>
     <string name="dev_open_tools">เปิดเครื่องมือนักพัฒนา</string>
     <string name="dev_probes">การทดสอบ</string>
     <string name="dev_probes_detail">การทดสอบรับรองในเซสชันนี้</string>

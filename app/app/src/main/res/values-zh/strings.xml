@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">合约计量和逐包阻断决策。包含目标 IP 地址</string>
     <string name="dev_log_verbosity_warning">在“详细”及以上级别，日志会包含您所发送流量的目标 IP 地址和端口。如需分享，请使用“导出脱敏日志”；原始诊断包不应离开此设备。</string>
     <string name="dev_log_verbosity_warning_title">日志正在记录您的真实流量</string>
-    <string name="dev_measure_none">暂无提供商故障。在下方让某个出口停滞即可制造一次。</string>
     <string name="dev_measurements">测量</string>
     <string name="dev_measurements_detail">提供商故障的代价。重置、运行测试、读取结果。</string>
     <string name="dev_no_exits">没有出口。请先连接。</string>
+    <string name="dev_no_provider_failures">暂无提供者故障。</string>
     <string name="dev_open_tools">打开开发者工具</string>
     <string name="dev_probes">探测</string>
     <string name="dev_probes_detail">本次会话的验证探测</string>

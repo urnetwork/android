@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Uhasibu wa mikataba na maamuzi ya kuzuia kwa kila pakiti. Inajumuisha anwani za IP za malengo</string>
     <string name="dev_log_verbosity_warning">Kuanzia kiwango cha Kwa kina na zaidi, kumbukumbu zina anwani za IP na milango ya malengo ya trafiki unayotuma. Tumia \"Hamisha kumbukumbu zilizofichwa taarifa\" ili kuzishiriki; kifurushi ghafi hakipaswi kutoka kwenye kifaa hiki.</string>
     <string name="dev_log_verbosity_warning_title">Kumbukumbu zinarekodi trafiki yako halisi</string>
-    <string name="dev_measure_none">Bado hakuna hitilafu za watoa huduma. Kwamisha njia ya kutoka hapa chini ili kusababisha moja.</string>
     <string name="dev_measurements">Vipimo</string>
     <string name="dev_measurements_detail">Hitilafu ya mtoa huduma inagharimu nini. Weka upya, endesha jaribio, soma matokeo.</string>
     <string name="dev_no_exits">Hakuna njia za kutoka. Unganisha kwanza.</string>
+    <string name="dev_no_provider_failures">Bado hakuna hitilafu za watoa huduma.</string>
     <string name="dev_open_tools">Fungua zana za wasanidi</string>
     <string name="dev_probes">Vipimo</string>
     <string name="dev_probes_detail">Vipimo vya uthibitisho katika kipindi hiki cha matumizi</string>

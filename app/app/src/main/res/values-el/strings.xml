@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Λογιστική συμβολαίων και αποφάσεις αποκλεισμού ανά πακέτο. Περιλαμβάνει τις διευθύνσεις IP προορισμού</string>
     <string name="dev_log_verbosity_warning">Από το Αναλυτικό και πάνω, τα αρχεία καταγραφής περιέχουν τις διευθύνσεις IP και τις θύρες προορισμού της κίνησης που στέλνετε. Χρησιμοποιήστε την «Εξαγωγή ανωνυμοποιημένων αρχείων καταγραφής» για να τα κοινοποιήσετε· το ακατέργαστο πακέτο δεν πρέπει να φύγει από αυτήν τη συσκευή.</string>
     <string name="dev_log_verbosity_warning_title">Τα αρχεία καταγραφής καταγράφουν την πραγματική σας κίνηση</string>
-    <string name="dev_measure_none">Δεν υπάρχουν ακόμη αστοχίες παρόχων. Κολλήστε μια έξοδο παρακάτω για να προκαλέσετε μία.</string>
     <string name="dev_measurements">Μετρήσεις</string>
     <string name="dev_measurements_detail">Τι κοστίζει μια αστοχία παρόχου. Επαναφέρετε, εκτελέστε μια δοκιμή, διαβάστε το αποτέλεσμα.</string>
     <string name="dev_no_exits">Καμία έξοδος. Συνδεθείτε πρώτα.</string>
+    <string name="dev_no_provider_failures">Δεν υπάρχουν ακόμη αποτυχίες παρόχων.</string>
     <string name="dev_open_tools">Άνοιγμα εργαλείων προγραμματιστή</string>
     <string name="dev_probes">Ανιχνευτές</string>
     <string name="dev_probes_detail">Ανιχνευτές πιστοποίησης σε αυτήν τη συνεδρία</string>

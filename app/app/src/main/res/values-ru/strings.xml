@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Учёт контрактов и решения о блокировке для каждого пакета. Включает IP-адреса назначения</string>
     <string name="dev_log_verbosity_warning">Начиная с уровня «Подробный», логи содержат IP-адреса и порты назначения отправляемого вами трафика. Чтобы поделиться ими, используйте «Экспортировать обезличенные логи»; необработанный пакет не должен покидать это устройство.</string>
     <string name="dev_log_verbosity_warning_title">Логи записывают ваш реальный трафик</string>
-    <string name="dev_measure_none">Сбоев провайдеров пока нет. Заморозьте выход ниже, чтобы вызвать сбой.</string>
     <string name="dev_measurements">Измерения</string>
     <string name="dev_measurements_detail">Во что обходится сбой провайдера. Сбросьте, запустите тест, посмотрите результат.</string>
     <string name="dev_no_exits">Нет выходов. Сначала подключитесь.</string>
+    <string name="dev_no_provider_failures">Сбоев провайдеров пока нет.</string>
     <string name="dev_open_tools">Открыть инструменты разработчика</string>
     <string name="dev_probes">Пробы</string>
     <string name="dev_probes_detail">Пробы квалификации за этот сеанс</string>

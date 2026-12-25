@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">حسابداری قراردادها و تصمیم‌های مسدودسازی برای هر بسته. شامل آدرس‌های IP مقصد</string>
     <string name="dev_log_verbosity_warning">در سطح «مفصل» و بالاتر، لاگ‌ها شامل آدرس‌های IP و پورت‌های مقصد ترافیکی هستند که ارسال می‌کنید. برای اشتراک‌گذاری آن‌ها از «صادر کردن لاگ‌های پاک‌سازی‌شده» استفاده کنید؛ بستهٔ خام نباید از این دستگاه خارج شود.</string>
     <string name="dev_log_verbosity_warning_title">لاگ‌ها در حال ثبت ترافیک واقعی شما هستند</string>
-    <string name="dev_measure_none">هنوز هیچ خرابی ارائه‌دهنده‌ای رخ نداده است. برای ایجاد یک خرابی، یکی از خروجی‌های زیر را گیر بیندازید.</string>
     <string name="dev_measurements">اندازه‌گیری‌ها</string>
     <string name="dev_measurements_detail">هزینهٔ خرابی یک ارائه‌دهنده. بازنشانی کنید، آزمایشی اجرا کنید، نتیجه را بخوانید.</string>
     <string name="dev_no_exits">خروجی‌ای وجود ندارد. ابتدا متصل شوید.</string>
+    <string name="dev_no_provider_failures">هنوز هیچ خرابی ارائه‌دهنده‌ای رخ نداده است.</string>
     <string name="dev_open_tools">باز کردن ابزارهای توسعه‌دهنده</string>
     <string name="dev_probes">کاوش‌ها</string>
     <string name="dev_probes_detail">کاوش‌های صلاحیت‌سنجی در این نشست</string>

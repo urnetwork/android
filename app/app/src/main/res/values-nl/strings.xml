@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Contractboekhouding en blokkeerbeslissingen per pakket. Bevat de IP-adressen van bestemmingen</string>
     <string name="dev_log_verbosity_warning">Vanaf Uitgebreid bevatten de logs de IP-adressen en poorten van de bestemmingen van het verkeer dat je verstuurt. Gebruik ‘Geanonimiseerde logs exporteren’ om ze te delen; het onbewerkte pakket mag dit apparaat niet verlaten.</string>
     <string name="dev_log_verbosity_warning_title">Logs leggen je echte verkeer vast</string>
-    <string name="dev_measure_none">Nog geen providerstoringen. Laat hieronder een exit vastlopen om er een te veroorzaken.</string>
     <string name="dev_measurements">Metingen</string>
     <string name="dev_measurements_detail">Wat een providerstoring kost. Reset, voer een test uit, lees terug.</string>
     <string name="dev_no_exits">Geen exits. Maak eerst verbinding.</string>
+    <string name="dev_no_provider_failures">Nog geen storingen bij providers.</string>
     <string name="dev_open_tools">Ontwikkelaarstools openen</string>
     <string name="dev_probes">Tests</string>
     <string name="dev_probes_detail">Kwalificatietests in deze sessie</string>

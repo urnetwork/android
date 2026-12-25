@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Účtování kontraktů a rozhodnutí o blokování po paketech. Obsahuje cílové IP adresy</string>
     <string name="dev_log_verbosity_warning">Od úrovně Podrobné výš obsahují logy cílové IP adresy a porty provozu, který odesíláte. Ke sdílení použijte „Exportovat anonymizované logy“; nezpracovaný balíček by neměl opustit toto zařízení.</string>
     <string name="dev_log_verbosity_warning_title">Logy zaznamenávají váš skutečný provoz</string>
-    <string name="dev_measure_none">Zatím žádná selhání poskytovatelů. Jedno vyvoláte zaseknutím výstupu níže.</string>
     <string name="dev_measurements">Měření</string>
     <string name="dev_measurements_detail">Co stojí selhání poskytovatele. Resetujte, spusťte test, přečtěte výsledek.</string>
     <string name="dev_no_exits">Žádné výstupy. Nejprve se připojte.</string>
+    <string name="dev_no_provider_failures">Zatím žádná selhání poskytovatelů.</string>
     <string name="dev_open_tools">Otevřít vývojářské nástroje</string>
     <string name="dev_probes">Sondy</string>
     <string name="dev_probes_detail">Kvalifikační sondy v této relaci</string>

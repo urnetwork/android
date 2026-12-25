@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Vertragsabrechnung und Blockierentscheidungen pro Paket. Enthält Ziel-IP-Adressen</string>
     <string name="dev_log_verbosity_warning">Ab „Ausführlich“ enthalten die Logs die Ziel-IP-Adressen und Ports des Datenverkehrs, den du sendest. Verwende „Bereinigte Logs exportieren“, um sie zu teilen; das Rohpaket sollte dieses Gerät nicht verlassen.</string>
     <string name="dev_log_verbosity_warning_title">Die Logs zeichnen deinen echten Datenverkehr auf</string>
-    <string name="dev_measure_none">Noch keine Anbieterausfälle. Lass unten einen Exit hängen, um einen auszulösen.</string>
     <string name="dev_measurements">Messungen</string>
     <string name="dev_measurements_detail">Was ein Anbieterausfall kostet. Zurücksetzen, Test ausführen, Ergebnis ablesen.</string>
     <string name="dev_no_exits">Keine Exits. Verbinde dich zuerst.</string>
+    <string name="dev_no_provider_failures">Noch keine Anbieterausfälle.</string>
     <string name="dev_open_tools">Entwicklertools öffnen</string>
     <string name="dev_probes">Prüfungen</string>
     <string name="dev_probes_detail">Qualifizierungsprüfungen in dieser Sitzung</string>

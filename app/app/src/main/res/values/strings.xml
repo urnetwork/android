@@ -573,10 +573,10 @@
     <string name="dev_log_verbosity_verbose_detail">Contract accounting and per-packet block decisions. Includes destination IP addresses</string>
     <string name="dev_log_verbosity_warning">At Verbose and above the logs contain the destination IP addresses and ports of the traffic you send. Use “Export redacted logs” to share them; the raw bundle should not leave this device.</string>
     <string name="dev_log_verbosity_warning_title">Logs are recording your real traffic</string>
-    <string name="dev_measure_none">No provider failures yet. Stall an exit below to cause one.</string>
     <string name="dev_measurements">Measurements</string>
     <string name="dev_measurements_detail">What a provider failure costs. Reset, run a test, read back.</string>
     <string name="dev_no_exits">No exits. Connect first.</string>
+    <string name="dev_no_provider_failures">No provider failures yet.</string>
     <string name="dev_open_tools">Open developer tools</string>
     <string name="dev_probes">Probes</string>
     <string name="dev_probes_detail">Qualification probes this session</string>

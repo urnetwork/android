@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Hạch toán hợp đồng và quyết định chặn theo từng gói tin. Có cả địa chỉ IP đích</string>
     <string name="dev_log_verbosity_warning">Từ mức Chi tiết trở lên, nhật ký chứa địa chỉ IP và cổng đích của lưu lượng bạn gửi đi. Hãy dùng “Xuất nhật ký đã ẩn thông tin” để chia sẻ; gói thô không nên rời khỏi thiết bị này.</string>
     <string name="dev_log_verbosity_warning_title">Nhật ký đang ghi lại lưu lượng thực của bạn</string>
-    <string name="dev_measure_none">Chưa có sự cố nhà cung cấp nào. Làm kẹt một điểm thoát bên dưới để gây ra một sự cố.</string>
     <string name="dev_measurements">Đo lường</string>
     <string name="dev_measurements_detail">Một sự cố nhà cung cấp gây ra tổn thất gì. Đặt lại, chạy thử, đọc kết quả.</string>
     <string name="dev_no_exits">Không có điểm thoát. Hãy kết nối trước.</string>
+    <string name="dev_no_provider_failures">Chưa có lỗi nào từ nhà cung cấp.</string>
     <string name="dev_open_tools">Mở công cụ nhà phát triển</string>
     <string name="dev_probes">Thăm dò</string>
     <string name="dev_probes_detail">Các lần thăm dò kiểm định trong phiên này</string>

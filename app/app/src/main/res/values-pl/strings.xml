@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Rozliczanie kontraktów i decyzje o blokowaniu dla każdego pakietu. Zawiera docelowe adresy IP</string>
     <string name="dev_log_verbosity_warning">Od poziomu Szczegółowa w górę logi zawierają docelowe adresy IP i porty ruchu, który wysyłasz. Aby je udostępnić, użyj opcji „Eksportuj zanonimizowane logi”; surowy pakiet nie powinien opuszczać tego urządzenia.</string>
     <string name="dev_log_verbosity_warning_title">Logi zapisują twój prawdziwy ruch</string>
-    <string name="dev_measure_none">Jeszcze nie ma awarii dostawców. Zablokuj wyjście poniżej, aby ją wywołać.</string>
     <string name="dev_measurements">Pomiary</string>
     <string name="dev_measurements_detail">Ile kosztuje awaria dostawcy. Zresetuj, uruchom test, odczytaj wynik.</string>
     <string name="dev_no_exits">Brak wyjść. Najpierw się połącz.</string>
+    <string name="dev_no_provider_failures">Nie ma jeszcze awarii dostawców.</string>
     <string name="dev_open_tools">Otwórz narzędzia deweloperskie</string>
     <string name="dev_probes">Sondy</string>
     <string name="dev_probes_detail">Sondy kwalifikacyjne w tej sesji</string>

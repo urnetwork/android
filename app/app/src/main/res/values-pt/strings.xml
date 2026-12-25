@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Contabilidade de contratos e decisões de bloqueio por pacote. Inclui os endereços IP de destino</string>
     <string name="dev_log_verbosity_warning">A partir de \"Detalhado\", os logs contêm os endereços IP e as portas de destino do tráfego que envia. Use \"Exportar logs anonimizados\" para os partilhar; o pacote em bruto não deve sair deste dispositivo.</string>
     <string name="dev_log_verbosity_warning_title">Os logs estão a registar o seu tráfego real</string>
-    <string name="dev_measure_none">Ainda não há falhas de fornecedores. Bloqueie uma saída abaixo para provocar uma.</string>
     <string name="dev_measurements">Medições</string>
     <string name="dev_measurements_detail">O que custa uma falha de fornecedor. Reponha, execute um teste e leia o resultado.</string>
     <string name="dev_no_exits">Nenhuma saída. Ligue-se primeiro.</string>
+    <string name="dev_no_provider_failures">Ainda não há falhas de fornecedores.</string>
     <string name="dev_open_tools">Abrir ferramentas de programador</string>
     <string name="dev_probes">Sondas</string>
     <string name="dev_probes_detail">Sondas de qualificação nesta sessão</string>

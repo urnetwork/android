@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">Comptabilité des contrats et décisions de blocage par paquet. Inclut les adresses IP de destination</string>
     <string name="dev_log_verbosity_warning">À partir de « Détaillé », les journaux contiennent les adresses IP et les ports de destination du trafic que vous envoyez. Utilisez « Exporter les journaux expurgés » pour les partager ; le paquet brut ne doit pas quitter cet appareil.</string>
     <string name="dev_log_verbosity_warning_title">Les journaux enregistrent votre trafic réel</string>
-    <string name="dev_measure_none">Aucune panne de fournisseur pour l’instant. Figez une sortie ci-dessous pour en provoquer une.</string>
     <string name="dev_measurements">Mesures</string>
     <string name="dev_measurements_detail">Ce que coûte une panne de fournisseur. Réinitialisez, lancez un test, relisez.</string>
     <string name="dev_no_exits">Aucune sortie. Connectez-vous d’abord.</string>
+    <string name="dev_no_provider_failures">Aucune défaillance de fournisseur pour l’instant.</string>
     <string name="dev_open_tools">Ouvrir les outils de développement</string>
     <string name="dev_probes">Sondes</string>
     <string name="dev_probes_detail">Sondes de qualification de cette session</string>

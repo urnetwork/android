@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">محاسبة العقود وقرارات الحجب لكل حزمة. يتضمن عناوين IP للوجهات</string>
     <string name="dev_log_verbosity_warning">بدءًا من مستوى «مفصّل» وما فوقه، تحتوي السجلات على عناوين IP والمنافذ الخاصة بوجهات حركة البيانات التي ترسلها. استخدم «تصدير السجلات المنقّحة» لمشاركتها؛ ولا ينبغي أن تغادر الحزمة الخام هذا الجهاز.</string>
     <string name="dev_log_verbosity_warning_title">السجلات تسجّل حركة بياناتك الفعلية</string>
-    <string name="dev_measure_none">لا توجد أعطال في المزودين بعد. أوقف مخرجًا أدناه لإحداث عطل.</string>
     <string name="dev_measurements">القياسات</string>
     <string name="dev_measurements_detail">ما يكلّفه عطل المزود. أعد التعيين، وشغّل اختبارًا، واقرأ النتيجة.</string>
     <string name="dev_no_exits">لا توجد مخارج. اتصل أولًا.</string>
+    <string name="dev_no_provider_failures">لا توجد إخفاقات لدى المزوّدين بعد.</string>
     <string name="dev_open_tools">فتح أدوات المطوّرين</string>
     <string name="dev_probes">الفحوصات</string>
     <string name="dev_probes_detail">فحوصات التأهيل في هذه الجلسة</string>

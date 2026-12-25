@@ -494,7 +494,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
     // been measured yet"
     if (metrics == null || metrics.exitLossEvents == 0L) {
         Text(
-            stringResource(id = R.string.dev_measure_none),
+            stringResource(id = R.string.dev_no_provider_failures),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
         )

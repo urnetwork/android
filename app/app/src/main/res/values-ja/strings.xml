@@ -569,10 +569,10 @@
     <string name="dev_log_verbosity_verbose_detail">契約の集計とパケットごとのブロック判定。宛先の IP アドレスを含みます</string>
     <string name="dev_log_verbosity_warning">「詳細」以上では、送信するトラフィックの宛先 IP アドレスとポートがログに含まれます。共有するには「匿名化したログをエクスポート」を使ってください。未加工のバンドルはこのデバイスの外に出さないでください。</string>
     <string name="dev_log_verbosity_warning_title">ログに実際のトラフィックが記録されています</string>
-    <string name="dev_measure_none">プロバイダー障害はまだありません。下の出口を停止させると障害を発生させられます。</string>
     <string name="dev_measurements">測定</string>
     <string name="dev_measurements_detail">プロバイダー障害がどれだけの損失になるか。リセットしてテストを実行し、結果を確認します。</string>
     <string name="dev_no_exits">出口がありません。先に接続してください。</string>
+    <string name="dev_no_provider_failures">プロバイダーの障害はまだありません。</string>
     <string name="dev_open_tools">開発者ツールを開く</string>
     <string name="dev_probes">確認</string>
     <string name="dev_probes_detail">このセッションの検証確認</string>
