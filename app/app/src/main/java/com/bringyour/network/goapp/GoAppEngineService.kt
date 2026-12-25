@@ -1,20 +1,20 @@
 package com.bringyour.network.goapp
 
-import android.app.ActivityManager
-import android.app.Application
 import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.os.Message
-import android.os.Messenger
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.webkit.CookieManager
 import android.webkit.WebView
+import com.bringyour.network.AppProcessPipe
+import com.bringyour.network.appProcessBinder
+import com.bringyour.network.isAppProcess
 import java.io.File
 
 /**
@@ -29,15 +29,6 @@ import java.io.File
 class GoAppEngineService : Service() {
     private val engines = HashSet<GoAppWebView>()
 
-    private val messenger by lazy {
-        Messenger(Handler(Looper.getMainLooper()) { message ->
-            if (message.what == OPEN) {
-                open(message)
-            }
-            true
-        })
-    }
-
     override fun onCreate() {
         super.onCreate()
         // before the first web view of the process, or it uses the app's own folder. Android 8 has one folder for all: there
@@ -48,29 +39,23 @@ class GoAppEngineService : Service() {
         }
     }
 
-    override fun onBind(intent: Intent): IBinder = messenger.binder
+    override fun onBind(intent: Intent): IBinder = appProcessBinder(::open)
 
-    private fun open(message: Message) {
-        val data = message.data
-        data.classLoader = ParcelFileDescriptor::class.java.classLoader
-        @Suppress("DEPRECATION")
-        val input = data.getParcelable<ParcelFileDescriptor>(INPUT) ?: return
-        @Suppress("DEPRECATION")
-        val output = data.getParcelable<ParcelFileDescriptor>(OUTPUT) ?: return
-        val toolchain = if (data.getBoolean(TOOLCHAIN)) GoAppToolchain(assets) else null
+    private fun open(input: ParcelFileDescriptor, output: ParcelFileDescriptor, extras: Bundle) {
+        val toolchain = if (extras.getBoolean(TOOLCHAIN)) GoAppToolchain(assets) else null
         val handler = Handler(Looper.getMainLooper())
         // the pipe's reader starts before `pipe` is set, but what it reads runs on this thread, after
-        lateinit var pipe: GoAppProcessPipe
+        lateinit var pipe: AppProcessPipe
         var engine: GoAppWebView? = null
-        pipe = GoAppProcessPipe(
+        pipe = AppProcessPipe(
             input,
             output,
             "goapp-engine",
             received = { kind, bytes ->
                 handler.post {
-                    if (kind == GoAppProcessPipe.PAGE && engine == null) {
+                    if (kind == GoAppFrame.PAGE && engine == null) {
                         engine = openWebView(bytes, toolchain, pipe)
-                    } else if (kind == GoAppProcessPipe.MESSAGE) {
+                    } else if (kind == GoAppFrame.MESSAGE) {
                         engine?.send(bytes)
                     }
                 }
@@ -81,9 +66,9 @@ class GoAppEngineService : Service() {
         )
     }
 
-    private fun openWebView(page: ByteArray, toolchain: GoAppToolchain?, pipe: GoAppProcessPipe): GoAppWebView? {
+    private fun openWebView(page: ByteArray, toolchain: GoAppToolchain?, pipe: AppProcessPipe): GoAppWebView? {
         if (!GoAppWebView.isSupported(this)) {
-            pipe.send(GoAppProcessPipe.ENDED, GoAppEngineEnd.UNSUPPORTED.toByteArray())
+            pipe.send(GoAppFrame.ENDED, GoAppEngineEnd.UNSUPPORTED.toByteArray())
             pipe.close()
             return null
         }
@@ -92,9 +77,9 @@ class GoAppEngineService : Service() {
             applicationContext,
             page,
             toolchain,
-            received = { pipe.send(GoAppProcessPipe.MESSAGE, it) },
+            received = { pipe.send(GoAppFrame.MESSAGE, it) },
             ended = { reason ->
-                pipe.send(GoAppProcessPipe.ENDED, reason.toByteArray())
+                pipe.send(GoAppFrame.ENDED, reason.toByteArray())
                 pipe.close()
             },
         ).also(engines::add)
@@ -107,22 +92,11 @@ class GoAppEngineService : Service() {
     }
 
     companion object {
-        internal const val OPEN = 1
-        internal const val INPUT = "input"
-        internal const val OUTPUT = "output"
         internal const val TOOLCHAIN = "toolchain"
         private const val DATA_SUFFIX = "goapp"
         private const val PROCESS_SUFFIX = ":goapp"
 
         /** Whether this is the engine's process, where nothing else of the app may start. */
-        fun isItsProcess(context: Context): Boolean = processName(context)?.endsWith(PROCESS_SUFFIX) == true
-
-        private fun processName(context: Context): String? {
-            if (Build.VERSION_CODES.P <= Build.VERSION.SDK_INT) {
-                return Application.getProcessName()
-            }
-            val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-            return manager.runningAppProcesses?.firstOrNull { it.pid == Process.myPid() }?.processName
-        }
+        fun isItsProcess(context: Context): Boolean = isAppProcess(context, PROCESS_SUFFIX)
     }
 }

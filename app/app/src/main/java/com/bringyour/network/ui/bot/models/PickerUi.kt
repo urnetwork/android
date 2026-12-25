@@ -53,6 +53,8 @@ internal data class PickerUi(
     val chosen: String = "",
     val errorAct: String = "",
     val errorId: String = "",
+    // a Sdk.SidecarModelLocalNone* value, "" where the phone can run a model itself
+    val localNoneId: String = "",
 ) {
     /** The pick is saved, or the caller's model chosen: the page has nothing left to ask. */
     val isDone: Boolean get() = saved || chosen.isNotEmpty()
@@ -225,6 +227,7 @@ internal fun pickerUi(snapshot: SidecarModelPickerSnapshot, previous: PickerUi?)
         },
         combination = snapshot.combination?.let(::combinationUi),
         saved = snapshot.saved, chosen = snapshot.chosen, errorAct = snapshot.errorAct, errorId = snapshot.errorId,
+        localNoneId = snapshot.localNoneId,
     )
 }
 
