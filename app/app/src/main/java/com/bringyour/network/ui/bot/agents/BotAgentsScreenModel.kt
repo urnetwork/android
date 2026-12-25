@@ -390,6 +390,8 @@ internal class BotAgentsScreenModel(
             read(Read.ROSTER)
             if (ui.showAll) read(Read.RETIRED)
             if (cardName != null) read(Read.CARD)
+            // a sender's card may be read again, which alone verifies what came from it meanwhile
+            if (threads.values.any { thread -> thread.messages.any { it.senderUnread } }) read(Read.INBOX)
         }
 
         override fun onApprovalsChanged() = post {

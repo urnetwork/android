@@ -178,6 +178,28 @@ class BotAgentsScreenModelTest {
     }
 
     @Test
+    fun aMessageShownUnverifiedForWantOfItsSendersCardIsReadAgainWithTheAgents() {
+        bind()
+        ready(agent("lint"))
+        val verified = message("t1", "m1", seq = 1, from = "lint", to = "", body = "Holding.")
+        fake.listener.onThreadMessage(verified.copy(fromVerified = false, trust = BotAgentsTrust.UNTRUSTED, senderUnread = true))
+        drain()
+        fun shown() = model.ui.feed.filterIsInstance<BotAgentsFeedItem.Conversation>().single()
+        assertEquals(false, shown().fromVerified)
+        fake.listener.onAgentsChanged()
+        drain()
+        fake.answer("inbox", BotRead.Ok(listOf(BotAgentsThread("t1", toAll = true, closed = false, messages = listOf(verified)))))
+        drain()
+        assertEquals(true, shown().fromVerified)
+        // with every sender known, a change of the agents reads no message again
+        fake.answer("roster", BotRead.Ok(roster(agent("lint"))))
+        drain()
+        fake.listener.onAgentsChanged()
+        drain()
+        assertEquals(0, fake.waiting("inbox"))
+    }
+
+    @Test
     fun noMentionGoesToEveryAgentInOneBroadcast() {
         bind()
         ready(agent("lint"), agent("docs"))

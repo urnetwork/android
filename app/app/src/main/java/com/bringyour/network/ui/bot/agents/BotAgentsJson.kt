@@ -58,6 +58,7 @@ internal object BotAgentsJson {
         val from: String = "",
         val trust: String = "",
         @SerialName("from_verified") val fromVerified: Boolean = false,
+        @SerialName("sender_unread") val senderUnread: Boolean = false,
         val to: String = "",
         val subject: String = "",
         val body: String = "",
@@ -88,6 +89,7 @@ internal object BotAgentsJson {
         @SerialName("sender_name") val senderName: String = "",
         @SerialName("sender_person") val senderPerson: Boolean = false,
         val trust: String = "",
+        @SerialName("sender_unread") val senderUnread: Boolean = false,
         @SerialName("to_all") val toAll: Boolean = false,
         @SerialName("to_name") val toName: String = "",
         val created: String = "",
@@ -209,6 +211,7 @@ internal object BotAgentsJson {
             withheld = false,
             trust = trust,
             createdMillis = millisOf(message.created) ?: 0,
+            senderUnread = message.senderUnread,
         )
     }
 
@@ -335,6 +338,7 @@ internal object BotAgentsJson {
             withheld = message.withheld,
             trust = trust,
             createdMillis = millisOf(message.created) ?: threadLatest ?: 0,
+            senderUnread = message.senderUnread,
         )
     }
 
