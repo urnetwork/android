@@ -41,6 +41,18 @@ internal class BridgeViewModel @Inject constructor(
     var places by mutableStateOf(listOf(BridgePlace.Devices))
         private set
 
+    // the New enclave forms already opened, by the controller that asked for them: a return to the page opens none again
+    private var formsOpened: Pair<KitHolder<*, *>?, Long> = null to 0
+
+    /** Whether [count] asks for the form of a new enclave (T3) that this page hasn't opened yet. */
+    fun takesForm(count: Long): Boolean {
+        val holder = bridge.holder
+        val opened = if (formsOpened.first === holder) formsOpened.second else 0
+        if (holder == null || count <= opened) return false
+        formsOpened = holder to count
+        return true
+    }
+
     // the controller that holds what the places after the first show
     private var placesHolder: KitHolder<*, *>? = null
 

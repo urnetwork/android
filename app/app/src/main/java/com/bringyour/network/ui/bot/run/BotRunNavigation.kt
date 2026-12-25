@@ -25,10 +25,11 @@ import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.programs.BotProgramsRoute
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
 import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
+import com.bringyour.network.ui.bot.sessions.SHOWN_AGENT
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botRunViewModel
-import kotlinx.serialization.Serializable
 import com.bringyour.network.ui.burner.BurnerRoute
+import kotlinx.serialization.Serializable
 
 /** Another model for where the next session's own fails, chosen in the picker (T4). */
 @Serializable
@@ -53,6 +54,12 @@ internal fun NavGraphBuilder.botRunScreens(navController: NavHostController, ope
         val task by remember(home) { home.savedStateHandle.getStateFlow(PICKER_TASK, history.read()) }.collectAsStateWithLifecycle()
         val holder = run.pages.run.holder
         LaunchedEffect(holder, task) { if (holder != null) run.calls.setTask(task) }
+        val shown by remember(home) { home.savedStateHandle.getStateFlow(SHOWN_AGENT, "") }.collectAsStateWithLifecycle()
+        LaunchedEffect(holder, shown) {
+            if (holder == null || shown.isEmpty()) return@LaunchedEffect
+            run.selectSession(shown)
+            home.savedStateHandle[SHOWN_AGENT] = ""
+        }
         BotHomeScreen(destinations, agentsPane = { modifier -> BotAgentsPane(navController, modifier) })
     }
     botPage<BotRunFallbackRoute> {
@@ -73,7 +80,7 @@ internal fun NavGraphBuilder.botRunScreens(navController: NavHostController, ope
 private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onModels: () -> Unit) = BotRunDestinations(
     routes = BotRunRoutes(
         sessions = { navigate(BotSessionListRoute()) },
-        harnesses = { navigate(BotHarnessesRoute) },
+        harnesses = { navigate(BotHarnessesRoute()) },
         models = {
             onModels()
             navigate(Route.BotModels)
@@ -95,9 +102,9 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     attachedRuns = { navigate(it) },
     plan = { navigate(it) },
     cloudMachine = { key -> navigate(Route.CloudMachines(key)) },
+    mail = { messageId -> navigate(BurnerRoute.Message(messageId)) },
     build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
 )
 
 // where BotModels reads the task it opens on, and leaves the one it was left on
 private const val PICKER_TASK = "picker_task"
-    mail = { messageId -> navigate(BurnerRoute.Message(messageId)) },

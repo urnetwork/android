@@ -43,6 +43,11 @@ internal data class BridgeUi(
     val endpoints: KitWindow<BridgeEntryUi>,
     // the device whose endpoints are shown, null for everyone's
     val device: BridgeDeviceUi?,
+    // on the open device: its harnesses, and the enclave it is
+    val harnesses: List<BridgeHarnessUi> = emptyList(),
+    val enclave: BridgeEnclaveUi? = null,
+    // null where none can be made from here
+    val newEnclave: BridgeNewEnclaveUi? = null,
     val local: BridgeLocalUi?,
     val entry: BridgeEntryUi?,
     val rule: BridgeRuleUi?,
@@ -55,7 +60,7 @@ internal data class BridgeFilterUi(val id: String, val count: Long)
 
 @Immutable
 internal data class BridgeDeviceUi(
-    // the device's sidecar id
+    // a device's sidecar id, or an enclave's from before it has an address: only ever handed back
     override val key: String,
     val name: String,
     val privateName: String,
@@ -67,6 +72,16 @@ internal data class BridgeDeviceUi(
     val truncated: Boolean,
     val offerCount: Long,
     val offersNothing: Boolean,
+    // what is on it, the most used first, and how many more
+    val holds: List<BridgeHoldUi> = emptyList(),
+    val holdsMore: Int = 0,
+    // the Go apps that run on it
+    val goApps: List<String> = emptyList(),
+    val goAppsMore: Int = 0,
+    // an Sdk.SidecarBridgeEnclave* for an enclave of the person's, else ""
+    val enclaveStateId: String = "",
+    val tierId: String = "",
+    val tierOff: Boolean = false,
 ) : KitRowValue
 
 @Immutable
@@ -173,6 +188,9 @@ internal fun bridgeController(controller: SidecarBridgeViewController) = object 
             endpointsEmpty = snapshot.endpointsEmpty,
             endpoints = snapshot.endpoints.toWindow(endpoints, KitNewest.First, snapshot.version),
             device = snapshot.device?.let(::bridgeDevice),
+            harnesses = snapshot.harnesses?.let { rows -> sdkValues(rows.len(), rows::get, ::bridgeHarness) }.orEmpty(),
+            enclave = snapshot.enclave?.let(::bridgeEnclave),
+            newEnclave = snapshot.newEnclave?.let(::bridgeNewEnclave),
             local = snapshot.local?.let(::bridgeLocal),
             entry = snapshot.entry?.let(::bridgeEntry),
             rule = snapshot.rule?.let(::bridgeRule),
@@ -193,6 +211,13 @@ private fun bridgeDevice(row: SidecarBridgeDeviceRow) = BridgeDeviceUi(
     truncated = row.truncated,
     offerCount = row.publicCount + row.portCount + row.subnetCount + row.lanDeviceCount,
     offersNothing = row.offersNothing,
+    holds = row.holds?.let { holds -> sdkValues(holds.len(), holds::get) { BridgeHoldUi(it.kindId, it.text) } }.orEmpty(),
+    holdsMore = row.holdsMoreCount.toInt(),
+    goApps = row.goApps?.let { apps -> sdkValues(apps.len(), apps::get) { it } }.orEmpty(),
+    goAppsMore = row.goAppsMoreCount.toInt(),
+    enclaveStateId = row.enclaveStateId,
+    tierId = row.tierId,
+    tierOff = row.tierOff,
 )
 
 private fun bridgeEntry(row: SidecarBridgeEntryRow) = BridgeEntryUi(

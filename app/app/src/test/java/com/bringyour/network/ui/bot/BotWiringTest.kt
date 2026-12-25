@@ -41,7 +41,7 @@ class BotWiringTest {
         }
         val run = source("bot/run/BotRunNavigation.kt")
         for (page in listOf(
-            "BotSessionListRoute()", "BotHarnessesRoute", "Route.BotModels", "BotAgentsFeedRoute", "Route.BotBalance", "BotProgramsRoute()", "BotLeftOpenRoute()",
+            "BotSessionListRoute()", "BotHarnessesRoute()", "Route.BotModels", "BotAgentsFeedRoute", "Route.BotBalance", "BotProgramsRoute()", "BotLeftOpenRoute()",
         )) {
             assertTrue(page, run.contains("navigate($page)"))
         }

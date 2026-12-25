@@ -16,11 +16,15 @@ import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.bridge.BridgeActions
 import com.bringyour.network.ui.account.bridge.BridgeDeviceUi
 import com.bringyour.network.ui.account.bridge.BridgeDevicesFrame
+import com.bringyour.network.ui.account.bridge.BridgeEnclaveUi
 import com.bringyour.network.ui.account.bridge.BridgeEndpointsFrame
 import com.bringyour.network.ui.account.bridge.BridgeEntryFrame
 import com.bringyour.network.ui.account.bridge.BridgeEntryUi
+import com.bringyour.network.ui.account.bridge.BridgeHarnessUi
+import com.bringyour.network.ui.account.bridge.BridgeHoldUi
 import com.bringyour.network.ui.account.bridge.BridgeLiveUi
 import com.bringyour.network.ui.account.bridge.BridgeLocalUi
+import com.bringyour.network.ui.account.bridge.BridgeNewEnclaveUi
 import com.bringyour.network.ui.account.bridge.BridgePortUi
 import com.bringyour.network.ui.account.bridge.BridgeRouteUi
 import com.bringyour.network.ui.account.bridge.BridgeRuleUi
@@ -59,6 +63,32 @@ class BridgeScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactDevices() = capture("bridge-devices-compact", Route.Bridge) { BridgeDevicesFrame(bridge(), host, actions, onBack = {}) }
+
+    // what is on each device, an enclave that starts, and a new one on the terms of the last
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactEnclaves() = capture("bridge-enclaves-compact", Route.Bridge) { BridgeDevicesFrame(enclaves(), host, actions, onBack = {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactEnclave() = capture("bridge-enclave-compact", Route.Bridge) {
+        BridgeEndpointsFrame(
+            enclaves().copy(
+                device = enclaves().devices.rows.last(),
+                harnesses = listOf(
+                    BridgeHarnessUi("own", statusId = "working", agentCount = 3, tierId = Sdk.SidecarModelTierEnterprise, openId = Sdk.SidecarBridgeOpenAgents),
+                    BridgeHarnessUi("codex", "Codex", "Review release notes", Sdk.SidecarBridgeHarnessWaiting, tierId = Sdk.SidecarModelTierNotPrivate, openId = Sdk.SidecarBridgeOpenAttached),
+                ),
+                enclave = BridgeEnclaveUi(
+                    "e1", stateId = Sdk.SidecarBridgeEnclaveRunning, machine = "4 vCPU, 8 GB", sellerName = "Example Cloud", tierId = Sdk.SidecarModelTierLight,
+                    hourNanoUsd = 120_000_000, canStop = true,
+                ),
+            ),
+            host,
+            actions,
+            onBack = {},
+        )
+    }
 
     // the disclosure waits: it is asked for over the devices, never in their place
     @Test
@@ -290,6 +320,31 @@ class BridgeScreenshotTest : ScreenshotTest() {
         rule = null,
         use = null,
         change = null,
+    )
+
+    private fun enclaves() = bridge().copy(
+        devices = window(
+            listOf(
+                thisDevice.copy(
+                    holds = listOf(BridgeHoldUi(Sdk.SidecarBridgeHoldHarness, "Codex"), BridgeHoldUi(Sdk.SidecarBridgeHoldName, "api.example.net")),
+                    holdsMore = 2,
+                    goApps = listOf("notes"),
+                ),
+                BridgeDeviceUi(
+                    "enclave:e2", "Work enclave", "", "", "own", "", updatedMillis = 0, truncated = false, offerCount = 0, offersNothing = false,
+                    enclaveStateId = Sdk.SidecarBridgeEnclaveStarting, tierId = Sdk.SidecarModelTierLight,
+                ),
+                BridgeDeviceUi(
+                    "enclave:e1", "First enclave", "", "100.64.0.4", "own", Sdk.SidecarBridgeStatusOk,
+                    updatedMillis = 0, truncated = false, offerCount = 0, offersNothing = false,
+                    holds = listOf(BridgeHoldUi(Sdk.SidecarBridgeHoldHarness)), enclaveStateId = Sdk.SidecarBridgeEnclaveRunning, tierId = Sdk.SidecarModelTierLight,
+                ),
+            ),
+        ),
+        newEnclave = BridgeNewEnclaveUi(
+            version = 1, oneTap = true, machine = "4 vCPU, 8 GB", sellerName = "Example Cloud", tierId = Sdk.SidecarModelTierLight,
+            hourNanoUsd = 120_000_000, monthNanoUsd = 5_000_000_000,
+        ),
     )
 
     // another year's, whose date is drawn the same whenever this runs

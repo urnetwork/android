@@ -69,6 +69,8 @@ internal fun BotHarnessesPage(
     onBack: () -> Unit,
     // null where no machine can be bought (T3)
     onCreate: (() -> Unit)?,
+    // the harness whose agents show first, "" for none
+    open: String = "",
 ) {
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
@@ -90,6 +92,7 @@ internal fun BotHarnessesPage(
         imports = skillsUi(),
         onImport = onImport,
         onSession = onSession,
+        open = open,
     )
 }
 
@@ -107,6 +110,7 @@ internal fun BotHarnessesFrame(
     imports: SkillsUi? = null,
     onImport: (name: String) -> Unit = {},
     onSession: (BotRemoteSessionRoute) -> Unit = {},
+    open: String = "",
 ) {
     val failed = stringResource(R.string.remote_harnesses_failed)
     val refused = stringResource(R.string.remote_harnesses_refused)
@@ -132,7 +136,7 @@ internal fun BotHarnessesFrame(
     )
     val count = if (ui == null) 0 else ui.deviceCount + ui.enclaveCount
     // the harness whose agents are open, "" for none
-    var openKey by rememberSaveable { mutableStateOf("") }
+    var openKey by rememberSaveable { mutableStateOf(open) }
     KitScreen(
         title = stringResource(R.string.bot_harnesses_title),
         onBack = onBack,

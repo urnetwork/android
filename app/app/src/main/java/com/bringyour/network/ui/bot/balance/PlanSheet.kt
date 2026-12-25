@@ -77,8 +77,9 @@ import java.util.Locale
 /** The web page where a plan and pay as you go are set. */
 internal const val COMPUTE_WEB_PAGE = "https://ur.io/app/account/compute"
 
+/** The sheet that is open. [why] is a string resource, what stood in the way of an enclave in one tap, or 0. */
 @Composable
-internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean) {
+internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean, why: Int = 0) {
     if (ui.sheet.isEmpty()) return
     if (ui.launch?.needsTiers == true) {
         TiersOverAct(onNotNow = actions::cancelStart)
@@ -92,7 +93,10 @@ internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean
         onDismiss = actions::dismiss,
         foot = { PlanFoot(ui, actions, read = asked == null || asked.read) },
         asked = asked,
-        content = { PlanSheetBody(ui, actions, webLinks) },
+        content = {
+            if (why != 0 && ui.launch != null && ui.launch.state != Sdk.SidecarComputeLaunchStarted) KitNote(stringResource(why))
+            PlanSheetBody(ui, actions, webLinks)
+        },
     )
 }
 

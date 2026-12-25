@@ -87,7 +87,7 @@ internal fun PlanSheetHost(
         signIn({ plans.signInEnded(true) }, { plans.signInEnded(false) })
         return
     }
-    PlanSheet(ui, plans, webLinks = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION))
+    PlanSheet(ui, plans, webLinks = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION), why = plans.enclaveWhy)
 }
 
 /** A payment's page or a wallet: whether anything opened. The url is not logged. */
