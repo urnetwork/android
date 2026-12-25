@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Różnią się tylko niewidocznymi znakami.</string>
     <string name="bot_file_waiting">Oczekiwanie na zapis</string>
     <string name="bot_file_wants">Agent chce zmienić ten plik</string>
-    <string name="bot_file_warning">Wyeksportowane pliki nie są już chronione przez sidecar.</string>
+    <string name="bot_file_warning">Wyeksportowane pliki nie są już chronione przez URnetwork.</string>
     <string name="bot_file_which">Który plik?</string>
     <string name="bot_file_yours">Twoja wersja</string>
     <string name="bot_harness_strength_explanation">Więcej struktury dla mniejszych modeli, mniej dla silnych.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Starsza praca w %1$s</string>
     <string name="bot_thr_blocked_answer">Najpierw wybierz lub napisz odpowiedź.</string>
     <string name="bot_thr_blocked_busy">Przebieg nie jest tu otwarty albo właśnie pracuje.</string>
-    <string name="bot_thr_blocked_harness">Na %1$s nie jest otwarty żaden harness z sidecar.</string>
+    <string name="bot_thr_blocked_harness">Na %1$s nie jest otwarty żaden harness z URnetwork.</string>
     <string name="bot_thr_blocked_practice">Wybierz, jak kończyć pracę w tym repozytorium.</string>
     <string name="bot_thr_blocked_session">Przebieg nie jest otwarty na tym urządzeniu.</string>
     <string name="bot_thr_branches">Gałęzie</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Buduj internet we właściwy sposób z URnetwork</string>
     <string name="burner_add_copies">DW i UDW</string>
     <string name="burner_add_inbox">Dodaj skrzynkę</string>
+    <string name="burner_address_bounces">Od teraz poczta wysyłana na ten adres będzie wracać do nadawcy. Tego nie można cofnąć.</string>
     <string name="burner_address_label">Adres</string>
     <string name="burner_address_receives_until">Odbiera do %1$s</string>
     <string name="burner_all">Wszystkie</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Bieżąca wartość · %1$s</string>
     <string name="burner_records_delegate">Wystarczy jedna zmiana u dostawcy DNS. Zajmiemy się DKIM, MTA-STS i raportami TLS. MX i DMARC pozostają pod Twoją kontrolą.</string>
     <string name="burner_records_delivery">Dostarczanie · kieruje pocztę do odbiorcy</string>
-    <string name="burner_records_device">Otwórz sidecar na %1$s, aby przywrócić klucz. Poczta nadal dociera.</string>
+    <string name="burner_records_device">Otwórz URnetwork na %1$s, aby przywrócić klucz. Poczta nadal dociera.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Brak domen poczty do wyświetlenia</string>
     <string name="burner_records_enable">Włącz pocztę</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Zaloguj się przez Google</string>
     <string name="google_plan_credits">Kredyty AI włączone</string>
-    <string name="google_plan_footer">Google AI działa w Antigravity firmy Google. sidecar nigdy nie widzi danych logowania Google.</string>
+    <string name="google_plan_footer">Google AI działa w Antigravity firmy Google. URnetwork nigdy nie widzi danych logowania Google.</string>
     <string name="google_plan_identity">Zalogowano jako %1$s</string>
     <string name="google_plan_missing">Nie znaleziono Antigravity</string>
     <string name="google_plan_no_machine">Nie ma odpowiedniego komputera ani enklawy.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Twój zespół nie zezwala na korzystanie z %1$s</string>
     <string name="models_tee_only">Tylko TEE</string>
     <string name="models_tee_only_active">Włączono tryb „Tylko TEE”</string>
-    <string name="models_tee_only_scope">Tylko modele na Twoich urządzeniach i zweryfikowanym sprzęcie czytają Twoją pracę przez sidecar. Twoje subskrypcje nie są używane. Narzędzia programistyczne nie dostają zadań i otrzymują pliki oraz pocztę przez ur tylko wtedy, gdy wywołują modele przez ur. Agenci pytają Cię o zgodę przed napisaniem do pomocy technicznej.</string>
+    <string name="models_tee_only_scope">Tylko modele na Twoich urządzeniach i zweryfikowanym sprzęcie czytają Twoją pracę przez URnetwork. Twoje subskrypcje nie są używane. Narzędzia programistyczne nie dostają zadań i otrzymują pliki oraz pocztę przez ur tylko wtedy, gdy wywołują modele przez ur. Agenci pytają Cię o zgodę przed napisaniem do pomocy technicznej.</string>
     <string name="models_title">Modele</string>
     <string name="models_unread">Nie udało się odczytać modeli.</string>
     <string name="models_unreadable">Nie można odczytać tych ustawień, więc żaden model nie jest dozwolony.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Aplikacje i multimedia</string>
     <string name="skills_category_security">Infrastruktura i bezpieczeństwo</string>
     <string name="skills_category_writing">Biznes i pisanie</string>
-    <string name="skills_claude">Anthropic nie obsługuje tego modelu w Claude Code. Sidecar testuje go przy każdym wydaniu.</string>
+    <string name="skills_claude">Anthropic nie obsługuje tego modelu w Claude Code. URnetwork testuje go przy każdym wydaniu.</string>
     <string name="skills_commands">Polecenia</string>
     <string name="skills_commit">Wersja</string>
     <string name="skills_commits">Commity</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Zmień sieć</string>
     <string name="team_oauth_client_end_effect">Programy, które go używają, przestaną działać z tym zespołem.</string>
     <string name="team_oauth_clients">Klienci OAuth</string>
+    <string name="team_one_owner_advice">Ten zespół ma tylko jednego właściciela. Jeśli straci on swoje urządzenia i nie ma klucza odzyskiwania, nikt nie wyznaczy nowego. Nadaj rolę właściciela jeszcze jednej osobie.</string>
     <string name="team_own_role_addresses">Miejsce na urządzenia: %1$s</string>
     <string name="team_own_role_addresses_about">Urządzenia z tą rolą dostają adres z tego zakresu. Nie potwierdza on roli i nie daje dostępu.</string>
     <string name="team_own_role_devices">Dla urządzeń</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Podpisy, których będzie brakować po Twoim: %1$s</string>
     <string name="team_sign_on_approvals">Zatwierdź lub odrzuć to urządzenie w sekcji Zatwierdzanie.</string>
     <string name="team_sign_owed">Zmiany do podpisania</string>
+    <string name="team_sign_owner_needed">Musi to podpisać także właściciel.</string>
     <string name="team_sign_pending">Podpisano na tym urządzeniu. Nie udało się potwierdzić, że podpis dotarł, więc wyśle się ponownie, gdy będziesz online.</string>
     <string name="team_sign_superseded">Czeka nowsza zmiana. Podpisz tamtą.</string>
     <string name="team_sign_waits">Podpisano. Zmiana zadziała, gdy podpisze też wystarczająco wielu innych administratorów.</string>

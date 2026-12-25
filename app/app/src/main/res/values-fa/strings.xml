@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">تفاوتشان فقط در نویسه‌هایی است که نمی‌بینید.</string>
     <string name="bot_file_waiting">در انتظار ذخیره</string>
     <string name="bot_file_wants">یک عامل می‌خواهد این فایل را تغییر دهد</string>
-    <string name="bot_file_warning">فایل‌های صادرشده دیگر تحت محافظت sidecar نیستند.</string>
+    <string name="bot_file_warning">فایل‌های صادرشده دیگر تحت محافظت URnetwork نیستند.</string>
     <string name="bot_file_which">کدام فایل؟</string>
     <string name="bot_file_yours">نسخهٔ شما</string>
     <string name="bot_harness_strength_explanation">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">کار قدیمی‌تر در %1$s</string>
     <string name="bot_thr_blocked_answer">نخست پاسخی برگزینید یا بنویسید.</string>
     <string name="bot_thr_blocked_busy">اجرای آن اینجا باز نیست یا در حال کار است.</string>
-    <string name="bot_thr_blocked_harness">هیچ harness با sidecar در %1$s باز نیست.</string>
+    <string name="bot_thr_blocked_harness">هیچ harness با URnetwork در %1$s باز نیست.</string>
     <string name="bot_thr_blocked_practice">برگزینید کار این مخزن چگونه پایان یابد.</string>
     <string name="bot_thr_blocked_session">اجرای آن در این دستگاه باز نیست.</string>
     <string name="bot_thr_branches">شاخه‌ها</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">با URnetwork اینترنت را به روش درست بسازید</string>
     <string name="burner_add_copies">رونوشت و مخفی</string>
     <string name="burner_add_inbox">افزودن صندوق ورودی</string>
+    <string name="burner_address_bounces">از این پس ایمیل‌های این نشانی به فرستنده برمی‌گردند. این کار بازگشت‌پذیر نیست.</string>
     <string name="burner_address_label">نشانی</string>
     <string name="burner_address_receives_until">تا %1$s دریافت می‌کند</string>
     <string name="burner_all">همه</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">مقدار کنونی: %1$s</string>
     <string name="burner_records_delegate">فقط یک تغییر در میزبان DNS لازم است. ما DKIM، MTA-STS و گزارش‌های TLS را مدیریت می‌کنیم. MX و DMARC در اختیار شما می‌مانند.</string>
     <string name="burner_records_delivery">تحویل · ایمیل را به گیرنده هدایت می‌کند</string>
-    <string name="burner_records_device">برای بازیابی کلید، sidecar را روی %1$s باز کنید. ایمیل همچنان می‌رسد.</string>
+    <string name="burner_records_device">برای بازیابی کلید، URnetwork را روی %1$s باز کنید. ایمیل همچنان می‌رسد.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">هنوز دامنه ایمیلی برای نمایش نیست</string>
     <string name="burner_records_enable">فعال کردن ایمیل</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">ورود با Google</string>
     <string name="google_plan_credits">اعتبار هوش مصنوعی فعال</string>
-    <string name="google_plan_footer">Google AI در Antigravity خود Google اجرا می‌شود. sidecar هرگز اطلاعات ورود Google را نمی‌بیند.</string>
+    <string name="google_plan_footer">Google AI در Antigravity خود Google اجرا می‌شود. URnetwork هرگز اطلاعات ورود Google را نمی‌بیند.</string>
     <string name="google_plan_identity">ورود با %1$s</string>
     <string name="google_plan_missing">Antigravity پیدا نشد</string>
     <string name="google_plan_no_machine">رایانه یا محیط امن واجد شرایط موجود نیست.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">تیم شما اجازهٔ استفاده از %1$s را نمی‌دهد</string>
     <string name="models_tee_only">فقط TEE</string>
     <string name="models_tee_only_active">گزینهٔ «فقط TEE» روشن است</string>
-    <string name="models_tee_only_scope">فقط مدل‌های روی دستگاه‌های شما و سخت‌افزار تأییدشده می‌توانند کارتان را از طریق sidecar بخوانند. از اشتراک‌هایتان استفاده نمی‌شود و کاری به ابزارهای برنامه‌نویسی شما ارسال نمی‌شود. این ابزارها فقط وقتی فایل‌ها و ایمیل‌هایتان را از طریق ur دریافت می‌کنند که درخواست‌های مدل را از طریق ur بفرستند. عامل‌هایتان پیش از نوشتن به پشتیبانی اجازه می‌گیرند.</string>
+    <string name="models_tee_only_scope">فقط مدل‌های روی دستگاه‌های شما و سخت‌افزار تأییدشده می‌توانند کارتان را از طریق URnetwork بخوانند. از اشتراک‌هایتان استفاده نمی‌شود و کاری به ابزارهای برنامه‌نویسی شما ارسال نمی‌شود. این ابزارها فقط وقتی فایل‌ها و ایمیل‌هایتان را از طریق ur دریافت می‌کنند که درخواست‌های مدل را از طریق ur بفرستند. عامل‌هایتان پیش از نوشتن به پشتیبانی اجازه می‌گیرند.</string>
     <string name="models_title">مدل‌ها</string>
     <string name="models_unread">مدل‌ها خوانده نشد.</string>
     <string name="models_unreadable">این تنظیمات خوانده نشد، بنابراین هیچ مدلی مجاز نیست.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">برنامه‌ها و رسانه</string>
     <string name="skills_category_security">زیرساخت و امنیت</string>
     <string name="skills_category_writing">کسب‌وکار و نوشتن</string>
-    <string name="skills_claude">Anthropic از این مدل در Claude Code پشتیبانی نمی‌کند. Sidecar آن را در هر نسخه آزمایش می‌کند.</string>
+    <string name="skills_claude">Anthropic از این مدل در Claude Code پشتیبانی نمی‌کند. URnetwork آن را در هر نسخه آزمایش می‌کند.</string>
     <string name="skills_commands">فرمان‌ها</string>
     <string name="skills_commit">نسخه</string>
     <string name="skills_commits">کامیت‌ها</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">تغییر شبکه</string>
     <string name="team_oauth_client_end_effect">برنامه‌هایی که از آن استفاده می‌کنند دیگر با این تیم کار نمی‌کنند.</string>
     <string name="team_oauth_clients">کلاینت‌های OAuth</string>
+    <string name="team_one_owner_advice">این تیم فقط یک مالک دارد. اگر دستگاه‌هایش را از دست بدهد و کلید بازیابی نداشته باشد، هیچ‌کس نمی‌تواند مالک جدیدی تعیین کند. یک نفر دیگر را هم مالک کنید.</string>
     <string name="team_own_role_addresses">جا برای %1$s دستگاه</string>
     <string name="team_own_role_addresses_about">دستگاه‌های این نقش نشانی‌ای از این بازه می‌گیرند. این نشانی نقش را ثابت نمی‌کند و دسترسی نمی‌دهد.</string>
     <string name="team_own_role_devices">برای دستگاه‌ها</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">امضاهایی که پس از امضای شما هنوز لازم است: %1$s</string>
     <string name="team_sign_on_approvals">این دستگاه را در «تأییدها» تأیید یا رد کنید.</string>
     <string name="team_sign_owed">تغییرهای منتظر امضا</string>
+    <string name="team_sign_owner_needed">یک مالک هم باید آن را امضا کند.</string>
     <string name="team_sign_pending">در این دستگاه امضا شد. نتوانستیم رسیدن آن را تأیید کنیم، پس با آنلاین شدن شما دوباره فرستاده می‌شود.</string>
     <string name="team_sign_superseded">تغییر تازه‌تری در انتظار است. به‌جای این، آن را امضا کنید.</string>
     <string name="team_sign_waits">شما این را امضا کردید. وقتی مدیران دیگر هم به تعداد کافی امضا کنند، اعمال می‌شود.</string>

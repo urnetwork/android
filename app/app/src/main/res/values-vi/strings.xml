@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Hai bản chỉ khác nhau ở những ký tự bạn không nhìn thấy.</string>
     <string name="bot_file_waiting">Đang chờ lưu</string>
     <string name="bot_file_wants">Một tác nhân muốn thay đổi tệp này</string>
-    <string name="bot_file_warning">Các tệp đã xuất sẽ không còn được sidecar bảo vệ.</string>
+    <string name="bot_file_warning">Các tệp đã xuất sẽ không còn được URnetwork bảo vệ.</string>
     <string name="bot_file_which">Tệp nào?</string>
     <string name="bot_file_yours">Bản của bạn</string>
     <string name="bot_harness_strength_explanation">Thêm cấu trúc cho mô hình nhỏ, giảm cấu trúc cho mô hình mạnh.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Việc cũ hơn trong %1$s</string>
     <string name="bot_thr_blocked_answer">Trước tiên hãy chọn hoặc viết câu trả lời.</string>
     <string name="bot_thr_blocked_busy">Lượt chạy của mục này không mở ở đây hoặc đang làm việc.</string>
-    <string name="bot_thr_blocked_harness">Không có harness nào dùng sidecar đang mở trên %1$s.</string>
+    <string name="bot_thr_blocked_harness">Không có harness nào dùng URnetwork đang mở trên %1$s.</string>
     <string name="bot_thr_blocked_practice">Chọn cách hoàn tất công việc của kho này.</string>
     <string name="bot_thr_blocked_session">Lượt chạy của mục này không mở trên thiết bị này.</string>
     <string name="bot_thr_branches">Nhánh</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Xây dựng internet theo cách đúng đắn cùng URnetwork</string>
     <string name="burner_add_copies">Cc và Bcc</string>
     <string name="burner_add_inbox">Thêm hộp thư</string>
+    <string name="burner_address_bounces">Từ giờ, thư gửi đến địa chỉ này sẽ bị trả lại người gửi. Không thể hoàn tác.</string>
     <string name="burner_address_label">Địa chỉ</string>
     <string name="burner_address_receives_until">Nhận đến %1$s</string>
     <string name="burner_all">Tất cả</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Giá trị hiện tại · %1$s</string>
     <string name="burner_records_delegate">Thay đổi một lần tại nhà cung cấp DNS. Chúng tôi quản lý DKIM, MTA-STS và báo cáo TLS. Bạn giữ quyền quản lý MX và DMARC.</string>
     <string name="burner_records_delivery">Chuyển thư · chuyển đến máy nhận</string>
-    <string name="burner_records_device">Mở sidecar trên %1$s để khôi phục khóa. Bạn vẫn nhận được thư.</string>
+    <string name="burner_records_device">Mở URnetwork trên %1$s để khôi phục khóa. Bạn vẫn nhận được thư.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Chưa có miền thư</string>
     <string name="burner_records_enable">Bật thư</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Đăng nhập bằng Google</string>
     <string name="google_plan_credits">Đã bật tín dụng AI</string>
-    <string name="google_plan_footer">Google AI chạy trong Antigravity của Google. sidecar không thấy thông tin đăng nhập Google của bạn.</string>
+    <string name="google_plan_footer">Google AI chạy trong Antigravity của Google. URnetwork không thấy thông tin đăng nhập Google của bạn.</string>
     <string name="google_plan_identity">Đã đăng nhập bằng %1$s</string>
     <string name="google_plan_missing">Không tìm thấy Antigravity</string>
     <string name="google_plan_no_machine">Không có máy tính hay vùng bảo mật phù hợp.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>
     <string name="models_tee_only">Chỉ TEE</string>
     <string name="models_tee_only_active">Chế độ Chỉ TEE đang bật</string>
-    <string name="models_tee_only_scope">Chỉ các mô hình trên thiết bị của bạn và trong phần cứng đã xác minh mới đọc công việc qua sidecar. Hệ thống không dùng các gói đăng ký của bạn hay gửi tác vụ cho công cụ lập trình của bạn. Các công cụ này chỉ nhận tệp và thư qua ur khi gọi mô hình qua ur. Các tác nhân sẽ xin phép trước khi viết cho bộ phận hỗ trợ.</string>
+    <string name="models_tee_only_scope">Chỉ các mô hình trên thiết bị của bạn và trong phần cứng đã xác minh mới đọc công việc qua URnetwork. Hệ thống không dùng các gói đăng ký của bạn hay gửi tác vụ cho công cụ lập trình của bạn. Các công cụ này chỉ nhận tệp và thư qua ur khi gọi mô hình qua ur. Các tác nhân sẽ xin phép trước khi viết cho bộ phận hỗ trợ.</string>
     <string name="models_title">Mô hình</string>
     <string name="models_unread">Không đọc được các mô hình.</string>
     <string name="models_unreadable">Không đọc được các cài đặt này nên không mô hình nào được phép.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Ứng dụng và đa phương tiện</string>
     <string name="skills_category_security">Hạ tầng và bảo mật</string>
     <string name="skills_category_writing">Kinh doanh và viết</string>
-    <string name="skills_claude">Anthropic không hỗ trợ mô hình này trong Claude Code. Sidecar kiểm thử mỗi bản phát hành.</string>
+    <string name="skills_claude">Anthropic không hỗ trợ mô hình này trong Claude Code. URnetwork kiểm thử mỗi bản phát hành.</string>
     <string name="skills_commands">Lệnh</string>
     <string name="skills_commit">Phiên bản</string>
     <string name="skills_commits">Commit</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Chuyển mạng</string>
     <string name="team_oauth_client_end_effect">Các chương trình dùng ứng dụng này sẽ ngừng hoạt động với nhóm.</string>
     <string name="team_oauth_clients">Ứng dụng khách OAuth</string>
+    <string name="team_one_owner_advice">Nhóm này chỉ có một Chủ sở hữu. Nếu người đó mất thiết bị và không có khóa khôi phục, không ai có thể chỉ định Chủ sở hữu mới. Hãy đặt thêm người thứ hai làm Chủ sở hữu.</string>
     <string name="team_own_role_addresses">Chỗ cho %1$s thiết bị</string>
     <string name="team_own_role_addresses_about">Thiết bị có vai trò này nhận địa chỉ từ dải này. Địa chỉ không chứng minh vai trò và không cho quyền truy cập.</string>
     <string name="team_own_role_devices">Cho thiết bị</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Số chữ ký còn thiếu sau khi bạn ký: %1$s</string>
     <string name="team_sign_on_approvals">Phê duyệt hoặc từ chối thiết bị này trong mục Phê duyệt.</string>
     <string name="team_sign_owed">Thay đổi chờ ký</string>
+    <string name="team_sign_owner_needed">Một Chủ sở hữu cũng phải ký.</string>
     <string name="team_sign_pending">Đã ký trên thiết bị này. Chúng tôi không xác nhận được là đã gửi tới nơi, nên sẽ gửi lại khi bạn trực tuyến.</string>
     <string name="team_sign_superseded">Có một thay đổi mới hơn đang chờ. Hãy ký thay đổi đó.</string>
     <string name="team_sign_waits">Bạn đã ký. Thay đổi có hiệu lực khi đủ quản trị viên khác cũng ký.</string>

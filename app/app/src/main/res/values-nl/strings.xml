@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Ze verschillen alleen in tekens die je niet ziet.</string>
     <string name="bot_file_waiting">Wachten op opslaan</string>
     <string name="bot_file_wants">Een agent wil dit bestand wijzigen</string>
-    <string name="bot_file_warning">Geëxporteerde bestanden worden niet meer beschermd door sidecar.</string>
+    <string name="bot_file_warning">Geëxporteerde bestanden worden niet meer beschermd door URnetwork.</string>
     <string name="bot_file_which">Welk bestand?</string>
     <string name="bot_file_yours">Van jou</string>
     <string name="bot_harness_strength_explanation">Meer structuur voor kleinere modellen, minder voor sterke.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Ouder werk in %1$s</string>
     <string name="bot_thr_blocked_answer">Kies of schrijf eerst een antwoord.</string>
     <string name="bot_thr_blocked_busy">De run is hier niet open of is bezig.</string>
-    <string name="bot_thr_blocked_harness">Er is geen harness met sidecar open op %1$s.</string>
+    <string name="bot_thr_blocked_harness">Er is geen harness met URnetwork open op %1$s.</string>
     <string name="bot_thr_blocked_practice">Kies hoe het werk van deze repository wordt afgerond.</string>
     <string name="bot_thr_blocked_session">De run is niet open op dit apparaat.</string>
     <string name="bot_thr_branches">Branches</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Bouw het internet op de juiste manier met URnetwork</string>
     <string name="burner_add_copies">Cc en Bcc</string>
     <string name="burner_add_inbox">Inbox toevoegen</string>
+    <string name="burner_address_bounces">E-mail naar dit adres komt vanaf nu terug bij de afzender. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="burner_address_label">Adres</string>
     <string name="burner_address_receives_until">Ontvangt tot %1$s</string>
     <string name="burner_all">Alle</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Huidige waarde · %1$s</string>
     <string name="burner_records_delegate">Pas één instelling aan bij je DNS-provider. Wij onderhouden DKIM, MTA-STS en TLS-rapporten. MX en DMARC beheer je zelf.</string>
     <string name="burner_records_delivery">Bezorging · stuurt e-mail naar de ontvanger</string>
-    <string name="burner_records_device">Open sidecar op %1$s om de sleutel te herstellen. Je blijft e-mail ontvangen.</string>
+    <string name="burner_records_device">Open URnetwork op %1$s om de sleutel te herstellen. Je blijft e-mail ontvangen.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Nog geen e-maildomeinen</string>
     <string name="burner_records_enable">E-mail inschakelen</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Log in met google</string>
     <string name="google_plan_credits">AI-tegoed aan</string>
-    <string name="google_plan_footer">Google AI draait in Googles eigen Antigravity. sidecar ziet je Google-inloggegevens nooit.</string>
+    <string name="google_plan_footer">Google AI draait in Googles eigen Antigravity. URnetwork ziet je Google-inloggegevens nooit.</string>
     <string name="google_plan_identity">Aangemeld als %1$s</string>
     <string name="google_plan_missing">Antigravity niet gevonden</string>
     <string name="google_plan_no_machine">Geen geschikte computer of enclave beschikbaar.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Je team staat %1$s niet toe</string>
     <string name="models_tee_only">Alleen TEE</string>
     <string name="models_tee_only_active">Alleen TEE is ingeschakeld</string>
-    <string name="models_tee_only_scope">Alleen modellen op je apparaten en in geverifieerde hardware lezen je werk via sidecar. Je abonnementen worden niet gebruikt. Je programmeertools krijgen geen taken en ontvangen je bestanden en e-mail via ur alleen als ze modellen via ur aanroepen. Je agents vragen toestemming voordat ze de ondersteuning schrijven.</string>
+    <string name="models_tee_only_scope">Alleen modellen op je apparaten en in geverifieerde hardware lezen je werk via URnetwork. Je abonnementen worden niet gebruikt. Je programmeertools krijgen geen taken en ontvangen je bestanden en e-mail via ur alleen als ze modellen via ur aanroepen. Je agents vragen toestemming voordat ze de ondersteuning schrijven.</string>
     <string name="models_title">Modellen</string>
     <string name="models_unread">De modellen konden niet worden gelezen.</string>
     <string name="models_unreadable">Deze instellingen zijn niet leesbaar, dus geen enkel model is toegestaan.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Apps en media</string>
     <string name="skills_category_security">Infrastructuur en beveiliging</string>
     <string name="skills_category_writing">Zakelijk en schrijven</string>
-    <string name="skills_claude">Anthropic ondersteunt dit model niet in Claude Code. Sidecar test het bij elke versie.</string>
+    <string name="skills_claude">Anthropic ondersteunt dit model niet in Claude Code. URnetwork test het bij elke versie.</string>
     <string name="skills_commands">Opdrachten</string>
     <string name="skills_commit">Versie</string>
     <string name="skills_commits">Commits</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Van netwerk wisselen</string>
     <string name="team_oauth_client_end_effect">Programma’s die dit gebruiken, werken niet meer met dit team.</string>
     <string name="team_oauth_clients">OAuth-clients</string>
+    <string name="team_one_owner_advice">Dit team heeft maar één eigenaar. Als die de apparaten kwijtraakt en geen herstelsleutel heeft, kan niemand een nieuwe eigenaar aanwijzen. Maak ook een tweede persoon eigenaar.</string>
     <string name="team_own_role_addresses">Plaats voor %1$s apparaten</string>
     <string name="team_own_role_addresses_about">Apparaten met deze rol krijgen een adres uit dit bereik. Het bewijst de rol niet en geeft geen toegang.</string>
     <string name="team_own_role_devices">Voor apparaten</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Handtekeningen die na de jouwe nog ontbreken: %1$s</string>
     <string name="team_sign_on_approvals">Sta dit apparaat toe of weiger het onder Goedkeuringen.</string>
     <string name="team_sign_owed">Te ondertekenen wijzigingen</string>
+    <string name="team_sign_owner_needed">Een eigenaar moet dit ook ondertekenen.</string>
     <string name="team_sign_pending">Op dit apparaat ondertekend. We konden niet bevestigen dat het is aangekomen, dus het wordt opnieuw verstuurd zodra je online bent.</string>
     <string name="team_sign_superseded">Er wacht een nieuwere wijziging. Onderteken die.</string>
     <string name="team_sign_waits">Je hebt ondertekend. Het geldt zodra genoeg andere beheerders ook hebben ondertekend.</string>

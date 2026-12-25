@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">Liší se jen v neviditelných znacích.</string>
     <string name="bot_file_waiting">Čeká na uložení</string>
     <string name="bot_file_wants">Agent chce tento soubor změnit</string>
-    <string name="bot_file_warning">Exportované soubory již sidecar nechrání.</string>
+    <string name="bot_file_warning">Exportované soubory již URnetwork nechrání.</string>
     <string name="bot_file_which">Který soubor?</string>
     <string name="bot_file_yours">Vaše verze</string>
     <string name="bot_harness_strength_explanation">Více struktury pro menší modely, méně pro ty silné.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">Starší práce v %1$s</string>
     <string name="bot_thr_blocked_answer">Nejdřív vyberte nebo napište odpověď.</string>
     <string name="bot_thr_blocked_busy">Její běh tu není otevřený, nebo právě pracuje.</string>
-    <string name="bot_thr_blocked_harness">Na zařízení %1$s není otevřený žádný harness se sidecar.</string>
+    <string name="bot_thr_blocked_harness">Na zařízení %1$s není otevřený žádný harness s URnetwork.</string>
     <string name="bot_thr_blocked_practice">Vyberte, jak se dokončí práce v tomto repozitáři.</string>
     <string name="bot_thr_blocked_session">Její běh není na tomto zařízení otevřený.</string>
     <string name="bot_thr_branches">Větve</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">Vytvářejte internet správným způsobem s URnetwork</string>
     <string name="burner_add_copies">Kopie a skrytá</string>
     <string name="burner_add_inbox">Přidat schránku</string>
+    <string name="burner_address_bounces">E-maily na tuto adresu se od teď budou odesílatelům vracet. Tuto akci nelze vrátit.</string>
     <string name="burner_address_label">Adresa</string>
     <string name="burner_address_receives_until">Přijímá do %1$s</string>
     <string name="burner_all">Vše</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">Aktuální hodnota · %1$s</string>
     <string name="burner_records_delegate">Stačí jedna změna u poskytovatele DNS. Postaráme se o DKIM, MTA-STS a hlášení TLS. MX a DMARC zůstanou ve vaší správě.</string>
     <string name="burner_records_delivery">Doručení · směruje poštu k příjemci</string>
-    <string name="burner_records_device">Otevřete sidecar na %1$s a obnovte klíč. Pošta dál přichází.</string>
+    <string name="burner_records_device">Otevřete URnetwork na %1$s a obnovte klíč. Pošta dál přichází.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Zatím žádné poštovní domény</string>
     <string name="burner_records_enable">Zapnout poštu</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Přihlásit se přes Google</string>
     <string name="google_plan_credits">Kredity AI zapnuty</string>
-    <string name="google_plan_footer">Google AI běží v Antigravity od Googlu. sidecar nikdy nevidí přihlašovací údaje Googlu.</string>
+    <string name="google_plan_footer">Google AI běží v Antigravity od Googlu. URnetwork nikdy nevidí přihlašovací údaje Googlu.</string>
     <string name="google_plan_identity">Přihlášeno jako %1$s</string>
     <string name="google_plan_missing">Antigravity nenalezen</string>
     <string name="google_plan_no_machine">Žádný vhodný počítač ani enkláva nejsou dostupné.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">Váš tým nepovoluje %1$s</string>
     <string name="models_tee_only">Jen TEE</string>
     <string name="models_tee_only_active">Je zapnutý režim Pouze TEE</string>
-    <string name="models_tee_only_scope">Přes sidecar mají k vaší práci přístup jen modely na vašich zařízeních a v ověřeném hardwaru. Vaše předplatná se nepoužijí. Vaše programovací nástroje nedostávají úkoly a přes ur získají soubory a poštu jen tehdy, když přes ur volají modely. Agenti se vás před kontaktováním podpory zeptají.</string>
+    <string name="models_tee_only_scope">Přes URnetwork mají k vaší práci přístup jen modely na vašich zařízeních a v ověřeném hardwaru. Vaše předplatná se nepoužijí. Vaše programovací nástroje nedostávají úkoly a přes ur získají soubory a poštu jen tehdy, když přes ur volají modely. Agenti se vás před kontaktováním podpory zeptají.</string>
     <string name="models_title">Modely</string>
     <string name="models_unread">Modely se nepodařilo načíst.</string>
     <string name="models_unreadable">Tato nastavení nejdou přečíst, takže není povolen žádný model.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">Aplikace a média</string>
     <string name="skills_category_security">Infrastruktura a zabezpečení</string>
     <string name="skills_category_writing">Podnikání a psaní</string>
-    <string name="skills_claude">Anthropic tento model v Claude Code nepodporuje. Sidecar jej testuje při každém vydání.</string>
+    <string name="skills_claude">Anthropic tento model v Claude Code nepodporuje. URnetwork jej testuje při každém vydání.</string>
     <string name="skills_commands">Příkazy</string>
     <string name="skills_commit">Verze</string>
     <string name="skills_commits">Commity</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">Přepnout síť</string>
     <string name="team_oauth_client_end_effect">Programy, které ho používají, přestanou s tímto týmem fungovat.</string>
     <string name="team_oauth_clients">Klienti OAuth</string>
+    <string name="team_one_owner_advice">Tento tým má jen jednoho vlastníka. Pokud přijde o svá zařízení a nemá obnovovací klíč, nikdo už nemůže určit nového vlastníka. Udělejte vlastníkem ještě někoho.</string>
     <string name="team_own_role_addresses">Místo pro zařízení: %1$s</string>
     <string name="team_own_role_addresses_about">Zařízení s touto rolí dostanou adresu z tohoto rozsahu. Roli nedokazuje a nedává žádný přístup.</string>
     <string name="team_own_role_devices">Pro zařízení</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">Podpisy, které budou po vašem ještě chybět: %1$s</string>
     <string name="team_sign_on_approvals">Schvalte nebo odmítněte toto zařízení v části Schvalování.</string>
     <string name="team_sign_owed">Změny k podpisu</string>
+    <string name="team_sign_owner_needed">Musí to podepsat i vlastník.</string>
     <string name="team_sign_pending">Podepsáno na tomto zařízení. Nepodařilo se ověřit, že podpis dorazil, proto se odešle znovu, až budete online.</string>
     <string name="team_sign_superseded">Čeká novější změna. Podepište místo této ji.</string>
     <string name="team_sign_waits">Podepsali jste to. Začne to platit, až podepíše dost dalších správců.</string>

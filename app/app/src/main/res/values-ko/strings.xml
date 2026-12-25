@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">보이지 않는 문자만 서로 다릅니다.</string>
     <string name="bot_file_waiting">저장 대기 중</string>
     <string name="bot_file_wants">에이전트가 이 파일을 변경하려고 합니다</string>
-    <string name="bot_file_warning">내보낸 파일은 더 이상 sidecar의 보호를 받지 않습니다.</string>
+    <string name="bot_file_warning">내보낸 파일은 더 이상 URnetwork의 보호를 받지 않습니다.</string>
     <string name="bot_file_which">어떤 파일인가요?</string>
     <string name="bot_file_yours">내 버전</string>
     <string name="bot_harness_strength_explanation">작은 모델에는 더 많은 구조를, 강력한 모델에는 더 적은 구조를 적용합니다.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">%1$s의 이전 작업</string>
     <string name="bot_thr_blocked_answer">먼저 답을 고르거나 쓰세요.</string>
     <string name="bot_thr_blocked_busy">이 실행은 여기에 열려 있지 않거나 작업 중입니다.</string>
-    <string name="bot_thr_blocked_harness">%1$s에 sidecar를 쓰는 하네스가 열려 있지 않습니다.</string>
+    <string name="bot_thr_blocked_harness">%1$s에 URnetwork를 쓰는 하네스가 열려 있지 않습니다.</string>
     <string name="bot_thr_blocked_practice">이 저장소의 작업을 마무리할 방법을 고르세요.</string>
     <string name="bot_thr_blocked_session">이 실행은 이 기기에 열려 있지 않습니다.</string>
     <string name="bot_thr_branches">브랜치</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">URnetwork로 올바른 방식으로 인터넷 구축하기</string>
     <string name="burner_add_copies">참조·숨은참조</string>
     <string name="burner_add_inbox">받은편지함 추가</string>
+    <string name="burner_address_bounces">이제부터 이 주소로 오는 메일은 반송됩니다. 취소할 수 없습니다.</string>
     <string name="burner_address_label">주소</string>
     <string name="burner_address_receives_until">%1$s까지 수신</string>
     <string name="burner_all">전체</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">현재 값 · %1$s</string>
     <string name="burner_records_delegate">DNS 제공업체에서 한 번만 변경하세요. DKIM, MTA-STS 및 TLS 보고서는 저희가 관리하며 MX와 DMARC는 직접 관리합니다.</string>
     <string name="burner_records_delivery">전송 · 메일을 수신자에게 전달</string>
-    <string name="burner_records_device">%1$s에서 sidecar를 열어 키를 복원하세요. 메일은 계속 수신됩니다.</string>
+    <string name="burner_records_device">%1$s에서 URnetwork를 열어 키를 복원하세요. 메일은 계속 수신됩니다.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">표시할 메일 도메인이 없습니다</string>
     <string name="burner_records_enable">메일 켜기</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">Google로 로그인</string>
     <string name="google_plan_credits">AI 크레딧 켜짐</string>
-    <string name="google_plan_footer">Google AI는 Google의 Antigravity에서 실행됩니다. sidecar는 Google 로그인 정보를 볼 수 없습니다.</string>
+    <string name="google_plan_footer">Google AI는 Google의 Antigravity에서 실행됩니다. URnetwork는 Google 로그인 정보를 볼 수 없습니다.</string>
     <string name="google_plan_identity">%1$s 계정으로 로그인</string>
     <string name="google_plan_missing">Antigravity를 찾을 수 없음</string>
     <string name="google_plan_no_machine">사용 가능한 컴퓨터나 엔클레이브가 없습니다.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">팀에서 %1$s 사용을 허용하지 않습니다</string>
     <string name="models_tee_only">TEE만</string>
     <string name="models_tee_only_active">TEE만 허용이 켜져 있습니다</string>
-    <string name="models_tee_only_scope">내 기기와 검증된 하드웨어의 모델만 sidecar를 통해 작업 내용을 읽습니다. 개인 요금제는 사용하지 않으며 내 개발 도구에 작업을 보내지 않습니다. 개발 도구는 ur을 통해 모델을 호출할 때만 ur에서 파일과 메일을 받습니다. 에이전트는 지원팀에 글을 보내기 전에 허락을 구합니다.</string>
+    <string name="models_tee_only_scope">내 기기와 검증된 하드웨어의 모델만 URnetwork를 통해 작업 내용을 읽습니다. 개인 요금제는 사용하지 않으며 내 개발 도구에 작업을 보내지 않습니다. 개발 도구는 ur을 통해 모델을 호출할 때만 ur에서 파일과 메일을 받습니다. 에이전트는 지원팀에 글을 보내기 전에 허락을 구합니다.</string>
     <string name="models_title">모델</string>
     <string name="models_unread">모델을 읽을 수 없습니다.</string>
     <string name="models_unreadable">이 설정을 읽을 수 없어 어떤 모델도 허용되지 않습니다.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">앱 및 미디어</string>
     <string name="skills_category_security">인프라 및 보안</string>
     <string name="skills_category_writing">비즈니스 및 글쓰기</string>
-    <string name="skills_claude">Anthropic은 Claude Code에서 이 모델을 지원하지 않습니다. Sidecar는 버전마다 테스트합니다.</string>
+    <string name="skills_claude">Anthropic은 Claude Code에서 이 모델을 지원하지 않습니다. URnetwork는 버전마다 테스트합니다.</string>
     <string name="skills_commands">명령어</string>
     <string name="skills_commit">버전</string>
     <string name="skills_commits">커밋</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">네트워크 전환</string>
     <string name="team_oauth_client_end_effect">이를 사용하는 프로그램은 이 팀에서 더 이상 작동하지 않습니다.</string>
     <string name="team_oauth_clients">OAuth 클라이언트</string>
+    <string name="team_one_owner_advice">이 팀에는 소유자가 한 명뿐입니다. 소유자가 기기를 잃고 복구 키도 없으면 아무도 새 소유자를 지정할 수 없습니다. 다른 한 사람도 소유자로 지정하세요.</string>
     <string name="team_own_role_addresses">기기 %1$s대 분량</string>
     <string name="team_own_role_addresses_about">이 역할의 기기는 이 범위에서 주소를 받습니다. 주소는 역할을 증명하지 않으며 접근 권한도 주지 않습니다.</string>
     <string name="team_own_role_devices">기기용</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">내가 서명한 뒤 남는 서명 수: %1$s</string>
     <string name="team_sign_on_approvals">이 기기는 ‘승인’에서 승인하거나 거부하세요.</string>
     <string name="team_sign_owed">서명할 변경</string>
+    <string name="team_sign_owner_needed">소유자도 서명해야 합니다.</string>
     <string name="team_sign_pending">이 기기에서 서명했습니다. 도착했는지 확인할 수 없어서 온라인 상태가 되면 다시 전송됩니다.</string>
     <string name="team_sign_superseded">더 최근의 변경이 기다리고 있습니다. 그 변경에 서명하세요.</string>
     <string name="team_sign_waits">서명했습니다. 다른 관리자도 충분히 서명하면 적용됩니다.</string>

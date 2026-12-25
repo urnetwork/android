@@ -1032,7 +1032,7 @@
     <string name="bot_file_unseen">لا تختلفان إلا في أحرف لا يمكنك رؤيتها.</string>
     <string name="bot_file_waiting">في انتظار الحفظ</string>
     <string name="bot_file_wants">يريد وكيل تعديل هذا الملف</string>
-    <string name="bot_file_warning">لم تعد الملفات المُصدَّرة محمية بواسطة sidecar.</string>
+    <string name="bot_file_warning">لم تعد الملفات المُصدَّرة محمية بواسطة URnetwork.</string>
     <string name="bot_file_which">أي ملف؟</string>
     <string name="bot_file_yours">نسختك</string>
     <string name="bot_harness_strength_explanation">تنظيم أكثر للنماذج الصغيرة وأقل للنماذج القوية.</string>
@@ -1226,7 +1226,7 @@
     <string name="bot_thr_backlog">عمل أقدم في %1$s</string>
     <string name="bot_thr_blocked_answer">اختر إجابة أو اكتبها أولًا.</string>
     <string name="bot_thr_blocked_busy">تشغيله غير مفتوح هنا أو أنه يعمل الآن.</string>
-    <string name="bot_thr_blocked_harness">لا يوجد harness مع sidecar مفتوح على %1$s.</string>
+    <string name="bot_thr_blocked_harness">لا يوجد harness مع URnetwork مفتوح على %1$s.</string>
     <string name="bot_thr_blocked_practice">اختر طريقة إنهاء عمل هذا المستودع.</string>
     <string name="bot_thr_blocked_session">تشغيله غير مفتوح على هذا الجهاز.</string>
     <string name="bot_thr_branches">الفروع</string>
@@ -1423,6 +1423,7 @@
     <string name="build_right_description">ابنِ الإنترنت بالطريقة الصحيحة مع URnetwork</string>
     <string name="burner_add_copies">نسخة ومخفية</string>
     <string name="burner_add_inbox">إضافة صندوق وارد</string>
+    <string name="burner_address_bounces">من الآن فصاعدًا سترتد كل رسالة تُرسل إلى هذا العنوان. لا يمكن التراجع عن ذلك.</string>
     <string name="burner_address_label">العنوان</string>
     <string name="burner_address_receives_until">يستقبل حتى %1$s</string>
     <string name="burner_all">الكل</string>
@@ -1810,7 +1811,7 @@
     <string name="burner_records_current">القيمة الحالية: %1$s</string>
     <string name="burner_records_delegate">يلزم تغيير واحد لدى موفر DNS. سنتولى DKIM وMTA-STS وتقارير TLS. يبقى MX وDMARC تحت إدارتك.</string>
     <string name="burner_records_delivery">التسليم · يوجه البريد إلى المستلم</string>
-    <string name="burner_records_device">افتح sidecar على %1$s لاستعادة مفتاحه. ما زال بريدك يصل.</string>
+    <string name="burner_records_device">افتح URnetwork على %1$s لاستعادة مفتاحه. ما زال بريدك يصل.</string>
     <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">لا توجد نطاقات بريد لعرضها بعد</string>
     <string name="burner_records_enable">تشغيل البريد</string>
@@ -3192,7 +3193,7 @@
     <string name="google">Google</string>
     <string name="google_auth_btn_text">تسجيل الدخول باستخدام Google</string>
     <string name="google_plan_credits">أرصدة الذكاء الاصطناعي مفعلة</string>
-    <string name="google_plan_footer">يعمل Google AI في Antigravity التابع لـGoogle. لا يرى sidecar بيانات دخولك إلى Google أبدًا.</string>
+    <string name="google_plan_footer">يعمل Google AI في Antigravity التابع لـGoogle. لا يرى URnetwork بيانات دخولك إلى Google أبدًا.</string>
     <string name="google_plan_identity">تم الدخول باسم %1$s</string>
     <string name="google_plan_missing">لم يتم العثور على Antigravity</string>
     <string name="google_plan_no_machine">لا يتوفر كمبيوتر أو حاوية معزولة مؤهلة.</string>
@@ -3570,7 +3571,7 @@
     <string name="models_team_unsupported_harness">فريقك لا يسمح باستخدام %1$s</string>
     <string name="models_tee_only">TEE فقط</string>
     <string name="models_tee_only_active">وضع TEE فقط مفعّل</string>
-    <string name="models_tee_only_scope">لا يطّلع على عملك عبر sidecar إلا النماذج على أجهزتك وفي عتاد تم التحقق منه. لا تُستخدم اشتراكاتك ولا تُرسل مهام إلى أدوات البرمجة الخاصة بك. ولا تحصل هذه الأدوات على ملفاتك وبريدك عبر ur إلا إذا مرّت طلبات النماذج عبر ur. ويطلب وكلاؤك إذنك قبل مراسلة الدعم.</string>
+    <string name="models_tee_only_scope">لا يطّلع على عملك عبر URnetwork إلا النماذج على أجهزتك وفي عتاد تم التحقق منه. لا تُستخدم اشتراكاتك ولا تُرسل مهام إلى أدوات البرمجة الخاصة بك. ولا تحصل هذه الأدوات على ملفاتك وبريدك عبر ur إلا إذا مرّت طلبات النماذج عبر ur. ويطلب وكلاؤك إذنك قبل مراسلة الدعم.</string>
     <string name="models_title">النماذج</string>
     <string name="models_unread">تعذّرت قراءة النماذج.</string>
     <string name="models_unreadable">تعذّرت قراءة هذه الإعدادات، لذا لا يُسمح بأي نموذج.</string>
@@ -4788,7 +4789,7 @@
     <string name="skills_category_media">التطبيقات والوسائط</string>
     <string name="skills_category_security">البنية التحتية والأمان</string>
     <string name="skills_category_writing">الأعمال والكتابة</string>
-    <string name="skills_claude">لا تدعم Anthropic هذا النموذج في Claude Code. يختبره Sidecar في كل إصدار.</string>
+    <string name="skills_claude">لا تدعم Anthropic هذا النموذج في Claude Code. يختبره URnetwork في كل إصدار.</string>
     <string name="skills_commands">الأوامر</string>
     <string name="skills_commit">الإصدار</string>
     <string name="skills_commits">الإيداعات</string>
@@ -5384,6 +5385,7 @@
     <string name="team_network_switch">تبديل الشبكة</string>
     <string name="team_oauth_client_end_effect">تتوقف البرامج التي تستخدمه عن العمل مع هذا الفريق.</string>
     <string name="team_oauth_clients">عملاء OAuth</string>
+    <string name="team_one_owner_advice">لهذا الفريق مالك واحد فقط. إذا فقد أجهزته ولم يكن لديه مفتاح استرداد، فلن يستطيع أحد تعيين مالك جديد. عيّن شخصًا ثانيًا مالكًا أيضًا.</string>
     <string name="team_own_role_addresses">متسع لعدد %1$s من الأجهزة</string>
     <string name="team_own_role_addresses_about">تحصل أجهزة هذا الدور على عنوان من هذا النطاق. لا يُثبت العنوان الدور ولا يمنح أي وصول.</string>
     <string name="team_own_role_devices">للأجهزة</string>
@@ -5680,6 +5682,7 @@
     <string name="team_sign_missing">التوقيعات المتبقية بعد توقيعك: %1$s</string>
     <string name="team_sign_on_approvals">وافق على هذا الجهاز أو ارفضه في «الموافقات».</string>
     <string name="team_sign_owed">تغييرات تنتظر التوقيع</string>
+    <string name="team_sign_owner_needed">يجب أن يوقّع عليه أحد المالكين أيضًا.</string>
     <string name="team_sign_pending">تم التوقيع على هذا الجهاز. لم نتمكن من التأكد من وصوله، لذلك سيُرسل مجددًا عند اتصالك بالإنترنت.</string>
     <string name="team_sign_superseded">هناك تغيير أحدث ينتظر. وقّع عليه بدلًا من هذا.</string>
     <string name="team_sign_waits">لقد وقّعت. يسري التغيير عندما يوقّع عدد كافٍ من المشرفين الآخرين أيضًا.</string>
