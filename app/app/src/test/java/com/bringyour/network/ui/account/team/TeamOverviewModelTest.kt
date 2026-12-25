@@ -31,6 +31,11 @@ class TeamOverviewModelTest {
         assertTrue(model.openAdmin(TeamSection.IdentityProvider, verified = true))
         assertTrue(model.back())
         assertTrue(model.openAdmin(TeamSection.Domain, verified = true))
+        assertTrue(model.back())
+        assertFalse(model.open(TeamSection.Roles))
+        assertFalse(model.openAdmin(TeamSection.Roles, verified = false))
+        assertTrue(model.openAdmin(TeamSection.Roles, verified = true))
+        assertTrue(model.ui.needsAdmin)
         signIn.current = false
         assertNull(model.ui.account)
         assertFalse(model.openAdmin(TeamSection.Add, verified = true))
