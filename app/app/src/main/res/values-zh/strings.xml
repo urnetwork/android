@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">粘贴</string>
     <string name="top200_sign_review">签名前，请确认设备群 ID、hotkey 和纪元与前 200 名页面一致。</string>
     <string name="top200_sign_this_device">这台设备</string>
+    <string name="top200_starts_epoch">您的席位从第 %1$d 个周期开始生效，大约在 %2$s。</string>
+    <string name="top200_starts_epoch_undated">您的席位从第 %1$d 个周期开始生效。</string>
     <string name="top200_you_qualify">您符合条件</string>
     <string name="top_matches">最佳匹配</string>
     <string name="total_account_points">账户总积分</string>

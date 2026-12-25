@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">Vložit</string>
     <string name="top200_sign_review">Před podpisem zkontrolujte, že ID flotily, hotkey a epochy odpovídají stránce Top 200.</string>
     <string name="top200_sign_this_device">Toto zařízení</string>
+    <string name="top200_starts_epoch">Vaše místo začne platit od epochy %1$d, přibližně %2$s.</string>
+    <string name="top200_starts_epoch_undated">Vaše místo začne platit od epochy %1$d.</string>
     <string name="top200_you_qualify">Splňujete podmínky</string>
     <string name="top_matches">Nejlepší shody</string>
     <string name="total_account_points">Celkový počet bodů na účtu</string>

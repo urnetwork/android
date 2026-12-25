@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">Επικόλληση</string>
     <string name="top200_sign_review">Πριν υπογράψετε, ελέγξτε ότι το ID στόλου, το hotkey και οι εποχές ταιριάζουν με τη σελίδα Top 200.</string>
     <string name="top200_sign_this_device">Αυτή η συσκευή</string>
+    <string name="top200_starts_epoch">Η θέση σας ξεκινά με την εποχή %1$d, περίπου στις %2$s.</string>
+    <string name="top200_starts_epoch_undated">Η θέση σας ξεκινά με την εποχή %1$d.</string>
     <string name="top200_you_qualify">Πληροίτε τις προϋποθέσεις</string>
     <string name="top_matches">Κορυφαίες αντιστοιχίες</string>
     <string name="total_account_points">Σύνολο πόντων λογαριασμού</string>

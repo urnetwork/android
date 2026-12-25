@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">วาง</string>
     <string name="top200_sign_review">ก่อนลงนาม ตรวจสอบว่า ID ฟลีต ฮอตคีย์ และ epoch ตรงกับหน้า Top 200</string>
     <string name="top200_sign_this_device">อุปกรณ์นี้</string>
+    <string name="top200_starts_epoch">ที่ของคุณจะเริ่มในอีพอค %1$d ประมาณวันที่ %2$s</string>
+    <string name="top200_starts_epoch_undated">ที่ของคุณจะเริ่มในอีพอค %1$d</string>
     <string name="top200_you_qualify">คุณมีคุณสมบัติ</string>
     <string name="top_matches">คำค้นที่ใกล้เคียง</string>
     <string name="total_account_points">ยอดคะแนนบัญชี</string>

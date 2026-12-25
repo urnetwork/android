@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">Bandika</string>
     <string name="top200_sign_review">Kabla ya kusaini, hakikisha kitambulisho cha kundi, hotkey na epoch zinalingana na ukurasa wa Top 200.</string>
     <string name="top200_sign_this_device">Kifaa hiki</string>
+    <string name="top200_starts_epoch">Nafasi yako inaanza na kipindi %1$d, karibu %2$s.</string>
+    <string name="top200_starts_epoch_undated">Nafasi yako inaanza na kipindi %1$d.</string>
     <string name="top200_you_qualify">Unastahili</string>
     <string name="top_matches">Milinganisho Bora</string>
     <string name="total_account_points">Jumla ya pointi za akaunti</string>

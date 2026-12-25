@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">Plakken</string>
     <string name="top200_sign_review">Controleer voor het ondertekenen of de vloot-ID, hotkey en epochs overeenkomen met de Top 200-pagina.</string>
     <string name="top200_sign_this_device">Dit apparaat</string>
+    <string name="top200_starts_epoch">Je plek begint met epoch %1$d, rond %2$s.</string>
+    <string name="top200_starts_epoch_undated">Je plek begint met epoch %1$d.</string>
     <string name="top200_you_qualify">Je komt in aanmerking</string>
     <string name="top_matches">Beste matches</string>
     <string name="total_account_points">Totaal punten saldo</string>

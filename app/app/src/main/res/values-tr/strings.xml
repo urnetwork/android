@@ -1919,6 +1919,8 @@
     <string name="top200_sign_paste">Yapıştır</string>
     <string name="top200_sign_review">İmzalamadan önce filo kimliği, hotkey ve dönemlerin Top 200 sayfasıyla eşleştiğini kontrol edin.</string>
     <string name="top200_sign_this_device">Bu cihaz</string>
+    <string name="top200_starts_epoch">Yeriniz %1$d dönemiyle başlar (%2$s civarı).</string>
+    <string name="top200_starts_epoch_undated">Yeriniz %1$d dönemiyle başlar.</string>
     <string name="top200_you_qualify">Uygunsunuz</string>
     <string name="top_matches">En iyi eşleşmeler</string>
     <string name="total_account_points">Toplam hesap puanı</string>
