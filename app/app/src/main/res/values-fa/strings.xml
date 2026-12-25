@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">باید دسترسی اینترنتش از راه URnetwork را روشن نگه دارد.</string>
     <string name="approval_note_does_internet_none">پس از این، این دستگاه به اینترنت دسترسی ندارد.</string>
     <string name="approval_note_does_internet_open">این دستگاه دوباره از راه URnetwork به اینترنت می‌رسد.</string>
+    <string name="approval_note_does_mail_again">پس از این، عامل‌ها می‌توانند از این نشانی به این نشانی‌های بیرون از شبکهٔ شما بدون پرسیدن دوباره از شما ایمیل بفرستند، مگر اینکه متنی از بیرون خوانده باشند. تأیید با باز کردن قفل رایانه فقط همین ایمیل را مجاز می‌کند.</string>
     <string name="approval_note_does_mail_unverified">ایمیل‌های این دامنه فرستاده می‌شوند، هرچند سرورش نمی‌تواند هویتش را ثابت کند. کسی در مسیر می‌تواند آن‌ها را بخواند.</string>
     <string name="approval_note_does_manage_agents">این دستگاه می‌تواند به عامل‌های آنجا کار بدهد، هدایتشان کند و متوقفشان کند. آن‌ها از بودجهٔ حامی خود خرج می‌کنند. نمی‌تواند عامل تازه راه بیندازد یا خط فرمان باز کند.</string>
     <string name="approval_note_does_move_tag">این push برچسبی را که اکنون روی سرور Git است جابه‌جا می‌کند.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">بله</string>
     <string name="approvals_failed">تأییدها بارگذاری نشدند.</string>
     <string name="approvals_lasting_admin">یک مدیر شبکه می‌تواند این را پس بگیرد.</string>
+    <string name="approvals_lasting_approver">کسی که این را تأیید کرده می‌تواند آن را پس بگیرد.</string>
     <string name="approvals_lasting_ask">این تأیید پس گرفته شود؟</string>
     <string name="approvals_lasting_ask_access">%1$s این دسترسی را از دست می‌دهد. برای گرفتن دوبارهٔ آن باید از شما بپرسد.</string>
     <string name="approvals_lasting_ask_body">از این پس عامل شما دوباره می‌پرسد. آنچه پیش‌تر انجام داده همان‌طور می‌ماند.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">«مکان» را در تنظیمات سیستم روشن کنید تا برنامه‌ها بتوانند مکان را دریافت کنند.</string>
     <string name="mock_location_step_select_app">در گزینه‌های برنامه‌نویسان، روی «انتخاب برنامهٔ مکان ساختگی» بزنید و URnetwork را انتخاب کنید.</string>
     <string name="mock_location_waiting_for_provider">در انتظار مکان ارائه‌دهنده</string>
+    <string name="model_tier_enterprise">حریم خصوصی سازمانی</string>
+    <string name="model_tier_light">حریم خصوصی سبک</string>
+    <string name="model_tier_not_private">غیرخصوصی</string>
+    <string name="model_tiers_admin_off">%1$s این را برای تیم شما خاموش کرده است.</string>
+    <string name="model_tiers_admin_off_unnamed">یکی از مدیران این را برای تیم شما خاموش کرده است.</string>
+    <string name="model_tiers_changed">این صفحه تغییر کرده است. دوباره آن را بخوانید.</string>
+    <string name="model_tiers_company_harness">%1$s متصل شما</string>
+    <string name="model_tiers_company_key">کلیدهای ارائه‌دهندهٔ خود شما</string>
+    <string name="model_tiers_company_own_cloud">%1$s خود شما</string>
+    <string name="model_tiers_company_own_device">مدل‌های محلی</string>
+    <string name="model_tiers_company_plan">طرح %1$s شما</string>
+    <string name="model_tiers_company_region">%1$s در منطقهٔ اقتصادی اروپا و بریتانیا خاموش است، چون نمی‌دانیم دستگاه‌هایش مال چه کسی است. مالک شبکهٔ شما می‌تواند آن را مجاز کند.</string>
+    <string name="model_tiers_company_search">جست‌وجوی وب با %1$s</string>
+    <string name="model_tiers_enclave_off">سطح حریم خصوصی آن خاموش است، پس کار تازه‌ای نمی‌گیرد.</string>
+    <string name="model_tiers_last">دست‌کم یکی روشن می‌ماند.</string>
+    <string name="model_tiers_model_off">سطح حریم خصوصی آن خاموش است</string>
+    <string name="model_tiers_model_off_team">تیم شما سطح حریم خصوصی آن را خاموش کرده است</string>
+    <string name="model_tiers_new">جدید</string>
+    <string name="model_tiers_page">حریم خصوصی مدل‌ها</string>
+    <string name="model_tiers_run_stopped">سطح حریم خصوصی این مدل خاموش است. مدل دیگری انتخاب کنید.</string>
+    <string name="model_tiers_search_off">جست‌وجوی وب خاموش است، چون «غیرخصوصی» خاموش است.</string>
+    <string name="model_tiers_see">ببینید چه کسی می‌تواند آن را بخواند</string>
+    <string name="model_tiers_switch">مجاز کردن «%1$s»</string>
+    <string name="model_tiers_title">چه کسی می‌تواند کار شما را بخواند</string>
+    <string name="model_tiers_waits">عامل شما منتظر است تا ببینید چه کسی می‌تواند کار شما را بخواند.</string>
     <string name="models_allow">مدل‌های مجاز</string>
     <string name="models_allow_every">همهٔ مدل‌ها</string>
     <string name="models_allow_every_action">مجاز کردن همهٔ مدل‌ها</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">برای باز کردن این نشست در اینجا، URnetwork را در %1$s به‌روزرسانی کنید.</string>
     <string name="sidecar_thread_link_stopped">%1$s متوقف است.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s تا افزودن اعتبار متوقف است.</string>
+    <string name="sidecar_update_required">این شبکه به نسخهٔ جدیدتری از URnetwork نیاز دارد</string>
     <string name="sign_in">ورود</string>
     <string name="sign_in_dgen1">ورود با dGEN1</string>
     <string name="sign_in_method_add_failed">نتوانستیم روش ورود را اضافه کنیم. دوباره امتحان کنید.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">برای دریافت دوبارهٔ مکان ضربه بزنید.</string>
     <string name="team_access">دسترسی</string>
     <string name="team_add">افزودن به تیم</string>
+    <string name="team_address_unconfirmed">سرور تأیید نمی‌کند که این نشانی متعلق به این شخص است، بنابراین نمی‌توان به او نقش یا حقوقی داد.</string>
     <string name="team_ask">درخواست ورود</string>
     <string name="team_ask_about">شما در تیم هستید، اما این دستگاه هنوز در شبکهٔ آن نیست. دعوت‌نامه‌تان را بچسبانید تا از فرستندهٔ آن درخواست کنید.</string>
     <string name="team_ask_again">درخواست دوباره</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">کسی که به نقش افزوده می‌شود فوراً دسترسی آن را می‌گیرد. حقوق آن را فقط وقتی می‌گیرد که مالکان و مدیران امضا کرده باشند.</string>
     <string name="team_own_role_has_rights">ابتدا حقوق را از همهٔ کسانی که دارند بگیرید.</string>
     <string name="team_own_role_name_bad">نقش نمی‌تواند این نام را داشته باشد.</string>
+    <string name="team_own_role_name_first">ابتدا یک نام معتبر به نقش بدهید.</string>
     <string name="team_own_role_name_taken">نقش دیگری از قبل این نام را دارد.</string>
     <string name="team_own_role_new">نقش جدید</string>
     <string name="team_own_role_people">برای افراد</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">نقش‌های خود تیم روشن شود؟</string>
     <string name="team_own_roles_turn_on_about">این را دیگر نمی‌توان خاموش کرد.</string>
     <string name="team_own_roles_turn_on_devices">این دستگاه‌ها تا به‌روزرسانی متوقف می‌مانند</string>
+    <string name="team_own_roles_turn_on_removals">تا آن زمان، این دستگاه‌ها خبردار نمی‌شوند چه کسی از تیم حذف شده است.</string>
     <string name="team_people">افراد</string>
     <string name="team_people_empty">فردی برای نمایش وجود ندارد</string>
     <string name="team_people_member_id">شناسهٔ عضو</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">فقط مالکان و مدیران حقوق می‌دهند.</string>
     <string name="team_right_no_device">هنوز هیچ‌یک از دستگاه‌هایش در شبکهٔ تیم نیست.</string>
     <string name="team_right_no_people">نقشی که فقط برای دستگاه‌هاست حقوقی ندارد.</string>
+    <string name="team_right_not_saved">ابتدا نقش را ذخیره کنید.</string>
     <string name="team_right_not_yours">نمی‌توانید این را تغییر دهید، چون نقش خودتان این حق را ندارد.</string>
     <string name="team_right_off">تیم باید ابتدا نقش‌های خودش را روشن کند.</string>
     <string name="team_right_people">دعوت افراد به‌عنوان عضو، و حذف کسانی که چیزی را مدیریت نمی‌کنند</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">برداشتن آن‌ها از قوانین</string>
     <string name="team_rules_discard_body">قوانین دسترسی تیم همان‌طور که هستند می‌مانند.</string>
     <string name="team_rules_discard_title">تغییرات شما کنار گذاشته شود؟</string>
+    <string name="team_rules_effect_approve">تأیید درخواست‌های %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">تأیید درخواست‌های خودشان برای %1$s: %2$s</string>
     <string name="team_rules_effect_ask">درخواست %1$s: %2$s</string>
     <string name="team_rules_effect_own">دسترسی به دستگاه‌های خودشان</string>
     <string name="team_rules_effect_own_route">دسترسی به شبکه‌های دیگر از طریق دستگاه‌های خودشان</string>
     <string name="team_rules_effect_reach">دسترسی به %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">دسترسی به شبکه‌های دیگر از طریق %1$s</string>
+    <string name="team_rules_effect_tag">راه دادن دستگاه‌ها با برچسب %1$s</string>
     <string name="team_rules_effects_more">همه در فهرست نیستند. %1$s مورد دیگر</string>
     <string name="team_rules_empty">هیچ قانونی به کسی دسترسی به چیزی نمی‌دهد.</string>
     <string name="team_rules_enclaves_off">شبکه رایانه‌های ابری را که برای این لازم است روشن نکرده است.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d مخزن، %2$s روی %3$s هنوز روی %4$s نیست</item>
         <item quantity="other">%1$d مخزن، %2$s روی %3$s هنوز روی %4$s نیست</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d سطح خاموش است</item>
+        <item quantity="other">%1$d سطح خاموش است</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d مدل</item>

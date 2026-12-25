@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Il doit garder son accès à internet par URnetwork activé.</string>
     <string name="approval_note_does_internet_none">Ensuite, cet appareil n’aura plus accès à internet.</string>
     <string name="approval_note_does_internet_open">Cet appareil peut de nouveau accéder à internet par URnetwork.</string>
+    <string name="approval_note_does_mail_again">Ensuite, les agents peuvent envoyer des e-mails de cette adresse à ces adresses hors de votre réseau sans vous le redemander, sauf s’ils ont lu du texte venu de l’extérieur. Approuver en déverrouillant un ordinateur n’autorise que cet e-mail.</string>
     <string name="approval_note_does_mail_unverified">Les e-mails vers ce domaine sont envoyés même si son serveur ne peut pas prouver qui il est. Quelqu’un sur le trajet pourrait les lire.</string>
     <string name="approval_note_does_manage_agents">Cet appareil pourra donner des tâches aux agents là-bas, les guider et les arrêter. Ils dépensent le budget de leur parrain. Il ne pourra ni lancer de nouveaux agents ni ouvrir un terminal.</string>
     <string name="approval_note_does_move_tag">Ce push déplace un tag que le serveur Git a actuellement.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Oui</string>
     <string name="approvals_failed">Impossible de charger les approbations.</string>
     <string name="approvals_lasting_admin">Un administrateur du réseau peut la retirer.</string>
+    <string name="approvals_lasting_approver">La personne qui l’a donnée peut la retirer.</string>
     <string name="approvals_lasting_ask">Retirer cette approbation ?</string>
     <string name="approvals_lasting_ask_access">%1$s perd cet accès. Pour le récupérer, il devra vous le demander.</string>
     <string name="approvals_lasting_ask_body">À partir de maintenant, votre agent vous redemande. Ce qu’il a déjà fait reste en l’état.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Activez la « Localisation » dans les paramètres système pour que les applications puissent recevoir la position.</string>
     <string name="mock_location_step_select_app">Dans les options pour les développeurs, appuyez sur « Sélectionner l\'application de position fictive » et choisissez URnetwork.</string>
     <string name="mock_location_waiting_for_provider">En attente de l\'emplacement d\'un fournisseur</string>
+    <string name="model_tier_enterprise">Confidentialité d’entreprise</string>
+    <string name="model_tier_light">Confidentialité légère</string>
+    <string name="model_tier_not_private">Non privé</string>
+    <string name="model_tiers_admin_off">%1$s a désactivé cela pour votre équipe.</string>
+    <string name="model_tiers_admin_off_unnamed">Un administrateur a désactivé cela pour votre équipe.</string>
+    <string name="model_tiers_changed">Cette page a changé. Relisez-la.</string>
+    <string name="model_tiers_company_harness">Votre %1$s connecté</string>
+    <string name="model_tiers_company_key">Vos propres clés de fournisseurs</string>
+    <string name="model_tiers_company_own_cloud">Votre propre %1$s</string>
+    <string name="model_tiers_company_own_device">Modèles locaux</string>
+    <string name="model_tiers_company_plan">Votre forfait %1$s</string>
+    <string name="model_tiers_company_region">%1$s est désactivé dans l’EEE et au Royaume-Uni, car nous ne savons pas à qui appartiennent ses machines. Le propriétaire de votre réseau peut l’autoriser.</string>
+    <string name="model_tiers_company_search">Recherche web par %1$s</string>
+    <string name="model_tiers_enclave_off">Son niveau de confidentialité est désactivé, elle ne reçoit donc aucun nouveau travail.</string>
+    <string name="model_tiers_last">Au moins un reste activé.</string>
+    <string name="model_tiers_model_off">Son niveau de confidentialité est désactivé</string>
+    <string name="model_tiers_model_off_team">Votre équipe a désactivé son niveau de confidentialité</string>
+    <string name="model_tiers_new">Nouveau</string>
+    <string name="model_tiers_page">Confidentialité des modèles</string>
+    <string name="model_tiers_run_stopped">Le niveau de confidentialité de ce modèle est désactivé. Choisissez un autre modèle.</string>
+    <string name="model_tiers_search_off">La recherche web est désactivée, car « Non privé » est désactivé.</string>
+    <string name="model_tiers_see">Voir qui peut le lire</string>
+    <string name="model_tiers_switch">Autoriser « %1$s »</string>
+    <string name="model_tiers_title">Qui peut lire votre travail</string>
+    <string name="model_tiers_waits">Votre agent attend que vous voyiez qui peut lire votre travail.</string>
     <string name="models_allow">Modèles autorisés</string>
     <string name="models_allow_every">Tous les modèles</string>
     <string name="models_allow_every_action">Autoriser tous les modèles</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Mettez URnetwork à jour sur %1$s pour ouvrir cette session ici.</string>
     <string name="sidecar_thread_link_stopped">%1$s est à l’arrêt.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s est à l’arrêt jusqu’à l’ajout de crédit.</string>
+    <string name="sidecar_update_required">Ce réseau nécessite une version plus récente d’URnetwork</string>
     <string name="sign_in">Se connecter</string>
     <string name="sign_in_dgen1">Se connecter avec dGEN1</string>
     <string name="sign_in_method_add_failed">Nous n’avons pas pu ajouter la méthode de connexion. Réessayez.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Appuyez pour essayer de récupérer l\'emplacement.</string>
     <string name="team_access">Accès</string>
     <string name="team_add">Ajouter à l’équipe</string>
+    <string name="team_address_unconfirmed">Le serveur ne confirme pas que cette adresse est celle de cette personne. Elle ne peut donc recevoir ni rôle ni droits.</string>
     <string name="team_ask">Demander l’accès</string>
     <string name="team_ask_about">Vous êtes dans l’équipe, mais cet appareil n’est pas encore dans son réseau. Collez votre invitation pour demander l’accès à la personne qui l’a envoyée.</string>
     <string name="team_ask_again">Redemander</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Une personne ajoutée au rôle en reçoit l’accès aussitôt. Elle n’en reçoit les droits qu’une fois que des propriétaires et des administrateurs ont signé.</string>
     <string name="team_own_role_has_rights">Retirez d’abord les droits à toutes les personnes qui les ont.</string>
     <string name="team_own_role_name_bad">Un rôle ne peut pas porter ce nom.</string>
+    <string name="team_own_role_name_first">Donnez d’abord un nom valide au rôle.</string>
     <string name="team_own_role_name_taken">Un autre rôle porte déjà ce nom.</string>
     <string name="team_own_role_new">Nouveau rôle</string>
     <string name="team_own_role_people">Pour les personnes</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Activer les rôles propres à l’équipe ?</string>
     <string name="team_own_roles_turn_on_about">Cela ne peut plus être désactivé ensuite.</string>
     <string name="team_own_roles_turn_on_devices">Ces appareils sont en pause jusqu’à leur mise à jour</string>
+    <string name="team_own_roles_turn_on_removals">D’ici là, ces appareils ne savent pas qui a été retiré de l’équipe.</string>
     <string name="team_people">Membres</string>
     <string name="team_people_empty">Aucun membre à afficher</string>
     <string name="team_people_member_id">Identifiant du membre</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Seuls les propriétaires et les administrateurs donnent des droits.</string>
     <string name="team_right_no_device">Aucun de ses appareils n’est encore dans le réseau de l’équipe.</string>
     <string name="team_right_no_people">Un rôle réservé aux appareils n’a pas de droits.</string>
+    <string name="team_right_not_saved">Enregistrez d’abord le rôle.</string>
     <string name="team_right_not_yours">Vous ne pouvez pas changer ceci, car votre propre rôle ne l’a pas.</string>
     <string name="team_right_off">L’équipe doit d’abord activer ses propres rôles.</string>
     <string name="team_right_people">Inviter des personnes comme membres et retirer celles qui ne gèrent rien</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Les retirer des règles</string>
     <string name="team_rules_discard_body">Les règles d’accès de l’équipe restent telles quelles.</string>
     <string name="team_rules_discard_title">Abandonner vos modifications ?</string>
+    <string name="team_rules_effect_approve">Approuver les demandes pour %1$s : %2$s</string>
+    <string name="team_rules_effect_approve_own">Approuver leurs propres demandes pour %1$s : %2$s</string>
     <string name="team_rules_effect_ask">Demander %1$s : %2$s</string>
     <string name="team_rules_effect_own">Accéder à leurs propres appareils</string>
     <string name="team_rules_effect_own_route">Accéder à d’autres réseaux par leurs propres appareils</string>
     <string name="team_rules_effect_reach">Accéder à %1$s</string>
     <string name="team_rules_effect_resource">%1$s : %2$s</string>
     <string name="team_rules_effect_route">Accéder à d’autres réseaux par %1$s</string>
+    <string name="team_rules_effect_tag">Laisser entrer des appareils avec l’étiquette %1$s</string>
     <string name="team_rules_effects_more">Tout n’est pas affiché. %1$s de plus</string>
     <string name="team_rules_empty">Aucune règle ne donne accès à quoi que ce soit.</string>
     <string name="team_rules_enclaves_off">Le réseau n’a pas activé les ordinateurs cloud, nécessaires ici.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d dépôt, %2$s sur %3$s n’est pas encore sur %4$s</item>
         <item quantity="other">%1$d dépôts, %2$s sur %3$s ne sont pas encore sur %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d niveau est désactivé</item>
+        <item quantity="other">%1$d niveaux sont désactivés</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modèle</item>

@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Tem de manter ligado o acesso à internet através da URnetwork.</string>
     <string name="approval_note_does_internet_none">Depois disto, este dispositivo deixa de ter acesso à internet.</string>
     <string name="approval_note_does_internet_open">Este dispositivo volta a ter acesso à internet através da URnetwork.</string>
+    <string name="approval_note_does_mail_again">Depois disto, os agentes podem enviar e-mails deste endereço para estes endereços fora da sua rede sem lhe perguntar de novo, a não ser que tenham lido texto de fora. Aprovar com o desbloqueio de um computador permite apenas este e-mail.</string>
     <string name="approval_note_does_mail_unverified">O correio para este domínio é enviado mesmo que o servidor não consiga provar quem é. Alguém pelo caminho poderia lê-lo.</string>
     <string name="approval_note_does_manage_agents">Este dispositivo pode dar tarefas aos agentes de lá, orientá-los e pará-los. Eles gastam o orçamento do seu patrocinador. Não pode iniciar novos agentes nem abrir uma consola.</string>
     <string name="approval_note_does_move_tag">Este push move uma tag que o servidor Git tem agora.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Sim</string>
     <string name="approvals_failed">Não foi possível carregar as aprovações.</string>
     <string name="approvals_lasting_admin">Um administrador da rede pode retirá-la.</string>
+    <string name="approvals_lasting_approver">A pessoa que a deu pode retirá-la.</string>
     <string name="approvals_lasting_ask">Retirar esta aprovação?</string>
     <string name="approvals_lasting_ask_access">%1$s perde este acesso. Para o voltar a ter, terá de lhe pedir.</string>
     <string name="approvals_lasting_ask_body">A partir de agora, o seu agente volta a perguntar-lhe. O que já fez fica como está.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Ative a «Localização» nas definições do sistema para que as aplicações possam receber a localização.</string>
     <string name="mock_location_step_select_app">Nas opções de programador, toque em «Selecionar aplicação de localização fictícia» e escolha URnetwork.</string>
     <string name="mock_location_waiting_for_provider">A aguardar a localização de um fornecedor</string>
+    <string name="model_tier_enterprise">Privacidade empresarial</string>
+    <string name="model_tier_light">Privacidade ligeira</string>
+    <string name="model_tier_not_private">Não privado</string>
+    <string name="model_tiers_admin_off">%1$s desativou isto para a sua equipa.</string>
+    <string name="model_tiers_admin_off_unnamed">Um administrador desativou isto para a sua equipa.</string>
+    <string name="model_tiers_changed">Esta página mudou. Leia-a de novo.</string>
+    <string name="model_tiers_company_harness">O seu %1$s ligado</string>
+    <string name="model_tiers_company_key">As suas próprias chaves de fornecedores</string>
+    <string name="model_tiers_company_own_cloud">O seu próprio %1$s</string>
+    <string name="model_tiers_company_own_device">Modelos locais</string>
+    <string name="model_tiers_company_plan">O seu plano %1$s</string>
+    <string name="model_tiers_company_region">%1$s está desativado no EEE e no Reino Unido, porque não sabemos a quem pertencem as máquinas. O proprietário da sua rede pode permiti-lo.</string>
+    <string name="model_tiers_company_search">Pesquisa na web por %1$s</string>
+    <string name="model_tiers_enclave_off">O nível de privacidade está desativado, por isso não recebe trabalho novo.</string>
+    <string name="model_tiers_last">Pelo menos um fica ativado.</string>
+    <string name="model_tiers_model_off">O nível de privacidade dele está desativado</string>
+    <string name="model_tiers_model_off_team">A sua equipa desativou o nível de privacidade dele</string>
+    <string name="model_tiers_new">Novo</string>
+    <string name="model_tiers_page">Privacidade dos modelos</string>
+    <string name="model_tiers_run_stopped">O nível de privacidade deste modelo está desativado. Escolha outro modelo.</string>
+    <string name="model_tiers_search_off">A pesquisa na web está desativada porque «Não privado» está desativado.</string>
+    <string name="model_tiers_see">Ver quem o pode ler</string>
+    <string name="model_tiers_switch">Permitir «%1$s»</string>
+    <string name="model_tiers_title">Quem pode ler o seu trabalho</string>
+    <string name="model_tiers_waits">O seu agente está à espera de que veja quem pode ler o seu trabalho.</string>
     <string name="models_allow">Modelos permitidos</string>
     <string name="models_allow_every">Todos os modelos</string>
     <string name="models_allow_every_action">Permitir todos os modelos</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Atualize o URnetwork em %1$s para abrir esta sessão aqui.</string>
     <string name="sidecar_thread_link_stopped">%1$s não está em execução.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s não está em execução até ser adicionado crédito.</string>
+    <string name="sidecar_update_required">Esta rede precisa de uma versão mais recente do URnetwork</string>
     <string name="sign_in">Iniciar sessão</string>
     <string name="sign_in_dgen1">Iniciar sessão com dGEN1</string>
     <string name="sign_in_method_add_failed">Não foi possível adicionar o método de início de sessão. Tente novamente.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Toque para tentar obter a localização.</string>
     <string name="team_access">Acesso</string>
     <string name="team_add">Adicionar à equipe</string>
+    <string name="team_address_unconfirmed">O servidor não confirma que este endereço é desta pessoa, por isso ela não pode receber uma função nem direitos.</string>
     <string name="team_ask">Pedir entrada</string>
     <string name="team_ask_about">Está na equipa, mas este dispositivo ainda não está na rede dela. Cole o seu convite para pedir a quem o enviou.</string>
     <string name="team_ask_again">Pedir de novo</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Quem entra na função recebe logo o acesso dela. Os direitos só chegam quando proprietários e administradores tiverem assinado.</string>
     <string name="team_own_role_has_rights">Primeiro retire os direitos a todos os que os têm.</string>
     <string name="team_own_role_name_bad">Uma função não pode ter este nome.</string>
+    <string name="team_own_role_name_first">Dê primeiro um nome válido à função.</string>
     <string name="team_own_role_name_taken">Outra função já tem este nome.</string>
     <string name="team_own_role_new">Nova função</string>
     <string name="team_own_role_people">Para pessoas</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Ativar as funções próprias da equipa?</string>
     <string name="team_own_roles_turn_on_about">Isto não pode voltar a ser desativado.</string>
     <string name="team_own_roles_turn_on_devices">Estes dispositivos ficam em pausa até serem atualizados</string>
+    <string name="team_own_roles_turn_on_removals">Até lá, estes dispositivos não ficam a saber quem foi removido da equipa.</string>
     <string name="team_people">Pessoas</string>
     <string name="team_people_empty">Não há pessoas para mostrar</string>
     <string name="team_people_member_id">ID de membro</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Só proprietários e administradores dão direitos.</string>
     <string name="team_right_no_device">Nenhum dos dispositivos dessa pessoa está ainda na rede da equipa.</string>
     <string name="team_right_no_people">Uma função só para dispositivos não tem direitos.</string>
+    <string name="team_right_not_saved">Guarde primeiro a função.</string>
     <string name="team_right_not_yours">Não pode alterar isto, porque a sua própria função não tem este direito.</string>
     <string name="team_right_off">A equipa tem primeiro de ativar as funções próprias.</string>
     <string name="team_right_people">Convidar pessoas como membros e remover quem não gere nada</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Retirá-las das regras</string>
     <string name="team_rules_discard_body">As regras de acesso da equipa ficam como estão.</string>
     <string name="team_rules_discard_title">Descartar as suas alterações?</string>
+    <string name="team_rules_effect_approve">Aprovar pedidos de %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Aprovar os próprios pedidos de %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Pedir %1$s: %2$s</string>
     <string name="team_rules_effect_own">Aceder aos seus próprios dispositivos</string>
     <string name="team_rules_effect_own_route">Aceder a outras redes através dos seus próprios dispositivos</string>
     <string name="team_rules_effect_reach">Aceder a %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Aceder a outras redes através de %1$s</string>
+    <string name="team_rules_effect_tag">Deixar entrar dispositivos com a etiqueta %1$s</string>
     <string name="team_rules_effects_more">Nem todos aparecem na lista. Mais %1$s</string>
     <string name="team_rules_empty">Nenhuma regra dá acesso a nada.</string>
     <string name="team_rules_enclaves_off">A rede não ligou os computadores na nuvem, de que isto precisa.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repositório, %2$s em %3$s ainda não está em %4$s</item>
         <item quantity="other">%1$d repositórios, %2$s em %3$s ainda não estão em %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d nível está desativado</item>
+        <item quantity="other">%1$d níveis estão desativados</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d modelo</item>

@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Thiết bị phải luôn bật truy cập internet qua URnetwork.</string>
     <string name="approval_note_does_internet_none">Sau đó thiết bị này không truy cập được internet.</string>
     <string name="approval_note_does_internet_open">Thiết bị này lại truy cập được internet qua URnetwork.</string>
+    <string name="approval_note_does_mail_again">Sau lần này, các tác nhân có thể gửi email từ địa chỉ này đến các địa chỉ này ở ngoài mạng của bạn mà không hỏi lại bạn, trừ khi chúng đã đọc văn bản từ bên ngoài. Duyệt bằng cách mở khóa máy tính chỉ cho phép email này.</string>
     <string name="approval_note_does_mail_unverified">Thư đến tên miền này vẫn được gửi dù máy chủ của nó không chứng minh được mình là ai. Ai đó ở giữa có thể đọc được.</string>
     <string name="approval_note_does_manage_agents">Thiết bị này có thể giao việc cho các tác nhân ở đó, điều hướng và dừng chúng. Chúng tiêu ngân sách của người bảo trợ. Nó không thể khởi chạy tác nhân mới hay mở shell.</string>
     <string name="approval_note_does_move_tag">Lần push này chuyển một thẻ mà máy chủ Git đang có.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Có</string>
     <string name="approvals_failed">Không tải được phê duyệt.</string>
     <string name="approvals_lasting_admin">Quản trị viên của mạng có thể thu hồi mục này.</string>
+    <string name="approvals_lasting_approver">Người đã phê duyệt mục này có thể thu hồi.</string>
     <string name="approvals_lasting_ask">Thu hồi phê duyệt này?</string>
     <string name="approvals_lasting_ask_access">%1$s mất quyền truy cập này. Để có lại, thiết bị phải hỏi bạn.</string>
     <string name="approvals_lasting_ask_body">Từ giờ, tác nhân sẽ hỏi lại bạn. Những gì nó đã làm vẫn giữ nguyên.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Bật “Vị trí” trong cài đặt hệ thống để các ứng dụng có thể nhận vị trí.</string>
     <string name="mock_location_step_select_app">Trong tùy chọn cho nhà phát triển, nhấn vào “Chọn ứng dụng vị trí mô phỏng” rồi chọn URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Đang chờ vị trí nhà cung cấp</string>
+    <string name="model_tier_enterprise">Riêng tư doanh nghiệp</string>
+    <string name="model_tier_light">Riêng tư nhẹ</string>
+    <string name="model_tier_not_private">Không riêng tư</string>
+    <string name="model_tiers_admin_off">%1$s đã tắt mục này cho nhóm của bạn.</string>
+    <string name="model_tiers_admin_off_unnamed">Một quản trị viên đã tắt mục này cho nhóm của bạn.</string>
+    <string name="model_tiers_changed">Trang này đã thay đổi. Hãy đọc lại.</string>
+    <string name="model_tiers_company_harness">%1$s đã kết nối của bạn</string>
+    <string name="model_tiers_company_key">Khóa nhà cung cấp của riêng bạn</string>
+    <string name="model_tiers_company_own_cloud">%1$s của riêng bạn</string>
+    <string name="model_tiers_company_own_device">Mô hình cục bộ</string>
+    <string name="model_tiers_company_plan">Gói %1$s của bạn</string>
+    <string name="model_tiers_company_region">%1$s đang tắt ở EEA và Vương quốc Anh, vì chúng tôi không biết ai sở hữu các máy đó. Chủ sở hữu mạng của bạn có thể cho phép.</string>
+    <string name="model_tiers_company_search">Tìm kiếm trên web qua %1$s</string>
+    <string name="model_tiers_enclave_off">Mức riêng tư của enclave này đang tắt nên nó không nhận việc mới.</string>
+    <string name="model_tiers_last">Ít nhất một mức luôn bật.</string>
+    <string name="model_tiers_model_off">Mức riêng tư này đang tắt</string>
+    <string name="model_tiers_model_off_team">Nhóm của bạn đã tắt mức riêng tư này</string>
+    <string name="model_tiers_new">Mới</string>
+    <string name="model_tiers_page">Quyền riêng tư của mô hình</string>
+    <string name="model_tiers_run_stopped">Mức riêng tư của mô hình này đang tắt. Hãy chọn mô hình khác.</string>
+    <string name="model_tiers_search_off">Tìm kiếm trên web đang tắt vì “Không riêng tư” đang tắt.</string>
+    <string name="model_tiers_see">Xem ai có thể đọc</string>
+    <string name="model_tiers_switch">Cho phép “%1$s”</string>
+    <string name="model_tiers_title">Ai có thể đọc công việc của bạn</string>
+    <string name="model_tiers_waits">Tác tử của bạn đang chờ bạn xem ai có thể đọc công việc của bạn.</string>
     <string name="models_allow">Mô hình được phép</string>
     <string name="models_allow_every">Mọi mô hình</string>
     <string name="models_allow_every_action">Cho phép mọi mô hình</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Hãy cập nhật URnetwork trên %1$s để mở phiên này tại đây.</string>
     <string name="sidecar_thread_link_stopped">%1$s đang dừng.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s bị dừng cho đến khi nạp thêm tín dụng.</string>
+    <string name="sidecar_update_required">Mạng này cần phiên bản URnetwork mới hơn</string>
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_in_dgen1">Đăng nhập bằng dGEN1</string>
     <string name="sign_in_method_add_failed">Chúng tôi không thể thêm phương thức đăng nhập. Hãy thử lại.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Chạm để thử lấy vị trí.</string>
     <string name="team_access">Quyền truy cập</string>
     <string name="team_add">Thêm vào nhóm</string>
+    <string name="team_address_unconfirmed">Máy chủ không xác nhận địa chỉ này là của người này, nên không thể cấp vai trò hoặc quyền cho họ.</string>
     <string name="team_ask">Xin được vào</string>
     <string name="team_ask_about">Bạn đã ở trong nhóm, nhưng thiết bị này chưa vào mạng của nhóm. Dán lời mời của bạn để xin người đã gửi nó.</string>
     <string name="team_ask_again">Xin lại</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Người được thêm vào vai trò có ngay quyền truy cập của nó. Họ chỉ có quyền quản lý khi Chủ sở hữu và Quản trị viên đã ký.</string>
     <string name="team_own_role_has_rights">Trước tiên hãy lấy lại quyền từ tất cả những người đang có.</string>
     <string name="team_own_role_name_bad">Vai trò không thể mang tên này.</string>
+    <string name="team_own_role_name_first">Trước tiên hãy đặt cho vai trò một tên hợp lệ.</string>
     <string name="team_own_role_name_taken">Đã có vai trò khác mang tên này.</string>
     <string name="team_own_role_new">Vai trò mới</string>
     <string name="team_own_role_people">Cho người</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Bật vai trò riêng của nhóm?</string>
     <string name="team_own_roles_turn_on_about">Không thể tắt lại mục này.</string>
     <string name="team_own_roles_turn_on_devices">Các thiết bị này tạm dừng cho đến khi được cập nhật</string>
+    <string name="team_own_roles_turn_on_removals">Cho đến lúc đó, các thiết bị này không biết ai đã bị xóa khỏi nhóm.</string>
     <string name="team_people">Thành viên</string>
     <string name="team_people_empty">Không có thành viên để hiển thị</string>
     <string name="team_people_member_id">Mã thành viên</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Chỉ Chủ sở hữu và Quản trị viên mới cấp quyền.</string>
     <string name="team_right_no_device">Chưa có thiết bị nào của họ trong mạng của nhóm.</string>
     <string name="team_right_no_people">Vai trò chỉ dành cho thiết bị không có quyền quản lý.</string>
+    <string name="team_right_not_saved">Hãy lưu vai trò trước.</string>
     <string name="team_right_not_yours">Bạn không thể thay đổi mục này, vì vai trò của chính bạn không có quyền đó.</string>
     <string name="team_right_off">Nhóm phải bật vai trò riêng trước.</string>
     <string name="team_right_people">Mời người làm Thành viên, và xóa những người không quản lý gì</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Đưa họ ra khỏi quy tắc</string>
     <string name="team_rules_discard_body">Quy tắc truy cập của nhóm vẫn giữ nguyên.</string>
     <string name="team_rules_discard_title">Bỏ các thay đổi của bạn?</string>
+    <string name="team_rules_effect_approve">Duyệt yêu cầu về %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Tự duyệt yêu cầu của chính mình về %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Xin %1$s: %2$s</string>
     <string name="team_rules_effect_own">Truy cập thiết bị của chính họ</string>
     <string name="team_rules_effect_own_route">Truy cập mạng khác qua thiết bị của chính họ</string>
     <string name="team_rules_effect_reach">Truy cập %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Truy cập mạng khác qua %1$s</string>
+    <string name="team_rules_effect_tag">Cho thiết bị có thẻ %1$s vào</string>
     <string name="team_rules_effects_more">Chưa hiển thị hết. Còn %1$s</string>
     <string name="team_rules_empty">Không quy tắc nào cho ai truy cập gì.</string>
     <string name="team_rules_enclaves_off">Mạng chưa bật máy tính đám mây, thứ cần cho việc này.</string>
@@ -6194,6 +6229,9 @@
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d kho, %2$s trên %3$s chưa có trên %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="other">%1$d mức đang tắt</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d mô hình</item>

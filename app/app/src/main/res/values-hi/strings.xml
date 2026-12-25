@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">उसे URnetwork के ज़रिए अपना इंटरनेट एक्सेस चालू रखना होगा।</string>
     <string name="approval_note_does_internet_none">इसके बाद यह डिवाइस इंटरनेट तक नहीं पहुँच सकता।</string>
     <string name="approval_note_does_internet_open">यह डिवाइस फिर से URnetwork के ज़रिए इंटरनेट तक पहुँच सकता है।</string>
+    <string name="approval_note_does_mail_again">इसके बाद एजेंट आपसे दोबारा पूछे बिना इस पते से आपके नेटवर्क के बाहर के इन पतों पर ईमेल भेज सकते हैं, जब तक कि उन्होंने बाहर का टेक्स्ट न पढ़ा हो। कंप्यूटर को अनलॉक करके दी गई मंज़ूरी सिर्फ़ इस ईमेल की अनुमति देती है।</string>
     <string name="approval_note_does_mail_unverified">इस डोमेन को मेल भेजा जाता है, भले ही उसका सर्वर साबित न कर सके कि वह कौन है। बीच में कोई इसे पढ़ सकता है।</string>
     <string name="approval_note_does_manage_agents">यह डिवाइस वहाँ के एजेंटों को काम दे सकता है, उन्हें दिशा दे सकता है और रोक सकता है। वे अपने प्रायोजक का बजट खर्च करते हैं। यह नए एजेंट शुरू नहीं कर सकता और शेल नहीं खोल सकता।</string>
     <string name="approval_note_does_move_tag">यह push एक टैग को हटाकर दूसरी जगह रखता है जो अभी Git सर्वर पर है।</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">हाँ</string>
     <string name="approvals_failed">स्वीकृतियाँ लोड नहीं हो सकीं।</string>
     <string name="approvals_lasting_admin">नेटवर्क का कोई एडमिन इसे वापस ले सकता है।</string>
+    <string name="approvals_lasting_approver">जिसने इसे स्वीकृत किया, वही इसे वापस ले सकता है।</string>
     <string name="approvals_lasting_ask">यह स्वीकृति वापस लें?</string>
     <string name="approvals_lasting_ask_access">%1$s की यह पहुँच खत्म हो जाएगी। इसे फिर पाने के लिए उसे आपसे पूछना होगा।</string>
     <string name="approvals_lasting_ask_body">अब से आपका एजेंट आपसे फिर पूछेगा। वह जो पहले ही कर चुका है, वह वैसा ही रहेगा।</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">सिस्टम सेटिंग में “जगह की जानकारी” चालू करें ताकि ऐप्लिकेशन को स्थान मिल सके।</string>
     <string name="mock_location_step_select_app">डेवलपर विकल्प में, “मॉक लोकेशन ऐप चुनें” पर टैप करें और URnetwork चुनें।</string>
     <string name="mock_location_waiting_for_provider">प्रदाता के स्थान की प्रतीक्षा हो रही है</string>
+    <string name="model_tier_enterprise">एंटरप्राइज़ निजता</string>
+    <string name="model_tier_light">हल्की निजता</string>
+    <string name="model_tier_not_private">निजी नहीं</string>
+    <string name="model_tiers_admin_off">%1$s ने इसे आपकी टीम के लिए बंद कर दिया है।</string>
+    <string name="model_tiers_admin_off_unnamed">किसी एडमिन ने इसे आपकी टीम के लिए बंद कर दिया है।</string>
+    <string name="model_tiers_changed">यह पेज बदल गया है। इसे फिर से पढ़ें।</string>
+    <string name="model_tiers_company_harness">आपका कनेक्ट किया हुआ %1$s</string>
+    <string name="model_tiers_company_key">आपकी अपनी प्रोवाइडर कुंजियाँ</string>
+    <string name="model_tiers_company_own_cloud">आपका अपना %1$s</string>
+    <string name="model_tiers_company_own_device">लोकल मॉडल</string>
+    <string name="model_tiers_company_plan">आपका %1$s प्लान</string>
+    <string name="model_tiers_company_region">%1$s EEA और यूके में बंद है, क्योंकि हमें नहीं पता कि इसकी मशीनें किसकी हैं। आपके नेटवर्क का मालिक इसकी अनुमति दे सकता है।</string>
+    <string name="model_tiers_company_search">%1$s की वेब खोज</string>
+    <string name="model_tiers_enclave_off">इसका निजता स्तर बंद है, इसलिए इसे नया काम नहीं मिलता।</string>
+    <string name="model_tiers_last">कम से कम एक चालू रहता है।</string>
+    <string name="model_tiers_model_off">इसका निजता स्तर बंद है</string>
+    <string name="model_tiers_model_off_team">आपकी टीम ने इसका निजता स्तर बंद कर दिया है</string>
+    <string name="model_tiers_new">नया</string>
+    <string name="model_tiers_page">मॉडल की निजता</string>
+    <string name="model_tiers_run_stopped">इस मॉडल का निजता स्तर बंद है। कोई और मॉडल चुनें।</string>
+    <string name="model_tiers_search_off">वेब खोज बंद है, क्योंकि “निजी नहीं” बंद है।</string>
+    <string name="model_tiers_see">देखें इसे कौन पढ़ सकता है</string>
+    <string name="model_tiers_switch">“%1$s” की अनुमति दें</string>
+    <string name="model_tiers_title">आपका काम कौन पढ़ सकता है</string>
+    <string name="model_tiers_waits">आपका एजेंट इंतज़ार कर रहा है कि आप देखें आपका काम कौन पढ़ सकता है।</string>
     <string name="models_allow">अनुमत मॉडल</string>
     <string name="models_allow_every">सभी मॉडल</string>
     <string name="models_allow_every_action">सभी मॉडल की अनुमति दें</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">यह सत्र यहाँ खोलने के लिए %1$s पर URnetwork अपडेट करें।</string>
     <string name="sidecar_thread_link_stopped">%1$s रुका हुआ है।</string>
     <string name="sidecar_thread_link_stopped_credit">क्रेडिट जुड़ने तक %1$s रुका रहेगा।</string>
+    <string name="sidecar_update_required">इस नेटवर्क के लिए URnetwork का नया वर्शन चाहिए</string>
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_in_dgen1">dGEN1 से साइन इन करें</string>
     <string name="sign_in_method_add_failed">हम साइन-इन विधि नहीं जोड़ सके। फिर से कोशिश करें।</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">स्थान लाने के लिए टैप करें.</string>
     <string name="team_access">एक्सेस</string>
     <string name="team_add">टीम में जोड़ें</string>
+    <string name="team_address_unconfirmed">सर्वर पुष्टि नहीं करता कि यह पता इसी व्यक्ति का है, इसलिए इन्हें भूमिका या अधिकार नहीं मिल सकते।</string>
     <string name="team_ask">अंदर आने का अनुरोध</string>
     <string name="team_ask_about">आप टीम में हैं, लेकिन यह डिवाइस अभी उसके नेटवर्क में नहीं है। अपना निमंत्रण पेस्ट करें, ताकि उसे भेजने वाले से पूछा जा सके।</string>
     <string name="team_ask_again">फिर से पूछें</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">भूमिका में जोड़े गए व्यक्ति को उसकी पहुँच तुरंत मिलती है। उसके अधिकार तभी मिलते हैं जब मालिकों और व्यवस्थापकों ने हस्ताक्षर कर दिए हों।</string>
     <string name="team_own_role_has_rights">पहले उन सभी से अधिकार वापस लें जिनके पास ये हैं।</string>
     <string name="team_own_role_name_bad">भूमिका का यह नाम नहीं हो सकता।</string>
+    <string name="team_own_role_name_first">पहले भूमिका को एक मान्य नाम दें।</string>
     <string name="team_own_role_name_taken">किसी दूसरी भूमिका का नाम पहले से यही है।</string>
     <string name="team_own_role_new">नई भूमिका</string>
     <string name="team_own_role_people">लोगों के लिए</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">टीम की अपनी भूमिकाएँ चालू करें?</string>
     <string name="team_own_roles_turn_on_about">इसे फिर बंद नहीं किया जा सकता।</string>
     <string name="team_own_roles_turn_on_devices">ये डिवाइस अपडेट होने तक रुके रहेंगे</string>
+    <string name="team_own_roles_turn_on_removals">तब तक इन डिवाइसों को पता नहीं चलता कि टीम से किसे हटाया गया।</string>
     <string name="team_people">लोग</string>
     <string name="team_people_empty">दिखाने के लिए कोई व्यक्ति नहीं है</string>
     <string name="team_people_member_id">सदस्य आईडी</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">अधिकार केवल मालिक और व्यवस्थापक देते हैं।</string>
     <string name="team_right_no_device">इनका कोई डिवाइस अभी टीम के नेटवर्क में नहीं है।</string>
     <string name="team_right_no_people">केवल डिवाइस वाली भूमिका में कोई अधिकार नहीं होते।</string>
+    <string name="team_right_not_saved">पहले भूमिका सहेजें।</string>
     <string name="team_right_not_yours">आप इसे नहीं बदल सकते, क्योंकि आपकी अपनी भूमिका में यह अधिकार नहीं है।</string>
     <string name="team_right_off">टीम को पहले अपनी भूमिकाएँ चालू करनी होंगी।</string>
     <string name="team_right_people">लोगों को सदस्य के रूप में बुलाना, और ऐसे लोगों को हटाना जो कुछ प्रबंधित नहीं करते</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">उन्हें नियमों से हटाएँ</string>
     <string name="team_rules_discard_body">टीम के एक्सेस के नियम जैसे हैं वैसे ही रहेंगे।</string>
     <string name="team_rules_discard_title">अपने बदलाव छोड़ें?</string>
+    <string name="team_rules_effect_approve">%1$s के अनुरोध मंज़ूर करना: %2$s</string>
+    <string name="team_rules_effect_approve_own">%1$s के अपने अनुरोध खुद मंज़ूर करना: %2$s</string>
     <string name="team_rules_effect_ask">%1$s माँगना: %2$s</string>
     <string name="team_rules_effect_own">अपने डिवाइस तक पहुँच</string>
     <string name="team_rules_effect_own_route">अपने डिवाइस के ज़रिए दूसरे नेटवर्क तक पहुँच</string>
     <string name="team_rules_effect_reach">%1$s तक पहुँच</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">%1$s के ज़रिए दूसरे नेटवर्क तक पहुँच</string>
+    <string name="team_rules_effect_tag">%1$s टैग वाले डिवाइस को अंदर आने देना</string>
     <string name="team_rules_effects_more">सभी यहाँ नहीं दिखते। %1$s और हैं</string>
     <string name="team_rules_empty">कोई नियम किसी को किसी चीज़ तक पहुँच नहीं देता।</string>
     <string name="team_rules_enclaves_off">नेटवर्क ने क्लाउड कंप्यूटर चालू नहीं किए हैं, जो इसके लिए ज़रूरी हैं।</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d रिपो, %3$s पर %2$s अभी %4$s पर नहीं है</item>
         <item quantity="other">%1$d रिपो, %3$s पर %2$s अभी %4$s पर नहीं हैं</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d स्तर बंद है</item>
+        <item quantity="other">%1$d स्तर बंद हैं</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d मॉडल</item>

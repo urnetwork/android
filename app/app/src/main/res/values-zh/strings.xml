@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">它必须保持通过 URnetwork 访问互联网的功能开启。</string>
     <string name="approval_note_does_internet_none">之后此设备将无法访问互联网。</string>
     <string name="approval_note_does_internet_open">此设备可以再次通过 URnetwork 访问互联网。</string>
+    <string name="approval_note_does_mail_again">此后，代理可以从此地址向你网络之外的这些地址发送邮件，而无需再次询问你，除非它们读过外部文本。以解锁电脑的方式批准时，仅允许发送此邮件。</string>
     <string name="approval_note_does_mail_unverified">即使该域名的服务器无法证明其身份，邮件仍会发送。中途可能有人能读到。</string>
     <string name="approval_note_does_manage_agents">此设备可以给那里的智能体分配任务、引导并停止它们。它们花费其赞助者的预算。此设备不能启动新的智能体，也不能打开命令行。</string>
     <string name="approval_note_does_move_tag">此推送会移动 Git 服务器上现有的一个标签。</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">是</string>
     <string name="approvals_failed">无法加载审批。</string>
     <string name="approvals_lasting_admin">网络管理员可以收回此项。</string>
+    <string name="approvals_lasting_approver">批准此项的人可以收回。</string>
     <string name="approvals_lasting_ask">收回此批准？</string>
     <string name="approvals_lasting_ask_access">%1$s 会失去此访问权限。要重新获得，它必须询问你。</string>
     <string name="approvals_lasting_ask_body">从现在起，你的智能体会再次询问你。它已经做过的事保持不变。</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">在系统设置中开启“位置信息”，以便应用能够接收位置。</string>
     <string name="mock_location_step_select_app">在开发者选项中，点按“选择模拟位置信息应用”，然后选择 URnetwork。</string>
     <string name="mock_location_waiting_for_provider">正在等待提供商位置</string>
+    <string name="model_tier_enterprise">企业级隐私</string>
+    <string name="model_tier_light">轻度隐私</string>
+    <string name="model_tier_not_private">不私密</string>
+    <string name="model_tiers_admin_off">%1$s 已为你的团队关闭此项。</string>
+    <string name="model_tiers_admin_off_unnamed">管理员已为你的团队关闭此项。</string>
+    <string name="model_tiers_changed">此页面已更改。请重新阅读。</string>
+    <string name="model_tiers_company_harness">你已连接的 %1$s</string>
+    <string name="model_tiers_company_key">你自己的提供商密钥</string>
+    <string name="model_tiers_company_own_cloud">你自己的 %1$s</string>
+    <string name="model_tiers_company_own_device">本地模型</string>
+    <string name="model_tiers_company_plan">你的 %1$s 套餐</string>
+    <string name="model_tiers_company_region">由于我们不知道 %1$s 的机器归谁所有，它在欧洲经济区和英国已关闭。你网络的所有者可以允许使用。</string>
+    <string name="model_tiers_company_search">%1$s 提供的网页搜索</string>
+    <string name="model_tiers_enclave_off">其隐私级别已关闭，因此不会收到新工作。</string>
+    <string name="model_tiers_last">至少保留一个开启。</string>
+    <string name="model_tiers_model_off">其隐私级别已关闭</string>
+    <string name="model_tiers_model_off_team">你的团队已关闭其隐私级别</string>
+    <string name="model_tiers_new">新增</string>
+    <string name="model_tiers_page">模型隐私</string>
+    <string name="model_tiers_run_stopped">此模型的隐私级别已关闭。请选择其他模型。</string>
+    <string name="model_tiers_search_off">网页搜索已关闭，因为“不私密”已关闭。</string>
+    <string name="model_tiers_see">查看谁能读到</string>
+    <string name="model_tiers_switch">允许“%1$s”</string>
+    <string name="model_tiers_title">谁能读到你的工作内容</string>
+    <string name="model_tiers_waits">你的智能体正在等你查看谁能读到你的工作内容。</string>
     <string name="models_allow">允许的模型</string>
     <string name="models_allow_every">所有模型</string>
     <string name="models_allow_every_action">允许所有模型</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">请更新 %1$s 上的 URnetwork，以便在此打开这个会话。</string>
     <string name="sidecar_thread_link_stopped">%1$s 已停止。</string>
     <string name="sidecar_thread_link_stopped_credit">在充值之前，%1$s 会保持停止。</string>
+    <string name="sidecar_update_required">此网络需要更新版本的 URnetwork</string>
     <string name="sign_in">登录</string>
     <string name="sign_in_dgen1">使用 dGEN1 登录</string>
     <string name="sign_in_method_add_failed">无法添加登录方式。请重试。</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">点击重试获取位置信息</string>
     <string name="team_access">访问</string>
     <string name="team_add">添加到团队</string>
+    <string name="team_address_unconfirmed">服务器未确认此地址属于此人，因此无法为其授予角色或权限。</string>
     <string name="team_ask">请求加入网络</string>
     <string name="team_ask_about">你已在团队中，但此设备还不在团队的网络中。粘贴你的邀请，向发送邀请的人提出请求。</string>
     <string name="team_ask_again">再次请求</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">被加入角色的人会立即获得其访问权限。只有在所有者和管理员签名后，他们才会获得其管理权限。</string>
     <string name="team_own_role_has_rights">请先收回所有人拥有的这些权限。</string>
     <string name="team_own_role_name_bad">角色不能使用此名称。</string>
+    <string name="team_own_role_name_first">请先为角色取一个有效的名称。</string>
     <string name="team_own_role_name_taken">已有其他角色使用此名称。</string>
     <string name="team_own_role_new">新角色</string>
     <string name="team_own_role_people">适用于人员</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">启用团队自己的角色？</string>
     <string name="team_own_roles_turn_on_about">启用后无法再关闭。</string>
     <string name="team_own_roles_turn_on_devices">这些设备会暂停，直到更新为止</string>
+    <string name="team_own_roles_turn_on_removals">在此之前，这些设备不会得知谁已从团队中移除。</string>
     <string name="team_people">人员</string>
     <string name="team_people_empty">没有可显示的人员</string>
     <string name="team_people_member_id">成员 ID</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">只有所有者和管理员才能授予管理权限。</string>
     <string name="team_right_no_device">此人还没有设备在团队的网络中。</string>
     <string name="team_right_no_people">仅适用于设备的角色没有管理权限。</string>
+    <string name="team_right_not_saved">请先保存角色。</string>
     <string name="team_right_not_yours">你无法更改此项，因为你自己的角色没有这项权限。</string>
     <string name="team_right_off">团队必须先启用自己的角色。</string>
     <string name="team_right_people">邀请他人成为成员，以及移除不管理任何内容的人</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">将他们从规则中移除</string>
     <string name="team_rules_discard_body">团队的访问规则保持不变。</string>
     <string name="team_rules_discard_title">舍弃你的更改？</string>
+    <string name="team_rules_effect_approve">批准对 %1$s 的申请：%2$s</string>
+    <string name="team_rules_effect_approve_own">批准自己对 %1$s 的申请：%2$s</string>
     <string name="team_rules_effect_ask">申请 %1$s：%2$s</string>
     <string name="team_rules_effect_own">访问自己的设备</string>
     <string name="team_rules_effect_own_route">经由自己的设备访问其他网络</string>
     <string name="team_rules_effect_reach">访问 %1$s</string>
     <string name="team_rules_effect_resource">%1$s：%2$s</string>
     <string name="team_rules_effect_route">经由 %1$s 访问其他网络</string>
+    <string name="team_rules_effect_tag">允许带有标签 %1$s 的设备加入</string>
     <string name="team_rules_effects_more">未全部列出。另有 %1$s 项</string>
     <string name="team_rules_empty">没有任何规则授予任何人访问权限。</string>
     <string name="team_rules_enclaves_off">网络尚未启用此功能所需的云端电脑。</string>
@@ -6194,6 +6229,9 @@
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d 个仓库（%3$s 上的 %2$s）尚未在 %4$s 上</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="other">%1$d 个级别已关闭</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d 个模型</item>

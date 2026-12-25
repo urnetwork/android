@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Πρέπει να κρατά ενεργή την πρόσβασή της στο διαδίκτυο μέσω URnetwork.</string>
     <string name="approval_note_does_internet_none">Μετά από αυτό η συσκευή δεν θα έχει πρόσβαση στο διαδίκτυο.</string>
     <string name="approval_note_does_internet_open">Αυτή η συσκευή μπορεί ξανά να συνδεθεί στο διαδίκτυο μέσω URnetwork.</string>
+    <string name="approval_note_does_mail_again">Μετά από αυτό, οι πράκτορες μπορούν να στέλνουν email από αυτή τη διεύθυνση σε αυτές τις διευθύνσεις εκτός του δικτύου σας χωρίς να σας ρωτήσουν ξανά, εκτός αν έχουν διαβάσει κείμενο από έξω. Η έγκριση με ξεκλείδωμα υπολογιστή επιτρέπει μόνο αυτό το email.</string>
     <string name="approval_note_does_mail_unverified">Τα email προς αυτόν τον τομέα στέλνονται, αν και ο διακομιστής του δεν μπορεί να αποδείξει ποιος είναι. Κάποιος ενδιάμεσα θα μπορούσε να τα διαβάσει.</string>
     <string name="approval_note_does_manage_agents">Αυτή η συσκευή μπορεί να δίνει εργασίες στους πράκτορες εκεί, να τους καθοδηγεί και να τους σταματά. Ξοδεύουν τον προϋπολογισμό του χορηγού τους. Δεν μπορεί να ξεκινήσει νέους πράκτορες ούτε να ανοίξει κέλυφος.</string>
     <string name="approval_note_does_move_tag">Αυτό το push μετακινεί μια ετικέτα που έχει τώρα ο διακομιστής Git.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Ναι</string>
     <string name="approvals_failed">Δεν ήταν δυνατή η φόρτωση των εγκρίσεων.</string>
     <string name="approvals_lasting_admin">Μπορεί να την ανακαλέσει ένας διαχειριστής του δικτύου.</string>
+    <string name="approvals_lasting_approver">Μπορεί να την ανακαλέσει όποιος την ενέκρινε.</string>
     <string name="approvals_lasting_ask">Να ανακληθεί αυτή η έγκριση;</string>
     <string name="approvals_lasting_ask_access">Η συσκευή %1$s χάνει αυτή την πρόσβαση. Για να την αποκτήσει ξανά, πρέπει να σας ρωτήσει.</string>
     <string name="approvals_lasting_ask_body">Από εδώ και πέρα ο πράκτοράς σας θα ρωτά ξανά. Ό,τι έχει ήδη κάνει μένει ως έχει.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Ενεργοποιήστε την «Τοποθεσία» στις ρυθμίσεις συστήματος, ώστε οι εφαρμογές να λαμβάνουν την τοποθεσία.</string>
     <string name="mock_location_step_select_app">Στις επιλογές προγραμματιστή, πατήστε «Επιλογή εφαρμογής εικονικής τοποθεσίας» και επιλέξτε URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Αναμονή για τοποθεσία παρόχου</string>
+    <string name="model_tier_enterprise">Εταιρικό απόρρητο</string>
+    <string name="model_tier_light">Ελαφρύ απόρρητο</string>
+    <string name="model_tier_not_private">Όχι ιδιωτικό</string>
+    <string name="model_tiers_admin_off">Ο χρήστης %1$s το απενεργοποίησε για την ομάδα σας.</string>
+    <string name="model_tiers_admin_off_unnamed">Ένας διαχειριστής το απενεργοποίησε για την ομάδα σας.</string>
+    <string name="model_tiers_changed">Αυτή η σελίδα άλλαξε. Διαβάστε την ξανά.</string>
+    <string name="model_tiers_company_harness">Το συνδεδεμένο σας %1$s</string>
+    <string name="model_tiers_company_key">Τα δικά σας κλειδιά παρόχων</string>
+    <string name="model_tiers_company_own_cloud">Το δικό σας %1$s</string>
+    <string name="model_tiers_company_own_device">Τοπικά μοντέλα</string>
+    <string name="model_tiers_company_plan">Το πρόγραμμά σας %1$s</string>
+    <string name="model_tiers_company_region">Το %1$s είναι ανενεργό στον ΕΟΧ και στο Ηνωμένο Βασίλειο, γιατί δεν γνωρίζουμε σε ποιον ανήκουν τα μηχανήματά του. Ο κάτοχος του δικτύου σας μπορεί να το επιτρέψει.</string>
+    <string name="model_tiers_company_search">Αναζήτηση στον ιστό από %1$s</string>
+    <string name="model_tiers_enclave_off">Το επίπεδο απορρήτου του είναι ανενεργό, οπότε δεν λαμβάνει νέα εργασία.</string>
+    <string name="model_tiers_last">Τουλάχιστον ένα μένει ενεργό.</string>
+    <string name="model_tiers_model_off">Το επίπεδο απορρήτου του είναι ανενεργό</string>
+    <string name="model_tiers_model_off_team">Η ομάδα σας απενεργοποίησε το επίπεδο απορρήτου του</string>
+    <string name="model_tiers_new">Νέο</string>
+    <string name="model_tiers_page">Απόρρητο μοντέλων</string>
+    <string name="model_tiers_run_stopped">Το επίπεδο απορρήτου αυτού του μοντέλου είναι ανενεργό. Επιλέξτε άλλο μοντέλο.</string>
+    <string name="model_tiers_search_off">Η αναζήτηση στον ιστό είναι ανενεργή, γιατί το «Όχι ιδιωτικό» είναι ανενεργό.</string>
+    <string name="model_tiers_see">Δείτε ποιος μπορεί να τη διαβάσει</string>
+    <string name="model_tiers_switch">Να επιτρέπεται: %1$s</string>
+    <string name="model_tiers_title">Ποιος μπορεί να διαβάσει την εργασία σας</string>
+    <string name="model_tiers_waits">Ο πράκτοράς σας περιμένει να δείτε ποιος μπορεί να διαβάσει την εργασία σας.</string>
     <string name="models_allow">Επιτρεπόμενα μοντέλα</string>
     <string name="models_allow_every">Όλα τα μοντέλα</string>
     <string name="models_allow_every_action">Να επιτρέπονται όλα τα μοντέλα</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Ενημερώστε το URnetwork στη συσκευή %1$s για να ανοίξετε αυτή τη συνεδρία εδώ.</string>
     <string name="sidecar_thread_link_stopped">Η συσκευή %1$s έχει σταματήσει.</string>
     <string name="sidecar_thread_link_stopped_credit">Η συσκευή %1$s έχει σταματήσει μέχρι να προστεθεί πίστωση.</string>
+    <string name="sidecar_update_required">Αυτό το δίκτυο χρειάζεται νεότερη έκδοση του URnetwork</string>
     <string name="sign_in">Είσοδος</string>
     <string name="sign_in_dgen1">Σύνδεση με dGEN1</string>
     <string name="sign_in_method_add_failed">Δεν ήταν δυνατή η προσθήκη της μεθόδου σύνδεσης. Δοκιμάστε ξανά.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>
     <string name="team_access">Πρόσβαση</string>
     <string name="team_add">Προσθήκη στην ομάδα</string>
+    <string name="team_address_unconfirmed">Ο διακομιστής δεν επιβεβαιώνει ότι αυτή η διεύθυνση ανήκει σε αυτό το άτομο, οπότε δεν μπορεί να πάρει ρόλο ή δικαιώματα.</string>
     <string name="team_ask">Αίτημα εισόδου</string>
     <string name="team_ask_about">Είστε στην ομάδα, αλλά αυτή η συσκευή δεν είναι ακόμη στο δίκτυό της. Επικολλήστε την πρόσκλησή σας για να ζητήσετε είσοδο από όποιον την έστειλε.</string>
     <string name="team_ask_again">Νέο αίτημα</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Όποιος προστίθεται στον ρόλο αποκτά αμέσως την πρόσβασή του. Τα δικαιώματα τα αποκτά μόνο όταν υπογράψουν ιδιοκτήτες και διαχειριστές.</string>
     <string name="team_own_role_has_rights">Πρώτα αφαιρέστε τα δικαιώματα από όλους όσοι τα έχουν.</string>
     <string name="team_own_role_name_bad">Ένας ρόλος δεν μπορεί να έχει αυτό το όνομα.</string>
+    <string name="team_own_role_name_first">Δώστε πρώτα στον ρόλο ένα έγκυρο όνομα.</string>
     <string name="team_own_role_name_taken">Ένας άλλος ρόλος έχει ήδη αυτό το όνομα.</string>
     <string name="team_own_role_new">Νέος ρόλος</string>
     <string name="team_own_role_people">Για άτομα</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Ενεργοποίηση δικών της ρόλων για την ομάδα;</string>
     <string name="team_own_roles_turn_on_about">Αυτό δεν μπορεί να απενεργοποιηθεί ξανά.</string>
     <string name="team_own_roles_turn_on_devices">Αυτές οι συσκευές μένουν σε παύση μέχρι να ενημερωθούν</string>
+    <string name="team_own_roles_turn_on_removals">Μέχρι τότε, αυτές οι συσκευές δεν μαθαίνουν ποιος αφαιρέθηκε από την ομάδα.</string>
     <string name="team_people">Άτομα</string>
     <string name="team_people_empty">Δεν υπάρχουν άτομα για εμφάνιση</string>
     <string name="team_people_member_id">Αναγνωριστικό μέλους</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Μόνο ιδιοκτήτες και διαχειριστές δίνουν δικαιώματα.</string>
     <string name="team_right_no_device">Καμία συσκευή αυτού του ατόμου δεν είναι ακόμη στο δίκτυο της ομάδας.</string>
     <string name="team_right_no_people">Ένας ρόλος μόνο για συσκευές δεν έχει δικαιώματα.</string>
+    <string name="team_right_not_saved">Αποθηκεύστε πρώτα τον ρόλο.</string>
     <string name="team_right_not_yours">Δεν μπορείτε να το αλλάξετε, επειδή ο δικός σας ρόλος δεν το έχει.</string>
     <string name="team_right_off">Η ομάδα πρέπει πρώτα να ενεργοποιήσει δικούς της ρόλους.</string>
     <string name="team_right_people">Πρόσκληση ατόμων ως μελών και αφαίρεση ατόμων που δεν διαχειρίζονται τίποτα</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Αφαίρεσή τους από τους κανόνες</string>
     <string name="team_rules_discard_body">Οι κανόνες πρόσβασης της ομάδας μένουν όπως είναι.</string>
     <string name="team_rules_discard_title">Απόρριψη των αλλαγών σας;</string>
+    <string name="team_rules_effect_approve">Έγκριση αιτημάτων για %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Έγκριση των δικών τους αιτημάτων για %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Αίτημα για %1$s: %2$s</string>
     <string name="team_rules_effect_own">Πρόσβαση στις δικές τους συσκευές</string>
     <string name="team_rules_effect_own_route">Πρόσβαση σε άλλα δίκτυα μέσω των δικών τους συσκευών</string>
     <string name="team_rules_effect_reach">Πρόσβαση σε %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Πρόσβαση σε άλλα δίκτυα μέσω %1$s</string>
+    <string name="team_rules_effect_tag">Αποδοχή συσκευών με την ετικέτα %1$s</string>
     <string name="team_rules_effects_more">Δεν εμφανίζονται όλα. %1$s ακόμη</string>
     <string name="team_rules_empty">Κανένας κανόνας δεν δίνει σε κανέναν πρόσβαση σε κάτι.</string>
     <string name="team_rules_enclaves_off">Το δίκτυο δεν έχει ενεργοποιήσει τους υπολογιστές στο cloud, που χρειάζονται εδώ.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d αποθετήριο, %2$s στο %3$s δεν είναι ακόμη στο %4$s</item>
         <item quantity="other">%1$d αποθετήρια, %2$s στο %3$s δεν είναι ακόμη στο %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d επίπεδο είναι ανενεργό</item>
+        <item quantity="other">%1$d επίπεδα είναι ανενεργά</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d μοντέλο</item>

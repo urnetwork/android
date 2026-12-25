@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Lazima kiache ufikiaji wake wa intaneti kupitia URnetwork ukiwa umewashwa.</string>
     <string name="approval_note_does_internet_none">Baada ya hapo, kifaa hiki hakiwezi kufikia intaneti.</string>
     <string name="approval_note_does_internet_open">Kifaa hiki kinaweza tena kufikia intaneti kupitia URnetwork.</string>
+    <string name="approval_note_does_mail_again">Baada ya hili, mawakala wanaweza kutuma barua pepe kutoka anwani hii kwenda anwani hizi zilizo nje ya mtandao wako bila kukuuliza tena, isipokuwa kama wamesoma maandishi kutoka nje. Kuidhinisha kwa kufungua kompyuta kunaruhusu barua pepe hii pekee.</string>
     <string name="approval_note_does_mail_unverified">Barua kwa kikoa hiki hutumwa ingawa seva yake haiwezi kuthibitisha ni nani. Mtu aliye katikati anaweza kuzisoma.</string>
     <string name="approval_note_does_manage_agents">Kifaa hiki kinaweza kuwapa mawakala wa huko kazi, kuwaongoza na kuwasimamisha. Wanatumia bajeti ya mdhamini wao. Hakiwezi kuanzisha mawakala wapya au kufungua shell.</string>
     <string name="approval_note_does_move_tag">Push hii inahamisha lebo ambayo seva ya Git inayo sasa.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Ndiyo</string>
     <string name="approvals_failed">Imeshindwa kupakia idhini.</string>
     <string name="approvals_lasting_admin">Msimamizi wa mtandao anaweza kuiondoa.</string>
+    <string name="approvals_lasting_approver">Aliyeidhinisha anaweza kuiondoa.</string>
     <string name="approvals_lasting_ask">Ondoa idhini hii?</string>
     <string name="approvals_lasting_ask_access">%1$s kinapoteza ufikiaji huu. Ili kuupata tena, lazima kikuombe.</string>
     <string name="approvals_lasting_ask_body">Kuanzia sasa, wakala wako atakuuliza tena. Alichokwisha kufanya kinabaki kama kilivyo.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Washa “Mahali” katika mipangilio ya mfumo ili programu ziweze kupokea mahali.</string>
     <string name="mock_location_step_select_app">Katika chaguo za wasanidi programu, gusa “Chagua programu ya kuiga mahali” kisha uchague URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Inasubiri mahali pa mtoa huduma</string>
+    <string name="model_tier_enterprise">Faragha ya kampuni</string>
+    <string name="model_tier_light">Faragha nyepesi</string>
+    <string name="model_tier_not_private">Si faragha</string>
+    <string name="model_tiers_admin_off">%1$s amezima hii kwa timu yako.</string>
+    <string name="model_tiers_admin_off_unnamed">Msimamizi amezima hii kwa timu yako.</string>
+    <string name="model_tiers_changed">Ukurasa huu umebadilika. Usome tena.</string>
+    <string name="model_tiers_company_harness">%1$s yako iliyounganishwa</string>
+    <string name="model_tiers_company_key">Funguo zako mwenyewe za watoa huduma</string>
+    <string name="model_tiers_company_own_cloud">%1$s yako mwenyewe</string>
+    <string name="model_tiers_company_own_device">Modeli za hapa kwenye kifaa</string>
+    <string name="model_tiers_company_plan">Mpango wako wa %1$s</string>
+    <string name="model_tiers_company_region">%1$s imezimwa katika EEA na Uingereza, kwa sababu hatujui nani anamiliki mashine zake. Mmiliki wa mtandao wako anaweza kuiruhusu.</string>
+    <string name="model_tiers_company_search">Utafutaji wa wavuti kupitia %1$s</string>
+    <string name="model_tiers_enclave_off">Kiwango chake cha faragha kimezimwa, kwa hiyo haipati kazi mpya.</string>
+    <string name="model_tiers_last">Angalau kimoja hubaki kimewashwa.</string>
+    <string name="model_tiers_model_off">Kiwango chake cha faragha kimezimwa</string>
+    <string name="model_tiers_model_off_team">Timu yako imezima kiwango chake cha faragha</string>
+    <string name="model_tiers_new">Mpya</string>
+    <string name="model_tiers_page">Faragha ya modeli</string>
+    <string name="model_tiers_run_stopped">Kiwango cha faragha cha modeli hii kimezimwa. Chagua modeli nyingine.</string>
+    <string name="model_tiers_search_off">Utafutaji wa wavuti umezimwa, kwa sababu “Si faragha” imezimwa.</string>
+    <string name="model_tiers_see">Ona nani anaweza kuisoma</string>
+    <string name="model_tiers_switch">Ruhusu “%1$s”</string>
+    <string name="model_tiers_title">Nani anaweza kusoma kazi yako</string>
+    <string name="model_tiers_waits">Wakala wako anasubiri uone nani anaweza kusoma kazi yako.</string>
     <string name="models_allow">Modeli zinazoruhusiwa</string>
     <string name="models_allow_every">Modeli zote</string>
     <string name="models_allow_every_action">Ruhusu modeli zote</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Sasisha URnetwork kwenye %1$s ili kufungua kipindi hiki hapa.</string>
     <string name="sidecar_thread_link_stopped">%1$s imesimamishwa.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s imesimamishwa hadi salio liongezwe.</string>
+    <string name="sidecar_update_required">Mtandao huu unahitaji toleo jipya zaidi la URnetwork</string>
     <string name="sign_in">Ingia</string>
     <string name="sign_in_dgen1">Ingia kwa dGEN1</string>
     <string name="sign_in_method_add_failed">Hatukuweza kuongeza njia ya kuingia. Jaribu tena.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Gusa ili kujaribu kupata eneo.</string>
     <string name="team_access">Ufikiaji</string>
     <string name="team_add">Ongeza kwenye timu</string>
+    <string name="team_address_unconfirmed">Seva haithibitishi kwamba anwani hii ni ya mtu huyu, kwa hivyo hawezi kupewa jukumu wala haki.</string>
     <string name="team_ask">Omba kuingia</string>
     <string name="team_ask_about">Uko katika timu, lakini kifaa hiki bado hakiko katika mtandao wake. Bandika mwaliko wako ili umuombe aliyeutuma.</string>
     <string name="team_ask_again">Omba tena</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Mtu anayeongezwa kwenye jukumu hupata ufikiaji wake mara moja. Hupata haki zake wamiliki na wasimamizi wakishatia saini tu.</string>
     <string name="team_own_role_has_rights">Kwanza waondolee haki wote walio nazo.</string>
     <string name="team_own_role_name_bad">Jukumu haliwezi kuwa na jina hili.</string>
+    <string name="team_own_role_name_first">Kwanza lipe jukumu jina halali.</string>
     <string name="team_own_role_name_taken">Jukumu lingine tayari lina jina hili.</string>
     <string name="team_own_role_new">Jukumu jipya</string>
     <string name="team_own_role_people">Kwa watu</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Ungependa kuwasha majukumu ya timu yenyewe?</string>
     <string name="team_own_roles_turn_on_about">Hili haliwezi kuzimwa tena.</string>
     <string name="team_own_roles_turn_on_devices">Vifaa hivi vinasitishwa hadi visasishwe</string>
+    <string name="team_own_roles_turn_on_removals">Hadi wakati huo, vifaa hivi havijui ni nani aliyeondolewa kwenye timu.</string>
     <string name="team_people">Watu</string>
     <string name="team_people_empty">Hakuna watu wa kuonyesha</string>
     <string name="team_people_member_id">Kitambulisho cha mwanachama</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Wamiliki na wasimamizi pekee ndio wanaotoa haki.</string>
     <string name="team_right_no_device">Hakuna kifaa chake kilicho katika mtandao wa timu bado.</string>
     <string name="team_right_no_people">Jukumu la vifaa pekee halina haki.</string>
+    <string name="team_right_not_saved">Kwanza hifadhi jukumu.</string>
     <string name="team_right_not_yours">Huwezi kubadilisha hili, kwa sababu jukumu lako mwenyewe halina haki hiyo.</string>
     <string name="team_right_off">Timu lazima iwashe majukumu yake yenyewe kwanza.</string>
     <string name="team_right_people">Kualika watu kama wanachama, na kuondoa watu wasiosimamia chochote</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Watoe kwenye kanuni</string>
     <string name="team_rules_discard_body">Kanuni za ufikiaji za timu zinabaki kama zilivyo.</string>
     <string name="team_rules_discard_title">Ungependa kutupa mabadiliko yako?</string>
+    <string name="team_rules_effect_approve">Kuidhinisha maombi ya %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Kuidhinisha maombi yao wenyewe ya %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Kuomba %1$s: %2$s</string>
     <string name="team_rules_effect_own">Kufikia vifaa vyao wenyewe</string>
     <string name="team_rules_effect_own_route">Kufikia mitandao mingine kupitia vifaa vyao wenyewe</string>
     <string name="team_rules_effect_reach">Kufikia %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Kufikia mitandao mingine kupitia %1$s</string>
+    <string name="team_rules_effect_tag">Kuruhusu vifaa vyenye lebo %1$s kuingia</string>
     <string name="team_rules_effects_more">Si vyote vimeorodheshwa. %1$s zaidi</string>
     <string name="team_rules_empty">Hakuna kanuni inayompa mtu yeyote ufikiaji wa chochote.</string>
     <string name="team_rules_enclaves_off">Mtandao haujawasha kompyuta za wingu, zinazohitajika kwa hili.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">Hifadhi %1$d, %2$s kwenye %3$s bado haipo kwenye %4$s</item>
         <item quantity="other">Hifadhi %1$d, %2$s kwenye %3$s bado hazipo kwenye %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">Kiwango %1$d kimezimwa</item>
+        <item quantity="other">Viwango %1$d vimezimwa</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">modeli %1$d</item>

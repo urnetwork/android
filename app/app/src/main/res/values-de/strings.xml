@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Es muss seinen Internetzugang über URnetwork eingeschaltet lassen.</string>
     <string name="approval_note_does_internet_none">Dieses Gerät kommt danach nicht mehr ins Internet.</string>
     <string name="approval_note_does_internet_open">Dieses Gerät kommt wieder über URnetwork ins Internet.</string>
+    <string name="approval_note_does_mail_again">Danach können Agenten von dieser Adresse E-Mails an diese Adressen außerhalb deines Netzwerks senden, ohne dich erneut zu fragen, außer sie haben Text von außen gelesen. Eine Zustimmung durch Entsperren eines Computers gilt nur für diese E-Mail.</string>
     <string name="approval_note_does_mail_unverified">E-Mails an diese Domain werden gesendet, obwohl ihr Server nicht beweisen kann, wer er ist. Jemand dazwischen könnte sie lesen.</string>
     <string name="approval_note_does_manage_agents">Dieses Gerät kann den Agenten dort Aufgaben geben, sie steuern und anhalten. Sie verbrauchen das Budget ihres Sponsors. Es kann keine neuen Agenten starten und keine Shell öffnen.</string>
     <string name="approval_note_does_move_tag">Dieser Push verschiebt ein Tag, das der Git-Server jetzt hat.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Ja</string>
     <string name="approvals_failed">Genehmigungen konnten nicht geladen werden.</string>
     <string name="approvals_lasting_admin">Ein Admin des Netzwerks kann das zurücknehmen.</string>
+    <string name="approvals_lasting_approver">Wer das genehmigt hat, kann es zurücknehmen.</string>
     <string name="approvals_lasting_ask">Diese Genehmigung zurücknehmen?</string>
     <string name="approvals_lasting_ask_access">%1$s verliert diesen Zugriff. Um ihn wieder zu bekommen, muss das Gerät dich fragen.</string>
     <string name="approvals_lasting_ask_body">Ab jetzt fragt dein Agent dich wieder. Was er schon getan hat, bleibt, wie es ist.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Aktiviere „Standort“ in den Systemeinstellungen, damit Apps den Standort empfangen können.</string>
     <string name="mock_location_step_select_app">Tippe in den Entwickleroptionen auf „App für simulierte Standorte auswählen“ und wähle URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Warten auf einen Anbieter-Standort</string>
+    <string name="model_tier_enterprise">Datenschutz für Firmen</string>
+    <string name="model_tier_light">Leichter Datenschutz</string>
+    <string name="model_tier_not_private">Nicht privat</string>
+    <string name="model_tiers_admin_off">%1$s hat das für dein Team ausgeschaltet.</string>
+    <string name="model_tiers_admin_off_unnamed">Ein Admin hat das für dein Team ausgeschaltet.</string>
+    <string name="model_tiers_changed">Diese Seite hat sich geändert. Lies sie noch einmal.</string>
+    <string name="model_tiers_company_harness">Dein verbundenes %1$s</string>
+    <string name="model_tiers_company_key">Deine eigenen Anbieterschlüssel</string>
+    <string name="model_tiers_company_own_cloud">Deine eigene %1$s</string>
+    <string name="model_tiers_company_own_device">Lokale Modelle</string>
+    <string name="model_tiers_company_plan">Dein %1$s-Abo</string>
+    <string name="model_tiers_company_region">%1$s ist im EWR und im Vereinigten Königreich ausgeschaltet, weil wir nicht wissen, wem die Maschinen gehören. Der Inhaber deines Netzwerks kann es erlauben.</string>
+    <string name="model_tiers_company_search">Websuche über %1$s</string>
+    <string name="model_tiers_enclave_off">Ihre Datenschutzstufe ist ausgeschaltet, daher bekommt sie keine neue Arbeit.</string>
+    <string name="model_tiers_last">Mindestens eine bleibt eingeschaltet.</string>
+    <string name="model_tiers_model_off">Seine Datenschutzstufe ist ausgeschaltet</string>
+    <string name="model_tiers_model_off_team">Dein Team hat seine Datenschutzstufe ausgeschaltet</string>
+    <string name="model_tiers_new">Neu</string>
+    <string name="model_tiers_page">Datenschutz der Modelle</string>
+    <string name="model_tiers_run_stopped">Die Datenschutzstufe dieses Modells ist ausgeschaltet. Wähle ein anderes Modell.</string>
+    <string name="model_tiers_search_off">Die Websuche ist aus, weil „Nicht privat“ aus ist.</string>
+    <string name="model_tiers_see">Ansehen, wer sie lesen kann</string>
+    <string name="model_tiers_switch">„%1$s“ erlauben</string>
+    <string name="model_tiers_title">Wer deine Arbeit lesen kann</string>
+    <string name="model_tiers_waits">Dein Agent wartet, bis du gesehen hast, wer deine Arbeit lesen kann.</string>
     <string name="models_allow">Erlaubte Modelle</string>
     <string name="models_allow_every">Alle Modelle</string>
     <string name="models_allow_every_action">Alle Modelle erlauben</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Aktualisiere URnetwork auf %1$s, um diese Sitzung hier zu öffnen.</string>
     <string name="sidecar_thread_link_stopped">%1$s ist gestoppt.</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s ist gestoppt, bis Guthaben aufgeladen wird.</string>
+    <string name="sidecar_update_required">Dieses Netzwerk braucht eine neuere Version von URnetwork</string>
     <string name="sign_in">Anmelden</string>
     <string name="sign_in_dgen1">Mit dGEN1 anmelden</string>
     <string name="sign_in_method_add_failed">Wir konnten die Anmeldemethode nicht hinzufügen. Versuche es erneut.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Tippen, um den Standort erneut zu ermitteln.</string>
     <string name="team_access">Zugriff</string>
     <string name="team_add">Zum Team hinzufügen</string>
+    <string name="team_address_unconfirmed">Der Server bestätigt nicht, dass diese Adresse dieser Person gehört. Sie kann deshalb keine Rolle und keine Rechte bekommen.</string>
     <string name="team_ask">Um Zugang bitten</string>
     <string name="team_ask_about">Du bist im Team, aber dieses Gerät ist noch nicht in seinem Netzwerk. Füge deine Einladung ein, um die Person zu fragen, die sie geschickt hat.</string>
     <string name="team_ask_again">Erneut fragen</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Wer in die Rolle kommt, hat ihren Zugriff sofort. Ihre Rechte bekommt die Person erst, wenn Inhaber und Admins signiert haben.</string>
     <string name="team_own_role_has_rights">Nimm zuerst allen, die sie haben, die Rechte.</string>
     <string name="team_own_role_name_bad">So kann eine Rolle nicht heißen.</string>
+    <string name="team_own_role_name_first">Gib der Rolle zuerst einen gültigen Namen.</string>
     <string name="team_own_role_name_taken">Eine andere Rolle heißt schon so.</string>
     <string name="team_own_role_new">Neue Rolle</string>
     <string name="team_own_role_people">Für Personen</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Eigene Rollen des Teams einschalten?</string>
     <string name="team_own_roles_turn_on_about">Das lässt sich nicht wieder ausschalten.</string>
     <string name="team_own_roles_turn_on_devices">Diese Geräte pausieren, bis sie aktualisiert sind</string>
+    <string name="team_own_roles_turn_on_removals">Bis dahin erfahren diese Geräte nicht, wer aus dem Team entfernt wurde.</string>
     <string name="team_people">Personen</string>
     <string name="team_people_empty">Keine Personen zum Anzeigen</string>
     <string name="team_people_member_id">Mitglieds-ID</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Nur Inhaber und Admins geben Rechte.</string>
     <string name="team_right_no_device">Noch keines ihrer Geräte ist im Netzwerk des Teams.</string>
     <string name="team_right_no_people">Eine Rolle nur für Geräte hat keine Rechte.</string>
+    <string name="team_right_not_saved">Speichere zuerst die Rolle.</string>
     <string name="team_right_not_yours">Du kannst das nicht ändern, weil deine eigene Rolle es nicht hat.</string>
     <string name="team_right_off">Das Team muss zuerst eigene Rollen einschalten.</string>
     <string name="team_right_people">Personen als Mitglieder einladen und Personen entfernen, die nichts verwalten</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Aus den Regeln nehmen</string>
     <string name="team_rules_discard_body">Die Zugriffsregeln des Teams bleiben, wie sie sind.</string>
     <string name="team_rules_discard_title">Deine Änderungen verwerfen?</string>
+    <string name="team_rules_effect_approve">Anfragen für %1$s genehmigen: %2$s</string>
+    <string name="team_rules_effect_approve_own">Eigene Anfragen für %1$s selbst genehmigen: %2$s</string>
     <string name="team_rules_effect_ask">Um %1$s bitten: %2$s</string>
     <string name="team_rules_effect_own">Die eigenen Geräte erreichen</string>
     <string name="team_rules_effect_own_route">Andere Netzwerke über die eigenen Geräte erreichen</string>
     <string name="team_rules_effect_reach">%1$s erreichen</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Andere Netzwerke über %1$s erreichen</string>
+    <string name="team_rules_effect_tag">Geräte mit dem Tag %1$s hereinlassen</string>
     <string name="team_rules_effects_more">Nicht alle sind aufgeführt. %1$s weitere</string>
     <string name="team_rules_empty">Keine Regel gibt irgendjemandem Zugriff auf etwas.</string>
     <string name="team_rules_enclaves_off">Das Netzwerk hat Cloud-Computer nicht eingeschaltet, die dafür nötig sind.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d Repo, %2$s auf %3$s ist noch nicht auf %4$s</item>
         <item quantity="other">%1$d Repos, %2$s auf %3$s sind noch nicht auf %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d Stufe ist ausgeschaltet</item>
+        <item quantity="other">%1$d Stufen sind ausgeschaltet</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d Modell</item>

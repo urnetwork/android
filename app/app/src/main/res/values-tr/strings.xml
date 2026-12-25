@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">URnetwork üzerinden internet erişimini açık tutması gerekir.</string>
     <string name="approval_note_does_internet_none">Bundan sonra bu cihaz internete erişemez.</string>
     <string name="approval_note_does_internet_open">Bu cihaz yeniden URnetwork üzerinden internete erişebilir.</string>
+    <string name="approval_note_does_mail_again">Bundan sonra ajanlar, dışarıdan metin okumadıkları sürece, sana yeniden sormadan bu adresten ağının dışındaki bu adreslere e-posta gönderebilir. Bir bilgisayarın kilidini açarak onaylarsan yalnızca bu e-postaya izin verilir.</string>
     <string name="approval_note_does_mail_unverified">Bu alan adının sunucusu kim olduğunu kanıtlayamasa da e-postalar gönderilir. Aradaki biri bunları okuyabilir.</string>
     <string name="approval_note_does_manage_agents">Bu cihaz oradaki ajanlara görev verebilir, onları yönlendirebilir ve durdurabilir. Ajanlar sponsorlarının bütçesini harcar. Yeni ajan başlatamaz, kabuk açamaz.</string>
     <string name="approval_note_does_move_tag">Bu push, Git sunucusunda şu anda bulunan bir etiketi taşır.</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">Evet</string>
     <string name="approvals_failed">Onaylar yüklenemedi.</string>
     <string name="approvals_lasting_admin">Bunu ağın bir yöneticisi geri alabilir.</string>
+    <string name="approvals_lasting_approver">Bunu onaylayan kişi geri alabilir.</string>
     <string name="approvals_lasting_ask">Bu onay geri alınsın mı?</string>
     <string name="approvals_lasting_ask_access">%1$s bu erişimi kaybeder. Yeniden almak için sana sorması gerekir.</string>
     <string name="approvals_lasting_ask_body">Bundan sonra ajanın sana yeniden sorar. Şimdiye kadar yaptıkları olduğu gibi kalır.</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">Uygulamaların konumu alabilmesi için sistem ayarlarından “Konum” seçeneğini açın.</string>
     <string name="mock_location_step_select_app">Geliştirici seçeneklerinde “Sahte konum uygulamasını seçin” öğesine dokunun ve URnetwork\'ü seçin.</string>
     <string name="mock_location_waiting_for_provider">Sağlayıcı konumu bekleniyor</string>
+    <string name="model_tier_enterprise">Kurumsal gizlilik</string>
+    <string name="model_tier_light">Hafif gizlilik</string>
+    <string name="model_tier_not_private">Gizli değil</string>
+    <string name="model_tiers_admin_off">%1$s bunu ekibiniz için kapattı.</string>
+    <string name="model_tiers_admin_off_unnamed">Bir yönetici bunu ekibiniz için kapattı.</string>
+    <string name="model_tiers_changed">Bu sayfa değişti. Yeniden okuyun.</string>
+    <string name="model_tiers_company_harness">Bağlı %1$s aracınız</string>
+    <string name="model_tiers_company_key">Kendi sağlayıcı anahtarlarınız</string>
+    <string name="model_tiers_company_own_cloud">Kendi %1$s hesabınız</string>
+    <string name="model_tiers_company_own_device">Yerel modeller</string>
+    <string name="model_tiers_company_plan">%1$s planınız</string>
+    <string name="model_tiers_company_region">%1$s, makinelerinin kime ait olduğunu bilmediğimiz için AEA ve Birleşik Krallık’ta kapalı. Ağınızın sahibi buna izin verebilir.</string>
+    <string name="model_tiers_company_search">%1$s ile web araması</string>
+    <string name="model_tiers_enclave_off">Gizlilik düzeyi kapalı olduğu için yeni iş almaz.</string>
+    <string name="model_tiers_last">En az biri açık kalır.</string>
+    <string name="model_tiers_model_off">Gizlilik düzeyi kapalı</string>
+    <string name="model_tiers_model_off_team">Ekibiniz bunun gizlilik düzeyini kapattı</string>
+    <string name="model_tiers_new">Yeni</string>
+    <string name="model_tiers_page">Model gizliliği</string>
+    <string name="model_tiers_run_stopped">Bu modelin gizlilik düzeyi kapalı. Başka bir model seçin.</string>
+    <string name="model_tiers_search_off">“Gizli değil” kapalı olduğu için web araması da kapalı.</string>
+    <string name="model_tiers_see">Kimin okuyabileceğini gör</string>
+    <string name="model_tiers_switch">“%1$s” düzeyine izin ver</string>
+    <string name="model_tiers_title">İşinizi kimler okuyabilir</string>
+    <string name="model_tiers_waits">Ajanınız, işinizi kimlerin okuyabileceğini görmenizi bekliyor.</string>
     <string name="models_allow">İzin verilen modeller</string>
     <string name="models_allow_every">Tüm modeller</string>
     <string name="models_allow_every_action">Tüm modellere izin ver</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">Bu oturumu burada açmak için %1$s cihazında URnetwork’ü güncelleyin.</string>
     <string name="sidecar_thread_link_stopped">%1$s durduruldu.</string>
     <string name="sidecar_thread_link_stopped_credit">Kredi eklenene kadar %1$s durduruldu.</string>
+    <string name="sidecar_update_required">Bu ağ, URnetwork’ün daha yeni bir sürümünü gerektiriyor</string>
     <string name="sign_in">Giriş yap</string>
     <string name="sign_in_dgen1">dGEN1 ile giriş yap</string>
     <string name="sign_in_method_add_failed">Giriş yöntemini ekleyemedik. Tekrar deneyin.</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">Konumu yeniden almayı denemek için dokunun.</string>
     <string name="team_access">Erişim</string>
     <string name="team_add">Ekibe ekle</string>
+    <string name="team_address_unconfirmed">Sunucu bu adresin bu kişiye ait olduğunu doğrulamıyor, bu yüzden kişiye rol veya hak verilemez.</string>
     <string name="team_ask">İçeri alınmayı iste</string>
     <string name="team_ask_about">Ekiptesin, ama bu cihaz henüz ekibin ağında değil. Göndereninden istemek için davetini yapıştır.</string>
     <string name="team_ask_again">Yeniden iste</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">Role eklenen kişi onun erişimini hemen alır. Haklarını ise ancak sahipler ve yöneticiler imzalayınca alır.</string>
     <string name="team_own_role_has_rights">Önce hakları, sahip olan herkesten al.</string>
     <string name="team_own_role_name_bad">Bir rolün adı bu olamaz.</string>
+    <string name="team_own_role_name_first">Önce role geçerli bir ad ver.</string>
     <string name="team_own_role_name_taken">Başka bir rolün adı zaten bu.</string>
     <string name="team_own_role_new">Yeni rol</string>
     <string name="team_own_role_people">Kişiler için</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">Ekibin kendi rolleri açılsın mı?</string>
     <string name="team_own_roles_turn_on_about">Bu bir daha kapatılamaz.</string>
     <string name="team_own_roles_turn_on_devices">Bu cihazlar güncellenene kadar duraklar</string>
+    <string name="team_own_roles_turn_on_removals">O zamana kadar bu cihazlar ekipten kimin çıkarıldığını öğrenmez.</string>
     <string name="team_people">Kişiler</string>
     <string name="team_people_empty">Gösterilecek kişi yok</string>
     <string name="team_people_member_id">Üye kimliği</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">Hakları yalnızca sahipler ve yöneticiler verir.</string>
     <string name="team_right_no_device">Bu kişinin hiçbir cihazı henüz ekibin ağında değil.</string>
     <string name="team_right_no_people">Yalnızca cihazlar için olan bir rolün hakkı yoktur.</string>
+    <string name="team_right_not_saved">Önce rolü kaydet.</string>
     <string name="team_right_not_yours">Bunu değiştiremezsin, çünkü kendi rolünde bu hak yok.</string>
     <string name="team_right_off">Ekibin önce kendi rollerini açması gerekiyor.</string>
     <string name="team_right_people">Kişileri üye olarak davet etme ve hiçbir şey yönetmeyen kişileri kaldırma</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">Onları kurallardan çıkar</string>
     <string name="team_rules_discard_body">Ekibin erişim kuralları olduğu gibi kalır.</string>
     <string name="team_rules_discard_title">Değişikliklerinden vazgeçilsin mi?</string>
+    <string name="team_rules_effect_approve">İstekleri onaylama, %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Kendi isteklerini onaylama, %1$s: %2$s</string>
     <string name="team_rules_effect_ask">İsteme, %1$s: %2$s</string>
     <string name="team_rules_effect_own">Kendi cihazlarına erişim</string>
     <string name="team_rules_effect_own_route">Kendi cihazları üzerinden diğer ağlara erişim</string>
     <string name="team_rules_effect_reach">Erişim: %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Diğer ağlara şunun üzerinden erişim: %1$s</string>
+    <string name="team_rules_effect_tag">%1$s etiketli cihazları içeri alma</string>
     <string name="team_rules_effects_more">Hepsi listede değil. %1$s tane daha</string>
     <string name="team_rules_empty">Hiçbir kural kimseye bir şeye erişim vermiyor.</string>
     <string name="team_rules_enclaves_off">Ağ, bunun için gereken bulut bilgisayarlarını açmamış.</string>
@@ -6243,6 +6278,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d depo, %3$s üzerindeki %2$s henüz %4$s üzerinde değil</item>
         <item quantity="other">%1$d depo, %3$s üzerindeki %2$s henüz %4$s üzerinde değil</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d düzey kapalı</item>
+        <item quantity="other">%1$d düzey kapalı</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

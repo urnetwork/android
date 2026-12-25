@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">URnetwork経由のインターネット接続をオンにしておく必要があります。</string>
     <string name="approval_note_does_internet_none">承認後、このデバイスはインターネットに接続できなくなります。</string>
     <string name="approval_note_does_internet_open">このデバイスは再びURnetwork経由でインターネットに接続できます。</string>
+    <string name="approval_note_does_mail_again">承認すると、以後エージェントは、外部の文章を読んだ場合を除き、あなたに再度確認せずに、このアドレスからネットワーク外のこれらのアドレスにメールを送信できます。コンピューターのロック解除で承認した場合は、このメールだけが許可されます。</string>
     <string name="approval_note_does_mail_unverified">このドメインのサーバーは身元を証明できませんが、メールは送信されます。途中で誰かに読まれるおそれがあります。</string>
     <string name="approval_note_does_manage_agents">このデバイスは、相手側のエージェントにタスクを渡し、指示し、停止できます。費用はそのスポンサーの予算から出ます。新しいエージェントの起動やシェルの利用はできません。</string>
     <string name="approval_note_does_move_tag">このプッシュは、Gitサーバーに今あるタグを移動します。</string>
@@ -712,6 +713,7 @@
     <string name="approval_word_yes">はい</string>
     <string name="approvals_failed">承認を読み込めませんでした。</string>
     <string name="approvals_lasting_admin">ネットワークの管理者が取り消せます。</string>
+    <string name="approvals_lasting_approver">承認した本人が取り消せます。</string>
     <string name="approvals_lasting_ask">この承認を取り消しますか？</string>
     <string name="approvals_lasting_ask_access">%1$sはこのアクセスを失います。もう一度使うには、あなたへの確認が必要です。</string>
     <string name="approvals_lasting_ask_body">今後、エージェントはもう一度あなたに確認します。すでに行ったことはそのままです。</string>
@@ -3458,6 +3460,31 @@
     <string name="mock_location_step_location_services">アプリが位置情報を受け取れるように、システム設定で「位置情報」をオンにします。</string>
     <string name="mock_location_step_select_app">開発者向けオプションで「仮の現在地情報アプリを選択」をタップし、URnetwork を選択します。</string>
     <string name="mock_location_waiting_for_provider">プロバイダーの場所を待っています</string>
+    <string name="model_tier_enterprise">企業レベルのプライバシー</string>
+    <string name="model_tier_light">軽めのプライバシー</string>
+    <string name="model_tier_not_private">プライバシーなし</string>
+    <string name="model_tiers_admin_off">%1$s さんがチームに対してこれをオフにしました。</string>
+    <string name="model_tiers_admin_off_unnamed">管理者がチームに対してこれをオフにしました。</string>
+    <string name="model_tiers_changed">このページは変わりました。もう一度お読みください。</string>
+    <string name="model_tiers_company_harness">接続済みの %1$s</string>
+    <string name="model_tiers_company_key">ご自身のプロバイダーキー</string>
+    <string name="model_tiers_company_own_cloud">ご自身の %1$s</string>
+    <string name="model_tiers_company_own_device">ローカルモデル</string>
+    <string name="model_tiers_company_plan">ご利用の %1$s プラン</string>
+    <string name="model_tiers_company_region">%1$s は、マシンの所有者がわからないため、EEA と英国ではオフです。ネットワークのオーナーが許可できます。</string>
+    <string name="model_tiers_company_search">%1$s によるウェブ検索</string>
+    <string name="model_tiers_enclave_off">プライバシー階層がオフのため、新しい作業は送られません。</string>
+    <string name="model_tiers_last">少なくとも 1 つはオンのままです。</string>
+    <string name="model_tiers_model_off">このプライバシー階層はオフです</string>
+    <string name="model_tiers_model_off_team">チームがこのプライバシー階層をオフにしています</string>
+    <string name="model_tiers_new">新規</string>
+    <string name="model_tiers_page">モデルのプライバシー</string>
+    <string name="model_tiers_run_stopped">このモデルのプライバシー階層はオフです。別のモデルを選んでください。</string>
+    <string name="model_tiers_search_off">「プライバシーなし」がオフのため、ウェブ検索はオフです。</string>
+    <string name="model_tiers_see">誰が読めるかを見る</string>
+    <string name="model_tiers_switch">「%1$s」を許可</string>
+    <string name="model_tiers_title">あなたの作業を読める相手</string>
+    <string name="model_tiers_waits">誰があなたの作業を読めるかを確認するまで、エージェントは待っています。</string>
     <string name="models_allow">許可されたモデル</string>
     <string name="models_allow_every">すべてのモデル</string>
     <string name="models_allow_every_action">すべてのモデルを許可</string>
@@ -4683,6 +4710,7 @@
     <string name="sidecar_thread_link_older">このセッションをここで開くには、%1$s の URnetwork を更新してください。</string>
     <string name="sidecar_thread_link_stopped">%1$s は停止しています。</string>
     <string name="sidecar_thread_link_stopped_credit">クレジットが追加されるまで、%1$s は停止しています。</string>
+    <string name="sidecar_update_required">このネットワークには新しいバージョンのURnetworkが必要です</string>
     <string name="sign_in">サインイン</string>
     <string name="sign_in_dgen1">dGEN1でサインイン</string>
     <string name="sign_in_method_add_failed">サインイン方法を追加できませんでした。もう一度お試しください。</string>
@@ -5187,6 +5215,7 @@
     <string name="tap_to_refetch">タップして位置情報を取得します。</string>
     <string name="team_access">アクセス</string>
     <string name="team_add">チームに追加</string>
+    <string name="team_address_unconfirmed">このアドレスがこの人のものであることをサーバーが確認していないため、ロールや権限を付与できません。</string>
     <string name="team_ask">参加の承認を依頼</string>
     <string name="team_ask_about">あなたはチームにいますが、このデバイスはまだチームのネットワークに入っていません。招待を貼り付けて、送った人に依頼してください。</string>
     <string name="team_ask_again">もう一度依頼</string>
@@ -5339,6 +5368,7 @@
     <string name="team_own_role_halves">ロールに追加された人は、すぐにそのアクセスを得ます。管理権限を得るのは、オーナーと管理者が署名した後です。</string>
     <string name="team_own_role_has_rights">先に、この権限を持つ全員から権限を外してください。</string>
     <string name="team_own_role_name_bad">この名前はロールに使えません。</string>
+    <string name="team_own_role_name_first">先にロールに有効な名前を付けてください。</string>
     <string name="team_own_role_name_taken">この名前のロールがすでにあります。</string>
     <string name="team_own_role_new">新しいロール</string>
     <string name="team_own_role_people">メンバー用</string>
@@ -5348,6 +5378,7 @@
     <string name="team_own_roles_turn_on">チーム独自のロールを有効にしますか？</string>
     <string name="team_own_roles_turn_on_about">後で無効に戻すことはできません。</string>
     <string name="team_own_roles_turn_on_devices">次のデバイスは、更新するまで一時停止します</string>
+    <string name="team_own_roles_turn_on_removals">それまで、これらのデバイスには、チームから誰が削除されたかが伝わりません。</string>
     <string name="team_people">メンバー</string>
     <string name="team_people_empty">表示するメンバーがいません</string>
     <string name="team_people_member_id">メンバー ID</string>
@@ -5403,6 +5434,7 @@
     <string name="team_right_no_admin">管理権限を与えられるのは、オーナーと管理者だけです。</string>
     <string name="team_right_no_device">この人のデバイスは、まだ 1 台もチームのネットワークにありません。</string>
     <string name="team_right_no_people">デバイス専用のロールに管理権限はありません。</string>
+    <string name="team_right_not_saved">先にロールを保存してください。</string>
     <string name="team_right_not_yours">自分のロールにこの権限がないため、変更できません。</string>
     <string name="team_right_off">先にチームで独自のロールを有効にする必要があります。</string>
     <string name="team_right_people">人をメンバーとして招待し、何も管理していない人を外す</string>
@@ -5544,12 +5576,15 @@
     <string name="team_rules_departed_drop">ルールから外す</string>
     <string name="team_rules_discard_body">チームのアクセスルールは今のままです。</string>
     <string name="team_rules_discard_title">変更を破棄しますか？</string>
+    <string name="team_rules_effect_approve">%1$s のリクエストの承認: %2$s</string>
+    <string name="team_rules_effect_approve_own">%1$s の自分のリクエストを自分で承認: %2$s</string>
     <string name="team_rules_effect_ask">%1$s のリクエスト: %2$s</string>
     <string name="team_rules_effect_own">自分のデバイスへのアクセス</string>
     <string name="team_rules_effect_own_route">自分のデバイス経由でほかのネットワークへのアクセス</string>
     <string name="team_rules_effect_reach">%1$s へのアクセス</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">%1$s 経由でほかのネットワークへのアクセス</string>
+    <string name="team_rules_effect_tag">タグ %1$s の付いたデバイスの参加を許可</string>
     <string name="team_rules_effects_more">すべては表示されていません。ほか %1$s</string>
     <string name="team_rules_empty">誰かに何かへのアクセスを許可するルールはありません。</string>
     <string name="team_rules_enclaves_off">これに必要なクラウドコンピューターが、ネットワークで有効になっていません。</string>
@@ -6194,6 +6229,9 @@
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d 個のリポジトリ（%3$s 上の %2$s）はまだ %4$s にありません</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="other">%1$d つの階層がオフです</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d 件のモデル</item>
