@@ -550,6 +550,7 @@
     <string name="approval_note_does_recover_from">L’appareil pourra avoir accès à partir de : %1$s.</string>
     <string name="approval_note_does_recover_mine">Quelqu’un a utilisé votre code de récupération. Si ce n’était pas vous, il faut arrêter la récupération avant que l’appareil ait accès.</string>
     <string name="approval_note_does_recover_owner">Le nouvel appareil aura accès trois jours après le début de la récupération, sauf si un propriétaire ou un autre appareil de cette personne l’arrête.</string>
+    <string name="approval_note_does_recover_same_code">Cet appareil a obtenu l’accès avec le même code de récupération : refuser n’arrête donc pas cette récupération. Le nouvel appareil aura alors aussi besoin de la signature d’un administrateur. Un autre propriétaire peut l’arrêter.</string>
     <string name="approval_note_does_recover_signed">Le nouvel appareil aura accès une fois trois jours passés et assez de signatures d’administrateurs réunies, sauf si un propriétaire ou un administrateur l’arrête.</string>
     <string name="approval_note_does_replace_commits">Ce push remplace des commits que le serveur Git a actuellement.</string>
     <string name="approval_note_does_schedule">Le programme s’exécute à ces heures sans vous demander, dans les limites indiquées ici, jusqu’à ce qu’il change.</string>
@@ -2226,7 +2227,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Nom de l’enclave</string>
     <string name="compute_launch_name_needed">Donnez d’abord un nom à l’enclave.</string>
-    <string name="compute_launch_no_room">Un réseau avec l’offre gratuite ne peut pas louer d’ordinateur cloud chez nous, car ses approbations restent sur vos propres appareils. Vous pouvez en configurer un dans votre propre compte Google Cloud ou AWS.</string>
+    <string name="compute_launch_no_room">Les paramètres et les fichiers de ce réseau sont sur vos propres appareils. Vous ne pouvez donc pas louer d’enclave ici, mais vous pouvez en utiliser une dans votre propre cloud.</string>
     <string name="compute_launch_no_sellers">Aucun vendeur ne propose cette machine pour le moment.</string>
     <string name="compute_launch_price">Prix</string>
     <string name="compute_launch_read_first">Lisez d’abord le texte ci-dessus.</string>
@@ -4721,7 +4722,7 @@
     <string name="set_up_error_failed">Impossible de configurer Burner et Bot. Réessayez.</string>
     <string name="set_up_error_presence">Impossible de confirmer que c’est bien vous. Réessayez.</string>
     <string name="set_up_error_sign_in">Reconnectez-vous pour configurer Burner et Bot.</string>
-    <string name="set_up_free_plan">Avec votre offre, chaque appareil garde ses propres e-mails et sessions. Ils ne sont pas partagés entre les appareils. Si vous perdez cet appareil ou supprimez l’application, ils sont perdus.</string>
+    <string name="set_up_free_plan">Avec votre forfait, chaque appareil garde ses propres e-mails et sessions. Ils ne sont pas partagés entre les appareils. Si vous perdez cet appareil ou supprimez l’application, ils sont perdus.</string>
     <string name="set_up_intro">Cet appareil crée les clés de vos e-mails, mots de passe et sessions Bot. URnetwork ne peut ni les lire ni les restaurer.</string>
     <string name="set_up_later">Plus tard</string>
     <string name="set_up_later_text">Si vous perdez l’accès sur tous vos appareils, rien ne pourra être récupéré sans ces mots.</string>
@@ -5652,7 +5653,7 @@
     <string name="team_remove_projects">Projets qui reçoivent une nouvelle clé</string>
     <string name="team_removed">Retiré. Son accès a pris fin.</string>
     <string name="team_right_access_only">A l’accès, pas les droits</string>
-    <string name="team_right_billing">Voir et changer l’offre, les places et le paiement</string>
+    <string name="team_right_billing">Voir et changer le forfait, les places et le paiement</string>
     <string name="team_right_change">Changer qui peut gérer quoi ?</string>
     <string name="team_right_devices">Laisser entrer des appareils et les retirer</string>
     <string name="team_right_discard_body">Les droits de personne ne changent.</string>
@@ -5720,11 +5721,11 @@
     <string name="team_rule_added">Ajoutée</string>
     <string name="team_rule_admins">Administrateurs</string>
     <string name="team_rule_auditors">Auditeurs</string>
-    <string name="team_rule_bad_approvers">L’offre de l’équipe permet une approbation, pas deux.</string>
+    <string name="team_rule_bad_approvers">Le forfait de l’équipe permet une approbation, pas deux.</string>
     <string name="team_rule_bad_directory">Votre fournisseur d’identité tient ce groupe.</string>
     <string name="team_rule_bad_empty">Choisissez pour qui, ce qui est accessible et ce que la règle autorise.</string>
     <string name="team_rule_bad_group">L’équipe n’a pas ce groupe : %1$s</string>
-    <string name="team_rule_bad_limit">L’offre de l’équipe ne permet pas plus de règles ou de groupes.</string>
+    <string name="team_rule_bad_limit">Le forfait de l’équipe ne permet pas plus de règles ou de groupes.</string>
     <string name="team_rule_bad_network">L’équipe ne connaît pas ce réseau : %1$s</string>
     <string name="team_rule_bad_other">La politique n’accepte pas ceci.</string>
     <string name="team_rule_bad_person">Pas dans l’équipe : %1$s</string>
@@ -5735,7 +5736,7 @@
     <string name="team_rule_bad_rule">Ces parties ne vont pas ensemble.</string>
     <string name="team_rule_bad_tag">L’équipe n’a pas cette étiquette : %1$s</string>
     <string name="team_rule_bad_text">Une règle ne peut pas nommer ceci : %1$s</string>
-    <string name="team_rule_bad_too_long">L’offre de l’équipe ne permet pas un accès aussi long.</string>
+    <string name="team_rule_bad_too_long">Le forfait de l’équipe ne permet pas un accès aussi long.</string>
     <string name="team_rule_bad_via">« Uniquement par » ne va qu’avec d’autres réseaux.</string>
     <string name="team_rule_changed">Modifiée</string>
     <string name="team_rule_comment">Commentaire dans la politique</string>
@@ -5823,6 +5824,7 @@
     <string name="team_rules_enclaves_off">Le réseau n’a pas activé les ordinateurs cloud, nécessaires ici.</string>
     <string name="team_rules_gains">Qui obtient l’accès</string>
     <string name="team_rules_kept">La politique a aussi des parties qui ne sont pas affichées ici. Elles restent telles quelles : %1$s</string>
+    <string name="team_rules_left_bridge">Adresses Bridge de l’équipe</string>
     <string name="team_rules_left_other">Autres réglages</string>
     <string name="team_rules_left_out">Ces réglages ne sont pas enregistrés de nouveau, car la personne qui les a signés ne peut plus les changer.</string>
     <string name="team_rules_left_services">Réglages des services</string>
@@ -5843,6 +5845,8 @@
     <string name="team_rules_own_sessions_nobody">Désactiver pour tous</string>
     <string name="team_rules_own_sessions_off">Quand cette option est désactivée, une personne ne peut ni suivre ni diriger une session qui s’exécute sur un autre de ses appareils ou ordinateurs cloud. Ses appareils synchronisent toujours ses propres sessions, elle peut donc les y lire et les y poursuivre.</string>
     <string name="team_rules_own_sessions_some">Les règles ne le permettent qu’à certaines personnes.</string>
+    <string name="team_rules_pending">Quelqu’un d’autre a changé ces réglages. Ils ne sont pas encore en vigueur. L’enregistrement les met aussi en vigueur.</string>
+    <string name="team_rules_pending_title">Enregistré en même temps</string>
     <string name="team_rules_people">Nommés pour la première fois</string>
     <string name="team_rules_ports">Ports %1$s</string>
     <string name="team_rules_protocol">Protocole</string>
@@ -6292,6 +6296,7 @@
     <string name="waiting_code_other_network">Votre code de récupération ne correspond pas à ce que montre le serveur. Ne le saisissez plus et n’utilisez ni Burner ni Bot sur cet appareil.</string>
     <string name="waiting_code_refused">Votre code de récupération ne peut pas approuver cet appareil pour le moment.</string>
     <string name="waiting_code_removed">Cet appareil a été retiré de votre réseau. Reconnectez-vous dessus, puis saisissez vos 12 mots.</string>
+    <string name="waiting_code_signature">Un administrateur ou un autre propriétaire doit signer avant que cet appareil obtienne l’accès. Demandez-le à l’un d’eux.</string>
     <string name="waiting_code_stopped">Un autre appareil a arrêté cela. Cet appareil est toujours en attente.</string>
     <string name="waiting_code_unanswered">Votre réseau n’affiche aucune réponse à cette demande, et ses sept jours sont écoulés. Vérifiez à nouveau, ou saisissez vos 12 mots pour refaire une demande. Les trois jours recommencent.</string>
     <string name="waiting_device_not_provable">Cet appareil ne peut pas être approuvé. Déconnectez-vous sur cet appareil, puis reconnectez-vous.</string>

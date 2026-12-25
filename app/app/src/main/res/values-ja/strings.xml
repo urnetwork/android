@@ -550,6 +550,7 @@
     <string name="approval_note_does_recover_from">デバイスがアクセスできるようになるのは、早くて %1$s です。</string>
     <string name="approval_note_does_recover_mine">だれかがあなたの復元コードを使いました。心当たりがない場合は、デバイスがアクセスできるようになる前に復元を止める必要があります。</string>
     <string name="approval_note_does_recover_owner">オーナーまたはこの人の別のデバイスが止めないかぎり、復元の開始から3日後に新しいデバイスがアクセスできるようになります。</string>
+    <string name="approval_note_does_recover_same_code">このデバイスは同じ復元コードでアクセスを得たため、拒否してもこの復元は止まりません。拒否すると、新しいデバイスには管理者の署名も必要になります。別のオーナーなら復元を止められます。</string>
     <string name="approval_note_does_recover_signed">オーナーまたは管理者が止めないかぎり、3日が過ぎ、必要な数の管理者が署名すると、新しいデバイスがアクセスできるようになります。</string>
     <string name="approval_note_does_replace_commits">このプッシュは、Gitサーバーに今あるコミットを置き換えます。</string>
     <string name="approval_note_does_schedule">プログラムは、変更されるまで、ここに示す制限の範囲で、この時刻に確認なしで実行されます。</string>
@@ -2226,7 +2227,7 @@
     <string name="compute_launch_machine">マシン</string>
     <string name="compute_launch_name">エンクレーブ名</string>
     <string name="compute_launch_name_needed">先にエンクレーブに名前を付けてください。</string>
-    <string name="compute_launch_no_room">無料プランのネットワークは、承認がご自身のデバイスに残るため、URnetwork からクラウドコンピューターを借りることはできません。ご自身の Google Cloud または AWS アカウントには設定できます。</string>
+    <string name="compute_launch_no_room">このネットワークの設定とファイルは、あなた自身のデバイスにあります。そのため、ここではエンクレーブを借りられませんが、自分のクラウドのエンクレーブは使えます。</string>
     <string name="compute_launch_no_sellers">現在このマシンを提供している販売者はいません。</string>
     <string name="compute_launch_price">価格</string>
     <string name="compute_launch_read_first">先に上の文章をお読みください。</string>
@@ -5823,6 +5824,7 @@
     <string name="team_rules_enclaves_off">これに必要なクラウドコンピューターが、ネットワークで有効になっていません。</string>
     <string name="team_rules_gains">アクセスを得る人</string>
     <string name="team_rules_kept">ポリシーには、ここに表示されない部分もあります。そのまま残ります: %1$s</string>
+    <string name="team_rules_left_bridge">チームの Bridge アドレス</string>
     <string name="team_rules_left_other">その他の設定</string>
     <string name="team_rules_left_out">次の設定は再び保存されません。署名した人が、もう変更を許可されていないためです。</string>
     <string name="team_rules_left_services">サービスの設定</string>
@@ -5843,6 +5845,8 @@
     <string name="team_rules_own_sessions_nobody">全員についてオフにする</string>
     <string name="team_rules_own_sessions_off">オフの場合、自分のほかのデバイスやクラウドコンピューターで動いているセッションを見たり指示したりできません。自分のセッションは引き続きデバイス間で同期されるので、そこで読んだり続けたりできます。</string>
     <string name="team_rules_own_sessions_some">ルールでこれが許可されているのは一部の人だけです。</string>
+    <string name="team_rules_pending">これらの設定はほかの人が変更したもので、まだ有効になっていません。保存すると、これらも有効になります。</string>
+    <string name="team_rules_pending_title">一緒に保存されるもの</string>
     <string name="team_rules_people">初めて指定される人</string>
     <string name="team_rules_ports">ポート %1$s</string>
     <string name="team_rules_protocol">プロトコル</string>
@@ -6292,6 +6296,7 @@
     <string name="waiting_code_other_network">復元コードがサーバーの表示内容と一致しません。コードを再入力せず、このデバイスで Burner や Bot を使わないでください。</string>
     <string name="waiting_code_refused">現在、復元コードでこのデバイスを承認することはできません。</string>
     <string name="waiting_code_removed">このデバイスはあなたのネットワークから削除されました。このデバイスでもう一度サインインしてから、12 個の単語を入力してください。</string>
+    <string name="waiting_code_signature">このデバイスがアクセスを得るには、管理者または別のオーナーの署名が必要です。いずれかの人に依頼してください。</string>
     <string name="waiting_code_stopped">別のデバイスがこれを止めました。このデバイスはまだ承認待ちです。</string>
     <string name="waiting_code_unanswered">ネットワークにはこのリクエストへの回答がなく、7 日間が過ぎました。もう一度確認するか、12 個の単語を入力して新しくリクエストしてください。3 日間が最初から始まります。</string>
     <string name="waiting_device_not_provable">このデバイスは承認できません。そのデバイスでサインアウトしてから、もう一度サインインしてください。</string>

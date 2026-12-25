@@ -184,6 +184,8 @@ internal data class EnclaveLaunch(
     val layout: String = "",
     val search: String = "",
     val sellerCount: Long = 0,
+    // why the shape has no seller at all, "" while it has one or none was read yet
+    val sellersReason: String = "",
     val enclaves: List<EnclaveRow> = emptyList(),
     val shapes: List<String> = emptyList(),
     val sellers: List<SellerRow> = emptyList(),
@@ -332,6 +334,7 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
     layout = launch.layout,
     search = launch.search,
     sellerCount = launch.sellerCount,
+    sellersReason = launch.sellersReason,
     enclaves = List(snapshot.enclaves.len().toInt()) { i ->
         snapshot.enclaves.get(i.toLong()).let {
             EnclaveRow(it.enclaveId, it.name, it.running, it.chosen, it.reservedUntilMillis, it.reserveLeftNanoUsd, it.tierId, it.tierOff)
