@@ -20,6 +20,7 @@ import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitSaid
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -59,12 +60,12 @@ class StorageMoveTest : ScreenshotTest() {
     private fun set(next: Move) = compose.runOnIdle { move = next }
 
     // the list composes only what is in view
-    private fun says(text: String) = hasText(text, substring = true).let { matcher ->
+    private fun says(text: String) = kitSaid(text).let { matcher ->
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(matcher)
         compose.onNode(matcher).assertExists()
     }
 
-    private fun saysNot(text: String) = compose.onNodeWithText(text, substring = true).assertDoesNotExist()
+    private fun saysNot(text: String) = compose.onNode(kitSaid(text)).assertDoesNotExist()
 
     private fun tap(label: String) = compose.onNode(hasText(label) and hasClickAction()).performClick()
 

@@ -21,6 +21,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitSaid
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -54,14 +55,14 @@ class RestoreTest : ScreenshotTest() {
     private fun set(next: RestoreUi) = compose.runOnIdle { ui = next }
 
     // the list composes only what is in view
-    private fun at(text: String) = hasText(text, substring = true).let { matcher ->
+    private fun at(text: String) = kitSaid(text).let { matcher ->
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(matcher)
         compose.onNode(matcher)
     }
 
     private fun says(text: String) = at(text).assertExists()
 
-    private fun saysNot(text: String) = compose.onNodeWithText(text, substring = true).assertDoesNotExist()
+    private fun saysNot(text: String) = compose.onNode(kitSaid(text)).assertDoesNotExist()
 
     private fun called() = compose.runOnIdle { calls.joinToString().also { calls.clear() } }
 

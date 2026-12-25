@@ -187,7 +187,7 @@ internal fun StorageMoveFrame(
         foot = moveFoot(ui, placeKey, choiceId, actions, links, onBack),
     ) {
         KitWindowList(
-            window = ui?.repos?.takeIf { move?.stepId !in stepsWithoutRepos } ?: noRepos,
+            window = if (ui == null || move == null || move.stepId in stepsWithoutRepos) noRepos else ui.repos,
             failed = words.failed,
             onOlder = actions::older,
             onNewer = actions::newer,
@@ -485,7 +485,11 @@ private fun MoveState(move: Move) {
         Sdk.SidecarStorageMoveStepUnpaid -> KitProgressLines(
             null,
             KitDot.Good,
-            if (move.doneByName.isEmpty()) stringResource(R.string.storage_move_unpaid) else stringResource(R.string.storage_move_unpaid_there, pageName(move.doneByName)),
+            if (move.doneByName.isEmpty()) {
+                stringResource(R.string.storage_move_unpaid)
+            } else {
+                stringResource(R.string.storage_move_unpaid_there, pageName(move.doneByName))
+            },
         )
         Sdk.SidecarStorageMoveStepLost -> KitProgressLines(progress, KitDot.Waiting, moved, activity = awayWords(move))
         Sdk.SidecarStorageMoveStepMoving -> KitProgressLines(
