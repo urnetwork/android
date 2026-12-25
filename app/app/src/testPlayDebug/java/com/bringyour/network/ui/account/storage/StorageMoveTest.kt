@@ -23,6 +23,9 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitSaid
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -87,7 +90,7 @@ class StorageMoveTest : ScreenshotTest() {
         says("What’s above that is paid from your credit: about $0.12 a month.")
         says("When your plan ends, what you’ve stored stays readable")
         saysNot("full access")
-        saysNot("follows as soon as")
+        saysNot("follows once you open")
         says("The apps can’t move it back to your own devices yet.")
         says("until you choose “Move and continue”, and you pay nothing before your settings have arrived.")
         // it says what moves in words, and lists nothing
@@ -117,8 +120,8 @@ class StorageMoveTest : ScreenshotTest() {
                 ),
             ),
         )
-        says("What’s on laptop follows as soon as URnetwork is open there.")
-        says("What’s on nas follows as soon as URnetwork is open there.")
+        says("What’s on laptop follows once you open URnetwork there and agree.")
+        says("What’s on nas follows once you open URnetwork there and agree.")
         saysNot("What’s on tablet")
         saysNot("What’s on This device")
         says("laptop gets full access")
@@ -242,13 +245,47 @@ class StorageMoveTest : ScreenshotTest() {
         says("then joins what’s already there")
         says("can’t be restored once it has changed over: draft.md.")
         says("Connect these again afterwards: Hermes")
+        says("Keep URnetwork open")
         saysNot("notes")
         tap("Move this device’s storage")
         assertEquals("start 7 ''", called())
         tap("Not now")
         assertEquals("back", called())
+        set(ask.copy(byteCount = 0, keepOpen = false))
+        saysNot("then joins")
+        saysNot("Keep URnetwork open")
         set(ask.copy(canStart = false))
         saysNot("Not now")
+    }
+
+    // the yes for a whole storage waits for the phone's lock, two presses ask once, and a prompt that is closed does nothing
+    @Test
+    fun theDevicesLockIsAskedFirst() {
+        val answers = mutableListOf<CompletableDeferred<Boolean>>()
+        val confirmed = ConfirmedMove(actions, CoroutineScope(Dispatchers.Unconfined)) { CompletableDeferred<Boolean>().also { answers += it }.await() }
+        for ((act, call) in listOf<Pair<() -> Unit, String>>(
+            { confirmed.start(OFFER, "") } to "start 7 ''",
+            { confirmed.start(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepAsk), "") } to "start 7 ''",
+            { confirmed.goOnWithout(OFFER) } to "without 7",
+        )) {
+            answers.clear()
+            act()
+            act()
+            assertEquals(1, answers.size)
+            answers.last().complete(false)
+            assertEquals(emptyList<String>(), calls)
+            act()
+            answers.last().complete(true)
+            assertEquals(listOf(call), calls)
+            calls.clear()
+        }
+        // a move between two places of the person's own, and what a running one asks, take no more than the press
+        answers.clear()
+        confirmed.start(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepNew), "nas")
+        confirmed.resume(MOVING)
+        confirmed.answerRemovedDevice(MOVING, true)
+        assertEquals(listOf("start 7 'nas'", "resume", "removed m true"), calls)
+        assertEquals(0, answers.size)
     }
 
     // neither answer is given for the person, and both go on
@@ -285,7 +322,7 @@ class StorageMoveTest : ScreenshotTest() {
         says("Connect these again afterwards: Hermes")
         says("Starts once you’ve paid")
         says("1.0 GB of 4.0 GB")
-        says("Starts when URnetwork is open there")
+        says("Starts once you agree there")
         says("Moved")
         set(second.copy(phaseId = Sdk.SidecarStorageMovePhaseFiles))
         says("notes")

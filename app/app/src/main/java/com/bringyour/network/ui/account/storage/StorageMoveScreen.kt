@@ -17,10 +17,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
@@ -63,7 +65,11 @@ import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.wallet.BittensorDeviceAuthenticator
 import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 /** What the move's page asks for. A yes and an answer name what was shown, so one to an older plan does nothing. */
 internal interface StorageMoveActions {
@@ -80,6 +86,32 @@ internal interface StorageMoveActions {
     fun answerRemovedDevice(move: Move, remove: Boolean) = Unit
     fun goOnWithout(move: Move) = Unit
     fun dismissNotice() = Unit
+}
+
+/**
+ * [page]'s actions, of which the ones that take a yes for the whole storage
+ * wait until the device confirmed that the person is there, as at set-up.
+ * Whoever closes the prompt finds the page as it was.
+ */
+internal class ConfirmedMove(
+    private val page: StorageMoveActions,
+    private val scope: CoroutineScope,
+    // asks under this title
+    private val confirm: suspend (titleId: Int) -> Boolean,
+) : StorageMoveActions by page {
+    private var asking: Job? = null
+
+    override fun start(move: Move, placeKey: String) = when (move.stepId) {
+        Sdk.SidecarStorageMoveStepOffer, Sdk.SidecarStorageMoveStepAsk -> confirmed(R.string.storage_move_title) { page.start(move, placeKey) }
+        else -> page.start(move, placeKey)
+    }
+
+    override fun goOnWithout(move: Move) = confirmed(R.string.storage_move_lost_go_on) { page.goOnWithout(move) }
+
+    private fun confirmed(titleId: Int, act: () -> Unit) {
+        if (asking?.isActive == true) return
+        asking = scope.launch { if (confirm(titleId)) act() }
+    }
 }
 
 /** Where a move leads, null where the page it is on has no way there. */
@@ -109,8 +141,10 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
             Sdk.SidecarStorageMovePlanPro -> controller?.lookForPro()
         }
     }
-    val actions = remember(viewModel) {
-        object : StorageMoveActions {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val actions = remember(viewModel, context) {
+        val acts = object : StorageMoveActions {
             override fun refresh() {
                 page.controller?.refresh()
             }
@@ -163,6 +197,7 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
                 page.controller?.dismissNotice()
             }
         }
+        ConfirmedMove(acts, scope) { titleId -> BittensorDeviceAuthenticator.authenticate(context, context.getString(titleId)) }
     }
     StorageMoveFrame(ui, host, actions, onBack, links)
 }
@@ -210,6 +245,7 @@ internal fun StorageMoveFrame(
     val devices = stringResource(R.string.storage_move_devices_title)
     val notes = move?.let { moveNotes(it) }.orEmpty()
     val losses = move?.let { moveLosses(it) }.orEmpty()
+    val keepOpen = stringResource(R.string.storage_move_offer_keep_open)
     KitScreen(
         title = stringResource(
             when {
@@ -278,8 +314,11 @@ internal fun StorageMoveFrame(
                         support(move, links)
                     } else if (move.stepId == Sdk.SidecarStorageMoveStepAsk) {
                         // the person's second device, whose storage goes nowhere before their yes on it; what they lose with it is part of it
-                        block("ask") { KitMessage(stringResource(R.string.storage_move_ask_body, storageSize(move.byteCount)), inCard = true) }
+                        if (0 < move.byteCount) {
+                            block("ask") { KitMessage(stringResource(R.string.storage_move_ask_body, storageSize(move.byteCount)), inCard = true) }
+                        }
                         losses.forEach { text -> block("loss:$text") { KitMessage(text, inCard = true) } }
+                        if (move.keepOpen) note(keepOpen)
                         support(move, links)
                     } else {
                         block("state") { MoveState(move) }
