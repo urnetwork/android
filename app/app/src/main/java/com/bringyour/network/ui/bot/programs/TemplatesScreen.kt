@@ -217,7 +217,12 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
         group("drafts") {
             KitRow(
                 title = stringResource(R.string.templates_drafts),
-                supporting = stringResource(if (form.needsDraftModel) R.string.templates_teach_model else R.string.templates_draft_hint),
+                supporting = when {
+                    form.needsDraftModel -> stringResource(R.string.templates_teach_model)
+                    // it drafts a skill then, not changes to the person's rules
+                    form.teach -> null
+                    else -> stringResource(R.string.templates_draft_hint)
+                },
                 end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { if (form.teach) "" else stringResource(R.string.off) }),
                 onClick = { actions.draftModel(0) },
             )

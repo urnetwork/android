@@ -219,7 +219,8 @@ private fun KitColumnScope.report(report: ResultReport, text: ResultsText) {
                 report.taught?.stateId == Sdk.SidecarTemplateTeachNotNeeded -> stringResource(R.string.templates_teach_not_needed)
                 else -> text.draftDropped
             },
-            untrusted(report.path.ifEmpty { report.taught?.library.orEmpty() }),
+            // where nothing was measured no file was written, whatever its path would have been
+            untrusted(if (report.effect == null) report.taught?.library.orEmpty() else report.path),
         )
         if (report.effect?.clearerDescription == true) SentenceRow(stringResource(R.string.templates_opened_clearer))
         report.removal?.let {

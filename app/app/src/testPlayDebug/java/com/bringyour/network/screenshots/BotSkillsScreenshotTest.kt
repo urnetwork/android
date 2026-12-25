@@ -329,7 +329,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
     private val notNeededReport = ResultsUi(
         read = read,
         report = report.report!!.copy(
-            path = "", sha256 = "", skill = "ratelimit", effect = null, scores = listOf(after.copy(text = "")),
+            path = ".agents/skills/ratelimit/SKILL.md", sha256 = "", skill = "ratelimit", effect = null, scores = listOf(after.copy(text = "")),
             taught = ResultTaught("example.org/ratelimit", Sdk.SidecarTemplateTeachNotNeeded, emptyList(), emptyList(), null),
         ),
     )
