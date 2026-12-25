@@ -121,6 +121,7 @@ internal fun RunPrivacyCard(
         KitGroup { KitRow(title = title, titleLines = KIT_WHOLE, end = if (open) KitEnd.None else KitEnd.Go(), onClick = { open = !open }) }
         if (!open) return@Column
         asked.forEach { PrivacyQuestion(it, onDecide) }
+        asked.firstNotNullOfOrNull { privacyNote(it.noteId) }?.let { KitNote(it) }
         if (ui.deviceOnly) KitNote(stringResource(R.string.private_local))
         if (openPrivacy != null) KitButton(KitAction(stringResource(R.string.private_title), onClick = openPrivacy), KitWeight.Text)
     }
@@ -165,6 +166,8 @@ internal data class PrivacyPreview(
     // those that have it in the name of a file
     val repositories: List<String> = emptyList(),
     val copies: List<PriorCopy> = emptyList(),
+    // what redacting it leaves as it is, an Sdk.SidecarPrivacyNote*
+    val noteId: String = "",
 )
 
 private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
@@ -178,6 +181,7 @@ private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
                 PriorCopy(listOf(copy.provider, copy.model).filter(String::isNotBlank), copy.atMs, copy.rotate || copy.possible, copy.label)
             }
         },
+        noteId = noteId,
     )
 }
 
@@ -191,6 +195,7 @@ internal fun PrivacyPreviewDialog(ui: PrivacyUi, preview: PrivacyPreview, onDeci
     ) + preview.repositories.map { stringResource(R.string.private_repository, it) } + preview.copies.words() + listOfNotNull(
         if (ui.deviceOnly) stringResource(R.string.private_local) else null,
         stringResource(R.string.private_copies),
+        privacyNote(preview.noteId),
     )
     PrivateConfirm(
         title = stringResource(R.string.private_redact), body = body.joinToString("\n\n"),
