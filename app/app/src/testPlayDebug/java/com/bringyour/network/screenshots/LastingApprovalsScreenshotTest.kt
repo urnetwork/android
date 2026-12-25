@@ -43,7 +43,7 @@ class LastingApprovalsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun inGroups() = page("lasting-approvals-groups", many(40).copy(selected = many(40).approvals[1]))
+    fun inGroups() = page("lasting-approvals-groups", many(40).copy(grouped = true, selected = many(40).approvals[1]))
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -165,16 +165,17 @@ class LastingApprovalsScreenshotTest : ScreenshotTest() {
         val sample = LastingApprovalsUi(
             read = content,
             count = 12,
+            matchCount = 12,
             groups = listOf(
-                LastingGroup(Sdk.SidecarStandingGroupPrograms, 2), LastingGroup(Sdk.SidecarStandingGroupRepositories, 1),
-                LastingGroup(Sdk.SidecarStandingGroupRepeated, 2), LastingGroup(Sdk.SidecarStandingGroupDevices, 6),
+                LastingGroup(Sdk.SidecarStandingGroupPrograms, 2), LastingGroup(Sdk.SidecarStandingGroupRepositories, 2),
+                LastingGroup(Sdk.SidecarStandingGroupRepeated, 1), LastingGroup(Sdk.SidecarStandingGroupDevices, 6),
                 LastingGroup(Sdk.SidecarStandingGroupNetworks, 1),
             ),
             approvals = listOf(
                 one("a", Sdk.SidecarStandingKindProgramShare, Sdk.SidecarStandingGroupPrograms, "Weekly report", host = "report.dana.example"),
                 one("b", Sdk.SidecarStandingKindProgramSchedule, Sdk.SidecarStandingGroupPrograms, "Tidy the notes"),
                 one("c", Sdk.SidecarStandingKindRepository, Sdk.SidecarStandingGroupRepositories, "git.example/dana/notes", cloud = true),
-                one("d", Sdk.SidecarStandingKindAlwaysFinish, Sdk.SidecarStandingGroupRepeated, "git.example/dana/site"),
+                one("d", Sdk.SidecarStandingKindAlwaysFinish, Sdk.SidecarStandingGroupRepositories, "git.example/dana/site"),
                 one(
                     "e", Sdk.SidecarStandingKindTemplate, Sdk.SidecarStandingGroupRepeated, "mail.example", action = "mail_send",
                     until = AT + 7 * DAY, uses = 20, left = 12, agent = "Researcher",

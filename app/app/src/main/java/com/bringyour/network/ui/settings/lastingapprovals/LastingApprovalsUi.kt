@@ -16,7 +16,8 @@ internal data class LastingApprovalsUi(
     val read: PageRead,
     // how many stand, whatever is searched
     val count: Long = 0,
-    // so many that the list has a search and filters in place of its headings
+    // under the headings of its groups; so many that it has a search and filters in their place; or neither, the newest first
+    val grouped: Boolean = false,
     val large: Boolean = false,
     // an Sdk.SidecarStandingGroup* with how many it has, in the sdk's order
     val groups: List<LastingGroup> = emptyList(),
@@ -98,6 +99,7 @@ internal fun lastingApprovalsController(controller: SidecarStandingApprovalsView
             return LastingApprovalsUi(
                 read = snapshot.read.toPage(),
                 count = snapshot.approvalCount,
+                grouped = snapshot.sizeId == Sdk.SidecarSizeMedium,
                 large = snapshot.sizeId == Sdk.SidecarSizeLarge,
                 groups = sdkValues(snapshot.groups.len(), snapshot.groups::get) { LastingGroup(it.groupId, it.count) },
                 filterId = snapshot.filterId,

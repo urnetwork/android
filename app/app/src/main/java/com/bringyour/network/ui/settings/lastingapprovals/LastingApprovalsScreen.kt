@@ -155,15 +155,15 @@ internal fun LastingApprovalsFrame(
                 val row: @Composable (LastingApproval) -> Unit = { approval ->
                     LastingRow(approval, approval.key == selectedKey) { actions.select(approval.key) }
                 }
-                if (ui.large) {
-                    if (ui.matchCount == 0L) note(text.none, "none")
-                    rows(ui.approvals, key = { it.key }, row = row)
-                } else {
+                if (ui.grouped) {
                     val byGroup = ui.approvals.groupBy { it.groupId }
                     sections(
                         ui.groups.map { KitSection(it.id, text.groups[it.id].orEmpty(), byGroup[it.id].orEmpty()) },
-                        folds, key = { it.key }, selected = { it.key == selectedKey }, plainWhenSmall = true, row = row,
+                        folds, key = { it.key }, selected = { it.key == selectedKey }, row = row,
                     )
+                } else {
+                    if (ui.matchCount == 0L && ui.query.isNotEmpty()) note(text.none, "none")
+                    rows(ui.approvals, key = { it.key }, row = row)
                 }
                 if (ui.more) showMore("more", text.more, actions::more)
                 if (ui.cut) note(text.cut, "cut")
