@@ -32,7 +32,8 @@ internal class SdkTeamAdmissions(
                 // An admission alarm concerns an already-admitted device. Approving it signs an OwnerConfirm.
                 if (item.kind != "admission") continue
                 val member = item.memberId?.idStr ?: continue
-                val owned = verifiedTeamAdmission(expectedMember, item.kind, member) {
+                val joinsAs = item.joinsAs.orEmpty()
+                val owned = verifiedTeamAdmission(expectedMember, item.kind, member, joinsAs) {
                     val offered = item.decisions
                     offered != null && (0L until offered.len()).any { offered.get(it) == AdmissionDecision.Approve.wireName }
                 }
@@ -42,7 +43,9 @@ internal class SdkTeamAdmissions(
                 val device = item.sidecarId?.idStr?.takeIf(::isTeamMemberId) ?: return null
                 rows += TeamAdmission(
                     id, device, member, teamSafetyNumber(item.safetyNumber.orEmpty(), format),
-                    canApprove = true, canRefuse = false,
+                    // a role this app cannot name is one it cannot ask about
+                    canApprove = joinsAs.isEmpty() || TeamInviteRole.of(joinsAs) != null, canRefuse = false,
+                    joinsAs = joinsAs,
                 )
             }
             rows.takeIf { verifyOnWorker() }

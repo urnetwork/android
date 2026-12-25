@@ -24,11 +24,36 @@ internal data class TeamAdmission(
     val safetyNumber: String?,
     val canApprove: Boolean,
     val canRefuse: Boolean,
+    // the first device of a person this device invited: the role approving it also signs them in at, "" otherwise
+    val joinsAs: String = "",
 )
 
-/** Core offers approval only to a consented device of the named member. */
-internal fun verifiedTeamAdmission(expected: String, kind: String?, member: String?, offersApproval: () -> Boolean): Boolean =
-    kind == "admission" && member == expected && offersApproval()
+/**
+ * Core offers approval only to a consented device of the named member, and for
+ * the first device of a person invited to the Team to the device that invited
+ * them, which [joinsAs] marks: that member is new, so it is never this
+ * sign-in's own.
+ */
+internal fun verifiedTeamAdmission(
+    expected: String,
+    kind: String?,
+    member: String?,
+    joinsAs: String = "",
+    offersApproval: () -> Boolean,
+): Boolean = kind == "admission" && (member == expected || joinsAs.isNotEmpty()) && offersApproval()
+
+/** The roles an invitation gives (DESIGN 7.5), whose names the card shows before it asks. */
+internal enum class TeamInviteRole(val wireName: String) {
+    Member("member"),
+    BillingAdmin("billing_admin"),
+    Auditor("auditor"),
+    ;
+
+    companion object {
+        /** The role the core named, null for one this app does not know, which nobody may sign from here. */
+        fun of(wireName: String): TeamInviteRole? = entries.firstOrNull { it.wireName == wireName }
+    }
+}
 
 internal enum class AdmissionDecision(val wireName: String) { Approve("approve"), Refuse("deny") }
 

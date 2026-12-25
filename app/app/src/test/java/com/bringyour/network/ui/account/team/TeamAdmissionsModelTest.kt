@@ -40,6 +40,28 @@ class TeamAdmissionsModelTest {
     }
 
     @Test
+    fun `an invited person's first device is shown to the device that invited them, with the role it signs`() = runBlocking {
+        assertTrue(verifiedTeamAdmission("m", "admission", "invited", joinsAs = "member") { true })
+        assertFalse(verifiedTeamAdmission("m", "admission", "invited", joinsAs = "member") { false })
+        assertFalse(verifiedTeamAdmission("m", "admission_alarm", "invited", joinsAs = "member") { error("different kind") })
+        assertEquals(TeamInviteRole.entries, listOf("member", "billing_admin", "auditor").map { TeamInviteRole.of(it) })
+        assertNull(TeamInviteRole.of("owner"))
+        assertNull(TeamInviteRole.of(""))
+
+        // a role that changed under the card is another card: the one the person read is no longer there to approve
+        val model = TeamAdmissionsModel()
+        val invited = first.copy(memberId = "invited", joinsAs = "member")
+        val source = Controller(listOf(invited))
+        model.open(source)
+        model.compare(invited, true)
+        source.rows = listOf(invited.copy(joinsAs = "billing_admin"))
+        model.decide(invited, AdmissionDecision.Approve)
+        assertTrue(model.ui.failed)
+        assertEquals("billing_admin", model.ui.rows?.single()?.joinsAs)
+        assertTrue(model.ui.compared.isEmpty())
+    }
+
+    @Test
     fun `the displayed safety number keeps leading zeroes and rejects alternate digits and lengths`() {
         val lines = checkNotNull(teamSafetyNumber(number, format)).lines()
         assertEquals(3, lines.size)
