@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,6 +21,7 @@ import com.bringyour.network.ui.burner.SecretKind
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
@@ -36,9 +36,11 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSpinner
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
@@ -112,19 +114,21 @@ private fun AddressStep(title: String, step: ProviderKeyStepUi, ui: ProviderKeys
 /** Who reads what is sent there, whole and before the key's field. Opened again from the key's page it only reads. */
 @Composable
 private fun TermsStep(title: String, step: ProviderKeyStepUi, actions: ProviderKeysActions) {
+    val asks = step.act != Sdk.SidecarProviderKeyActRead
+    val asked = rememberKitAskedPage(remember(step) { (listOf(step.text) + step.exposed + step.private).joinToString("\n") })
     KitScreen(
         title = title,
         onBack = actions::cancel,
-        primary = KitAction(stringResource(R.string.bot_run_understand)) { actions.proceed(step.revision) }.takeIf { step.act != Sdk.SidecarProviderKeyActRead },
+        primary = KitAction(stringResource(R.string.bot_run_understand), enabled = asked.read) { actions.proceed(step.revision) }.takeIf { asks },
     ) {
-        KitColumn {
+        KitAskedPage(asked, asks = asks) {
             if (step.changed) block("changed") { KitMessage(stringResource(R.string.disclosures_changed), inCard = true) }
             block("terms") {
-                Text(step.text, style = KitType.body, color = TextPrimary)
+                KitText(step.text, KitType.body, TextPrimary)
                 KitSectionTitle(stringResource(R.string.support_exposed))
-                step.exposed.forEach { Text(it, style = KitType.body, color = TextPrimary) }
+                step.exposed.forEach { KitText(it, KitType.body, TextPrimary) }
                 KitSectionTitle(stringResource(R.string.support_private))
-                step.private.forEach { Text(it, style = KitType.body, color = TextPrimary) }
+                step.private.forEach { KitText(it, KitType.body, TextPrimary) }
             }
         }
     }
@@ -183,7 +187,7 @@ private fun KeyStep(title: String, step: ProviderKeyStepUi, ui: ProviderKeysUi, 
             note(kept)
             if (step.keyPageUrl.isNotEmpty()) {
                 group("make") {
-                    KitRow(stringResource(R.string.provider_key_make, step.name), end = KitEnd.Go(), onClick = { links.openUri(step.keyPageUrl) })
+                    KitRow(stringResource(R.string.provider_key_make, step.name), end = KitEnd.Go(), onClick = { runCatching { links.openUri(step.keyPageUrl) } })
                 }
             }
         }
@@ -230,14 +234,15 @@ private fun UnreachableStep(title: String, step: ProviderKeyStepUi, actions: Pro
 /** Before another program may spend from the key: the whole text, which names what it costs. */
 @Composable
 private fun WarningStep(title: String, step: ProviderKeyStepUi, actions: ProviderKeysActions) {
+    val asked = rememberKitAskedPage(step.text)
     KitScreen(
         title = title,
         onBack = actions::cancel,
-        primary = KitAction(stringResource(R.string.turn_on)) { actions.proceed(step.revision) },
+        primary = KitAction(stringResource(R.string.turn_on), enabled = asked.read) { actions.proceed(step.revision) },
     ) {
-        KitColumn {
+        KitAskedPage(asked) {
             if (step.changed) block("changed") { KitMessage(stringResource(R.string.disclosures_changed), inCard = true) }
-            block("warning") { Text(step.text, style = KitType.body, color = TextPrimary) }
+            block("warning") { KitText(step.text, KitType.body, TextPrimary) }
         }
     }
 }
