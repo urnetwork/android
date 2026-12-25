@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">Všechny plány obsahují směrování IP, TLS edge, vlastní domény, poštu a připojená prostředí.</string>
     <string name="compute_tier_suggest">Provozujte poštu nepřetržitě a používejte větší modely</string>
     <string name="compute_tier_switch">Změna zapíše %1$s tokenů za %2$s. Čtení aktuální mezipaměti stojí %3$s. Dosud v mezipaměti · %4$s</string>
-    <string name="compute_tier_team">Team sdílí zůstatek na poštu, úložiště a hledání a platí podle využití.</string>
+    <string name="compute_tier_team">Team sdílí zůstatek na poštu, hledání a úložiště nad rámec zahrnutého a platí podle využití.</string>
     <string name="compute_tier_why">Vzdálené modely a poštovní enkláva potřebují výpočetní výkon.</string>
     <string name="compute_window_all">Celkem</string>
     <string name="compute_window_days">%1$s – %2$s, dny v UTC</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">Váš požadavek</string>
     <string name="plan_simultaneous">Souběžně běží %1$d</string>
     <string name="plan_steer">Usměrnit</string>
+    <string name="plan_storage_beyond">Co je nad to, platí se z výpočetních kreditů.</string>
+    <string name="plan_storage_included">%1$s úložiště u URnetwork</string>
+    <string name="plan_storage_pro">%1$s úložiště u URnetwork, jakmile tam své úložiště přesunete. Na vašich vlastních zařízeních je zdarma a bez omezení.</string>
+    <string name="plan_storage_seat">%1$s úložiště u URnetwork za každé místo, společně pro celý tým</string>
     <string name="plan_terms_first_year_price">%1$s za první rok, potom %2$s/rok. Zrušit můžete kdykoli.</string>
     <string name="plan_terms_yearly_billed_today">%1$s účtováno dnes, potom každý rok. Zrušit můžete kdykoli.</string>
     <string name="plan_unanswered">Bez odpovědi</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">Odebrat místa</string>
     <string name="team_seats_renewal">Od %1$s se účtují s tarifem.</string>
     <string name="team_seats_stay">Odebraná místa zůstanou do %1$s. Nic se nevrací.</string>
+    <string name="team_seats_storage_less">Od %1$s je zahrnuto %2$s úložiště. Je-li uloženo víc, platí se zbytek z výpočetních kreditů. Bez kreditů se nová pošta ani soubory nepřijímají.</string>
     <string name="team_seats_title">Místa</string>
     <string name="team_seats_too_few">Nejmenší potřebný počet míst: %1$d</string>
     <string name="team_seats_too_many">Tolik míst jeden tarif mít nemůže.</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">Podepsali jste to. Začne to platit, až podepíše dost dalších správců.</string>
     <string name="team_standing">Tato síť je teď tým. Přihlaste se znovu, abyste viděli její lidi a nastavení.</string>
     <string name="team_storage_first">Tým má svá nastavení, poštu, relace a soubory u URnetwork. Vaše jsou teď na vašich vlastních zařízeních. Nejdřív se přesunou vaše nastavení, a dokud nedorazí, nic neplatíte.</string>
+    <string name="team_storage_included">Zahrnuté úložiště: %1$s</string>
     <string name="team_switch_effect">Tím se na tomto zařízení odhlásíte ze sítě %1$s. Můžete se přepnout zpět.</string>
     <string name="team_sync">Synchronizace adresáře</string>
     <string name="team_sync_new_token">Vytvořit nový token</string>

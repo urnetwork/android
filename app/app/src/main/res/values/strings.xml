@@ -2447,7 +2447,7 @@
     <string name="compute_tier_shared">All plans include IP routing, TLS edge, custom domains, mail and connected harnesses.</string>
     <string name="compute_tier_suggest">Run your mail around the clock and use bigger models</string>
     <string name="compute_tier_switch">Switching writes %1$s tokens for %2$s. Reading the current cache costs %3$s. Cached so far · %4$s</string>
-    <string name="compute_tier_team">Team shares a balance for mail, storage and search and pays by usage.</string>
+    <string name="compute_tier_team">Team shares a balance for mail, search and storage beyond what’s included, and pays by usage.</string>
     <string name="compute_tier_why">Remote models and your mail enclave need compute.</string>
     <string name="compute_window_all">All time</string>
     <string name="compute_window_days">%1$s – %2$s, UTC days</string>
@@ -4069,6 +4069,10 @@
     <string name="plan_request">Your request</string>
     <string name="plan_simultaneous">%1$d running at once</string>
     <string name="plan_steer">Steer</string>
+    <string name="plan_storage_beyond">What’s above that is paid from compute credits.</string>
+    <string name="plan_storage_included">%1$s of storage with URnetwork</string>
+    <string name="plan_storage_pro">%1$s of storage with URnetwork, once you move yours there. On your own devices it’s free and has no limit.</string>
+    <string name="plan_storage_seat">%1$s of storage with URnetwork for each seat, shared by the team</string>
     <string name="plan_terms_first_year_price">%1$s for your first year, then %2$s/year. Cancel anytime.</string>
     <string name="plan_terms_yearly_billed_today">%1$s billed today, then every year. Cancel anytime.</string>
     <string name="plan_unanswered">Unanswered</string>
@@ -5951,6 +5955,7 @@
     <string name="team_seats_remove">Remove seats</string>
     <string name="team_seats_renewal">From %1$s on, they’re billed with the plan.</string>
     <string name="team_seats_stay">Removed seats stay until %1$s. Nothing is refunded.</string>
+    <string name="team_seats_storage_less">From %1$s on, %2$s of storage is included. If more is stored, the rest is paid from compute credits. Without credits, new mail and files aren’t accepted.</string>
     <string name="team_seats_title">Seats</string>
     <string name="team_seats_too_few">Fewest seats you need: %1$d</string>
     <string name="team_seats_too_many">That’s more seats than a plan can have.</string>
@@ -5970,6 +5975,7 @@
     <string name="team_sign_waits">You signed this. It takes effect once enough other admins have signed too.</string>
     <string name="team_standing">This network is a team now. Sign in again to see its people and settings.</string>
     <string name="team_storage_first">A team keeps its settings, mail, sessions and files with URnetwork. Yours are on your own devices now. Your settings move first, and you pay nothing before they have arrived.</string>
+    <string name="team_storage_included">Storage included: %1$s</string>
     <string name="team_switch_effect">This signs you out of %1$s on this device. You can switch back.</string>
     <string name="team_sync">Directory sync</string>
     <string name="team_sync_new_token">Make a new token</string>

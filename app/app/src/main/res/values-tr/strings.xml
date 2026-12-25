@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">Tüm planlara IP yönlendirme, TLS uç noktası, özel alan adları, posta ve bağlı ortamlar dahildir.</string>
     <string name="compute_tier_suggest">Postanı gün boyu çalıştır ve daha büyük modeller kullan</string>
     <string name="compute_tier_switch">Geçiş %1$s belirteci %2$s karşılığında yazar. Mevcut önbelleği okumak %3$s tutar. Şimdiye kadar önbellekte · %4$s</string>
-    <string name="compute_tier_team">Team posta, depolama ve arama için ortak bakiye kullanır ve kullandıkça öder.</string>
+    <string name="compute_tier_team">Team posta, arama ve dahil olanın üzerindeki depolama için ortak bakiye kullanır ve kullandıkça öder.</string>
     <string name="compute_tier_why">Uzak modeller ve posta enklavın işlem gücü gerektirir.</string>
     <string name="compute_window_all">Tüm zamanlar</string>
     <string name="compute_window_days">%1$s – %2$s, UTC günleri</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">İsteğiniz</string>
     <string name="plan_simultaneous">%1$d tanesi aynı anda çalışıyor</string>
     <string name="plan_steer">Yönlendir</string>
+    <string name="plan_storage_beyond">Bunun üzeri işlem kredilerinden ödenir.</string>
+    <string name="plan_storage_included">URnetwork’te %1$s depolama</string>
+    <string name="plan_storage_pro">Depolamanızı oraya taşıdığınızda URnetwork’te %1$s depolama. Kendi cihazlarınızda ücretsizdir ve sınırı yoktur.</string>
+    <string name="plan_storage_seat">Her koltuk için URnetwork’te %1$s depolama, takımca ortak kullanılır</string>
     <string name="plan_terms_first_year_price">İlk yılınız için %1$s, ardından %2$s/yıl. İstediğiniz zaman iptal edin.</string>
     <string name="plan_terms_yearly_billed_today">Bugün ve sonrasında her yıl %1$s faturalandırılır. İstediğiniz zaman iptal edin.</string>
     <string name="plan_unanswered">Yanıtlanmadı</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">Koltuk kaldır</string>
     <string name="team_seats_renewal">%1$s tarihinden itibaren planla birlikte ücretlendirilir.</string>
     <string name="team_seats_stay">Kaldırılan koltuklar %1$s tarihine kadar kalır. Para iadesi yapılmaz.</string>
+    <string name="team_seats_storage_less">%1$s tarihinden itibaren %2$s depolama dahildir. Daha fazlası saklanıyorsa gerisi işlem kredilerinden ödenir. Kredi yoksa yeni posta ve dosyalar kabul edilmez.</string>
     <string name="team_seats_title">Koltuklar</string>
     <string name="team_seats_too_few">Gereken en az koltuk: %1$d</string>
     <string name="team_seats_too_many">Bir planda bu kadar koltuk olamaz.</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">Bunu imzaladınız. Yeterli sayıda başka yönetici de imzalayınca geçerli olur.</string>
     <string name="team_standing">Bu ağ artık bir ekip. Kişilerini ve ayarlarını görmek için yeniden oturum açın.</string>
     <string name="team_storage_first">Bir takımın ayarları, e-postaları, oturumları ve dosyaları URnetwork’te durur. Sizinkiler şu anda kendi cihazlarınızda. Önce ayarlarınız taşınır ve ulaşmadan hiçbir şey ödemezsiniz.</string>
+    <string name="team_storage_included">Dahil olan depolama: %1$s</string>
     <string name="team_switch_effect">Bu işlem, bu cihazda %1$s oturumunuzu kapatır. Geri geçebilirsiniz.</string>
     <string name="team_sync">Dizin eşitleme</string>
     <string name="team_sync_new_token">Yeni belirteç oluştur</string>

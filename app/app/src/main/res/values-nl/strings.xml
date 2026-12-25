@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">Elk abonnement bevat IP-routering, TLS-edge, eigen domeinen, mail en gekoppelde omgevingen.</string>
     <string name="compute_tier_suggest">Laat je mail altijd draaien en gebruik grotere modellen</string>
     <string name="compute_tier_switch">Bij de wissel worden %1$s tokens geschreven voor %2$s. De huidige cache lezen kost %3$s. Tot nu toe in cache · %4$s</string>
-    <string name="compute_tier_team">Team deelt tegoed voor mail, opslag en zoeken en betaalt naar gebruik.</string>
+    <string name="compute_tier_team">Team deelt tegoed voor mail, zoeken en opslag boven wat inbegrepen is, en betaalt naar gebruik.</string>
     <string name="compute_tier_why">Externe modellen en je mailenclave hebben rekenkracht nodig.</string>
     <string name="compute_window_all">Altijd</string>
     <string name="compute_window_days">%1$s – %2$s, UTC-dagen</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">Je verzoek</string>
     <string name="plan_simultaneous">%1$d tegelijk actief</string>
     <string name="plan_steer">Bijsturen</string>
+    <string name="plan_storage_beyond">Wat daarboven komt, wordt betaald met rekencredits.</string>
+    <string name="plan_storage_included">%1$s opslag bij URnetwork</string>
+    <string name="plan_storage_pro">%1$s opslag bij URnetwork, zodra je die van jou daarheen verplaatst. Op je eigen apparaten is opslag gratis en onbeperkt.</string>
+    <string name="plan_storage_seat">%1$s opslag bij URnetwork voor elke plaats, gedeeld door het team</string>
     <string name="plan_terms_first_year_price">%1$s voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wordt vandaag in rekening gebracht, daarna elk jaar. Altijd opzegbaar.</string>
     <string name="plan_unanswered">Onbeantwoord</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">Plaatsen verwijderen</string>
     <string name="team_seats_renewal">Vanaf %1$s worden ze met het abonnement in rekening gebracht.</string>
     <string name="team_seats_stay">Verwijderde plaatsen blijven tot %1$s. Je krijgt niets terug.</string>
+    <string name="team_seats_storage_less">Vanaf %1$s is %2$s opslag inbegrepen. Is er meer opgeslagen, dan wordt de rest betaald met rekencredits. Zonder credits worden nieuwe mail en bestanden niet aangenomen.</string>
     <string name="team_seats_title">Plaatsen</string>
     <string name="team_seats_too_few">Minste aantal plaatsen: %1$d</string>
     <string name="team_seats_too_many">Zoveel plaatsen kan een abonnement niet hebben.</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">Je hebt ondertekend. Het geldt zodra genoeg andere beheerders ook hebben ondertekend.</string>
     <string name="team_standing">Dit netwerk is nu een team. Meld je opnieuw aan om de mensen en instellingen te zien.</string>
     <string name="team_storage_first">Een team heeft zijn instellingen, mail, sessies en bestanden bij URnetwork. Die van jou staan nu op je eigen apparaten. Eerst worden je instellingen verplaatst, en je betaalt niets voordat ze zijn aangekomen.</string>
+    <string name="team_storage_included">Inbegrepen opslag: %1$s</string>
     <string name="team_switch_effect">Hiermee word je op dit apparaat afgemeld bij %1$s. Je kunt terugwisselen.</string>
     <string name="team_sync">Directorysynchronisatie</string>
     <string name="team_sync_new_token">Nieuw token maken</string>

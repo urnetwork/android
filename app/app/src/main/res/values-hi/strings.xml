@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">हर प्लान में IP रूटिंग, TLS एज, कस्टम डोमेन, मेल और जुड़े परिवेश शामिल हैं।</string>
     <string name="compute_tier_suggest">मेल चौबीसों घंटे चलाएँ और बड़े मॉडल इस्तेमाल करें</string>
     <string name="compute_tier_switch">बदलने पर %1$s टोकन लिखने की लागत %2$s है। मौजूदा कैश पढ़ने की लागत %3$s है। अब तक कैश में · %4$s</string>
-    <string name="compute_tier_team">Team में मेल, स्टोरेज और खोज का बैलेंस साझा होता है और भुगतान इस्तेमाल के अनुसार होता है।</string>
+    <string name="compute_tier_team">Team में मेल, खोज और शामिल स्टोरेज से ज़्यादा स्टोरेज का बैलेंस साझा होता है और भुगतान इस्तेमाल के अनुसार होता है।</string>
     <string name="compute_tier_why">रिमोट मॉडल और मेल एन्क्लेव को कंप्यूट की ज़रूरत है।</string>
     <string name="compute_window_all">अब तक</string>
     <string name="compute_window_days">%1$s – %2$s, UTC दिन</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">आपका अनुरोध</string>
     <string name="plan_simultaneous">%1$d एक साथ चल रहे हैं</string>
     <string name="plan_steer">निर्देश दें</string>
+    <string name="plan_storage_beyond">इससे ज़्यादा का भुगतान कंप्यूट क्रेडिट से होता है।</string>
+    <string name="plan_storage_included">URnetwork के पास %1$s स्टोरेज</string>
+    <string name="plan_storage_pro">URnetwork के पास %1$s स्टोरेज, जब आप अपना स्टोरेज वहाँ ले जाएँ। आपके अपने डिवाइस पर यह मुफ़्त है और इसकी कोई सीमा नहीं है।</string>
+    <string name="plan_storage_seat">हर सीट के लिए URnetwork के पास %1$s स्टोरेज, जिसे पूरी टीम साझा करती है</string>
     <string name="plan_terms_first_year_price">पहले साल के लिए %1$s, फिर %2$s/साल। कभी भी रद्द करें।</string>
     <string name="plan_terms_yearly_billed_today">आज %1$s का बिल, फिर हर साल। कभी भी रद्द करें।</string>
     <string name="plan_unanswered">जवाब नहीं मिला</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">सीटें हटाएँ</string>
     <string name="team_seats_renewal">%1$s से इनका शुल्क प्लान के साथ लिया जाएगा।</string>
     <string name="team_seats_stay">हटाई गई सीटें %1$s तक रहती हैं। कोई पैसा वापस नहीं होता।</string>
+    <string name="team_seats_storage_less">%1$s से %2$s स्टोरेज शामिल है। इससे ज़्यादा सहेजा हो, तो बाकी का भुगतान कंप्यूट क्रेडिट से होता है। क्रेडिट न होने पर नई मेल और फ़ाइलें स्वीकार नहीं होतीं।</string>
     <string name="team_seats_title">सीटें</string>
     <string name="team_seats_too_few">कम से कम इतनी सीटें चाहिए: %1$d</string>
     <string name="team_seats_too_many">एक प्लान में इतनी सीटें नहीं हो सकतीं।</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">आपने इस पर हस्ताक्षर कर दिए। काफ़ी दूसरे व्यवस्थापकों के हस्ताक्षर होने पर यह लागू होगा।</string>
     <string name="team_standing">यह नेटवर्क अब एक टीम है। इसके लोग और सेटिंग्स देखने के लिए फिर से साइन इन करें।</string>
     <string name="team_storage_first">टीम की सेटिंग, मेल, सत्र और फ़ाइलें URnetwork के पास रहती हैं। आपकी अभी आपके अपने डिवाइस पर हैं। पहले आपकी सेटिंग ले जाई जाती हैं, और उनके पहुँचने से पहले आपको कुछ नहीं देना है।</string>
+    <string name="team_storage_included">शामिल स्टोरेज: %1$s</string>
     <string name="team_switch_effect">इससे आप इस डिवाइस पर %1$s से साइन आउट हो जाएँगे। आप वापस बदल सकते हैं।</string>
     <string name="team_sync">डायरेक्टरी सिंक</string>
     <string name="team_sync_new_token">नया टोकन बनाएँ</string>

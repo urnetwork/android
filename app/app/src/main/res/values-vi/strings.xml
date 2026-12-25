@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">Mọi gói đều có định tuyến IP, biên TLS, tên miền riêng, thư và môi trường kết nối.</string>
     <string name="compute_tier_suggest">Chạy thư suốt ngày đêm và dùng mô hình lớn hơn</string>
     <string name="compute_tier_switch">Khi đổi, ghi %1$s token tốn %2$s. Đọc bộ nhớ đệm hiện tại tốn %3$s. Đã lưu đệm · %4$s</string>
-    <string name="compute_tier_team">Team dùng chung số dư cho thư, lưu trữ và tìm kiếm, trả theo mức sử dụng.</string>
+    <string name="compute_tier_team">Team dùng chung số dư cho thư, tìm kiếm và phần lưu trữ vượt mức đi kèm, trả theo mức sử dụng.</string>
     <string name="compute_tier_why">Mô hình từ xa và vùng bảo mật thư cần tài nguyên điện toán.</string>
     <string name="compute_window_all">Từ trước đến nay</string>
     <string name="compute_window_days">%1$s – %2$s, theo ngày UTC</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">Yêu cầu của bạn</string>
     <string name="plan_simultaneous">%1$d đang chạy cùng lúc</string>
     <string name="plan_steer">Hướng dẫn</string>
+    <string name="plan_storage_beyond">Phần vượt quá được trả bằng tín dụng điện toán.</string>
+    <string name="plan_storage_included">%1$s lưu trữ ở URnetwork</string>
+    <string name="plan_storage_pro">%1$s lưu trữ ở URnetwork, sau khi bạn chuyển dữ liệu của mình đến đó. Trên thiết bị của chính bạn, lưu trữ miễn phí và không giới hạn.</string>
+    <string name="plan_storage_seat">%1$s lưu trữ ở URnetwork cho mỗi chỗ, cả nhóm dùng chung</string>
     <string name="plan_terms_first_year_price">%1$s cho năm đầu tiên, sau đó %2$s/năm. Hủy bất cứ lúc nào.</string>
     <string name="plan_terms_yearly_billed_today">%1$s được tính phí hôm nay, sau đó mỗi năm. Hủy bất cứ lúc nào.</string>
     <string name="plan_unanswered">Chưa trả lời</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">Bớt chỗ</string>
     <string name="team_seats_renewal">Từ %1$s, chúng được tính phí cùng gói.</string>
     <string name="team_seats_stay">Các chỗ đã bớt vẫn còn đến %1$s. Không hoàn tiền.</string>
+    <string name="team_seats_storage_less">Từ %1$s, gói bao gồm %2$s lưu trữ. Nếu đang lưu nhiều hơn, phần còn lại được trả bằng tín dụng điện toán. Khi không có tín dụng, thư và tệp mới sẽ không được nhận.</string>
     <string name="team_seats_title">Chỗ</string>
     <string name="team_seats_too_few">Số chỗ tối thiểu: %1$d</string>
     <string name="team_seats_too_many">Một gói không thể có nhiều chỗ như vậy.</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">Bạn đã ký. Thay đổi có hiệu lực khi đủ quản trị viên khác cũng ký.</string>
     <string name="team_standing">Mạng này giờ là một nhóm. Hãy đăng nhập lại để xem thành viên và cài đặt.</string>
     <string name="team_storage_first">Một nhóm giữ cài đặt, thư, phiên và tệp ở URnetwork. Của bạn hiện nằm trên thiết bị của chính bạn. Cài đặt của bạn được chuyển trước, và bạn không trả gì trước khi chúng đến nơi.</string>
+    <string name="team_storage_included">Lưu trữ đi kèm: %1$s</string>
     <string name="team_switch_effect">Thao tác này sẽ đăng xuất bạn khỏi %1$s trên thiết bị này. Bạn có thể chuyển lại.</string>
     <string name="team_sync">Đồng bộ danh bạ</string>
     <string name="team_sync_new_token">Tạo mã thông báo mới</string>

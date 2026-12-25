@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">全プランに IP ルーティング、TLS エッジ、独自ドメイン、メール、接続された実行環境が含まれます。</string>
     <string name="compute_tier_suggest">メールを常時稼働し、より大きなモデルを使う</string>
     <string name="compute_tier_switch">切り替えると %1$s トークンの書き込みに %2$s かかります。現在のキャッシュの読み取りは %3$s です。キャッシュ済み · %4$s</string>
-    <string name="compute_tier_team">Team はメール、保存、検索の残高を共有し、利用分を支払います。</string>
+    <string name="compute_tier_team">Team はメール、検索、含まれる量を超えるストレージの残高を共有し、利用分を支払います。</string>
     <string name="compute_tier_why">リモートモデルとメール用エンクレーブには計算リソースが必要です。</string>
     <string name="compute_window_all">全期間</string>
     <string name="compute_window_days">%1$s～%2$s（UTC の日付）</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">あなたの依頼</string>
     <string name="plan_simultaneous">%1$d 件を同時に実行中</string>
     <string name="plan_steer">指示を送る</string>
+    <string name="plan_storage_beyond">これを超えた分は、コンピューティングクレジットから支払われます。</string>
+    <string name="plan_storage_included">URnetwork のストレージ %1$s</string>
+    <string name="plan_storage_pro">ストレージを URnetwork に移動すると %1$s まで使えます。あなた自身のデバイスにある間は無料で、上限はありません。</string>
+    <string name="plan_storage_seat">1 席につき URnetwork のストレージ %1$s（チームで共有）</string>
     <string name="plan_terms_first_year_price">最初の 1 年は %1$s、その後は %2$s/年。いつでもキャンセルできます。</string>
     <string name="plan_terms_yearly_billed_today">本日 %1$s を請求し、以降は毎年請求します。いつでもキャンセルできます。</string>
     <string name="plan_unanswered">未回答</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">席を減らす</string>
     <string name="team_seats_renewal">%1$s からはプランと一緒に請求されます。</string>
     <string name="team_seats_stay">減らした席は %1$s まで使えます。返金はありません。</string>
+    <string name="team_seats_storage_less">%1$s から、含まれるストレージは %2$s になります。それより多く保存している場合、超えた分はコンピューティングクレジットから支払われます。クレジットがないと、新しいメールとファイルは受け付けられません。</string>
     <string name="team_seats_title">席</string>
     <string name="team_seats_too_few">必要な最少の席数: %1$d</string>
     <string name="team_seats_too_many">1つのプランの上限を超える席数です。</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">署名しました。必要な数の他の管理者も署名すると有効になります。</string>
     <string name="team_standing">このネットワークはチームになりました。メンバーと設定を見るには、もう一度サインインしてください。</string>
     <string name="team_storage_first">チームの設定、メール、セッション、ファイルは URnetwork に置かれます。あなたのものは今、あなた自身のデバイスにあります。まず設定を移動し、届くまで支払いは発生しません。</string>
+    <string name="team_storage_included">含まれるストレージ: %1$s</string>
     <string name="team_switch_effect">このデバイスで %1$s からサインアウトします。後で切り替えて戻せます。</string>
     <string name="team_sync">ディレクトリ同期</string>
     <string name="team_sync_new_token">新しいトークンを作成</string>

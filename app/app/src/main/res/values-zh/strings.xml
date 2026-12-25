@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">所有套餐均包含 IP 路由、TLS 边缘、自定义域名、邮件和已连接的运行环境。</string>
     <string name="compute_tier_suggest">全天运行邮件服务并使用更大的模型</string>
     <string name="compute_tier_switch">切换后写入 %1$s 个词元需要 %2$s。读取当前缓存需要 %3$s。已缓存 · %4$s</string>
-    <string name="compute_tier_team">Team 共享邮件、存储和搜索余额，按用量付费。</string>
+    <string name="compute_tier_team">Team 共享邮件、搜索以及超出包含量的存储余额，按用量付费。</string>
     <string name="compute_tier_why">远程模型和邮件安全区需要计算资源。</string>
     <string name="compute_window_all">全部时间</string>
     <string name="compute_window_days">%1$s – %2$s（UTC 日期）</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">你的请求</string>
     <string name="plan_simultaneous">%1$d 项同时运行</string>
     <string name="plan_steer">发送指示</string>
+    <string name="plan_storage_beyond">超出部分从计算点数中支付。</string>
+    <string name="plan_storage_included">%1$s URnetwork 存储空间</string>
+    <string name="plan_storage_pro">将你的存储移到 URnetwork 后，可使用 %1$s 存储空间。放在你自己的设备上则免费，且没有上限。</string>
+    <string name="plan_storage_seat">每个席位 %1$s URnetwork 存储空间，由团队共用</string>
     <string name="plan_terms_first_year_price">首年 %1$s，之后 %2$s/年。可随时取消。</string>
     <string name="plan_terms_yearly_billed_today">今天收取 %1$s，之后每年收取。可随时取消。</string>
     <string name="plan_unanswered">未回答</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">减少席位</string>
     <string name="team_seats_renewal">从 %1$s 起与套餐一起收费。</string>
     <string name="team_seats_stay">减少的席位保留到 %1$s。不退款。</string>
+    <string name="team_seats_storage_less">自 %1$s 起，包含 %2$s 存储空间。如果存储的内容更多，其余部分从计算点数中支付。没有点数时，不再接收新的邮件和文件。</string>
     <string name="team_seats_title">席位</string>
     <string name="team_seats_too_few">最少需要的席位数：%1$d</string>
     <string name="team_seats_too_many">超过了一个套餐可拥有的席位数。</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">你已签名。等足够多的其他管理员也签名后生效。</string>
     <string name="team_standing">此网络现在是团队。请重新登录以查看其成员和设置。</string>
     <string name="team_storage_first">团队的设置、邮件、会话和文件都放在 URnetwork。你的目前在你自己的设备上。先移动你的设置，在它们到达之前，你无需支付任何费用。</string>
+    <string name="team_storage_included">包含的存储空间：%1$s</string>
     <string name="team_switch_effect">这会在此设备上退出 %1$s。你可以再切换回来。</string>
     <string name="team_sync">目录同步</string>
     <string name="team_sync_new_token">创建新令牌</string>

@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">Mipango yote inajumuisha uelekezaji wa IP, ukingo wa TLS, vikoa maalumu, barua na mazingira yaliyounganishwa.</string>
     <string name="compute_tier_suggest">Endesha barua saa zote na utumie modeli kubwa zaidi</string>
     <string name="compute_tier_switch">Kubadilisha huandika tokeni %1$s kwa %2$s. Kusoma akiba ya sasa hugharimu %3$s. Kwenye akiba hadi sasa · %4$s</string>
-    <string name="compute_tier_team">Team hushiriki salio la barua, hifadhi na utafutaji na kulipa kwa matumizi.</string>
+    <string name="compute_tier_team">Team hushiriki salio la barua, utafutaji na hifadhi inayozidi iliyojumuishwa, na kulipa kwa matumizi.</string>
     <string name="compute_tier_why">Modeli za mbali na mazingira salama ya barua yanahitaji ukokotoaji.</string>
     <string name="compute_window_all">Tangu mwanzo</string>
     <string name="compute_window_days">%1$s – %2$s, siku za UTC</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">Ombi lako</string>
     <string name="plan_simultaneous">%1$d zinafanyika kwa wakati mmoja</string>
     <string name="plan_steer">Elekeza</string>
+    <string name="plan_storage_beyond">Kinachozidi hapo hulipwa kwa vitengo vya ukokotoaji.</string>
+    <string name="plan_storage_included">Hifadhi ya %1$s kwa URnetwork</string>
+    <string name="plan_storage_pro">Hifadhi ya %1$s kwa URnetwork, ukishahamishia yako huko. Kwenye vifaa vyako mwenyewe ni bure na haina kikomo.</string>
+    <string name="plan_storage_seat">Hifadhi ya %1$s kwa URnetwork kwa kila nafasi, inayotumiwa na timu nzima</string>
     <string name="plan_terms_first_year_price">%1$s kwa mwaka wako wa kwanza, kisha %2$s/mwaka. Ghairi wakati wowote.</string>
     <string name="plan_terms_yearly_billed_today">%1$s inatozwa leo, kisha kila mwaka. Ghairi wakati wowote.</string>
     <string name="plan_unanswered">Halijajibiwa</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">Ondoa nafasi</string>
     <string name="team_seats_renewal">Kuanzia %1$s, zinatozwa pamoja na mpango.</string>
     <string name="team_seats_stay">Nafasi zilizoondolewa zinabaki hadi %1$s. Hakuna kinachorejeshwa.</string>
+    <string name="team_seats_storage_less">Kuanzia %1$s, hifadhi ya %2$s imejumuishwa. Ikiwa kilichohifadhiwa ni zaidi, kinachobaki hulipwa kwa vitengo vya ukokotoaji. Bila vitengo, barua pepe na faili mpya hazipokelewi.</string>
     <string name="team_seats_title">Nafasi</string>
     <string name="team_seats_too_few">Idadi ndogo zaidi ya nafasi: %1$d</string>
     <string name="team_seats_too_many">Mpango hauwezi kuwa na nafasi nyingi hivyo.</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">Umetia saini. Litaanza kufanya kazi wasimamizi wengine wa kutosha wakitia saini pia.</string>
     <string name="team_standing">Mtandao huu sasa ni timu. Ingia tena ili uone watu na mipangilio yake.</string>
     <string name="team_storage_first">Timu huweka mipangilio, barua pepe, vipindi na faili zake kwa URnetwork. Zako sasa ziko kwenye vifaa vyako mwenyewe. Mipangilio yako inahamishwa kwanza, na hulipi chochote kabla haijafika.</string>
+    <string name="team_storage_included">Hifadhi iliyojumuishwa: %1$s</string>
     <string name="team_switch_effect">Hii itakuondoa kwenye %1$s kwenye kifaa hiki. Unaweza kurudi.</string>
     <string name="team_sync">Usawazishaji wa saraka</string>
     <string name="team_sync_new_token">Tengeneza tokeni mpya</string>

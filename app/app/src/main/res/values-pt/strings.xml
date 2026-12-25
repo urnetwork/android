@@ -2400,7 +2400,7 @@
     <string name="compute_tier_shared">Todos os planos incluem encaminhamento IP, terminação TLS, domínios próprios, correio e ambientes ligados.</string>
     <string name="compute_tier_suggest">Manter o correio ativo 24 horas por dia e usar modelos maiores</string>
     <string name="compute_tier_switch">A mudança escreve %1$s tokens por %2$s. Ler a cache atual custa %3$s. Em cache até agora · %4$s</string>
-    <string name="compute_tier_team">O Team partilha saldo para correio, armazenamento e pesquisa e paga por utilização.</string>
+    <string name="compute_tier_team">O Team partilha saldo para correio, pesquisa e armazenamento além do incluído, e paga por utilização.</string>
     <string name="compute_tier_why">Os modelos remotos e o enclave de correio precisam de computação.</string>
     <string name="compute_window_all">Desde o início</string>
     <string name="compute_window_days">%1$s – %2$s, dias UTC</string>
@@ -4009,6 +4009,10 @@
     <string name="plan_request">O seu pedido</string>
     <string name="plan_simultaneous">%1$d em execução ao mesmo tempo</string>
     <string name="plan_steer">Orientar</string>
+    <string name="plan_storage_beyond">O que passar disso é pago com créditos de computação.</string>
+    <string name="plan_storage_included">%1$s de armazenamento na URnetwork</string>
+    <string name="plan_storage_pro">%1$s de armazenamento na URnetwork, depois de mover o seu para lá. Nos seus próprios dispositivos é gratuito e não tem limite.</string>
+    <string name="plan_storage_seat">%1$s de armazenamento na URnetwork por cada lugar, partilhado pela equipa</string>
     <string name="plan_terms_first_year_price">%1$s no primeiro ano, depois %2$s/ano. Cancele quando quiser.</string>
     <string name="plan_terms_yearly_billed_today">%1$s cobrados hoje, depois todo ano. Cancele quando quiser.</string>
     <string name="plan_unanswered">Sem resposta</string>
@@ -5885,6 +5889,7 @@
     <string name="team_seats_remove">Remover lugares</string>
     <string name="team_seats_renewal">A partir de %1$s, são cobrados com o plano.</string>
     <string name="team_seats_stay">Os lugares removidos ficam até %1$s. Nada é reembolsado.</string>
+    <string name="team_seats_storage_less">A partir de %1$s, estão incluídos %2$s de armazenamento. Se houver mais guardado, o resto é pago com créditos de computação. Sem créditos, não são aceites novos e-mails nem ficheiros.</string>
     <string name="team_seats_title">Lugares</string>
     <string name="team_seats_too_few">Mínimo de lugares necessário: %1$d</string>
     <string name="team_seats_too_many">Um plano não pode ter tantos lugares.</string>
@@ -5904,6 +5909,7 @@
     <string name="team_sign_waits">Assinou isto. Tem efeito quando outros administradores suficientes também tiverem assinado.</string>
     <string name="team_standing">Esta rede é agora uma equipa. Inicie sessão novamente para ver as pessoas e as definições.</string>
     <string name="team_storage_first">Uma equipa tem as suas definições, correio, sessões e ficheiros na URnetwork. Os seus estão agora nos seus próprios dispositivos. Primeiro são movidas as suas definições, e não paga nada antes de elas chegarem.</string>
+    <string name="team_storage_included">Armazenamento incluído: %1$s</string>
     <string name="team_switch_effect">Isto termina a sua sessão em %1$s neste dispositivo. Pode voltar a mudar.</string>
     <string name="team_sync">Sincronização do diretório</string>
     <string name="team_sync_new_token">Criar um novo token</string>
