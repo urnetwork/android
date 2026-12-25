@@ -483,7 +483,7 @@ private fun offerLines(move: Move, pro: Boolean): List<String> {
             time == null -> stringResource(if (pro) R.string.storage_move_offer_files_pro else R.string.storage_move_offer_files)
             else -> stringResource(if (pro) R.string.storage_move_offer_files_time_pro else R.string.storage_move_offer_files_time, time)
         },
-        stringResource(if (move.keepOpen) R.string.storage_move_offer_keep_open else R.string.storage_move_offer_keep_on),
+        if (move.keepOpen) stringResource(R.string.storage_move_offer_keep_open) else null,
         if (pro || included == null) null else stringResource(R.string.storage_move_offer_included, included),
         if (move.monthNanoUsd <= 0L) null else {
             stringResource(R.string.storage_move_offer_cost, kitMoney(move.monthNanoUsd, KitMoney.Price, LocalConfiguration.current.locales[0]))
