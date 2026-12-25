@@ -403,6 +403,10 @@ class BurnerScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun rules() = window("burner-rules-compact") { Rules(null) }
 
+    // off: the lists it would leave, and those it left before
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun rulesOff() = window("burner-rules-off-compact") { Rules(null, on = false) }
+
     // what the rule would leave, before it is turned on
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun rulePreview() = window("burner-rule-preview-compact") {
@@ -418,12 +422,12 @@ class BurnerScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Rules(preview: MailRulePreviewUi?) = RulesFrame(
+    private fun Rules(preview: MailRulePreviewUi?, on: Boolean = preview == null) = RulesFrame(
         RulesUi(
             shown,
             listOf(
                 MailRuleUi(
-                    Sdk.SidecarMailRuleUnopenedLists, on = preview == null, canTurnOn = true, canTurnOff = true, doneCount = 14, todayCount = 3, lastRunMillis = AT,
+                    Sdk.SidecarMailRuleUnopenedLists, on = on, canTurnOn = true, canTurnOff = true, doneCount = 14, todayCount = 3, lastRunMillis = AT,
                     messageMinCount = 5, windowDays = 60, dayMaxCount = 10,
                 ),
             ),

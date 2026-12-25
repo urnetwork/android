@@ -4,8 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
@@ -143,8 +146,7 @@ private fun KitColumnScope.rule(rule: MailRuleUi, actions: RulesActions, open: (
         val title = stringResource(name)
         KitRow(
             title = title,
-            supporting = if (rule.doneCount == 0) null else kitFacts(
-                pluralStringResource(R.plurals.burner_rule_done, rule.doneCount, rule.doneCount),
+            supporting = if (!rule.on) null else kitFacts(
                 if (rule.todayCount == 0) null else pluralStringResource(R.plurals.burner_rule_today, rule.todayCount, rule.todayCount),
                 if (rule.lastRunMillis == 0L) null else stringResource(R.string.burner_rule_last_run, pageTime(rule.lastRunMillis)),
             ),
@@ -152,9 +154,18 @@ private fun KitColumnScope.rule(rule: MailRuleUi, actions: RulesActions, open: (
             end = if (rule.working) KitEnd.Busy(title) else KitEnd.Switch(rule.on) { if (it) actions.preview(rule.id) else actions.turnOff(rule.id) },
             enabled = if (rule.on) rule.canTurnOff else rule.canTurnOn,
         )
-        if (0 < rule.doneCount) {
+        // what it would leave now, as the switch shows it before it is turned on
+        if (!rule.on && rule.canTurnOn) {
             KitRow(
                 title = stringResource(R.string.burner_rule_see_lists),
+                end = KitEnd.Go(),
+                enabled = !rule.working,
+                onClick = { actions.preview(rule.id) },
+            )
+        }
+        if (0 < rule.doneCount) {
+            KitRow(
+                title = pluralStringResource(R.plurals.burner_rule_done, rule.doneCount, rule.doneCount),
                 end = KitEnd.Go(),
                 onClick = { open(BurnerRoute.Blocked(Sdk.SidecarMailBlockedFilterRule)) },
             )
@@ -195,6 +206,7 @@ private fun RulePreview(preview: MailRulePreviewUi, errorId: String, host: Sidec
     }
     val today = if (preview.todayCount == 0) null else pluralStringResource(R.plurals.burner_rule_today, preview.todayCount, preview.todayCount)
     val after = stringResource(R.string.burner_rule_after)
+    val leave = stringResource(R.string.burner_rule_leave)
     KitScreen(
         title = stringResource(R.string.burner_rule_preview_title),
         onBack = actions::cancelPreview,
@@ -228,6 +240,8 @@ private fun RulePreview(preview: MailRulePreviewUi, errorId: String, host: Sidec
                         ).joinToString("\n"),
                         end = KitEnd.Switch(list.leave) { actions.leave(list.key, it) },
                         enabled = !preview.working,
+                        // what its switch does, to a screen reader: the title is the list's
+                        modifier = Modifier.semantics { onClick(leave, null) },
                     )
                 }
                 more(preview.more, words.failed, onMore = actions::more)
