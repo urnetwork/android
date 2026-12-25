@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">レビュアー %1$s</string>
     <string name="templates_runs">測定した実行数</string>
     <string name="templates_signed">URnetwork 提供、このリリースと一緒に署名済み</string>
+    <string name="templates_skill_reworded">スキルあり（別の表現）</string>
     <string name="templates_skill_wordings">スキルありとなし</string>
     <string name="templates_spread">表現によるばらつき</string>
     <string name="templates_tasks">タスク</string>

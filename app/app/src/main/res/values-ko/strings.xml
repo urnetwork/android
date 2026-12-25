@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">검토자 %1$s</string>
     <string name="templates_runs">측정한 실행 수</string>
     <string name="templates_signed">URnetwork 제공, 이 릴리스와 함께 서명됨</string>
+    <string name="templates_skill_reworded">스킬 있음(다른 표현)</string>
     <string name="templates_skill_wordings">스킬 있을 때와 없을 때</string>
     <string name="templates_spread">표현별 편차</string>
     <string name="templates_tasks">작업</string>

@@ -6019,6 +6019,7 @@
     <string name="templates_runner_reviewer">ผู้ตรวจสอบ %1$s</string>
     <string name="templates_runs">จำนวนการทำงานที่วัด</string>
     <string name="templates_signed">จาก URnetwork ลงนามพร้อมรุ่นนี้</string>
+    <string name="templates_skill_reworded">เมื่อมีทักษะ ในถ้อยคำอื่น</string>
     <string name="templates_skill_wordings">เมื่อมีและไม่มีทักษะ</string>
     <string name="templates_spread">ความแตกต่างของถ้อยคำ</string>
     <string name="templates_tasks">งาน</string>

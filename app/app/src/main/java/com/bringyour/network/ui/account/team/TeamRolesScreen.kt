@@ -4,18 +4,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
@@ -26,13 +21,13 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
@@ -209,7 +204,7 @@ internal fun TeamRolesFrame(ui: TeamRolesUi?, host: SidecarHostState, actions: T
             groupTitle = { headings.getValue(it) },
             head = {
                 if (ui?.showSearch == true) {
-                    block("search") { TeamSearch(ui.query, stringResource(R.string.team_roles_search), actions::search) }
+                    block("search") { KitListSearch(ui.query, stringResource(R.string.team_roles_search), actions::search) }
                 }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 7) {
                     if (ui == null) return@read
@@ -261,21 +256,6 @@ private fun TeamAddresses(addresses: TeamAddressesUi) {
         end = KitEnd.Value(pageAddress(addresses.block)),
     )
     KitRow(title = stringResource(R.string.team_roles_block_services), end = KitEnd.Value(pageAddress(addresses.services)))
-}
-
-/** A field over a large list. What stands in it is the person's: a controller that opened since, with no [query], hears it again. */
-@Composable
-internal fun TeamSearch(query: String, label: String, onSearch: (String) -> Unit) {
-    var text by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query)) }
-    LaunchedEffect(query) { if (query.isEmpty() && text.text.isNotEmpty()) onSearch(text.text) }
-    KitSearch(
-        value = text,
-        onChange = {
-            text = it
-            onSearch(it.text)
-        },
-        label = label,
-    )
 }
 
 /**
@@ -433,7 +413,7 @@ private fun KitColumnScope.role(
         }
     }
     if (ui.showHolderSearch) {
-        block("holders:search") { TeamSearch(ui.holderQuery, stringResource(R.string.team_people_search), actions::searchHolders) }
+        block("holders:search") { KitListSearch(ui.holderQuery, stringResource(R.string.team_people_search), actions::searchHolders) }
     }
     if (ui.holders.rows.isEmpty()) {
         block("holders:none") { KitMessage(if (ui.holderQuery.isEmpty()) words.noHolders else words.noMatch, inCard = true) }

@@ -235,8 +235,8 @@ private fun KitColumnScope.report(report: ResultReport, text: ResultsText) {
                 score,
                 when {
                     i == 0 -> stringResource(if (report.skill.isEmpty()) R.string.templates_without_rule else R.string.templates_without_skill)
-                    // a skill's text is its whole file: only its other wordings, which have no name, say theirs
-                    i == 1 && report.skill.isNotEmpty() -> stringResource(R.string.templates_with_skill)
+                    // a skill's text is its whole file, so a skill's runs are named: as it is written, then in other words
+                    report.skill.isNotEmpty() -> stringResource(if (i == 1) R.string.templates_with_skill else R.string.templates_skill_reworded)
                     else -> untrusted(score.text)
                 },
                 alwaysRead = i == 1 && report.alwaysRead,

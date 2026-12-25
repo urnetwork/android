@@ -11,6 +11,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.MainApplication
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitHolder
@@ -132,6 +133,11 @@ internal class TeamViewModel @Inject constructor(
 
     override fun onCleared() {
         group?.close()
+    }
+
+    /** Sets up the Team's first device, which was refused for as long as nobody had bought the plan. */
+    fun setUpPaid() {
+        (hostState.value as? SidecarHostState.Unavailable)?.takeIf { it.teamUnpaid }?.retry?.invoke()
     }
 
     /** Leaves the page of a role that the controller which opened after a background doesn't hold. */

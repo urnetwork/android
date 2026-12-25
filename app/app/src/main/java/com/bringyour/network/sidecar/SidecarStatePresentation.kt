@@ -66,6 +66,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
         lineId = when (state.code) {
             SidecarHostState.UNAVAILABLE_NOT_PREVIEW -> R.string.sidecar_state_not_preview
             SidecarHostState.UNAVAILABLE_ENROLL_REFUSED -> R.string.sidecar_state_enroll_refused
+            SidecarHostState.UNAVAILABLE_TEAM_UNPAID -> R.string.sidecar_state_team_unpaid
             SidecarHostState.UNAVAILABLE_NO_CONNECTION -> R.string.sidecar_state_no_connection
             SidecarHostState.UNAVAILABLE_NO_ANSWER -> R.string.sidecar_state_no_answer
             SidecarHostState.UNAVAILABLE_KEYSTORE_FAILED -> R.string.sidecar_state_keystore_failed
@@ -74,6 +75,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
             SidecarHostState.UNAVAILABLE_OTHER_SIGN_IN -> R.string.sidecar_state_other_sign_in
             else -> R.string.sidecar_state_unavailable
         },
-        message = state.message,
+        // the line says all of what the server's own words would
+        message = if (state.teamUnpaid) "" else state.message,
     )
 }

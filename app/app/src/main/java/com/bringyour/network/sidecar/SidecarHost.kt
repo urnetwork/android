@@ -102,7 +102,9 @@ sealed interface SidecarHostState {
         val message: String = "",
         val retry: (() -> Unit)? = null,
         val signIn: SidecarSignInAct? = null,
-    ) : SidecarHostState
+    ) : SidecarHostState {
+        val teamUnpaid: Boolean get() = code == UNAVAILABLE_TEAM_UNPAID
+    }
 
     companion object {
         // the core's state names (the sdk's Sidecar.GetState)
@@ -130,6 +132,10 @@ sealed interface SidecarHostState {
 
         // an enrollment refused without a code the app knows (AN-28)
         const val UNAVAILABLE_ENROLL_REFUSED = "enroll_refused"
+
+        // this would be the first device of a Team whose plan nobody has bought
+        // yet, so nothing was set up. The purchase mends it
+        const val UNAVAILABLE_TEAM_UNPAID = "team_unpaid"
 
         // it isn't set up and the phone has no network: it goes on by itself
         // once there is one

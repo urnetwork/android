@@ -25,6 +25,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
@@ -185,7 +186,7 @@ internal fun TeamGroupFrame(ui: TeamGroupUi?, host: SidecarHostState, actions: T
                         return@read
                     }
                     reason?.let { note(it, key = "reason") }
-                    if (ui.showSearch) block("search") { TeamSearch(ui.query, search, actions::search) }
+                    if (ui.showSearch) block("search") { KitListSearch(ui.query, search, actions::search) }
                     if (ui.people.rows.isEmpty()) block("none") { KitMessage(none) }
                 }
             },
