@@ -127,6 +127,20 @@ class StorageJsonTest {
     }
 
     @Test
+    fun theHeldStoresFormatReachesItsHoldersPartAndIsOffWhereTheSdkLeavesItOut() {
+        val on = decodeStorageState(
+            """{"status": {"mode": "island", "holder_this": true, "format2": true, "format2_purge": true, "format2_drop": false}}""",
+        )
+        assertEquals(StorageFormat(on = true, purge = true, drop = false), on!!.status!!.format)
+        assertEquals(on.status!!.format, (storageDevicePart(on.status) as StorageDevicePart.Holder).format)
+        val dropping = decodeStorageState(
+            """{"status": {"mode": "network", "holder_this": true, "format2": true, "format2_drop": true}}""",
+        )
+        assertEquals(StorageFormat(on = true, purge = false, drop = true), dropping!!.status!!.format)
+        assertEquals(StorageFormat(), decodeStorageState(stateJson)!!.status!!.format)
+    }
+
+    @Test
     fun aModeThisAppDoesNotKnowKeepsTheStatusButNamesNoMode() {
         val state = decodeStorageState("""{"status": {"mode": "orbital", "holder": "fixture-store"}}""")
         assertNull(state!!.status!!.mode)

@@ -18,7 +18,7 @@ internal sealed interface StorageView {
 }
 
 /** What the person may change here (ST3, ST4). */
-internal enum class StorageAct { BACKUP, CAP, CACHE_CAP, PAIR }
+internal enum class StorageAct { BACKUP, CAP, CACHE_CAP, FORMAT, PAIR }
 
 /** Where one act stands: the screen holds at most one at a time. */
 internal sealed interface StorageStep {
@@ -120,6 +120,19 @@ internal class StorageScreenModel(
         val part = storageDevicePart((ui.view as? StorageView.Ready)?.state?.status)
         if (part !is StorageDevicePart.Cache) return
         send(StorageAct.CACHE_CAP) { target, answer -> target.setCacheCap(byteCount, answer) }
+    }
+
+    /**
+     * The format of the store this device holds (ST4), changed from [shown],
+     * the one the person read and was asked about: a change made elsewhere
+     * since then would be undone by a choice that says the whole format, so
+     * nothing is sent. No deletion stands without the format.
+     */
+    fun setFormat(shown: StorageFormat, next: StorageFormat) {
+        val part = storageDevicePart((ui.view as? StorageView.Ready)?.state?.status)
+        if (part !is StorageDevicePart.Holder || part.format != shown || next == shown) return
+        if (!next.on && (next.purge || next.drop)) return
+        send(StorageAct.FORMAT) { target, answer -> target.setFormat(next, answer) }
     }
 
     /** Only an explicit UI action can reach the pairing methods. */

@@ -61,11 +61,12 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 /**
  * Account › Storage (ST3): where the network's data lives, the quiet sync
  * status (ST2), "Storage full" (ST2), this device's part with its cap or its
- * cache (ST4), and a phone island's backup switch (Q-UI-72), over the sdk's
- * Storage(); a controller that answers Coming draws the area's coming state.
+ * cache and the held store's format (ST4, StorageCapCard.kt), and a phone
+ * island's backup switch (Q-UI-72), over the sdk's Storage(); a controller
+ * that answers Coming draws the area's coming state.
  * Island holders can open Paired devices (ST18). Future work includes
  * Export (ST5), Import (ST16), Keep offline, a grace's days and
- * Move now (ST14), an enclave's countdown (ST17) and the cap editor (ST4).
+ * Move now (ST14), and an enclave's countdown (ST17).
  */
 @Composable
 internal fun StorageScreen(
@@ -98,6 +99,9 @@ internal fun StorageScreen(
             dismissRefusal = model::dismissRefusal,
             retry = model::retry,
             pair = { showPairing = true },
+            setCap = model::setCap,
+            setCacheCap = model::setCacheCap,
+            setFormat = model::setFormat,
         ),
         onBack = onBack,
     )
@@ -109,6 +113,9 @@ internal class StorageActions(
     val dismissRefusal: () -> Unit = {},
     val retry: () -> Unit = {},
     val pair: () -> Unit = {},
+    val setCap: (Long) -> Unit = {},
+    val setCacheCap: (Long) -> Unit = {},
+    val setFormat: (StorageFormat, StorageFormat) -> Unit = { _, _ -> },
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -165,7 +172,12 @@ private fun StorageContent(
                 is StorageView.Ready -> {
                     item { StorageWhereCard(view.state) }
                     item { com.bringyour.network.ui.bot.balance.ComputePlanSummary(storageOnly = true) }
-                    storageDevicePart(view.state.status)?.let { part -> item { StorageDevicePartCard(part) } }
+                    storageDevicePart(view.state.status)?.let { part ->
+                        item { StorageDevicePartCard(part, ui.step, actions) }
+                        if (part is StorageDevicePart.Holder) {
+                            item { StorageFormatCard(part.format, ui.step, actions.setFormat) }
+                        }
+                    }
                     if (view.state.offersPairing()) {
                         item {
                             Button(
@@ -304,7 +316,7 @@ private fun StorageWhereCard(state: StorageState) {
 }
 
 @Composable
-private fun StorageDevicePartCard(part: StorageDevicePart) {
+private fun StorageDevicePartCard(part: StorageDevicePart, step: StorageStep?, actions: StorageActions) {
     StorageCard {
         when (part) {
             is StorageDevicePart.Holder -> Text(
@@ -332,6 +344,7 @@ private fun StorageDevicePartCard(part: StorageDevicePart) {
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
+        StorageCapEditor(part, step, actions.setCap, actions.setCacheCap)
     }
 }
 

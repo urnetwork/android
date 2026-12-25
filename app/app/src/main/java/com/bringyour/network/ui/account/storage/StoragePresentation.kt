@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.account.storage
 
 import com.bringyour.network.ui.shell.MigrationBar
+import java.math.BigDecimal
+import java.math.RoundingMode
 
 /*
  * Pure functions from the storage as read to what ST1 to ST4 draw. Each
@@ -86,13 +88,14 @@ internal fun storageWhere(status: StorageStatus?): StorageWhere? {
 
 /** ST3's "this device's part" and ST4's cap it offers. */
 internal sealed interface StorageDevicePart {
-    // this device holds the store: its size, its cap (0 none), the disk's room, and whether it is full
+    // this device holds the store: its size, its cap (0 none), the disk's room, whether it is full, and its format
     data class Holder(
         val storeByteCount: Long,
         val capByteCount: Long,
         val diskByteCount: Long,
         val diskFreeByteCount: Long,
         val full: Boolean,
+        val format: StorageFormat = StorageFormat(),
     ) : StorageDevicePart
 
     // another device holds it: this device's cache and the cache's cap (0 none), Community only
@@ -115,6 +118,7 @@ internal fun storageDevicePart(status: StorageStatus?): StorageDevicePart? {
                 diskByteCount = status.diskByteCount,
                 diskFreeByteCount = status.diskFreeByteCount,
                 full = status.full,
+                format = status.format,
             )
         } else if (status.mode == StorageMode.NETWORK) {
             StorageDevicePart.Cache(status.cacheByteCount, status.cacheCapByteCount)
@@ -123,6 +127,51 @@ internal fun storageDevicePart(status: StorageStatus?): StorageDevicePart? {
             null
         }
     }
+}
+
+// the unit a cap is typed in, the one the screen's own sizes are drawn in (Formatter's GB)
+private val STORAGE_CAP_UNIT_BYTE_COUNT = BigDecimal(1_000_000_000)
+
+/** A cap as the editor's field first shows it, exact, so a cap saved untouched stays what it was. */
+internal fun storageCapText(byteCount: Long): String =
+    if (byteCount <= 0) "" else BigDecimal(byteCount).divide(STORAGE_CAP_UNIT_BYTE_COUNT).stripTrailingZeros().toPlainString()
+
+/**
+ * The bytes of a cap typed in GB, in any script's digits, with a point or a
+ * comma for its fraction; null for what is no size above zero, so nothing is
+ * sent. 0 is never the answer: it would mean no cap, which is a choice of its
+ * own.
+ */
+internal fun storageCapBytes(text: String): Long? {
+    val plain = StringBuilder()
+    for (character in text.trim()) {
+        when {
+            character.isDigit() -> plain.append(Character.digit(character, 10))
+            character == '.' || character == ',' || character == '\u066B' -> plain.append('.')
+            else -> return null
+        }
+    }
+    val size = plain.toString().toBigDecimalOrNull() ?: return null
+    val byteCount = size.multiply(STORAGE_CAP_UNIT_BYTE_COUNT).setScale(0, RoundingMode.DOWN)
+    if (byteCount < BigDecimal.ONE || byteCount > BigDecimal(Long.MAX_VALUE)) return null
+    return byteCount.toLong()
+}
+
+/** What the person is asked before a change of the format is sent (ST4). */
+internal enum class StorageFormatQuestion { ON, OFF, PURGE, DROP }
+
+/**
+ * The question a change of the format from [shown] to [next] asks first: what
+ * turning it on or off does, and of a deletion that it is for good. Null where
+ * nothing is to be asked: no change, or a deletion turned off, which only
+ * keeps more. One switch moves at a time, so one question is enough.
+ */
+internal fun storageFormatQuestion(shown: StorageFormat, next: StorageFormat): StorageFormatQuestion? = when {
+    next.on && !shown.on -> StorageFormatQuestion.ON
+    !next.on && shown.on -> StorageFormatQuestion.OFF
+    next.purge && !shown.purge -> StorageFormatQuestion.PURGE
+    next.drop && !shown.drop -> StorageFormatQuestion.DROP
+    else -> null
 }
 
 /**

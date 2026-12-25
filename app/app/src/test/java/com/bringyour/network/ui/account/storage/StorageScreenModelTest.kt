@@ -45,6 +45,11 @@ class StorageScreenModelTest {
             acts.addLast(answer)
         }
 
+        override fun setFormat(format: StorageFormat, answer: (StorageAnswer) -> Unit) {
+            calls += "format:${format.on}:${format.purge}:${format.drop}"
+            acts.addLast(answer)
+        }
+
         override fun pair(action: StoragePairAction, current: () -> Boolean, answer: (StorageAnswer) -> Unit) {
             currentPair = current
             comparisons += action
@@ -117,6 +122,9 @@ class StorageScreenModelTest {
         assertNull(model.ui.step)
         var answered: StorageAnswer? = null
         coming.setBackup(true) { answered = it }
+        assertEquals(StorageAnswer.Refused(STORAGE_NOT_BUILT, ""), answered)
+        answered = null
+        coming.setFormat(StorageFormat(on = true)) { answered = it }
         assertEquals(StorageAnswer.Refused(STORAGE_NOT_BUILT, ""), answered)
     }
 
@@ -241,6 +249,46 @@ class StorageScreenModelTest {
         fresh.calls.clear()
         model.setBackup(false)
         assertTrue(fresh.calls.isEmpty())
+    }
+
+    @Test
+    fun theFormatIsTheHoldersAndSaysTheWholeChoiceFromTheOneThePersonRead() {
+        val off = StorageFormat()
+        val on = StorageFormat(on = true)
+        val purging = StorageFormat(on = true, purge = true)
+        showing(cached)
+        storage.calls.clear()
+        // another device holds this store
+        model.setFormat(off, on)
+        assertTrue(storage.calls.isEmpty())
+
+        val holder = FakeStorage()
+        model.setTarget(holder)
+        holder.answerRead(StorageRead.Ready(island))
+        drain()
+        holder.calls.clear()
+        // no change, a deletion without the format, and a choice made over a format that no longer stands
+        model.setFormat(off, off)
+        model.setFormat(off, StorageFormat(purge = true))
+        model.setFormat(purging, on)
+        assertTrue(holder.calls.isEmpty())
+        model.setFormat(off, on)
+        assertEquals(listOf("format:true:false:false"), holder.calls)
+        assertEquals(StorageStep.Sending(StorageAct.FORMAT), model.ui.step)
+        holder.answerAct(StorageAnswer.Done)
+        drain()
+        holder.answerRead(StorageRead.Ready(island.copy(status = island.status!!.copy(format = purging))))
+        drain()
+        holder.calls.clear()
+
+        model.setFormat(purging, purging.copy(drop = true))
+        assertEquals(listOf("format:true:true:true"), holder.calls)
+        holder.answerAct(StorageAnswer.Refused("STORAGE_NOT_DRIVER", "another device holds the store"))
+        drain()
+        assertEquals(
+            StorageStep.Refused(StorageAct.FORMAT, "STORAGE_NOT_DRIVER", "another device holds the store"),
+            model.ui.step,
+        )
     }
 
     @Test
