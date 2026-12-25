@@ -86,6 +86,9 @@ internal fun goAppArea(area: GoAppArea): String = when (area.id) {
     Sdk.SidecarGoAppAreaEnclaves -> stringResource(R.string.go_app_area_enclaves)
     Sdk.SidecarGoAppAreaModels -> stringResource(R.string.go_app_area_models)
     Sdk.SidecarGoAppAreaDial -> stringResource(R.string.go_app_area_dial)
+    Sdk.SidecarGoAppAreaInternet -> stringResource(R.string.go_app_area_internet)
+    Sdk.SidecarGoAppAreaListen -> stringResource(R.string.go_app_area_listen)
+    Sdk.SidecarGoAppAreaNet -> stringResource(R.string.go_app_area_net)
     else -> stringResource(R.string.go_app_area_other, untrusted(area.name))
 }
 
@@ -128,6 +131,9 @@ internal fun goAppAsks(name: String, question: GoAppQuestion): String {
             stringResource(R.string.go_app_ask_folder_write, app, thing)
         question.area.id == Sdk.SidecarGoAppAreaEvs -> stringResource(R.string.go_app_ask_folder_read, app, thing)
         question.area.id == Sdk.SidecarGoAppAreaMail -> stringResource(R.string.go_app_ask_mail, app, thing)
+        question.area.id == Sdk.SidecarGoAppAreaInternet || question.area.id == Sdk.SidecarGoAppAreaDial ->
+            stringResource(R.string.go_app_ask_connect, app, thing)
+        question.area.id == Sdk.SidecarGoAppAreaListen -> stringResource(R.string.go_app_ask_listen, app, thing)
         else -> stringResource(R.string.go_app_ask_thing, app, thing)
     }
 }
