@@ -74,8 +74,14 @@ internal data class ProgramSelection(
     val shared: String? = null,
     val editor: ProgramEditor? = null,
 ) {
+    /** Whether this is an import's share, whose page shows what the sharer types; any other program has its own words. */
+    val takesDescription get() = action == ProgramAction.SHARE && editor == null && page?.row?.kind == "import"
+
     override fun toString() = "ProgramSelection"
 }
+
+/** The most characters of a share's description, as sidecar's ProgramSettings.DescriptionMaxCharCount has it. */
+internal data class ProgramShareSettings(val descriptionCharCount: Int = 2_000)
 
 /**
  * Only one selected page or review per sign-in. A response, system file picker result or
@@ -238,10 +244,15 @@ internal class ProgramActions(
         ask(shown, ProgramRequest(shown.action, shown.id, options = options, step = step, editor = editor))
     }
 
-    fun archive(shown: ProgramSelection, history: Boolean, citations: Set<String>) {
+    /** [description] is what the person says of an import they share whole, which has no description of its own. */
+    fun archive(shown: ProgramSelection, history: Boolean, citations: Set<String>, description: String = "") {
         val current = shown.editor
+        val said = description.trim()
         val options = runCatching {
-            current?.archive(citations, clock()) ?: JsonObject(mapOf("history" to JsonPrimitive(history)))
+            require(said.isEmpty() || !history && shown.takesDescription)
+            val whole = mapOf("history" to JsonPrimitive(history))
+            current?.archive(citations, clock())
+                ?: JsonObject(if (said.isEmpty()) whole else whole + ("description" to JsonPrimitive(said)))
         }.getOrElse {
             failed(shown)
             return

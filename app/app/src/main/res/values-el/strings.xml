@@ -1666,6 +1666,9 @@
     <string name="developer_description">Εργαλεία για τη διάγνωση παγωμάτων σύνδεσης. Επιδρούν στην ενεργή σύνδεση.</string>
     <string name="developer_disconnected">Συνδεθείτε για να χρησιμοποιήσετε αυτά τα εργαλεία.</string>
     <string name="device">Συσκευή</string>
+    <string name="device_clock_ahead">Το ρολόι αυτής της συσκευής πηγαίνει μπροστά κατά %1$s. Ενεργοποιήστε την αυτόματη ρύθμιση ημερομηνίας και ώρας και συνδεθείτε ξανά.</string>
+    <string name="device_clock_behind">Το ρολόι αυτής της συσκευής πηγαίνει πίσω κατά %1$s. Ενεργοποιήστε την αυτόματη ρύθμιση ημερομηνίας και ώρας και συνδεθείτε ξανά.</string>
+    <string name="device_clock_settings">Ημερομηνία και ώρα</string>
     <string name="device_discoverable">Αυτή η συσκευή είναι ανιχνεύσιμη</string>
     <string name="device_discoverable_as">Αυτή η συσκευή είναι ανιχνεύσιμη ως %1$s</string>
     <string name="device_name_label">Όνομα</string>
@@ -2677,6 +2680,7 @@
     <string name="programs_section_recent">Πρόσφατα</string>
     <string name="programs_section_running">Σε λειτουργία</string>
     <string name="programs_section_scheduled">Προγραμματισμένα</string>
+    <string name="programs_share_description">Περιγραφή (προαιρετικά)</string>
     <string name="programs_sites">Ιστότοποι</string>
     <string name="programs_stop_local">Διακοπή μόνο των πρακτόρων αυτής της συσκευής.</string>
     <string name="programs_target">Κλάδος προορισμού</string>

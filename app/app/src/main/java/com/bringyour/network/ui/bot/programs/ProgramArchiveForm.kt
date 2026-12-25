@@ -39,11 +39,25 @@ internal fun ProgramArchiveForm(selection: ProgramSelection, programs: ProgramAc
         var goal by remember { mutableStateOf("") }
         var allowHistory by remember { mutableStateOf(false) }
         var includeHistory by remember { mutableStateOf(false) }
+        var description by remember { mutableStateOf("") }
         OutlinedTextField(value = goal, onValueChange = { goal = it }, label = { Text(stringResource(R.string.programs_goal)) })
         if (goal.isBlank()) {
             ProgramOption(stringResource(R.string.programs_include_history), includeHistory) { includeHistory = it }
             if (!includeHistory) ProgramsQuiet(stringResource(R.string.programs_manifest))
-            Button(onClick = { programs.archive(selection, includeHistory, emptySet()) }) {
+            val described = selection.takesDescription && !includeHistory
+            if (described) {
+                OutlinedTextField(
+                    value = description,
+                    onValueChange = { typed ->
+                        if (typed.codePointCount(0, typed.length) <= ProgramShareSettings().descriptionCharCount) description = typed
+                    },
+                    label = { Text(stringResource(R.string.programs_share_description)) },
+                    supportingText = { Text(stringResource(R.string.programs_link_warning)) },
+                )
+            }
+            Button(onClick = {
+                programs.archive(selection, includeHistory, emptySet(), if (described) description else "")
+            }) {
                 Text(stringResource(R.string.other_device_review))
             }
         } else {

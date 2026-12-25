@@ -1716,6 +1716,9 @@
     <string name="developer_description">Tools for diagnosing connection freezes. These act on the live connection.</string>
     <string name="developer_disconnected">Connect to use these tools.</string>
     <string name="device">Device</string>
+    <string name="device_clock_ahead">This device\'s clock is %1$s ahead. Turn on setting the date and time automatically, then connect again.</string>
+    <string name="device_clock_behind">This device\'s clock is %1$s behind. Turn on setting the date and time automatically, then connect again.</string>
+    <string name="device_clock_settings">Date and time</string>
     <string name="device_discoverable">This device is discoverable</string>
     <string name="device_discoverable_as">This device is discoverable as %1$s</string>
     <string name="device_name_label">Name</string>
@@ -2738,6 +2741,7 @@
     <string name="programs_section_recent">Recent</string>
     <string name="programs_section_running">Running</string>
     <string name="programs_section_scheduled">Scheduled</string>
+    <string name="programs_share_description">Description (optional)</string>
     <string name="programs_sites">Sites</string>
     <string name="programs_stop_local">Stop only the agents running on this device.</string>
     <string name="programs_target">Target branch</string>

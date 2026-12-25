@@ -8,6 +8,8 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.account.beta.BetaAccess
+import com.bringyour.network.ui.shell.DeviceClockNotice
+import com.bringyour.network.ui.shell.DeviceClockSource
 import com.bringyour.network.ui.shell.MigrationBar
 import com.bringyour.network.ui.shell.StorageBarSource
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,6 +27,7 @@ class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
     sidecarAppGate: SidecarAppGate,
     storageBarSource: StorageBarSource,
+    deviceClockSource: DeviceClockSource,
     private val betaAccess: BetaAccess,
 ): ViewModel() {
 
@@ -42,6 +45,9 @@ class MainNavViewModel @Inject constructor(
 
     // the migration bar (ST1) the shell shows above each tab's content
     val migrationBar: StateFlow<MigrationBar> = storageBarSource.bar
+
+    // this device's wrong clock, which the shell names above each tab's content
+    val deviceClock: StateFlow<DeviceClockNotice?> = deviceClockSource.notice
 
     private val _currentTopLevelRoute = MutableStateFlow(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
     val currentTopLevelRoute: StateFlow<TopLevelScaffoldRoutes> = _currentTopLevelRoute.asStateFlow()

@@ -1666,6 +1666,9 @@
     <string name="developer_description">Zana za kuchunguza miunganisho inayokwama. Zinafanya kazi kwenye muunganisho unaotumika.</string>
     <string name="developer_disconnected">Unganisha ili kutumia zana hizi.</string>
     <string name="device">Kifaa</string>
+    <string name="device_clock_ahead">Saa ya kifaa hiki iko mbele kwa %1$s. Washa kuweka tarehe na saa kiotomatiki, kisha unganisha tena.</string>
+    <string name="device_clock_behind">Saa ya kifaa hiki iko nyuma kwa %1$s. Washa kuweka tarehe na saa kiotomatiki, kisha unganisha tena.</string>
+    <string name="device_clock_settings">Tarehe na saa</string>
     <string name="device_discoverable">Kifaa hiki kinaweza kupatikana</string>
     <string name="device_discoverable_as">Kifaa hiki kinaweza kupatikana kama %1$s</string>
     <string name="device_name_label">Jina</string>
@@ -2677,6 +2680,7 @@
     <string name="programs_section_recent">Za hivi karibuni</string>
     <string name="programs_section_running">Zinazoendeshwa</string>
     <string name="programs_section_scheduled">Zilizoratibiwa</string>
+    <string name="programs_share_description">Maelezo (si lazima)</string>
     <string name="programs_sites">Tovuti</string>
     <string name="programs_stop_local">Simamisha mawakala wa kifaa hiki tu.</string>
     <string name="programs_target">Tawi lengwa</string>

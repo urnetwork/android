@@ -1666,6 +1666,9 @@
     <string name="developer_description">Bağlantı donmalarını teşhis etmeye yönelik araçlar. Bu araçlar etkin bağlantı üzerinde işlem yapar.</string>
     <string name="developer_disconnected">Bu araçları kullanmak için bağlanın.</string>
     <string name="device">Cihaz</string>
+    <string name="device_clock_ahead">Bu cihazın saati %1$s ileri. Tarih ve saatin otomatik ayarlanmasını açın, ardından yeniden bağlanın.</string>
+    <string name="device_clock_behind">Bu cihazın saati %1$s geri. Tarih ve saatin otomatik ayarlanmasını açın, ardından yeniden bağlanın.</string>
+    <string name="device_clock_settings">Tarih ve saat</string>
     <string name="device_discoverable">Bu cihaz keşfedilebilir</string>
     <string name="device_discoverable_as">Bu cihaz şu adla keşfedilebilir: %1$s</string>
     <string name="device_name_label">Ad</string>
@@ -2677,6 +2680,7 @@
     <string name="programs_section_recent">Son kullanılanlar</string>
     <string name="programs_section_running">Çalışanlar</string>
     <string name="programs_section_scheduled">Zamanlanmış</string>
+    <string name="programs_share_description">Açıklama (isteğe bağlı)</string>
     <string name="programs_sites">Siteler</string>
     <string name="programs_stop_local">Yalnız bu cihazda çalışan aracıları durdur.</string>
     <string name="programs_target">Hedef dal</string>

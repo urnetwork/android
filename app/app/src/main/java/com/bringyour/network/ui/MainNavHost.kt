@@ -190,6 +190,7 @@ import com.bringyour.network.ui.settings.networkdisclosures.networkDisclosureSet
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
 import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
+import com.bringyour.network.ui.shell.DeviceClockSlot
 import com.bringyour.network.ui.shell.LinkLanding
 import com.bringyour.network.ui.shell.MigrationBarSlot
 import com.bringyour.network.ui.shell.TabSelection
@@ -392,6 +393,7 @@ private fun MainNavHostContent(
     // production build
     val betaPreview by mainNavViewModel.betaPreview.collectAsState()
     val migrationBar by mainNavViewModel.migrationBar.collectAsState()
+    val deviceClock by mainNavViewModel.deviceClock.collectAsState()
     // support's unread replies, the Support tab's badge in the shell; it also
     // posts their notifications while the conversation is off screen
     val supportUnread by supportNoticesViewModel.unread.collectAsState()
@@ -1231,6 +1233,8 @@ private fun MainNavHostContent(
                                     bar = migrationBar,
                                     onOpen = { navController.navigate(Route.Storage) },
                                 )
+                                // a wrong clock, named as why nothing connects or syncs
+                                DeviceClockSlot(deviceClock)
                             }
                             com.bringyour.network.ui.bot.balance.ComputePlanHost(
                                 enabled = sidecarShell,

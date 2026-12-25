@@ -1666,6 +1666,9 @@
     <string name="developer_description">接続のフリーズを診断するツールです。現在の接続に対して動作します。</string>
     <string name="developer_disconnected">これらのツールを使うには接続してください。</string>
     <string name="device">デバイス</string>
+    <string name="device_clock_ahead">このデバイスの時計は%1$s進んでいます。日付と時刻の自動設定をオンにしてから、もう一度接続してください。</string>
+    <string name="device_clock_behind">このデバイスの時計は%1$s遅れています。日付と時刻の自動設定をオンにしてから、もう一度接続してください。</string>
+    <string name="device_clock_settings">日付と時刻</string>
     <string name="device_discoverable">このデバイスは検出可能です</string>
     <string name="device_discoverable_as">このデバイスは %1$s として検出可能です</string>
     <string name="device_name_label">名前</string>
@@ -2677,6 +2680,7 @@
     <string name="programs_section_recent">最近</string>
     <string name="programs_section_running">実行中</string>
     <string name="programs_section_scheduled">スケジュール済み</string>
+    <string name="programs_share_description">説明（任意）</string>
     <string name="programs_sites">サイト</string>
     <string name="programs_stop_local">この端末で動作中のエージェントのみ停止します。</string>
     <string name="programs_target">ターゲットブランチ</string>

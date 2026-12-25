@@ -1666,6 +1666,9 @@
     <string name="developer_description">Tools om vastlopende verbindingen te onderzoeken. Ze werken op de actieve verbinding.</string>
     <string name="developer_disconnected">Maak verbinding om deze tools te gebruiken.</string>
     <string name="device">Apparaat</string>
+    <string name="device_clock_ahead">De klok van dit apparaat loopt %1$s voor. Zet het automatisch instellen van datum en tijd aan en maak dan opnieuw verbinding.</string>
+    <string name="device_clock_behind">De klok van dit apparaat loopt %1$s achter. Zet het automatisch instellen van datum en tijd aan en maak dan opnieuw verbinding.</string>
+    <string name="device_clock_settings">Datum en tijd</string>
     <string name="device_discoverable">Dit apparaat is vindbaar</string>
     <string name="device_discoverable_as">Dit apparaat is vindbaar als %1$s</string>
     <string name="device_name_label">Naam</string>
@@ -2677,6 +2680,7 @@
     <string name="programs_section_recent">Recent</string>
     <string name="programs_section_running">Actief</string>
     <string name="programs_section_scheduled">Gepland</string>
+    <string name="programs_share_description">Beschrijving (optioneel)</string>
     <string name="programs_sites">Sites</string>
     <string name="programs_stop_local">Stop alleen de agents op dit apparaat.</string>
     <string name="programs_target">Doelbranch</string>
