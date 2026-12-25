@@ -229,6 +229,28 @@ class StorageMoveTest : ScreenshotTest() {
         assertEquals("pause session m", called())
     }
 
+    // nothing of the second device goes anywhere before the yes on it, which names what is lost by it
+    @Test
+    fun theSecondDeviceAsksForItsOwnYes() {
+        show()
+        val ask = MOVING.copy(
+            stepId = Sdk.SidecarStorageMoveStepAsk, canStart = true, canPause = false, planVersion = 7,
+            trashNames = listOf("draft.md"), reconnectNames = listOf("Hermes"),
+        )
+        set(ask)
+        compose.onNodeWithText("Move this device’s storage to URnetwork too?").assertExists()
+        says("then joins what’s already there")
+        says("can’t be restored once it has changed over: draft.md.")
+        says("Connect these again afterwards: Hermes")
+        saysNot("notes")
+        tap("Move this device’s storage")
+        assertEquals("start 7 ''", called())
+        tap("Not now")
+        assertEquals("back", called())
+        set(ask.copy(canStart = false))
+        saysNot("Not now")
+    }
+
     // neither answer is given for the person, and both go on
     @Test
     fun aRemovedDeviceThatStillStandsIsAskedAbout() {

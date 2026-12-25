@@ -165,6 +165,12 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         second.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForRemovedDevice, waitsForName = "old phone"),
     )
 
+    @Test
+    fun theSecondDeviceAsks() = draw(
+        "storage-to-hosted-second-ask-compact",
+        second.copy(stepId = Sdk.SidecarStorageMoveStepAsk, movedByteCount = 0, remainingMillis = 0, canPause = false, canStart = true),
+    )
+
     // this device's part, which follows the first one's
     @Test
     fun theSecondDeviceWaits() = draw("storage-to-hosted-second-wait-compact", second.copy(phaseId = Sdk.SidecarStorageMovePhaseWait))

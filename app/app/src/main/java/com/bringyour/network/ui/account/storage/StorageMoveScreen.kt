@@ -171,7 +171,8 @@ private val noRepos = KitWindow<MoveRepo>(emptyList(), KitNewest.First)
 
 // the move to URnetwork says what moves in words before its files move: these steps list nothing
 private val stepsWithoutRepos = setOf(
-    Sdk.SidecarStorageMoveStepOffer, Sdk.SidecarStorageMoveStepAccount, Sdk.SidecarStorageMoveStepUnpaid, Sdk.SidecarStorageMoveStepLost,
+    Sdk.SidecarStorageMoveStepOffer, Sdk.SidecarStorageMoveStepAsk, Sdk.SidecarStorageMoveStepAccount, Sdk.SidecarStorageMoveStepUnpaid,
+    Sdk.SidecarStorageMoveStepLost,
 )
 
 // no device has sent a file yet
@@ -212,6 +213,7 @@ internal fun StorageMoveFrame(
     KitScreen(
         title = stringResource(
             when {
+                move?.stepId == Sdk.SidecarStorageMoveStepAsk -> R.string.storage_move_ask_title
                 move?.stepId != Sdk.SidecarStorageMoveStepOffer -> R.string.storage_move_title
                 move.isForPro -> R.string.storage_move_offer_title_pro
                 else -> R.string.storage_move_offer_title
@@ -273,6 +275,11 @@ internal fun StorageMoveFrame(
                                 )
                             }
                         }
+                        support(move, links)
+                    } else if (move.stepId == Sdk.SidecarStorageMoveStepAsk) {
+                        // the person's second device, whose storage goes nowhere before their yes on it; what they lose with it is part of it
+                        block("ask") { KitMessage(stringResource(R.string.storage_move_ask_body, storageSize(move.byteCount)), inCard = true) }
+                        losses.forEach { text -> block("loss:$text") { KitMessage(text, inCard = true) } }
                         support(move, links)
                     } else {
                         block("state") { MoveState(move) }
@@ -369,7 +376,7 @@ private fun moveFoot(
     val waiting = ui.actId.isNotEmpty()
     val pay = links.pay
     return when {
-        move.stepId == Sdk.SidecarStorageMoveStepOffer -> if (!move.canStart) null else ({
+        move.stepId == Sdk.SidecarStorageMoveStepOffer || move.stepId == Sdk.SidecarStorageMoveStepAsk -> if (!move.canStart) null else ({
             KitButtonPair(
                 secondary = { KitButton(KitAction(stringResource(R.string.not_now), enabled = !waiting, onClick = onBack), KitWeight.Secondary, fill = true) },
                 primary = {
@@ -429,8 +436,13 @@ private fun moveWords(from: MovePlace, to: MovePlace?): String = when {
 
 /** What the offer's button says, which its last line names. */
 @Composable
-private fun offerAction(move: Move): String =
-    stringResource(if (move.isForPro) R.string.storage_move_title else R.string.storage_move_offer_action)
+private fun offerAction(move: Move): String = stringResource(
+    when {
+        move.stepId == Sdk.SidecarStorageMoveStepAsk -> R.string.storage_move_ask_action
+        move.isForPro -> R.string.storage_move_title
+        else -> R.string.storage_move_offer_action
+    },
+)
 
 /**
  * What a person says yes to: what moves, how long it takes, what it costs,
@@ -760,7 +772,7 @@ private fun moveNotes(move: Move): List<String> = listOfNotNull(
 /** What the person can still save or has to do again on this device, by name, before and after it changes over. */
 @Composable
 private fun moveLosses(move: Move): List<String> {
-    val before = move.stepId == Sdk.SidecarStorageMoveStepMoving &&
+    val before = move.stepId == Sdk.SidecarStorageMoveStepAsk || move.stepId == Sdk.SidecarStorageMoveStepMoving &&
         move.phaseId != Sdk.SidecarStorageMovePhaseSwitch && move.phaseId != Sdk.SidecarStorageMovePhaseTogether
     val list = ListFormatter.getInstance(LocalConfiguration.current.locales[0])
     return listOfNotNull(
