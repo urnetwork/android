@@ -8,6 +8,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarModelTuningSnapshot
 import com.bringyour.sdk.SidecarTuningInUse
 import com.bringyour.sdk.SidecarTuningProgress
@@ -18,7 +19,7 @@ import com.bringyour.sdk.SidecarTuningSnapshot
 import com.bringyour.sdk.SidecarTuningStart
 
 /*
- * The tuning's pages (the core's DESIGN-THIRD-PASS.md, 55.9) as the sdk's two
+ * The tuning's pages (the core's DESIGN-COMPUTE.md, 55.9 and 55.16) as the sdk's two
  * controllers have them, in plain values read once off the main thread.
  */
 
@@ -26,14 +27,21 @@ import com.bringyour.sdk.SidecarTuningStart
 @Immutable
 internal data class TuningUi(
     val read: PageRead = PageRead(kitShown("loading", "", false)),
-    // a tuning runs in this app or on this computer
+    // a tuning runs in this app, or on the computer that was chosen
     val runsHere: Boolean = true,
+    val devices: List<TuningDeviceUi> = emptyList(),
+    // the one that was chosen, null for this device
+    val device: TuningDeviceUi? = null,
     val query: String = "",
     val groups: List<TuningGroupUi> = emptyList(),
     val rows: List<TuningRowUi> = emptyList(),
     val more: KitMore = KitMore.End,
     val noMatch: Boolean = false,
 )
+
+/** Another computer of the person. [status] is a Sdk.SidecarHarness* value. */
+@Immutable
+internal data class TuningDeviceUi(val key: String, val name: String = "", val status: String = Sdk.SidecarHarnessUnknown)
 
 /** [id] is a Sdk.SidecarTuningGroup* value. */
 @Immutable
@@ -64,6 +72,8 @@ internal data class ModelTuningUi(
     val read: PageRead = PageRead(kitShown("loading", "", false)),
     val name: String = "",
     val fullName: String = "",
+    // the computer it is about, null for this device
+    val device: TuningDeviceUi? = null,
     // a Sdk.SidecarTuning* state
     val state: String = "ready",
     val whyNotId: String = "",
@@ -81,6 +91,7 @@ internal data class ModelTuningUi(
     // it runs while the person is in the app alone
     val pausesAway: Boolean = false,
     val result: TuningResultUi? = null,
+    val canForget: Boolean = false,
     val canOpenStart: Boolean = false,
     val start: TuningStartUi? = null,
     // the model that is tuned now, where that is another one
@@ -109,7 +120,9 @@ internal data class TuningProgressUi(
     val charged: Boolean,
     val used: Long,
     val limit: Long,
+    // of the runs that follow
     val likelyNanoUsd: Long = 0,
+    val mostNanoUsd: Long = 0,
 )
 
 @Immutable
@@ -172,6 +185,10 @@ internal data class TuningSendUi(
 internal fun tuningUi(snapshot: SidecarTuningSnapshot, previous: TuningUi?) = TuningUi(
     read = snapshot.read.toPage(),
     runsHere = snapshot.runsHere,
+    devices = sdkValues(snapshot.devices.len(), snapshot.devices::get) {
+        TuningDeviceUi(it.key, it.name, if (it.key == snapshot.deviceKey && snapshot.unreachable) Sdk.SidecarHarnessNotAnswering else it.status)
+    },
+    device = deviceUi(snapshot.deviceKey, snapshot.deviceName, snapshot.unreachable),
     query = snapshot.query,
     groups = sdkValues(snapshot.groups.len(), snapshot.groups::get) { TuningGroupUi(it.key, it.groupId, it.planName, it.count.toInt()) },
     rows = snapshot.list.rows(previous?.rows, snapshot.rows::get) {
@@ -184,10 +201,15 @@ internal fun tuningUi(snapshot: SidecarTuningSnapshot, previous: TuningUi?) = Tu
     noMatch = snapshot.noMatch,
 )
 
+/** The computer a page looks at: ready, until the page stops hearing from it. */
+private fun deviceUi(key: String, name: String, unreachable: Boolean): TuningDeviceUi? =
+    if (key.isEmpty()) null else TuningDeviceUi(key, name, if (unreachable) Sdk.SidecarHarnessNotAnswering else Sdk.SidecarHarnessReady)
+
 internal fun modelTuningUi(snapshot: SidecarModelTuningSnapshot) = ModelTuningUi(
     read = snapshot.read.toPage(),
     name = snapshot.name,
     fullName = snapshot.fullName,
+    device = deviceUi(snapshot.deviceKey, snapshot.deviceName, snapshot.unreachable),
     state = snapshot.state,
     whyNotId = snapshot.whyNotId,
     whyNot = snapshot.whyNot,
@@ -203,6 +225,7 @@ internal fun modelTuningUi(snapshot: SidecarModelTuningSnapshot) = ModelTuningUi
     goOnLimitText = snapshot.goOnLimitText,
     pausesAway = snapshot.pausesAway,
     result = snapshot.result?.let(::resultUi),
+    canForget = snapshot.canForget,
     canOpenStart = snapshot.canOpenStart,
     start = snapshot.start?.let(::startUi),
     busyName = snapshot.busyName,
@@ -219,7 +242,8 @@ private fun settingsUi(settings: SidecarTuningSettingList) =
 private fun inUseUi(inUse: SidecarTuningInUse) = TuningInUseUi(inUse.tuningId, inUse.measuredDay, settingsUi(inUse.settings), inUse.staleId)
 
 private fun progressUi(progress: SidecarTuningProgress) = TuningProgressUi(
-    progress.runs.toInt(), progress.likelyRuns.toInt(), progress.likelySeconds, progress.charged, progress.used, progress.limit, progress.likelyNanoUsd,
+    progress.runs.toInt(), progress.likelyRuns.toInt(), progress.likelySeconds, progress.charged, progress.used, progress.limit,
+    progress.likelyNanoUsd, progress.mostNanoUsd,
 )
 
 private fun resultUi(result: SidecarTuningResult) = TuningResultUi(
