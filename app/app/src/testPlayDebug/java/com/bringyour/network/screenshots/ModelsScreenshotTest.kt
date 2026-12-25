@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.models.CombinationUi
@@ -41,6 +42,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -136,6 +138,21 @@ class ModelsScreenshotTest : ScreenshotTest() {
             compose.onNodeWithText(words).assertIsDisplayed()
         }
         compose.onNodeWithText("Chat").assertDoesNotExist()
+    }
+
+    /** Somebody who switched every tier off finds the switches here too. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPersonWhoseOwnSettingsLeaveNoModel() {
+        var opened = 0
+        val routes = PickerRoutes(plans = {}, tiers = { opened += 1 })
+        val none = NoModelUi(Sdk.SidecarNoModelOwnSettings, listOf(NoModelWayUi(Sdk.SidecarNoModelWayPlans)))
+        draw("models-none-own-settings") {
+            PickerFrame(PickerUi(PageRead(kitShown("empty", "", false)), task = Sdk.SidecarModelTaskChat, tiersOffCount = 3, noModel = none), NoPickerActions, onBack = {}, routes = routes)
+        }
+        compose.onNodeWithText("Your own settings don’t allow any of URnetwork’s models.").assertIsDisplayed()
+        compose.onNodeWithText("3 tiers are off").performClick()
+        compose.runOnIdle { assertEquals(1, opened) }
     }
 
     private fun picker(name: String, ui: PickerUi, host: SidecarHostState = SidecarHostState.Online) =

@@ -154,6 +154,8 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
         if (none != null) {
             error(ui, actions)
             noModel(none, ways, ui, actions, routes, locale)
+            // what the person switched off themselves is switched on there
+            tiersOff(ui.tiersOffCount, routes.tiers)
             return@KitColumn
         }
         val runs = ui.read.shown.body != KitBody.Unavailable
@@ -169,15 +171,7 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
             models(ui, sections, folds, actions, routes, locale)
             if (ui.localNoneId.isNotEmpty() && ui.query.isEmpty()) note(localNone, "no local model")
             more(ui.more, failed, onMore = actions::loadOlder)
-            if (0 < ui.tiersOffCount) {
-                group("tiers") {
-                    KitRow(
-                        pluralStringResource(R.plurals.model_tiers_off_count, ui.tiersOffCount, ui.tiersOffCount),
-                        end = if (routes.tiers == null) KitEnd.None else KitEnd.Go(),
-                        onClick = routes.tiers,
-                    )
-                }
-            }
+            tiersOff(ui.tiersOffCount, routes.tiers)
             if (ui.canConnectGoogle && routes.google != null) {
                 group("google") {
                     KitRow(
@@ -195,6 +189,17 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
             }
         }
         if (runs) group("options") { PickerOptions(ui, actions, openMethod) }
+    }
+}
+
+private fun KitColumnScope.tiersOff(count: Int, onOpen: (() -> Unit)?) {
+    if (count == 0) return
+    group("tiers") {
+        KitRow(
+            pluralStringResource(R.plurals.model_tiers_off_count, count, count),
+            end = if (onOpen == null) KitEnd.None else KitEnd.Go(),
+            onClick = onOpen,
+        )
     }
 }
 
