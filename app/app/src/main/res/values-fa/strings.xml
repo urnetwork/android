@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">اکنون کسی ایمیل‌های شما را دریافت نمی‌کند. به فرستندگان گفته می‌شود بعداً دوباره امتحان کنند و پس از چند روز، که ارسال ناموفق بوده است.</string>
     <string name="burner_mail_off_here_other_receives">ایمیل در این دستگاه خاموش است. دستگاه دیگری در شبکه شما همچنان آن را دریافت می‌کند.</string>
     <string name="burner_mail_pauses_locked">تا وقتی برنامه قفل است، دریافت ایمیل متوقف می‌شود.</string>
+    <string name="burner_mail_starts_at">ایمیل از %1$s می‌رسد. تا آن زمان فرستندگان دوباره تلاش می‌کنند.</string>
     <string name="burner_mail_tools">ابزارهای ایمیل</string>
     <string name="burner_mail_tools_checking_access">در حال بررسی دسترسی به ابزارهای ایمیل</string>
     <string name="burner_mail_tools_events">افزودن رویدادها از نامه‌ها</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">ایمیل در این دستگاه خاموش شود؟</string>
     <string name="burner_mail_turn_off_here_nobody_receives">پس از آن کسی ایمیل‌های شما را دریافت نمی‌کند. به فرستندگان گفته می‌شود بعداً دوباره امتحان کنند و پس از چند روز، که ارسال ناموفق بوده است.</string>
     <string name="burner_mail_turn_off_here_other_receives">دستگاه دیگری در شبکه شما همچنان ایمیل را دریافت می‌کند.</string>
+    <string name="burner_mail_turn_off_network">خاموش کردن ایمیل برای کل شبکه</string>
+    <string name="burner_mail_turn_off_network_ask">ایمیل برای کل شبکه خاموش شود؟</string>
+    <string name="burner_mail_turn_off_network_domains">رکوردهای MX مربوط به %1$s را هم در میزبان DNS حذف کنید. تا آن زمان فرستندگان روزها تلاش می‌کنند و بعد منصرف می‌شوند.</string>
+    <string name="burner_mail_turn_off_network_note">از آن پس ایمیل به همهٔ نشانی‌های آن رد می‌شود و کدهایی که به آن‌ها فرستاده می‌شود نمی‌رسد. شاید نتوانید وارد حساب‌هایی شوید که به این نشانی‌ها کد می‌فرستند. نشانی‌ها و ایمیل‌های ذخیره‌شدهٔ شما می‌مانند و با روشن کردن ایمیل دوباره کار می‌کنند.</string>
+    <string name="burner_mail_turn_on_again">روشن کردن دوبارهٔ ایمیل</string>
+    <string name="burner_mail_turn_on_again_domains">اگر رکوردهای MX مربوط به %1$s را حذف کرده‌اید، آن‌ها را در میزبان DNS برگردانید.</string>
+    <string name="burner_mail_turn_on_again_note">نشانی‌های شبکه دوباره ایمیل می‌پذیرند. هر دستگاهی که آن را دریافت می‌کرد یک بار دیگر اجازه می‌خواهد. ایمیل به نشانی‌های بیرون از URnetwork یک روز منتظر می‌ماند.</string>
+    <string name="burner_mail_turned_off">مالک یا مدیر، ایمیل را برای این شبکه خاموش کرده است.</string>
+    <string name="burner_mail_turned_off_ask">مالک یا مدیر می‌تواند دوباره آن را روشن کند.</string>
     <string name="burner_mark_spam">علامت‌گذاری به‌عنوان هرزنامه</string>
     <string name="burner_mark_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
     <string name="burner_maybe_sent">شاید این پیام فرستاده شده باشد. پیش از ارسال دوباره، «ارسال‌شده» را ببینید.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">لغو اشتراک فهرست‌هایی که هرگز باز نمی‌کنم</string>
     <string name="burner_rule_unopened_lists_line">فهرست‌هایی که در %2$d روز دست‌کم %1$d ایمیل برایتان فرستاده‌اند و هیچ‌کدام را باز نکرده‌اید. حداکثر %3$d فهرست در روز.</string>
     <string name="burner_rules">قوانین</string>
+    <string name="burner_rules_ask_admin">هنوز هیچ‌کس در این شبکه نمی‌تواند نشانی داشته باشد. از مالک یا مدیر این شبکه بخواهید نشانی‌ها را روشن کند.</string>
+    <string name="burner_rules_failed">نشانی‌ها روشن نشدند. دوباره امتحان کنید.</string>
+    <string name="burner_rules_older_devices">دستگاه‌هایی که نسخهٔ قدیمی‌تر URnetwork دارند تا زمان به‌روزرسانی همگام نمی‌شوند.</string>
+    <string name="burner_rules_policy">سیاست شبکهٔ شما نشانی‌ای به شما نمی‌دهد. مالک یا مدیر می‌تواند آن را تغییر دهد.</string>
+    <string name="burner_rules_turn_on">هنوز هیچ‌کس در این شبکه نمی‌تواند نشانی داشته باشد. نشانی‌ها را یک بار برای همه روشن کنید.</string>
+    <string name="burner_rules_turn_on_button">روشن کردن نشانی‌ها</string>
+    <string name="burner_rules_wait">هنوز هیچ‌کس در این شبکه نمی‌تواند نشانی داشته باشد، چون سرورهای URnetwork برای آن آماده نیستند. بعداً دوباره امتحان کنید.</string>
     <string name="burner_search_all">جستجو در همهٔ صندوق‌ها</string>
     <string name="burner_search_close_match">مطابقت نزدیک</string>
     <string name="burner_search_device_offline">%1$s آفلاین است</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">روی کار با پرونده‌ها و بدون فرمان اندازه‌گیری شد.</string>
     <string name="tuning_delete">حذف این تنظیم دقیق</string>
     <string name="tuning_delete_line">اجراها و نتیجه‌اش از این دستگاه حذف می‌شود. تنظیمات در حال استفاده می‌ماند.</string>
+    <string name="tuning_duration">مدت</string>
     <string name="tuning_elsewhere">تنظیم دقیق در برنامهٔ URnetwork روی رایانه یا تلفن و در ur اجرا می‌شود.</string>
     <string name="tuning_ended">چیزی که اندازه‌گیری شده بود از آن زمان تغییر کرده است. دوباره تنظیم کنید.</string>
     <string name="tuning_estimate_failed">مقدار لازم حساب نشد.</string>

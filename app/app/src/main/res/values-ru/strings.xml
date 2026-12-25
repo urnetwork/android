@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Сейчас вашу почту никто не принимает. Отправителям сообщается, что нужно повторить попытку позже, а через несколько дней — что доставить письмо не удалось.</string>
     <string name="burner_mail_off_here_other_receives">Почта на этом устройстве выключена. Другое устройство в вашей сети по-прежнему её принимает.</string>
     <string name="burner_mail_pauses_locked">Почта приостанавливается, пока приложение заблокировано.</string>
+    <string name="burner_mail_starts_at">Почта начнёт приходить с %1$s. До этого отправители повторяют попытки.</string>
     <string name="burner_mail_tools">Инструменты почты</string>
     <string name="burner_mail_tools_checking_access">Проверка доступа к инструментам почты</string>
     <string name="burner_mail_tools_events">Добавлять события из почты</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Выключить почту на этом устройстве?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">После этого вашу почту никто не будет принимать. Отправителям сообщается, что нужно повторить попытку позже, а через несколько дней — что доставить письмо не удалось.</string>
     <string name="burner_mail_turn_off_here_other_receives">Другое устройство в вашей сети по-прежнему принимает почту.</string>
+    <string name="burner_mail_turn_off_network">Выключить почту для всей сети</string>
+    <string name="burner_mail_turn_off_network_ask">Выключить почту для всей сети?</string>
+    <string name="burner_mail_turn_off_network_domains">Удалите также записи MX для %1$s у поставщика DNS. До этого отправители будут повторять попытки несколько дней, прежде чем прекратят.</string>
+    <string name="burner_mail_turn_off_network_note">С этого момента почта на все её адреса отклоняется, а отправленные на них коды не приходят. Возможно, вы не сможете войти в аккаунты, которые присылают коды на эти адреса. Ваши адреса и сохранённая почта останутся и снова заработают, когда вы включите почту.</string>
+    <string name="burner_mail_turn_on_again">Включить почту снова</string>
+    <string name="burner_mail_turn_on_again_domains">Если вы удалили записи MX для %1$s, верните их у поставщика DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Адреса сети снова принимают почту. Каждое устройство, которое её получало, ещё раз спросит разрешение. Почта на адреса вне URnetwork ждёт один день.</string>
+    <string name="burner_mail_turned_off">Владелец или администратор выключил почту для этой сети.</string>
+    <string name="burner_mail_turned_off_ask">Владелец или администратор может включить её снова.</string>
     <string name="burner_mark_spam">Отметить как спам</string>
     <string name="burner_mark_unread">Отметить как непрочитанное</string>
     <string name="burner_maybe_sent">Возможно, это письмо уже отправлено. Загляните в «Отправленные», прежде чем отправлять снова.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Отписываться от рассылок, которые я никогда не открываю</string>
     <string name="burner_rule_unopened_lists_line">Рассылки, из которых вы не открыли ни одного письма (дней: %2$d, писем: от %1$d). Не больше %3$d в день.</string>
     <string name="burner_rules">Правила</string>
+    <string name="burner_rules_ask_admin">В этой сети пока ни у кого не может быть адреса. Попросите владельца или администратора этой сети включить адреса.</string>
+    <string name="burner_rules_failed">Не удалось включить адреса. Повторите попытку.</string>
+    <string name="burner_rules_older_devices">Устройства с более старой версией URnetwork перестанут синхронизироваться, пока их не обновят.</string>
+    <string name="burner_rules_policy">Политика вашей сети не даёт вам адреса. Владелец или администратор может это изменить.</string>
+    <string name="burner_rules_turn_on">В этой сети пока ни у кого не может быть адреса. Включите адреса один раз для всех.</string>
+    <string name="burner_rules_turn_on_button">Включить адреса</string>
+    <string name="burner_rules_wait">В этой сети пока ни у кого не может быть адреса: серверы URnetwork к этому ещё не готовы. Повторите попытку позже.</string>
     <string name="burner_search_all">Искать во всех ящиках</string>
     <string name="burner_search_close_match">Близкое совпадение</string>
     <string name="burner_search_device_offline">Устройство %1$s не в сети</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Измерено на работе с файлами, без команд.</string>
     <string name="tuning_delete">Удалить эту подстройку</string>
     <string name="tuning_delete_line">Её запуски и результат будут удалены с этого устройства. Используемые настройки останутся.</string>
+    <string name="tuning_duration">Длительность</string>
     <string name="tuning_elsewhere">Подстройка работает в приложении URnetwork на компьютере или телефоне и в ur.</string>
     <string name="tuning_ended">Что-то из измеренного с тех пор изменилось. Запустите подстройку заново.</string>
     <string name="tuning_estimate_failed">Не удалось рассчитать, сколько это займёт.</string>

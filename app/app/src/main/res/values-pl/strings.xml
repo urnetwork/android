@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Nikt teraz nie odbiera Twojej poczty. Nadawcy dostają informację, aby spróbować później, a po kilku dniach, że wysyłka się nie powiodła.</string>
     <string name="burner_mail_off_here_other_receives">Poczta jest wyłączona na tym urządzeniu. Inne urządzenie w Twojej sieci nadal ją odbiera.</string>
     <string name="burner_mail_pauses_locked">Poczta jest wstrzymana, gdy aplikacja jest zablokowana.</string>
+    <string name="burner_mail_starts_at">Poczta zacznie przychodzić od %1$s. Do tego czasu nadawcy ponawiają próby.</string>
     <string name="burner_mail_tools">Narzędzia poczty</string>
     <string name="burner_mail_tools_checking_access">Sprawdzanie dostępu do narzędzi poczty</string>
     <string name="burner_mail_tools_events">Dodawaj wydarzenia z poczty</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Wyłączyć pocztę na tym urządzeniu?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Potem nikt nie będzie odbierać Twojej poczty. Nadawcy dostają informację, aby spróbować później, a po kilku dniach, że wysyłka się nie powiodła.</string>
     <string name="burner_mail_turn_off_here_other_receives">Inne urządzenie w Twojej sieci nadal odbiera pocztę.</string>
+    <string name="burner_mail_turn_off_network">Wyłącz pocztę w całej sieci</string>
+    <string name="burner_mail_turn_off_network_ask">Wyłączyć pocztę w całej sieci?</string>
+    <string name="burner_mail_turn_off_network_domains">Usuń też rekordy MX dla %1$s u dostawcy DNS. Do tego czasu nadawcy próbują przez kilka dni, zanim zrezygnują.</string>
+    <string name="burner_mail_turn_off_network_note">Od tej chwili poczta na wszystkie jej adresy jest odrzucana, a wysyłane na nie kody nie docierają. Możesz nie wejść na konta, które wysyłają kody na te adresy. Twoje adresy i zapisana poczta zostają i znów działają po włączeniu.</string>
+    <string name="burner_mail_turn_on_again">Włącz pocztę ponownie</string>
+    <string name="burner_mail_turn_on_again_domains">Jeśli usunięto rekordy MX dla %1$s, dodaj je ponownie u dostawcy DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Adresy sieci znów przyjmują pocztę. Każde urządzenie, które ją odbierało, jeszcze raz zapyta o zgodę. Poczta na adresy spoza URnetwork czeka jeden dzień.</string>
+    <string name="burner_mail_turned_off">Właściciel lub administrator wyłączył pocztę w tej sieci.</string>
+    <string name="burner_mail_turned_off_ask">Właściciel lub administrator może ją włączyć ponownie.</string>
     <string name="burner_mark_spam">Oznacz jako spam</string>
     <string name="burner_mark_unread">Oznacz jako nieprzeczytane</string>
     <string name="burner_maybe_sent">Ta wiadomość mogła już zostać wysłana. Zanim wyślesz ją ponownie, zajrzyj do folderu Wysłane.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Wypisuj mnie z list, których nigdy nie otwieram</string>
     <string name="burner_rule_unopened_lists_line">Listy, które w ciągu %2$d dni wysłały Ci co najmniej %1$d e-maile, a żadnego nie otwarto. Najwyżej %3$d dziennie.</string>
     <string name="burner_rules">Reguły</string>
+    <string name="burner_rules_ask_admin">Nikt w tej sieci nie może jeszcze mieć adresu. Poproś właściciela lub administratora tej sieci o włączenie adresów.</string>
+    <string name="burner_rules_failed">Nie udało się włączyć adresów. Spróbuj ponownie.</string>
+    <string name="burner_rules_older_devices">Urządzenia ze starszą wersją URnetwork przestaną się synchronizować do czasu aktualizacji.</string>
+    <string name="burner_rules_policy">Zasady Twojej sieci nie dają Ci adresu. Właściciel lub administrator może to zmienić.</string>
+    <string name="burner_rules_turn_on">Nikt w tej sieci nie może jeszcze mieć adresu. Włącz adresy raz dla wszystkich.</string>
+    <string name="burner_rules_turn_on_button">Włącz adresy</string>
+    <string name="burner_rules_wait">Nikt w tej sieci nie może jeszcze mieć adresu, ponieważ serwery URnetwork nie są na to gotowe. Spróbuj ponownie później.</string>
     <string name="burner_search_all">Szukaj we wszystkich skrzynkach</string>
     <string name="burner_search_close_match">Zbliżony wynik</string>
     <string name="burner_search_device_offline">Urządzenie %1$s jest offline</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Zmierzono na pracy z plikami, bez poleceń.</string>
     <string name="tuning_delete">Usuń to dostrajanie</string>
     <string name="tuning_delete_line">Jego uruchomienia i wynik zostaną usunięte z tego urządzenia. Używane ustawienia zostaną.</string>
+    <string name="tuning_duration">Czas trwania</string>
     <string name="tuning_elsewhere">Dostrajanie działa w aplikacji URnetwork na komputerze lub telefonie oraz w ur.</string>
     <string name="tuning_ended">Coś z tego, co zmierzono, się zmieniło. Dostrój ponownie.</string>
     <string name="tuning_estimate_failed">Nie udało się obliczyć, ile to wymaga.</string>

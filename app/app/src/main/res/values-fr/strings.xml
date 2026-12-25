@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Personne ne reçoit votre courrier pour le moment. Les expéditeurs sont invités à réessayer plus tard, puis informés après quelques jours que l’envoi a échoué.</string>
     <string name="burner_mail_off_here_other_receives">La messagerie est désactivée sur cet appareil. Un autre appareil de votre réseau reçoit toujours le courrier.</string>
     <string name="burner_mail_pauses_locked">La messagerie est en pause tant que l’application est verrouillée.</string>
+    <string name="burner_mail_starts_at">Le courrier arrive à partir de %1$s. D’ici là, les expéditeurs réessaient.</string>
     <string name="burner_mail_tools">Outils de messagerie</string>
     <string name="burner_mail_tools_checking_access">Vérification de l’accès aux outils de messagerie</string>
     <string name="burner_mail_tools_events">Ajouter les événements des messages</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Désactiver la messagerie sur cet appareil ?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Plus personne ne recevra alors votre courrier. Les expéditeurs sont invités à réessayer plus tard, puis informés après quelques jours que l’envoi a échoué.</string>
     <string name="burner_mail_turn_off_here_other_receives">Un autre appareil de votre réseau reçoit toujours le courrier.</string>
+    <string name="burner_mail_turn_off_network">Désactiver la messagerie pour tout le réseau</string>
+    <string name="burner_mail_turn_off_network_ask">Désactiver la messagerie pour tout le réseau ?</string>
+    <string name="burner_mail_turn_off_network_domains">Retirez aussi les enregistrements MX de %1$s chez votre hébergeur DNS. D’ici là, les expéditeurs réessaient pendant des jours avant d’abandonner.</string>
+    <string name="burner_mail_turn_off_network_note">Le courrier vers toutes ses adresses est alors refusé, et les codes qui y sont envoyés n’arrivent pas. Vous risquez de ne plus pouvoir accéder aux comptes qui envoient des codes à ces adresses. Vos adresses et le courrier enregistré restent, et fonctionnent de nouveau quand vous la réactivez.</string>
+    <string name="burner_mail_turn_on_again">Réactiver la messagerie</string>
+    <string name="burner_mail_turn_on_again_domains">Si vous avez retiré les enregistrements MX de %1$s, remettez-les chez votre hébergeur DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Les adresses du réseau acceptent de nouveau le courrier. Chaque appareil qui le recevait redemande l’autorisation. Le courrier vers des adresses hors d’URnetwork attend un jour.</string>
+    <string name="burner_mail_turned_off">Un propriétaire ou un administrateur a désactivé la messagerie pour ce réseau.</string>
+    <string name="burner_mail_turned_off_ask">Un propriétaire ou un administrateur peut la réactiver.</string>
     <string name="burner_mark_spam">Marquer comme spam</string>
     <string name="burner_mark_unread">Marquer comme non lu</string>
     <string name="burner_maybe_sent">Ce message a peut-être déjà été envoyé. Regardez dans Envoyés avant de l’envoyer à nouveau.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Me désabonner des listes que je n’ouvre jamais</string>
     <string name="burner_rule_unopened_lists_line">Les listes qui vous ont envoyé au moins %1$d e-mails en %2$d jours et dont vous n’avez rien ouvert. %3$d par jour au maximum.</string>
     <string name="burner_rules">Règles</string>
+    <string name="burner_rules_ask_admin">Personne ne peut encore avoir d’adresse dans ce réseau. Demandez à un propriétaire ou à un administrateur de ce réseau d’activer les adresses.</string>
+    <string name="burner_rules_failed">Impossible d’activer les adresses. Réessayez.</string>
+    <string name="burner_rules_older_devices">Les appareils dotés d’une version antérieure d’URnetwork cessent de se synchroniser jusqu’à leur mise à jour.</string>
+    <string name="burner_rules_policy">La politique de votre réseau ne vous donne aucune adresse. Un propriétaire ou un administrateur peut changer cela.</string>
+    <string name="burner_rules_turn_on">Personne ne peut encore avoir d’adresse dans ce réseau. Activez les adresses une fois pour tout le monde.</string>
+    <string name="burner_rules_turn_on_button">Activer les adresses</string>
+    <string name="burner_rules_wait">Personne ne peut encore avoir d’adresse dans ce réseau, car les serveurs d’URnetwork ne sont pas prêts. Réessayez plus tard.</string>
     <string name="burner_search_all">Rechercher dans toutes les boîtes</string>
     <string name="burner_search_close_match">Correspondance proche</string>
     <string name="burner_search_device_offline">%1$s est hors ligne</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Mesuré sur du travail avec des fichiers, sans commandes.</string>
     <string name="tuning_delete">Supprimer cette optimisation</string>
     <string name="tuning_delete_line">Ses exécutions et son résultat sont supprimés de cet appareil. Les réglages utilisés restent.</string>
+    <string name="tuning_duration">Durée</string>
     <string name="tuning_elsewhere">L’optimisation s’exécute dans l’appli URnetwork, sur un ordinateur ou un téléphone, et dans ur.</string>
     <string name="tuning_ended">Ce qui a été mesuré a changé depuis. Relancez l’optimisation.</string>
     <string name="tuning_estimate_failed">Impossible d’estimer ce qu’il faut.</string>

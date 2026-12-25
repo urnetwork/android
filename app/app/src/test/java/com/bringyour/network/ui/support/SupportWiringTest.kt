@@ -117,6 +117,18 @@ class SupportWiringTest {
         assertTrue(between(model, "private fun keep(", "\n    }\n").contains("field = TextFieldValue()"))
     }
 
+    // a page that has no other way on hands its words to the field, and sends nothing
+    @Test
+    fun anotherPagesWordsGoAfterThePersonsOwnAndWaitToBeSent() {
+        val screen = between(source("ui/support/SupportScreen.kt"), "internal fun SupportScreen(", "\n}\n")
+        for ((take, ask) in listOf("viewModel.take(form)" to "viewModel.ask(asked, form = true)", "viewModel.take(ui)" to "viewModel.ask(asked, form = false)")) {
+            assertTrue(ask, screen.indexOf(take) in 0 until screen.indexOf(ask))
+        }
+        val ask = between(source("ui/support/SupportViewModel.kt"), "fun ask(", "\n    }\n")
+        assertTrue(ask.contains("\"\$written\\n\\n\$text\""))
+        assertFalse(ask.contains("send"))
+    }
+
     @Test
     fun theFormShowsWhatGoesWithTheMessageAboveTheField() {
         val foot = between(source("ui/support/SupportForm.kt"), "private fun SupportFormFoot(", "\n}\n")

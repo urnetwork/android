@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">目前没有设备接收你的邮件。发件人会收到稍后重试的提示，几天后会收到发送失败的通知。</string>
     <string name="burner_mail_off_here_other_receives">此设备上的邮件已关闭。你网络中的另一台设备仍会接收邮件。</string>
     <string name="burner_mail_pauses_locked">应用锁定期间，邮件会暂停。</string>
+    <string name="burner_mail_starts_at">邮件将从 %1$s 起送达。在此之前，发件人会重试。</string>
     <string name="burner_mail_tools">邮件工具</string>
     <string name="burner_mail_tools_checking_access">正在检查邮件工具的访问权限</string>
     <string name="burner_mail_tools_events">从邮件添加日程</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">要在此设备上关闭邮件吗？</string>
     <string name="burner_mail_turn_off_here_nobody_receives">关闭后，没有设备会接收你的邮件。发件人会收到稍后重试的提示，几天后会收到发送失败的通知。</string>
     <string name="burner_mail_turn_off_here_other_receives">你网络中的另一台设备仍会接收邮件。</string>
+    <string name="burner_mail_turn_off_network">关闭整个网络的邮件</string>
+    <string name="burner_mail_turn_off_network_ask">要关闭整个网络的邮件吗？</string>
+    <string name="burner_mail_turn_off_network_domains">也请在 DNS 服务商处删除 %1$s 的 MX 记录。在此之前，发件人会持续尝试数天后才放弃。</string>
+    <string name="burner_mail_turn_off_network_note">此后，发往该网络所有地址的邮件都会被拒收，发送到这些地址的验证码也不会送达。你可能无法登录向这些地址发送验证码的账户。你的地址和已保存的邮件会保留，重新开启后即可继续使用。</string>
+    <string name="burner_mail_turn_on_again">重新开启邮件</string>
+    <string name="burner_mail_turn_on_again_domains">如果你删除了 %1$s 的 MX 记录，请在 DNS 服务商处重新添加。</string>
+    <string name="burner_mail_turn_on_again_note">网络的地址将重新接收邮件。每台曾接收邮件的设备会再次请求许可。发往 URnetwork 以外地址的邮件需等待一天。</string>
+    <string name="burner_mail_turned_off">所有者或管理员已关闭此网络的邮件。</string>
+    <string name="burner_mail_turned_off_ask">所有者或管理员可以重新开启。</string>
     <string name="burner_mark_spam">标为垃圾邮件</string>
     <string name="burner_mark_unread">标为未读</string>
     <string name="burner_maybe_sent">这封邮件可能已经发送。重新发送前，请先查看“已发送”。</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">退订我从不打开的邮件列表</string>
     <string name="burner_rule_unopened_lists_line">%2$d 天内向你发送了至少 %1$d 封邮件、而你一封都没打开的列表。每天最多 %3$d 个。</string>
     <string name="burner_rules">规则</string>
+    <string name="burner_rules_ask_admin">此网络中还没有人可以拥有地址。请让此网络的所有者或管理员开启地址。</string>
+    <string name="burner_rules_failed">无法开启地址。请重试。</string>
+    <string name="burner_rules_older_devices">使用旧版 URnetwork 的设备会停止同步，直到更新为止。</string>
+    <string name="burner_rules_policy">您网络的策略没有为您提供地址。所有者或管理员可以更改。</string>
+    <string name="burner_rules_turn_on">此网络中还没有人可以拥有地址。只需为所有人开启一次地址。</string>
+    <string name="burner_rules_turn_on_button">开启地址</string>
+    <string name="burner_rules_wait">此网络中还没有人可以拥有地址，因为 URnetwork 的服务器尚未准备好。请稍后再试。</string>
     <string name="burner_search_all">搜索所有收件箱</string>
     <string name="burner_search_close_match">近似匹配</string>
     <string name="burner_search_device_offline">%1$s 已离线</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">在不使用命令的文件任务上测量。</string>
     <string name="tuning_delete">删除此调优</string>
     <string name="tuning_delete_line">其运行记录和结果会从此设备删除。使用中的设置会保留。</string>
+    <string name="tuning_duration">所需时间</string>
     <string name="tuning_elsewhere">调优可在电脑或手机上的 URnetwork 应用中运行，也可在 ur 中运行。</string>
     <string name="tuning_ended">测量过的内容后来有变化。请重新调优。</string>
     <string name="tuning_estimate_failed">无法计算需要多少。</string>

@@ -32,6 +32,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -51,6 +52,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -345,7 +347,7 @@ internal fun KitConfirm(
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
-        KitConfirmContent(title, body, confirm, onDismiss, busy, request, extra)
+        KitConfirmContent(title, body, confirm, onDismiss, busy, request, extra = extra)
     }
 }
 
@@ -358,6 +360,8 @@ internal fun KitConfirmContent(
     onDismiss: () -> Unit,
     busy: Boolean = false,
     request: String = title + "\n" + body,
+    // what leaving it as it is is called
+    cancel: String = stringResource(R.string.cancel),
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val asked = rememberKitAsked(request)
@@ -374,7 +378,7 @@ internal fun KitConfirmContent(
                 Modifier.padding(top = KitSpace.s),
                 secondary = {
                     KitButton(
-                        KitAction(stringResource(R.string.cancel), enabled = !busy, onClick = onDismiss),
+                        KitAction(cancel, enabled = !busy, onClick = onDismiss),
                         KitWeight.Secondary,
                         Modifier.focusRequester(cancelFocus),
                         fill = true,
@@ -383,5 +387,16 @@ internal fun KitConfirmContent(
                 primary = { KitButton(confirm.copy(enabled = confirm.enabled && asked.read), KitWeight.Primary, fill = true, busy = busy) },
             )
         }
+    }
+}
+
+/** While this shows: a phone that sleeps stops the app's work after a while, and what the person waits for with it. */
+@Composable
+internal fun KitKeepsScreenOn() {
+    val view = LocalView.current
+    DisposableEffect(view) {
+        val before = view.keepScreenOn
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = before }
     }
 }

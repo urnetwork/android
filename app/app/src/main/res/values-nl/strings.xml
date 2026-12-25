@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Niemand ontvangt nu je mail. Afzenders krijgen te horen dat ze het later opnieuw moeten proberen, en na enkele dagen dat het is mislukt.</string>
     <string name="burner_mail_off_here_other_receives">Mail staat uit op dit apparaat. Een ander apparaat in je netwerk ontvangt nog wel mail.</string>
     <string name="burner_mail_pauses_locked">Mail pauzeert zolang de app vergrendeld is.</string>
+    <string name="burner_mail_starts_at">Mail komt binnen vanaf %1$s. Tot dan proberen afzenders het opnieuw.</string>
     <string name="burner_mail_tools">E-mailhulpmiddelen</string>
     <string name="burner_mail_tools_checking_access">Toegang tot e-mailhulpmiddelen controleren</string>
     <string name="burner_mail_tools_events">Afspraken uit mail toevoegen</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Mail op dit apparaat uitzetten?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Dan ontvangt niemand je mail. Afzenders krijgen te horen dat ze het later opnieuw moeten proberen, en na enkele dagen dat het is mislukt.</string>
     <string name="burner_mail_turn_off_here_other_receives">Een ander apparaat in je netwerk ontvangt nog wel mail.</string>
+    <string name="burner_mail_turn_off_network">Mail voor het hele netwerk uitzetten</string>
+    <string name="burner_mail_turn_off_network_ask">Mail voor het hele netwerk uitzetten?</string>
+    <string name="burner_mail_turn_off_network_domains">Verwijder ook de MX-records van %1$s bij je DNS-provider. Tot dan blijven afzenders het dagenlang proberen voordat ze opgeven.</string>
+    <string name="burner_mail_turn_off_network_note">Mail naar alle adressen wordt vanaf dan geweigerd, en codes die ernaartoe gaan komen niet aan. Je komt misschien niet meer in accounts die codes naar deze adressen sturen. Je adressen en bewaarde mail blijven, en werken weer als je mail aanzet.</string>
+    <string name="burner_mail_turn_on_again">Mail weer aanzetten</string>
+    <string name="burner_mail_turn_on_again_domains">Als je de MX-records van %1$s hebt verwijderd, zet ze dan terug bij je DNS-provider.</string>
+    <string name="burner_mail_turn_on_again_note">De adressen van het netwerk nemen weer mail aan. Elk apparaat dat mail ontving, vraagt opnieuw of dat mag. Mail naar adressen buiten URnetwork wacht een dag.</string>
+    <string name="burner_mail_turned_off">Een eigenaar of beheerder heeft mail voor dit netwerk uitgezet.</string>
+    <string name="burner_mail_turned_off_ask">Een eigenaar of beheerder kan het weer aanzetten.</string>
     <string name="burner_mark_spam">Markeren als spam</string>
     <string name="burner_mark_unread">Markeren als ongelezen</string>
     <string name="burner_maybe_sent">Dit bericht is misschien al verzonden. Kijk bij Verzonden voordat je het opnieuw verzendt.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Afmelden bij lijsten die ik nooit open</string>
     <string name="burner_rule_unopened_lists_line">Lijsten die je in %2$d dagen minstens %1$d e-mails stuurden en waarvan je er geen hebt geopend. Hooguit %3$d per dag.</string>
     <string name="burner_rules">Regels</string>
+    <string name="burner_rules_ask_admin">Niemand in dit netwerk kan al een adres hebben. Vraag een eigenaar of beheerder van dit netwerk om adressen aan te zetten.</string>
+    <string name="burner_rules_failed">Adressen aanzetten is niet gelukt. Probeer het opnieuw.</string>
+    <string name="burner_rules_older_devices">Apparaten met een oudere versie van URnetwork synchroniseren niet meer tot ze zijn bijgewerkt.</string>
+    <string name="burner_rules_policy">Het beleid van je netwerk geeft je geen adres. Een eigenaar of beheerder kan dat wijzigen.</string>
+    <string name="burner_rules_turn_on">Niemand in dit netwerk kan al een adres hebben. Zet adressen één keer aan voor iedereen.</string>
+    <string name="burner_rules_turn_on_button">Adressen aanzetten</string>
+    <string name="burner_rules_wait">Niemand in dit netwerk kan al een adres hebben, omdat de servers van URnetwork er nog niet klaar voor zijn. Probeer het later opnieuw.</string>
     <string name="burner_search_all">Alle inboxen doorzoeken</string>
     <string name="burner_search_close_match">Bijna overeenkomend</string>
     <string name="burner_search_device_offline">%1$s is offline</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Gemeten op werk met bestanden, zonder opdrachten.</string>
     <string name="tuning_delete">Deze afstemming verwijderen</string>
     <string name="tuning_delete_line">De uitvoeringen en het resultaat worden van dit apparaat verwijderd. Gebruikte instellingen blijven.</string>
+    <string name="tuning_duration">Duur</string>
     <string name="tuning_elsewhere">Afstemmen werkt in de URnetwork-app op een computer of telefoon, en in ur.</string>
     <string name="tuning_ended">Iets wat is gemeten, is sindsdien veranderd. Stem opnieuw af.</string>
     <string name="tuning_estimate_failed">Kon niet bepalen wat er nodig is.</string>

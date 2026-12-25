@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Hiện không có thiết bị nào nhận thư của bạn. Người gửi được báo hãy thử lại sau và sau vài ngày được báo là gửi không thành công.</string>
     <string name="burner_mail_off_here_other_receives">Thư đang tắt trên thiết bị này. Một thiết bị khác trong mạng của bạn vẫn nhận thư.</string>
     <string name="burner_mail_pauses_locked">Thư tạm dừng khi ứng dụng bị khóa.</string>
+    <string name="burner_mail_starts_at">Thư đến từ %1$s. Cho đến lúc đó, người gửi sẽ thử lại.</string>
     <string name="burner_mail_tools">Công cụ email</string>
     <string name="burner_mail_tools_checking_access">Đang kiểm tra quyền truy cập công cụ email</string>
     <string name="burner_mail_tools_events">Thêm sự kiện từ thư</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Tắt thư trên thiết bị này?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Sau đó không có thiết bị nào nhận thư của bạn. Người gửi được báo hãy thử lại sau và sau vài ngày được báo là gửi không thành công.</string>
     <string name="burner_mail_turn_off_here_other_receives">Một thiết bị khác trong mạng của bạn vẫn nhận thư.</string>
+    <string name="burner_mail_turn_off_network">Tắt thư cho toàn mạng</string>
+    <string name="burner_mail_turn_off_network_ask">Tắt thư cho toàn mạng?</string>
+    <string name="burner_mail_turn_off_network_domains">Xóa cả bản ghi MX của %1$s tại nhà cung cấp DNS. Cho đến lúc đó, người gửi vẫn thử trong nhiều ngày rồi mới thôi.</string>
+    <string name="burner_mail_turn_off_network_note">Từ lúc đó, thư đến mọi địa chỉ của mạng bị từ chối và mã gửi đến đó không tới. Có thể bạn không vào được các tài khoản gửi mã đến những địa chỉ này. Địa chỉ và thư đã lưu của bạn vẫn còn, và hoạt động lại khi bạn bật thư.</string>
+    <string name="burner_mail_turn_on_again">Bật lại thư</string>
+    <string name="burner_mail_turn_on_again_domains">Nếu bạn đã xóa bản ghi MX của %1$s, hãy thêm lại tại nhà cung cấp DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Các địa chỉ của mạng lại nhận thư. Mỗi thiết bị từng nhận thư sẽ xin phép thêm một lần. Thư đến địa chỉ ngoài URnetwork chờ một ngày.</string>
+    <string name="burner_mail_turned_off">Chủ sở hữu hoặc quản trị viên đã tắt thư cho mạng này.</string>
+    <string name="burner_mail_turned_off_ask">Chủ sở hữu hoặc quản trị viên có thể bật lại.</string>
     <string name="burner_mark_spam">Đánh dấu là thư rác</string>
     <string name="burner_mark_unread">Đánh dấu chưa đọc</string>
     <string name="burner_maybe_sent">Thư này có thể đã được gửi. Hãy xem trong Đã gửi trước khi gửi lại.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Hủy đăng ký các danh sách tôi không bao giờ mở</string>
     <string name="burner_rule_unopened_lists_line">Các danh sách đã gửi cho bạn ít nhất %1$d email trong %2$d ngày mà bạn không mở email nào. Tối đa %3$d danh sách mỗi ngày.</string>
     <string name="burner_rules">Quy tắc</string>
+    <string name="burner_rules_ask_admin">Chưa ai trong mạng này có thể có địa chỉ. Hãy nhờ chủ sở hữu hoặc quản trị viên của mạng này bật địa chỉ.</string>
+    <string name="burner_rules_failed">Không thể bật địa chỉ. Hãy thử lại.</string>
+    <string name="burner_rules_older_devices">Các thiết bị dùng phiên bản URnetwork cũ hơn sẽ ngừng đồng bộ cho đến khi được cập nhật.</string>
+    <string name="burner_rules_policy">Chính sách của mạng không cấp địa chỉ cho bạn. Chủ sở hữu hoặc quản trị viên có thể thay đổi điều đó.</string>
+    <string name="burner_rules_turn_on">Chưa ai trong mạng này có thể có địa chỉ. Hãy bật địa chỉ một lần cho mọi người.</string>
+    <string name="burner_rules_turn_on_button">Bật địa chỉ</string>
+    <string name="burner_rules_wait">Chưa ai trong mạng này có thể có địa chỉ vì máy chủ của URnetwork chưa sẵn sàng. Hãy thử lại sau.</string>
     <string name="burner_search_all">Tìm trong mọi hộp thư</string>
     <string name="burner_search_close_match">Gần khớp</string>
     <string name="burner_search_device_offline">%1$s đang ngoại tuyến</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Đo trên công việc với tệp, không có lệnh.</string>
     <string name="tuning_delete">Xóa lần tinh chỉnh này</string>
     <string name="tuning_delete_line">Các lần chạy và kết quả sẽ bị xóa khỏi thiết bị này. Cài đặt đang dùng vẫn giữ nguyên.</string>
+    <string name="tuning_duration">Thời lượng</string>
     <string name="tuning_elsewhere">Tinh chỉnh chạy trong ứng dụng URnetwork trên máy tính hoặc điện thoại, và trong ur.</string>
     <string name="tuning_ended">Điều đã đo nay đã thay đổi. Hãy tinh chỉnh lại.</string>
     <string name="tuning_estimate_failed">Không thể tính được cần bao nhiêu.</string>

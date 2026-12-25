@@ -126,6 +126,7 @@ import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.setup.WaitingScreen
 import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.storage.StorageLinks
+import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
@@ -290,7 +291,8 @@ import com.bringyour.network.ui.stats.SplitRulesScreen
 import com.bringyour.network.ui.stats.TransportSettingsKind
 import com.bringyour.network.ui.stats.TransportSettingsScreen
 import com.bringyour.network.ui.support.SupportNoticesViewModel
-import com.bringyour.network.ui.support.SupportScreen
+import com.bringyour.network.ui.support.SupportRoute
+import com.bringyour.network.ui.support.openSupport
 import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.NavSelected
@@ -2143,8 +2145,8 @@ fun MainNavContent(
             composable<Route.SupportConversation>(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
-            ) {
-                SupportScreen(openRate = openFeedbackSurvey)
+            ) { entry ->
+                SupportRoute(entry.savedStateHandle, openRate = openFeedbackSurvey)
             }
 
             // the beta preview's Burner and Bot tabs (ui/account/beta):
@@ -2757,7 +2759,7 @@ fun MainNavContent(
                         onAsk = { if (shows()) navController.navigate(Route.TeamAsk) },
                         onOpenApprovals = { if (shows()) navController.navigate(Route.PendingApprovals) },
                         balance = subscriptionBalanceViewModel,
-                        onMoveStorage = { if (shows()) navController.navigate(Route.StorageMove(forTeam = true)) },
+                        onMoveStorage = { if (shows()) navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam)) },
                         onSupport = { if (shows()) openSupport() },
                     )
                 }
@@ -2842,6 +2844,7 @@ fun MainNavContent(
                                 pair = { navController.navigate(Route.StoragePairing) },
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
+                                moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                             ),
                             onBack = { navController.popBackStack() },
@@ -2867,9 +2870,29 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
                     if (sidecarShell) {
-                        StorageMoveScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        // a tap while this page leaves opens nothing over the next one
+                        val shows = { navController.currentBackStackEntry === entry }
+                        val planId = entry.toRoute<Route.StorageMove>().planId
+                        StorageMoveScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { if (shows()) navController.popBackStack() },
+                            links = StorageMoveLinks(
+                                pay = { plan ->
+                                    when {
+                                        !shows() -> Unit
+                                        // the purchase is under this page, which it led to
+                                        planId == com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam -> navController.popBackStack()
+                                        plan == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
+                                        else -> navController.navigate(Route.Team)
+                                    }
+                                },
+                                balance = { if (shows()) navController.navigate(Route.ComputeBalance) },
+                                support = { text -> if (shows()) navController.openSupport(text) },
+                            ),
+                            planId = planId,
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

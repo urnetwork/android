@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">لا أحد يستقبل بريدك الآن. يُطلب من المرسلين المحاولة لاحقًا، ثم يُبلَّغون بعد بضعة أيام بأن الإرسال فشل.</string>
     <string name="burner_mail_off_here_other_receives">البريد متوقف على هذا الجهاز. لا يزال جهاز آخر في شبكتك يستقبله.</string>
     <string name="burner_mail_pauses_locked">يتوقف البريد مؤقتًا أثناء قفل التطبيق.</string>
+    <string name="burner_mail_starts_at">يصل البريد ابتداءً من %1$s. حتى ذلك الحين يعيد المرسلون المحاولة.</string>
     <string name="burner_mail_tools">أدوات البريد</string>
     <string name="burner_mail_tools_checking_access">جارٍ التحقق من الوصول إلى أدوات البريد</string>
     <string name="burner_mail_tools_events">إضافة أحداث من البريد</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">إيقاف البريد على هذا الجهاز؟</string>
     <string name="burner_mail_turn_off_here_nobody_receives">لن يستقبل أحد بريدك بعد ذلك. يُطلب من المرسلين المحاولة لاحقًا، ثم يُبلَّغون بعد بضعة أيام بأن الإرسال فشل.</string>
     <string name="burner_mail_turn_off_here_other_receives">لا يزال جهاز آخر في شبكتك يستقبل البريد.</string>
+    <string name="burner_mail_turn_off_network">إيقاف البريد للشبكة كلها</string>
+    <string name="burner_mail_turn_off_network_ask">إيقاف البريد للشبكة كلها؟</string>
+    <string name="burner_mail_turn_off_network_domains">أزل أيضًا سجلات MX للنطاقات %1$s لدى موفر DNS. حتى ذلك الحين يواصل المرسلون المحاولة أيامًا قبل أن يتوقفوا.</string>
+    <string name="burner_mail_turn_off_network_note">يُرفض البريد إلى جميع عناوينها من تلك اللحظة، ولا تصل الرموز المرسلة إليها. قد لا تتمكن من الدخول إلى الحسابات التي ترسل رموزًا إلى هذه العناوين. تبقى عناوينك وبريدك المحفوظ، وتعمل من جديد عند تشغيل البريد.</string>
+    <string name="burner_mail_turn_on_again">إعادة تشغيل البريد</string>
+    <string name="burner_mail_turn_on_again_domains">إذا أزلت سجلات MX للنطاقات %1$s، فأعدها لدى موفر DNS.</string>
+    <string name="burner_mail_turn_on_again_note">تستقبل عناوين الشبكة البريد من جديد. كل جهاز كان يستقبله يطلب الإذن مرة أخرى. البريد إلى عناوين خارج URnetwork ينتظر يومًا.</string>
+    <string name="burner_mail_turned_off">أوقف مالك هذه الشبكة أو أحد مشرفيها البريد فيها.</string>
+    <string name="burner_mail_turned_off_ask">يمكن لمالك الشبكة أو أحد مشرفيها تشغيله من جديد.</string>
     <string name="burner_mark_spam">وضع علامة غير مرغوب فيه</string>
     <string name="burner_mark_unread">وضع علامة غير مقروءة</string>
     <string name="burner_maybe_sent">ربما أُرسلت هذه الرسالة بالفعل. انظر في «المرسلة» قبل إعادة إرسالها.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">إلغاء الاشتراك في القوائم التي لا أفتحها أبدًا</string>
     <string name="burner_rule_unopened_lists_line">القوائم التي أرسلت إليك %1$d رسائل على الأقل خلال %2$d يومًا ولم تفتح أيًا منها. %3$d قوائم في اليوم على الأكثر.</string>
     <string name="burner_rules">القواعد</string>
+    <string name="burner_rules_ask_admin">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد. اطلب من مالك هذه الشبكة أو أحد مشرفيها تشغيل العناوين.</string>
+    <string name="burner_rules_failed">تعذّر تشغيل العناوين. حاول مرة أخرى.</string>
+    <string name="burner_rules_older_devices">تتوقف الأجهزة التي تعمل بإصدار أقدم من URnetwork عن المزامنة حتى يتم تحديثها.</string>
+    <string name="burner_rules_policy">لا تمنحك سياسة شبكتك أي عنوان. يمكن للمالك أو المسؤول تغيير ذلك.</string>
+    <string name="burner_rules_turn_on">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد. شغّل العناوين مرة واحدة للجميع.</string>
+    <string name="burner_rules_turn_on_button">تشغيل العناوين</string>
+    <string name="burner_rules_wait">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد، لأن خوادم URnetwork ليست جاهزة لذلك. حاول مرة أخرى لاحقًا.</string>
     <string name="burner_search_all">البحث في كل صناديق الوارد</string>
     <string name="burner_search_close_match">مطابقة قريبة</string>
     <string name="burner_search_device_offline">%1$s غير متصل</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">تم القياس على العمل بالملفات دون أوامر.</string>
     <string name="tuning_delete">حذف هذا الضبط</string>
     <string name="tuning_delete_line">تُحذف عمليات تشغيله ونتيجته من هذا الجهاز. تبقى الإعدادات المستخدمة.</string>
+    <string name="tuning_duration">المدة</string>
     <string name="tuning_elsewhere">يعمل الضبط في تطبيق URnetwork على كمبيوتر أو هاتف، وفي ur.</string>
     <string name="tuning_ended">تغيّر شيء مما تم قياسه منذ ذلك الحين. أعد الضبط.</string>
     <string name="tuning_estimate_failed">تعذّر حساب ما يتطلبه ذلك.</string>

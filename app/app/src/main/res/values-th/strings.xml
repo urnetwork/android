@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">ขณะนี้ไม่มีอุปกรณ์ใดรับอีเมลของคุณ ผู้ส่งจะได้รับแจ้งให้ลองอีกครั้งในภายหลัง และหลังจากผ่านไปหลายวันจะได้รับแจ้งว่าส่งไม่สำเร็จ</string>
     <string name="burner_mail_off_here_other_receives">ปิดอีเมลบนอุปกรณ์นี้แล้ว อุปกรณ์อื่นในเครือข่ายของคุณยังคงรับอีเมลอยู่</string>
     <string name="burner_mail_pauses_locked">อีเมลจะหยุดชั่วคราวขณะที่แอปล็อกอยู่</string>
+    <string name="burner_mail_starts_at">อีเมลจะเข้ามาตั้งแต่ %1$s จนถึงตอนนั้น ผู้ส่งจะลองอีกครั้ง</string>
     <string name="burner_mail_tools">เครื่องมืออีเมล</string>
     <string name="burner_mail_tools_checking_access">กำลังตรวจสอบการเข้าถึงเครื่องมืออีเมล</string>
     <string name="burner_mail_tools_events">เพิ่มกิจกรรมจากเมล</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">ปิดอีเมลบนอุปกรณ์นี้ไหม</string>
     <string name="burner_mail_turn_off_here_nobody_receives">หลังจากนั้นจะไม่มีอุปกรณ์ใดรับอีเมลของคุณ ผู้ส่งจะได้รับแจ้งให้ลองอีกครั้งในภายหลัง และหลังจากผ่านไปหลายวันจะได้รับแจ้งว่าส่งไม่สำเร็จ</string>
     <string name="burner_mail_turn_off_here_other_receives">อุปกรณ์อื่นในเครือข่ายของคุณยังคงรับอีเมลอยู่</string>
+    <string name="burner_mail_turn_off_network">ปิดอีเมลสำหรับทั้งเครือข่าย</string>
+    <string name="burner_mail_turn_off_network_ask">ปิดอีเมลสำหรับทั้งเครือข่ายไหม</string>
+    <string name="burner_mail_turn_off_network_domains">นำระเบียน MX ของ %1$s ออกที่ผู้ให้บริการ DNS ด้วย จนกว่าจะทำเช่นนั้น ผู้ส่งจะพยายามอยู่หลายวันก่อนเลิก</string>
+    <string name="burner_mail_turn_off_network_note">ตั้งแต่นั้นอีเมลถึงทุกที่อยู่ของเครือข่ายจะถูกปฏิเสธ และรหัสที่ส่งมาจะไม่ถึง คุณอาจเข้าบัญชีที่ส่งรหัสมายังที่อยู่เหล่านี้ไม่ได้ ที่อยู่และอีเมลที่บันทึกไว้ยังคงอยู่ และใช้ได้อีกเมื่อคุณเปิดอีเมล</string>
+    <string name="burner_mail_turn_on_again">เปิดอีเมลอีกครั้ง</string>
+    <string name="burner_mail_turn_on_again_domains">หากนำระเบียน MX ของ %1$s ออกแล้ว ให้ใส่กลับที่ผู้ให้บริการ DNS</string>
+    <string name="burner_mail_turn_on_again_note">ที่อยู่ของเครือข่ายรับอีเมลได้อีกครั้ง อุปกรณ์แต่ละเครื่องที่เคยรับจะขออนุญาตอีกครั้ง อีเมลถึงที่อยู่นอก URnetwork จะรอหนึ่งวัน</string>
+    <string name="burner_mail_turned_off">เจ้าของหรือผู้ดูแลปิดอีเมลสำหรับเครือข่ายนี้แล้ว</string>
+    <string name="burner_mail_turned_off_ask">เจ้าของหรือผู้ดูแลเปิดใช้อีกครั้งได้</string>
     <string name="burner_mark_spam">ทำเครื่องหมายว่าเป็นสแปม</string>
     <string name="burner_mark_unread">ทำเครื่องหมายว่ายังไม่ได้อ่าน</string>
     <string name="burner_maybe_sent">ข้อความนี้อาจถูกส่งไปแล้ว ดูใน “ส่งแล้ว” ก่อนส่งอีกครั้ง</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">ยกเลิกการรับข่าวสารจากรายชื่อที่ฉันไม่เคยเปิดอ่าน</string>
     <string name="burner_rule_unopened_lists_line">รายชื่อที่ส่งอีเมลถึงคุณอย่างน้อย %1$d ฉบับใน %2$d วันและคุณไม่ได้เปิดเลย ไม่เกิน %3$d รายชื่อต่อวัน</string>
     <string name="burner_rules">กฎ</string>
+    <string name="burner_rules_ask_admin">ยังไม่มีใครในเครือข่ายนี้มีที่อยู่อีเมลได้ ขอให้เจ้าของหรือผู้ดูแลเครือข่ายนี้เปิดใช้ที่อยู่</string>
+    <string name="burner_rules_failed">เปิดใช้ที่อยู่ไม่ได้ ลองอีกครั้ง</string>
+    <string name="burner_rules_older_devices">อุปกรณ์ที่ใช้ URnetwork เวอร์ชันเก่าจะหยุดซิงค์จนกว่าจะอัปเดต</string>
+    <string name="burner_rules_policy">นโยบายของเครือข่ายไม่ได้ให้ที่อยู่แก่คุณ เจ้าของหรือผู้ดูแลเปลี่ยนได้</string>
+    <string name="burner_rules_turn_on">ยังไม่มีใครในเครือข่ายนี้มีที่อยู่อีเมลได้ เปิดใช้ที่อยู่เพียงครั้งเดียวสำหรับทุกคน</string>
+    <string name="burner_rules_turn_on_button">เปิดใช้ที่อยู่</string>
+    <string name="burner_rules_wait">ยังไม่มีใครในเครือข่ายนี้มีที่อยู่อีเมลได้ เพราะเซิร์ฟเวอร์ของ URnetwork ยังไม่พร้อม ลองอีกครั้งในภายหลัง</string>
     <string name="burner_search_all">ค้นหาในกล่องจดหมายทั้งหมด</string>
     <string name="burner_search_close_match">ผลใกล้เคียง</string>
     <string name="burner_search_device_offline">%1$s ออฟไลน์</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">วัดจากงานไฟล์ที่ไม่ใช้คำสั่ง</string>
     <string name="tuning_delete">ลบการปรับแต่งนี้</string>
     <string name="tuning_delete_line">การรันและผลลัพธ์จะถูกลบออกจากอุปกรณ์นี้ การตั้งค่าที่ใช้อยู่จะยังคงอยู่</string>
+    <string name="tuning_duration">ระยะเวลา</string>
     <string name="tuning_elsewhere">การปรับแต่งทำงานในแอป URnetwork บนคอมพิวเตอร์หรือโทรศัพท์ และใน ur</string>
     <string name="tuning_ended">สิ่งที่วัดไว้เปลี่ยนไปแล้ว โปรดปรับแต่งอีกครั้ง</string>
     <string name="tuning_estimate_failed">คำนวณสิ่งที่ต้องใช้ไม่ได้</string>

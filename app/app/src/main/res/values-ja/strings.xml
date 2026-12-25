@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">現在、あなたのメールを受信するデバイスはありません。送信者には、後でもう一度試すよう通知され、数日後に送信に失敗したと通知されます。</string>
     <string name="burner_mail_off_here_other_receives">このデバイスではメールがオフです。ネットワーク内の別のデバイスは引き続き受信します。</string>
     <string name="burner_mail_pauses_locked">アプリがロックされている間、メールは一時停止します。</string>
+    <string name="burner_mail_starts_at">メールは %1$s から届きます。それまで送信者は再試行します。</string>
     <string name="burner_mail_tools">メールツール</string>
     <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
     <string name="burner_mail_tools_events">メールから予定を追加</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">このデバイスでメールをオフにしますか？</string>
     <string name="burner_mail_turn_off_here_nobody_receives">オフにすると、あなたのメールを受信するデバイスがなくなります。送信者には、後でもう一度試すよう通知され、数日後に送信に失敗したと通知されます。</string>
     <string name="burner_mail_turn_off_here_other_receives">ネットワーク内の別のデバイスは引き続き受信します。</string>
+    <string name="burner_mail_turn_off_network">ネットワーク全体のメールをオフにする</string>
+    <string name="burner_mail_turn_off_network_ask">ネットワーク全体のメールをオフにしますか？</string>
+    <string name="burner_mail_turn_off_network_domains">DNS 事業者で %1$s の MX レコードも削除してください。それまでは、送信者は何日も再試行してからあきらめます。</string>
+    <string name="burner_mail_turn_off_network_note">それ以降、すべてのアドレス宛てのメールは拒否され、送られたコードも届きません。これらのアドレスにコードを送るアカウントには、ログインできなくなることがあります。アドレスと保存済みのメールは残り、オンにすると再び使えます。</string>
+    <string name="burner_mail_turn_on_again">メールを再びオンにする</string>
+    <string name="burner_mail_turn_on_again_domains">%1$s の MX レコードを削除した場合は、DNS 事業者で元に戻してください。</string>
+    <string name="burner_mail_turn_on_again_note">ネットワークのアドレスは再びメールを受け付けます。受信していた各デバイスは、もう一度許可を求めます。URnetwork の外のアドレスへのメールは 1 日待ちます。</string>
+    <string name="burner_mail_turned_off">オーナーまたは管理者がこのネットワークのメールをオフにしました。</string>
+    <string name="burner_mail_turned_off_ask">オーナーまたは管理者が再びオンにできます。</string>
     <string name="burner_mark_spam">迷惑メールにする</string>
     <string name="burner_mark_unread">未読にする</string>
     <string name="burner_maybe_sent">このメッセージはすでに送信された可能性があります。もう一度送る前に「送信済み」を確認してください。</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">一度も開かないメーリングリストを登録解除する</string>
     <string name="burner_rule_unopened_lists_line">%2$d日間に%1$d通以上届き、1通も開いていないメーリングリストが対象です。1日に最大%3$d件です。</string>
     <string name="burner_rules">ルール</string>
+    <string name="burner_rules_ask_admin">このネットワークではまだ誰もアドレスを持てません。このネットワークのオーナーか管理者に、アドレスをオンにするよう依頼してください。</string>
+    <string name="burner_rules_failed">アドレスをオンにできませんでした。もう一度お試しください。</string>
+    <string name="burner_rules_older_devices">古いバージョンのURnetworkを使っているデバイスは、更新するまで同期が止まります。</string>
+    <string name="burner_rules_policy">ネットワークのポリシーにより、あなたにはアドレスがありません。オーナーか管理者が変更できます。</string>
+    <string name="burner_rules_turn_on">このネットワークではまだ誰もアドレスを持てません。全員分のアドレスを一度だけオンにしてください。</string>
+    <string name="burner_rules_turn_on_button">アドレスをオンにする</string>
+    <string name="burner_rules_wait">URnetworkのサーバーの準備ができていないため、このネットワークではまだ誰もアドレスを持てません。後でもう一度お試しください。</string>
     <string name="burner_search_all">すべての受信トレイを検索</string>
     <string name="burner_search_close_match">類似する結果</string>
     <string name="burner_search_device_offline">%1$s はオフラインです</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">コマンドを使わないファイル作業で測定しました。</string>
     <string name="tuning_delete">このチューニングを削除</string>
     <string name="tuning_delete_line">実行と結果がこのデバイスから削除されます。使用中の設定は残ります。</string>
+    <string name="tuning_duration">所要時間</string>
     <string name="tuning_elsewhere">チューニングは、パソコンやスマートフォンの URnetwork アプリと ur で実行できます。</string>
     <string name="tuning_ended">測定した内容がその後変わりました。もう一度チューニングしてください。</string>
     <string name="tuning_estimate_failed">必要な費用と時間を計算できませんでした。</string>

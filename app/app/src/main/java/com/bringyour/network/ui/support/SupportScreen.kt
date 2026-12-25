@@ -161,10 +161,11 @@ private class SupportCalls(private val viewModel: SupportViewModel, private val 
  * The Support tab (S1): the conversation with URnetwork's support, the newest
  * at the composer. The person's messages and their agents' stand at the end,
  * each agent's under its name with how it was sent; support's replies at the
- * start, as plain text with nothing in it to press.
+ * start, as plain text with nothing in it to press. [asked] is what the page
+ * that led here wants to say ([openSupport]): it goes into the field once.
  */
 @Composable
-internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = hiltViewModel()) {
+internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = hiltViewModel(), asked: String = "", onAsked: () -> Unit = {}) {
     LifecycleStartEffect(viewModel) {
         viewModel.setShowing(true)
         onStopOrDispose { viewModel.setShowing(false) }
@@ -174,6 +175,7 @@ internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = h
     if (help.reasonId.isNotEmpty()) {
         val form = viewModel.form.shown()
         LaunchedEffect(viewModel.form.controller, form?.draftVersion) { if (form != null) viewModel.take(form) }
+        AskOnce(asked, ready = form != null, onAsked) { viewModel.ask(asked, form = true) }
         SupportFormFrame(form, host, viewModel.field, viewModel::typeForm, viewModel::sendForm)
         return
     }
@@ -181,8 +183,19 @@ internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = h
     val rate by rememberUpdatedState(openRate)
     val actions = remember(viewModel) { SupportCalls(viewModel) { rate() } }
     LaunchedEffect(viewModel.support.controller, ui?.draftVersion) { if (ui != null) viewModel.take(ui) }
+    AskOnce(asked, ready = ui != null, onAsked) { viewModel.ask(asked, form = false) }
     LaunchedEffect(ui?.attached?.files, ui?.selection?.files, ui?.sending) { if (ui != null) viewModel.sweep(ui) }
     SupportFrame(ui, host, viewModel.field, actions, SupportPicking(viewModel.picking, viewModel.pickFailed, viewModel.settings))
+}
+
+/** Runs [ask] once the draft that was kept is in the field, so after the effect that puts it there. */
+@Composable
+private fun AskOnce(asked: String, ready: Boolean, onAsked: () -> Unit, ask: () -> Unit) {
+    LaunchedEffect(asked, ready) {
+        if (asked.isEmpty() || !ready) return@LaunchedEffect
+        ask()
+        onAsked()
+    }
 }
 
 /** What the app alone knows of the pictures being picked. */

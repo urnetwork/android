@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Nadie recibe tu correo ahora. A los remitentes se les indica que lo intenten más tarde y, al cabo de unos días, que el envío ha fallado.</string>
     <string name="burner_mail_off_here_other_receives">El correo está desactivado en este dispositivo. Otro dispositivo de tu red lo sigue recibiendo.</string>
     <string name="burner_mail_pauses_locked">El correo se pausa mientras la aplicación está bloqueada.</string>
+    <string name="burner_mail_starts_at">El correo llega a partir de %1$s. Hasta entonces, los remitentes vuelven a intentarlo.</string>
     <string name="burner_mail_tools">Herramientas de correo</string>
     <string name="burner_mail_tools_checking_access">Comprobando el acceso a las herramientas de correo</string>
     <string name="burner_mail_tools_events">Añadir eventos del correo</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">¿Desactivar el correo en este dispositivo?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Después nadie recibirá tu correo. A los remitentes se les indica que lo intenten más tarde y, al cabo de unos días, que el envío ha fallado.</string>
     <string name="burner_mail_turn_off_here_other_receives">Otro dispositivo de tu red lo sigue recibiendo.</string>
+    <string name="burner_mail_turn_off_network">Desactivar el correo en toda la red</string>
+    <string name="burner_mail_turn_off_network_ask">¿Desactivar el correo en toda la red?</string>
+    <string name="burner_mail_turn_off_network_domains">Quita también los registros MX de %1$s en tu proveedor DNS. Hasta entonces, los remitentes lo intentan durante días antes de desistir.</string>
+    <string name="burner_mail_turn_off_network_note">Desde ese momento se rechaza el correo a todas sus direcciones, y los códigos enviados a ellas no llegan. Es posible que no puedas entrar en cuentas que envían códigos a estas direcciones. Tus direcciones y el correo guardado se conservan y vuelven a funcionar cuando lo actives.</string>
+    <string name="burner_mail_turn_on_again">Volver a activar el correo</string>
+    <string name="burner_mail_turn_on_again_domains">Si quitaste los registros MX de %1$s, vuelve a añadirlos en tu proveedor DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Las direcciones de la red vuelven a recibir correo. Cada dispositivo que lo recibía pregunta de nuevo si puede hacerlo. El correo a direcciones fuera de URnetwork espera un día.</string>
+    <string name="burner_mail_turned_off">Un propietario o administrador desactivó el correo en esta red.</string>
+    <string name="burner_mail_turned_off_ask">Un propietario o administrador puede volver a activarlo.</string>
     <string name="burner_mark_spam">Marcar como spam</string>
     <string name="burner_mark_unread">Marcar como no leído</string>
     <string name="burner_maybe_sent">Puede que este mensaje ya se haya enviado. Mira en Enviados antes de enviarlo de nuevo.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Cancelar la suscripción a las listas que nunca abro</string>
     <string name="burner_rule_unopened_lists_line">Listas que te han enviado al menos %1$d correos en %2$d días y de las que no has abierto ninguno. Como máximo %3$d al día.</string>
     <string name="burner_rules">Reglas</string>
+    <string name="burner_rules_ask_admin">Nadie en esta red puede tener una dirección todavía. Pide a un propietario o administrador de esta red que active las direcciones.</string>
+    <string name="burner_rules_failed">No se pudieron activar las direcciones. Inténtalo de nuevo.</string>
+    <string name="burner_rules_older_devices">Los dispositivos con una versión anterior de URnetwork dejan de sincronizarse hasta que se actualicen.</string>
+    <string name="burner_rules_policy">La política de tu red no te da ninguna dirección. Un propietario o administrador puede cambiarlo.</string>
+    <string name="burner_rules_turn_on">Nadie en esta red puede tener una dirección todavía. Activa las direcciones una vez para todos.</string>
+    <string name="burner_rules_turn_on_button">Activar direcciones</string>
+    <string name="burner_rules_wait">Nadie en esta red puede tener una dirección todavía, porque los servidores de URnetwork no están listos. Inténtalo de nuevo más tarde.</string>
     <string name="burner_search_all">Buscar en todas las bandejas</string>
     <string name="burner_search_close_match">Coincidencia cercana</string>
     <string name="burner_search_device_offline">%1$s está sin conexión</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Medido en trabajo con archivos, sin comandos.</string>
     <string name="tuning_delete">Eliminar este ajuste</string>
     <string name="tuning_delete_line">Sus ejecuciones y su resultado se eliminan de este dispositivo. Los ajustes en uso se conservan.</string>
+    <string name="tuning_duration">Duración</string>
     <string name="tuning_elsewhere">El ajuste funciona en la app de URnetwork, en un ordenador o un teléfono, y en ur.</string>
     <string name="tuning_ended">Algo de lo que se midió ha cambiado. Vuelve a ajustar.</string>
     <string name="tuning_estimate_failed">No se pudo calcular lo que requiere.</string>

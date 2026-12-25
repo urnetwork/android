@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Hakuna anayepokea barua pepe yako sasa. Watumaji wanaambiwa wajaribu tena baadaye, na baada ya siku kadhaa kwamba imeshindikana.</string>
     <string name="burner_mail_off_here_other_receives">Barua pepe imezimwa kwenye kifaa hiki. Kifaa kingine kwenye mtandao wako bado kinaipokea.</string>
     <string name="burner_mail_pauses_locked">Barua pepe husitishwa wakati programu imefungwa.</string>
+    <string name="burner_mail_starts_at">Barua pepe zinaingia kuanzia %1$s. Hadi hapo, watumaji hujaribu tena.</string>
     <string name="burner_mail_tools">Zana za barua pepe</string>
     <string name="burner_mail_tools_checking_access">Inakagua ufikiaji wa zana za barua pepe</string>
     <string name="burner_mail_tools_events">Ongeza matukio kutoka kwa barua</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Zima barua pepe kwenye kifaa hiki?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Baada ya hapo hakuna atakayepokea barua pepe yako. Watumaji wanaambiwa wajaribu tena baadaye, na baada ya siku kadhaa kwamba imeshindikana.</string>
     <string name="burner_mail_turn_off_here_other_receives">Kifaa kingine kwenye mtandao wako bado kinaipokea.</string>
+    <string name="burner_mail_turn_off_network">Zima barua pepe kwa mtandao wote</string>
+    <string name="burner_mail_turn_off_network_ask">Zima barua pepe kwa mtandao wote?</string>
+    <string name="burner_mail_turn_off_network_domains">Ondoa pia rekodi za MX za %1$s kwa mtoa huduma wa DNS. Hadi hapo, watumaji huendelea kujaribu kwa siku kadhaa kabla ya kuacha.</string>
+    <string name="burner_mail_turn_off_network_note">Kuanzia hapo barua pepe kwa anwani zake zote hukataliwa, na misimbo inayotumwa kwazo haifiki. Huenda usiweze kuingia kwenye akaunti zinazotuma misimbo kwa anwani hizi. Anwani zako na barua pepe zilizohifadhiwa zinabaki, na zitafanya kazi tena ukiiwasha.</string>
+    <string name="burner_mail_turn_on_again">Washa barua pepe tena</string>
+    <string name="burner_mail_turn_on_again_domains">Ikiwa uliondoa rekodi za MX za %1$s, zirudishe kwa mtoa huduma wa DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Anwani za mtandao zinapokea barua pepe tena. Kila kifaa kilichokuwa kikizipokea kinaomba ruhusa mara nyingine. Barua pepe kwa anwani zilizo nje ya URnetwork husubiri siku moja.</string>
+    <string name="burner_mail_turned_off">Mmiliki au msimamizi amezima barua pepe kwa mtandao huu.</string>
+    <string name="burner_mail_turned_off_ask">Mmiliki au msimamizi anaweza kuiwasha tena.</string>
     <string name="burner_mark_spam">Weka alama ya barua taka</string>
     <string name="burner_mark_unread">Weka alama haijasomwa</string>
     <string name="burner_maybe_sent">Huenda ujumbe huu tayari umetumwa. Angalia katika Zilizotumwa kabla ya kuutuma tena.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Niondoe kwenye orodha ambazo sizifungui kamwe</string>
     <string name="burner_rule_unopened_lists_line">Orodha zilizokutumia angalau barua pepe %1$d ndani ya siku %2$d na hukufungua hata moja. Zisizozidi %3$d kwa siku.</string>
     <string name="burner_rules">Sheria</string>
+    <string name="burner_rules_ask_admin">Hakuna mtu katika mtandao huu anayeweza kuwa na anwani bado. Mwombe mmiliki au msimamizi wa mtandao huu awashe anwani.</string>
+    <string name="burner_rules_failed">Haikuwezekana kuwasha anwani. Jaribu tena.</string>
+    <string name="burner_rules_older_devices">Vifaa vyenye toleo la zamani la URnetwork vitaacha kusawazisha hadi visasishwe.</string>
+    <string name="burner_rules_policy">Sera ya mtandao wako haikupi anwani. Mmiliki au msimamizi anaweza kubadilisha hilo.</string>
+    <string name="burner_rules_turn_on">Hakuna mtu katika mtandao huu anayeweza kuwa na anwani bado. Washa anwani mara moja kwa ajili ya wote.</string>
+    <string name="burner_rules_turn_on_button">Washa anwani</string>
+    <string name="burner_rules_wait">Hakuna mtu katika mtandao huu anayeweza kuwa na anwani bado, kwa sababu seva za URnetwork haziko tayari. Jaribu tena baadaye.</string>
     <string name="burner_search_all">Tafuta katika vikasha vyote</string>
     <string name="burner_search_close_match">Inakaribiana</string>
     <string name="burner_search_device_offline">%1$s hakijaunganishwa</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Imepimwa kwa kazi za faili bila amri.</string>
     <string name="tuning_delete">Futa urekebishaji huu</string>
     <string name="tuning_delete_line">Mizunguko na matokeo yake hufutwa kwenye kifaa hiki. Mipangilio inayotumika hubaki.</string>
+    <string name="tuning_duration">Muda</string>
     <string name="tuning_elsewhere">Urekebishaji huendeshwa kwenye programu ya URnetwork kwenye kompyuta au simu, na kwenye ur.</string>
     <string name="tuning_ended">Kitu kilichopimwa kimebadilika tangu wakati huo. Rekebisha tena.</string>
     <string name="tuning_estimate_failed">Haikuwezekana kukokotoa kinachohitajika.</string>

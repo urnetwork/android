@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Ninguém recebe seus e-mails agora. Os remetentes são avisados para tentar mais tarde e, depois de alguns dias, de que o envio falhou.</string>
     <string name="burner_mail_off_here_other_receives">O e-mail está desativado neste dispositivo. Outro dispositivo da sua rede ainda recebe e-mails.</string>
     <string name="burner_mail_pauses_locked">O e-mail fica pausado enquanto o app está bloqueado.</string>
+    <string name="burner_mail_starts_at">Os e-mails chegam a partir de %1$s. Até lá, os remetentes tentam de novo.</string>
     <string name="burner_mail_tools">Ferramentas de e-mail</string>
     <string name="burner_mail_tools_checking_access">Verificando o acesso às ferramentas de e-mail</string>
     <string name="burner_mail_tools_events">Adicionar eventos dos e-mails</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Desativar o e-mail neste dispositivo?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Depois disso, ninguém recebe seus e-mails. Os remetentes são avisados para tentar mais tarde e, depois de alguns dias, de que o envio falhou.</string>
     <string name="burner_mail_turn_off_here_other_receives">Outro dispositivo da sua rede ainda recebe e-mails.</string>
+    <string name="burner_mail_turn_off_network">Desativar o e-mail em toda a rede</string>
+    <string name="burner_mail_turn_off_network_ask">Desativar o e-mail em toda a rede?</string>
+    <string name="burner_mail_turn_off_network_domains">Remova também os registros MX de %1$s no provedor DNS. Até lá, os remetentes continuam tentando por dias antes de desistir.</string>
+    <string name="burner_mail_turn_off_network_note">A partir daí, os e-mails para todos os endereços dela são recusados, e os códigos enviados a eles não chegam. Talvez você não consiga entrar em contas que enviam códigos para esses endereços. Seus endereços e e-mails salvos permanecem e voltam a funcionar quando você ativar.</string>
+    <string name="burner_mail_turn_on_again">Ativar o e-mail de novo</string>
+    <string name="burner_mail_turn_on_again_domains">Se você removeu os registros MX de %1$s, coloque-os de volta no provedor DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Os endereços da rede voltam a aceitar e-mails. Cada dispositivo que os recebia pede permissão mais uma vez. E-mails para endereços fora da URnetwork esperam um dia.</string>
+    <string name="burner_mail_turned_off">Um proprietário ou administrador desativou o e-mail nesta rede.</string>
+    <string name="burner_mail_turned_off_ask">Um proprietário ou administrador pode ativá-lo de novo.</string>
     <string name="burner_mark_spam">Marcar como spam</string>
     <string name="burner_mark_unread">Marcar como não lido</string>
     <string name="burner_maybe_sent">Esta mensagem pode já ter sido enviada. Veja em Enviados antes de enviar novamente.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Cancelar a inscrição nas listas que nunca abro</string>
     <string name="burner_rule_unopened_lists_line">Listas que enviaram a você pelo menos %1$d e-mails em %2$d dias e das quais você não abriu nenhum. No máximo %3$d por dia.</string>
     <string name="burner_rules">Regras</string>
+    <string name="burner_rules_ask_admin">Ninguém nesta rede pode ter um endereço ainda. Peça a um proprietário ou administrador desta rede para ativar os endereços.</string>
+    <string name="burner_rules_failed">Não foi possível ativar os endereços. Tente novamente.</string>
+    <string name="burner_rules_older_devices">Dispositivos com uma versão mais antiga do URnetwork param de sincronizar até serem atualizados.</string>
+    <string name="burner_rules_policy">A política da sua rede não dá nenhum endereço a você. Um proprietário ou administrador pode mudar isso.</string>
+    <string name="burner_rules_turn_on">Ninguém nesta rede pode ter um endereço ainda. Ative os endereços uma vez para todos.</string>
+    <string name="burner_rules_turn_on_button">Ativar endereços</string>
+    <string name="burner_rules_wait">Ninguém nesta rede pode ter um endereço ainda, porque os servidores do URnetwork não estão prontos. Tente novamente mais tarde.</string>
     <string name="burner_search_all">Buscar em todas as caixas</string>
     <string name="burner_search_close_match">Correspondência próxima</string>
     <string name="burner_search_device_offline">%1$s está off-line</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Medido em trabalho com arquivos, sem comandos.</string>
     <string name="tuning_delete">Excluir este ajuste</string>
     <string name="tuning_delete_line">As execuções e o resultado são excluídos deste dispositivo. As configurações em uso continuam.</string>
+    <string name="tuning_duration">Duração</string>
     <string name="tuning_elsewhere">O ajuste fino funciona no app URnetwork, em um computador ou celular, e no ur.</string>
     <string name="tuning_ended">Algo do que foi medido mudou desde então. Ajuste novamente.</string>
     <string name="tuning_estimate_failed">Não foi possível calcular o que é necessário.</string>

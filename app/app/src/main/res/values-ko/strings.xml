@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">지금은 메일을 받는 기기가 없습니다. 보낸 사람에게는 나중에 다시 시도하라고 안내되고, 며칠 후에는 전송에 실패했다고 안내됩니다.</string>
     <string name="burner_mail_off_here_other_receives">이 기기에서 메일이 꺼져 있습니다. 네트워크의 다른 기기는 계속 메일을 받습니다.</string>
     <string name="burner_mail_pauses_locked">앱이 잠겨 있는 동안 메일이 일시 중지됩니다.</string>
+    <string name="burner_mail_starts_at">메일은 %1$s부터 들어옵니다. 그때까지 보낸 사람은 다시 시도합니다.</string>
     <string name="burner_mail_tools">메일 도구</string>
     <string name="burner_mail_tools_checking_access">메일 도구 접근 권한 확인 중</string>
     <string name="burner_mail_tools_events">메일에서 일정 추가</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">이 기기에서 메일을 끌까요?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">그러면 메일을 받는 기기가 없습니다. 보낸 사람에게는 나중에 다시 시도하라고 안내되고, 며칠 후에는 전송에 실패했다고 안내됩니다.</string>
     <string name="burner_mail_turn_off_here_other_receives">네트워크의 다른 기기는 계속 메일을 받습니다.</string>
+    <string name="burner_mail_turn_off_network">네트워크 전체의 메일 끄기</string>
+    <string name="burner_mail_turn_off_network_ask">네트워크 전체의 메일을 끌까요?</string>
+    <string name="burner_mail_turn_off_network_domains">DNS 제공업체에서 %1$s의 MX 레코드도 삭제하세요. 그때까지 보낸 사람은 며칠 동안 계속 시도한 뒤에야 포기합니다.</string>
+    <string name="burner_mail_turn_off_network_note">그때부터 네트워크의 모든 주소로 오는 메일이 거부되고, 그 주소로 보낸 코드도 도착하지 않습니다. 이 주소로 코드를 보내는 계정에 로그인하지 못할 수 있습니다. 주소와 저장된 메일은 그대로 남고, 메일을 켜면 다시 작동합니다.</string>
+    <string name="burner_mail_turn_on_again">메일 다시 켜기</string>
+    <string name="burner_mail_turn_on_again_domains">%1$s의 MX 레코드를 삭제했다면 DNS 제공업체에서 다시 추가하세요.</string>
+    <string name="burner_mail_turn_on_again_note">네트워크의 주소가 다시 메일을 받습니다. 메일을 받던 기기는 각각 한 번 더 허용을 요청합니다. URnetwork 밖의 주소로 보내는 메일은 하루 기다립니다.</string>
+    <string name="burner_mail_turned_off">소유자나 관리자가 이 네트워크의 메일을 껐습니다.</string>
+    <string name="burner_mail_turned_off_ask">소유자나 관리자가 다시 켤 수 있습니다.</string>
     <string name="burner_mark_spam">스팸으로 표시</string>
     <string name="burner_mark_unread">읽지 않음으로 표시</string>
     <string name="burner_maybe_sent">이 메시지는 이미 보내졌을 수 있습니다. 다시 보내기 전에 보낸편지함을 확인하세요.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">내가 열어 보지 않는 메일링 리스트 구독 취소</string>
     <string name="burner_rule_unopened_lists_line">%2$d일 동안 메일을 %1$d통 이상 보냈지만 한 통도 열지 않은 메일링 리스트입니다. 하루 최대 %3$d개입니다.</string>
     <string name="burner_rules">규칙</string>
+    <string name="burner_rules_ask_admin">이 네트워크에서는 아직 아무도 주소를 가질 수 없습니다. 이 네트워크의 소유자나 관리자에게 주소를 켜 달라고 요청하세요.</string>
+    <string name="burner_rules_failed">주소를 켤 수 없습니다. 다시 시도하세요.</string>
+    <string name="burner_rules_older_devices">이전 버전의 URnetwork를 사용하는 기기는 업데이트할 때까지 동기화가 멈춥니다.</string>
+    <string name="burner_rules_policy">네트워크 정책에 따라 주소가 제공되지 않습니다. 소유자나 관리자가 변경할 수 있습니다.</string>
+    <string name="burner_rules_turn_on">이 네트워크에서는 아직 아무도 주소를 가질 수 없습니다. 모두를 위해 주소를 한 번만 켜세요.</string>
+    <string name="burner_rules_turn_on_button">주소 켜기</string>
+    <string name="burner_rules_wait">URnetwork 서버가 아직 준비되지 않아 이 네트워크에서는 아무도 주소를 가질 수 없습니다. 나중에 다시 시도하세요.</string>
     <string name="burner_search_all">모든 받은편지함 검색</string>
     <string name="burner_search_close_match">유사한 결과</string>
     <string name="burner_search_device_offline">%1$s 기기가 오프라인 상태입니다</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">명령 없이 파일 작업으로 측정했습니다.</string>
     <string name="tuning_delete">이 튜닝 삭제</string>
     <string name="tuning_delete_line">실행과 결과가 이 기기에서 삭제됩니다. 사용 중인 설정은 유지됩니다.</string>
+    <string name="tuning_duration">소요 시간</string>
     <string name="tuning_elsewhere">튜닝은 컴퓨터나 휴대전화의 URnetwork 앱과 ur에서 실행됩니다.</string>
     <string name="tuning_ended">측정한 내용이 그 후 바뀌었습니다. 다시 튜닝하세요.</string>
     <string name="tuning_estimate_failed">필요한 비용과 시간을 계산할 수 없습니다.</string>

@@ -53,6 +53,15 @@ internal class SidecarUnmeteredTracker<N : Any> {
     }
 }
 
+/** Follows the one network of the phone's own that the app's sockets leave on, never this app's VPN. */
+internal fun ConnectivityManager.registerPhoneDefault(callback: ConnectivityManager.NetworkCallback, handler: Handler) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        registerBestMatchingNetworkCallback(physicalDefaultNetworkRequestBuilder().build(), callback, handler)
+    } else {
+        registerDefaultNetworkCallback(callback, handler)
+    }
+}
+
 /**
  * The phone's conditions on Android (§18.7's conditions row), read while a
  * Sidecar is open and told on each change, on the main thread:
@@ -108,15 +117,7 @@ internal class AndroidSearchConditions(
         callback = networkCallback
         runCatching {
             val connectivity = checkNotNull(context.getSystemService(ConnectivityManager::class.java))
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                connectivity.registerBestMatchingNetworkCallback(
-                    physicalDefaultNetworkRequestBuilder().build(),
-                    networkCallback,
-                    handler,
-                )
-            } else {
-                connectivity.registerDefaultNetworkCallback(networkCallback, handler)
-            }
+            connectivity.registerPhoneDefault(networkCallback, handler)
         }.onFailure { callback = null }
         val powerReceiver = object : BroadcastReceiver() {
             override fun onReceive(receiverContext: Context?, intent: Intent?) {

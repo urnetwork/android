@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Κανείς δεν λαμβάνει τώρα την αλληλογραφία σας. Οι αποστολείς ενημερώνονται να δοκιμάσουν ξανά αργότερα και, μετά από μερικές ημέρες, ότι η αποστολή απέτυχε.</string>
     <string name="burner_mail_off_here_other_receives">Η αλληλογραφία είναι απενεργοποιημένη σε αυτήν τη συσκευή. Μια άλλη συσκευή στο δίκτυό σας εξακολουθεί να τη λαμβάνει.</string>
     <string name="burner_mail_pauses_locked">Η αλληλογραφία διακόπτεται προσωρινά όσο η εφαρμογή είναι κλειδωμένη.</string>
+    <string name="burner_mail_starts_at">Η αλληλογραφία έρχεται από %1$s. Μέχρι τότε οι αποστολείς δοκιμάζουν ξανά.</string>
     <string name="burner_mail_tools">Εργαλεία αλληλογραφίας</string>
     <string name="burner_mail_tools_checking_access">Έλεγχος πρόσβασης στα εργαλεία αλληλογραφίας</string>
     <string name="burner_mail_tools_events">Προσθήκη συμβάντων από email</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Απενεργοποίηση αλληλογραφίας σε αυτήν τη συσκευή;</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Μετά κανείς δεν θα λαμβάνει την αλληλογραφία σας. Οι αποστολείς ενημερώνονται να δοκιμάσουν ξανά αργότερα και, μετά από μερικές ημέρες, ότι η αποστολή απέτυχε.</string>
     <string name="burner_mail_turn_off_here_other_receives">Μια άλλη συσκευή στο δίκτυό σας εξακολουθεί να λαμβάνει την αλληλογραφία.</string>
+    <string name="burner_mail_turn_off_network">Απενεργοποίηση αλληλογραφίας για όλο το δίκτυο</string>
+    <string name="burner_mail_turn_off_network_ask">Απενεργοποίηση αλληλογραφίας για όλο το δίκτυο;</string>
+    <string name="burner_mail_turn_off_network_domains">Αφαιρέστε και τις εγγραφές MX των %1$s στον πάροχο DNS. Μέχρι τότε οι αποστολείς προσπαθούν για ημέρες πριν σταματήσουν.</string>
+    <string name="burner_mail_turn_off_network_note">Από τότε η αλληλογραφία προς όλες τις διευθύνσεις του απορρίπτεται και οι κωδικοί που στέλνονται εκεί δεν φτάνουν. Ίσως δεν μπορείτε να μπείτε σε λογαριασμούς που στέλνουν κωδικούς σε αυτές τις διευθύνσεις. Οι διευθύνσεις και η αποθηκευμένη αλληλογραφία σας μένουν και λειτουργούν ξανά όταν την ενεργοποιήσετε.</string>
+    <string name="burner_mail_turn_on_again">Ενεργοποίηση αλληλογραφίας ξανά</string>
+    <string name="burner_mail_turn_on_again_domains">Αν αφαιρέσατε τις εγγραφές MX των %1$s, προσθέστε τις ξανά στον πάροχο DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Οι διευθύνσεις του δικτύου δέχονται ξανά αλληλογραφία. Κάθε συσκευή που τη λάμβανε ρωτά ξανά αν επιτρέπεται. Η αλληλογραφία προς διευθύνσεις εκτός URnetwork περιμένει μία ημέρα.</string>
+    <string name="burner_mail_turned_off">Ένας κάτοχος ή διαχειριστής απενεργοποίησε την αλληλογραφία για αυτό το δίκτυο.</string>
+    <string name="burner_mail_turned_off_ask">Ένας κάτοχος ή διαχειριστής μπορεί να την ενεργοποιήσει ξανά.</string>
     <string name="burner_mark_spam">Σήμανση ως ανεπιθύμητο</string>
     <string name="burner_mark_unread">Σήμανση ως μη αναγνωσμένο</string>
     <string name="burner_maybe_sent">Αυτό το μήνυμα μπορεί να έχει ήδη σταλεί. Δείτε στα Απεσταλμένα πριν το στείλετε ξανά.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Κατάργηση εγγραφής από λίστες που δεν ανοίγω ποτέ</string>
     <string name="burner_rule_unopened_lists_line">Λίστες που σας έστειλαν τουλάχιστον %1$d email σε %2$d ημέρες και δεν ανοίξατε κανένα. Το πολύ %3$d την ημέρα.</string>
     <string name="burner_rules">Κανόνες</string>
+    <string name="burner_rules_ask_admin">Κανείς σε αυτό το δίκτυο δεν μπορεί να έχει ακόμη διεύθυνση. Ζητήστε από έναν κάτοχο ή διαχειριστή του δικτύου να ενεργοποιήσει τις διευθύνσεις.</string>
+    <string name="burner_rules_failed">Δεν ήταν δυνατή η ενεργοποίηση των διευθύνσεων. Δοκιμάστε ξανά.</string>
+    <string name="burner_rules_older_devices">Οι συσκευές με παλαιότερη έκδοση του URnetwork σταματούν να συγχρονίζονται μέχρι να ενημερωθούν.</string>
+    <string name="burner_rules_policy">Η πολιτική του δικτύου σας δεν σας δίνει διεύθυνση. Ένας κάτοχος ή διαχειριστής μπορεί να το αλλάξει.</string>
+    <string name="burner_rules_turn_on">Κανείς σε αυτό το δίκτυο δεν μπορεί να έχει ακόμη διεύθυνση. Ενεργοποιήστε τις διευθύνσεις μία φορά για όλους.</string>
+    <string name="burner_rules_turn_on_button">Ενεργοποίηση διευθύνσεων</string>
+    <string name="burner_rules_wait">Κανείς σε αυτό το δίκτυο δεν μπορεί να έχει ακόμη διεύθυνση, επειδή οι διακομιστές του URnetwork δεν είναι έτοιμοι. Δοκιμάστε ξανά αργότερα.</string>
     <string name="burner_search_all">Αναζήτηση σε όλα τα εισερχόμενα</string>
     <string name="burner_search_close_match">Κοντινή αντιστοιχία</string>
     <string name="burner_search_device_offline">Η συσκευή %1$s είναι εκτός σύνδεσης</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Μετρήθηκε σε εργασία με αρχεία, χωρίς εντολές.</string>
     <string name="tuning_delete">Διαγραφή αυτής της βελτιστοποίησης</string>
     <string name="tuning_delete_line">Οι εκτελέσεις και το αποτέλεσμά της διαγράφονται από αυτή τη συσκευή. Οι ρυθμίσεις σε χρήση παραμένουν.</string>
+    <string name="tuning_duration">Διάρκεια</string>
     <string name="tuning_elsewhere">Η βελτιστοποίηση εκτελείται στην εφαρμογή URnetwork σε υπολογιστή ή τηλέφωνο, και στο ur.</string>
     <string name="tuning_ended">Κάτι από όσα μετρήθηκαν άλλαξε από τότε. Κάντε ξανά βελτιστοποίηση.</string>
     <string name="tuning_estimate_failed">Δεν ήταν δυνατό να υπολογιστεί τι χρειάζεται.</string>

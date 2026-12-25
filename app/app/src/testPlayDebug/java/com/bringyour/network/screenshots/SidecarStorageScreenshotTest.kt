@@ -107,6 +107,13 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Storage(StorageUi(PageRead(KitShown(KitBody.Content, KitStale.Offline), AT), whereNotKnown = true))
     }
 
+    /** Pro has room with URnetwork, and this phone's own store can move there. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageThatCanMoveToUrnetwork() = draw("storage-to-hosted-row-compact") {
+        Storage(island.copy(canMoveToHosted = true, includedByteCount = 10_000_000_000))
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun storageInTheCloudOffline() = draw("storage-cloud-expanded") {

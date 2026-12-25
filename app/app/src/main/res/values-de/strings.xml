@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Niemand empfängt jetzt deine E-Mails. Absendern wird mitgeteilt, es später erneut zu versuchen, und nach einigen Tagen, dass die Zustellung fehlgeschlagen ist.</string>
     <string name="burner_mail_off_here_other_receives">E-Mail ist auf diesem Gerät deaktiviert. Ein anderes Gerät in deinem Netzwerk empfängt weiterhin E-Mails.</string>
     <string name="burner_mail_pauses_locked">E-Mail pausiert, solange die App gesperrt ist.</string>
+    <string name="burner_mail_starts_at">E-Mails kommen ab %1$s an. Bis dahin versuchen es Absender erneut.</string>
     <string name="burner_mail_tools">E-Mail-Werkzeuge</string>
     <string name="burner_mail_tools_checking_access">Zugriff auf E-Mail-Werkzeuge wird geprüft</string>
     <string name="burner_mail_tools_events">Termine aus E-Mails hinzufügen</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">E-Mail auf diesem Gerät deaktivieren?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Dann empfängt niemand deine E-Mails. Absendern wird mitgeteilt, es später erneut zu versuchen, und nach einigen Tagen, dass die Zustellung fehlgeschlagen ist.</string>
     <string name="burner_mail_turn_off_here_other_receives">Ein anderes Gerät in deinem Netzwerk empfängt weiterhin E-Mails.</string>
+    <string name="burner_mail_turn_off_network">E-Mail für das ganze Netzwerk deaktivieren</string>
+    <string name="burner_mail_turn_off_network_ask">E-Mail für das ganze Netzwerk deaktivieren?</string>
+    <string name="burner_mail_turn_off_network_domains">Entferne auch die MX-Einträge von %1$s beim DNS-Anbieter. Bis dahin versuchen es Absender tagelang, bevor sie aufgeben.</string>
+    <string name="burner_mail_turn_off_network_note">E-Mails an alle seine Adressen werden ab dann abgelehnt, und Codes, die dorthin geschickt werden, kommen nicht an. In Konten, die Codes an diese Adressen schicken, kommst du vielleicht nicht mehr. Deine Adressen und gespeicherten E-Mails bleiben und funktionieren wieder, wenn du E-Mail aktivierst.</string>
+    <string name="burner_mail_turn_on_again">E-Mail wieder aktivieren</string>
+    <string name="burner_mail_turn_on_again_domains">Wenn du die MX-Einträge von %1$s entfernt hast, trage sie beim DNS-Anbieter wieder ein.</string>
+    <string name="burner_mail_turn_on_again_note">Die Adressen des Netzwerks nehmen wieder E-Mails an. Jedes Gerät, das sie empfangen hat, fragt noch einmal, ob es darf. E-Mails an Adressen außerhalb von URnetwork warten einen Tag.</string>
+    <string name="burner_mail_turned_off">Ein Inhaber oder Admin hat E-Mail für dieses Netzwerk deaktiviert.</string>
+    <string name="burner_mail_turned_off_ask">Ein Inhaber oder Admin kann es wieder aktivieren.</string>
     <string name="burner_mark_spam">Als Spam markieren</string>
     <string name="burner_mark_unread">Als ungelesen markieren</string>
     <string name="burner_maybe_sent">Diese Nachricht wurde vielleicht schon gesendet. Sieh unter „Gesendet“ nach, bevor du sie erneut sendest.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Von Verteilern abmelden, die ich nie öffne</string>
     <string name="burner_rule_unopened_lists_line">Verteiler, die dir in %2$d Tagen mindestens %1$d E-Mails geschickt haben, von denen du keine geöffnet hast. Höchstens %3$d am Tag.</string>
     <string name="burner_rules">Regeln</string>
+    <string name="burner_rules_ask_admin">In diesem Netzwerk kann noch niemand eine Adresse haben. Bitte einen Inhaber oder Admin dieses Netzwerks, Adressen zu aktivieren.</string>
+    <string name="burner_rules_failed">Adressen konnten nicht aktiviert werden. Versuche es erneut.</string>
+    <string name="burner_rules_older_devices">Geräte mit einer älteren Version von URnetwork synchronisieren nicht mehr, bis sie aktualisiert werden.</string>
+    <string name="burner_rules_policy">Die Richtlinie deines Netzwerks gibt dir keine Adresse. Ein Inhaber oder Admin kann das ändern.</string>
+    <string name="burner_rules_turn_on">In diesem Netzwerk kann noch niemand eine Adresse haben. Aktiviere Adressen einmal für alle.</string>
+    <string name="burner_rules_turn_on_button">Adressen aktivieren</string>
+    <string name="burner_rules_wait">In diesem Netzwerk kann noch niemand eine Adresse haben, weil die Server von URnetwork dafür noch nicht bereit sind. Versuche es später erneut.</string>
     <string name="burner_search_all">Alle Posteingänge durchsuchen</string>
     <string name="burner_search_close_match">Ähnlicher Treffer</string>
     <string name="burner_search_device_offline">%1$s ist offline</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Gemessen an Arbeit mit Dateien, ohne Befehle.</string>
     <string name="tuning_delete">Dieses Tuning löschen</string>
     <string name="tuning_delete_line">Seine Ausführungen und sein Ergebnis werden von diesem Gerät gelöscht. Verwendete Einstellungen bleiben.</string>
+    <string name="tuning_duration">Dauer</string>
     <string name="tuning_elsewhere">Tuning läuft in der URnetwork-App auf einem Computer oder Handy und in ur.</string>
     <string name="tuning_ended">Etwas daran hat sich seitdem geändert. Starte das Tuning neu.</string>
     <string name="tuning_estimate_failed">Der Aufwand konnte nicht ermittelt werden.</string>

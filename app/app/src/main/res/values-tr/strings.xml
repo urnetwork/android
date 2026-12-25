@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Şu anda e-postalarınızı kimse almıyor. Gönderenlere daha sonra yeniden denemeleri, birkaç gün sonra da gönderimin başarısız olduğu bildirilir.</string>
     <string name="burner_mail_off_here_other_receives">Bu cihazda e-posta kapalı. Ağınızdaki başka bir cihaz e-posta almaya devam ediyor.</string>
     <string name="burner_mail_pauses_locked">Uygulama kilitliyken e-posta duraklatılır.</string>
+    <string name="burner_mail_starts_at">E-postalar %1$s itibarıyla gelir. O zamana kadar gönderenler yeniden dener.</string>
     <string name="burner_mail_tools">E-posta araçları</string>
     <string name="burner_mail_tools_checking_access">E-posta araçlarına erişim denetleniyor</string>
     <string name="burner_mail_tools_events">Postalardan etkinlik ekle</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Bu cihazda e-posta kapatılsın mı?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Bundan sonra e-postalarınızı kimse almaz. Gönderenlere daha sonra yeniden denemeleri, birkaç gün sonra da gönderimin başarısız olduğu bildirilir.</string>
     <string name="burner_mail_turn_off_here_other_receives">Ağınızdaki başka bir cihaz e-posta almaya devam ediyor.</string>
+    <string name="burner_mail_turn_off_network">Tüm ağ için e-postayı kapat</string>
+    <string name="burner_mail_turn_off_network_ask">Tüm ağ için e-posta kapatılsın mı?</string>
+    <string name="burner_mail_turn_off_network_domains">%1$s için MX kayıtlarını DNS sağlayıcınızdan da kaldırın. O zamana kadar gönderenler vazgeçmeden önce günlerce dener.</string>
+    <string name="burner_mail_turn_off_network_note">O andan itibaren tüm adreslerine gelen e-postalar reddedilir ve bu adreslere gönderilen kodlar ulaşmaz. Bu adreslere kod gönderen hesaplara giremeyebilirsiniz. Adresleriniz ve kayıtlı e-postalarınız kalır, e-postayı açtığınızda yeniden çalışır.</string>
+    <string name="burner_mail_turn_on_again">E-postayı yeniden aç</string>
+    <string name="burner_mail_turn_on_again_domains">%1$s için MX kayıtlarını kaldırdıysanız DNS sağlayıcınızda geri ekleyin.</string>
+    <string name="burner_mail_turn_on_again_note">Ağın adresleri yeniden e-posta kabul eder. E-posta alan her cihaz bir kez daha izin ister. URnetwork dışındaki adreslere giden e-postalar bir gün bekler.</string>
+    <string name="burner_mail_turned_off">Bir sahip veya yönetici bu ağ için e-postayı kapattı.</string>
+    <string name="burner_mail_turned_off_ask">Bir sahip veya yönetici yeniden açabilir.</string>
     <string name="burner_mark_spam">Spam olarak işaretle</string>
     <string name="burner_mark_unread">Okunmadı olarak işaretle</string>
     <string name="burner_maybe_sent">Bu ileti zaten gönderilmiş olabilir. Yeniden göndermeden önce Gönderilenler’e bakın.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Hiç açmadığım listelerin aboneliğinden çık</string>
     <string name="burner_rule_unopened_lists_line">%2$d gün içinde size en az %1$d e-posta gönderen ve hiçbirini açmadığınız listeler. Günde en çok %3$d.</string>
     <string name="burner_rules">Kurallar</string>
+    <string name="burner_rules_ask_admin">Bu ağda henüz kimsenin adresi olamaz. Bu ağın bir sahibinden veya yöneticisinden adresleri açmasını isteyin.</string>
+    <string name="burner_rules_failed">Adresler açılamadı. Tekrar deneyin.</string>
+    <string name="burner_rules_older_devices">URnetwork’ün daha eski bir sürümünü kullanan cihazlar, güncellenene kadar eşitlemeyi durdurur.</string>
+    <string name="burner_rules_policy">Ağınızın politikası size adres vermiyor. Bir sahip veya yönetici bunu değiştirebilir.</string>
+    <string name="burner_rules_turn_on">Bu ağda henüz kimsenin adresi olamaz. Adresleri herkes için bir kez açın.</string>
+    <string name="burner_rules_turn_on_button">Adresleri aç</string>
+    <string name="burner_rules_wait">URnetwork sunucuları henüz hazır olmadığı için bu ağda kimsenin adresi olamaz. Daha sonra tekrar deneyin.</string>
     <string name="burner_search_all">Tüm gelen kutularında ara</string>
     <string name="burner_search_close_match">Yakın eşleşme</string>
     <string name="burner_search_device_offline">%1$s çevrimdışı</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Komutsuz dosya işlerinde ölçüldü.</string>
     <string name="tuning_delete">Bu ince ayarı sil</string>
     <string name="tuning_delete_line">Çalıştırmaları ve sonucu bu cihazdan silinir. Kullanılan ayarlar kalır.</string>
+    <string name="tuning_duration">Süre</string>
     <string name="tuning_elsewhere">İnce ayar, bilgisayardaki veya telefondaki URnetwork uygulamasında ve ur’de çalışır.</string>
     <string name="tuning_ended">Ölçülen bir şey o zamandan beri değişti. Yeniden ince ayar yapın.</string>
     <string name="tuning_estimate_failed">Ne kadar tutacağı hesaplanamadı.</string>

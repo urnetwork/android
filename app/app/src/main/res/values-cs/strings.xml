@@ -1750,6 +1750,7 @@
     <string name="burner_mail_off_here_nobody_receives">Vaši poštu teď nikdo nepřijímá. Odesílatelům se oznámí, aby to zkusili později, a po několika dnech, že doručení selhalo.</string>
     <string name="burner_mail_off_here_other_receives">Pošta je na tomto zařízení vypnutá. Jiné zařízení ve vaší síti ji dál přijímá.</string>
     <string name="burner_mail_pauses_locked">Pošta je pozastavená, dokud je aplikace zamčená.</string>
+    <string name="burner_mail_starts_at">Pošta přichází od %1$s. Do té doby to odesílatelé zkoušejí znovu.</string>
     <string name="burner_mail_tools">Nástroje pošty</string>
     <string name="burner_mail_tools_checking_access">Ověřuje se přístup k nástrojům pošty</string>
     <string name="burner_mail_tools_events">Přidávat události z pošty</string>
@@ -1757,6 +1758,15 @@
     <string name="burner_mail_turn_off_here">Vypnout poštu na tomto zařízení?</string>
     <string name="burner_mail_turn_off_here_nobody_receives">Vaši poštu pak nebude nikdo přijímat. Odesílatelům se oznámí, aby to zkusili později, a po několika dnech, že doručení selhalo.</string>
     <string name="burner_mail_turn_off_here_other_receives">Jiné zařízení ve vaší síti poštu dál přijímá.</string>
+    <string name="burner_mail_turn_off_network">Vypnout poštu pro celou síť</string>
+    <string name="burner_mail_turn_off_network_ask">Vypnout poštu pro celou síť?</string>
+    <string name="burner_mail_turn_off_network_domains">Odstraňte také MX záznamy pro %1$s u poskytovatele DNS. Do té doby to odesílatelé zkoušejí několik dní, než to vzdají.</string>
+    <string name="burner_mail_turn_off_network_note">Pošta na všechny její adresy se od té chvíle odmítá a kódy na ně zaslané nedorazí. Je možné, že se nedostanete do účtů, které na tyto adresy posílají kódy. Vaše adresy a uložená pošta zůstanou a po zapnutí budou znovu fungovat.</string>
+    <string name="burner_mail_turn_on_again">Znovu zapnout poštu</string>
+    <string name="burner_mail_turn_on_again_domains">Pokud jste odstranili MX záznamy pro %1$s, vraťte je u poskytovatele DNS.</string>
+    <string name="burner_mail_turn_on_again_note">Adresy sítě budou znovu přijímat poštu. Každé zařízení, které ji přijímalo, se znovu zeptá, zda smí. Pošta na adresy mimo URnetwork den počká.</string>
+    <string name="burner_mail_turned_off">Vlastník nebo správce vypnul poštu pro tuto síť.</string>
+    <string name="burner_mail_turned_off_ask">Znovu ji může zapnout vlastník nebo správce.</string>
     <string name="burner_mark_spam">Označit jako spam</string>
     <string name="burner_mark_unread">Označit jako nepřečtené</string>
     <string name="burner_maybe_sent">Tato zpráva už možná odešla. Než ji odešlete znovu, podívejte se do složky Odeslané.</string>
@@ -1938,6 +1948,13 @@
     <string name="burner_rule_unopened_lists">Rušit odběr seznamů, které nikdy neotvírám</string>
     <string name="burner_rule_unopened_lists_line">Seznamy, které vám za %2$d dní poslaly aspoň %1$d e-maily a žádný jste neotevřeli. Nejvýše %3$d denně.</string>
     <string name="burner_rules">Pravidla</string>
+    <string name="burner_rules_ask_admin">V této síti zatím nikdo nemůže mít adresu. Požádejte vlastníka nebo správce této sítě, aby adresy zapnul.</string>
+    <string name="burner_rules_failed">Adresy se nepodařilo zapnout. Zkuste to znovu.</string>
+    <string name="burner_rules_older_devices">Zařízení se starší verzí URnetwork se přestanou synchronizovat, dokud je neaktualizujete.</string>
+    <string name="burner_rules_policy">Zásady vaší sítě vám nedávají žádnou adresu. Vlastník nebo správce to může změnit.</string>
+    <string name="burner_rules_turn_on">V této síti zatím nikdo nemůže mít adresu. Zapněte adresy jednou pro všechny.</string>
+    <string name="burner_rules_turn_on_button">Zapnout adresy</string>
+    <string name="burner_rules_wait">V této síti zatím nikdo nemůže mít adresu, protože na to servery URnetwork nejsou připravené. Zkuste to později.</string>
     <string name="burner_search_all">Hledat ve všech schránkách</string>
     <string name="burner_search_close_match">Podobná shoda</string>
     <string name="burner_search_device_offline">%1$s je offline</string>
@@ -5995,6 +6012,7 @@
     <string name="tuning_covers">Měřeno na práci se soubory, bez příkazů.</string>
     <string name="tuning_delete">Odstranit toto ladění</string>
     <string name="tuning_delete_line">Jeho běhy a výsledek se z tohoto zařízení odstraní. Používané nastavení zůstane.</string>
+    <string name="tuning_duration">Doba trvání</string>
     <string name="tuning_elsewhere">Ladění běží v aplikaci URnetwork na počítači nebo v telefonu a v ur.</string>
     <string name="tuning_ended">Něco z toho, co se měřilo, se od té doby změnilo. Spusťte ladění znovu.</string>
     <string name="tuning_estimate_failed">Nepodařilo se zjistit, kolik to bude stát.</string>
