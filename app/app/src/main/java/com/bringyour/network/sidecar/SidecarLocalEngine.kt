@@ -4,21 +4,29 @@ import android.app.ActivityManager
 import android.content.Context
 import android.util.Log
 import com.bringyour.network.BuildConfig
+import com.bringyour.network.localmodel.LocalModelEngine
+import com.bringyour.network.localmodel.LocalModelService
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarLocalInferenceHost
 import dalvik.system.BaseDexClassLoader
 
 /**
  * The engine for AI models on the phone itself, which the app carries as a native library (local-engine.gradle) and the
- * sdk drives. Null where this build or this phone has none: the model page then says that models can't run here, before
- * a person downloads one.
+ * sdk drives, in a process of its own (LocalModelEngine). Null where this build or this phone has none: the model page then
+ * says that models can't run here, before a person downloads one.
  */
 internal fun sidecarLocalEngine(context: Context): SidecarLocalInferenceHost? = localEngineOf(
     library = BuildConfig.LOCAL_ENGINE_LIBRARY,
     isInstalled = { (context.classLoader as? BaseDexClassLoader)?.findLibrary(it) != null },
     memoryByteCount = phoneMemoryByteCount(context),
     onRefused = { Log.i(TAG, "no engine for models on this phone: ${it.message}") },
-    open = Sdk::newSidecarLocalEngine,
+    // the sdk's own engine only says here what the phone can run; it loads no library before a model
+    open = { library, memoryByteCount ->
+        LocalModelEngine(
+            Sdk.newSidecarLocalEngine(library, memoryByteCount).capabilities(),
+            LocalModelService.connect(context, memoryByteCount),
+        )
+    },
 )
 
 /**

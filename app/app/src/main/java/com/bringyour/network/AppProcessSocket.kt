@@ -1,4 +1,4 @@
-package com.bringyour.network.goapp
+package com.bringyour.network
 
 import android.os.ParcelFileDescriptor
 import android.system.ErrnoException
@@ -10,19 +10,27 @@ import java.io.IOException
 import java.util.concurrent.LinkedBlockingQueue
 import kotlin.concurrent.thread
 
+/** What either end of an [AppProcessSocket] does with it. Any thread, and both return at once. */
+internal interface AppProcessPipe {
+    fun send(kind: Int, bytes: ByteArray)
+
+    /** Ends the socket once what was sent before has gone out. */
+    fun close()
+}
+
 /**
- * One end of the socket between the app and a web engine's process (GoAppEngineService): frames of a kind, a length and
- * bytes, in order, both ways. Binder carries at most a megabyte at a time, and a Go app's file is larger.
+ * One end of the socket between the app and a process of its own beside it (AppProcessSockets): frames of a kind, a length
+ * and bytes, in order, both ways. Binder carries at most a megabyte at a time, and a Go app's file is larger.
  *
  * [send] and [close] return at once, on any thread: a writer of its own sends, so nobody waits for the other process.
  * [received] and then, once, [ended] run on the reader's thread. The other end's process ending ends this end too.
  */
-internal class GoAppSocket(
+internal class AppProcessSocket(
     private val descriptor: ParcelFileDescriptor,
     name: String,
     private val received: (kind: Int, bytes: ByteArray) -> Unit,
     private val ended: () -> Unit,
-) {
+) : AppProcessPipe {
     private class Frame(val kind: Int, val bytes: ByteArray)
 
     private val frames = LinkedBlockingQueue<Frame>()
@@ -38,12 +46,11 @@ internal class GoAppSocket(
         }
     }
 
-    fun send(kind: Int, bytes: ByteArray) {
+    override fun send(kind: Int, bytes: ByteArray) {
         frames.put(Frame(kind, bytes))
     }
 
-    /** Ends the socket once what was sent before has gone out. */
-    fun close() {
+    override fun close() {
         frames.put(END)
     }
 
@@ -95,26 +102,5 @@ internal class GoAppSocket(
     companion object {
         private val END = Frame(0, ByteArray(0))
         private const val MAX_FRAME_BYTE_COUNT = 128 * 1024 * 1024
-
-        /** To the engine, first and once: the page to load. */
-        const val PAGE = 1
-
-        /** Both ways: one message of the page (sdk goapp/message.mjs). */
-        const val MESSAGE = 2
-
-        /** From the engine, last: why it ended, a word of [GoAppEngineEnd]. */
-        const val ENDED = 3
     }
-}
-
-/** Why an engine ended by itself. The words are the sdk's (GoAppEngineListener.ended). */
-internal object GoAppEngineEnd {
-    /** The app closed it. */
-    const val CLOSED = "closed"
-
-    /** Its process ended: out of memory, a crash, or a stop that nothing else reached. */
-    const val LOST = "lost"
-
-    /** The phone's web view is missing or older than Go apps need. */
-    const val UNSUPPORTED = "unsupported"
 }
