@@ -28,6 +28,7 @@ import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botRunViewModel
 import kotlinx.serialization.Serializable
+import com.bringyour.network.ui.burner.BurnerRoute
 
 /** Another model for where the next session's own fails, chosen in the picker (T4). */
 @Serializable
@@ -99,3 +100,4 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
 
 // where BotModels reads the task it opens on, and leaves the one it was left on
 private const val PICKER_TASK = "picker_task"
+    mail = { messageId -> navigate(BurnerRoute.Message(messageId)) },
