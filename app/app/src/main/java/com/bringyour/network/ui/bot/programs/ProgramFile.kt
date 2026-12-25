@@ -21,14 +21,14 @@ private const val ARCHIVE_BYTE_COUNT_MAX = 64L * 1024 * 1024
 internal class ProgramFile private constructor(private val file: File, private val document: Uri) {
     val path: String get() = file.absolutePath
 
-    /** Copies what the sdk wrote into the document, and deletes it here. False when it did not all arrive. */
-    suspend fun place(context: Context): Boolean = withContext(Dispatchers.IO) {
+    /** Copies what the sdk wrote into [to], and deletes it here. False when it did not all arrive: it stays here for another place. */
+    suspend fun place(context: Context, to: Uri = document): Boolean = withContext(Dispatchers.IO) {
         val placed = runCatching {
-            checkNotNull(context.contentResolver.openOutputStream(document, "wt")).use { output ->
+            checkNotNull(context.contentResolver.openOutputStream(to, "wt")).use { output ->
                 file.inputStream().use { it.copyTo(output) }
             }
         }.isSuccess
-        delete()
+        if (placed) delete()
         placed
     }
 

@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAsked
 import com.bringyour.network.ui.kit.KitAskedPage
@@ -24,11 +25,14 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.storageWords
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.disclosureWords
@@ -143,6 +147,16 @@ internal fun KitColumnScope.reviewPending(review: ReviewUi) {
 @Composable
 internal fun ReviewColumn(asked: KitAsked<LazyListState>?, review: ReviewUi, content: KitColumnScope.() -> Unit) {
     if (asked == null) KitColumn(content = content) else KitAskedPage(asked, asks = review.stageId == Sdk.SidecarReviewStageReview, content = content)
+}
+
+/** A page of one act while there is no controller for it: its outline until there is, or why there is none. */
+@Composable
+internal fun AwayFrame(title: String, host: SidecarHostState, onBack: () -> Unit) {
+    val read = pageReadOf(host)
+    val words = pageWords(read, host, empty = "", failed = stringResource(R.string.load_failed))
+    KitScreen(title = title, onBack = onBack) {
+        KitColumn { read(read.shown, words, onRetry = {}, skeletonRows = 5) {} }
+    }
 }
 
 /**
