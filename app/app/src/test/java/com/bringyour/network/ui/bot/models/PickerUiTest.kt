@@ -31,6 +31,20 @@ class PickerUiTest {
         assertEquals(R.string.model_none_unread, noModelWords("later"))
     }
 
+    // an open session that can't take the task says whose rule keeps it out, and is "unavailable" for no known cause
+    @Test
+    fun whyAnOpenSessionTakesNoTask() {
+        for ((state, words) in listOf(
+            "team_tier_off" to R.string.model_tiers_model_off_team,
+            "tier_off" to R.string.model_tiers_model_off,
+            "team_tee_only" to R.string.models_team_tee_floor,
+            "team_not_allowed" to R.string.models_team_unsupported_harness,
+            "not_allowed" to R.string.models_not_allowed,
+            "unavailable" to R.string.sidecar_state_unavailable,
+            "later" to R.string.sidecar_state_unavailable,
+        )) assertEquals(state, words, modelSessionWords(state))
+    }
+
     // T62: the places are read over again only where a rule's own codes at their end are others
     @Test
     fun thePlacesAreHeldUntilARulesOwnCodesChange() {
