@@ -63,6 +63,8 @@ internal class StorageLinks(
     val chooseIndexer: (() -> Unit)? = null,
     // CL10, for storage on a machine in the person's own cloud
     val cloudMachines: () -> Unit = {},
+    // moves this network's storage to URnetwork, as Pro includes it
+    val moveToHosted: () -> Unit = {},
     // to a storage of this device's own that isn't in use, by the id the device had with it
     val takeBack: (String) -> Unit = {},
 )
@@ -181,7 +183,7 @@ private fun StorageList(
                     }
                 }
                 val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
-                if (ui.canPair || choose != null || ui.canExport) {
+                if (ui.canPair || choose != null || ui.canMoveToHosted || ui.canExport) {
                     group("more") {
                         if (ui.canPair) {
                             KitRow(
@@ -197,6 +199,7 @@ private fun StorageList(
                                 onClick = choose,
                             )
                         }
+                        if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
                         if (ui.canExport) {
                             KitRow(
                                 title = stringResource(R.string.programs_export),
@@ -277,6 +280,9 @@ private fun storageAbout(ui: StorageUi?): List<String> {
             Sdk.SidecarStorageWhereCloudEnclave ->
                 stringResource(if (aws) R.string.storage_enclave_cloud_aws else R.string.storage_enclave_cloud_gcp, pageName(where.accountName))
             else -> null
+        },
+        if (ui.includedByteCount <= 0L) null else {
+            stringResource(R.string.storage_included, storageSize(ui.hostedByteCount), storageSize(ui.includedByteCount))
         },
         if (ends == 0L) null else stringResource(R.string.storage_ends_on, storageDay(ends)),
         if (ui.canPair) stringResource(R.string.storage_devices_own) else null,

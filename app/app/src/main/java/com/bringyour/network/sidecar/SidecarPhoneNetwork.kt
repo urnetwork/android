@@ -3,6 +3,7 @@ package com.bringyour.network.sidecar
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Handler
 import com.bringyour.network.hasPhysicalInternetNetwork
 import com.bringyour.network.physicalInternetNetworkRequestBuilder
@@ -57,4 +58,31 @@ internal fun followPhoneNetwork(context: Context, mainHandler: Handler, report: 
     if (!hasPhysicalInternetNetwork(connectivity)) {
         mainHandler.post { networks.onNone() }
     }
+}
+
+/**
+ * Tells [report] on the main thread whether the phone's own network costs by
+ * the byte, as the system says it (mobile data, most hotspots, Wi-Fi that the
+ * person marked as metered), at each change and for as long as the process.
+ * A new network is told of once the system says what it is.
+ */
+internal fun followPhoneMetered(context: Context, mainHandler: Handler, report: (metered: Boolean) -> Unit) {
+    val connectivity = context.getSystemService(ConnectivityManager::class.java) ?: return
+    val tracker = SidecarUnmeteredTracker<Network>()
+    var told: Boolean? = null
+    val callback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) = tracker.onAvailable(network)
+
+        override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+            tracker.onCapabilities(network, capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
+            val metered = !tracker.value
+            if (metered != told) {
+                told = metered
+                report(metered)
+            }
+        }
+
+        override fun onLost(network: Network) = tracker.onLost(network)
+    }
+    runCatching { connectivity.registerPhoneDefault(callback, mainHandler) }
 }

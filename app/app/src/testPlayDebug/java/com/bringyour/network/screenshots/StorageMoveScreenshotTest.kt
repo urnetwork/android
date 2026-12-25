@@ -7,6 +7,7 @@ import com.bringyour.network.ui.account.storage.GoOnWithoutQuestion
 import com.bringyour.network.ui.account.storage.MOVE_ERROR_NO_ROOM
 import com.bringyour.network.ui.account.storage.MOVE_REASON_UPGRADE
 import com.bringyour.network.ui.account.storage.Move
+import com.bringyour.network.ui.account.storage.MoveDevice
 import com.bringyour.network.ui.account.storage.MovePlace
 import com.bringyour.network.ui.account.storage.MoveRepo
 import com.bringyour.network.ui.account.storage.StorageMoveActions
@@ -33,7 +34,7 @@ private const val GIB = 1L shl 30
 // the largest font size Android's settings offer (200%, Android 14 on)
 private const val LARGEST_FONT_SCALE = 2.0f
 
-/** A network's storage on its way to URnetwork, before a Team can be bought (owner decision 1322), from fixed states. */
+/** A network's storage on its way to URnetwork, for a Team or for Pro (owner decisions 1322, 1339, 1341), from fixed states. */
 @Config(qualifiers = WindowSizes.COMPACT)
 class StorageMoveScreenshotTest : ScreenshotTest() {
 
@@ -42,11 +43,24 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
 
     // neither the time nor the price is known yet
     @Test
-    fun offerWithoutTimeAndPrice() = draw("storage-to-hosted-offer-plain-compact", offer.copy(remainingMillis = 0, monthNanoUsd = 0))
+    fun offerWithoutTimeAndPrice() = draw("storage-to-hosted-offer-plain-compact", offer.copy(remainingMillis = 0, includedByteCount = 0, monthNanoUsd = 0))
 
-    // another device has a storage of its own, and another admin signs too
+    // another device's storage follows, two get full access, and another admin signs too
     @Test
-    fun offerThatIsNotAll() = draw("storage-to-hosted-offer-stays-compact", offer.copy(stayNames = listOf("Mara’s laptop", "nas"), needsSecond = true))
+    fun offerForMoreDevices() = draw("storage-to-hosted-offer-devices-compact", offer.copy(devices = asked, needsSecond = true))
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun offerForMoreDevicesInArabic() = draw("storage-to-hosted-offer-devices-rtl", offer.copy(devices = asked, needsSecond = true))
+
+    @Test
+    fun offerForPro() = draw("storage-to-hosted-offer-pro-compact", offer.copy(planId = Sdk.SidecarStorageMovePlanPro))
+
+    @Test
+    fun offerForProOnAnotherDevice() = draw(
+        "storage-to-hosted-offer-pro-blocked-compact",
+        offer.copy(planId = Sdk.SidecarStorageMovePlanPro, blockedId = Sdk.SidecarStorageMoveBlockedDevice, blockedName = "Mara’s laptop", canStart = false),
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
@@ -88,7 +102,10 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     fun blockedByOurServers() = blocked("server", Sdk.SidecarStorageMoveBlockedServer)
 
     @Test
-    fun blockedForGood() = blocked("refused", Sdk.SidecarStorageMoveBlockedRefused)
+    fun blockedForGood() = draw(
+        "storage-to-hosted-blocked-refused-compact",
+        offer.copy(blockedId = Sdk.SidecarStorageMoveBlockedRefused, supportId = Sdk.SidecarStorageMoveBlockedRefused, canStart = false),
+    )
 
     @Test
     fun account() = draw("storage-to-hosted-account-compact", offer.copy(stepId = Sdk.SidecarStorageMoveStepAccount, canStart = false))
@@ -128,7 +145,48 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     fun waitsForRoom() = waits("room", Sdk.SidecarStorageMoveWaitsForRoom)
 
     @Test
-    fun waitsForOurServers() = waits("server", Sdk.SidecarStorageMoveWaitsForServer)
+    fun waitsForOurServers() = draw(
+        "storage-to-hosted-waits-server-compact",
+        moving.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForServer, supportId = Sdk.SidecarStorageMoveWaitsForServer),
+    )
+
+    @Test
+    fun waitsForThePayment() = waits("payment", Sdk.SidecarStorageMoveWaitsForPayment)
+
+    @Test
+    fun waitsForSessions() = draw(
+        "storage-to-hosted-waits-session-compact",
+        second.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForSession, waitsForName = "Fix the build", waitsForCount = 3),
+    )
+
+    @Test
+    fun asksAboutARemovedDevice() = draw(
+        "storage-to-hosted-waits-removed-compact",
+        second.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForRemovedDevice, waitsForName = "old phone"),
+    )
+
+    // this device's part, which follows the first one's
+    @Test
+    fun theSecondDeviceWaits() = draw("storage-to-hosted-second-wait-compact", second.copy(phaseId = Sdk.SidecarStorageMovePhaseWait))
+
+    @Test
+    fun theSecondDeviceSendsItsFiles() = draw("storage-to-hosted-second-files-compact", second.copy(phaseId = Sdk.SidecarStorageMovePhaseFiles))
+
+    @Test
+    fun theSecondDeviceChangesOver() = draw("storage-to-hosted-second-switch-compact", second.copy(phaseId = Sdk.SidecarStorageMovePhaseSwitch))
+
+    @Test
+    fun theSecondDeviceBringsItTogether() = draw("storage-to-hosted-second-together-compact", second.copy(phaseId = Sdk.SidecarStorageMovePhaseTogether))
+
+    @Test
+    fun theSecondDeviceIsDone() = draw(
+        "storage-to-hosted-second-done-compact",
+        second.copy(
+            stepId = Sdk.SidecarStorageMoveStepDone, movedByteCount = 6 * GIB, remainingMillis = 0, canPause = false, keptByteCount = 3_000_000,
+            devices = second.devices.map { it.copy(stateId = Sdk.SidecarStorageMoveDeviceMoved, waitsForId = "") },
+        ),
+        rows = repos.rows.map { it.copy(stateId = Sdk.SidecarStorageMoveRepoMoved) },
+    )
 
     @Test
     fun waitsForCredit() = draw(
@@ -219,13 +277,20 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         SidecarHostState.Online,
         object : StorageMoveActions {},
         onBack = {},
-        links = StorageMoveLinks(buyTeam = {}, balance = {}),
+        links = StorageMoveLinks(pay = {}, balance = {}, support = {}),
     )
 
     private val offer = Move(
         "m", Sdk.SidecarStorageMoveStepOffer, MovePlace("p", Sdk.SidecarStorageStoreIsland, ""),
         MovePlace(Sdk.SidecarStorageMoveToHosted, Sdk.SidecarStorageStoreHosted, ""), planVersion = 1, repoCount = 3, byteCount = 6 * GIB,
-        remainingMillis = 720_000, monthNanoUsd = 120_000_000, keepOpen = true, canStart = true, reasonId = MOVE_REASON_UPGRADE,
+        remainingMillis = 720_000, includedByteCount = 10_000_000_000, monthNanoUsd = 120_000_000, keepOpen = true, canStart = true,
+        planId = Sdk.SidecarStorageMovePlanTeam, reasonId = MOVE_REASON_UPGRADE,
+    )
+
+    private val asked = listOf(
+        MoveDevice("this", isThisDevice = true, stateId = Sdk.SidecarStorageMoveDeviceWaiting, byteCount = 6 * GIB),
+        MoveDevice("d1", "Mara’s laptop", Sdk.SidecarStorageMoveDeviceWaiting, letsIn = true, pairedAtMillis = AT),
+        MoveDevice("d2", "tablet", Sdk.SidecarStorageMoveDeviceNone, letsIn = true),
     )
 
     private val unpaid = offer.copy(stepId = Sdk.SidecarStorageMoveStepUnpaid, canStart = false)
@@ -235,7 +300,19 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         nowRepoName = "notes",
     )
 
-    private val failed = moving.copy(stepId = Sdk.SidecarStorageMoveStepFailed, canPause = false, canResume = true, errorText = "the core's own words")
+    private val second = moving.copy(
+        devices = listOf(
+            MoveDevice("this", isThisDevice = true, stateId = Sdk.SidecarStorageMoveDeviceMoving, byteCount = 6 * GIB, movedByteCount = 2 * GIB),
+            MoveDevice("d1", "sam-phone", Sdk.SidecarStorageMoveDeviceMoved, byteCount = 4 * GIB, movedByteCount = 4 * GIB),
+            MoveDevice("d2", "nas", Sdk.SidecarStorageMoveDeviceWaiting, Sdk.SidecarStorageMoveWaitsForDevice),
+        ),
+        trashNames = listOf("draft.md", "todo.txt"), reconnectNames = listOf("Hermes"),
+    )
+
+    private val failed = moving.copy(
+        stepId = Sdk.SidecarStorageMoveStepFailed, canPause = false, canResume = true, errorText = "the core's own words",
+        supportId = Sdk.SidecarStorageMoveStepFailed,
+    )
 
     private val lost = there(moving, "sam-phone", phone = true).copy(stepId = Sdk.SidecarStorageMoveStepLost, lostChanges = true)
 

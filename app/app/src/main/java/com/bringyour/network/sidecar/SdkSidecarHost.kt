@@ -445,6 +445,8 @@ class SdkSidecarHost @Inject constructor(
                 phoneOfflineFlow.value = offline
                 tell { setOffline(offline) }
             }
+            // a storage that moves to URnetwork waits on mobile data, or asks
+            followPhoneMetered(context, mainHandler) { metered -> tell { setMetered(metered) } }
         }
 
         // A fill is itself an activity. Process ON_START alone would open

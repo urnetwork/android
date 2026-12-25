@@ -13,10 +13,12 @@ import com.bringyour.network.ui.kit.toWindow
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarStorageMove
 import com.bringyour.sdk.SidecarStorageMoveClash
+import com.bringyour.sdk.SidecarStorageMoveDeviceRow
 import com.bringyour.sdk.SidecarStorageMovePlace
 import com.bringyour.sdk.SidecarStorageMoveRepoRow
 import com.bringyour.sdk.SidecarStorageMoveSnapshot
 import com.bringyour.sdk.SidecarStorageMoveViewController
+import com.bringyour.sdk.StringList
 
 // a move's reason and why one failed, as the core names them (SidecarStorageMove.ReasonId, ErrorId)
 internal const val MOVE_REASON_UPGRADE = "upgrade"
@@ -74,21 +76,36 @@ internal data class Move(
     val heardAtMillis: Long = 0,
     // what it waits for, an Sdk.SidecarStorageMoveWaitsFor*, and the credit that is missing
     val waitsForId: String = "",
+    // the session it waits for among so many, or the removed device it asks about
+    val waitsForName: String = "",
+    val waitsForCount: Long = 0,
     val needNanoUsd: Long = 0,
     val canUseMobileData: Boolean = false,
     // this app does the moving, so it goes on only while the app is open
     val keepOpen: Boolean = false,
+    // each device that brings a storage in, this one first, and at the offer each that gets full access
+    val devices: List<MoveDevice> = emptyList(),
+    // what is done while files move, an Sdk.SidecarStorageMovePhase*
+    val phaseId: String = "",
+    // at the offer the plan it is for, an Sdk.SidecarStorageMovePlan*
+    val planId: String = "",
     // why a move to URnetwork can't be begun, an Sdk.SidecarStorageMoveBlocked*, and the device that is about
     val blockedId: String = "",
     val blockedName: String = "",
     // the space this device lacks for it, 0 when not known
     val needByteCount: Long = 0,
-    // the person's devices whose own storage doesn't come along
-    val stayNames: List<String> = emptyList(),
     // another admin has to approve it too
     val needsSecond: Boolean = false,
-    // what the storage costs a month there, 0 for nothing or not known
+    // what the plan includes there, and what the storage above it costs a month, 0 for nothing or not known
+    val includedByteCount: Long = 0,
     val monthNanoUsd: Long = 0,
+    // what this device's trash loses by it, and which of its agents have to be connected again
+    val trashNames: List<String> = emptyList(),
+    val reconnectNames: List<String> = emptyList(),
+    // what stays here because it couldn't be read or compared
+    val keptByteCount: Long = 0,
+    // why Support is offered, "" where the person or time can help it
+    val supportId: String = "",
     // going on without the device could lose changes to the network too
     val lostChanges: Boolean = false,
     val graceEndsAtMillis: Long = 0,
@@ -100,6 +117,23 @@ internal data class Move(
     val reasonId: String = "",
     val errorId: String = "",
     val errorText: String = "",
+)
+
+/** One device's part of a move to URnetwork. [stateId] is an Sdk.SidecarStorageMoveDevice*, and [name] "" for this phone. */
+@Immutable
+internal data class MoveDevice(
+    val key: String,
+    val name: String = "",
+    val stateId: String = "",
+    // an Sdk.SidecarStorageMoveWaitsFor*
+    val waitsForId: String = "",
+    // 0 for not known
+    val byteCount: Long = 0,
+    val movedByteCount: Long = 0,
+    val isThisDevice: Boolean = false,
+    // the person's yes gives this paired device full access, and when it was paired, 0 for not known
+    val letsIn: Boolean = false,
+    val pairedAtMillis: Long = 0,
 )
 
 /** A repo that meets one of the destination's. [version] is what an answer names. */
@@ -179,15 +213,24 @@ private fun move(move: SidecarStorageMove) = Move(
     doneByPhone = move.doneByPhone,
     heardAtMillis = move.heardAtMillis,
     waitsForId = move.waitsForId,
+    waitsForName = move.waitsForName,
+    waitsForCount = move.waitsForCount,
     needNanoUsd = move.needNanoUsd,
     canUseMobileData = move.canUseMobileData,
     keepOpen = move.keepOpen,
     blockedId = move.blockedId,
     blockedName = move.blockedName,
     needByteCount = move.needByteCount,
-    stayNames = move.stayNames?.let { names -> sdkValues(names.len(), names::get) { it } }.orEmpty(),
+    devices = move.devices?.let { devices -> sdkValues(devices.len(), devices::get, ::moveDevice) }.orEmpty(),
+    phaseId = move.phaseId,
+    planId = move.planId,
     needsSecond = move.needsSecond,
+    includedByteCount = move.includedByteCount,
     monthNanoUsd = move.monthNanoUsd,
+    trashNames = moveNames(move.trashNames),
+    reconnectNames = moveNames(move.reconnectNames),
+    keptByteCount = move.keptByteCount,
+    supportId = move.supportId,
     lostChanges = move.lostChanges,
     graceEndsAtMillis = move.graceEndsAtMillis,
     canStart = move.canStart,
@@ -197,6 +240,20 @@ private fun move(move: SidecarStorageMove) = Move(
     reasonId = move.reasonId,
     errorId = move.errorId,
     errorText = move.errorText,
+)
+
+private fun moveNames(names: StringList?): List<String> = names?.let { sdkValues(it.len(), it::get) { name -> name } }.orEmpty()
+
+private fun moveDevice(row: SidecarStorageMoveDeviceRow) = MoveDevice(
+    key = row.key,
+    name = row.name,
+    stateId = row.stateId,
+    waitsForId = row.waitsForId,
+    byteCount = row.byteCount,
+    movedByteCount = row.movedByteCount,
+    isThisDevice = row.thisDevice,
+    letsIn = row.letsIn,
+    pairedAtMillis = row.pairedAtMillis,
 )
 
 private fun moveClash(clash: SidecarStorageMoveClash) = MoveClash(

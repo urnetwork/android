@@ -124,7 +124,7 @@ class ShellWiringTest {
         assertTrue(run.contains("BotHomeScreen(destinations, agentsPane = { modifier -> BotAgentsPane(navController, modifier) })"))
         assertTrue(bot.contains("botAgentsScreens(navController)"))
         assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>")
-            .contains("SupportScreen(openRate = openFeedbackSurvey)"))
+            .contains("SupportRoute(entry.savedStateHandle, openRate = openFeedbackSurvey)"))
     }
 
     @Test

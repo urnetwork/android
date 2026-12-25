@@ -28,7 +28,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-/** What the page says and offers while a storage moves to URnetwork (owner decision 1322). When each step stands is its sdk controller's test's to cover. */
+/** What the page says and offers while a storage moves to URnetwork (owner decisions 1322, 1339, 1341). When each step stands is its sdk controller's test's to cover. */
 @Config(qualifiers = WindowSizes.COMPACT)
 class StorageMoveTest : ScreenshotTest() {
 
@@ -41,6 +41,8 @@ class StorageMoveTest : ScreenshotTest() {
         override fun start(move: Move, placeKey: String) { calls += "start ${move.planVersion} '$placeKey'" }
         override fun resume(move: Move) { calls += "resume" }
         override fun useMobileData(move: Move) { calls += "mobile data ${move.key}" }
+        override fun pauseSession(move: Move) { calls += "pause session ${move.key}" }
+        override fun answerRemovedDevice(move: Move, remove: Boolean) { calls += "removed ${move.key} $remove" }
         override fun goOnWithout(move: Move) { calls += "without ${move.planVersion}" }
     }
 
@@ -52,7 +54,7 @@ class StorageMoveTest : ScreenshotTest() {
                 SidecarHostState.Online,
                 actions,
                 onBack = { calls += "back" },
-                links = StorageMoveLinks(buyTeam = { calls += "buy" }, balance = { calls += "balance" }),
+                links = StorageMoveLinks(pay = { calls += "pay '$it'" }, balance = { calls += "balance" }, support = { calls += "support: $it" }),
             )
         }
     }
@@ -77,28 +79,74 @@ class StorageMoveTest : ScreenshotTest() {
     fun whatAPersonSaysYesToIsSaidFirst() {
         show()
         compose.onNodeWithText("Your storage moves to URnetwork first").assertExists()
-        says("Yours are on this device now")
+        says("They’re on this device now")
         says("Your settings and your list of devices move now.")
         saysNot("Another admin")
         says("It takes about 12 min")
         says("Keep URnetwork open on this device until it’s done.")
-        says("about $0.12 a month")
+        says("What’s above that is paid from your credit: about $0.12 a month.")
+        says("When your plan ends, what you’ve stored stays readable")
+        saysNot("full access")
+        saysNot("follows as soon as")
         says("The apps can’t move it back to your own devices yet.")
-        says("You pay nothing before your settings have arrived.")
+        says("until you choose “Move and continue”, and you pay nothing before your settings have arrived.")
         // it says what moves in words, and lists nothing
         saysNot("photos")
         tap("Move and continue")
         assertEquals("start 7 ''", called())
         tap("Not now")
         assertEquals("back", called())
-        // a device whose own storage stays is named before anything moves
-        set(OFFER.copy(stayNames = listOf("laptop", "nas"), needsSecond = true))
-        says("laptop keeps its own mail, sessions and files.")
-        says("nas keeps its own mail, sessions and files.")
-        says("Another admin has to approve it too.")
-        set(OFFER.copy(remainingMillis = 0, monthNanoUsd = 0))
+        set(OFFER.copy(remainingMillis = 0, monthNanoUsd = 0, includedByteCount = 0))
         says("Your mail, sessions and files follow after you’ve paid. You can use everything meanwhile.")
-        saysNot("a month for")
+        saysNot("What’s above that")
+        saysNot("is included in your plan")
+    }
+
+    // the yes gives exactly the devices that stand there full access
+    @Test
+    fun eachDeviceTheYesIsForIsNamed() {
+        show()
+        set(
+            OFFER.copy(
+                needsSecond = true,
+                devices = listOf(
+                    MoveDevice("this", isThisDevice = true, stateId = Sdk.SidecarStorageMoveDeviceWaiting),
+                    MoveDevice("a", "laptop", Sdk.SidecarStorageMoveDeviceWaiting, letsIn = true, pairedAtMillis = DEC_20),
+                    MoveDevice("b", "tablet", Sdk.SidecarStorageMoveDeviceNone, letsIn = true),
+                    MoveDevice("c", "nas", Sdk.SidecarStorageMoveDeviceWaiting),
+                ),
+            ),
+        )
+        says("What’s on laptop follows as soon as URnetwork is open there.")
+        says("What’s on nas follows as soon as URnetwork is open there.")
+        saysNot("What’s on tablet")
+        saysNot("What’s on This device")
+        says("laptop gets full access")
+        says("Paired on")
+        says("tablet gets full access")
+        saysNot("nas gets full access")
+        says("Another admin has to approve it too.")
+    }
+
+    // Pro is paid already, so nothing speaks of a payment or of a Team
+    @Test
+    fun forProNothingIsPaid() {
+        show()
+        set(OFFER.copy(planId = Sdk.SidecarStorageMovePlanPro))
+        compose.onNodeWithText("Move your storage to URnetwork").assertExists()
+        says("Pro includes 10 GB with URnetwork.")
+        says("follow right after. It takes about 12 min")
+        says("Nothing goes to URnetwork until you choose “Move storage”.")
+        saysNot("you pay nothing before")
+        saysNot("is included in your plan")
+        saysNot("A Team’s settings")
+        tap("Move storage")
+        assertEquals("start 7 ''", called())
+        set(OFFER.copy(planId = Sdk.SidecarStorageMovePlanPro, remainingMillis = 0))
+        says("follow right after. You can use everything meanwhile.")
+        set(OFFER.copy(planId = Sdk.SidecarStorageMovePlanPro, blockedId = Sdk.SidecarStorageMoveBlockedDevice, blockedName = "nas", canStart = false))
+        says("They’re on nas now.")
+        says("choose “Move to URnetwork” under Storage.")
     }
 
     @Test
@@ -122,11 +170,15 @@ class StorageMoveTest : ScreenshotTest() {
             saysNot("Move and continue")
             saysNot("You pay nothing before")
             saysNot("Keep URnetwork open")
+            saysNot("They’re on this device now")
             tap("Retry")
             assertEquals("refresh", called())
         }
         set(OFFER.copy(blockedId = Sdk.SidecarStorageMoveBlockedRoom, canStart = false))
         says("This device is almost full.")
+        set(OFFER.copy(blockedId = Sdk.SidecarStorageMoveBlockedRefused, supportId = "refused", canStart = false))
+        tap("Contact Support")
+        assertEquals("support: The move of my storage to URnetwork stopped on This device. Reason: refused", called())
     }
 
     // the payment comes after the settings, and before the files
@@ -140,7 +192,7 @@ class StorageMoveTest : ScreenshotTest() {
         set(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepUnpaid, canStart = false))
         says("stay on this device until you’ve paid for the Team.")
         tap("Continue to payment")
-        assertEquals("buy", called())
+        assertEquals("pay 'team'", called())
     }
 
     @Test
@@ -165,6 +217,68 @@ class StorageMoveTest : ScreenshotTest() {
         set(MOVING.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForUnmetered, canUseMobileData = true))
         tap("Use mobile data")
         assertEquals("mobile data m", called())
+        set(MOVING.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForPayment, planId = Sdk.SidecarStorageMovePlanPro))
+        says("Your plan isn’t paid.")
+        tap("Continue to payment")
+        assertEquals("pay 'pro'", called())
+        set(MOVING.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForSession, waitsForName = "fix the build", waitsForCount = 1))
+        says("once this session is paused or finished: fix the build")
+        set(MOVING.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForSession, waitsForName = "fix the build", waitsForCount = 3))
+        says("fix the build and 2 more")
+        tap("Pause it")
+        assertEquals("pause session m", called())
+    }
+
+    // neither answer is given for the person, and both go on
+    @Test
+    fun aRemovedDeviceThatStillStandsIsAskedAbout() {
+        show()
+        set(MOVING.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForRemovedDevice, waitsForName = "old phone"))
+        says("old phone is still in your network")
+        says("Should it leave your network too?")
+        saysNot("notes")
+        tap("Remove it")
+        assertEquals("removed m true", called())
+        tap("Keep it in the network")
+        assertEquals("removed m false", called())
+    }
+
+    // the person's second device: its part waits, changes over once, and is brought together
+    @Test
+    fun theSecondDeviceSaysWhatItDoes() {
+        show()
+        val second = MOVING.copy(
+            devices = listOf(
+                MoveDevice("this", isThisDevice = true, stateId = Sdk.SidecarStorageMoveDeviceWaiting, waitsForId = Sdk.SidecarStorageMoveWaitsForPayment),
+                MoveDevice("a", "phone", Sdk.SidecarStorageMoveDeviceMoving, byteCount = 4_000_000_000, movedByteCount = 1_000_000_000),
+                MoveDevice("b", "nas", Sdk.SidecarStorageMoveDeviceWaiting, Sdk.SidecarStorageMoveWaitsForDevice),
+                MoveDevice("c", "old laptop", Sdk.SidecarStorageMoveDeviceMoved),
+            ),
+            trashNames = listOf("draft.md", "todo"), reconnectNames = listOf("Hermes"),
+        )
+        set(second.copy(phaseId = Sdk.SidecarStorageMovePhaseWait))
+        says("follows once your first device’s storage has moved.")
+        saysNot("notes")
+        says("can’t be restored once it has changed over: draft.md and todo.")
+        says("Connect these again afterwards: Hermes")
+        says("Starts once you’ve paid")
+        says("1.0 GB of 4.0 GB")
+        says("Starts when URnetwork is open there")
+        says("Moved")
+        set(second.copy(phaseId = Sdk.SidecarStorageMovePhaseFiles))
+        says("notes")
+        set(second.copy(phaseId = Sdk.SidecarStorageMovePhaseSwitch))
+        says("This device is changing over")
+        saysNot("draft.md")
+        set(second.copy(phaseId = Sdk.SidecarStorageMovePhaseTogether))
+        says("Bringing your sessions, agents and mail together")
+        set(second.copy(stepId = Sdk.SidecarStorageMoveStepDone, keptByteCount = 3_000_000, canPause = false))
+        says("couldn’t be read or compared and stays on this device")
+        says("Connect these again afterwards: Hermes")
+        saysNot("draft.md")
+        // one device alone is what the page is about already
+        set(MOVING.copy(devices = second.devices.take(1)))
+        saysNot("Your devices")
     }
 
     // a phone that sleeps stops the app, and one whose move waits or is over may sleep
@@ -207,6 +321,7 @@ class StorageMoveTest : ScreenshotTest() {
         says("and keep it open until your storage has moved.")
         set(there.copy(stepId = Sdk.SidecarStorageMoveStepFailed, errorId = MOVE_ERROR_NO_ROOM))
         says("Open URnetwork there to go on.")
+        says("What hasn’t moved yet stays on nas and works as before.")
         saysNot("Try again")
     }
 
@@ -243,8 +358,12 @@ class StorageMoveTest : ScreenshotTest() {
         )) {
             set(failed.copy(errorId = id, noRoom = id == MOVE_ERROR_NO_ROOM))
             says(line)
+            says("What hasn’t moved yet stays on this device and works as before.")
             saysNot("the core's own words")
         }
+        set(failed.copy(supportId = "failed", doneByName = "nas"))
+        tap("Contact Support")
+        assertEquals("support: The move of my storage to URnetwork stopped on nas. Reason: failed", called())
         tap("Try again")
         assertEquals("resume", called())
     }
@@ -264,7 +383,8 @@ class StorageMoveTest : ScreenshotTest() {
         val OFFER = Move(
             "m", Sdk.SidecarStorageMoveStepOffer, MovePlace("p", Sdk.SidecarStorageStoreIsland, ""),
             MovePlace(Sdk.SidecarStorageMoveToHosted, Sdk.SidecarStorageStoreHosted, ""), planVersion = 7, repoCount = 3, byteCount = 6_000_000_000,
-            remainingMillis = 720_000, monthNanoUsd = 120_000_000, keepOpen = true, canStart = true, reasonId = MOVE_REASON_UPGRADE,
+            remainingMillis = 720_000, includedByteCount = 10_000_000_000, monthNanoUsd = 120_000_000, keepOpen = true, canStart = true,
+            planId = Sdk.SidecarStorageMovePlanTeam, reasonId = MOVE_REASON_UPGRADE,
         )
         val MOVING = OFFER.copy(
             stepId = Sdk.SidecarStorageMoveStepMoving, canStart = false, canPause = true, movedRepoCount = 1, movedByteCount = 2_000_000_000, nowRepoName = "notes",

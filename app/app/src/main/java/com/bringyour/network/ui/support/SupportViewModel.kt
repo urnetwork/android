@@ -129,6 +129,15 @@ internal class SupportViewModel @Inject constructor(
 
     fun typeForm(value: TextFieldValue) = type(value) { form.controller?.setDraft(it) }
 
+    /** Puts what another page wants to say in the field, after what the person wrote there. They read it and send it. */
+    fun ask(text: String, form: Boolean) {
+        val written = field.text.trimEnd()
+        if (text in written) return
+        val all = if (written.isEmpty()) text else "$written\n\n$text"
+        val value = TextFieldValue(all, TextRange(all.length))
+        if (form) typeForm(value) else type(value)
+    }
+
     private inline fun type(value: TextFieldValue, tell: (String) -> Unit) {
         val changed = value.text != field.text
         field = value
