@@ -51,6 +51,17 @@ class SidecarHostWiringTest {
         assertTrue(open.contains("presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner)"))
     }
 
+    // SidecarLocalEngine.kt: with it a person has a model without an account; a build of F-Droid's has none
+    @Test
+    fun theHostIsGivenTheEngineThatTheAppCarries() {
+        val start = between(source("sidecar/SdkSidecarHost.kt"), "    fun start() {", "\n    }\n")
+        assertTrue(start.contains("sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)"))
+        val build = moduleFile("build.gradle").readText()
+        val none = build.indexOf("ext.localEngineLibrary = ''")
+        assertTrue(0 <= none && none < build.indexOf("/*build:google*/apply from: 'local-engine.gradle'"))
+        assertTrue(moduleFile("local-engine.gradle").readText().contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
+    }
+
     @Test
     fun theHostIsToldOfTheShellTheDeviceTheForegroundTheUnlockTheClockAndTheMemory() {
         val host = source("sidecar/SdkSidecarHost.kt")
