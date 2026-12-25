@@ -165,6 +165,8 @@ internal fun TeamScreenContent(
     current: () -> Boolean,
     pop: () -> Unit,
     openDevices: () -> Unit,
+    // the identity providers' own binding to the sdk, null in a fixture, which has none
+    providers: (@Composable (current: () -> Boolean) -> Unit)? = { TeamProvidersEntry(it) },
 ) {
     val ui = viewModel.ui
     val home = viewModel.home
@@ -251,6 +253,7 @@ internal fun TeamScreenContent(
                     item { TeamComingRow(R.string.team_auth_key_options) }
                     item { TeamPeopleStatusText(R.string.team_preapproved_keys) }
                 } else if (home.section == TeamSection.IdentityProvider) {
+                    if (providers != null) item { providers { current() && viewModel.hasAdminStanding } }
                     item { TeamComingRow(R.string.team_idp_options) }
                 } else if (home.section == TeamSection.Domain) {
                     item { CustomDomainEntry { current() && viewModel.hasAdminStanding } }

@@ -147,7 +147,7 @@ class TeamScreenshotTest : ScreenshotTest() {
                     sidecarRows = AccountSidecarRowsState(LeaderboardRowRank.None, setShown = {}),
                     teamIdentity = { AccountTeamIdentity(fixture.home.account as? TeamOverviewAccount.Team, it) },
                 ) {
-                    TeamScreenContent(fixture, current = { true }, pop = {}, openDevices = {})
+                    TeamScreenContent(fixture, current = { true }, pop = {}, openDevices = {}, providers = null)
                 }
             }
         }
