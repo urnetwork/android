@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">ต้องเปิดการเข้าถึงอินเทอร์เน็ตผ่าน URnetwork ไว้เสมอ</string>
     <string name="approval_note_does_internet_none">หลังจากนี้อุปกรณ์นี้จะเข้าถึงอินเทอร์เน็ตไม่ได้</string>
     <string name="approval_note_does_internet_open">อุปกรณ์นี้เข้าถึงอินเทอร์เน็ตผ่าน URnetwork ได้อีกครั้ง</string>
+    <string name="approval_note_does_mail_again">หลังจากนี้ เอเจนต์จะส่งอีเมลจากที่อยู่นี้ไปยังที่อยู่เหล่านี้นอกเครือข่ายของคุณได้โดยไม่ถามคุณอีก เว้นแต่จะได้อ่านข้อความจากภายนอก การอนุมัติด้วยการปลดล็อกคอมพิวเตอร์จะอนุญาตเฉพาะอีเมลนี้เท่านั้น</string>
     <string name="approval_note_does_mail_unverified">อีเมลไปยังโดเมนนี้จะถูกส่งแม้เซิร์ฟเวอร์พิสูจน์ตัวตนไม่ได้ ใครบางคนระหว่างทางอาจอ่านได้</string>
     <string name="approval_note_does_manage_agents">อุปกรณ์นี้สั่งงาน ชี้แนะ และหยุดเอเจนต์ที่นั่นได้ เอเจนต์ใช้งบประมาณของผู้สนับสนุน แต่เริ่มเอเจนต์ใหม่หรือเปิดเชลล์ไม่ได้</string>
     <string name="approval_note_does_move_tag">การพุชนี้ย้ายแท็กที่เซิร์ฟเวอร์ Git มีอยู่ตอนนี้</string>
@@ -1564,6 +1565,22 @@
     <string name="burner_done_trash">ย้ายไปถังขยะแล้ว</string>
     <string name="burner_edit_inbox">แก้ไขกล่องจดหมาย</string>
     <string name="burner_edit_message">แก้ไขข้อความ</string>
+    <string name="burner_end_account">บัญชีของคุณที่ %1$s ยังอยู่ หากต้องการลบ ให้เปิดเว็บไซต์ก่อน</string>
+    <string name="burner_end_burn">เผา %1$s</string>
+    <string name="burner_end_burn_failed">เผาที่อยู่ไม่ได้ ข้อมูลเข้าสู่ระบบจะยังอยู่จนกว่าจะเผาเสร็จ</string>
+    <string name="burner_end_burned">เผาที่อยู่แล้ว</string>
+    <string name="burner_end_confirm">เผาที่อยู่และลบข้อมูลเข้าสู่ระบบ</string>
+    <string name="burner_end_confirm_kept">ลบข้อมูลเข้าสู่ระบบ</string>
+    <string name="burner_end_delete">ย้ายข้อมูลเข้าสู่ระบบไปถังขยะเป็นเวลา 30 วัน</string>
+    <string name="burner_end_delete_failed">ย้ายข้อมูลเข้าสู่ระบบไปถังขยะไม่ได้</string>
+    <string name="burner_end_deleted">ข้อมูลเข้าสู่ระบบอยู่ในถังขยะ 30 วัน</string>
+    <string name="burner_end_kept">%1$s จะยังอยู่ เพราะใช้กับข้อมูลเข้าสู่ระบบอื่นด้วย: %2$s</string>
+    <string name="burner_end_open">เปิดเว็บไซต์</string>
+    <string name="burner_end_unlock">ยืนยันว่าคุณเลิกใช้ %1$s แล้ว</string>
+    <string name="burner_end_unsubscribe">ยกเลิกการรับข่าวสารจาก %1$s</string>
+    <string name="burner_end_unsubscribe_no_answer">รายการไม่ตอบกลับ คุณอาจยังรับข่าวสารอยู่</string>
+    <string name="burner_end_unsubscribe_offline">ติดต่อรายการไม่ได้ คุณจึงยังรับข่าวสารอยู่</string>
+    <string name="burner_end_unsubscribe_refused">รายการปฏิเสธการยกเลิกรับข่าวสาร</string>
     <string name="burner_file_failed">อ่านไฟล์ไม่ได้ ลองอีกครั้ง</string>
     <string name="burner_file_name_says">ชื่อบอกว่าเป็น %1$s แต่จริงๆ แล้วเป็น %2$s</string>
     <string name="burner_file_other_kind">ไม่ใช่ไฟล์ชนิดที่ชื่อบอกไว้</string>
@@ -1683,7 +1700,11 @@
     <string name="burner_load_images_failed">โหลดรูปภาพบางรูปไม่ได้</string>
     <string name="burner_load_images_note">เมื่อโหลดรูปภาพจากเว็บ ผู้ส่งจะรู้ว่าคุณเปิดอีเมลนี้และเปิดเมื่อใด</string>
     <string name="burner_load_images_off">อุปกรณ์นี้โหลดรูปภาพจากเว็บไม่ได้</string>
+    <string name="burner_login_back_burned">ข้อมูลเข้าสู่ระบบกลับมาแล้ว ที่อยู่ยังคงถูกเผา</string>
+    <string name="burner_login_done">เลิกใช้ข้อมูลเข้าสู่ระบบนี้</string>
+    <string name="burner_login_done_title">เลิกใช้ %1$s แล้วใช่ไหม</string>
     <string name="burner_login_mail_from">ใครส่งอีเมลมาบ้าง</string>
+    <string name="burner_login_trash_ends">จะถูกลบถาวรในวันที่ %1$s</string>
     <string name="burner_logins">ข้อมูลเข้าสู่ระบบ</string>
     <string name="burner_logins_failed">อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
     <string name="burner_logins_not_consented">อุปกรณ์นี้อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
@@ -1735,6 +1756,7 @@
     <string name="burner_outcome_deferred">ส่งอีกครั้งเวลา %1$s</string>
     <string name="burner_outcome_failed">ส่งถึง %1$s ไม่ได้</string>
     <string name="burner_outcome_queued">กำลังรอให้คอมพิวเตอร์เครื่องหนึ่งของคุณส่ง</string>
+    <string name="burner_outcome_queued_here">กำลังส่ง…</string>
     <string name="burner_outcome_queued_needs_computer">ยังไม่ได้ส่ง การส่งต้องใช้คอมพิวเตอร์ที่รัน ur และเปิดใช้อีเมลไว้</string>
     <string name="burner_outcome_queued_unknown">ยังไม่ได้ส่ง</string>
     <string name="burner_outcome_readable">เซิร์ฟเวอร์ขอบของ URnetwork ที่ทำงานอยู่อ่านได้</string>
@@ -1889,6 +1911,7 @@
     <string name="burner_send">ส่ง</string>
     <string name="burner_send_again">ส่งอีกครั้ง</string>
     <string name="burner_send_again_twice">อาจไปถึงสองครั้ง</string>
+    <string name="burner_send_keep_open">เปิดแอปค้างไว้จนกว่าจะส่งเสร็จ</string>
     <string name="burner_send_when_approved">ส่งเมื่ออนุมัติแล้ว</string>
     <string name="burner_send_when_approved_address">และจะสร้างที่อยู่ทันทีที่คุณอนุมัติด้วย</string>
     <string name="burner_sent_from">จาก %1$s</string>
@@ -3458,6 +3481,31 @@
     <string name="mock_location_step_location_services">เปิด “ตำแหน่ง” ในการตั้งค่าระบบเพื่อให้แอปรับตำแหน่งได้</string>
     <string name="mock_location_step_select_app">ในตัวเลือกสำหรับนักพัฒนาแอป ให้แตะ “เลือกแอปจำลองตำแหน่ง” แล้วเลือก URnetwork</string>
     <string name="mock_location_waiting_for_provider">กำลังรอตำแหน่งผู้ให้บริการ</string>
+    <string name="model_tier_enterprise">ความเป็นส่วนตัวระดับองค์กร</string>
+    <string name="model_tier_light">ความเป็นส่วนตัวแบบเบา</string>
+    <string name="model_tier_not_private">ไม่เป็นส่วนตัว</string>
+    <string name="model_tiers_admin_off">%1$s ปิดสิ่งนี้สำหรับทีมของคุณ</string>
+    <string name="model_tiers_admin_off_unnamed">ผู้ดูแลระบบปิดสิ่งนี้สำหรับทีมของคุณ</string>
+    <string name="model_tiers_changed">หน้านี้เปลี่ยนไปแล้ว โปรดอ่านอีกครั้ง</string>
+    <string name="model_tiers_company_harness">%1$s ที่คุณเชื่อมต่อไว้</string>
+    <string name="model_tiers_company_key">คีย์ผู้ให้บริการของคุณเอง</string>
+    <string name="model_tiers_company_own_cloud">%1$s ของคุณเอง</string>
+    <string name="model_tiers_company_own_device">โมเดลในเครื่อง</string>
+    <string name="model_tiers_company_plan">แพ็กเกจ %1$s ของคุณ</string>
+    <string name="model_tiers_company_region">%1$s ปิดอยู่ในเขต EEA และสหราชอาณาจักร เพราะเราไม่รู้ว่าใครเป็นเจ้าของเครื่อง เจ้าของเครือข่ายของคุณอนุญาตได้</string>
+    <string name="model_tiers_company_search">การค้นหาเว็บโดย %1$s</string>
+    <string name="model_tiers_enclave_off">ระดับความเป็นส่วนตัวของเอนเคลฟนี้ปิดอยู่ จึงไม่ได้รับงานใหม่</string>
+    <string name="model_tiers_last">ต้องเปิดไว้อย่างน้อยหนึ่งระดับ</string>
+    <string name="model_tiers_model_off">ระดับความเป็นส่วนตัวนี้ปิดอยู่</string>
+    <string name="model_tiers_model_off_team">ทีมของคุณปิดระดับความเป็นส่วนตัวนี้</string>
+    <string name="model_tiers_new">ใหม่</string>
+    <string name="model_tiers_page">ความเป็นส่วนตัวของโมเดล</string>
+    <string name="model_tiers_run_stopped">ระดับความเป็นส่วนตัวของโมเดลนี้ปิดอยู่ เลือกโมเดลอื่น</string>
+    <string name="model_tiers_search_off">การค้นหาเว็บปิดอยู่ เพราะ “ไม่เป็นส่วนตัว” ปิดอยู่</string>
+    <string name="model_tiers_see">ดูว่าใครอ่านได้บ้าง</string>
+    <string name="model_tiers_switch">อนุญาต “%1$s”</string>
+    <string name="model_tiers_title">ใครอ่านงานของคุณได้บ้าง</string>
+    <string name="model_tiers_waits">เอเจนต์ของคุณกำลังรอให้คุณดูว่าใครอ่านงานของคุณได้บ้าง</string>
     <string name="models_allow">โมเดลที่อนุญาต</string>
     <string name="models_allow_every">ทุกโมเดล</string>
     <string name="models_allow_every_action">อนุญาตทุกโมเดล</string>
@@ -4683,6 +4731,7 @@
     <string name="sidecar_thread_link_older">อัปเดต URnetwork บน %1$s เพื่อเปิดเซสชันนี้ที่นี่</string>
     <string name="sidecar_thread_link_stopped">%1$s หยุดทำงานอยู่</string>
     <string name="sidecar_thread_link_stopped_credit">%1$s หยุดทำงานจนกว่าจะเพิ่มเครดิต</string>
+    <string name="sidecar_update_required">เครือข่ายนี้ต้องใช้ URnetwork เวอร์ชันใหม่กว่า</string>
     <string name="sign_in">ลงชื่อเข้าใช้</string>
     <string name="sign_in_dgen1">ลงชื่อเข้าใช้ด้วย dGEN1</string>
     <string name="sign_in_method_add_failed">เพิ่มวิธีลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>
@@ -5187,6 +5236,7 @@
     <string name="tap_to_refetch">แตะเพื่อลองใหม่อีกครั้ง</string>
     <string name="team_access">การเข้าถึง</string>
     <string name="team_add">เพิ่มเข้าทีม</string>
+    <string name="team_address_unconfirmed">เซิร์ฟเวอร์ไม่ยืนยันว่าที่อยู่นี้เป็นของคนนี้ จึงให้บทบาทหรือสิทธิ์ไม่ได้</string>
     <string name="team_ask">ขอเข้าใช้งาน</string>
     <string name="team_ask_about">คุณอยู่ในทีมแล้ว แต่อุปกรณ์นี้ยังไม่อยู่ในเครือข่ายของทีม วางคำเชิญของคุณเพื่อขอจากคนที่ส่งมา</string>
     <string name="team_ask_again">ขออีกครั้ง</string>
@@ -5339,6 +5389,7 @@
     <string name="team_own_role_halves">คนที่ถูกเพิ่มในบทบาทจะได้สิทธิ์เข้าถึงทันที แต่จะได้สิทธิ์จัดการก็ต่อเมื่อเจ้าของและผู้ดูแลระบบลงนามแล้ว</string>
     <string name="team_own_role_has_rights">นำสิทธิ์ออกจากทุกคนที่มีสิทธิ์ก่อน</string>
     <string name="team_own_role_name_bad">บทบาทใช้ชื่อนี้ไม่ได้</string>
+    <string name="team_own_role_name_first">ตั้งชื่อที่ใช้ได้ให้บทบาทก่อน</string>
     <string name="team_own_role_name_taken">มีบทบาทอื่นใช้ชื่อนี้แล้ว</string>
     <string name="team_own_role_new">บทบาทใหม่</string>
     <string name="team_own_role_people">สำหรับคน</string>
@@ -5348,6 +5399,7 @@
     <string name="team_own_roles_turn_on">เปิดใช้บทบาทของทีมเองหรือไม่</string>
     <string name="team_own_roles_turn_on_about">ปิดสิ่งนี้ในภายหลังไม่ได้</string>
     <string name="team_own_roles_turn_on_devices">อุปกรณ์เหล่านี้จะหยุดชั่วคราวจนกว่าจะอัปเดต</string>
+    <string name="team_own_roles_turn_on_removals">จนกว่าจะถึงตอนนั้น อุปกรณ์เหล่านี้จะไม่รู้ว่าใครถูกนำออกจากทีม</string>
     <string name="team_people">ผู้คน</string>
     <string name="team_people_empty">ไม่มีผู้คนให้แสดง</string>
     <string name="team_people_member_id">รหัสสมาชิก</string>
@@ -5403,6 +5455,7 @@
     <string name="team_right_no_admin">เฉพาะเจ้าของและผู้ดูแลระบบเท่านั้นที่ให้สิทธิ์จัดการได้</string>
     <string name="team_right_no_device">ยังไม่มีอุปกรณ์ของคนนี้ในเครือข่ายของทีม</string>
     <string name="team_right_no_people">บทบาทสำหรับอุปกรณ์อย่างเดียวไม่มีสิทธิ์จัดการ</string>
+    <string name="team_right_not_saved">บันทึกบทบาทก่อน</string>
     <string name="team_right_not_yours">คุณเปลี่ยนสิ่งนี้ไม่ได้ เพราะบทบาทของคุณเองไม่มีสิทธิ์นี้</string>
     <string name="team_right_off">ทีมต้องเปิดใช้บทบาทของตนเองก่อน</string>
     <string name="team_right_people">เชิญคนเป็นสมาชิก และนำคนที่ไม่ได้จัดการสิ่งใดออก</string>
@@ -5544,12 +5597,15 @@
     <string name="team_rules_departed_drop">นำออกจากกฎ</string>
     <string name="team_rules_discard_body">กฎการเข้าถึงของทีมยังคงเหมือนเดิม</string>
     <string name="team_rules_discard_title">ละทิ้งการเปลี่ยนแปลงของคุณหรือไม่</string>
+    <string name="team_rules_effect_approve">อนุมัติคำขอ %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">อนุมัติคำขอ %1$s ของตนเอง: %2$s</string>
     <string name="team_rules_effect_ask">ขอ %1$s: %2$s</string>
     <string name="team_rules_effect_own">เข้าถึงอุปกรณ์ของตนเอง</string>
     <string name="team_rules_effect_own_route">เข้าถึงเครือข่ายอื่นผ่านอุปกรณ์ของตนเอง</string>
     <string name="team_rules_effect_reach">เข้าถึง %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">เข้าถึงเครือข่ายอื่นผ่าน %1$s</string>
+    <string name="team_rules_effect_tag">ให้อุปกรณ์ที่มีแท็ก %1$s เข้าร่วม</string>
     <string name="team_rules_effects_more">ไม่ได้แสดงทั้งหมด อีก %1$s</string>
     <string name="team_rules_empty">ไม่มีกฎใดให้ใครเข้าถึงสิ่งใด</string>
     <string name="team_rules_enclaves_off">เครือข่ายยังไม่ได้เปิดใช้คอมพิวเตอร์คลาวด์ซึ่งจำเป็นสำหรับสิ่งนี้</string>
@@ -6194,6 +6250,9 @@
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d รีโพ (%2$s บน %3$s) ยังไม่อยู่บน %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="other">ปิดอยู่ %1$d ระดับ</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="other">%1$d โมเดล</item>

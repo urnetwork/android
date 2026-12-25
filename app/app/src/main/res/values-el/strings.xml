@@ -535,6 +535,7 @@
     <string name="approval_note_does_internet_kept">Πρέπει να κρατά ενεργή την πρόσβασή της στο διαδίκτυο μέσω URnetwork.</string>
     <string name="approval_note_does_internet_none">Μετά από αυτό η συσκευή δεν θα έχει πρόσβαση στο διαδίκτυο.</string>
     <string name="approval_note_does_internet_open">Αυτή η συσκευή μπορεί ξανά να συνδεθεί στο διαδίκτυο μέσω URnetwork.</string>
+    <string name="approval_note_does_mail_again">Μετά από αυτό, οι πράκτορες μπορούν να στέλνουν email από αυτή τη διεύθυνση σε αυτές τις διευθύνσεις εκτός του δικτύου σας χωρίς να σας ρωτήσουν ξανά, εκτός αν έχουν διαβάσει κείμενο από έξω. Η έγκριση με ξεκλείδωμα υπολογιστή επιτρέπει μόνο αυτό το email.</string>
     <string name="approval_note_does_mail_unverified">Τα email προς αυτόν τον τομέα στέλνονται, αν και ο διακομιστής του δεν μπορεί να αποδείξει ποιος είναι. Κάποιος ενδιάμεσα θα μπορούσε να τα διαβάσει.</string>
     <string name="approval_note_does_manage_agents">Αυτή η συσκευή μπορεί να δίνει εργασίες στους πράκτορες εκεί, να τους καθοδηγεί και να τους σταματά. Ξοδεύουν τον προϋπολογισμό του χορηγού τους. Δεν μπορεί να ξεκινήσει νέους πράκτορες ούτε να ανοίξει κέλυφος.</string>
     <string name="approval_note_does_move_tag">Αυτό το push μετακινεί μια ετικέτα που έχει τώρα ο διακομιστής Git.</string>
@@ -1564,6 +1565,22 @@
     <string name="burner_done_trash">Μετακινήθηκε στον κάδο</string>
     <string name="burner_edit_inbox">Επεξεργασία εισερχομένων</string>
     <string name="burner_edit_message">Επεξεργασία μηνύματος</string>
+    <string name="burner_end_account">Ο λογαριασμός σας στο %1$s υπάρχει ακόμη. Αν θέλετε να τον διαγράψετε, ανοίξτε πρώτα τον ιστότοπο.</string>
+    <string name="burner_end_burn">Κάψιμο του %1$s</string>
+    <string name="burner_end_burn_failed">Δεν ήταν δυνατό το κάψιμο της διεύθυνσης. Τα στοιχεία σύνδεσης μένουν μέχρι να γίνει.</string>
+    <string name="burner_end_burned">Η διεύθυνση κάηκε</string>
+    <string name="burner_end_confirm">Κάψιμο διεύθυνσης και διαγραφή στοιχείων</string>
+    <string name="burner_end_confirm_kept">Διαγραφή στοιχείων σύνδεσης</string>
+    <string name="burner_end_delete">Μετακίνηση των στοιχείων σύνδεσης στον κάδο για 30 ημέρες</string>
+    <string name="burner_end_delete_failed">Δεν ήταν δυνατή η μετακίνηση των στοιχείων σύνδεσης στον κάδο.</string>
+    <string name="burner_end_deleted">Τα στοιχεία σύνδεσης είναι στον κάδο για 30 ημέρες</string>
+    <string name="burner_end_kept">Το %1$s μένει, γιατί το χρησιμοποιούν και άλλα στοιχεία σύνδεσης: %2$s</string>
+    <string name="burner_end_open">Άνοιγμα ιστότοπου</string>
+    <string name="burner_end_unlock">Επιβεβαιώστε ότι τελειώσατε με το %1$s</string>
+    <string name="burner_end_unsubscribe">Κατάργηση εγγραφής από τις λίστες του %1$s</string>
+    <string name="burner_end_unsubscribe_no_answer">Η λίστα δεν απάντησε στην κατάργηση εγγραφής.</string>
+    <string name="burner_end_unsubscribe_offline">Δεν ήταν δυνατή η σύνδεση με τη λίστα, οπότε η εγγραφή δεν καταργήθηκε.</string>
+    <string name="burner_end_unsubscribe_refused">Η λίστα απέρριψε την κατάργηση εγγραφής.</string>
     <string name="burner_file_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου. Δοκιμάστε ξανά.</string>
     <string name="burner_file_name_says">Το όνομά του λέει %1$s, αλλά στην πραγματικότητα είναι %2$s.</string>
     <string name="burner_file_other_kind">Δεν είναι ο τύπος αρχείου που λέει το όνομά του.</string>
@@ -1683,7 +1700,11 @@
     <string name="burner_load_images_failed">Δεν ήταν δυνατή η φόρτωση ορισμένων εικόνων.</string>
     <string name="burner_load_images_note">Η φόρτωση εικόνων από τον ιστό δείχνει στον αποστολέα ότι ανοίξατε αυτό το μήνυμα και πότε.</string>
     <string name="burner_load_images_off">Αυτή η συσκευή δεν μπορεί να φορτώσει εικόνες από τον ιστό.</string>
+    <string name="burner_login_back_burned">Τα στοιχεία σύνδεσης επέστρεψαν. Η διεύθυνσή τους μένει καμένη.</string>
+    <string name="burner_login_done">Τέλος με αυτά τα στοιχεία σύνδεσης</string>
+    <string name="burner_login_done_title">Τελειώσατε με το %1$s;</string>
     <string name="burner_login_mail_from">Ποιος έχει στείλει</string>
+    <string name="burner_login_trash_ends">Διαγράφεται οριστικά στις %1$s</string>
     <string name="burner_logins">Στοιχεία σύνδεσης</string>
     <string name="burner_logins_failed">Δεν ήταν δυνατή η ανάγνωση των στοιχείων σύνδεσής σας.</string>
     <string name="burner_logins_not_consented">Αυτή η συσκευή δεν μπορεί να διαβάσει τα στοιχεία σύνδεσής σας.</string>
@@ -1735,6 +1756,7 @@
     <string name="burner_outcome_deferred">Νέα αποστολή: %1$s.</string>
     <string name="burner_outcome_failed">Δεν ήταν δυνατή η αποστολή στο %1$s.</string>
     <string name="burner_outcome_queued">Περιμένει έναν από τους υπολογιστές σας να το στείλει.</string>
+    <string name="burner_outcome_queued_here">Γίνεται αποστολή…</string>
     <string name="burner_outcome_queued_needs_computer">Δεν στάλθηκε ακόμη. Για την αποστολή χρειάζεται υπολογιστής που εκτελεί το ur, με ενεργοποιημένη την αλληλογραφία.</string>
     <string name="burner_outcome_queued_unknown">Δεν στάλθηκε ακόμη.</string>
     <string name="burner_outcome_readable">Αναγνώσιμο από ενεργό ακραίο διακομιστή του URnetwork</string>
@@ -1889,6 +1911,7 @@
     <string name="burner_send">Αποστολή</string>
     <string name="burner_send_again">Αποστολή ξανά</string>
     <string name="burner_send_again_twice">Μπορεί να φτάσει δύο φορές.</string>
+    <string name="burner_send_keep_open">Κρατήστε την εφαρμογή ανοιχτή μέχρι να σταλεί.</string>
     <string name="burner_send_when_approved">Αποστολή μετά την έγκριση</string>
     <string name="burner_send_when_approved_address">Δημιουργεί επίσης μια διεύθυνση μόλις την εγκρίνετε.</string>
     <string name="burner_sent_from">από %1$s</string>
@@ -3458,6 +3481,31 @@
     <string name="mock_location_step_location_services">Ενεργοποιήστε την «Τοποθεσία» στις ρυθμίσεις συστήματος, ώστε οι εφαρμογές να λαμβάνουν την τοποθεσία.</string>
     <string name="mock_location_step_select_app">Στις επιλογές προγραμματιστή, πατήστε «Επιλογή εφαρμογής εικονικής τοποθεσίας» και επιλέξτε URnetwork.</string>
     <string name="mock_location_waiting_for_provider">Αναμονή για τοποθεσία παρόχου</string>
+    <string name="model_tier_enterprise">Εταιρικό απόρρητο</string>
+    <string name="model_tier_light">Ελαφρύ απόρρητο</string>
+    <string name="model_tier_not_private">Όχι ιδιωτικό</string>
+    <string name="model_tiers_admin_off">Ο χρήστης %1$s το απενεργοποίησε για την ομάδα σας.</string>
+    <string name="model_tiers_admin_off_unnamed">Ένας διαχειριστής το απενεργοποίησε για την ομάδα σας.</string>
+    <string name="model_tiers_changed">Αυτή η σελίδα άλλαξε. Διαβάστε την ξανά.</string>
+    <string name="model_tiers_company_harness">Το συνδεδεμένο σας %1$s</string>
+    <string name="model_tiers_company_key">Τα δικά σας κλειδιά παρόχων</string>
+    <string name="model_tiers_company_own_cloud">Το δικό σας %1$s</string>
+    <string name="model_tiers_company_own_device">Τοπικά μοντέλα</string>
+    <string name="model_tiers_company_plan">Το πρόγραμμά σας %1$s</string>
+    <string name="model_tiers_company_region">Το %1$s είναι ανενεργό στον ΕΟΧ και στο Ηνωμένο Βασίλειο, γιατί δεν γνωρίζουμε σε ποιον ανήκουν τα μηχανήματά του. Ο κάτοχος του δικτύου σας μπορεί να το επιτρέψει.</string>
+    <string name="model_tiers_company_search">Αναζήτηση στον ιστό από %1$s</string>
+    <string name="model_tiers_enclave_off">Το επίπεδο απορρήτου του είναι ανενεργό, οπότε δεν λαμβάνει νέα εργασία.</string>
+    <string name="model_tiers_last">Τουλάχιστον ένα μένει ενεργό.</string>
+    <string name="model_tiers_model_off">Το επίπεδο απορρήτου του είναι ανενεργό</string>
+    <string name="model_tiers_model_off_team">Η ομάδα σας απενεργοποίησε το επίπεδο απορρήτου του</string>
+    <string name="model_tiers_new">Νέο</string>
+    <string name="model_tiers_page">Απόρρητο μοντέλων</string>
+    <string name="model_tiers_run_stopped">Το επίπεδο απορρήτου αυτού του μοντέλου είναι ανενεργό. Επιλέξτε άλλο μοντέλο.</string>
+    <string name="model_tiers_search_off">Η αναζήτηση στον ιστό είναι ανενεργή, γιατί το «Όχι ιδιωτικό» είναι ανενεργό.</string>
+    <string name="model_tiers_see">Δείτε ποιος μπορεί να τη διαβάσει</string>
+    <string name="model_tiers_switch">Να επιτρέπεται: %1$s</string>
+    <string name="model_tiers_title">Ποιος μπορεί να διαβάσει την εργασία σας</string>
+    <string name="model_tiers_waits">Ο πράκτοράς σας περιμένει να δείτε ποιος μπορεί να διαβάσει την εργασία σας.</string>
     <string name="models_allow">Επιτρεπόμενα μοντέλα</string>
     <string name="models_allow_every">Όλα τα μοντέλα</string>
     <string name="models_allow_every_action">Να επιτρέπονται όλα τα μοντέλα</string>
@@ -4683,6 +4731,7 @@
     <string name="sidecar_thread_link_older">Ενημερώστε το URnetwork στη συσκευή %1$s για να ανοίξετε αυτή τη συνεδρία εδώ.</string>
     <string name="sidecar_thread_link_stopped">Η συσκευή %1$s έχει σταματήσει.</string>
     <string name="sidecar_thread_link_stopped_credit">Η συσκευή %1$s έχει σταματήσει μέχρι να προστεθεί πίστωση.</string>
+    <string name="sidecar_update_required">Αυτό το δίκτυο χρειάζεται νεότερη έκδοση του URnetwork</string>
     <string name="sign_in">Είσοδος</string>
     <string name="sign_in_dgen1">Σύνδεση με dGEN1</string>
     <string name="sign_in_method_add_failed">Δεν ήταν δυνατή η προσθήκη της μεθόδου σύνδεσης. Δοκιμάστε ξανά.</string>
@@ -5187,6 +5236,7 @@
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>
     <string name="team_access">Πρόσβαση</string>
     <string name="team_add">Προσθήκη στην ομάδα</string>
+    <string name="team_address_unconfirmed">Ο διακομιστής δεν επιβεβαιώνει ότι αυτή η διεύθυνση ανήκει σε αυτό το άτομο, οπότε δεν μπορεί να πάρει ρόλο ή δικαιώματα.</string>
     <string name="team_ask">Αίτημα εισόδου</string>
     <string name="team_ask_about">Είστε στην ομάδα, αλλά αυτή η συσκευή δεν είναι ακόμη στο δίκτυό της. Επικολλήστε την πρόσκλησή σας για να ζητήσετε είσοδο από όποιον την έστειλε.</string>
     <string name="team_ask_again">Νέο αίτημα</string>
@@ -5339,6 +5389,7 @@
     <string name="team_own_role_halves">Όποιος προστίθεται στον ρόλο αποκτά αμέσως την πρόσβασή του. Τα δικαιώματα τα αποκτά μόνο όταν υπογράψουν ιδιοκτήτες και διαχειριστές.</string>
     <string name="team_own_role_has_rights">Πρώτα αφαιρέστε τα δικαιώματα από όλους όσοι τα έχουν.</string>
     <string name="team_own_role_name_bad">Ένας ρόλος δεν μπορεί να έχει αυτό το όνομα.</string>
+    <string name="team_own_role_name_first">Δώστε πρώτα στον ρόλο ένα έγκυρο όνομα.</string>
     <string name="team_own_role_name_taken">Ένας άλλος ρόλος έχει ήδη αυτό το όνομα.</string>
     <string name="team_own_role_new">Νέος ρόλος</string>
     <string name="team_own_role_people">Για άτομα</string>
@@ -5348,6 +5399,7 @@
     <string name="team_own_roles_turn_on">Ενεργοποίηση δικών της ρόλων για την ομάδα;</string>
     <string name="team_own_roles_turn_on_about">Αυτό δεν μπορεί να απενεργοποιηθεί ξανά.</string>
     <string name="team_own_roles_turn_on_devices">Αυτές οι συσκευές μένουν σε παύση μέχρι να ενημερωθούν</string>
+    <string name="team_own_roles_turn_on_removals">Μέχρι τότε, αυτές οι συσκευές δεν μαθαίνουν ποιος αφαιρέθηκε από την ομάδα.</string>
     <string name="team_people">Άτομα</string>
     <string name="team_people_empty">Δεν υπάρχουν άτομα για εμφάνιση</string>
     <string name="team_people_member_id">Αναγνωριστικό μέλους</string>
@@ -5403,6 +5455,7 @@
     <string name="team_right_no_admin">Μόνο ιδιοκτήτες και διαχειριστές δίνουν δικαιώματα.</string>
     <string name="team_right_no_device">Καμία συσκευή αυτού του ατόμου δεν είναι ακόμη στο δίκτυο της ομάδας.</string>
     <string name="team_right_no_people">Ένας ρόλος μόνο για συσκευές δεν έχει δικαιώματα.</string>
+    <string name="team_right_not_saved">Αποθηκεύστε πρώτα τον ρόλο.</string>
     <string name="team_right_not_yours">Δεν μπορείτε να το αλλάξετε, επειδή ο δικός σας ρόλος δεν το έχει.</string>
     <string name="team_right_off">Η ομάδα πρέπει πρώτα να ενεργοποιήσει δικούς της ρόλους.</string>
     <string name="team_right_people">Πρόσκληση ατόμων ως μελών και αφαίρεση ατόμων που δεν διαχειρίζονται τίποτα</string>
@@ -5544,12 +5597,15 @@
     <string name="team_rules_departed_drop">Αφαίρεσή τους από τους κανόνες</string>
     <string name="team_rules_discard_body">Οι κανόνες πρόσβασης της ομάδας μένουν όπως είναι.</string>
     <string name="team_rules_discard_title">Απόρριψη των αλλαγών σας;</string>
+    <string name="team_rules_effect_approve">Έγκριση αιτημάτων για %1$s: %2$s</string>
+    <string name="team_rules_effect_approve_own">Έγκριση των δικών τους αιτημάτων για %1$s: %2$s</string>
     <string name="team_rules_effect_ask">Αίτημα για %1$s: %2$s</string>
     <string name="team_rules_effect_own">Πρόσβαση στις δικές τους συσκευές</string>
     <string name="team_rules_effect_own_route">Πρόσβαση σε άλλα δίκτυα μέσω των δικών τους συσκευών</string>
     <string name="team_rules_effect_reach">Πρόσβαση σε %1$s</string>
     <string name="team_rules_effect_resource">%1$s: %2$s</string>
     <string name="team_rules_effect_route">Πρόσβαση σε άλλα δίκτυα μέσω %1$s</string>
+    <string name="team_rules_effect_tag">Αποδοχή συσκευών με την ετικέτα %1$s</string>
     <string name="team_rules_effects_more">Δεν εμφανίζονται όλα. %1$s ακόμη</string>
     <string name="team_rules_empty">Κανένας κανόνας δεν δίνει σε κανέναν πρόσβαση σε κάτι.</string>
     <string name="team_rules_enclaves_off">Το δίκτυο δεν έχει ενεργοποιήσει τους υπολογιστές στο cloud, που χρειάζονται εδώ.</string>
@@ -6243,6 +6299,10 @@
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d αποθετήριο, %2$s στο %3$s δεν είναι ακόμη στο %4$s</item>
         <item quantity="other">%1$d αποθετήρια, %2$s στο %3$s δεν είναι ακόμη στο %4$s</item>
+    </plurals>
+    <plurals name="model_tiers_off_count">
+        <item quantity="one">%1$d επίπεδο είναι ανενεργό</item>
+        <item quantity="other">%1$d επίπεδα είναι ανενεργά</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d μοντέλο</item>
