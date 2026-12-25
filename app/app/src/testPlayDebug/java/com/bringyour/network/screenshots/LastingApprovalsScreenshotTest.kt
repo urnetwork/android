@@ -99,6 +99,11 @@ class LastingApprovalsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun openedOne() = detail("lasting-approvals-one", sample.approvals[5].copy(tainted = true))
 
+    // approved on the computer that asked, with the key it holds
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun ownKey() = detail("lasting-approvals-own-key", sample.approvals[9].copy(approvedOnName = "Dana’s laptop", ownKey = true))
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun takingBack() = detail("lasting-approvals-taking-back", sample.approvals[1].copy(canTakeBack = false, takingBack = true))
