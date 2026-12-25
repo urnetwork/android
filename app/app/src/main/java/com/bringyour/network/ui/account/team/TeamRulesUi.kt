@@ -31,6 +31,10 @@ internal data class TeamRulesUi(
     // Sdk.SidecarTeamOwnSessions*, "" where the core doesn't say, and why the person can't turn it
     val ownSessions: String,
     val ownSessionsReasonId: String,
+    // the same of a computer's own unlock for approving (Sdk.SidecarTeamUnlock*), and how many rules say otherwise
+    val computerUnlock: String = "",
+    val computerUnlockReasonId: String = "",
+    val computerUnlockRuleCount: Long = 0,
     val change: TeamRulesChangeUi?,
     val check: TeamCheckUi,
     val query: String,
@@ -59,7 +63,7 @@ internal data class TeamRulesUi(
 @Immutable
 internal data class TeamRulesChangeUi(
     val id: Long,
-    // Sdk.SidecarTeamRulesOwnSessions*, or one of a draft ([isReview])
+    // Sdk.SidecarTeamRulesOwnSessions* or SidecarTeamRulesUnlock*, or one of a draft ([isReview])
     val changeId: String,
     // Sdk.SidecarTeamRulesStep*
     val stateId: String,
@@ -317,6 +321,9 @@ internal fun teamRulesController(controller: SidecarTeamRulesViewController) =
                 hasPolicy = snapshot.hasPolicy,
                 ownSessions = snapshot.ownSessions?.stateId.orEmpty(),
                 ownSessionsReasonId = snapshot.ownSessions?.editReasonId.orEmpty(),
+                computerUnlock = snapshot.computerUnlock?.stateId.orEmpty(),
+                computerUnlockReasonId = snapshot.computerUnlock?.editReasonId.orEmpty(),
+                computerUnlockRuleCount = snapshot.computerUnlock?.ruleCount ?: 0,
                 change = snapshot.change?.let(::teamRulesChange),
                 check = teamCheck(snapshot.check),
                 query = snapshot.query,

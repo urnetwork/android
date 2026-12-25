@@ -3261,14 +3261,19 @@
     <string name="go_app_area_enclaves">Creates and uses enclaves.</string>
     <string name="go_app_area_evs">Reads and writes files in EVS.</string>
     <string name="go_app_area_fetch">Opens web pages.</string>
+    <string name="go_app_area_internet">Connects to the internet.</string>
+    <string name="go_app_area_listen">Takes connections from your network’s devices.</string>
     <string name="go_app_area_mail">Sends mail.</string>
     <string name="go_app_area_models">Asks AI models.</string>
+    <string name="go_app_area_net">Connects to other computers and takes connections.</string>
     <string name="go_app_area_other">Uses “%1$s”, which this app doesn’t know.</string>
     <string name="go_app_area_record">Reads the record of what was done.</string>
     <string name="go_app_area_search">Searches the web.</string>
     <string name="go_app_area_tls">Publishes web addresses.</string>
+    <string name="go_app_ask_connect">%1$s wants to connect to %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s wants to read the folder %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s wants to read and write the folder %2$s.</string>
+    <string name="go_app_ask_listen">%1$s wants to take connections as %2$s.</string>
     <string name="go_app_ask_mail">%1$s wants to send mail to %2$s.</string>
     <string name="go_app_ask_thing">%1$s wants to use %2$s.</string>
     <string name="go_app_asks_offline">You can answer once %1$s is on.</string>
@@ -3896,6 +3901,7 @@
     <string name="other_device_live">Active</string>
     <string name="other_device_lost">It’s lost</string>
     <string name="other_device_lost_effect">The device will receive nothing new and cannot act for you. It keeps what it already downloaded.</string>
+    <string name="other_device_moving">Your storage is still moving from %1$s. What hasn’t arrived yet is only there, so it can’t be removed now.</string>
     <string name="other_device_no_key_here">This needs a presence check, and this device has no key for it. Use another device.</string>
     <string name="other_device_not_sure">Not sure? Choose the last day you’re certain you had it. What it did after that no longer counts.</string>
     <string name="other_device_park">Paused until confirmed</string>
@@ -5292,6 +5298,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s has to allow this device to move some of your files first.</string>
     <string name="storage_move_blocked_room">Free up %1$s on this device first. The move needs the space for a short time.</string>
     <string name="storage_move_blocked_update">Update URnetwork on %1$s first.</string>
+    <string name="storage_move_closed">Changes to %1$s wait until then. You can read it.</string>
+    <string name="storage_move_depositing">Until you’ve connected them again, these can’t deliver into this device’s folders: %1$s</string>
     <string name="storage_move_device_progress">%1$s of %2$s</string>
     <string name="storage_move_device_waits">Starts once you agree there</string>
     <string name="storage_move_device_waits_payment">Starts once you’ve paid</string>
@@ -5308,6 +5316,11 @@
     <string name="storage_move_heard">Last heard from it: %1$s</string>
     <string name="storage_move_kept">Some of it couldn’t be read or compared and stays on this device (%1$s).</string>
     <string name="storage_move_kept_until">Everything stays where it is until it’s checked where it goes.</string>
+    <string name="storage_move_left_ask">Continue without these folders too?</string>
+    <string name="storage_move_left_body">Yours go to the trash for 7 days. If you can still turn %1$s on, do that instead, and the move goes on by itself.</string>
+    <string name="storage_move_left_broken">It didn’t arrive whole, or it’s someone else’s</string>
+    <string name="storage_move_left_keyless">Only %1$s can read it</string>
+    <string name="storage_move_left_title">These folders from %1$s can’t be kept</string>
     <string name="storage_move_listed_first">What moves is listed first. If something needs a look, you’re asked before anything moves.</string>
     <string name="storage_move_lost_body">The move stopped halfway, and %1$s hasn’t answered since %2$s. Only continue if it’s lost or won’t be used again. It will be removed from your network.</string>
     <string name="storage_move_lost_changes">Changes made after %1$s could be missing too: people or devices you added or removed, and settings. Your other devices bring back what they have seen, so keep them on until this is done. Afterwards, check your list of devices and people.</string>
@@ -5346,6 +5359,7 @@
     <string name="storage_move_open_there">Open URnetwork on %1$s and keep it open until your storage has moved.</string>
     <string name="storage_move_pause">Pause</string>
     <string name="storage_move_pause_session">Pause it</string>
+    <string name="storage_move_readers">By your network’s rules, these can read this device’s folders once they’re there: %1$s</string>
     <string name="storage_move_readmit">Agents and servers that only the old storage let in need to be admitted again.</string>
     <string name="storage_move_reconnect">Connect these again afterwards: %1$s</string>
     <string name="storage_move_removed_body">You removed %1$s on this device, but it’s still in your network’s list. Should it leave your network too?</string>
@@ -5384,6 +5398,7 @@
     <string name="storage_move_wait_unmetered">Waiting for Wi-Fi, so that your mobile data isn’t used. Still to send: %1$s.</string>
     <string name="storage_move_where">Where to</string>
     <string name="storage_move_which">Which move</string>
+    <string name="storage_move_whole_arrival">While these move, you can read them, and changes to them wait until all of it has arrived: %1$s</string>
     <string name="storage_moving">Your storage is moving. Try again in a moment.</string>
     <string name="storage_moving_waits">Your storage is still moving. It continues when %1$s is online.</string>
     <string name="storage_moving_waits_unnamed">Your storage is still moving. It continues when the device that holds it is online.</string>

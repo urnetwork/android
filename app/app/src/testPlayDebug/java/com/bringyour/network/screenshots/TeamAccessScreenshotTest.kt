@@ -279,7 +279,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactRulesOfAGroup() = drawRules(
         "team-rules-of-group-compact",
-        rules().copy(ownSessions = Sdk.SidecarTeamOwnSessionsSome, waiting = emptyList(), of = designGroup, rules = KitWindow(listOf(database, ended), KitNewest.First)),
+        rules().copy(ownSessions = Sdk.SidecarTeamOwnSessionsSome, computerUnlock = Sdk.SidecarTeamUnlockSome, waiting = emptyList(), of = designGroup, rules = KitWindow(listOf(database, ended), KitNewest.First)),
         of = designGroup.key,
     )
 
@@ -681,6 +681,10 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactUnlockOn() = drawChange("team-rules-change-unlock-compact", sessionsOff.copy(changeId = Sdk.SidecarTeamRulesUnlockOn, added = emptyList(), removed = emptyList()))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun compactOwnSessionsSaved() = drawChange("team-rules-change-saved-compact", sessionsOff.copy(stateId = Sdk.SidecarTeamRulesStepDone))
 
     // nobody agrees to what this app can't say, nor to what is being worked out
@@ -910,6 +914,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         hasPolicy = true,
         ownSessions = Sdk.SidecarTeamOwnSessionsOn,
         ownSessionsReasonId = "",
+        computerUnlock = Sdk.SidecarTeamUnlockOn,
         change = null,
         check = asked,
         query = "",

@@ -80,6 +80,7 @@ internal interface TeamRulesActions : TeamDraftActions {
     fun closeSign(id: Long) = Unit
     fun openApprovals() = Unit
     fun ownSessions(on: Boolean) = Unit
+    fun computerUnlock(on: Boolean) = Unit
 
     // what the person's draft does with a rule, by its key
     fun newRule(request: Boolean) = Unit
@@ -132,6 +133,10 @@ internal fun TeamRulesPage(viewModel: TeamViewModel, place: TeamPlace, onOpenApp
 
             override fun ownSessions(on: Boolean) {
                 page.controller?.openOwnSessions(on)
+            }
+
+            override fun computerUnlock(on: Boolean) {
+                page.controller?.openComputerUnlock(on)
             }
 
             override fun openSign(key: String) {
@@ -378,6 +383,9 @@ private class RulesWords(
     val takes: String?,
     val ownSessionsOff: String,
     val ownSessionsSome: String,
+    val unlock: String,
+    // what some rules say otherwise than the switch, null where none does
+    val unlockRules: String?,
     val rules: String,
     val search: String,
     val request: String,
@@ -397,6 +405,13 @@ private fun rulesWords(ui: TeamRulesUi?, of: String) = RulesWords(
     },
     ownSessionsOff = stringResource(R.string.team_rules_own_sessions_off),
     ownSessionsSome = stringResource(R.string.team_rules_own_sessions_some),
+    unlock = stringResource(R.string.team_rules_unlock_note),
+    unlockRules = when {
+        ui == null -> null
+        ui.computerUnlock == Sdk.SidecarTeamUnlockSome -> stringResource(R.string.team_rules_unlock_some)
+        ui.computerUnlock == Sdk.SidecarTeamUnlockOn && 0 < ui.computerUnlockRuleCount -> stringResource(R.string.team_rules_unlock_on_except)
+        else -> null
+    },
     rules = stringResource(R.string.team_rules_rules),
     search = stringResource(R.string.team_rules_search),
     request = stringResource(R.string.team_role_rule_request),
@@ -446,6 +461,11 @@ private fun KitColumnScope.rulesHead(ui: TeamRulesUi, of: String, words: RulesWo
         note(words.ownSessionsOff, key = "sessions:off")
         if (ui.ownSessions == Sdk.SidecarTeamOwnSessionsSome) note(words.ownSessionsSome, key = "sessions:some")
     }
+    if (ui.computerUnlock.isNotEmpty()) {
+        group("unlock") { TeamUnlockRow(ui, actions::computerUnlock) }
+        note(words.unlock, key = "unlock:about")
+        words.unlockRules?.let { note(it, key = "unlock:rules") }
+    }
     title(words.rules, key = "title:rules")
     group("of") {
         KitRow(
@@ -486,6 +506,20 @@ private fun TeamOwnSessionsRow(ui: TeamRulesUi, onTurn: (Boolean) -> Unit) {
             else -> KitEnd.Switch(on, onTurn)
         },
         enabled = ui.ownSessionsReasonId.isNotEmpty() || ui.change == null,
+    )
+}
+
+/** Whether a computer's own unlock approves what an agent on it asks for. Where only some rules take it, the switch is off. */
+@Composable
+private fun TeamUnlockRow(ui: TeamRulesUi, onTurn: (Boolean) -> Unit) {
+    val on = ui.computerUnlock == Sdk.SidecarTeamUnlockOn
+    val reasonId = ui.computerUnlockReasonId
+    KitRow(
+        title = stringResource(R.string.team_rules_unlock),
+        titleLines = KIT_WHOLE,
+        supporting = if (reasonId == Sdk.SidecarTeamRulesNoPolicy) stringResource(R.string.team_rules_no_policy) else teamReason(reasonId),
+        end = if (reasonId.isEmpty()) KitEnd.Switch(on, onTurn) else KitEnd.Value(stringResource(if (on) R.string.on else R.string.off)),
+        enabled = reasonId.isNotEmpty() || ui.change == null,
     )
 }
 
@@ -868,7 +902,13 @@ internal fun TeamRulesChangeFoot(change: TeamRulesChangeUi, read: Boolean, actio
         primary = {
             KitButton(
                 KitAction(
-                    stringResource(R.string.save),
+                    stringResource(
+                        when (change.changeId) {
+                            Sdk.SidecarTeamRulesUnlockOn -> R.string.turn_on
+                            Sdk.SidecarTeamRulesUnlockOff -> R.string.turn_off
+                            else -> R.string.save
+                        },
+                    ),
                     // nobody agrees to what this app can't say
                     enabled = change.stateId == Sdk.SidecarTeamRulesStepConfirm && read && teamRulesEffect(change.changeId) != null,
                     onClick = { actions.confirm(change.id) },
@@ -886,6 +926,8 @@ internal fun TeamRulesChangeFoot(change: TeamRulesChangeUi, read: Boolean, actio
 private fun teamRulesEffect(changeId: String): Int? = when (changeId) {
     Sdk.SidecarTeamRulesOwnSessionsOn -> R.string.team_rules_own_sessions
     Sdk.SidecarTeamRulesOwnSessionsOff -> R.string.team_rules_own_sessions_off
+    Sdk.SidecarTeamRulesUnlockOn -> R.string.team_rules_unlock_ask_on
+    Sdk.SidecarTeamRulesUnlockOff -> R.string.team_rules_unlock_ask_off
     else -> null
 }
 
@@ -924,6 +966,7 @@ internal fun teamRulesFailure(errorId: String): String = stringResource(
         Sdk.SidecarTeamErrorRole -> R.string.team_reason_role
         Sdk.SidecarTeamOwnSessionsEnclavesOff -> R.string.team_rules_enclaves_off
         Sdk.SidecarTeamRulesNoPolicy -> R.string.team_rules_no_policy
+        Sdk.SidecarTeamRulesErrorTests -> R.string.team_rules_tests_fail
         Sdk.SidecarViewNotBuilt -> R.string.coming_soon
         Sdk.SidecarViewUpdateRequired -> R.string.sidecar_update_required
         else -> R.string.storage_act_refused
