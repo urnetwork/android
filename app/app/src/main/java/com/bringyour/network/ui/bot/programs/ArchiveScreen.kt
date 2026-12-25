@@ -75,6 +75,9 @@ internal interface ArchiveActions {
 
     // picks the place, writes the file and moves it there
     fun export(reviewVersion: Long) = Unit
+
+    // picks another place for the file that was written
+    fun placeAgain() = Unit
     fun share(reviewVersion: Long) = Unit
     fun shareLink(link: String) = Unit
     fun back() = Unit
@@ -192,6 +195,16 @@ private fun ArchiveFoot(
 ) {
     val proposal = ui.proposal
     when {
+        !sharing && ui.review.stageId == Sdk.SidecarReviewStageDone && ui.place != ArchivePlace.Placed -> {
+            val failed = ui.place == ArchivePlace.Failed
+            if (failed) KitNote(stringResource(R.string.burner_file_save_failed), Modifier.padding(bottom = KitSpace.s))
+            KitButton(
+                KitAction(stringResource(if (failed) R.string.retry else R.string.done), onClick = actions::placeAgain),
+                KitWeight.Primary,
+                fill = true,
+                busy = !failed,
+            )
+        }
         ui.review.stageId == Sdk.SidecarReviewStageDone -> {
             if (!sharing) KitNote(stringResource(R.string.programs_saved_file, bytes(ui.writtenByteCount)), Modifier.padding(bottom = KitSpace.s))
             KitButton(KitAction(stringResource(R.string.done), onClick = onDone), KitWeight.Primary, fill = true)

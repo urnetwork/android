@@ -9,6 +9,7 @@ import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -43,6 +44,27 @@ class ProgramTransferTest : ScreenshotTest() {
         compose.onNodeWithText(UNREADABLE).assertExists()
         compose.onNodeWithText("Import from a file").performClick()
         compose.runOnIdle { assertEquals(2, picked) }
+    }
+
+    @Test
+    fun anExportIsSavedOnceItsFileIsInItsPlace() {
+        val written = ArchiveUi(review = ReviewUi(stageId = Sdk.SidecarReviewStageDone), writtenByteCount = 2048, place = ArchivePlace.Placing)
+        var ui by mutableStateOf(written)
+        var again = 0
+        compose.setContent {
+            URNetworkTheme { ArchiveFrame(ui, sharing = false, object : ArchiveActions { override fun placeAgain() { again += 1 } }, onBack = {}) }
+        }
+        compose.onNodeWithText("Saved,", substring = true).assertDoesNotExist()
+        compose.runOnIdle { ui = written.copy(place = ArchivePlace.Failed) }
+        compose.onNodeWithText("Saved,", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("The file wasn\u2019t saved. Try again.").assertExists()
+        compose.onNodeWithText("Retry").performClick()
+        compose.runOnIdle {
+            assertEquals(1, again)
+            ui = written.copy(place = ArchivePlace.Placed)
+        }
+        compose.onNodeWithText("Saved,", substring = true).assertExists()
+        compose.onNodeWithText("Done").assertExists()
     }
 
     private companion object {
