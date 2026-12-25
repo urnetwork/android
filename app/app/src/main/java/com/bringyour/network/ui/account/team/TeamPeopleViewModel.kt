@@ -56,6 +56,18 @@ internal class TeamPeopleViewModel @Inject constructor(
     private val admissions = TeamAdmissionsModel()
     override val waiting: TeamAdmissionsUi get() = admissions.ui
     private var waitingJob: Job? = null
+    private val ownRoles = TeamRolesModel()
+    override val roles: TeamRolesUi get() = ownRoles.ui
+    private var rolesJob: Job? = null
+    override val rolesActions = object : TeamRolesActions {
+        override fun reload() = reloadRoles()
+        override fun show(role: TeamOwnRole) = onRoles { ownRoles.show(role) }
+        override fun edit(role: TeamOwnRole?) = onRoles { ownRoles.edit(role) }
+        override fun draft(draft: TeamRoleDraft) = onRoles { ownRoles.draft(draft) }
+        override fun review() = askRoles { ownRoles.review() }
+        override fun takeAway(role: TeamOwnRole) = askRoles { ownRoles.takeAway(role) }
+        override fun save() = askRoles { ownRoles.save() }
+    }
     private var standing: TeamAdminStanding<TeamPeopleProof>? = null
     private var adminProof by mutableStateOf<TeamPeopleProof?>(null)
     override val hasAdminStanding: Boolean get() = adminProof?.current() == true
@@ -139,8 +151,9 @@ internal class TeamPeopleViewModel @Inject constructor(
         val opening = home
         if (!hasAdminStanding || !destinationCurrent()) return
         standing?.refresh {
-            if (home === opening && overview.openAdmin(section, hasAdminStanding) && section == TeamSection.Waiting) {
-                reloadWaiting()
+            if (home === opening && overview.openAdmin(section, hasAdminStanding)) {
+                if (section == TeamSection.Waiting) reloadWaiting()
+                if (section == TeamSection.Roles) reloadRoles()
             }
         }
     }
@@ -168,6 +181,36 @@ internal class TeamPeopleViewModel @Inject constructor(
     override fun decideAdmission(row: TeamAdmission?, decision: AdmissionDecision) {
         if (!destinationCurrent() || home.section != TeamSection.Waiting || waitingJob?.isActive == true) return
         waitingJob = viewModelScope.launch { admissions.decide(row, decision) }
+    }
+
+    private fun rolesCurrent(): Boolean =
+        destinationCurrent() && home.section == TeamSection.Roles && hasAdminStanding
+
+    private fun onRoles(act: () -> Unit) {
+        if (rolesCurrent()) act()
+    }
+
+    /** One plan or save at a time. */
+    private fun askRoles(ask: suspend () -> Unit) {
+        if (!rolesCurrent() || rolesJob?.isActive == true) return
+        rolesJob = viewModelScope.launch { ask() }
+    }
+
+    private fun reloadRoles() {
+        val source = origin ?: return
+        val scope = homeScope ?: return
+        val opening = home
+        askRoles {
+            ownRoles.clear()
+            val controller = withContext(Dispatchers.IO) { source.roles(access, scope) }
+            if (destinationCurrent() && origin === source && home === opening) ownRoles.open(controller)
+        }
+    }
+
+    private fun leaveRoles() {
+        rolesJob?.cancel()
+        rolesJob = null
+        ownRoles.clear()
     }
 
     override fun openServices(open: () -> Unit) {
@@ -201,6 +244,7 @@ internal class TeamPeopleViewModel @Inject constructor(
             overview.leaveAdmin()
             waitingJob?.cancel()
             admissions.clear()
+            leaveRoles()
         }
     }
 
@@ -209,10 +253,17 @@ internal class TeamPeopleViewModel @Inject constructor(
     }
 
     override fun back(): Boolean {
-        if (!destinationCurrent() || !overview.back()) return false
+        if (!destinationCurrent()) return false
+        if (home.section == TeamSection.Roles && ownRoles.back()) {
+            // a plan the person left is dropped; a save under way goes on, on its page
+            if (!ownRoles.ui.busy) rolesJob?.cancel()
+            return true
+        }
+        if (!overview.back()) return false
         reader?.cancel()
         waitingJob?.cancel()
         admissions.clear()
+        leaveRoles()
         model.reset(TeamPeopleStatus.Ready)
         return true
     }
@@ -361,6 +412,7 @@ internal class TeamPeopleViewModel @Inject constructor(
         waitingJob?.cancel()
         waitingJob = null
         admissions.clear()
+        leaveRoles()
         overview.clear()
         homeScope = null
         origin = null
@@ -437,6 +489,14 @@ private class TeamPeopleOrigin(
         return SdkTeamAdmissions(sidecar, expected.memberId ?: return null, proof::current, {
             verified(proof, expected) && (!adminEntry || (signedAdmin(expected) && verified(proof, expected)))
         })
+    }
+
+    /** The team's own roles, whose changes only an Owner's or Admin's device signs. */
+    fun roles(access: SidecarSdkAccess, expected: SidecarCredentialScope): TeamRolesController? {
+        val proof = memberProof(access, expected) ?: return null
+        return SdkTeamRoles(sidecar, proof::current) {
+            verified(proof, expected) && signedAdmin(expected) && verified(proof, expected)
+        }
     }
 
     fun adminStanding(access: SidecarSdkAccess, expected: SidecarCredentialScope): TeamPeopleProof? {

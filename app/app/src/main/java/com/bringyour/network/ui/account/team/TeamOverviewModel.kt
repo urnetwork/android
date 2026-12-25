@@ -15,7 +15,7 @@ internal sealed interface TeamOverviewAccount {
     data object Memberless : TeamOverviewAccount
 }
 
-internal enum class TeamSection { Overview, People, Waiting, Plan, Add, AuthKeys, IdentityProvider, Domain }
+internal enum class TeamSection { Overview, People, Waiting, Plan, Add, AuthKeys, IdentityProvider, Domain, Roles }
 
 internal data class TeamOverviewUi(
     val account: TeamOverviewAccount? = null,
@@ -28,7 +28,9 @@ internal data class TeamOverviewUi(
     fun overview() = copy(section = TeamSection.Overview, parent = TeamSection.Overview)
 }
 
-private val teamAdminSections = setOf(TeamSection.Add, TeamSection.AuthKeys, TeamSection.IdentityProvider, TeamSection.Domain)
+private val teamAdminSections = setOf(
+    TeamSection.Add, TeamSection.AuthKeys, TeamSection.IdentityProvider, TeamSection.Domain, TeamSection.Roles,
+)
 
 /** Scoped to the resumed Account → Team entry. Binding a network never opens a directory. */
 internal class TeamOverviewModel<Scope : Any>(private val current: (Scope) -> Boolean) {

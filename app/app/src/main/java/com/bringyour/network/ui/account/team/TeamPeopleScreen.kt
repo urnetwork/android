@@ -140,6 +140,8 @@ internal interface TeamScreenController {
     val waiting: TeamAdmissionsUi
     val hasAdminStanding: Boolean
     val teamDeletion: TeamDeletion? get() = null
+    val roles: TeamRolesUi get() = TeamRolesUi()
+    val rolesActions: TeamRolesActions? get() = null
     fun openAdmin(section: TeamSection)
     fun openPeople()
     fun openWaiting()
@@ -181,7 +183,9 @@ internal fun TeamScreenContent(
     val page = ui.page
     val overviewList = remember(viewModel) { LazyListState() }
     val pageList = remember(viewModel, ui.pageVersion) { LazyListState() }
-    val sectionList = remember(viewModel, home.section) { LazyListState() }
+    // each page of the roles opens at its top
+    val rolesPage = viewModel.roles.page::class.takeIf { home.section == TeamSection.Roles }
+    val sectionList = remember(viewModel, home.section, rolesPage) { LazyListState() }
     Scaffold(
         containerColor = PageBackground,
         topBar = {
@@ -197,6 +201,7 @@ internal fun TeamScreenContent(
                             TeamSection.AuthKeys -> stringResource(R.string.team_auth_keys)
                             TeamSection.IdentityProvider -> stringResource(R.string.team_identity_provider)
                             TeamSection.Domain -> stringResource(R.string.team_custom_domain)
+                            TeamSection.Roles -> stringResource(R.string.team_own_roles)
                         },
                         style = TopBarTitleTextStyle,
                         font = R.font.pp_neue_bit_bold,
@@ -246,6 +251,8 @@ internal fun TeamScreenContent(
                 } else if (home.section == TeamSection.Domain) {
                     item { CustomDomainEntry { current() && viewModel.hasAdminStanding } }
                     item { TeamComingRow(R.string.team_domain_options) }
+                } else if (home.section == TeamSection.Roles) {
+                    viewModel.rolesActions?.let { teamRolesItems(viewModel.roles, it) }
                 } else if (home.section == TeamSection.Waiting) {
                     teamWaitingItems(viewModel.waiting, viewModel::compareAdmission, viewModel::decideAdmission, viewModel::reloadWaiting)
                 } else if (home.section == TeamSection.Plan) {
@@ -297,11 +304,15 @@ internal fun TeamScreenContent(
                                 item { TeamPeopleButton(R.string.team_auth_keys, { viewModel.openAdmin(TeamSection.AuthKeys) }, true) }
                                 item { TeamPeopleButton(R.string.team_identity_provider, { viewModel.openAdmin(TeamSection.IdentityProvider) }, true) }
                                 item { TeamPeopleButton(R.string.team_custom_domain, { viewModel.openAdmin(TeamSection.Domain) }, true) }
+                                item { TeamPeopleButton(R.string.team_own_roles, { viewModel.openAdmin(TeamSection.Roles) }, true) }
+                                item { TeamComingRow(R.string.team_access_rules) }
                             } else {
                                 item { TeamComingRow(R.string.team_auth_keys) }
                             }
                             item { TeamComingRow(R.string.team_oauth_clients) }
-                            item { TeamComingRow(R.string.team_roles_rules) }
+                            if (!viewModel.hasAdminStanding || account !is TeamOverviewAccount.Member) {
+                                item { TeamComingRow(R.string.team_roles_rules) }
+                            }
                             item { TeamComingRow(R.string.team_audit_log) }
                             deletion?.failure?.let { failure ->
                                 item {
@@ -495,7 +506,7 @@ private fun TeamPersonRow(person: TeamPerson) {
 }
 
 @StringRes
-private fun TeamPeopleRole?.label(): Int = when (this) {
+internal fun TeamPeopleRole?.label(): Int = when (this) {
     TeamPeopleRole.Owner -> R.string.team_people_role_owner
     TeamPeopleRole.Admin -> R.string.team_people_role_admin
     TeamPeopleRole.NetworkAdmin -> R.string.team_people_role_network_admin
@@ -549,7 +560,7 @@ private fun TeamPeopleRetry(retry: () -> Unit, enabled: Boolean = true) {
 }
 
 @Composable
-private fun TeamPeopleButton(@StringRes label: Int, click: () -> Unit, enabled: Boolean, primary: Boolean = false) {
+internal fun TeamPeopleButton(@StringRes label: Int, click: () -> Unit, enabled: Boolean, primary: Boolean = false) {
     val modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing(shape = CircleShape)
     val text = stringResource(label)
     if (primary) Button(onClick = click, enabled = enabled, modifier = modifier) { Text(text) }
@@ -562,7 +573,7 @@ private fun TeamPeopleRoleRefusal() {
 }
 
 @Composable
-private fun TeamPeopleStatusText(@StringRes label: Int, modifier: Modifier = Modifier) {
+internal fun TeamPeopleStatusText(@StringRes label: Int, modifier: Modifier = Modifier) {
     Text(
         stringResource(label),
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
