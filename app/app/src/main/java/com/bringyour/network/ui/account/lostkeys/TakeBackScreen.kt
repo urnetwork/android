@@ -54,6 +54,7 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
     // a device that was set aside is the newer of the two, and no "old device" to its person
     KitScreen(title = stringResource(if (ui?.needsNothing == true) R.string.storage_use else R.string.take_back_title), onBack = onBack) {
         val words = pageWords(read, host, empty = gone, failed = stringResource(R.string.load_failed))
+        val label = stringResource(if (ui?.staysSince == true) R.string.storage_use else R.string.take_back_title)
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
@@ -73,7 +74,6 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
                 // nothing is deleted to go back, and nothing is put together (owner decision 1245)
                 if (ui.staysSince) block("stays") { Line(stringResource(R.string.take_back_stays, takeBackDay(ui.startedAtMillis))) }
                 val busy = ui.stateId == Sdk.SidecarTakeBackReturning
-                val label = stringResource(if (ui.staysSince) R.string.storage_use else R.string.take_back_title)
                 if (ui.needsNothing) {
                     block("use") {
                         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
