@@ -8,6 +8,7 @@
       "provider": "local",
       "kind": "local",
       "label": "local",
+      "tier": "",
       "efforts": [
         "off"
       ],
@@ -39,6 +40,7 @@
       "provider": "chutes",
       "kind": "tee",
       "label": "AP",
+      "tier": "light",
       "efforts": [
         "high"
       ],
@@ -70,6 +72,7 @@
       "name": "search/parallel/fast",
       "provider": "parallel",
       "label": "none",
+      "tier": "not_private",
       "usd_per_search": 0.012,
       "disclosure": "A synthetic summary of the parallel search disclosure."
     }

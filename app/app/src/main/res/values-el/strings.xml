@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Συμβάν</string>
     <string name="team_audit_group_changed">Η ομάδα του καταλόγου άλλαξε</string>
     <string name="team_audit_log">Αρχείο ελέγχου</string>
+    <string name="team_audit_mail_off">Η αλληλογραφία απενεργοποιήθηκε για το δίκτυο</string>
+    <string name="team_audit_mail_on">Η αλληλογραφία ενεργοποιήθηκε για το δίκτυο</string>
     <string name="team_audit_mail_records_asked">Ζητήθηκε διόρθωση εγγραφών αλληλογραφίας</string>
     <string name="team_audit_mail_records_changed">Οι εγγραφές αλληλογραφίας άλλαξαν</string>
     <string name="team_audit_mail_records_fault">Οι εγγραφές αλληλογραφίας χρειάζονται διόρθωση</string>

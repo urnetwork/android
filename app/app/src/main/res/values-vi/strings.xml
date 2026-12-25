@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Sự kiện</string>
     <string name="team_audit_group_changed">Đã thay đổi nhóm trong danh bạ</string>
     <string name="team_audit_log">Nhật ký kiểm toán</string>
+    <string name="team_audit_mail_off">Đã tắt thư cho mạng</string>
+    <string name="team_audit_mail_on">Đã bật thư cho mạng</string>
     <string name="team_audit_mail_records_asked">Đã yêu cầu sửa bản ghi thư</string>
     <string name="team_audit_mail_records_changed">Đã thay đổi bản ghi thư</string>
     <string name="team_audit_mail_records_fault">Bản ghi thư cần sửa</string>

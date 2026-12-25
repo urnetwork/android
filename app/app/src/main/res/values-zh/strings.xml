@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">事件</string>
     <string name="team_audit_group_changed">已更改目录组</string>
     <string name="team_audit_log">审计日志</string>
+    <string name="team_audit_mail_off">已关闭网络的邮件</string>
+    <string name="team_audit_mail_on">已开启网络的邮件</string>
     <string name="team_audit_mail_records_asked">已请求修复邮件记录</string>
     <string name="team_audit_mail_records_changed">已更改邮件记录</string>
     <string name="team_audit_mail_records_fault">邮件记录需要修复</string>

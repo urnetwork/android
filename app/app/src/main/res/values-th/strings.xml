@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">เหตุการณ์</string>
     <string name="team_audit_group_changed">เปลี่ยนกลุ่มในไดเรกทอรีแล้ว</string>
     <string name="team_audit_log">บันทึกการตรวจสอบ</string>
+    <string name="team_audit_mail_off">ปิดอีเมลสำหรับเครือข่ายแล้ว</string>
+    <string name="team_audit_mail_on">เปิดอีเมลสำหรับเครือข่ายแล้ว</string>
     <string name="team_audit_mail_records_asked">ขอแก้ไขระเบียนอีเมลแล้ว</string>
     <string name="team_audit_mail_records_changed">เปลี่ยนระเบียนอีเมลแล้ว</string>
     <string name="team_audit_mail_records_fault">ต้องแก้ไขระเบียนอีเมล</string>

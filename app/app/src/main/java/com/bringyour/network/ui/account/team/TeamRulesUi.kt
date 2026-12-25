@@ -187,6 +187,8 @@ internal data class TeamWaitingChange(
     val roleId: String = "",
     val tags: List<String> = emptyList(),
     val compromised: Boolean = false,
+    // of a recovery code: the person has one that counts, which this one ends
+    val replaces: Boolean = false,
     val roles: List<TeamRoleMove> = emptyList(),
     // how many admins sign a change of theirs, before and after; 0 where that stays
     val neededBefore: Long = 0,
@@ -221,6 +223,8 @@ internal data class TeamWaitingChange(
             Sdk.SidecarTeamChangeMemberAdmit, Sdk.SidecarTeamChangeMemberRemove, Sdk.SidecarTeamChangeDeviceAdmit,
             Sdk.SidecarTeamChangeDeviceRevoke, Sdk.SidecarTeamChangeSuspend, Sdk.SidecarTeamChangeUnsuspend,
             -> true
+            // whose code it is has to stand there
+            Sdk.SidecarTeamChangeRecoveryCode -> subject != null
             else -> false
         }
 }
@@ -386,6 +390,7 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     roleId = change.roleId,
     tags = change.tags.texts(),
     compromised = change.compromised,
+    replaces = change.replaces,
     roles = sdkValues(change.roles.len(), change.roles::get) {
         TeamRoleMove(teamSubject(it.person), it.beforeRoleId, it.afterRoleId, teamDevices(it.devices), it.addressId)
     },

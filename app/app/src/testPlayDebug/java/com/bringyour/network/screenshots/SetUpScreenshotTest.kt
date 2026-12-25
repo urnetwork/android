@@ -6,10 +6,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.setup.RestoreUi
 import com.bringyour.network.ui.account.setup.SetUpActions
 import com.bringyour.network.ui.account.setup.SetUpFrame
 import com.bringyour.network.ui.account.setup.SetUpUi
 import com.bringyour.network.ui.account.setup.SetUpWords
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
@@ -74,6 +78,39 @@ class SetUpScreenshotTest : ScreenshotTest() {
     fun aCodeThatCounts() =
         draw("recovery-code-active-compact", SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true, canCreateCode = true))
 
+    /** Made just now, by somebody whose code an Owner or admin has to approve. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aCodeThatNeedsApproval() = draw("recovery-code-waits-made-compact", waits.copy(canCreateCode = false))
+
+    /** The same person's page when they come back while it waits. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aCodeThatStillWaits() = draw("recovery-code-waits-compact", waits)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theFirstCodeStillWaits() = draw("recovery-code-waits-first-compact", waits.copy(replaces = false))
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aCodeThatStillWaitsOnAWideWindow() = draw("recovery-code-waits-expanded", waits)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun aCodeThatStillWaitsInTheLargestText() = draw("recovery-code-waits-large-font", waits)
+
+    private val waits = SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeApproval, codeOnly = true, replaces = true, canCreateCode = true)
+
+    /** From a restore whose last step it is. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aRestoreNeedsANewCode() = draw(
+        "recovery-code-restore-compact",
+        SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true, canCreateCode = true),
+        restore = RestoreUi(PageRead(KitShown(KitBody.Content)), Sdk.SidecarStorageRestoreNewCode, begun = true),
+    )
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun noCodeYet() = draw("set-up-later-compact", SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeNone, canCreateCode = true))
@@ -82,10 +119,10 @@ class SetUpScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anotherWasFirst() = draw("set-up-other-first-compact", SetUpUi(Sdk.SidecarSetUpOtherFirst, starterName = "Kitchen tablet"))
 
-    private fun draw(name: String, ui: SetUpUi, screenLock: Boolean = true, press: String? = null) {
+    private fun draw(name: String, ui: SetUpUi, screenLock: Boolean = true, press: String? = null, restore: RestoreUi? = null) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) {
-                SetUpFrame(ui, SidecarHostState.SetUp(asked = false), object : SetUpActions {}, onBack = {}, screenLock)
+                SetUpFrame(ui, SidecarHostState.SetUp(asked = false), object : SetUpActions {}, onBack = {}, screenLock, restore = restore)
             }
         }
         if (press != null) {

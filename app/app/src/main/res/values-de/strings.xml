@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Ereignis</string>
     <string name="team_audit_group_changed">Verzeichnisgruppe geändert</string>
     <string name="team_audit_log">Auditprotokoll</string>
+    <string name="team_audit_mail_off">E-Mail für das Netzwerk ausgeschaltet</string>
+    <string name="team_audit_mail_on">E-Mail für das Netzwerk eingeschaltet</string>
     <string name="team_audit_mail_records_asked">Korrektur der E-Mail-Einträge angefordert</string>
     <string name="team_audit_mail_records_changed">E-Mail-Einträge geändert</string>
     <string name="team_audit_mail_records_fault">E-Mail-Einträge müssen korrigiert werden</string>

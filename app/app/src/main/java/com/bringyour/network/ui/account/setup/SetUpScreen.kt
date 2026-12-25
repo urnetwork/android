@@ -119,7 +119,7 @@ internal fun SetUpFrame(
                     ui == null -> Unit
                     // it stands in place of the set-up, which would write into the same store
                     ui.stateId == Sdk.SidecarSetUpIntro && restore?.begun == true -> begunRestore(restore, onRestore)
-                    else -> content(ui, actions, onBack, screenLock, leaving) { leaving = it }
+                    else -> content(ui, actions, onBack, screenLock, leaving, restoreNeedsCode = restore?.stateId == Sdk.SidecarStorageRestoreNewCode) { leaving = it }
                 }
                 // one that runs is offered still, and has its Continue above
                 if (ui?.stateId == Sdk.SidecarSetUpIntro && restore?.offered == true && !restore.begun) {
@@ -137,6 +137,8 @@ private fun KitColumnScope.content(
     onBack: () -> Unit,
     screenLock: Boolean,
     leaving: Boolean,
+    // a restore ends once there is a new code, whatever the old one opens
+    restoreNeedsCode: Boolean,
     onLeaving: (Boolean) -> Unit,
 ) {
     when (ui.stateId) {
@@ -176,7 +178,7 @@ private fun KitColumnScope.content(
                 }
             }
         }
-        Sdk.SidecarSetUpDone -> done(ui, actions)
+        Sdk.SidecarSetUpDone -> done(ui, actions, restoreNeedsCode && ui.canCreateCode)
         else -> line(R.string.sidecar_state_setting_up)
     }
     if (ui.offline) block("offline") { KitNote(stringResource(R.string.sidecar_state_no_connection), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
@@ -188,11 +190,12 @@ private fun KitColumnScope.begunRestore(restore: RestoreUi, onRestore: () -> Uni
     block("restore") { KitButton(KitAction(stringResource(R.string.continue_txt), onClick = onRestore), KitWeight.Primary, fill = true) }
 }
 
-private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {
+private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions, restoreNeedsCode: Boolean) {
+    val waits = ui.codeId == Sdk.SidecarSetUpCodeApproval
     line(
-        when (ui.codeId) {
+        if (restoreNeedsCode) R.string.storage_restore_new_code else when (ui.codeId) {
             Sdk.SidecarSetUpCodeOn -> R.string.recovery_code_active
-            Sdk.SidecarSetUpCodeApproval -> R.string.recovery_code_needs_admin
+            Sdk.SidecarSetUpCodeApproval -> R.string.recovery_code_waits
             Sdk.SidecarSetUpCodeUnknown -> R.string.recovery_code_active_unknown
             Sdk.SidecarSetUpCodeOff -> R.string.recovery_code_not_active
             else -> if (ui.ownStore) R.string.only_device_store else R.string.only_device_hosted
@@ -203,11 +206,12 @@ private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {
     said(ui)
     if (!ui.canCreateCode) return
     val first = ui.codeId == Sdk.SidecarSetUpCodeNone
+    if (waits) block("replace") { KitNote(stringResource(R.string.recovery_code_waits_replace)) }
     block("act") {
         KitButton(
             KitAction(stringResource(if (first) R.string.recovery_code_create else R.string.recovery_code_create_new), onClick = actions::createCode),
-            // with a code that counts there is nothing to do here
-            if (ui.codeId == Sdk.SidecarSetUpCodeOn) KitWeight.Text else KitWeight.Primary,
+            // with a code that counts, or that an admin still has to approve, there is nothing to do here
+            if (!restoreNeedsCode && (waits || ui.codeId == Sdk.SidecarSetUpCodeOn)) KitWeight.Text else KitWeight.Primary,
             fill = true,
         )
     }

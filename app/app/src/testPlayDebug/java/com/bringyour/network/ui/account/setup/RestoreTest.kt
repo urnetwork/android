@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -52,7 +53,7 @@ class RestoreTest : ScreenshotTest() {
         override fun giveUp() { calls += "give up" }
     }
 
-    private fun show() = compose.setContent { URNetworkTheme { RestoreFrame(ui, host, code, wordsWrong, actions, onBack = { left += 1 }) } }
+    private fun show() = compose.setContent { URNetworkTheme { RestoreFrame(ui, host, code, wordsWrong, actions, onBack = { left += 1 }, onNewCode = { calls += "new code" }) } }
 
     private fun set(next: RestoreUi) = compose.runOnIdle { ui = next }
 
@@ -168,6 +169,21 @@ class RestoreTest : ScreenshotTest() {
             assertEquals("go on", called())
             saysNot("Choose the export’s folder")
         }
+    }
+
+    // the old words open nothing any more, so none are asked for
+    @Test
+    fun theLastStepIsANewCode() {
+        val last = READY.copy(stateId = Sdk.SidecarStorageRestoreNewCode, offered = false, begun = true)
+        assertTrue(last.needsPerson)
+        show()
+        set(last)
+        says("Your storage is back, and one step is left.")
+        saysNot("Continue")
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        at("Create a new code").performClick()
+        assertEquals("new code", called())
+        compose.runOnIdle { assertEquals(0, left) }
     }
 
     // when to come back, what works until then and what doesn't

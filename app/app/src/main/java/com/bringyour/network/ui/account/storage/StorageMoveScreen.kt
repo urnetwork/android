@@ -121,6 +121,8 @@ internal class StorageMoveLinks(
     val balance: (() -> Unit)? = null,
     // Support, with this text for the person to read and send
     val support: ((String) -> Unit)? = null,
+    // the person's other devices, where one is removed
+    val devices: (() -> Unit)? = null,
 )
 
 /**
@@ -247,6 +249,7 @@ internal fun StorageMoveFrame(
     val losses = move?.let { moveLosses(it) }.orEmpty()
     val whole = wholeWords(ui)
     val leftTitle = move?.let { leftTitle(it) }.orEmpty()
+    val turnOnTitle = stringResource(R.string.storage_move_turn_on_title)
     val keepOpen = stringResource(R.string.storage_move_offer_keep_open)
     KitScreen(
         title = stringResource(
@@ -328,6 +331,7 @@ internal fun StorageMoveFrame(
                             title(leftTitle, key = "left-title")
                             group("left") { move.left.forEach { LeftRow(it, move) } }
                         }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, turnOnTitle, links)
                         moveAct(ui, move, actions, links)
                         support(move, links)
                         losses.forEach { text -> block("loss:$text") { KitMessage(text, inCard = true) } }
@@ -713,6 +717,25 @@ internal fun GoOnWithoutQuestion(move: Move, onGoOn: () -> Unit, onDismiss: () -
         if (changes != null) KitText(changes, KitType.body, TextPrimary, Modifier.padding(bottom = KitSpace.s))
     }
 }
+
+/** Which devices have to be on for a while, or to go, before the move can go on without the one that is lost. */
+private fun KitColumnScope.turnOn(move: Move, heading: String, links: StorageMoveLinks) {
+    title(heading, key = "turn-on-title")
+    block("turn-on-why") { KitMessage(stringResource(R.string.storage_move_turn_on_body, pageName(move.doneByName)), inCard = true) }
+    group("turn-on") { move.turnOn.forEach { TurnOnRow(it) } }
+    if (links.devices != null) {
+        block("turn-on-devices") { KitButton(KitAction(stringResource(R.string.other_device_title), onClick = links.devices), KitWeight.Text) }
+    }
+}
+
+@Composable
+private fun TurnOnRow(device: MoveTurnOn) = KitRow(
+    title = if (device.name.isEmpty()) stringResource(R.string.remote_harnesses_unnamed) else pageName(device.name),
+    supporting = listOfNotNull(
+        if (device.phone) stringResource(R.string.storage_move_turn_on_phone) else null,
+        if (device.heardAtMillis <= 0) null else stringResource(R.string.storage_move_heard, waitingTime(device.heardAtMillis)),
+    ).joinToString("\n").ifEmpty { null },
+)
 
 /** The title over what can't be kept, "" for nothing. */
 @Composable

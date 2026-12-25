@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">イベント</string>
     <string name="team_audit_group_changed">ディレクトリのグループを変更</string>
     <string name="team_audit_log">監査ログ</string>
+    <string name="team_audit_mail_off">ネットワークのメールがオフになりました</string>
+    <string name="team_audit_mail_on">ネットワークのメールがオンになりました</string>
     <string name="team_audit_mail_records_asked">メールレコードの修正を依頼</string>
     <string name="team_audit_mail_records_changed">メールレコードを変更</string>
     <string name="team_audit_mail_records_fault">メールレコードの修正が必要</string>

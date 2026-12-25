@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Tukio</string>
     <string name="team_audit_group_changed">Kikundi cha saraka kimebadilishwa</string>
     <string name="team_audit_log">Kumbukumbu ya ukaguzi</string>
+    <string name="team_audit_mail_off">Barua pepe ya mtandao imezimwa</string>
+    <string name="team_audit_mail_on">Barua pepe ya mtandao imewashwa</string>
     <string name="team_audit_mail_records_asked">Urekebishaji wa rekodi za barua umeombwa</string>
     <string name="team_audit_mail_records_changed">Rekodi za barua zimebadilishwa</string>
     <string name="team_audit_mail_records_fault">Rekodi za barua zinahitaji kurekebishwa</string>

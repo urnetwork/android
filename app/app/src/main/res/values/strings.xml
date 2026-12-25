@@ -4672,6 +4672,8 @@
     <string name="recovery_code_three_days">A second device gets you back in at once. With the words alone it takes three days.</string>
     <string name="recovery_code_too_many">Too many tries. Try again at %1$s.</string>
     <string name="recovery_code_use">Use your recovery code</string>
+    <string name="recovery_code_waits">An Owner or admin must approve your code first. Until then it isn’t active.</string>
+    <string name="recovery_code_waits_replace">If you create a new code, the one that waits never becomes active.</string>
     <string name="recovery_code_word">Word %1$d isn’t on the list. Check its spelling.</string>
     <string name="recovery_code_wrong">This isn’t the recovery code for this device’s keys.</string>
     <string name="redeem">Redeem</string>
@@ -5381,6 +5383,9 @@
     <string name="storage_move_to_urnetwork">Move to URnetwork</string>
     <string name="storage_move_together">Bringing your sessions, agents and mail together</string>
     <string name="storage_move_trash">These are still in the trash on this device and can’t be restored once it has changed over: %1$s. Restore now what you want to keep.</string>
+    <string name="storage_move_turn_on_body">Each of these may have the key to folders from %1$s. Turn each one on for a few minutes, or remove those that won’t come back. Then try again.</string>
+    <string name="storage_move_turn_on_phone">Open URnetwork on it</string>
+    <string name="storage_move_turn_on_title">Turn these on first</string>
     <string name="storage_move_unpaid">Your settings and your list of devices are with URnetwork now. Your mail, sessions and files stay on this device until you’ve paid for the Team. Everything works as before.</string>
     <string name="storage_move_unpaid_action">Continue to payment</string>
     <string name="storage_move_unpaid_there">Your settings and your list of devices are with URnetwork now. Your mail, sessions and files stay on %1$s until you’ve paid for the Team. Everything works as before.</string>
@@ -5463,6 +5468,7 @@
     <string name="storage_restore_meanwhile">Until then the VPN and your account work as always. Burner, Bot and Storage open once you’ve entered your 12 words again.</string>
     <string name="storage_restore_members_app">This export has other members. Ask one of them to open the app and let this device in.</string>
     <string name="storage_restore_needs_you">The restore from an export is waiting for you.</string>
+    <string name="storage_restore_new_code">Your storage is back, and one step is left. This export holds an open request to let in a device with your 12 words. Create a new code to close it.</string>
     <string name="storage_restore_no_room_app">This device has no room for this export. Free up some space and try again.</string>
     <string name="storage_restore_no_words">This export was made before you had 12 words, so they can’t open it. Only a device that is in it can.</string>
     <string name="storage_restore_none_left">I have no other device left. These lose their access.</string>
@@ -5631,6 +5637,8 @@
     <string name="team_audit_event">Event</string>
     <string name="team_audit_group_changed">Directory group changed</string>
     <string name="team_audit_log">Audit log</string>
+    <string name="team_audit_mail_off">Mail turned off for the network</string>
+    <string name="team_audit_mail_on">Mail turned on for the network</string>
     <string name="team_audit_mail_records_asked">Mail record fix requested</string>
     <string name="team_audit_mail_records_changed">Mail records changed</string>
     <string name="team_audit_mail_records_fault">Mail records need a fix</string>
@@ -5687,6 +5695,11 @@
     <string name="team_change_not_shown">This app can’t show all of this change, so you can’t agree to it here. Update the app.</string>
     <string name="team_change_other">A change this app can’t show</string>
     <string name="team_change_recovery">With a recovery key</string>
+    <string name="team_change_recovery_code">Approve a recovery code</string>
+    <string name="team_change_recovery_code_body">With this code, they can let in their next device. Sign only if they told you themselves that they asked for it.</string>
+    <string name="team_change_recovery_code_compromised">Somebody else may have their old code.</string>
+    <string name="team_change_recovery_code_first">They have no recovery code yet.</string>
+    <string name="team_change_recovery_code_replaces">It replaces the code they have now, which stops working.</string>
     <string name="team_change_recovery_wait">It was signed with a recovery key, so it takes effect three days later at the earliest, however many admins sign. An admin can stop it until then.</string>
     <string name="team_change_recovery_wait_owner">It was signed with an Owner’s recovery code, so it takes effect three days later without another signature. Only an Owner or another device of this person can stop it until then.</string>
     <string name="team_change_role">Role</string>

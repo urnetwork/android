@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">घटना</string>
     <string name="team_audit_group_changed">डायरेक्टरी समूह बदला गया</string>
     <string name="team_audit_log">ऑडिट लॉग</string>
+    <string name="team_audit_mail_off">नेटवर्क के लिए मेल बंद किया गया</string>
+    <string name="team_audit_mail_on">नेटवर्क के लिए मेल चालू किया गया</string>
     <string name="team_audit_mail_records_asked">मेल रिकॉर्ड ठीक करने का अनुरोध किया गया</string>
     <string name="team_audit_mail_records_changed">मेल रिकॉर्ड बदले गए</string>
     <string name="team_audit_mail_records_fault">मेल रिकॉर्ड ठीक करने हैं</string>

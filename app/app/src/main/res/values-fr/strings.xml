@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Événement</string>
     <string name="team_audit_group_changed">Groupe de l’annuaire modifié</string>
     <string name="team_audit_log">Journal d’audit</string>
+    <string name="team_audit_mail_off">Messagerie désactivée pour le réseau</string>
+    <string name="team_audit_mail_on">Messagerie activée pour le réseau</string>
     <string name="team_audit_mail_records_asked">Correction des enregistrements de messagerie demandée</string>
     <string name="team_audit_mail_records_changed">Enregistrements de messagerie modifiés</string>
     <string name="team_audit_mail_records_fault">Enregistrements de messagerie à corriger</string>

@@ -9,6 +9,7 @@ import com.bringyour.network.ui.account.storage.MOVE_REASON_UPGRADE
 import com.bringyour.network.ui.account.storage.Move
 import com.bringyour.network.ui.account.storage.MoveDevice
 import com.bringyour.network.ui.account.storage.MoveLeft
+import com.bringyour.network.ui.account.storage.MoveTurnOn
 import com.bringyour.network.ui.account.storage.MovePlace
 import com.bringyour.network.ui.account.storage.MoveRepo
 import com.bringyour.network.ui.account.storage.StorageMoveActions
@@ -270,6 +271,18 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     fun goingOnWithoutItsFoldersToo() = question("storage-to-hosted-lost-left-question-compact", lostLeft)
 
     @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun othersHaveToBeOnFirst() = draw("storage-to-hosted-lost-turn-on-compact", lostTurnOn)
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
+    fun othersHaveToBeOnFirstInArabic() = draw("storage-to-hosted-lost-turn-on-rtl", lostTurnOn)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun othersHaveToBeOnFirstExpanded() = draw("storage-to-hosted-lost-turn-on-expanded", lostTurnOn)
+
+    @Test
     fun failed() = draw("storage-to-hosted-failed-compact", failed)
 
     @Test
@@ -288,6 +301,9 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     private fun waits(name: String, id: String) = draw("storage-to-hosted-waits-$name-compact", moving.copy(waitsForId = id))
 
     private fun draw(name: String, move: Move, rows: List<MoveRepo> = repos.rows) = capture(name) { Moving(move, rows) }
+
+    private val lostTurnOn: Move
+        get() = lost.copy(turnOn = listOf(MoveTurnOn("nas", heardAtMillis = AT), MoveTurnOn("Mara’s phone", phone = true, heardAtMillis = AT), MoveTurnOn()))
 
     private fun question(name: String, move: Move = lost) = capture(name) {
         DialogOver(page = { Moving(move) }) { GoOnWithoutQuestion(move, onGoOn = {}, onDismiss = {}) }
@@ -312,7 +328,7 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         SidecarHostState.Online,
         object : StorageMoveActions {},
         onBack = {},
-        links = StorageMoveLinks(pay = {}, balance = {}, support = {}),
+        links = StorageMoveLinks(pay = {}, balance = {}, support = {}, devices = {}),
     )
 
     private val offer = Move(

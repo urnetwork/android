@@ -110,6 +110,8 @@ internal data class Move(
     val closedName: String = "",
     // step lost: what the device brought that can't be kept, which the next yes gives up
     val left: List<MoveLeft> = emptyList(),
+    // step lost: the devices that have to be on before the core can say what can't be kept
+    val turnOn: List<MoveTurnOn> = emptyList(),
     // what stays here because it couldn't be read or compared
     val keptByteCount: Long = 0,
     // why Support is offered, "" where the person or time can help it
@@ -147,6 +149,10 @@ internal data class MoveDevice(
 /** A repo that can't be kept without the lost device: [keyless] where that alone can read it. [name] is "" for one not known here. */
 @Immutable
 internal data class MoveLeft(val key: String, val name: String = "", val keyless: Boolean = false)
+
+/** A device to turn on, or to remove. [name] is "" and [heardAtMillis] 0 where they aren't known. */
+@Immutable
+internal data class MoveTurnOn(val name: String = "", val phone: Boolean = false, val heardAtMillis: Long = 0)
 
 /** A repo that meets one of the destination's. [version] is what an answer names. */
 @Immutable

@@ -75,6 +75,16 @@ class RestoreScreenshotTest : ScreenshotTest() {
         ready.copy(stateId = Sdk.SidecarStorageRestoreAdmitted, offered = false, begun = true, errorId = Sdk.SidecarStorageRestoreErrorWordsOther),
     )
 
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aNewCodeIsLeft() = draw("restore-export-new-code-compact", lastStep)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun aNewCodeIsLeftInTheLargestText() = draw("restore-export-new-code-large-font", lastStep)
+
+    private val lastStep get() = ready.copy(stateId = Sdk.SidecarStorageRestoreNewCode, offered = false, begun = true)
+
     private fun draw(name: String, ui: RestoreUi) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) {

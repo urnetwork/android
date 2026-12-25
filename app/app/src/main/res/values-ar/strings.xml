@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">الحدث</string>
     <string name="team_audit_group_changed">تغيّرت مجموعة في الدليل</string>
     <string name="team_audit_log">سجل التدقيق</string>
+    <string name="team_audit_mail_off">تم إيقاف البريد للشبكة</string>
+    <string name="team_audit_mail_on">تم تشغيل البريد للشبكة</string>
     <string name="team_audit_mail_records_asked">طُلب إصلاح سجلات البريد</string>
     <string name="team_audit_mail_records_changed">تغيّرت سجلات البريد</string>
     <string name="team_audit_mail_records_fault">سجلات البريد تحتاج إلى إصلاح</string>

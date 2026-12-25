@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Událost</string>
     <string name="team_audit_group_changed">Skupina adresáře změněna</string>
     <string name="team_audit_log">Protokol auditu</string>
+    <string name="team_audit_mail_off">Pošta pro síť vypnuta</string>
+    <string name="team_audit_mail_on">Pošta pro síť zapnuta</string>
     <string name="team_audit_mail_records_asked">Požádáno o opravu poštovních záznamů</string>
     <string name="team_audit_mail_records_changed">Poštovní záznamy změněny</string>
     <string name="team_audit_mail_records_fault">Poštovní záznamy potřebují opravu</string>

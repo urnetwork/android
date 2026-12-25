@@ -795,6 +795,42 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         TeamWaitingChangeFrame(rules().copy(waiting = listOf(rightsChange), sign = signing.copy(key = rightsChange.key)), rightsChange.key, host, rulesActions, onBack = {})
     }
 
+    // whose code it is and what it opens stand over Sign; the code itself never does
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactCodeToSign() = capture("team-change-code-compact") { CodeToSign(codeChange) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactCodeToSignInAnothersPlace() = capture("team-change-code-replaces-compact") { CodeToSign(codeChange.copy(replaces = true, compromised = true)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun expandedCodeToSign() = capture("team-change-code-expanded") { CodeToSign(codeChange) }
+
+    @Composable
+    private fun CodeToSign(change: TeamWaitingChange) =
+        TeamWaitingChangeFrame(rules().copy(waiting = listOf(change), sign = signing.copy(key = change.key)), change.key, host, rulesActions, onBack = {})
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aCodeSaysWhetherItReplacesOne() {
+        val change = mutableStateOf(codeChange)
+        compose.setContent { Window { CodeToSign(change.value) } }
+        val told = "Sign only if they told you themselves that they asked for it."
+        compose.onNodeWithText("They have no recovery code yet.").assertExists()
+        compose.onNodeWithText(told, substring = true).assertExists()
+        compose.onNode(hasText("Sign") and hasClickAction()).assertExists()
+        change.value = codeChange.copy(replaces = true, compromised = true)
+        compose.onNodeWithText("It replaces the code they have now, which stops working.").assertExists()
+        compose.onNodeWithText("They have no recovery code yet.").assertDoesNotExist()
+        compose.onNodeWithText("Somebody else may have their old code.").assertExists()
+        compose.onNodeWithText(told, substring = true).assertExists()
+        // nobody's code is nobody's to sign
+        change.value = codeChange.copy(subject = null)
+        compose.onNode(hasText("Sign") and hasClickAction()).assertDoesNotExist()
+    }
+
     // the second admin reads whose address nobody confirms before they sign
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -1092,6 +1128,12 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
             subject = TeamSubject(memberId = SAM, email = "sam@example.test", deviceId = SAM, deviceName = "Sam’s laptop"),
             compromised = true, signers = listOf(TeamSubject(memberId = KIM, email = "kim@example.test", recovery = true)),
             signedCount = 1, neededCount = 2, endsMillis = SIGNED_MILLIS, recoveryWait = true, reasonId = Sdk.SidecarTeamChangeNotCounted,
+        )
+        // somebody with rights by one of the Team's own roles asked for a recovery code
+        val codeChange = TeamWaitingChange(
+            "c5", Sdk.SidecarTeamChangeRecoveryCode, subject = TeamSubject(memberId = SAM, email = "sam@example.test"),
+            signers = listOf(TeamSubject(memberId = SAM, email = "sam@example.test", deviceId = SAM, deviceName = "Sam’s laptop")), signedCount = 1, neededCount = 2,
+            endsMillis = SIGNED_MILLIS,
         )
         val otherChange = TeamWaitingChange(
             "c3", Sdk.SidecarTeamChangeOther, signers = listOf(TeamSubject(memberId = KIM, email = "kim@example.test")),

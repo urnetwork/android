@@ -57,7 +57,7 @@ class StorageMoveTest : ScreenshotTest() {
                 SidecarHostState.Online,
                 actions,
                 onBack = { calls += "back" },
-                links = StorageMoveLinks(pay = { calls += "pay '$it'" }, balance = { calls += "balance" }, support = { calls += "support: $it" }),
+                links = StorageMoveLinks(pay = { calls += "pay '$it'" }, balance = { calls += "balance" }, support = { calls += "support: $it" }, devices = { calls += "devices" }),
             )
         }
     }
@@ -404,6 +404,29 @@ class StorageMoveTest : ScreenshotTest() {
         set(lost.copy(blockedId = Sdk.SidecarStorageMoveBlockedOwner))
         says("Only an Owner of this network can move its storage.")
         saysNot("Continue without it")
+    }
+
+    // nothing is given up yet: the same question is the way on once they were on, or are gone
+    @Test
+    fun whatHasToBeOnFirstIsNamed() {
+        show()
+        val lost = MOVING.copy(
+            stepId = Sdk.SidecarStorageMoveStepLost, doneByName = "sam-phone", doneByPhone = true, heardAtMillis = DEC_20, keepOpen = false, canPause = false,
+            notHereId = Sdk.SidecarStorageMoveNotHereDevice,
+        )
+        set(lost)
+        saysNot("Turn these on first")
+        set(lost.copy(planVersion = 2, turnOn = listOf(MoveTurnOn("nas", heardAtMillis = DEC_20), MoveTurnOn(phone = true))))
+        says("Turn these on first")
+        says("Each of these may have the key to folders from sam-phone.")
+        says("nas")
+        says("Unnamed device")
+        says("Open URnetwork on it")
+        tap("Other devices")
+        assertEquals("devices", called())
+        tap("Continue without it")
+        compose.onNodeWithText("The move stopped halfway", substring = true).assertExists()
+        saysNot("Continue without these folders too?")
     }
 
     @Test

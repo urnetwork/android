@@ -65,13 +65,13 @@ internal interface RestoreActions {
 }
 
 @Composable
-internal fun RestoreScreen(viewModel: RestoreViewModel, onBack: () -> Unit) {
-    RestoreFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel.wordsWrong, viewModel, onBack)
+internal fun RestoreScreen(viewModel: RestoreViewModel, onNewCode: () -> Unit, onBack: () -> Unit) {
+    RestoreFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel.wordsWrong, viewModel, onBack, onNewCode)
 }
 
 /**
  * The page in its frame, drawn from state alone: what the export holds and costs before anything is written, the 12 words,
- * how far it is, the days until this device is let in, and a restore that stopped.
+ * how far it is, the days until this device is let in, a new code as the last step, and a restore that stopped.
  */
 @Composable
 internal fun RestoreFrame(
@@ -81,6 +81,8 @@ internal fun RestoreFrame(
     wordsWrong: Boolean,
     actions: RestoreActions,
     onBack: () -> Unit,
+    // the page that makes a recovery code
+    onNewCode: () -> Unit = {},
 ) {
     // it is over, and the storage runs: back to the page that waited for it
     if (host == SidecarHostState.Online) LaunchedEffect(Unit) { onBack() }
@@ -102,6 +104,7 @@ internal fun RestoreFrame(
         noneLeft = noneLeft,
         onNoneLeft = { noneLeft = it },
         onChoose = { picker.launch(null) },
+        onNewCode = onNewCode,
         devicesTitle = stringResource(R.string.storage_restore_devices),
     )
     KitScreen(title = stringResource(R.string.storage_restore), onBack = onBack) {
@@ -121,6 +124,7 @@ private class RestoreForm(
     val noneLeft: Boolean,
     val onNoneLeft: (Boolean) -> Unit,
     val onChoose: () -> Unit,
+    val onNewCode: () -> Unit,
     val devicesTitle: String,
 )
 
@@ -147,6 +151,12 @@ private fun KitColumnScope.content(ui: RestoreUi, form: RestoreForm, actions: Re
         Sdk.SidecarStorageRestoreUnfiled -> goOn(ui, R.string.storage_restore_unfiled, form, actions)
         Sdk.SidecarStorageRestoreLapsed -> goOn(ui, R.string.storage_restore_lapsed, form, actions)
         Sdk.SidecarStorageRestoreAdmitted -> goOn(ui, R.string.storage_restore_admitted_app, form, actions)
+        // the old words open nothing any more
+        Sdk.SidecarStorageRestoreNewCode -> {
+            line { stringResource(R.string.storage_restore_new_code) }
+            restoreError(ui.errorId)?.let { id -> block("error") { RestoreSaid(stringResource(id)) } }
+            block("new-code") { KitButton(KitAction(stringResource(R.string.recovery_code_create_new), onClick = form.onNewCode), KitWeight.Primary, fill = true) }
+        }
         Sdk.SidecarStorageRestoreWaiting -> {
             line { stringResource(R.string.storage_restore_waiting) }
             days(ui.admitsAtMillis, ui.lapsesAtMillis)

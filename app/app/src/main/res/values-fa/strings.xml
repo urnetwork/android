@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">رویداد</string>
     <string name="team_audit_group_changed">گروه فهرست کاربران تغییر کرد</string>
     <string name="team_audit_log">گزارش ممیزی</string>
+    <string name="team_audit_mail_off">ایمیل برای شبکه خاموش شد</string>
+    <string name="team_audit_mail_on">ایمیل برای شبکه روشن شد</string>
     <string name="team_audit_mail_records_asked">اصلاح رکوردهای ایمیل درخواست شد</string>
     <string name="team_audit_mail_records_changed">رکوردهای ایمیل تغییر کردند</string>
     <string name="team_audit_mail_records_fault">رکوردهای ایمیل باید اصلاح شوند</string>

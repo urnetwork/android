@@ -2293,7 +2293,12 @@ fun MainNavContent(
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) {
                 if (sidecarShell) {
-                    RestoreScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    RestoreScreen(
+                        viewModel = hiltViewModel(),
+                        // over this page, which is there again until the code is made
+                        onNewCode = { navController.navigate(Route.SetUp) { launchSingleTop = true } },
+                        onBack = { navController.popBackStack() },
+                    )
                 } else {
                     LaunchedEffect(navController) { navController.popBackStack() }
                 }
@@ -3000,6 +3005,7 @@ fun MainNavContent(
                                 },
                                 balance = { if (shows()) navController.navigate(Route.ComputeBalance) },
                                 support = { text -> if (shows()) navController.openSupport(text) },
+                                devices = { if (shows()) navController.navigate(Route.OtherDevices) },
                             ),
                             planId = planId,
                         )

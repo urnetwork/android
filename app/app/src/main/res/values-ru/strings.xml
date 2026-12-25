@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Событие</string>
     <string name="team_audit_group_changed">Группа каталога изменена</string>
     <string name="team_audit_log">Логи аудита</string>
+    <string name="team_audit_mail_off">Почта для сети выключена</string>
+    <string name="team_audit_mail_on">Почта для сети включена</string>
     <string name="team_audit_mail_records_asked">Запрошено исправление почтовых записей</string>
     <string name="team_audit_mail_records_changed">Почтовые записи изменены</string>
     <string name="team_audit_mail_records_fault">Почтовые записи нужно исправить</string>

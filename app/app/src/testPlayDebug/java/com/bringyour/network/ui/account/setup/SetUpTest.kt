@@ -261,6 +261,7 @@ class SetUpTest : ScreenshotTest() {
         compose.onNodeWithText("Your old code stays active.").assertExists()
         set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeApproval, codeOnly = true, replaces = true))
         compose.onNodeWithText("Your old code works until this one is active.").assertExists()
+        compose.onNodeWithText("Create a new code").assertDoesNotExist()
         set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOff, codeOnly = true, replaces = true, canCreateCode = true))
         compose.onNodeWithText("Your old code stays active.").assertExists()
         compose.onNodeWithText("Create a new code").assertExists()
@@ -276,7 +277,8 @@ class SetUpTest : ScreenshotTest() {
             Triple(Sdk.SidecarSetUpCodeOn, "Your recovery code is active.", ""),
             Triple(Sdk.SidecarSetUpCodeOff, "This code isn’t active. Create a new one.", "Create a new code"),
             Triple(Sdk.SidecarSetUpCodeNone, "If you lose this device, you can’t use Burner and Bot on this account again. Create a recovery code.", "Create a recovery code"),
-            Triple(Sdk.SidecarSetUpCodeApproval, "Another admin must approve this code. Until then it isn’t active.", ""),
+            Triple(Sdk.SidecarSetUpCodeApproval, "An Owner or admin must approve your code first. Until then it isn’t active.", ""),
+            Triple(Sdk.SidecarSetUpCodeApproval, "An Owner or admin must approve your code first. Until then it isn’t active.", "Create a new code"),
         )) {
             set(SetUpUi(Sdk.SidecarSetUpDone, codeId = code, canCreateCode = offer.isNotEmpty()))
             compose.onNodeWithText(line).assertExists()
@@ -289,6 +291,37 @@ class SetUpTest : ScreenshotTest() {
         compose.onNodeWithText(WORDS.last(), substring = true).assertExists()
         compose.onNodeWithText("Done").performClick()
         compose.runOnIdle { assertEquals(1, left) }
+    }
+
+    // a new one ends the one that waits, which is said before the press
+    @Test
+    fun aCodeThatWaitsSaysWhatANewOneDoesToIt() {
+        ui = SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeApproval, codeOnly = true, canCreateCode = true)
+        show()
+        compose.onNodeWithText("Your old code works until this one is active.").assertDoesNotExist()
+        compose.onNodeWithText("If you create a new code, the one that waits never becomes active.").assertExists()
+        compose.onNodeWithText("Create a new code").performClick()
+        assertEquals("create", called())
+        for (code in listOf(Sdk.SidecarSetUpCodeOn, Sdk.SidecarSetUpCodeOff, Sdk.SidecarSetUpCodeNone)) {
+            set(SetUpUi(Sdk.SidecarSetUpDone, codeId = code, codeOnly = true, canCreateCode = true))
+            compose.onNodeWithText("If you create a new code, the one that waits never becomes active.").assertDoesNotExist()
+        }
+    }
+
+    // opened from a restore's last step the code that counts is not the news
+    @Test
+    fun aRestoreThatNeedsANewCodeSaysSoUntilItIsMade() {
+        restore = RestoreUi(PageRead(KitShown(KitBody.Content)), Sdk.SidecarStorageRestoreNewCode, begun = true)
+        ui = SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true, canCreateCode = true)
+        show()
+        compose.onNodeWithText("one step is left", substring = true).assertExists()
+        compose.onNodeWithText("Your recovery code is active.").assertDoesNotExist()
+        compose.onNodeWithText("Create a new code").performClick()
+        assertEquals("create", called())
+        // the page's own code, which the core still has to take the last step with
+        set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true))
+        compose.onNodeWithText("Your recovery code is active.").assertExists()
+        compose.onNodeWithText("one step is left", substring = true).assertDoesNotExist()
     }
 
     @Test

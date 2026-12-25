@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Olay</string>
     <string name="team_audit_group_changed">Dizin grubu değişti</string>
     <string name="team_audit_log">Denetim günlüğü</string>
+    <string name="team_audit_mail_off">Ağ için e-posta kapatıldı</string>
+    <string name="team_audit_mail_on">Ağ için e-posta açıldı</string>
     <string name="team_audit_mail_records_asked">Posta kaydı düzeltmesi istendi</string>
     <string name="team_audit_mail_records_changed">Posta kayıtları değişti</string>
     <string name="team_audit_mail_records_fault">Posta kayıtlarının düzeltilmesi gerekiyor</string>

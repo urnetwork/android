@@ -193,6 +193,8 @@ class ShellWiringTest {
         assertTrue(between(setUp, "if (sidecarShell) {", "} else {").contains("SetUpScreen("))
         assertTrue(setUp.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         assertTrue(host.contains("LocalSetUp provides setUp"))
+        // a restore whose last step is a new code opens it over itself
+        assertTrue(between(setUp, "RestoreScreen(", "} else {").contains("onNewCode = { navController.navigate(Route.SetUp) { launchSingleTop = true } }"))
         assertTrue(source("ui/account/setup/SetUpUi.kt").contains("followsEnrollment = false"))
         val page = source("ui/account/setup/SetUpScreen.kt")
         assertTrue(page.contains("ConfirmedSetUp(viewModel, scope"))

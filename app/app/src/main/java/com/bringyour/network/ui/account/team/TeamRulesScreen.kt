@@ -660,6 +660,7 @@ internal fun teamChangeTitle(change: TeamWaitingChange): String = stringResource
         Sdk.SidecarTeamChangeDeviceRevoke -> R.string.team_change_device_revoke
         Sdk.SidecarTeamChangeSuspend -> R.string.team_change_suspend
         Sdk.SidecarTeamChangeUnsuspend -> R.string.team_change_unsuspend
+        Sdk.SidecarTeamChangeRecoveryCode -> R.string.team_change_recovery_code
         CHANGE_ROLE_RIGHTS -> R.string.team_change_role_rights
         else -> R.string.team_change_other
     },
@@ -735,8 +736,12 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val change = ui?.waiting?.firstOrNull { it.key == key }
     val facts = change?.let { teamChangeFacts(it) }.orEmpty()
     val signatures = change?.let { teamChangeSignatures(it) }.orEmpty()
+    val code = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeRecoveryCode }
     val notes = listOfNotNull(
-        if (change?.compromised == true) stringResource(R.string.team_change_compromised) else null,
+        if (code == null && change?.compromised == true) stringResource(R.string.team_change_compromised) else null,
+        code?.let { stringResource(if (it.replaces) R.string.team_change_recovery_code_replaces else R.string.team_change_recovery_code_first) },
+        if (code?.compromised == true) stringResource(R.string.team_change_recovery_code_compromised) else null,
+        if (code == null) null else stringResource(R.string.team_change_recovery_code_body),
         if (change?.recoveryWait != true) null else {
             stringResource(if (change.recoveryOwner) R.string.team_change_recovery_wait_owner else R.string.team_change_recovery_wait)
         },

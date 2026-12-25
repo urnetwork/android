@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Zdarzenie</string>
     <string name="team_audit_group_changed">Zmieniono grupę katalogu</string>
     <string name="team_audit_log">Dziennik audytu</string>
+    <string name="team_audit_mail_off">Wyłączono pocztę w sieci</string>
+    <string name="team_audit_mail_on">Włączono pocztę w sieci</string>
     <string name="team_audit_mail_records_asked">Poproszono o poprawkę rekordów poczty</string>
     <string name="team_audit_mail_records_changed">Zmieniono rekordy poczty</string>
     <string name="team_audit_mail_records_fault">Rekordy poczty wymagają poprawki</string>

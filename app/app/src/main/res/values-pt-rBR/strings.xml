@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Evento</string>
     <string name="team_audit_group_changed">Grupo do diretório alterado</string>
     <string name="team_audit_log">Registro de auditoria</string>
+    <string name="team_audit_mail_off">E-mail desativado na rede</string>
+    <string name="team_audit_mail_on">E-mail ativado na rede</string>
     <string name="team_audit_mail_records_asked">Correção dos registros de e-mail solicitada</string>
     <string name="team_audit_mail_records_changed">Registros de e-mail alterados</string>
     <string name="team_audit_mail_records_fault">Os registros de e-mail precisam de correção</string>

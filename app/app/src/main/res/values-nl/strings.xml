@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">Gebeurtenis</string>
     <string name="team_audit_group_changed">Directorygroep gewijzigd</string>
     <string name="team_audit_log">Auditlogboek</string>
+    <string name="team_audit_mail_off">Mail uitgezet voor het netwerk</string>
+    <string name="team_audit_mail_on">Mail aangezet voor het netwerk</string>
     <string name="team_audit_mail_records_asked">Herstel van e-mailrecords aangevraagd</string>
     <string name="team_audit_mail_records_changed">E-mailrecords gewijzigd</string>
     <string name="team_audit_mail_records_fault">E-mailrecords moeten worden hersteld</string>

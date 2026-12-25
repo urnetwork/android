@@ -1,0 +1,34 @@
+{
+  "name": "local-gemma-4-e2b-off",
+  "model": {
+    "name": "local-gemma-4-e2b-off",
+    "names": [
+      "local-gemma-4-e2b-off"
+    ],
+    "provider": "local",
+    "kind": "local",
+    "label": "local",
+    "tier": "",
+    "efforts": [
+      "off"
+    ],
+    "default_effort": "off",
+    "context_window": 32768,
+    "max_output": 8192,
+    "tools": false,
+    "harness": "strong",
+    "measured": false,
+    "structured_output": false,
+    "modalities": [
+      "text"
+    ],
+    "disclosure_id": "inference:local",
+    "local": {
+      "file": "gemma-4-e2b.litertlm",
+      "byte_count": 1073741824,
+      "state": "absent",
+      "min_memory_byte_count": 4294967296
+    },
+    "signed": true
+  }
+}

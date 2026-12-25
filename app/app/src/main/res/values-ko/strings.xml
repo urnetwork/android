@@ -5550,6 +5550,8 @@
     <string name="team_audit_event">이벤트</string>
     <string name="team_audit_group_changed">디렉터리 그룹 변경됨</string>
     <string name="team_audit_log">감사 로그</string>
+    <string name="team_audit_mail_off">네트워크의 메일이 꺼짐</string>
+    <string name="team_audit_mail_on">네트워크의 메일이 켜짐</string>
     <string name="team_audit_mail_records_asked">메일 레코드 수정 요청됨</string>
     <string name="team_audit_mail_records_changed">메일 레코드 변경됨</string>
     <string name="team_audit_mail_records_fault">메일 레코드 수정 필요</string>
