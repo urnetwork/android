@@ -93,6 +93,7 @@ internal fun modelSessionWords(state: String): Int = when (state) {
     Sdk.SidecarModelSessionClosed -> R.string.bot_agent_status_offline
     Sdk.SidecarModelSessionTeamTierOff -> R.string.model_tiers_model_off_team
     Sdk.SidecarModelSessionTierOff -> R.string.model_tiers_model_off
+    Sdk.SidecarModelSessionTeamTeeOnly -> R.string.models_team_tee_floor
     Sdk.SidecarModelSessionTeamNotAllowed -> R.string.models_team_unsupported_harness
     Sdk.SidecarModelSessionNotAllowed -> R.string.models_not_allowed
     else -> R.string.sidecar_state_unavailable
