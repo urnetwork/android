@@ -44,6 +44,10 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     @Test
     fun offerWithoutTimeAndPrice() = draw("storage-to-hosted-offer-plain-compact", offer.copy(remainingMillis = 0, monthNanoUsd = 0))
 
+    // another device has a storage of its own, and another admin signs too
+    @Test
+    fun offerThatIsNotAll() = draw("storage-to-hosted-offer-stays-compact", offer.copy(stayNames = listOf("Mara’s laptop", "nas"), needsSecond = true))
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
     fun offerInTheLargestText() = draw("storage-to-hosted-offer-large-compact", offer)
@@ -66,6 +70,15 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     fun blockedByAnOldApp() = blocked("update", Sdk.SidecarStorageMoveBlockedUpdate, "Mara’s laptop")
 
     @Test
+    fun blockedByADeviceThatWaits() = blocked("let-in", Sdk.SidecarStorageMoveBlockedLetIn, "Mara’s laptop")
+
+    @Test
+    fun blockedByFilesOfAnotherDevice() = blocked("repo-admin", Sdk.SidecarStorageMoveBlockedRepoAdmin, "Mara’s laptop")
+
+    @Test
+    fun blockedForRoom() = blocked("room", Sdk.SidecarStorageMoveBlockedRoom)
+
+    @Test
     fun blockedByAnotherMove() = blocked("busy", Sdk.SidecarStorageMoveBlockedBusy)
 
     @Test
@@ -79,6 +92,12 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
 
     @Test
     fun account() = draw("storage-to-hosted-account-compact", offer.copy(stepId = Sdk.SidecarStorageMoveStepAccount, canStart = false))
+
+    @Test
+    fun accountWaitsForAnotherAdmin() = draw(
+        "storage-to-hosted-account-approval-compact",
+        offer.copy(stepId = Sdk.SidecarStorageMoveStepAccount, canStart = false, waitsForId = Sdk.SidecarStorageMoveWaitsForApproval),
+    )
 
     @Test
     fun unpaid() = draw("storage-to-hosted-unpaid-compact", unpaid)
@@ -136,6 +155,18 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     )
 
     @Test
+    fun thePhoneIsFull() = draw(
+        "storage-to-hosted-there-room-compact",
+        there(moving, "sam-phone", phone = true).copy(waitsForId = Sdk.SidecarStorageMoveWaitsForRoom),
+    )
+
+    @Test
+    fun pausedOnThePhone() = draw("storage-to-hosted-there-paused-compact", there(moving, "sam-phone", phone = true).copy(stepId = Sdk.SidecarStorageMoveStepPaused))
+
+    @Test
+    fun failedOnThePhone() = draw("storage-to-hosted-there-failed-compact", there(failed, "sam-phone", phone = true))
+
+    @Test
     fun theDeviceIsLost() = draw("storage-to-hosted-lost-compact", lost)
 
     @Test
@@ -162,7 +193,7 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     )
 
     private fun blocked(name: String, id: String, device: String = "") =
-        draw("storage-to-hosted-blocked-$name-compact", offer.copy(blockedId = id, blockedName = device, canStart = false))
+        draw("storage-to-hosted-blocked-$name-compact", offer.copy(blockedId = id, blockedName = device, needByteCount = GIB, canStart = false))
 
     private fun waits(name: String, id: String) = draw("storage-to-hosted-waits-$name-compact", moving.copy(waitsForId = id))
 

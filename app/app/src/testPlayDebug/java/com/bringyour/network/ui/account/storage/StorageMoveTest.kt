@@ -79,8 +79,9 @@ class StorageMoveTest : ScreenshotTest() {
         compose.onNodeWithText("Your storage moves to URnetwork first").assertExists()
         says("Yours are on this device now")
         says("Your settings and your list of devices move now.")
+        saysNot("Another admin")
         says("It takes about 12 min")
-        says("Keep URnetwork open on this phone until it’s done.")
+        says("Keep URnetwork open on this device until it’s done.")
         says("about $0.12 a month")
         says("The apps can’t move it back to your own devices yet.")
         says("You pay nothing before your settings have arrived.")
@@ -90,6 +91,11 @@ class StorageMoveTest : ScreenshotTest() {
         assertEquals("start 7 ''", called())
         tap("Not now")
         assertEquals("back", called())
+        // a device whose own storage stays is named before anything moves
+        set(OFFER.copy(stayNames = listOf("laptop", "nas"), needsSecond = true))
+        says("laptop keeps its own mail, sessions and files.")
+        says("nas keeps its own mail, sessions and files.")
+        says("Another admin has to approve it too.")
         set(OFFER.copy(remainingMillis = 0, monthNanoUsd = 0))
         says("Your mail, sessions and files follow after you’ve paid. You can use everything meanwhile.")
         saysNot("a month for")
@@ -102,13 +108,16 @@ class StorageMoveTest : ScreenshotTest() {
             Sdk.SidecarStorageMoveBlockedDevice to "can move it. Open URnetwork there and choose Team again.",
             Sdk.SidecarStorageMoveBlockedOwner to "Only an Owner of this network can move its storage.",
             Sdk.SidecarStorageMoveBlockedUpdate to "Update URnetwork on",
+            Sdk.SidecarStorageMoveBlockedLetIn to "into your network first, or remove it.",
+            Sdk.SidecarStorageMoveBlockedRepoAdmin to "has to allow this device to move some of your files first.",
+            Sdk.SidecarStorageMoveBlockedRoom to "Free up 700 MB on this device first.",
             Sdk.SidecarStorageMoveBlockedBusy to "Another move isn’t finished yet.",
             Sdk.SidecarStorageMoveBlockedConnection to "You’re offline.",
             Sdk.SidecarStorageMoveBlockedServer to "URnetwork doesn’t answer right now.",
             Sdk.SidecarStorageMoveBlockedRefused to "URnetwork can’t take this storage over.",
             "not known yet" to "URnetwork can’t take this storage over.",
         )) {
-            set(OFFER.copy(blockedId = id, blockedName = "Mara’s laptop", canStart = false))
+            set(OFFER.copy(blockedId = id, blockedName = "Mara’s laptop", needByteCount = 700_000_000, canStart = false))
             says(line)
             saysNot("Move and continue")
             saysNot("You pay nothing before")
@@ -116,6 +125,8 @@ class StorageMoveTest : ScreenshotTest() {
             tap("Retry")
             assertEquals("refresh", called())
         }
+        set(OFFER.copy(blockedId = Sdk.SidecarStorageMoveBlockedRoom, canStart = false))
+        says("This device is almost full.")
     }
 
     // the payment comes after the settings, and before the files
@@ -124,6 +135,8 @@ class StorageMoveTest : ScreenshotTest() {
         show()
         set(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepAccount, canStart = false))
         says("Moving your settings and your list of devices")
+        set(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepAccount, canStart = false, waitsForId = Sdk.SidecarStorageMoveWaitsForApproval))
+        says("Waiting for another admin to approve it.")
         set(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepUnpaid, canStart = false))
         says("stay on this device until you’ve paid for the Team.")
         tap("Continue to payment")
@@ -188,6 +201,13 @@ class StorageMoveTest : ScreenshotTest() {
         says("and keep it open until your storage has moved.")
         saysNot("does the moving")
         saysNot("Continue without it")
+        set(there.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForRoom))
+        says("is almost full. Free up some space there, and the move goes on.")
+        set(there.copy(stepId = Sdk.SidecarStorageMoveStepPaused))
+        says("and keep it open until your storage has moved.")
+        set(there.copy(stepId = Sdk.SidecarStorageMoveStepFailed, errorId = MOVE_ERROR_NO_ROOM))
+        says("Open URnetwork there to go on.")
+        saysNot("Try again")
     }
 
     // nothing is asked of the device before the person said yes to what is lost

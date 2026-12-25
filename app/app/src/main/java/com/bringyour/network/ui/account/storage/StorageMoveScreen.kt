@@ -159,6 +159,9 @@ private val stepsWithoutRepos = setOf(
 /** It works right now, or would but for what it waits for. */
 private val Move.runs: Boolean get() = stepId == Sdk.SidecarStorageMoveStepAccount || stepId == Sdk.SidecarStorageMoveStepMoving
 
+/** Another device moves it, and this page only tells of it. */
+private val Move.isThere: Boolean get() = notHereId == Sdk.SidecarStorageMoveNotHereDevice && doneByName.isNotEmpty()
+
 /** The page in its frame, drawn from state alone. */
 @Composable
 internal fun StorageMoveFrame(
@@ -354,12 +357,12 @@ private fun moveWords(from: MovePlace, to: MovePlace?): String = when {
 private fun MoveOffer(move: Move, onRetry: () -> Unit) {
     val blocked = blockedWords(move)
     val size = storageSize(move.byteCount)
-    val holds = if (move.blockedId == Sdk.SidecarStorageMoveBlockedDevice) {
-        stringResource(R.string.storage_move_offer_there, pageName(move.blockedName))
-    } else {
-        stringResource(R.string.storage_move_offer_here, size)
+    val holds = when {
+        move.blockedId != Sdk.SidecarStorageMoveBlockedDevice -> stringResource(R.string.storage_move_offer_here, size)
+        move.blockedName.isEmpty() -> null
+        else -> stringResource(R.string.storage_move_offer_there, pageName(move.blockedName))
     }
-    val lines = if (blocked != null) listOf(holds, blocked) else listOfNotNull(
+    val lines = if (blocked != null) listOfNotNull(holds, blocked) else listOfNotNull(
         holds,
         stringResource(R.string.storage_move_offer_settings),
         if (move.remainingMillis <= 0L) {
@@ -371,6 +374,8 @@ private fun MoveOffer(move: Move, onRetry: () -> Unit) {
         if (move.monthNanoUsd <= 0L) null else {
             stringResource(R.string.storage_move_offer_cost, kitMoney(move.monthNanoUsd, KitMoney.Price, LocalConfiguration.current.locales[0]), size)
         },
+        *move.stayNames.map { stringResource(R.string.storage_move_offer_stays, pageName(it)) }.toTypedArray(),
+        if (move.needsSecond) stringResource(R.string.storage_move_offer_second) else null,
         stringResource(R.string.storage_move_offer_no_way_back),
     )
     KitGroup {
@@ -391,6 +396,11 @@ private fun blockedWords(move: Move): String? = when (move.blockedId) {
     Sdk.SidecarStorageMoveBlockedDevice -> stringResource(R.string.storage_move_blocked_device, pageName(move.blockedName))
     Sdk.SidecarStorageMoveBlockedOwner -> stringResource(R.string.storage_move_blocked_owner)
     Sdk.SidecarStorageMoveBlockedUpdate -> stringResource(R.string.storage_move_blocked_update, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedLetIn -> stringResource(R.string.storage_move_blocked_let_in, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedRepoAdmin -> stringResource(R.string.storage_move_blocked_repo_admin, pageName(move.blockedName))
+    Sdk.SidecarStorageMoveBlockedRoom ->
+        if (move.needByteCount <= 0L) stringResource(R.string.storage_move_wait_room)
+        else stringResource(R.string.storage_move_blocked_room, storageSize(move.needByteCount))
     Sdk.SidecarStorageMoveBlockedBusy -> stringResource(R.string.storage_move_blocked_busy)
     Sdk.SidecarStorageMoveBlockedConnection -> stringResource(R.string.storage_move_wait_connection)
     Sdk.SidecarStorageMoveBlockedServer -> stringResource(R.string.storage_move_wait_server)
@@ -403,7 +413,9 @@ private fun waitWords(move: Move): String? = when (move.waitsForId) {
     Sdk.SidecarStorageMoveWaitsForConnection -> stringResource(R.string.storage_move_wait_connection)
     Sdk.SidecarStorageMoveWaitsForUnmetered ->
         stringResource(R.string.storage_move_wait_unmetered, storageSize((move.byteCount - move.movedByteCount).coerceAtLeast(0)))
-    Sdk.SidecarStorageMoveWaitsForRoom -> stringResource(R.string.storage_move_wait_room)
+    Sdk.SidecarStorageMoveWaitsForRoom ->
+        if (move.isThere) stringResource(R.string.storage_move_wait_room_there, pageName(move.doneByName)) else stringResource(R.string.storage_move_wait_room)
+    Sdk.SidecarStorageMoveWaitsForApproval -> stringResource(R.string.storage_move_wait_approval)
     Sdk.SidecarStorageMoveWaitsForServer -> stringResource(R.string.storage_move_wait_server)
     Sdk.SidecarStorageMoveWaitsForCredit ->
         stringResource(R.string.storage_move_wait_credit, kitMoney(wholeCents(move.needNanoUsd), KitMoney.Balance, LocalConfiguration.current.locales[0]))
@@ -519,6 +531,7 @@ private fun MoveState(move: Move) {
 
 @Composable
 private fun failedWords(move: Move): String = when {
+    move.isThere -> stringResource(R.string.storage_move_stopped_there, pageName(move.doneByName))
     move.errorId == MOVE_ERROR_NO_ROOM -> stringResource(R.string.storage_move_no_room)
     move.errorId == MOVE_ERROR_REFUSED -> stringResource(R.string.storage_move_blocked_refused)
     // the core's text is English
@@ -568,14 +581,10 @@ private fun moveNotes(move: Move): List<String> = listOfNotNull(
     },
     if (move.noRoom && move.errorId != MOVE_ERROR_NO_ROOM) stringResource(R.string.storage_move_no_room) else null,
     whoMoves(move),
-    if (move.heardAtMillis <= 0L || !(move.runs || move.stepId == Sdk.SidecarStorageMoveStepLost)) null else {
+    if (move.heardAtMillis <= 0L || move.stepId == Sdk.SidecarStorageMoveStepUnpaid || move.stepId == Sdk.SidecarStorageMoveStepDone) null else {
         stringResource(R.string.storage_move_heard, waitingTime(move.heardAtMillis))
     },
-    if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.blockedId == Sdk.SidecarStorageMoveBlockedOwner) {
-        stringResource(R.string.storage_move_blocked_owner)
-    } else {
-        null
-    },
+    if (move.stepId == Sdk.SidecarStorageMoveStepLost) blockedWords(move) else null,
     if (move.graceEndsAtMillis == 0L) null else {
         stringResource(R.string.storage_ends_on, storageDay(move.graceEndsAtMillis))
     },
@@ -590,6 +599,9 @@ private fun whoMoves(move: Move): String? = when {
     move.runs && move.doneByName.isNotEmpty() ->
         stringResource(if (move.doneByPhone) R.string.storage_move_done_by_phone else R.string.storage_move_done_by, pageName(move.doneByName))
     move.runs && move.keepOpen -> stringResource(R.string.storage_export_open_app)
+    move.isThere && move.stepId == Sdk.SidecarStorageMoveStepPaused -> stringResource(R.string.storage_move_open_there, pageName(move.doneByName))
+    // it says so where it says that it stopped
+    move.isThere && move.stepId == Sdk.SidecarStorageMoveStepFailed -> null
     move.stepId in stepsWithoutRepos || move.stepId == Sdk.SidecarStorageMoveStepDone -> null
     move.notHereId.isNotEmpty() -> stringResource(R.string.storage_move_not_here)
     else -> null

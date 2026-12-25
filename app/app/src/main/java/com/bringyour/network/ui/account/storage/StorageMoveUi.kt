@@ -81,6 +81,12 @@ internal data class Move(
     // why a move to URnetwork can't be begun, an Sdk.SidecarStorageMoveBlocked*, and the device that is about
     val blockedId: String = "",
     val blockedName: String = "",
+    // the space this device lacks for it, 0 when not known
+    val needByteCount: Long = 0,
+    // the person's devices whose own storage doesn't come along
+    val stayNames: List<String> = emptyList(),
+    // another admin has to approve it too
+    val needsSecond: Boolean = false,
     // what the storage costs a month there, 0 for nothing or not known
     val monthNanoUsd: Long = 0,
     // going on without the device could lose changes to the network too
@@ -178,6 +184,9 @@ private fun move(move: SidecarStorageMove) = Move(
     keepOpen = move.keepOpen,
     blockedId = move.blockedId,
     blockedName = move.blockedName,
+    needByteCount = move.needByteCount,
+    stayNames = move.stayNames?.let { names -> sdkValues(names.len(), names::get) { it } }.orEmpty(),
+    needsSecond = move.needsSecond,
     monthNanoUsd = move.monthNanoUsd,
     lostChanges = move.lostChanges,
     graceEndsAtMillis = move.graceEndsAtMillis,
