@@ -5,18 +5,26 @@ import com.bringyour.sdk.SidecarLocalInferenceHost
 import com.bringyour.sdk.SidecarLocalInferenceListener
 import java.util.concurrent.Executors
 
-/** The engine's end of one pipe: one model of [openEngine]'s, its requests answered in order. See [LocalModelEngine]. */
-internal class LocalModelServer(connect: LocalModelConnect, private val openEngine: () -> SidecarLocalInferenceHost) {
+/**
+ * The engine's end of one pipe: one model of [openEngine]'s, its requests answered in order. See [LocalModelEngine]. Nothing
+ * unloads the model: once the app's end has closed, [endProcess] ends the process, and the model's memory goes with it, also
+ * in the middle of an answer.
+ */
+internal class LocalModelServer(
+    connect: LocalModelConnect,
+    private val endProcess: () -> Unit,
+    private val openEngine: () -> SidecarLocalInferenceHost,
+) {
     private class Loaded(val engine: SidecarLocalInferenceHost, val handle: Long)
 
     private val worker = Executors.newSingleThreadExecutor()
-    private val stateLock = Any()
+
+    @Volatile
     private var loaded: Loaded? = null
-    private var ended = false
 
     // on the pipe's reader
     private var path = ""
-    private val pipe: AppProcessEnd by lazy { connect(::received, ::ended) }
+    private val pipe: AppProcessEnd by lazy { connect(::received, endProcess) }
 
     /** Begins to listen. */
     fun start() {
@@ -33,42 +41,28 @@ internal class LocalModelServer(connect: LocalModelConnect, private val openEngi
             }
             LocalModelFrame.GENERATE -> worker.execute { generate(text) }
             // not in the line of requests: it stops the one that runs
-            LocalModelFrame.CANCEL -> synchronized(stateLock) { loaded }?.let { it.engine.cancel(it.handle) }
+            LocalModelFrame.CANCEL -> loaded?.let { it.engine.cancel(it.handle) }
         }
     }
 
     private fun load(path: String, settings: String) {
-        val model = try {
-            openEngine().let { Loaded(it, it.load(path, settings)) }
+        try {
+            loaded = openEngine().let { Loaded(it, it.load(path, settings)) }
+            pipe.send(LocalModelFrame.LOADED)
         } catch (failure: Exception) {
             pipe.send(LocalModelFrame.REFUSED, words(failure))
-            return
         }
-        val isKept = synchronized(stateLock) {
-            if (!ended) loaded = model
-            !ended
-        }
-        if (isKept) pipe.send(LocalModelFrame.LOADED) else model.engine.unload(model.handle)
     }
 
     private fun generate(request: String) {
         val failure = try {
-            val model = checkNotNull(synchronized(stateLock) { loaded }) { "no model is loaded" }
+            val model = checkNotNull(loaded) { "no model is loaded" }
             model.engine.generate(model.handle, request, SidecarLocalInferenceListener { pipe.send(LocalModelFrame.EVENT, it) })
             ""
         } catch (failure: Exception) {
             words(failure)
         }
         pipe.send(LocalModelFrame.DONE, failure)
-    }
-
-    private fun ended() {
-        val model = synchronized(stateLock) {
-            ended = true
-            loaded.also { loaded = null }
-        }
-        worker.shutdown()
-        model?.let { it.engine.unload(it.handle) }
     }
 
     // never empty: an empty DONE is an answer that ran
