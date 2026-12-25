@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Ukiidhinisha, push hii inatumwa kwa seva ya Git mara moja.</string>
     <string name="approval_note_does_push_again">Kipindi hiki kiliwahi kuomba push hii hii.</string>
     <string name="approval_note_does_raise_budget">Baada ya hapo, matumizi yanaweza kufikia bajeti mpya.</string>
+    <string name="approval_note_does_recover_ask">Mtu fulani ametumia msimbo wa urejeshaji wa mtu huyu. Muulize kwa njia nyingine kama ni yeye.</string>
+    <string name="approval_note_does_recover_cosign">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au kifaa kingine cha mtu huyu kisimamishe.</string>
+    <string name="approval_note_does_recover_from">Kifaa kinaweza kupata ufikiaji kuanzia %1$s.</string>
+    <string name="approval_note_does_recover_mine">Mtu fulani ametumia msimbo wako wa urejeshaji. Ikiwa si wewe, urejeshaji lazima usimamishwe kabla kifaa hakijapata ufikiaji.</string>
     <string name="approval_note_does_recover_owner">Kifaa kipya kinapata ufikiaji siku tatu baada ya urejeshaji kuanza, isipokuwa mmiliki au kifaa kingine cha mtu huyu kiusimamishe.</string>
     <string name="approval_note_does_recover_signed">Kifaa kipya kinapata ufikiaji siku tatu zikipita na wasimamizi wa kutosha wakitia saini, isipokuwa mmiliki au msimamizi asimamishe.</string>
     <string name="approval_note_does_replace_commits">Push hii inabadilisha commit ambazo seva ya Git inazo sasa.</string>
@@ -576,8 +580,8 @@
     <string name="approval_note_holder_reads">Anayeshikilia mashine hii anaweza kusoma kila kitu kilicho kwenye vifaa vyako kupitia shambulio ambalo hakuna ukaguzi unaoweza kugundua.</string>
     <string name="approval_note_holder_reads_mail">Anayeshikilia mashine anaweza kusoma barua ambazo mashine inapokea kwa kila mwanachama.</string>
     <string name="approval_note_host_international">Jina hili la mwenyeji lina herufi maalumu. Hapa linaonyeshwa katika umbo la msimbo.</string>
-    <string name="approval_note_import_offline">Inaendeshwa katika mazingira yake salama, bila intaneti.</string>
-    <string name="approval_note_import_online">Inaendeshwa katika mazingira yake salama na kutumia intaneti ya mtandao wako, kama mazingira yako mengine.</string>
+    <string name="approval_note_import_offline">Inaendeshwa katika enclave yake yenyewe, bila intaneti.</string>
+    <string name="approval_note_import_online">Inaendeshwa katika enclave yake yenyewe na kutumia intaneti ya mtandao wako, kama enclave zako nyingine.</string>
     <string name="approval_note_import_reads_all">Inaweza kusoma faili, barua, kalenda na historia yako. Inauliza kabla ya kuandika au kutuma.</string>
     <string name="approval_note_import_reads_repos">Inaweza kusoma hazina zako na historia. Inauliza kabla ya kusoma barua, kalenda, huduma au faili zako za faragha, na kabla ya kuandika au kutuma.</string>
     <string name="approval_note_indexer_reads_mail">Itasoma barua zinazoingia za kila mwanachama, na kila kisanduku ambacho mwanachama ataipa ufikiaji.</string>
@@ -2218,10 +2222,11 @@
     <string name="compute_holder_notice">Anayeshikilia mashine hii anaweza kusoma kila kitu kilicho kwenye vifaa vyako kupitia shambulio ambalo hakuna ukaguzi unaoweza kugundua.</string>
     <string name="compute_launch_already_running">Tayari zinaendeshwa</string>
     <string name="compute_launch_changed">Masharti ya muuzaji yamebadilika. Yakague, kisha uendelee.</string>
-    <string name="compute_launch_failed">Haikukamilika. Kagua mazingira yako salama, kisha ujaribu tena.</string>
+    <string name="compute_launch_failed">Haikukamilika. Kagua enclave zako, kisha ujaribu tena.</string>
     <string name="compute_launch_machine">Mashine</string>
-    <string name="compute_launch_name">Jina la mazingira salama</string>
-    <string name="compute_launch_name_needed">Yape kwanza mazingira salama jina.</string>
+    <string name="compute_launch_name">Jina la enclave</string>
+    <string name="compute_launch_name_needed">Ipe enclave jina kwanza.</string>
+    <string name="compute_launch_no_room">Mtandao wenye mpango wa bila malipo hauwezi kukodi kompyuta ya wingu kutoka kwetu, kwa sababu idhini zake hubaki kwenye vifaa vyako mwenyewe. Unaweza kuweka moja katika akaunti yako mwenyewe ya Google Cloud au AWS.</string>
     <string name="compute_launch_no_sellers">Hakuna muuzaji anayetoa mashine hii kwa sasa.</string>
     <string name="compute_launch_price">Bei</string>
     <string name="compute_launch_read_first">Soma kwanza maandishi yaliyo hapo juu.</string>
@@ -2290,7 +2295,7 @@
     <string name="compute_plan_yours">Mpango wako</string>
     <string name="compute_plan_yours_already">Tayari una mpango huu.</string>
     <string name="compute_plans_failed">Mipango haikuweza kusomwa.</string>
-    <string name="compute_plans_include">Kila mmoja unajumuisha Pro na mazingira salama ya barua mwezi mzima.</string>
+    <string name="compute_plans_include">Kila mmoja unajumuisha Pro na enclave ya barua mwezi mzima.</string>
     <string name="compute_plans_title">Mipango ya ukokotoaji</string>
     <string name="compute_promo_part">Inajumuisha %1$s ya salio la promosheni, si kwa utafutaji wa wavuti.</string>
     <string name="compute_redeem_balance_cap">Salio limefika kikomo, kwa hiyo salio zaidi haliwezi kuongezwa.</string>
@@ -3968,7 +3973,7 @@
     <string name="plans_error_expired">Muda wa kuingia umeisha. Unganisha tena.</string>
     <string name="plans_error_no_copy">Ni kifaa chenye kuingia huku pekee kinachoweza kukikomesha.</string>
     <string name="plans_error_not_ended">%1$s bado ina kuingia huku. Tenganisha tena.</string>
-    <string name="plans_error_stopped">Eneo hili salama limesimamishwa.</string>
+    <string name="plans_error_stopped">Enclave hii imesimamishwa.</string>
     <string name="plans_failed">Imeshindwa kusoma mipango yako.</string>
     <string name="plans_gateway_recorded">URnetwork huhifadhi nakala kamili iliyosimbwa ya maombi haya kwenye hazina yako mwenyewe.</string>
     <string name="plans_gateway_row">%1$s kwenye %2$s</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">Inaingia tena kwenye kifaa hiki…</string>
     <string name="sidecar_state_starting">Inaanza…</string>
     <string name="sidecar_state_store_failed">Baadhi ya vitu ambavyo kifaa hiki kilihifadhi haviwezi kusomwa. Inajaribu tena…</string>
+    <string name="sidecar_state_team_unpaid">Timu hii bado haijalipiwa. Ikishakuwa na mpango wa Team, unaweza kuweka kifaa hiki.</string>
     <string name="sidecar_state_unavailable">Haipatikani kwa sasa</string>
     <string name="sidecar_state_unenrolled">Haijawekwa kwenye kifaa hiki</string>
     <string name="sidecar_thread_link_denied">Kifaa hiki hakiruhusiwi kufungua vipindi kwenye %1$s.</string>

@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Al aprobar, este push se envía una vez al servidor de Git.</string>
     <string name="approval_note_does_push_again">Esta sesión ya pidió este mismo push antes.</string>
     <string name="approval_note_does_raise_budget">Después se podrá gastar hasta el nuevo presupuesto.</string>
+    <string name="approval_note_does_recover_ask">Alguien ha usado el código de recuperación de esta persona. Pregúntale por otra vía si ha sido ella.</string>
+    <string name="approval_note_does_recover_cosign">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, salvo que lo detenga un propietario u otro dispositivo de esta persona.</string>
+    <string name="approval_note_does_recover_from">El dispositivo podrá tener acceso a partir de: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Alguien ha usado tu código de recuperación. Si no has sido tú, hay que detener la recuperación antes de que el dispositivo tenga acceso.</string>
     <string name="approval_note_does_recover_owner">El dispositivo nuevo tendrá acceso tres días después de iniciarse la recuperación, salvo que la detenga un propietario u otro dispositivo de esta persona.</string>
     <string name="approval_note_does_recover_signed">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, salvo que lo detenga un propietario o un administrador.</string>
     <string name="approval_note_does_replace_commits">Este push reemplaza commits que el servidor de Git tiene ahora.</string>
@@ -617,7 +621,7 @@
     <string name="approval_word_chosen_for_you">elegido automáticamente</string>
     <string name="approval_word_conflict">Conflicto por resolver</string>
     <string name="approval_word_crosses">Un comando en ese dispositivo recibe el contenido de esta ejecución</string>
-    <string name="approval_word_draft_settings">Solo cambia la configuración de borradores. Tu horario se mantiene y no se ejecuta nada ahora.</string>
+    <string name="approval_word_draft_settings">Solo cambian los ajustes de los borradores. Tu horario se mantiene y no se ejecuta nada ahora.</string>
     <string name="approval_word_every_day">Todos los días</string>
     <string name="approval_word_everyone">Público</string>
     <string name="approval_word_feature">Idea</string>
@@ -720,7 +724,7 @@
     <string name="approvals_lasting_ask_access">%1$s pierde este acceso. Para recuperarlo, tendrá que pedírtelo.</string>
     <string name="approvals_lasting_ask_body">A partir de ahora, tu agente volverá a preguntarte. Lo que ya hizo queda como está.</string>
     <string name="approvals_lasting_ask_network">La otra red y la tuya ya no podrán conectarse de esta forma.</string>
-    <string name="approvals_lasting_cloud">También pueden usarlo los agentes de tus computadoras en la nube</string>
+    <string name="approvals_lasting_cloud">También pueden usarlo los agentes de tus ordenadores en la nube</string>
     <string name="approvals_lasting_cut">Tienes aprobaciones más antiguas que no se muestran aquí.</string>
     <string name="approvals_lasting_device">Retírala en otro de tus dispositivos. En este no se puede.</string>
     <string name="approvals_lasting_done">Retirada</string>
@@ -2222,6 +2226,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
+    <string name="compute_launch_no_room">Una red con el plan gratuito no puede alquilar con nosotros un ordenador en la nube, porque sus aprobaciones se quedan en tus propios dispositivos. Puedes configurar uno en tu propia cuenta de Google Cloud o AWS.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">Volviendo a iniciar sesión en este dispositivo…</string>
     <string name="sidecar_state_starting">Iniciando…</string>
     <string name="sidecar_state_store_failed">No se puede leer parte de lo que guardó este dispositivo. Reintentando…</string>
+    <string name="sidecar_state_team_unpaid">Este equipo aún no está pagado. Cuando tenga un plan Team, podrás configurar este dispositivo.</string>
     <string name="sidecar_state_unavailable">No disponible en este momento</string>
     <string name="sidecar_state_unenrolled">No configurado en este dispositivo</string>
     <string name="sidecar_thread_link_denied">Este dispositivo no puede abrir sesiones en %1$s.</string>

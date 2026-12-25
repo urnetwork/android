@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Ao aprovar, este push é enviado uma vez ao servidor Git.</string>
     <string name="approval_note_does_push_again">Esta sessão já pediu exatamente este push antes.</string>
     <string name="approval_note_does_raise_budget">Depois disto, é possível gastar até o novo orçamento.</string>
+    <string name="approval_note_does_recover_ask">Alguém usou o código de recuperação desta pessoa. Pergunte por outro meio se foi ela.</string>
+    <string name="approval_note_does_recover_cosign">O novo dispositivo passa a ter acesso quando passarem três dias e administradores suficientes tiverem assinado, a menos que um proprietário ou outro dispositivo desta pessoa o impeça.</string>
+    <string name="approval_note_does_recover_from">O dispositivo pode passar a ter acesso a partir de: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Alguém usou seu código de recuperação. Se não foi você, a recuperação precisa ser interrompida antes que o dispositivo tenha acesso.</string>
     <string name="approval_note_does_recover_owner">O novo dispositivo passa a ter acesso três dias após o início da recuperação, a menos que um proprietário ou outro dispositivo desta pessoa a interrompa.</string>
     <string name="approval_note_does_recover_signed">O novo dispositivo passa a ter acesso quando passarem três dias e administradores suficientes tiverem assinado, a menos que um proprietário ou administrador o impeça.</string>
     <string name="approval_note_does_replace_commits">Este push substitui commits que o servidor Git tem agora.</string>
@@ -2222,6 +2226,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nome do enclave</string>
     <string name="compute_launch_name_needed">Primeiro, dê um nome ao enclave.</string>
+    <string name="compute_launch_no_room">Uma rede no plano gratuito não pode alugar conosco um computador na nuvem, porque as aprovações dela ficam nos seus próprios dispositivos. Você pode configurar um na sua própria conta do Google Cloud ou da AWS.</string>
     <string name="compute_launch_no_sellers">Nenhum vendedor oferece esta máquina no momento.</string>
     <string name="compute_launch_price">Preço</string>
     <string name="compute_launch_read_first">Leia primeiro o texto acima.</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">Entrando novamente neste dispositivo…</string>
     <string name="sidecar_state_starting">Iniciando…</string>
     <string name="sidecar_state_store_failed">Não é possível ler parte do que este dispositivo salvou. Tentando novamente…</string>
+    <string name="sidecar_state_team_unpaid">Esta equipe ainda não foi paga. Assim que tiver um plano Team, você poderá configurar este dispositivo.</string>
     <string name="sidecar_state_unavailable">Indisponível no momento</string>
     <string name="sidecar_state_unenrolled">Não configurado neste dispositivo</string>
     <string name="sidecar_thread_link_denied">Este dispositivo não pode abrir sessões em %1$s.</string>

@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">En approuvant, ce push est envoyé une fois au serveur Git.</string>
     <string name="approval_note_does_push_again">Cette session a déjà demandé exactement ce push.</string>
     <string name="approval_note_does_raise_budget">Ensuite, il sera possible de dépenser jusqu’au nouveau budget.</string>
+    <string name="approval_note_does_recover_ask">Quelqu’un a utilisé le code de récupération de cette personne. Demandez-lui par un autre moyen si c’était bien elle.</string>
+    <string name="approval_note_does_recover_cosign">Le nouvel appareil aura accès une fois trois jours passés et assez de signatures d’administrateurs réunies, sauf si un propriétaire ou un autre appareil de cette personne l’arrête.</string>
+    <string name="approval_note_does_recover_from">L’appareil pourra avoir accès à partir de : %1$s.</string>
+    <string name="approval_note_does_recover_mine">Quelqu’un a utilisé votre code de récupération. Si ce n’était pas vous, il faut arrêter la récupération avant que l’appareil ait accès.</string>
     <string name="approval_note_does_recover_owner">Le nouvel appareil aura accès trois jours après le début de la récupération, sauf si un propriétaire ou un autre appareil de cette personne l’arrête.</string>
     <string name="approval_note_does_recover_signed">Le nouvel appareil aura accès une fois trois jours passés et assez de signatures d’administrateurs réunies, sauf si un propriétaire ou un administrateur l’arrête.</string>
     <string name="approval_note_does_replace_commits">Ce push remplace des commits que le serveur Git a actuellement.</string>
@@ -581,7 +585,7 @@
     <string name="approval_note_import_reads_all">Il peut lire vos fichiers, courriels, calendrier et historique. Il demande avant d’écrire ou d’envoyer.</string>
     <string name="approval_note_import_reads_repos">Il peut lire vos dépôts et votre historique. Il demande avant de lire vos courriels, votre calendrier, vos services ou vos fichiers privés, et avant d’écrire ou d’envoyer.</string>
     <string name="approval_note_indexer_reads_mail">Elle lira les courriels entrants de chaque membre, et chaque boîte à laquelle un membre lui donne accès.</string>
-    <string name="approval_note_instead_git_list">Un autre appareil peut l’approuver, ou ajoutez vous-même le dépôt dans Paramètres.</string>
+    <string name="approval_note_instead_git_list">Un autre appareil peut l’approuver, ou ajoutez vous-même le dépôt dans Réglages.</string>
     <string name="approval_note_link_host">Le nom d’hôte de ce lien n’est pas valide.</string>
     <string name="approval_note_link_unknown">Cet appareil ne peut pas savoir où mène ce lien.</string>
     <string name="approval_note_request_hidden">Les caractères invisibles de cette demande sont affichés sous forme de codes.</string>
@@ -617,7 +621,7 @@
     <string name="approval_word_chosen_for_you">choisi automatiquement</string>
     <string name="approval_word_conflict">Conflit à résoudre</string>
     <string name="approval_word_crosses">Une commande sur cet appareil reçoit le contenu de cette exécution</string>
-    <string name="approval_word_draft_settings">Seuls les paramètres des brouillons changent. Votre planning reste le même et rien ne se lance maintenant.</string>
+    <string name="approval_word_draft_settings">Seuls les réglages des brouillons changent. Votre planning reste le même et rien ne se lance maintenant.</string>
     <string name="approval_word_every_day">Tous les jours</string>
     <string name="approval_word_everyone">Public</string>
     <string name="approval_word_feature">Idée</string>
@@ -2222,6 +2226,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Nom de l’enclave</string>
     <string name="compute_launch_name_needed">Donnez d’abord un nom à l’enclave.</string>
+    <string name="compute_launch_no_room">Un réseau avec l’offre gratuite ne peut pas louer d’ordinateur cloud chez nous, car ses approbations restent sur vos propres appareils. Vous pouvez en configurer un dans votre propre compte Google Cloud ou AWS.</string>
     <string name="compute_launch_no_sellers">Aucun vendeur ne propose cette machine pour le moment.</string>
     <string name="compute_launch_price">Prix</string>
     <string name="compute_launch_read_first">Lisez d’abord le texte ci-dessus.</string>
@@ -3119,7 +3124,7 @@
     <string name="git_refused_off">Votre équipe a désactivé les serveurs Git en dehors d’URnetwork.</string>
     <string name="git_refused_own_connection">Seule la propre connexion de cet appareil atteint ce serveur. Ajoutez de nouveau le serveur pour l’autoriser.</string>
     <string name="git_refused_own_off">Votre équipe fait passer Git par sa propre sortie, qui ne peut pas atteindre ce serveur.</string>
-    <string name="git_refused_policy_unread">Cet appareil n’a pas encore lu les paramètres du réseau. Réessayez dans un instant.</string>
+    <string name="git_refused_policy_unread">Cet appareil n’a pas encore lu les réglages du réseau. Réessayez dans un instant.</string>
     <string name="git_refused_unavailable">Les serveurs Git en dehors d’URnetwork ne sont pas utilisables sur cet appareil.</string>
     <string name="git_refused_unreachable">Le serveur est injoignable.</string>
     <string name="git_refused_wrong_passphrase">Ce n’est pas la phrase secrète de la clé.</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">Reconnexion de cet appareil…</string>
     <string name="sidecar_state_starting">Démarrage…</string>
     <string name="sidecar_state_store_failed">Une partie de ce que cet appareil a enregistré est illisible. Nouvelle tentative…</string>
+    <string name="sidecar_state_team_unpaid">Cette équipe n’est pas encore payée. Dès qu’elle aura un forfait Team, vous pourrez configurer cet appareil.</string>
     <string name="sidecar_state_unavailable">Indisponible pour le moment</string>
     <string name="sidecar_state_unenrolled">Non configuré sur cet appareil</string>
     <string name="sidecar_thread_link_denied">Cet appareil n’est pas autorisé à ouvrir des sessions sur %1$s.</string>

@@ -493,13 +493,13 @@
     <string name="approval_note_check_calendar_shared">हो सकता है कि दूसरे लोग यह कैलेंडर देख सकें।</string>
     <string name="approval_note_check_continues">यह पहले के किसी रन को आगे बढ़ाता है।</string>
     <string name="approval_note_check_copied">हो सकता है कि इसका पता किसी और की लिखी सामग्री से कॉपी किया गया हो।</string>
-    <string name="approval_note_check_crosses">यह आपके निजी डेटा और किसी एनक्लेव के बीच कुछ भेजता है।</string>
+    <string name="approval_note_check_crosses">यह आपके निजी डेटा और किसी एन्क्लेव के बीच कुछ भेजता है।</string>
     <string name="approval_note_check_event_link">किसी इवेंट में संदिग्ध लिंक है।</string>
     <string name="approval_note_check_file">यह किसी फ़ाइल का नाम लेता है।</string>
     <string name="approval_note_check_hidden">इसमें ऐसे अक्षर हैं जो दिखाई नहीं देते।</string>
     <string name="approval_note_check_instructions">एजेंट ने जो पढ़ा, उसमें उसके लिए छिपे निर्देश हो सकते हैं।</string>
     <string name="approval_note_check_limit">स्वचालित स्वीकृतियों की सीमा अभी पूरी हो गई है।</string>
-    <string name="approval_note_check_member">यह किसी दूसरे सदस्य के एजेंट, एनक्लेव या इनबॉक्स तक पहुँचता है।</string>
+    <string name="approval_note_check_member">यह किसी दूसरे सदस्य के एजेंट, एन्क्लेव या इनबॉक्स तक पहुँचता है।</string>
     <string name="approval_note_check_new_destination">यह ऐसी जगह जाता है जिसका आपने पहले इस्तेमाल नहीं किया।</string>
     <string name="approval_note_check_not_acknowledged">स्वचालित स्वीकृतियाँ इस्तेमाल करने के लिए पहले सूचनाएँ में उनका पाठ पढ़कर पुष्टि करें।</string>
     <string name="approval_note_check_other">इसकी वजह ऐप का यह वर्शन नहीं दिखा सकता।</string>
@@ -507,7 +507,7 @@
     <string name="approval_note_check_people">यह दूसरे लोगों तक पहुँचता है।</string>
     <string name="approval_note_check_read_missing">इस डिवाइस पर अब वह सब नहीं है जो एजेंट ने पढ़ा था।</string>
     <string name="approval_note_check_secret">इसमें पासवर्ड, कुंजी या कोई और गोपनीय जानकारी हो सकती है।</string>
-    <string name="approval_note_check_session">यह ऐसा सेशन खोलता है जो बंद होने तक कमांड लेता रहता है।</string>
+    <string name="approval_note_check_session">यह ऐसा सत्र खोलता है जो बंद होने तक कमांड लेता रहता है।</string>
     <string name="approval_note_check_support_private">इससे निजी डेटा सहायता टीम को जाएगा।</string>
     <string name="approval_note_check_support_tee">आपके एजेंट सिर्फ़ निजी तौर पर काम करते हैं, लेकिन इसे सहायता टीम पढ़ेगी।</string>
     <string name="approval_note_check_unavailable">इस डिवाइस पर स्वचालित स्वीकृतियाँ फ़िलहाल काम नहीं कर रही हैं।</string>
@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">मंज़ूरी देने पर यह push एक बार Git सर्वर को भेजा जाता है।</string>
     <string name="approval_note_does_push_again">यह सत्र ठीक यही push पहले भी माँग चुका है।</string>
     <string name="approval_note_does_raise_budget">इसके बाद नए बजट तक खर्च किया जा सकता है।</string>
+    <string name="approval_note_does_recover_ask">किसी ने इस व्यक्ति के रिकवरी कोड का इस्तेमाल किया है। किसी दूसरे तरीके से उनसे पूछें कि क्या वह वही थे।</string>
+    <string name="approval_note_does_recover_cosign">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
+    <string name="approval_note_does_recover_from">डिवाइस को इस समय से एक्सेस मिल सकता है: %1$s।</string>
+    <string name="approval_note_does_recover_mine">किसी ने आपके रिकवरी कोड का इस्तेमाल किया है। अगर वह आप नहीं थे, तो डिवाइस को एक्सेस मिलने से पहले रिकवरी को रोकना होगा।</string>
     <string name="approval_note_does_recover_owner">रिकवरी शुरू होने के तीन दिन बाद नए डिवाइस को एक्सेस मिल जाता है, जब तक कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे न रोके।</string>
     <string name="approval_note_does_recover_signed">तीन दिन बीत जाने और पर्याप्त व्यवस्थापकों के हस्ताक्षर हो जाने पर नए डिवाइस को एक्सेस मिलता है, जब तक कोई मालिक या व्यवस्थापक इसे न रोके।</string>
     <string name="approval_note_does_replace_commits">यह push उन कमिट को बदल देता है जो अभी Git सर्वर पर हैं।</string>
@@ -576,8 +580,8 @@
     <string name="approval_note_holder_reads">इस मशीन को रखने वाला व्यक्ति ऐसा हमला करके आपके डिवाइस पर रखा सब कुछ पढ़ सकता है जिसे कोई भी जाँच पकड़ नहीं सकती।</string>
     <string name="approval_note_holder_reads_mail">मशीन रखने वाला व्यक्ति हर सदस्य के लिए इस पर आने वाले ईमेल पढ़ सकता है।</string>
     <string name="approval_note_host_international">इस होस्ट के नाम में विशेष अक्षर हैं। यहाँ इसे कोड के रूप में दिखाया गया है।</string>
-    <string name="approval_note_import_offline">यह अपने अलग एनक्लेव में, बिना इंटरनेट के चलता है।</string>
-    <string name="approval_note_import_online">यह अपने अलग एनक्लेव में चलता है और आपके दूसरे एनक्लेव की तरह आपके नेटवर्क का इंटरनेट इस्तेमाल करता है।</string>
+    <string name="approval_note_import_offline">यह अपने अलग एन्क्लेव में, बिना इंटरनेट के चलता है।</string>
+    <string name="approval_note_import_online">यह अपने अलग एन्क्लेव में चलता है और आपके दूसरे एन्क्लेव की तरह आपके नेटवर्क का इंटरनेट इस्तेमाल करता है।</string>
     <string name="approval_note_import_reads_all">यह आपकी फ़ाइलें, मेल, कैलेंडर और इतिहास पढ़ सकता है। लिखने या भेजने से पहले यह पूछता है।</string>
     <string name="approval_note_import_reads_repos">यह आपकी रिपॉज़िटरी और इतिहास पढ़ सकता है। आपका मेल, कैलेंडर, सेवाएँ या निजी फ़ाइलें पढ़ने से पहले और लिखने या भेजने से पहले यह पूछता है।</string>
     <string name="approval_note_indexer_reads_mail">यह हर सदस्य के आने वाले ईमेल और हर वह मेलबॉक्स पढ़ेगा जिसकी पहुँच कोई सदस्य देता है।</string>
@@ -714,7 +718,7 @@
     <string name="approval_word_wednesday">बुधवार</string>
     <string name="approval_word_yes">हाँ</string>
     <string name="approvals_failed">स्वीकृतियाँ लोड नहीं हो सकीं।</string>
-    <string name="approvals_lasting_admin">नेटवर्क का कोई एडमिन इसे वापस ले सकता है।</string>
+    <string name="approvals_lasting_admin">नेटवर्क का कोई व्यवस्थापक इसे वापस ले सकता है।</string>
     <string name="approvals_lasting_approver">जिसने इसे स्वीकृत किया, वही इसे वापस ले सकता है।</string>
     <string name="approvals_lasting_ask">यह स्वीकृति वापस लें?</string>
     <string name="approvals_lasting_ask_access">%1$s की यह पहुँच खत्म हो जाएगी। इसे फिर पाने के लिए उसे आपसे पूछना होगा।</string>
@@ -1051,7 +1055,7 @@
     <string name="bot_harness_strong">मज़बूत रनटाइम परिवेश</string>
     <string name="bot_harness_weak">कमज़ोर रनटाइम परिवेश</string>
     <string name="bot_harnesses_create">रिमोट हार्नेस बनाएं</string>
-    <string name="bot_harnesses_denied_feature">आपके नेटवर्क ने इसे बंद कर रखा है। मालिक या एडमिन इसे बदल सकते हैं।</string>
+    <string name="bot_harnesses_denied_feature">आपके नेटवर्क ने इसे बंद कर रखा है। मालिक या व्यवस्थापक इसे बदल सकते हैं।</string>
     <string name="bot_harnesses_denied_policy">यह आपके नेटवर्क में उपलब्ध नहीं है।</string>
     <string name="bot_harnesses_key_confirm">SSH कुंजी पंजीकृत करें</string>
     <string name="bot_harnesses_key_failed">SSH कुंजी पंजीकृत नहीं हुई। फिर से कोशिश करें।</string>
@@ -1402,7 +1406,7 @@
     <string name="bridge_no_endpoints">कोई एंडपॉइंट सूची में नहीं है</string>
     <string name="bridge_no_matching">कोई मेल खाता प्रकाशित एंडपॉइंट नहीं है।</string>
     <string name="bridge_not_live">यह सूची लाइव नहीं है</string>
-    <string name="bridge_not_live_admin">जब तक कोई मालिक या एडमिन डिवाइसों की सूचियाँ शेयर करने के लिए सहमत नहीं होता, बदलाव यहाँ नहीं दिखेंगे।</string>
+    <string name="bridge_not_live_admin">जब तक कोई मालिक या व्यवस्थापक डिवाइसों की सूचियाँ शेयर करने के लिए सहमत नहीं होता, बदलाव यहाँ नहीं दिखेंगे।</string>
     <string name="bridge_not_live_you">जब तक आप इस डिवाइस की सूची शेयर करने के लिए सहमत नहीं होते, बदलाव यहाँ नहीं दिखेंगे।</string>
     <string name="bridge_own_device">आपका दूसरा डिवाइस</string>
     <string name="bridge_own_only">यहाँ सिर्फ़ आपके अपने डिवाइस हैं।</string>
@@ -1765,8 +1769,8 @@
     <string name="burner_mail_turn_on_again">मेल फिर से चालू करें</string>
     <string name="burner_mail_turn_on_again_domains">अगर आपने %1$s के MX रिकॉर्ड हटाए थे, तो उन्हें अपने DNS प्रदाता के यहाँ वापस जोड़ें।</string>
     <string name="burner_mail_turn_on_again_note">नेटवर्क के पते फिर से मेल लेते हैं। जो डिवाइस इसे पाते थे, वे एक बार फिर अनुमति माँगते हैं। URnetwork के बाहर के पतों पर मेल एक दिन रुकता है।</string>
-    <string name="burner_mail_turned_off">मालिक या एडमिन ने इस नेटवर्क के लिए मेल बंद कर दिया है।</string>
-    <string name="burner_mail_turned_off_ask">मालिक या एडमिन इसे फिर से चालू कर सकते हैं।</string>
+    <string name="burner_mail_turned_off">मालिक या व्यवस्थापक ने इस नेटवर्क के लिए मेल बंद कर दिया है।</string>
+    <string name="burner_mail_turned_off_ask">मालिक या व्यवस्थापक इसे फिर से चालू कर सकते हैं।</string>
     <string name="burner_mark_spam">स्पैम चिह्नित करें</string>
     <string name="burner_mark_unread">अपठित चिह्नित करें</string>
     <string name="burner_maybe_sent">हो सकता है यह संदेश भेजा जा चुका हो। दोबारा भेजने से पहले “भेजे गए” में देखें।</string>
@@ -1907,7 +1911,7 @@
     <string name="burner_records_title">मेल रिकॉर्ड</string>
     <string name="burner_records_tls">TLS रिपोर्ट · एन्क्रिप्शन की समस्याएँ दिखाती हैं</string>
     <string name="burner_records_unfinished">%1$s पर मेल चालू करना शुरू हुआ था, लेकिन पूरा नहीं हुआ।</string>
-    <string name="burner_records_unfinished_elsewhere">उसी डिवाइस पर, या मालिक या एडमिन के डिवाइस पर, मेल फिर से चालू करें।</string>
+    <string name="burner_records_unfinished_elsewhere">उसी डिवाइस पर, या मालिक या व्यवस्थापक के डिवाइस पर, मेल फिर से चालू करें।</string>
     <string name="burner_records_unfinished_unnamed">दूसरे डिवाइस पर मेल चालू करना शुरू हुआ था, लेकिन पूरा नहीं हुआ।</string>
     <string name="burner_records_unsigned">पिछले 30 दिनों में %2$s से %1$s बिना हस्ताक्षर वाले ईमेल</string>
     <string name="burner_records_wait">रिकॉर्ड को हर जगह दिखने में एक घंटा लग सकता है।</string>
@@ -1948,10 +1952,10 @@
     <string name="burner_rule_unopened_lists">कभी न खोली गई सूचियों की सदस्यता रद्द करें</string>
     <string name="burner_rule_unopened_lists_line">वे सूचियाँ जिन्होंने %2$d दिनों में आपको कम से कम %1$d ईमेल भेजे और आपने एक भी नहीं खोला। एक दिन में ज़्यादा से ज़्यादा %3$d।</string>
     <string name="burner_rules">नियम</string>
-    <string name="burner_rules_ask_admin">इस नेटवर्क में अभी किसी का पता नहीं हो सकता। इस नेटवर्क के मालिक या एडमिन से पते चालू करने को कहें।</string>
+    <string name="burner_rules_ask_admin">इस नेटवर्क में अभी किसी का पता नहीं हो सकता। इस नेटवर्क के मालिक या व्यवस्थापक से पते चालू करने को कहें।</string>
     <string name="burner_rules_failed">पते चालू नहीं हो सके। फिर से कोशिश करें।</string>
     <string name="burner_rules_older_devices">URnetwork के पुराने वर्शन वाले डिवाइस अपडेट होने तक सिंक नहीं होंगे।</string>
-    <string name="burner_rules_policy">आपके नेटवर्क की नीति आपको कोई पता नहीं देती। मालिक या एडमिन इसे बदल सकते हैं।</string>
+    <string name="burner_rules_policy">आपके नेटवर्क की नीति आपको कोई पता नहीं देती। मालिक या व्यवस्थापक इसे बदल सकते हैं।</string>
     <string name="burner_rules_turn_on">इस नेटवर्क में अभी किसी का पता नहीं हो सकता। सभी के लिए पते एक बार चालू करें।</string>
     <string name="burner_rules_turn_on_button">पते चालू करें</string>
     <string name="burner_rules_wait">इस नेटवर्क में अभी किसी का पता नहीं हो सकता, क्योंकि URnetwork के सर्वर इसके लिए तैयार नहीं हैं। बाद में फिर कोशिश करें।</string>
@@ -2222,6 +2226,7 @@
     <string name="compute_launch_machine">मशीन</string>
     <string name="compute_launch_name">एन्क्लेव का नाम</string>
     <string name="compute_launch_name_needed">पहले एन्क्लेव को नाम दें।</string>
+    <string name="compute_launch_no_room">मुफ़्त प्लान वाला नेटवर्क हमसे क्लाउड कंप्यूटर किराए पर नहीं ले सकता, क्योंकि उसकी स्वीकृतियाँ आपके अपने डिवाइस पर रहती हैं। आप अपने Google Cloud या AWS खाते में एक सेट अप कर सकते हैं।</string>
     <string name="compute_launch_no_sellers">अभी कोई विक्रेता यह मशीन नहीं दे रहा है।</string>
     <string name="compute_launch_price">कीमत</string>
     <string name="compute_launch_read_first">पहले ऊपर का टेक्स्ट पढ़ें।</string>
@@ -2306,12 +2311,12 @@
     <string name="compute_redeem_redeemed_recently">इस नेटवर्क ने हाल ही में एक कोड रिडीम किया है। बाद में फिर कोशिश करें।</string>
     <string name="compute_redeemed">%1$s जोड़ा गया। यह %2$s को समाप्त होगा।</string>
     <string name="compute_refunded">%1$s रिफ़ंड के बाद</string>
-    <string name="compute_request_body">कंप्यूट का फ़ैसला आपके नेटवर्क के स्वामी और बिलिंग एडमिन करते हैं। उन्हें आपका नाम, इसकी ज़रूरत किसे है और प्लान दिखता है।</string>
+    <string name="compute_request_body">कंप्यूट का फ़ैसला आपके नेटवर्क के मालिक और बिलिंग व्यवस्थापक करते हैं। उन्हें आपका नाम, इसकी ज़रूरत किसे है और प्लान दिखता है।</string>
     <string name="compute_request_failed">अनुरोध नहीं भेजा गया। फिर कोशिश करें।</string>
     <string name="compute_request_from">%1$s ने %2$s माँगा है</string>
     <string name="compute_request_from_member">एक सदस्य ने %1$s माँगा है</string>
     <string name="compute_request_send">अनुरोध भेजें</string>
-    <string name="compute_request_sent">आपके नेटवर्क के स्वामियों और बिलिंग एडमिन को भेजा गया।</string>
+    <string name="compute_request_sent">आपके नेटवर्क के मालिकों और बिलिंग व्यवस्थापकों को भेजा गया।</string>
     <string name="compute_reserve_failed">बदलाव सेव नहीं हुआ। फिर से कोशिश करें।</string>
     <string name="compute_reserve_needs">अगले 30 दिनों के लिए %1$s और चाहिए।</string>
     <string name="compute_reserved">अलग रखा गया</string>
@@ -3216,7 +3221,7 @@
     <string name="go_app_new_full">आपके नेटवर्क का स्टोरेज भर गया है।</string>
     <string name="go_app_new_name">छोटा नाम रखें, जिसमें / \\ : @ न हों और शुरू में डॉट न हो।</string>
     <string name="go_app_new_offline">अभी आपके नेटवर्क के स्टोरेज तक नहीं पहुँचा जा सकता।</string>
-    <string name="go_app_new_team">आपकी टीम की पहली निजी रिपॉज़िटरी मालिक या एडमिन को बनानी होगी।</string>
+    <string name="go_app_new_team">आपकी टीम की पहली निजी रिपॉज़िटरी मालिक या व्यवस्थापक को बनानी होगी।</string>
     <string name="go_app_no_source">एक Go फ़ाइल और एक go.mod जोड़ें।</string>
     <string name="go_app_not_found">यहाँ कोई Go ऐप नहीं है। Go ऐप वह फ़ोल्डर है जिसमें go.mod फ़ाइल होती है।</string>
     <string name="go_app_nothing_allowed">आपने अभी कुछ भी अनुमति नहीं दी है। ज़रूरत होने पर यह पूछता है।</string>
@@ -3570,7 +3575,7 @@
     <string name="model_tier_light">हल्की निजता</string>
     <string name="model_tier_not_private">निजी नहीं</string>
     <string name="model_tiers_admin_off">%1$s ने इसे आपकी टीम के लिए बंद कर दिया है।</string>
-    <string name="model_tiers_admin_off_unnamed">किसी एडमिन ने इसे आपकी टीम के लिए बंद कर दिया है।</string>
+    <string name="model_tiers_admin_off_unnamed">किसी व्यवस्थापक ने इसे आपकी टीम के लिए बंद कर दिया है।</string>
     <string name="model_tiers_changed">यह पेज बदल गया है। इसे फिर से पढ़ें।</string>
     <string name="model_tiers_company_harness">आपका कनेक्ट किया हुआ %1$s</string>
     <string name="model_tiers_company_key">आपकी अपनी प्रोवाइडर कुंजियाँ</string>
@@ -4505,7 +4510,7 @@
     <string name="recovery_code_leave">इस कोड को चालू किए बिना छोड़ें?</string>
     <string name="recovery_code_leave_words">ये शब्द काम नहीं करेंगे।</string>
     <string name="recovery_code_length">रिकवरी कोड में 12 शब्द होते हैं।</string>
-    <string name="recovery_code_needs_admin">किसी दूसरे एडमिन को इस कोड को मंज़ूरी देनी होगी। तब तक यह चालू नहीं है।</string>
+    <string name="recovery_code_needs_admin">किसी दूसरे व्यवस्थापक को इस कोड को मंज़ूरी देनी होगी। तब तक यह चालू नहीं है।</string>
     <string name="recovery_code_not_active">यह कोड चालू नहीं है। नया कोड बनाएँ।</string>
     <string name="recovery_code_not_yours">यह आपका सक्रिय रिकवरी कोड नहीं है।</string>
     <string name="recovery_code_old_stays">आपका पुराना कोड चालू रहता है।</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">यह डिवाइस फिर से साइन इन हो रहा है…</string>
     <string name="sidecar_state_starting">शुरू हो रहा है…</string>
     <string name="sidecar_state_store_failed">इस डिवाइस ने जो सहेजा है उसका कुछ हिस्सा पढ़ा नहीं जा सकता। फिर से कोशिश की जा रही है…</string>
+    <string name="sidecar_state_team_unpaid">इस टीम का भुगतान अभी नहीं हुआ है। Team प्लान मिलने के बाद आप यह डिवाइस सेट अप कर सकते हैं।</string>
     <string name="sidecar_state_unavailable">अभी उपलब्ध नहीं है</string>
     <string name="sidecar_state_unenrolled">इस डिवाइस पर सेट अप नहीं है</string>
     <string name="sidecar_thread_link_denied">इस डिवाइस को %1$s पर सत्र खोलने की अनुमति नहीं है।</string>
@@ -5336,7 +5342,7 @@
     <string name="support_erase_done">#%1$s का आपका रिकॉर्ड मिट गया।</string>
     <string name="support_erase_failed">#%1$s का आपका रिकॉर्ड मिटाया नहीं जा सका।</string>
     <string name="support_erase_runs">#%1$s का आपका रिकॉर्ड मिटाया जा रहा है…</string>
-    <string name="support_erase_team">आपकी टीम के रिकॉर्ड में इसकी एक पंक्ति रहती है, जब तक कोई एडमिन उसे मिटा न दे।</string>
+    <string name="support_erase_team">आपकी टीम के रिकॉर्ड में इसकी एक पंक्ति रहती है, जब तक कोई व्यवस्थापक उसे मिटा न दे।</string>
     <string name="support_erase_text">सहायता ने #%1$s की अपनी कॉपी हटा दी। आपकी तिजोरी में आपका अपना रिकॉर्ड अब भी है। मिटाना वापस नहीं हो सकता।</string>
     <string name="support_erase_title">अपना रिकॉर्ड भी मिटाएँ?</string>
     <string name="support_exposed">उजागर हो सकता है</string>

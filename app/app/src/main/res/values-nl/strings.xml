@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Als je goedkeurt, wordt deze push één keer naar de Git-server gestuurd.</string>
     <string name="approval_note_does_push_again">Deze sessie heeft al eerder om precies deze push gevraagd.</string>
     <string name="approval_note_does_raise_budget">Daarna kan er tot het nieuwe budget worden uitgegeven.</string>
+    <string name="approval_note_does_recover_ask">Iemand heeft de herstelcode van deze persoon gebruikt. Vraag op een andere manier na of die persoon het zelf was.</string>
+    <string name="approval_note_does_recover_cosign">Het nieuwe apparaat krijgt toegang zodra er drie dagen voorbij zijn en genoeg beheerders hebben ondertekend, tenzij een eigenaar of een ander apparaat van deze persoon het stopt.</string>
+    <string name="approval_note_does_recover_from">Het apparaat kan toegang krijgen vanaf %1$s.</string>
+    <string name="approval_note_does_recover_mine">Iemand heeft je herstelcode gebruikt. Was jij het niet, dan moet het herstel worden gestopt voordat het apparaat toegang krijgt.</string>
     <string name="approval_note_does_recover_owner">Het nieuwe apparaat krijgt drie dagen na de start van het herstel toegang, tenzij een eigenaar of een ander apparaat van deze persoon het stopt.</string>
     <string name="approval_note_does_recover_signed">Het nieuwe apparaat krijgt toegang zodra er drie dagen voorbij zijn en genoeg beheerders hebben ondertekend, tenzij een eigenaar of beheerder het stopt.</string>
     <string name="approval_note_does_replace_commits">Deze push vervangt commits die de Git-server nu heeft.</string>
@@ -2222,6 +2226,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Naam van de enclave</string>
     <string name="compute_launch_name_needed">Geef de enclave eerst een naam.</string>
+    <string name="compute_launch_no_room">Een netwerk met het gratis abonnement kan bij ons geen cloudcomputer huren, omdat de goedkeuringen ervan op je eigen apparaten blijven. Je kunt er een instellen in je eigen Google Cloud- of AWS-account.</string>
     <string name="compute_launch_no_sellers">Geen verkoper biedt deze machine nu aan.</string>
     <string name="compute_launch_price">Prijs</string>
     <string name="compute_launch_read_first">Lees eerst de tekst hierboven.</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">Dit apparaat wordt opnieuw aangemeld…</string>
     <string name="sidecar_state_starting">Bezig met starten…</string>
     <string name="sidecar_state_store_failed">Een deel van wat dit apparaat heeft opgeslagen, kan niet worden gelezen. Opnieuw proberen…</string>
+    <string name="sidecar_state_team_unpaid">Dit team is nog niet betaald. Zodra het een Team-abonnement heeft, kun je dit apparaat instellen.</string>
     <string name="sidecar_state_unavailable">Momenteel niet beschikbaar</string>
     <string name="sidecar_state_unenrolled">Niet ingesteld op dit apparaat</string>
     <string name="sidecar_thread_link_denied">Dit apparaat mag geen sessies openen op %1$s.</string>

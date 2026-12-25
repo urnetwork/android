@@ -545,6 +545,10 @@
     <string name="approval_note_does_push">Al aprobar, este push se envía una vez al servidor de Git.</string>
     <string name="approval_note_does_push_again">Esta sesión ya pidió este mismo push antes.</string>
     <string name="approval_note_does_raise_budget">Después se podrá gastar hasta el nuevo presupuesto.</string>
+    <string name="approval_note_does_recover_ask">Alguien usó el código de recuperación de esta persona. Pregúntale por otra vía si fue ella.</string>
+    <string name="approval_note_does_recover_cosign">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, a menos que lo detenga un propietario u otro dispositivo de esta persona.</string>
+    <string name="approval_note_does_recover_from">El dispositivo podrá tener acceso a partir de: %1$s.</string>
+    <string name="approval_note_does_recover_mine">Alguien usó tu código de recuperación. Si no fuiste tú, hay que detener la recuperación antes de que el dispositivo tenga acceso.</string>
     <string name="approval_note_does_recover_owner">El dispositivo nuevo tendrá acceso tres días después de iniciarse la recuperación, a menos que la detenga un propietario u otro dispositivo de esta persona.</string>
     <string name="approval_note_does_recover_signed">El dispositivo nuevo tendrá acceso cuando pasen tres días y hayan firmado suficientes administradores, a menos que lo detenga un propietario o un administrador.</string>
     <string name="approval_note_does_replace_commits">Este push reemplaza commits que el servidor de Git tiene ahora.</string>
@@ -2222,6 +2226,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
+    <string name="compute_launch_no_room">Una red con el plan gratuito no puede rentar con nosotros una computadora en la nube, porque sus aprobaciones se quedan en tus propios dispositivos. Puedes configurar una en tu propia cuenta de Google Cloud o AWS.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>
@@ -4814,6 +4819,7 @@
     <string name="sidecar_state_signing_in_again">Volviendo a iniciar sesión en este dispositivo…</string>
     <string name="sidecar_state_starting">Iniciando…</string>
     <string name="sidecar_state_store_failed">No se puede leer parte de lo que guardó este dispositivo. Reintentando…</string>
+    <string name="sidecar_state_team_unpaid">Este equipo aún no está pagado. Cuando tenga un plan Team, podrás configurar este dispositivo.</string>
     <string name="sidecar_state_unavailable">No disponible en este momento</string>
     <string name="sidecar_state_unenrolled">No configurado en este dispositivo</string>
     <string name="sidecar_thread_link_denied">Este dispositivo no puede abrir sesiones en %1$s.</string>
@@ -5397,7 +5403,7 @@
     <string name="sync_device_location_with_oldest_provider">Sincronizar la ubicación del dispositivo con el proveedor conectado desde hace más tiempo</string>
     <string name="sync_device_location_with_provider">Sincronizar la ubicación del dispositivo con el proveedor</string>
     <string name="take_back_admitted">Otro dispositivo ya aprobó este, así que ya no puedes volver.</string>
-    <string name="take_back_machines">Este dispositivo tiene ordenadores en la nube o servidores. Quítalos primero y vuelve a intentarlo.</string>
+    <string name="take_back_machines">Este dispositivo tiene computadoras en la nube o servidores. Quítalos primero y vuelve a intentarlo.</string>
     <string name="take_back_opens">Después, el dispositivo anterior vuelve a abrirse aquí, con lo que tenía.</string>
     <string name="take_back_revoked">El dispositivo anterior se quitó de tu red, así que no puede volver.</string>
     <string name="take_back_shared">Otros usan el almacenamiento de este dispositivo. Quita primero sus dispositivos y vuelve a intentarlo.</string>
