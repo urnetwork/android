@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">ทุกแพ็กเกจรวมการกำหนดเส้นทาง IP, TLS edge, โดเมนกำหนดเอง อีเมล และสภาพแวดล้อมที่เชื่อมต่อ</string>
     <string name="compute_tier_suggest">เปิดอีเมลตลอดเวลาและใช้โมเดลที่ใหญ่ขึ้น</string>
     <string name="compute_tier_switch">เมื่อเปลี่ยน การเขียน %1$s โทเค็นมีค่าใช้จ่าย %2$s การอ่านแคชปัจจุบันมีค่าใช้จ่าย %3$s แคชแล้ว · %4$s</string>
-    <string name="compute_tier_team">Team ใช้ยอดคงเหลือร่วมกันสำหรับอีเมล พื้นที่เก็บข้อมูล และการค้นหา โดยจ่ายตามการใช้งาน</string>
+    <string name="compute_tier_team">Team ใช้ยอดคงเหลือร่วมกันสำหรับอีเมล การค้นหา และพื้นที่เก็บข้อมูลส่วนที่เกินจากที่รวมอยู่ โดยจ่ายตามการใช้งาน</string>
     <string name="compute_tier_why">โมเดลระยะไกลและเอนเคลฟอีเมลต้องใช้ทรัพยากรประมวลผล</string>
     <string name="compute_window_all">ทั้งหมด</string>
     <string name="compute_window_days">%1$s – %2$s ตามวัน UTC</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">%1$s ของคุณเอง</string>
     <string name="model_tiers_company_own_device">โมเดลในเครื่อง</string>
     <string name="model_tiers_company_plan">แพ็กเกจ %1$s ของคุณ</string>
-    <string name="model_tiers_company_region">%1$s ปิดอยู่ในเขต EEA และสหราชอาณาจักร เพราะเราไม่รู้ว่าใครเป็นเจ้าของเครื่อง เจ้าของเครือข่ายของคุณอนุญาตได้</string>
+    <string name="model_tiers_company_region">%1$s ยังใช้กับเครือข่ายของคุณไม่ได้ เพราะเราไม่รู้ว่าใครเป็นเจ้าของเครื่อง เจ้าของเครือข่ายของคุณอนุญาตได้</string>
     <string name="model_tiers_company_search">การค้นหาเว็บโดย %1$s</string>
     <string name="model_tiers_enclave_off">ระดับความเป็นส่วนตัวของเอนเคลฟนี้ปิดอยู่ จึงไม่ได้รับงานใหม่</string>
     <string name="model_tiers_last">ต้องเปิดไว้อย่างน้อยหนึ่งระดับ</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">ประหยัด %1$d%%</string>
     <string name="plan_simultaneous">กำลังทำงานพร้อมกัน %1$d รายการ</string>
     <string name="plan_steer">ให้คำแนะนำ</string>
+    <string name="plan_storage_beyond">ส่วนที่เกินจากนั้นจ่ายจากเครดิตประมวลผล</string>
+    <string name="plan_storage_included">พื้นที่เก็บข้อมูล %1$s กับ URnetwork</string>
+    <string name="plan_storage_pro">พื้นที่เก็บข้อมูล %1$s กับ URnetwork เมื่อคุณย้ายของคุณไปที่นั่น ในอุปกรณ์ของคุณเองใช้ได้ฟรีและไม่จำกัด</string>
+    <string name="plan_storage_seat">พื้นที่เก็บข้อมูล %1$s กับ URnetwork ต่อที่นั่ง ใช้ร่วมกันทั้งทีม</string>
     <string name="plan_terms_first_year_price">%1$s สำหรับปีแรก จากนั้น %2$s/ปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_terms_yearly_billed_today">เรียกเก็บ %1$s วันนี้ จากนั้นทุกปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_unanswered">ยังไม่ได้ตอบ</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">โปรแกรมที่ใช้ไคลเอนต์นี้จะหยุดทำงานกับทีมนี้</string>
     <string name="team_oauth_clients">ไคลเอนต์ OAuth</string>
     <string name="team_one_owner_advice">ทีมนี้มีเจ้าของเพียงคนเดียว หากเจ้าของทำอุปกรณ์หายและไม่มีคีย์กู้คืน จะไม่มีใครตั้งเจ้าของคนใหม่ได้ ตั้งคนที่สองเป็นเจ้าของด้วย</string>
+    <string name="team_own_keys">คีย์ผู้ให้บริการของสมาชิกเอง</string>
+    <string name="team_own_keys_about">สมาชิกใช้เอเจนต์ด้วยคีย์จากบัญชีของตัวเองที่ผู้ให้บริการได้ ผู้ให้บริการจะเรียกเก็บเงินจากสมาชิก ไม่ใช่จากทีม</string>
+    <string name="team_own_keys_elsewhere">ผู้ดูแลเปลี่ยนการตั้งค่านี้ได้บนอุปกรณ์เครื่องอื่น</string>
+    <string name="team_own_keys_off_effect">เอเจนต์ที่ทำงานด้วยคีย์ของสมาชิกจะหยุดก่อนส่งคำขอถัดไปไปยังโมเดล สมาชิกยังมีคีย์ของตัวเองและใช้ได้อีกเมื่อคุณเปิดการตั้งค่านี้</string>
+    <string name="team_own_keys_off_title">ไม่ให้สมาชิกใช้คีย์ของตัวเองอีกไหม</string>
+    <string name="team_own_keys_some">กฎของทีมคุณอนุญาตเฉพาะคีย์ของผู้ให้บริการบางรายเท่านั้น</string>
+    <string name="team_own_keys_who">เจ้าของ ผู้ดูแล หรือผู้ดูแลเครือข่ายเปลี่ยนการตั้งค่านี้ได้</string>
     <string name="team_own_role_addresses">ที่สำหรับอุปกรณ์ %1$s เครื่อง</string>
     <string name="team_own_role_addresses_about">อุปกรณ์ในบทบาทนี้จะได้ที่อยู่จากช่วงนี้ ที่อยู่ไม่ได้พิสูจน์บทบาทและไม่ได้ให้สิทธิ์เข้าถึง</string>
     <string name="team_own_role_devices">สำหรับอุปกรณ์</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">ลดที่นั่ง</string>
     <string name="team_seats_renewal">ตั้งแต่ %1$s จะเรียกเก็บพร้อมแพ็กเกจ</string>
     <string name="team_seats_stay">ที่นั่งที่ลดยังใช้ได้ถึง %1$s ไม่มีการคืนเงิน</string>
+    <string name="team_seats_storage_less">ตั้งแต่ %1$s แผนรวมพื้นที่เก็บข้อมูล %2$s หากเก็บไว้มากกว่านั้น ส่วนที่เหลือจ่ายจากเครดิตประมวลผล หากไม่มีเครดิต จะไม่รับอีเมลและไฟล์ใหม่</string>
     <string name="team_seats_title">ที่นั่ง</string>
     <string name="team_seats_too_few">จำนวนที่นั่งขั้นต่ำ: %1$d</string>
     <string name="team_seats_too_many">แพ็กเกจหนึ่งมีที่นั่งมากขนาดนั้นไม่ได้</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">คุณลงนามแล้ว จะมีผลเมื่อผู้ดูแลระบบคนอื่นลงนามครบตามจำนวน</string>
     <string name="team_standing">เครือข่ายนี้เป็นทีมแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อดูสมาชิกและการตั้งค่า</string>
     <string name="team_storage_first">ทีมเก็บการตั้งค่า อีเมล เซสชัน และไฟล์ไว้กับ URnetwork ตอนนี้ของคุณอยู่ในอุปกรณ์ของคุณเอง การตั้งค่าของคุณจะย้ายก่อน และคุณไม่ต้องจ่ายอะไรจนกว่าจะย้ายไปถึง</string>
+    <string name="team_storage_included">พื้นที่เก็บข้อมูลที่รวมอยู่: %1$s</string>
     <string name="team_switch_effect">การดำเนินการนี้จะลงชื่อคุณออกจาก %1$s บนอุปกรณ์นี้ คุณสลับกลับได้</string>
     <string name="team_sync">การซิงค์ไดเรกทอรี</string>
     <string name="team_sync_new_token">สร้างโทเค็นใหม่</string>

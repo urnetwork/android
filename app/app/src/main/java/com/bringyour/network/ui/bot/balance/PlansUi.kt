@@ -87,6 +87,8 @@ internal data class PlanRow(
     val storePrice: String = "",
     // a Sdk.SidecarComputePrice* value: there is a price for a month, none since it is free, or none that was said
     val priceState: String = Sdk.SidecarComputePriceMonth,
+    // the storage with URnetwork that it includes, a Team's for each seat; 0 for none, or none that was said
+    val storageByteCount: Long = 0,
 )
 
 @Immutable
@@ -360,6 +362,7 @@ private fun planRows(rows: SidecarComputePlanRowList): List<PlanRow> = List(rows
     PlanRow(
         plan = row.plan, name = row.name, compute = row.compute, monthNanoUsd = row.monthNanoUsd, credits = row.computeCredits,
         current = row.current, chosen = row.chosen, reason = row.reason, storePrice = row.storePrice, priceState = row.priceState,
+        storageByteCount = row.storageByteCount,
     )
 }
 

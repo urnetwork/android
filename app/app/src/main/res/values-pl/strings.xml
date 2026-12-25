@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">Każdy plan obejmuje routing IP, brzeg TLS, własne domeny, pocztę i połączone środowiska.</string>
     <string name="compute_tier_suggest">Korzystaj z poczty przez całą dobę i używaj większych modeli</string>
     <string name="compute_tier_switch">Zmiana zapisze %1$s tokenów za %2$s. Odczyt bieżącej pamięci podręcznej kosztuje %3$s. Dotąd w pamięci · %4$s</string>
-    <string name="compute_tier_team">Team dzieli środki na pocztę, pliki i wyszukiwanie i płaci za użycie.</string>
+    <string name="compute_tier_team">Team dzieli środki na pocztę, wyszukiwanie i miejsce na dane ponad to, co w planie, i płaci za użycie.</string>
     <string name="compute_tier_why">Zdalne modele i enklawa pocztowa wymagają mocy obliczeniowej.</string>
     <string name="compute_window_all">Od początku</string>
     <string name="compute_window_days">%1$s – %2$s, dni UTC</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Twój własny %1$s</string>
     <string name="model_tiers_company_own_device">Modele lokalne</string>
     <string name="model_tiers_company_plan">Twój plan %1$s</string>
-    <string name="model_tiers_company_region">%1$s jest wyłączone w EOG i Wielkiej Brytanii, bo nie wiemy, do kogo należą te maszyny. Może na to zezwolić właściciel Twojej sieci.</string>
+    <string name="model_tiers_company_region">%1$s nie jest jeszcze dostępne dla Twojej sieci, bo nie wiemy, do kogo należą te maszyny. Może na to zezwolić właściciel Twojej sieci.</string>
     <string name="model_tiers_company_search">Wyszukiwanie w internecie przez %1$s</string>
     <string name="model_tiers_enclave_off">Jej poziom prywatności jest wyłączony, więc nie dostaje nowej pracy.</string>
     <string name="model_tiers_last">Co najmniej jeden pozostaje włączony.</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">Oszczędź %1$d%%</string>
     <string name="plan_simultaneous">Równocześnie w toku %1$d</string>
     <string name="plan_steer">Pokieruj</string>
+    <string name="plan_storage_beyond">To, co ponad to, opłacane jest z kredytów obliczeniowych.</string>
+    <string name="plan_storage_included">%1$s miejsca na dane w URnetwork</string>
+    <string name="plan_storage_pro">%1$s miejsca na dane w URnetwork, gdy przeniesiesz tam swoje dane. Na twoich własnych urządzeniach jest bezpłatne i bez limitu.</string>
+    <string name="plan_storage_seat">%1$s miejsca na dane w URnetwork na każde miejsce, wspólne dla zespołu</string>
     <string name="plan_terms_first_year_price">%1$s za pierwszy rok, potem %2$s/rok. Anuluj w dowolnym momencie.</string>
     <string name="plan_terms_yearly_billed_today">%1$s płatne dziś, potem co roku. Anuluj w dowolnym momencie.</string>
     <string name="plan_unanswered">Bez odpowiedzi</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Programy, które go używają, przestaną działać z tym zespołem.</string>
     <string name="team_oauth_clients">Klienci OAuth</string>
     <string name="team_one_owner_advice">Ten zespół ma tylko jednego właściciela. Jeśli straci on swoje urządzenia i nie ma klucza odzyskiwania, nikt nie wyznaczy nowego. Nadaj rolę właściciela jeszcze jednej osobie.</string>
+    <string name="team_own_keys">Własne klucze dostawców członków</string>
+    <string name="team_own_keys_about">Członkowie mogą uruchamiać agentów z kluczem z własnego konta u dostawcy. Dostawca obciąża wtedy ich, a nie zespół.</string>
+    <string name="team_own_keys_elsewhere">Administrator może to zmienić na innym urządzeniu.</string>
+    <string name="team_own_keys_off_effect">Agent działający na kluczu członka zatrzyma się przed następnym zapytaniem do modelu. Członkowie zachowują klucze i mogą ich znów używać, gdy to włączysz.</string>
+    <string name="team_own_keys_off_title">Zabronić członkom używania własnych kluczy?</string>
+    <string name="team_own_keys_some">Reguły Twojego zespołu zezwalają tylko na klucze niektórych dostawców.</string>
+    <string name="team_own_keys_who">Może to zmienić właściciel, administrator lub administrator sieci.</string>
     <string name="team_own_role_addresses">Miejsce na urządzenia: %1$s</string>
     <string name="team_own_role_addresses_about">Urządzenia z tą rolą dostają adres z tego zakresu. Nie potwierdza on roli i nie daje dostępu.</string>
     <string name="team_own_role_devices">Dla urządzeń</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">Usuń miejsca</string>
     <string name="team_seats_renewal">Od %1$s są rozliczane razem z planem.</string>
     <string name="team_seats_stay">Usunięte miejsca zostają do %1$s. Nic nie jest zwracane.</string>
+    <string name="team_seats_storage_less">Od %1$s plan obejmuje %2$s miejsca na dane. Jeśli zapisano więcej, reszta jest opłacana z kredytów obliczeniowych. Bez kredytów nowa poczta i pliki nie są przyjmowane.</string>
     <string name="team_seats_title">Miejsca</string>
     <string name="team_seats_too_few">Najmniejsza potrzebna liczba miejsc: %1$d</string>
     <string name="team_seats_too_many">Plan nie może mieć tylu miejsc.</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">Podpisano. Zmiana zadziała, gdy podpisze też wystarczająco wielu innych administratorów.</string>
     <string name="team_standing">Ta sieć jest teraz zespołem. Zaloguj się ponownie, aby zobaczyć jej osoby i ustawienia.</string>
     <string name="team_storage_first">Zespół ma swoje ustawienia, pocztę, sesje i pliki w URnetwork. Twoje są teraz na twoich własnych urządzeniach. Najpierw zostaną przeniesione twoje ustawienia i dopóki nie dotrą, nic nie płacisz.</string>
+    <string name="team_storage_included">Miejsce na dane w planie: %1$s</string>
     <string name="team_switch_effect">Spowoduje to wylogowanie z sieci %1$s na tym urządzeniu. Możesz przełączyć się z powrotem.</string>
     <string name="team_sync">Synchronizacja katalogu</string>
     <string name="team_sync_new_token">Utwórz nowy token</string>

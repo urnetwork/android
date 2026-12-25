@@ -35,6 +35,18 @@ class PlanWordsTest {
         assertEquals(R.string.plan_own_storage, planErrorWords(Sdk.SidecarComputeErrorOwnStorage, 0))
     }
 
+    /** Pro's own storage counts once it was moved, and a Team's is for each seat. Nothing is said of a plan without any. */
+    @Test
+    fun aPlansStorageIsSaidAsThatPlanHasIt() {
+        val row = PlanRow("mini", "Compute Mini", compute = true, monthNanoUsd = 0, credits = 0, storageByteCount = 10_000_000_000)
+        val other = row.copy(compute = false)
+        assertEquals(R.string.plan_storage_included, planStorageOf(row))
+        assertEquals(R.string.plan_storage_pro, planStorageOf(other.copy(plan = "network_pro")))
+        assertEquals(R.string.plan_storage_seat, planStorageOf(other.copy(plan = "team")))
+        assertEquals(0, planStorageOf(row.copy(storageByteCount = 0)))
+        assertEquals(0, planStorageOf(other.copy(plan = "community")))
+    }
+
     @Test
     fun theIndexersOfferSaysIncludedInComputeMiniOnlyToANetworkOnIt() {
         assertEquals(R.string.compute_tier_indexer, enclaveOfferWords("mini", indexer = true))

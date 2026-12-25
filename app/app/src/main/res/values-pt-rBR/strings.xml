@@ -2355,7 +2355,7 @@
     <string name="compute_tier_shared">Todos os planos incluem encaminhamento IP, terminação TLS, domínios próprios, e-mail e ambientes ligados.</string>
     <string name="compute_tier_suggest">Manter o e-mail ativo 24 horas por dia e usar modelos maiores</string>
     <string name="compute_tier_switch">A mudança escreve %1$s tokens por %2$s. Ler o cache atual custa %3$s. Em cache até agora · %4$s</string>
-    <string name="compute_tier_team">O Team partilha saldo para e-mail, armazenamento e pesquisa e paga por uso.</string>
+    <string name="compute_tier_team">O Team compartilha saldo para e-mail, pesquisa e armazenamento além do incluído, e paga por uso.</string>
     <string name="compute_tier_why">Os modelos remotos e o enclave de e-mail precisam de computação.</string>
     <string name="compute_window_all">Desde o início</string>
     <string name="compute_window_days">%1$s – %2$s, dias UTC</string>
@@ -3560,7 +3560,7 @@
     <string name="model_tiers_company_own_cloud">Seu próprio %1$s</string>
     <string name="model_tiers_company_own_device">Modelos locais</string>
     <string name="model_tiers_company_plan">Seu plano %1$s</string>
-    <string name="model_tiers_company_region">%1$s está desativado no EEE e no Reino Unido, porque não sabemos de quem são as máquinas. O proprietário da sua rede pode permitir.</string>
+    <string name="model_tiers_company_region">%1$s ainda não está disponível para a sua rede, porque não sabemos de quem são as máquinas. O proprietário da sua rede pode permitir.</string>
     <string name="model_tiers_company_search">Pesquisa na web por %1$s</string>
     <string name="model_tiers_enclave_off">O nível de privacidade está desativado, por isso não recebe trabalho novo.</string>
     <string name="model_tiers_last">Pelo menos um fica ativado.</string>
@@ -3925,6 +3925,10 @@
     <string name="plan_save_percent">Economize %1$d%%</string>
     <string name="plan_simultaneous">%1$d em execução ao mesmo tempo</string>
     <string name="plan_steer">Orientar</string>
+    <string name="plan_storage_beyond">O que passar disso é pago com créditos de computação.</string>
+    <string name="plan_storage_included">%1$s de armazenamento na URnetwork</string>
+    <string name="plan_storage_pro">%1$s de armazenamento na URnetwork, depois que você mover o seu para lá. Nos seus próprios dispositivos ele é gratuito e não tem limite.</string>
+    <string name="plan_storage_seat">%1$s de armazenamento na URnetwork para cada lugar, compartilhado pela equipe</string>
     <string name="plan_terms_first_year_price">%1$s no primeiro ano, depois %2$s/ano. Cancele quando quiser.</string>
     <string name="plan_terms_yearly_billed_today">%1$s cobrados hoje, depois todo ano. Cancele quando quiser.</string>
     <string name="plan_unanswered">Sem resposta</string>
@@ -5457,6 +5461,13 @@
     <string name="team_oauth_client_end_effect">Os programas que o usam param de funcionar com esta equipe.</string>
     <string name="team_oauth_clients">Clientes OAuth</string>
     <string name="team_one_owner_advice">Esta equipe tem apenas um proprietário. Se ele perder os dispositivos e não tiver uma chave de recuperação, ninguém poderá nomear outro. Torne também uma segunda pessoa proprietária.</string>
+    <string name="team_own_keys">Chaves de provedor próprias dos membros</string>
+    <string name="team_own_keys_about">Os membros podem usar agentes com uma chave da própria conta em um provedor. Nesse caso, o provedor cobra deles, não da equipe.</string>
+    <string name="team_own_keys_elsewhere">Um administrador pode mudar isso em outro dispositivo.</string>
+    <string name="team_own_keys_off_effect">Um agente que usa a chave de um membro para antes da próxima solicitação a um modelo. Os membros continuam com suas chaves e podem usá-las de novo quando você ativar esta opção.</string>
+    <string name="team_own_keys_off_title">Impedir que os membros usem as próprias chaves?</string>
+    <string name="team_own_keys_some">As regras da sua equipe só permitem chaves de alguns provedores.</string>
+    <string name="team_own_keys_who">Um proprietário, administrador ou administrador de rede pode mudar isso.</string>
     <string name="team_own_role_addresses">Espaço para %1$s dispositivos</string>
     <string name="team_own_role_addresses_about">Os dispositivos desta função recebem um endereço deste intervalo. Ele não prova a função e não dá acesso.</string>
     <string name="team_own_role_devices">Para dispositivos</string>
@@ -5783,6 +5794,7 @@
     <string name="team_seats_remove">Remover lugares</string>
     <string name="team_seats_renewal">A partir de %1$s, eles são cobrados com o plano.</string>
     <string name="team_seats_stay">Os lugares removidos ficam até %1$s. Nada é reembolsado.</string>
+    <string name="team_seats_storage_less">A partir de %1$s, estão incluídos %2$s de armazenamento. Se houver mais guardado, o resto é pago com créditos de computação. Sem créditos, novos e-mails e arquivos não são aceitos.</string>
     <string name="team_seats_title">Lugares</string>
     <string name="team_seats_too_few">Mínimo de lugares necessário: %1$d</string>
     <string name="team_seats_too_many">Um plano não pode ter tantos lugares.</string>
@@ -5802,6 +5814,7 @@
     <string name="team_sign_waits">Você assinou. Passa a valer quando outros administradores suficientes também assinarem.</string>
     <string name="team_standing">Esta rede agora é uma equipe. Entre novamente para ver as pessoas e as configurações.</string>
     <string name="team_storage_first">Uma equipe tem suas configurações, e-mails, sessões e arquivos na URnetwork. Os seus estão agora nos seus próprios dispositivos. Primeiro são movidas as suas configurações, e você não paga nada antes que elas cheguem.</string>
+    <string name="team_storage_included">Armazenamento incluído: %1$s</string>
     <string name="team_switch_effect">Isso encerra sua sessão em %1$s neste dispositivo. Você pode voltar depois.</string>
     <string name="team_sync">Sincronização do diretório</string>
     <string name="team_sync_new_token">Criar um novo token</string>
