@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">لا ترى الأجهزة الأخرى هذه المنافذ حتى تؤكدها.</string>
     <string name="bridge_destination">الوجهة</string>
     <string name="bridge_device_suspended">الجهاز معلّق</string>
+    <string name="bridge_enclave">بيئة معزولة</string>
+    <string name="bridge_enclave_balance">لن يكفي رصيدك يومًا كاملًا مع بيئة معزولة أخرى. أضف رصيدًا أو اختر جهازًا أصغر.</string>
+    <string name="bridge_enclave_disclosure">تغيّر ما يقوله البائع عن بياناتك. اقرأه قبل إنشاء البيئة المعزولة.</string>
+    <string name="bridge_enclave_failed">فشلت</string>
+    <string name="bridge_enclave_month">يُحجز %1$s للشهر</string>
+    <string name="bridge_enclave_no_machine">هذا الجهاز غير متوفر لدى البائع الآن. اختر جهازًا آخر.</string>
+    <string name="bridge_enclave_price">ارتفع السعر. راجعه قبل إنشاء البيئة المعزولة.</string>
+    <string name="bridge_enclave_running">تعمل</string>
+    <string name="bridge_enclave_seller">البائع</string>
+    <string name="bridge_enclave_stop">إيقاف</string>
+    <string name="bridge_enclave_stop_body">يضيع العمل الذي لم يدفعه وكلاؤك إلى مستودع.</string>
+    <string name="bridge_enclave_stop_title">هل تريد إيقاف هذه البيئة المعزولة؟</string>
+    <string name="bridge_enclave_stopped">متوقفة</string>
+    <string name="bridge_enclave_tier">مستوى خصوصية هذا البائع متوقف. اختر بائعًا آخر، أو شغّل المستوى من جديد.</string>
+    <string name="bridge_enclave_waits">ينتظر موافقتك على جهاز آخر من أجهزتك.</string>
     <string name="bridge_endpoints">نقاط النهاية</string>
     <string name="bridge_field_full">هذه القائمة ممتلئة.</string>
     <string name="bridge_field_held">موجود في القائمة بالفعل.</string>
     <string name="bridge_field_invalid">تحقّق مما كتبته.</string>
     <string name="bridge_forward">إعادة توجيه المنفذ</string>
+    <string name="bridge_go_apps">تطبيقات Go: %1$s</string>
+    <string name="bridge_harness">بيئة التشغيل</string>
     <string name="bridge_label_scope">يستبدل هذا تسمية المنفذ ونوع DNS-SD. اترك الحقلين فارغين لمسح التسمية واستعادة النوع الافتراضي.</string>
     <string name="bridge_list_truncated">بعض نقاط النهاية غير معروضة</string>
     <string name="bridge_list_unavailable">قائمة هذا الجهاز غير متاحة</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">تحديثات مباشرة</string>
     <string name="bridge_member_device">جهاز أحد الأعضاء</string>
     <string name="bridge_named_socket">مقبس مسمّى</string>
+    <string name="bridge_new_enclave">بيئة معزولة جديدة</string>
     <string name="bridge_no_devices">لا توجد أجهزة مدرجة</string>
     <string name="bridge_no_endpoints">لا توجد نقاط نهاية مدرجة</string>
     <string name="bridge_no_matching">لا توجد نقاط نهاية منشورة مطابقة.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">بياناتك موجودة على جهازك الافتراضي السري في مشروع Google Cloud %1$s. إنها مختومة: ترى Google أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
     <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله.</string>
-    <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك.</string>
+    <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك. يمكنك استعادتها فقط ما دام تخزين شبكتك على أجهزتك أنت، لا بعد أن يصبح على خوادمنا.</string>
     <string name="storage_export_choose">اختيار مجلد</string>
     <string name="storage_export_copying">جارٍ النسخ</string>
     <string name="storage_export_done">تم التصدير: %1$s</string>
@@ -6360,6 +6378,14 @@
         <item quantity="few">تم تخطي %1$d</item>
         <item quantity="many">تم تخطي %1$d</item>
         <item quantity="other">تم تخطي %1$d</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="zero">لا شيء آخر</item>
+        <item quantity="one">واحد آخر</item>
+        <item quantity="two">اثنان آخران</item>
+        <item quantity="few">%1$d أخرى</item>
+        <item quantity="many">%1$d أخرى</item>
+        <item quantity="other">%1$d أخرى</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="zero">لا مرفقات</item>

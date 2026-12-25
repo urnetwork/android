@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">확인하기 전에는 다른 기기에서 이 포트가 보이지 않습니다.</string>
     <string name="bridge_destination">대상</string>
     <string name="bridge_device_suspended">기기가 정지되었습니다</string>
+    <string name="bridge_enclave">엔클레이브</string>
+    <string name="bridge_enclave_balance">엔클레이브를 하나 더 만들면 잔액이 하루도 가지 않습니다. 크레딧을 추가하거나 더 작은 머신을 선택하세요.</string>
+    <string name="bridge_enclave_disclosure">내 데이터에 대한 판매자의 설명이 바뀌었습니다. 엔클레이브를 만들기 전에 읽어 보세요.</string>
+    <string name="bridge_enclave_failed">실패함</string>
+    <string name="bridge_enclave_month">한 달 치로 %1$s을(를) 따로 잡아 둡니다</string>
+    <string name="bridge_enclave_no_machine">판매자에게 지금 이 머신이 없습니다. 다른 머신을 선택하세요.</string>
+    <string name="bridge_enclave_price">가격이 올랐습니다. 엔클레이브를 만들기 전에 확인하세요.</string>
+    <string name="bridge_enclave_running">실행 중</string>
+    <string name="bridge_enclave_seller">판매자</string>
+    <string name="bridge_enclave_stop">중지</string>
+    <string name="bridge_enclave_stop_body">에이전트가 저장소에 푸시하지 않은 작업은 사라집니다.</string>
+    <string name="bridge_enclave_stop_title">이 엔클레이브를 중지할까요?</string>
+    <string name="bridge_enclave_stopped">중지됨</string>
+    <string name="bridge_enclave_tier">이 판매자의 개인정보 보호 등급이 꺼져 있습니다. 다른 판매자를 선택하거나 등급을 다시 켜세요.</string>
+    <string name="bridge_enclave_waits">다른 내 기기에서 승인하기를 기다리고 있습니다.</string>
     <string name="bridge_endpoints">엔드포인트</string>
     <string name="bridge_field_full">이 목록이 가득 찼습니다.</string>
     <string name="bridge_field_held">이미 목록에 있습니다.</string>
     <string name="bridge_field_invalid">입력한 내용을 확인하세요.</string>
     <string name="bridge_forward">포트 포워딩</string>
+    <string name="bridge_go_apps">Go 앱: %1$s</string>
+    <string name="bridge_harness">실행 환경</string>
     <string name="bridge_label_scope">포트 레이블과 DNS-SD 유형을 바꿉니다. 두 필드를 모두 비우면 레이블이 삭제되고 기본 유형으로 돌아갑니다.</string>
     <string name="bridge_list_truncated">일부 엔드포인트가 표시되지 않습니다</string>
     <string name="bridge_list_unavailable">이 기기의 목록을 사용할 수 없습니다</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">실시간 업데이트</string>
     <string name="bridge_member_device">구성원의 기기</string>
     <string name="bridge_named_socket">이름이 지정된 소켓</string>
+    <string name="bridge_new_enclave">새 엔클레이브</string>
     <string name="bridge_no_devices">목록에 기기가 없습니다</string>
     <string name="bridge_no_endpoints">목록에 엔드포인트가 없습니다</string>
     <string name="bridge_no_matching">일치하는 공개 엔드포인트가 없습니다.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">데이터는 Google Cloud 프로젝트 %1$s의 컨피덴셜 VM에 있습니다. 봉인되어 있어 Google은 크기와 시점만 볼 수 있고 내용은 볼 수 없습니다.</string>
     <string name="storage_enclave_provider">데이터는 %1$s에 있는 인덱서 엔클레이브의 디스크에 있습니다. 봉인되어 있어 %1$s는 크기와 시점만 볼 수 있고 내용은 볼 수 없습니다.</string>
     <string name="storage_ends_on">옮기지 않으면 이 저장소는 %1$s에 종료됩니다.</string>
-    <string name="storage_export_about">선택한 폴더에 네트워크 저장소 전체의 봉인된 사본을 만듭니다. 암호화된 상태로 남아 네트워크의 키로만 열 수 있습니다.</string>
+    <string name="storage_export_about">선택한 폴더에 네트워크 저장소 전체의 봉인된 사본을 만듭니다. 암호화된 상태로 남아 네트워크의 키로만 열 수 있습니다. 네트워크 저장소가 내 기기에 있는 동안에만 복원할 수 있으며, 저희 서버에 있게 된 뒤에는 복원할 수 없습니다.</string>
     <string name="storage_export_choose">폴더 선택</string>
     <string name="storage_export_copying">복사 중</string>
     <string name="storage_export_done">내보냄 · %1$s</string>
@@ -6260,6 +6278,9 @@
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d개 건너뜀</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">%1$d개 더</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">첨부파일 %1$d개</item>

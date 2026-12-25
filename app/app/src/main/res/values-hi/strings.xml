@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">जब तक आप पुष्टि नहीं करते, दूसरे डिवाइस ये पोर्ट नहीं देखते।</string>
     <string name="bridge_destination">गंतव्य</string>
     <string name="bridge_device_suspended">डिवाइस निलंबित है</string>
+    <string name="bridge_enclave">एन्क्लेव</string>
+    <string name="bridge_enclave_balance">एक और एन्क्लेव के साथ आपका बैलेंस एक दिन भी नहीं चलेगा। क्रेडिट जोड़ें या छोटी मशीन चुनें।</string>
+    <string name="bridge_enclave_disclosure">विक्रेता आपके डेटा के बारे में जो बताता है, वह बदल गया है। एन्क्लेव बनाने से पहले उसे पढ़ें।</string>
+    <string name="bridge_enclave_failed">विफल</string>
+    <string name="bridge_enclave_month">महीने के लिए %1$s अलग रखे जाते हैं</string>
+    <string name="bridge_enclave_no_machine">विक्रेता के पास अभी यह मशीन नहीं है। कोई दूसरी चुनें।</string>
+    <string name="bridge_enclave_price">कीमत बढ़ गई है। एन्क्लेव बनाने से पहले उसे देख लें।</string>
+    <string name="bridge_enclave_running">चल रहा है</string>
+    <string name="bridge_enclave_seller">विक्रेता</string>
+    <string name="bridge_enclave_stop">रोकें</string>
+    <string name="bridge_enclave_stop_body">आपके एजेंटों का जो काम रिपॉज़िटरी में पुश नहीं हुआ है, वह खो जाएगा।</string>
+    <string name="bridge_enclave_stop_title">यह एन्क्लेव रोकें?</string>
+    <string name="bridge_enclave_stopped">रुका हुआ है</string>
+    <string name="bridge_enclave_tier">इस विक्रेता का निजता स्तर बंद है। कोई दूसरा विक्रेता चुनें या उस स्तर को फिर से चालू करें।</string>
+    <string name="bridge_enclave_waits">आपके किसी दूसरे डिवाइस पर आपकी स्वीकृति का इंतज़ार है।</string>
     <string name="bridge_endpoints">एंडपॉइंट</string>
     <string name="bridge_field_full">यह सूची भर गई है।</string>
     <string name="bridge_field_held">यह पहले से सूची में है।</string>
     <string name="bridge_field_invalid">आपने जो टाइप किया है उसे जाँचें।</string>
     <string name="bridge_forward">पोर्ट फ़ॉरवर्डिंग</string>
+    <string name="bridge_go_apps">Go ऐप्स: %1$s</string>
+    <string name="bridge_harness">रनटाइम परिवेश</string>
     <string name="bridge_label_scope">यह पोर्ट लेबल और DNS-SD प्रकार बदलता है। लेबल हटाने और डिफ़ॉल्ट प्रकार बहाल करने के लिए दोनों फ़ील्ड खाली छोड़ें।</string>
     <string name="bridge_list_truncated">कुछ एंडपॉइंट नहीं दिखाए गए हैं</string>
     <string name="bridge_list_unavailable">इस डिवाइस की सूची उपलब्ध नहीं है</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">लाइव अपडेट</string>
     <string name="bridge_member_device">सदस्य का डिवाइस</string>
     <string name="bridge_named_socket">नामित सॉकेट</string>
+    <string name="bridge_new_enclave">नया एन्क्लेव</string>
     <string name="bridge_no_devices">कोई डिवाइस सूची में नहीं है</string>
     <string name="bridge_no_endpoints">कोई एंडपॉइंट सूची में नहीं है</string>
     <string name="bridge_no_matching">कोई मेल खाता प्रकाशित एंडपॉइंट नहीं है।</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">आपका डेटा Google Cloud प्रोजेक्ट %1$s में आपकी गोपनीय VM पर है। यह सील है: Google इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_provider">आपका डेटा आपके इंडेक्सर एन्क्लेव पर है, %1$s पर उसकी डिस्क में। यह सील है: %1$s इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_ends_on">यह स्टोरेज %1$s को खत्म होगा, जब तक आप इसे न ले जाएँ।</string>
-    <string name="storage_export_about">आपके चुने फ़ोल्डर में आपके नेटवर्क के पूरे स्टोरेज की सीलबंद प्रति। यह एन्क्रिप्टेड रहती है, इसलिए सिर्फ़ आपके नेटवर्क की कुंजियाँ इसे खोलती हैं।</string>
+    <string name="storage_export_about">आपके चुने फ़ोल्डर में आपके नेटवर्क के पूरे स्टोरेज की सीलबंद प्रति। यह एन्क्रिप्टेड रहती है, इसलिए सिर्फ़ आपके नेटवर्क की कुंजियाँ इसे खोलती हैं। आप इसे तभी तक वापस ला सकते हैं, जब तक आपके नेटवर्क का स्टोरेज आपके अपने डिवाइस पर है; हमारे सर्वर पर पहुँचने के बाद नहीं।</string>
     <string name="storage_export_choose">फ़ोल्डर चुनें</string>
     <string name="storage_export_copying">कॉपी हो रहा है</string>
     <string name="storage_export_done">एक्सपोर्ट हुआ · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d छोड़ा गया</item>
         <item quantity="other">%1$d छोड़े गए</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d और</item>
+        <item quantity="other">%1$d और</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d अटैचमेंट</item>

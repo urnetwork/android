@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Os outros dispositivos não veem estas portas até as confirmar.</string>
     <string name="bridge_destination">Destino</string>
     <string name="bridge_device_suspended">Dispositivo suspenso</string>
+    <string name="bridge_enclave">Enclave</string>
+    <string name="bridge_enclave_balance">Com mais um enclave, o seu saldo não duraria um dia. Adicione crédito ou escolha uma máquina mais pequena.</string>
+    <string name="bridge_enclave_disclosure">O que o vendedor diz sobre os seus dados mudou. Leia-o antes de criar o enclave.</string>
+    <string name="bridge_enclave_failed">Falhou</string>
+    <string name="bridge_enclave_month">São reservados %1$s para o mês</string>
+    <string name="bridge_enclave_no_machine">O vendedor não tem esta máquina agora. Escolha outra.</string>
+    <string name="bridge_enclave_price">O preço subiu. Verifique-o antes de criar o enclave.</string>
+    <string name="bridge_enclave_running">Em execução</string>
+    <string name="bridge_enclave_seller">Vendedor</string>
+    <string name="bridge_enclave_stop">Parar</string>
+    <string name="bridge_enclave_stop_body">O trabalho que os seus agentes não enviaram para um repositório perde-se.</string>
+    <string name="bridge_enclave_stop_title">Parar este enclave?</string>
+    <string name="bridge_enclave_stopped">Parado</string>
+    <string name="bridge_enclave_tier">O nível de privacidade deste vendedor está desativado. Escolha outro vendedor ou volte a ativar o nível.</string>
+    <string name="bridge_enclave_waits">A aguardar a sua aprovação noutro dos seus dispositivos.</string>
     <string name="bridge_endpoints">Pontos de extremidade</string>
     <string name="bridge_field_full">Esta lista está cheia.</string>
     <string name="bridge_field_held">Já está na lista.</string>
     <string name="bridge_field_invalid">Verifique o que escreveu.</string>
     <string name="bridge_forward">Encaminhamento de porta</string>
+    <string name="bridge_go_apps">Apps em Go: %1$s</string>
+    <string name="bridge_harness">Ambiente de execução</string>
     <string name="bridge_label_scope">Substitui o rótulo da porta e o tipo DNS-SD. Deixe os dois campos vazios para apagar o rótulo e restaurar o tipo predefinido.</string>
     <string name="bridge_list_truncated">Alguns pontos finais não são apresentados</string>
     <string name="bridge_list_unavailable">Lista deste dispositivo indisponível</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Atualizações em tempo real</string>
     <string name="bridge_member_device">Dispositivo de um membro</string>
     <string name="bridge_named_socket">Socket com nome</string>
+    <string name="bridge_new_enclave">Novo enclave</string>
     <string name="bridge_no_devices">Nenhum dispositivo na lista</string>
     <string name="bridge_no_endpoints">Nenhum ponto final na lista</string>
     <string name="bridge_no_matching">Nenhum ponto de extremidade publicado corresponde.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Os seus dados estão na sua VM confidencial no projeto Google Cloud %1$s. Estão selados: a Google vê tamanhos e tempos, nunca o conteúdo.</string>
     <string name="storage_enclave_provider">Os seus dados estão no seu enclave indexador, no disco dele na %1$s. Estão selados: a %1$s vê tamanhos e tempos, nunca o conteúdo.</string>
     <string name="storage_ends_on">Este armazenamento termina em %1$s, a menos que você o mova.</string>
-    <string name="storage_export_about">Uma cópia selada de todo o armazenamento da sua rede na pasta que você escolher. Ela continua criptografada: só as chaves da sua rede a abrem.</string>
+    <string name="storage_export_about">Uma cópia selada de todo o armazenamento da sua rede na pasta que você escolher. Ela continua criptografada: só as chaves da sua rede a abrem. Você só pode restaurá-la enquanto o armazenamento da sua rede estiver nos seus próprios dispositivos, não depois que estiver em nossos servidores.</string>
     <string name="storage_export_choose">Escolher pasta</string>
     <string name="storage_export_copying">Copiando</string>
     <string name="storage_export_done">Exportado · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d ignorado</item>
         <item quantity="other">%1$d ignorados</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">mais %1$d</item>
+        <item quantity="other">mais %1$d</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d anexo</item>

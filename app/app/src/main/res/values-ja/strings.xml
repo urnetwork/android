@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">確認するまで、ほかのデバイスにこれらのポートは表示されません。</string>
     <string name="bridge_destination">宛先</string>
     <string name="bridge_device_suspended">デバイスは一時停止中です</string>
+    <string name="bridge_enclave">エンクレーブ</string>
+    <string name="bridge_enclave_balance">エンクレーブをもう 1 つ増やすと、残高は 1 日もちません。クレジットを追加するか、小さいマシンを選んでください。</string>
+    <string name="bridge_enclave_disclosure">データの扱いについての販売者の説明が変わりました。エンクレーブを作成する前に読んでください。</string>
+    <string name="bridge_enclave_failed">失敗</string>
+    <string name="bridge_enclave_month">1 か月分として %1$s を確保します</string>
+    <string name="bridge_enclave_no_machine">販売者には今このマシンがありません。別のマシンを選んでください。</string>
+    <string name="bridge_enclave_price">価格が上がりました。エンクレーブを作成する前に確認してください。</string>
+    <string name="bridge_enclave_running">稼働中</string>
+    <string name="bridge_enclave_seller">販売者</string>
+    <string name="bridge_enclave_stop">停止</string>
+    <string name="bridge_enclave_stop_body">エージェントがリポジトリにプッシュしていない作業は失われます。</string>
+    <string name="bridge_enclave_stop_title">このエンクレーブを停止しますか？</string>
+    <string name="bridge_enclave_stopped">停止中</string>
+    <string name="bridge_enclave_tier">この販売者のプライバシー階層はオフです。別の販売者を選ぶか、その階層をもう一度オンにしてください。</string>
+    <string name="bridge_enclave_waits">ほかのお使いのデバイスでの承認を待っています。</string>
     <string name="bridge_endpoints">エンドポイント</string>
     <string name="bridge_field_full">このリストはいっぱいです。</string>
     <string name="bridge_field_held">すでにリストにあります。</string>
     <string name="bridge_field_invalid">入力内容を確認してください。</string>
     <string name="bridge_forward">ポート転送</string>
+    <string name="bridge_go_apps">Go アプリ: %1$s</string>
+    <string name="bridge_harness">実行環境</string>
     <string name="bridge_label_scope">ポートのラベルと DNS-SD の種類を置き換えます。両方を空にするとラベルが消去され、既定の種類に戻ります。</string>
     <string name="bridge_list_truncated">一部のエンドポイントは表示されません</string>
     <string name="bridge_list_unavailable">このデバイスの一覧は利用できません</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">リアルタイム更新</string>
     <string name="bridge_member_device">メンバーのデバイス</string>
     <string name="bridge_named_socket">名前付きソケット</string>
+    <string name="bridge_new_enclave">新しいエンクレーブ</string>
     <string name="bridge_no_devices">デバイスは一覧にありません</string>
     <string name="bridge_no_endpoints">エンドポイントは一覧にありません</string>
     <string name="bridge_no_matching">一致する公開済みエンドポイントはありません。</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">データは Google Cloud プロジェクト %1$s のコンフィデンシャル VM にあります。封印されているため、Google に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_enclave_provider">データはインデクサーエンクレーブの、%1$s にあるディスク上にあります。封印されているため、%1$s に見えるのはサイズとタイミングだけで、中身は見えません。</string>
     <string name="storage_ends_on">移動しない場合、このストレージは %1$s に終了します。</string>
-    <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。</string>
+    <string name="storage_export_about">ネットワークのストレージ全体の封印されたコピーを、選んだフォルダーに作ります。暗号化されたままなので、開けるのはネットワークの鍵だけです。復元できるのは、ネットワークのストレージがご自分のデバイスにある間だけです。私たちのサーバーに移った後は復元できません。</string>
     <string name="storage_export_choose">フォルダーを選ぶ</string>
     <string name="storage_export_copying">コピー中</string>
     <string name="storage_export_done">書き出しました · %1$s</string>
@@ -6260,6 +6278,9 @@
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d 件スキップ</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">ほか %1$d 件</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">添付ファイル %1$d 件</item>

@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Οι άλλες συσκευές δεν βλέπουν αυτές τις θύρες μέχρι να τις επιβεβαιώσετε.</string>
     <string name="bridge_destination">Προορισμός</string>
     <string name="bridge_device_suspended">Συσκευή σε αναστολή</string>
+    <string name="bridge_enclave">Θύλακας</string>
+    <string name="bridge_enclave_balance">Με άλλον έναν θύλακα το υπόλοιπό σας δεν θα έφτανε ούτε για μία ημέρα. Προσθέστε πίστωση ή επιλέξτε μικρότερο μηχάνημα.</string>
+    <string name="bridge_enclave_disclosure">Άλλαξαν όσα λέει ο πωλητής για τα δεδομένα σας. Διαβάστε τα πριν δημιουργήσετε τον θύλακα.</string>
+    <string name="bridge_enclave_failed">Απέτυχε</string>
+    <string name="bridge_enclave_month">Δεσμεύονται %1$s για τον μήνα</string>
+    <string name="bridge_enclave_no_machine">Ο πωλητής δεν έχει τώρα αυτό το μηχάνημα. Επιλέξτε άλλο.</string>
+    <string name="bridge_enclave_price">Η τιμή ανέβηκε. Δείτε την πριν δημιουργήσετε τον θύλακα.</string>
+    <string name="bridge_enclave_running">Σε λειτουργία</string>
+    <string name="bridge_enclave_seller">Πωλητής</string>
+    <string name="bridge_enclave_stop">Διακοπή</string>
+    <string name="bridge_enclave_stop_body">Η δουλειά που οι πράκτορές σας δεν έστειλαν σε αποθετήριο χάνεται.</string>
+    <string name="bridge_enclave_stop_title">Διακοπή αυτού του θύλακα;</string>
+    <string name="bridge_enclave_stopped">Σταματημένος</string>
+    <string name="bridge_enclave_tier">Το επίπεδο απορρήτου αυτού του πωλητή είναι ανενεργό. Επιλέξτε άλλον πωλητή ή ενεργοποιήστε ξανά το επίπεδο.</string>
+    <string name="bridge_enclave_waits">Περιμένει την έγκρισή σας σε άλλη συσκευή σας.</string>
     <string name="bridge_endpoints">Τελικά σημεία</string>
     <string name="bridge_field_full">Αυτή η λίστα είναι πλήρης.</string>
     <string name="bridge_field_held">Υπάρχει ήδη στη λίστα.</string>
     <string name="bridge_field_invalid">Ελέγξτε τι πληκτρολογήσατε.</string>
     <string name="bridge_forward">Προώθηση θύρας</string>
+    <string name="bridge_go_apps">Εφαρμογές Go: %1$s</string>
+    <string name="bridge_harness">Περιβάλλον εκτέλεσης</string>
     <string name="bridge_label_scope">Αντικαθιστά την ετικέτα θύρας και τον τύπο DNS-SD. Αφήστε και τα δύο κενά για διαγραφή της ετικέτας και επαναφορά του προεπιλεγμένου τύπου.</string>
     <string name="bridge_list_truncated">Ορισμένα τελικά σημεία δεν εμφανίζονται</string>
     <string name="bridge_list_unavailable">Η λίστα αυτής της συσκευής δεν είναι διαθέσιμη</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Ζωντανές ενημερώσεις</string>
     <string name="bridge_member_device">Συσκευή μέλους</string>
     <string name="bridge_named_socket">Επώνυμη υποδοχή</string>
+    <string name="bridge_new_enclave">Νέος θύλακας</string>
     <string name="bridge_no_devices">Δεν εμφανίζονται συσκευές</string>
     <string name="bridge_no_endpoints">Δεν εμφανίζονται τελικά σημεία</string>
     <string name="bridge_no_matching">Δεν βρέθηκαν αντίστοιχα δημοσιευμένα τελικά σημεία.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στο έργο Google Cloud %1$s. Είναι σφραγισμένα: η Google βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_provider">Τα δεδομένα σας βρίσκονται στο enclave του ευρετηριαστή σας, στον δίσκο του στην %1$s. Είναι σφραγισμένα: η %1$s βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_ends_on">Αυτός ο χώρος λήγει στις %1$s, εκτός αν τον μετακινήσετε.</string>
-    <string name="storage_export_about">Ένα σφραγισμένο αντίγραφο όλου του χώρου του δικτύου σας σε φάκελο που επιλέγετε. Μένει κρυπτογραφημένο και ανοίγει μόνο με τα κλειδιά του δικτύου σας.</string>
+    <string name="storage_export_about">Ένα σφραγισμένο αντίγραφο όλου του χώρου του δικτύου σας σε φάκελο που επιλέγετε. Μένει κρυπτογραφημένο και ανοίγει μόνο με τα κλειδιά του δικτύου σας. Μπορείτε να το επαναφέρετε μόνο όσο ο χώρος του δικτύου σας βρίσκεται στις δικές σας συσκευές, όχι αφού βρεθεί στους διακομιστές μας.</string>
     <string name="storage_export_choose">Επιλογή φακέλου</string>
     <string name="storage_export_copying">Αντιγραφή</string>
     <string name="storage_export_done">Έγινε εξαγωγή · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d παραλείφθηκε</item>
         <item quantity="other">%1$d παραλείφθηκαν</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d ακόμα</item>
+        <item quantity="other">%1$d ακόμα</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d συνημμένο</item>

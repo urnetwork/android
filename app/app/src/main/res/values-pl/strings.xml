@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Inne urządzenia nie widzą tych portów, dopóki ich nie potwierdzisz.</string>
     <string name="bridge_destination">Miejsce docelowe</string>
     <string name="bridge_device_suspended">Urządzenie zawieszone</string>
+    <string name="bridge_enclave">Enklawa</string>
+    <string name="bridge_enclave_balance">Z kolejną enklawą Twoje saldo nie wystarczyłoby nawet na dzień. Doładuj środki lub wybierz mniejszą maszynę.</string>
+    <string name="bridge_enclave_disclosure">Zmieniło się to, co sprzedawca podaje o Twoich danych. Przeczytaj to, zanim utworzysz enklawę.</string>
+    <string name="bridge_enclave_failed">Niepowodzenie</string>
+    <string name="bridge_enclave_month">Na miesiąc odkładane jest %1$s</string>
+    <string name="bridge_enclave_no_machine">Sprzedawca nie ma teraz tej maszyny. Wybierz inną.</string>
+    <string name="bridge_enclave_price">Cena wzrosła. Sprawdź ją, zanim utworzysz enklawę.</string>
+    <string name="bridge_enclave_running">Działa</string>
+    <string name="bridge_enclave_seller">Sprzedawca</string>
+    <string name="bridge_enclave_stop">Zatrzymaj</string>
+    <string name="bridge_enclave_stop_body">Praca, której Twoi agenci nie wypchnęli do repozytorium, przepadnie.</string>
+    <string name="bridge_enclave_stop_title">Zatrzymać tę enklawę?</string>
+    <string name="bridge_enclave_stopped">Zatrzymana</string>
+    <string name="bridge_enclave_tier">Poziom prywatności tego sprzedawcy jest wyłączony. Wybierz innego sprzedawcę lub włącz ten poziom ponownie.</string>
+    <string name="bridge_enclave_waits">Czeka na Twoje zatwierdzenie na innym Twoim urządzeniu.</string>
     <string name="bridge_endpoints">Punkty końcowe</string>
     <string name="bridge_field_full">Ta lista jest pełna.</string>
     <string name="bridge_field_held">Jest już na liście.</string>
     <string name="bridge_field_invalid">Sprawdź wpisany tekst.</string>
     <string name="bridge_forward">Przekierowanie portu</string>
+    <string name="bridge_go_apps">Aplikacje Go: %1$s</string>
+    <string name="bridge_harness">Środowisko uruchomieniowe</string>
     <string name="bridge_label_scope">Zastępuje etykietę portu i typ DNS-SD. Pozostaw oba pola puste, aby wyczyścić etykietę i przywrócić typ domyślny.</string>
     <string name="bridge_list_truncated">Niektóre punkty końcowe nie są wyświetlane</string>
     <string name="bridge_list_unavailable">Lista tego urządzenia jest niedostępna</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Aktualizacje na żywo</string>
     <string name="bridge_member_device">Urządzenie członka</string>
     <string name="bridge_named_socket">Gniazdo nazwane</string>
+    <string name="bridge_new_enclave">Nowa enklawa</string>
     <string name="bridge_no_devices">Brak urządzeń na liście</string>
     <string name="bridge_no_endpoints">Brak punktów końcowych na liście</string>
     <string name="bridge_no_matching">Nie znaleziono pasujących opublikowanych punktów końcowych.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Twoje dane są na Twojej poufnej maszynie wirtualnej w projekcie Google Cloud %1$s. Są zapieczętowane: Google widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_ends_on">Ta pamięć kończy się %1$s, chyba że ją przeniesiesz.</string>
-    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci.</string>
+    <string name="storage_export_about">Zapieczętowana kopia całej pamięci twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze twojej sieci. Możesz ją przywrócić tylko, dopóki pamięć twojej sieci jest na twoich własnych urządzeniach, a nie gdy jest już na naszych serwerach.</string>
     <string name="storage_export_choose">Wybierz folder</string>
     <string name="storage_export_copying">Kopiowanie</string>
     <string name="storage_export_done">Wyeksportowano · %1$s</string>
@@ -6320,6 +6338,12 @@
         <item quantity="few">%1$d pominięte</item>
         <item quantity="many">%1$d pominiętych</item>
         <item quantity="other">%1$d pominiętego</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">jeszcze %1$d</item>
+        <item quantity="few">jeszcze %1$d</item>
+        <item quantity="many">jeszcze %1$d</item>
+        <item quantity="other">jeszcze %1$d</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d załącznik</item>

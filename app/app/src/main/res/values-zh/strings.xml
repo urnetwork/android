@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">在你确认之前，其他设备看不到这些端口。</string>
     <string name="bridge_destination">目标</string>
     <string name="bridge_device_suspended">设备已暂停</string>
+    <string name="bridge_enclave">飞地</string>
+    <string name="bridge_enclave_balance">再加一个飞地，你的余额撑不过一天。请充值，或选择更小的机器。</string>
+    <string name="bridge_enclave_disclosure">卖家对你的数据的说明已更改。请先阅读，再创建飞地。</string>
+    <string name="bridge_enclave_failed">失败</string>
+    <string name="bridge_enclave_month">为这个月预留 %1$s</string>
+    <string name="bridge_enclave_no_machine">卖家现在没有这种机器。请另选一种。</string>
+    <string name="bridge_enclave_price">价格上涨了。请先查看价格，再创建飞地。</string>
+    <string name="bridge_enclave_running">运行中</string>
+    <string name="bridge_enclave_seller">卖家</string>
+    <string name="bridge_enclave_stop">停止</string>
+    <string name="bridge_enclave_stop_body">智能体还没有推送到仓库的工作会丢失。</string>
+    <string name="bridge_enclave_stop_title">要停止这个飞地吗？</string>
+    <string name="bridge_enclave_stopped">已停止</string>
+    <string name="bridge_enclave_tier">这个卖家的隐私级别已关闭。请选择其他卖家，或重新打开该级别。</string>
+    <string name="bridge_enclave_waits">正在等待你在另一台设备上批准。</string>
     <string name="bridge_endpoints">端点</string>
     <string name="bridge_field_full">此列表已满。</string>
     <string name="bridge_field_held">已在列表中。</string>
     <string name="bridge_field_invalid">请检查输入内容。</string>
     <string name="bridge_forward">端口转发</string>
+    <string name="bridge_go_apps">Go 应用：%1$s</string>
+    <string name="bridge_harness">运行环境</string>
     <string name="bridge_label_scope">此操作会替换端口标签和 DNS-SD 类型。将两个字段均留空可清除标签并恢复默认类型。</string>
     <string name="bridge_list_truncated">部分端点未显示</string>
     <string name="bridge_list_unavailable">此设备的列表不可用</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">实时更新</string>
     <string name="bridge_member_device">成员的设备</string>
     <string name="bridge_named_socket">命名套接字</string>
+    <string name="bridge_new_enclave">新建飞地</string>
     <string name="bridge_no_devices">未列出设备</string>
     <string name="bridge_no_endpoints">未列出端点</string>
     <string name="bridge_no_matching">没有匹配的已发布端点。</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">你的数据保存在你在 Google Cloud 项目 %1$s 中的机密虚拟机上。它是密封的：Google 只能看到大小和时间，看不到内容。</string>
     <string name="storage_enclave_provider">你的数据保存在你的索引器安全飞地上，位于 %1$s 的磁盘中。它是密封的：%1$s 只能看到大小和时间，看不到内容。</string>
     <string name="storage_ends_on">除非你移走，否则此存储将于 %1$s 终止。</string>
-    <string name="storage_export_about">将你网络的全部存储的密封副本放到你选择的文件夹。它保持加密，只有你网络的密钥能打开。</string>
+    <string name="storage_export_about">将你网络的全部存储的密封副本放到你选择的文件夹。它保持加密，只有你网络的密钥能打开。只有当你网络的存储在你自己的设备上时，才能恢复这份副本；存储到了我们的服务器上之后就不能恢复。</string>
     <string name="storage_export_choose">选择文件夹</string>
     <string name="storage_export_copying">正在复制</string>
     <string name="storage_export_done">已导出 · %1$s</string>
@@ -6260,6 +6278,9 @@
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">跳过 %1$d 项</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">另外 %1$d 个</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">%1$d 个附件</item>

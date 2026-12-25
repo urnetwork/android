@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Vifaa vingine havioni milango hii hadi uithibitishe.</string>
     <string name="bridge_destination">Lengwa</string>
     <string name="bridge_device_suspended">Kifaa kimesimamishwa</string>
+    <string name="bridge_enclave">Enclave</string>
+    <string name="bridge_enclave_balance">Ukiwa na enclave nyingine, salio lako halitatosha hata siku moja. Ongeza salio au chagua mashine ndogo zaidi.</string>
+    <string name="bridge_enclave_disclosure">Maelezo ya muuzaji kuhusu data yako yamebadilika. Yasome kabla ya kuunda enclave.</string>
+    <string name="bridge_enclave_failed">Imeshindwa</string>
+    <string name="bridge_enclave_month">%1$s zinawekwa kando kwa mwezi</string>
+    <string name="bridge_enclave_no_machine">Muuzaji hana mashine hii sasa. Chagua nyingine.</string>
+    <string name="bridge_enclave_price">Bei imepanda. Iangalie kabla ya kuunda enclave.</string>
+    <string name="bridge_enclave_running">Inafanya kazi</string>
+    <string name="bridge_enclave_seller">Muuzaji</string>
+    <string name="bridge_enclave_stop">Simamisha</string>
+    <string name="bridge_enclave_stop_body">Kazi ambayo mawakala wako hawajaisukuma kwenye hazina itapotea.</string>
+    <string name="bridge_enclave_stop_title">Usimamishe enclave hii?</string>
+    <string name="bridge_enclave_stopped">Imesimamishwa</string>
+    <string name="bridge_enclave_tier">Kiwango cha faragha cha muuzaji huyu kimezimwa. Chagua muuzaji mwingine, au washa kiwango hicho tena.</string>
+    <string name="bridge_enclave_waits">Inasubiri idhini yako kwenye kifaa chako kingine.</string>
     <string name="bridge_endpoints">Ncha za mawasiliano</string>
     <string name="bridge_field_full">Orodha hii imejaa.</string>
     <string name="bridge_field_held">Tayari iko kwenye orodha.</string>
     <string name="bridge_field_invalid">Kagua ulichoandika.</string>
     <string name="bridge_forward">Uelekezaji wa bandari</string>
+    <string name="bridge_go_apps">Programu za Go: %1$s</string>
+    <string name="bridge_harness">Mazingira ya utekelezaji</string>
     <string name="bridge_label_scope">Hii hubadilisha lebo ya mlango na aina ya DNS-SD. Acha sehemu zote mbili tupu ili kufuta lebo na kurejesha aina chaguomsingi.</string>
     <string name="bridge_list_truncated">Baadhi ya ncha hazionyeshwi</string>
     <string name="bridge_list_unavailable">Orodha ya kifaa hiki haipatikani</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Masasisho ya moja kwa moja</string>
     <string name="bridge_member_device">Kifaa cha mwanachama</string>
     <string name="bridge_named_socket">Soketi yenye jina</string>
+    <string name="bridge_new_enclave">Enclave mpya</string>
     <string name="bridge_no_devices">Hakuna vifaa vilivyoorodheshwa</string>
     <string name="bridge_no_endpoints">Hakuna ncha zilizo kwenye orodha</string>
     <string name="bridge_no_matching">Hakuna ncha za mawasiliano zilizochapishwa zinazolingana.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Data yako iko kwenye VM yako ya siri katika mradi wa Google Cloud %1$s. Imefungwa: Google huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_enclave_provider">Data yako iko kwenye enclave ya kiindeksi chako, kwenye diski yake kwa %1$s. Imefungwa: %1$s huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_ends_on">Hifadhi hii inaisha %1$s usipoihamisha.</string>
-    <string name="storage_export_about">Nakala iliyotiwa muhuri ya hifadhi yote ya mtandao wako katika folda unayochagua. Inabaki imesimbwa, hivyo funguo za mtandao wako pekee ndizo huifungua.</string>
+    <string name="storage_export_about">Nakala iliyotiwa muhuri ya hifadhi yote ya mtandao wako katika folda unayochagua. Inabaki imesimbwa, hivyo funguo za mtandao wako pekee ndizo huifungua. Unaweza kuirejesha tu wakati hifadhi ya mtandao wako iko kwenye vifaa vyako mwenyewe, si baada ya kuwa kwenye seva zetu.</string>
     <string name="storage_export_choose">Chagua folda</string>
     <string name="storage_export_copying">Inanakili</string>
     <string name="storage_export_done">Imehamishwa · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d imerukwa</item>
         <item quantity="other">%1$d zimerukwa</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d zaidi</item>
+        <item quantity="other">%1$d zaidi</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">Kiambatisho %1$d</item>

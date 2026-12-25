@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Siz onaylayana kadar diğer cihazlar bu bağlantı noktalarını görmez.</string>
     <string name="bridge_destination">Hedef</string>
     <string name="bridge_device_suspended">Cihaz askıya alındı</string>
+    <string name="bridge_enclave">Enklav</string>
+    <string name="bridge_enclave_balance">Bir enklav daha olursa bakiyeniz bir gün bile yetmez. Kredi ekleyin veya daha küçük bir makine seçin.</string>
+    <string name="bridge_enclave_disclosure">Satıcının verileriniz hakkında söyledikleri değişti. Enklavı oluşturmadan önce okuyun.</string>
+    <string name="bridge_enclave_failed">Başarısız oldu</string>
+    <string name="bridge_enclave_month">Ay için %1$s ayrılır</string>
+    <string name="bridge_enclave_no_machine">Satıcıda şu anda bu makine yok. Başka birini seçin.</string>
+    <string name="bridge_enclave_price">Fiyat arttı. Enklavı oluşturmadan önce fiyata bakın.</string>
+    <string name="bridge_enclave_running">Çalışıyor</string>
+    <string name="bridge_enclave_seller">Satıcı</string>
+    <string name="bridge_enclave_stop">Durdur</string>
+    <string name="bridge_enclave_stop_body">Ajanlarınızın bir depoya göndermediği işler kaybolur.</string>
+    <string name="bridge_enclave_stop_title">Bu enklav durdurulsun mu?</string>
+    <string name="bridge_enclave_stopped">Durduruldu</string>
+    <string name="bridge_enclave_tier">Bu satıcının gizlilik düzeyi kapalı. Başka bir satıcı seçin veya düzeyi yeniden açın.</string>
+    <string name="bridge_enclave_waits">Başka bir cihazınızda onayınızı bekliyor.</string>
     <string name="bridge_endpoints">Uç noktalar</string>
     <string name="bridge_field_full">Bu liste dolu.</string>
     <string name="bridge_field_held">Zaten listede.</string>
     <string name="bridge_field_invalid">Yazdığınızı kontrol edin.</string>
     <string name="bridge_forward">Bağlantı noktası yönlendirme</string>
+    <string name="bridge_go_apps">Go uygulamaları: %1$s</string>
+    <string name="bridge_harness">Çalıştırma ortamı</string>
     <string name="bridge_label_scope">Bağlantı noktası etiketi ve DNS-SD türü değiştirilir. Etiketi silip varsayılan türü geri yüklemek için iki alanı da boş bırakın.</string>
     <string name="bridge_list_truncated">Bazı uç noktalar gösterilmiyor</string>
     <string name="bridge_list_unavailable">Bu cihazın listesi kullanılamıyor</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Canlı güncellemeler</string>
     <string name="bridge_member_device">Üye cihazı</string>
     <string name="bridge_named_socket">Adlandırılmış soket</string>
+    <string name="bridge_new_enclave">Yeni enklav</string>
     <string name="bridge_no_devices">Listelenen cihaz yok</string>
     <string name="bridge_no_endpoints">Listelenen uç nokta yok</string>
     <string name="bridge_no_matching">Eşleşen yayımlanmış uç nokta yok.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_enclave_provider">Verileriniz dizinleyici enklavınızda, %1$s üzerindeki diskinde durur. Mühürlüdür: %1$s boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_ends_on">Taşımazsanız bu depolama %1$s tarihinde sona erer.</string>
-    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar.</string>
+    <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar. Yalnızca ağınızın depolaması kendi cihazlarınızdayken geri yükleyebilirsiniz; sunucularımıza geçtikten sonra yükleyemezsiniz.</string>
     <string name="storage_export_choose">Klasör seç</string>
     <string name="storage_export_copying">Kopyalanıyor</string>
     <string name="storage_export_done">Dışa aktarıldı · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d atlandı</item>
         <item quantity="other">%1$d atlandı</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d tane daha</item>
+        <item quantity="other">%1$d tane daha</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d ek</item>

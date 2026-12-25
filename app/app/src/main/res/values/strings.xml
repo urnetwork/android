@@ -1409,11 +1409,28 @@
     <string name="bridge_confirm_ports">Other devices don’t see these ports until you confirm them.</string>
     <string name="bridge_destination">Destination</string>
     <string name="bridge_device_suspended">Device suspended</string>
+    <string name="bridge_enclave">Enclave</string>
+    <string name="bridge_enclave_balance">With another enclave, your balance wouldn’t last a day. Add credit, or choose a smaller machine.</string>
+    <string name="bridge_enclave_disclosure">What the seller says about your data changed. Read it before you create the enclave.</string>
+    <string name="bridge_enclave_failed">Failed</string>
+    <string name="bridge_enclave_month">%1$s is set aside for the month</string>
+    <string name="bridge_enclave_no_machine">The seller doesn’t have this machine now. Choose another one.</string>
+    <string name="bridge_enclave_price">The price went up. Check it before you create the enclave.</string>
+    <string name="bridge_enclave_running">Running</string>
+    <string name="bridge_enclave_seller">Seller</string>
+    <string name="bridge_enclave_stop">Stop</string>
+    <string name="bridge_enclave_stop_body">Work that your agents haven’t pushed to a repository is lost.</string>
+    <string name="bridge_enclave_stop_title">Stop this enclave?</string>
+    <string name="bridge_enclave_stopped">Stopped</string>
+    <string name="bridge_enclave_tier">This seller’s privacy tier is off. Choose another seller, or turn the tier on again.</string>
+    <string name="bridge_enclave_waits">Waiting for your approval on another of your devices.</string>
     <string name="bridge_endpoints">Endpoints</string>
     <string name="bridge_field_full">This list is full.</string>
     <string name="bridge_field_held">Already in the list.</string>
     <string name="bridge_field_invalid">Check what you typed.</string>
     <string name="bridge_forward">Forward</string>
+    <string name="bridge_go_apps">Go apps: %1$s</string>
+    <string name="bridge_harness">Harness</string>
     <string name="bridge_label_scope">This replaces the port label and DNS-SD type. Leave both empty to clear the label and restore the default type.</string>
     <string name="bridge_list_truncated">Some endpoints aren’t shown</string>
     <string name="bridge_list_unavailable">Device list unavailable</string>
@@ -1421,6 +1438,7 @@
     <string name="bridge_live_updates">Live updates</string>
     <string name="bridge_member_device">Member’s device</string>
     <string name="bridge_named_socket">Named socket</string>
+    <string name="bridge_new_enclave">New enclave</string>
     <string name="bridge_no_devices">No devices listed</string>
     <string name="bridge_no_endpoints">No endpoints listed</string>
     <string name="bridge_no_matching">No matching published endpoints.</string>
@@ -5091,7 +5109,7 @@
     <string name="storage_enclave_cloud_gcp">Your data lives on your confidential VM in Google Cloud project %1$s. It’s sealed: Google sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_provider">Your data lives on your indexer enclave, on its disk at %1$s. It’s sealed: %1$s sees its sizes and timing, never what’s in it.</string>
     <string name="storage_ends_on">This storage ends on %1$s unless you move it.</string>
-    <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it.</string>
+    <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it. You can restore it only while your network’s storage is on your own devices, not once it is on our servers.</string>
     <string name="storage_export_choose">Choose a folder</string>
     <string name="storage_export_copying">Copying</string>
     <string name="storage_export_done">Exported · %1$s</string>
@@ -6358,6 +6376,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d skipped</item>
         <item quantity="other">%1$d skipped</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d attachment</item>

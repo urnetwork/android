@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Les autres appareils ne voient pas ces ports tant que vous ne les confirmez pas.</string>
     <string name="bridge_destination">Destination</string>
     <string name="bridge_device_suspended">Appareil suspendu</string>
+    <string name="bridge_enclave">Enclave</string>
+    <string name="bridge_enclave_balance">Avec une enclave de plus, votre solde ne tiendrait pas une journée. Ajoutez du crédit ou choisissez une machine plus petite.</string>
+    <string name="bridge_enclave_disclosure">Ce que le vendeur dit de vos données a changé. Lisez-le avant de créer l’enclave.</string>
+    <string name="bridge_enclave_failed">Échec</string>
+    <string name="bridge_enclave_month">%1$s sont mis de côté pour le mois</string>
+    <string name="bridge_enclave_no_machine">Le vendeur n’a pas cette machine en ce moment. Choisissez-en une autre.</string>
+    <string name="bridge_enclave_price">Le prix a augmenté. Vérifiez-le avant de créer l’enclave.</string>
+    <string name="bridge_enclave_running">En marche</string>
+    <string name="bridge_enclave_seller">Vendeur</string>
+    <string name="bridge_enclave_stop">Arrêter</string>
+    <string name="bridge_enclave_stop_body">Le travail que vos agents n’ont pas envoyé vers un dépôt est perdu.</string>
+    <string name="bridge_enclave_stop_title">Arrêter cette enclave ?</string>
+    <string name="bridge_enclave_stopped">Arrêtée</string>
+    <string name="bridge_enclave_tier">Le niveau de confidentialité de ce vendeur est désactivé. Choisissez un autre vendeur ou réactivez ce niveau.</string>
+    <string name="bridge_enclave_waits">En attente de votre approbation sur un autre de vos appareils.</string>
     <string name="bridge_endpoints">Points de terminaison</string>
     <string name="bridge_field_full">Cette liste est pleine.</string>
     <string name="bridge_field_held">Déjà dans la liste.</string>
     <string name="bridge_field_invalid">Vérifiez votre saisie.</string>
     <string name="bridge_forward">Redirection de port</string>
+    <string name="bridge_go_apps">Applis Go : %1$s</string>
+    <string name="bridge_harness">Environnement d’exécution</string>
     <string name="bridge_label_scope">Le libellé du port et le type DNS-SD seront remplacés. Laissez les deux champs vides pour effacer le libellé et rétablir le type par défaut.</string>
     <string name="bridge_list_truncated">Certains points de terminaison ne sont pas affichés</string>
     <string name="bridge_list_unavailable">Liste de cet appareil indisponible</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Mises à jour en direct</string>
     <string name="bridge_member_device">Appareil d’un membre</string>
     <string name="bridge_named_socket">Socket nommé</string>
+    <string name="bridge_new_enclave">Nouvelle enclave</string>
     <string name="bridge_no_devices">Aucun appareil dans la liste</string>
     <string name="bridge_no_endpoints">Aucun point de terminaison dans la liste</string>
     <string name="bridge_no_matching">Aucun point de terminaison publié ne correspond.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Vos données sont sur votre VM confidentielle du projet Google Cloud %1$s. Elles sont scellées : Google voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_enclave_provider">Vos données sont sur votre enclave d’indexation, sur son disque chez %1$s. Elles sont scellées : %1$s voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_ends_on">Ce stockage prend fin le %1$s, sauf si vous le déplacez.</string>
-    <string name="storage_export_about">Une copie scellée de tout le stockage de votre réseau dans un dossier de votre choix. Elle reste chiffrée : seules les clés de votre réseau l’ouvrent.</string>
+    <string name="storage_export_about">Une copie scellée de tout le stockage de votre réseau dans un dossier de votre choix. Elle reste chiffrée : seules les clés de votre réseau l’ouvrent. Vous ne pouvez la restaurer que tant que le stockage de votre réseau se trouve sur vos propres appareils, et plus une fois qu’il est sur nos serveurs.</string>
     <string name="storage_export_choose">Choisir un dossier</string>
     <string name="storage_export_copying">Copie en cours</string>
     <string name="storage_export_done">Exporté · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d ignoré</item>
         <item quantity="other">%1$d ignorés</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d de plus</item>
+        <item quantity="other">%1$d de plus</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d pièce jointe</item>

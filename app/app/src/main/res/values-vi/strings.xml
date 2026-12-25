@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Thiết bị khác không thấy các cổng này cho đến khi bạn xác nhận.</string>
     <string name="bridge_destination">Đích đến</string>
     <string name="bridge_device_suspended">Thiết bị đã bị tạm ngưng</string>
+    <string name="bridge_enclave">Vùng bảo mật</string>
+    <string name="bridge_enclave_balance">Thêm một vùng bảo mật nữa thì số dư của bạn không đủ cho một ngày. Hãy nạp thêm hoặc chọn máy nhỏ hơn.</string>
+    <string name="bridge_enclave_disclosure">Những gì người bán nói về dữ liệu của bạn đã thay đổi. Hãy đọc trước khi tạo vùng bảo mật.</string>
+    <string name="bridge_enclave_failed">Thất bại</string>
+    <string name="bridge_enclave_month">%1$s được để riêng cho cả tháng</string>
+    <string name="bridge_enclave_no_machine">Người bán hiện không có máy này. Hãy chọn máy khác.</string>
+    <string name="bridge_enclave_price">Giá đã tăng. Hãy xem lại trước khi tạo vùng bảo mật.</string>
+    <string name="bridge_enclave_running">Đang chạy</string>
+    <string name="bridge_enclave_seller">Người bán</string>
+    <string name="bridge_enclave_stop">Dừng</string>
+    <string name="bridge_enclave_stop_body">Công việc mà các tác nhân của bạn chưa đẩy lên kho sẽ bị mất.</string>
+    <string name="bridge_enclave_stop_title">Dừng vùng bảo mật này?</string>
+    <string name="bridge_enclave_stopped">Đã dừng</string>
+    <string name="bridge_enclave_tier">Mức riêng tư của người bán này đang tắt. Hãy chọn người bán khác hoặc bật lại mức đó.</string>
+    <string name="bridge_enclave_waits">Đang chờ bạn phê duyệt trên một thiết bị khác của bạn.</string>
     <string name="bridge_endpoints">Điểm cuối</string>
     <string name="bridge_field_full">Danh sách này đã đầy.</string>
     <string name="bridge_field_held">Đã có trong danh sách.</string>
     <string name="bridge_field_invalid">Hãy kiểm tra nội dung đã nhập.</string>
     <string name="bridge_forward">Chuyển tiếp cổng</string>
+    <string name="bridge_go_apps">Ứng dụng Go: %1$s</string>
+    <string name="bridge_harness">Môi trường thực thi</string>
     <string name="bridge_label_scope">Nhãn cổng và loại DNS-SD sẽ được thay thế. Để trống cả hai trường để xóa nhãn và khôi phục loại mặc định.</string>
     <string name="bridge_list_truncated">Một số điểm cuối không được hiển thị</string>
     <string name="bridge_list_unavailable">Không xem được danh sách của thiết bị này</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Cập nhật trực tiếp</string>
     <string name="bridge_member_device">Thiết bị của thành viên</string>
     <string name="bridge_named_socket">Socket có tên</string>
+    <string name="bridge_new_enclave">Vùng bảo mật mới</string>
     <string name="bridge_no_devices">Không có thiết bị nào trong danh sách</string>
     <string name="bridge_no_endpoints">Không có điểm cuối nào trong danh sách</string>
     <string name="bridge_no_matching">Không có điểm cuối đã công bố nào phù hợp.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi.</string>
-    <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được.</string>
+    <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được. Bạn chỉ có thể khôi phục bản sao khi bộ nhớ mạng của bạn còn nằm trên chính các thiết bị của bạn, không thể khi bộ nhớ đã ở trên máy chủ của chúng tôi.</string>
     <string name="storage_export_choose">Chọn thư mục</string>
     <string name="storage_export_copying">Đang sao chép</string>
     <string name="storage_export_done">Đã xuất · %1$s</string>
@@ -6260,6 +6278,9 @@
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">đã bỏ qua %1$d</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">%1$d mục khác</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">%1$d tệp đính kèm</item>

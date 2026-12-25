@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">อุปกรณ์อื่นจะไม่เห็นพอร์ตเหล่านี้จนกว่าคุณจะยืนยัน</string>
     <string name="bridge_destination">ปลายทาง</string>
     <string name="bridge_device_suspended">อุปกรณ์ถูกระงับ</string>
+    <string name="bridge_enclave">เอนเคลฟ</string>
+    <string name="bridge_enclave_balance">หากมีเอนเคลฟเพิ่มอีกหนึ่งแห่ง ยอดเงินของคุณจะอยู่ได้ไม่ถึงหนึ่งวัน เติมเครดิตหรือเลือกเครื่องที่เล็กลง</string>
+    <string name="bridge_enclave_disclosure">คำชี้แจงของผู้ขายเกี่ยวกับข้อมูลของคุณเปลี่ยนไป โปรดอ่านก่อนสร้างเอนเคลฟ</string>
+    <string name="bridge_enclave_failed">ล้มเหลว</string>
+    <string name="bridge_enclave_month">กันเงิน %1$s ไว้สำหรับหนึ่งเดือน</string>
+    <string name="bridge_enclave_no_machine">ตอนนี้ผู้ขายไม่มีเครื่องนี้ โปรดเลือกเครื่องอื่น</string>
+    <string name="bridge_enclave_price">ราคาสูงขึ้น โปรดดูราคาก่อนสร้างเอนเคลฟ</string>
+    <string name="bridge_enclave_running">กำลังทำงาน</string>
+    <string name="bridge_enclave_seller">ผู้ขาย</string>
+    <string name="bridge_enclave_stop">หยุด</string>
+    <string name="bridge_enclave_stop_body">งานที่เอเจนต์ของคุณยังไม่ได้พุชไปยังที่เก็บจะหายไป</string>
+    <string name="bridge_enclave_stop_title">หยุดเอนเคลฟนี้ไหม</string>
+    <string name="bridge_enclave_stopped">หยุดแล้ว</string>
+    <string name="bridge_enclave_tier">ระดับความเป็นส่วนตัวของผู้ขายรายนี้ปิดอยู่ เลือกผู้ขายรายอื่น หรือเปิดระดับนั้นอีกครั้ง</string>
+    <string name="bridge_enclave_waits">กำลังรอการอนุมัติจากคุณบนอุปกรณ์อีกเครื่องของคุณ</string>
     <string name="bridge_endpoints">ปลายทาง</string>
     <string name="bridge_field_full">รายการนี้เต็มแล้ว</string>
     <string name="bridge_field_held">อยู่ในรายการแล้ว</string>
     <string name="bridge_field_invalid">ตรวจสอบสิ่งที่พิมพ์</string>
     <string name="bridge_forward">การส่งต่อพอร์ต</string>
+    <string name="bridge_go_apps">แอป Go: %1$s</string>
+    <string name="bridge_harness">สภาพแวดล้อมการทำงาน</string>
     <string name="bridge_label_scope">การดำเนินการนี้จะแทนที่ป้ายกำกับพอร์ตและประเภท DNS-SD เว้นทั้งสองช่องว่างไว้เพื่อล้างป้ายกำกับและคืนค่าประเภทเริ่มต้น</string>
     <string name="bridge_list_truncated">ปลายทางบางรายการไม่แสดง</string>
     <string name="bridge_list_unavailable">ไม่สามารถดูรายการของอุปกรณ์นี้ได้</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">การอัปเดตแบบเรียลไทม์</string>
     <string name="bridge_member_device">อุปกรณ์ของสมาชิก</string>
     <string name="bridge_named_socket">ซ็อกเก็ตที่มีชื่อ</string>
+    <string name="bridge_new_enclave">เอนเคลฟใหม่</string>
     <string name="bridge_no_devices">ไม่มีอุปกรณ์ในรายการ</string>
     <string name="bridge_no_endpoints">ไม่มีปลายทางในรายการ</string>
     <string name="bridge_no_matching">ไม่พบปลายทางที่เผยแพร่ซึ่งตรงกัน</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในโปรเจกต์ Google Cloud %1$s ข้อมูลถูกปิดผนึก: Google เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_enclave_provider">ข้อมูลของคุณอยู่บนเอนเคลฟตัวทำดัชนีของคุณ บนดิสก์ที่ %1$s ข้อมูลถูกปิดผนึก: %1$s เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_ends_on">ที่เก็บข้อมูลนี้จะสิ้นสุดวันที่ %1$s เว้นแต่คุณจะย้าย</string>
-    <string name="storage_export_about">สำเนาที่ผนึกไว้ของที่เก็บข้อมูลทั้งหมดของเครือข่ายในโฟลเดอร์ที่คุณเลือก ยังคงเข้ารหัสอยู่ มีเพียงกุญแจของเครือข่ายที่เปิดได้</string>
+    <string name="storage_export_about">สำเนาที่ผนึกไว้ของที่เก็บข้อมูลทั้งหมดของเครือข่ายในโฟลเดอร์ที่คุณเลือก ยังคงเข้ารหัสอยู่ มีเพียงกุญแจของเครือข่ายที่เปิดได้ คุณกู้คืนสำเนานี้ได้เฉพาะเมื่อที่เก็บข้อมูลของเครือข่ายอยู่บนอุปกรณ์ของคุณเองเท่านั้น เมื่อไปอยู่บนเซิร์ฟเวอร์ของเราแล้วจะกู้คืนไม่ได้</string>
     <string name="storage_export_choose">เลือกโฟลเดอร์</string>
     <string name="storage_export_copying">กำลังคัดลอก</string>
     <string name="storage_export_done">ส่งออกแล้ว · %1$s</string>
@@ -6260,6 +6278,9 @@
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">ข้าม %1$d</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="other">อีก %1$d รายการ</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="other">ไฟล์แนบ %1$d รายการ</item>

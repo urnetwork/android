@@ -1366,11 +1366,28 @@
     <string name="bridge_confirm_ports">Andere Geräte sehen diese Ports erst, wenn du sie bestätigst.</string>
     <string name="bridge_destination">Ziel</string>
     <string name="bridge_device_suspended">Gerät gesperrt</string>
+    <string name="bridge_enclave">Enklave</string>
+    <string name="bridge_enclave_balance">Mit einer weiteren Enklave würde dein Guthaben keinen Tag reichen. Lade es auf oder wähle einen kleineren Rechner.</string>
+    <string name="bridge_enclave_disclosure">Die Angaben des Anbieters zu deinen Daten haben sich geändert. Lies sie, bevor du die Enklave erstellst.</string>
+    <string name="bridge_enclave_failed">Fehlgeschlagen</string>
+    <string name="bridge_enclave_month">%1$s werden für den Monat zurückgelegt</string>
+    <string name="bridge_enclave_no_machine">Der Anbieter hat diesen Rechner gerade nicht. Wähle einen anderen.</string>
+    <string name="bridge_enclave_price">Der Preis ist gestiegen. Sieh ihn dir an, bevor du die Enklave erstellst.</string>
+    <string name="bridge_enclave_running">Läuft</string>
+    <string name="bridge_enclave_seller">Anbieter</string>
+    <string name="bridge_enclave_stop">Anhalten</string>
+    <string name="bridge_enclave_stop_body">Arbeit, die deine Agenten nicht in ein Repository gepusht haben, geht verloren.</string>
+    <string name="bridge_enclave_stop_title">Diese Enklave anhalten?</string>
+    <string name="bridge_enclave_stopped">Gestoppt</string>
+    <string name="bridge_enclave_tier">Die Datenschutzstufe dieses Anbieters ist ausgeschaltet. Wähle einen anderen Anbieter oder schalte die Stufe wieder ein.</string>
+    <string name="bridge_enclave_waits">Wartet auf deine Freigabe auf einem anderen deiner Geräte.</string>
     <string name="bridge_endpoints">Endpunkte</string>
     <string name="bridge_field_full">Diese Liste ist voll.</string>
     <string name="bridge_field_held">Steht schon in der Liste.</string>
     <string name="bridge_field_invalid">Prüfe deine Eingabe.</string>
     <string name="bridge_forward">Portweiterleitung</string>
+    <string name="bridge_go_apps">Go-Apps: %1$s</string>
+    <string name="bridge_harness">Laufzeitumgebung</string>
     <string name="bridge_label_scope">Die Portbezeichnung und der DNS-SD-Typ werden ersetzt. Beide Felder leer lassen, um die Bezeichnung zu löschen und den Standardtyp wiederherzustellen.</string>
     <string name="bridge_list_truncated">Einige Endpunkte werden nicht angezeigt</string>
     <string name="bridge_list_unavailable">Liste dieses Geräts nicht verfügbar</string>
@@ -1378,6 +1395,7 @@
     <string name="bridge_live_updates">Live-Aktualisierungen</string>
     <string name="bridge_member_device">Gerät eines Mitglieds</string>
     <string name="bridge_named_socket">Benannter Socket</string>
+    <string name="bridge_new_enclave">Neue Enklave</string>
     <string name="bridge_no_devices">Keine Geräte aufgelistet</string>
     <string name="bridge_no_endpoints">Keine Endpunkte aufgelistet</string>
     <string name="bridge_no_matching">Keine passenden veröffentlichten Endpunkte.</string>
@@ -5027,7 +5045,7 @@
     <string name="storage_enclave_cloud_gcp">Deine Daten liegen auf deiner vertraulichen VM im Google-Cloud-Projekt %1$s. Sie sind versiegelt: Google sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_enclave_provider">Deine Daten liegen auf deiner Indexer-Enklave, auf ihrer Festplatte bei %1$s. Sie sind versiegelt: %1$s sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_ends_on">Dieser Speicher endet am %1$s, wenn du ihn nicht verschiebst.</string>
-    <string name="storage_export_about">Eine versiegelte Kopie des gesamten Speichers deines Netzwerks in einem Ordner deiner Wahl. Sie bleibt verschlüsselt, nur die Schlüssel deines Netzwerks öffnen sie.</string>
+    <string name="storage_export_about">Eine versiegelte Kopie des gesamten Speichers deines Netzwerks in einem Ordner deiner Wahl. Sie bleibt verschlüsselt, nur die Schlüssel deines Netzwerks öffnen sie. Du kannst sie nur wiederherstellen, solange der Speicher deines Netzwerks auf deinen eigenen Geräten liegt, nicht mehr, wenn er auf unseren Servern liegt.</string>
     <string name="storage_export_choose">Ordner wählen</string>
     <string name="storage_export_copying">Wird kopiert</string>
     <string name="storage_export_done">Exportiert · %1$s</string>
@@ -6280,6 +6298,10 @@
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d übersprungen</item>
         <item quantity="other">%1$d übersprungen</item>
+    </plurals>
+    <plurals name="bridge_holds_more">
+        <item quantity="one">%1$d weiteres</item>
+        <item quantity="other">%1$d weitere</item>
     </plurals>
     <plurals name="burner_attachments">
         <item quantity="one">%1$d Anhang</item>
