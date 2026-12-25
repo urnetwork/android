@@ -1,6 +1,7 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -30,11 +31,15 @@ import com.bringyour.network.ui.burner.InboxRow
 import com.bringyour.network.ui.burner.LiveCode
 import com.bringyour.network.ui.burner.MailCount
 import com.bringyour.network.ui.burner.MailReceiver
+import com.bringyour.network.ui.burner.MailTask
 import com.bringyour.network.ui.burner.category.CategoryActions
 import com.bringyour.network.ui.burner.category.CategoryAddress
 import com.bringyour.network.ui.burner.category.CategoryFrame
 import com.bringyour.network.ui.burner.category.CategoryPageUi
 import com.bringyour.network.ui.burner.category.Login
+import com.bringyour.network.ui.burner.category.LoginEnd
+import com.bringyour.network.ui.burner.category.LoginEndContent
+import com.bringyour.network.ui.burner.category.LoginEndFoot
 import com.bringyour.network.ui.burner.category.PasswordRotation
 import com.bringyour.network.ui.burner.category.PasswordRotationContent
 import com.bringyour.network.ui.burner.category.PasswordRotationFoot
@@ -103,6 +108,12 @@ import com.bringyour.network.ui.burner.records.RecordsFix
 import com.bringyour.network.ui.burner.records.RecordsFrame
 import com.bringyour.network.ui.burner.records.RecordsNeed
 import com.bringyour.network.ui.burner.records.RecordsUi
+import com.bringyour.network.ui.burner.rules.MailRulePreviewUi
+import com.bringyour.network.ui.burner.rules.MailRuleSenderUi
+import com.bringyour.network.ui.burner.rules.MailRuleUi
+import com.bringyour.network.ui.burner.rules.RulesActions
+import com.bringyour.network.ui.burner.rules.RulesFrame
+import com.bringyour.network.ui.burner.rules.RulesUi
 import com.bringyour.network.ui.burner.search.Match
 import com.bringyour.network.ui.burner.search.SearchActions
 import com.bringyour.network.ui.burner.search.SearchFrame
@@ -353,6 +364,90 @@ class BurnerScreenshotTest : ScreenshotTest() {
     @Composable
     private fun Category() {
         CategoryFrame(category, SidecarHostState.Online, object : CategoryActions {}, onBack = {})
+    }
+
+    // one act for a login: its lists, its address, then the login itself
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun loginEnd() = window("burner-login-end-compact") { End(loginEnd) }
+
+    // the address stays for the other logins that use it
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun loginEndKept() = window("burner-login-end-kept-compact") {
+        End(loginEnd.copy(unsubscribe = Sdk.SidecarMailEndSkipped, burn = Sdk.SidecarMailEndSkipped, keptFor = listOf("Book Barn")))
+    }
+
+    // the site didn't answer, and the address is burned all the same
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun loginEndRunning() = window("burner-login-end-running-compact") {
+        End(
+            loginEnd.copy(
+                unsubscribe = Sdk.SidecarMailEndFailed, reasonId = Sdk.SidecarMailEndReasonNoAnswer, burn = Sdk.SidecarMailEndDone, delete = Sdk.SidecarMailEndWorking,
+                canEnd = false, task = MailTask(Sdk.SidecarMailTaskRunning),
+            ),
+        )
+    }
+
+    @Composable
+    private fun End(end: LoginEnd) = SheetOver(page = { Category() }) {
+        Column(Modifier.padding(KitSpace.edge), Arrangement.spacedBy(KitSpace.m)) {
+            LoginEndContent(end) {}
+            LoginEndFoot(end, object : CategoryActions {})
+        }
+    }
+
+    private val loginEnd = LoginEnd(
+        "1", 1, shown, site = "Corner Shop", siteUrl = "https://shop.example", address = "shop@otter-4821.net.example", canEnd = true,
+        unsubscribe = Sdk.SidecarMailEndWaiting, burn = Sdk.SidecarMailEndWaiting, delete = Sdk.SidecarMailEndWaiting,
+    )
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun rules() = window("burner-rules-compact") { Rules(null) }
+
+    // what the rule would leave, before it is turned on
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun rulePreview() = window("burner-rule-preview-compact") {
+        Rules(
+            MailRulePreviewUi(
+                Sdk.SidecarMailRuleUnopenedLists, 1, shown, leaveCount = 12, todayCount = 10, canTurnOn = true,
+                rows = listOf(
+                    MailRuleSenderUi("a", "Example Deals", "deals@example.net", 41, AT),
+                    MailRuleSenderUi("b", "Corner Shop", "news@shop.example", 9, AT, leave = false),
+                ),
+            ),
+        )
+    }
+
+    @Composable
+    private fun Rules(preview: MailRulePreviewUi?) = RulesFrame(
+        RulesUi(
+            shown,
+            listOf(
+                MailRuleUi(
+                    Sdk.SidecarMailRuleUnopenedLists, on = preview == null, canTurnOn = true, canTurnOff = true, doneCount = 14, todayCount = 3, lastRunMillis = AT,
+                    messageMinCount = 5, windowDays = 60, dayMaxCount = 10,
+                ),
+            ),
+            preview,
+        ),
+        SidecarHostState.Online, object : RulesActions {}, onBack = {},
+    )
+
+    // what the person's rules did, each with its way back
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun ruleHistory() = window("burner-rule-history-compact") {
+        BlockedFrame(
+            BlockedUi(
+                read = shown, canChange = true, ruleCount = 2, filter = Sdk.SidecarMailBlockedFilterRule,
+                rows = listOf(
+                    BlockedRow(
+                        "a", "Example Deals", "list", Sdk.SidecarMailBlockedUnsubscribed, timeMillis = AT,
+                        ruleId = Sdk.SidecarMailRuleUnopenedLists, canSubscribe = true, canKeep = true,
+                    ),
+                    BlockedRow("b", "Corner Shop", "list", Sdk.SidecarMailBlockedUnsubscribed, timeMillis = AT, ruleId = Sdk.SidecarMailRuleUnopenedLists, kept = true),
+                ),
+            ),
+            SidecarHostState.Online, object : BlockedActions {}, onBack = {},
+        )
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)

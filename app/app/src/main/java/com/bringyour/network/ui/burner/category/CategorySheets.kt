@@ -60,6 +60,7 @@ internal fun CategorySheets(ui: CategoryPageUi?, host: SidecarHostState, actions
             foot = { PasswordRotationFoot(rotation, actions) },
         ) { PasswordRotationContent(rotation, host, actions) }
     }
+    ui.end?.let { LoginEndSheet(it, host, actions) }
     ui.usedRead?.let { read ->
         KitSheet(title = stringResource(R.string.burner_login_mail_from), onDismiss = actions::hideUses) {
             ReadPart(read, host, stringResource(R.string.burner_no_mail), { actions.showUses(ui.usedEntryId) }) {
@@ -126,6 +127,7 @@ internal fun ColumnScope.AddressRotationContent(rotation: AddressRotation, actio
                     end = KitEnd.Switch(rotation.stopNow, actions::stopNow),
                 )
             }
+            if (rotation.stopNow) KitNote(stringResource(R.string.burner_address_bounces))
         } else {
             KitGroup {
                 KitRow(title = pageAddress(rotation.address))
