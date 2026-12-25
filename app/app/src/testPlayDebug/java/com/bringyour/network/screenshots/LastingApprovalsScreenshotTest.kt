@@ -124,6 +124,10 @@ class LastingApprovalsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun approverEndsIt() = detail("lasting-approvals-approver", sample.approvals[9].copy(canTakeBack = false, blockedId = Sdk.SidecarStandingBlockedApprover))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun notFromHere() = detail(
         "lasting-approvals-device",
         sample.approvals[8].copy(

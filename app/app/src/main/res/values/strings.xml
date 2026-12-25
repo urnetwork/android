@@ -713,6 +713,7 @@
     <string name="approval_word_yes">Yes</string>
     <string name="approvals_failed">Couldn’t load approvals.</string>
     <string name="approvals_lasting_admin">An admin of the network can take this back.</string>
+    <string name="approvals_lasting_approver">The person who approved this can take it back.</string>
     <string name="approvals_lasting_ask">Take this approval back?</string>
     <string name="approvals_lasting_ask_access">%1$s loses this access. To get it again, it has to ask you.</string>
     <string name="approvals_lasting_ask_body">From now on, your agent asks you again. What it already did stays as it is.</string>

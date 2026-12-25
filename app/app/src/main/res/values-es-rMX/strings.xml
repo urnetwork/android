@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Sí</string>
     <string name="approvals_failed">No se pudieron cargar las aprobaciones.</string>
     <string name="approvals_lasting_admin">Un administrador de la red puede retirarla.</string>
+    <string name="approvals_lasting_approver">Puede retirarla la persona que la aprobó.</string>
     <string name="approvals_lasting_ask">¿Retirar esta aprobación?</string>
     <string name="approvals_lasting_ask_access">%1$s pierde este acceso. Para recuperarlo, tendrá que pedírtelo.</string>
     <string name="approvals_lasting_ask_body">A partir de ahora, tu agente volverá a preguntarte. Lo que ya hizo queda como está.</string>

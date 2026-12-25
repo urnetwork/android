@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Ja</string>
     <string name="approvals_failed">Goedkeuringen konden niet worden geladen.</string>
     <string name="approvals_lasting_admin">Een beheerder van het netwerk kan dit intrekken.</string>
+    <string name="approvals_lasting_approver">De persoon die dit heeft goedgekeurd, kan het intrekken.</string>
     <string name="approvals_lasting_ask">Deze goedkeuring intrekken?</string>
     <string name="approvals_lasting_ask_access">%1$s verliest deze toegang. Om die terug te krijgen, moet het apparaat het je vragen.</string>
     <string name="approvals_lasting_ask_body">Vanaf nu vraagt je agent het je opnieuw. Wat hij al heeft gedaan, blijft zoals het is.</string>

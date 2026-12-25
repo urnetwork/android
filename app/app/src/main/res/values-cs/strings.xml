@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Ano</string>
     <string name="approvals_failed">Schválení se nepodařilo načíst.</string>
     <string name="approvals_lasting_admin">Odvolat to může správce sítě.</string>
+    <string name="approvals_lasting_approver">Odvolat to může ten, kdo to schválil.</string>
     <string name="approvals_lasting_ask">Odvolat toto schválení?</string>
     <string name="approvals_lasting_ask_access">%1$s o tento přístup přijde. Aby ho získalo znovu, musí vás požádat.</string>
     <string name="approvals_lasting_ask_body">Od této chvíle se vás agent znovu zeptá. Co už udělal, zůstane, jak je.</string>

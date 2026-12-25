@@ -712,6 +712,7 @@
     <string name="approval_word_yes">نعم</string>
     <string name="approvals_failed">تعذر تحميل الموافقات.</string>
     <string name="approvals_lasting_admin">يمكن لمسؤول الشبكة سحب هذه الموافقة.</string>
+    <string name="approvals_lasting_approver">يمكن لمن وافق على هذا أن يسحبه.</string>
     <string name="approvals_lasting_ask">هل تريد سحب هذه الموافقة؟</string>
     <string name="approvals_lasting_ask_access">يفقد %1$s هذا الوصول. وللحصول عليه مجددًا، عليه أن يسألك.</string>
     <string name="approvals_lasting_ask_body">من الآن فصاعدًا، يسألك وكيلك من جديد. ما فعله بالفعل يبقى كما هو.</string>

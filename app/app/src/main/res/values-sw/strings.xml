@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Ndiyo</string>
     <string name="approvals_failed">Imeshindwa kupakia idhini.</string>
     <string name="approvals_lasting_admin">Msimamizi wa mtandao anaweza kuiondoa.</string>
+    <string name="approvals_lasting_approver">Aliyeidhinisha anaweza kuiondoa.</string>
     <string name="approvals_lasting_ask">Ondoa idhini hii?</string>
     <string name="approvals_lasting_ask_access">%1$s kinapoteza ufikiaji huu. Ili kuupata tena, lazima kikuombe.</string>
     <string name="approvals_lasting_ask_body">Kuanzia sasa, wakala wako atakuuliza tena. Alichokwisha kufanya kinabaki kama kilivyo.</string>

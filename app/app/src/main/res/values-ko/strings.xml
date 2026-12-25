@@ -712,6 +712,7 @@
     <string name="approval_word_yes">예</string>
     <string name="approvals_failed">승인을 불러올 수 없습니다.</string>
     <string name="approvals_lasting_admin">네트워크 관리자가 철회할 수 있습니다.</string>
+    <string name="approvals_lasting_approver">승인한 사람이 철회할 수 있습니다.</string>
     <string name="approvals_lasting_ask">이 승인을 철회하시겠습니까?</string>
     <string name="approvals_lasting_ask_access">%1$s에서 이 접근 권한이 사라집니다. 다시 얻으려면 요청해야 합니다.</string>
     <string name="approvals_lasting_ask_body">이제부터 에이전트가 다시 묻습니다. 이미 한 일은 그대로 남습니다.</string>

@@ -712,6 +712,7 @@
     <string name="approval_word_yes">हाँ</string>
     <string name="approvals_failed">स्वीकृतियाँ लोड नहीं हो सकीं।</string>
     <string name="approvals_lasting_admin">नेटवर्क का कोई एडमिन इसे वापस ले सकता है।</string>
+    <string name="approvals_lasting_approver">जिसने इसे स्वीकृत किया, वही इसे वापस ले सकता है।</string>
     <string name="approvals_lasting_ask">यह स्वीकृति वापस लें?</string>
     <string name="approvals_lasting_ask_access">%1$s की यह पहुँच खत्म हो जाएगी। इसे फिर पाने के लिए उसे आपसे पूछना होगा।</string>
     <string name="approvals_lasting_ask_body">अब से आपका एजेंट आपसे फिर पूछेगा। वह जो पहले ही कर चुका है, वह वैसा ही रहेगा।</string>

@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Да</string>
     <string name="approvals_failed">Не удалось загрузить подтверждения.</string>
     <string name="approvals_lasting_admin">Это может отозвать администратор сети.</string>
+    <string name="approvals_lasting_approver">Это может отозвать тот, кто это одобрил.</string>
     <string name="approvals_lasting_ask">Отозвать это одобрение?</string>
     <string name="approvals_lasting_ask_access">%1$s теряет этот доступ. Чтобы получить его снова, устройство должно спросить вас.</string>
     <string name="approvals_lasting_ask_body">С этого момента агент снова будет спрашивать вас. То, что он уже сделал, останется как есть.</string>

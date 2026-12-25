@@ -712,6 +712,7 @@
     <string name="approval_word_yes">بله</string>
     <string name="approvals_failed">تأییدها بارگذاری نشدند.</string>
     <string name="approvals_lasting_admin">یک مدیر شبکه می‌تواند این را پس بگیرد.</string>
+    <string name="approvals_lasting_approver">کسی که این را تأیید کرده می‌تواند آن را پس بگیرد.</string>
     <string name="approvals_lasting_ask">این تأیید پس گرفته شود؟</string>
     <string name="approvals_lasting_ask_access">%1$s این دسترسی را از دست می‌دهد. برای گرفتن دوبارهٔ آن باید از شما بپرسد.</string>
     <string name="approvals_lasting_ask_body">از این پس عامل شما دوباره می‌پرسد. آنچه پیش‌تر انجام داده همان‌طور می‌ماند.</string>

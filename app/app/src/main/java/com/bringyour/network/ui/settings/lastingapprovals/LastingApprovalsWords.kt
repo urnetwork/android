@@ -88,6 +88,7 @@ internal fun lastingBlocked(approval: LastingApproval): String = when {
     approval.blockedId == Sdk.SidecarStandingBlockedElsewhere && approval.endsOnName.isNotEmpty() ->
         stringResource(R.string.approvals_lasting_elsewhere, pageName(approval.endsOnName))
     approval.blockedId == Sdk.SidecarStandingBlockedAdmin -> stringResource(R.string.approvals_lasting_admin)
+    approval.blockedId == Sdk.SidecarStandingBlockedApprover -> stringResource(R.string.approvals_lasting_approver)
     else -> stringResource(R.string.approvals_lasting_device)
 }
 

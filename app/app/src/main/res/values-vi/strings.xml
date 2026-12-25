@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Có</string>
     <string name="approvals_failed">Không tải được phê duyệt.</string>
     <string name="approvals_lasting_admin">Quản trị viên của mạng có thể thu hồi mục này.</string>
+    <string name="approvals_lasting_approver">Người đã phê duyệt mục này có thể thu hồi.</string>
     <string name="approvals_lasting_ask">Thu hồi phê duyệt này?</string>
     <string name="approvals_lasting_ask_access">%1$s mất quyền truy cập này. Để có lại, thiết bị phải hỏi bạn.</string>
     <string name="approvals_lasting_ask_body">Từ giờ, tác nhân sẽ hỏi lại bạn. Những gì nó đã làm vẫn giữ nguyên.</string>

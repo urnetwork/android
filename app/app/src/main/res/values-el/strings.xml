@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Ναι</string>
     <string name="approvals_failed">Δεν ήταν δυνατή η φόρτωση των εγκρίσεων.</string>
     <string name="approvals_lasting_admin">Μπορεί να την ανακαλέσει ένας διαχειριστής του δικτύου.</string>
+    <string name="approvals_lasting_approver">Μπορεί να την ανακαλέσει όποιος την ενέκρινε.</string>
     <string name="approvals_lasting_ask">Να ανακληθεί αυτή η έγκριση;</string>
     <string name="approvals_lasting_ask_access">Η συσκευή %1$s χάνει αυτή την πρόσβαση. Για να την αποκτήσει ξανά, πρέπει να σας ρωτήσει.</string>
     <string name="approvals_lasting_ask_body">Από εδώ και πέρα ο πράκτοράς σας θα ρωτά ξανά. Ό,τι έχει ήδη κάνει μένει ως έχει.</string>

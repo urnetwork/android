@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Ja</string>
     <string name="approvals_failed">Genehmigungen konnten nicht geladen werden.</string>
     <string name="approvals_lasting_admin">Ein Admin des Netzwerks kann das zurücknehmen.</string>
+    <string name="approvals_lasting_approver">Wer das genehmigt hat, kann es zurücknehmen.</string>
     <string name="approvals_lasting_ask">Diese Genehmigung zurücknehmen?</string>
     <string name="approvals_lasting_ask_access">%1$s verliert diesen Zugriff. Um ihn wieder zu bekommen, muss das Gerät dich fragen.</string>
     <string name="approvals_lasting_ask_body">Ab jetzt fragt dein Agent dich wieder. Was er schon getan hat, bleibt, wie es ist.</string>

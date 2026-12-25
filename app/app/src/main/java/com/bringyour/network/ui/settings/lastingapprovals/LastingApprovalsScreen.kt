@@ -247,7 +247,12 @@ internal fun LastingApprovalFrame(approval: LastingApproval, actions: LastingApp
         lastingEnd(approval),
         if (approval.cloudComputers) stringResource(R.string.approvals_lasting_cloud) else null,
     )
-    val agent = approval.agentName.ifEmpty { null }?.let { KitFact(stringResource(R.string.approval_field_agent), pageName(it)) }
+    val facts = listOfNotNull(
+        // the device that has the access, where the line above names the one it goes to
+        approval.deviceName.takeIf { it.isNotEmpty() && approval.targetDeviceName.isNotEmpty() }
+            ?.let { KitFact(stringResource(R.string.approval_field_device), pageName(it)) },
+        approval.agentName.ifEmpty { null }?.let { KitFact(stringResource(R.string.approval_field_agent), pageName(it)) },
+    )
     val outside = if (approval.tainted) stringResource(R.string.approval_note_request_read_outside) else null
     val outcome = if (approval.outcomeId.isEmpty()) null else lastingOutcome(approval.outcomeId, approval)
     val takeBack = stringResource(R.string.approvals_lasting_take_back)
@@ -260,7 +265,7 @@ internal fun LastingApprovalFrame(approval: LastingApproval, actions: LastingApp
                     KitRow(title = name, titleLines = KIT_WHOLE, supporting = approval.hostName.ifEmpty { null }?.let { pageAddress(it) })
                 }
                 lines.forEach { KitRow(title = it, titleLines = KIT_WHOLE) }
-                if (agent != null) KitFacts(listOf(agent))
+                if (facts.isNotEmpty()) KitFacts(facts)
             }
             if (outside != null) note(outside, "outside", KitTone.Caution)
             if (outcome != null) block("outcome") { KitMessage(outcome, inCard = true) }

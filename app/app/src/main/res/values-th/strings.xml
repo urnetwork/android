@@ -712,6 +712,7 @@
     <string name="approval_word_yes">ใช่</string>
     <string name="approvals_failed">โหลดการอนุมัติไม่ได้</string>
     <string name="approvals_lasting_admin">ผู้ดูแลเครือข่ายเพิกถอนรายการนี้ได้</string>
+    <string name="approvals_lasting_approver">ผู้ที่อนุมัติรายการนี้เป็นผู้เพิกถอนได้</string>
     <string name="approvals_lasting_ask">เพิกถอนการอนุมัตินี้หรือไม่</string>
     <string name="approvals_lasting_ask_access">%1$s จะเสียสิทธิ์เข้าถึงนี้ หากต้องการใช้อีก ต้องถามคุณใหม่</string>
     <string name="approvals_lasting_ask_body">นับจากนี้เอเจนต์ของคุณจะถามคุณอีกครั้ง สิ่งที่ทำไปแล้วจะคงอยู่ตามเดิม</string>

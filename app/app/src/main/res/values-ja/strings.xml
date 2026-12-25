@@ -712,6 +712,7 @@
     <string name="approval_word_yes">はい</string>
     <string name="approvals_failed">承認を読み込めませんでした。</string>
     <string name="approvals_lasting_admin">ネットワークの管理者が取り消せます。</string>
+    <string name="approvals_lasting_approver">承認した本人が取り消せます。</string>
     <string name="approvals_lasting_ask">この承認を取り消しますか？</string>
     <string name="approvals_lasting_ask_access">%1$sはこのアクセスを失います。もう一度使うには、あなたへの確認が必要です。</string>
     <string name="approvals_lasting_ask_body">今後、エージェントはもう一度あなたに確認します。すでに行ったことはそのままです。</string>

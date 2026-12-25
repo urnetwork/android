@@ -712,6 +712,7 @@
     <string name="approval_word_yes">是</string>
     <string name="approvals_failed">无法加载审批。</string>
     <string name="approvals_lasting_admin">网络管理员可以收回此项。</string>
+    <string name="approvals_lasting_approver">批准此项的人可以收回。</string>
     <string name="approvals_lasting_ask">收回此批准？</string>
     <string name="approvals_lasting_ask_access">%1$s 会失去此访问权限。要重新获得，它必须询问你。</string>
     <string name="approvals_lasting_ask_body">从现在起，你的智能体会再次询问你。它已经做过的事保持不变。</string>

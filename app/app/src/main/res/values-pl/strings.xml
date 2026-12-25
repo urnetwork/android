@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Tak</string>
     <string name="approvals_failed">Nie udało się wczytać zatwierdzeń.</string>
     <string name="approvals_lasting_admin">Może to cofnąć administrator sieci.</string>
+    <string name="approvals_lasting_approver">Może to cofnąć osoba, która to zatwierdziła.</string>
     <string name="approvals_lasting_ask">Cofnąć to zatwierdzenie?</string>
     <string name="approvals_lasting_ask_access">%1$s traci ten dostęp. Aby go odzyskać, urządzenie musi zapytać.</string>
     <string name="approvals_lasting_ask_body">Od teraz agent znowu będzie pytać. To, co już zrobił, pozostaje bez zmian.</string>

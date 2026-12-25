@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Evet</string>
     <string name="approvals_failed">Onaylar yüklenemedi.</string>
     <string name="approvals_lasting_admin">Bunu ağın bir yöneticisi geri alabilir.</string>
+    <string name="approvals_lasting_approver">Bunu onaylayan kişi geri alabilir.</string>
     <string name="approvals_lasting_ask">Bu onay geri alınsın mı?</string>
     <string name="approvals_lasting_ask_access">%1$s bu erişimi kaybeder. Yeniden almak için sana sorması gerekir.</string>
     <string name="approvals_lasting_ask_body">Bundan sonra ajanın sana yeniden sorar. Şimdiye kadar yaptıkları olduğu gibi kalır.</string>

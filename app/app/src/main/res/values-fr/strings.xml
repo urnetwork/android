@@ -712,6 +712,7 @@
     <string name="approval_word_yes">Oui</string>
     <string name="approvals_failed">Impossible de charger les approbations.</string>
     <string name="approvals_lasting_admin">Un administrateur du réseau peut la retirer.</string>
+    <string name="approvals_lasting_approver">La personne qui l’a donnée peut la retirer.</string>
     <string name="approvals_lasting_ask">Retirer cette approbation ?</string>
     <string name="approvals_lasting_ask_access">%1$s perd cet accès. Pour le récupérer, il devra vous le demander.</string>
     <string name="approvals_lasting_ask_body">À partir de maintenant, votre agent vous redemande. Ce qu’il a déjà fait reste en l’état.</string>
