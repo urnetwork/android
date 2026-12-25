@@ -219,7 +219,8 @@ private fun KitColumnScope.report(report: ResultReport, text: ResultsText) {
                 report.taught?.stateId == Sdk.SidecarTemplateTeachNotNeeded -> stringResource(R.string.templates_teach_not_needed)
                 else -> text.draftDropped
             },
-            untrusted(report.path.ifEmpty { report.taught?.library.orEmpty() }),
+            // where nothing was measured no file was written, whatever its path would have been
+            untrusted(if (report.effect == null) report.taught?.library.orEmpty() else report.path),
         )
         if (report.effect?.clearerDescription == true) SentenceRow(stringResource(R.string.templates_opened_clearer))
         report.removal?.let {
@@ -234,8 +235,9 @@ private fun KitColumnScope.report(report: ResultReport, text: ResultsText) {
                 score,
                 when {
                     i == 0 -> stringResource(if (report.skill.isEmpty()) R.string.templates_without_rule else R.string.templates_without_skill)
-                    report.skill.isEmpty() -> untrusted(score.text)
-                    else -> untrusted(score.text).ifEmpty { stringResource(R.string.templates_with_skill) }
+                    // a skill's text is its whole file: only its other wordings, which have no name, say theirs
+                    i == 1 && report.skill.isNotEmpty() -> stringResource(R.string.templates_with_skill)
+                    else -> untrusted(score.text)
                 },
                 alwaysRead = i == 1 && report.alwaysRead,
             )

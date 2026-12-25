@@ -171,14 +171,18 @@ private fun BotLeftOpenPractice(review: BotLeftOpenReview, actions: BotLeftOpenA
 /** Why it can't be made as it is, or what came of the last try, over the button that makes it. */
 @Composable
 private fun BotLeftOpenReviewFoot(review: BotLeftOpenReview, verb: String, actions: BotLeftOpenActions, onShowAll: () -> Unit) {
+    // what was read before stays on the page, and nothing can be confirmed by it
+    val content = review.shown.body == KitBody.Content || review.shown.body == KitBody.Empty
+    val unread = content && review.shown.retry && !review.confirming
     val said = when {
         review.outcomeId.isNotEmpty() -> stringResource(botLeftOpenFailureWords(review.outcomeId))
+        unread -> stringResource(R.string.something_went_wrong)
         else -> blockedWords(review)
     }
     if (said != null) KitNote(said, Modifier.padding(bottom = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite })
     val action = when {
         // what was shown is not so any more: it is read again before anything can be confirmed
-        review.outcomeId == "changed" || review.outcomeId == "refused" ->
+        review.outcomeId == "changed" || review.outcomeId == "refused" || unread ->
             KitAction(stringResource(R.string.retry), onClick = actions::retryReview)
         // all of it is shown before it can be confirmed
         review.query.isNotEmpty() || review.filter.isNotEmpty() -> KitAction(stringResource(R.string.bot_agents_show_all), onClick = onShowAll)
