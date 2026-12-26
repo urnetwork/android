@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Thiết bị đã bị mất hoặc bị đánh cắp, nên những gì nó đã ký cũng bị giữ lại.</string>
     <string name="team_change_device_admit">Cho một thiết bị vào</string>
     <string name="team_change_device_revoke">Gỡ một thiết bị</string>
+    <string name="team_change_enclave_admit">Cho một máy tính đám mây vào</string>
+    <string name="team_change_enclave_admit_body">Các tác nhân của người này làm việc trên máy đó. Máy có thể đọc và thay đổi mọi thứ mà thiết bị của chính người này có thể đọc và thay đổi. Máy không thể phê duyệt bất cứ điều gì hay cho ai vào.</string>
+    <string name="team_change_enclave_key">Khóa của máy này</string>
+    <string name="team_change_enclave_until">Được vào đến %1$s</string>
     <string name="team_change_ends">Tự kết thúc: %1$s</string>
     <string name="team_change_from_to">Bây giờ: %1$s, sau đó: %2$s</string>
     <string name="team_change_gone">Thay đổi này không còn chờ nữa.</string>

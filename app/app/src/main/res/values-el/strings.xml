@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Η συσκευή χάθηκε ή κλάπηκε, οπότε κρατιούνται και όσα υπέγραψε.</string>
     <string name="team_change_device_admit">Αποδοχή συσκευής</string>
     <string name="team_change_device_revoke">Αφαίρεση συσκευής</string>
+    <string name="team_change_enclave_admit">Αποδοχή υπολογιστή στο cloud</string>
+    <string name="team_change_enclave_admit_body">Σε αυτόν εργάζονται οι πράκτορες αυτού του ατόμου. Μπορεί να διαβάζει και να αλλάζει όλα όσα μπορούν και οι συσκευές του ίδιου του ατόμου. Δεν μπορεί να εγκρίνει τίποτα ούτε να αποδεχτεί κανέναν.</string>
+    <string name="team_change_enclave_key">Το κλειδί του</string>
+    <string name="team_change_enclave_until">Αποδεκτός έως %1$s</string>
     <string name="team_change_ends">Λήγει μόνη της: %1$s</string>
     <string name="team_change_from_to">Τώρα: %1$s, μετά: %2$s</string>
     <string name="team_change_gone">Αυτή η αλλαγή δεν περιμένει πια.</string>

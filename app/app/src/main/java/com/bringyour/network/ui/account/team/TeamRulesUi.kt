@@ -208,6 +208,9 @@ internal data class TeamWaitingChange(
     val rightsBefore: List<String> = emptyList(),
     val rightsAfter: List<String> = emptyList(),
     val rights: List<TeamRightsMove> = emptyList(),
+    // of an enclave: until when it is let in, and its key's hash in hex
+    val enclaveEndsMillis: Long = 0,
+    val enclaveKeySha256: String = "",
     // why the person can't sign it here
     val reasonId: String = "",
 ) {
@@ -225,6 +228,9 @@ internal data class TeamWaitingChange(
             -> true
             // whose code it is has to stand there
             Sdk.SidecarTeamChangeRecoveryCode -> subject != null
+            // and whose agents work on it, until when and by which key
+            Sdk.SidecarTeamChangeEnclaveAdmit -> subject != null && 0 < enclaveEndsMillis && enclaveKeySha256.isNotEmpty()
+            // no words, no signature
             else -> false
         }
 }
@@ -407,6 +413,8 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     rightsBefore = change.rightsBefore.texts(),
     rightsAfter = change.rightsAfter.texts(),
     rights = sdkValues(change.people.len(), change.people::get, ::teamRightsMove),
+    enclaveEndsMillis = change.enclaveEndsMillis,
+    enclaveKeySha256 = change.enclaveKeySha256,
     reasonId = change.reasonId,
 )
 

@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">यह डिवाइस खो गया या चोरी हो गया था, इसलिए इसने जिन पर हस्ताक्षर किए वे भी रोके गए हैं।</string>
     <string name="team_change_device_admit">किसी डिवाइस को अंदर आने देना</string>
     <string name="team_change_device_revoke">कोई डिवाइस हटाना</string>
+    <string name="team_change_enclave_admit">किसी क्लाउड कंप्यूटर को अंदर आने देना</string>
+    <string name="team_change_enclave_admit_body">इस पर इस व्यक्ति के एजेंट काम करते हैं। इस व्यक्ति के अपने डिवाइस जो कुछ पढ़ और बदल सकते हैं, यह भी वह सब पढ़ और बदल सकता है। यह कुछ भी मंज़ूर नहीं कर सकता और न ही किसी को अंदर आने दे सकता है।</string>
+    <string name="team_change_enclave_key">इसकी कुंजी</string>
+    <string name="team_change_enclave_until">%1$s तक अंदर रहने की अनुमति</string>
     <string name="team_change_ends">अपने आप खत्म होगा: %1$s</string>
     <string name="team_change_from_to">अभी: %1$s, फिर: %2$s</string>
     <string name="team_change_gone">यह बदलाव अब इंतज़ार में नहीं है।</string>

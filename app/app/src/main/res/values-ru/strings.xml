@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Устройство было потеряно или украдено, поэтому то, что оно подписало, тоже придержано.</string>
     <string name="team_change_device_admit">Допуск устройства</string>
     <string name="team_change_device_revoke">Удаление устройства</string>
+    <string name="team_change_enclave_admit">Допуск облачного компьютера</string>
+    <string name="team_change_enclave_admit_body">На нём работают агенты этого человека. Он может читать и изменять всё, что могут читать и изменять собственные устройства этого человека. Он не может ничего одобрять и никого допускать.</string>
+    <string name="team_change_enclave_key">Его ключ</string>
+    <string name="team_change_enclave_until">Допущен до %1$s</string>
     <string name="team_change_ends">Закончится само: %1$s</string>
     <string name="team_change_from_to">Сейчас: %1$s, затем: %2$s</string>
     <string name="team_change_gone">Это изменение больше не ждёт.</string>

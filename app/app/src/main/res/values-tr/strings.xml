@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Cihaz kaybolmuş veya çalınmıştı; bu yüzden imzaladıkları da bekletiliyor.</string>
     <string name="team_change_device_admit">Bir cihazı içeri alma</string>
     <string name="team_change_device_revoke">Bir cihazı kaldırma</string>
+    <string name="team_change_enclave_admit">Bir bulut bilgisayarı içeri alma</string>
+    <string name="team_change_enclave_admit_body">Bu kişinin ajanları bu bilgisayarda çalışır. Bu kişinin kendi cihazlarının okuyup değiştirebildiği her şeyi okuyup değiştirebilir. Hiçbir şeyi onaylayamaz ve kimseyi içeri alamaz.</string>
+    <string name="team_change_enclave_key">Anahtarı</string>
+    <string name="team_change_enclave_until">İçeride kalma sonu: %1$s</string>
     <string name="team_change_ends">Kendiliğinden biter: %1$s</string>
     <string name="team_change_from_to">Şimdi: %1$s, sonra: %2$s</string>
     <string name="team_change_gone">Bu değişiklik artık beklemiyor.</string>

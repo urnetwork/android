@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">كان الجهاز مفقودًا أو مسروقًا، لذا يُحجز أيضًا ما وقّعه.</string>
     <string name="team_change_device_admit">السماح لجهاز بالدخول</string>
     <string name="team_change_device_revoke">إزالة جهاز</string>
+    <string name="team_change_enclave_admit">السماح لحاسوب سحابي بالدخول</string>
+    <string name="team_change_enclave_admit_body">يعمل عليه وكلاء هذا الشخص. يمكنه قراءة وتغيير كل ما تستطيع أجهزة هذا الشخص قراءته وتغييره. ولا يمكنه الموافقة على أي شيء أو السماح لأي أحد بالدخول.</string>
+    <string name="team_change_enclave_key">مفتاحه</string>
+    <string name="team_change_enclave_until">مسموح له بالدخول حتى %1$s</string>
     <string name="team_change_ends">ينتهي من تلقاء نفسه: %1$s</string>
     <string name="team_change_from_to">الآن: %1$s، ثم: %2$s</string>
     <string name="team_change_gone">لم يعد هذا التغيير في الانتظار.</string>

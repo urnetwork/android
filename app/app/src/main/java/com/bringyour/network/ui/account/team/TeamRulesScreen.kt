@@ -657,6 +657,7 @@ internal fun teamChangeTitle(change: TeamWaitingChange): String = stringResource
         Sdk.SidecarTeamChangeMemberAdmit -> R.string.team_change_member_admit
         Sdk.SidecarTeamChangeMemberRemove -> R.string.team_remove
         Sdk.SidecarTeamChangeDeviceAdmit -> R.string.team_change_device_admit
+        Sdk.SidecarTeamChangeEnclaveAdmit -> R.string.team_change_enclave_admit
         Sdk.SidecarTeamChangeDeviceRevoke -> R.string.team_change_device_revoke
         Sdk.SidecarTeamChangeSuspend -> R.string.team_change_suspend
         Sdk.SidecarTeamChangeUnsuspend -> R.string.team_change_unsuspend
@@ -669,7 +670,9 @@ internal fun teamChangeTitle(change: TeamWaitingChange): String = stringResource
 /** Whom or what it is about, of several people none, and how far it is. */
 @Composable
 private fun teamChangeSummary(change: TeamWaitingChange): String? = kitFacts(
-    (change.subject ?: change.roles.singleOrNull()?.person)?.let { teamSubjectName(it) },
+    // an enclave has no name of its own: whose agents work on it says more
+    if (change.changeId == Sdk.SidecarTeamChangeEnclaveAdmit) change.subject?.let { teamPersonName(it.email) }
+    else (change.subject ?: change.roles.singleOrNull()?.person)?.let { teamSubjectName(it) },
     teamChangeSignatures(change),
 )
 
@@ -697,11 +700,22 @@ private fun teamSubjectFacts(subject: TeamSubject): String? = kitFacts(
     },
 )
 
+/** The member whose agents work on an enclave, and which machine it is. */
+@Composable
+private fun teamEnclaveFacts(subject: TeamSubject): String = kitFacts(
+    teamPersonName(subject.email),
+    if (subject.me) stringResource(R.string.team_people_you) else null,
+    teamPersonId(subject.email, subject.memberId),
+    if (subject.deviceName.isEmpty()) teamShortId(subject.deviceId) else pageName(subject.deviceName),
+).orEmpty()
+
 /** All that a waiting change does. */
 @Composable
 private fun teamChangeFacts(change: TeamWaitingChange): List<KitFact> {
     val facts = mutableListOf<KitFact>()
-    change.subject?.let { subject ->
+    val enclave = change.changeId == Sdk.SidecarTeamChangeEnclaveAdmit
+    if (enclave) change.subject?.let { facts += KitFact(stringResource(R.string.approval_field_member), teamEnclaveFacts(it)) }
+    change.subject?.takeIf { !enclave }?.let { subject ->
         val label = if (subject.deviceId.isEmpty()) R.string.approval_field_member else R.string.approval_field_device
         facts += KitFact(stringResource(label), kitFacts(teamSubjectName(subject), teamSubjectFacts(subject)).orEmpty())
     }
@@ -737,7 +751,11 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val facts = change?.let { teamChangeFacts(it) }.orEmpty()
     val signatures = change?.let { teamChangeSignatures(it) }.orEmpty()
     val code = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeRecoveryCode }
+    val enclave = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeEnclaveAdmit && it.sayable }
+    val enclaveKey = stringResource(R.string.team_change_enclave_key)
     val notes = listOfNotNull(
+        if (enclave == null) null else stringResource(R.string.team_change_enclave_admit_body),
+        enclave?.let { stringResource(R.string.team_change_enclave_until, pageDate(it.enclaveEndsMillis, time = true)) },
         if (code == null && change?.compromised == true) stringResource(R.string.team_change_compromised) else null,
         code?.let { stringResource(if (it.replaces) R.string.team_change_recovery_code_replaces else R.string.team_change_recovery_code_first) },
         if (code?.compromised == true) stringResource(R.string.team_change_recovery_code_compromised) else null,
@@ -806,6 +824,10 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
                 }
                 if (change.changeId == CHANGE_ROLE_RIGHTS && change.sayable) block("rights") { TeamRightsMoves(change.rightsBefore, change.rightsAfter, change.rights) }
                 notes.forEach { note(it) }
+                if (enclave != null) {
+                    title(enclaveKey, key = "title:key")
+                    block("key") { KitCode(enclave.enclaveKeySha256) }
+                }
                 title(signatures, key = "title:signers")
                 // two signatures can be one person's, from two devices
                 rows(change.signers.withIndex().toList(), key = { "signer:" + it.index }) { (_, signer) -> TeamSignerRow(signer) }

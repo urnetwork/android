@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">デバイスが紛失または盗難に遭ったため、そのデバイスが署名したものも保留されます。</string>
     <string name="team_change_device_admit">デバイスの参加</string>
     <string name="team_change_device_revoke">デバイスの削除</string>
+    <string name="team_change_enclave_admit">クラウドコンピューターの参加</string>
+    <string name="team_change_enclave_admit_body">この人のエージェントがこのコンピューターで作業します。この人自身のデバイスが読み取りや変更をできるものは、すべて読み取りも変更もできます。何かを承認したり、だれかを参加させたりすることはできません。</string>
+    <string name="team_change_enclave_key">このコンピューターのキー</string>
+    <string name="team_change_enclave_until">%1$sまで参加</string>
     <string name="team_change_ends">自動的に終了: %1$s</string>
     <string name="team_change_from_to">現在: %1$s、変更後: %2$s</string>
     <string name="team_change_gone">この変更はもう待機していません。</string>

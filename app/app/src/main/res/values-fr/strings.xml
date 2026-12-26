@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">L’appareil a été perdu ou volé : ce qu’il a signé est donc aussi mis de côté.</string>
     <string name="team_change_device_admit">Admettre un appareil</string>
     <string name="team_change_device_revoke">Retirer un appareil</string>
+    <string name="team_change_enclave_admit">Admettre un ordinateur cloud</string>
+    <string name="team_change_enclave_admit_body">Les agents de cette personne y travaillent. Il peut lire et modifier tout ce que les appareils de cette personne peuvent lire et modifier. Il ne peut rien approuver ni admettre personne.</string>
+    <string name="team_change_enclave_key">Sa clé</string>
+    <string name="team_change_enclave_until">Admis jusqu’au %1$s</string>
     <string name="team_change_ends">Se termine tout seul : %1$s</string>
     <string name="team_change_from_to">Maintenant : %1$s, ensuite : %2$s</string>
     <string name="team_change_gone">Ce changement n’est plus en attente.</string>

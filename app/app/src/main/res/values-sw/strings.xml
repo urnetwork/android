@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Kifaa kilipotea au kiliibwa, kwa hiyo yale kiliyotia saini pia yamezuiwa.</string>
     <string name="team_change_device_admit">Ruhusu kifaa kiingie</string>
     <string name="team_change_device_revoke">Ondoa kifaa</string>
+    <string name="team_change_enclave_admit">Ruhusu kompyuta ya wingu iingie</string>
+    <string name="team_change_enclave_admit_body">Mawakala wa mtu huyu hufanya kazi humo. Inaweza kusoma na kubadilisha kila kitu ambacho vifaa vya mtu huyu vinaweza kusoma na kubadilisha. Haiwezi kuidhinisha chochote wala kuruhusu yeyote aingie.</string>
+    <string name="team_change_enclave_key">Ufunguo wake</string>
+    <string name="team_change_enclave_until">Imeruhusiwa kuingia hadi %1$s</string>
     <string name="team_change_ends">Itaisha yenyewe: %1$s</string>
     <string name="team_change_from_to">Sasa: %1$s, kisha: %2$s</string>
     <string name="team_change_gone">Badiliko hili halisubiri tena.</string>

@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">อุปกรณ์สูญหายหรือถูกขโมย สิ่งที่อุปกรณ์ลงนามไว้จึงถูกระงับด้วย</string>
     <string name="team_change_device_admit">ให้อุปกรณ์เข้ามา</string>
     <string name="team_change_device_revoke">นำอุปกรณ์ออก</string>
+    <string name="team_change_enclave_admit">ให้คอมพิวเตอร์คลาวด์เข้ามา</string>
+    <string name="team_change_enclave_admit_body">เอเจนต์ของบุคคลนี้ทำงานบนเครื่องนี้ เครื่องนี้อ่านและเปลี่ยนแปลงได้ทุกอย่างที่อุปกรณ์ของบุคคลนี้อ่านและเปลี่ยนแปลงได้ แต่อนุมัติสิ่งใดหรือให้ใครเข้ามาไม่ได้</string>
+    <string name="team_change_enclave_key">คีย์ของเครื่องนี้</string>
+    <string name="team_change_enclave_until">ให้เข้ามาได้ถึง %1$s</string>
     <string name="team_change_ends">สิ้นสุดเอง: %1$s</string>
     <string name="team_change_from_to">ตอนนี้: %1$s จากนั้น: %2$s</string>
     <string name="team_change_gone">การเปลี่ยนแปลงนี้ไม่ได้รออยู่แล้ว</string>

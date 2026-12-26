@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Urządzenie zostało zgubione lub skradzione, więc to, co podpisało, też jest wstrzymane.</string>
     <string name="team_change_device_admit">Wpuszczenie urządzenia</string>
     <string name="team_change_device_revoke">Usunięcie urządzenia</string>
+    <string name="team_change_enclave_admit">Wpuszczenie komputera w chmurze</string>
+    <string name="team_change_enclave_admit_body">Pracują na nim agenci tej osoby. Może odczytywać i zmieniać wszystko, co mogą odczytywać i zmieniać własne urządzenia tej osoby. Nie może niczego zatwierdzić ani nikogo wpuścić.</string>
+    <string name="team_change_enclave_key">Jego klucz</string>
+    <string name="team_change_enclave_until">Wpuszczony do %1$s</string>
     <string name="team_change_ends">Kończy się samo: %1$s</string>
     <string name="team_change_from_to">Teraz: %1$s, potem: %2$s</string>
     <string name="team_change_gone">Ta zmiana już nie czeka.</string>

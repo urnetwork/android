@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">El dispositivo se perdió o lo robaron, así que también se retiene lo que firmó.</string>
     <string name="team_change_device_admit">Admitir un dispositivo</string>
     <string name="team_change_device_revoke">Quitar un dispositivo</string>
+    <string name="team_change_enclave_admit">Admitir un ordenador en la nube</string>
+    <string name="team_change_enclave_admit_body">Los agentes de esta persona trabajan en él. Puede leer y cambiar todo lo que pueden leer y cambiar los dispositivos de esta persona. No puede aprobar nada ni admitir a nadie.</string>
+    <string name="team_change_enclave_key">Su clave</string>
+    <string name="team_change_enclave_until">Admitido hasta el %1$s</string>
     <string name="team_change_ends">Termina por sí solo: %1$s</string>
     <string name="team_change_from_to">Ahora: %1$s; después: %2$s</string>
     <string name="team_change_gone">Este cambio ya no está en espera.</string>

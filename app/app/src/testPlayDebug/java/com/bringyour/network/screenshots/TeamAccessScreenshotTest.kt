@@ -385,6 +385,13 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("You signed this on this device.").assertDoesNotExist()
     }
 
+    // a member's enclave says whose agents work on it, what it can do, until when it is let in and its key
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactEnclave() = capture("team-sign-enclave-compact") {
+        TeamWaitingChangeFrame(rules().copy(waiting = listOf(enclaveChange), sign = signing.copy(key = enclaveChange.key)), enclaveChange.key, host, rulesActions, onBack = {})
+    }
+
     // the page is the question, and the button waits for its end
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -1134,6 +1141,10 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
             "c5", Sdk.SidecarTeamChangeRecoveryCode, subject = TeamSubject(memberId = SAM, email = "sam@example.test"),
             signers = listOf(TeamSubject(memberId = SAM, email = "sam@example.test", deviceId = SAM, deviceName = "Sam’s laptop")), signedCount = 1, neededCount = 2,
             endsMillis = SIGNED_MILLIS,
+        )
+        val enclaveChange = TeamWaitingChange(
+            "c6", Sdk.SidecarTeamChangeEnclaveAdmit, subject = TeamSubject(memberId = SAM, email = "sam@example.test", deviceId = KIM),
+            enclaveEndsMillis = SIGNED_MILLIS, enclaveKeySha256 = "3f9a21c4".repeat(8), signedCount = 0, neededCount = 1, endsMillis = SIGNED_MILLIS,
         )
         val otherChange = TeamWaitingChange(
             "c3", Sdk.SidecarTeamChangeOther, signers = listOf(TeamSubject(memberId = KIM, email = "kim@example.test")),
