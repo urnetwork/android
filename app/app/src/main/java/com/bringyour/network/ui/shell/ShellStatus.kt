@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -207,6 +208,8 @@ internal fun ShellTabName(name: String, spoken: String = name) {
     }
 }
 
+internal const val SHELL_TAB_DOT = "shell-tab-dot"
+
 private const val TAB_NAME_MAX_FONT_SCALE = 1.3f
 private val TAB_NAME_MIN_FONT_SIZE = 8.sp
 
@@ -264,14 +267,30 @@ private val SMALL_TAB_ICON = 24.dp
 /** The least height that Material gives a rail's tab by itself. */
 private val RAIL_TAB = 56.dp
 
-/** [tab]'s [name] as a screen reader says it: with the busy dot's word while its area works. It is read at the tab, not at each change. */
+/**
+ * [tab]'s [name] as a screen reader says it: with the busy dot's word while its area works, and the word of the dot of
+ * [ShellTabBadge]. It is read at the tab, not at each change.
+ */
 @Composable
-internal fun shellTabSpoken(tab: ShellTab, name: String): String =
-    if (tab.working) kitFacts(name, stringResource(R.string.program_status_working)) ?: name else name
+internal fun shellTabSpoken(tab: ShellTab, name: String): String {
+    val words = listOfNotNull(
+        if (tab.working) stringResource(R.string.program_status_working) else null,
+        if (tab.needsYou) stringResource(R.string.programs_group_needs_you) else null,
+    )
+    return if (words.isEmpty()) name else kitFacts(listOf(name) + words) ?: name
+}
 
-/** A tab's count of what the person has not read. */
+/**
+ * What stands at a tab's icon: its count of what the person has not read, or a dot while an agent waits for them.
+ * Every tab has it, also with nothing in it: with a badge that comes and goes the icon would be made anew, and what
+ * moves in it would jump.
+ */
 @Composable
 internal fun ShellTabBadge(tab: ShellTab) {
+    if (tab.badgeCount <= 0) {
+        if (tab.needsYou) Badge(Modifier.testTag(SHELL_TAB_DOT), containerColor = Pink)
+        return
+    }
     val spoken = pluralStringResource(
         if (tab.id == "burner") R.plurals.burner_unread else R.plurals.support_unread, tab.badgeCount, tab.badgeCount,
     )

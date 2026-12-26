@@ -1439,11 +1439,7 @@ private fun MainNavHostContent(
                                         null
                                     },
                                     alwaysShowLabel = true,
-                                    badge = if (0 < tab.badgeCount) {
-                                        @Composable { ShellTabBadge(tab) }
-                                    } else {
-                                        null
-                                    },
+                                    badge = { ShellTabBadge(tab) },
                                     selected = screen == currentTopLevelRoute,
                                     onClick = { selectTopLevelRoute(screen) },
                                     colors = navItemColors,
