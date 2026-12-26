@@ -145,6 +145,7 @@
     <string name="available_data_key">พร้อมใช้งาน</string>
     <string name="average_reliability">ความน่าเชื่อถือเฉลี่ย</string>
     <string name="back">ย้อนกลับ</string>
+    <string name="background_restricted">Android ตั้งค่าให้จำกัด URnetwork ในเบื้องหลัง VPN จึงอาจหยุดทำงานเมื่อคุณออกจากแอป หากต้องการเปลี่ยน ให้เปิดการตั้งค่าของแอป แตะ “แบตเตอรี่” แล้วอนุญาตการใช้งานในเบื้องหลังหรือเลือก “เพิ่มประสิทธิภาพ”</string>
     <string name="balance">ยอดคงเหลือ</string>
     <string name="balance_code">รหัสยอดเงิน</string>
     <string name="balance_code_already_redeemed_message">รหัสยอดคงเหลือนี้ถูกแลกไปแล้ว หากคุณแลกไว้ก่อนหน้านี้ ข้อมูลอยู่ในยอดคงเหลือของคุณแล้ว</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">รหัสผู้ใช้ (UUID)</string>
     <string name="vpn_blocked_by_android">Android ไม่อนุญาตให้ URnetwork เริ่ม VPN หากแอป VPN อื่นเปิด “VPN แบบเปิดตลอดเวลา” อยู่ ให้ปิดในการตั้งค่า VPN แล้วเชื่อมต่ออีกครั้ง ในอุปกรณ์ของที่ทำงานหรือโรงเรียน ผู้ดูแลระบบอาจไม่อนุญาตให้ใช้ VPN</string>
     <string name="vpn_notification_protected">ได้รับการป้องกัน · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN หยุดทำงานหรือเริ่มในเบื้องหลังไม่ได้ เปิด URnetwork เพื่อเชื่อมต่ออีกครั้ง</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork ไม่ได้เชื่อมต่ออยู่</string>
     <string name="vpn_tunnel_keeps_stopping">VPN หยุดทำงานทุกครั้งที่เริ่มต้น URnetwork จะลองต่อไปแต่ห่างขึ้น</string>
     <string name="wait_for_refresh">รอการรีเฟรช</string>
     <string name="waiting_for_this_exit_through_extender">กำลังรอทางออกนี้ผ่านตัวขยาย %1$s</string>

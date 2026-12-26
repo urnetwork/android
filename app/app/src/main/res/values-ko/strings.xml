@@ -145,6 +145,7 @@
     <string name="available_data_key">사용 가능</string>
     <string name="average_reliability">평균 신뢰성</string>
     <string name="back">뒤로</string>
+    <string name="background_restricted">Android에서 URnetwork의 백그라운드 사용이 제한되어 있어 앱을 나가면 VPN이 중지될 수 있습니다. 변경하려면 앱 설정을 열고 \'배터리\'를 탭한 다음 백그라운드 사용을 허용하거나 \'최적화\'를 선택하세요.</string>
     <string name="balance">잔액</string>
     <string name="balance_code">잔액 코드</string>
     <string name="balance_code_already_redeemed_message">이 잔액 코드는 이미 사용되었습니다. 이전에 사용했다면 데이터가 이미 잔액에 들어 있습니다.</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">사용자 ID(UUID)</string>
     <string name="vpn_blocked_by_android">Android에서 URnetwork의 VPN 시작을 허용하지 않았습니다. 다른 VPN 앱에 \'상시 연결 VPN\'이 켜져 있다면 VPN 설정에서 끈 다음 다시 연결하세요. 직장이나 학교 기기에서는 관리자가 VPN을 허용하지 않을 수 있습니다.</string>
     <string name="vpn_notification_protected">보호됨 · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN이 중지되었거나 백그라운드에서 시작되지 못했습니다. 다시 연결하려면 URnetwork를 여세요.</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork가 연결되어 있지 않습니다</string>
     <string name="vpn_tunnel_keeps_stopping">VPN이 시작될 때마다 계속 멈춥니다. URnetwork가 간격을 늘려 계속 다시 시도합니다.</string>
     <string name="wait_for_refresh">갱신 기다리기</string>
     <string name="waiting_for_this_exit_through_extender">익스텐더 %1$s를 통해 이 출구를 기다리는 중입니다.</string>

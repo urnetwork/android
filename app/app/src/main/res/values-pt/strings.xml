@@ -145,6 +145,7 @@
     <string name="available_data_key">Disponível</string>
     <string name="average_reliability">Fiabilidade média</string>
     <string name="back">Voltar</string>
+    <string name="background_restricted">O Android está definido para restringir o URnetwork em segundo plano, por isso a VPN pode parar quando sai da app. Para alterar isto, abra as definições da app, toque em “Bateria” e, em seguida, permita a utilização em segundo plano ou escolha “Otimizada”.</string>
     <string name="balance">Saldo</string>
     <string name="balance_code">Código de saldo</string>
     <string name="balance_code_already_redeemed_message">Este código de saldo já foi resgatado. Se o resgatou antes, os dados já estão no seu saldo.</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">ID de utilizador (UUID)</string>
     <string name="vpn_blocked_by_android">O Android não permitiu que o URnetwork iniciasse a VPN. Se outra app de VPN tiver a opção “VPN sempre ativa” ligada, desligue-a nas definições de VPN e volte a ligar-se. Num dispositivo do trabalho ou da escola, o administrador pode não permitir VPN.</string>
     <string name="vpn_notification_protected">Protegido · %1$s</string>
+    <string name="vpn_start_waits_for_app">A VPN parou ou não conseguiu iniciar em segundo plano. Abra o URnetwork para voltar a ligar-se.</string>
+    <string name="vpn_start_waits_for_app_title">O URnetwork não está ligado</string>
     <string name="vpn_tunnel_keeps_stopping">A VPN para sempre que inicia. A URnetwork continuará tentando, com menos frequência.</string>
     <string name="wait_for_refresh">Aguardar a renovação</string>
     <string name="waiting_for_this_exit_through_extender">A aguardar esta saída através do extensor %1$s.</string>
