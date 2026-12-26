@@ -24,6 +24,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.sidecar.sidecarSurfaceOpens
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.components.rememberAppSignOut
 import com.bringyour.sdk.Api
@@ -129,7 +130,8 @@ internal fun <C : Any, S : Any> sidecarPage(
     forgets = host.forgets,
     signIns = access.teamSignInChanges,
     changes = combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges) { _, _, _, _ -> },
-    signedIn = { access.signedIn(enrolled, followsEnrollment) },
+    // the pages that get this device in don't ask for an enrollment
+    signedIn = { if (enrolled && !sidecarSurfaceOpens(host.state.value)) null else access.signedIn(enrolled, followsEnrollment) },
     open = { (sidecar, api) -> open(sidecar, api) },
     adapt = adapt,
     isLoading = isLoading,

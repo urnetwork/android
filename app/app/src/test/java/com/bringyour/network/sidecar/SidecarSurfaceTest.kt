@@ -46,6 +46,19 @@ class SidecarSurfaceTest {
     }
 
     @Test
+    fun noPageOpensBeforeTheNetworkIsStartedOrWhileThisDeviceWaits() {
+        assertEquals(
+            listOf(
+                SidecarHostState.SetUp(asked = false),
+                SidecarHostState.SetUp(asked = true),
+                SidecarHostState.Waiting(""),
+                SidecarHostState.Waiting("device"),
+            ),
+            states.filterNot { sidecarSurfaceOpens(it) },
+        )
+    }
+
+    @Test
     fun whatIsHeldShowsWhereCallsRunAndOverABackgroundAlone() {
         assertEquals(
             listOf(
