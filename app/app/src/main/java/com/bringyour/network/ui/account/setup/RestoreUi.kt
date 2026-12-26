@@ -163,7 +163,8 @@ internal class RestoreViewModel @Inject constructor(
             snapshotFlow { Triple(page.controller, page.snapshot, unchecked) }.collect { (controller, ui, folder) ->
                 if (controller != null && folder != null && ui != null && ui.takesExport && ui.actId.isEmpty()) {
                     unchecked = null
-                    access.sidecar.value?.storage()?.setFolders(DocumentFolders(resolver))
+                    // the Sidecar's own: a restore that stopped keeps the store closed, and goes on from this folder
+                    access.sidecar.value?.setStorageFolders(DocumentFolders(resolver))
                     controller.check(folder)
                 }
             }
