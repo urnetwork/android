@@ -103,6 +103,7 @@ import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
@@ -217,6 +218,8 @@ fun SettingsScreen(
     openRateUrnetwork: (() -> Unit)? = null,
     // the sidecar's pages, in the five-tab shell alone; null leaves them out
     sidecarSettings: SidecarSettingsLinks? = null,
+    // leads to one of the person's Teams, in the five-tab shell alone
+    openTeam: ((networkId: String) -> Unit)? = null,
     productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
@@ -489,6 +492,7 @@ fun SettingsScreen(
         isDeletingAccount = settingsViewModel.isDeletingAccount.collectAsState().value,
         deleteAccountWarning = settingsViewModel.deleteAccountWarning.collectAsState().value,
         openSubscriptionCancelPage = settingsViewModel.openSubscriptionCancelPage,
+        openTeam = openTeam,
         routeLocal = settingsViewModel.routeLocal.collectAsState().value,
         toggleRouteLocal = settingsViewModel.toggleRouteLocal,
         snackbarHostState = snackbarHostState,
@@ -830,6 +834,8 @@ private fun SettingsScreen(
     // (DeleteAccountWarning), and each subscription's cancel page
     deleteAccountWarning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
     openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { _, onPage -> PortalPages.unavailable(onPage) },
+    // leads to a Team that the dialog names, null where the app has no page of it
+    openTeam: ((networkId: String) -> Unit)? = null,
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -2358,6 +2364,17 @@ private fun SettingsScreen(
 
                     DeleteAccountStorage(deleteAccountWarning)
 
+                    DeleteAccountTeams(
+                        warning = deleteAccountWarning,
+                        openTeam = openTeam?.let { open ->
+                            { networkId ->
+                                setShowDeleteAccountDialog(false)
+                                open(networkId)
+                            }
+                        },
+                        enabled = !isDeletingAccount,
+                    )
+
                     if (keyNeedsBackup) {
                         Spacer(modifier = Modifier.height(8.dp))
 
@@ -2506,6 +2523,24 @@ private fun SettingsScreen(
             }
         }
 
+    }
+}
+
+/** Which Teams still need the person's signature, with the way to each. The person may go without giving it. */
+@Composable
+private fun DeleteAccountTeams(warning: DeleteAccountWarning, openTeam: ((networkId: String) -> Unit)?, enabled: Boolean) {
+    warning.teams.forEach { team ->
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(stringResource(id = team.lineRes, pageName(team.name)), style = MaterialTheme.typography.bodyLarge)
+        if (openTeam != null) {
+            TextButton(onClick = { openTeam(team.networkId) }, enabled = enabled, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)) {
+                Text(stringResource(id = R.string.provider_key_open, pageName(team.name)))
+            }
+        }
+    }
+    if (warning.teamsUnread) {
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(stringResource(id = R.string.delete_account_teams_unread), style = MaterialTheme.typography.bodyLarge)
     }
 }
 

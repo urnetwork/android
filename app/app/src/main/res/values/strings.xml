@@ -2495,9 +2495,9 @@
     <string name="compute_refund_after">%1$s of compute is left after that.</string>
     <string name="compute_refund_app_store">This credit was bought in the App Store. Apple decides about the refund and pays it.</string>
     <string name="compute_refund_app_store_open">Ask Apple</string>
-    <string name="compute_refund_card">%1$s goes back to the card that paid for it. The bank may take up to 10 days to show it.</string>
+    <string name="compute_refund_card">%1$s goes back to the card that paid for it. The card company decides when it shows there.</string>
     <string name="compute_refund_changed">The amount changed, so nothing was refunded yet.</string>
-    <string name="compute_refund_done">%1$s is on its way to the card that paid for it. The bank may take up to 10 days to show it.</string>
+    <string name="compute_refund_done">%1$s refunded. It’s on its way to the card that paid for it. The card company decides when it shows there.</string>
     <string name="compute_refund_failed">The refund didn’t go through. Nothing was changed.</string>
     <string name="compute_refund_google_play">This credit was bought in Google Play. Google decides about the refund and pays it.</string>
     <string name="compute_refund_google_play_open">Ask Google</string>
