@@ -79,6 +79,9 @@ internal interface BridgeActions {
     fun openNetworkShares(targetKey: String = "") = Unit
     fun openEntry(key: String) = Unit
     fun openSignIn(entry: BridgeEntryUi) = Unit
+
+    /** The public names of a computer's ports, and to publish [port]. */
+    fun openNames(deviceId: String, port: Long? = null) = Unit
     fun searchDevices(query: String) = Unit
     fun searchEndpoints(query: String) = Unit
     fun filter(filterId: String) = Unit
@@ -117,6 +120,7 @@ internal fun BridgeScreen(
     // T3, with a string resource that says why one tap wasn't enough, or 0
     onNewEnclave: (why: Int) -> Unit,
     onNetworkShares: (targetKey: String) -> Unit,
+    openApprovals: () -> Unit,
     files: FileLinksViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.bridge.shown()
@@ -137,6 +141,7 @@ internal fun BridgeScreen(
                     BridgePlace.Entry -> BridgeEntryFrame(ui, host, actions, back)
                     BridgePlace.SignIn -> viewModel.signIn?.let { BridgeSignInScreen(it, host, back) }
                     BridgePlace.Files -> FileLinksPage(files, back)
+                    BridgePlace.Names -> viewModel.names?.let { PublishNamesScreen(it, viewModel.namesPort, host, openApprovals, back) }
                 }
             }
         },
@@ -165,6 +170,7 @@ private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessU
     override fun openNetworkShares(targetKey: String) = onNetworkShares(targetKey)
     override fun openEntry(key: String) = viewModel.openEntry(key)
     override fun openSignIn(entry: BridgeEntryUi) = viewModel.openSignIn(entry)
+    override fun openNames(deviceId: String, port: Long?) = viewModel.openNames(deviceId, port)
 
     override fun searchDevices(query: String) {
         controller?.setDevicesQuery(query)
@@ -457,6 +463,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val harnesses = stringResource(R.string.bot_harnesses_title)
     val enclave = stringResource(R.string.bridge_enclave)
     val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
+    val names = stringResource(R.string.publish_name_title)
+    val noNames = stringResource(R.string.publish_name_no_enclave)
     val updated = device?.updatedMillis?.takeIf { 0 < it }?.let { stringResource(R.string.widget_updated_ago, pageTime(it)) }
     val share = device?.let { shown -> KitAction(stringResource(R.string.netshare_share_this)) { actions.openNetworkShares(shown.key) } }
     KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack, overflow = listOfNotNull(share)) {
@@ -479,6 +487,7 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     ui.enclave?.let { shown -> enclave(enclave, shown) { actions.stopEnclave(shown) } }
                     harnesses(harnesses, ui.harnesses, actions::openHarness)
                     ui.local?.let { local(it, actions) }
+                    device?.let { names(it, names, noNames, actions) }
                     if (device?.truncated == true) note(truncated, key = "truncated")
                     if (ui.endpointsEmpty) note(none, key = "none")
                 }
@@ -513,6 +522,14 @@ private fun BridgeFilters(ui: BridgeUi, sections: Map<String, String>, actions: 
         selected = ui.filterId,
         onSelect = actions::filter,
     )
+}
+
+// The public names of its ports: an enclave gives none, and of a device that isn't the person's own computer there is no word.
+private fun KitColumnScope.names(device: BridgeDeviceUi, title: String, none: String, actions: BridgeActions) {
+    when (device.publishNameId) {
+        Sdk.SidecarBridgePublishNameCan -> group("names") { KitRow(title, end = KitEnd.Go(), onClick = { actions.openNames(device.key) }) }
+        Sdk.SidecarBridgePublishNameEnclave -> group("names") { KitRow(title, supporting = none, enabled = false) }
+    }
 }
 
 // What this device tells the others of itself, and the ports it keeps to itself.
@@ -585,17 +602,28 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
                         )
                     }
                 }
-                if (port != null) {
+                if (port != null || entry.canPublishName) {
                     group("port") {
-                        KitRow(
-                            title = stringResource(R.string.bridge_port_label),
-                            end = KitEnd.Go(port.label.ifEmpty { null }),
-                            onClick = { labelling = true },
-                        )
-                        KitRow(
-                            title = stringResource(R.string.bridge_visible),
-                            end = KitEnd.Switch(true) { if (!it) actions.hidePort(port.key, true) },
-                        )
+                        if (port != null) {
+                            KitRow(
+                                title = stringResource(R.string.bridge_port_label),
+                                end = KitEnd.Go(port.label.ifEmpty { null }),
+                                onClick = { labelling = true },
+                            )
+                        }
+                        if (entry.canPublishName) {
+                            KitRow(
+                                title = stringResource(R.string.publish_name_give),
+                                end = KitEnd.Go(),
+                                onClick = { actions.openNames(entry.deviceId, entry.port) },
+                            )
+                        }
+                        if (port != null) {
+                            KitRow(
+                                title = stringResource(R.string.bridge_visible),
+                                end = KitEnd.Switch(true) { if (!it) actions.hidePort(port.key, true) },
+                            )
+                        }
                     }
                 }
                 ui.rule?.let { rule(entry, it, ruleTitle, ruleWords, actions) }
