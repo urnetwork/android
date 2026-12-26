@@ -1,15 +1,18 @@
 package com.bringyour.network.ui.login
 
+import android.content.Context
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.bot.balance.PlansKept
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitHolder
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarDeletedNetworkSnapshot
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** An account or a team that was deleted, and what this phone still has of it: the sdk's SidecarDeletedNetworkSnapshot. */
@@ -32,13 +35,19 @@ internal data class DeletedNetworkUi(
 
 /** The sdk's controller of it, which decides what shows. It runs while a sign-in screen does, signed in or not. */
 @HiltViewModel
-internal class DeletedNetworkViewModel @Inject constructor(access: SidecarSdkAccess) : ViewModel() {
+internal class DeletedNetworkViewModel @Inject constructor(
+    @ApplicationContext context: Context,
+    access: SidecarSdkAccess,
+) : ViewModel() {
+    private val kept = PlansKept(context)
     private val controller = access.openDeletedNetwork()
 
     val page: KitHolder<*, DeletedNetworkUi>? =
         controller?.let { KitHolder(viewModelScope, deletedNetworkController(it)) }?.also(::addCloseable)
 
     fun erase(key: String) {
+        // the app's own part, which it finds by the network's id
+        controller?.snapshot?.takeIf { it.key == key && it.canErase }?.let { kept.eraseNetwork(it.networkId) }
         controller?.erase(key)
     }
 
