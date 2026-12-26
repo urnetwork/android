@@ -65,6 +65,7 @@ import com.bringyour.network.ui.login.solanaWalletFailureText
 import com.bringyour.network.ui.login.ssoJwtPayload
 import com.bringyour.network.ui.login.ssoOAuthAttempts
 import com.bringyour.network.ui.login.toVerifySendError
+import com.bringyour.network.ui.login.verifyFailureMessage
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.wallet.BittensorProofFlow
 import com.bringyour.network.ui.wallet.BittensorProofSheets
@@ -123,6 +124,8 @@ fun AddAuthMethodSheet(
     val scope = rememberCoroutineScope()
     val sheetState = rememberFoldSafeSheetState()
     val verifyErrMsg = stringResource(id = R.string.verify_error)
+    // a wrong or expired code, the verify step's line
+    val verifyCodeErrMsg = stringResource(id = R.string.verify_input_invalid)
 
     // bumped on every flow change so the sheet recomposes
     var flowVersion by remember { mutableIntStateOf(0) }
@@ -183,25 +186,26 @@ fun AddAuthMethodSheet(
                     // The server still mints one, so the network's cap of active sessions
                     // can refuse it (sessions_limit_reached: this device is signed in)
                     api.authVerify(args) { result, err ->
-                        val answered = result != null
-                        val refusal = result?.error
-                        val refused = refusal != null
-                        val refusalCode = refusal?.code
-                        val refusalMessage = refusal?.message
+                        val verified = err == null && result != null && result.error == null
+                        val refusalCode = result?.error?.code ?: ""
+                        // the sdk's kind of the failed verify, read from the call's
+                        // error as the sdk handed it over
+                        val refusalKind = Sdk.verifyRefusalKindForError(
+                            err,
+                            result != null,
+                            refusalCode,
+                            result?.error?.message ?: "",
+                        )
                         scope.launch {
                             done(
-                                when {
-                                    // the call's own error is never shown (owner decision 5)
-                                    err != null -> signInMethodFailure(
-                                        err,
-                                        null,
-                                        verifyErrMsg,
-                                        stringOf = { res -> context.getString(res) },
-                                    ).text
-                                    !answered -> verifyErrMsg
-                                    refused ->
-                                        signedInErrorMessage(context, refusalCode, refusalMessage) ?: verifyErrMsg
-                                    else -> null
+                                if (verified) {
+                                    null
+                                } else {
+                                    // the session cap's line of a signed-in device, else the
+                                    // sign-in verify step's line: a refused code, or why the
+                                    // code was not checked. Never the server's English
+                                    signedInErrorMessage(context, refusalCode, null)
+                                        ?: verifyFailureMessage(context, refusalKind, verifyErrMsg, verifyCodeErrMsg)
                                 }
                             )
                         }
