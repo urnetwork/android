@@ -85,7 +85,7 @@ class BridgeScreenshotTest : ScreenshotTest() {
                 ),
                 enclave = BridgeEnclaveUi(
                     "e1", stateId = Sdk.SidecarBridgeEnclaveRunning, machine = "4 vCPU, 8 GB", sellerName = "Example Cloud", tierId = Sdk.SidecarModelTierLight,
-                    hourNanoUsd = 120_000_000, canStop = true,
+                    hourNanoUsd = 120_000_000, canStop = true, canDelete = true, deleteLosesWork = true,
                 ),
             ),
             host,

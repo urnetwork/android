@@ -150,6 +150,8 @@ internal fun KitRow(
     // 0 for a title's own: whole beside a switch, else one, and two where the person reads large text
     titleLines: Int = 0,
     titleStyle: TextStyle = KitType.body,
+    // the row itself deletes, stops or signs out, and has no other title than that
+    danger: Boolean = false,
     // who can read what the row's thing is given, after its title
     pill: KitPill? = null,
     // what a tap does, to a screen reader, where the title doesn't say it
@@ -173,11 +175,11 @@ internal fun KitRow(
         val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
         if (beside == null) {
-            KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, danger, lines, pill, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, enabled) },
+                start = { KitRowText(title, titleStyle, danger, lines, pill, supporting, supportingLines, supportingExtra, enabled) },
                 end = beside,
             )
         }
@@ -208,6 +210,7 @@ private fun Modifier.kitRowTouch(end: KitEnd, enabled: Boolean, onClickLabel: St
 private fun KitRowText(
     title: String,
     titleStyle: TextStyle,
+    danger: Boolean,
     titleLines: Int,
     pill: KitPill?,
     supporting: String?,
@@ -218,7 +221,11 @@ private fun KitRowText(
 ) {
     Column(modifier) {
         // the supporting line, which says why, keeps its contrast
-        val color = if (enabled) TextPrimary else TextMuted
+        val color = when {
+            !enabled -> TextMuted
+            danger -> TextDanger
+            else -> TextPrimary
+        }
         val name: @Composable () -> Unit = {
             if (titleStyle == KitType.command) {
                 KitCodeText(title, color = color)

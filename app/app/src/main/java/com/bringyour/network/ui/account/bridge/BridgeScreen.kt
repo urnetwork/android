@@ -107,6 +107,9 @@ internal interface BridgeActions {
     fun stopEnclave(enclave: BridgeEnclaveUi) = Unit
     fun confirmStop(id: String) = Unit
     fun cancelStop(id: String) = Unit
+    fun deleteEnclave(enclave: BridgeEnclaveUi) = Unit
+    fun confirmDelete(id: String) = Unit
+    fun cancelDelete(id: String) = Unit
     fun openHarness(row: BridgeHarnessUi) = Unit
 }
 
@@ -125,6 +128,7 @@ internal fun BridgeScreen(
 ) {
     val ui = viewModel.bridge.shown()
     LaunchedEffect(viewModel.bridge.holder) { viewModel.bridgeOpened() }
+    LaunchedEffect(ui) { if (ui != null) viewModel.endpointsRead(ui.endpointsOpen, ui.endpointsDeviceKey) }
     val host = viewModel.hostState.now()
     val openHarness by rememberUpdatedState { row: BridgeHarnessUi -> onHarness(row, ui?.device) }
     val openShares by rememberUpdatedState(onNetworkShares)
@@ -152,7 +156,10 @@ internal fun BridgeScreen(
     val new = ui?.newEnclave
     LaunchedEffect(new?.openForm) { if (new != null && viewModel.takesForm(new.openForm)) onNewEnclave(enclaveFormWhy(new.whyFormId)) }
     if (new?.needsTiers == true) TiersOverAct(onNotNow = actions::cancelEnclave)
-    ui?.enclave?.let { BridgeStopEnclave(it, onConfirm = { actions.confirmStop(it.id) }, onCancel = { actions.cancelStop(it.id) }) }
+    ui?.enclave?.let {
+        BridgeStopEnclave(it, onConfirm = { actions.confirmStop(it.id) }, onCancel = { actions.cancelStop(it.id) })
+        BridgeDeleteEnclave(it, onConfirm = { actions.confirmDelete(it.id) }, onCancel = { actions.cancelDelete(it.id) })
+    }
     if (ui != null) BridgeUse(ui.use, actions)
     if (ui != null) BridgeChange(ui, actions)
 }
@@ -270,6 +277,18 @@ private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessU
 
     override fun cancelStop(id: String) {
         controller?.cancelStopEnclave(id)
+    }
+
+    override fun deleteEnclave(enclave: BridgeEnclaveUi) {
+        controller?.deleteEnclave(enclave.id, enclave.version)
+    }
+
+    override fun confirmDelete(id: String) {
+        controller?.confirmDeleteEnclave(id)
+    }
+
+    override fun cancelDelete(id: String) {
+        controller?.cancelDeleteEnclave(id)
     }
 
     override fun openHarness(row: BridgeHarnessUi) = onHarness(row)
@@ -484,7 +503,7 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     if (ui == null) return@read
                     if (device != null) group("device") { KitFacts(device.details()) }
                     if (updated != null) note(updated, key = "updated")
-                    ui.enclave?.let { shown -> enclave(enclave, shown) { actions.stopEnclave(shown) } }
+                    ui.enclave?.let { shown -> enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }) }
                     harnesses(harnesses, ui.harnesses, actions::openHarness)
                     ui.local?.let { local(it, actions) }
                     device?.let { names(it, names, noNames, actions) }
