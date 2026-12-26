@@ -43,6 +43,8 @@ data class ShellTab(
     val badgeOver: Boolean = false,
     // an agent works, or mail moves: the tab's icon moves too (DESIGN-ICON.md section 5)
     val working: Boolean = false,
+    // an agent on any of the person's devices waits for them: a dot on the tab's icon, without a number
+    val needsYou: Boolean = false,
 ) {
     /** Null for a screen this app does not have. */
     val route: TopLevelScaffoldRoutes? get() = TopLevelScaffoldRoutes.entries.firstOrNull { it.screenId == screenId }

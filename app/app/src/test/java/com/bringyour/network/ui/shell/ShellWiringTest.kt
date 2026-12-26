@@ -55,9 +55,10 @@ class ShellWiringTest {
         // a titled tab's icon says nothing more; an icon alone keeps its name
         assertTrue(items.contains("contentDescription = if (titled) null else shellTabSpoken(tab, stringResource(id = screen.descriptionId)),"))
         assertTrue(items.contains("label = if (titled) {"))
-        assertTrue(items.contains("ShellTabBadge(tab)"))
+        // always there, so that the icon is not made anew when a count or the dot comes
+        assertTrue(items.contains("badge = { ShellTabBadge(tab) },"))
         assertTrue(items.contains("working = tab.working,"))
-        assertTrue(source("sidecar/SdkSidecarShell.kt").contains("it.badgeOver, it.working)"))
+        assertTrue(source("sidecar/SdkSidecarShell.kt").contains("it.badgeOver, it.working, it.needsYou)"))
         assertTrue(host.contains("val shell by mainNavViewModel.shell.collectAsState()"))
         assertTrue(source("ui/MainNavViewModel.kt").contains("val shell: StateFlow<ShellUi> = gate.ui"))
     }
