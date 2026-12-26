@@ -6,12 +6,15 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.PasskeyEnd
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.KitAction
@@ -21,9 +24,11 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageTime
@@ -62,6 +67,35 @@ internal data class ApprovalKeyUi(
 @Immutable
 internal data class OtherApprovalKey(val key: String, val deviceName: String, val expiresAtMillis: Long)
 
+/**
+ * The passkeys of this build and phone, the first way to a key where there
+ * are any (owner decision 1455). [possible] is null until it is known.
+ */
+@Immutable
+internal data class Passkeys(
+    val asked: Boolean = false,
+    val possible: Boolean? = null,
+    // how the last attempt to make one ended, null before any
+    val end: PasskeyEnd? = null,
+)
+
+/** What a phone without a key offers: a passkey, its own lock, or both. [why] says why the lock is offered beside or in place of a passkey. */
+@Immutable
+internal data class ApprovalKeyOffer(val passkey: Boolean = false, val lock: Boolean = false, @StringRes val why: Int? = null)
+
+/** What a phone whose key stands at [stateId] offers: nothing where it has one, or had one. Null while that isn't known yet. */
+internal fun approvalKeyOffer(stateId: String, passkeys: Passkeys): ApprovalKeyOffer? {
+    if (stateId !in listOf(Sdk.SidecarPresenceKeyNone, Sdk.SidecarPresenceKeyNoPasscode, Sdk.SidecarPresenceKeyUnsupported)) return ApprovalKeyOffer()
+    if (!passkeys.asked) return ApprovalKeyOffer(lock = true)
+    return when {
+        passkeys.possible == null -> null
+        !passkeys.possible || passkeys.end == PasskeyEnd.Impossible ->
+            ApprovalKeyOffer(passkey = passkeys.possible, lock = true, why = R.string.approval_key_no_passkey)
+        passkeys.end == PasskeyEnd.Cancelled -> ApprovalKeyOffer(passkey = true, lock = true, why = R.string.approval_key_passkey_not_made)
+        else -> ApprovalKeyOffer(passkey = true)
+    }
+}
+
 /** The key's part of a phone that can keep no key at all. */
 internal val noApprovalKeyHere = ApprovalKeyUi(PageRead(KitShown(KitBody.Content)), stateId = Sdk.SidecarPresenceKeyUnsupported)
 
@@ -74,13 +108,16 @@ internal interface ApprovalKeyActions {
     fun remove(key: String) = Unit
 }
 
-/** This phone's key, while its build keeps one of its own: Play's has a passkey instead, and nothing here. */
+/** This phone's key, a passkey or one of its own. */
 @HiltViewModel
 internal class ApprovalKeyViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
     private val ownFlow = MutableStateFlow<String?>(null)
 
-    /** Whether this phone can keep a key, an Sdk.SidecarPresenceKey*; null where its build keeps none, or until it is known. */
+    /** Whether this phone can have a key, an Sdk.SidecarPresenceKey*; null until it is known. */
     val own = ownFlow.asStateFlow()
+
+    /** Whether a passkey is the first way to one here. */
+    val asksPasskeyFirst = access.asksPasskeyFirst
 
     val hostState = host.state
 
@@ -133,7 +170,7 @@ internal class ApprovalKeyWords(
 )
 
 @Composable
-internal fun approvalKeyWords(ui: ApprovalKeyUi) = ApprovalKeyWords(
+internal fun approvalKeyWords(ui: ApprovalKeyUi, offer: ApprovalKeyOffer?) = ApprovalKeyWords(
     title = stringResource(R.string.approval_key_title),
     otherTitle = stringResource(R.string.other_device_title),
     unavailable = stringResource(R.string.sidecar_state_unavailable),
@@ -141,7 +178,12 @@ internal fun approvalKeyWords(ui: ApprovalKeyUi) = ApprovalKeyWords(
         Sdk.SidecarPresenceKeyOk -> if (ui.expiresAtMillis == 0L) null else {
             stringResource(R.string.approval_key_until, pageTime(ui.expiresAtMillis))
         }
-        Sdk.SidecarPresenceKeyNone -> stringResource(R.string.approval_key_none_lock) + "\n" + approvalKeyWarning()
+        Sdk.SidecarPresenceKeyNone -> when {
+            offer == null -> null
+            // turning the lock off ends the phone's own key, and no passkey
+            offer.lock -> stringResource(R.string.approval_key_none_lock) + "\n" + approvalKeyWarning()
+            else -> stringResource(R.string.approval_key_none_lock)
+        }
         else -> null
     },
     outcome = when (ui.outcomeId) {
@@ -163,14 +205,17 @@ private fun approvalKeyReason(presenceId: String): Int? =
     if (presenceId == Sdk.SidecarPresenceKeyUnsupported) R.string.approval_key_unsupported else presenceText(presenceId)
 
 /**
- * This phone's key and the one thing to do with it, or what is in its way;
- * then the person's keys on their other devices. [onAdd] and [onRemove] ask
+ * This phone's key and what to do with it, or what is in its way; then the
+ * person's keys on their other devices. [offer] is what a phone without one
+ * offers. [onPasskey], [onAdd] (the phone's own key) and [onRemove] ask
  * first, [onSetLock] opens the phone's own page for its lock.
  */
 internal fun KitColumnScope.approvalKeySection(
     ui: ApprovalKeyUi,
+    offer: ApprovalKeyOffer?,
     words: ApprovalKeyWords,
     onRetry: () -> Unit,
+    onPasskey: () -> Unit,
     onAdd: () -> Unit,
     onRemove: (OtherApprovalKey?) -> Unit,
     onSetLock: () -> Unit,
@@ -178,7 +223,7 @@ internal fun KitColumnScope.approvalKeySection(
     title(words.title, key = "own-key-title")
     when (ui.read.shown.body) {
         KitBody.Skeleton -> block("own-key") { KitSkeleton(1) }
-        KitBody.Content, KitBody.Empty -> block("own-key") { ApprovalKeyCard(ui, onRetry, onAdd, { onRemove(null) }, onSetLock) }
+        KitBody.Content, KitBody.Empty -> block("own-key") { ApprovalKeyCard(ui, offer, onRetry, onPasskey, onAdd, { onRemove(null) }, onSetLock) }
         else -> block("own-key") {
             KitMessage(words.unavailable, action = KitAction(stringResource(R.string.retry), onClick = onRetry), inCard = true)
         }
@@ -204,9 +249,46 @@ internal fun KitColumnScope.approvalKeySection(
 private fun removal(enabled: Boolean, onRemove: () -> Unit) =
     KitAction(stringResource(R.string.approval_event_remove), enabled = enabled, danger = true, onClick = onRemove)
 
+/** The passkey first, then why the phone's lock is offered too, then the card of the phone's own key. */
 @Composable
-private fun ApprovalKeyCard(ui: ApprovalKeyUi, onRetry: () -> Unit, onAdd: () -> Unit, onRemove: () -> Unit, onSetLock: () -> Unit) {
+private fun ApprovalKeyCard(
+    ui: ApprovalKeyUi,
+    offer: ApprovalKeyOffer?,
+    onRetry: () -> Unit,
+    onPasskey: () -> Unit,
+    onAdd: () -> Unit,
+    onRemove: () -> Unit,
+    onSetLock: () -> Unit,
+) = Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+    if (offer == null) {
+        KitSkeleton(1)
+        return@Column
+    }
     val busy = ui.changingId.isNotEmpty() && ui.changingKey.isEmpty()
+    if (offer.passkey) {
+        KitGroup {
+            KitRow(title = stringResource(R.string.private_add_key), end = KitEnd.Act(KitAction(stringResource(R.string.add), enabled = !busy, onClick = onPasskey)))
+        }
+    }
+    val why = offer.why?.let { stringResource(it) }
+    if (why != null && ui.stateId == Sdk.SidecarPresenceKeyNone) {
+        KitMessage(why, action = KitAction(stringResource(R.string.approval_key_use_lock), enabled = ui.canAdd && !busy, onClick = onAdd), inCard = true)
+    } else {
+        if (why != null) KitNote(why)
+        if (!offer.passkey || offer.lock) OwnKeyCard(ui, busy, onRetry, onAdd, onRemove, onSetLock)
+    }
+}
+
+/** The phone's own key, in its key store, or the passkey that it has. */
+@Composable
+private fun OwnKeyCard(
+    ui: ApprovalKeyUi,
+    busy: Boolean,
+    onRetry: () -> Unit,
+    onAdd: () -> Unit,
+    onRemove: () -> Unit,
+    onSetLock: () -> Unit,
+) {
     when (ui.stateId) {
         // a change was signed, and its reading is on its way
         "" -> KitSkeleton(1)

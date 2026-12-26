@@ -71,9 +71,9 @@ internal class SidecarAccount(val networkId: String, val deviceClientId: String,
  * [frontSidecar], for what must run only in front, does not.
  *
  * Its key store is [AndroidSidecarKeyStore]. Its presence signer is a key of
- * this phone's own ([PhonePresenceKeys]), and on the play flavor the one
- * [SidecarPresenceSignerSource] makes: none, so another device approves,
- * unless the build carries one of §16.6's release origins.
+ * this phone's own ([PhonePresenceKeys]), or on the play flavor the passkey
+ * that [SidecarPresenceSignerSource] signs with, where the build carries one
+ * of §16.6's release origins. The sdk asks the one that the person made.
  *
  * Made when the application is injected, which can be before the user
  * unlocks (Direct Boot): nothing of the sdk, the key store or credential
@@ -131,7 +131,6 @@ class SdkSidecarHost @Inject constructor(
         },
     )
 
-    // null on the play flavor, whose phone signs with a passkey
     private val presenceKeys by lazy { sidecarPresenceKeyHost(context) }
 
     // null until start
@@ -150,8 +149,10 @@ class SdkSidecarHost @Inject constructor(
                 userUnlocked = { context.isCredentialStorageUnlocked() },
             ),
         ),
-        presenceKeys?.let(Sdk::newSidecarPresenceKeySigners) ?: SdkPresenceSignerSource
-        { instance -> presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner) },
+        Sdk.newSidecarPresenceKeySignersWithPasskeys(
+            presenceKeys,
+            SdkPresenceSignerSource { instance -> presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner) },
+        ),
     )
 
     /** Tells the host something, and takes what it answers at once: a sign-out leaves no Sidecar here. */
@@ -323,24 +324,34 @@ class SdkSidecarHost @Inject constructor(
         return keys.takeIf { presenceCurrent(opened, enrollment) }.orEmpty()
     }
 
-    /** Return a single-use action only for a supported, explicitly trusted build. */
-    override fun ownPresenceKey(): String? = presenceKeys?.presenceKeyReady()
+    override val asksPasskeyFirst: Boolean get() = presenceSigners.hasPlatform()
 
-    override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? {
+    /** A phone whose key store can keep none may still have a passkey, which only a trusted build signs with. */
+    override fun ownPresenceKey(): String? = presenceKeys?.presenceKeyReady()
+        ?.let { if (it == Sdk.SidecarPresenceKeyUnsupported && presenceSigners.signingFor("") != null) Sdk.SidecarPresenceKeyOk else it }
+
+    /** Return a single-use action only for a supported, explicitly trusted build. */
+    override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> PasskeyEnd)? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
         val origin = presenceSigners.releaseOrigin()?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } ?: return null
-        val signing = presenceSigners.signingFor(opened.instance) ?: return null
+        val signing = presenceSigners.signingFor(opened.instance)?.takeIf { it.canCreateCredential() } ?: return null
         if (!presenceCurrent(opened, enrollment)) return null
         val used = AtomicBoolean(false)
         return {
-            if (!used.compareAndSet(false, true) || !presenceCurrent(opened, enrollment)) {
-                false
-            } else {
-                val callback = PlayPresenceRegistration(signing) { presenceCurrent(opened, enrollment) }
-                sidecar.registerPresenceKey(
-                    opened.networkId, enrollment.expectedMemberId, enrollment.generation, origin, true, callback,
+            val callback = PlayPresenceRegistration(signing) { presenceCurrent(opened, enrollment) }
+            if (used.compareAndSet(false, true) && presenceCurrent(opened, enrollment)) {
+                runCatching {
+                    sidecar.registerPresenceKey(
+                        opened.networkId, enrollment.expectedMemberId, enrollment.generation, origin, true, callback,
+                    )
+                }.fold(
+                    onSuccess = { PasskeyEnd.Made },
+                    // one that was made and that the network didn't take is none. While it is on its way there, the
+                    // page of the key says that and offers nothing
+                    onFailure = { callback.end.takeIf { end -> end != PasskeyEnd.Made } ?: PasskeyEnd.Impossible },
                 )
-                callback.current()
+            } else {
+                PasskeyEnd.Impossible
             }
         }
     }

@@ -14,12 +14,16 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.bringyour.sdk.SidecarPresenceKeyHost
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.fido.Fido
 import com.google.android.gms.fido.fido2.api.common.Attachment
 import com.google.android.gms.fido.fido2.api.common.AttestationConveyancePreference
 import com.google.android.gms.fido.fido2.api.common.AuthenticatorAssertionResponse
 import com.google.android.gms.fido.fido2.api.common.AuthenticatorAttestationResponse
+import com.google.android.gms.fido.fido2.api.common.AuthenticatorErrorResponse
 import com.google.android.gms.fido.fido2.api.common.AuthenticatorSelectionCriteria
+import com.google.android.gms.fido.fido2.api.common.ErrorCode
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredential
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialCreationOptions
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialDescriptor
@@ -41,9 +45,11 @@ fun sidecarPresenceAuthenticators(context: Context): SidecarPresenceAuthenticato
     return SidecarPresenceAuthenticatorFactory { Fido2PresenceAuthenticator(applicationContext) }
 }
 
-/** None on the play flavor, whose phone signs with a passkey (owner decision 1154). */
-@Suppress("UNUSED_PARAMETER")
-internal fun sidecarPresenceKeyHost(context: Context): SidecarPresenceKeyHost? = null
+/**
+ * The phone's own key, for a phone that can make no passkey or whose person
+ * wants none (owner decision 1455). The passkey stays the first way.
+ */
+internal fun sidecarPresenceKeyHost(context: Context): SidecarPresenceKeyHost? = phonePresenceKeyHost(context)
 
 /**
  * §16.6's webauthn-es256 assertion through Google Play services' FIDO2 API
@@ -61,9 +67,24 @@ internal fun sidecarPresenceKeyHost(context: Context): SidecarPresenceKeyHost? =
  * in the foreground, a timeout or any fault.
  */
 internal class Fido2PresenceAuthenticator(private val context: Context) : SidecarPresenceAuthenticator {
+    /** Google Play services are there and new enough, and can check who holds this phone, which takes a screen lock. */
+    override fun canCreate(): Boolean = try {
+        Looper.myLooper() != Looper.getMainLooper() &&
+            GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(context) == ConnectionResult.SUCCESS &&
+            Tasks.await(
+                Fido.getFido2ApiClient(context).isUserVerifyingPlatformAuthenticatorAvailable,
+                CAN_CREATE_MILLIS,
+                TimeUnit.MILLISECONDS,
+            )
+    } catch (e: Throwable) {
+        false
+    }
+
     /** WebAuthn ES256 with attestation none. The core checks UP, UV, origin and public point. */
     override fun create(request: SidecarPresenceCreationRequest): SidecarPresenceCreation? = try {
         createNow(request)
+    } catch (e: PasskeyNotMade) {
+        throw e
     } catch (e: Throwable) {
         null
     }
@@ -85,16 +106,9 @@ internal class Fido2PresenceAuthenticator(private val context: Context) : Sideca
             request.timeoutMillis,
             TimeUnit.MILLISECONDS,
         )
-        val answer = SidecarPresenceCeremonies.run(context, pendingIntent, deadline) ?: return null
-        if (answer.resultCode != Activity.RESULT_OK) return null
-        val bytes = answer.data?.getByteArrayExtra(Fido.FIDO2_KEY_CREDENTIAL_EXTRA) ?: return null
-        val credential = PublicKeyCredential.deserializeFromBytes(bytes)
-        val response = credential.response as? AuthenticatorAttestationResponse ?: return null
-        return SidecarPresenceCreation(
-            keyId = credential.rawId?.takeIf { it.isNotEmpty() } ?: return null,
-            clientDataJson = response.clientDataJSON,
-            attestationObject = response.attestationObject,
-        )
+        // it did not show, or nobody answered in time
+        val answer = SidecarPresenceCeremonies.run(context, pendingIntent, deadline) ?: throw PasskeyNotMade(PasskeyEnd.Cancelled)
+        return sidecarPresenceCreationOf(answer.resultCode, answer.data)
     }
 
     override fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion? = try {
@@ -126,6 +140,29 @@ internal class Fido2PresenceAuthenticator(private val context: Context) : Sideca
         val answer = SidecarPresenceCeremonies.run(context, pendingIntent, deadline) ?: return null
         return sidecarPresenceAssertionOf(answer.resultCode, answer.data)
     }
+}
+
+/** How long the phone's page of its approval key waits for Google Play services to say whether they make passkeys. */
+private const val CAN_CREATE_MILLIS = 3_000L
+
+/** A FIDO2 register activity's result as a creation, null for one that is none. Throws [PasskeyNotMade] with what the platform says of it. */
+internal fun sidecarPresenceCreationOf(resultCode: Int, data: Intent?): SidecarPresenceCreation? {
+    if (resultCode != Activity.RESULT_OK) throw PasskeyNotMade(PasskeyEnd.Cancelled)
+    val bytes = data?.getByteArrayExtra(Fido.FIDO2_KEY_CREDENTIAL_EXTRA) ?: return null
+    val credential = PublicKeyCredential.deserializeFromBytes(bytes)
+    (credential.response as? AuthenticatorErrorResponse)?.let { throw PasskeyNotMade(passkeyEndOf(it.errorCode)) }
+    val response = credential.response as? AuthenticatorAttestationResponse ?: return null
+    return SidecarPresenceCreation(
+        keyId = credential.rawId?.takeIf { it.isNotEmpty() } ?: return null,
+        clientDataJson = response.clientDataJSON,
+        attestationObject = response.attestationObject,
+    )
+}
+
+/** The errors that a person's no or silence gives. Any other is the platform's: a site that doesn't name this build yet, for one. */
+internal fun passkeyEndOf(error: ErrorCode): PasskeyEnd = when (error) {
+    ErrorCode.NOT_ALLOWED_ERR, ErrorCode.ABORT_ERR, ErrorCode.TIMEOUT_ERR -> PasskeyEnd.Cancelled
+    else -> PasskeyEnd.Impossible
 }
 
 /** A FIDO2 sign activity's result as an assertion: null for anything but RESULT_OK with an assertion response. */

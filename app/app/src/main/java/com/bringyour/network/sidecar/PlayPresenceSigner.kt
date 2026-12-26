@@ -34,6 +34,8 @@ internal class PlayPresenceRegistration(
         Sdk.presenceCreationFromWebAuthn(answer.keyId, answer.clientDataJson, answer.attestationObject).orEmpty()
     }
 
+    val end: PasskeyEnd get() = enrollment.end
+
     override fun current(): Boolean = enrollment.current()
 
     override fun createCredential(challenge: ByteArray?, userHandle: ByteArray?): String =
