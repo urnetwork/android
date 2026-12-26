@@ -2653,6 +2653,14 @@ fun MainNavContent(
                             null
                         },
                         sidecarSettings = sidecarSettings,
+                        openTeam = if (sidecarShell) {
+                            { networkId ->
+                                navController.navigate(Route.Team) { launchSingleTop = true }
+                                navController.currentBackStackEntry?.savedStateHandle?.set(WANTED_TEAM, networkId)
+                            }
+                        } else {
+                            null
+                        },
                         productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,
                     )
                 }
@@ -2930,6 +2938,7 @@ fun MainNavContent(
                         balance = subscriptionBalanceViewModel,
                         onMoveStorage = { if (shows()) navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam)) },
                         onSupport = { if (shows()) openSupport() },
+                        takeWanted = { entry.savedStateHandle.remove<String>(WANTED_TEAM) },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -3390,6 +3399,9 @@ fun MainNavContent(
     }
 
 }
+
+// the network id of the Team that a page led to, with the Team page's entry
+private const val WANTED_TEAM = "wanted_team"
 
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)

@@ -242,6 +242,24 @@ internal class TeamViewModel @Inject constructor(
         places = listOf(TeamPlace.Overview, place)
     }
 
+    /** The network that another page leads to, until the person was asked whether to go there. */
+    var wantedNetwork by mutableStateOf("")
+        private set
+
+    /** Opens the people of the Team [networkId], where removals are signed, or first the question that goes to that Team. */
+    fun openTeam(networkId: String) {
+        if (deviceManager.jwtFlow.value?.networkId?.idStr == networkId) {
+            openFromTeam(TeamPlace.People)
+        } else {
+            openFromTeam(TeamPlace.Networks)
+            wantedNetwork = networkId
+        }
+    }
+
+    fun askedToSwitch() {
+        wantedNetwork = ""
+    }
+
     /** Whether there was a place to go back to. */
     fun back(): Boolean {
         if (places.size == 1) return false
@@ -257,6 +275,7 @@ internal class TeamViewModel @Inject constructor(
         when (place) {
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
+            TeamPlace.Networks -> wantedNetwork = ""
             // a new one without a name goes with its page, and what was chosen of the rights
             TeamPlace.OwnRole, TeamPlace.Rights -> roleEdit.controller?.leaveRole()
             TeamPlace.Group -> {

@@ -2,6 +2,7 @@ package com.bringyour.network.screenshots
 
 import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.settings.DeleteAccountTeam
 import com.bringyour.network.ui.settings.DeleteAccountWarning
 import com.bringyour.network.ui.settings.SettingsScreenDeleteAccountDialogPreview
 import com.bringyour.network.ui.shell.TopLevelTabs
@@ -32,6 +33,36 @@ class DeleteAccountScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactWithoutSidecar() = capture("delete-account-compact", DeleteAccountWarning(checking = false))
+
+    /** The Teams that still need the person's signature, each with what to do first (owner decision 1446). */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactTeams() = capture("delete-account-teams-compact", teams)
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun compactTeamsLargeTextRtl() = capture("delete-account-teams-large-rtl", teams)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactTeamsUnread() = capture("delete-account-teams-unread-compact", DeleteAccountWarning(checking = false, teamsUnread = true))
+
+    @Test
+    fun aReasonFromALaterServerStillNamesTheTeam() {
+        assertEquals(R.string.delete_account_team_unsigned, DeleteAccountTeam("a", "Acme", Sdk.SidecarTeamErrorAdminsUnsigned).lineRes)
+        assertEquals(R.string.delete_account_team_too_few, DeleteAccountTeam("a", "Acme", Sdk.SidecarTeamErrorTooFewAdmins).lineRes)
+        for (id in listOf(Sdk.SidecarTeamErrorLogUnread, "something new", "")) {
+            assertEquals(id, R.string.delete_account_team_unread, DeleteAccountTeam("a", "Acme", id).lineRes)
+        }
+    }
+
+    private val teams = DeleteAccountWarning(
+        checking = false,
+        teams = listOf(
+            DeleteAccountTeam("a", "Acme", Sdk.SidecarTeamErrorAdminsUnsigned),
+            DeleteAccountTeam("b", "Studio North", Sdk.SidecarTeamErrorTooFewAdmins),
+        ),
+    )
 
     // an id this app doesn't know says what holds everywhere, never nothing
     @Test

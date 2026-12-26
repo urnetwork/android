@@ -49,9 +49,12 @@ internal fun TeamScreen(
     balance: SubscriptionBalanceViewModel,
     onMoveStorage: () -> Unit,
     onSupport: () -> Unit,
+    // the Team that another page leads to, once
+    takeWanted: () -> String? = { null },
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
+    LaunchedEffect(Unit) { takeWanted()?.let(viewModel::openTeam) }
     if (!open) return
 
     val place = viewModel.places.last()
@@ -216,6 +219,7 @@ internal fun TeamOverviewFrame(
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host)
+    val short = teamAdminsShort(ui?.adminsStandingId.orEmpty())
     val sections = mapOf(
         Sdk.SidecarTeamSectionAccess to stringResource(R.string.team_access),
         Sdk.SidecarTeamSectionSettings to stringResource(R.string.settings),
@@ -249,7 +253,7 @@ internal fun TeamOverviewFrame(
                         KitRow(stringResource(R.string.team_plan_info), end = KitEnd.Go(), selected = selected == TeamPlace.Plan, onClick = actions::plan)
                     }
                     Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
-                    Sdk.SidecarTeamAccountMember -> member(ui, sections, selected, actions)
+                    Sdk.SidecarTeamAccountMember -> member(ui, sections, short, selected, actions)
                 }
                 group("more") {
                     KitRow(
@@ -303,9 +307,12 @@ private fun KitColumnScope.member(
     ui: TeamUi,
     // the sections' names; the people's needs none
     names: Map<String, String>,
+    // that too few admins are left to change the Team's
+    short: String?,
     selected: TeamPlace?,
     actions: TeamOverviewActions,
 ) {
+    if (short != null) block("admins-short") { KitMessage(short, inCard = true) }
     // one that this app has no page for stays out, as a row does
     ui.attention.filter { it.id in attentions }.forEach { waits ->
         block("waits:" + waits.id) {
@@ -325,7 +332,7 @@ private fun KitColumnScope.member(
             }
             KitAttention(
                 title = kitFacts(name, kitCount(waits.count)).orEmpty(),
-                body = if (removals) stringResource(R.string.team_removal_owed) else null,
+                body = if (removals) teamRemovalOwedLines(ui.adminsStandingId) else null,
                 actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = { actions.open(row) })),
             )
         }

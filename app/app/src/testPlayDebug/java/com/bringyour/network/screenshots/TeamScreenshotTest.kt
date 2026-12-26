@@ -13,6 +13,14 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.TeamPersonFrame
+import com.bringyour.network.ui.account.team.TeamPersonUi
+import com.bringyour.network.ui.account.team.TeamRemovalContent
+import com.bringyour.network.ui.account.team.TeamRemovalFirst
+import com.bringyour.network.ui.account.team.TeamRemovalFoot
+import com.bringyour.network.ui.account.team.TeamRemovalUi
+import com.bringyour.network.ui.account.team.teamSuspendLines
+import com.bringyour.network.ui.account.team.teamSuspendTitle
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.team.AccountTeam
@@ -327,6 +335,65 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.MEDIUM)
     fun mediumDirectoryRefusal() = capture("team-people-refused-medium") {
         TeamPeopleFrame(people(KitBody.NotAllowed, emptyList()), host, object : TeamPeopleActions {}, onBack = {})
+    }
+
+    /** How the Team's admins stand, over the removals that wait and over the people (owner decision 1446). */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactOneAdminLeft() = capture("team-admins-one-left-compact") {
+        TeamOverviewFrame(
+            owners().copy(attention = listOf(TeamWaits(Sdk.SidecarTeamAttentionRemovals, 1)), adminsStandingId = Sdk.SidecarTeamAdminsOneLeft),
+            host, selected = null, overview, onBack = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactAdminsShort() = capture("team-people-admins-short-compact") {
+        val suspended = TeamPerson(SAM, "sam@example.test", Sdk.SidecarTeamRoleAdmin, roleSigned = true, pending = false, me = false, suspended = true)
+        TeamPeopleFrame(
+            people(KitBody.Content, listOf(suspended)).copy(adminsStandingId = Sdk.SidecarTeamAdminsShort), host, object : TeamPeopleActions {}, onBack = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactSuspendedPerson() = capture("team-person-suspended-compact") {
+        val suspended = TeamPerson(SAM, "sam@example.test", Sdk.SidecarTeamRoleMember, roleSigned = false, pending = false, me = false, suspended = true)
+        TeamPersonFrame(
+            people(KitBody.Content, listOf(suspended)).copy(person = TeamPersonUi(suspended, removeReasonId = "", canRestore = true)),
+            host, object : TeamPeopleActions {}, onBack = {},
+        )
+    }
+
+    private val waitingRemoval by lazy {
+        TeamRemovalUi(
+            id = 1, memberId = SAM, email = "sam@example.test", stateId = Sdk.SidecarTeamStepFailed, signaturesNeeded = 2, deviceCount = 1, agentCount = 0,
+            projectCount = 0, signatureId = "", keyStillAdmits = false, error = TeamRefusal(Sdk.SidecarTeamErrorAdminsUnsigned, ""), canSuspend = true,
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactRemovalThatWaits() = capture("team-remove-waits-compact") {
+        SheetOver(page = { TeamPeopleFrame(people(KitBody.Content, emptyList()), host, object : TeamPeopleActions {}, onBack = {}) }) {
+            KitSheetContent(stringResource(R.string.team_remove), foot = { TeamRemovalFoot(waitingRemoval, object : TeamPeopleActions {}) }) {
+                TeamRemovalContent(waitingRemoval, listOf(TeamRemovalFirst(ALEX, "alex@example.test")), object : TeamPeopleActions {})
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
+    fun compactSuspendQuestion() = capture("team-suspend-rtl") {
+        DialogOver(page = { TeamPeopleFrame(people(KitBody.Content, emptyList()), host, object : TeamPeopleActions {}, onBack = {}) }) {
+            KitConfirmContent(
+                title = teamSuspendTitle(waitingRemoval),
+                body = teamSuspendLines(),
+                confirm = KitAction(stringResource(R.string.team_suspend), danger = true) {},
+                onDismiss = {},
+            )
+        }
     }
 
     @Test

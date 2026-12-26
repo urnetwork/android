@@ -49,6 +49,8 @@ internal data class TeamUi(
     val networks: List<TeamNetwork>,
     val networksMore: Boolean,
     val switch: TeamSwitchUi?,
+    // how the Team's admins stand, an Sdk.SidecarTeamAdmins*; "" where the Team can lose one
+    val adminsStandingId: String = "",
 )
 
 @Immutable
@@ -111,6 +113,7 @@ internal fun teamController(controller: SidecarTeamViewController) = object : Ki
         accountId = snapshot.accountId,
         networkName = snapshot.networkName,
         roleId = snapshot.roleId,
+        adminsStandingId = snapshot.adminsStandingId,
         tierId = snapshot.tierId,
         seats = if (snapshot.seatsKnown) TeamSeats(snapshot.seatsPaid, snapshot.seatsUsed) else null,
         attention = sdkValues(snapshot.attention.len(), snapshot.attention::get) { TeamWaits(it.id, it.count) },

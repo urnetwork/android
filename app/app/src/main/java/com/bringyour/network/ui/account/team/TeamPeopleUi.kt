@@ -30,6 +30,21 @@ internal data class TeamPeopleUi(
     val roleChange: TeamRoleChangeUi? = null,
     // nobody could name a new Owner if this one lost their devices, and this person can change that
     val oneOwner: Boolean = false,
+    // how the Team's admins stand, an Sdk.SidecarTeamAdmins*; "" where the Team can lose one
+    val adminsStandingId: String = "",
+    // the end of a person's access, or its return, until it was seen
+    val suspension: TeamSuspensionUi? = null,
+)
+
+/** A person's access that ends while they stay in the Team, or comes back. */
+@Immutable
+internal data class TeamSuspensionUi(
+    val memberId: String,
+    // it ends, else it comes back
+    val suspends: Boolean,
+    // Sdk.SidecarTeamStep*: sending, done or failed
+    val stateId: String,
+    val error: TeamRefusal? = null,
 )
 
 @Immutable
@@ -46,6 +61,10 @@ internal data class TeamPerson(
     // joined while every seat was taken: they get access once one is free or added
     val waitingForSeat: Boolean = false,
     val me: Boolean,
+    // their access was ended and they are still in the Team. Never beside pending
+    val suspended: Boolean = false,
+    // the identity provider removed them, and the removal goes on by itself once enough admins can sign
+    val removalWaits: Boolean = false,
 ) : KitRowValue
 
 /** The open person; [removeReasonId] is "" where removing them is offered. */
@@ -55,6 +74,8 @@ internal data class TeamPersonUi(
     val removeReasonId: String,
     // why their role can't be changed here, "" where it can
     val roleReasonId: String = Sdk.SidecarTeamNotRole,
+    // their access was ended and may be given back here
+    val canRestore: Boolean = false,
 )
 
 @Immutable
@@ -74,6 +95,10 @@ internal data class TeamRemovalUi(
     val error: TeamRefusal?,
     // no Owner has signed yet, with this person's own signature counted, and one has to
     val needsOwner: Boolean = false,
+    // it failed since it has to wait: their access can be ended now all the same
+    val canSuspend: Boolean = false,
+    // whose removals come first
+    val unsignedMemberIds: List<String> = emptyList(),
 )
 
 internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
@@ -92,9 +117,13 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                 showSearch = snapshot.showSearch,
                 query = snapshot.query,
                 owedMemberIds = sdkValues(snapshot.owedMemberIds.len(), snapshot.owedMemberIds::get) { it },
-                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId) },
+                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId, it.canRestore) },
                 removal = snapshot.removal?.let(::teamRemoval),
                 oneOwner = snapshot.oneOwner,
+                adminsStandingId = snapshot.adminsStandingId,
+                suspension = snapshot.suspension?.let {
+                    TeamSuspensionUi(it.memberId, it.suspends, it.stateId, teamRefusal(it.errorId, it.errorMessage))
+                },
                 roleChange = snapshot.roleChange?.let {
                     TeamRoleChangeUi(
                         id = it.id,
@@ -122,7 +151,8 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
         }
     }
 
-private fun teamPerson(row: SidecarTeamPersonRow) = TeamPerson(row.key, row.email, row.roleId, row.roleSigned, row.pending, row.waitingForSeat, row.me)
+private fun teamPerson(row: SidecarTeamPersonRow) =
+    TeamPerson(row.key, row.email, row.roleId, row.roleSigned, row.pending, row.waitingForSeat, row.me, row.suspended, row.removalWaits)
 
 private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     id = removal.id,
@@ -137,4 +167,6 @@ private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     signatureId = removal.signatureId,
     keyStillAdmits = removal.keyStillAdmits,
     error = teamRefusal(removal.errorId, removal.errorMessage),
+    canSuspend = removal.canSuspend,
+    unsignedMemberIds = sdkValues(removal.unsignedMemberIds.len(), removal.unsignedMemberIds::get) { it },
 )

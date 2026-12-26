@@ -48,6 +48,13 @@ internal fun TeamNetworksPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             }
         }
     }
+    val wanted = ui?.networks?.firstOrNull { it.id == viewModel.wantedNetwork && !it.current }
+    LaunchedEffect(wanted) {
+        if (wanted != null) {
+            chosen = wanted
+            viewModel.askedToSwitch()
+        }
+    }
     val byJwt = ui?.switch?.byJwt.orEmpty()
     LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
     TeamNetworksFrame(ui, viewModel.hostState.now(), actions, onBack)

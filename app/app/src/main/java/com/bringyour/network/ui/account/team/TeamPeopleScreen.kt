@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.team
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,10 +22,13 @@ import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
@@ -59,6 +63,11 @@ internal interface TeamPeopleActions {
     fun changeRole(memberId: String) = Unit
     fun confirmRemoval(id: Long) = Unit
     fun closeRemoval(id: Long) = Unit
+
+    /** Ends the access of the person whose removal waits, after the question. */
+    fun suspend(memberId: String) = Unit
+    fun restore(memberId: String) = Unit
+    fun closeSuspension() = Unit
 }
 
 /** The people (TM1's list), one of them, and a removal over either. */
@@ -105,6 +114,18 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun closeRemoval(id: Long) {
                 page.controller?.cancelRemoval(id)
             }
+
+            override fun suspend(memberId: String) {
+                page.controller?.suspendPerson(memberId)
+            }
+
+            override fun restore(memberId: String) {
+                page.controller?.restorePerson(memberId)
+            }
+
+            override fun closeSuspension() {
+                page.controller?.closeSuspension()
+            }
         }
     }
     val role = remember(viewModel) {
@@ -123,13 +144,16 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
         }
     }
     LaunchedEffect(page.holder) { viewModel.peopleOpened() }
+    // the person's row says what became of it
+    val suspended = ui?.suspension?.stateId == Sdk.SidecarTeamStepDone
+    LaunchedEffect(suspended) { if (suspended) actions.closeSuspension() }
     val host = viewModel.hostState.now()
     if (viewModel.places.last() == TeamPlace.Person) {
         TeamPersonFrame(ui, host, actions, onBack)
     } else {
         TeamPeopleFrame(ui, host, actions, onBack)
     }
-    ui?.removal?.let { TeamRemovalSheet(it, actions) }
+    ui?.removal?.let { TeamRemovalSheet(it, actions, first = ui.removalsFirst(it)) }
     ui?.roleChange?.let { TeamRoleChangeSheet(it, role) }
 }
 
@@ -148,6 +172,7 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
     KitSearchAgain(ui?.query?.takeIf { ui.showSearch }, { query.text }, actions::search)
     val searchLabel = stringResource(R.string.team_people_search)
+    val short = teamAdminsShort(ui?.adminsStandingId.orEmpty())
     val oneOwner = if (ui?.oneOwner == true) stringResource(R.string.team_one_owner_advice) else null
     KitScreen(title = stringResource(R.string.team_people), onBack = onBack) {
         KitWindowList(
@@ -157,6 +182,8 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
             onNewer = actions::newer,
             onFollowing = actions::atNewest,
             head = {
+                short?.let { block("admins-short") { KitMessage(it, inCard = true) } }
+                accessChange(ui?.suspension, actions)
                 ui?.owedMemberIds?.forEach { memberId -> block("owed:$memberId") { TeamRemovalOwed(memberId, ui, actions) } }
                 oneOwner?.let { note(it, key = "one-owner") }
                 if (ui?.showSearch == true) {
@@ -193,17 +220,60 @@ private fun TeamPerson.facts(): String? = kitFacts(
     if (me) stringResource(R.string.team_people_you) else null,
     teamPersonId(email, key),
     stringResource(teamRole(roleId)),
-    if (pending) stringResource(R.string.team_people_pending) else null,
+    standing(),
     if (waitingForSeat) stringResource(R.string.team_seat_waiting) else null,
 )
+
+// whoever is suspended waits for nobody's approval
+@Composable
+private fun TeamPerson.standing(): String? = when {
+    suspended -> stringResource(R.string.team_suspended)
+    pending -> stringResource(R.string.team_people_pending)
+    else -> null
+}
+
+/** That too few admins are left to change the Team's admins; null for a Team that has enough. */
+@Composable
+internal fun teamAdminsShort(standingId: String): String? =
+    if (standingId == Sdk.SidecarTeamAdminsShort) stringResource(R.string.team_admins_short) else null
+
+/** What a removal that waits for a signature says: that it does, and what happens if one more admin goes before. */
+@Composable
+internal fun teamRemovalOwedLines(standingId: String): String = listOfNotNull(
+    stringResource(R.string.team_removal_owed),
+    if (standingId == Sdk.SidecarTeamAdminsOneLeft) stringResource(R.string.team_admins_one_left) else null,
+).joinToString("\n")
+
+/** The end of somebody's access, or its return, while it is sent and where it was refused. */
+private fun KitColumnScope.accessChange(suspension: TeamSuspensionUi?, actions: TeamPeopleActions) {
+    when (suspension?.stateId) {
+        Sdk.SidecarTeamStepSending -> group("suspension") {
+            val words = stringResource(if (suspension.suspends) R.string.team_suspend else R.string.team_restore)
+            KitRow(words, end = KitEnd.Busy(words))
+        }
+        Sdk.SidecarTeamStepFailed -> block("suspension") {
+            KitMessage(
+                teamRefusalText(suspension.error ?: TeamRefusal("", "")),
+                action = KitAction(stringResource(R.string.dismiss), onClick = actions::closeSuspension),
+                inCard = true,
+            )
+        }
+    }
+}
+
+/** Whose removals have to be signed before this one, of those that this person can sign. */
+private fun TeamPeopleUi.removalsFirst(removal: TeamRemovalUi): List<TeamRemovalFirst> =
+    removal.unsignedMemberIds.filter { it in owedMemberIds }.map { TeamRemovalFirst(it, emailOf(it)) }
+
+private fun TeamPeopleUi.emailOf(memberId: String): String = people.rows.firstOrNull { it.key == memberId }?.email.orEmpty()
 
 /** A person the server removed, whose devices keep their access until this person signs it. */
 @Composable
 private fun TeamRemovalOwed(memberId: String, ui: TeamPeopleUi, actions: TeamPeopleActions) {
-    val email = ui.people.rows.firstOrNull { it.key == memberId }?.email.orEmpty()
+    val email = ui.emailOf(memberId)
     KitAttention(
         title = teamPersonName(email),
-        body = kitFacts(teamPersonId(email, memberId), stringResource(R.string.team_removal_owed)),
+        body = kitFacts(teamPersonId(email, memberId), teamRemovalOwedLines(ui.adminsStandingId)),
         actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = { actions.remove(memberId) })),
     )
 }
@@ -221,6 +291,7 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
         notAllowed = stringResource(R.string.team_people_role_refused),
         unavailable = teamSignInWords(read),
     )
+    val removalWaits = stringResource(R.string.team_suspended_removal_waits)
     KitScreen(title = open?.person?.let { teamPersonName(it.email) } ?: stringResource(R.string.team_people), onBack = onBack) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh) {
@@ -229,17 +300,28 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
                     return@read
                 }
                 val person = open.person
+                accessChange(ui.suspension, actions)
                 group("person") {
                     KitRow(
                         title = stringResource(teamRole(person.roleId)),
                         supporting = kitFacts(
                             if (person.me) stringResource(R.string.team_people_you) else null,
                             if (person.roleSigned) stringResource(R.string.team_people_signed_role) else null,
-                            if (person.pending) stringResource(R.string.team_people_pending) else null,
+                            person.standing(),
                             if (person.waitingForSeat) stringResource(R.string.team_seat_waiting) else null,
                         ),
                     )
                     KitFacts(listOf(KitFact(stringResource(R.string.team_people_member_id), pageAddress(person.key))))
+                }
+                if (person.suspended && person.removalWaits) note(removalWaits, key = "removal-waits")
+                if (open.canRestore) {
+                    group("restore") {
+                        KitRow(
+                            title = stringResource(R.string.team_restore),
+                            enabled = ui.suspension?.stateId != Sdk.SidecarTeamStepSending,
+                            onClick = { actions.restore(person.key) },
+                        )
+                    }
                 }
                 if (open.roleReasonId != Sdk.SidecarTeamNotRole && open.roleReasonId != Sdk.SidecarTeamNotMe) {
                     group("role") {
@@ -267,9 +349,14 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
     }
 }
 
+/** A removal that has to be signed before the open one. */
+@Immutable
+internal data class TeamRemovalFirst(val memberId: String, val email: String)
+
 /** What removing the person signs, asked once, and then what became of it. */
 @Composable
-internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions) {
+internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions, first: List<TeamRemovalFirst> = emptyList()) {
+    var suspending by remember(removal.id) { mutableStateOf(false) }
     val asks = removal.stateId != Sdk.SidecarTeamStepDone && removal.stateId != Sdk.SidecarTeamStepFailed
     // nothing is said before it was checked
     val asked = if (!asks) null else rememberKitAsked(
@@ -278,16 +365,51 @@ internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions
     KitSheet(
         title = if (removal.email.isEmpty()) stringResource(R.string.team_remove) else stringResource(R.string.models_remove_title, pageAddress(removal.email)),
         onDismiss = { actions.closeRemoval(removal.id) },
-        foot = { TeamRemovalFoot(removal, actions, read = asked == null || asked.read) },
+        foot = { TeamRemovalFoot(removal, actions, read = asked == null || asked.read, onSuspend = { suspending = true }) },
         asked = asked,
-        content = { TeamRemovalContent(removal) },
+        content = { TeamRemovalContent(removal, first, actions) },
     )
+    if (suspending && removal.canSuspend) {
+        KitConfirm(
+            title = teamSuspendTitle(removal),
+            body = teamSuspendLines(),
+            confirm = KitAction(stringResource(R.string.team_suspend), danger = true) {
+                suspending = false
+                actions.suspend(removal.memberId)
+            },
+            onDismiss = { suspending = false },
+        )
+    }
 }
 
-/** The buttons under a removal: Cancel and Remove until it is sent, then Done. */
 @Composable
-internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions, read: Boolean = true) {
+internal fun teamSuspendTitle(removal: TeamRemovalUi): String =
+    kitFacts(stringResource(R.string.team_suspend), teamPersonName(removal.email)).orEmpty()
+
+/** What ending the access does and what it doesn't: nobody takes it for a removal. */
+@Composable
+internal fun teamSuspendLines(): String = stringResource(R.string.team_suspend_effect) + "\n\n" + stringResource(R.string.team_suspend_keeps)
+
+/** Why nobody was removed. */
+@Composable
+internal fun teamRemovalRefusal(error: TeamRefusal): String = when (error.id) {
+    Sdk.SidecarTeamErrorAdminsUnsigned -> stringResource(R.string.team_remove_waits_unsigned)
+    Sdk.SidecarTeamErrorTooFewAdmins -> stringResource(R.string.team_remove_waits_too_few)
+    Sdk.SidecarTeamErrorLogUnread -> stringResource(R.string.team_remove_waits_log)
+    else -> teamRefusalText(error)
+}
+
+/** The buttons under a removal: Cancel and Remove until it is sent, then Done. One that waits offers to end the access now. */
+@Composable
+internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions, read: Boolean = true, onSuspend: () -> Unit = {}) {
     val close = { actions.closeRemoval(removal.id) }
+    if (removal.stateId == Sdk.SidecarTeamStepFailed && removal.canSuspend) {
+        KitButtonPair(
+            secondary = { KitButton(KitAction(stringResource(R.string.done), onClick = close), KitWeight.Secondary, fill = true) },
+            primary = { KitButton(KitAction(stringResource(R.string.team_suspend), danger = true, onClick = onSuspend), KitWeight.Primary, fill = true) },
+        )
+        return
+    }
     if (removal.stateId == Sdk.SidecarTeamStepDone || removal.stateId == Sdk.SidecarTeamStepFailed) {
         KitButton(KitAction(stringResource(R.string.done), onClick = close), KitWeight.Primary, fill = true)
         return
@@ -314,11 +436,25 @@ internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions,
 }
 
 @Composable
-internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi) {
+internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi, first: List<TeamRemovalFirst> = emptyList(), actions: TeamPeopleActions? = null) {
     teamPersonId(removal.email, removal.memberId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
     when (removal.stateId) {
         Sdk.SidecarTeamStepChecking -> KitSkeleton(1)
-        Sdk.SidecarTeamStepFailed -> removal.error?.let { KitNote(teamRefusalText(it)) }
+        Sdk.SidecarTeamStepFailed -> {
+            removal.error?.let { KitNote(teamRemovalRefusal(it)) }
+            if (first.isNotEmpty() && actions != null) {
+                KitGroup {
+                    first.forEach { owed ->
+                        KitRow(
+                            title = teamPersonName(owed.email),
+                            supporting = kitFacts(teamPersonId(owed.email, owed.memberId), stringResource(R.string.team_removal_owed)),
+                            end = KitEnd.Go(),
+                            onClick = { actions.remove(owed.memberId) },
+                        )
+                    }
+                }
+            }
+        }
         Sdk.SidecarTeamStepDone -> {
             KitNote(
                 when (removal.signatureId) {
