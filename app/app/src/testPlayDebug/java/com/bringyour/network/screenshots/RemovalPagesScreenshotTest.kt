@@ -2,6 +2,10 @@ package com.bringyour.network.screenshots
 
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.burner.deletions.RemovedDeletion
+import com.bringyour.network.ui.burner.deletions.RemovedDeletionsActions
+import com.bringyour.network.ui.burner.deletions.RemovedDeletionsFrame
+import com.bringyour.network.ui.burner.deletions.RemovedDeletionsUi
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitShown
@@ -72,6 +76,22 @@ abstract class RemovalPagesScreenshots(private val name: String) : ScreenshotTes
             }
         }
         compose.captureWindow("removal-empty-$name")
+    }
+
+    @Test
+    fun deletionsToCheck() {
+        val rows = listOf(
+            RemovedDeletion("k1", "r1", NAME, loginCount = 5, messageCount = 12, loginNames = listOf("shop.example", "post.example", "bank.example")),
+            RemovedDeletion("k2", "r2", shortId = "1a2b3c4d", messageCount = 1),
+        )
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) {
+                RemovedDeletionsFrame(
+                    RemovedDeletionsUi(PageRead(KitShown(KitBody.Content)), rows), SidecarHostState.Online, object : RemovedDeletionsActions {}, onBack = {},
+                )
+            }
+        }
+        compose.captureWindow("removal-deletions-$name")
     }
 
     private fun device(page: String, revocation: RevocationUi) {

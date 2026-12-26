@@ -33,6 +33,7 @@ class BurnerRoutesTest {
         BurnerRoute.Rules,
         BurnerRoute.ChangeSender("sender", "block"),
         BurnerRoute.Records,
+        BurnerRoute.RemovedDeletions,
         BurnerRoute.Indexer,
         BurnerRoute.Compose("sam@net.example"),
         BurnerRoute.ComposeLink(message, 2),

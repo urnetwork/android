@@ -151,6 +151,7 @@ import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.bot.balance.PlanSheetHost
 import com.bringyour.network.ui.bot.balance.shown
+import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.components.ComputeBarPlace
 import com.bringyour.network.ui.components.ComputeBarUi
 import com.bringyour.network.ui.components.LocalComputeBar
@@ -2822,6 +2823,7 @@ fun MainNavContent(
                             openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
                             openMove = { navController.navigate(Route.StorageMove()) },
                             openConnectedServices = { navController.navigate(Route.ConnectedServices) },
+                            openDeletions = { navController.navigate(BurnerRoute.RemovedDeletions) },
                             onBack = { navController.popBackStack() },
                         )
                     } else {
@@ -2841,6 +2843,7 @@ fun MainNavContent(
                             openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
                             openMove = { navController.navigate(Route.StorageMove()) },
                             openConnectedServices = { navController.navigate(Route.ConnectedServices) },
+                            openDeletions = { navController.navigate(BurnerRoute.RemovedDeletions) },
                             onBack = { navController.popBackStack() },
                             alarm = alarmed.alarmId,
                             alarmDevice = alarmed.deviceKey,

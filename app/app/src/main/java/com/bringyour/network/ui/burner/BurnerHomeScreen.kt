@@ -32,6 +32,8 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.FirstSuggestion
 import com.bringyour.network.ui.burner.compose.OutboxUi
 import com.bringyour.network.ui.burner.compose.outboxState
+import com.bringyour.network.ui.burner.deletions.RemovedDeletionsUi
+import com.bringyour.network.ui.burner.deletions.removedDeletionsRow
 import com.bringyour.network.ui.burner.records.RecordsNeed
 import com.bringyour.network.ui.burner.records.mailStartsText
 import com.bringyour.network.ui.components.URTextInput
@@ -192,6 +194,7 @@ internal fun BurnerHomeScreen(
         host = host,
         outbox = viewModel.outbox.shown(),
         records = viewModel.records.shown(),
+        deletions = viewModel.deletions.shown(),
         fill = rememberFillRow(),
         actions = actions,
         open = open,
@@ -220,6 +223,7 @@ internal fun BurnerHomeFrame(
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute? = null,
     onPair: () -> Unit = {},
+    deletions: RemovedDeletionsUi? = null,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val words = homeWords(read, host, ui)
@@ -240,6 +244,7 @@ internal fun BurnerHomeFrame(
     ) {
         KitColumn(state = list) {
             records(records, open)
+            removedDeletionsRow(deletions) { open(BurnerRoute.RemovedDeletions) }
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 when (ui?.body) {
                     Sdk.SidecarBurnerHomeOff -> mailOff(ui, titles, records, actions, open, chosen)
