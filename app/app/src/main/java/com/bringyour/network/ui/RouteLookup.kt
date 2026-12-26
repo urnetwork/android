@@ -111,6 +111,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.GooglePlans, Route.GooglePlans.serializer()),
     named(Route.Storage, Route.Storage.serializer()),
     named(Route.StoragePairing, Route.StoragePairing.serializer()),
+    named(Route.OldVersions, Route.OldVersions.serializer()),
     named(Route.SetUp, Route.SetUp.serializer()),
     named(Route.Waiting, Route.Waiting.serializer()),
     named(Route.RestoreExport, Route.RestoreExport.serializer()),

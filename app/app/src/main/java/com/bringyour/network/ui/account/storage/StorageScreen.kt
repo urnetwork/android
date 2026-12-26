@@ -22,11 +22,13 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.StorageKept
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
@@ -72,6 +74,8 @@ internal class StorageLinks(
     val moveToHosted: () -> Unit = {},
     // to a storage of this device's own that isn't in use, by the id the device had with it
     val takeBack: (String) -> Unit = {},
+    // ST19, the versions that each change of a file left
+    val oldVersions: () -> Unit = {},
 )
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
@@ -214,6 +218,7 @@ private fun StorageList(
                         ui.backup?.let { BackupRow(it, busy = ui.actId == Sdk.SidecarStorageActBackup, actions::setBackup) }
                     }
                 }
+                oldVersions(links.oldVersions)
                 val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
                 if (ui.canPair || choose != null || ui.canMoveToHosted || ui.canExport) {
                     group("more") {
@@ -244,6 +249,8 @@ private fun StorageList(
                     }
                 }
             }
+            // it is there also while the rest of the page can't be read
+            if (read.shown.body != KitBody.Content && !read.isLoading) oldVersions(links.oldVersions)
             if (repositories != null && repositoryWords != null) {
                 repositories(repositories, repositoryWords, formOpen, actions, onForm, openKey = open.removePrefix(REPOSITORY)) { onOpen(REPOSITORY + it) }
             }
@@ -251,6 +258,16 @@ private fun StorageList(
             leftStorage(left, leftWords, actions::deleteLeft, links.takeBack)
         }
     }
+}
+
+private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions") {
+    KitRow(
+        stringResource(R.string.old_versions_title),
+        titleLines = KIT_WHOLE,
+        supporting = stringResource(R.string.old_versions_row_line),
+        end = KitEnd.Go(),
+        onClick = onOpen,
+    )
 }
 
 /** What an act that did not simply succeed says. The storage page, its pairings and its moves share the ids. */
