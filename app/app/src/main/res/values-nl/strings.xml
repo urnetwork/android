@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Een verwijderd apparaat had hier toegang toe.</string>
     <string name="removed_access_intro">Als je een apparaat verwijdert, eindigen de aanmeldingen ervan bij andere diensten niet. Controleer elk van deze.</string>
     <string name="removed_access_maybe">Een verwijderd apparaat had hier misschien toegang toe.</string>
-    <string name="removed_access_not_ended">De dienst heeft niet bevestigd dat alle oude aanmeldingen zijn beëindigd. Probeer het opnieuw of verwijder URnetwork in je account daar.</string>
+    <string name="removed_access_not_ended">Sommige oude aanmeldingen zijn misschien beëindigd, maar de dienst heeft dat niet voor alle bevestigd. Probeer het opnieuw of verwijder URnetwork in je account daar.</string>
     <string name="removed_access_page_first">Bij %1$s kun je niet één aanmelding beëindigen. Verwijder eerst URnetwork in je account daar. Meld je daarna hier opnieuw aan.</string>
     <string name="removed_access_renewed">Je hebt je sindsdien opnieuw aangemeld, maar de oude aanmelding werkt misschien nog.</string>
     <string name="removed_access_replace_unfinished">%1$s: de oude aanmeldingen zijn beëindigd, maar je hebt je niet opnieuw aangemeld. Tot dan kunnen je agents het niet gebruiken.</string>

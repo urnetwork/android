@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Un dispositivo que quitaste tenía acceso a esto.</string>
     <string name="removed_access_intro">Quitar un dispositivo no cierra sus sesiones en otros servicios. Revisa cada uno de estos.</string>
     <string name="removed_access_maybe">Un dispositivo que quitaste quizá tenía acceso a esto.</string>
-    <string name="removed_access_not_ended">El servicio no confirmó que se cerraran todas las sesiones anteriores. Inténtalo de nuevo o quita URnetwork en tu cuenta de allí.</string>
+    <string name="removed_access_not_ended">Puede que se hayan cerrado algunas sesiones anteriores, pero el servicio no confirmó que se cerraran todas. Inténtalo de nuevo o quita URnetwork en tu cuenta de allí.</string>
     <string name="removed_access_page_first">%1$s no permite cerrar una sola sesión. Primero quita URnetwork en tu cuenta de allí. Después vuelve a iniciar sesión aquí.</string>
     <string name="removed_access_renewed">Has vuelto a iniciar sesión desde entonces, pero la sesión anterior quizá aún funcione.</string>
     <string name="removed_access_replace_unfinished">%1$s: las sesiones anteriores se han cerrado, pero no has vuelto a iniciar sesión. Hasta entonces, tus agentes no pueden usarlo.</string>

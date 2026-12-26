@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Odebrané zařízení k tomu mělo přístup.</string>
     <string name="removed_access_intro">Odebráním zařízení neskončí jeho přihlášení u jiných služeb. Zkontrolujte každou z těchto položek.</string>
     <string name="removed_access_maybe">Odebrané zařízení k tomu mohlo mít přístup.</string>
-    <string name="removed_access_not_ended">Služba nepotvrdila, že skončila všechna stará přihlášení. Zkuste to znovu, nebo tam ve svém účtu odeberte URnetwork.</string>
+    <string name="removed_access_not_ended">Některá stará přihlášení možná skončila, ale služba nepotvrdila, že skončila všechna. Zkuste to znovu, nebo tam ve svém účtu odeberte URnetwork.</string>
     <string name="removed_access_page_first">%1$s neumí ukončit jen jedno přihlášení. Nejdřív tam ve svém účtu odeberte URnetwork. Pak se zde znovu přihlaste.</string>
     <string name="removed_access_renewed">Od té doby jste se znovu přihlásili, ale staré přihlášení může stále fungovat.</string>
     <string name="removed_access_replace_unfinished">%1$s: stará přihlášení skončila, ale znovu jste se nepřihlásili. Do té doby to vaši agenti nemohou používat.</string>

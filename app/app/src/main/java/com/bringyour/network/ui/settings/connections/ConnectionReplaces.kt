@@ -42,7 +42,9 @@ internal data class ConnectionReplace(
     val gone: Boolean = false,
     // Replace can sign in again from here, else on another device that is signed in to it
     val canReplace: Boolean = false,
-    // where the person ends the old sign-in before they sign in again, "" where Replace ends it
+    // the service ends no single sign-in: the person ends the old one there before they sign in again. Without it Replace ends it
+    val keepsOld: Boolean = false,
+    // where they end it, "" where that isn't known
     val pageUrl: String = "",
 )
 
@@ -67,5 +69,6 @@ private fun connectionReplace(replace: SidecarConnectionReplace) = ConnectionRep
     renewed = replace.renewed,
     gone = replace.gone,
     canReplace = replace.canReplace,
+    keepsOld = replace.keepsOld,
     pageUrl = replace.pageUrl,
 )

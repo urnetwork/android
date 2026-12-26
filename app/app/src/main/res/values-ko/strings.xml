@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">제거한 기기가 여기에 접근할 수 있었습니다.</string>
     <string name="removed_access_intro">기기를 제거해도 다른 서비스의 로그인은 종료되지 않습니다. 항목을 하나씩 확인하세요.</string>
     <string name="removed_access_maybe">제거한 기기가 여기에 접근할 수 있었을지도 모릅니다.</string>
-    <string name="removed_access_not_ended">이전 로그인이 모두 종료되었다고 서비스에서 확인하지 않았습니다. 다시 시도하거나 그곳의 계정에서 URnetwork를 제거하세요.</string>
+    <string name="removed_access_not_ended">이전 로그인 중 일부는 종료되었을 수 있지만, 모두 종료되었다고 서비스에서 확인하지 않았습니다. 다시 시도하거나 그곳의 계정에서 URnetwork를 제거하세요.</string>
     <string name="removed_access_page_first">%1$s에서는 로그인 하나만 종료할 수 없습니다. 먼저 그곳의 계정에서 URnetwork를 제거하세요. 그런 다음 여기에서 다시 로그인하세요.</string>
     <string name="removed_access_renewed">그 후 다시 로그인했지만 이전 로그인이 아직 작동할 수 있습니다.</string>
     <string name="removed_access_replace_unfinished">%1$s: 이전 로그인은 종료되었지만 아직 다시 로그인하지 않았습니다. 그때까지 에이전트가 사용할 수 없습니다.</string>

@@ -659,7 +659,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
             ConnectionReplace(
                 "one", Sdk.SidecarReplaceConnection, "Work calendar", serviceId = "calendar", serviceName = "Example calendar",
                 accountName = "sam@example.com", deviceNames = listOf("Old phone"), lostOrStolen = true, canReplace = true,
-                pageUrl = "https://calendar.example/apps",
+                keepsOld = true, pageUrl = "https://calendar.example/apps",
             ),
             ConnectionReplace(
                 "home", Sdk.SidecarReplaceCalendar, "Home", formId = Sdk.SidecarCalendarFormCaldav, host = "caldav.example.com",

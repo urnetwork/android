@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">削除したデバイスがこれにアクセスできました。</string>
     <string name="removed_access_intro">デバイスを削除しても、ほかのサービスでのログインは終了しません。1 件ずつ確認してください。</string>
     <string name="removed_access_maybe">削除したデバイスがこれにアクセスできた可能性があります。</string>
-    <string name="removed_access_not_ended">以前のログインがすべて終了したことを、サービスから確認できませんでした。もう一度試すか、そちらのアカウントで URnetwork を削除してください。</string>
+    <string name="removed_access_not_ended">以前のログインの一部は終了した可能性がありますが、すべて終了したことをサービスから確認できませんでした。もう一度試すか、そちらのアカウントで URnetwork を削除してください。</string>
     <string name="removed_access_page_first">%1$s では 1 つのログインだけを終了できません。先にそちらのアカウントで URnetwork を削除し、そのあとここでもう一度サインインしてください。</string>
     <string name="removed_access_renewed">その後もう一度サインインしましたが、以前のログインがまだ有効な可能性があります。</string>
     <string name="removed_access_replace_unfinished">%1$s: 以前のログインは終了しましたが、まだサインインし直していません。それまでエージェントは使用できません。</string>

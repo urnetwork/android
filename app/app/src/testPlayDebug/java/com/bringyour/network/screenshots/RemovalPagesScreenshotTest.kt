@@ -81,7 +81,7 @@ abstract class RemovalPagesScreenshots(private val name: String) : ScreenshotTes
     @Test
     fun deletionsToCheck() {
         val rows = listOf(
-            RemovedDeletion("k1", "r1", NAME, loginCount = 5, messageCount = 12, loginNames = listOf("shop.example", "post.example", "bank.example")),
+            RemovedDeletion("k1", "r1", NAME, loginCount = 5, messageCount = 12, loginNames = listOf("shop.example", "post.example", "bank.example"), loginMoreCount = 2),
             RemovedDeletion("k2", "r2", shortId = "1a2b3c4d", messageCount = 1),
         )
         compose.setContent {

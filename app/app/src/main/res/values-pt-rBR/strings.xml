@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Um dispositivo removido tinha acesso a isto.</string>
     <string name="removed_access_intro">Remover um dispositivo não encerra os logins dele em outros serviços. Verifique cada um destes.</string>
     <string name="removed_access_maybe">Um dispositivo removido pode ter tido acesso a isto.</string>
-    <string name="removed_access_not_ended">O serviço não confirmou que todos os logins antigos foram encerrados. Tente de novo ou remova o URnetwork na sua conta nesse serviço.</string>
+    <string name="removed_access_not_ended">Alguns logins antigos podem ter sido encerrados, mas o serviço não confirmou que todos foram. Tente de novo ou remova o URnetwork na sua conta nesse serviço.</string>
     <string name="removed_access_page_first">%1$s não permite encerrar um só login. Primeiro remova o URnetwork na sua conta nesse serviço. Depois entre de novo aqui.</string>
     <string name="removed_access_renewed">Você entrou de novo desde então, mas o login antigo ainda pode funcionar.</string>
     <string name="removed_access_replace_unfinished">%1$s: os logins antigos foram encerrados, mas você não entrou de novo. Até lá, seus agentes não podem usá-lo.</string>

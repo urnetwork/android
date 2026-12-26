@@ -127,9 +127,9 @@ internal fun RemovedDeletionsFrame(ui: RemovedDeletionsUi?, host: SidecarHostSta
 @Composable
 private fun DeletedThings(row: RemovedDeletion) {
     if (0 < row.loginCount) {
-        val more = (row.loginCount - row.loginNames.size).toInt()
+        val more = row.loginMoreCount.toInt()
         val lines = row.loginNames.map { pageName(it) } +
-            listOfNotNull(if (row.loginNames.isEmpty() || more <= 0) null else pluralStringResource(R.plurals.bridge_holds_more, more, more))
+            listOfNotNull(if (more <= 0) null else pluralStringResource(R.plurals.bridge_holds_more, more, more))
         KitRow(
             title = stringResource(R.string.burner_logins),
             supporting = lines.joinToString("\n").ifEmpty { null },

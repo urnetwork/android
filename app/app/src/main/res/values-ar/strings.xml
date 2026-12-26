@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">كان لجهاز أزلته وصول إلى هذا.</string>
     <string name="removed_access_intro">إزالة جهاز لا تُنهي تسجيلات دخوله لدى الخدمات الأخرى. راجع كل واحد من هذه.</string>
     <string name="removed_access_maybe">ربما كان لجهاز أزلته وصول إلى هذا.</string>
-    <string name="removed_access_not_ended">لم تؤكد الخدمة انتهاء كل تسجيلات الدخول القديمة. أعد المحاولة، أو أزل URnetwork من حسابك هناك.</string>
+    <string name="removed_access_not_ended">ربما انتهت بعض تسجيلات الدخول القديمة، لكن الخدمة لم تؤكد انتهاءها كلها. أعد المحاولة، أو أزل URnetwork من حسابك هناك.</string>
     <string name="removed_access_page_first">لا يمكن لدى %1$s إنهاء تسجيل دخول واحد فقط. أزل URnetwork أولًا من حسابك هناك، ثم سجّل الدخول هنا من جديد.</string>
     <string name="removed_access_renewed">سجّلت الدخول من جديد بعد ذلك، لكن تسجيل الدخول القديم قد يظل يعمل.</string>
     <string name="removed_access_replace_unfinished">%1$s: انتهت تسجيلات الدخول القديمة، لكنك لم تسجّل الدخول من جديد. لا يمكن لوكلائك استخدامه حتى تفعل ذلك.</string>

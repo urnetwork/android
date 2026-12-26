@@ -5096,7 +5096,7 @@
     <string name="removed_access_held">A removed device had access to this.</string>
     <string name="removed_access_intro">Removing a device doesn’t end its sign-ins at other services. Check each of these.</string>
     <string name="removed_access_maybe">A removed device may have had access to this.</string>
-    <string name="removed_access_not_ended">The service didn’t confirm that every old sign-in ended. Try again, or remove URnetwork in your account there.</string>
+    <string name="removed_access_not_ended">Some old sign-ins may have ended, but the service didn’t confirm that all of them did. Try again, or remove URnetwork in your account there.</string>
     <string name="removed_access_page_first">%1$s can’t end just one sign-in. First remove URnetwork in your account there. Then sign in again here.</string>
     <string name="removed_access_renewed">You signed in again since, but the old sign-in may still work.</string>
     <string name="removed_access_replace_unfinished">%1$s: the old sign-ins have ended, but you haven’t signed in again. Your agents can’t use it until you do.</string>

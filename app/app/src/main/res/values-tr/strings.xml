@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Kaldırılan bir cihazın buna erişimi vardı.</string>
     <string name="removed_access_intro">Bir cihazı kaldırmak, onun diğer hizmetlerdeki oturumlarını sonlandırmaz. Bunların her birini kontrol edin.</string>
     <string name="removed_access_maybe">Kaldırılan bir cihazın buna erişimi olmuş olabilir.</string>
-    <string name="removed_access_not_ended">Hizmet, tüm eski oturumların sona erdiğini doğrulamadı. Yeniden deneyin veya oradaki hesabınızdan URnetwork’ü kaldırın.</string>
+    <string name="removed_access_not_ended">Bazı eski oturumlar sona ermiş olabilir, ancak hizmet tümünün sona erdiğini doğrulamadı. Yeniden deneyin veya oradaki hesabınızdan URnetwork’ü kaldırın.</string>
     <string name="removed_access_page_first">%1$s tek bir oturumun sonlandırılmasına izin vermiyor. Önce oradaki hesabınızdan URnetwork’ü kaldırın. Sonra burada yeniden oturum açın.</string>
     <string name="removed_access_renewed">O zamandan beri yeniden oturum açtınız, ancak eski oturum hâlâ çalışıyor olabilir.</string>
     <string name="removed_access_replace_unfinished">%1$s: eski oturumlar sona erdi, ancak yeniden oturum açmadınız. O zamana kadar ajanlarınız bunu kullanamaz.</string>

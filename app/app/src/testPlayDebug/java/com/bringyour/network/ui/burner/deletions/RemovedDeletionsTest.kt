@@ -36,7 +36,7 @@ class RemovedDeletionsTest {
     @get:Rule val compose = createComposeRule()
     private val application = ApplicationProvider.getApplicationContext<Application>()
 
-    private val phone = RemovedDeletion("k1", "r1", "Old phone", loginCount = 5, messageCount = 12, loginNames = listOf("shop.example", "post.example"))
+    private val phone = RemovedDeletion("k1", "r1", "Old phone", loginCount = 5, messageCount = 12, loginNames = listOf("shop.example", "post.example"), loginMoreCount = 3)
     private val page = RemovedDeletionsUi(PageRead(KitShown(KitBody.Content)), listOf(phone))
     private var ui by mutableStateOf(page)
     private val deleted = mutableListOf<Pair<String, String>>()

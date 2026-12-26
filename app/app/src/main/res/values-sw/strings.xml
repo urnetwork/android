@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Kifaa kilichoondolewa kilikuwa na ufikiaji wa hii.</string>
     <string name="removed_access_intro">Kuondoa kifaa hakumalizi kuingia kwake kwenye huduma nyingine. Kagua kila moja ya hizi.</string>
     <string name="removed_access_maybe">Kifaa kilichoondolewa huenda kilikuwa na ufikiaji wa hii.</string>
-    <string name="removed_access_not_ended">Huduma haikuthibitisha kuwa kuingia kote kwa zamani kumeisha. Jaribu tena, au ondoa URnetwork kwenye akaunti yako huko.</string>
+    <string name="removed_access_not_ended">Huenda baadhi ya kuingia kwa zamani kumeisha, lakini huduma haikuthibitisha kuwa kote kumeisha. Jaribu tena, au ondoa URnetwork kwenye akaunti yako huko.</string>
     <string name="removed_access_page_first">%1$s haiwezi kumaliza kuingia kumoja tu. Kwanza ondoa URnetwork kwenye akaunti yako huko. Kisha ingia tena hapa.</string>
     <string name="removed_access_renewed">Umeingia tena tangu wakati huo, lakini kuingia kwa zamani huenda bado kunafanya kazi.</string>
     <string name="removed_access_replace_unfinished">%1$s: kuingia kwa zamani kumeisha, lakini hujaingia tena. Hadi ufanye hivyo, mawakala wako hawawezi kuitumia.</string>
