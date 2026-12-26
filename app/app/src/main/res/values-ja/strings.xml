@@ -377,6 +377,11 @@
     <string name="connect_and_open">接続してリンクを開く</string>
     <string name="connect_bittensor_wallet">Bittensor ウォレットを接続</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Bittensor ウォレットを接続して、サインイン方法として追加します。</string>
+    <string name="connect_optimize">最適化</string>
+    <string name="connect_optimize_failed">プロバイダーをテストできません</string>
+    <string name="connect_optimize_hint">接続中のプロバイダーをテストし、遅いものを外します。</string>
+    <string name="connect_optimize_none">外したプロバイダーはありません</string>
+    <string name="connect_optimizing">最適化中…</string>
     <string name="connect_options">接続オプション</string>
     <string name="connect_pill_auto_accessibility">接続モード: 自動（品質プロバイダーを使用）。速度に切り替えます。</string>
     <string name="connect_pill_post_quantum">ポスト量子</string>
@@ -2020,6 +2025,9 @@
     </plurals>
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="other">無料プランで同時に接続できるデバイスは %1$d 台です。さらに接続するには UR Pro にアップグレードするか、別のデバイスで URnetwork を切断してください。</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="other">遅いプロバイダーを %1$d 件外しました</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d プロバイダーに接続済み</item>

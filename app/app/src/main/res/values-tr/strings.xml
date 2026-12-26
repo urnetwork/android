@@ -377,6 +377,11 @@
     <string name="connect_and_open">Bağlan ve linki aç</string>
     <string name="connect_bittensor_wallet">Bittensor cüzdanı bağla</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Giriş yöntemi olarak eklemek için bir Bittensor cüzdanı bağlayın.</string>
+    <string name="connect_optimize">Optimize et</string>
+    <string name="connect_optimize_failed">Sağlayıcılar test edilemedi</string>
+    <string name="connect_optimize_hint">Bağlı sağlayıcıları test eder ve yavaş olanları kaldırır.</string>
+    <string name="connect_optimize_none">Kaldırılacak yavaş sağlayıcı yok</string>
+    <string name="connect_optimizing">Optimize ediliyor…</string>
     <string name="connect_options">Bağlantı seçenekleri</string>
     <string name="connect_pill_auto_accessibility">Bağlantı modu Otomatik, Kalite sağlayıcılarını kullanıyor. Hız moduna geç.</string>
     <string name="connect_pill_post_quantum">Kuantum sonrası</string>
@@ -2024,6 +2029,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">Ücretsiz planınızla aynı anda %1$d cihaz bağlanabilir. Daha fazlasını bağlamak için UR Pro\'ya yükseltin veya başka bir cihazda URnetwork bağlantısını kesin.</item>
         <item quantity="other">Ücretsiz planınızla aynı anda %1$d cihaz bağlanabilir. Daha fazlasını bağlamak için UR Pro\'ya yükseltin veya başka bir cihazda URnetwork bağlantısını kesin.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">%1$d yavaş sağlayıcı kaldırıldı</item>
+        <item quantity="other">%1$d yavaş sağlayıcı kaldırıldı</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">%1$d sağlayıcıya bağlı</item>

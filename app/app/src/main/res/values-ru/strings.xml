@@ -377,6 +377,11 @@
     <string name="connect_and_open">Подключиться и открыть ссылку</string>
     <string name="connect_bittensor_wallet">Подключить кошелек Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Подключите кошелек Bittensor, чтобы добавить его как способ входа.</string>
+    <string name="connect_optimize">Оптимизировать</string>
+    <string name="connect_optimize_failed">Не удалось проверить провайдеров</string>
+    <string name="connect_optimize_hint">Проверяет подключённых провайдеров и убирает медленных.</string>
+    <string name="connect_optimize_none">Ни один провайдер не убран</string>
+    <string name="connect_optimizing">Оптимизация…</string>
     <string name="connect_options">Параметры подключения</string>
     <string name="connect_pill_auto_accessibility">Режим подключения: «Авто», с провайдерами уровня «Качество». Переключить на «Скорость».</string>
     <string name="connect_pill_post_quantum">Постквантовое</string>
@@ -2032,6 +2037,12 @@
         <item quantity="few">Бесплатный тариф позволяет подключать одновременно %1$d устройства. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
         <item quantity="many">Бесплатный тариф позволяет подключать одновременно %1$d устройств. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
         <item quantity="other">Бесплатный тариф позволяет подключать одновременно %1$d устройств. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">Убран %1$d медленный провайдер</item>
+        <item quantity="few">Убрано %1$d медленных провайдера</item>
+        <item quantity="many">Убрано %1$d медленных провайдеров</item>
+        <item quantity="other">Убрано %1$d медленных провайдеров</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Подключено к %1$d провайдеру</item>

@@ -377,6 +377,11 @@
     <string name="connect_and_open">Připojení a otevření odkazu</string>
     <string name="connect_bittensor_wallet">Připojit peněženku Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Připojte peněženku Bittensor a přidejte ji jako způsob přihlášení.</string>
+    <string name="connect_optimize">Optimalizovat</string>
+    <string name="connect_optimize_failed">Poskytovatele se nepodařilo otestovat</string>
+    <string name="connect_optimize_hint">Otestuje připojené poskytovatele a odebere pomalé.</string>
+    <string name="connect_optimize_none">Žádní pomalí poskytovatelé k odebrání</string>
+    <string name="connect_optimizing">Optimalizace…</string>
     <string name="connect_options">Možnosti připojení</string>
     <string name="connect_pill_auto_accessibility">Režim připojení Auto, používá poskytovatele Kvalita. Přepnout na Rychlost.</string>
     <string name="connect_pill_post_quantum">Postkvantové</string>
@@ -2032,6 +2037,12 @@
         <item quantity="few">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
         <item quantity="many">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
         <item quantity="other">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">Odebrán %1$d pomalý poskytovatel</item>
+        <item quantity="few">Odebráni %1$d pomalí poskytovatelé</item>
+        <item quantity="many">Odebráno %1$d pomalých poskytovatelů</item>
+        <item quantity="other">Odebráno %1$d pomalých poskytovatelů</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Připojení k %1$d poskytovateli</item>

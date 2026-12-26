@@ -380,6 +380,11 @@
     <string name="connect_and_open">Connect and open link</string>
     <string name="connect_bittensor_wallet">Connect Bittensor wallet</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Connect a Bittensor wallet to add it as a sign-in method.</string>
+    <string name="connect_optimize">Optimize</string>
+    <string name="connect_optimize_failed">Couldn\'t test the providers</string>
+    <string name="connect_optimize_hint">Tests the connected providers and removes slow ones.</string>
+    <string name="connect_optimize_none">No slow providers to remove</string>
+    <string name="connect_optimizing">Optimizing…</string>
     <string name="connect_options">Connect options</string>
     <string name="connect_pill_auto_accessibility">Connection mode Auto, using Quality providers. Switch to Speed.</string>
     <string name="connect_pill_post_quantum">Post-quantum</string>
@@ -2051,6 +2056,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">Your free plan connects %1$d device at once. Upgrade to UR Pro to connect more, or disconnect URnetwork on another device.</item>
         <item quantity="other">Your free plan connects %1$d devices at once. Upgrade to UR Pro to connect more, or disconnect URnetwork on another device.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">Removed %1$d slow provider</item>
+        <item quantity="other">Removed %1$d slow providers</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Connected to %1$d provider</item>

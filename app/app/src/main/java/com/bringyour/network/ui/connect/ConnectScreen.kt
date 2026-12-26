@@ -176,6 +176,7 @@ fun ConnectScreen(
     dnsSettingsViewModel: com.bringyour.network.ui.stats.DnsSettingsViewModel = hiltViewModel(),
     blockerViewModel: com.bringyour.network.ui.stats.BlockerViewModel = hiltViewModel(),
     networkPeersViewModel: com.bringyour.network.ui.stats.NetworkPeersViewModel = hiltViewModel(),
+    optimizeViewModel: OptimizeViewModel = hiltViewModel(),
 ) {
 
     val connectStatus by connectViewModel.connectStatus.collectAsState()
@@ -393,22 +394,38 @@ fun ConnectScreen(
         ?: ConnectDotTone.IDLE
 
     val connectStatusIndicator: @Composable () -> Unit = {
-        ConnectStatusIndicator(
-            status = displayConnectStatus,
-            displayState = displayState,
-            windowCurrentSize = connectViewModel.windowCurrentSize,
-            networkName = networkUser?.networkName,
-            guestMode = accountViewModel.loginMode == LoginMode.Guest,
-            displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
-            contractStatus = contractStatus,
-            currentPlan = currentPlan,
-            processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
-            dotTone = dotTone,
-            onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
-            dataLimitReached = dataLimitReached,
-            postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
-            tunnelKeepsStopping = tunnelKeepsStopping,
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            ConnectStatusIndicator(
+                status = displayConnectStatus,
+                displayState = displayState,
+                windowCurrentSize = connectViewModel.windowCurrentSize,
+                networkName = networkUser?.networkName,
+                guestMode = accountViewModel.loginMode == LoginMode.Guest,
+                displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
+                contractStatus = contractStatus,
+                currentPlan = currentPlan,
+                processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+                dotTone = dotTone,
+                onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
+                dataLimitReached = dataLimitReached,
+                postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
+                tunnelKeepsStopping = tunnelKeepsStopping,
+            )
+            // its place is always kept, so the graphic never moves
+            OptimizeLineHost(
+                viewModel = optimizeViewModel,
+                covered = !connectStatusTellsOfProviders(
+                    displayState = displayState,
+                    contractStatus = contractStatus,
+                    currentPlan = currentPlan,
+                    displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
+                    processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+                    dataLimitReached = dataLimitReached,
+                    postQuantumUnavailable = connectViewModel.postQuantumUnavailableLocationName != null &&
+                            postQuantumUnavailableShows(displayConnectStatus),
+                ),
+            )
+        }
     }
 
     // the location picker: its own screen in the phone layout, a dialog over
