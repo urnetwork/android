@@ -717,6 +717,45 @@ class MainApplication : Application(), Configuration.Provider {
         withdraw = { systemCallQueue.submit({ VpnStartWaitNotification.withdraw(this) }) {} },
     )
 
+    // Android restricts the app in the background: said once, while not
+    // connected (BackgroundRestrictedNotice); this device's, not an account's
+    private val backgroundRestrictedPrefs by lazy {
+        getSharedPreferences("background_restricted", MODE_PRIVATE)
+    }
+    private val backgroundRestrictedNotice = BackgroundRestrictedNotice(
+        wasTold = { backgroundRestrictedPrefs.getBoolean("told", false) },
+        setTold = { told -> backgroundRestrictedPrefs.edit().putBoolean("told", told).apply() },
+    )
+
+    /** The main screen says that Android restricts the app in the background. */
+    val backgroundRestricted: kotlinx.coroutines.flow.StateFlow<Boolean> = backgroundRestrictedNotice.showing
+
+    /** That notice is on the screen. */
+    fun backgroundRestrictedNoticeShown() = backgroundRestrictedNotice.shown()
+
+    /** The user closed that notice, or opened the settings from it. */
+    fun backgroundRestrictedNoticeClosed() = backgroundRestrictedNotice.closed()
+
+    /**
+     * Asks Android whether it restricts the app in the background, on the
+     * system-call queue (a binder call), with the connection as it is then.
+     * Android before 9 has no such setting; no answer changes nothing.
+     */
+    fun checkBackgroundRestricted() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+        systemCallQueue.submit({
+            // the file is read here first, off the main thread
+            backgroundRestrictedPrefs.contains("told")
+            val restricted = checkNotNull(getSystemService(ActivityManager::class.java)).isBackgroundRestricted
+            val connected = QuickConnect.status(this) == com.bringyour.network.ui.connect.QuickConnectStatus.CONNECTED
+            restricted to connected
+        }) { answer ->
+            answer.onSuccess { (restricted, connected) ->
+                backgroundRestrictedNotice.check(restricted = restricted, connected = connected)
+            }
+        }
+    }
+
     // Android's VPN connection request while it is up: a main screen shows
     // one at a time (askVpnConsent), whichever start asked for it
     internal val vpnConsentLaunch = VpnConsentLaunch()

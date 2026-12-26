@@ -147,6 +147,7 @@
     <string name="available_data_key">Available</string>
     <string name="average_reliability">Average reliability</string>
     <string name="back">Back</string>
+    <string name="background_restricted">Android is set to restrict URnetwork in the background, so the VPN can stop when you leave the app. To change this, open the app\'s settings, tap Battery, then allow background usage or choose Optimized.</string>
     <string name="balance">Balance</string>
     <string name="balance_code">Balance code</string>
     <string name="balance_code_already_redeemed_message">This balance code has already been redeemed. If you redeemed it earlier, the data is already on your balance.</string>
