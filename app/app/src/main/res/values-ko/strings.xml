@@ -377,6 +377,11 @@
     <string name="connect_and_open">연결하고 링크를 엽니다</string>
     <string name="connect_bittensor_wallet">Bittensor 지갑 연결</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Bittensor 지갑을 연결하여 로그인 방법으로 추가하세요.</string>
+    <string name="connect_optimize">최적화</string>
+    <string name="connect_optimize_failed">제공업체를 테스트하지 못했습니다</string>
+    <string name="connect_optimize_hint">연결된 제공업체를 테스트하고 느린 제공업체를 제거합니다.</string>
+    <string name="connect_optimize_none">제거할 느린 제공업체 없음</string>
+    <string name="connect_optimizing">최적화 중…</string>
     <string name="connect_options">연결 옵션</string>
     <string name="connect_pill_auto_accessibility">연결 모드 자동, 품질 제공자 사용 중. 속도로 전환합니다.</string>
     <string name="connect_pill_post_quantum">포스트 양자</string>
@@ -2103,6 +2108,9 @@
     </plurals>
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="other">무료 요금제는 기기 %1$d대를 동시에 연결합니다. 더 많이 연결하려면 UR Pro로 업그레이드하거나 다른 기기에서 URnetwork 연결을 해제하세요.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="other">느린 제공업체 %1$d개 제거됨</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d개의 제공업체에 연결됨</item>

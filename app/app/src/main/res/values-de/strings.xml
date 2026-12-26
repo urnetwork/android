@@ -377,6 +377,11 @@
     <string name="connect_and_open">Verbinden und Link öffnen</string>
     <string name="connect_bittensor_wallet">Bittensor-Wallet verbinden</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Verbinde eine Bittensor-Wallet, um sie als Anmeldemethode hinzuzufügen.</string>
+    <string name="connect_optimize">Optimieren</string>
+    <string name="connect_optimize_failed">Anbieter konnten nicht getestet werden</string>
+    <string name="connect_optimize_hint">Testet die verbundenen Anbieter und entfernt langsame.</string>
+    <string name="connect_optimize_none">Keine langsamen Anbieter zu entfernen</string>
+    <string name="connect_optimizing">Wird optimiert…</string>
     <string name="connect_options">Verbindungsoptionen</string>
     <string name="connect_pill_auto_accessibility">Verbindungsmodus Automatisch, nutzt Qualitäts-Anbieter. Zu Geschwindigkeit wechseln.</string>
     <string name="connect_pill_post_quantum">Post-Quanten</string>
@@ -2107,6 +2112,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">Dein kostenloser Tarif verbindet %1$d Gerät gleichzeitig. Upgrade auf UR Pro, um mehr zu verbinden, oder trenne URnetwork auf einem anderen Gerät.</item>
         <item quantity="other">Dein kostenloser Tarif verbindet %1$d Geräte gleichzeitig. Upgrade auf UR Pro, um mehr zu verbinden, oder trenne URnetwork auf einem anderen Gerät.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">%1$d langsamer Anbieter entfernt</item>
+        <item quantity="other">%1$d langsame Anbieter entfernt</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Mit %1$d Anbieter verbunden</item>

@@ -377,6 +377,11 @@
     <string name="connect_and_open">Se connecter et ouvrir le lien</string>
     <string name="connect_bittensor_wallet">Connecter un portefeuille Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Connectez un portefeuille Bittensor pour l\'ajouter comme méthode de connexion.</string>
+    <string name="connect_optimize">Optimiser</string>
+    <string name="connect_optimize_failed">Impossible de tester les fournisseurs</string>
+    <string name="connect_optimize_hint">Teste les fournisseurs connectés et retire les plus lents.</string>
+    <string name="connect_optimize_none">Aucun fournisseur lent à retirer</string>
+    <string name="connect_optimizing">Optimisation…</string>
     <string name="connect_options">Options de connexion</string>
     <string name="connect_pill_auto_accessibility">Mode de connexion Automatique, avec les fournisseurs Qualité. Passer en Vitesse.</string>
     <string name="connect_pill_post_quantum">Post-quantique</string>
@@ -2107,6 +2112,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">Votre offre gratuite connecte %1$d appareil à la fois. Passez à UR Pro pour en connecter davantage, ou déconnectez URnetwork sur un autre appareil.</item>
         <item quantity="other">Votre offre gratuite connecte %1$d appareils à la fois. Passez à UR Pro pour en connecter davantage, ou déconnectez URnetwork sur un autre appareil.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">%1$d fournisseur lent retiré</item>
+        <item quantity="other">%1$d fournisseurs lents retirés</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Connecté à %1$d fournisseur</item>

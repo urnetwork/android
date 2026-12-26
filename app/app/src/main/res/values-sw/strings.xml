@@ -377,6 +377,11 @@
     <string name="connect_and_open">Unganisha na ufungue kiungo</string>
     <string name="connect_bittensor_wallet">Unganisha pochi ya Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Unganisha pochi ya Bittensor ili kuiongeza kama njia ya kuingia.</string>
+    <string name="connect_optimize">Boresha</string>
+    <string name="connect_optimize_failed">Imeshindwa kujaribu watoa huduma</string>
+    <string name="connect_optimize_hint">Hujaribu watoa huduma waliounganishwa na kuondoa walio polepole.</string>
+    <string name="connect_optimize_none">Hakuna mtoa huduma aliyeondolewa</string>
+    <string name="connect_optimizing">Inaboresha…</string>
     <string name="connect_options">Chaguo za kuunganisha</string>
     <string name="connect_pill_auto_accessibility">Hali ya muunganisho Moja kwa moja, inatumia watoa huduma wa Ubora. Badilisha kwenda Kasi.</string>
     <string name="connect_pill_post_quantum">Baada ya kwantamu</string>
@@ -2107,6 +2112,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">Mpango wako wa bure huunganisha kifaa %1$d kwa wakati mmoja. Pandisha hadi UR Pro ili kuunganisha zaidi, au tenganisha URnetwork kwenye kifaa kingine.</item>
         <item quantity="other">Mpango wako wa bure huunganisha vifaa %1$d kwa wakati mmoja. Pandisha hadi UR Pro ili kuunganisha zaidi, au tenganisha URnetwork kwenye kifaa kingine.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">Imeondoa mtoa huduma %1$d wa polepole</item>
+        <item quantity="other">Imeondoa watoa huduma %1$d wa polepole</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Imeunganishwa na mtoa huduma %1$d</item>

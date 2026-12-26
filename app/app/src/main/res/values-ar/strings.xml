@@ -377,6 +377,11 @@
     <string name="connect_and_open">الاتصال وفتح الرابط</string>
     <string name="connect_bittensor_wallet">ربط محفظة Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">اربط محفظة Bittensor لإضافتها كطريقة لتسجيل الدخول.</string>
+    <string name="connect_optimize">تحسين</string>
+    <string name="connect_optimize_failed">تعذّر اختبار المزودين</string>
+    <string name="connect_optimize_hint">يختبر المزودين المتصلين ويزيل البطيئين منهم.</string>
+    <string name="connect_optimize_none">لا يوجد مزودون بطيئون لإزالتهم</string>
+    <string name="connect_optimizing">جارٍ التحسين…</string>
     <string name="connect_options">خيارات الاتصال</string>
     <string name="connect_pill_auto_accessibility">وضع الاتصال تلقائي، باستخدام مزوّدي الجودة. التبديل إلى السرعة.</string>
     <string name="connect_pill_post_quantum">ما بعد الكمومي</string>
@@ -2123,6 +2128,14 @@
         <item quantity="few">تتيح خطتك المجانية توصيل %1$d أجهزة في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
         <item quantity="many">تتيح خطتك المجانية توصيل %1$d جهازًا في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
         <item quantity="other">تتيح خطتك المجانية توصيل %1$d جهاز في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="zero">تمت إزالة %1$d من المزودين البطيئين</item>
+        <item quantity="one">تمت إزالة مزود بطيء واحد</item>
+        <item quantity="two">تمت إزالة مزودَين بطيئين</item>
+        <item quantity="few">تمت إزالة %1$d من المزودين البطيئين</item>
+        <item quantity="many">تمت إزالة %1$d من المزودين البطيئين</item>
+        <item quantity="other">تمت إزالة %1$d من المزودين البطيئين</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="zero">متصل بـ %1$d من مزودي الخدمة</item>

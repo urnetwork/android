@@ -377,6 +377,11 @@
     <string name="connect_and_open">Połącz i otwórz link</string>
     <string name="connect_bittensor_wallet">Połącz portfel Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Połącz portfel Bittensor, aby dodać go jako metodę logowania.</string>
+    <string name="connect_optimize">Optymalizuj</string>
+    <string name="connect_optimize_failed">Nie udało się przetestować dostawców</string>
+    <string name="connect_optimize_hint">Testuje połączonych dostawców i usuwa wolnych.</string>
+    <string name="connect_optimize_none">Brak wolnych dostawców do usunięcia</string>
+    <string name="connect_optimizing">Optymalizowanie…</string>
     <string name="connect_options">Opcje połączenia</string>
     <string name="connect_pill_auto_accessibility">Tryb połączenia Automatycznie, korzysta z dostawców klasy Jakość. Przełącz na Prędkość.</string>
     <string name="connect_pill_post_quantum">Postkwantowe</string>
@@ -2115,6 +2120,12 @@
         <item quantity="few">Twój darmowy plan łączy jednocześnie %1$d urządzenia. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
         <item quantity="many">Twój darmowy plan łączy jednocześnie %1$d urządzeń. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
         <item quantity="other">Twój darmowy plan łączy jednocześnie %1$d urządzeń. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">Usunięto %1$d wolnego dostawcę</item>
+        <item quantity="few">Usunięto %1$d wolnych dostawców</item>
+        <item quantity="many">Usunięto %1$d wolnych dostawców</item>
+        <item quantity="other">Usunięto %1$d wolnych dostawców</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Połączono z %1$d dostawcą</item>

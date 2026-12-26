@@ -377,6 +377,11 @@
     <string name="connect_and_open">Kết nối và mở liên kết</string>
     <string name="connect_bittensor_wallet">Kết nối ví Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Kết nối ví Bittensor để thêm làm phương thức đăng nhập.</string>
+    <string name="connect_optimize">Tối ưu hóa</string>
+    <string name="connect_optimize_failed">Không thể kiểm tra các nhà cung cấp</string>
+    <string name="connect_optimize_hint">Kiểm tra các nhà cung cấp đang kết nối và xóa những nhà cung cấp chậm.</string>
+    <string name="connect_optimize_none">Không có nhà cung cấp chậm cần xóa</string>
+    <string name="connect_optimizing">Đang tối ưu hóa…</string>
     <string name="connect_options">Tùy chọn kết nối</string>
     <string name="connect_pill_auto_accessibility">Chế độ kết nối Tự động, dùng nhà cung cấp Chất lượng. Chuyển sang Tốc độ.</string>
     <string name="connect_pill_post_quantum">Hậu lượng tử</string>
@@ -2103,6 +2108,9 @@
     </plurals>
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="other">Gói miễn phí của bạn kết nối %1$d thiết bị cùng lúc. Nâng cấp lên UR Pro để kết nối thêm, hoặc ngắt kết nối URnetwork trên một thiết bị khác.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="other">Đã xóa %1$d nhà cung cấp chậm</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">Đã kết nối với %1$d nhà cung cấp</item>

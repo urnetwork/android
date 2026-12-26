@@ -377,6 +377,11 @@
     <string name="connect_and_open">اتصال و باز کردن لینک</string>
     <string name="connect_bittensor_wallet">اتصال کیف پول Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">یک کیف پول Bittensor متصل کنید تا آن را به‌عنوان روش ورود اضافه کنید.</string>
+    <string name="connect_optimize">بهینه‌سازی</string>
+    <string name="connect_optimize_failed">آزمایش ارائه‌دهندگان ممکن نشد</string>
+    <string name="connect_optimize_hint">ارائه‌دهندگان متصل را آزمایش و کندها را حذف می‌کند.</string>
+    <string name="connect_optimize_none">ارائه‌دهندهٔ کندی برای حذف نیست</string>
+    <string name="connect_optimizing">در حال بهینه‌سازی…</string>
     <string name="connect_options">گزینه‌های اتصال</string>
     <string name="connect_pill_auto_accessibility">حالت اتصال خودکار، با ارائه‌دهندگان کیفیت. تغییر به سرعت.</string>
     <string name="connect_pill_post_quantum">پساکوانتومی</string>
@@ -2107,6 +2112,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">طرح رایگان شما %1$d دستگاه را به‌طور هم‌زمان متصل می‌کند. برای اتصال دستگاه‌های بیشتر به UR Pro ارتقا دهید، یا اتصال URnetwork را در دستگاه دیگری قطع کنید.</item>
         <item quantity="other">طرح رایگان شما %1$d دستگاه را به‌طور هم‌زمان متصل می‌کند. برای اتصال دستگاه‌های بیشتر به UR Pro ارتقا دهید، یا اتصال URnetwork را در دستگاه دیگری قطع کنید.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">%1$d ارائه‌دهندهٔ کند حذف شد</item>
+        <item quantity="other">%1$d ارائه‌دهندهٔ کند حذف شد</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">متصل به %1$d ارائه‌دهنده</item>

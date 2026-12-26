@@ -377,6 +377,11 @@
     <string name="connect_and_open">เชื่อมต่อและเปิดลิงก์</string>
     <string name="connect_bittensor_wallet">เชื่อมต่อกระเป๋าเงิน Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">เชื่อมต่อกระเป๋า Bittensor เพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
+    <string name="connect_optimize">เพิ่มประสิทธิภาพ</string>
+    <string name="connect_optimize_failed">ทดสอบผู้ให้บริการไม่ได้</string>
+    <string name="connect_optimize_hint">ทดสอบผู้ให้บริการที่เชื่อมต่ออยู่ และนำรายที่ช้าออก</string>
+    <string name="connect_optimize_none">ไม่มีผู้ให้บริการที่ช้าให้นำออก</string>
+    <string name="connect_optimizing">กำลังเพิ่มประสิทธิภาพ…</string>
     <string name="connect_options">ตัวเลือกการเชื่อมต่อ</string>
     <string name="connect_pill_auto_accessibility">โหมดการเชื่อมต่ออัตโนมัติ ใช้ผู้ให้บริการระดับคุณภาพ สลับไปที่ความเร็ว</string>
     <string name="connect_pill_post_quantum">โพสต์ควอนตัม</string>
@@ -2103,6 +2108,9 @@
     </plurals>
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="other">แพ็กเกจฟรีของคุณเชื่อมต่ออุปกรณ์พร้อมกันได้ %1$d เครื่อง อัปเกรดเป็น UR Pro เพื่อเชื่อมต่อเพิ่ม หรือยกเลิกการเชื่อมต่อ URnetwork บนอุปกรณ์เครื่องอื่น</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="other">นำผู้ให้บริการที่ช้าออกแล้ว %1$d ราย</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">เชื่อมต่อกับผู้ให้บริการ %1$d แล้ว</item>

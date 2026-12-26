@@ -377,6 +377,11 @@
     <string name="connect_and_open">Verbind en open de link</string>
     <string name="connect_bittensor_wallet">Bittensor-wallet koppelen</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Koppel een Bittensor-wallet om deze als inlogmethode toe te voegen.</string>
+    <string name="connect_optimize">Optimaliseren</string>
+    <string name="connect_optimize_failed">Providers konden niet worden getest</string>
+    <string name="connect_optimize_hint">Test de verbonden providers en verwijdert de trage.</string>
+    <string name="connect_optimize_none">Geen trage providers om te verwijderen</string>
+    <string name="connect_optimizing">Optimaliseren…</string>
     <string name="connect_options">Verbindingsopties</string>
     <string name="connect_pill_auto_accessibility">Verbindingsmodus Auto, gebruikt Kwaliteitsproviders. Overschakelen naar Snelheid.</string>
     <string name="connect_pill_post_quantum">Post-quantum</string>
@@ -2107,6 +2112,10 @@
     <plurals name="client_limit_upgrade_message_count">
         <item quantity="one">Je gratis abonnement verbindt %1$d apparaat tegelijk. Upgrade naar UR Pro om er meer te verbinden, of verbreek URnetwork op een ander apparaat.</item>
         <item quantity="other">Je gratis abonnement verbindt %1$d apparaten tegelijk. Upgrade naar UR Pro om er meer te verbinden, of verbreek URnetwork op een ander apparaat.</item>
+    </plurals>
+    <plurals name="connect_optimize_removed">
+        <item quantity="one">%1$d trage provider verwijderd</item>
+        <item quantity="other">%1$d trage providers verwijderd</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Verbonden met %1$d provider</item>
