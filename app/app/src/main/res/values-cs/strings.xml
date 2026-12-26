@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Zařízení bylo ztracené nebo ukradené, proto se zadrží i to, co podepsalo.</string>
     <string name="team_change_device_admit">Vpustit zařízení</string>
     <string name="team_change_device_revoke">Odebrat zařízení</string>
+    <string name="team_change_enclave_admit">Vpustit cloudový počítač</string>
+    <string name="team_change_enclave_admit_body">Pracují na něm agenti této osoby. Může číst a měnit všechno, co mohou číst a měnit vlastní zařízení této osoby. Nemůže nic schválit ani nikoho vpustit.</string>
+    <string name="team_change_enclave_key">Jeho klíč</string>
+    <string name="team_change_enclave_until">Vpuštěn do %1$s</string>
     <string name="team_change_ends">Skončí samo: %1$s</string>
     <string name="team_change_from_to">Teď: %1$s, potom: %2$s</string>
     <string name="team_change_gone">Tato změna už nečeká.</string>

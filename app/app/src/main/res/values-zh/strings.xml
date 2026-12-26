@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">此设备丢失或被盗，因此它签名过的内容也会被暂缓。</string>
     <string name="team_change_device_admit">让一台设备加入</string>
     <string name="team_change_device_revoke">移除一台设备</string>
+    <string name="team_change_enclave_admit">让一台云端电脑加入</string>
+    <string name="team_change_enclave_admit_body">此人的智能体在这台电脑上工作。凡是此人自己的设备能读取和更改的内容，它都能读取和更改。它不能批准任何内容，也不能让任何人加入。</string>
+    <string name="team_change_enclave_key">它的密钥</string>
+    <string name="team_change_enclave_until">加入有效期至 %1$s</string>
     <string name="team_change_ends">自动结束：%1$s</string>
     <string name="team_change_from_to">现在：%1$s，之后：%2$s</string>
     <string name="team_change_gone">此更改已不在等待中。</string>

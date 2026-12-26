@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Das Gerät ging verloren oder wurde gestohlen. Deshalb wird auch zurückgehalten, was es signiert hat.</string>
     <string name="team_change_device_admit">Ein Gerät zulassen</string>
     <string name="team_change_device_revoke">Ein Gerät entfernen</string>
+    <string name="team_change_enclave_admit">Einen Cloud-Computer zulassen</string>
+    <string name="team_change_enclave_admit_body">Die Agenten dieser Person arbeiten darauf. Er kann alles lesen und ändern, was die eigenen Geräte dieser Person lesen und ändern können. Er kann nichts genehmigen und niemanden zulassen.</string>
+    <string name="team_change_enclave_key">Sein Schlüssel</string>
+    <string name="team_change_enclave_until">Zugelassen bis %1$s</string>
     <string name="team_change_ends">Endet von selbst: %1$s</string>
     <string name="team_change_from_to">Jetzt: %1$s, dann: %2$s</string>
     <string name="team_change_gone">Diese Änderung wartet nicht mehr.</string>

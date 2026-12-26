@@ -4206,6 +4206,15 @@
     <string name="other_device_confirm_body">This can’t be undone. To use the device again, it has to be added anew.</string>
     <string name="other_device_cosign">Signed. %1$s is paused until another admin signs.</string>
     <string name="other_device_done">%1$s no longer has access.</string>
+    <string name="other_device_files_body">This device brought them in when its storage moved to us. If it was already lost or stolen then, nobody can open them any more, on any device. That can’t be undone.</string>
+    <string name="other_device_files_choose">Choose another time</string>
+    <string name="other_device_files_confirm">Remove it and lose these files</string>
+    <string name="other_device_files_foreign">If you didn’t add this device, these aren’t your files.</string>
+    <string name="other_device_files_keep">Did you still have it after the move? Then choose %1$s or later, and all of them still open.</string>
+    <string name="other_device_files_other">Agents, programs and mail</string>
+    <string name="other_device_files_projects">Projects</string>
+    <string name="other_device_files_title">These files would no longer open</string>
+    <string name="other_device_files_vaults">Vaults</string>
     <string name="other_device_gone">Lost or stolen</string>
     <string name="other_device_have">I still have it</string>
     <string name="other_device_inactive">Inactive</string>
@@ -6160,6 +6169,10 @@
     <string name="team_change_compromised">The device was lost or stolen, so what it signed is held back too.</string>
     <string name="team_change_device_admit">Let a device in</string>
     <string name="team_change_device_revoke">Remove a device</string>
+    <string name="team_change_enclave_admit">Let a cloud computer in</string>
+    <string name="team_change_enclave_admit_body">This person’s agents work on it. It can read and change everything that this person’s own devices can. It can’t approve anything or let anyone in.</string>
+    <string name="team_change_enclave_key">Its key</string>
+    <string name="team_change_enclave_until">Let in until %1$s</string>
     <string name="team_change_ends">Ends by itself: %1$s</string>
     <string name="team_change_from_to">Now %1$s, then %2$s</string>
     <string name="team_change_gone">This change isn’t waiting anymore.</string>

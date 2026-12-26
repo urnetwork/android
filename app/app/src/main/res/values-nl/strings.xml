@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">Het apparaat was kwijt of gestolen, dus wat het heeft ondertekend, wordt ook tegengehouden.</string>
     <string name="team_change_device_admit">Een apparaat toelaten</string>
     <string name="team_change_device_revoke">Een apparaat verwijderen</string>
+    <string name="team_change_enclave_admit">Een cloudcomputer toelaten</string>
+    <string name="team_change_enclave_admit_body">De agents van deze persoon werken erop. Hij kan alles lezen en wijzigen wat de eigen apparaten van deze persoon kunnen lezen en wijzigen. Hij kan niets goedkeuren en niemand toelaten.</string>
+    <string name="team_change_enclave_key">De sleutel ervan</string>
+    <string name="team_change_enclave_until">Toegelaten tot %1$s</string>
     <string name="team_change_ends">Eindigt vanzelf: %1$s</string>
     <string name="team_change_from_to">Nu: %1$s, daarna: %2$s</string>
     <string name="team_change_gone">Deze wijziging wacht niet meer.</string>

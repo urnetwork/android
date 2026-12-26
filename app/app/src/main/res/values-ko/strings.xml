@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">기기를 분실하거나 도난당했으므로, 그 기기가 서명한 것도 보류됩니다.</string>
     <string name="team_change_device_admit">기기 들이기</string>
     <string name="team_change_device_revoke">기기 제거</string>
+    <string name="team_change_enclave_admit">클라우드 컴퓨터 들이기</string>
+    <string name="team_change_enclave_admit_body">이 사람의 에이전트가 이 컴퓨터에서 작업합니다. 이 사람의 기기가 읽고 변경할 수 있는 것은 모두 읽고 변경할 수 있습니다. 무언가를 승인하거나 누군가를 들일 수는 없습니다.</string>
+    <string name="team_change_enclave_key">이 컴퓨터의 키</string>
+    <string name="team_change_enclave_until">%1$s까지 들임</string>
     <string name="team_change_ends">자동 종료: %1$s</string>
     <string name="team_change_from_to">현재: %1$s, 이후: %2$s</string>
     <string name="team_change_gone">이 변경은 더 이상 대기 중이 아닙니다.</string>

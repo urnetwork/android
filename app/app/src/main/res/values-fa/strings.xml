@@ -5657,6 +5657,10 @@
     <string name="team_change_compromised">دستگاه گم یا دزدیده شده بود، پس آنچه امضا کرده هم نگه داشته می‌شود.</string>
     <string name="team_change_device_admit">راه دادن یک دستگاه</string>
     <string name="team_change_device_revoke">حذف یک دستگاه</string>
+    <string name="team_change_enclave_admit">راه دادن یک رایانهٔ ابری</string>
+    <string name="team_change_enclave_admit_body">عامل‌های این شخص روی آن کار می‌کنند. می‌تواند هرچه را که دستگاه‌های خود این شخص می‌توانند بخوانند و تغییر دهند، بخواند و تغییر دهد. نمی‌تواند چیزی را تأیید کند یا کسی را راه دهد.</string>
+    <string name="team_change_enclave_key">کلید آن</string>
+    <string name="team_change_enclave_until">اجازهٔ ورود تا %1$s</string>
     <string name="team_change_ends">خودبه‌خود پایان می‌یابد: %1$s</string>
     <string name="team_change_from_to">اکنون: %1$s، سپس: %2$s</string>
     <string name="team_change_gone">این تغییر دیگر منتظر نیست.</string>
