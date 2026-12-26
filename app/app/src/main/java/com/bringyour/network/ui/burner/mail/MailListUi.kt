@@ -44,6 +44,9 @@ internal data class MailListUi(
     val canEditInbox: Boolean = false,
     val receiver: MailReceiver? = null,
     val window: KitWindow<MailRow> = KitWindow(emptyList(), KitNewest.First),
+    // what has arrived while the mailbox takes nothing in, apart from the rows: nothing opens or changes it
+    val waiting: List<MailRow> = emptyList(),
+    val waitingMore: Boolean = false,
     val paused: Boolean = false,
     val unreadable: Boolean = false,
     // null in every other folder, and where Trash is emptied after its 30 days
@@ -160,6 +163,8 @@ internal fun mailListController(controller: SidecarMailListViewController) =
                     // it goes on when the person says so, and not as the end comes into view
                     if (snapshot.paused) it.copy(older = KitMore.End) else it
                 },
+                waiting = sdkValues(snapshot.waiting.len(), snapshot.waiting::get, ::mailRow),
+                waitingMore = snapshot.waitingMore,
                 paused = snapshot.paused,
                 unreadable = snapshot.unreadable,
                 trash = snapshot.trash?.let { MailTrash(it.state, it.elsewhere, it.deviceName, it.unerasedCount.toInt()) },

@@ -235,6 +235,9 @@ internal fun MailListFrame(
     val unreadable = stringResource(R.string.burner_unreadable)
     val trashKept = ui?.trash?.let { kept -> mailTrashWords(kept)?.let { stringResource(it, kept.deviceName) } }
     val trashUnerased = ui?.trash?.unerasedCount?.takeIf { 0 < it }?.let { pluralStringResource(R.plurals.burner_trash_unerased, it, it) }
+    val waits = stringResource(R.string.burner_mail_waits)
+    val waitsNote = stringResource(R.string.burner_mail_waits_note)
+    val waitsMore = stringResource(R.string.burner_mail_waits_more)
     val inbox = place as? MailPlace.Inbox
     KitScreen(
         title = title,
@@ -284,6 +287,12 @@ internal fun MailListFrame(
             if (ui?.unreadable == true) note(unreadable, key = "unreadable")
             if (trashKept != null) note(trashKept, key = "trash")
             if (trashUnerased != null) note(trashUnerased, key = "trash_unerased")
+            if (ui != null && (ui.waiting.isNotEmpty() || ui.waitingMore)) {
+                title(waits, key = "waits")
+                note(waitsNote, key = "waits_note")
+                rows(ui.waiting, key = { "waits:" + it.key }) { MailWaitingRow(it) }
+                if (ui.waitingMore) note(waitsMore, key = "waits_more")
+            }
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {}
         }
         val window = ui?.window

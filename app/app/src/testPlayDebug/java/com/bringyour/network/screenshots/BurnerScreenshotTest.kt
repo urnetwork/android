@@ -339,6 +339,20 @@ class BurnerScreenshotTest : ScreenshotTest() {
     fun allInboxes() = window("burner-list-compact") { List(mail) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailWaits() = window("burner-list-waits-compact") {
+        List(
+            mail.copy(
+                waiting = listOf(
+                    row("w1", "", "Corner Shop", "Your order is ready", "", AT).copy(attachmentCount = 1),
+                    row("w2", "", "Lee Park", "Saturday", "", AT),
+                ),
+                waitingMore = true,
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun allInboxesLight() = window("burner-list-compact-light", light = true) { List(mail) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
