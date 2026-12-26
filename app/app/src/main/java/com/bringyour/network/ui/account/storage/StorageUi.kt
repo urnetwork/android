@@ -5,6 +5,7 @@ import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarStorageExport
 import com.bringyour.sdk.SidecarStorageSnapshot
 import com.bringyour.sdk.SidecarStorageViewController
@@ -140,5 +141,8 @@ private fun storagePlace(where: SidecarStorageWhere) = StoragePlace(
     graceEndsAtMillis = where.graceEndsAtMillis,
 )
 
-private fun storageExport(export: SidecarStorageExport) =
-    StorageExport(export.stateId, export.objectCount, export.byteCount, export.errorText)
+private fun storageExport(export: SidecarStorageExport): StorageExport {
+    // an export that is over says what it wrote and what was in the folder already, and no longer what it listed
+    val byteCount = if (export.stateId == Sdk.SidecarStorageExportDone) export.writtenByteCount + export.keptByteCount else export.byteCount
+    return StorageExport(export.stateId, export.objectCount, byteCount, export.errorText)
+}
