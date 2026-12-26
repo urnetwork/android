@@ -739,8 +739,13 @@
     <string name="approvals_lasting_approver">The person who approved this can take it back.</string>
     <string name="approvals_lasting_ask">Take this approval back?</string>
     <string name="approvals_lasting_ask_access">%1$s loses this access. To get it again, it has to ask you.</string>
+    <string name="approvals_lasting_ask_address">The address is deleted, and the group gets no more mail there. You’re asked to approve that.</string>
     <string name="approvals_lasting_ask_body">From now on, your agent asks you again. What it already did stays as it is.</string>
+    <string name="approvals_lasting_ask_egress">Internet access goes back to automatic. You’re asked to approve that.</string>
+    <string name="approvals_lasting_ask_expose">Your other devices can’t reach this any more.</string>
+    <string name="approvals_lasting_ask_limit">The earlier limit counts again. What was already spent stays spent.</string>
     <string name="approvals_lasting_ask_network">The other network and yours can’t reach each other this way any more.</string>
+    <string name="approvals_lasting_asks">Taking this back needs your approval too. The request waits under Approvals.</string>
     <string name="approvals_lasting_cloud">Agents on your cloud computers can use it too</string>
     <string name="approvals_lasting_cut">You have older approvals that aren’t shown here.</string>
     <string name="approvals_lasting_device">Take this back on another of your devices. This one can’t.</string>
@@ -5004,6 +5009,7 @@
     <string name="recovery_code_leave">Leave without turning this code on?</string>
     <string name="recovery_code_leave_words">These words won’t work.</string>
     <string name="recovery_code_length">A recovery code has 12 words.</string>
+    <string name="recovery_code_made">Created %1$s</string>
     <string name="recovery_code_not_active">This code isn’t active. Create a new one.</string>
     <string name="recovery_code_not_yours">This isn’t your active recovery code.</string>
     <string name="recovery_code_old_stays">Your old code stays active.</string>

@@ -232,6 +232,7 @@ private fun LastingEndedRow(ended: LastingEnded) {
         supporting = kitFacts(
             lastingUnnamedAct(ended.approval),
             lastingName(ended.approval),
+            lastingSetting(ended.approval),
             ended.approval.hostName.ifEmpty { null }?.let { pageAddress(it) },
             lastingDevice(ended.approval),
             if (ended.endedOnName.isEmpty()) date else stringResource(R.string.approvals_lasting_ended_on, pageName(ended.endedOnName), date),
@@ -243,7 +244,8 @@ private fun LastingEndedRow(ended: LastingEnded) {
 @Composable
 internal fun LastingApprovalFrame(approval: LastingApproval, actions: LastingApprovalsActions) {
     val title = lastingTitle(approval)
-    val name = lastingName(approval) ?: lastingUnnamedAct(approval)
+    val setting = lastingSetting(approval)
+    val name = lastingName(approval)?.let { kitFacts(it, setting) } ?: lastingUnnamedAct(approval) ?: setting
     val lines = listOfNotNull(lastingDevice(approval)) + lastingApproved(approval) + listOfNotNull(
         lastingUses(approval),
         lastingEnd(approval),
@@ -253,7 +255,8 @@ internal fun LastingApprovalFrame(approval: LastingApproval, actions: LastingApp
         // the device that has the access, where the line above names the one it goes to
         approval.deviceName.takeIf { it.isNotEmpty() && approval.targetDeviceName.isNotEmpty() }
             ?.let { KitFact(stringResource(R.string.approval_field_device), pageName(it)) },
-        approval.agentName.ifEmpty { null }?.let { KitFact(stringResource(R.string.approval_field_agent), pageName(it)) },
+        // whose spending limit it is, else whose request it was
+        approval.forAgentName.ifEmpty { approval.agentName }.ifEmpty { null }?.let { KitFact(stringResource(R.string.approval_field_agent), pageName(it)) },
     )
     val outside = if (approval.tainted) stringResource(R.string.approval_note_request_read_outside) else null
     val outcome = if (approval.outcomeId.isEmpty()) null else lastingOutcome(approval.outcomeId, approval)

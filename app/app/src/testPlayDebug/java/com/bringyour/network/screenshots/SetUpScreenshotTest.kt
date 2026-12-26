@@ -76,7 +76,7 @@ class SetUpScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aCodeThatCounts() =
-        draw("recovery-code-active-compact", SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true, canCreateCode = true))
+        draw("recovery-code-active-compact", SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeMadeMs = 1_772_444_460_000, codeOnly = true, canCreateCode = true))
 
     /** Made just now, by somebody whose code an Owner or admin has to approve. */
     @Test

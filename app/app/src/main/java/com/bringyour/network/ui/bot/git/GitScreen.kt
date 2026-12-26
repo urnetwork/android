@@ -41,7 +41,7 @@ internal class GitPages(
 )
 
 /** What is open over the page. A detail or a question about one thing names it beside this. */
-internal enum class GitSheet { None, Person, AddKey, Key, ReplaceKey, RemoveKey, AddRepository, Repository, RepositoryKey, RemoveRepository, AddHost, Host, RemoveHost }
+internal enum class GitSheet { None, Person, AddKey, Key, ReplaceKey, RemoveKey, AddRepository, Repository, RepositoryKey, RepositoryCloud, RemoveRepository, AddHost, Host, RemoveHost }
 
 @Composable
 internal fun GitScreen(onBack: () -> Unit, pages: GitPages, openPerson: Boolean = false, viewModel: GitViewModel = hiltViewModel()) {

@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">Wer das genehmigt hat, kann es zurücknehmen.</string>
     <string name="approvals_lasting_ask">Diese Genehmigung zurücknehmen?</string>
     <string name="approvals_lasting_ask_access">%1$s verliert diesen Zugriff. Um ihn wieder zu bekommen, muss das Gerät dich fragen.</string>
+    <string name="approvals_lasting_ask_address">Die Adresse wird gelöscht, und die Gruppe bekommt darüber keine Mails mehr. Das genehmigst du noch einmal.</string>
     <string name="approvals_lasting_ask_body">Ab jetzt fragt dein Agent dich wieder. Was er schon getan hat, bleibt, wie es ist.</string>
+    <string name="approvals_lasting_ask_egress">Der Internetzugang wird wieder automatisch. Das genehmigst du noch einmal.</string>
+    <string name="approvals_lasting_ask_expose">Deine anderen Geräte erreichen das dann nicht mehr.</string>
+    <string name="approvals_lasting_ask_limit">Das frühere Limit gilt wieder. Was schon ausgegeben wurde, bleibt ausgegeben.</string>
     <string name="approvals_lasting_ask_network">Das andere Netzwerk und deines erreichen einander auf diesem Weg nicht mehr.</string>
+    <string name="approvals_lasting_asks">Auch das Zurücknehmen brauchst du zu genehmigen. Die Anfrage wartet unter Genehmigungen.</string>
     <string name="approvals_lasting_cloud">Auch Agenten auf deinen Cloud-Computern können es verwenden</string>
     <string name="approvals_lasting_cut">Du hast ältere Genehmigungen, die hier nicht angezeigt werden.</string>
     <string name="approvals_lasting_device">Nimm das auf einem anderen deiner Geräte zurück. Auf diesem geht es nicht.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">Seite verlassen, ohne diesen Code zu aktivieren?</string>
     <string name="recovery_code_leave_words">Diese Wörter funktionieren dann nicht.</string>
     <string name="recovery_code_length">Ein Wiederherstellungscode hat 12 Wörter.</string>
+    <string name="recovery_code_made">Erstellt: %1$s</string>
     <string name="recovery_code_not_active">Dieser Code ist nicht aktiv. Erstelle einen neuen.</string>
     <string name="recovery_code_not_yours">Das ist nicht dein aktiver Wiederherstellungscode.</string>
     <string name="recovery_code_old_stays">Dein alter Code bleibt aktiv.</string>

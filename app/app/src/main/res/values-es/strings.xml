@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">Puede retirarla la persona que la aprobó.</string>
     <string name="approvals_lasting_ask">¿Retirar esta aprobación?</string>
     <string name="approvals_lasting_ask_access">%1$s pierde este acceso. Para recuperarlo, tendrá que pedírtelo.</string>
+    <string name="approvals_lasting_ask_address">La dirección se elimina y el grupo ya no recibe correo en ella. Se te pedirá que lo apruebes.</string>
     <string name="approvals_lasting_ask_body">A partir de ahora, tu agente volverá a preguntarte. Lo que ya hizo queda como está.</string>
+    <string name="approvals_lasting_ask_egress">El acceso a internet vuelve a ser automático. Se te pedirá que lo apruebes.</string>
+    <string name="approvals_lasting_ask_expose">Tus otros dispositivos ya no podrán acceder a esto.</string>
+    <string name="approvals_lasting_ask_limit">Vuelve a valer el límite anterior. Lo que ya se gastó no se recupera.</string>
     <string name="approvals_lasting_ask_network">La otra red y la tuya ya no podrán conectarse de esta forma.</string>
+    <string name="approvals_lasting_asks">Retirarlo también necesita tu aprobación. La solicitud espera en Aprobaciones.</string>
     <string name="approvals_lasting_cloud">También pueden usarlo los agentes de tus ordenadores en la nube</string>
     <string name="approvals_lasting_cut">Tienes aprobaciones más antiguas que no se muestran aquí.</string>
     <string name="approvals_lasting_device">Retírala en otro de tus dispositivos. En este no se puede.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">¿Salir sin activar este código?</string>
     <string name="recovery_code_leave_words">Estas palabras no funcionarán.</string>
     <string name="recovery_code_length">Un código de recuperación tiene 12 palabras.</string>
+    <string name="recovery_code_made">Creado: %1$s</string>
     <string name="recovery_code_not_active">Este código no está activo. Crea uno nuevo.</string>
     <string name="recovery_code_not_yours">Este no es tu código de recuperación activo.</string>
     <string name="recovery_code_old_stays">Tu código anterior sigue activo.</string>

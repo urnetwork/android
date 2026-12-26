@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">La personne qui l’a donnée peut la retirer.</string>
     <string name="approvals_lasting_ask">Retirer cette approbation ?</string>
     <string name="approvals_lasting_ask_access">%1$s perd cet accès. Pour le récupérer, il devra vous le demander.</string>
+    <string name="approvals_lasting_ask_address">L’adresse est supprimée et le groupe n’y reçoit plus d’e-mails. Votre approbation vous sera demandée.</string>
     <string name="approvals_lasting_ask_body">À partir de maintenant, votre agent vous redemande. Ce qu’il a déjà fait reste en l’état.</string>
+    <string name="approvals_lasting_ask_egress">L’accès à Internet redevient automatique. Votre approbation vous sera demandée.</string>
+    <string name="approvals_lasting_ask_expose">Vos autres appareils ne peuvent plus y accéder.</string>
+    <string name="approvals_lasting_ask_limit">La limite précédente s’applique à nouveau. Ce qui a déjà été dépensé n’est pas rendu.</string>
     <string name="approvals_lasting_ask_network">L’autre réseau et le vôtre ne peuvent plus se joindre de cette façon.</string>
+    <string name="approvals_lasting_asks">Ce retrait demande aussi votre approbation. La demande attend dans Approbations.</string>
     <string name="approvals_lasting_cloud">Les agents de vos ordinateurs cloud peuvent aussi l’utiliser</string>
     <string name="approvals_lasting_cut">Vous avez des approbations plus anciennes qui ne sont pas affichées ici.</string>
     <string name="approvals_lasting_device">Retirez-la sur un autre de vos appareils. Ce n’est pas possible sur celui-ci.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">Quitter sans activer ce code ?</string>
     <string name="recovery_code_leave_words">Ces mots ne fonctionneront pas.</string>
     <string name="recovery_code_length">Un code de récupération comporte 12 mots.</string>
+    <string name="recovery_code_made">Créé : %1$s</string>
     <string name="recovery_code_not_active">Ce code n’est pas actif. Créez-en un nouveau.</string>
     <string name="recovery_code_not_yours">Ce n’est pas votre code de récupération actif.</string>
     <string name="recovery_code_old_stays">Votre ancien code reste actif.</string>

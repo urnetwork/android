@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">批准此项的人可以收回。</string>
     <string name="approvals_lasting_ask">收回此批准？</string>
     <string name="approvals_lasting_ask_access">%1$s 会失去此访问权限。要重新获得，它必须询问你。</string>
+    <string name="approvals_lasting_ask_address">该地址将被删除，群组将不再通过它收到邮件。系统会请你批准此更改。</string>
     <string name="approvals_lasting_ask_body">从现在起，你的智能体会再次询问你。它已经做过的事保持不变。</string>
+    <string name="approvals_lasting_ask_egress">互联网访问将恢复为自动。系统会请你批准此更改。</string>
+    <string name="approvals_lasting_ask_expose">你的其他设备将无法再访问此项。</string>
+    <string name="approvals_lasting_ask_limit">之前的限额将重新生效。已花费的不会退回。</string>
     <string name="approvals_lasting_ask_network">对方网络与你的网络将无法再以这种方式互相访问。</string>
+    <string name="approvals_lasting_asks">收回此项也需要你批准。请求正在“批准”中等待。</string>
     <string name="approvals_lasting_cloud">你的云端电脑上的智能体也可以使用</string>
     <string name="approvals_lasting_cut">你还有更早的批准未在此显示。</string>
     <string name="approvals_lasting_device">请在你的其他设备上收回。此设备无法收回。</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">不启用此代码就离开吗？</string>
     <string name="recovery_code_leave_words">这些单词将无效。</string>
     <string name="recovery_code_length">恢复码由 12 个单词组成。</string>
+    <string name="recovery_code_made">创建于 %1$s</string>
     <string name="recovery_code_not_active">此代码未生效。请创建新代码。</string>
     <string name="recovery_code_not_yours">这不是你当前有效的恢复码。</string>
     <string name="recovery_code_old_stays">你的旧代码仍然有效。</string>

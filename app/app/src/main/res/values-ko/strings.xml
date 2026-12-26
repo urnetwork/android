@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">승인한 사람이 철회할 수 있습니다.</string>
     <string name="approvals_lasting_ask">이 승인을 철회하시겠습니까?</string>
     <string name="approvals_lasting_ask_access">%1$s에서 이 접근 권한이 사라집니다. 다시 얻으려면 그 기기가 회원님에게 요청해야 합니다.</string>
+    <string name="approvals_lasting_ask_address">주소가 삭제되고 그룹은 더 이상 그 주소로 메일을 받지 못합니다. 이에 대한 승인을 요청받게 됩니다.</string>
     <string name="approvals_lasting_ask_body">이제부터 에이전트가 다시 묻습니다. 이미 한 일은 그대로 남습니다.</string>
+    <string name="approvals_lasting_ask_egress">인터넷 연결이 자동으로 돌아갑니다. 이에 대한 승인을 요청받게 됩니다.</string>
+    <string name="approvals_lasting_ask_expose">내 다른 기기에서 더 이상 여기에 연결할 수 없습니다.</string>
+    <string name="approvals_lasting_ask_limit">이전 한도가 다시 적용됩니다. 이미 쓴 금액은 돌아오지 않습니다.</string>
     <string name="approvals_lasting_ask_network">상대 네트워크와 내 네트워크는 더 이상 이 방법으로 서로 연결할 수 없습니다.</string>
+    <string name="approvals_lasting_asks">이것을 취소하려면 승인도 필요합니다. 요청이 승인 목록에서 기다리고 있습니다.</string>
     <string name="approvals_lasting_cloud">클라우드 컴퓨터의 에이전트도 사용할 수 있습니다</string>
     <string name="approvals_lasting_cut">여기에 표시되지 않은 이전 승인이 있습니다.</string>
     <string name="approvals_lasting_device">다른 내 기기에서 철회하세요. 이 기기에서는 할 수 없습니다.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">이 코드를 활성화하지 않고 나갈까요?</string>
     <string name="recovery_code_leave_words">이 단어들은 쓸 수 없게 됩니다.</string>
     <string name="recovery_code_length">복구 코드는 12개의 단어로 되어 있습니다.</string>
+    <string name="recovery_code_made">생성일: %1$s</string>
     <string name="recovery_code_not_active">이 코드는 활성화되지 않았습니다. 새로 만드세요.</string>
     <string name="recovery_code_not_yours">활성 상태인 내 복구 코드가 아닙니다.</string>
     <string name="recovery_code_old_stays">이전 코드는 계속 활성화되어 있습니다.</string>

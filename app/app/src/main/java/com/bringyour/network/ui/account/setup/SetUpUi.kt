@@ -27,6 +27,8 @@ internal data class SetUpUi(
     val stateId: String,
     // Sdk.SidecarSetUpCode*, "" before the end
     val codeId: String = "",
+    // when the code that the page opened on was made, 0 where that isn't known
+    val codeMadeMs: Long = 0,
     // Sdk.SidecarSetUpError*, "" for none
     val errorId: String = "",
     val offline: Boolean = false,
@@ -64,6 +66,7 @@ internal fun setUpController(controller: SidecarSetUpViewController) = object : 
     override fun read(snapshot: SidecarSetUpSnapshot, previous: SetUpUi?) = SetUpUi(
         stateId = snapshot.stateId,
         codeId = snapshot.codeId,
+        codeMadeMs = snapshot.codeMadeMs,
         errorId = snapshot.errorId,
         offline = snapshot.offline,
         // none where they went since the snapshot

@@ -29,6 +29,9 @@ internal interface GitActions {
     fun addHost(host: String) = Unit
     fun addRepository(address: String) = Unit
     fun setRepositoryKey(name: String, key: String) = Unit
+
+    /** Lets agents on the person's cloud computers use it too, or not any more. */
+    fun setRepositoryCloudComputers(name: String, allowed: Boolean) = Unit
     fun removeHost(name: String) = Unit
     fun removeRepository(name: String) = Unit
     fun allowOwnConnection(hostName: String) = Unit
@@ -76,6 +79,7 @@ class GitViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAcce
         // with no key named, the sdk takes the one there is and asks where there are several
         override fun addRepository(address: String) = controller?.addRepository(address, "") ?: Unit
         override fun setRepositoryKey(name: String, key: String) = controller?.setRepositoryKey(name, key) ?: Unit
+        override fun setRepositoryCloudComputers(name: String, allowed: Boolean) = controller?.setRepositoryCloudComputers(name, allowed) ?: Unit
         override fun removeHost(name: String) = controller?.removeHost(name) ?: Unit
         override fun removeRepository(name: String) = controller?.removeRepository(name) ?: Unit
         override fun allowOwnConnection(hostName: String) = controller?.allowOwnConnection(hostName) ?: Unit

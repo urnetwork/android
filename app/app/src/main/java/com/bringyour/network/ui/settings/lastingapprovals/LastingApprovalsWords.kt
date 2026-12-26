@@ -32,6 +32,10 @@ internal val lastingKinds: Map<String, Int> by lazy {
         Sdk.SidecarStandingKindDevice to R.string.approvals_lasting_shell,
         Sdk.SidecarStandingKindNetwork to R.string.approval_act_share,
         Sdk.SidecarStandingKindAccess to R.string.approval_act_access_request,
+        Sdk.SidecarStandingKindExpose to R.string.approval_act_expose,
+        Sdk.SidecarStandingKindEgress to R.string.approval_act_egress_change,
+        Sdk.SidecarStandingKindGroupAddress to R.string.approval_act_alias_create,
+        Sdk.SidecarStandingKindSpendingLimit to R.string.approval_act_compute_budget_raise,
     )
 }
 
@@ -43,8 +47,24 @@ internal fun lastingUnnamedAct(approval: LastingApproval): String? =
 internal fun lastingName(approval: LastingApproval): String? = when {
     approval.name.isEmpty() -> null
     approval.kindId == Sdk.SidecarStandingKindProgramShare || approval.kindId == Sdk.SidecarStandingKindProgramSchedule -> pageName(approval.name)
-    // a host, a repository, a socket
+    // a host, a repository, a socket, a port, an address, an amount
     else -> pageAddress(approval.name)
+}
+
+/** How a device reaches the internet by it, or for how long its limit counts. Null for every other kind, and for a value this version doesn't know. */
+@Composable
+internal fun lastingSetting(approval: LastingApproval): String? = when (approval.kindId) {
+    Sdk.SidecarStandingKindEgress -> when (approval.egressModeId) {
+        Sdk.SidecarStandingEgressExits -> stringResource(R.string.approval_word_internet_chosen)
+        Sdk.SidecarStandingEgressNone -> stringResource(R.string.approval_word_internet_none)
+        else -> null
+    }
+    Sdk.SidecarStandingKindSpendingLimit -> when (approval.periodId) {
+        Sdk.SidecarStandingPeriodDay -> stringResource(R.string.approval_word_per_day)
+        Sdk.SidecarStandingPeriodMonth -> stringResource(R.string.approval_word_per_month)
+        else -> null
+    }
+    else -> null
 }
 
 /** The computer it was given for, or the one that access goes to. */
@@ -66,6 +86,7 @@ internal fun lastingEnd(approval: LastingApproval): String =
 internal fun lastingFacts(approval: LastingApproval): String? = kitFacts(
     lastingUnnamedAct(approval),
     lastingName(approval),
+    lastingSetting(approval),
     approval.hostName.ifEmpty { null }?.let { pageAddress(it) },
     lastingDevice(approval),
     lastingUses(approval),
@@ -78,6 +99,7 @@ internal fun lastingWhat(approval: LastingApproval): String = kitFacts(
     lastingTitle(approval),
     lastingUnnamedAct(approval),
     lastingName(approval),
+    lastingSetting(approval),
     approval.hostName.ifEmpty { null }?.let { pageAddress(it) },
     lastingDevice(approval),
 ).orEmpty()
@@ -111,6 +133,8 @@ internal fun lastingOutcomeWords(outcomeId: String): Int = when (outcomeId) {
     Sdk.SidecarStandingOutcomeNotConfirmed -> R.string.approvals_lasting_not_confirmed
     Sdk.SidecarStandingOutcomeNoKey -> R.string.other_device_no_key_here
     Sdk.SidecarStandingOutcomeUnsure -> R.string.approvals_lasting_unsure
+    // it stands until the person says yes to one more request
+    Sdk.SidecarStandingOutcomeAsks -> R.string.approvals_lasting_asks
     else -> R.string.approvals_lasting_still
 }
 
@@ -127,6 +151,10 @@ internal fun lastingConsequence(approval: LastingApproval): String {
             stringResource(R.string.git_repository_remove_note) + "\n" + stringResource(R.string.git_repository_remove_copies)
         Sdk.SidecarStandingKindAlwaysFinish, Sdk.SidecarStandingKindTemplate -> asks
         Sdk.SidecarStandingKindNetwork -> stringResource(R.string.approvals_lasting_ask_network)
+        Sdk.SidecarStandingKindExpose -> stringResource(R.string.approvals_lasting_ask_expose)
+        Sdk.SidecarStandingKindEgress -> stringResource(R.string.approvals_lasting_ask_egress)
+        Sdk.SidecarStandingKindGroupAddress -> stringResource(R.string.approvals_lasting_ask_address)
+        Sdk.SidecarStandingKindSpendingLimit -> stringResource(R.string.approvals_lasting_ask_limit)
         else -> approval.deviceName.ifEmpty { approval.targetDeviceName }.ifEmpty { null }
             ?.let { stringResource(R.string.approvals_lasting_ask_access, pageName(it)) } ?: asks
     }

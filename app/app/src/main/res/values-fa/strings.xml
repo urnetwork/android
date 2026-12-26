@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">کسی که این را تأیید کرده می‌تواند آن را پس بگیرد.</string>
     <string name="approvals_lasting_ask">این تأیید پس گرفته شود؟</string>
     <string name="approvals_lasting_ask_access">%1$s این دسترسی را از دست می‌دهد. برای گرفتن دوبارهٔ آن باید از شما بپرسد.</string>
+    <string name="approvals_lasting_ask_address">نشانی حذف می‌شود و گروه دیگر ایمیلی در آن دریافت نمی‌کند. از شما خواسته می‌شود آن را تأیید کنید.</string>
     <string name="approvals_lasting_ask_body">از این پس عامل شما دوباره می‌پرسد. آنچه پیش‌تر انجام داده همان‌طور می‌ماند.</string>
+    <string name="approvals_lasting_ask_egress">دسترسی به اینترنت دوباره خودکار می‌شود. از شما خواسته می‌شود آن را تأیید کنید.</string>
+    <string name="approvals_lasting_ask_expose">دستگاه‌های دیگر شما دیگر به این دسترسی ندارند.</string>
+    <string name="approvals_lasting_ask_limit">سقف پیشین دوباره برقرار می‌شود. آنچه خرج شده، برنمی‌گردد.</string>
     <string name="approvals_lasting_ask_network">شبکهٔ دیگر و شبکهٔ شما دیگر از این راه به هم دسترسی ندارند.</string>
+    <string name="approvals_lasting_asks">پس گرفتن این هم به تأیید شما نیاز دارد. درخواست در بخش تأییدها منتظر است.</string>
     <string name="approvals_lasting_cloud">عامل‌های روی رایانه‌های ابری شما هم می‌توانند از آن استفاده کنند</string>
     <string name="approvals_lasting_cut">تأییدهای قدیمی‌تری دارید که اینجا نشان داده نمی‌شوند.</string>
     <string name="approvals_lasting_device">این را در دستگاه دیگری از خودتان پس بگیرید. در این دستگاه ممکن نیست.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">بدون فعال کردن این کد بیرون می‌روید؟</string>
     <string name="recovery_code_leave_words">این کلمه‌ها کار نخواهند کرد.</string>
     <string name="recovery_code_length">کد بازیابی ۱۲ کلمه دارد.</string>
+    <string name="recovery_code_made">تاریخ ایجاد: %1$s</string>
     <string name="recovery_code_not_active">این کد فعال نیست. کد تازه‌ای بسازید.</string>
     <string name="recovery_code_not_yours">این کد بازیابی فعال شما نیست.</string>
     <string name="recovery_code_old_stays">کد قبلی شما فعال می‌ماند.</string>

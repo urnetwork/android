@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">يمكن لمن وافق على هذا أن يسحبه.</string>
     <string name="approvals_lasting_ask">هل تريد سحب هذه الموافقة؟</string>
     <string name="approvals_lasting_ask_access">يفقد %1$s هذا الوصول. وللحصول عليه مجددًا، عليه أن يسألك.</string>
+    <string name="approvals_lasting_ask_address">يُحذف العنوان، ولا يصل بريد جديد إلى المجموعة عبره. سيُطلب منك الموافقة على ذلك.</string>
     <string name="approvals_lasting_ask_body">من الآن فصاعدًا، يسألك وكيلك من جديد. ما فعله بالفعل يبقى كما هو.</string>
+    <string name="approvals_lasting_ask_egress">يعود الوصول إلى الإنترنت إلى الوضع التلقائي. سيُطلب منك الموافقة على ذلك.</string>
+    <string name="approvals_lasting_ask_expose">لن تتمكن أجهزتك الأخرى من الوصول إلى هذا بعد الآن.</string>
+    <string name="approvals_lasting_ask_limit">يعود الحد السابق إلى السريان. وما أُنفق يبقى منفقًا.</string>
     <string name="approvals_lasting_ask_network">لن تتمكن الشبكة الأخرى وشبكتك من الوصول إحداهما إلى الأخرى بهذه الطريقة بعد الآن.</string>
+    <string name="approvals_lasting_asks">يحتاج التراجع عن هذا إلى موافقتك أيضًا. ينتظر الطلب ضمن الموافقات.</string>
     <string name="approvals_lasting_cloud">يمكن للوكلاء على حواسيبك السحابية استخدامه أيضًا</string>
     <string name="approvals_lasting_cut">لديك موافقات أقدم لا تظهر هنا.</string>
     <string name="approvals_lasting_device">اسحبها من جهاز آخر من أجهزتك. لا يمكن ذلك على هذا الجهاز.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">هل تريد المغادرة من دون تفعيل هذا الرمز؟</string>
     <string name="recovery_code_leave_words">لن تعمل هذه الكلمات.</string>
     <string name="recovery_code_length">يتكون رمز الاسترداد من 12 كلمة.</string>
+    <string name="recovery_code_made">تاريخ الإنشاء: %1$s</string>
     <string name="recovery_code_not_active">هذا الرمز غير مفعّل. أنشئ رمزًا جديدًا.</string>
     <string name="recovery_code_not_yours">هذا ليس رمز الاسترداد المفعّل لديك.</string>
     <string name="recovery_code_old_stays">يبقى رمزك القديم مفعّلًا.</string>
