@@ -247,13 +247,6 @@ android {
             storeFile file("${warpHomeDir}/release/android/signing/app.jks")
             storePassword signingSecret('password')
         }
-
-        ethos_dapp {
-            keyAlias 'ethos_dapp'
-            keyPassword signingSecret('ethos_dapp.password')
-            storeFile file("${warpHomeDir}/release/android/signing/app.jks")
-            storePassword signingSecret('password')
-        }
     }
 
     buildTypes {

@@ -67,18 +67,26 @@ func shippedFlavorsBetween(t *testing.T, source string, start string, end string
 	return source[from : from+len(start)+to]
 }
 
+// The names of the blocks in a list of the build file, sorted.
+func shippedFlavorsBlocks(list string) []string {
+	names := []string{}
+	for _, match := range regexp.MustCompile(`(?m)^        (\w+) \{$`).FindAllStringSubmatch(list, -1) {
+		names = append(names, match[1])
+	}
+	slices.Sort(names)
+	return names
+}
+
 func TestTheAppHasThreeFlavors(t *testing.T) {
 	gradle := shippedFlavorsRead(t, shippedFlavorsBuildFile)
 	flavors := shippedFlavorsBetween(t, gradle, "\n    productFlavors {\n", "\n    }\n") + "\n"
 	sets := shippedFlavorsBetween(t, gradle, "\n    sourceSets {\n", "\n    }\n") + "\n"
-	block := regexp.MustCompile(`(?m)^        (\w+) \{$`)
-	names := []string{}
-	for _, match := range block.FindAllStringSubmatch(flavors, -1) {
-		names = append(names, match[1])
-	}
-	slices.Sort(names)
-	if want := []string{"github", "play", "solana_dapp"}; !slices.Equal(names, want) {
+	keys := shippedFlavorsBetween(t, gradle, "\n    signingConfigs {\n", "\n    }\n") + "\n"
+	if names, want := shippedFlavorsBlocks(flavors), []string{"github", "play", "solana_dapp"}; !slices.Equal(names, want) {
 		t.Fatalf("the flavors are %v, not %v", names, want)
+	}
+	if names, want := shippedFlavorsBlocks(keys), []string{"debug", "github", "play", "solana_dapp"}; !slices.Equal(names, want) {
+		t.Errorf("the keys are %v, not %v", names, want)
 	}
 	for name, want := range shippedFlavors {
 		flavor := shippedFlavorsBetween(t, flavors, "\n        "+name+" {\n", "\n        }\n") + "\n"
@@ -162,12 +170,7 @@ func TestNothingIsLeftOfTheEthosFlavor(t *testing.T) {
 		}
 		read++
 		text := string(data)
-		switch rel {
-		case shippedFlavorsBuildFile:
-			// the keys are listed apart from the flavors that sign with them
-			keys := shippedFlavorsBetween(t, text, "\n    signingConfigs {\n", "\n    }\n")
-			text = strings.Replace(text, keys, "", 1)
-		case "test-main.test.sh":
+		if rel == "test-main.test.sh" {
 			// the acceptance run's own check that it refuses the target
 			text = strings.Replace(text, `dropped_target="ethos""_dapp"`, "", 1)
 		}
