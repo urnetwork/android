@@ -406,14 +406,14 @@ internal fun OtherRenewals(ui: PlansUi, manage: (String) -> Unit) {
             val market = planMarketWords(other.market)
             WordsRow(
                 stringResource(R.string.compute_other_renews, other.name, planDate(other.endMillis, locale)),
-                onClick = { manage(other.market) },
+                onClick = manageOf(other.market, manage),
                 supporting = if (market == 0) null else stringResource(market),
             )
         }
         ui.proRenewals.forEach { renewal ->
             WordsRow(
                 stringResource(proRenewalWords(renewal.market), planDate(renewal.renewMillis, locale)),
-                onClick = { manage(renewal.market) },
+                onClick = manageOf(renewal.market, manage),
                 supporting = if (plan == null) null else stringResource(R.string.compute_plan_includes_pro, plan),
             )
         }
@@ -426,7 +426,8 @@ private fun PlanElsewhere(ui: PlansUi, manage: (String) -> Unit) {
     val plan = ui.takesOver ?: return
     val words = planMarketWords(plan.market)
     if (words == 0) return
-    KitGroup { KitRow(plan.name, supporting = stringResource(words), end = KitEnd.Go(), onClick = { manage(plan.market) }) }
+    val change = manageOf(plan.market, manage)
+    KitGroup { KitRow(plan.name, supporting = stringResource(words), end = if (change == null) KitEnd.None else KitEnd.Go(), onClick = change) }
 }
 
 @Composable
@@ -491,7 +492,8 @@ private fun planStorageWords(row: PlanRow): String? {
 @Composable
 internal fun WordsRow(
     text: String,
-    onClick: () -> Unit,
+    // null for one that only says it
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     supporting: String? = null,
     end: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -501,9 +503,10 @@ internal fun WordsRow(
     Row(
         modifier
             .fillMaxWidth()
-            .focusRing(KitShape.group)
-            .pointerHoverIcon(PointerIcon.Hand)
-            .clickable(role = Role.Button, onClick = onClick)
+            .then(
+                if (onClick == null) Modifier
+                else Modifier.focusRing(KitShape.group).pointerHoverIcon(PointerIcon.Hand).clickable(role = Role.Button, onClick = onClick),
+            )
             .heightIn(min = KitSpace.row)
             .padding(start = KitSpace.edge, end = if (action == null) KitSpace.edge else KitSpace.s, top = KitSpace.s, bottom = KitSpace.s),
         horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
@@ -513,10 +516,9 @@ internal fun WordsRow(
             Text(text, style = KitType.body, color = TextPrimary)
             supporting?.let { KitNote(it) }
         }
-        if (action == null) {
-            Icon(end, contentDescription = null, tint = TextFaint, modifier = Modifier.size(KitSpace.icon))
-        } else {
-            KitButton(action, KitWeight.Text)
+        when {
+            action != null -> KitButton(action, KitWeight.Text)
+            onClick != null -> Icon(end, contentDescription = null, tint = TextFaint, modifier = Modifier.size(KitSpace.icon))
         }
     }
 }
@@ -568,7 +570,7 @@ private fun PlanInForce(ui: PlansUi, manage: (String) -> Unit) {
             supporting = if (ui.paidEndMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.paidEndMillis, locale)),
         )
         val market = planMarketWords(ui.paidMarket)
-        if (market != 0) WordsRow(stringResource(market), onClick = { manage(ui.paidMarket) })
+        if (market != 0) WordsRow(stringResource(market), onClick = manageOf(ui.paidMarket, manage))
     }
 }
 

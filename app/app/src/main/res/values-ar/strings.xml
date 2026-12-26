@@ -5798,7 +5798,6 @@
     <string name="team_plan_info">حول خطة Team</string>
     <string name="team_plan_least">لا يمكن إزالة المزيد من المقاعد. الباقي مستخدم أو جزء من الخطة.</string>
     <string name="team_plan_none">ليس لهذا الفريق خطة. تنطبق عليه حدود Community.</string>
-    <string name="team_plan_on_web">تُباع المقاعد الإضافية على ur.io.</string>
     <string name="team_plan_other_team">سبق أن حوّلت شبكة أخرى إلى فريق. يمكن للشخص فعل ذلك مرة واحدة.</string>
     <string name="team_plan_payment_due">فشلت آخر دفعة. حدّث طريقة الدفع لتغيير المقاعد.</string>
     <string name="team_plan_pro_beside">يستمر اشتراك UR Pro لديك ولا تُحتسب قيمته. أنهِه بعد تفعيل خطة Team، وإلا ستدفع مقابل الاثنين.</string>

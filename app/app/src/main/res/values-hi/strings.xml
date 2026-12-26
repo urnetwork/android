@@ -5786,7 +5786,6 @@
     <string name="team_plan_info">Team प्लान के बारे में</string>
     <string name="team_plan_least">और सीटें नहीं हटाई जा सकतीं। बाकी इस्तेमाल में हैं या प्लान का हिस्सा हैं।</string>
     <string name="team_plan_none">इस टीम का कोई प्लान नहीं है। इस पर Community की सीमाएँ लागू हैं।</string>
-    <string name="team_plan_on_web">और सीटें ur.io पर मिलती हैं।</string>
     <string name="team_plan_other_team">आप पहले ही एक दूसरे नेटवर्क को टीम बना चुके हैं। एक व्यक्ति यह एक बार कर सकता है।</string>
     <string name="team_plan_payment_due">पिछला भुगतान नहीं हो पाया। सीटें बदलने के लिए भुगतान का तरीका अपडेट करें।</string>
     <string name="team_plan_pro_beside">आपका UR Pro जारी रहता है और उसकी रकम Team के भुगतान से नहीं घटाई जाती। Team प्लान चालू होने पर इसे खत्म करें, वरना आप दोनों के लिए भुगतान करेंगे।</string>

@@ -29,6 +29,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.storage.storageSize
 import com.bringyour.network.ui.bot.balance.PlanPurchase
+import com.bringyour.network.ui.bot.balance.manageOf
 import com.bringyour.network.ui.bot.balance.openPlanPage
 import com.bringyour.network.ui.bot.balance.planDate
 import com.bringyour.network.ui.bot.balance.planErrorWords
@@ -281,7 +282,8 @@ private fun KitColumnScope.billing(ui: TeamPlanUi, actions: TeamPlanActions, onS
                 ).joinToString("\n"),
             )
         }
-        group("change") { TeamSeatActions(seats, actions, onSeats) }
+        val elsewhere = ui.subscriptions.any { it.market == Sdk.SidecarComputeMarketElsewhere }
+        group("change") { TeamSeatActions(seats, elsewhere, actions, onSeats) }
     }
     if (ui.subscriptions.isNotEmpty()) {
         rows(ui.subscriptions.withIndex().toList(), key = { "subscription:" + it.index }) { (_, subscription) ->
@@ -290,9 +292,12 @@ private fun KitColumnScope.billing(ui: TeamPlanUi, actions: TeamPlanActions, onS
     }
 }
 
-/** Adding and removing seats, each with why it can't be done now. A reason that both have is said once. */
+/**
+ * Adding and removing seats, each with why it can't be done now. A reason that both have is said once.
+ * What is paid [elsewhere] has no way to pay it from here.
+ */
 @Composable
-private fun TeamSeatActions(seats: TeamPlanSeats, actions: TeamPlanActions, onSeats: (Long) -> Unit) {
+private fun TeamSeatActions(seats: TeamPlanSeats, elsewhere: Boolean, actions: TeamPlanActions, onSeats: (Long) -> Unit) {
     val add = seats.addReasonId
     val remove = seats.removeReasonId
     if (add == Sdk.SidecarTeamReasonPaymentDue) {
@@ -300,8 +305,8 @@ private fun TeamSeatActions(seats: TeamPlanSeats, actions: TeamPlanActions, onSe
         KitRow(
             title = stringResource(R.string.team_plan_payment_due),
             titleLines = KIT_WHOLE,
-            end = KitEnd.Go(),
-            onClick = { actions.manageRenewal(MARKET_STRIPE) },
+            end = if (elsewhere) KitEnd.None else KitEnd.Go(),
+            onClick = if (elsewhere) null else ({ actions.manageRenewal(MARKET_STRIPE) }),
         )
     } else if (add.isEmpty()) {
         if (0 < seats.waitingCount && seats.next < seats.neededSeats && seats.neededSeats <= seats.most) {
@@ -335,8 +340,11 @@ private fun TeamSubscriptionRow(subscription: TeamSubscription, actions: TeamPla
         MARKET_STRIPE -> R.string.compute_monthly_stripe
         MARKET_APPLE -> R.string.compute_monthly_app_store
         MARKET_GOOGLE -> R.string.compute_monthly_google_play
+        // paid by card, which a store's build names no place for
+        Sdk.SidecarComputeMarketElsewhere -> R.string.compute_plan_change_there
         else -> 0
     }
+    val change = if (billed == 0) null else manageOf(subscription.market, actions::manageRenewal)
     val date = if (subscription.endMillis == 0L) null else planDate(subscription.endMillis, planLocale())
     KitRow(
         title = kitFacts(
@@ -345,8 +353,8 @@ private fun TeamSubscriptionRow(subscription: TeamSubscription, actions: TeamPla
         ).orEmpty(),
         titleLines = KIT_WHOLE,
         supporting = if (billed == 0) null else stringResource(billed),
-        end = if (billed == 0) KitEnd.None else KitEnd.Go(),
-        onClick = if (billed == 0) null else ({ actions.manageRenewal(subscription.market) }),
+        end = if (change == null) KitEnd.None else KitEnd.Go(),
+        onClick = change,
     )
 }
 
@@ -442,12 +450,17 @@ private fun TeamPlanNoteRow(note: TeamPlanNote, actions: TeamPlanActions) {
         else -> stringResource(R.string.team_change_not_shown)
     }
     val ends = note.id == Sdk.SidecarTeamNoteProGoesOn || note.id == Sdk.SidecarTeamNoteProBeside
+    val end = if (ends) manageOf(note.market, actions::manageRenewal) else null
     KitRow(
         title = words,
         titleLines = KIT_WHOLE,
-        supporting = if (ends) stringResource(R.string.manage_subscription) else null,
-        end = if (ends) KitEnd.Go() else KitEnd.None,
-        onClick = if (ends) ({ actions.manageRenewal(note.market) }) else null,
+        supporting = when {
+            end != null -> stringResource(R.string.manage_subscription)
+            ends -> stringResource(R.string.compute_plan_change_there)
+            else -> null
+        },
+        end = if (end == null) KitEnd.None else KitEnd.Go(),
+        onClick = end,
     )
 }
 
@@ -481,7 +494,7 @@ private fun KitColumnScope.payment(purchase: PlanPurchase, actions: TeamPlanActi
 internal fun teamPlanReason(id: String): String? = when (id) {
     "", Sdk.SidecarTeamReasonOn, Sdk.SidecarTeamReasonCheckout, Sdk.SidecarComputeReasonLoading -> null
     Sdk.SidecarTeamReasonComingSoon -> stringResource(R.string.coming_soon)
-    Sdk.SidecarTeamReasonOnWeb -> stringResource(R.string.team_plan_on_web)
+    Sdk.SidecarTeamReasonElsewhere -> stringResource(R.string.compute_plan_change_there)
     Sdk.SidecarTeamReasonFixed -> stringResource(R.string.team_plan_from_before)
     Sdk.SidecarTeamReasonPaymentDue -> stringResource(R.string.team_plan_payment_due)
     Sdk.SidecarTeamReasonInStore -> stringResource(R.string.team_plan_in_store)

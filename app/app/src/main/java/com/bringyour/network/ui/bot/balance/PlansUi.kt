@@ -324,6 +324,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
 
 private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(
     showsOff = paygo.showsOff,
+    showsTerms = paygo.showsTerms,
     open = paygo.open,
     read = shown(paygo.read),
     state = paygo.state,

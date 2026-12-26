@@ -97,8 +97,14 @@ internal fun planMarketWords(market: String): Int = when (market) {
     "app_store" -> R.string.compute_monthly_app_store
     "google_play" -> R.string.compute_monthly_google_play
     "stripe" -> R.string.compute_monthly_stripe
+    // paid by card, which a store's build names no place for
+    Sdk.SidecarComputeMarketElsewhere -> R.string.compute_plan_change_there
     else -> 0
 }
+
+/** What opens where a plan of [market] is changed or ended, null for one that this build has no way to. */
+internal fun manageOf(market: String, manage: (String) -> Unit): (() -> Unit)? =
+    if (market == Sdk.SidecarComputeMarketElsewhere) null else ({ manage(market) })
 
 @StringRes
 internal fun proRenewalWords(market: String): Int = when (market) {

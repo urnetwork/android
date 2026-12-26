@@ -5786,7 +5786,6 @@
     <string name="team_plan_info">Team プランについて</string>
     <string name="team_plan_least">これ以上席を減らせません。残りは使用中か、プランに含まれています。</string>
     <string name="team_plan_none">このチームにはプランがありません。Community の上限が適用されます。</string>
-    <string name="team_plan_on_web">追加の席は ur.io で購入できます。</string>
     <string name="team_plan_other_team">すでに別のネットワークをチームにしています。これは1人1回までです。</string>
     <string name="team_plan_payment_due">前回の支払いに失敗しました。席を変更するには支払い方法を更新してください。</string>
     <string name="team_plan_pro_beside">UR Pro はそのまま続き、充当されません。Team プランが有効になったら終了してください。終了しないと両方の料金がかかります。</string>

@@ -5786,7 +5786,6 @@
     <string name="team_plan_info">Team planı hakkında</string>
     <string name="team_plan_least">Daha fazla koltuk kaldırılamaz. Kalanlar kullanımda veya planın parçası.</string>
     <string name="team_plan_none">Bu ekibin planı yok. Community sınırları geçerli.</string>
-    <string name="team_plan_on_web">Ek koltuklar ur.io’da satılır.</string>
     <string name="team_plan_other_team">Başka bir ağı zaten ekip yaptınız. Bir kişi bunu bir kez yapabilir.</string>
     <string name="team_plan_payment_due">Son ödeme başarısız oldu. Koltukları değiştirmek için ödeme yöntemini güncelleyin.</string>
     <string name="team_plan_pro_beside">UR Pro’nuz devam eder ve bedeli mahsup edilmez. Team planı açılınca onu sonlandırın, yoksa ikisine de ödeme yaparsınız.</string>

@@ -127,6 +127,18 @@ class PlanWordsTest {
         )) assertEquals(market + renewal, words, takesOverWords(OtherPlan("Compute Mini", market, renewal, 25)))
     }
 
+    /** A store's build names no place for a plan that a card pays, and opens none (owner decision 1478). */
+    @Test
+    fun aPlanThatIsPaidElsewhereOpensNothing() {
+        val opened = mutableListOf<String>()
+        val elsewhere = Sdk.SidecarComputeMarketElsewhere
+        assertEquals(R.string.compute_plan_change_there, planMarketWords(elsewhere))
+        assertEquals(null, manageOf(elsewhere) { opened += it })
+        assertEquals(R.string.compute_takes_over_ended, takesOverWords(OtherPlan("Pro", elsewhere, Sdk.SidecarComputeRenewalOn, 25)))
+        manageOf("google_play") { opened += it }?.invoke()
+        assertEquals(listOf("google_play"), opened)
+    }
+
     /** A button that is off says why, unless the sheet says it already. */
     @Test
     fun aButtonThatIsOffSaysWhy() {

@@ -5786,7 +5786,6 @@
     <string name="team_plan_info">Giới thiệu về gói Team</string>
     <string name="team_plan_least">Không thể bớt thêm chỗ. Các chỗ còn lại đang được dùng hoặc thuộc gói.</string>
     <string name="team_plan_none">Nhóm này không có gói. Áp dụng hạn mức của Community.</string>
-    <string name="team_plan_on_web">Mua thêm chỗ trên ur.io.</string>
     <string name="team_plan_other_team">Bạn đã chuyển một mạng khác thành nhóm. Mỗi người chỉ làm được một lần.</string>
     <string name="team_plan_payment_due">Lần thanh toán gần nhất không thành công. Hãy cập nhật phương thức thanh toán để thay đổi số chỗ.</string>
     <string name="team_plan_pro_beside">UR Pro của bạn vẫn tiếp tục và không được tính vào gói. Hãy kết thúc nó khi gói Team đã bật, nếu không bạn sẽ trả cho cả hai.</string>

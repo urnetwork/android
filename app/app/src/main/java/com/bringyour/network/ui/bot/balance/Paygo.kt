@@ -49,6 +49,8 @@ import java.util.Locale
 internal data class PaygoPageUi(
     // T7 has its row while it is off too
     val showsOff: Boolean = false,
+    // the rule and the limits, which say who bills the credits
+    val showsTerms: Boolean = false,
     val open: Boolean = false,
     val read: KitShown = kitShown("loading", "", false),
     // a Sdk.SidecarComputePaygo* value, "" until it was read
@@ -167,11 +169,13 @@ internal fun PaygoPage(ui: PaygoPageUi, actions: PaygoActions, host: SidecarHost
                         KitButton(KitAction(stringResource(R.string.compute_paygo_pay), onClick = actions::openBilling), KitWeight.Primary, fill = true, busy = opening)
                     }
                 }
-                block("rule") { KitNote(stringResource(R.string.site_compute_paygo_rule, kitMoney(ui.blockNanoUsd, KitMoney.Balance, locale))) }
-                group("limits") {
-                    LimitRow(R.string.site_compute_paygo_threshold, ui.thresholdNanoUsd, locale)
-                    LimitRow(R.string.site_compute_paygo_bill, ui.billAtNanoUsd, locale)
-                    LimitRow(R.string.site_compute_paygo_cap, ui.capNanoUsd, locale)
+                if (ui.showsTerms) {
+                    block("rule") { KitNote(stringResource(R.string.site_compute_paygo_rule, kitMoney(ui.blockNanoUsd, KitMoney.Balance, locale))) }
+                    group("limits") {
+                        LimitRow(R.string.site_compute_paygo_threshold, ui.thresholdNanoUsd, locale)
+                        LimitRow(R.string.site_compute_paygo_bill, ui.billAtNanoUsd, locale)
+                        LimitRow(R.string.site_compute_paygo_cap, ui.capNanoUsd, locale)
+                    }
                 }
                 if (ui.canTurnOn) {
                     block("on") {

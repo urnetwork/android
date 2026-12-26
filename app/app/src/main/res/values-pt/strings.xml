@@ -5786,7 +5786,6 @@
     <string name="team_plan_info">Sobre o plano Team</string>
     <string name="team_plan_least">Não é possível remover mais lugares. Os restantes estão a ser usados ou fazem parte do plano.</string>
     <string name="team_plan_none">Esta equipa não tem plano. Aplicam-se os limites do Community.</string>
-    <string name="team_plan_on_web">Os lugares adicionais são vendidos em ur.io.</string>
     <string name="team_plan_other_team">Já transformou outra rede numa equipa. Cada pessoa pode fazê-lo uma vez.</string>
     <string name="team_plan_payment_due">O último pagamento falhou. Atualize o método de pagamento para alterar os lugares.</string>
     <string name="team_plan_pro_beside">O seu UR Pro continua e não é creditado. Termine-o quando o plano Team estiver ativo, ou pagará os dois.</string>

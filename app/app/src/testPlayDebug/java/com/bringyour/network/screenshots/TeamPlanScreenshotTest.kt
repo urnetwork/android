@@ -227,7 +227,7 @@ class TeamPlanScreenshotTest : ScreenshotTest() {
             subscriptions = listOf(TeamSubscription("google", Sdk.SidecarTeamTermYear, 3, 0, renews = false, endMillis = RENEWS)),
             seats = seats.copy(
                 paid = 3, used = 3, next = 3, waitingCount = 0,
-                addReasonId = Sdk.SidecarTeamReasonOnWeb, removeReasonId = Sdk.SidecarTeamReasonInStore,
+                addReasonId = Sdk.SidecarTeamReasonElsewhere, removeReasonId = Sdk.SidecarTeamReasonInStore,
             ),
         ),
     )

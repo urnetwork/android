@@ -5798,7 +5798,6 @@
     <string name="team_plan_info">Über den Team-Tarif</string>
     <string name="team_plan_least">Mehr Plätze lassen sich nicht entfernen. Die übrigen sind belegt oder gehören zum Tarif.</string>
     <string name="team_plan_none">Dieses Team hat keinen Tarif. Für es gelten die Limits von Community.</string>
-    <string name="team_plan_on_web">Weitere Plätze gibt es auf ur.io.</string>
     <string name="team_plan_other_team">Du hast schon ein anderes Netzwerk zu einem Team gemacht. Das geht pro Person nur einmal.</string>
     <string name="team_plan_payment_due">Die letzte Zahlung ist fehlgeschlagen. Aktualisiere die Zahlungsmethode, um die Plätze zu ändern.</string>
     <string name="team_plan_pro_beside">Dein UR Pro läuft weiter und wird nicht angerechnet. Beende es, sobald der Team-Tarif aktiv ist, sonst zahlst du beides.</string>

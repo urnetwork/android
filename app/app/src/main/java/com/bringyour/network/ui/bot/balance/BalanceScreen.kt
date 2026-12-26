@@ -379,7 +379,7 @@ private fun PlanRows(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String
         onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },
     )
     val market = planMarketWords(ui.planMarket)
-    if (market != 0) WordsRow(stringResource(market), onClick = { manage(ui.planMarket) })
+    if (market != 0) WordsRow(stringResource(market), onClick = manageOf(ui.planMarket, manage))
 }
 
 /** What is set aside, apart from what can be spent. */

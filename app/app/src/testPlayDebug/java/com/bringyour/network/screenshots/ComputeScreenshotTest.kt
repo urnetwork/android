@@ -307,20 +307,20 @@ class ComputeScreenshotTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("ask on", "ask off", "billing", "web", "billing"), said) }
     }
 
-    /** A store's build: the state and the limits, with no button, link or word of where it is turned on. */
+    /** A store's build: the state alone, with no limit, no button, link or word of who bills it or where it is turned on (StoreBuildTest). */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun payAsYouGoInAStoresBuild() {
-        val store = paygo.copy(showsOff = false, canTurnOn = false, canTurnOff = false, canOpenBilling = false)
+        val store = paygo.copy(showsTerms = false, canTurnOn = false, canTurnOff = false, canOpenBilling = false)
         val shown = mutableStateOf(store)
         showPaygo(shown, mutableListOf())
         compose.captureWindow("compute-paygo-store")
-        compose.onNodeWithText("Monthly cap (USD)").assertExists()
+        compose.onNodeWithText("Monthly cap (USD)").assertDoesNotExist()
         fun nothingToBuy() {
             for (words in listOf("Set up in Stripe", "Turn off automatic credit", "Invoices, card and plans", "Pay the invoice", "Change this on ur.io")) {
                 compose.onNodeWithText(words).assertDoesNotExist()
             }
-            compose.onNodeWithText("ur.io", substring = true).assertDoesNotExist()
+            for (words in listOf("ur.io", "Stripe")) compose.onNodeWithText(words, substring = true).assertDoesNotExist()
         }
         nothingToBuy()
         compose.runOnIdle { shown.value = store.copy(state = Sdk.SidecarComputePaygoSuspended) }
@@ -450,7 +450,7 @@ class ComputeScreenshotTest : ScreenshotTest() {
     }
 
     private val paygo = PaygoPageUi(
-        showsOff = true, open = true, read = kitShown("content", "", false), state = Sdk.SidecarComputePaygoOn, blockNanoUsd = 500 * CENT, addedNanoUsd = 500 * CENT,
+        showsOff = true, showsTerms = true, open = true, read = kitShown("content", "", false), state = Sdk.SidecarComputePaygoOn, blockNanoUsd = 500 * CENT, addedNanoUsd = 500 * CENT,
         thresholdNanoUsd = 500 * CENT, billAtNanoUsd = 2_000 * CENT, capNanoUsd = 5_000 * CENT, canTurnOn = true, canTurnOff = true, canOpenBilling = true,
     )
 

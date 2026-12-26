@@ -5798,7 +5798,6 @@
     <string name="team_plan_info">О тарифе Team</string>
     <string name="team_plan_least">Больше мест убрать нельзя. Остальные заняты или входят в тариф.</string>
     <string name="team_plan_none">У этой команды нет тарифа. Действуют лимиты Community.</string>
-    <string name="team_plan_on_web">Дополнительные места продаются на ur.io.</string>
     <string name="team_plan_other_team">Вы уже сделали командой другую сеть. Один человек может сделать это один раз.</string>
     <string name="team_plan_payment_due">Последний платёж не прошёл. Обновите способ оплаты, чтобы изменить число мест.</string>
     <string name="team_plan_pro_beside">Ваш UR Pro продолжится, и его время не зачтут. Отмените его, когда тариф Team заработает, иначе будете платить за оба.</string>

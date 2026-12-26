@@ -5875,7 +5875,6 @@
     <string name="team_plan_info">About the Team plan</string>
     <string name="team_plan_least">No more seats can be removed. The rest are in use or part of the plan.</string>
     <string name="team_plan_none">This team has no plan. It has the limits of Community.</string>
-    <string name="team_plan_on_web">More seats are sold on ur.io.</string>
     <string name="team_plan_other_team">You already made another network a team. A person can do this once.</string>
     <string name="team_plan_payment_due">The last payment failed. Update the payment method to change the seats.</string>
     <string name="team_plan_pro_beside">Your UR Pro goes on and isn’t credited. End it once the Team plan is on, or you pay for both.</string>

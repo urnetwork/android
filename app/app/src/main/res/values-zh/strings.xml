@@ -5798,7 +5798,6 @@
     <string name="team_plan_info">关于 Team 套餐</string>
     <string name="team_plan_least">无法再减少席位。其余席位正在使用或属于套餐。</string>
     <string name="team_plan_none">此团队没有套餐，适用 Community 的限额。</string>
-    <string name="team_plan_on_web">更多席位在 ur.io 上出售。</string>
     <string name="team_plan_other_team">你已将另一个网络转为团队。每人只能这样做一次。</string>
     <string name="team_plan_payment_due">上次付款失败。请更新付款方式后再更改席位。</string>
     <string name="team_plan_pro_beside">你的 UR Pro 会继续，且不会抵扣。Team 套餐生效后请结束它，否则两者都要付费。</string>
