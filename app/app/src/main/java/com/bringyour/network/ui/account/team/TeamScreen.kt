@@ -56,6 +56,9 @@ internal fun TeamScreen(
     takeWanted: () -> String? = { null },
     // whether it leads to the page of the Team's plan, once
     takeWantedPlan: () -> Boolean = { false },
+    // whether it leads to the Team's repositories, until they are open. It can come while another place is
+    wantsProjects: Boolean = false,
+    onProjectsOpened: () -> Unit = {},
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -68,6 +71,13 @@ internal fun TeamScreen(
         if (!wantsPlan || !buysPlan) return@LaunchedEffect
         wantsPlan = false
         if (viewModel.places.last() == TeamPlace.Overview) viewModel.openFromTeam(TeamPlace.Plan)
+    }
+    // the Team's own page stays where it has no row for them
+    val hasProjects = viewModel.overview.shown()?.hasRow(Sdk.SidecarTeamRowProjects) == true
+    LaunchedEffect(wantsProjects, hasProjects) {
+        if (!wantsProjects || !hasProjects) return@LaunchedEffect
+        onProjectsOpened()
+        if (viewModel.places.last() != TeamPlace.Projects) viewModel.openFromTeam(TeamPlace.Projects)
     }
     if (!open) return
 
