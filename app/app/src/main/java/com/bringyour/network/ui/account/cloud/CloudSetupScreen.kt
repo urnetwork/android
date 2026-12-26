@@ -204,7 +204,7 @@ private fun setupNotes(ui: CloudSetupUi): List<String> = when (ui.stepId) {
         cloudBills(ui.choice.cloudId),
         if (ui.choice.cloudId == Sdk.SidecarCloudAmazon) cloudSignIn(ui.choice.cloudId) else null,
     )
-    Sdk.SidecarCloudSetupMaking -> if (ui.actId.isEmpty()) emptyList() else listOfNotNull(
+    Sdk.SidecarCloudSetupMaking -> if (ui.actId.isEmpty() || ui.actId == Sdk.SidecarCloudSetupActSignIn) emptyList() else listOfNotNull(
         stringResource(R.string.cloud_making_goes_on),
         // only the running app can finish an enclave, and Android may end one that isn't in front (decision 1260)
         if ((ui.machine?.kindId ?: ui.choice.kindId) in cloudEnclaves) stringResource(R.string.cloud_making_keep_open) else null,
@@ -221,9 +221,7 @@ private fun setupFoot(
     onBack: () -> Unit,
 ): (@Composable ColumnScope.() -> Unit)? = when (ui?.stepId) {
     Sdk.SidecarCloudSetupAccount -> when {
-        ui.actId == Sdk.SidecarCloudSetupActSignIn -> ({
-            KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::cancelSignIn), KitWeight.Secondary, fill = true)
-        })
+        ui.actId == Sdk.SidecarCloudSetupActSignIn -> signInFoot(actions)
         ui.accountName.isNotEmpty() && ui.projects == null -> ({
             KitButton(KitAction(stringResource(R.string.continue_txt), onClick = actions::next), KitWeight.Primary, fill = true)
         })
@@ -240,18 +238,24 @@ private fun setupFoot(
         )
     })
     Sdk.SidecarCloudSetupPlace -> ({ PlaceFoot(ui, actions) })
-    Sdk.SidecarCloudSetupMaking -> if (ui.machine?.stateId != Sdk.SidecarCloudMachineFailed) null else ({
-        val busy = ui.actId == Sdk.SidecarCloudSetupActDelete
-        val delete = KitAction(stringResource(R.string.cloud_delete_made), danger = true, onClick = actions::deleteMade)
-        if (ui.canTryAgain) {
-            KitButtonPair(
-                secondary = { KitButton(delete, KitWeight.Secondary, fill = true, busy = busy) },
-                primary = { KitButton(KitAction(stringResource(R.string.try_again), onClick = actions::tryAgain), KitWeight.Primary, fill = true) },
-            )
-        } else {
-            KitButton(delete, KitWeight.Secondary, fill = true, busy = busy)
-        }
-    })
+    Sdk.SidecarCloudSetupMaking -> when {
+        // of a failed making, which goes on by itself once the person signed in
+        ui.actId == Sdk.SidecarCloudSetupActSignIn -> signInFoot(actions)
+        ui.machine?.stateId != Sdk.SidecarCloudMachineFailed -> null
+        else -> ({
+            val busy = ui.actId == Sdk.SidecarCloudSetupActDelete
+            val delete = KitAction(stringResource(R.string.cloud_delete_made), danger = true, onClick = actions::deleteMade)
+            if (ui.canTryAgain) {
+                val again = KitAction(stringResource(if (ui.signsInFirst) R.string.cloud_step_account else R.string.try_again), onClick = actions::tryAgain)
+                KitButtonPair(
+                    secondary = { KitButton(delete, KitWeight.Secondary, fill = true, busy = busy) },
+                    primary = { KitButton(again, KitWeight.Primary, fill = true) },
+                )
+            } else {
+                KitButton(delete, KitWeight.Secondary, fill = true, busy = busy)
+            }
+        })
+    }
     Sdk.SidecarCloudSetupDone -> ({
         val move = links.moveStorage.takeIf { ui.machine?.holdsStore == true || ui.choice.storeOn }
         val done = KitAction(stringResource(R.string.done), onClick = onBack)
@@ -265,6 +269,11 @@ private fun setupFoot(
         }
     })
     else -> null
+}
+
+/** While the cloud's page is open. */
+private fun signInFoot(actions: CloudSetupActions): @Composable ColumnScope.() -> Unit = {
+    KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::cancelSignIn), KitWeight.Secondary, fill = true)
 }
 
 private fun KitColumnScope.clouds(ui: CloudSetupUi?, actions: CloudSetupActions) {

@@ -110,6 +110,7 @@ internal fun cloudError(errorId: String, text: String, cloudId: String): String 
 internal fun cloudErrorWord(errorId: String): Int = when (errorId) {
     Sdk.SidecarCloudErrorNotOffered -> R.string.cloud_error_not_offered
     Sdk.SidecarCloudErrorSignIn -> R.string.cloud_error_sign_in
+    Sdk.SidecarCloudErrorSignInEnded -> R.string.cloud_error_sign_in_ended
     Sdk.SidecarCloudErrorOtherAccount -> R.string.cloud_error_other_account
     Sdk.SidecarCloudErrorHoldsStore -> R.string.cloud_error_holds_store
     Sdk.SidecarCloudErrorEnroll -> R.string.cloud_error_enroll
