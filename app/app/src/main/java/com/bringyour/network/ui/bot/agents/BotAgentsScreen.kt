@@ -342,11 +342,11 @@ private fun BotAgentsRow(agents: KitWindow<BotAgent>, actions: BotAgentsActions,
                 horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                KitDotMark(botAgentDot(agent.state, agent.retired))
+                KitDotMark(botAgentDot(agent.state, agent.retired, agent.stopped))
                 Column {
                     Text(agent.key, style = KitType.body, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        kitFacts(stringResource(botAgentStateWords(agent.state, agent.retired)), agent.hostName).orEmpty(),
+                        kitFacts(stringResource(botAgentStateWords(agent.state, agent.retired, agent.stopped)), agent.hostName).orEmpty(),
                         style = KitType.detail,
                         color = TextMuted,
                         maxLines = 1,
@@ -473,7 +473,7 @@ private fun BotAgentsComposer(
                     mentions.forEach { agent ->
                         KitRow(
                             title = "@${agent.key}",
-                            supporting = kitFacts(stringResource(botAgentStateWords(agent.state, agent.retired)), agent.hostName, agent.task),
+                            supporting = kitFacts(stringResource(botAgentStateWords(agent.state, agent.retired, agent.stopped)), agent.hostName, agent.task),
                             supportingLines = 1,
                             onClick = { actions.chooseMention(agent.key) },
                         )
@@ -534,10 +534,11 @@ private fun botSendOutcome(composer: BotFeedComposer): String? = when (composer.
     }
 }
 
-/** An agent's state in words, by its SidecarAgentState* id. */
+/** An agent's state in words, by its SidecarAgentState* id. One that was [stopped] says that in its place. */
 @StringRes
-internal fun botAgentStateWords(state: String, retired: Boolean): Int = when {
+internal fun botAgentStateWords(state: String, retired: Boolean, stopped: Boolean = false): Int = when {
     retired -> R.string.bot_agent_retired
+    stopped -> R.string.bot_run_stopped
     state == "working" -> R.string.bot_agent_status_working
     state == "waiting" -> R.string.bot_agent_status_waiting
     state == "idle" -> R.string.bot_agent_status_idle
@@ -547,8 +548,8 @@ internal fun botAgentStateWords(state: String, retired: Boolean): Int = when {
 }
 
 /** The mark beside the word, never alone. */
-internal fun botAgentDot(state: String, retired: Boolean): KitDot = when {
-    retired -> KitDot.Idle
+internal fun botAgentDot(state: String, retired: Boolean, stopped: Boolean = false): KitDot = when {
+    retired || stopped -> KitDot.Idle
     state == "working" -> KitDot.Working
     state == "waiting" -> KitDot.Waiting
     state == "blocked" -> KitDot.Caution

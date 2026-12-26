@@ -265,7 +265,7 @@ private fun BotAgentChildRow(child: BotAgent, onAgent: (String) -> Unit) {
         title = child.key,
         supporting = kitFacts(child.hostName, child.task),
         supportingLines = 1,
-        end = KitEnd.Status(botAgentDot(child.state, child.retired), stringResource(botAgentStateWords(child.state, child.retired))),
+        end = KitEnd.Status(botAgentDot(child.state, child.retired, child.stopped), stringResource(botAgentStateWords(child.state, child.retired, child.stopped))),
         onClick = { onAgent(child.key) },
     )
 }
@@ -287,7 +287,7 @@ private fun counted(title: String, count: Int, shown: Int): String =
 
 @Composable
 private fun agentFacts(facts: BotAgentFacts): List<KitFact> = buildList {
-    val state = stringResource(botAgentStateWords(facts.state, facts.retired))
+    val state = stringResource(botAgentStateWords(facts.state, facts.retired, facts.stopped))
     if (facts.trusted) {
         add(KitFact(stringResource(R.string.bot_agent_status), state))
     } else {
