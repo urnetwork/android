@@ -641,7 +641,14 @@ class MainApplication : Application(), Configuration.Provider {
         get() = systemAlwaysOnState.active
     private var alwaysOnConnectRequestedDevice: DeviceLocal? = null
 
+    // set while a main screen is started: a start that waited for one goes on there
     var vpnRequestStartListener: (() -> Unit)? = null
+        set(value) {
+            field = value
+            if (value != null) {
+                vpnStartWaitNotice.over()
+            }
+        }
 
     // FIXME remove these bools and just query the device directly
 //    private var provideEnabled: Boolean = false
@@ -699,6 +706,16 @@ class MainApplication : Application(), Configuration.Provider {
 
     /** The user closed that notice. */
     fun vpnBlockedNoticeClosed() = vpnConsentRequests.blockedNoticeClosed()
+
+    // the user's VPN waits for them to open the app: one notification says so
+    // (checkVpnStartWait), shown and withdrawn in order on the system-call queue
+    private val vpnStartWaitNotice = VpnStartWaitNotice(
+        show = {
+            Log.i(TAG, "the VPN start waits for the app to be opened")
+            systemCallQueue.submit({ VpnStartWaitNotification.show(this) }) {}
+        },
+        withdraw = { systemCallQueue.submit({ VpnStartWaitNotification.withdraw(this) }) {} },
+    )
 
     // Android's VPN connection request while it is up: a main screen shows
     // one at a time (askVpnConsent), whichever start asked for it
@@ -4041,6 +4058,9 @@ class MainApplication : Application(), Configuration.Provider {
                     }
                     vpnRequestStart = true
                     vpnRequestStartListener?.invoke()
+                    // no main screen to show the request: the start waits for
+                    // one, unless what asked for it opens the app now (the tile)
+                    mainHandler.postDelayed({ checkVpnStartWait() }, VPN_START_WAIT_CHECK_DELAY_MILLIS)
                 }
                 VpnServiceLaunchDecision.START_FOREGROUND -> {
                     // Every live VPN is an FGS on API 26+. POST_NOTIFICATIONS
@@ -4243,6 +4263,7 @@ class MainApplication : Application(), Configuration.Provider {
                     foregroundActivityAvailable = retryListener != null,
                 )
             ) {
+                checkVpnStartWait()
                 return@Runnable
             }
             Log.i(TAG, "Retrying VPN foreground service after failure delayMillis=$delayMillis")
@@ -4255,6 +4276,27 @@ class MainApplication : Application(), Configuration.Provider {
         }
         vpnStartRetryRunnable = retry
         mainHandler.postDelayed(retry, delayMillis)
+    }
+
+    /**
+     * A start did not happen, or its retry found no main screen: tells the
+     * user when their VPN now waits for them to open the app
+     * (vpnStartWaitsForTheApp). Main thread.
+     */
+    private fun checkVpnStartWait() {
+        val current = device ?: return
+        vpnStartWaitNotice.check(
+            VpnStartWaitFacts(
+                retryRequested = vpnRequestStart,
+                connectRequested = connectCommands.connectRequested(
+                    com.bringyour.network.ui.connect.SdkConnectDevice(current),
+                ),
+                systemAlwaysOn = systemAlwaysOnVpn,
+                serviceActive = serviceActive,
+                startPending = vpnStartPending,
+                mainScreenStarted = vpnRequestStartListener != null,
+            )
+        )
     }
 
     private fun cancelVpnStartRetry() {
@@ -4341,6 +4383,7 @@ class MainApplication : Application(), Configuration.Provider {
         cancelVpnStartAdoptionWatchdog()
         cancelVpnStartRetry()
         vpnStartPending = false
+        vpnStartWaitNotice.over()
     }
 
     /**
@@ -4366,6 +4409,7 @@ class MainApplication : Application(), Configuration.Provider {
         } else {
             cancelVpnStartRetry()
         }
+        checkVpnStartWait()
     }
 
     /**
@@ -5173,6 +5217,7 @@ class MainApplication : Application(), Configuration.Provider {
         vpnStartPreparePending = false
         vpnRequestStart = false
         vpnStartPending = false
+        vpnStartWaitNotice.over()
 
         if (serviceActive && systemAlwaysOnVpn) {
             val activeService = service?.get()
