@@ -23,6 +23,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.mailChangeRefusal
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -148,7 +149,7 @@ internal fun CleanupFrame(
         failed = stringResource(R.string.load_failed),
     )
     val shows = ui != null && read.shown.body == KitBody.Content
-    val said = ui?.let { taskWords(it.task, R.string.burner_group_write_unknown) { R.string.burner_unavailable } }
+    val said = ui?.let { taskWords(it.task, R.string.burner_group_write_unknown, ::mailChangeRefusal) }
     val card = ui?.cards?.getOrNull(ui.index)
     val history = stringResource(R.string.burner_cleanup_history)
     KitScreen(

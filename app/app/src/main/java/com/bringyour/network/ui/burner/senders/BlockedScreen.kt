@@ -20,6 +20,7 @@ import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.LinkSheet
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.mailChangeRefusal
 import com.bringyour.network.ui.burner.rules.mailRuleName
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
@@ -175,7 +176,7 @@ private fun BlockedLine(row: BlockedRow, onOpen: () -> Unit) {
             stringResource(stateWord(row.state)),
             mailRuleName(row.ruleId)?.let { stringResource(R.string.burner_rule_by, stringResource(it)) },
             if (row.failureId.isEmpty()) null else stringResource(failureWord(row.failureId)),
-            taskWords(row.task, R.string.burner_group_write_unknown) { R.string.burner_unavailable },
+            taskWords(row.task, R.string.burner_group_write_unknown, ::mailChangeRefusal),
         ),
         end = if (row.task.running) KitEnd.Busy(row.name) else KitEnd.Go(),
         onClick = onOpen,

@@ -19,6 +19,7 @@ import com.bringyour.network.ui.burner.SecretField
 import com.bringyour.network.ui.burner.SecretText
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.addressRefusal
+import com.bringyour.network.ui.burner.mailChangeRefusal
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -194,7 +195,7 @@ private fun Created(created: CreatedCategory, actions: NewCategoryActions) {
             }
         }
         if (created.loginMissing) KitNote(stringResource(R.string.burner_category_partial))
-        Said(taskWords(created.passwordTask, R.string.burner_category_write_unknown) { R.string.burner_unavailable })
+        Said(taskWords(created.passwordTask, R.string.burner_category_write_unknown, ::mailChangeRefusal))
     }
 }
 

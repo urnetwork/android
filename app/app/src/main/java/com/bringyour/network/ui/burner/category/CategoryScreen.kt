@@ -24,6 +24,7 @@ import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.count
 import com.bringyour.network.ui.burner.mail.MailRowItem
 import com.bringyour.network.ui.burner.mail.rememberDays
+import com.bringyour.network.ui.burner.mailChangeRefusal
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.burner.unreadText
 import com.bringyour.network.ui.kit.KitAction
@@ -312,7 +313,7 @@ internal fun CategoryFrame(
     val shows = ui != null && read.shown.body == KitBody.Content
     val manages = shows && ui.canManage && ui.state != Sdk.SidecarMailCategoryBurned
     val paused = ui?.state == Sdk.SidecarMailCategoryPaused
-    val said = ui?.let { taskWords(it.task, R.string.burner_category_write_unknown) { R.string.burner_unavailable } }
+    val said = ui?.let { taskWords(it.task, R.string.burner_category_write_unknown, ::mailChangeRefusal) }
     KitScreen(
         title = ui?.name.orEmpty().ifEmpty { stringResource(if (uncategorized) R.string.burner_logins else R.string.burner_category) },
         onBack = onBack,
@@ -338,7 +339,7 @@ internal fun CategoryFrame(
         val backBurned = stringResource(R.string.burner_login_back_burned).takeIf {
             ui?.logins.orEmpty().any { it.key == returned && it.state == Sdk.SidecarMailLoginArchived }
         }
-        val notPutBack = ui?.let { taskWords(it.trashTask, R.string.burner_category_write_unknown) { R.string.burner_unavailable } }
+        val notPutBack = ui?.let { taskWords(it.trashTask, R.string.burner_category_write_unknown, ::mailChangeRefusal) }
         KitColumn {
             if (said != null) note(said, key = "said")
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
