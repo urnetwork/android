@@ -187,6 +187,7 @@ internal class TeamSignIn(
         calls = opened
         key = server.key
         openedId = 0
+        keptSinceMillis = nowMillis()
         opened.listen { post { if (calls === opened) changed(opened, server.name) } }
         store.load()?.let { kept ->
             if (kept.server == server.name && nowMillis() - kept.savedAtMillis in 0..KEPT_MILLIS) {
