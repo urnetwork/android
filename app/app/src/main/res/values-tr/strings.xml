@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Son bir gün içinde kontrol edilmiş ev internet bağlantıları. Barındırılan proxy\'lerle aynı kural.</string>
     <string name="advanced_residential_requires_pro">“Yalnızca ev bağlantısı çıkışları” Pro\'ya dahildir.</string>
     <string name="advanced_speed">Hız</string>
+    <string name="advanced_speed_at_least">%1$d Mbps veya daha fazla</string>
     <string name="advanced_speed_check">Hız kontrolü</string>
     <string name="advanced_speed_check_note">Bağlı her sağlayıcı üzerinden gecikmeyi ve hızı ölçün, ardından yavaş olanları çıkarın.</string>
     <string name="advanced_speed_connect_first">Sağlayıcılarınızı test etmek için bağlanın.</string>

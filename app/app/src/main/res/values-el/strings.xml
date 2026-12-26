@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Οικιακές συνδέσεις στο διαδίκτυο, ελεγμένες την τελευταία ημέρα. Ίδιος κανόνας με τους φιλοξενούμενους διακομιστές μεσολάβησης.</string>
     <string name="advanced_residential_requires_pro">Το «Μόνο οικιακές έξοδοι» είναι μέρος του Pro.</string>
     <string name="advanced_speed">Ταχύτητα</string>
+    <string name="advanced_speed_at_least">%1$d Mbps ή περισσότερα</string>
     <string name="advanced_speed_check">Έλεγχος ταχύτητας</string>
     <string name="advanced_speed_check_note">Μετρήστε την καθυστέρηση και την ταχύτητα μέσω κάθε συνδεδεμένου παρόχου και, στη συνέχεια, αφαιρέστε τους αργούς.</string>
     <string name="advanced_speed_connect_first">Συνδεθείτε για να δοκιμάσετε τους παρόχους σας.</string>

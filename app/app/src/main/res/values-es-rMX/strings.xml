@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Conexiones domésticas a internet, verificadas en el último día. La misma regla que en los proxies alojados.</string>
     <string name="advanced_residential_requires_pro">\"Solo salidas residenciales\" es parte de Pro.</string>
     <string name="advanced_speed">Velocidad</string>
+    <string name="advanced_speed_at_least">%1$d Mbps o más</string>
     <string name="advanced_speed_check">Verificación de velocidad</string>
     <string name="advanced_speed_check_note">Mide la latencia y la velocidad a través de cada proveedor conectado y luego quita los lentos.</string>
     <string name="advanced_speed_connect_first">Conéctate para probar tus proveedores.</string>

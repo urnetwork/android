@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">家庭宽带连接，已在过去一天内验证。规则与托管代理相同。</string>
     <string name="advanced_residential_requires_pro">“仅限住宅出口”属于 Pro 功能。</string>
     <string name="advanced_speed">速度</string>
+    <string name="advanced_speed_at_least">%1$d Mbps 或更高</string>
     <string name="advanced_speed_check">速度检查</string>
     <string name="advanced_speed_check_note">通过每个已连接的提供商测量延迟和速度，然后移除较慢的提供商。</string>
     <string name="advanced_speed_connect_first">连接后即可测试你的提供商。</string>

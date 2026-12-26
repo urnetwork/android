@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Internetanschlüsse von Privathaushalten, innerhalb des letzten Tages geprüft. Gleiche Regel wie bei gehosteten Proxys.</string>
     <string name="advanced_residential_requires_pro">„Nur Exits an Privatanschlüssen“ ist Teil von Pro.</string>
     <string name="advanced_speed">Geschwindigkeit</string>
+    <string name="advanced_speed_at_least">%1$d Mbit/s oder mehr</string>
     <string name="advanced_speed_check">Geschwindigkeitsprüfung</string>
     <string name="advanced_speed_check_note">Miss Latenz und Geschwindigkeit über jeden verbundenen Anbieter und entferne dann die langsamen.</string>
     <string name="advanced_speed_connect_first">Verbinde dich, um deine Anbieter zu testen.</string>
