@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">De opslag van je netwerk staat erop. Verplaats die eerst.</string>
     <string name="cloud_error_no_browser">Inloggen vereist een browser en dit apparaat heeft er geen.</string>
     <string name="cloud_error_not_offered">Dit wordt daar niet aangeboden voor je netwerk.</string>
+    <string name="cloud_error_other_account">Met deze login kun je niet bij het project of account waarin deze machine staat. Er is niets gewijzigd. Log in bij het project of account waarin hij is gemaakt.</string>
     <string name="cloud_error_revoke_first">Trek dit apparaat in bij Apparaten voordat je het verwijdert.</string>
     <string name="cloud_error_sign_in">Dit apparaat is niet ingelogd om de machine te beheren.</string>
     <string name="cloud_google_asks">Google vraagt of deze app je Google Cloud mag beheren. De app gebruikt dat alleen op dit apparaat, alleen tot de installatie klaar is, en bewaart er niets van. Daarna heeft de app alleen een beperkte sleutel om te starten, te stoppen, te vergroten of verkleinen of te verwijderen wat ze heeft ingesteld.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">Gestopt door %1$s: %2$s</string>
     <string name="cloud_store_line">De opslag verhuist daarheen van dit apparaat.</string>
     <string name="cloud_store_switch">De opslag van je netwerk bewaren</string>
-    <string name="cloud_unfinished_line">Hij kan niet worden voltooid. Tot je hem verwijdert, kan hij geld kosten in je %1$s-account.</string>
+    <string name="cloud_unfinished_line">Het instellen is niet voltooid. Tot je hem verwijdert, kan hij geld kosten in je %1$s-account.</string>
     <string name="cloud_unfinished_signin">Log in bij %1$s om hem helemaal te verwijderen.</string>
-    <string name="cloud_unfinished_title">Er is een onvoltooide enclave over</string>
+    <string name="cloud_unfinished_title">Er is een onvoltooide machine over</string>
     <string name="cloud_waits_approval">De machine wacht op je goedkeuring.</string>
     <string name="cloud_waits_console">Wachten op je stack</string>
     <string name="cloud_waits_console_line">Keur hem goed in de AWS-console. Open daarna Return to the app in de uitvoer.</string>

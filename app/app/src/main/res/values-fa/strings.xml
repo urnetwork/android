@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">فضای ذخیره شبکه شما روی آن است. ابتدا آن را منتقل کنید.</string>
     <string name="cloud_error_no_browser">ورود به مرورگر نیاز دارد و این دستگاه مرورگری ندارد.</string>
     <string name="cloud_error_not_offered">این مورد آنجا برای شبکه شما ارائه نمی‌شود.</string>
+    <string name="cloud_error_other_account">این ورود به پروژه یا حسابی که این ماشین در آن است دسترسی ندارد. چیزی تغییر نکرد. به همان جایی وارد شوید که ماشین در آن ساخته شده است.</string>
     <string name="cloud_error_revoke_first">پیش از حذف، این دستگاه را در «دستگاه‌ها» لغو کنید.</string>
     <string name="cloud_error_sign_in">این دستگاه برای مدیریت آن وارد نشده است.</string>
     <string name="cloud_google_asks">Google از شما می‌خواهد به این برنامه اجازه دهید Google Cloud شما را مدیریت کند. برنامه از آن فقط روی این دستگاه و فقط تا پایان راه‌اندازی استفاده می‌کند و چیزی از آن نگه نمی‌دارد. پس از آن برنامه فقط کلیدی محدود برای شروع، توقف، تغییر اندازه یا حذف آنچه راه‌اندازی کرده دارد.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s آن را متوقف کرد: %2$s</string>
     <string name="cloud_store_line">فضای ذخیره از این دستگاه به آنجا منتقل می‌شود.</string>
     <string name="cloud_store_switch">نگهداری فضای ذخیره شبکه شما</string>
-    <string name="cloud_unfinished_line">نمی‌توان آن را تمام کرد. تا وقتی حذفش نکنید، ممکن است در حساب %1$s شما هزینه داشته باشد.</string>
+    <string name="cloud_unfinished_line">راه‌اندازی آن تمام نشد. تا وقتی حذفش نکنید، ممکن است در حساب %1$s شما هزینه داشته باشد.</string>
     <string name="cloud_unfinished_signin">برای حذف کامل آن، وارد %1$s شوید.</string>
-    <string name="cloud_unfinished_title">یک محفظهٔ ناتمام باقی مانده است</string>
+    <string name="cloud_unfinished_title">یک ماشین ناتمام باقی مانده است</string>
     <string name="cloud_waits_approval">ماشین منتظر تأیید شماست.</string>
     <string name="cloud_waits_console">در انتظار استک شما</string>
     <string name="cloud_waits_console_line">آن را در کنسول AWS تأیید کنید. پس از پایان، Return to the app را در خروجی‌های آن باز کنید.</string>

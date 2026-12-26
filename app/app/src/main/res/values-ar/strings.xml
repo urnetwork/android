@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">يوجد تخزين شبكتك على هذا الجهاز. انقله أولًا.</string>
     <string name="cloud_error_no_browser">يحتاج تسجيل الدخول إلى متصفح، ولا يوجد متصفح على هذا الجهاز.</string>
     <string name="cloud_error_not_offered">هذا غير متاح هناك لشبكتك.</string>
+    <string name="cloud_error_other_account">لا يصل تسجيل الدخول هذا إلى المشروع أو الحساب الذي يوجد فيه هذا الجهاز. لم يتغيّر شيء. سجّل الدخول إلى المشروع أو الحساب الذي أُنشئ فيه.</string>
     <string name="cloud_error_revoke_first">ألغِ وصول هذا الجهاز في «الأجهزة» قبل حذفه.</string>
     <string name="cloud_error_sign_in">هذا الجهاز غير مسجّل الدخول لإدارته.</string>
     <string name="cloud_google_asks">سيطلب منك Google السماح لهذا التطبيق بإدارة Google Cloud الخاص بك. يستخدم التطبيق ذلك على هذا الجهاز فقط، وحتى انتهاء الإعداد فقط، ولا يحتفظ بأي شيء منه. بعد ذلك لا يحتفظ التطبيق إلا بمفتاح محدود لتشغيل ما أعدّه أو إيقافه أو تغيير حجمه أو حذفه.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">أوقفه %1$s: %2$s</string>
     <string name="cloud_store_line">يُنقل التخزين من هذا الجهاز إليه.</string>
     <string name="cloud_store_switch">الاحتفاظ بتخزين شبكتك</string>
-    <string name="cloud_unfinished_line">لا يمكن إكماله. وقد يكلّفك مالًا في حسابك لدى %1$s إلى أن تحذفه.</string>
+    <string name="cloud_unfinished_line">لم يكتمل إعداده. وقد يكلّفك مالًا في حسابك لدى %1$s إلى أن تحذفه.</string>
     <string name="cloud_unfinished_signin">سجّل الدخول إلى %1$s لحذفه بالكامل.</string>
-    <string name="cloud_unfinished_title">بقيت بيئة معزولة غير مكتملة</string>
+    <string name="cloud_unfinished_title">بقي جهاز غير مكتمل</string>
     <string name="cloud_waits_approval">الجهاز ينتظر موافقتك.</string>
     <string name="cloud_waits_console">في انتظار مكدّسك</string>
     <string name="cloud_waits_console_line">وافق عليه في وحدة تحكم AWS. عند انتهائه، افتح Return to the app في مخرجاته.</string>

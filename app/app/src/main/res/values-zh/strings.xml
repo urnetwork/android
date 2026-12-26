@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">你网络的存储在这台机器上。请先移动存储。</string>
     <string name="cloud_error_no_browser">登录需要浏览器，而此设备没有浏览器。</string>
     <string name="cloud_error_not_offered">该处不向你的网络提供此项。</string>
+    <string name="cloud_error_other_account">此次登录无法访问这台机器所在的项目或账户。未做任何更改。请登录创建它时所用的项目或账户。</string>
     <string name="cloud_error_revoke_first">删除前，请先在“设备”中撤销此设备。</string>
     <string name="cloud_error_sign_in">此设备尚未登录，无法管理它。</string>
     <string name="cloud_google_asks">Google 会请求允许此应用管理你的 Google Cloud。应用仅在此设备上、仅在设置结束前使用该权限，且不会保留。之后，应用只持有一个受限密钥，用于启动、停止、调整大小或删除其设置的内容。</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s 已将其停止：%2$s</string>
     <string name="cloud_store_line">存储会从此设备移到那里。</string>
     <string name="cloud_store_switch">存放你网络的存储</string>
-    <string name="cloud_unfinished_line">它无法完成。在你删除之前，它可能会在你的 %1$s 账户中产生费用。</string>
+    <string name="cloud_unfinished_line">它的设置没有完成。在你删除之前，它可能会在你的 %1$s 账户中产生费用。</string>
     <string name="cloud_unfinished_signin">登录 %1$s 以将其全部删除。</string>
-    <string name="cloud_unfinished_title">还留有一个未完成的飞地</string>
+    <string name="cloud_unfinished_title">还留有一台未完成的机器</string>
     <string name="cloud_waits_approval">机器正在等待你的批准。</string>
     <string name="cloud_waits_console">正在等待你的堆栈</string>
     <string name="cloud_waits_console_line">在 AWS 控制台中批准它。完成后，打开其输出中的 Return to the app。</string>

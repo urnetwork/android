@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">El almacenamiento de tu red está en ella. Muévelo primero.</string>
     <string name="cloud_error_no_browser">Para iniciar sesión hace falta un navegador, y este dispositivo no tiene ninguno.</string>
     <string name="cloud_error_not_offered">Esto no se ofrece ahí para tu red.</string>
+    <string name="cloud_error_other_account">Ese inicio de sesión no llega al proyecto o la cuenta donde está esta máquina. No se cambió nada. Inicia sesión en donde se creó.</string>
     <string name="cloud_error_revoke_first">Revoca este dispositivo en Dispositivos antes de eliminarlo.</string>
     <string name="cloud_error_sign_in">Este dispositivo no ha iniciado sesión para gestionarla.</string>
     <string name="cloud_google_asks">Google te pedirá permitir que esta app gestione tu Google Cloud. Lo usa solo en este dispositivo, solo hasta que termine la configuración, y no guarda nada. Después, la app conserva solo una clave limitada para iniciar, detener, cambiar de tamaño o eliminar lo que configuró.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s la detuvo: %2$s</string>
     <string name="cloud_store_line">El almacenamiento se mueve allí desde este dispositivo.</string>
     <string name="cloud_store_switch">Guardar el almacenamiento de tu red</string>
-    <string name="cloud_unfinished_line">No se puede terminar. Puede costar dinero en tu cuenta de %1$s hasta que lo elimines.</string>
+    <string name="cloud_unfinished_line">Su configuración no terminó. Puede costar dinero en tu cuenta de %1$s hasta que la elimines.</string>
     <string name="cloud_unfinished_signin">Inicia sesión en %1$s para eliminarlo por completo.</string>
-    <string name="cloud_unfinished_title">Queda un enclave sin terminar</string>
+    <string name="cloud_unfinished_title">Queda una máquina sin terminar</string>
     <string name="cloud_waits_approval">La máquina espera tu aprobación.</string>
     <string name="cloud_waits_console">Esperando tu pila</string>
     <string name="cloud_waits_console_line">Apruébala en la consola de AWS. Cuando termine, abre Return to the app en sus salidas.</string>

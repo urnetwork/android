@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">На ней находится хранилище вашей сети. Сначала перенесите его.</string>
     <string name="cloud_error_no_browser">Для входа нужен браузер, а на этом устройстве его нет.</string>
     <string name="cloud_error_not_offered">Там это не предлагается для вашей сети.</string>
+    <string name="cloud_error_other_account">Этот вход не даёт доступа к проекту или аккаунту, в котором находится машина. Ничего не изменено. Войдите туда, где она была создана.</string>
     <string name="cloud_error_revoke_first">Перед удалением отзовите это устройство в разделе «Устройства».</string>
     <string name="cloud_error_sign_in">На этом устройстве не выполнен вход для управления ею.</string>
     <string name="cloud_google_asks">Google попросит разрешить этому приложению управлять вашим Google Cloud. Оно использует это только на этом устройстве, только до конца настройки, и ничего не сохраняет. После этого у приложения остаётся лишь ограниченный ключ, чтобы запускать, останавливать, менять размер или удалять то, что оно настроило.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s остановил её: %2$s</string>
     <string name="cloud_store_line">Хранилище переносится туда с этого устройства.</string>
     <string name="cloud_store_switch">Хранить хранилище вашей сети</string>
-    <string name="cloud_unfinished_line">Его нельзя завершить. Пока вы его не удалите, он может стоить денег в вашем аккаунте %1$s.</string>
+    <string name="cloud_unfinished_line">Её настройка не завершилась. Пока вы её не удалите, она может стоить денег в вашем аккаунте %1$s.</string>
     <string name="cloud_unfinished_signin">Войдите в %1$s, чтобы удалить его полностью.</string>
-    <string name="cloud_unfinished_title">Остался незавершённый анклав</string>
+    <string name="cloud_unfinished_title">Осталась незавершённая машина</string>
     <string name="cloud_waits_approval">Машина ждёт вашего одобрения.</string>
     <string name="cloud_waits_console">Ожидание вашего стека</string>
     <string name="cloud_waits_console_line">Подтвердите его в консоли AWS. Когда он завершится, откройте Return to the app в его выходных данных.</string>

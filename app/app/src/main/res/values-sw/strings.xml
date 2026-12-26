@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Hifadhi ya mtandao wako iko juu yake. Ihamishe kwanza.</string>
     <string name="cloud_error_no_browser">Kuingia kunahitaji kivinjari, na kifaa hiki hakina.</string>
     <string name="cloud_error_not_offered">Hii haitolewi huko kwa mtandao wako.</string>
+    <string name="cloud_error_other_account">Uingiaji huo haufikii mradi au akaunti ambamo mashine hii ipo. Hakuna kilichobadilishwa. Ingia pale ilipoundwa.</string>
     <string name="cloud_error_revoke_first">Batilisha kifaa hiki kwenye Vifaa kabla ya kukifuta.</string>
     <string name="cloud_error_sign_in">Kifaa hiki hakijaingia ili kuisimamia.</string>
     <string name="cloud_google_asks">Google itaomba kuruhusu programu hii kusimamia Google Cloud yako. Programu hutumia ruhusa hiyo kwenye kifaa hiki pekee, hadi usanidi uishe tu, na haihifadhi chochote. Baada ya hapo programu inabaki na ufunguo finyu wa kuanzisha, kusimamisha, kubadilisha ukubwa au kufuta ilichosanidi pekee.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s iliisimamisha: %2$s</string>
     <string name="cloud_store_line">Hifadhi huhamia huko kutoka kifaa hiki.</string>
     <string name="cloud_store_switch">Shikilia hifadhi ya mtandao wako</string>
-    <string name="cloud_unfinished_line">Haiwezi kukamilishwa. Inaweza kugharimu pesa kwenye akaunti yako ya %1$s hadi uifute.</string>
+    <string name="cloud_unfinished_line">Usanidi wake haukukamilika. Inaweza kugharimu pesa kwenye akaunti yako ya %1$s hadi uifute.</string>
     <string name="cloud_unfinished_signin">Ingia kwenye %1$s ili uifute yote.</string>
-    <string name="cloud_unfinished_title">Enclave ambayo haijakamilika imebaki</string>
+    <string name="cloud_unfinished_title">Mashine ambayo haijakamilika imebaki</string>
     <string name="cloud_waits_approval">Mashine inasubiri idhini yako.</string>
     <string name="cloud_waits_console">Inasubiri stack yako</string>
     <string name="cloud_waits_console_line">Iidhinishe kwenye konsoli ya AWS. Ikikamilika, fungua Return to the app kwenye matokeo yake.</string>

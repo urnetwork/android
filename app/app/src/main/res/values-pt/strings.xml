@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">O armazenamento da sua rede está nela. Mova-o primeiro.</string>
     <string name="cloud_error_no_browser">Para iniciar sessão é preciso um navegador e este dispositivo não tem nenhum.</string>
     <string name="cloud_error_not_offered">Isto não é disponibilizado aí para a sua rede.</string>
+    <string name="cloud_error_other_account">Esse início de sessão não chega ao projeto ou à conta onde está esta máquina. Nada foi alterado. Inicie sessão onde ela foi criada.</string>
     <string name="cloud_error_revoke_first">Revogue este dispositivo em Dispositivos antes de o eliminar.</string>
     <string name="cloud_error_sign_in">Este dispositivo não tem sessão iniciada para a gerir.</string>
     <string name="cloud_google_asks">A Google vai pedir para permitir que esta app faça a gestão do seu Google Cloud. A app usa essa permissão só neste dispositivo, só até a configuração terminar, e não guarda nada. Depois, a app mantém apenas uma chave limitada para iniciar, parar, redimensionar ou eliminar o que configurou.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s parou-a: %2$s</string>
     <string name="cloud_store_line">O armazenamento é movido para lá a partir deste dispositivo.</string>
     <string name="cloud_store_switch">Guardar o armazenamento da sua rede</string>
-    <string name="cloud_unfinished_line">Não pode ser terminado. Pode custar dinheiro na sua conta %1$s até o eliminar.</string>
+    <string name="cloud_unfinished_line">A configuração dela não terminou. Pode custar dinheiro na sua conta %1$s até a eliminar.</string>
     <string name="cloud_unfinished_signin">Inicie sessão em %1$s para o eliminar por completo.</string>
-    <string name="cloud_unfinished_title">Ficou um enclave por terminar</string>
+    <string name="cloud_unfinished_title">Ficou uma máquina por terminar</string>
     <string name="cloud_waits_approval">A máquina aguarda a sua aprovação.</string>
     <string name="cloud_waits_console">A aguardar a sua pilha</string>
     <string name="cloud_waits_console_line">Aprove-a na consola da AWS. Quando terminar, abra Return to the app nas saídas.</string>

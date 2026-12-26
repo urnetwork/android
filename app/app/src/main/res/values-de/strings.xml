@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Darauf liegt der Speicher deines Netzwerks. Verschiebe ihn zuerst.</string>
     <string name="cloud_error_no_browser">Für die Anmeldung wird ein Browser benötigt, und dieses Gerät hat keinen.</string>
     <string name="cloud_error_not_offered">Das wird dort für dein Netzwerk nicht angeboten.</string>
+    <string name="cloud_error_other_account">Diese Anmeldung reicht nicht an das Projekt oder Konto, in dem die Maschine ist. Es wurde nichts geändert. Melde dich bei dem an, in dem sie erstellt wurde.</string>
     <string name="cloud_error_revoke_first">Widerrufe dieses Gerät unter „Geräte“, bevor du es löschst.</string>
     <string name="cloud_error_sign_in">Dieses Gerät ist nicht angemeldet, um sie zu verwalten.</string>
     <string name="cloud_google_asks">Google fragt, ob diese App deine Google Cloud verwalten darf. Sie nutzt das nur auf diesem Gerät, nur bis die Einrichtung endet, und behält nichts davon. Danach hat die App nur einen eng begrenzten Schlüssel, um das Eingerichtete zu starten, zu stoppen, in der Größe zu ändern oder zu löschen.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">Von %1$s gestoppt: %2$s</string>
     <string name="cloud_store_line">Der Speicher zieht von diesem Gerät dorthin um.</string>
     <string name="cloud_store_switch">Speicher deines Netzwerks aufnehmen</string>
-    <string name="cloud_unfinished_line">Sie lässt sich nicht fertigstellen. Bis du sie löschst, kann sie in deinem %1$s-Konto Geld kosten.</string>
+    <string name="cloud_unfinished_line">Ihre Einrichtung wurde nicht fertig. Bis du sie löschst, kann sie in deinem %1$s-Konto Geld kosten.</string>
     <string name="cloud_unfinished_signin">Melde dich bei %1$s an, um sie ganz zu löschen.</string>
-    <string name="cloud_unfinished_title">Eine unfertige Enklave ist übrig</string>
+    <string name="cloud_unfinished_title">Eine unfertige Maschine ist übrig</string>
     <string name="cloud_waits_approval">Die Maschine wartet auf deine Genehmigung.</string>
     <string name="cloud_waits_console">Warten auf deinen Stack</string>
     <string name="cloud_waits_console_line">Bestätige ihn in der AWS-Konsole. Wenn er fertig ist, öffne in seinen Ausgaben „Return to the app“.</string>

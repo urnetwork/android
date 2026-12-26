@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Σε αυτό βρίσκεται ο αποθηκευτικός χώρος του δικτύου σας. Μετακινήστε τον πρώτα.</string>
     <string name="cloud_error_no_browser">Η σύνδεση χρειάζεται πρόγραμμα περιήγησης και αυτή η συσκευή δεν έχει.</string>
     <string name="cloud_error_not_offered">Αυτό δεν προσφέρεται εκεί για το δίκτυό σας.</string>
+    <string name="cloud_error_other_account">Αυτή η σύνδεση δεν φτάνει στο έργο ή στον λογαριασμό όπου βρίσκεται το μηχάνημα. Δεν άλλαξε τίποτα. Συνδεθείτε σε εκείνον όπου δημιουργήθηκε.</string>
     <string name="cloud_error_revoke_first">Ανακαλέστε αυτή τη συσκευή στις Συσκευές πριν τη διαγράψετε.</string>
     <string name="cloud_error_sign_in">Αυτή η συσκευή δεν έχει συνδεθεί για να το διαχειρίζεται.</string>
     <string name="cloud_google_asks">Η Google θα ζητήσει να επιτρέψετε σε αυτή την εφαρμογή να διαχειρίζεται το Google Cloud σας. Το χρησιμοποιεί μόνο σε αυτή τη συσκευή, μόνο μέχρι να τελειώσει η ρύθμιση, και δεν κρατά τίποτα από αυτό. Μετά η εφαρμογή έχει μόνο ένα περιορισμένο κλειδί για εκκίνηση, διακοπή, αλλαγή μεγέθους ή διαγραφή όσων ρύθμισε.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">Διακόπηκε από το %1$s: %2$s</string>
     <string name="cloud_store_line">Ο αποθηκευτικός χώρος μετακινείται εκεί από αυτή τη συσκευή.</string>
     <string name="cloud_store_switch">Φιλοξενία του αποθηκευτικού χώρου του δικτύου σας</string>
-    <string name="cloud_unfinished_line">Δεν μπορεί να ολοκληρωθεί. Μπορεί να χρεώνεται στον λογαριασμό σας στο %1$s μέχρι να τον διαγράψετε.</string>
+    <string name="cloud_unfinished_line">Η ρύθμισή του δεν ολοκληρώθηκε. Μπορεί να χρεώνεται στον λογαριασμό σας στο %1$s μέχρι να το διαγράψετε.</string>
     <string name="cloud_unfinished_signin">Συνδεθείτε στο %1$s για να διαγραφεί ολόκληρος.</string>
-    <string name="cloud_unfinished_title">Έχει μείνει ένας ημιτελής θύλακας</string>
+    <string name="cloud_unfinished_title">Έχει μείνει ένα ημιτελές μηχάνημα</string>
     <string name="cloud_waits_approval">Το μηχάνημα περιμένει την έγκρισή σας.</string>
     <string name="cloud_waits_console">Αναμονή για το stack σας</string>
     <string name="cloud_waits_console_line">Εγκρίνετέ το στην κονσόλα AWS. Όταν ολοκληρωθεί, ανοίξτε το Return to the app στα Outputs του.</string>
