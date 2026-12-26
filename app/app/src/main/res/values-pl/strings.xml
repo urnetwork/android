@@ -145,6 +145,7 @@
     <string name="available_data_key">Dostępne</string>
     <string name="average_reliability">Średnia niezawodność</string>
     <string name="back">Wstecz</string>
+    <string name="background_restricted">Android jest ustawiony tak, że ogranicza URnetwork w tle, więc VPN może się zatrzymać, gdy opuścisz aplikację. Aby to zmienić, otwórz ustawienia aplikacji, dotknij opcji „Bateria”, a potem zezwól na użycie w tle lub wybierz „Z optymalizacją”.</string>
     <string name="balance">Saldo</string>
     <string name="balance_code">Kod salda</string>
     <string name="balance_code_already_redeemed_message">Ten kod salda został już wykorzystany. Jeśli wykorzystano go wcześniej, dane są już na twoim saldzie.</string>
@@ -1947,6 +1948,8 @@
     <string name="vless_user_id">Identyfikator użytkownika (UUID)</string>
     <string name="vpn_blocked_by_android">Android nie pozwolił URnetwork uruchomić VPN. Jeśli inna aplikacja VPN ma włączoną opcję „Zawsze włączona sieć VPN”, wyłącz ją w ustawieniach VPN i połącz się ponownie. Na urządzeniu służbowym lub szkolnym administrator może nie zezwalać na VPN.</string>
     <string name="vpn_notification_protected">Chronione · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN zatrzymał się lub nie mógł uruchomić się w tle. Otwórz URnetwork, aby połączyć się ponownie.</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork nie jest połączony</string>
     <string name="vpn_tunnel_keeps_stopping">VPN zatrzymuje się przy każdym uruchomieniu. URnetwork będzie próbować dalej, rzadziej.</string>
     <string name="wait_for_refresh">Poczekaj na odnowienie</string>
     <string name="waiting_for_this_exit_through_extender">Oczekiwanie na to wyjście przez extender %1$s.</string>

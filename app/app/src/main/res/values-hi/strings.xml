@@ -145,6 +145,7 @@
     <string name="available_data_key">उपलब्ध</string>
     <string name="average_reliability">औसत विश्वसनीयता</string>
     <string name="back">वापस</string>
+    <string name="background_restricted">Android को इस तरह सेट किया गया है कि वह बैकग्राउंड में URnetwork पर रोक लगाता है, इसलिए ऐप से बाहर जाने पर VPN रुक सकता है। इसे बदलने के लिए, ऐप की सेटिंग खोलें, “बैटरी” पर टैप करें, फिर बैकग्राउंड में इस्तेमाल करने की अनुमति दें या “ऑप्टिमाइज़ किया गया” चुनें।</string>
     <string name="balance">शेष</string>
     <string name="balance_code">बैलेंस कोड</string>
     <string name="balance_code_already_redeemed_message">यह बैलेंस कोड पहले ही रिडीम हो चुका है। अगर आपने इसे पहले रिडीम किया था, तो डेटा पहले से आपके बैलेंस में है।</string>
@@ -1947,6 +1948,8 @@
     <string name="vless_user_id">यूज़र आईडी (UUID)</string>
     <string name="vpn_blocked_by_android">Android ने URnetwork को अपना VPN शुरू नहीं करने दिया। अगर किसी दूसरे VPN ऐप के लिए “हमेशा चालू रहने वाला VPN” चालू है, तो उसे VPN सेटिंग में बंद करें और फिर से कनेक्ट करें। ऑफ़िस या स्कूल के डिवाइस पर हो सकता है कि एडमिन VPN की अनुमति न दे।</string>
     <string name="vpn_notification_protected">सुरक्षित · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN रुक गया या बैकग्राउंड में शुरू नहीं हो सका। फिर से कनेक्ट करने के लिए URnetwork खोलें।</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork कनेक्ट नहीं है</string>
     <string name="vpn_tunnel_keeps_stopping">VPN शुरू होते ही बार-बार रुक जाता है। URnetwork कोशिश करता रहेगा, पर कम बार।</string>
     <string name="wait_for_refresh">रीफ़्रेश की प्रतीक्षा करें</string>
     <string name="waiting_for_this_exit_through_extender">एक्सटेंडर %1$s के ज़रिए इस एग्ज़िट का इंतज़ार किया जा रहा है।</string>

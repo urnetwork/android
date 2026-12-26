@@ -145,6 +145,7 @@
     <string name="available_data_key">Inapatikana</string>
     <string name="average_reliability">Uaminifu wa wastani</string>
     <string name="back">Rudi</string>
+    <string name="background_restricted">Android imewekwa kuzuia matumizi ya URnetwork chinichini, kwa hivyo VPN inaweza kusimama unapoondoka kwenye programu. Ili kubadilisha hili, fungua mipangilio ya programu, gusa “Betri”, kisha uruhusu matumizi ya chinichini au uchague “Imeboreshwa”.</string>
     <string name="balance">Mizani</string>
     <string name="balance_code">Msimbo wa salio</string>
     <string name="balance_code_already_redeemed_message">Msimbo huu wa salio umeshakombolewa. Ikiwa uliukomboa awali, data tayari iko kwenye salio lako.</string>
@@ -1947,6 +1948,8 @@
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
     <string name="vpn_blocked_by_android">Android haikuruhusu URnetwork kuanzisha VPN yake. Ikiwa programu nyingine ya VPN imewekwa kuwa “VPN iliyowashwa kila mara”, izime katika mipangilio ya VPN, kisha uunganishe tena. Kwenye kifaa cha kazini au shuleni, huenda msimamizi haruhusu VPN.</string>
     <string name="vpn_notification_protected">Imelindwa · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN ilisimama au haikuweza kuanza chinichini. Fungua URnetwork ili uunganishe tena.</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork haijaunganishwa</string>
     <string name="vpn_tunnel_keeps_stopping">VPN inaendelea kusimama kila inapoanza. URnetwork itaendelea kujaribu, mara chache zaidi.</string>
     <string name="wait_for_refresh">Subiri usasishaji</string>
     <string name="waiting_for_this_exit_through_extender">Inasubiri njia hii ya kutoka kupitia kipanuzi %1$s.</string>

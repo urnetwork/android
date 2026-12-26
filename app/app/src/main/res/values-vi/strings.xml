@@ -145,6 +145,7 @@
     <string name="available_data_key">Khả dụng</string>
     <string name="average_reliability">Độ tin cậy trung bình</string>
     <string name="back">Quay lại</string>
+    <string name="background_restricted">Android đang được đặt để hạn chế URnetwork ở chế độ nền, nên VPN có thể dừng khi bạn rời ứng dụng. Để thay đổi, hãy mở cài đặt của ứng dụng, nhấn vào “Pin”, rồi cho phép sử dụng ở chế độ nền hoặc chọn “Tối ưu hoá”.</string>
     <string name="balance">Số dư</string>
     <string name="balance_code">Mã số dư</string>
     <string name="balance_code_already_redeemed_message">Mã số dư này đã được đổi. Nếu bạn đã đổi trước đó, dữ liệu đã có trong số dư của bạn.</string>
@@ -1947,6 +1948,8 @@
     <string name="vless_user_id">ID người dùng (UUID)</string>
     <string name="vpn_blocked_by_android">Android không cho URnetwork khởi động VPN. Nếu một ứng dụng VPN khác đang bật “VPN luôn bật”, hãy tắt tùy chọn đó trong cài đặt VPN rồi kết nối lại. Trên thiết bị của cơ quan hoặc trường học, quản trị viên có thể không cho phép VPN.</string>
     <string name="vpn_notification_protected">Được bảo vệ · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN đã dừng hoặc không thể khởi động ở chế độ nền. Hãy mở URnetwork để kết nối lại.</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork chưa kết nối</string>
     <string name="vpn_tunnel_keeps_stopping">VPN cứ dừng lại mỗi khi khởi động. URnetwork sẽ tiếp tục thử, thưa hơn.</string>
     <string name="wait_for_refresh">Chờ làm mới</string>
     <string name="waiting_for_this_exit_through_extender">Đang chờ điểm thoát này qua bộ mở rộng %1$s.</string>
