@@ -19,6 +19,10 @@ internal data class StorageUi(
     val where: StoragePlace? = null,
     // the plan isn't known yet, so nothing failed
     val whereNotKnown: Boolean = false,
+    // an Sdk.SidecarStorageApart*: why this phone goes on with a storage of its own beside its network's, "" where it doesn't
+    val apartId: String = "",
+    // an Sdk.SidecarStorageNotOpen*: why the storage that this phone is to hold isn't open, "" for none
+    val notOpenId: String = "",
     // this phone started over and goes on in the storage of the device that where names
     val joinedAfterStartOver: Boolean = false,
     val part: StoragePart? = null,
@@ -118,6 +122,8 @@ internal fun storageController(controller: SidecarStorageViewController) =
             canPair = snapshot.canPair,
             pairedCount = snapshot.pairedCount,
             whereNotKnown = snapshot.whereNotKnown,
+            apartId = snapshot.apartId,
+            notOpenId = snapshot.notOpenId,
             joinedAfterStartOver = snapshot.joinedAfterStartOver,
             canChooseIndexer = snapshot.canChooseIndexer,
             canMoveToHosted = snapshot.canMoveToHosted,

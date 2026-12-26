@@ -183,6 +183,8 @@ private fun StorageList(
     val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
     val partUnread = stringResource(R.string.storage_part_unread)
     val about = storageAbout(ui)
+    val apart = ui?.let { storageApart(it.apartId) }
+    val notOpen = ui?.let { storageNotOpen(it.notOpenId) }
     val thisDevice = stringResource(R.string.manage_devices_this_device)
     val leftWords = leftStorageWords()
     // what this page can't show at all is said once
@@ -190,6 +192,8 @@ private fun StorageList(
     val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
+            // it is tried again by itself, so there is nothing to press
+            if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }
             if (notice != null) {
                 block("notice") {
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
@@ -209,6 +213,7 @@ private fun StorageList(
                 } else {
                     group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
                 }
+                if (apart != null) note(apart, "apart")
                 about.forEach { note(it) }
                 if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
                 if (ui.part != null || ui.backup != null) {
@@ -268,6 +273,25 @@ private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions
         end = KitEnd.Go(),
         onClick = onOpen,
     )
+}
+
+/** Why this phone keeps a storage of its own. Nothing is lost by it, and one that this app doesn't know says nothing. */
+@Composable
+internal fun storageApart(apartId: String): String? = when (apartId) {
+    Sdk.SidecarStorageApartKeeps -> stringResource(R.string.storage_apart_keeps_own)
+    Sdk.SidecarStorageApartOutside -> stringResource(R.string.storage_apart_outside)
+    else -> null
+}
+
+/** Why the storage that this phone is to hold isn't open, null while it is. */
+@Composable
+internal fun storageNotOpen(notOpenId: String): String? = when (notOpenId) {
+    Sdk.SidecarStorageNotOpenNone -> null
+    Sdk.SidecarStorageNotOpenUnsupported -> stringResource(R.string.storage_not_open_unsupported)
+    Sdk.SidecarStorageNotOpenHeld -> stringResource(R.string.storage_not_open_held)
+    Sdk.SidecarStorageNotOpenDiskFull -> stringResource(R.string.storage_not_open_disk_full)
+    Sdk.SidecarStorageNotOpenUnreachable -> stringResource(R.string.storage_not_open_unreachable)
+    else -> stringResource(R.string.storage_not_open_failed)
 }
 
 /** What an act that did not simply succeed says. The storage page, its pairings and its moves share the ids. */

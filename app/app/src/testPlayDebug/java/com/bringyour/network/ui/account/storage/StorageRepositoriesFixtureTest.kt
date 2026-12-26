@@ -62,10 +62,13 @@ class StorageRepositoriesFixtureTest {
         Settings.Global.putFloat(application.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
     }
 
+    private var apartId by mutableStateOf("")
+    private var notOpenId by mutableStateOf("")
+
     private fun page() = compose.setContent {
         URNetworkTheme {
             StorageFrame(
-                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui),
+                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, apartId = apartId, notOpenId = notOpenId),
                 SidecarHostState.Online, actions, StorageLinks(), onBack = {},
             )
         }
@@ -108,6 +111,36 @@ class StorageRepositoriesFixtureTest {
         show(ui.copy(making = true))
         compose.onNodeWithText("Making the repository").assertIsDisplayed()
         button("New repository").assertIsNotEnabled()
+    }
+
+    @Test
+    fun whyThisPhoneKeepsItsOwnStorageAndWhyItIsNotOpenAreSaid() {
+        val apart = listOf(R.string.storage_apart_keeps_own, R.string.storage_apart_outside)
+        val notOpen = listOf(
+            R.string.storage_not_open_unsupported, R.string.storage_not_open_held, R.string.storage_not_open_disk_full,
+            R.string.storage_not_open_unreachable, R.string.storage_not_open_failed,
+        )
+        fun said(expected: Int?, among: List<Int>) {
+            compose.waitForIdle()
+            for (id in among) compose.onNodeWithText(application.getString(id)).let { if (id == expected) it.assertExists() else it.assertDoesNotExist() }
+        }
+        page()
+        said(null, apart + notOpen)
+        // a later sdk's reason to be apart says nothing, for nothing is wrong
+        val apartIds = listOf(Sdk.SidecarStorageApartKeeps, Sdk.SidecarStorageApartOutside, "later")
+        apartIds.forEachIndexed { index, id ->
+            compose.runOnIdle { apartId = id }
+            said(apart.getOrNull(index), apart)
+        }
+        // a later sdk's reason not to be open is a failure
+        val notOpenIds = listOf(
+            Sdk.SidecarStorageNotOpenUnsupported, Sdk.SidecarStorageNotOpenHeld, Sdk.SidecarStorageNotOpenDiskFull,
+            Sdk.SidecarStorageNotOpenUnreachable, Sdk.SidecarStorageNotOpenFailed, "later",
+        )
+        notOpenIds.forEachIndexed { index, id ->
+            compose.runOnIdle { notOpenId = id }
+            said(notOpen.getOrElse(index) { R.string.storage_not_open_failed }, notOpen)
+        }
     }
 
     @Test

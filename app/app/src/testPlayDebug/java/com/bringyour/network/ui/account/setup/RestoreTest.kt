@@ -79,6 +79,7 @@ class RestoreTest : ScreenshotTest() {
         saysNot("I have no other device left")
         set(READY.copy(export = EXPORT))
         says("This export was made on December 20, 2026. Everything newer will be gone.")
+        says("What was erased since then comes back.")
         says("It needs 2.1 GB. This device has 40 GB free.")
         says("Let in on")
         says("That doesn’t take three days.")
