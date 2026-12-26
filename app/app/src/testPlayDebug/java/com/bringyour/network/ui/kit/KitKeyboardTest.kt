@@ -12,9 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -64,7 +64,8 @@ class KitKeyboardTest : ScreenshotTest() {
 
     private fun bottom(tag: String) = compose.onNodeWithTag(tag).getUnclippedBoundsInRoot().bottom.value
 
-    private val height get() = compose.onRoot().getUnclippedBoundsInRoot().bottom.value
+    // the window's, and not a root's: a field's cursor has one of its own
+    private val height get() = view.rootView.height / view.resources.displayMetrics.density
 
     private fun requireFieldOverKeyboard() {
         assertEquals(height - TABS, bottom("list"), 1f)
@@ -81,7 +82,7 @@ class KitKeyboardTest : ScreenshotTest() {
     @Test
     fun aFieldStaysOverTheKeyboard() {
         show { BasicTextField("Words", {}, Modifier.fillMaxWidth().height(48.dp).testTag("edit")) }
-        compose.onNodeWithTag("edit").performClick()
+        compose.onNodeWithTag("edit").performClick().assertIsFocused()
         requireFieldOverKeyboard()
     }
 
