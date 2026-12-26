@@ -120,10 +120,11 @@ func TestFixedIpInAutoIsSavedAndApplied(t *testing.T) {
 
 // A new device starts with the saved options and the advanced settings as they
 // are saved now, their own record, which may be newer than the profile as last
-// built.
+// built. Both are read under the lock the setter writes under, after the
+// device's own load, so a change made while the device is created stands.
 func TestANewDeviceStartsWithTheAdvancedSettingsAsSaved(t *testing.T) {
 	manager := profileWritesRead(t, "DeviceManager.kt")
-	built := regexp.MustCompile(`val performanceProfile = localState\.performanceProfile\?\.let \{ saved ->\s*` +
+	built := regexp.MustCompile(`newDevice\.performanceProfile = localState\.performanceProfile\?\.let \{ saved ->\s*` +
 		`localState\.buildPerformanceProfile\(\s*` +
 		`saved\.windowType,\s*` +
 		`Sdk\.isFixedIpPerformanceProfile\(saved\),\s*` +
@@ -133,9 +134,12 @@ func TestANewDeviceStartsWithTheAdvancedSettingsAsSaved(t *testing.T) {
 	if built == nil {
 		t.Fatal("a new device's profile is not built with the advanced settings")
 	}
+	locked := strings.Index(manager, "configureLocked(newDevice) {")
 	load := strings.Index(manager, "newDevice.load()")
-	set := strings.Index(manager, "newDevice.performanceProfile = performanceProfile")
-	if load < built[1] || set < load {
-		t.Error("a new device does not take the built profile after its own load")
+	if locked < 0 || load < locked || built[0] < load {
+		t.Error("a new device does not take the built profile under the lock, after its own load")
+	}
+	if strings.Contains(manager, "val performanceProfile = localState.performanceProfile") {
+		t.Error("the start keeps a profile read before the device is created")
 	}
 }

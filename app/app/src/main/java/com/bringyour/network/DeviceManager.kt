@@ -571,16 +571,6 @@ class DeviceManager @Inject constructor(
         val vpnInterfaceWhileOffline = localState.vpnInterfaceWhileOffline
         val canRefer = localState.canRefer
         val allowForeground = localState.allowForeground
-        // the saved options with the advanced provider settings, which are their
-        // own record, as they are now
-        val performanceProfile = localState.performanceProfile?.let { saved ->
-            localState.buildPerformanceProfile(
-                saved.windowType,
-                Sdk.isFixedIpPerformanceProfile(saved),
-                saved.allowDirect,
-                saved.postQuantumEncryption,
-            )
-        }
 
         val provideSecretKeys = localState.provideSecretKeys
         val keyMaterial = try {
@@ -700,7 +690,17 @@ class DeviceManager @Inject constructor(
                             newDevice.allowForeground = allowForeground
                             newDevice.provideNetworkMode = ProvideNetworkMode.toString(provideNetworkMode)
                             newDevice.canPromptIntroFunnel = canPromptIntroFunnel
-                            newDevice.performanceProfile = performanceProfile
+                            // the saved options with the advanced provider settings,
+                            // which are their own record; read under the lock, as the
+                            // rules and the resolver settings below are
+                            newDevice.performanceProfile = localState.performanceProfile?.let { saved ->
+                                localState.buildPerformanceProfile(
+                                    saved.windowType,
+                                    Sdk.isFixedIpPerformanceProfile(saved),
+                                    saved.allowDirect,
+                                    saved.postQuantumEncryption,
+                                )
+                            }
                             newDevice.blockerEnabled = localState.blockerEnabled
                             // read under the lock, not with the other snapshots above:
                             // an edit made without a device (applyDnsResolverSettings)
