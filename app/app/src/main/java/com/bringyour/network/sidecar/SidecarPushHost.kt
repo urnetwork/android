@@ -144,7 +144,7 @@ class SidecarPushHost @Inject constructor(
         host.opened = notices::clear
         scope.launch {
             jwtManager.jwtFlow
-                .map { jwt -> jwt?.networkId?.let { SidecarNoticeMember(it, jwt.userId.orEmpty()) } }
+                .map { jwt -> jwt?.networkId?.idStr?.let { SidecarNoticeMember(it, jwt.userId?.idStr.orEmpty()) } }
                 .distinctUntilChanged()
                 .collect(notices::member)
         }
