@@ -18,7 +18,11 @@ package com.bringyour.network
  * connection request with no main screen to show it. Main thread only.
  */
 
-/** A start that needs the connection request is checked this much later: a tap on the tile opens the app for it. */
+/**
+ * A start that may still go on by itself is checked this much later: a tap on
+ * the tile opens the app for the connection request, Android starts an
+ * Always-on service again, a main screen is recreated.
+ */
 internal const val VPN_START_WAIT_CHECK_DELAY_MILLIS = 5_000L
 
 internal data class VpnStartWaitFacts(

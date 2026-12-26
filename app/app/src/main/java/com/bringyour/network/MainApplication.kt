@@ -3991,6 +3991,11 @@ class MainApplication : Application(), Configuration.Provider {
         val connectEnabled = connectCommands.connectRequested(
             com.bringyour.network.ui.connect.SdkConnectDevice(device),
         )
+        // disconnected: the VPN no longer waits for the user, also while
+        // provide or the kill switch still wants it
+        if (!connectEnabled) {
+            vpnStartWaitNotice.over()
+        }
         // the user's connect before the device has its destination: the
         // service runs for it, so the tunnel holds their traffic from the tap
         val connectCapture = connectCaptureRequested(device)
@@ -4302,7 +4307,10 @@ class MainApplication : Application(), Configuration.Provider {
                     foregroundActivityAvailable = retryListener != null,
                 )
             ) {
-                checkVpnStartWait()
+                // checked a little later: the retry does not wait after a long
+                // run, and Android may be starting an Always-on service again,
+                // or the main screen is being recreated
+                mainHandler.postDelayed({ checkVpnStartWait() }, VPN_START_WAIT_CHECK_DELAY_MILLIS)
                 return@Runnable
             }
             Log.i(TAG, "Retrying VPN foreground service after failure delayMillis=$delayMillis")
@@ -4320,22 +4328,27 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * A start did not happen, or its retry found no main screen: tells the
      * user when their VPN now waits for them to open the app
-     * (vpnStartWaitsForTheApp). Main thread.
+     * (vpnStartWaitsForTheApp). In a process Android started for the service,
+     * whose promotion it then refused, nothing has restored the device yet: the
+     * check runs once the startup has. Main thread.
      */
     private fun checkVpnStartWait() {
-        val current = device ?: return
-        vpnStartWaitNotice.check(
-            VpnStartWaitFacts(
-                retryRequested = vpnRequestStart,
-                connectRequested = connectCommands.connectRequested(
-                    com.bringyour.network.ui.connect.SdkConnectDevice(current),
-                ),
-                systemAlwaysOn = systemAlwaysOnVpn,
-                serviceActive = serviceActive,
-                startPending = vpnStartPending,
-                mainScreenStarted = vpnRequestStartListener != null,
+        whenApplicationStateReady(null) {
+            // signed out: no one's VPN waits
+            val current = device ?: return@whenApplicationStateReady
+            vpnStartWaitNotice.check(
+                VpnStartWaitFacts(
+                    retryRequested = vpnRequestStart,
+                    connectRequested = connectCommands.connectRequested(
+                        com.bringyour.network.ui.connect.SdkConnectDevice(current),
+                    ),
+                    systemAlwaysOn = systemAlwaysOnVpn,
+                    serviceActive = serviceActive,
+                    startPending = vpnStartPending,
+                    mainScreenStarted = vpnRequestStartListener != null,
+                )
             )
-        )
+        }
     }
 
     private fun cancelVpnStartRetry() {

@@ -80,11 +80,18 @@ class VpnStartWaitWiringTest {
         assertTrue(body(application, "private fun scheduleVpnStartAdoptionWatchdog(").contains("vpnServiceDidNotStart(null)"))
     }
 
-    /** A stopped service schedules a retry, which finds no main screen in the background. */
+    /**
+     * A stopped service schedules a retry, which finds no main screen in the
+     * background. Checked later: after a long run the retry does not wait, and
+     * Android may be starting an Always-on service again.
+     */
     @Test
     fun aRetryWithNoMainScreenIsChecked() {
         val schedule = body(application, "private fun scheduleVpnStartRetry(")
-        assertTrue(schedule, schedule.contains("{ checkVpnStartWait() return@Runnable }"))
+        assertTrue(
+            schedule,
+            schedule.contains("{ mainHandler.postDelayed({ checkVpnStartWait() }, VPN_START_WAIT_CHECK_DELAY_MILLIS) return@Runnable }"),
+        )
         assertTrue(body(application, "fun vpnServiceDidStop(").contains("scheduleVpnStartRetry()"))
     }
 
@@ -105,6 +112,25 @@ class VpnStartWaitWiringTest {
         assertTrue(body(application, "private fun stopVpnService(").contains("vpnStartWaitNotice.over()"))
         assertTrue(
             application.contains("var vpnRequestStartListener: (() -> Unit)? = null set(value) { field = value if (value != null) { vpnStartWaitNotice.over() } }"),
+        )
+    }
+
+    /** The user's disconnect ends the wait, also when provide or the kill switch still wants the VPN. */
+    @Test
+    fun aDisconnectWithdrawsTheNoticeWhateverElseWantsTheVpn() {
+        val reconcile = body(application, "private fun reconcileVpnService(")
+        val withdrawn = reconcile.indexOf("if (!connectEnabled) { vpnStartWaitNotice.over() }")
+        assertTrue(reconcile, 0 <= withdrawn)
+        assertTrue(reconcile, withdrawn < reconcile.indexOf("if (wanted) { startVpnService() }"))
+    }
+
+    /** A service whose promotion fails in a new process comes before the startup: checked after it. */
+    @Test
+    fun aCheckBeforeTheStartupRunsAfterIt() {
+        val check = body(application, "private fun checkVpnStartWait(")
+        assertTrue(
+            check,
+            check.startsWith("{ whenApplicationStateReady(null) { val current = device ?: return@whenApplicationStateReady vpnStartWaitNotice.check("),
         )
     }
 
