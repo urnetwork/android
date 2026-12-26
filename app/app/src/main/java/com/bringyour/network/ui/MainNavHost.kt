@@ -50,6 +50,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -944,6 +945,31 @@ private fun MainNavHostContent(
             if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
                 navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointOther)
             }
+        }
+    }
+
+    /**
+     * A payment for Pro was stopped before the store opened, since the network
+     * is a Team: its own plan's page instead, in place of what sold Pro. An app
+     * without the Sidecar's pages has none, and says that it can't be bought here.
+     */
+    val opensTeamPages by rememberUpdatedState(sidecarShell)
+    val teamPlanContext = LocalContext.current
+    LaunchedEffect(Unit) {
+        subscriptionBalanceViewModel.teamPlanSequence.collect { sequence ->
+            if (!subscriptionBalanceViewModel.consumeTeamPlanSequence(sequence)) {
+                return@collect
+            }
+            if (!opensTeamPages) {
+                planViewModel.setChangePlanError(teamPlanContext.getString(R.string.account_isn_t_ready_for_purchases))
+                return@collect
+            }
+            mainNavViewModel.setDisplayIntroFunnel(false)
+            if (navController.currentDestination?.hasRoute<Route.Upgrade>() == true) {
+                navController.popBackStack()
+            }
+            navController.navigate(Route.Team) { launchSingleTop = true }
+            navController.currentBackStackEntry?.savedStateHandle?.set(WANTED_TEAM_PLAN, true)
         }
     }
 
@@ -2981,6 +3007,7 @@ fun MainNavContent(
                         onMoveStorage = { if (shows()) navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam)) },
                         onSupport = { if (shows()) openSupport() },
                         takeWanted = { entry.savedStateHandle.remove<String>(WANTED_TEAM) },
+                        takeWantedPlan = { entry.savedStateHandle.remove<Boolean>(WANTED_TEAM_PLAN) == true },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -3439,6 +3466,9 @@ fun MainNavContent(
 
 // the network id of the Team that a page led to, with the Team page's entry
 private const val WANTED_TEAM = "wanted_team"
+
+// that the page of the Team's plan was wanted, with the same entry
+private const val WANTED_TEAM_PLAN = "wanted_team_plan"
 
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)

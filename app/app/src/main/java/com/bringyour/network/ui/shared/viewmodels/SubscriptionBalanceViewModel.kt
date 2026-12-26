@@ -212,6 +212,31 @@ class SubscriptionBalanceViewModel @Inject constructor(
      */
     fun asksBeforeSignOut(): Boolean = stateTracker?.asksBeforeSignOut() ?: false
 
+    /**
+     * Whether Pro can be bought for this network (the sdk's CanBuyPro): not for
+     * a Team, whose own plan takes its place. Null while no device is signed
+     * in, which says nothing. Main thread.
+     */
+    fun canBuyPro(): Boolean? = stateTracker?.canBuyPro()
+
+    /** A payment for Pro was stopped, since the network is a Team: MainNavHost opens the Team's plan from teamPlanSequence. */
+    fun openTeamPlan() {
+        _teamPlanSequence.update { it + 1L }
+    }
+
+    private val _teamPlanSequence = MutableStateFlow(0L)
+    val teamPlanSequence: StateFlow<Long> = _teamPlanSequence.asStateFlow()
+    private var consumedTeamPlanSequence = 0L
+
+    /** True the first time it sees [sequence], which it then marks handled. */
+    fun consumeTeamPlanSequence(sequence: Long): Boolean {
+        if (sequence == 0L || sequence <= consumedTeamPlanSequence) {
+            return false
+        }
+        consumedTeamPlanSequence = sequence
+        return true
+    }
+
     private val _guestSignInAsked = MutableStateFlow(false)
 
     /**
