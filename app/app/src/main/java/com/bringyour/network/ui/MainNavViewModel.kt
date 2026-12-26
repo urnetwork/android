@@ -227,6 +227,8 @@ sealed class Route {
     // The approval of the person's own new device (TM3), from Other devices: the answer of the sdk's OpenDeviceAdmission, and the device
     @Serializable data class DeviceApproval(val approvalId: String, val sidecarId: String) : Route()
     @Serializable object Bridge : Route()
+    // what is shared with other networks, from Bridge. targetKey: the row of Bridge to share, "" for the list
+    @Serializable data class NetworkShares(val targetKey: String = "") : Route()
     @Serializable object ConnectedApps : Route()
     @Serializable object Plans : Route()
     // T4 opens T61 without carrying an account, machine, offer, code or URL.

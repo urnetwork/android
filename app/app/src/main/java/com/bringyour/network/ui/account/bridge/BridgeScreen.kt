@@ -74,6 +74,9 @@ internal interface BridgeActions {
     fun openDevice(deviceId: String) = Unit
     fun openEveryone() = Unit
     fun openFiles() = Unit
+
+    /** Shares with other networks: all of them, or a new one of a row's key. */
+    fun openNetworkShares(targetKey: String = "") = Unit
     fun openEntry(key: String) = Unit
     fun openSignIn(entry: BridgeEntryUi) = Unit
     fun searchDevices(query: String) = Unit
@@ -113,13 +116,15 @@ internal fun BridgeScreen(
     onHarness: (row: BridgeHarnessUi, device: BridgeDeviceUi?) -> Unit,
     // T3, with a string resource that says why one tap wasn't enough, or 0
     onNewEnclave: (why: Int) -> Unit,
+    onNetworkShares: (targetKey: String) -> Unit,
     files: FileLinksViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.bridge.shown()
     LaunchedEffect(viewModel.bridge.holder) { viewModel.bridgeOpened() }
     val host = viewModel.hostState.now()
     val openHarness by rememberUpdatedState { row: BridgeHarnessUi -> onHarness(row, ui?.device) }
-    val actions = remember(viewModel) { bridgeActions(viewModel) { openHarness(it) } }
+    val openShares by rememberUpdatedState(onNetworkShares)
+    val actions = remember(viewModel) { bridgeActions(viewModel, onHarness = { openHarness(it) }, onNetworkShares = { openShares(it) }) }
     val place = viewModel.places.last()
     val back: () -> Unit = { if (!viewModel.back()) onBack() }
     BackHandler(enabled = 1 < viewModel.places.size, onBack = back)
@@ -147,7 +152,7 @@ internal fun BridgeScreen(
     if (ui != null) BridgeChange(ui, actions)
 }
 
-private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessUi) -> Unit) = object : BridgeActions {
+private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessUi) -> Unit, onNetworkShares: (String) -> Unit) = object : BridgeActions {
     private val controller get() = viewModel.bridge.controller
 
     override fun refresh() {
@@ -157,6 +162,7 @@ private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessU
     override fun openDevice(deviceId: String) = viewModel.openDevice(deviceId)
     override fun openEveryone() = viewModel.openEveryone()
     override fun openFiles() = viewModel.openFiles()
+    override fun openNetworkShares(targetKey: String) = onNetworkShares(targetKey)
     override fun openEntry(key: String) = viewModel.openEntry(key)
     override fun openSignIn(entry: BridgeEntryUi) = viewModel.openSignIn(entry)
 
@@ -283,6 +289,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
     val ownOnly = stringResource(R.string.bridge_own_only)
     val incomplete = stringResource(R.string.bridge_list_truncated)
     val files = stringResource(R.string.filelink_title)
+    val networks = stringResource(R.string.netshare_title)
     var disclosing by rememberSaveable { mutableStateOf(false) }
     val new = ui?.newEnclave
     val list = rememberKitWindowState()
@@ -324,7 +331,10 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
                     }
                     if (ui.ownListsOnly) note(ownOnly, key = "own-only")
                     if (ui.subnetsIncomplete) note(incomplete, key = "incomplete")
-                    group("sharing") { KitRow(files, end = KitEnd.Go(), onClick = actions::openFiles) }
+                    group("sharing") {
+                        KitRow(files, end = KitEnd.Go(), onClick = actions::openFiles)
+                        KitRow(networks, end = KitEnd.Go(), onClick = { actions.openNetworkShares() })
+                    }
                 }
             },
         ) { device ->
@@ -448,7 +458,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val enclave = stringResource(R.string.bridge_enclave)
     val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
     val updated = device?.updatedMillis?.takeIf { 0 < it }?.let { stringResource(R.string.widget_updated_ago, pageTime(it)) }
-    KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack) {
+    val share = device?.let { shown -> KitAction(stringResource(R.string.netshare_share_this)) { actions.openNetworkShares(shown.key) } }
+    KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack, overflow = listOfNotNull(share)) {
         KitWindowList(
             window = ui?.endpoints ?: noEntries,
             failed = words.failed,
@@ -552,6 +563,7 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
     KitScreen(
         title = entry?.shownName() ?: stringResource(R.string.bridge_endpoints),
         onBack = onBack,
+        overflow = listOfNotNull(entry?.let { shown -> KitAction(stringResource(R.string.netshare_share_this)) { actions.openNetworkShares(shown.key) } }),
         foot = if (entry == null || !entry.canCopy && !entry.canOpen && addable == null) null else {
             { BridgeEntryFoot(entry, addable, using, actions) }
         },

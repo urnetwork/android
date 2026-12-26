@@ -1,0 +1,223 @@
+package com.bringyour.network.ui.account.netshares
+
+import android.app.Application
+import android.provider.Settings
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** The page of the shares with other networks over what it asked its controller for. Who may share, and every act, are the sdk's, and tested there. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h1600dp")
+class NetworkSharesFixtureTest {
+    @get:Rule val compose = createComposeRule()
+    private val application = ApplicationProvider.getApplicationContext<Application>()
+    private val content = PageRead(KitShown(KitBody.Content))
+    private val printer = NetworkShareTargetUi("t1", "Printer", "office", Sdk.SidecarNetworkShareKindService, "10.1.0.4", "tcp", "443, 8000-8080")
+    private val accepted = NetworkShareUi(
+        "s1", given = true, Sdk.SidecarNetworkShareStateAccepted, networkName = "Example Labs", networkId = "a1b2-c3d4", targets = listOf(printer),
+        checkNumber = "123 456", actIds = listOf(Sdk.SidecarNetworkShareActTurnOn, Sdk.SidecarNetworkShareActWithdraw),
+    )
+    private val ready = NetworkShareUi(
+        "s2", given = false, Sdk.SidecarNetworkShareStateReady, networkName = "Partner", networkId = "f0e1-d2c3",
+        targets = listOf(printer.copy(address = "", hereAddress = "10.9.0.7")), actIds = listOf(Sdk.SidecarNetworkShareActUse, Sdk.SidecarNetworkShareActEnd),
+    )
+    private var ui by mutableStateOf<NetworkSharesUi?>(NetworkSharesUi(content, mayShare = true, given = listOf(accepted), taken = listOf(ready)))
+    private val asked = mutableListOf<String>()
+
+    private val actions = object : NetworkSharesActions {
+        override fun select(key: String) = say("select $key")
+        override fun startShare(targetKey: String) = say("start $targetKey")
+        override fun setTarget(key: String, on: Boolean) = say("target $key $on")
+        override fun cancelShare() = say("cancel share")
+        override fun makeInvite(revision: Long) = say("invite $revision")
+        override fun look(code: String) = say("look $code")
+        override fun cancelLook() = say("cancel look")
+        override fun accept(revision: Long) = say("accept $revision")
+        override fun ask(key: String, actId: String) = say("ask $key $actId")
+        override fun setLifetime(lifetimeId: String) = say("lifetime $lifetimeId")
+        override fun cancelReview() = say("cancel review")
+        override fun confirm(revision: Long) = say("confirm $revision")
+        override fun dismissNotice() = say("dismiss")
+    }
+
+    private fun say(what: String) {
+        asked += what
+    }
+
+    @Before
+    fun still() {
+        Settings.Global.putFloat(application.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+    }
+
+    private fun open() = compose.setContent {
+        URNetworkTheme { NetworkSharesFrame(ui, SidecarHostState.Online, actions, openApprovals = { say("approvals") }, onBack = { say("leave") }) }
+    }
+
+    private fun show(next: NetworkSharesUi) {
+        compose.runOnIdle { ui = next }
+        compose.waitForIdle()
+    }
+
+    private fun button(name: String) = compose.onNode(hasText(name) and hasClickAction())
+
+    private fun assertAsked(vararg expected: String) = compose.runOnIdle { assertEquals(expected.toList(), asked) }
+
+    @Test
+    fun aNetworkStandsWithWhatTellsItApart() {
+        open()
+        compose.onNodeWithText("a1b2-c3d4", substring = true).assertExists()
+        compose.onNodeWithText("Example Labs accepted. Check and turn on", substring = true).assertExists()
+        show(ui!!.copy(selected = accepted))
+        compose.onNodeWithText("123 456", substring = true).assertExists()
+        // every address and port that the other network gets
+        compose.onNodeWithText("443, 8000-8080", substring = true).assertExists()
+        button("Turn on").performClick()
+        button("Withdraw invite").performClick()
+        assertAsked("ask s1 turn_on", "ask s1 withdraw")
+    }
+
+    @Test
+    fun whoMayNotShareIsToldWhy() {
+        open()
+        show(ui!!.copy(mayShare = false, blockedId = Sdk.SidecarNetworkSharesBlockedNotAdmin))
+        compose.onNodeWithText("Only an admin can share with other networks.").assertIsDisplayed()
+        button("Share something").assertDoesNotExist()
+        button("Enter a code").assertDoesNotExist()
+        // the lists are there still
+        compose.onNodeWithText("Partner").assertExists()
+    }
+
+    @Test
+    fun anInviteIsMadeOfWhatWasPicked() {
+        open()
+        button("Share something").performClick()
+        show(ui!!.copy(draft = NetworkShareDraftUi(7, listOf(printer))))
+        button("Make the code").assertIsNotEnabled()
+        compose.onNodeWithText("Printer").performClick()
+        show(ui!!.copy(draft = NetworkShareDraftUi(8, listOf(printer.copy(isOn = true)), pickedCount = 1, canMake = true)))
+        button("Make the code").performClick()
+        assertAsked("start ", "target t1 true", "invite 8")
+    }
+
+    @Test
+    fun nothingIsAcceptedBeforeItWasShown() {
+        val look = NetworkShareLookUi(3, Sdk.SidecarNetworkShareLookReady, "Example Labs", "a1b2-c3d4", listOf(printer))
+        val code = NetworkShareCode().apply { type(" abcd-efgh ") }
+        var shown by mutableStateOf<NetworkShareLookUi?>(null)
+        compose.setContent {
+            URNetworkTheme {
+                Column {
+                    LookContent(shown, code)
+                    LookFoot(shown, code, actions, onClose = {})
+                }
+            }
+        }
+        button("Accept").assertDoesNotExist()
+        button("Continue").performClick()
+        compose.runOnIdle { shown = look }
+        compose.onNodeWithText("Example Labs shares this with your network:").assertExists()
+        compose.onNodeWithText("a1b2-c3d4").assertExists()
+        compose.onNodeWithText("Printer").assertExists()
+        compose.onNodeWithText("Nothing of yours is shared.", substring = true).assertExists()
+        button("Accept").performClick()
+        assertAsked("look abcd-efgh", "accept 3")
+        // a code that doesn't work offers nothing to accept
+        compose.runOnIdle { shown = NetworkShareLookUi(4, Sdk.SidecarNetworkShareLookNoCode) }
+        compose.onNodeWithText("This code doesn’t work. Ask for a new one.").assertExists()
+        button("Accept").assertDoesNotExist()
+    }
+
+    @Test
+    fun turningOnNamesTheRevisionThatWasShown() {
+        var review by mutableStateOf(
+            NetworkShareReviewUi(5, Sdk.SidecarNetworkShareActTurnOn, accepted, listOf("hour", "day", "week", "month"), "week", isReading = true),
+        )
+        compose.setContent {
+            URNetworkTheme { NetworkShareSheets(NetworkSharesUi(content, review = review), entering = false, actions, onEntered = {}) }
+        }
+        button("Turn on").assertIsNotEnabled()
+        compose.runOnIdle { review = review.copy(revision = 6, isReading = false) }
+        compose.onNodeWithText("Example Labs can then reach:").assertExists()
+        compose.onNodeWithText("If it differs, don’t turn it on.", substring = true).assertExists()
+        compose.onNodeWithText("1 hour").performClick()
+        button("Turn on").assertIsEnabled().performClick()
+        button("Cancel").performClick()
+        assertAsked("lifetime hour", "confirm 6", "cancel review")
+    }
+
+    @Test
+    fun endingIsAskedAndSaysWhatStays() {
+        open()
+        show(ui!!.copy(review = NetworkShareReviewUi(9, Sdk.SidecarNetworkShareActEnd, ready)))
+        compose.onNodeWithText("It ends on both sides, at once and for everybody. What was sent stays sent.").assertIsDisplayed()
+        button("Cancel").performClick()
+        button("End sharing").performClick()
+        assertAsked("cancel review", "confirm 9")
+    }
+
+    @Test
+    fun anActThatNeedsAnApprovalLeadsToThem() {
+        open()
+        show(ui!!.copy(waiting = true, outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure))
+        button("Review").performClick()
+        compose.onNodeWithText("No answer came. The list will show how it went.").assertIsDisplayed()
+        button("Got it").performClick()
+        assertAsked("approvals", "dismiss")
+    }
+
+    @Test
+    fun anotherNetworksNameIsOnlyALineOfText() {
+        assertEquals("Example Labs", foreignName(" Example\n\tLabs ").filter { it.code < 0x2000 })
+        // no mark turns what follows
+        assertFalse(foreignName("abc\u202Egnp.exe").contains('\u202E'))
+        assertTrue(foreignName("x".repeat(500)).length < 80)
+    }
+
+    @Test
+    fun everyIdHasItsWordsAndAnUnknownOneOffersNothing() {
+        val outcomes = listOf(
+            "invited", "accepted", "on", "using", "ended", "withdrawn", "removed", "changed", "not_confirmed", "not_allowed", "plan", "standing", "no_room", "too_large",
+            "no_code", "offline", "unsure",
+        )
+        assertEquals(outcomes.size, outcomes.map(::shareOutcome).distinct().size)
+        assertEquals(R.string.storage_act_refused, shareOutcome("made_up"))
+        assertNull(shareAct("made_up"))
+        assertNull(lookRefusal(Sdk.SidecarNetworkShareLookReady))
+        assertEquals(R.string.storage_act_refused, lookRefusal("made_up"))
+    }
+
+    @Test
+    fun aCodeStandsInNoLog() {
+        assertFalse(NetworkShareInviteUi("abcd-efgh", 0).toString().contains("abcd"))
+        assertFalse(NetworkSharesUi(content, invite = NetworkShareInviteUi("abcd-efgh", 0)).toString().contains("abcd"))
+        assertFalse(NetworkShareCode().apply { type("abcd-efgh") }.toString().contains("abcd"))
+    }
+}

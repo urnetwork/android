@@ -109,6 +109,7 @@ import com.bringyour.network.ui.account.beta.BetaExplainerScreen
 import com.bringyour.network.ui.account.beta.BetaScreen
 import com.bringyour.network.ui.account.beta.BetaViewModel
 import com.bringyour.network.ui.account.bridge.BridgeScreen
+import com.bringyour.network.ui.account.netshares.NetworkSharesScreen
 import com.bringyour.network.ui.account.cloud.CloudEntry
 import com.bringyour.network.ui.account.cloud.CloudLinks
 import com.bringyour.network.ui.account.cloud.CloudMachineLinks
@@ -2969,6 +2970,24 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             onHarness = navController::openHarness,
                             onNewEnclave = { why -> plans?.openEnclave(false, why) },
+                            onNetworkShares = { targetKey -> navController.navigate(Route.NetworkShares(targetKey)) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.NetworkShares>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    if (sidecarShell) {
+                        NetworkSharesScreen(
+                            viewModel = hiltViewModel(),
+                            targetKey = entry.toRoute<Route.NetworkShares>().targetKey,
+                            openApprovals = { navController.navigate(Route.PendingApprovals) },
+                            onBack = { navController.popBackStack() },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
