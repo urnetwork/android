@@ -51,6 +51,9 @@ class PublishNamesFixtureTest {
         "n1", "wiki.example.ur.network", "https://wiki.example.ur.network", 8080, "Example Wiki", Sdk.SidecarBridgeAudiencePublic,
         strangers = true, stateId = Sdk.SidecarPublishNameStateOpen, canStop = true,
     )
+    private val linked = up.copy(
+        url = "https://wiki.example.ur.network/?key=a-secret", urlSecret = true, canNewLink = true, audienceId = Sdk.SidecarBridgeAudienceLink, strangers = false,
+    )
     private val asking = up.copy(key = "n2", host = "shop.example.ur.network", url = "", stateId = Sdk.SidecarPublishNameStateAsking, approvalId = "a1")
     private val ended = up.copy(
         key = "n3", host = "old.example.ur.network", url = "", stateId = Sdk.SidecarPublishNameStateEnded, endedId = Sdk.SidecarPublishNameEndedTime,
@@ -72,6 +75,7 @@ class PublishNamesFixtureTest {
         override fun setChoice(audienceId: String, durationMillis: Long) = say("choice $audienceId $durationMillis")
         override fun publish(digest: String) = say("publish $digest")
         override fun closeForm() = say("close")
+        override fun newLink(key: String) = say("new link $key")
         override fun stop(key: String) = say("stop $key")
         override fun forget(key: String) = say("forget $key")
     }
@@ -150,12 +154,48 @@ class PublishNamesFixtureTest {
     @Test
     fun theLinkOfAnOpenNameStandsNowhere() {
         open()
-        ui = ui!!.copy(names = listOf(up.copy(url = "https://wiki.example.ur.network/?key=a-secret")))
+        ui = ui!!.copy(names = listOf(linked))
         compose.waitForIdle()
         compose.onNodeWithText(up.host, substring = true).assertExists()
         menuOf(up.host).performClick()
         for (all in compose.onAllNodes(isRoot()).fetchSemanticsNodes()) assertFalse(all.said().contains("a-secret"))
         assertFalse(ui.toString().contains("a-secret"))
+    }
+
+    @Test
+    fun aNewLinkIsMadeAfterTheQuestionAlone() {
+        open()
+        ui = ui!!.copy(names = listOf(linked))
+        compose.onNodeWithText(words(R.string.publish_name_link_secret), substring = true).assertExists()
+        menuOf(up.host).performClick()
+        // it is no address of a page, and isn't called one
+        compose.onNodeWithText(words(R.string.copy)).assertDoesNotExist()
+        button(words(R.string.vless_copy_link)).performClick()
+        compose.runOnIdle {
+            val clip = application.getSystemService(ClipboardManager::class.java).primaryClip
+            assertEquals(linked.url, clip?.getItemAt(0)?.text?.toString())
+            assertTrue(clip?.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true)
+        }
+        menuOf(up.host).performClick()
+        button(words(R.string.publish_name_new_link)).performClick()
+        compose.onNodeWithText(words(R.string.publish_name_new_link_line)).assertExists()
+        assertAsked()
+        button(words(R.string.cancel)).performClick()
+        assertAsked()
+        menuOf(up.host).performClick()
+        button(words(R.string.publish_name_new_link)).performClick()
+        button(words(R.string.publish_name_new_link)).performClick()
+        assertAsked("new link n1")
+    }
+
+    @Test
+    fun aNameWithoutALinkSaysSoAndOffersOne() {
+        open()
+        ui = ui!!.copy(names = listOf(linked.copy(url = "", urlSecret = false)))
+        compose.onNodeWithText(words(R.string.publish_name_no_link), substring = true).assertExists()
+        menuOf(up.host).performClick()
+        for (none in listOf(R.string.widget_open, R.string.copy, R.string.vless_copy_link)) compose.onNodeWithText(words(none)).assertDoesNotExist()
+        button(words(R.string.publish_name_new_link)).assertIsEnabled()
     }
 
     private fun SemanticsNode.said(): String = config.joinToString { it.value.toString() } + children.joinToString { it.said() }

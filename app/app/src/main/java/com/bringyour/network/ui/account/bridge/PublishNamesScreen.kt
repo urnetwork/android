@@ -89,6 +89,7 @@ private fun publishNamesActions(page: SidecarPage<*, SidecarPublishNameViewContr
     override fun setChoice(audienceId: String, durationMillis: Long) = act { setChoice(audienceId, durationMillis) }
     override fun publish(digest: String) = act { publish(digest) }
     override fun closeForm() = act { closeForm() }
+    override fun newLink(key: String) = act { newLink(key) }
     override fun stop(key: String) = act { stopName(key) }
     override fun forget(key: String) = act { forgetName(key) }
 
@@ -101,6 +102,7 @@ private fun publishNamesActions(page: SidecarPage<*, SidecarPublishNameViewContr
 @Composable
 internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, actions: PublishNamesActions, openApprovals: () -> Unit, onBack: () -> Unit) {
     var stopping by rememberSaveable { mutableStateOf("") }
+    var renewing by rememberSaveable { mutableStateOf("") }
     val read = ui?.read ?: pageReadOf(host)
     val holder = ui?.deviceName?.ifEmpty { null }?.let { pageName(it) } ?: stringResource(R.string.sessions_device_unknown)
     val failed = if (read.errorId.isEmpty()) stringResource(R.string.load_failed) else remoteLinkWords(read.errorId, holder)
@@ -123,7 +125,7 @@ internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, acti
                 ui.names.filter { it.asks }.forEach { name ->
                     block("asking:" + name.key) { AskingName(name, openApprovals) { stopping = name.key } }
                 }
-                rows(ui.names.filterNot { it.asks }, { "name:" + it.key }) { name -> NameRow(name, actions) { stopping = name.key } }
+                rows(ui.names.filterNot { it.asks }, { "name:" + it.key }) { name -> NameRow(name, actions, onNewLink = { renewing = name.key }) { stopping = name.key } }
             }
         }
     }
@@ -139,8 +141,23 @@ internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, acti
             onDismiss = { stopping = "" },
         )
     }
+    ui?.names?.firstOrNull { it.key == renewing && it.canNewLink }?.let { name ->
+        NewLinkQuestion(name, onDismiss = { renewing = "" }) {
+            renewing = ""
+            actions.newLink(name.key)
+        }
+    }
     ui?.form?.let { PublishNameSheet(it, actions) }
 }
+
+/** Before the link that others have stops working. */
+@Composable
+private fun NewLinkQuestion(name: PublishedNameUi, onDismiss: () -> Unit, onYes: () -> Unit) = KitConfirm(
+    title = stringResource(R.string.publish_name_new_link_title, pageAddress(name.host)),
+    body = stringResource(R.string.publish_name_new_link_line),
+    confirm = KitAction(stringResource(R.string.publish_name_new_link), enabled = !name.working, onClick = onYes),
+    onDismiss = onDismiss,
+)
 
 // its approval waits for the person
 private val PublishedNameUi.asks: Boolean get() = stateId == Sdk.SidecarPublishNameStateAsking && approvalId.isNotEmpty()
@@ -157,7 +174,7 @@ private fun AskingName(name: PublishedNameUi, openApprovals: () -> Unit, onStop:
 )
 
 @Composable
-private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onStop: () -> Unit) {
+private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onNewLink: () -> Unit, onStop: () -> Unit) {
     val copy = rememberKitCopy()
     val links = LocalUriHandler.current
     val label = stringResource(R.string.publish_name_title)
@@ -166,7 +183,8 @@ private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onStop:
     val isOpen = name.stateId == Sdk.SidecarPublishNameStateOpen && name.url.startsWith("https://")
     val menu = listOfNotNull(
         if (isOpen) KitAction(stringResource(R.string.widget_open)) { runCatching { links.openUri(name.url) } } else null,
-        if (isOpen) KitAction(stringResource(R.string.copy)) { copy(label, name.url, true) } else null,
+        if (isOpen) KitAction(stringResource(if (name.urlSecret) R.string.vless_copy_link else R.string.copy)) { copy(label, name.url, true) } else null,
+        if (name.canNewLink) KitAction(stringResource(R.string.publish_name_new_link), onClick = onNewLink) else null,
         if (name.canAgain) KitAction(stringResource(R.string.publish_name_again)) { actions.openAgain(name.key) } else null,
         if (name.canStop) KitAction(stringResource(R.string.publish_name_stop), danger = true, onClick = onStop) else null,
         if (name.canForget) KitAction(stringResource(R.string.publish_name_forget)) { actions.forget(name.key) } else null,
@@ -193,10 +211,19 @@ internal fun publishNameState(name: PublishedNameUi): String? = when (name.state
     else -> null
 }
 
-/** Where it stands, that what was last asked of it didn't come through, and what it is. */
+/** Where it stands, that what was last asked of it didn't come through, what it is, and what its link does. */
 @Composable
 private fun publishNameLines(name: PublishedNameUi): String =
-    listOfNotNull(publishNameState(name), publishNameError(name.errorId)?.let { stringResource(it) }, publishNameFacts(name)).joinToString("\n")
+    listOfNotNull(
+        publishNameState(name),
+        publishNameError(name.errorId)?.let { stringResource(it) },
+        publishNameFacts(name),
+        when {
+            name.urlSecret -> stringResource(R.string.publish_name_link_secret)
+            name.canNewLink && name.url.isEmpty() -> stringResource(R.string.publish_name_no_link)
+            else -> null
+        },
+    ).joinToString("\n")
 
 /** What it leads to, and who may open it. */
 @Composable
