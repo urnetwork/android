@@ -32,6 +32,16 @@ class ComputeBalanceWiringTest {
         assertTrue(viewModel.contains("model.finishRead(request, amounts)"))
     }
 
+    /** Every amount, date and outcome of a refund is the controller's: the page asks with the revision it shows. */
+    @Test
+    fun aRefundIsTheControllers() {
+        val viewModel = source("bot/balance/BalanceViewModel.kt")
+        for (act in listOf("openRefund(key)", "sendRefund(revision)", "closeRefund()")) assertTrue(act, viewModel.contains("= act { $act }"))
+        val screen = source("bot/balance/BalanceScreen.kt")
+        assertTrue(screen.contains("actions.sendRefund(refund.revision)"))
+        assertTrue(screen.contains("onDismiss = actions::closeRefund"))
+    }
+
     private fun source(path: String): String {
         val modulePath = "src/main/java/com/bringyour/network/ui/$path"
         return listOf("", "app/", "app/app/").map { File(it + modulePath) }

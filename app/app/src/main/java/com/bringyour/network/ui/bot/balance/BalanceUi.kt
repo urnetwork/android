@@ -55,6 +55,7 @@ internal data class BalanceUi(
     val charges: KitWindow<ChargeUi> = KitWindow(emptyList(), KitNewest.First),
     val creditRead: KitShown = read,
     val credits: KitWindow<CreditUi> = KitWindow(emptyList(), KitNewest.First),
+    val refund: RefundUi = RefundUi(),
 )
 
 @Immutable
@@ -154,6 +155,22 @@ internal data class ChargeUi(
     override val group: String get() = day
 }
 
+/** The question whether to give a credit back to its card, and what came of it, all of it the controller's. */
+@Immutable
+internal data class RefundUi(
+    val open: Boolean = false,
+    // what is sent with a yes, empty for nothing to send
+    val revision: String = "",
+    // what would go back, and once it is done what did
+    val nanoUsd: Long = 0,
+    val staysNanoUsd: Long = 0,
+    // null where the balance wasn't read
+    val afterNanoUsd: Long? = null,
+    // a Sdk.SidecarComputeAction* value, and why it failed
+    val state: String = "",
+    val errorId: String = "",
+)
+
 /** One credit that was added to the balance, and what became of it. */
 @Immutable
 internal data class CreditUi(
@@ -168,6 +185,9 @@ internal data class CreditUi(
     val expireMillis: Long = 0,
     val expiredNanoUsd: Long = 0,
     val refundedNanoUsd: Long = 0,
+    // who gives the rest back, a Sdk.SidecarComputeRefundBy* value, empty for nobody
+    val refundBy: String = "",
+    val refundUntilMillis: Long = 0,
 ) : KitRowValue {
     override val group: String get() = day
 }
@@ -218,11 +238,15 @@ internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi
         KitNewest.First,
         snapshot.version,
     ),
+    refund = snapshot.refund.let {
+        RefundUi(it.open, it.revision, it.amountNanoUsd, it.staysNanoUsd, it.afterNanoUsd.takeIf { _ -> it.afterKnown }, it.state, it.errorId)
+    },
 )
 
 private fun credit(row: SidecarComputeCreditRow) = CreditUi(
     key = row.key, day = row.day, kind = row.kind, state = row.state, nanoUsd = row.amountNanoUsd, leftNanoUsd = row.leftNanoUsd,
     expireMillis = row.expireMillis, expiredNanoUsd = row.expiredNanoUsd, refundedNanoUsd = row.refundedNanoUsd,
+    refundBy = row.refundBy, refundUntilMillis = row.refundUntilMillis,
 )
 
 private fun spend(snapshot: SidecarComputeViewSnapshot) = SpendUi(

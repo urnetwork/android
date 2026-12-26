@@ -35,6 +35,14 @@ class BalanceWordsTest {
     }
 
     @Test
+    fun aCreditThatWasNotRefundedSaysWhy() {
+        assertEquals(R.string.compute_refund_changed, refundWords(Sdk.SidecarComputeErrorOfferChanged))
+        assertEquals(R.string.compute_refund_none, refundWords(Sdk.SidecarComputeErrorNotRefundable))
+        assertEquals(R.string.compute_refund_not_allowed, refundWords(Sdk.SidecarComputeErrorMayNotRefund))
+        assertEquals(R.string.compute_refund_failed, refundWords("a later one"))
+    }
+
+    @Test
     fun aDayIsTheLocalesAndOneThatIsNoneStays() {
         assertEquals("Dec 8, 2026", balanceDay("2026-12-08", Locale.US))
         assertEquals("soon", balanceDay("soon", Locale.US))

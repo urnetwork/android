@@ -36,6 +36,9 @@ internal interface BalanceActions {
     fun loadOlderCredits()
     fun loadNewerCredits()
     fun setCreditsAtNewest(atNewest: Boolean)
+    fun openRefund(key: String)
+    fun sendRefund(revision: String)
+    fun closeRefund()
     fun redeem(code: String)
     fun clearNotices()
     fun acceptTerms(version: String)
@@ -105,6 +108,9 @@ internal class BalanceViewModel @Inject constructor(
     override fun loadOlderCredits() = act { loadOlderCredits() }
     override fun loadNewerCredits() = act { loadNewerCredits() }
     override fun setCreditsAtNewest(atNewest: Boolean) = act { setCreditsAtNewest(atNewest) }
+    override fun openRefund(key: String) = act { openRefund(key) }
+    override fun sendRefund(revision: String) = act { sendRefund(revision) }
+    override fun closeRefund() = act { closeRefund() }
     override fun redeem(code: String) = act { redeem(code) }
     override fun clearNotices() = act { clearNotices() }
     override fun acceptTerms(version: String) = act { acceptTerms(version) }
