@@ -207,10 +207,13 @@ internal fun storageSyncStatusInput(status: StorageStatus?): StorageSyncStatusIn
 
 /**
  * Whether ST3 offers "Include in this phone's backup" (Q-UI-72): only where
- * this phone holds its own island. Its state is the status's Backup.
+ * this phone holds its own storage, its island, which is the network's store
+ * while the phone gives it to the store indexer it named. Its state is the
+ * status's Backup.
  */
 internal fun storageOffersBackup(status: StorageStatus?): Boolean =
-    status != null && status.mode == StorageMode.ISLAND && status.holderThis && !status.clearable
+    status != null && (status.mode == StorageMode.ISLAND || status.mode == StorageMode.NETWORK) &&
+        status.holderThis && !status.clearable
 
 /**
  * The migration bar (ST1) for the storage as read. None while the status
