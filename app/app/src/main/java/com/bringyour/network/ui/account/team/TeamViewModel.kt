@@ -30,7 +30,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Waiting, Add, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Waiting, Add, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -50,6 +50,7 @@ internal class TeamViewModel @Inject constructor(
 
     val overview = page({ sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController) { it.read }
     val people by lazy { page({ sidecar, api -> sidecar.openTeamPeopleViewController(api) }, ::teamPeopleController) { it.read } }
+    val projects by lazy { page({ sidecar, api -> sidecar.openTeamProjectsViewController(api) }, ::teamProjectsController) { it.read } }
     val waiting by lazy { page({ sidecar, api -> sidecar.openTeamWaitingViewController(api) }, ::teamWaitingController) { it.read } }
 
     val roles by lazy { page({ sidecar, api -> sidecar.openTeamRolesViewController(api) }, ::teamRolesController) { it.read } }
@@ -220,6 +221,11 @@ internal class TeamViewModel @Inject constructor(
         if (place in places) places = places.takeWhile { it != place }
     }
 
+    /** Leaves the Team's repositories, which the Team doesn't have any more. */
+    fun leaveProjects() {
+        if (places.last() == TeamPlace.Projects) back()
+    }
+
     /** Leaves the page of a person whom the controller that opened after a background doesn't hold. */
     fun peopleOpened() {
         if (places.last() == TeamPlace.Person && people.holder != null && people.holder !== personHolder) places = places.dropLast(1)
@@ -256,6 +262,11 @@ internal class TeamViewModel @Inject constructor(
             TeamPlace.Group -> {
                 group?.close()
                 group = null
+            }
+            // the next time it opens with every repository, and nothing half asked
+            TeamPlace.Projects -> {
+                projects.controller?.closeAsk()
+                projects.controller?.setQuery("")
             }
             // the next time it opens with every rule
             TeamPlace.Rules -> {

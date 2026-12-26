@@ -108,7 +108,8 @@ internal fun repositoriesWords(ui: RepositoriesUi, host: SidecarHostState): Repo
 /**
  * The part of the page: every repository, how the last one went, and the
  * button for a new one. [formOpen] while the form says how it goes. [onForm]
- * opens it with a name, "" for a new one.
+ * opens it with a name, "" for a new one. [onOpen] opens the page of the one
+ * with that key.
  */
 internal fun KitColumnScope.repositories(
     ui: RepositoriesUi,
@@ -116,6 +117,8 @@ internal fun KitColumnScope.repositories(
     formOpen: Boolean,
     actions: StorageActions,
     onForm: (String) -> Unit,
+    openKey: String,
+    onOpen: (String) -> Unit,
 ) {
     val new = if (ui.canMake) KitAction(words.new, enabled = !ui.making) { onForm("") } else null
     // where a Team could see it the person chooses that again: nothing here holds what they chose
@@ -127,7 +130,9 @@ internal fun KitColumnScope.repositories(
         block("repositories-answer") { RepositoryAnswerLine(ui.answer, finish, actions::dismissRepositoryAnswer) }
     }
     read(ui.read.shown, words.read.copy(emptyAction = new), actions::refresh, key = "repositories", skeletonRows = 1, inCard = true) {
-        rows(ui.rows, { "repository:" + it.key }) { row -> RepositoryRow(row, finish.takeIf { ui.canMake && !ui.making }) }
+        rows(ui.rows, { "repository:" + it.key }) { row ->
+            if (row.unfinished) RepositoryRow(row, finish.takeIf { ui.canMake && !ui.making }) else RepositoryListRow(row, row.key == openKey) { onOpen(row.key) }
+        }
     }
 }
 
@@ -143,6 +148,11 @@ private fun RepositoryAnswerLine(answer: RepositoryAnswer, onFinish: (String) ->
         inCard = true,
     )
 }
+
+/** A finished repository of the list, which leads to its page. */
+@Composable
+private fun RepositoryListRow(row: Repository, selected: Boolean, onOpen: () -> Unit) =
+    KitRow(title = row.title, supporting = repositoryLine(row), end = KitEnd.Go(), selected = selected, onClick = onOpen)
 
 /** A repository, with its address under it. Copy takes the address itself: git refuses one with a direction mark in it. */
 @Composable

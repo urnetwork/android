@@ -74,6 +74,7 @@ internal fun TeamScreen(
                     )
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
+                    TeamPlace.Projects -> TeamProjectsPage(viewModel, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
                     TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
@@ -430,6 +431,7 @@ private fun TeamOwnKeysRow(keys: TeamOwnKeysUi, onChange: (Boolean) -> Unit) {
 @StringRes
 internal fun teamRowTitle(id: String): Int? = when (id) {
     Sdk.SidecarTeamRowPeople -> R.string.team_people
+    Sdk.SidecarTeamRowProjects -> R.string.git_repositories
     Sdk.SidecarTeamRowBilling -> R.string.team_billing
     Sdk.SidecarTeamRowDevices -> R.string.devices
     Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
@@ -446,6 +448,7 @@ internal fun teamRowTitle(id: String): Int? = when (id) {
 /** The place a row opens in Team; null for one that opens elsewhere in the app. */
 private fun teamRowPlace(id: String): TeamPlace? = when (id) {
     Sdk.SidecarTeamRowPeople -> TeamPlace.People
+    Sdk.SidecarTeamRowProjects -> TeamPlace.Projects
     Sdk.SidecarTeamRowBilling -> TeamPlace.Plan
     Sdk.SidecarTeamRowWaiting -> TeamPlace.Waiting
     Sdk.SidecarTeamRowAuthKeys -> TeamPlace.AuthKeys

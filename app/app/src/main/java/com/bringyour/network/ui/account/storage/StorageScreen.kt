@@ -118,11 +118,12 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             }
         }
     }
-    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty())
+    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty()) { row, close -> RepositoryPage(viewModel, row, close) }
 }
 
 private const val CAP = "cap"
 private const val EXPORT = "export"
+private const val REPOSITORY = "repository:"
 
 /** The page in its frame, drawn from state alone. */
 @Composable
@@ -134,15 +135,22 @@ internal fun StorageFrame(
     onBack: () -> Unit,
     opened: String = "",
     left: List<LeftStorage> = emptyList(),
+    // the page of one repository, which the Team's part belongs to
+    repositoryPage: @Composable (row: Repository, onClose: () -> Unit) -> Unit = { row, close ->
+        RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
+    },
 ) {
     var open by rememberSaveable { mutableStateOf(opened) }
     // the name that the form for a repository begins with, null while it is closed
     var form by rememberSaveable { mutableStateOf<String?>(null) }
     val part = ui?.part
+    // one that this list doesn't have any more has no page
+    val repository = ui?.repositories?.rows?.firstOrNull { !it.unfinished && open == REPOSITORY + it.key }
     KitPanes(
         detail = when {
             open == CAP && part != null -> ({ CapPane(part, ui.actId == Sdk.SidecarStorageActCap, actions) { open = "" } })
             open == EXPORT && ui != null && ui.canExport -> ({ ExportPane(ui, actions) { open = "" } })
+            repository != null -> ({ repositoryPage(repository) { open = "" } })
             else -> null
         },
         onCloseDetail = { open = "" },
@@ -236,7 +244,9 @@ private fun StorageList(
                     }
                 }
             }
-            if (repositories != null && repositoryWords != null) repositories(repositories, repositoryWords, formOpen, actions, onForm)
+            if (repositories != null && repositoryWords != null) {
+                repositories(repositories, repositoryWords, formOpen, actions, onForm, openKey = open.removePrefix(REPOSITORY)) { onOpen(REPOSITORY + it) }
+            }
             // it is there also while the network's own storage can't be read
             leftStorage(left, leftWords, actions::deleteLeft, links.takeBack)
         }
