@@ -153,7 +153,7 @@ private fun AskingName(name: PublishedNameUi, openApprovals: () -> Unit, onStop:
         KitAction(stringResource(R.string.bot_thr_review), onClick = openApprovals),
         if (name.canStop) KitAction(stringResource(R.string.publish_name_stop), danger = true, enabled = !name.working, onClick = onStop) else null,
     ),
-    body = listOfNotNull(publishNameState(name), publishNameFacts(name)).joinToString("\n"),
+    body = publishNameLines(name),
 )
 
 @Composable
@@ -166,7 +166,7 @@ private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onStop:
     val isOpen = name.stateId == Sdk.SidecarPublishNameStateOpen && name.url.startsWith("https://")
     val menu = listOfNotNull(
         if (isOpen) KitAction(stringResource(R.string.widget_open)) { runCatching { links.openUri(name.url) } } else null,
-        if (isOpen) KitAction(stringResource(R.string.copy)) { copy(label, name.url, false) } else null,
+        if (isOpen) KitAction(stringResource(R.string.copy)) { copy(label, name.url, true) } else null,
         if (name.canAgain) KitAction(stringResource(R.string.publish_name_again)) { actions.openAgain(name.key) } else null,
         if (name.canStop) KitAction(stringResource(R.string.publish_name_stop), danger = true, onClick = onStop) else null,
         if (name.canForget) KitAction(stringResource(R.string.publish_name_forget)) { actions.forget(name.key) } else null,
@@ -174,7 +174,7 @@ private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onStop:
     KitRow(
         title = host,
         titleLines = KIT_WHOLE,
-        supporting = listOfNotNull(publishNameState(name), publishNameFacts(name)).joinToString("\n"),
+        supporting = publishNameLines(name),
         end = when {
             name.working -> KitEnd.Busy(host)
             menu.isEmpty() -> KitEnd.None
@@ -192,6 +192,11 @@ internal fun publishNameState(name: PublishedNameUi): String? = when (name.state
     Sdk.SidecarPublishNameStateEnded -> stringResource(publishNameEnded(name.endedId))
     else -> null
 }
+
+/** Where it stands, that what was last asked of it didn't come through, and what it is. */
+@Composable
+private fun publishNameLines(name: PublishedNameUi): String =
+    listOfNotNull(publishNameState(name), publishNameError(name.errorId)?.let { stringResource(it) }, publishNameFacts(name)).joinToString("\n")
 
 /** What it leads to, and who may open it. */
 @Composable
