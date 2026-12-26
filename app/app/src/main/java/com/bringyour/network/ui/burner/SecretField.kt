@@ -7,6 +7,7 @@ import android.text.method.PasswordTransformationMethod
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.compose.foundation.background
@@ -190,6 +191,7 @@ private fun SecretEdit(
                 setPadding(padding, padding, padding, padding)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, KitType.body.fontSize.value)
                 background = null
+                addOnAttachStateChangeListener(LeavesFocusAlone)
                 setText(begins)
                 doAfterTextChanged { edit(it?.toString().orEmpty()) }
             }
@@ -212,6 +214,25 @@ private fun SecretEdit(
             }
         },
     )
+}
+
+/**
+ * A view that leaves the page while it has the focus makes Android look for the
+ * next one at once, in the middle of Compose's own change of the page. In a list
+ * that search lays the page out again, which ends the app. So the window gives
+ * nobody the focus until that change is over, as when a field of Compose leaves.
+ */
+private object LeavesFocusAlone : View.OnAttachStateChangeListener {
+    override fun onViewAttachedToWindow(view: View) = Unit
+
+    override fun onViewDetachedFromWindow(view: View) {
+        val window = view.rootView as? ViewGroup ?: return
+        // the views around this one still say that the focus is within them, and nobody has it: it was this one's
+        if (!window.hasFocus() || window.findFocus() != null) return
+        val usual = window.descendantFocusability
+        window.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        window.post { window.descendantFocusability = usual }
+    }
 }
 
 /** A secret that shows, on a card, with its Copy, marked as one. It is kept nowhere but on the screen. */
