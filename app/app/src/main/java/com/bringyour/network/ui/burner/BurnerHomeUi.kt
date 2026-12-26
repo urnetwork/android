@@ -32,7 +32,7 @@ internal data class BurnerHomeUi(
     // an Sdk.SidecarMailIndexer*, and an Sdk.SidecarBurnerAsk* where none stands
     val indexer: String = "",
     val indexerAsk: String = "",
-    // body is off because an Owner or Admin turned mail off for the whole network
+    // an Owner or Admin turned mail off for the whole network, whatever body is: who has addresses keeps them
     val turnedOff: Boolean = false,
     // mail comes in on this device from then on, 0 for nothing to wait for
     val startsAtMillis: Long = 0,

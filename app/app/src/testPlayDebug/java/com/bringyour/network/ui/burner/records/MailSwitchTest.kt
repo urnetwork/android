@@ -1,0 +1,132 @@
+package com.bringyour.network.ui.burner.records
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.R
+import com.bringyour.network.screenshots.ScreenshotTest
+import com.bringyour.network.screenshots.WindowSizes
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.BurnerFillState
+import com.bringyour.network.ui.burner.BurnerHomeActions
+import com.bringyour.network.ui.burner.BurnerHomeFrame
+import com.bringyour.network.ui.burner.BurnerHomeUi
+import com.bringyour.network.ui.burner.BurnerRoute
+import com.bringyour.network.ui.burner.FillRow
+import com.bringyour.network.ui.burner.InboxRow
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+/** Mail off for the whole network, and on again (B21, B1; D-UI-140): asked once, by who may, and told to everybody. */
+@Config(qualifiers = WindowSizes.COMPACT)
+class MailSwitchTest : ScreenshotTest() {
+    private val shown = PageRead(KitShown(KitBody.Content))
+    private val on = RecordsUi(read = shown, mailState = Sdk.SidecarNetworkMailOn, domains = listOf(DomainRow("net.example", Sdk.SidecarMailDomainSet)))
+    private val off = RecordsUi(read = PageRead(KitShown(KitBody.Empty)), mailState = Sdk.SidecarNetworkMailOff, turnedOff = true)
+
+    private val asked = mutableListOf<String>()
+    private val actions = object : RecordsActions {
+        override fun turnOff() {
+            asked += "off"
+        }
+
+        override fun turnOn() {
+            asked += "on"
+        }
+
+        override fun turnOffHere() {
+            asked += "off here"
+        }
+    }
+
+    private fun text(id: Int): String = ApplicationProvider.getApplicationContext<Context>().getString(id)
+
+    private fun shows(id: Int, count: Int) = assertEquals(text(id), count, compose.onAllNodesWithText(text(id), substring = true).fetchSemanticsNodes().size)
+
+    private fun records(ui: () -> RecordsUi) =
+        compose.setContent { URNetworkTheme { RecordsFrame(ui(), SidecarHostState.Online, actions, onBack = {}) } }
+
+    @Test
+    fun turningItOffIsAskedOnceAndSaysWhatItDoes() {
+        var ui by mutableStateOf(on.copy(canTurnOff = true, ownDomains = listOf("shop.example")))
+        records { ui }
+        compose.onNodeWithText(text(R.string.turn_off)).performClick()
+        shows(R.string.burner_mail_turn_off_network_note, 1)
+        shows(R.string.burner_mail_turn_off_network_waiting, 1)
+        assertEquals(1, compose.onAllNodesWithText("shop.example", substring = true).fetchSemanticsNodes().size)
+        compose.runOnIdle { assertEquals(emptyList<String>(), asked) }
+
+        // it went off meanwhile, or the person may not any more: nothing is left to confirm
+        compose.runOnIdle { ui = ui.copy(canTurnOff = false) }
+        shows(R.string.burner_mail_turn_off_network_ask, 0)
+        compose.runOnIdle { ui = ui.copy(canTurnOff = true) }
+
+        // and it doesn't come back by itself
+        shows(R.string.burner_mail_turn_off_network_ask, 0)
+        compose.onNodeWithText(text(R.string.turn_off)).performClick()
+        // the row's button, and the question's after it
+        compose.onAllNodesWithText(text(R.string.turn_off))[1].performClick()
+        compose.runOnIdle { assertEquals(listOf("off"), asked) }
+        shows(R.string.burner_mail_turn_off_network_ask, 0)
+    }
+
+    @Test
+    fun whoMayNotHasNoButton() {
+        var ui by mutableStateOf(on)
+        records { ui }
+        shows(R.string.burner_mail_turn_off_network, 0)
+        compose.runOnIdle { ui = off }
+        shows(R.string.burner_mail_turned_off, 1)
+        shows(R.string.burner_mail_turned_off_ask, 1)
+        shows(R.string.burner_mail_turn_on_again, 0)
+    }
+
+    @Test
+    fun anOldSignInIsNamed() {
+        assertEquals(R.string.api_error_sign_in_again, recordsRefusal(Sdk.SidecarTeamErrorSignInAgain))
+        assertEquals(R.string.burner_unavailable, recordsRefusal("something newer"))
+    }
+
+    @Test
+    fun theHomeTellsWhoHasAddressesAndKeepsThem() {
+        val home = BurnerHomeUi(
+            read = shown, body = Sdk.SidecarBurnerHomeMail, turnedOff = true, inboxCount = 1,
+            inboxes = listOf(InboxRow("sam", Sdk.SidecarMailInboxMain, "sam@net.example")),
+        )
+        var records by mutableStateOf<RecordsNeed?>(null)
+        val opened = mutableListOf<BurnerRoute>()
+        compose.setContent {
+            URNetworkTheme {
+                BurnerHomeFrame(
+                    home, SidecarHostState.Online, null, records, FillRow(BurnerFillState.OFF) {}, object : BurnerHomeActions {}, open = { opened += it },
+                )
+            }
+        }
+        // who may is not known yet, so nothing is said of it
+        shows(R.string.burner_mail_turned_off, 1)
+        shows(R.string.burner_mail_turned_off_ask, 0)
+        shows(R.string.burner_new_message, 0)
+        compose.runOnIdle { records = RecordsNeed(0, canTurnOn = false) }
+        shows(R.string.burner_mail_turned_off_ask, 1)
+        compose.runOnIdle { records = RecordsNeed(0, canTurnOn = true) }
+        shows(R.string.burner_mail_turned_off_ask, 0)
+        // the way back is asked on the settings' page, not here
+        compose.onNodeWithText(text(R.string.burner_mail_turn_on_again)).performClick()
+        compose.runOnIdle { assertEquals(listOf<BurnerRoute>(BurnerRoute.Records), opened) }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("sam@net.example", substring = true))
+    }
+}

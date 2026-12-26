@@ -109,6 +109,7 @@ import com.bringyour.network.ui.burner.records.RecordsFix
 import com.bringyour.network.ui.burner.records.RecordsFrame
 import com.bringyour.network.ui.burner.records.RecordsNeed
 import com.bringyour.network.ui.burner.records.RecordsUi
+import com.bringyour.network.ui.burner.records.turnOffNote
 import com.bringyour.network.ui.burner.rules.MailRulePreviewUi
 import com.bringyour.network.ui.burner.rules.MailRuleSenderUi
 import com.bringyour.network.ui.burner.rules.MailRuleUi
@@ -132,7 +133,9 @@ import com.bringyour.network.ui.burner.tools.CalendarLinkRow
 import com.bringyour.network.ui.burner.tools.CalendarLinksFrame
 import com.bringyour.network.ui.burner.tools.CalendarLinksStatus
 import com.bringyour.network.ui.burner.tools.CalendarLinksUi
+import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitConfirmContent
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitSheetContent
@@ -259,6 +262,23 @@ class BurnerScreenshotTest : ScreenshotTest() {
     fun mailOffLoginsUnread() = window("burner-home-off-logins-unread-compact") {
         MailOff(mailOff.copy(loginCount = 0, logins = emptyList(), addLoginKey = "", loginsErrorId = "MAIL_UNAVAILABLE"))
     }
+
+    /** An Owner turned mail off for the whole network: the addresses and what they hold stay, and nothing is written. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeTurnedOff() = window("burner-home-turned-off-compact") { TurnedOffHome(canTurnOn = true) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeTurnedOffLight() = window("burner-home-turned-off-compact-light", light = true) { TurnedOffHome(canTurnOn = true) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeTurnedOffAsk() = window("burner-home-turned-off-ask-compact") { TurnedOffHome(canTurnOn = false) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun homeTurnedOffLargeFont() = window("burner-home-turned-off-large-font-compact") { TurnedOffHome(canTurnOn = true) }
+
+    @Composable
+    private fun TurnedOffHome(canTurnOn: Boolean) =
+        Home(home.copy(turnedOff = true, canWrite = false, canAddInbox = false), records = RecordsNeed(0, canTurnOn))
 
     // the network never had mail, so there is no place for a login yet
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -767,6 +787,19 @@ class BurnerScreenshotTest : ScreenshotTest() {
             ownDomains = listOf("net.example"),
         ),
         SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+    )
+
+    /** What an Owner or Admin reads before they turn it off. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsTurnOffAsked() = window("burner-records-turn-off-asked-compact") { TurnOffAsked() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun recordsTurnOffAskedLargeFont() = window("burner-records-turn-off-asked-large-font-compact") { TurnOffAsked() }
+
+    @Composable
+    private fun TurnOffAsked() = KitConfirmContent(
+        stringResource(R.string.burner_mail_turn_off_network_ask), turnOffNote(listOf("shop.example", "mail.example")),
+        KitAction(stringResource(R.string.turn_off), danger = true) {}, onDismiss = {},
     )
 
     /** Another device began to turn mail on and is gone: this one may start again in its place. */

@@ -244,7 +244,7 @@ internal fun BurnerHomeFrame(
                 when (ui?.body) {
                     Sdk.SidecarBurnerHomeOff -> mailOff(ui, titles, records, actions, open, chosen)
                     Sdk.SidecarBurnerHomeElsewhere -> block("elsewhere") { MailElsewhere(ui.receiver, onPair) { open(BurnerRoute.Indexer) } }
-                    Sdk.SidecarBurnerHomeMail -> mail(ui, titles, outbox, actions, open, chosen) {
+                    Sdk.SidecarBurnerHomeMail -> mail(ui, titles, outbox, records, actions, open, chosen) {
                         scroll.launch { list.animateScrollToItem(0) }
                     }
                     // a body this build does not know is not drawn as an empty mailbox
@@ -297,11 +297,14 @@ private fun KitColumnScope.mail(
     ui: BurnerHomeUi,
     titles: HomeTitles,
     outbox: OutboxUi?,
+    records: RecordsNeed?,
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute?,
     toCreate: () -> Unit,
 ) {
+    // the addresses and what they hold stay, and everybody is told why no mail comes
+    if (ui.turnedOff) block("off") { MailOff(records, turnedOff = true, never = false, inCard = true) { open(BurnerRoute.Records) } }
     ui.receiver?.let { receiver -> block("receiver") { ReceiverLine(receiver) } }
     if (ui.startsAtMillis != 0L) block("starts") { KitNote(mailStartsText(ui.startsAtMillis)) }
     ui.mailRules?.let { rules -> block("mail-rules") { MailRulesCard(rules, actions::turnOnMailRules) } }

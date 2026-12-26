@@ -1852,6 +1852,7 @@
     <string name="burner_mail_turn_off_network_ask">Turn off mail for the whole network?</string>
     <string name="burner_mail_turn_off_network_domains">Take out the MX records of %1$s at your DNS host too. Until then, senders keep trying for days before they give up.</string>
     <string name="burner_mail_turn_off_network_note">Mail to all its addresses is refused from then on, and codes sent to them don’t arrive. You may not get into accounts that send codes to these addresses. Your addresses and saved mail stay, and work again when you turn it on.</string>
+    <string name="burner_mail_turn_off_network_waiting">Messages that haven’t gone out yet stay in each person’s Outbox, where they can take them back.</string>
     <string name="burner_mail_turn_on_again">Turn on mail again</string>
     <string name="burner_mail_turn_on_again_domains">If you took out the MX records of %1$s, put them back at your DNS host.</string>
     <string name="burner_mail_turn_on_again_note">The network’s addresses take mail again. Each device that received it asks once more whether it may. Mail to addresses outside URnetwork waits a day.</string>
