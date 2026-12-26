@@ -17,8 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.filelinks.FileLinksPage
+import com.bringyour.network.ui.account.filelinks.FileLinksViewModel
 import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.bot.tiers.tierPill
@@ -70,6 +73,7 @@ internal interface BridgeActions {
     fun refresh() = Unit
     fun openDevice(deviceId: String) = Unit
     fun openEveryone() = Unit
+    fun openFiles() = Unit
     fun openEntry(key: String) = Unit
     fun openSignIn(entry: BridgeEntryUi) = Unit
     fun searchDevices(query: String) = Unit
@@ -109,6 +113,7 @@ internal fun BridgeScreen(
     onHarness: (row: BridgeHarnessUi, device: BridgeDeviceUi?) -> Unit,
     // T3, with a string resource that says why one tap wasn't enough, or 0
     onNewEnclave: (why: Int) -> Unit,
+    files: FileLinksViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.bridge.shown()
     LaunchedEffect(viewModel.bridge.holder) { viewModel.bridgeOpened() }
@@ -126,6 +131,7 @@ internal fun BridgeScreen(
                     BridgePlace.Endpoints -> BridgeEndpointsFrame(ui, host, actions, back)
                     BridgePlace.Entry -> BridgeEntryFrame(ui, host, actions, back)
                     BridgePlace.SignIn -> viewModel.signIn?.let { BridgeSignInScreen(it, host, back) }
+                    BridgePlace.Files -> FileLinksPage(files, back)
                 }
             }
         },
@@ -150,6 +156,7 @@ private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessU
 
     override fun openDevice(deviceId: String) = viewModel.openDevice(deviceId)
     override fun openEveryone() = viewModel.openEveryone()
+    override fun openFiles() = viewModel.openFiles()
     override fun openEntry(key: String) = viewModel.openEntry(key)
     override fun openSignIn(entry: BridgeEntryUi) = viewModel.openSignIn(entry)
 
@@ -275,6 +282,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
     val everyone = stringResource(R.string.bridge_endpoints)
     val ownOnly = stringResource(R.string.bridge_own_only)
     val incomplete = stringResource(R.string.bridge_list_truncated)
+    val files = stringResource(R.string.filelink_title)
     var disclosing by rememberSaveable { mutableStateOf(false) }
     val new = ui?.newEnclave
     val list = rememberKitWindowState()
@@ -316,6 +324,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
                     }
                     if (ui.ownListsOnly) note(ownOnly, key = "own-only")
                     if (ui.subnetsIncomplete) note(incomplete, key = "incomplete")
+                    group("sharing") { KitRow(files, end = KitEnd.Go(), onClick = actions::openFiles) }
                 }
             },
         ) { device ->

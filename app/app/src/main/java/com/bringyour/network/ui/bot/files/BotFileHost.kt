@@ -18,12 +18,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.bringyour.network.ui.account.filelinks.FileCopy
+import com.bringyour.network.ui.account.filelinks.fileLinkDirectory
+import com.bringyour.network.ui.account.filelinks.fileLinkPlace
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarFileHost
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
+
+// how long the sdk may take to hand a file over: it reads it from this device
+private const val COPY_MILLIS = 60_000L
 
 /** A single one-shot picker request. Only the worker waits for completion. */
 private class BotFilePick(val name: String, val file: File?) {
@@ -48,6 +62,60 @@ internal class BotFileHost(private val context: Context) {
     private val pending = AtomicReference<BotFilePick?>()
     private var launch: ((BotFilePick) -> Unit)? = null
 
+    // the link that the next Share of the editor is for
+    private val linking = AtomicReference<CompletableDeferred<FileCopy>?>()
+
+    /** The next Share is for another app, as the person tapped it. */
+    fun toAnApp() = linking.set(null)
+
+    /**
+     * A copy of the saved file that [model] shows, for a link in the person's
+     * own network. The sdk hands it over as it does for Share, with the same
+     * checks and the same record, and no other app gets it.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    suspend fun copyToShare(model: BotFileScreenModel): FileCopy {
+        val wanted = CompletableDeferred<FileCopy>()
+        var taken = false
+        val before = model.shown.value.ui.version
+        linking.set(wanted)
+        try {
+            model.act { export(true) }
+            val copy = withTimeoutOrNull(COPY_MILLIS) {
+                coroutineScope {
+                    val refused = launch {
+                        model.shown.first { before < it.ui.version && !it.ui.busy && it.ui.failedId == Sdk.FileEditorActExport }
+                        wanted.complete(FileCopy(null, Sdk.SidecarFileLinkErrorNoFile))
+                    }
+                    wanted.await().also { refused.cancel() }
+                }
+            }
+            taken = copy != null
+            return copy ?: FileCopy(null, Sdk.SidecarFileLinkErrorFailed)
+        } finally {
+            // one that comes when nobody waits for it any more is deleted, and never goes to the chooser of apps
+            if (!taken && !wanted.complete(FileCopy(null))) wanted.getCompleted().file?.delete()
+        }
+    }
+
+    private fun linked(wanted: CompletableDeferred<FileCopy>, data: ByteArray): String {
+        val folder = fileLinkDirectory(context)
+        val file = fileLinkPlace(folder)
+        try {
+            folder.mkdirs()
+            file.writeBytes(data)
+        } catch (_: IOException) {
+            file.delete()
+            wanted.complete(FileCopy(null, Sdk.SidecarFileLinkErrorNoSpace))
+            return ""
+        }
+        if (!wanted.complete(FileCopy(file))) {
+            file.delete()
+            return ""
+        }
+        return JSONObject().put("kind", "share").put("target", context.packageName).toString()
+    }
+
     /** The initiating sign-in must still be current at display and export. */
     fun authorized(current: () -> Boolean, verified: () -> Boolean) = object : SidecarFileHost {
         override fun share(fileJson: String) = send(fileJson, true, current, verified)
@@ -66,6 +134,14 @@ internal class BotFileHost(private val context: Context) {
         val packet = JSONObject(fileJson)
         val name = packet.getString("name")
         val data = Base64.decode(packet.getString("content"), Base64.DEFAULT)
+        val link = if (share) linking.getAndSet(null) else null
+        if (link != null) {
+            try {
+                return linked(link, data)
+            } finally {
+                data.fill(0)
+            }
+        }
         val file = if (share) BotFileShareCache.stage(context, name, data) else null
         val request = BotFilePick(name, file)
         try {

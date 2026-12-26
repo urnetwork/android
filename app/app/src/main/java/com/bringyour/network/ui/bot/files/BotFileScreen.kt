@@ -25,11 +25,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.filelinks.FileLinkSheets
+import com.bringyour.network.ui.account.filelinks.FileLinksViewModel
+import com.bringyour.network.ui.account.filelinks.FileToShare
 import com.bringyour.network.ui.bot.programs.DiffText
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.kit.KitAction
@@ -68,7 +72,7 @@ internal interface BotFileActions {
 }
 
 /** What the editor does for its pages. */
-internal class BotFileModelActions(private val model: BotFileScreenModel) : BotFileActions {
+internal class BotFileModelActions(private val model: BotFileScreenModel, private val toAnApp: () -> Unit = {}) : BotFileActions {
     override fun search(words: String, namesOnly: Boolean) = model.act { search(words, namesOnly) }
     override fun type(words: String) = model.act { type(words) }
     override fun choose(key: String, draftId: String) = model.act { choose(key, draftId) }
@@ -77,7 +81,10 @@ internal class BotFileModelActions(private val model: BotFileScreenModel) : BotF
     override fun history(forward: Boolean) = model.act { history(forward) }
     override fun find(words: String, next: Boolean) = model.act { find(words, next) }
     override fun save(choice: String) = model.act { save(choice) }
-    override fun export(share: Boolean) = model.act { export(share) }
+    override fun export(share: Boolean) {
+        toAnApp()
+        model.act { export(share) }
+    }
     override fun back(discard: Boolean) = model.act { back(discard) }
 }
 
@@ -92,12 +99,17 @@ internal fun BotFileScreen(
     host: BotFileHost,
     onBuild: ((path: String) -> Unit)? = null,
     onMail: ((messageId: String) -> Unit)? = null,
+    links: FileLinksViewModel = hiltViewModel(),
 ) {
     val shown by model.shown.collectAsStateWithLifecycle()
     if (shown.ui.closed) return
-    val actions = remember(model) { BotFileModelActions(model) }
+    val actions = remember(model, host) { BotFileModelActions(model, host::toAnApp) }
     host.Pickers()
-    BotFileFrame(shown, actions, onHidden = { model.act { checkpoint() } }, onBuild, onMail)
+    BotFileFrame(
+        shown, actions, onHidden = { model.act { checkpoint() } }, onBuild, onMail,
+        onLink = { file -> links.sheets.share(FileToShare(file.path.substringAfterLast('/')) { host.copyToShare(model) }) },
+    )
+    FileLinkSheets(links)
 }
 
 /** T44 to T46 in their frame, drawn from state alone. */
@@ -108,6 +120,7 @@ internal fun BotFileFrame(
     onHidden: () -> Unit = {},
     onBuild: ((path: String) -> Unit)? = null,
     onMail: ((messageId: String) -> Unit)? = null,
+    onLink: ((BotFile) -> Unit)? = null,
 ) {
     val ui = shown.ui
     val file = ui.file
@@ -115,7 +128,7 @@ internal fun BotFileFrame(
     when {
         file == null -> FilesFrame(ui, actions, onMail)
         conflict != null -> ConflictFrame(ui, file, conflict, actions)
-        shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden, onBuild)
+        shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden, onBuild, onLink)
     }
 }
 
@@ -128,6 +141,7 @@ private fun EditorFrame(
     actions: BotFileActions,
     onHidden: () -> Unit,
     onBuild: ((path: String) -> Unit)?,
+    onLink: ((BotFile) -> Unit)?,
 ) {
     val typing = remember(file.path) { BotFileTyping(actions::edit) }
     remember(typing, text) { typing.take(text) }
@@ -171,6 +185,8 @@ private fun EditorFrame(
                 null
             },
             if (ui.canExport) KitAction(stringResource(R.string.share)) { asking = R.string.share } else null,
+            // a link is for this network alone, and its sheet asks
+            if (ui.canExport && onLink != null) KitAction(stringResource(R.string.filelink_make)) { onLink(file) } else null,
             if (ui.canExport) KitAction(stringResource(R.string.bot_file_export)) { asking = R.string.bot_file_export } else null,
             if (ui.canDiscard) KitAction(stringResource(R.string.burner_discard), danger = true) { asking = R.string.burner_discard } else null,
         ),

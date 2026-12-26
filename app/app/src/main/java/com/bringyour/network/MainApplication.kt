@@ -1,6 +1,7 @@
 package com.bringyour.network
 
 import com.bringyour.network.ui.bot.files.BotFileShareCache
+import com.bringyour.network.ui.account.filelinks.startFileLinks
 import com.bringyour.network.ui.burner.mail.startMailFiles
 import android.annotation.SuppressLint
 import android.app.ActivityManager
@@ -1808,6 +1809,7 @@ class MainApplication : Application(), Configuration.Provider {
         // Remove the previous process's private, temporary share handoffs.
         runCatching { BotFileShareCache.start(this) }
         runCatching { startMailFiles(this) }
+        runCatching { startFileLinks(this) }
         if (0 < BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES) {
             // Diagnostic profile AARs are linked with this same startup rate;
             // repeat it here before the workload to make the app/build contract

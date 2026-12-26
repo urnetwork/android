@@ -15,7 +15,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 /** Where a person is in the Bridge. Endpoints are one device's or everyone's, as the controller has them. */
-internal enum class BridgePlace { Devices, Endpoints, Entry, SignIn }
+internal enum class BridgePlace { Devices, Endpoints, Entry, SignIn, Files }
 
 /**
  * The Bridge (BR1 to BR5): its sdk controllers and where the person is. What
@@ -58,12 +58,20 @@ internal class BridgeViewModel @Inject constructor(
 
     /** Goes back to the devices where the controller that opened after a background doesn't hold what was open. */
     fun bridgeOpened() {
+        // the file links have a controller of their own
+        if (places.last() == BridgePlace.Files) return
         if (1 < places.size && bridge.holder != null && bridge.holder !== placesHolder) leaveTo(1)
     }
 
     fun openDevice(deviceId: String) = openEndpoints { bridge.controller?.openDevice(deviceId) }
 
     fun openEveryone() = openEndpoints { bridge.controller?.openEndpoints("") }
+
+    /** The links to files of this device. */
+    fun openFiles() {
+        leaveTo(1)
+        places = listOf(BridgePlace.Devices, BridgePlace.Files)
+    }
 
     private fun openEndpoints(open: () -> Unit) {
         leaveTo(1)
@@ -106,7 +114,7 @@ internal class BridgeViewModel @Inject constructor(
                 }
                 BridgePlace.Entry -> bridge.controller?.closeEntry()
                 BridgePlace.Endpoints -> bridge.controller?.closeEndpoints()
-                BridgePlace.Devices -> Unit
+                BridgePlace.Devices, BridgePlace.Files -> Unit
             }
         }
         places = places.take(count)
