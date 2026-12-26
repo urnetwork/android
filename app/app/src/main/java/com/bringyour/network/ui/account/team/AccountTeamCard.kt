@@ -44,7 +44,9 @@ internal fun teamPlanWay(
     viewModel: AccountTeamViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
 ): (() -> Unit)? = open.takeIf { viewModel.team.shown()?.buysPlan == true }
 
-internal val TeamUi.buysPlan: Boolean get() = sections.any { section -> section.rows.any { it.id == Sdk.SidecarTeamRowBilling } }
+internal val TeamUi.buysPlan: Boolean get() = hasRow(Sdk.SidecarTeamRowBilling)
+
+internal fun TeamUi.hasRow(id: String): Boolean = sections.any { section -> section.rows.any { it.id == id } }
 
 /** The Team of this sign-in; [roleId] is "" where no device has verified it. */
 @Immutable

@@ -246,4 +246,30 @@ class OnboardingLinkLandingTest {
             assertEquals(pages, compose.runOnIdle { nav.currentBackStack.value.size })
         }
     }
+
+    /** The notice that a teammate answered: Team, told to go to its repositories, once more too while it is open already. */
+    @Test
+    fun anAnsweredRequestOpensTheTeamAtItsRepositories() {
+        compose.setContent {
+            nav = rememberNavController()
+            NavHost(nav, startDestination = Route.Account) {
+                composable<Route.Account> { Page("account") }
+                composable<Route.Team> { Page("team") }
+            }
+        }
+        compose.waitForIdle()
+        val answered = ShellLanding("account", tap = true, screenIds = listOf("team_projects"), once = true, itemId = "request-1")
+        for (landing in listOf(answered, answered.copy(itemId = "request-2"))) {
+            compose.runOnIdle { nav.openShellScreens(landing, shellOpen = true) }
+            shows("team")
+            compose.runOnIdle {
+                val wanted = checkNotNull(nav.currentBackStackEntry).savedStateHandle
+                assertEquals(true, wanted.get<Boolean>(WANTED_TEAM_PROJECTS))
+                // Team opens them, and says so
+                wanted[WANTED_TEAM_PROJECTS] = false
+            }
+        }
+        compose.runOnIdle { nav.popBackStack() }
+        shows("account")
+    }
 }

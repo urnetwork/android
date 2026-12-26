@@ -3016,6 +3016,7 @@ fun MainNavContent(
                 ) { entry ->
                     // a tap while this page leaves opens nothing over the next one
                     val shows = { navController.currentBackStackEntry === entry }
+                    val wantsProjects by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_TEAM_PROJECTS, false) }.collectAsState()
                     TeamScreen(
                         viewModel = hiltViewModel(entry),
                         onBack = { if (shows()) navController.popBackStack() },
@@ -3028,6 +3029,8 @@ fun MainNavContent(
                         onSupport = { if (shows()) openSupport() },
                         takeWanted = { entry.savedStateHandle.remove<String>(WANTED_TEAM) },
                         takeWantedPlan = { entry.savedStateHandle.remove<Boolean>(WANTED_TEAM_PLAN) == true },
+                        wantsProjects = wantsProjects,
+                        onProjectsOpened = { entry.savedStateHandle[WANTED_TEAM_PROJECTS] = false },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -3491,6 +3494,9 @@ private const val WANTED_TEAM = "wanted_team"
 // that the page of the Team's plan was wanted, with the same entry
 private const val WANTED_TEAM_PLAN = "wanted_team_plan"
 
+// the notice that a teammate answered a request leads to the Team's repositories, also where Team is open already
+internal const val WANTED_TEAM_PROJECTS = "wanted_team_projects"
+
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
@@ -3517,6 +3523,11 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
         "upgrade_for_email" -> navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
         // the payout key's reminder: Earnings with its Key screen
         "earnings_key" -> BittensorKeyScreenRequests.openReminder()
+        // the answer to a request of the person's own. Which request it was, the page doesn't need
+        "team_projects" -> {
+            navigate(Route.Team) { launchSingleTop = true }
+            currentBackStackEntry?.savedStateHandle?.set(WANTED_TEAM_PROJECTS, true)
+        }
         else -> shellPage(screenId, shellOpen, itemId)?.let { page -> navigate(page) { launchSingleTop = once } }
     }
 }
