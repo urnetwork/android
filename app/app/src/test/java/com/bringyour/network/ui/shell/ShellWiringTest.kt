@@ -252,7 +252,7 @@ class ShellWiringTest {
         )
         assertEquals(expected, pages)
         val application = source("MainApplication.kt")
-        assertTrue(between(application, "internal fun switchNetwork(", "\n    }\n").contains("leaveForAnother(stayed) { signInToNetwork(byJwt) }"))
+        assertTrue(between(application, "internal fun switchNetwork(", "\n    }\n").contains("leaveForAnother(stayed) { signInToNetwork(byJwt, invite) }"))
         assertTrue(source("ui/login/SwitchAccountScreen.kt").contains("application.leaveForAnother {"))
         assertTrue(source("ui/account/SessionsViewModel.kt").contains("beginSignOut(confirmed = true)"))
         assertTrue(between(source("ui/account/SessionsScreenModel.kt"), "if (target.row.current) {", "}").contains("signOutHere()"))

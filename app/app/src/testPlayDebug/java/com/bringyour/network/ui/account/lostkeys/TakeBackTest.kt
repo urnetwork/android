@@ -6,8 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.bringyour.network.R
@@ -96,8 +97,8 @@ class TakeBackTest : ScreenshotTest() {
         show()
         compose.onNodeWithText(words(R.string.recovery_code)).assertDoesNotExist()
         compose.onNodeWithText(words(R.string.take_back_opens)).assertDoesNotExist()
-        // under the page's title of the same words
-        val use = compose.onAllNodesWithText(words(R.string.storage_use)).onLast()
+        // the page's title has the same words
+        val use = compose.onNode(hasText(words(R.string.storage_use)) and hasClickAction())
         use.assertIsEnabled().performClick()
         compose.runOnIdle { assertEquals(listOf(0, 1), listOf(taken, takenAsIs)) }
         compose.runOnIdle { ui = ui.copy(stateId = Sdk.SidecarTakeBackReturning, canTakeBack = false) }

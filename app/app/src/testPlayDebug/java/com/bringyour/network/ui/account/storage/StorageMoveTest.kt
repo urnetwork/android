@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.test.platform.app.InstrumentationRegistry
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
@@ -396,6 +397,8 @@ class StorageMoveTest : ScreenshotTest() {
     // nothing is asked of the device before the person said yes to what is lost
     @Test
     fun goingOnWithoutTheDeviceAsksFirst() {
+        // under a finger no button has the focus
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         show()
         val lost = MOVING.copy(
             stepId = Sdk.SidecarStorageMoveStepLost, doneByName = "sam-phone", doneByPhone = true, heardAtMillis = DEC_20, keepOpen = false, canPause = false,

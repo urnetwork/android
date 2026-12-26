@@ -266,10 +266,11 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
     val limit = request.purpose == Sdk.SidecarRunPurposePlanLimit
     val ofKey = request.purpose == Sdk.SidecarRunPurposeProviderKey
     val failed = request.purpose == Sdk.SidecarRunPurposeModelFailure
+    // its model's tier was switched off while it ran
+    val ofTier = request.reason == "tier"
     val cause = if (failed) threadFailedWords(request.code) else null
     val title = when {
-        // its model's tier was switched off while it ran
-        request.reason == "tier" -> stringResource(R.string.model_tiers_run_stopped)
+        ofTier -> stringResource(R.string.model_tiers_run_stopped)
         limit -> stringResource(R.string.plan_limit_title, request.plan)
         ofKey -> keyStopWords(request)
         failed && request.model.isNotEmpty() -> stringResource(R.string.bot_run_model_stopped, pageName(request.model))

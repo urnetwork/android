@@ -89,7 +89,7 @@ class BurnerStringsTest {
     @Test
     fun everyPluralIsInEveryCatalogAndCounts() {
         val plurals = used("plurals")
-        assertEquals(6, plurals.size)
+        assertEquals(12, plurals.size)
         for (id in plurals) {
             for ((name, catalog) in catalogs) {
                 val forms = catalog.plurals[id]

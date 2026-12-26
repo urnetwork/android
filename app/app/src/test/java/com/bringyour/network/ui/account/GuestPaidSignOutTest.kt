@@ -64,7 +64,8 @@ class GuestPaidSignOutTest {
     fun everySignOutTheUserAsksForGoesThroughTheGate() {
         val menu = code("ui/components/AccountSwitcher.kt")
         val menuSignOut = menu.substringAfter("onSignOut = {\n                        isOverlayVisible = false")
-        assertTrue(menuSignOut.trimStart().startsWith("guestPaidGate.signOut {"))
+        assertTrue(menuSignOut.trimStart().startsWith("signOut()"))
+        assertTrue(menu.substringAfter("internal fun rememberAppSignOut(").contains("    return {\n        guestPaidGate.signOut {\n"))
         assertTrue(menu.contains("GuestPaidSignOutAlert(guestPaidGate)"))
 
         val sessions = code("ui/account/SessionsScreen.kt")
@@ -85,7 +86,7 @@ class GuestPaidSignOutTest {
         assertTrue(provided, provided.contains("asks = subscriptionBalanceViewModel::asksBeforeSignOut,"))
         assertTrue(provided, provided.contains("subscriptionBalanceViewModel.putOffGuestSignIn()"))
         assertTrue(provided, provided.contains("navController.navigate(Route.GuestConversion)"))
-        assertTrue(provided, provided.contains("CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) {"))
+        assertTrue(provided, provided.contains("CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut,"))
         assertTrue(
             code("ui/shared/viewmodels/SubscriptionBalanceViewModel.kt")
                 .contains("fun asksBeforeSignOut(): Boolean = stateTracker?.asksBeforeSignOut() ?: false")

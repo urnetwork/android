@@ -181,7 +181,7 @@ class RestoreTest : ScreenshotTest() {
         says("Your storage is back, and one step is left.")
         saysNot("Continue")
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
-        at("Create a new code").performClick()
+        compose.onNode(hasText("Create a new code") and hasClickAction()).performClick()
         assertEquals("new code", called())
         compose.runOnIdle { assertEquals(0, left) }
     }

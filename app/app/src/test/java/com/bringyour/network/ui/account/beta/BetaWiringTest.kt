@@ -94,7 +94,7 @@ class BetaWiringTest {
         val dispatch = between(balance, "val fetchSubscriptionBalance:", "api.subscriptionBalanceForStorefront(")
         assertTrue(dispatch.contains("val betaRead = betaAccess.beginPlanRead()"))
         assertTrue(balance.contains("if (betaRead != null && device === deviceManager.device)"))
-        assertTrue(balance.contains("betaRead(SdkBetaSdk.earlyAccessFromPlan(result,"))
+        assertTrue(balance.contains("betaRead(SdkBetaSdk.earlyAccessFromPlan(answer.result,"))
         // the gate's only beta opener
         val setters = mainSources().filter { it.readText().contains("gate.setBeta(") }
         assertEquals(listOf("BetaAccess.kt"), setters.map { it.name })
