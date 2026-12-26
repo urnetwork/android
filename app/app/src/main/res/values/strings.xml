@@ -5777,6 +5777,23 @@
     <string name="team_key_ephemeral_note">They leave the team when they go offline.</string>
     <string name="team_key_still_waits">A device added with this key still waits for approval.</string>
     <string name="team_key_used">Used %1$d of %2$d</string>
+    <string name="team_leave_access">Your access ends now, on all your devices. Your own account stays.</string>
+    <string name="team_leave_action">Leave the Team</string>
+    <string name="team_leave_check_again">Check again</string>
+    <string name="team_leave_error_admins_unsigned">An admin who left or was removed still counts in this Team. Ask the other admins to confirm that first. Then you can leave.</string>
+    <string name="team_leave_error_changed">The Team or your place in it changed. You are still in the Team. Please look again.</string>
+    <string name="team_leave_error_failed">It did not work. You are still in the Team.</string>
+    <string name="team_leave_error_last_owner">You are the Team’s last Owner. Make somebody else an Owner first, or delete the Team.</string>
+    <string name="team_leave_error_offline">You are offline. Nothing was sent, and you are still in the Team.</string>
+    <string name="team_leave_error_too_few_admins">Without you, too few admins are left to change the Team’s admins. Let somebody else become an Owner or Admin first, or lower the number of signatures.</string>
+    <string name="team_leave_error_unknown">The answer was lost. Check again to see whether you left.</string>
+    <string name="team_leave_keeps">The Team keeps its files, mail and agents, also those you made.</string>
+    <string name="team_leave_key_warning">This device has the Team’s Bittensor key, and it isn’t saved. Once you leave, you can’t get to it here any more.</string>
+    <string name="team_leave_keys_change">The Team’s keys change once an admin confirms that you left.</string>
+    <string name="team_leave_return">Only an invite brings you back.</string>
+    <string name="team_leave_signs">You no longer sign changes for this Team.</string>
+    <string name="team_leave_title">Leave %1$s?</string>
+    <string name="team_left">You left %1$s.</string>
     <string name="team_mdm_profile">MDM profile</string>
     <string name="team_network_switch">Switch network</string>
     <string name="team_oauth_client_end_effect">Programs that use it stop working with this team.</string>
@@ -7096,6 +7113,10 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d unread reply from support</item>
         <item quantity="other">%1$d unread replies from support</item>
+    </plurals>
+    <plurals name="team_leave_waiting">
+        <item quantity="one">%1$d change waits for your signature. Another admin has to sign it.</item>
+        <item quantity="other">%1$d changes wait for your signature. Another admin has to sign them.</item>
     </plurals>
     <plurals name="team_roles_devices">
         <item quantity="one">%1$d device</item>

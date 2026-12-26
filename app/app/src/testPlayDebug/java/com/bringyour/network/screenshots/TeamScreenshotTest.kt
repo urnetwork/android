@@ -33,6 +33,11 @@ import com.bringyour.network.ui.account.team.TeamChargesChange
 import com.bringyour.network.ui.account.team.TeamChargesUi
 import com.bringyour.network.ui.account.team.TeamDeletionQuestion
 import com.bringyour.network.ui.account.team.TeamDeletionUi
+import com.bringyour.network.ui.account.team.TeamLeaveContent
+import com.bringyour.network.ui.account.team.TeamLeaveFoot
+import com.bringyour.network.ui.account.team.TeamLeaveUi
+import com.bringyour.network.ui.account.team.TeamRefusal
+import com.bringyour.network.ui.account.team.teamLeaveTitle
 import com.bringyour.network.ui.account.team.TeamDomain
 import com.bringyour.network.ui.account.team.TeamDomainFrame
 import com.bringyour.network.ui.account.team.TeamDomainRecord
@@ -79,6 +84,7 @@ import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
 import java.time.ZoneId
@@ -239,6 +245,53 @@ class TeamScreenshotTest : ScreenshotTest() {
         )
     }
 
+    // a person's own leaving (decision 1431): what ends and what stays, for a member
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactLeaveTeam() = capture("team-leave-compact") { Leaving(leaving) }
+
+    // an admin with changes that wait for them, on the device that alone holds the Team's payout key
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactAdminLeavesTeam() = capture("team-leave-admin-compact") {
+        Leaving(leaving.copy(signsForAdmins = true, waitingCount = 2), needsBackup = true)
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactLastOwnerStays() = capture("team-leave-last-owner-compact") {
+        Leaving(leaving.copy(signsForAdmins = true, canConfirm = false, error = TeamRefusal(Sdk.SidecarTeamErrorLastOwner, "")))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactLeavingWithALostAnswer() = capture("team-leave-unknown-compact") {
+        Leaving(leaving.copy(stateId = Sdk.SidecarTeamStepUnknown, canConfirm = false, error = TeamRefusal(Sdk.SidecarTeamErrorUnknown, "")))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun compactLeaveTeamLargeFont() = capture("team-leave-large-font-compact") { Leaving(leaving.copy(signsForAdmins = true, waitingCount = 1)) }
+
+    private val leaving = TeamLeaveUi(
+        id = 1, stateId = Sdk.SidecarTeamStepConfirm, networkId = "00000000-0000-4000-8000-000000000001", networkName = "Example Team",
+        signsForAdmins = false, waitingCount = 0, canConfirm = true, error = null,
+    )
+
+    @Composable
+    private fun Leaving(leave: TeamLeaveUi, needsBackup: Boolean = false) = SheetOver(
+        page = {
+            val member = owners().copy(attention = emptyList(), sections = emptyList(), showAdd = false, showServices = false, showDelete = false)
+            TeamOverviewFrame(member, host, selected = null, overview, onBack = {})
+        },
+        sheet = {
+            val asked = rememberKitAsked(leave.toString())
+            KitSheetContent(teamLeaveTitle(leave), foot = { TeamLeaveFoot(leave, asked.read, {}, {}, {}) }, asked = asked) {
+                TeamLeaveContent(leave, needsBackup, onBackUp = {})
+            }
+        },
+    )
+
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
     fun compactTeamPaysNoMoreRtl() = capture("team-charges-stopped-large-rtl") {
@@ -261,7 +314,7 @@ class TeamScreenshotTest : ScreenshotTest() {
         TeamOverviewFrame(
             owners().copy(
                 accountId = Sdk.SidecarTeamAccountPersonal, showJoin = true, seats = null, attention = emptyList(), sections = emptyList(),
-                showAdd = false, showServices = false, showDelete = false,
+                showAdd = false, showServices = false, showLeave = false, showDelete = false,
             ),
             host,
             selected = null,
@@ -627,6 +680,7 @@ class TeamScreenshotTest : ScreenshotTest() {
         addReasonId = "",
         showJoin = false,
         showServices = true,
+        showLeave = true,
         showDelete = true,
         deleteReasonId = "",
         deletion = null,

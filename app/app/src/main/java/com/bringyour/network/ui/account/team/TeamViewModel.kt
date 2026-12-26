@@ -23,6 +23,8 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarTeamDeletedListener
 import com.bringyour.sdk.SidecarTeamGroupViewController
+import com.bringyour.sdk.SidecarTeamLeaveViewController
+import com.bringyour.sdk.SidecarTeamLeftListener
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -131,8 +133,31 @@ internal class TeamViewModel @Inject constructor(
         open(TeamPlace.Group)
     }
 
+    /** The sheet that leaves the Team, while it is open: each opening has a controller of its own. */
+    var leaving by mutableStateOf<SidecarPage<*, SidecarTeamLeaveViewController, TeamLeaveUi>?>(null)
+        private set
+
+    fun openLeaving() {
+        if (leaving != null) return
+        // it keeps nothing over a background: what is confirmed then was read then
+        leaving = sidecarPage(
+            viewModelScope,
+            host,
+            access,
+            { sidecar, api -> sidecar.openTeamLeaveViewController(api) },
+            ::teamLeaveController,
+            enrolled = false,
+        )
+    }
+
+    fun closeLeaving() {
+        leaving?.close()
+        leaving = null
+    }
+
     override fun onCleared() {
         group?.close()
+        leaving?.close()
     }
 
     /** Sets up the Team's first device, which was refused for as long as nobody had bought the plan. */
@@ -239,6 +264,21 @@ internal class TeamViewModel @Inject constructor(
             }
             else -> Unit
         }
+    }
+
+    /**
+     * Sends the leaving that the person confirmed. It also ends the sign-in on
+     * this device, whether or not the sheet still shows, but never another
+     * sign-in made since.
+     */
+    fun confirmLeaving(leave: TeamLeaveUi) {
+        val application = context as? MainApplication ?: return
+        val device = deviceManager.device ?: return
+        val main = ContextCompat.getMainExecutor(context)
+        leaving?.controller?.confirm(
+            leave.id,
+            SidecarTeamLeftListener { networkId -> main.execute { application.leftTeam(device, networkId, leave.networkName) } },
+        )
     }
 
     /**

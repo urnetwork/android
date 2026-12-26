@@ -113,11 +113,13 @@ fun LoginNavHost(
     val signInNotices = (LocalContext.current.applicationContext as? MainApplication)?.signInNotices
     val lifecycleOwner = LocalLifecycleOwner.current
     var signInNotice by rememberSaveable { mutableStateOf<SignInNotice?>(null) }
+    var leftTeam by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(signInNotices, lifecycleOwner) {
         val notices = signInNotices ?: return@LaunchedEffect
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             notices.waiting.collect { waiting ->
                 if (waiting != null) {
+                    leftTeam = notices.leftTeam
                     notices.take()?.let { signInNotice = it }
                 }
             }
@@ -536,6 +538,7 @@ fun LoginNavHost(
                 SignInNoticeAlert(
                     notice = notice,
                     onDismiss = { signInNotice = null },
+                    leftTeam = leftTeam,
                 )
             }
 

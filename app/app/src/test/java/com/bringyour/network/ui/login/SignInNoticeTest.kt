@@ -82,6 +82,23 @@ class SignInNoticeTest {
         assertNull(notices.take())
     }
 
+    // the server ends the sign-in with the membership, and the sdk may hear of that before the answer does (owner decision 1431)
+    @Test
+    fun aTeamThatThePersonLeftIsNamedInPlaceOfWhatTheSdkSaw() {
+        val notices = SignInNotices()
+        notices.authLoggedOut(Sdk.AuthLogoutCauseSessionRevoked)
+        notices.leftTeam("North Fleet")
+        assertEquals(SignInNotice.LeftTeam, notices.take())
+        assertEquals("North Fleet", notices.leftTeam)
+        assertNull(notices.take())
+        assertEquals("You left %1\$s.", englishText(SignInNotice.LeftTeam.messageRes))
+
+        // signed in again before a sign-in screen showed it
+        notices.leftTeam("North Fleet")
+        notices.clear()
+        assertNull(notices.take())
+    }
+
     @Test
     fun aSignOutWithoutTheTrustedCauseShowsNothingNew() {
         val notices = SignInNotices()

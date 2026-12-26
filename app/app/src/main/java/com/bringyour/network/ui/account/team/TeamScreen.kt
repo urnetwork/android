@@ -112,6 +112,7 @@ internal interface TeamOverviewActions {
     fun plan() = Unit
     fun networks() = Unit
     fun services() = Unit
+    fun leaveTeam() = Unit
     fun deleteTeam() = Unit
     fun pay(allowed: Boolean) = Unit
     fun ownKeys(allowed: Boolean) = Unit
@@ -152,6 +153,8 @@ private fun TeamOverviewPage(
                 runCatching { links.openUri(SERVICES_URL) }
             }
 
+            override fun leaveTeam() = viewModel.openLeaving()
+
             override fun deleteTeam() {
                 viewModel.overview.controller?.openDeletion()
             }
@@ -166,6 +169,14 @@ private fun TeamOverviewPage(
         }
     }
     TeamOverviewFrame(ui, viewModel.hostState.now(), selected = viewModel.places.getOrNull(1), actions, onBack)
+    viewModel.leaving?.let { page ->
+        TeamLeaveSheet(
+            leave = page.shown(),
+            onConfirm = viewModel::confirmLeaving,
+            onRetry = { page.controller?.retry() },
+            onClose = viewModel::closeLeaving,
+        )
+    }
     ui?.deletion?.let { deletion ->
         TeamDeletionConfirm(
             deletion = deletion,
@@ -248,14 +259,24 @@ internal fun TeamOverviewFrame(
                     )
                     if (ui.showServices) KitRow(stringResource(R.string.team_plan_services), end = KitEnd.Go(), onClick = actions::services)
                 }
-                if (ui.showDelete) {
-                    group("delete") {
-                        KitRow(
-                            title = stringResource(R.string.team_delete_action),
-                            supporting = teamReason(ui.deleteReasonId),
-                            enabled = ui.deleteReasonId.isEmpty(),
-                            onClick = actions::deleteTeam,
-                        )
+                if (ui.showLeave || ui.showDelete) {
+                    group("end") {
+                        if (ui.showLeave) {
+                            KitRow(
+                                title = stringResource(R.string.team_leave_action),
+                                supporting = teamReason(ui.leaveReasonId),
+                                enabled = ui.leaveReasonId.isEmpty(),
+                                onClick = actions::leaveTeam,
+                            )
+                        }
+                        if (ui.showDelete) {
+                            KitRow(
+                                title = stringResource(R.string.team_delete_action),
+                                supporting = teamReason(ui.deleteReasonId),
+                                enabled = ui.deleteReasonId.isEmpty(),
+                                onClick = actions::deleteTeam,
+                            )
+                        }
                     }
                 }
             }

@@ -3511,6 +3511,23 @@ class MainApplication : Application(), Configuration.Provider {
         if (logout(signedOutDevice)) openSignInScreen()
     }
 
+    /**
+     * The person left the Team of [networkId] here, and this sign-in was for it. What the phone keeps of the Team stays, as
+     * after a removal: only a deletion erases. Where the sdk signed out first, the notice takes that one's place, and a
+     * sign-in made since hears nothing. Main thread.
+     */
+    internal fun leftTeam(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String, networkName: String) {
+        if (device == null) {
+            signInNotices.leftTeam(networkName)
+            return
+        }
+        if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return
+        if (!logout(signedOutDevice)) return
+        // the sign-out cleared what was to be said before it
+        signInNotices.leftTeam(networkName)
+        openSignInScreen()
+    }
+
     /** The switch to another of the person's networks that is on its way or failed, for the sign-in screen (NetworkSwitchStep). */
     internal val networkSwitch = kotlinx.coroutines.flow.MutableStateFlow<NetworkSwitch?>(null)
 

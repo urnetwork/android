@@ -63,6 +63,28 @@ class DeleteAccountSignOutWiringTest {
         assertTrue(screen.contains("R.string.delete_account_last_owner, it.networkName, it.networkId"))
     }
 
+    /** A Team that a person left still stands (owner decision 1431): only this sign-in ends, and nothing on the phone is erased. */
+    @Test
+    fun leavingATeamEndsTheSignInAndErasesNothing() {
+        val controller = source("ui/account/team/TeamViewModel.kt")
+        val from = controller.indexOf("fun confirmLeaving(")
+        assertTrue(0 <= from)
+        val confirm = controller.substring(from, controller.indexOf("\n    }\n", from))
+        assertTrue(confirm, confirm.indexOf("val device = deviceManager.device") in 0 until confirm.indexOf("leaving?.controller?.confirm("))
+        assertTrue(confirm, confirm.contains("application.leftTeam(device, networkId, leave.networkName)"))
+        val application = source("MainApplication.kt")
+        val start = application.indexOf("internal fun leftTeam(")
+        assertTrue(0 <= start)
+        val left = application.substring(start, application.indexOf("\n    }\n", start))
+        // what was confirmed under another sign-in ends none made since
+        val same = left.indexOf("if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return")
+        val ended = left.indexOf("if (!logout(signedOutDevice)) return")
+        // the sign-out drops an earlier notice, so this one comes after it
+        val said = left.lastIndexOf("signInNotices.leftTeam(networkName)")
+        assertTrue(left, 0 <= same && same < ended && ended < said && said < left.indexOf("openSignInScreen()"))
+        for (erases in listOf("erase", "forget", "keyReview")) assertFalse(erases, left.contains(erases))
+    }
+
     // the role, the exact name and the one send are the sdk's (sidecar_team_view_controller_test.go)
     @Test
     fun teamDeletionEndsOnlyTheSignInItWasConfirmedIn() {

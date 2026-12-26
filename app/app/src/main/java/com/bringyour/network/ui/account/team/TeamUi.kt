@@ -39,6 +39,9 @@ internal data class TeamUi(
     val addReasonId: String,
     val showJoin: Boolean,
     val showServices: Boolean,
+    // the row that leaves the Team, and why it can't be done now, "" where it can (TeamLeaveSheet)
+    val showLeave: Boolean = false,
+    val leaveReasonId: String = "",
     val showDelete: Boolean,
     val deleteReasonId: String,
     val deletion: TeamDeletionUi?,
@@ -138,6 +141,8 @@ internal fun teamController(controller: SidecarTeamViewController) = object : Ki
         addReasonId = snapshot.addReasonId,
         showJoin = snapshot.showJoin,
         showServices = snapshot.showServices,
+        showLeave = snapshot.showLeave,
+        leaveReasonId = snapshot.leaveReasonId,
         showDelete = snapshot.showDelete,
         deleteReasonId = snapshot.deleteReasonId,
         deletion = snapshot.deletion?.let {
