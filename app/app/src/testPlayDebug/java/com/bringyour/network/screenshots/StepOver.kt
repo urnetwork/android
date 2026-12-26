@@ -29,7 +29,8 @@ import com.bringyour.network.ui.theme.SheetBackground
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SheetOver(page: @Composable () -> Unit, sheet: @Composable ColumnScope.() -> Unit) = Box(Modifier.fillMaxSize()) {
-    page()
+    // a sheet has a window of its own, and nothing under it can be touched
+    Box(Modifier.clearAndSetSemantics {}) { page() }
     Box(Modifier.fillMaxSize().background(BottomSheetDefaults.ScrimColor))
     Column(
         Modifier

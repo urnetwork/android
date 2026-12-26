@@ -466,7 +466,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         waiting: (@Composable () -> Unit)? = null,
     ) = BotRunFrame(
         ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
-        routes = BotRunRoutes(sessions = {}, harnesses = {}, models = {}, agents = {}, balance = {}, programs = {}, leftOpen = {}, details = {}),
+        routes = BotRunRoutes(sessions = {}, harnesses = {}, models = {}, agents = {}, balance = {}, programs = {}, plans = {}, leftOpen = {}, details = {}),
         actions = actions, links = object : BotThreadLinks {}, disclosures = { null },
         indicator = BotRunIndicator("1 question · 3 unmerged · 1 problem", amber = false, short = "5 to check"), deadline = deadline, waiting = waiting,
     )

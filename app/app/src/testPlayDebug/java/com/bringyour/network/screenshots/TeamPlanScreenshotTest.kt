@@ -103,6 +103,8 @@ class TeamPlanScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theButtonBuysWhatItSays() {
         show(web)
+        compose.onNodeWithText("More below").performClick()
+        compose.waitForIdle()
         compose.onNodeWithText("Buy the Team plan · $80.00 · Monthly").assertIsEnabled().performClick()
         assertEquals(listOf("proceed web|month|4"), calls)
     }
