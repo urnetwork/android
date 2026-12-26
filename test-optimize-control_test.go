@@ -109,10 +109,11 @@ func TestOptimizeLineOnlyDraws(t *testing.T) {
 	// one clickable in every state: a remote's or a keyboard's focus stays on
 	// the line when the tap starts the run. Outside of it, so in place of what
 	// it says of itself, a screen reader is told of a button only while the
-	// line is one
+	// line is one, and in every state of the focus, which the clickable's own
+	// would have said
 	optimizeHas(t, "the button", line,
 		"val tap = { if (canTap) { tapped = true onOptimize() } }",
-		".clearAndSetSemantics { contentDescription = spoken if (canTap) { role = Role.Button onClick { tap() true } } }",
+		".clearAndSetSemantics { contentDescription = spoken focused = focusedNow if (canTap) { role = Role.Button onClick { tap() true } } }",
 		".focusRing(OptimizeShape)",
 		".pointerHoverIcon(if (canTap) PointerIcon.Hand else PointerIcon.Default)",
 		".clickable( interactionSource = interactionSource, indication = if (canTap) LocalIndication.current else null, onClick = tap, )")

@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -48,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.focused
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
@@ -150,6 +152,7 @@ internal fun OptimizeLine(line: OptimizeLineReading?, onOptimize: () -> Unit) {
             }
             val interactionSource = remember { MutableInteractionSource() }
             val hovered by interactionSource.collectIsHoveredAsState()
+            val focusedNow by interactionSource.collectIsFocusedAsState()
             OptimizeRow(
                 words = words,
                 color = if (hovered && canTap) TextPrimary else TextMuted,
@@ -161,6 +164,7 @@ internal fun OptimizeLine(line: OptimizeLineReading?, onOptimize: () -> Unit) {
                     // can be tapped, never a dead one
                     .clearAndSetSemantics {
                         contentDescription = spoken
+                        focused = focusedNow
                         if (canTap) {
                             role = Role.Button
                             onClick {
