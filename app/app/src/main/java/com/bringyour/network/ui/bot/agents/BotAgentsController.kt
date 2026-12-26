@@ -218,6 +218,18 @@ internal data class BotAgentUi(
     val canMessage: Boolean = false,
     val threadShown: KitShown? = null,
     val thread: BotFeedItem? = null,
+    val end: BotAgentEnd = BotAgentEnd(),
+)
+
+/** End agent: whether it is offered, how it goes and what came of it. The sdk says each; the page works none of it out. */
+@Immutable
+internal data class BotAgentEnd(
+    val canEnd: Boolean = false,
+    val ending: Boolean = false,
+    // an Sdk.SidecarAgentEnd*
+    val outcome: String = "",
+    // once it is done: it left the lists, or does so when the network can be reached
+    val retired: Boolean = false,
 )
 
 @Immutable
@@ -313,6 +325,7 @@ internal class SdkBotAgentController(
             canMessage = snapshot.canMessage,
             threadShown = if (snapshot.openThreadKey.isEmpty()) null else kitShown(threadRead.state, threadRead.stale, threadRead.canRetry),
             thread = snapshot.thread?.let(::feedItemOf),
+            end = BotAgentEnd(snapshot.canEnd, snapshot.ending, snapshot.endOutcome, snapshot.endRetired),
         )
     }
 

@@ -112,6 +112,9 @@ internal interface BotAgentActions {
     fun retry() = Unit
     fun openThread(key: String) = Unit
     fun closeThread() = Unit
+
+    /** Ends the agent for good, once the person confirmed it. */
+    fun end() = Unit
 }
 
 /** One agent (T8), by the name in its route: the sdk's controller, for the person signed in. */
@@ -138,5 +141,6 @@ class BotAgentViewModel @Inject constructor(host: SidecarHost, access: SidecarSd
         override fun retry() = controller?.retry() ?: Unit
         override fun openThread(key: String) = controller?.openThread(key) ?: Unit
         override fun closeThread() = controller?.closeThread() ?: Unit
+        override fun end() = controller?.end() ?: Unit
     }
 }

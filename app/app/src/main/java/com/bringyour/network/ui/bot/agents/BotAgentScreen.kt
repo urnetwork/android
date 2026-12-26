@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -22,6 +24,8 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
@@ -35,6 +39,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageHostAction
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
@@ -42,6 +47,7 @@ import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 
 /**
  * T8 (DESIGN-UI T8) over [viewModel]: what the agent is and does, and a row
@@ -111,6 +117,7 @@ internal fun BotAgentFrame(
     )
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val facts = ui?.facts
+    val endWords = ui?.let { agentEndWords(it.end, name) }.orEmpty()
     if (part != null && facts != null) {
         BackHandler { onPart(null) }
         KitScreen(title = partTitle(part, name, ui), onBack = { onPart(null) }) {
@@ -126,6 +133,9 @@ internal fun BotAgentFrame(
         }
         return
     }
+    var asksEnd by remember { mutableStateOf(false) }
+    // it ended meanwhile, or can't be ended here any more: nothing is left to confirm, also for a new agent of its name
+    LaunchedEffect(ui?.end?.canEnd) { if (ui?.end?.canEnd != true) asksEnd = false }
     KitScreen(
         title = name,
         onBack = onBack,
@@ -172,8 +182,49 @@ internal fun BotAgentFrame(
                     }
                 }
             }
+            // apart from the rest, and what came of it stands also once the agent has left the lists
+            ui?.let { agentEnd(it.end) { asksEnd = true } }
+            endWords.forEachIndexed { at, line -> note(line, key = "end:$at") }
         }
     }
+    if (asksEnd && ui?.end?.canEnd == true) {
+        KitConfirm(
+            title = stringResource(R.string.bot_agent_end_title, pageName(name)),
+            body = stringResource(R.string.bot_agent_end_body),
+            confirm = KitAction(stringResource(R.string.bot_agent_end), danger = true) {
+                asksEnd = false
+                actions.end()
+            },
+            onDismiss = { asksEnd = false },
+        )
+    }
+}
+
+/** End agent, the last row: only where the sdk offers it, and off while it is at work. */
+private fun KitColumnScope.agentEnd(end: BotAgentEnd, onEnd: () -> Unit) {
+    if (!end.canEnd && !end.ending) return
+    group("end") {
+        val words = stringResource(R.string.bot_agent_end)
+        KitRow(
+            title = words,
+            end = if (end.ending) KitEnd.Busy(words) else KitEnd.None,
+            danger = true,
+            onClick = if (end.ending) null else onEnd,
+        )
+    }
+}
+
+/** What came of ending it. An answer that was lost is never told as a failure. */
+@Composable
+private fun agentEndWords(end: BotAgentEnd, name: String): List<String> = when (end.outcome) {
+    Sdk.SidecarAgentEndDone -> listOfNotNull(
+        stringResource(R.string.bot_agent_end_done, pageName(name)),
+        if (end.retired) null else stringResource(R.string.bot_agent_end_later),
+    )
+    Sdk.SidecarAgentEndNotHere -> listOf(stringResource(R.string.bot_agent_end_not_here, pageName(name)))
+    Sdk.SidecarAgentEndFailed -> listOf(stringResource(R.string.bot_agent_end_failed, pageName(name)))
+    Sdk.SidecarAgentEndUnsure -> listOf(stringResource(R.string.bot_agent_end_unsure, pageName(name)))
+    else -> emptyList()
 }
 
 /** A thing the agent has: how many, and a way to them; or that there are none. */

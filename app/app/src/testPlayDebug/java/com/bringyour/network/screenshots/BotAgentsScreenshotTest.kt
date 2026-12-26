@@ -8,6 +8,7 @@ import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotHomeSideBySide
 import com.bringyour.network.ui.bot.agents.BotAgent
 import com.bringyour.network.ui.bot.agents.BotAgentActions
+import com.bringyour.network.ui.bot.agents.BotAgentEnd
 import com.bringyour.network.ui.bot.agents.BotAgentFacts
 import com.bringyour.network.ui.bot.agents.BotAgentFrame
 import com.bringyour.network.ui.bot.agents.BotAgentPart
@@ -208,6 +209,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         ),
         runCount = 2,
         canMessage = true,
+        end = BotAgentEnd(canEnd = true),
     )
 
     private fun agent(name: String, part: BotAgentPart? = null) {
