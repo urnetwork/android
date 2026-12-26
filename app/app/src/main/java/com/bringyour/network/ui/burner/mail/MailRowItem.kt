@@ -119,6 +119,35 @@ internal fun MailRowItem(row: MailRow, selected: Boolean, onOpen: () -> Unit, on
     }
 }
 
+/**
+ * A message that has arrived and that the mailbox can't take in yet: who sent it, its subject and its time. The core has no
+ * such message, so the row is text alone, a little quieter than the list's, with no way to open or change it.
+ */
+@Composable
+internal fun MailWaitingRow(row: MailRow) {
+    val quiet = KitType.detail.copy(color = TextMuted)
+    Row(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.m),
+    ) {
+        SenderCircle(row.senderInitial, row.senderColor)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(KitSpace.hairline)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    OneLine(
+                        row.senderName.ifEmpty { row.senderAddress }.ifEmpty { stringResource(R.string.burner_no_sender) },
+                        KitType.body.copy(color = TextMuted),
+                    )
+                }
+                Text(mailTimeText(LocalContext.current, row.timeMillis), style = KitType.caption, color = TextMuted, maxLines = 1)
+            }
+            OneLine(row.subject.ifEmpty { stringResource(R.string.burner_no_subject) }, quiet)
+            // the place and the files alone: nothing has checked it yet
+            MailFacts(row.copy(label = "", spamReason = ""))
+        }
+    }
+}
+
 @Composable
 private fun OneLine(text: String, style: TextStyle) {
     Text(
