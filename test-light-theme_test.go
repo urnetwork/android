@@ -913,7 +913,11 @@ func TestLightThemeAppearanceSetting(t *testing.T) {
 // General in Settings.
 func TestLightThemeAppearanceRow(t *testing.T) {
 	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
-	choices := []string{"Appearance.Dark to R.string.appearance_dark,", "Appearance.Light to R.string.appearance_light,", "Appearance.Auto to R.string.appearance_auto,"}
+	choices := []string{
+		"AppearanceChoice(Appearance.Dark, R.string.appearance_dark, Icons.Outlined.DarkMode),",
+		"AppearanceChoice(Appearance.Light, R.string.appearance_light, Icons.Outlined.LightMode),",
+		"AppearanceChoice(Appearance.Auto, R.string.appearance_auto, Icons.Outlined.Contrast),",
+	}
 	last := -1
 	for _, choice := range choices {
 		at := strings.Index(row, choice)
@@ -933,8 +937,8 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 		"SingleChoiceSegmentedButtonRow(",
 		"SegmentedButton(",
 		"SegmentedButtonDefaults.itemShape(",
-		"selected = selected == appearance,",
-		"AppAppearance.set(context, appearance)",
+		"selected = selected == choice.appearance,",
+		"AppAppearance.set(context, choice.appearance)",
 		"val selected = AppAppearance.appearance",
 	} {
 		if !strings.Contains(row, line) {
@@ -1043,7 +1047,7 @@ func TestLightThemeAppearanceIsDarkByDefault(t *testing.T) {
 // appearance strings and the menu rows' theme surface.
 func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
-	toggleAt := strings.Index(row, "fun AppearanceToggle(modifier: Modifier = Modifier) {")
+	toggleAt := strings.Index(row, "fun AppearanceToggle(")
 	if toggleAt < 0 {
 		t.Fatal("AppearanceSettingsRow.kt has no AppearanceToggle")
 	}
@@ -1051,10 +1055,14 @@ func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	for _, line := range []string{
 		"val selected = AppAppearance.appearance",
 		"SingleChoiceSegmentedButtonRow(modifier = modifier) {",
-		"appearanceChoices.forEachIndexed { index, (appearance, label) ->",
-		"AppAppearance.set(context, appearance)",
-		"selected = selected == appearance,",
-		"Text(stringResource(id = label))",
+		"appearanceChoices.forEachIndexed { index, choice ->",
+		"AppAppearance.set(context, choice.appearance)",
+		"selected = selected == choice.appearance,",
+		"iconsOnly: Boolean = false,",
+		"val label = stringResource(id = choice.labelId)",
+		// an icon alone is read out by its label
+		"contentDescription = label,",
+		"SegmentLabel(label)",
 	} {
 		if !strings.Contains(toggle, line) {
 			t.Errorf("AppearanceToggle lost %q", line)
@@ -1067,7 +1075,7 @@ func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	}
 	popupRow := menu[popupAt:]
 	popupRow = popupRow[:strings.Index(popupRow, "\n}\n")+1]
-	for _, line := range []string{"AppearanceToggle(", ".background(MainBorderBase)", `.testTag("acceptance.account.appearance")`} {
+	for _, line := range []string{"AppearanceToggle(", "iconsOnly = true", ".background(MainBorderBase)", `.testTag("acceptance.account.appearance")`} {
 		if !strings.Contains(popupRow, line) {
 			t.Errorf("the profile menu's appearance row lost %q", line)
 		}

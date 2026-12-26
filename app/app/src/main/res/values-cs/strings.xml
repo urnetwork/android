@@ -47,7 +47,7 @@
     <string name="advanced_more">Více</string>
     <string name="advanced_no_residential_supply">Momentálně tu nejsou k dispozici žádné rezidenční výstupy.</string>
     <string name="advanced_no_unique_supply">Momentálně tu není k dispozici žádný unikátní výstup.</string>
-    <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Automaticky používá jen maximum.</string>
+    <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Auto používá jen maximum.</string>
     <string name="advanced_remove_provider">Odebrat poskytovatele</string>
     <string name="advanced_remove_slow_legacy_providers">Odebrat pomalé a zastaralé poskytovatele</string>
     <string name="advanced_reset_defaults">Obnovit výchozí nastavení</string>
@@ -118,8 +118,8 @@
     <string name="app_split_rules">Pravidla rozdělení aplikací</string>
     <string name="app_split_starter">0 rozdělených aplikací</string>
     <string name="appearance">Vzhled</string>
-    <string name="appearance_auto">Automaticky</string>
-    <string name="appearance_auto_note">Automaticky se řídí světlým nebo tmavým nastavením vašeho zařízení.</string>
+    <string name="appearance_auto">Auto</string>
+    <string name="appearance_auto_note">Auto se řídí světlým nebo tmavým nastavením vašeho zařízení.</string>
     <string name="appearance_dark">Tmavý</string>
     <string name="appearance_light">Světlý</string>
     <string name="apple">Apple</string>
@@ -378,13 +378,13 @@
     <string name="connect_bittensor_wallet">Připojit peněženku Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Připojte peněženku Bittensor a přidejte ji jako způsob přihlášení.</string>
     <string name="connect_options">Možnosti připojení</string>
-    <string name="connect_pill_auto_accessibility">Režim připojení Automaticky, používá poskytovatele Kvalita. Přepnout na Rychlost.</string>
+    <string name="connect_pill_auto_accessibility">Režim připojení Auto, používá poskytovatele Kvalita. Přepnout na Rychlost.</string>
     <string name="connect_pill_post_quantum">Postkvantové</string>
     <string name="connect_pill_quality">Kvalita</string>
     <string name="connect_pill_speed">Rychlost</string>
-    <string name="connect_pill_speed_accessibility">Režim připojení Rychlost. Přepnout zpět na Automaticky, který používá Kvalitu.</string>
-    <string name="connect_pill_toast_auto">Automaticky: pro členy Pro používá režim Automaticky poskytovatele Kvalita.</string>
-    <string name="connect_pill_toast_speed">Rychlost: připojí se k více poskytovatelům pro nejrychlejší nastavení. Dalším klepnutím přepnete na Automaticky.</string>
+    <string name="connect_pill_speed_accessibility">Režim připojení Rychlost. Přepnout zpět na režim Auto, který používá Kvalitu.</string>
+    <string name="connect_pill_toast_auto">Auto: pro členy Pro používá režim Auto poskytovatele Kvalita.</string>
+    <string name="connect_pill_toast_speed">Rychlost: připojí se k více poskytovatelům pro nejrychlejší nastavení. Dalším klepnutím přepnete na Auto.</string>
     <string name="connect_seeker_wallet">Připojení peněženky s žetonem předobjednávky Saga Genesis nebo Seeker</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Připojte peněženku Solana a přidejte ji jako způsob přihlášení.</string>
     <string name="connect_to_location">Připojit k %1$s</string>
@@ -1992,7 +1992,7 @@
     <string name="widget_updated_ago">Aktualizováno %1$s</string>
     <string name="widget_updated_just_now">Aktualizováno právě teď</string>
     <string name="widgets">Widgety</string>
-    <string name="window_type_auto">Automaticky</string>
+    <string name="window_type_auto">Auto</string>
     <string name="window_type_quality">Web</string>
     <string name="window_type_speed">Streamování</string>
     <string name="with_urnetwork">se sítí URnetwork</string>

@@ -2,11 +2,8 @@ package com.bringyour.network.ui.upgrade
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -20,28 +17,35 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -51,10 +55,12 @@ import com.bringyour.sdk.Sdk
  * Card, then the sdk's coin tabs in their order -- USDC on Solana, Zcash,
  * Monero, and "More coins" with the TAO, Bitcoin, ETH and SOL marks as four
  * separate marks with space between them, never one badge -- labelled "Pay
- * with" for TalkBack. The tabs wrap onto another line where a phone's width
- * does not hold them. A tab of several coins ("More coins") opens a list of
- * them under the row, each with the network it is sent on. The chosen
- * method's tab is the sdk's CryptoPaymentTabId of it ([selectedTabId]: "" for
+ * with" for TalkBack. They are plain tabs, as on ur.io: no box, a line under
+ * the row and a thicker one under the choice (owner, 2026-12-23). The tabs
+ * wrap onto another line where a phone's width does not hold them, rather than
+ * scroll, so no way to pay is out of sight. A tab of several coins ("More
+ * coins") opens a list of them under the row, each with the network it is sent
+ * on. The chosen method's tab is the sdk's CryptoPaymentTabId of it ([selectedTabId]: "" for
  * the card), and what a tap on a tab chooses is the sdk's CryptoPaymentTabCoin
  * ([tabCoin]: the coin last chosen in the tab, else the remembered method's,
  * else its first that can be paid with; null for none).
@@ -75,13 +81,11 @@ fun PaymentMethodRow(
 ) {
     val rowLabel = stringResource(id = R.string.pay_method_label)
     Column(modifier = Modifier.fillMaxWidth()) {
-        FlowRow(
+        WrappingTabRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .selectableGroup()
                 .semantics { contentDescription = rowLabel },
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             MethodTab(
                 selected = selectedTabId.isEmpty(),
@@ -156,7 +160,71 @@ fun PaymentMethodRow(
     }
 }
 
-/** One tab of the row: outlined, filled while selected. One that cannot be chosen draws nothing dimmer but its label. */
+/**
+ * The tabs from the start, on as few lines as their labels need ([tabLines]).
+ * Every tab draws its own piece of the line under it, so each line of tabs
+ * sits on a full one.
+ */
+@Composable
+private fun WrappingTabRow(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val labelWidths = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val rowWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else labelWidths.sum()
+        val lines = tabLines(labelWidths, rowWidth)
+        val remaining = measurables.iterator()
+        val placeableLines = lines.map { widths ->
+            val lineTabs = widths.map { width -> remaining.next() to width }
+            // one height for the line, so its tabs' lines meet
+            val height = lineTabs.maxOf { (tab, width) -> tab.minIntrinsicHeight(width) }
+            lineTabs.map { (tab, width) -> tab.measure(Constraints.fixed(width, height)) }
+        }
+        layout(rowWidth, placeableLines.sumOf { line -> line.first().height }) {
+            var y = 0
+            for (line in placeableLines) {
+                var x = 0
+                for (tab in line) {
+                    tab.placeRelative(x, y)
+                    x += tab.width
+                }
+                y += line.first().height
+            }
+        }
+    }
+}
+
+/**
+ * The tabs' widths, line by line and in their order: a tab goes on the next
+ * line when the row does not hold it, and what a line leaves is shared by its
+ * tabs. [labelWidths] is what each tab's label needs; none is given less,
+ * unless it alone is wider than the row.
+ */
+internal fun tabLines(labelWidths: List<Int>, rowWidth: Int): List<List<Int>> {
+    val lines = mutableListOf<MutableList<Int>>()
+    for (labelWidth in labelWidths) {
+        val width = labelWidth.coerceAtMost(rowWidth)
+        val line = lines.lastOrNull()
+        if (line == null || rowWidth < line.sum() + width) {
+            lines.add(mutableListOf(width))
+        } else {
+            line.add(width)
+        }
+    }
+    return lines.map { line ->
+        val left = rowWidth - line.sum()
+        line.mapIndexed { index, width ->
+            width + left / line.size + (if (index < left % line.size) 1 else 0)
+        }
+    }
+}
+
+/**
+ * One tab of the row, Material's: a hairline under it, a thicker line in the
+ * accent while selected. One that cannot be chosen draws nothing dimmer but
+ * its label.
+ */
 @Composable
 private fun MethodTab(
     selected: Boolean,
@@ -165,18 +233,31 @@ private fun MethodTab(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(8.dp)
-    Row(
+    val lineColor = if (selected) BlueMedium else MainBorderBase
+    val lineHeight = if (selected) 2.dp else 1.dp
+    Tab(
+        selected = selected,
+        onClick = onClick,
+        enabled = available,
+        selectedContentColor = TextPrimary,
+        unselectedContentColor = TextMuted,
         modifier = modifier
-            .clip(shape)
-            .border(width = 1.dp, color = if (selected) BlueMedium else ControlOutline, shape = shape)
-            .background(if (selected) BlueMedium.copy(alpha = 0.16f) else Color.Transparent)
-            .selectable(selected = selected, enabled = available, role = Role.RadioButton, onClick = onClick)
             .heightIn(min = 48.dp)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content,
-    )
+            .drawBehind {
+                val height = lineHeight.toPx()
+                drawRect(
+                    color = lineColor,
+                    topLeft = Offset(0f, size.height - height),
+                    size = Size(size.width, height),
+                )
+            },
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            content = content,
+        )
+    }
 }
 
 /** A tab's name, greyed with "Temporarily unavailable" under it while none of its coins can be paid with. */
@@ -186,7 +267,8 @@ private fun MethodTabLabel(text: String, available: Boolean) {
         Text(
             text,
             style = MaterialTheme.typography.labelLarge,
-            color = if (available) TextPrimary else FaintMark,
+            // the tab's own: brighter while selected
+            color = if (available) LocalContentColor.current else FaintMark,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -213,6 +295,8 @@ private fun CoinChoiceRow(coin: CryptoPayCoin, selected: Boolean, onClick: () ->
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .selectable(selected = selected, enabled = coin.available, role = Role.RadioButton, onClick = onClick)
+            // the rows touch, so each keeps its own 48 dp (mmm/DESIGNSTYLE.md)
+            .heightIn(min = 48.dp)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

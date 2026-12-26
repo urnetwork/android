@@ -47,7 +47,7 @@
     <string name="advanced_more">Meer</string>
     <string name="advanced_no_residential_supply">Er zijn hier nu geen residentiële exits beschikbaar.</string>
     <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
-    <string name="advanced_providers_note">Web en Streamen gebruiken beide. Automatisch gebruikt alleen het maximum.</string>
+    <string name="advanced_providers_note">Web en Streamen gebruiken beide. Auto gebruikt alleen het maximum.</string>
     <string name="advanced_remove_provider">Provider verwijderen</string>
     <string name="advanced_remove_slow_legacy_providers">Trage en verouderde providers verwijderen</string>
     <string name="advanced_reset_defaults">Standaardwaarden herstellen</string>
@@ -118,8 +118,8 @@
     <string name="app_split_rules">App-splitsregels</string>
     <string name="app_split_starter">0 gesplitste apps</string>
     <string name="appearance">Weergave</string>
-    <string name="appearance_auto">Automatisch</string>
-    <string name="appearance_auto_note">Automatisch volgt de lichte of donkere instelling van je apparaat.</string>
+    <string name="appearance_auto">Auto</string>
+    <string name="appearance_auto_note">Auto volgt de lichte of donkere instelling van je apparaat.</string>
     <string name="appearance_dark">Donker</string>
     <string name="appearance_light">Licht</string>
     <string name="apple">Apple</string>
@@ -378,13 +378,13 @@
     <string name="connect_bittensor_wallet">Bittensor-wallet koppelen</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Koppel een Bittensor-wallet om deze als inlogmethode toe te voegen.</string>
     <string name="connect_options">Verbindingsopties</string>
-    <string name="connect_pill_auto_accessibility">Verbindingsmodus Automatisch, gebruikt Kwaliteitsproviders. Overschakelen naar Snelheid.</string>
+    <string name="connect_pill_auto_accessibility">Verbindingsmodus Auto, gebruikt Kwaliteitsproviders. Overschakelen naar Snelheid.</string>
     <string name="connect_pill_post_quantum">Post-quantum</string>
     <string name="connect_pill_quality">Kwaliteit</string>
     <string name="connect_pill_speed">Snelheid</string>
-    <string name="connect_pill_speed_accessibility">Verbindingsmodus Snelheid. Terug naar Automatisch, dat Kwaliteit gebruikt.</string>
-    <string name="connect_pill_toast_auto">Automatisch: als Pro-lid gebruikt Automatisch Kwaliteitsproviders.</string>
-    <string name="connect_pill_toast_speed">Snelheid: maakt verbinding met meer providers voor de snelste opzet. Tik nogmaals voor Automatisch.</string>
+    <string name="connect_pill_speed_accessibility">Verbindingsmodus Snelheid. Terug naar Auto, dat Kwaliteit gebruikt.</string>
+    <string name="connect_pill_toast_auto">Auto: als Pro-lid gebruikt Auto Kwaliteitsproviders.</string>
+    <string name="connect_pill_toast_speed">Snelheid: maakt verbinding met meer providers voor de snelste opzet. Tik nogmaals voor Auto.</string>
     <string name="connect_seeker_wallet">Koppel een wallet met het Saga Genesis- of Seeker Pre-Order Token</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Koppel een Solana-wallet om deze als inlogmethode toe te voegen.</string>
     <string name="connect_to_location">Verbind met %1$s</string>
@@ -1992,7 +1992,7 @@
     <string name="widget_updated_ago">Bijgewerkt %1$s</string>
     <string name="widget_updated_just_now">Zojuist bijgewerkt</string>
     <string name="widgets">Widgets</string>
-    <string name="window_type_auto">Automatisch</string>
+    <string name="window_type_auto">Auto</string>
     <string name="window_type_quality">Web</string>
     <string name="window_type_speed">Streamen</string>
     <string name="with_urnetwork">Met URnetwork</string>

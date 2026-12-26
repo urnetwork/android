@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,6 +59,7 @@ import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 
@@ -80,11 +83,29 @@ fun ExtendersScreen(
     val context = LocalContext.current
     val settings = viewModel.settings
     val privateExtender = viewModel.privateExtender
+    val changing = viewModel.changing
+    // one change of the space at a time: an extender change or a save of the
+    // bootstrap DoH servers holds the other's buttons
+    val changeOffered = changing == null && !controlDohViewModel.saving
+
+    // the outcome of a change, which the user hears of also when it ends after
+    // the screen has gone
+    val tell = { made: Boolean, done: Int ->
+        Toast.makeText(
+            context.applicationContext,
+            if (made) done else R.string.something_went_wrong,
+            Toast.LENGTH_SHORT
+        ).show()
+    }
 
     // each time the screen shows: an import with settings, on the import
-    // screen, may have replaced the space's bootstrap DoH servers
-    LaunchedEffect(Unit) {
-        controlDohViewModel.load()
+    // screen, may have replaced the space's bootstrap DoH servers. One that
+    // still runs then replaces them at its end.
+    val importing = changing == ExtenderChange.IMPORT
+    LaunchedEffect(importing) {
+        if (!importing) {
+            controlDohViewModel.load()
+        }
     }
 
     var dnsName by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
@@ -118,9 +139,11 @@ fun ExtendersScreen(
 
     // each time the screen shows: an import on the import screen goes through
     // that screen's own view model, so every field is read again rather than
-    // kept from when this screen opened
-    LaunchedEffect(Unit) {
-        viewModel.reload()
+    // kept from when this screen opened, and again when a change ends
+    LaunchedEffect(changing) {
+        if (changing == null) {
+            viewModel.reload()
+        }
     }
 
     Scaffold(
@@ -169,7 +192,7 @@ fun ExtendersScreen(
                 value = dnsName,
                 onValueChange = { dnsName = it },
                 defaultValue = settings?.dnsNamePlaceholder ?: "",
-                enabled = viewModel.editable,
+                enabled = viewModel.editable && changing == null,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -179,7 +202,7 @@ fun ExtendersScreen(
                 value = gossipUrl,
                 onValueChange = { gossipUrl = it },
                 defaultValue = settings?.gossipUrlPlaceholder ?: "",
-                enabled = viewModel.editable,
+                enabled = viewModel.editable && changing == null,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -190,7 +213,7 @@ fun ExtendersScreen(
                 onValueChange = { hosts = it },
                 defaultValue = "",
                 supportingText = stringResource(id = R.string.extender_hosts_hint),
-                enabled = viewModel.editable,
+                enabled = viewModel.editable && changing == null,
                 maxLines = 5,
             )
 
@@ -198,20 +221,16 @@ fun ExtendersScreen(
 
             URButton(
                 onClick = {
-                    val saved = viewModel.saveSettings(
+                    viewModel.saveSettings(
                         dnsName = dnsName.text,
                         gossipUrl = gossipUrl.text,
                         hosts = extenderHostsFromText(hosts.text),
-                    )
-                    if (saved) {
-                        Toast.makeText(
-                            context,
-                            R.string.extender_settings_saved,
-                            Toast.LENGTH_SHORT
-                        ).show()
+                    ) { saved ->
+                        tell(saved, R.string.extender_settings_saved)
                     }
                 },
-                enabled = viewModel.editable,
+                enabled = viewModel.editable && changeOffered,
+                isProcessing = changing == ExtenderChange.SETTINGS,
             ) { style ->
                 Text(stringResource(id = R.string.save), style = style)
             }
@@ -225,7 +244,7 @@ fun ExtendersScreen(
              */
             ControlDohSettingsBlock(
                 viewModel = controlDohViewModel,
-                enabled = viewModel.editable && controlDohViewModel.editable,
+                enabled = viewModel.editable && controlDohViewModel.editable && changing == null,
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -277,6 +296,7 @@ fun ExtendersScreen(
                     value = privateIp,
                     onValueChange = { privateIp = it },
                     defaultValue = "",
+                    enabled = changing == null,
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -286,24 +306,22 @@ fun ExtendersScreen(
                     value = privateSecret,
                     onValueChange = { privateSecret = it },
                     defaultValue = "",
+                    enabled = changing == null,
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
 
                 URButton(
                     onClick = {
-                        val saved = viewModel.savePrivateExtender(
+                        viewModel.savePrivateExtender(
                             ip = privateIp.text,
                             secret = privateSecret.text,
-                        )
-                        if (saved) {
-                            Toast.makeText(
-                                context,
-                                R.string.extender_settings_saved,
-                                Toast.LENGTH_SHORT
-                            ).show()
+                        ) { saved ->
+                            tell(saved, R.string.extender_settings_saved)
                         }
                     },
+                    enabled = changeOffered,
+                    isProcessing = changing == ExtenderChange.PRIVATE_EXTENDER,
                 ) { style ->
                     Text(stringResource(id = R.string.save), style = style)
                 }
@@ -323,6 +341,8 @@ fun ExtendersScreen(
             ExtenderActionRow(
                 text = stringResource(id = R.string.import_extenders),
                 onClick = { navController.navigate(Route.ImportExtenders) },
+                enabled = changeOffered,
+                processing = changing == ExtenderChange.IMPORT,
             )
 
             HorizontalDivider()
@@ -334,7 +354,8 @@ fun ExtendersScreen(
             ExtenderActionRow(
                 text = stringResource(id = R.string.reset_extenders),
                 onClick = { showResetDialog = true },
-                enabled = viewModel.editable,
+                enabled = viewModel.editable && changeOffered,
+                processing = changing == ExtenderChange.RESET,
             )
 
             HorizontalDivider()
@@ -348,16 +369,14 @@ fun ExtendersScreen(
             onDismiss = { showResetDialog = false },
             onConfirm = {
                 showResetDialog = false
-                if (viewModel.resetExtenders()) {
-                    // every box shows what the reset left, an unsaved edit
-                    // too, even when the settings read the same as before
-                    viewModel.settings?.let(fillSettings)
-                    fillPrivateExtender(viewModel.privateExtender)
-                    Toast.makeText(
-                        context,
-                        R.string.extenders_reset_done,
-                        Toast.LENGTH_SHORT
-                    ).show()
+                viewModel.resetExtenders { reset ->
+                    if (reset) {
+                        // every box shows what the reset left, an unsaved edit
+                        // too, even when the settings read the same as before
+                        viewModel.settings?.let(fillSettings)
+                        fillPrivateExtender(viewModel.privateExtender)
+                    }
+                    tell(reset, R.string.extenders_reset_done)
                 }
             },
         )
@@ -452,29 +471,43 @@ private fun ExtenderSettingField(
     )
 }
 
+/**
+ * One action of the section. While it is processing the row takes no taps and
+ * shows the progress in place of its arrow.
+ */
 @Composable
 private fun ExtenderActionRow(
     text: String,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    processing: Boolean = false,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled && !processing, onClick = onClick)
             .padding(vertical = 16.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text,
-            color = if (enabled) Color.Unspecified else FaintMark,
+            color = if (enabled && !processing) Color.Unspecified else FaintMark,
         )
         Spacer(modifier = Modifier.width(16.dp))
-        Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = TextFaint,
-        )
+        if (processing) {
+            CircularProgressIndicator(
+                // the arrow's size, so the row keeps its height
+                modifier = Modifier.size(24.dp),
+                color = MaterialTheme.colorScheme.secondary,
+                trackColor = TextMuted,
+            )
+        } else {
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = TextFaint,
+            )
+        }
     }
 }
