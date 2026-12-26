@@ -57,6 +57,8 @@ internal data class CloudSetupUi(
     val waitsForConsole: Boolean = false,
     val waitsForApproval: Boolean = false,
     val canTryAgain: Boolean = false,
+    // both ways out of a failed making open the cloud's sign-in first, and then go on by themselves
+    val signsInFirst: Boolean = false,
     val notice: CloudNotice? = null,
     // the page of who can read the work comes first
     val needsTiers: Boolean = false,
@@ -208,6 +210,7 @@ internal fun cloudSetupController(controller: SidecarCloudSetupViewController) =
             waitsForConsole = snapshot.waitsForConsole,
             waitsForApproval = snapshot.waitsForApproval,
             canTryAgain = snapshot.canTryAgain,
+            signsInFirst = snapshot.signsInFirst,
             needsTiers = snapshot.needsTiers,
             notice = cloudNotice(snapshot.noticeId, snapshot.noticeErrorId, snapshot.noticeText),
         )

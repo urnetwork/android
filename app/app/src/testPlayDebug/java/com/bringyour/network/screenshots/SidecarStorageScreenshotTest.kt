@@ -231,6 +231,22 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         )
     }
 
+    /** Google ended the sign-in while the machine was made: it stays, and goes on once the person signed in again. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun makingWhoseSignInEnded() = draw("cloud-making-sign-in-ended-compact") {
+        Setup(
+            setup.copy(
+                stepId = Sdk.SidecarCloudSetupMaking, choice = chosen, canTryAgain = true, signsInFirst = true,
+                machine = machine.copy(stateId = Sdk.SidecarCloudMachineFailed, errorId = Sdk.SidecarCloudErrorSignInEnded),
+                steps = listOf(
+                    CloudStep(Sdk.SidecarCloudMakeInvite, Sdk.SidecarCloudMakeDone),
+                    CloudStep(Sdk.SidecarCloudMakeCreate, Sdk.SidecarCloudMakeFailed),
+                ),
+            ),
+        )
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun made() = draw("cloud-done-compact") {
