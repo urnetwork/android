@@ -77,9 +77,11 @@ internal data class Passkeys(
     val possible: Boolean? = null,
     // how the last attempt to make one ended, null before any
     val end: PasskeyEnd? = null,
+    // the phone is without a network, which either key needs before it works
+    val offline: Boolean = false,
 )
 
-/** What a phone without a key offers: a passkey, its own lock, or both. [why] says why the lock is offered beside or in place of a passkey. */
+/** What a phone without a key offers: a passkey, its own lock, or both. [why] says why the lock is offered beside or in place of a passkey, or why neither is. */
 @Immutable
 internal data class ApprovalKeyOffer(val passkey: Boolean = false, val lock: Boolean = false, @StringRes val why: Int? = null)
 
@@ -88,6 +90,7 @@ internal fun approvalKeyOffer(stateId: String, passkeys: Passkeys): ApprovalKeyO
     if (stateId !in listOf(Sdk.SidecarPresenceKeyNone, Sdk.SidecarPresenceKeyNoPasscode, Sdk.SidecarPresenceKeyUnsupported)) return ApprovalKeyOffer()
     if (!passkeys.asked) return ApprovalKeyOffer(lock = true)
     return when {
+        passkeys.offline -> ApprovalKeyOffer(why = R.string.compute_pay_offline)
         passkeys.possible == null -> null
         !passkeys.possible || passkeys.end == PasskeyEnd.Impossible ->
             ApprovalKeyOffer(passkey = passkeys.possible, lock = true, why = R.string.approval_key_no_passkey)
@@ -118,6 +121,8 @@ internal class ApprovalKeyViewModel @Inject constructor(host: SidecarHost, acces
 
     /** Whether a passkey is the first way to one here. */
     val asksPasskeyFirst = access.asksPasskeyFirst
+
+    val phoneOffline = access.phoneOffline
 
     val hostState = host.state
 
@@ -271,7 +276,9 @@ private fun ApprovalKeyCard(
         }
     }
     val why = offer.why?.let { stringResource(it) }
-    if (why != null && ui.stateId == Sdk.SidecarPresenceKeyNone) {
+    if (why != null && !offer.lock) {
+        KitMessage(why, inCard = true)
+    } else if (why != null && ui.stateId == Sdk.SidecarPresenceKeyNone) {
         KitMessage(why, action = KitAction(stringResource(R.string.approval_key_use_lock), enabled = ui.canAdd && !busy, onClick = onAdd), inCard = true)
     } else {
         if (why != null) KitNote(why)

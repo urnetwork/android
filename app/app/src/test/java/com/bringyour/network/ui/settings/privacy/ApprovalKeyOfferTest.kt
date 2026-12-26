@@ -41,6 +41,20 @@ class ApprovalKeyOfferTest {
     }
 
     @Test
+    fun aPhoneWithoutANetworkSaysSoAndOffersNeither() {
+        val offer = ApprovalKeyOffer(why = R.string.compute_pay_offline)
+        for (state in listOf(none, Sdk.SidecarPresenceKeyNoPasscode, Sdk.SidecarPresenceKeyUnsupported)) {
+            for (end in listOf(null) + PasskeyEnd.entries) {
+                for (possible in listOf(null, true, false)) {
+                    assertEquals(state, offer, approvalKeyOffer(state, Passkeys(asked = true, possible = possible, end = end, offline = true)))
+                }
+            }
+        }
+        // a phone that has a key keeps it
+        assertEquals(nothing, approvalKeyOffer(Sdk.SidecarPresenceKeyOk, Passkeys(asked = true, possible = true, offline = true)))
+    }
+
+    @Test
     fun aPhoneWithAKeyIsOfferedNothing() {
         for (state in listOf(
             "", Sdk.SidecarPresenceKeyOk, Sdk.SidecarPresenceKeyAdding, Sdk.SidecarPresenceKeyRemoving, Sdk.SidecarPresenceKeyLost, Sdk.SidecarPresenceKeyFailed,
