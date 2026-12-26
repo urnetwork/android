@@ -149,6 +149,8 @@ sealed class Route {
     @Serializable object AutomaticApprovals : Route()
     @Serializable object LastingApprovals : Route()
     @Serializable object PendingApprovals : Route()
+    // what a removed device may have set, until the person says that it is theirs
+    @Serializable object SettingsToConfirm : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
     @Serializable object OtherDevices : Route()

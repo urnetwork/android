@@ -236,7 +236,7 @@ private fun KitColumnScope.defaults(ui: AgentSettingsUi, actions: AgentSettingsA
 
 /** "1 hr, 30 min", in the person's language. */
 @Composable
-private fun minutesWords(minutes: Long): String {
+internal fun minutesWords(minutes: Long): String {
     val locale = LocalConfiguration.current.locales[0]
     return remember(minutes, locale) {
         val parts = listOfNotNull(

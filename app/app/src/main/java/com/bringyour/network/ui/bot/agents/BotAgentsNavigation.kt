@@ -53,6 +53,7 @@ private fun BotAgentsHere(navController: NavHostController, onBack: (() -> Unit)
             onBack = onBack,
             onAgent = { name -> navController.navigate(BotAgentCardRoute(name)) },
             onOpenRun = { run -> open(run, label) },
+            onSettingsToConfirm = { navController.navigate(Route.SettingsToConfirm) },
         )
     }
 }

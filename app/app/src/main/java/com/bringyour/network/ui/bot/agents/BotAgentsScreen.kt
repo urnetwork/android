@@ -87,6 +87,8 @@ import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.kit.writtenText
+import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmPlace
+import com.bringyour.network.ui.settings.toconfirm.settingsToConfirmRow
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
@@ -102,6 +104,7 @@ internal fun BotAgentsPage(
     onBack: (() -> Unit)?,
     onAgent: (name: String) -> Unit,
     onOpenRun: (runId: String) -> Unit,
+    onSettingsToConfirm: () -> Unit,
 ) {
     val ui = viewModel.feed.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
@@ -146,6 +149,7 @@ internal fun BotAgentsPage(
         onBack = onBack,
         onAgent = onAgent,
         onOpenRun = onOpenRun,
+        toConfirm = settingsToConfirmRow(SettingsToConfirmPlace.NeedsYou, onSettingsToConfirm),
     )
     ui?.open?.let { BotThreadSheet(it, KitShown(KitBody.Content), now, actions::closeItem, actions::retry) }
 }
@@ -183,6 +187,8 @@ internal fun BotAgentsFrame(
     onBack: (() -> Unit)?,
     onAgent: (String) -> Unit,
     onOpenRun: (String) -> Unit,
+    // the way to the settings that a removed device left open, null for none
+    toConfirm: (@Composable () -> Unit)? = null,
 ) {
     val words = KitReadWords(
         empty = stringResource(R.string.bot_agents_feed_empty),
@@ -217,6 +223,7 @@ internal fun BotAgentsFrame(
             onNewer = actions::loadNewer,
             onFollowing = actions::setAtNewest,
             head = {
+                if (toConfirm != null) block("settings-to-confirm") { toConfirm() }
                 if (content != null) {
                     approvals?.approvals?.forEach { approval ->
                         block("approval:${approval.key}") {

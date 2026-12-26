@@ -11,6 +11,8 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.settings.toconfirm.SettingToConfirm
+import com.bringyour.network.ui.settings.toconfirm.toUi
 import com.bringyour.sdk.SidecarBotRunSnapshot
 import com.bringyour.sdk.SidecarBotRunViewController
 import com.bringyour.sdk.SidecarRunCard
@@ -440,6 +442,8 @@ internal data class BotRunRequest(
     val maybeCharged: Boolean = false,
     // of a delivery review, null where [message] has the whole of it
     val review: DeliveryVerdict? = null,
+    // what the models wait for since a device was removed, each as it holds until then
+    val settings: List<SettingToConfirm> = emptyList(),
     val canAlwaysWait: Boolean = false,
     val alwaysWait: Boolean = false,
     val alwaysWaitFailed: Boolean = false,
@@ -536,6 +540,7 @@ internal class SdkBotRunRequestsController(
                         providerText = request.providerText,
                         maybeCharged = request.maybeCharged,
                         review = request.review?.toVerdict(),
+                        settings = request.settings.toUi(),
                         canAlwaysWait = request.canAlwaysWait,
                         alwaysWait = request.alwaysWait,
                         alwaysWaitFailed = request.alwaysWaitFailed,

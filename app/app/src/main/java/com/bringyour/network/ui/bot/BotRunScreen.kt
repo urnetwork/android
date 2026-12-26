@@ -30,6 +30,8 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.settings.privacy.RunPrivacy
+import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmPlace
+import com.bringyour.network.ui.settings.toconfirm.settingsToConfirmRow
 import com.bringyour.sdk.Sdk
 
 /** Where T1 leads. */
@@ -48,6 +50,8 @@ internal class BotRunDestinations(
     val mail: (messageId: String) -> Unit = {},
     // the Go app that a file of the source is of (T73)
     val build: ((path: String) -> Unit)? = null,
+    // what the models wait for since a device was removed
+    val settingsToConfirm: () -> Unit = {},
 )
 
 /**
@@ -86,6 +90,7 @@ internal fun BotRunScreen(
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content
     val unfinished = unfinishedEnclaves(cloud, open = destinations.cloudMachine)
     val weekly = leftOpenNoticeRow(onOpen = { destinations.routes.leftOpen?.invoke() })
+    val toConfirm = settingsToConfirmRow(SettingsToConfirmPlace.Bot, onOpen = destinations.settingsToConfirm)
     val plan = botRunWork(viewModel.pages.plan?.shown(), onOpen = openPlan)
     RunPrivacy(run = session?.runId.orEmpty(), runName = session?.name.orEmpty(), openPrivacy = destinations.privacy) { secrets ->
         val runs = elsewhere?.open.orEmpty()
@@ -98,8 +103,9 @@ internal fun BotRunScreen(
             },
             onOpen = { destinations.open(it) },
             onFirstPass = { viewModel.tellFirstPass() },
-            aside = if (secrets == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
+            aside = if (toConfirm == null && secrets == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+                    toConfirm?.invoke()
                     secrets?.invoke()
                     unfinished?.invoke()
                     weekly?.invoke()
