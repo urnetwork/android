@@ -147,6 +147,8 @@ internal fun KitRow(
     enabled: Boolean = true,
     supportingLines: Int = KIT_WHOLE,
     supportingExtra: String? = null,
+    // [KitTone.Danger] for a line that says what is wrong
+    supportingTone: KitTone = KitTone.Neutral,
     // 0 for a title's own: whole beside a switch, else one, and two where the person reads large text
     titleLines: Int = 0,
     titleStyle: TextStyle = KitType.body,
@@ -173,11 +175,11 @@ internal fun KitRow(
         val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
         if (beside == null) {
-            KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, supportingTone, enabled, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, enabled) },
+                start = { KitRowText(title, titleStyle, lines, pill, supporting, supportingLines, supportingExtra, supportingTone, enabled) },
                 end = beside,
             )
         }
@@ -213,6 +215,7 @@ private fun KitRowText(
     supporting: String?,
     supportingLines: Int,
     supportingExtra: String?,
+    supportingTone: KitTone,
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -236,7 +239,7 @@ private fun KitRowText(
         // a controller's "" is no second line
         if (!supporting.isNullOrEmpty()) {
             if (supportingExtra.isNullOrEmpty()) {
-                KitText(supporting, KitType.detail, TextMuted, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
+                KitText(supporting, KitType.detail, supportingTone.text, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
             } else {
                 KitFittingLine(supporting, supportingExtra, supportingLines)
             }

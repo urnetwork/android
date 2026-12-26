@@ -6,6 +6,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarComputeLaunch
 import com.bringyour.sdk.SidecarComputeOtherPlan
+import com.bringyour.sdk.SidecarComputePaygo
 import com.bringyour.sdk.SidecarComputePlanRowList
 import com.bringyour.sdk.SidecarComputePlansSnapshot
 import com.bringyour.sdk.SidecarReadState
@@ -54,6 +55,7 @@ internal data class PlansUi(
     val launch: EnclaveLaunch? = null,
     val storage: PlanStorage? = null,
     val suggestion: String = "",
+    val paygo: PaygoPageUi = PaygoPageUi(),
     val handoffs: List<PlanHandoff> = emptyList(),
     // what the app keeps for the next start, not to be read by it
     val saved: String = "",
@@ -311,12 +313,38 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
         PlanStorage(snapshot.storageByteCount, snapshot.storageRetentionNanoUsd, snapshot.storageMonthNanoUsd)
     },
     suggestion = snapshot.suggestion,
+    paygo = paygoPage(snapshot.paygo),
     handoffs = List(snapshot.handoffs.len().toInt()) { i ->
         snapshot.handoffs.get(i.toLong()).let {
             PlanHandoff(it.handoffId, it.kind, it.productId, it.accountId, it.replaceProductId, it.replaceMode, it.url, it.proofId)
         }
     },
     saved = saved,
+)
+
+private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(
+    showsOff = paygo.showsOff,
+    open = paygo.open,
+    read = shown(paygo.read),
+    state = paygo.state,
+    blockNanoUsd = paygo.blockNanoUsd,
+    addedNanoUsd = paygo.addedNanoUsd,
+    thresholdNanoUsd = paygo.thresholdNanoUsd,
+    billAtNanoUsd = paygo.billAtNanoUsd,
+    capNanoUsd = paygo.capNanoUsd,
+    canTurnOn = paygo.canTurnOn,
+    canTurnOff = paygo.canTurnOff,
+    webId = paygo.webId,
+    reasonId = paygo.reasonId,
+    canOpenBilling = paygo.canOpenBilling,
+    pageState = paygo.pageState,
+    pageErrorId = paygo.pageErrorId,
+    ask = paygo.ask.let {
+        PaygoAskUi(
+            kind = it.kind, revision = it.revision, thresholdText = it.thresholdText, billAtText = it.billAtText, capText = it.capText,
+            limitId = it.limitId, limitReasonId = it.limitReasonId, limitNanoUsd = it.limitNanoUsd, state = it.state, errorId = it.errorId,
+        )
+    },
 )
 
 private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarComputeLaunch) = EnclaveLaunch(

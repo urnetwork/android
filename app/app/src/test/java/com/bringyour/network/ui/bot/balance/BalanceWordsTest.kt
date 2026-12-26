@@ -43,6 +43,50 @@ class BalanceWordsTest {
     }
 
     @Test
+    fun payAsYouGoHasARowWhereThereIsSomethingToSayOrDo() {
+        for (showsOff in listOf(true, false)) {
+            assertEquals(true, paygoRowShows(Sdk.SidecarComputePaygoOn, showsOff))
+            assertEquals(true, paygoRowShows(Sdk.SidecarComputePaygoSuspended, showsOff))
+            assertEquals(showsOff, paygoRowShows(Sdk.SidecarComputePaygoOff, showsOff))
+            assertEquals(false, paygoRowShows("", showsOff))
+        }
+    }
+
+    @Test
+    fun payAsYouGoThatDidNotChangeSaysWhy() {
+        for (kind in listOf(Sdk.SidecarComputePaygoOn, Sdk.SidecarComputePaygoOff)) {
+            assertEquals(R.string.compute_paygo_changed, paygoErrorWords(kind, Sdk.SidecarComputeErrorOfferChanged))
+            assertEquals(R.string.site_compute_paygo_role, paygoErrorWords(kind, Sdk.SidecarComputeErrorMayNotBuy))
+            assertEquals(R.string.site_compute_paygo_closed, paygoErrorWords(kind, Sdk.SidecarComputeErrorSalesClosed))
+            assertEquals(R.string.site_compute_paygo_failed, paygoErrorWords(kind, Sdk.SidecarComputeErrorInvoiceUnpaid))
+            assertEquals(R.string.compute_pay_guest, paygoErrorWords(kind, Sdk.SidecarComputeErrorGuest))
+            assertEquals(R.string.api_error_sign_in_again, paygoErrorWords(kind, Sdk.SidecarComputeErrorSignInAgain))
+            assertEquals(R.string.compute_pay_offline, paygoErrorWords(kind, Sdk.SidecarComputeErrorOffline))
+            assertEquals(R.string.compute_redeem_rate_limited, paygoErrorWords(kind, Sdk.SidecarComputeErrorBusy))
+            assertEquals(R.string.compute_manage_failed, paygoErrorWords(kind, Sdk.SidecarComputeErrorNoBrowser))
+        }
+        assertEquals(R.string.compute_paygo_page_failed, paygoErrorWords(Sdk.SidecarComputePaygoOn, "a later one"))
+        assertEquals(R.string.compute_paygo_off_failed, paygoErrorWords(Sdk.SidecarComputePaygoOff, "a later one"))
+        assertEquals(R.string.compute_billing_none, paygoPageWords(Sdk.SidecarComputeErrorNoCustomer))
+        assertEquals(R.string.compute_manage_failed, paygoPageWords("a later one"))
+    }
+
+    @Test
+    fun aLimitThatIsNotTakenSaysWhy() {
+        val words = listOf(
+            Sdk.SidecarComputePaygoLimitAmount to R.string.compute_paygo_limit_amount,
+            Sdk.SidecarComputePaygoLimitMax to R.string.compute_paygo_limit_max,
+            Sdk.SidecarComputePaygoLimitStep to R.string.site_compute_paygo_blocks,
+            Sdk.SidecarComputePaygoLimitAdded to R.string.compute_paygo_limit_added,
+            Sdk.SidecarComputePaygoLimitFirst to R.string.site_compute_paygo_first,
+        )
+        for ((reason, text) in words) assertEquals(reason, text, paygoLimitWords(reason))
+        assertEquals(R.string.site_compute_paygo_role, paygoReasonWords(Sdk.SidecarComputeErrorMayNotBuy))
+        assertEquals(R.string.site_compute_paygo_closed, paygoReasonWords(Sdk.SidecarComputeErrorSalesClosed))
+        assertEquals(0, paygoReasonWords(""))
+    }
+
+    @Test
     fun aDayIsTheLocalesAndOneThatIsNoneStays() {
         assertEquals("Dec 8, 2026", balanceDay("2026-12-08", Locale.US))
         assertEquals("soon", balanceDay("soon", Locale.US))

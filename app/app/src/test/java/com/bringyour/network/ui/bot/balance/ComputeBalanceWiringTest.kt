@@ -1,6 +1,10 @@
 package com.bringyour.network.ui.bot.balance
 
+import com.bringyour.network.ui.upgrade.PastDueRenewal
+import com.bringyour.sdk.Sdk
 import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -40,6 +44,30 @@ class ComputeBalanceWiringTest {
         val screen = source("bot/balance/BalanceScreen.kt")
         assertTrue(screen.contains("actions.sendRefund(refund.revision)"))
         assertTrue(screen.contains("onDismiss = actions::closeRefund"))
+    }
+
+    /** Pay as you go is the plans' controller's: what is sent has the revision on the screen, and no build is told apart here. */
+    @Test
+    fun payAsYouGoIsTheControllers() {
+        val viewModel = source("bot/balance/PlansViewModel.kt")
+        assertTrue(viewModel.contains("override fun openPaygo() = ask { openPaygo() }"))
+        val acts = listOf("closePaygo()", "askPaygo(kind)", "setPaygoLimit(limitId, text)", "sendPaygo(revision)", "openPaygoWeb()", "openBilling()")
+        for (act in acts) assertTrue(act, viewModel.contains("= act { $act }"))
+        val page = source("bot/balance/Paygo.kt")
+        assertEquals(2, Regex("""actions\.sendPaygo\(ask\.revision\)""").findAll(page).count())
+        for (own in listOf("BuildConfig", "Distribution", "http")) assertFalse(own, page.contains(own))
+    }
+
+    /** ur.io's subscription page opens signed in, as Account opens it, and no other page gets the code. */
+    @Test
+    fun onlyTheSubscriptionPageOpensSignedIn() {
+        val host = source("bot/balance/PlanHost.kt")
+        assertTrue(host.contains("if (url != Sdk.SidecarComputeWebSubscriptionUrl) return openPayment(context, url)"))
+        assertEquals(1, Regex("openUpdatePayment").findAll(host).count())
+        for (page in listOf(host, source("account/team/TeamPlanScreen.kt"))) {
+            assertTrue(page.contains("override fun openPage(url: String): Boolean = openPlanPage(context, balance, url)"))
+        }
+        assertEquals(PastDueRenewal.MANAGE_SUBSCRIPTION_URL, Sdk.SidecarComputeWebSubscriptionUrl)
     }
 
     /** "Add credit" at a call that nobody could pay opens the balance, in a session here and in one elsewhere. */

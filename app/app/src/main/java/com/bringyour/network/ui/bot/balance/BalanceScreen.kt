@@ -119,6 +119,8 @@ internal fun BalanceScreen(
         manage = { plans?.manageRenewal(it) },
         bar = LocalComputeBar.current?.ui?.takeIf { it.shown && it.hasAmounts },
         openStorage = openStorage,
+        paygo = plans?.ui?.paygo ?: PaygoPageUi(),
+        paygoActions = plans,
     )
 }
 
@@ -140,10 +142,14 @@ internal fun BalanceFrame(
     // the compute balance bar, null before it was read and where there is none
     bar: ComputeBarUi? = null,
     openStorage: (() -> Unit)? = null,
+    paygo: PaygoPageUi = PaygoPageUi(),
+    // null where no plans are read
+    paygoActions: PaygoActions? = null,
 ) {
     var activity by rememberSaveable { mutableStateOf(false) }
     var credits by rememberSaveable { mutableStateOf(false) }
     var redeeming by rememberSaveable { mutableStateOf(false) }
+    var paygoShown by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(activity) { actions.setActivityShown(activity) }
     LaunchedEffect(credits) { actions.setCreditsShown(credits) }
     if (activity) {
@@ -154,6 +160,16 @@ internal fun BalanceFrame(
     if (credits) {
         BackHandler { credits = false }
         BalanceCredits(ui, actions, host) { credits = false }
+        return
+    }
+    if (paygoShown && paygoActions != null) {
+        val back = {
+            paygoShown = false
+            // what was sent goes on
+            paygoActions.closePaygo()
+        }
+        BackHandler(onBack = back)
+        PaygoPage(paygo, paygoActions, host, back)
         return
     }
     val locale = planLocale()
@@ -202,7 +218,7 @@ internal fun BalanceFrame(
                     redeeming = true
                 }
             }
-            plan(ui, openPlans, manage)
+            plan(ui, openPlans, manage, paygo.showsOff, openPaygo = if (paygoActions == null) null else ({ paygoShown = true }))
             renewals?.let { block("renewals") { it() } }
             reserves(ui, actions, openPlans, titles)
             spend(ui, actions, titles)
@@ -218,7 +234,7 @@ internal fun BalanceFrame(
 
 /** The words of T7's readings: where the sidecar can't run, the app's line says why, and tries again where that can help. */
 @Composable
-private fun balanceWords(read: KitShown, host: SidecarHostState, empty: String, failed: String, stale: String? = null): KitReadWords =
+internal fun balanceWords(read: KitShown, host: SidecarHostState, empty: String, failed: String, stale: String? = null): KitReadWords =
     pageWords(PageRead(read), host, empty = empty, failed = failed, unavailable = failed.takeIf { host == SidecarHostState.Online }).copy(stale = stale)
 
 /** The names over the page's cards. */
@@ -334,33 +350,36 @@ private fun BalanceButtons(payAct: String, openPlans: (String) -> Unit, redeem: 
     )
 }
 
-private fun KitColumnScope.plan(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String) -> Unit) {
-    if (ui.planName.isEmpty()) return
+/** The plan, and pay as you go, which needs none. */
+private fun KitColumnScope.plan(
+    ui: BalanceUi,
+    openPlans: (String) -> Unit,
+    manage: (String) -> Unit,
+    paygoShowsOff: Boolean,
+    openPaygo: (() -> Unit)?,
+) {
+    val paygo = ui.paygo?.takeIf { paygoRowShows(it.state, paygoShowsOff) }
+    if (ui.planName.isEmpty() && paygo == null) return
     group("plan") {
-        val locale = planLocale()
-        KitRow(
-            title = ui.planName,
-            supporting = kitFacts(
-                if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, kitCount(ui.planCredits)),
-                if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
-            ),
-            end = KitEnd.Go(),
-            onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },
-        )
-        val market = planMarketWords(ui.planMarket)
-        if (market != 0) WordsRow(stringResource(market), onClick = { manage(ui.planMarket) })
-        ui.paygo?.takeIf { it.state == PAYGO_ON }?.let { paygo ->
-            KitRow(
-                stringResource(R.string.compute_tier_paygo),
-                supporting = stringResource(
-                    R.string.compute_paygo_state,
-                    kitMoney(paygo.blockNanoUsd, KitMoney.Balance, locale),
-                    kitMoney(paygo.addedNanoUsd, KitMoney.Balance, locale),
-                    kitMoney(paygo.capNanoUsd, KitMoney.Balance, locale),
-                ),
-            )
-        }
+        if (ui.planName.isNotEmpty()) PlanRows(ui, openPlans, manage)
+        paygo?.let { PaygoRow(it, openPaygo) }
     }
+}
+
+@Composable
+private fun PlanRows(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String) -> Unit) {
+    val locale = planLocale()
+    KitRow(
+        title = ui.planName,
+        supporting = kitFacts(
+            if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, kitCount(ui.planCredits)),
+            if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
+        ),
+        end = KitEnd.Go(),
+        onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },
+    )
+    val market = planMarketWords(ui.planMarket)
+    if (market != 0) WordsRow(stringResource(market), onClick = { manage(ui.planMarket) })
 }
 
 /** What is set aside, apart from what can be spent. */
@@ -741,7 +760,7 @@ private fun StoreRefundSheet(store: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun SheetText(text: String, color: Color = TextPrimary) {
+internal fun SheetText(text: String, color: Color = TextPrimary) {
     Text(text, style = KitType.body, color = color)
 }
 
@@ -832,5 +851,4 @@ internal fun balanceDay(day: String, locale: Locale): String = runCatching {
 }.getOrDefault(day)
 
 private const val MIGRATE_COMMAND = "ur storage migrate"
-private const val PAYGO_ON = "on"
 private const val WEEK = 7

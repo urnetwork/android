@@ -29,7 +29,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.storage.storageSize
 import com.bringyour.network.ui.bot.balance.PlanPurchase
-import com.bringyour.network.ui.bot.balance.openPayment
+import com.bringyour.network.ui.bot.balance.openPlanPage
 import com.bringyour.network.ui.bot.balance.planDate
 import com.bringyour.network.ui.bot.balance.planErrorWords
 import com.bringyour.network.ui.bot.balance.planLocale
@@ -119,7 +119,7 @@ internal fun TeamPlanPage(
         viewModel.attach(
             store,
             object : TeamPlanApp {
-                override fun openPage(url: String): Boolean = openPayment(context, url)
+                override fun openPage(url: String): Boolean = openPlanPage(context, balance, url)
                 override fun addSignIn() {
                     addSignIn?.invoke()
                 }

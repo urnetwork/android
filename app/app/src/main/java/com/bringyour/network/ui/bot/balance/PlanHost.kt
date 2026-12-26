@@ -58,7 +58,7 @@ internal fun PlanSheetHost(
         plans.attach(
             store,
             object : PlanHandoffApp {
-                override fun openPage(url: String): Boolean = openPayment(context, url)
+                override fun openPage(url: String): Boolean = openPlanPage(context, balance, url)
                 override fun addSignIn() = plans.signIn()
                 override fun checkGuest() = balance.refreshSubscriptionBalance()
             },
@@ -88,6 +88,13 @@ internal fun PlanSheetHost(
         return
     }
     PlanSheet(ui, plans, webLinks = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION), why = plans.enclaveWhy)
+}
+
+/** A page of a plan. ur.io's own of the subscription opens signed in, as Account opens it, and no other page gets that code. */
+internal fun openPlanPage(context: Context, balance: SubscriptionBalanceViewModel, url: String): Boolean {
+    if (url != Sdk.SidecarComputeWebSubscriptionUrl) return openPayment(context, url)
+    balance.openUpdatePayment { openPayment(context, it) }
+    return true
 }
 
 /** A payment's page or a wallet: whether anything opened. The url is not logged. */
