@@ -285,6 +285,7 @@ import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUpdateLine
 import com.bringyour.network.ui.shell.ShellUi
 import com.bringyour.network.ui.shell.ShellWarningLine
+import com.bringyour.network.ui.shell.shellLinesTop
 import com.bringyour.network.ui.shell.shellNavigation
 import com.bringyour.network.ui.shell.shellTabSpoken
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
@@ -1380,13 +1381,14 @@ private fun MainNavHostContent(
                                 )
                             }
 
-                            Column {
+                            val warns = warnsOnTop(navController, shell.warningId)
+                            Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.bar != null || warns)) {
                             // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
                             ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
-                            if (shell.warningId.isNotEmpty()) WarningOnTop(navController, shell.warningId, onCreateCode = setUp)
+                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)
                             com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
@@ -1764,12 +1766,12 @@ fun IntroNavHost(
 
 }
 
-/** The warning's line over Storage and, where a code helps, over Burner's home; what they open has it no more. */
+/** Whether the warning's line stands over the page that is open: Storage and, where a code helps, Burner's home. What they open has it no more. */
 @Composable
-private fun WarningOnTop(navController: NavHostController, warningId: String, onCreateCode: () -> Unit) {
-    val shown = navController.currentBackStackEntryAsState().value?.destination ?: return
-    val shows = shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()
-    if (shows) ShellWarningLine(warningId, onCreateCode)
+private fun warnsOnTop(navController: NavHostController, warningId: String): Boolean {
+    if (warningId.isEmpty()) return false
+    val shown = navController.currentBackStackEntryAsState().value?.destination ?: return false
+    return shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

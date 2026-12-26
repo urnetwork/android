@@ -2,16 +2,23 @@ package com.bringyour.network.ui.shell
 
 import android.view.View
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotSelected
@@ -20,6 +27,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
@@ -29,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.bringyour.network.R
 import com.bringyour.network.screenshots.AppWindow
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
@@ -73,6 +82,28 @@ class ShellNavigationTest : ScreenshotTest() {
         compose.onNodeWithText(name, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
         assertEquals(name, 1, layouts.single().lineCount)
         assertFalse("$name is cut off", layouts.single().isLineEllipsized(0))
+    }
+
+    /** A line on top begins below the system's bar, and the page under it leaves that room no second time; without a line the page has it. */
+    @Test
+    fun aLineOnTopBeginsBelowTheSystemsBar() {
+        var updates by mutableStateOf(true)
+        show(1f) {
+            URNetworkTheme {
+                Column(Modifier.shellLinesTop(shown = updates)) {
+                    ShellUpdateLine(required = updates) {}
+                    Box(Modifier.testTag("page").systemBarsPadding()) { Text("Page") }
+                }
+            }
+        }
+        setBars(top = 24, bottom = 0)
+        val line = compose.onNodeWithText(view.context.getString(R.string.sidecar_update_required)).getUnclippedBoundsInRoot()
+        val page = compose.onNodeWithTag("page").getUnclippedBoundsInRoot()
+        assertTrue("the line begins at ${line.top}", 24.dp <= line.top)
+        assertEquals(page.top.value, compose.onNodeWithText("Page").getUnclippedBoundsInRoot().top.value, 0.5f)
+        updates = false
+        compose.waitForIdle()
+        assertEquals(24f, compose.onNodeWithText("Page").getUnclippedBoundsInRoot().top.value, 0.5f)
     }
 
     @Test

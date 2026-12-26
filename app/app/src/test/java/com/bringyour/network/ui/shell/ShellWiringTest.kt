@@ -287,13 +287,15 @@ class ShellWiringTest {
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // that the network needs a newer version (decision 1264) stands over every tab, whichever the gate shows
-        assertTrue(between(host, "Column {", "ShellBarLine(").contains("ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }"))
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "ShellBarLine(").contains("ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }"))
         // the migration bar (ST1), whose button opens the screen it names
-        assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
         // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
-        assertTrue(between(host, "Column {", "MainNavContent(").contains("WarningOnTop(navController, shell.warningId, onCreateCode = setUp)"))
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)"))
+        assertTrue(host.contains("val warns = warnsOnTop(navController, shell.warningId)"))
         assertTrue(host.contains("shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()"))
-        assertTrue(host.contains("if (shows) ShellWarningLine(warningId, onCreateCode)"))
+        // whichever of them stands, it begins below the system's bar
+        assertTrue(host.contains("Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.bar != null || warns)) {"))
     }
 
     @Test

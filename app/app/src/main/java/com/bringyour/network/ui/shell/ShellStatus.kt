@@ -6,12 +6,15 @@ import android.text.format.Formatter
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Badge
@@ -86,6 +89,15 @@ internal fun ShellUpdateLine(required: Boolean, onUpdate: () -> Unit) {
     if (!required) return
     ShellLine(stringResource(R.string.sidecar_update_required), KitAction(stringResource(R.string.update), onClick = onUpdate))
 }
+
+/**
+ * Of the column that holds the lines and the page below them: with a line
+ * [shown], they begin below the system's bar, and the page leaves no room for
+ * it a second time.
+ */
+@Composable
+internal fun Modifier.shellLinesTop(shown: Boolean): Modifier =
+    if (shown) windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top)) else this
 
 @Composable
 private fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unspecified) {
