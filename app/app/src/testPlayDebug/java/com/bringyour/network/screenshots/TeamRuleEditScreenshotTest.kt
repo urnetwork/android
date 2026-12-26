@@ -231,19 +231,19 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactField() = drawField("team-rule-field-compact") {
+    fun compactField() = drawField("team-rule-field-compact", title = "From") {
         TeamRuleParts(editor.copy(choiceFieldId = FIELD_FROM, choices = choices, moreChoices = true), FIELD_FROM, editActions)
     }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactPorts() = drawField("team-rule-ports-compact") {
+    fun compactPorts() = drawField("team-rule-ports-compact", title = "Ports") {
         TeamRuleParts(editor.copy(ports = emptyList(), choiceFieldId = FIELD_PORTS), FIELD_PORTS, editActions)
     }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactWays() = drawField("team-rule-ways-compact") { TeamRuleWays(ways + TeamRuleWay("something-new", on = true), editActions) }
+    fun compactWays() = drawField("team-rule-ways-compact", title = "Allows") { TeamRuleWays(ways + TeamRuleWay("something-new", on = true), editActions) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -512,8 +512,8 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
     private fun drawEditor(name: String, ui: TeamRuleEditorUi) =
         capture(name) { TeamRuleEditFrame(ui, if (ui.isNew) "New rule" else ui.name.ifEmpty { "Rule 1" }, editActions) }
 
-    private fun drawField(name: String, content: @Composable () -> Unit) = capture(name) {
-        SheetOver(page = { TeamRuleEditFrame(editor, "databases", editActions) }, sheet = { KitSheetContent(title = "From") { content() } })
+    private fun drawField(name: String, title: String, content: @Composable () -> Unit) = capture(name) {
+        SheetOver(page = { TeamRuleEditFrame(editor, "databases", editActions) }, sheet = { KitSheetContent(title = title) { content() } })
     }
 
     private fun drawReview(name: String, change: TeamRulesChangeUi) = capture(name) { TeamRulesReviewFrame(change, rulesActions) }
