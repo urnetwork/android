@@ -2,6 +2,9 @@ package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -28,6 +31,12 @@ import com.bringyour.network.ui.account.storage.MovePlace
 import com.bringyour.network.ui.account.storage.MoveRepo
 import com.bringyour.network.ui.account.storage.PairNumber
 import com.bringyour.network.ui.account.storage.PairedDevice
+import com.bringyour.network.ui.account.storage.RepositoriesUi
+import com.bringyour.network.ui.account.storage.Repository
+import com.bringyour.network.ui.account.storage.RepositoryAnswer
+import com.bringyour.network.ui.account.storage.RepositoryForm
+import com.bringyour.network.ui.account.storage.RepositoryFormContent
+import com.bringyour.network.ui.account.storage.RepositoryFormFoot
 import com.bringyour.network.ui.account.storage.StorageActions
 import com.bringyour.network.ui.account.storage.StorageFrame
 import com.bringyour.network.ui.account.storage.StorageLinks
@@ -44,13 +53,18 @@ import com.bringyour.network.ui.account.storage.StorageUi
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
+import org.junit.After
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -276,7 +290,13 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Machines(machines.copy(openKey = machine.key, machine = machine, machineRead = content, needsSignIn = true, canSignIn = true))
     }
 
-    private fun draw(name: String, page: @Composable () -> Unit) {
+    @After
+    fun dark() {
+        URTheme.colors = DarkURColors
+    }
+
+    private fun draw(name: String, light: Boolean = false, page: @Composable () -> Unit) {
+        if (light) URTheme.colors = LightURColors
         compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { page() } }
         compose.captureWindow(name)
     }
@@ -308,6 +328,54 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
                 LeftStorage("b", reasonId = Sdk.SidecarKeptStorageLeftSignedIn, lastUsedAtMillis = AT, canDelete = false, byteCount = 120_000_000),
             ),
         )
+    }
+
+    /** The git repositories (decision 1176): the person's own, one this device began, one another is at, and one it can't open. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun repositories() = draw("storage-repositories-compact") { Storage(hosted) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun repositoriesLight() = draw("storage-repositories-light-compact", light = true) { Storage(hosted) }
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun repositoriesRightToLeft() = draw("storage-repositories-rtl") { Storage(hosted) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun repositoryMadeExpanded() = draw("storage-repository-made-expanded") {
+        Storage(hosted.copy(repositories = repositories.copy(answer = RepositoryAnswer("notes", repository = repositories.rows.first()))))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun noRepositoryLightExpanded() = draw("storage-repositories-none-light-expanded", light = true) {
+        Storage(hosted.copy(repositories = RepositoriesUi(PageRead(KitShown(KitBody.Empty), AT), canMake = true)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun newRepository() = draw("storage-repository-new-compact") { NewRepository(repositories) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun newRepositoryLightExpanded() = draw("storage-repository-new-light-expanded", light = true) { NewRepository(repositories) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun aNameThatIsTaken() = draw("storage-repository-taken-large-font-compact") {
+        NewRepository(repositories.copy(answer = RepositoryAnswer("notes", Sdk.SidecarRepositoryRefusedTaken, repositories.rows.first())), sent = "notes")
+    }
+
+    @Composable
+    private fun NewRepository(ui: RepositoriesUi, sent: String = "") = SheetOver(page = { Storage(hosted.copy(repositories = ui.copy(answer = null))) }) {
+        val form = remember { RepositoryForm("", name = "notes", sent = sent) }
+        val actions = object : StorageActions {}
+        KitSheetContent(stringResource(R.string.storage_repository_new), foot = { RepositoryFormFoot(ui, form, actions, onClose = {}) }) {
+            RepositoryFormContent(ui, form, actions)
+        }
     }
 
     @Composable
@@ -349,6 +417,18 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         part = StoragePart(Sdk.SidecarStoragePartStore, GIB, 0, 128 * GIB, 41 * GIB, caps),
         canPair = true, pairedCount = 2, canChooseIndexer = true, canExport = true,
     )
+
+    private val repositories = RepositoriesUi(
+        read = content, canMake = true, hasTeam = true,
+        rows = listOf(
+            Repository("r1", "notes", "ur://sam-home/id:019b2f4e-6c1a-7d30-8a51-3f0c9e27b614", forTeam = true),
+            Repository("r2", "recipes", unfinished = true),
+            Repository("r3", "site", unfinished = true, deviceName = "Mara’s laptop"),
+            Repository("019b2f4e-6c1a-7d30-8a51-3f0c9e27b615", "", accessId = Sdk.SidecarStorageRepositoryClosed),
+        ),
+    )
+
+    private val hosted = StorageUi(read = content, where = StoragePlace(Sdk.SidecarStorageWhereHosted), canExport = true, repositories = repositories)
 
     private val pairing = StoragePairUi(
         read = content, open = true,

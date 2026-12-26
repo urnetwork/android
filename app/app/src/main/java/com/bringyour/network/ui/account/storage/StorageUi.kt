@@ -40,6 +40,8 @@ internal data class StorageUi(
     val exportWaitsForName: String = "",
     val export: StorageExport? = null,
     val partsUnread: Boolean = false,
+    // the git repositories, which this page reads and makes by themselves
+    val repositories: RepositoriesUi? = null,
     // an Sdk.SidecarStorageAct*, being saved
     val actId: String = "",
     // an Sdk.SidecarStorageNotice*, with the core's words
@@ -125,6 +127,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
             exportWaitsForName = snapshot.exportWaitsForName,
             export = snapshot.export?.let(::storageExport),
             partsUnread = snapshot.unreadPartIds.len() != 0L,
+            repositories = snapshot.repositories?.let(::repositoriesUi),
             actId = snapshot.actId,
             noticeId = snapshot.noticeId,
             noticeText = snapshot.noticeText,

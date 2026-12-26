@@ -24,6 +24,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.StorageKept
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitDot
@@ -55,6 +56,10 @@ internal interface StorageActions {
     fun resumeExport() = Unit
     fun dismissNotice() = Unit
     fun deleteLeft(key: String) = Unit
+
+    /** Makes a git repository, or finishes the one of that name. [forTeam] lets the Team see it. */
+    fun makeRepository(name: String, forTeam: Boolean) = Unit
+    fun dismissRepositoryAnswer() = Unit
 }
 
 /** Where Storage leads. [chooseIndexer] is null for a person who may not choose. */
@@ -103,6 +108,14 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             override fun deleteLeft(key: String) {
                 viewModel.left.controller?.delete(key)
             }
+
+            override fun makeRepository(name: String, forTeam: Boolean) {
+                page.controller?.makeRepository(name, forTeam)
+            }
+
+            override fun dismissRepositoryAnswer() {
+                page.controller?.dismissRepositoryAnswer()
+            }
         }
     }
     StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty())
@@ -123,6 +136,8 @@ internal fun StorageFrame(
     left: List<LeftStorage> = emptyList(),
 ) {
     var open by rememberSaveable { mutableStateOf(opened) }
+    // the name that the form for a repository begins with, null while it is closed
+    var form by rememberSaveable { mutableStateOf<String?>(null) }
     val part = ui?.part
     KitPanes(
         detail = when {
@@ -131,8 +146,10 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }) { open = it } },
     )
+    val repositories = ui?.repositories
+    form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
 }
 
 @Composable
@@ -144,6 +161,8 @@ private fun StorageList(
     links: StorageLinks,
     open: String,
     onBack: () -> Unit,
+    formOpen: Boolean,
+    onForm: (String) -> Unit,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -154,6 +173,9 @@ private fun StorageList(
     val about = storageAbout(ui)
     val thisDevice = stringResource(R.string.manage_devices_this_device)
     val leftWords = leftStorageWords()
+    // what this page can't show at all is said once
+    val repositories = ui?.repositories?.takeIf { read.shown.body == KitBody.Content || read.shown.body == KitBody.Failed }
+    val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
             if (notice != null) {
@@ -214,6 +236,7 @@ private fun StorageList(
                     }
                 }
             }
+            if (repositories != null && repositoryWords != null) repositories(repositories, repositoryWords, formOpen, actions, onForm)
             // it is there also while the network's own storage can't be read
             leftStorage(left, leftWords, actions::deleteLeft, links.takeBack)
         }
