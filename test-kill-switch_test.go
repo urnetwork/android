@@ -315,7 +315,10 @@ func TestKillSwitchVpnServiceReadsTheDevice(t *testing.T) {
 	)
 	flow := killSwitchKotlin(t, "VpnPacketFlowConfiguration.kt")
 	killSwitchContainsAll(t, "VpnPacketFlowConfiguration", flow,
-		"!connected && !killSwitch && !connectRequested -> VpnPacketFlowMode.ESCAPE",
+		"!killSwitch && !connectRequested && (offline || !connected) -> VpnPacketFlowMode.ESCAPE",
+	)
+	killSwitchContainsNone(t, "VpnPacketFlowConfiguration", flow,
+		"    offline -> VpnPacketFlowMode.ESCAPE",
 	)
 }
 
