@@ -213,7 +213,11 @@ private fun KitColumnScope.export(ui: RestoreUi, form: RestoreForm, actions: Res
     }
     title(form.devicesTitle, key = "devices-title")
     group("devices") {
-        for (device in export.devices) KitRow(title = device.id, supporting = stringResource(R.string.storage_restore_device, storageDay(device.admittedMillis)))
+        for (device in export.devices) {
+            // the device that started the network was let in by nobody, so its export has no day
+            val since = if (0 < device.admittedMillis) stringResource(R.string.storage_restore_device, storageDay(device.admittedMillis)) else null
+            KitRow(title = device.id, supporting = since)
+        }
     }
     note("other") { stringResource(R.string.storage_restore_other_device_app) }
     days(export.admitsAtMillis, export.lapsesAtMillis)

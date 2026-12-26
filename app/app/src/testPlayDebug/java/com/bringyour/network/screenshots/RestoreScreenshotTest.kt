@@ -23,7 +23,7 @@ class RestoreScreenshotTest : ScreenshotTest() {
     private val export = RestoreExport(
         timeMillis = 1_797_768_000_000, byteCount = 2_000_000_000, needByteCount = 2_100_000_000, freeByteCount = 40_000_000_000, hasRoom = true,
         hasCode = true, memberCount = 1,
-        devices = listOf(RestoreDevice("0198c1d2-3e4f-7a5b-8c6d-7e8f90a1b2c3", 1_790_000_000_000), RestoreDevice("0198c1d2-91ab-7c0d-9e1f-20a1b2c3d4e5", 1_795_000_000_000)),
+        devices = listOf(RestoreDevice("0198c1d2-3e4f-7a5b-8c6d-7e8f90a1b2c3", 0), RestoreDevice("0198c1d2-91ab-7c0d-9e1f-20a1b2c3d4e5", 1_795_000_000_000)),
         admitsAtMillis = 1_798_372_800_000, lapsesAtMillis = 1_798_718_400_000,
     )
     private val stopped = ready.copy(
