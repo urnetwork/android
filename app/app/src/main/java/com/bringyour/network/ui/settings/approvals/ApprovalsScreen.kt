@@ -7,11 +7,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -70,9 +73,12 @@ internal interface ApprovalsActions {
     fun decide(detail: ApprovalDetail, decision: String) = Unit
 }
 
-/** Settings > Pending approvals: what waits for this device's decision, and one of them whole. */
+/**
+ * Settings > Pending approvals: what waits for this device's decision, and one
+ * of them whole. [openRemoval] takes an alarm's id and its device's key.
+ */
 @Composable
-internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) {
+internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit, openRemoval: (String, String) -> Unit) {
     val page = viewModel.approvals
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) {
@@ -124,8 +130,27 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
         plans?.refresh()
         onPauseOrDispose {}
     }
-    ApprovalsFrame(page.shown(), host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
+    val ui = page.shown()
+    ApprovalToRemoval(ui, openRemoval)
+    ApprovalsFrame(ui, host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
         plans?.let { PlanRequestList(it.ui, it::openRequest) }
+    }
+}
+
+/**
+ * An alarm whose answer would lose files signed nothing: the removal of its
+ * device shows them and asks again. It opens once for each such answer, not
+ * again on the way back.
+ */
+@Composable
+internal fun ApprovalToRemoval(ui: ApprovalsUi?, openRemoval: (String, String) -> Unit) {
+    var opened by rememberSaveable { mutableStateOf(false) }
+    val toRemoval by rememberUpdatedState(openRemoval)
+    LaunchedEffect(ui?.outcomeId, ui?.outcomeAlarmId, ui?.outcomeDeviceKey) {
+        if (ui == null) return@LaunchedEffect
+        val loses = ui.outcomeId == Sdk.SidecarApprovalsOutcomeLosesFiles && ui.outcomeAlarmId.isNotEmpty() && ui.outcomeDeviceKey.isNotEmpty()
+        if (loses && !opened) toRemoval(ui.outcomeAlarmId, ui.outcomeDeviceKey)
+        opened = loses
     }
 }
 

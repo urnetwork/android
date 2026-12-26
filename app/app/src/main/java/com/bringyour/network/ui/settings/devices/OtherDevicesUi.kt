@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.settings.devices
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.bot.run.values
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
@@ -25,6 +26,9 @@ internal data class OtherDevicesUi(
     // an Sdk.SidecarRevokeOutcome*, and the name of the device it is about
     val outcomeId: String = "",
     val outcomeName: String = "",
+    // what came of keeping its notes and settings, an Sdk.SidecarRevokeKept*, and the settings to set again
+    val outcomeKeptId: String = "",
+    val outcomeSetAgain: List<String> = emptyList(),
 )
 
 @Immutable
@@ -37,6 +41,9 @@ internal data class OtherDevice(
     val addedAtMillis: Long,
     // it can be taken away, or be reported as lost or stolen after it was
     val canRevoke: Boolean,
+    // of a removed one whose notes and settings the person kept: they are still being saved, or weren't kept
+    val keepSaving: Boolean = false,
+    val notKept: Boolean = false,
 ) : KitRowValue
 
 /** Taking one device away, as far as it is. */
@@ -53,11 +60,25 @@ internal data class RevocationUi(
     // the person's answer, "" until they gave one
     val reasonId: String = "",
     val heldAtMillis: Long = 0,
+    // before this time files that the device brought in would no longer open; 0 for none
+    val keepsFromMillis: Long = 0,
     val canPreview: Boolean = false,
     val sinceAtMillis: Long = 0,
     val plan: KitWindow<RevokeLine> = KitWindow(emptyList(), KitNewest.First),
     // by Sdk.SidecarRevokeEffect*
     val counts: Map<String, Long> = emptyMap(),
+    // what no device opens any more once this is signed. [lossId] is "" where it loses nothing, and Revoke names it
+    val lossId: String = "",
+    val lostProjects: Long = 0,
+    val lostVaults: Long = 0,
+    val lostOthers: Long = 0,
+    // an Sdk.SidecarRevokeLossHint*
+    val lossHintId: String = "",
+    // whether to keep the notes and settings it wrote last, the answer (an Sdk.SidecarRevokeKeep*) and when it changed them
+    val asksKeep: Boolean = false,
+    val keepId: String = "",
+    val keepAtMillis: Long = 0,
+    val keepUnread: Boolean = false,
     val signatureCount: Long = 0,
     val asksPresence: Boolean = false,
     val noPresence: Boolean = false,
@@ -96,6 +117,8 @@ internal fun otherDevicesController(controller: SidecarOtherDevicesViewControlle
                 revocation = snapshot.revocation?.let { revocation(it, previous?.revocation, snapshot.version) },
                 outcomeId = snapshot.outcomeId,
                 outcomeName = snapshot.outcomeName,
+                outcomeKeptId = snapshot.outcomeKeptId,
+                outcomeSetAgain = snapshot.outcomeSetAgain.values(),
             )
         }
     }
@@ -106,6 +129,8 @@ private fun otherDevice(row: SidecarOtherDeviceRow) = OtherDevice(
     stateId = row.stateId,
     addedAtMillis = row.admittedAtMillis,
     canRevoke = row.canRevoke,
+    keepSaving = row.keepSaving,
+    notKept = row.notKept,
 )
 
 private fun revocation(revocation: SidecarDeviceRevocation, previous: RevocationUi?, version: Long): RevocationUi {
@@ -118,6 +143,7 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
         removed = revocation.removed,
         reasonId = revocation.reasonId,
         heldAtMillis = revocation.heldAtMillis,
+        keepsFromMillis = revocation.keepsFromMillis,
         canPreview = revocation.canPreview,
         sinceAtMillis = revocation.sinceAtMillis,
         plan = revocation.list.toWindow(rows, KitNewest.First, version),
@@ -128,6 +154,15 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
             Sdk.SidecarRevokeEffectStands to revocation.standsCount,
             Sdk.SidecarRevokeEffectKey to revocation.keyCount,
         ),
+        lossId = revocation.lossId,
+        lostProjects = revocation.lostProjectCount,
+        lostVaults = revocation.lostVaultCount,
+        lostOthers = revocation.lostOtherCount,
+        lossHintId = revocation.lossHintId,
+        asksKeep = revocation.asksKeep,
+        keepId = revocation.keepId,
+        keepAtMillis = revocation.keepAtMillis,
+        keepUnread = revocation.keepUnread,
         signatureCount = revocation.signatureCount,
         asksPresence = revocation.asksPresence,
         noPresence = revocation.noPresence,

@@ -32,6 +32,9 @@ internal data class ApprovalsUi(
     val outcomeText: String = "",
     // why the person's check did not pass, an Sdk.SidecarPresenceKey*
     val outcomePresenceId: String = "",
+    // where the answer to an alarm would lose files: nothing was signed, and the removal of this device shows them and asks
+    val outcomeAlarmId: String = "",
+    val outcomeDeviceKey: String = "",
 )
 
 @Immutable
@@ -139,6 +142,8 @@ internal fun approvalsController(controller: SidecarApprovalsViewController) =
                 outcomeId = snapshot.outcomeId,
                 outcomeText = snapshot.outcomeText,
                 outcomePresenceId = snapshot.outcomePresenceId,
+                outcomeAlarmId = snapshot.outcomeAlarmId,
+                outcomeDeviceKey = snapshot.outcomeDeviceKey,
             )
         }
     }

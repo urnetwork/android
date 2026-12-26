@@ -2744,7 +2744,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        ApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        ApprovalsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                            openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2797,6 +2801,26 @@ fun MainNavContent(
                             openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
                             openMove = { navController.navigate(Route.StorageMove()) },
                             onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.AlarmedDevice>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        val alarmed = entry.toRoute<Route.AlarmedDevice>()
+                        OtherDevicesScreen(
+                            viewModel = hiltViewModel(),
+                            openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
+                            openMove = { navController.navigate(Route.StorageMove()) },
+                            onBack = { navController.popBackStack() },
+                            alarm = alarmed.alarmId,
+                            alarmDevice = alarmed.deviceKey,
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

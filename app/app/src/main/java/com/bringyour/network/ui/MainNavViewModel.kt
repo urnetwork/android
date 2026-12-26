@@ -154,6 +154,8 @@ sealed class Route {
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
     @Serializable object OtherDevices : Route()
+    // the same at the removal that answers an alarm, from the approvals: the alarm, and the device it names
+    @Serializable data class AlarmedDevice(val alarmId: String, val deviceKey: String) : Route()
     // Settings -> Manage devices, and the client limit notice's Manage devices:
     // the network's devices, each removable to free a slot (ManageDevicesScreen)
     @Serializable object ManageDevices : Route()
