@@ -235,7 +235,7 @@ private fun harnessState(statusId: String): Pair<Int, KitDot>? = when (statusId)
 @Composable
 internal fun ColumnScope.BridgeNewEnclave(new: BridgeNewEnclaveUi, onMake: (version: Long) -> Unit, onCancel: () -> Unit) {
     val waiting = new.stateId == Sdk.SidecarBridgeMakeWaiting
-    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.xs), Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.xs)) {
         KitButton(
             KitAction(stringResource(R.string.bridge_new_enclave), enabled = !waiting) { onMake(new.version) },
             KitWeight.Secondary,

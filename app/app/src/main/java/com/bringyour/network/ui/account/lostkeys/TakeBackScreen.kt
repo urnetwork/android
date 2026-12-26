@@ -78,7 +78,7 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
                     block("use") {
                         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
                             if (ui.errorId.isNotEmpty()) Line(stringResource(takeBackError(ui.errorId)))
-                            KitButton(KitAction(label, enabled = ui.canTakeBack && !busy, onClick = actions::takeBackAsIs), KitWeight.Primary)
+                            KitButton(KitAction(label, enabled = ui.canTakeBack && !busy, onClick = actions::takeBackAsIs), KitWeight.Primary, fill = true)
                         }
                     }
                 }

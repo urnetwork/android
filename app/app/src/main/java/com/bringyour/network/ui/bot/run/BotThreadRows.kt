@@ -179,7 +179,7 @@ private fun PromptRow(row: BotThreadRow, text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         Text(if (row.continues) " " else "›", style = KitType.body, color = BlueMedium, fontWeight = FontWeight.Bold)
         val style = if (row.person) KitType.body.copy(fontWeight = FontWeight.Medium) else KitType.body
-        RunSelectableText(text, if (row.person) TextPrimary else TextMuted, style, Modifier.weight(1f))
+        RunSelectableText(text, if (row.person) TextPrimary else TextMuted, style, Modifier.weight(1f, fill = false))
     }
 }
 

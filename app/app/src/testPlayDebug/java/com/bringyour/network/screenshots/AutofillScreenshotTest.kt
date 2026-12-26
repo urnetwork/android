@@ -24,7 +24,7 @@ class AutofillScreenshotTest : ScreenshotTest() {
     )
     private val many = (1..64).map { AutofillChoice("$it", "Team account $it", "team$it@net.example") }
     private val addresses = listOf(ProviderChoice("")) +
-        (1..40).map { "shop$it@otter-%04d.net.example".format(it) }.map { ProviderChoice(it, address = it) }
+        (1..40).map { "shop$it@otter-%04d.net.example".format(java.util.Locale.ROOT, it) }.map { ProviderChoice(it, address = it) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun choose() = page("autofill-choose-compact") { Fill(site, AutofillFillUi.Choosing(AutofillList(several))) }

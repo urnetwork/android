@@ -393,9 +393,9 @@ private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, picks: ComposePicks,
         ) {
             Column {
                 // before the fields: these are not the person's own words
-                if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))
+                if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link), Modifier.padding(bottom = KitSpace.s))
                 // before it is written, not after
-                if (ui.needsComputer) KitNote(stringResource(R.string.burner_compose_needs_computer))
+                if (ui.needsComputer) KitNote(stringResource(R.string.burner_compose_needs_computer), Modifier.padding(bottom = KitSpace.s))
                 ComposeFields(ui, texts, picks, actions)
             }
             Column(Modifier.padding(top = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
