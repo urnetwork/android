@@ -45,7 +45,9 @@ internal data class RemovedDeletion(
     val shortId: String = "",
     val loginCount: Long = 0,
     val messageCount: Long = 0,
+    // what the first of them are called, and how many more there are
     val loginNames: List<String> = emptyList(),
+    val loginMoreCount: Long = 0,
 ) {
     override fun toString() = "RemovedDeletion"
 }
@@ -103,5 +105,6 @@ private fun removedDeletion(row: SidecarRemovedDeletion): RemovedDeletion {
         loginCount = row.loginCount,
         messageCount = row.messageCount,
         loginNames = sdkValues(names.len(), names::get) { it },
+        loginMoreCount = row.loginMoreCount,
     )
 }

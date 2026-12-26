@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Một thiết bị đã gỡ từng có quyền truy cập mục này.</string>
     <string name="removed_access_intro">Gỡ một thiết bị không kết thúc các lần đăng nhập của nó tại dịch vụ khác. Hãy kiểm tra từng mục.</string>
     <string name="removed_access_maybe">Một thiết bị đã gỡ có thể từng có quyền truy cập mục này.</string>
-    <string name="removed_access_not_ended">Dịch vụ không xác nhận rằng mọi lần đăng nhập cũ đã kết thúc. Hãy thử lại, hoặc gỡ URnetwork trong tài khoản của bạn tại đó.</string>
+    <string name="removed_access_not_ended">Một số lần đăng nhập cũ có thể đã kết thúc, nhưng dịch vụ không xác nhận rằng tất cả đã kết thúc. Hãy thử lại, hoặc gỡ URnetwork trong tài khoản của bạn tại đó.</string>
     <string name="removed_access_page_first">%1$s không cho phép kết thúc chỉ một lần đăng nhập. Trước tiên, hãy gỡ URnetwork trong tài khoản của bạn tại đó. Sau đó đăng nhập lại ở đây.</string>
     <string name="removed_access_renewed">Bạn đã đăng nhập lại kể từ đó, nhưng lần đăng nhập cũ có thể vẫn hoạt động.</string>
     <string name="removed_access_replace_unfinished">%1$s: các lần đăng nhập cũ đã kết thúc, nhưng bạn chưa đăng nhập lại. Cho đến lúc đó, tác nhân của bạn không dùng được.</string>

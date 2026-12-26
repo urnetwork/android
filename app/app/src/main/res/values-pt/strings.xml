@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Um dispositivo removido tinha acesso a isto.</string>
     <string name="removed_access_intro">Remover um dispositivo não termina os inícios de sessão dele noutros serviços. Verifique cada um destes.</string>
     <string name="removed_access_maybe">Um dispositivo removido pode ter tido acesso a isto.</string>
-    <string name="removed_access_not_ended">O serviço não confirmou que todos os inícios de sessão antigos terminaram. Tente de novo ou remova o URnetwork na sua conta nesse serviço.</string>
+    <string name="removed_access_not_ended">Alguns inícios de sessão antigos podem ter terminado, mas o serviço não confirmou que todos terminaram. Tente de novo ou remova o URnetwork na sua conta nesse serviço.</string>
     <string name="removed_access_page_first">%1$s não permite terminar um só início de sessão. Primeiro remova o URnetwork na sua conta nesse serviço. Depois inicie sessão de novo aqui.</string>
     <string name="removed_access_renewed">Iniciou sessão de novo desde então, mas o início de sessão antigo pode ainda funcionar.</string>
     <string name="removed_access_replace_unfinished">%1$s: os inícios de sessão antigos terminaram, mas não iniciou sessão de novo. Até lá, os seus agentes não o podem usar.</string>

@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Un appareil retiré avait accès à ceci.</string>
     <string name="removed_access_intro">Retirer un appareil ne met pas fin à ses connexions auprès d’autres services. Vérifiez chacun de ces éléments.</string>
     <string name="removed_access_maybe">Un appareil retiré avait peut-être accès à ceci.</string>
-    <string name="removed_access_not_ended">Le service n’a pas confirmé la fin de toutes les anciennes connexions. Réessayez, ou retirez URnetwork dans votre compte là-bas.</string>
+    <string name="removed_access_not_ended">Certaines anciennes connexions ont peut-être pris fin, mais le service ne l’a pas confirmé pour toutes. Réessayez, ou retirez URnetwork dans votre compte là-bas.</string>
     <string name="removed_access_page_first">%1$s ne permet pas de mettre fin à une seule connexion. Retirez d’abord URnetwork dans votre compte là-bas. Reconnectez-vous ensuite ici.</string>
     <string name="removed_access_renewed">Vous vous êtes reconnecté depuis, mais l’ancienne connexion fonctionne peut-être encore.</string>
     <string name="removed_access_replace_unfinished">%1$s : les anciennes connexions ont pris fin, mais vous ne vous êtes pas reconnecté. D’ici là, vos agents ne peuvent pas l’utiliser.</string>

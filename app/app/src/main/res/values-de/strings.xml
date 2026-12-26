@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Ein entferntes Gerät hatte hierauf Zugriff.</string>
     <string name="removed_access_intro">Wenn du ein Gerät entfernst, enden seine Anmeldungen bei anderen Diensten nicht. Prüfe jeden dieser Einträge.</string>
     <string name="removed_access_maybe">Ein entferntes Gerät hatte hierauf vielleicht Zugriff.</string>
-    <string name="removed_access_not_ended">Der Dienst hat nicht bestätigt, dass alle alten Anmeldungen beendet sind. Versuche es noch einmal oder entferne URnetwork dort in deinem Konto.</string>
+    <string name="removed_access_not_ended">Einige alte Anmeldungen sind vielleicht beendet, aber der Dienst hat es nicht für alle bestätigt. Versuche es noch einmal oder entferne URnetwork dort in deinem Konto.</string>
     <string name="removed_access_page_first">Bei %1$s lässt sich keine einzelne Anmeldung beenden. Entferne zuerst URnetwork in deinem Konto dort. Melde dich dann hier neu an.</string>
     <string name="removed_access_renewed">Du hast dich seitdem neu angemeldet, aber die alte Anmeldung funktioniert vielleicht noch.</string>
     <string name="removed_access_replace_unfinished">%1$s: Die alten Anmeldungen sind beendet, aber du hast dich nicht neu angemeldet. Bis dahin können deine Agenten es nicht nutzen.</string>

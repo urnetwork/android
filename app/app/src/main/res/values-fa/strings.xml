@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">دستگاهی که حذف کرده‌اید به این دسترسی داشت.</string>
     <string name="removed_access_intro">حذف یک دستگاه به ورودهای آن در سرویس‌های دیگر پایان نمی‌دهد. هر یک از این‌ها را بررسی کنید.</string>
     <string name="removed_access_maybe">دستگاهی که حذف کرده‌اید شاید به این دسترسی داشت.</string>
-    <string name="removed_access_not_ended">سرویس تأیید نکرد که همهٔ ورودهای قبلی پایان یافته‌اند. دوباره امتحان کنید، یا URnetwork را در حسابتان در آنجا حذف کنید.</string>
+    <string name="removed_access_not_ended">شاید بعضی از ورودهای قبلی پایان یافته باشند، اما سرویس پایان همهٔ آن‌ها را تأیید نکرد. دوباره امتحان کنید، یا URnetwork را در حسابتان در آنجا حذف کنید.</string>
     <string name="removed_access_page_first">در %1$s نمی‌توان فقط به یک ورود پایان داد. نخست URnetwork را در حسابتان در آنجا حذف کنید. سپس اینجا دوباره وارد شوید.</string>
     <string name="removed_access_renewed">از آن زمان دوباره وارد شده‌اید، اما شاید ورود قبلی هنوز کار کند.</string>
     <string name="removed_access_replace_unfinished">%1$s: ورودهای قبلی پایان یافت، اما دوباره وارد نشده‌اید. تا آن زمان عامل‌های شما نمی‌توانند از آن استفاده کنند.</string>

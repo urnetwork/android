@@ -87,7 +87,7 @@ internal fun ReplacePane(ui: ConnectionsUi, replace: ConnectionReplace, actions:
     val lost = if (replace.lostOrStolen) stringResource(R.string.other_device_gone) else null
     val renewed = if (replace.renewed) stringResource(R.string.removed_access_renewed) else null
     // what Replace does, which its question says again
-    val ends = if (replace.pageUrl.isEmpty()) stringResource(R.string.plans_replace_body, service) else stringResource(R.string.removed_access_page_first, service)
+    val ends = stringResource(if (replace.keepsOld) R.string.removed_access_page_first else R.string.plans_replace_body, service)
     val canReplace = account && replace.canReplace && ui.canConnect
     val how = when {
         account -> listOfNotNull(ends, if (canReplace) null else stringResource(R.string.removed_access_elsewhere))

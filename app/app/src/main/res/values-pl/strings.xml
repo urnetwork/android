@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">Usunięte urządzenie miało do tego dostęp.</string>
     <string name="removed_access_intro">Usunięcie urządzenia nie kończy jego logowań w innych usługach. Sprawdź każdą z tych pozycji.</string>
     <string name="removed_access_maybe">Usunięte urządzenie mogło mieć do tego dostęp.</string>
-    <string name="removed_access_not_ended">Usługa nie potwierdziła, że wszystkie stare logowania zostały zakończone. Spróbuj ponownie albo usuń URnetwork na swoim koncie w tej usłudze.</string>
+    <string name="removed_access_not_ended">Niektóre stare logowania mogły się zakończyć, ale usługa nie potwierdziła, że zakończyły się wszystkie. Spróbuj ponownie albo usuń URnetwork na swoim koncie w tej usłudze.</string>
     <string name="removed_access_page_first">%1$s nie pozwala zakończyć tylko jednego logowania. Najpierw usuń URnetwork na swoim koncie w tej usłudze. Potem zaloguj się tutaj ponownie.</string>
     <string name="removed_access_renewed">Od tego czasu zalogowano się ponownie, ale stare logowanie może nadal działać.</string>
     <string name="removed_access_replace_unfinished">%1$s: stare logowania zostały zakończone, ale nie zalogowano się ponownie. Do tego czasu Twoi agenci nie mogą z tego korzystać.</string>

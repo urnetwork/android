@@ -148,7 +148,7 @@ class ConnectionReplacesTest {
 
     @Test
     fun aServiceThatEndsNoSingleSignInIsSeenToAtItsPageFirst() {
-        show(account.copy(pageUrl = "https://service.example/apps", held = false, renewed = true, lostOrStolen = true))
+        show(account.copy(keepsOld = true, pageUrl = "https://service.example/apps", held = false, renewed = true, lostOrStolen = true))
         open("Work")
         for (id in listOf(R.string.removed_access_maybe, R.string.removed_access_renewed, R.string.other_device_gone)) assertEquals(true, has(id))
         assertEquals(true, has(R.string.removed_access_page_first, "Google"))
@@ -157,6 +157,16 @@ class ConnectionReplacesTest {
         compose.onNodeWithText(words(R.string.plans_replace)).performClick()
         assertEquals(2, compose.onAllNodesWithText(words(R.string.removed_access_page_first, "Google")).fetchSemanticsNodes().size)
         assertEquals(listOf("https://service.example/apps"), asked)
+    }
+
+    /** A person's own service can end no sign-in and name no page: nothing says that Replace ends the old one. */
+    @Test
+    fun aServiceWithoutAPageStillSaysThatItEndsNoSignIn() {
+        show(account.copy(keepsOld = true))
+        open("Work")
+        assertEquals(true, has(R.string.removed_access_page_first, "Google"))
+        assertEquals(false, has(R.string.plans_replace_body, "Google"))
+        compose.onNodeWithText(words(R.string.connections_provider_page)).assertDoesNotExist()
     }
 
     @Test

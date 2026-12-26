@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">У удалённого устройства был к этому доступ.</string>
     <string name="removed_access_intro">Удаление устройства не завершает его входы в других сервисах. Проверьте каждый пункт.</string>
     <string name="removed_access_maybe">У удалённого устройства мог быть к этому доступ.</string>
-    <string name="removed_access_not_ended">Сервис не подтвердил, что все прежние входы завершены. Попробуйте ещё раз или удалите URnetwork в своей учётной записи там.</string>
+    <string name="removed_access_not_ended">Некоторые прежние входы, возможно, завершены, но сервис не подтвердил, что завершены все. Попробуйте ещё раз или удалите URnetwork в своей учётной записи там.</string>
     <string name="removed_access_page_first">В %1$s нельзя завершить только один вход. Сначала удалите URnetwork в своей учётной записи там. Затем снова войдите здесь.</string>
     <string name="removed_access_renewed">С тех пор вы вошли снова, но прежний вход может ещё действовать.</string>
     <string name="removed_access_replace_unfinished">%1$s: прежние входы завершены, но вы не вошли снова. До этого ваши агенты не могут этим пользоваться.</string>

@@ -4767,7 +4767,7 @@
     <string name="removed_access_held">हटाए गए एक डिवाइस की इस तक पहुँच थी।</string>
     <string name="removed_access_intro">डिवाइस हटाने से दूसरी सेवाओं पर उसके साइन-इन खत्म नहीं होते। इनमें से हर एक को जाँचें।</string>
     <string name="removed_access_maybe">हटाए गए एक डिवाइस की इस तक शायद पहुँच थी।</string>
-    <string name="removed_access_not_ended">सेवा ने पुष्टि नहीं की कि सभी पुराने साइन-इन खत्म हो गए। फिर से कोशिश करें, या वहाँ अपने खाते से URnetwork हटाएँ।</string>
+    <string name="removed_access_not_ended">हो सकता है कि कुछ पुराने साइन-इन खत्म हो गए हों, लेकिन सेवा ने सभी के खत्म होने की पुष्टि नहीं की। फिर से कोशिश करें, या वहाँ अपने खाते से URnetwork हटाएँ।</string>
     <string name="removed_access_page_first">%1$s पर सिर्फ़ एक साइन-इन खत्म नहीं किया जा सकता। पहले वहाँ अपने खाते से URnetwork हटाएँ। फिर यहाँ दोबारा साइन इन करें।</string>
     <string name="removed_access_renewed">आपने उसके बाद फिर से साइन इन किया है, पर पुराना साइन-इन शायद अब भी काम करता है।</string>
     <string name="removed_access_replace_unfinished">%1$s: पुराने साइन-इन खत्म हो गए हैं, पर आपने फिर से साइन इन नहीं किया है। तब तक आपके एजेंट इसका इस्तेमाल नहीं कर सकते।</string>
