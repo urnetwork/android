@@ -2,6 +2,7 @@ package com.bringyour.network.ui.account
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -63,6 +64,7 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Import extenders (EXTENDER.md K7, K8): a scanned code, a chosen photo or
@@ -88,6 +90,16 @@ fun ImportExtendersScreen(
     var confirmSettingsHost by remember { mutableStateOf<String?>(null) }
     // the last thing that happened, as a localized line under the actions
     var message by remember { mutableStateOf<String?>(null) }
+
+    // a change of the extenders runs: this import, or one another screen made
+    val changing = viewModel.changing
+    val changeOffered = changing == null
+
+    // an import runs to its end when the screen has gone
+    val gone = remember { AtomicBoolean() }
+    DisposableEffect(Unit) {
+        onDispose { gone.set(true) }
+    }
 
     val onPayload: (String) -> Unit = { text ->
         payload = text
@@ -128,22 +140,28 @@ fun ImportExtendersScreen(
     }
 
     val runImport: (Boolean) -> Unit = { withSettings ->
-        val result = viewModel.importShare(payload, withSettings)
-        message = if (result.ok) {
-            context.resources.getQuantityString(
-                R.plurals.import_extenders_imported,
-                result.importedCount,
-                result.importedCount,
-            )
-        } else {
-            context.getString(
-                extenderImportErrorResId(result.errorKey),
-                decoded?.networkHost ?: "",
-            )
-        }
-        if (result.ok) {
-            decoded = null
-            payload = ""
+        val networkHost = decoded?.networkHost ?: ""
+        message = null
+        scanning = false
+        viewModel.importShare(payload, withSettings) { result ->
+            val outcome = when {
+                result == null -> context.getString(R.string.something_went_wrong)
+                result.ok -> context.resources.getQuantityString(
+                    R.plurals.import_extenders_imported,
+                    result.importedCount,
+                    result.importedCount,
+                )
+                else -> context.getString(extenderImportErrorResId(result.errorKey), networkHost)
+            }
+            if (gone.get()) {
+                Toast.makeText(context.applicationContext, outcome, Toast.LENGTH_LONG).show()
+            } else {
+                message = outcome
+            }
+            if (result?.ok == true) {
+                decoded = null
+                payload = ""
+            }
         }
     }
 
@@ -200,6 +218,7 @@ fun ImportExtendersScreen(
                         cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                     }
                 },
+                enabled = changeOffered,
             ) { style ->
                 Text(stringResource(id = R.string.scan_qr_code), style = style)
             }
@@ -214,6 +233,7 @@ fun ImportExtendersScreen(
                     )
                 },
                 style = ButtonStyle.SECONDARY,
+                enabled = changeOffered,
             ) { style ->
                 Text(stringResource(id = R.string.choose_photo), style = style)
             }
@@ -231,6 +251,7 @@ fun ImportExtendersScreen(
                     }
                 },
                 style = ButtonStyle.SECONDARY,
+                enabled = changeOffered,
             ) { style ->
                 Text(stringResource(id = R.string.paste_share_text), style = style)
             }
@@ -267,6 +288,7 @@ fun ImportExtendersScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         URSwitch(
                             checked = useSettings,
+                            enabled = changeOffered,
                             toggle = { useSettings = !useSettings },
                         )
                     }
@@ -320,6 +342,8 @@ fun ImportExtendersScreen(
                                 context.getString(R.string.import_extenders_invalid)
                         }
                     },
+                    enabled = changeOffered,
+                    isProcessing = changing == ExtenderChange.IMPORT,
                 ) { style ->
                     Text(stringResource(id = R.string.import_extenders), style = style)
                 }

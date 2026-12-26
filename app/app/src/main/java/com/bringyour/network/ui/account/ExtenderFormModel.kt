@@ -21,9 +21,19 @@ interface ExtenderFormSource {
     /**
      * Resets the space's extenders through the sdk controller (EXTENDER.md
      * E7) and answers the settings the reset leaves, every one the default.
-     * Null while no controller is open, when nothing is reset.
+     * Null while no controller is open, when nothing is reset. Called off the
+     * main thread, as the other changes are (ExtenderChanges).
      */
     fun resetExtenders(): ExtenderSettingsUi?
+
+    /** Saves the three settings and answers what they resolve to; null while no controller is open. */
+    fun saveSettings(dnsName: String, gossipUrl: String, hosts: List<String>): ExtenderSettingsUi?
+
+    /** Saves the private extender; false with no space to save on. */
+    fun savePrivateExtender(ip: String, secret: String): Boolean
+
+    /** Applies a share payload (K7); null while no controller is open. */
+    fun importShare(text: String, useSettings: Boolean): ExtenderImportUi?
 }
 
 /**
@@ -42,6 +52,7 @@ interface ExtenderFormSource {
  */
 class ExtenderFormModel(
     private val source: ExtenderFormSource,
+    private val changes: ExtenderChanges,
 ) {
     /** The effective settings, or null until a controller has read them. */
     var settings by mutableStateOf<ExtenderSettingsUi?>(null)
@@ -50,7 +61,7 @@ class ExtenderFormModel(
     var privateExtender by mutableStateOf(ExtenderPrivateUi())
         private set
 
-    /** Shows the settings an sdk call answered with: a controller opening, a save, an import. */
+    /** Shows the settings a controller opened with. */
     fun showSettings(next: ExtenderSettingsUi?) {
         settings = next
     }
@@ -71,15 +82,51 @@ class ExtenderFormModel(
     }
 
     /**
-     * Resets the space's extenders (E7) and shows what the reset leaves: the
-     * settings it answered with, and the legacy private extender read again,
-     * which the reset removed. Without a controller there is nothing to reset
-     * through: nothing changes and the answer is false.
+     * Saves the three settings. As each change here, it does nothing while
+     * another one runs (ExtenderChanges). At its end the form shows what it
+     * left, and [onEnd] hears whether there was something to save on.
      */
-    fun reset(): Boolean {
-        val next = source.resetExtenders() ?: return false
-        settings = next
+    fun saveSettings(dnsName: String, gossipUrl: String, hosts: List<String>, onEnd: (Boolean) -> Unit) {
+        changes.run(ExtenderChange.SETTINGS, { source.saveSettings(dnsName, gossipUrl, hosts) }) { left ->
+            showLeft(left)
+            onEnd(left != null)
+        }
+    }
+
+    /** Saves the legacy private extender. */
+    fun savePrivateExtender(ip: String, secret: String, onEnd: (Boolean) -> Unit) {
+        changes.run(ExtenderChange.PRIVATE_EXTENDER, { source.savePrivateExtender(ip, secret) }) { saved ->
+            showLeft(null)
+            onEnd(saved)
+        }
+    }
+
+    /**
+     * Applies a share payload (K7). With settings it replaces the dns name and
+     * the gossip url. [onEnd] gets null when there was nothing to import into.
+     */
+    fun importShare(text: String, useSettings: Boolean, onEnd: (ExtenderImportUi?) -> Unit) {
+        changes.run(ExtenderChange.IMPORT, { source.importShare(text, useSettings) }) { outcome ->
+            showLeft(null)
+            onEnd(outcome)
+        }
+    }
+
+    /**
+     * Resets the space's extenders (E7), which leaves every setting its
+     * default and no private extender.
+     */
+    fun reset(onEnd: (Boolean) -> Unit) {
+        changes.run(ExtenderChange.RESET, { source.resetExtenders() }) { left ->
+            showLeft(left)
+            onEnd(left != null)
+        }
+    }
+
+    // The settings of the controller that is open at the change's end, which
+    // can be another device's, else those the change answered with.
+    private fun showLeft(left: ExtenderSettingsUi?) {
+        (source.readSettings() ?: left)?.let { settings = it }
         reloadPrivateExtender()
-        return true
     }
 }
