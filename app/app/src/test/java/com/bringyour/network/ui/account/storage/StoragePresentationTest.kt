@@ -172,8 +172,12 @@ class StoragePresentationTest {
         assertTrue(storageOffersBackup(island))
         assertFalse(storageOffersBackup(island.copy(holderThis = false)))
         assertFalse(storageOffersBackup(island.copy(clearable = true)))
-        assertFalse(storageOffersBackup(network.copy(holderThis = true)))
+        // the island this phone gives to the store indexer it named
+        assertTrue(storageOffersBackup(network.copy(holderThis = true)))
+        assertFalse(storageOffersBackup(network))
+        assertFalse(storageOffersBackup(network.copy(holderThis = true, clearable = true)))
         assertFalse(storageOffersBackup(StorageStatus(mode = StorageMode.HOSTED)))
+        assertFalse(storageOffersBackup(StorageStatus(mode = StorageMode.HOSTED, holderThis = true)))
         assertFalse(storageOffersBackup(null))
     }
 
