@@ -293,4 +293,22 @@ class CalendarsFixtureTest {
         assertFalse(details.copy(address = "caldav.example.com", username = "sam").toString().contains("sam"))
         assertFalse(CalendarSecret().apply { type("abcd") }.toString().contains("abcd"))
     }
+
+    @Test
+    fun aCalendarOfARemovedDeviceIsOpenedToSetUpAgainOnce() {
+        val shown = ui
+        ui = null
+        compose.setContent { URNetworkTheme { SetCalendarAgain("h", ui, actions) } }
+        compose.waitForIdle()
+        assertEquals(emptyList<String>(), asked)
+        compose.runOnIdle { ui = shown }
+        compose.waitForIdle()
+        assertEquals(listOf("again h"), asked)
+        // the person closed its form, and a fresh answer came
+        compose.runOnIdle { ui = null }
+        compose.waitForIdle()
+        compose.runOnIdle { ui = shown }
+        compose.waitForIdle()
+        assertEquals(listOf("again h"), asked)
+    }
 }

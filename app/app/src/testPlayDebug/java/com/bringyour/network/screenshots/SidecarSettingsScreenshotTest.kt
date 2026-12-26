@@ -47,9 +47,12 @@ import com.bringyour.network.ui.settings.connections.ConnectService
 import com.bringyour.network.ui.settings.connections.Connection
 import com.bringyour.network.ui.settings.connections.ConnectionEnding
 import com.bringyour.network.ui.settings.connections.ConnectionFeature
+import com.bringyour.network.ui.settings.connections.ConnectionReplace
 import com.bringyour.network.ui.settings.connections.ConnectionsActions
 import com.bringyour.network.ui.settings.connections.ConnectionsFrame
 import com.bringyour.network.ui.settings.connections.ConnectionsUi
+import com.bringyour.network.ui.settings.connections.ReplacePane
+import com.bringyour.network.ui.settings.connections.ReplacesUi
 import com.bringyour.network.ui.settings.devices.OtherDevice
 import com.bringyour.network.ui.settings.devices.OtherDevicesActions
 import com.bringyour.network.ui.settings.devices.OtherDevicesFrame
@@ -285,6 +288,24 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatRemovedDevicesCouldStillSignInTo() = draw("settings-connections-replaces-compact") {
+        Connections(connections.copy(replaces = replaces))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun replacingAnAccount() = draw("settings-connection-replace-compact") { Replacing(replaces.rows[0]) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun replacingACalendarsPassword() = draw("settings-calendar-replace-compact") { Replacing(replaces.rows[1]) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aRemovedDeviceCouldStillSignIn() = draw("settings-devices-replaces-compact") { Devices(devices.copy(replaces = replaces)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun privacy() = draw("settings-privacy-compact") { Privacy(privacy) }
 
     @Test
@@ -427,6 +448,10 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Composable
     private fun Connections(ui: ConnectionsUi) = ConnectionsFrame(ui, SidecarHostState.Online, object : ConnectionsActions {}, onBack = {})
+
+    @Composable
+    private fun Replacing(replace: ConnectionReplace) =
+        ReplacePane(connections.copy(replaces = replaces), replace, object : ConnectionsActions {}, onClose = {})
 
     @Composable
     private fun Privacy(ui: PrivacyUi) = PrivacyFrame(
@@ -624,6 +649,21 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                 Connection("one", "Work calendar", "calendar", "Example calendar", "sam@example.com", Sdk.SidecarConnectionActive,
                     listOf(ConnectionFeature("read", "Read your events", on = true)), connectedAtMillis = AT),
                 Connection("two", "Home files", "files", "Example files", "sam@example.com", Sdk.SidecarConnectionRejected),
+            ),
+        ),
+    )
+
+    private val replaces = ReplacesUi(
+        content,
+        listOf(
+            ConnectionReplace(
+                "one", Sdk.SidecarReplaceConnection, "Work calendar", serviceId = "calendar", serviceName = "Example calendar",
+                accountName = "sam@example.com", deviceNames = listOf("Old phone"), lostOrStolen = true, canReplace = true,
+                pageUrl = "https://calendar.example/apps",
+            ),
+            ConnectionReplace(
+                "home", Sdk.SidecarReplaceCalendar, "Home", formId = Sdk.SidecarCalendarFormCaldav, host = "caldav.example.com",
+                reachId = Sdk.SidecarCalendarReachOther, held = true,
             ),
         ),
     )

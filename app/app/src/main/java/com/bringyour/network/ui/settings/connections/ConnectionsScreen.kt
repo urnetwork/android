@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
@@ -21,6 +22,7 @@ import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
@@ -55,16 +57,27 @@ internal interface ConnectionsActions {
     fun askDisconnect(connection: Connection) = Unit
     fun keep() = Unit
     fun disconnect(ending: ConnectionEnding) = Unit
+    fun replace(replace: ConnectionReplace) = Unit
+    fun dismissReplace(replace: ConnectionReplace) = Unit
+    fun setCalendarAgain(replace: ConnectionReplace) = Unit
+    fun dismissNotice() = Unit
     fun disclosures() = Unit
     fun openPage(url: String) = Unit
 }
 
 /** Settings > Connected services: the accounts the person's agents may use. */
 @Composable
-internal fun ConnectionsScreen(viewModel: ConnectionsViewModel, onBack: () -> Unit, openDisclosures: () -> Unit) {
+internal fun ConnectionsScreen(
+    viewModel: ConnectionsViewModel,
+    onBack: () -> Unit,
+    openDisclosures: () -> Unit,
+    // Calendars, with the calendar of that key set up again
+    openCalendar: (String) -> Unit,
+) {
     val page = viewModel.connections
     val host by viewModel.hostState.collectAsState()
     val uris = LocalUriHandler.current
+    val toCalendar by rememberUpdatedState(openCalendar)
     val actions = remember(viewModel, openDisclosures, uris) {
         object : ConnectionsActions {
             override fun refresh() {
@@ -127,6 +140,20 @@ internal fun ConnectionsScreen(viewModel: ConnectionsViewModel, onBack: () -> Un
                 page.controller?.disconnect(ending.version, ending.notRevoked)
             }
 
+            override fun replace(replace: ConnectionReplace) {
+                page.controller?.replace(replace.key)
+            }
+
+            override fun dismissReplace(replace: ConnectionReplace) {
+                page.controller?.dismissReplace(replace.key)
+            }
+
+            override fun setCalendarAgain(replace: ConnectionReplace) = toCalendar(replace.key)
+
+            override fun dismissNotice() {
+                page.controller?.dismissNotice()
+            }
+
             override fun disclosures() = openDisclosures()
 
             override fun openPage(url: String) {
@@ -143,19 +170,32 @@ internal fun ConnectionsFrame(ui: ConnectionsUi?, host: SidecarHostState, action
     var openKey by rememberSaveable { mutableStateOf("") }
     val service = ui?.service
     val open = ui?.rows?.rows?.firstOrNull { it.key == openKey }
+    // a connection that is to be replaced is listed twice, by the same key
+    var replaceKey by rememberSaveable { mutableStateOf("") }
+    val replace = ui?.replaces?.rows?.firstOrNull { it.key == replaceKey }
     KitPanes(
         detail = when {
             service != null -> ({ ConnectPane(ui, service, actions) })
+            replace != null -> ({ ReplacePane(ui, replace, actions) { replaceKey = "" } })
             open != null -> ({ ConnectionPane(ui, open, actions) { openKey = "" } })
             else -> null
         },
         onCloseDetail = {
             if (service != null) actions.closeService()
             openKey = ""
+            replaceKey = ""
         },
         list = {
-            ConnectionList(ui, host, open?.key.orEmpty(), actions, onBack) {
+            ConnectionList(
+                ui, host, open?.key.orEmpty(), replace?.key.orEmpty(), actions, onBack,
+                onReplace = {
+                    actions.closeService()
+                    openKey = ""
+                    replaceKey = it.key
+                },
+            ) {
                 actions.closeService()
+                replaceKey = ""
                 openKey = it.key
             }
         },
@@ -168,8 +208,10 @@ private fun ConnectionList(
     ui: ConnectionsUi?,
     host: SidecarHostState,
     openKey: String,
+    replaceKey: String,
     actions: ConnectionsActions,
     onBack: () -> Unit,
+    onReplace: (ConnectionReplace) -> Unit,
     onOpen: (Connection) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -191,6 +233,17 @@ private fun ConnectionList(
     val notice = ui?.let { connectionNotice(it) }
     val page = ui?.pageUrl?.takeIf { it.isNotEmpty() && ui.ending == null }
     val pageLabel = stringResource(R.string.connections_provider_page)
+    val close = stringResource(R.string.dismiss)
+    val replacesTitle = stringResource(R.string.removed_access_title)
+    val replacesLine = stringResource(R.string.removed_access_intro)
+    val replacesWords = pageWords(
+        read = ui?.replaces?.read ?: read,
+        host = host,
+        empty = "",
+        failed = stringResource(R.string.removed_access_failed),
+        unavailable = stringResource(R.string.removed_access_failed),
+    )
+    val replacing = ui?.actKey?.takeIf { ui.actId == Sdk.SidecarConnectionActReplace || ui.actId == Sdk.SidecarConnectionActDismissReplace }.orEmpty()
     KitScreen(title = stringResource(R.string.settings_connected_services), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noConnections,
@@ -198,8 +251,12 @@ private fun ConnectionList(
             onOlder = actions::older,
             onNewer = actions::newer,
             head = {
-                notice?.let { note(it, key = "notice") }
+                notice?.let { block("notice") { KitMessage(it, action = KitAction(close, onClick = actions::dismissNotice), inCard = true) } }
                 page?.let { url -> group("provider") { KitRow(title = pageLabel, end = KitEnd.Go(), onClick = { actions.openPage(url) }) } }
+                // where the whole page has no answer it says that once, but what is known of these always stands
+                ui?.replaces?.takeIf { read.shown.body in answered || it.rows.isNotEmpty() }?.let {
+                    replaces(it, replacesTitle, replacesLine, replacesWords, replacing, replaceKey, actions::refresh, onReplace)
+                }
                 // connecting comes first where there is nothing connected
                 if (ui != null && read.shown.body in answered) {
                     title(connect, key = "connect-title")
@@ -225,7 +282,7 @@ private fun ConnectionList(
             KitRow(
                 title = connection.label,
                 supporting = kitFacts(connection.serviceName.ifEmpty { connection.serviceId }.takeIf { it != connection.label }, connection.accountName),
-                end = connectionEnd(connection, ui?.actKey == connection.key),
+                end = connectionEnd(connection, ui?.actKey == connection.key && replacing.isEmpty()),
                 selected = connection.key == openKey,
                 onClick = { onOpen(connection) },
             )
@@ -353,7 +410,7 @@ private fun ConnectPane(ui: ConnectionsUi, service: ConnectService, actions: Con
 
 /** What the service sees is read before the browser opens. */
 @Composable
-private fun SignInQuestion(ui: ConnectionsUi, actions: ConnectionsActions) {
+internal fun SignInQuestion(ui: ConnectionsUi, actions: ConnectionsActions) {
     if (ui.disclosureId.isEmpty()) return
     KitConfirm(
         title = stringResource(R.string.connections_read_first),
@@ -387,17 +444,31 @@ private fun DisconnectQuestion(ending: ConnectionEnding, ui: ConnectionsUi, acti
 
 /** How the last act went; null for nothing to say. */
 @Composable
-private fun connectionNotice(ui: ConnectionsUi): String? = when (ui.noticeId) {
+internal fun connectionNotice(ui: ConnectionsUi): String? = when (ui.noticeId) {
     Sdk.SidecarConnectionNoticeNone -> null
     Sdk.SidecarConnectionNoticeConnected -> stringResource(R.string.connections_connected, pageName(ui.noticeName))
     Sdk.SidecarConnectionNoticeFeaturesOff -> stringResource(R.string.connections_features_off, pageName(ui.noticeName))
     Sdk.SidecarConnectionNoticeDisconnected -> stringResource(R.string.connections_disconnected, pageName(ui.noticeName))
     Sdk.SidecarConnectionNoticeCheck -> stringResource(R.string.connections_check)
-    else -> when (ui.noticeErrorId) {
-        Sdk.SidecarConnectionErrorExpired -> stringResource(R.string.connections_expired)
-        Sdk.SidecarConnectionErrorMaxCount -> stringResource(R.string.connections_max)
-        Sdk.SidecarConnectionErrorChanged -> stringResource(R.string.connections_changed)
-        Sdk.SidecarConnectionErrorNoBrowser -> stringResource(R.string.connections_no_browser)
-        else -> ui.noticeText.ifEmpty { stringResource(R.string.connections_refused) }
-    }
+    Sdk.SidecarConnectionNoticeReplaced -> stringResource(R.string.removed_access_replaced, pageName(ui.noticeName))
+    // the service ends no single sign-in, so nothing here says that the old one has ended
+    Sdk.SidecarConnectionNoticeReplacedOldStands -> stringResource(R.string.removed_access_replaced_old_stands, pageName(ui.noticeName))
+    // the old sign-ins have ended, and there is no new one: said first, also where there is a reason
+    Sdk.SidecarConnectionNoticeReplaceUnfinished -> listOfNotNull(
+        stringResource(R.string.removed_access_replace_unfinished, pageName(ui.noticeName)),
+        if (ui.noticeErrorId.isEmpty()) null else connectionError(ui),
+    ).joinToString("\n")
+    else -> connectionError(ui)
+}
+
+/** Why the last act was refused. */
+@Composable
+private fun connectionError(ui: ConnectionsUi): String = when (ui.noticeErrorId) {
+    Sdk.SidecarConnectionErrorExpired -> stringResource(R.string.connections_expired)
+    Sdk.SidecarConnectionErrorMaxCount -> stringResource(R.string.connections_max)
+    Sdk.SidecarConnectionErrorChanged -> stringResource(R.string.connections_changed)
+    Sdk.SidecarConnectionErrorNoBrowser -> stringResource(R.string.connections_no_browser)
+    // only of Replace: the question of Disconnect says its own
+    Sdk.SidecarConnectionErrorNotRevoked -> stringResource(R.string.removed_access_not_ended)
+    else -> ui.noticeText.ifEmpty { stringResource(R.string.connections_refused) }
 }

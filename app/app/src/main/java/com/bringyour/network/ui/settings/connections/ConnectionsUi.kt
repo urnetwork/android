@@ -40,6 +40,8 @@ internal data class ConnectionsUi(
     val noticeErrorId: String = "",
     val noticeText: String = "",
     val pageUrl: String = "",
+    // null from an sdk that doesn't tell
+    val replaces: ReplacesUi? = null,
 )
 
 @Immutable
@@ -106,6 +108,7 @@ internal fun connectionsController(controller: SidecarConnectionsViewController)
                 noticeErrorId = snapshot.noticeErrorId,
                 noticeText = snapshot.noticeText,
                 pageUrl = snapshot.pageUrl,
+                replaces = snapshot.replacesRead?.let { replacesUi(it, snapshot.replaces) },
             )
         }
     }

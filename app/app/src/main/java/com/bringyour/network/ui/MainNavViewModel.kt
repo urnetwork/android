@@ -145,6 +145,8 @@ sealed class Route {
     @Serializable object ApiKeys : Route()
     @Serializable object Settings : Route()
     @Serializable object CalendarLinks : Route()
+    // Calendars, with this one set up again: a removed device could still open it
+    @Serializable data class CalendarSetAgain(val key: String) : Route()
     @Serializable object ConnectedServices : Route()
     @Serializable object AutomaticApprovals : Route()
     @Serializable object LastingApprovals : Route()

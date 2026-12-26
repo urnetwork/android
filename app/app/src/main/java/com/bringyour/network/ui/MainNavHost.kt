@@ -2821,6 +2821,7 @@ fun MainNavContent(
                             viewModel = hiltViewModel(),
                             openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
                             openMove = { navController.navigate(Route.StorageMove()) },
+                            openConnectedServices = { navController.navigate(Route.ConnectedServices) },
                             onBack = { navController.popBackStack() },
                         )
                     } else {
@@ -2839,6 +2840,7 @@ fun MainNavContent(
                             viewModel = hiltViewModel(),
                             openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
                             openMove = { navController.navigate(Route.StorageMove()) },
+                            openConnectedServices = { navController.navigate(Route.ConnectedServices) },
                             onBack = { navController.popBackStack() },
                             alarm = alarmed.alarmId,
                             alarmDevice = alarmed.deviceKey,
@@ -2864,6 +2866,24 @@ fun MainNavContent(
                     }
                 }
 
+                composable<Route.CalendarSetAgain>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        CalendarsScreen(
+                            viewModel = hiltViewModel(),
+                            openConnectedServices = { navController.navigate(Route.ConnectedServices) },
+                            onBack = { navController.popBackStack() },
+                            setAgain = entry.toRoute<Route.CalendarSetAgain>().key,
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+
                 composable<Route.ConnectedServices>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -2875,6 +2895,7 @@ fun MainNavContent(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
                             openDisclosures = { navController.navigate(Route.Disclosures) },
+                            openCalendar = { key -> navController.navigate(Route.CalendarSetAgain(key)) { launchSingleTop = true } },
                         )
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
