@@ -1967,6 +1967,7 @@
     <string name="vless_settings_saved">VLESS settings saved</string>
     <string name="vless_short_id">Short ID</string>
     <string name="vless_user_id">User ID (UUID)</string>
+    <string name="vpn_blocked_by_android">Android didn\'t let URnetwork start its VPN. If another VPN app is set to Always-on VPN, turn that off in the VPN settings, then connect again. On a work or school device, the administrator may not allow VPNs.</string>
     <string name="vpn_notification_protected">Protected · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">The VPN keeps stopping as it starts. URnetwork will keep trying, less often.</string>
     <string name="wait_for_refresh">Wait for refresh</string>

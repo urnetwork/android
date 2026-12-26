@@ -750,6 +750,8 @@ private fun MainNavHostContent(
     // region picker; it never changes the region by itself
     CantReachRegionPrompt()
 
+    VpnBlockedByAndroidPrompt()
+
     planViewModel.changePlanError?.let { changePlanError ->
         FoldSafeAlertDialog(
             onDismissRequest = { planViewModel.setChangePlanError(null) },

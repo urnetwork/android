@@ -1940,6 +1940,7 @@
     <string name="vless_settings_saved">تم حفظ إعدادات VLESS</string>
     <string name="vless_short_id">المعرّف القصير</string>
     <string name="vless_user_id">معرّف المستخدم (UUID)</string>
+    <string name="vpn_blocked_by_android">لم يسمح Android لـ URnetwork بتشغيل شبكة VPN. إذا كان تطبيق VPN آخر مضبوطًا على «شبكة VPN الدائمة التشغيل»، فأوقف ذلك في إعدادات VPN ثم اتصل من جديد. على جهاز العمل أو المدرسة، قد لا يسمح المشرف بشبكات VPN.</string>
     <string name="vpn_notification_protected">محمي · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">يتوقف VPN كلما بدأ. سيواصل URnetwork المحاولة، بوتيرة أقل.</string>
     <string name="wait_for_refresh">انتظر التجديد</string>

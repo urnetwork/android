@@ -1940,6 +1940,7 @@
     <string name="vless_settings_saved">บันทึกการตั้งค่า VLESS แล้ว</string>
     <string name="vless_short_id">รหัสแบบสั้น</string>
     <string name="vless_user_id">รหัสผู้ใช้ (UUID)</string>
+    <string name="vpn_blocked_by_android">Android ไม่อนุญาตให้ URnetwork เริ่ม VPN หากแอป VPN อื่นเปิด “VPN แบบเปิดตลอดเวลา” อยู่ ให้ปิดในการตั้งค่า VPN แล้วเชื่อมต่ออีกครั้ง ในอุปกรณ์ของที่ทำงานหรือโรงเรียน ผู้ดูแลระบบอาจไม่อนุญาตให้ใช้ VPN</string>
     <string name="vpn_notification_protected">ได้รับการป้องกัน · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN หยุดทำงานทุกครั้งที่เริ่มต้น URnetwork จะลองต่อไปแต่ห่างขึ้น</string>
     <string name="wait_for_refresh">รอการรีเฟรช</string>

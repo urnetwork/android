@@ -1,5 +1,8 @@
 package com.bringyour.network
 
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
 /*
  * What the user and Android change about the VPN start outside the app, as
  * MainApplication acts on it: the user's answer to Android's VPN connection
@@ -16,24 +19,53 @@ package com.bringyour.network
  * again; the next connect the user requests does (device checks vpn-consent:
  * before, a decline was ignored, the connect stayed requested with no VPN,
  * and the screen's next start asked again).
+ *
+ * Android also declines on its own, without showing the request: another app
+ * is the Always-on VPN, or the device's policy allows none. The user saw
+ * nothing and answered nothing, and the connect only went back to
+ * Disconnected, so they tapped Connect again and again. [blockedByAndroid]
+ * tells them why.
  */
 internal class VpnConsentRequests {
     private var declined = false
+    private val blockedByAndroidState = MutableStateFlow(false)
 
-    /** The user declined Android's VPN connection request. */
-    fun declined() {
+    /**
+     * Whether to tell the user that Android declined the last request itself:
+     * until they close the notice or connect again.
+     */
+    val blockedByAndroid: StateFlow<Boolean> = blockedByAndroidState
+
+    /**
+     * Android's VPN connection request was declined: by the user, or
+     * [byAndroid], before they could see it (VpnConsentLaunch.answered).
+     */
+    fun declined(byAndroid: Boolean) {
         declined = true
+        blockedByAndroidState.value = byAndroid
     }
 
     /** Whether to ask now; a connect the user requested always asks, and clears a decline. */
     fun ask(connectRequested: Boolean): Boolean {
         if (connectRequested) {
             declined = false
+            blockedByAndroidState.value = false
             return true
         }
         return !declined
     }
+
+    /** The user closed the notice. */
+    fun blockedNoticeClosed() {
+        blockedByAndroidState.value = false
+    }
 }
+
+/**
+ * An answer sooner than this after the launch is Android's own: the request
+ * closed itself as it opened, and no one can have read it and answered.
+ */
+internal const val VPN_CONSENT_UNSEEN_MILLIS = 1_000L
 
 /**
  * Android's VPN connection request while it is up: launched by a main screen
@@ -49,9 +81,14 @@ internal class VpnConsentRequests {
  * is an activity of the standard launch mode: each launch was another request
  * over the one before (two after Connect on a fresh install; the device runs
  * granted the consent before they connected, so they never saw one).
+ *
+ * [nowMillis] is a clock that only runs forward.
  */
-internal class VpnConsentLaunch {
+internal class VpnConsentLaunch(
+    private val nowMillis: () -> Long = { System.nanoTime() / 1_000_000 },
+) {
     private var up = false
+    private var launchedAtMillis = 0L
 
     /**
      * Launches [consentIntent] with [launch] unless a request is up already;
@@ -61,6 +98,7 @@ internal class VpnConsentLaunch {
     fun <T> show(consentIntent: T, launch: (T) -> Unit): Boolean {
         if (up) return false
         up = true
+        launchedAtMillis = nowMillis()
         try {
             launch(consentIntent)
         } catch (e: Throwable) {
@@ -72,10 +110,13 @@ internal class VpnConsentLaunch {
 
     /**
      * The request was answered, OK or not, or its answer can no longer come:
-     * the screen that launched it finished.
+     * the screen that launched it finished. True when the answer came too soon
+     * to be the user's ([VPN_CONSENT_UNSEEN_MILLIS]).
      */
-    fun answered() {
+    fun answered(): Boolean {
+        val unseen = up && nowMillis() - launchedAtMillis < VPN_CONSENT_UNSEEN_MILLIS
         up = false
+        return unseen
     }
 }
 

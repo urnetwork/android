@@ -1940,6 +1940,7 @@
     <string name="vless_settings_saved">Configurações VLESS salvas</string>
     <string name="vless_short_id">ID curto</string>
     <string name="vless_user_id">ID de usuário (UUID)</string>
+    <string name="vpn_blocked_by_android">O Android não permitiu que o URnetwork iniciasse a VPN. Se outro app de VPN estiver com “VPN sempre ativada” ligada, desative-a nas configurações de VPN e conecte-se de novo. Em um dispositivo do trabalho ou da escola, o administrador pode não permitir VPNs.</string>
     <string name="vpn_notification_protected">Protegido · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">A VPN para sempre que inicia. A URnetwork continuará tentando, com menos frequência.</string>
     <string name="wait_for_refresh">Aguardar a renovação</string>

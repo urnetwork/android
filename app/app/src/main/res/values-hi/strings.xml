@@ -1940,6 +1940,7 @@
     <string name="vless_settings_saved">VLESS सेटिंग्स सेव हो गईं</string>
     <string name="vless_short_id">शॉर्ट आईडी</string>
     <string name="vless_user_id">यूज़र आईडी (UUID)</string>
+    <string name="vpn_blocked_by_android">Android ने URnetwork को अपना VPN शुरू नहीं करने दिया। अगर किसी दूसरे VPN ऐप के लिए “हमेशा चालू रहने वाला VPN” चालू है, तो उसे VPN सेटिंग में बंद करें और फिर से कनेक्ट करें। ऑफ़िस या स्कूल के डिवाइस पर हो सकता है कि एडमिन VPN की अनुमति न दे।</string>
     <string name="vpn_notification_protected">सुरक्षित · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN शुरू होते ही बार-बार रुक जाता है। URnetwork कोशिश करता रहेगा, पर कम बार।</string>
     <string name="wait_for_refresh">रीफ़्रेश की प्रतीक्षा करें</string>
