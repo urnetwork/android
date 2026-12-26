@@ -3078,6 +3078,7 @@ fun MainNavContent(
                             onNewEnclave = { why -> plans?.openEnclave(false, why) },
                             onNetworkShares = { targetKey -> navController.navigate(Route.NetworkShares(targetKey)) },
                             openApprovals = { navController.navigate(Route.PendingApprovals) },
+                            openSupport = { navController.navigate(Route.SupportConversation) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

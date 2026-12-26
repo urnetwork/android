@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Ontvangt tot %1$s</string>
     <string name="burner_all">Alle</string>
     <string name="burner_all_inboxes">Alle inboxen</string>
+    <string name="burner_allow_domain">Verzenden naar %1$s toestaan</string>
+    <string name="burner_allow_domain_body">De mailserver is niet te verifiëren, dus een actieve edgeserver van URnetwork zou kunnen lezen wat je daarheen stuurt. Dit geldt voor alles wat dit apparaat naar %1$s stuurt tot de tijd om is. Voor hoelang?</string>
+    <string name="burner_allow_domain_write">Opnieuw schrijven naar %1$s</string>
+    <string name="burner_allowed_domains">Toegestane domeinen</string>
+    <string name="burner_allowed_domains_note">Dit apparaat stuurt mail naar deze domeinen, ook al zijn hun mailservers niet te verifiëren.</string>
+    <string name="burner_allowed_end">Niet meer toestaan</string>
+    <string name="burner_allowed_full">Er passen niet meer toegestane domeinen op dit apparaat. Sta er eerst een niet meer toe.</string>
+    <string name="burner_allowed_no_end">Toegestaan tot jij het beëindigt</string>
+    <string name="burner_allowed_until">Toegestaan tot %1$s</string>
     <string name="burner_approval_creates">Na goedkeuring wordt dit adres aangemaakt.</string>
     <string name="burner_approval_sends">Na goedkeuring wordt dit bericht verzonden.</string>
     <string name="burner_archive">Archiveren</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Niemand ontvangt nu je mail. Afzenders krijgen te horen dat ze het later opnieuw moeten proberen, en na enkele dagen dat het is mislukt.</string>
     <string name="burner_mail_off_here_other_receives">Mail staat uit op dit apparaat. Een ander apparaat in je netwerk ontvangt nog wel mail.</string>
     <string name="burner_mail_pauses_locked">Mail pauzeert zolang de app vergrendeld is.</string>
+    <string name="burner_mail_receive_here">E-mail hier ontvangen</string>
+    <string name="burner_mail_receive_here_ask">Een ander apparaat in je netwerk ontvangt je mail en is niet bereikbaar. Als het voorgoed weg is, kan dit apparaat voortaan ontvangen. De mail en adressen op het oude apparaat komen niet mee.</string>
     <string name="burner_mail_starts_at">Mail komt binnen vanaf %1$s. Tot dan proberen afzenders het opnieuw.</string>
     <string name="burner_mail_tools">E-mailhulpmiddelen</string>
     <string name="burner_mail_tools_checking_access">Toegang tot e-mailhulpmiddelen controleren</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Voor opslag</string>
     <string name="compute_for_web_search">Voor zoeken op het web</string>
     <string name="compute_held">Gereserveerd voor lopend werk</string>
+    <string name="compute_hold">Compute is gepauzeerd voor dit netwerk. Je cloudcomputers zijn gestopt, en wat gesynchroniseerd was, is er nog. Neem contact op met support.</string>
+    <string name="compute_hold_refused">Compute is gepauzeerd voor dit netwerk. Neem contact op met support.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork en Cathedral kunnen hierin opdrachten uitvoeren</string>
     <string name="compute_holder_claim">Volgens de verkoper staat de machine in %1$s</string>
     <string name="compute_holder_indexer">De houder zou de mail kunnen lezen die de machine voor elk lid ontvangt.</string>

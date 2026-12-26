@@ -167,6 +167,8 @@ internal data class SentDomain(
     val retryAtMillis: Long = 0,
     val replyCode: Int = 0,
     val readable: Boolean = false,
+    // its server couldn't be authenticated, which the person may allow for some days. Nobody may allow another refusal
+    val canAllow: Boolean = false,
 )
 
 internal fun composeController(controller: SidecarMailComposeViewController) =
@@ -254,6 +256,7 @@ private fun sent(sent: SidecarMailSent) = ComposeSent(
             retryAtMillis = it.retryAtMillis,
             replyCode = it.replyCode.toInt(),
             readable = it.readable,
+            canAllow = it.canAllow,
         )
     },
     inside = sdkValues(sent.inside.len(), sent.inside::get) { it },

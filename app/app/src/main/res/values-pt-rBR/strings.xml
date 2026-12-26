@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Recebe até %1$s</string>
     <string name="burner_all">Todos</string>
     <string name="burner_all_inboxes">Todas as caixas</string>
+    <string name="burner_allow_domain">Permitir envios para %1$s</string>
+    <string name="burner_allow_domain_body">O servidor de e-mail não pode ser autenticado, então um servidor de borda ativo da URnetwork poderia ler o que você enviar para lá. Isso vale para tudo o que este dispositivo enviar para %1$s até o prazo terminar. Por quanto tempo?</string>
+    <string name="burner_allow_domain_write">Escrever novamente para %1$s</string>
+    <string name="burner_allowed_domains">Domínios permitidos</string>
+    <string name="burner_allowed_domains_note">Este dispositivo envia e-mails para estes domínios, embora os servidores de e-mail deles não possam ser autenticados.</string>
+    <string name="burner_allowed_end">Deixar de permitir</string>
+    <string name="burner_allowed_full">Este dispositivo não comporta mais domínios permitidos. Primeiro deixe de permitir um.</string>
+    <string name="burner_allowed_no_end">Permitido até você encerrar</string>
+    <string name="burner_allowed_until">Permitido até %1$s</string>
     <string name="burner_approval_creates">Ao aprovar, este endereço será criado.</string>
     <string name="burner_approval_sends">Ao aprovar, esta mensagem será enviada.</string>
     <string name="burner_archive">Arquivar</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Ninguém recebe seus e-mails agora. Os remetentes são avisados para tentar mais tarde e, depois de alguns dias, de que o envio falhou.</string>
     <string name="burner_mail_off_here_other_receives">O e-mail está desativado neste dispositivo. Outro dispositivo da sua rede ainda recebe e-mails.</string>
     <string name="burner_mail_pauses_locked">O e-mail fica pausado enquanto o app está bloqueado.</string>
+    <string name="burner_mail_receive_here">Receber e-mail aqui</string>
+    <string name="burner_mail_receive_here_ask">Outro dispositivo da sua rede recebe seus e-mails e não está acessível. Se você o perdeu de vez, este dispositivo pode recebê-los a partir de agora. Os e-mails e endereços do dispositivo antigo não são transferidos.</string>
     <string name="burner_mail_starts_at">Os e-mails chegam a partir de %1$s. Até lá, os remetentes tentam de novo.</string>
     <string name="burner_mail_tools">Ferramentas de e-mail</string>
     <string name="burner_mail_tools_checking_access">Verificando o acesso às ferramentas de e-mail</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Para armazenamento</string>
     <string name="compute_for_web_search">Para pesquisa na web</string>
     <string name="compute_held">Reservado para trabalho em andamento</string>
+    <string name="compute_hold">A computação está pausada para esta rede. Seus computadores na nuvem foram parados, e o que foi sincronizado continua lá. Entre em contato com o suporte.</string>
+    <string name="compute_hold_refused">A computação está pausada para esta rede. Entre em contato com o suporte.</string>
     <string name="compute_holder_cathedral">Cathedral: a URnetwork e a Cathedral podem executar comandos dentro dela</string>
     <string name="compute_holder_claim">Segundo o vendedor, a máquina fica na região %1$s</string>
     <string name="compute_holder_indexer">O detentor poderia ler os e-mails que a máquina recebe para cada membro.</string>

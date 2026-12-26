@@ -44,6 +44,8 @@ internal fun tuningAwayWords(errorId: String, device: TuningDeviceUi?): String? 
         Sdk.SidecarTuningOldDevice -> stringResource(R.string.tuning_old_device, name)
         Sdk.SidecarThreadLinkNotAnswering -> stringResource(R.string.sidecar_thread_link_not_answering, name)
         Sdk.SidecarThreadLinkStopped -> stringResource(R.string.sidecar_thread_link_stopped, name)
+        Sdk.SidecarThreadLinkStoppedCredit -> stringResource(R.string.sidecar_thread_link_stopped_credit, name)
+        Sdk.SidecarThreadLinkStoppedHold -> stringResource(R.string.compute_hold)
         Sdk.SidecarThreadLinkDenied -> stringResource(R.string.bot_run_denied)
         else -> null
     }

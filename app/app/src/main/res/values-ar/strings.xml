@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">يستقبل حتى %1$s</string>
     <string name="burner_all">الكل</string>
     <string name="burner_all_inboxes">كل صناديق الوارد</string>
+    <string name="burner_allow_domain">السماح بالإرسال إلى %1$s</string>
+    <string name="burner_allow_domain_body">لا يمكن التحقق من هوية خادم بريده، لذا قد يتمكن خادم حافة نشط من URnetwork من قراءة ما ترسله إلى هناك. ينطبق هذا على كل ما يرسله هذا الجهاز إلى %1$s حتى تنتهي المدة. إلى متى؟</string>
+    <string name="burner_allow_domain_write">الكتابة إلى %1$s مجددًا</string>
+    <string name="burner_allowed_domains">النطاقات المسموح بها</string>
+    <string name="burner_allowed_domains_note">يرسل هذا الجهاز البريد إلى هذه النطاقات مع أنه لا يمكن التحقق من هوية خوادم بريدها.</string>
+    <string name="burner_allowed_end">إنهاء السماح</string>
+    <string name="burner_allowed_full">لا يتسع هذا الجهاز لنطاقات مسموح بها أكثر. أنهِ السماح بأحدها أولًا.</string>
+    <string name="burner_allowed_no_end">مسموح به إلى أن تنهيه</string>
+    <string name="burner_allowed_until">مسموح به حتى %1$s</string>
     <string name="burner_approval_creates">ستؤدي الموافقة إلى إنشاء هذا العنوان.</string>
     <string name="burner_approval_sends">ستؤدي الموافقة إلى إرسال هذه الرسالة.</string>
     <string name="burner_archive">أرشفة</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">لا أحد يستقبل بريدك الآن. يُطلب من المرسلين المحاولة لاحقًا، ثم يُبلَّغون بعد بضعة أيام بأن الإرسال فشل.</string>
     <string name="burner_mail_off_here_other_receives">البريد متوقف على هذا الجهاز. لا يزال جهاز آخر في شبكتك يستقبله.</string>
     <string name="burner_mail_pauses_locked">يتوقف البريد مؤقتًا أثناء قفل التطبيق.</string>
+    <string name="burner_mail_receive_here">استقبال البريد هنا</string>
+    <string name="burner_mail_receive_here_ask">جهاز آخر في شبكتك يستقبل بريدك، ولا يمكن الوصول إليه. إذا فقدته نهائيًا، فيمكن لهذا الجهاز أن يستقبل البريد من الآن فصاعدًا. لن ينتقل البريد والعناوين الموجودة على الجهاز القديم إلى هنا.</string>
     <string name="burner_mail_starts_at">يصل البريد ابتداءً من %1$s. حتى ذلك الحين يعيد المرسلون المحاولة.</string>
     <string name="burner_mail_tools">أدوات البريد</string>
     <string name="burner_mail_tools_checking_access">جارٍ التحقق من الوصول إلى أدوات البريد</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">للتخزين</string>
     <string name="compute_for_web_search">للبحث على الويب</string>
     <string name="compute_held">محجوز لعمل جارٍ</string>
+    <string name="compute_hold">الحوسبة متوقفة مؤقتًا لهذه الشبكة. تم إيقاف حواسيبك السحابية، وما تمت مزامنته لا يزال موجودًا. تواصل مع الدعم.</string>
+    <string name="compute_hold_refused">الحوسبة متوقفة مؤقتًا لهذه الشبكة. تواصل مع الدعم.</string>
     <string name="compute_holder_cathedral">Cathedral: يمكن لـ URnetwork وCathedral تشغيل أوامر في الداخل</string>
     <string name="compute_holder_claim">يقول البائع إن الجهاز في %1$s</string>
     <string name="compute_holder_indexer">قد يقرأ حائز الجهاز كل بريد يستقبله الجهاز لأي عضو.</string>

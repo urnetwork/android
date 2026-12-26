@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Odbiera do %1$s</string>
     <string name="burner_all">Wszystkie</string>
     <string name="burner_all_inboxes">Wszystkie skrzynki</string>
+    <string name="burner_allow_domain">Zezwól na wysyłanie do %1$s</string>
+    <string name="burner_allow_domain_body">Nie można uwierzytelnić jego serwera pocztowego, więc aktywny serwer brzegowy URnetwork mógłby odczytać to, co tam wysyłasz. Dotyczy to wszystkiego, co to urządzenie wyśle do %1$s, aż minie wybrany czas. Na jak długo?</string>
+    <string name="burner_allow_domain_write">Napisz ponownie do %1$s</string>
+    <string name="burner_allowed_domains">Dozwolone domeny</string>
+    <string name="burner_allowed_domains_note">To urządzenie wysyła pocztę do tych domen, chociaż ich serwerów pocztowych nie można uwierzytelnić.</string>
+    <string name="burner_allowed_end">Przestań zezwalać</string>
+    <string name="burner_allowed_full">Na tym urządzeniu nie zmieści się więcej dozwolonych domen. Najpierw przestań zezwalać na jedną z nich.</string>
+    <string name="burner_allowed_no_end">Dozwolone, dopóki tego nie zakończysz</string>
+    <string name="burner_allowed_until">Dozwolone do %1$s</string>
     <string name="burner_approval_creates">Po zatwierdzeniu ten adres zostanie utworzony.</string>
     <string name="burner_approval_sends">Po zatwierdzeniu ta wiadomość zostanie wysłana.</string>
     <string name="burner_archive">Archiwizuj</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Nikt teraz nie odbiera Twojej poczty. Nadawcy dostają informację, aby spróbować później, a po kilku dniach, że wysyłka się nie powiodła.</string>
     <string name="burner_mail_off_here_other_receives">Poczta jest wyłączona na tym urządzeniu. Inne urządzenie w Twojej sieci nadal ją odbiera.</string>
     <string name="burner_mail_pauses_locked">Poczta jest wstrzymana, gdy aplikacja jest zablokowana.</string>
+    <string name="burner_mail_receive_here">Odbieraj pocztę tutaj</string>
+    <string name="burner_mail_receive_here_ask">Twoją pocztę odbiera inne urządzenie w Twojej sieci i jest nieosiągalne. Jeśli przepadło na dobre, od teraz może ją odbierać to urządzenie. Poczta i adresy ze starego urządzenia nie zostaną przeniesione.</string>
     <string name="burner_mail_starts_at">Poczta zacznie przychodzić od %1$s. Do tego czasu nadawcy ponawiają próby.</string>
     <string name="burner_mail_tools">Narzędzia poczty</string>
     <string name="burner_mail_tools_checking_access">Sprawdzanie dostępu do narzędzi poczty</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Na przechowywanie</string>
     <string name="compute_for_web_search">Na wyszukiwanie w sieci</string>
     <string name="compute_held">Zarezerwowane na trwającą pracę</string>
+    <string name="compute_hold">Obliczenia są wstrzymane dla tej sieci. Twoje komputery w chmurze zostały zatrzymane, a to, co zsynchronizowano, nadal istnieje. Skontaktuj się z pomocą techniczną.</string>
+    <string name="compute_hold_refused">Obliczenia są wstrzymane dla tej sieci. Skontaktuj się z pomocą techniczną.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork i Cathedral mogą wykonywać w niej polecenia</string>
     <string name="compute_holder_claim">Według sprzedawcy maszyna znajduje się w regionie %1$s</string>
     <string name="compute_holder_indexer">Posiadacz maszyny mógłby odczytać pocztę otrzymywaną przez nią dla każdego członka.</string>

@@ -23,6 +23,9 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.ReadPart
+import com.bringyour.network.ui.burner.allowed.MailAllowedUi
+import com.bringyour.network.ui.burner.allowed.allowedDomains
+import com.bringyour.network.ui.burner.allowed.mailAllowedController
 import com.bringyour.network.ui.burner.count
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
@@ -70,6 +73,7 @@ internal class RecordsViewModel @Inject constructor(host: SidecarHost, access: S
         host, access, { sidecar, api -> sidecar.openMailRecordsViewController(api) }, ::recordsController,
         isLoading = { it.read.isLoading },
     )
+    val allowed = sidecarPage(host, access, { sidecar, api -> sidecar.openMailAllowedViewController(api) }, ::mailAllowedController)
 }
 
 /** What the mail records ask for. */
@@ -85,6 +89,13 @@ internal interface RecordsActions {
     /** Turns mail off on this device alone, once the person confirmed what that does. */
     fun turnOffHere() = Unit
     fun turnOnHere() = Unit
+
+    /** Receives here in the place of a device that is gone, once the person confirmed that it is and what is lost. */
+    fun receiveHere() = Unit
+    fun refreshAllowed() = Unit
+
+    /** Mail goes to [domain] only where its server can be authenticated, from now on. */
+    fun endAllowed(domain: String) = Unit
     fun show(domain: String) = Unit
     fun moreDomains() = Unit
     fun moreRecords() = Unit
@@ -146,6 +157,18 @@ internal fun RecordsScreen(
 
             override fun turnOnHere() {
                 page.controller?.turnOnHere()
+            }
+
+            override fun receiveHere() {
+                page.controller?.receiveHere()
+            }
+
+            override fun refreshAllowed() {
+                viewModel.allowed.controller?.refresh()
+            }
+
+            override fun endAllowed(domain: String) {
+                viewModel.allowed.controller?.end(domain)
             }
 
             override fun show(domain: String) {
@@ -222,7 +245,10 @@ internal fun RecordsScreen(
             }
         }
     }
-    RecordsFrame(page.shown(), host, actions, onBack, one = domain.isNotEmpty(), openIndexer = openIndexer, openTools = openTools)
+    val one = domain.isNotEmpty()
+    // this device's own list stands among the mail settings alone
+    val allowed = if (one) null else viewModel.allowed.shown()
+    RecordsFrame(page.shown(), host, actions, onBack, one = one, openIndexer = openIndexer, openTools = openTools, allowed = allowed)
 }
 
 /** The records, drawn from state alone. */
@@ -236,6 +262,7 @@ internal fun RecordsFrame(
     one: Boolean = false,
     openIndexer: (() -> Unit)? = null,
     openTools: () -> Unit = {},
+    allowed: MailAllowedUi? = null,
 ) {
     val page = ui?.page
     if (one) {
@@ -244,7 +271,7 @@ internal fun RecordsFrame(
         KitPanes(
             detail = if (page == null) null else ({ DomainPane(ui, page, host, actions) { actions.show("") } }),
             onCloseDetail = { actions.show("") },
-            list = { DomainList(ui, host, actions, onBack, openIndexer, openTools) },
+            list = { DomainList(ui, host, actions, onBack, openIndexer, openTools, allowed) },
         )
     }
     ui?.fix?.let { fix -> FixSheet(fix, ui, host, actions) }
@@ -260,14 +287,17 @@ private fun DomainList(
     onBack: () -> Unit,
     openIndexer: (() -> Unit)?,
     openTools: () -> Unit,
+    allowed: MailAllowedUi?,
 ) {
     var turningOn by remember { mutableStateOf(false) }
     // what the person is asked about, by the id they were shown
     var startingAgain by remember { mutableStateOf("") }
     var turningOffHere by remember { mutableStateOf(false) }
+    var receivingHere by remember { mutableStateOf(false) }
     var turningOff by remember { mutableStateOf(false) }
     // a question that doesn't stand any more is closed for good: mail may go off and on again on another device
     LaunchedEffect(ui?.canTurnOff) { if (ui?.canTurnOff != true) turningOff = false }
+    LaunchedEffect(ui?.canReceiveHere) { if (ui?.canReceiveHere != true) receivingHere = false }
     LaunchedEffect(ui?.canTurnOn) { if (ui?.canTurnOn != true) turningOn = false }
     // it never was on, or an Owner or Admin turned it off
     val turnOnWords = stringResource(if (ui?.turnedOff == true) R.string.burner_mail_turn_on_again else R.string.burner_records_enable)
@@ -280,6 +310,10 @@ private fun DomainList(
     )
     val said = ui?.let { recordsNotice(it) }
     val recordsTitle = stringResource(R.string.burner_records_title)
+    val allowedTitle = stringResource(R.string.burner_allowed_domains)
+    val allowedLine = stringResource(R.string.burner_allowed_domains_note)
+    val allowedFailed = stringResource(R.string.load_failed)
+    val allowedWords = pageWords(allowed?.read ?: read, host, empty = "", failed = allowedFailed, unavailable = allowedFailed)
     KitScreen(
         title = stringResource(R.string.burner_settings),
         onBack = onBack,
@@ -327,7 +361,11 @@ private fun DomainList(
                         ).joinToString("\n")
                     } ?: if (ui?.turnedOff == true && !ui.canTurnOn && !ui.turningOn) stringResource(R.string.burner_mail_turned_off_ask) else null,
                 )
-                if (ui != null) HereRow(ui, actions) { turningOffHere = true }
+                if (ui != null && (ui.canReceiveHere || ui.receivingHere)) {
+                    ReceiveHereRow(ui) { receivingHere = true }
+                } else if (ui != null) {
+                    HereRow(ui, actions) { turningOffHere = true }
+                }
                 if (openIndexer != null) {
                     KitRow(
                         title = stringResource(R.string.burner_indexer),
@@ -351,6 +389,9 @@ private fun DomainList(
                     )
                 }
                 more(ui?.moreDomains ?: KitMore.End, "", onMore = actions::moreDomains)
+            }
+            if (allowed != null) {
+                allowedDomains(allowed, allowedTitle, allowedLine, allowedWords, onRetry = actions::refreshAllowed) { actions.endAllowed(it.domain) }
             }
             if (ui != null && (ui.canTurnOff || ui.turningOff)) {
                 group("network-mail") {
@@ -405,6 +446,18 @@ private fun DomainList(
                 actions.turnOffHere()
             },
             onDismiss = { turningOffHere = false },
+        )
+    }
+    // gone by itself where the other device is back
+    if (receivingHere && ui?.canReceiveHere == true) {
+        KitConfirm(
+            title = stringResource(R.string.burner_mail_receive_here),
+            body = stringResource(R.string.burner_mail_receive_here_ask),
+            confirm = KitAction(stringResource(R.string.burner_mail_receive_here)) {
+                receivingHere = false
+                actions.receiveHere()
+            },
+            onDismiss = { receivingHere = false },
         )
     }
     // gone by itself where the other device has finished it, or another stands there
@@ -484,6 +537,18 @@ private fun HereRow(ui: RecordsUi, actions: RecordsActions, turnOff: () -> Unit)
     )
 }
 
+/** In the place of that switch, where the device that has the mail can't be reached: the switch could only fail. */
+@Composable
+private fun ReceiveHereRow(ui: RecordsUi, ask: () -> Unit) {
+    val words = stringResource(R.string.burner_mail_receive_here)
+    KitRow(
+        title = words,
+        supporting = if (ui.hereState == Sdk.SidecarMailHereOff) stringResource(R.string.burner_mail_off_here_nobody_receives) else null,
+        end = if (ui.receivingHere) KitEnd.Busy(words) else KitEnd.Go(),
+        onClick = if (ui.receivingHere) null else ask,
+    )
+}
+
 /** Which device began to turn the mail on. */
 @Composable
 internal fun unfinishedWords(left: MailUnfinished): String =
@@ -492,7 +557,11 @@ internal fun unfinishedWords(left: MailUnfinished): String =
 
 /** What the last act came to, null for nothing to say. */
 @Composable
-private fun recordsNotice(ui: RecordsUi): String? = taskWords(ui.task, R.string.burner_group_write_unknown, ::recordsRefusal)
+private fun recordsNotice(ui: RecordsUi): String? = taskWords(ui.task, R.string.burner_group_write_unknown) { errorId ->
+    // nothing was changed: the other device is there after all
+    if (errorId == Sdk.SidecarMailErrorReceiveHere && ui.others == Sdk.SidecarMailOthersReceive) R.string.burner_mail_off_here_other_receives
+    else recordsRefusal(errorId)
+}
 
 /** Why an act on the mail or its records was refused. */
 @StringRes

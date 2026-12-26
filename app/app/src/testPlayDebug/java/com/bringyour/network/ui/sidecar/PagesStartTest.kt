@@ -34,6 +34,7 @@ import com.bringyour.network.ui.bot.models.PickerViewModel
 import com.bringyour.network.ui.bot.sessions.BotSessionsViewModel
 import com.bringyour.network.ui.burner.BurnerHomeViewModel
 import com.bringyour.network.ui.burner.category.CategoryViewModel
+import com.bringyour.network.ui.burner.compose.ComposeViewModel
 import com.bringyour.network.ui.burner.mail.MailListViewModel
 import com.bringyour.network.ui.burner.records.RecordsViewModel
 import com.bringyour.network.ui.burner.rules.RulesViewModel
@@ -68,6 +69,7 @@ class PagesStartTest {
         BotSessionsViewModel::class.java, BotLeftOpenViewModel::class.java, BotAgentInstructionsViewModel::class.java, AgentSettingsViewModel::class.java,
         ModelSettingsViewModel::class.java, PickerViewModel::class.java, ComputeBalanceViewModel::class.java, PlansViewModel::class.java,
         BurnerHomeViewModel::class.java, CategoryViewModel::class.java, MailListViewModel::class.java, RecordsViewModel::class.java, RulesViewModel::class.java,
+        ComposeViewModel::class.java,
         SupportViewModel::class.java, StorageViewModel::class.java, StoragePairViewModel::class.java, StorageMoveViewModel::class.java,
         CloudSetupViewModel::class.java, CloudMachinesViewModel::class.java, BridgeViewModel::class.java, TeamViewModel::class.java,
         TeamPlanViewModel::class.java,

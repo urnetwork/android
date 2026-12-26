@@ -50,6 +50,8 @@ internal data class RecordsUi(
     val hereState: String = "",
     val canTurnOffHere: Boolean = false,
     val canTurnOnHere: Boolean = false,
+    // another device has the mail and can't be reached: this one can receive in its place
+    val canReceiveHere: Boolean = false,
     // an Sdk.SidecarMailOthers*: whether another device receives the mail
     val others: String = "",
     // mail comes in on this device from then on, 0 for nothing to wait for
@@ -80,6 +82,10 @@ internal data class RecordsUi(
     /** Mail is being turned on or off on this device alone. */
     val turningHere: Boolean
         get() = task.running && (act == Sdk.SidecarMailRecordsActHereOff || act == Sdk.SidecarMailRecordsActHereOn)
+
+    /** This device begins to receive in the place of one that is gone. */
+    val receivingHere: Boolean
+        get() = task.running && act == Sdk.SidecarMailRecordsActReceiveHere
 }
 
 /** What another device began of turning the mail on and never finished. */
@@ -235,6 +241,7 @@ internal fun recordsController(controller: SidecarMailRecordsViewController) =
             hereState = snapshot.hereState,
             canTurnOffHere = snapshot.canTurnOffHere,
             canTurnOnHere = snapshot.canTurnOnHere,
+            canReceiveHere = snapshot.canReceiveHere,
             others = snapshot.others,
             startsAtMillis = snapshot.startsAtMillis,
             checking = snapshot.checking,

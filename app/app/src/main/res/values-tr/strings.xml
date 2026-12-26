@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">%1$s tarihine kadar alır</string>
     <string name="burner_all">Tümü</string>
     <string name="burner_all_inboxes">Tüm gelen kutuları</string>
+    <string name="burner_allow_domain">%1$s adresine göndermeye izin ver</string>
+    <string name="burner_allow_domain_body">Posta sunucusu doğrulanamıyor, bu yüzden etkin bir URnetwork uç sunucusu oraya gönderdiklerinizi okuyabilir. Bu, süre dolana kadar bu cihazın %1$s adresine gönderdiği her şey için geçerlidir. Ne kadar süreyle?</string>
+    <string name="burner_allow_domain_write">%1$s adresine yeniden yaz</string>
+    <string name="burner_allowed_domains">İzin verilen alan adları</string>
+    <string name="burner_allowed_domains_note">Bu cihaz, posta sunucuları doğrulanamasa da bu alan adlarına e-posta gönderir.</string>
+    <string name="burner_allowed_end">İzni bitir</string>
+    <string name="burner_allowed_full">Bu cihaza daha fazla izin verilen alan adı sığmıyor. Önce birinin iznini bitirin.</string>
+    <string name="burner_allowed_no_end">Siz bitirene kadar izinli</string>
+    <string name="burner_allowed_until">İzin bitişi: %1$s</string>
     <string name="burner_approval_creates">Onayladığınızda bu adres oluşturulur.</string>
     <string name="burner_approval_sends">Onayladığınızda bu ileti gönderilir.</string>
     <string name="burner_archive">Arşivle</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Şu anda e-postalarınızı kimse almıyor. Gönderenlere daha sonra yeniden denemeleri, birkaç gün sonra da gönderimin başarısız olduğu bildirilir.</string>
     <string name="burner_mail_off_here_other_receives">Bu cihazda e-posta kapalı. Ağınızdaki başka bir cihaz e-posta almaya devam ediyor.</string>
     <string name="burner_mail_pauses_locked">Uygulama kilitliyken e-posta duraklatılır.</string>
+    <string name="burner_mail_receive_here">E-postayı burada al</string>
+    <string name="burner_mail_receive_here_ask">E-postalarınızı ağınızdaki başka bir cihaz alıyor ve ona ulaşılamıyor. O cihaz tamamen elden çıktıysa bundan sonra bu cihaz alabilir. Eski cihazdaki e-postalar ve adresler buraya taşınmaz.</string>
     <string name="burner_mail_starts_at">E-postalar %1$s itibarıyla gelir. O zamana kadar gönderenler yeniden dener.</string>
     <string name="burner_mail_tools">E-posta araçları</string>
     <string name="burner_mail_tools_checking_access">E-posta araçlarına erişim denetleniyor</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Depolama için</string>
     <string name="compute_for_web_search">Web araması için</string>
     <string name="compute_held">Süren iş için ayrıldı</string>
+    <string name="compute_hold">Hesaplama bu ağ için duraklatıldı. Bulut bilgisayarlarınız durduruldu ve eşitlenen her şey hâlâ duruyor. Destek ekibine ulaşın.</string>
+    <string name="compute_hold_refused">Hesaplama bu ağ için duraklatıldı. Destek ekibine ulaşın.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork ve Cathedral içeride komut çalıştırabilir</string>
     <string name="compute_holder_claim">Satıcıya göre makine %1$s bölgesinde</string>
     <string name="compute_holder_indexer">Makineyi elinde tutan kişi, makinenin her üye için aldığı postaları okuyabilir.</string>

@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">接收至 %1$s</string>
     <string name="burner_all">全部</string>
     <string name="burner_all_inboxes">所有收件箱</string>
+    <string name="burner_allow_domain">允许发送到 %1$s</string>
+    <string name="burner_allow_domain_body">无法验证其邮件服务器的身份，因此活动的 URnetwork 边缘服务器可能读到你发送过去的内容。在到期之前，此设备发送到 %1$s 的所有邮件都适用。要允许多久？</string>
+    <string name="burner_allow_domain_write">再次写信到 %1$s</string>
+    <string name="burner_allowed_domains">允许的域名</string>
+    <string name="burner_allowed_domains_note">尽管无法验证这些域名的邮件服务器的身份，此设备仍会向它们发送邮件。</string>
+    <string name="burner_allowed_end">停止允许</string>
+    <string name="burner_allowed_full">此设备无法再保存更多允许的域名。请先停止允许其中一个。</string>
+    <string name="burner_allowed_no_end">允许，直到你结束为止</string>
+    <string name="burner_allowed_until">允许至 %1$s</string>
     <string name="burner_approval_creates">批准后将创建此地址。</string>
     <string name="burner_approval_sends">批准后将发送这封邮件。</string>
     <string name="burner_archive">归档</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">目前没有设备接收你的邮件。发件人会收到稍后重试的提示，几天后会收到发送失败的通知。</string>
     <string name="burner_mail_off_here_other_receives">此设备上的邮件已关闭。你网络中的另一台设备仍会接收邮件。</string>
     <string name="burner_mail_pauses_locked">应用锁定期间，邮件会暂停。</string>
+    <string name="burner_mail_receive_here">在此接收邮件</string>
+    <string name="burner_mail_receive_here_ask">你的邮件由网络中的另一台设备接收，而它无法连接。如果它再也找不回来了，今后可以由此设备接收。旧设备上的邮件和地址不会转移过来。</string>
     <string name="burner_mail_starts_at">邮件将从 %1$s 起送达。在此之前，发件人会重试。</string>
     <string name="burner_mail_tools">邮件工具</string>
     <string name="burner_mail_tools_checking_access">正在检查邮件工具的访问权限</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">用于存储</string>
     <string name="compute_for_web_search">用于网页搜索</string>
     <string name="compute_held">为进行中的工作预留</string>
+    <string name="compute_hold">此网络的计算已暂停。你的云端计算机已停止，已同步的内容仍然保留。请联系支持。</string>
+    <string name="compute_hold_refused">此网络的计算已暂停。请联系支持。</string>
     <string name="compute_holder_cathedral">Cathedral：URnetwork 和 Cathedral 可以在内部运行命令</string>
     <string name="compute_holder_claim">卖家称机器位于 %1$s</string>
     <string name="compute_holder_indexer">持有者可能读取这台机器为每位成员接收的邮件。</string>

@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">تا %1$s دریافت می‌کند</string>
     <string name="burner_all">همه</string>
     <string name="burner_all_inboxes">همهٔ صندوق‌ها</string>
+    <string name="burner_allow_domain">اجازهٔ ارسال به %1$s</string>
+    <string name="burner_allow_domain_body">هویت سرور ایمیل آن قابل تأیید نیست، پس یک سرور لبهٔ فعال URnetwork می‌تواند آنچه را به آنجا می‌فرستید بخواند. این برای همهٔ آنچه این دستگاه به %1$s می‌فرستد تا پایان مدت برقرار است. برای چه مدت؟</string>
+    <string name="burner_allow_domain_write">نوشتن دوباره به %1$s</string>
+    <string name="burner_allowed_domains">دامنه‌های مجاز</string>
+    <string name="burner_allowed_domains_note">این دستگاه به این دامنه‌ها ایمیل می‌فرستد، هرچند هویت سرورهای ایمیلشان قابل تأیید نیست.</string>
+    <string name="burner_allowed_end">پایان اجازه</string>
+    <string name="burner_allowed_full">این دستگاه جای دامنهٔ مجاز بیشتری ندارد. نخست اجازهٔ یکی را پایان دهید.</string>
+    <string name="burner_allowed_no_end">مجاز تا وقتی پایانش دهید</string>
+    <string name="burner_allowed_until">مجاز تا %1$s</string>
     <string name="burner_approval_creates">با تأیید، این نشانی ایجاد می‌شود.</string>
     <string name="burner_approval_sends">با تأیید، این پیام ارسال می‌شود.</string>
     <string name="burner_archive">بایگانی کردن</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">اکنون کسی ایمیل‌های شما را دریافت نمی‌کند. به فرستندگان گفته می‌شود بعداً دوباره امتحان کنند و پس از چند روز، که ارسال ناموفق بوده است.</string>
     <string name="burner_mail_off_here_other_receives">ایمیل در این دستگاه خاموش است. دستگاه دیگری در شبکه شما همچنان آن را دریافت می‌کند.</string>
     <string name="burner_mail_pauses_locked">تا وقتی برنامه قفل است، دریافت ایمیل متوقف می‌شود.</string>
+    <string name="burner_mail_receive_here">دریافت ایمیل در اینجا</string>
+    <string name="burner_mail_receive_here_ask">دستگاه دیگری در شبکه شما ایمیل‌هایتان را دریافت می‌کند و در دسترس نیست. اگر برای همیشه از دست رفته، این دستگاه می‌تواند از این پس دریافت کند. ایمیل‌ها و نشانی‌های دستگاه قدیمی به اینجا منتقل نمی‌شوند.</string>
     <string name="burner_mail_starts_at">ایمیل از %1$s می‌رسد. تا آن زمان فرستندگان دوباره تلاش می‌کنند.</string>
     <string name="burner_mail_tools">ابزارهای ایمیل</string>
     <string name="burner_mail_tools_checking_access">در حال بررسی دسترسی به ابزارهای ایمیل</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">برای فضای ذخیره‌سازی</string>
     <string name="compute_for_web_search">برای جست‌وجوی وب</string>
     <string name="compute_held">رزروشده برای کار در جریان</string>
+    <string name="compute_hold">محاسبات برای این شبکه موقتاً متوقف است. رایانه‌های ابری شما متوقف شدند و آنچه همگام شده همچنان موجود است. با پشتیبانی تماس بگیرید.</string>
+    <string name="compute_hold_refused">محاسبات برای این شبکه موقتاً متوقف است. با پشتیبانی تماس بگیرید.</string>
     <string name="compute_holder_cathedral">Cathedral: شرکت‌های URnetwork و Cathedral می‌توانند در آن فرمان اجرا کنند</string>
     <string name="compute_holder_claim">فروشنده می‌گوید ماشین در %1$s است</string>
     <string name="compute_holder_indexer">دارندهٔ ماشین ممکن است بتواند ایمیل‌های دریافتی ماشین برای هر عضو را بخواند.</string>

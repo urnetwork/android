@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Λαμβάνει έως %1$s</string>
     <string name="burner_all">Όλα</string>
     <string name="burner_all_inboxes">Όλα τα εισερχόμενα</string>
+    <string name="burner_allow_domain">Να επιτρέπεται η αποστολή στο %1$s</string>
+    <string name="burner_allow_domain_body">Ο διακομιστής αλληλογραφίας του δεν μπορεί να πιστοποιηθεί, οπότε ένας ενεργός ακραίος διακομιστής του URnetwork θα μπορούσε να διαβάσει ό,τι στέλνετε εκεί. Ισχύει για ό,τι στέλνει αυτή η συσκευή στο %1$s μέχρι να λήξει ο χρόνος. Για πόσο;</string>
+    <string name="burner_allow_domain_write">Νέα σύνταξη προς %1$s</string>
+    <string name="burner_allowed_domains">Επιτρεπόμενοι τομείς</string>
+    <string name="burner_allowed_domains_note">Αυτή η συσκευή στέλνει αλληλογραφία σε αυτούς τους τομείς, παρόλο που οι διακομιστές αλληλογραφίας τους δεν μπορούν να πιστοποιηθούν.</string>
+    <string name="burner_allowed_end">Να μην επιτρέπεται πλέον</string>
+    <string name="burner_allowed_full">Αυτή η συσκευή δεν χωρά άλλους επιτρεπόμενους τομείς. Σταματήστε πρώτα να επιτρέπετε έναν.</string>
+    <string name="burner_allowed_no_end">Επιτρέπεται μέχρι να το τερματίσετε</string>
+    <string name="burner_allowed_until">Επιτρέπεται έως %1$s</string>
     <string name="burner_approval_creates">Με την έγκριση θα δημιουργηθεί αυτή η διεύθυνση.</string>
     <string name="burner_approval_sends">Με την έγκριση θα σταλεί αυτό το μήνυμα.</string>
     <string name="burner_archive">Αρχειοθέτηση</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Κανείς δεν λαμβάνει τώρα την αλληλογραφία σας. Οι αποστολείς ενημερώνονται να δοκιμάσουν ξανά αργότερα και, μετά από μερικές ημέρες, ότι η αποστολή απέτυχε.</string>
     <string name="burner_mail_off_here_other_receives">Η αλληλογραφία είναι απενεργοποιημένη σε αυτήν τη συσκευή. Μια άλλη συσκευή στο δίκτυό σας εξακολουθεί να τη λαμβάνει.</string>
     <string name="burner_mail_pauses_locked">Η αλληλογραφία διακόπτεται προσωρινά όσο η εφαρμογή είναι κλειδωμένη.</string>
+    <string name="burner_mail_receive_here">Λήψη αλληλογραφίας εδώ</string>
+    <string name="burner_mail_receive_here_ask">Μια άλλη συσκευή στο δίκτυό σας λαμβάνει την αλληλογραφία σας και δεν είναι προσβάσιμη. Αν έχει χαθεί οριστικά, από εδώ και πέρα μπορεί να τη λαμβάνει αυτή η συσκευή. Η αλληλογραφία και οι διευθύνσεις της παλιάς συσκευής δεν μεταφέρονται.</string>
     <string name="burner_mail_starts_at">Η αλληλογραφία έρχεται από %1$s. Μέχρι τότε οι αποστολείς δοκιμάζουν ξανά.</string>
     <string name="burner_mail_tools">Εργαλεία αλληλογραφίας</string>
     <string name="burner_mail_tools_checking_access">Έλεγχος πρόσβασης στα εργαλεία αλληλογραφίας</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Για αποθήκευση</string>
     <string name="compute_for_web_search">Για αναζήτηση στο web</string>
     <string name="compute_held">Δεσμευμένο για εργασία σε εξέλιξη</string>
+    <string name="compute_hold">Η υπολογιστική ισχύς έχει διακοπεί προσωρινά για αυτό το δίκτυο. Οι υπολογιστές σας στο cloud σταμάτησαν και ό,τι συγχρονίστηκε υπάρχει ακόμη. Επικοινωνήστε με την υποστήριξη.</string>
+    <string name="compute_hold_refused">Η υπολογιστική ισχύς έχει διακοπεί προσωρινά για αυτό το δίκτυο. Επικοινωνήστε με την υποστήριξη.</string>
     <string name="compute_holder_cathedral">Cathedral: Οι URnetwork και Cathedral μπορούν να εκτελούν εντολές στο εσωτερικό του</string>
     <string name="compute_holder_claim">Ο πωλητής δηλώνει ότι βρίσκεται στην περιοχή %1$s</string>
     <string name="compute_holder_indexer">Ο κάτοχος θα μπορούσε να διαβάσει την αλληλογραφία που λαμβάνει το μηχάνημα για κάθε μέλος.</string>

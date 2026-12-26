@@ -484,7 +484,7 @@ private fun teamScope(id: String): Int = when (id) {
 
 /** "7 days", in the person's language. */
 @Composable
-private fun teamDays(days: List<Long>, enabled: Boolean): List<KitOption<Long>> {
+internal fun teamDays(days: List<Long>, enabled: Boolean): List<KitOption<Long>> {
     val locale: Locale = LocalConfiguration.current.locales[0]
     return remember(days, locale, enabled) {
         val words = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE)

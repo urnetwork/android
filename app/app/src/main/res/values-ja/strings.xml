@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">%1$sまで受信</string>
     <string name="burner_all">すべて</string>
     <string name="burner_all_inboxes">すべての受信トレイ</string>
+    <string name="burner_allow_domain">%1$s への送信を許可</string>
+    <string name="burner_allow_domain_body">メールサーバーを認証できないため、稼働中の URnetwork のエッジサーバーが送信内容を読める可能性があります。期限が切れるまで、このデバイスから %1$s に送るすべてのメールに適用されます。期間を選んでください。</string>
+    <string name="burner_allow_domain_write">%1$s にもう一度書く</string>
+    <string name="burner_allowed_domains">許可したドメイン</string>
+    <string name="burner_allowed_domains_note">このデバイスは、メールサーバーを認証できなくてもこれらのドメインにメールを送信します。</string>
+    <string name="burner_allowed_end">許可を終了</string>
+    <string name="burner_allowed_full">このデバイスにはこれ以上許可したドメインを追加できません。先にどれか 1 つの許可を終了してください。</string>
+    <string name="burner_allowed_no_end">終了するまで許可</string>
+    <string name="burner_allowed_until">%1$sまで許可</string>
     <string name="burner_approval_creates">承認すると、このアドレスが作成されます。</string>
     <string name="burner_approval_sends">承認すると、このメッセージが送信されます。</string>
     <string name="burner_archive">アーカイブする</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">現在、あなたのメールを受信するデバイスはありません。送信者には、後でもう一度試すよう通知され、数日後に送信に失敗したと通知されます。</string>
     <string name="burner_mail_off_here_other_receives">このデバイスではメールがオフです。ネットワーク内の別のデバイスは引き続き受信します。</string>
     <string name="burner_mail_pauses_locked">アプリがロックされている間、メールは一時停止します。</string>
+    <string name="burner_mail_receive_here">ここでメールを受信</string>
+    <string name="burner_mail_receive_here_ask">ネットワーク内の別のデバイスがメールを受信していますが、接続できません。そのデバイスがもう戻らない場合は、今後このデバイスで受信できます。古いデバイスにあるメールとアドレスは引き継がれません。</string>
     <string name="burner_mail_starts_at">メールは %1$s から届きます。それまで送信者は再試行します。</string>
     <string name="burner_mail_tools">メールツール</string>
     <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">ストレージ用</string>
     <string name="compute_for_web_search">ウェブ検索用</string>
     <string name="compute_held">実行中の処理のために確保</string>
+    <string name="compute_hold">このネットワークのコンピュートは一時停止中です。クラウドコンピューターは停止されましたが、同期済みのデータは残っています。サポートにお問い合わせください。</string>
+    <string name="compute_hold_refused">このネットワークのコンピュートは一時停止中です。サポートにお問い合わせください。</string>
     <string name="compute_holder_cathedral">Cathedral：URnetwork と Cathedral は内部でコマンドを実行できます</string>
     <string name="compute_holder_claim">販売者によると、設置地域は %1$s です</string>
     <string name="compute_holder_indexer">保有者は、このマシンが各メンバーのために受信するメールを読める可能性があります。</string>

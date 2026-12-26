@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Inapokea hadi %1$s</string>
     <string name="burner_all">Zote</string>
     <string name="burner_all_inboxes">Vikasha vyote</string>
+    <string name="burner_allow_domain">Ruhusu kutuma kwa %1$s</string>
+    <string name="burner_allow_domain_body">Seva yake ya barua pepe haiwezi kuthibitishwa, kwa hiyo seva ya ukingo inayotumika ya URnetwork ingeweza kusoma unachotuma huko. Hii inahusu kila kitu ambacho kifaa hiki kinatuma kwa %1$s hadi muda uishe. Kwa muda gani?</string>
+    <string name="burner_allow_domain_write">Andika kwa %1$s tena</string>
+    <string name="burner_allowed_domains">Vikoa vilivyoruhusiwa</string>
+    <string name="burner_allowed_domains_note">Kifaa hiki hutuma barua pepe kwa vikoa hivi ingawa seva zake za barua pepe haziwezi kuthibitishwa.</string>
+    <string name="burner_allowed_end">Acha kuruhusu</string>
+    <string name="burner_allowed_full">Kifaa hiki hakiwezi kuweka vikoa vingine vilivyoruhusiwa. Kwanza acha kuruhusu kimoja.</string>
+    <string name="burner_allowed_no_end">Imeruhusiwa hadi utakapokomesha</string>
+    <string name="burner_allowed_until">Imeruhusiwa hadi %1$s</string>
     <string name="burner_approval_creates">Ukiidhinisha, anwani hii itaundwa.</string>
     <string name="burner_approval_sends">Ukiidhinisha, ujumbe huu utatumwa.</string>
     <string name="burner_archive">Weka kumbukumbu</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Hakuna anayepokea barua pepe yako sasa. Watumaji wanaambiwa wajaribu tena baadaye, na baada ya siku kadhaa kwamba imeshindikana.</string>
     <string name="burner_mail_off_here_other_receives">Barua pepe imezimwa kwenye kifaa hiki. Kifaa kingine kwenye mtandao wako bado kinaipokea.</string>
     <string name="burner_mail_pauses_locked">Barua pepe husitishwa wakati programu imefungwa.</string>
+    <string name="burner_mail_receive_here">Pokea barua pepe hapa</string>
+    <string name="burner_mail_receive_here_ask">Kifaa kingine kwenye mtandao wako hupokea barua pepe yako, na hakifikiki. Ikiwa kimepotea kabisa, kifaa hiki kinaweza kupokea kuanzia sasa. Barua pepe na anwani zilizo kwenye kifaa cha zamani hazitahamia hapa.</string>
     <string name="burner_mail_starts_at">Barua pepe zinaingia kuanzia %1$s. Hadi hapo, watumaji hujaribu tena.</string>
     <string name="burner_mail_tools">Zana za barua pepe</string>
     <string name="burner_mail_tools_checking_access">Inakagua ufikiaji wa zana za barua pepe</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Kwa hifadhi</string>
     <string name="compute_for_web_search">Kwa utafutaji wa wavuti</string>
     <string name="compute_held">Kimezuiliwa kwa kazi inayoendelea</string>
+    <string name="compute_hold">Kompyuta imesitishwa kwa mtandao huu. Kompyuta zako za wingu zimesimamishwa, na kilichosawazishwa bado kipo. Wasiliana na timu ya usaidizi.</string>
+    <string name="compute_hold_refused">Kompyuta imesitishwa kwa mtandao huu. Wasiliana na timu ya usaidizi.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork na Cathedral zinaweza kutekeleza amri ndani yake</string>
     <string name="compute_holder_claim">Muuzaji anasema mashine iko %1$s</string>
     <string name="compute_holder_indexer">Anayeshikilia mashine anaweza kusoma barua ambazo mashine inapokea kwa kila mwanachama.</string>

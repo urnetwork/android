@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">%1$s तक मेल पाएगा</string>
     <string name="burner_all">सभी</string>
     <string name="burner_all_inboxes">सभी इनबॉक्स</string>
+    <string name="burner_allow_domain">%1$s को भेजने की अनुमति दें</string>
+    <string name="burner_allow_domain_body">उसके मेल सर्वर की पहचान जाँची नहीं जा सकती, इसलिए आप वहाँ जो भेजते हैं उसे URnetwork का कोई सक्रिय एज सर्वर पढ़ सकता है। यह समय पूरा होने तक इस डिवाइस से %1$s को भेजे गए हर मेल पर लागू है। कितने समय के लिए?</string>
+    <string name="burner_allow_domain_write">%1$s को फिर से लिखें</string>
+    <string name="burner_allowed_domains">अनुमत डोमेन</string>
+    <string name="burner_allowed_domains_note">यह डिवाइस इन डोमेन को मेल भेजता है, हालाँकि उनके मेल सर्वर की पहचान जाँची नहीं जा सकती।</string>
+    <string name="burner_allowed_end">अनुमति बंद करें</string>
+    <string name="burner_allowed_full">इस डिवाइस में और अनुमत डोमेन नहीं आ सकते। पहले किसी एक की अनुमति बंद करें।</string>
+    <string name="burner_allowed_no_end">जब तक आप बंद न करें, अनुमति है</string>
+    <string name="burner_allowed_until">%1$s तक अनुमति है</string>
     <string name="burner_approval_creates">मंज़ूरी देते ही यह पता बन जाएगा।</string>
     <string name="burner_approval_sends">मंज़ूरी देते ही यह संदेश भेज दिया जाएगा।</string>
     <string name="burner_archive">संग्रहित करें</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">अभी आपका मेल कोई डिवाइस नहीं ले रहा है। भेजने वालों से बाद में फिर कोशिश करने को कहा जाता है, और कुछ दिनों बाद बताया जाता है कि मेल नहीं पहुँचा।</string>
     <string name="burner_mail_off_here_other_receives">इस डिवाइस पर मेल बंद है। आपके नेटवर्क के दूसरे डिवाइस पर मेल अब भी आता है।</string>
     <string name="burner_mail_pauses_locked">ऐप लॉक रहने तक मेल रुका रहता है।</string>
+    <string name="burner_mail_receive_here">मेल यहाँ पाएँ</string>
+    <string name="burner_mail_receive_here_ask">आपके नेटवर्क का दूसरा डिवाइस आपका मेल पाता है और उस तक पहुँचा नहीं जा सकता। अगर वह हमेशा के लिए चला गया है, तो अब से यह डिवाइस मेल पा सकता है। पुराने डिवाइस का मेल और पते साथ नहीं आएँगे।</string>
     <string name="burner_mail_starts_at">मेल %1$s से आएगा। तब तक भेजने वाले फिर कोशिश करते हैं।</string>
     <string name="burner_mail_tools">ईमेल टूल</string>
     <string name="burner_mail_tools_checking_access">ईमेल टूल का एक्सेस जाँचा जा रहा है</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">स्टोरेज के लिए</string>
     <string name="compute_for_web_search">वेब खोज के लिए</string>
     <string name="compute_held">चल रहे काम के लिए रोका गया</string>
+    <string name="compute_hold">इस नेटवर्क के लिए कंप्यूट रुका हुआ है। आपके क्लाउड कंप्यूटर रोक दिए गए, और जो सिंक हुआ था वह अब भी मौजूद है। सहायता से संपर्क करें।</string>
+    <string name="compute_hold_refused">इस नेटवर्क के लिए कंप्यूट रुका हुआ है। सहायता से संपर्क करें।</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork और Cathedral इसके अंदर कमांड चला सकते हैं</string>
     <string name="compute_holder_claim">विक्रेता के अनुसार मशीन %1$s में है</string>
     <string name="compute_holder_indexer">मशीन रखने वाला व्यक्ति हर सदस्य के लिए इस पर आने वाले ईमेल पढ़ सकता है।</string>
