@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">این ورود به پروژه یا حسابی که این ماشین در آن است دسترسی ندارد. چیزی تغییر نکرد. به همان جایی وارد شوید که ماشین در آن ساخته شده است.</string>
     <string name="cloud_error_revoke_first">پیش از حذف، این دستگاه را در «دستگاه‌ها» لغو کنید.</string>
     <string name="cloud_error_sign_in">این دستگاه برای مدیریت آن وارد نشده است.</string>
+    <string name="cloud_error_sign_in_ended">Google پیش از پایان کار به ورود شما خاتمه داد. چیزی از دست نرفته است. برای ادامه دوباره وارد Google شوید.</string>
     <string name="cloud_google_asks">Google از شما می‌خواهد به این برنامه اجازه دهید Google Cloud شما را مدیریت کند. برنامه از آن فقط روی این دستگاه و فقط تا پایان راه‌اندازی استفاده می‌کند و چیزی از آن نگه نمی‌دارد. پس از آن برنامه فقط کلیدی محدود برای شروع، توقف، تغییر اندازه یا حذف آنچه راه‌اندازی کرده دارد.</string>
     <string name="cloud_google_bills">Google Cloud مستقیماً و با قیمت‌های خودش از شما صورتحساب می‌گیرد. هیچ چیزی از URnetwork نمی‌گذرد.</string>
     <string name="cloud_google_sign_in_stays">ورود شما به Google روی همین دستگاه می‌ماند. URnetwork هرگز آن را نمی‌بیند.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">بیشتر بدانید</string>
     <string name="learn_more_about_multiplier">دربارهٔ ضریب بیشتر بدانید</string>
     <string name="learn_more_protocol_page">در صفحهٔ پروتکل بیشتر بدانید</string>
+    <string name="left_data_body">این کار نامه‌ها، ورودهای ذخیره‌شده، نشست‌ها و فایل‌هایی را که ورودهای قبلی اینجا گذاشته‌اند، همراه با کلیدهایشان پاک می‌کند. آنچه فقط در این دستگاه است برای همیشه از بین می‌رود، برای دستگاه‌های دیگری که از آن استفاده می‌کنند هم. حساب همچنان این دستگاه را نشان می‌دهد تا آن را در دستگاه دیگری حذف کنید.</string>
+    <string name="left_data_erase">پاک کردن داده‌های این دستگاه</string>
+    <string name="left_data_title">داده‌های این دستگاه پاک شود؟</string>
     <string name="licenses">مجوزها</string>
     <string name="licenses_data_header">منابع داده</string>
     <string name="licenses_intro">URnetwork با نرم‌افزارهای متن‌باز و داده‌های زیر ساخته شده است. هر مورد، مجوز خود و هر اطلاعیه‌ای را که لازم دارد نشان می‌دهد.</string>

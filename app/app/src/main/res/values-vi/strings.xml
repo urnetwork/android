@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Lần đăng nhập đó không truy cập được dự án hoặc tài khoản có máy này. Không có gì thay đổi. Hãy đăng nhập vào nơi máy được tạo.</string>
     <string name="cloud_error_revoke_first">Hãy thu hồi thiết bị này trong Thiết bị trước khi xóa.</string>
     <string name="cloud_error_sign_in">Thiết bị này chưa đăng nhập để quản lý máy.</string>
+    <string name="cloud_error_sign_in_ended">Google đã kết thúc phiên đăng nhập của bạn trước khi việc này xong. Không mất gì cả. Hãy đăng nhập lại vào Google để tiếp tục.</string>
     <string name="cloud_google_asks">Google sẽ hỏi có cho phép ứng dụng này quản lý Google Cloud của bạn không. Ứng dụng chỉ dùng quyền đó trên thiết bị này, chỉ đến khi thiết lập xong, và không giữ lại gì. Sau đó ứng dụng chỉ giữ một khóa hạn chế để khởi động, dừng, đổi kích thước hoặc xóa những gì đã thiết lập.</string>
     <string name="cloud_google_bills">Google Cloud tính phí trực tiếp cho bạn, theo giá của họ. Không có gì đi qua URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Thông tin đăng nhập Google của bạn ở lại trên thiết bị này. URnetwork không bao giờ thấy nó.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Tìm hiểu thêm</string>
     <string name="learn_more_about_multiplier">Tìm hiểu thêm về hệ số nhân</string>
     <string name="learn_more_protocol_page">Tìm hiểu thêm tại trang giao thức</string>
+    <string name="left_data_body">Thao tác này xóa thư, thông tin đăng nhập đã lưu, phiên và tệp mà các lần đăng nhập trước để lại ở đây, cùng khóa của chúng. Những gì chỉ có trên thiết bị này sẽ mất vĩnh viễn, kể cả với các thiết bị khác đang dùng chúng. Tài khoản vẫn liệt kê thiết bị này cho đến khi bạn gỡ nó trên thiết bị khác.</string>
+    <string name="left_data_erase">Xóa dữ liệu của thiết bị này</string>
+    <string name="left_data_title">Xóa dữ liệu của thiết bị này?</string>
     <string name="licenses">Giấy phép</string>
     <string name="licenses_data_header">Nguồn dữ liệu</string>
     <string name="licenses_intro">URnetwork được xây dựng bằng phần mềm nguồn mở và dữ liệu dưới đây. Mỗi mục hiển thị giấy phép và mọi thông báo bắt buộc.</string>

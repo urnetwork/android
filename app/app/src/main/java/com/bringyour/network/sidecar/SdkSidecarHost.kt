@@ -19,11 +19,13 @@ import com.bringyour.network.goapp.SdkGoAppEngineHost
 import com.bringyour.network.isCredentialStorageUnlocked
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
+import com.bringyour.sdk.SidecarLeftData
 import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
@@ -238,6 +240,14 @@ class SdkSidecarHost @Inject constructor(
     internal fun eraseDeletedNetwork(networkId: String) = tell { eraseDeletedNetwork(networkId, null) }
 
     override fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = host?.openDeletedNetworkViewController()
+
+    override fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) {
+        host?.leftData(networkSpace) { left, _ -> answer(left?.takeIf { it.some }) } ?: answer(null)
+    }
+
+    override fun eraseLeftData(networkSpace: NetworkSpace, answer: (SidecarAnswer) -> Unit) {
+        host?.eraseLeftData(networkSpace) { result, error -> answer(sidecarAnswerOf(result, error)) } ?: answer(SidecarAnswers.ofError(null))
+    }
 
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
 

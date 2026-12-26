@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Esse início de sessão não chega ao projeto ou à conta onde está esta máquina. Nada foi alterado. Inicie sessão onde ela foi criada.</string>
     <string name="cloud_error_revoke_first">Revogue este dispositivo em Dispositivos antes de o eliminar.</string>
     <string name="cloud_error_sign_in">Este dispositivo não tem sessão iniciada para a gerir.</string>
+    <string name="cloud_error_sign_in_ended">A Google terminou a sua sessão antes de isto estar concluído. Nada se perdeu. Inicie sessão na Google novamente para continuar.</string>
     <string name="cloud_google_asks">A Google vai pedir para permitir que esta app faça a gestão do seu Google Cloud. A app usa essa permissão só neste dispositivo, só até a configuração terminar, e não guarda nada. Depois, a app mantém apenas uma chave limitada para iniciar, parar, redimensionar ou eliminar o que configurou.</string>
     <string name="cloud_google_bills">A Google Cloud cobra-lhe diretamente, aos seus próprios preços. Nada passa pela URnetwork.</string>
     <string name="cloud_google_sign_in_stays">O seu início de sessão na Google fica neste dispositivo. A URnetwork nunca o vê.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Saiba mais</string>
     <string name="learn_more_about_multiplier">Saiba mais sobre o multiplicador</string>
     <string name="learn_more_protocol_page">Saiba mais na página do protocolo</string>
+    <string name="left_data_body">Isto apaga o e-mail, os logins guardados, as sessões e os ficheiros que inícios de sessão anteriores deixaram aqui, e as respetivas chaves. O que só está neste dispositivo perde-se para sempre, também para outros dispositivos que o usam. A conta continua a mostrar este dispositivo até o remover noutro.</string>
+    <string name="left_data_erase">Apagar os dados deste dispositivo</string>
+    <string name="left_data_title">Apagar os dados deste dispositivo?</string>
     <string name="licenses">Licenças</string>
     <string name="licenses_data_header">Atribuições de dados</string>
     <string name="licenses_intro">O URnetwork é feito com o software de código aberto e os dados abaixo. Cada item mostra sua licença e qualquer aviso exigido.</string>

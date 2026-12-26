@@ -1,8 +1,10 @@
 package com.bringyour.network.sidecar
 
 import com.bringyour.sdk.Api
+import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
+import com.bringyour.sdk.SidecarLeftData
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -78,6 +80,22 @@ interface SidecarSdkAccess {
      * that runs no Sidecar.
      */
     fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = null
+
+    /**
+     * What earlier sign-ins left on this phone, for the screen where nobody
+     * is signed in (owner decision 1471): null for nothing, where it can't be
+     * read and on a host that runs no Sidecar. It needs no sign-in.
+     * [networkSpace] is the app's own, which says whether anybody is signed
+     * in. It answers on a thread of its own.
+     */
+    fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) = answer(null)
+
+    /**
+     * Erases all of it. Only for the person's yes to the question that says
+     * what is lost: never by itself, for an agent, or as the end of a
+     * sign-out. It is refused while anybody is signed in. As [leftData].
+     */
+    fun eraseLeftData(networkSpace: NetworkSpace, answer: (SidecarAnswer) -> Unit) = answer(SidecarAnswers.ofError(null))
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */

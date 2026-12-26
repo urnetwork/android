@@ -540,6 +540,9 @@ fun LoginInitial(
                     ConnectionRegionLoginControl(
                         modifier = Modifier.align(Alignment.CenterHorizontally)
                     )
+
+                    // what earlier sign-ins left on this phone, for whoever can't sign in any more
+                    LeftDataControl(Modifier.align(Alignment.CenterHorizontally))
                 }
 
             }

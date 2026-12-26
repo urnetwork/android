@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Bu oturum, makinenin bulunduğu projeye veya hesaba erişemiyor. Hiçbir şey değiştirilmedi. Makinenin oluşturulduğu yerde oturum açın.</string>
     <string name="cloud_error_revoke_first">Silmeden önce bu cihazı Cihazlar bölümünde iptal edin.</string>
     <string name="cloud_error_sign_in">Bu cihazda, onu yönetmek için oturum açılmamış.</string>
+    <string name="cloud_error_sign_in_ended">Google, bu iş bitmeden oturumunuzu sonlandırdı. Hiçbir şey kaybolmadı. Devam etmek için Google’da yeniden oturum açın.</string>
     <string name="cloud_google_asks">Google, bu uygulamanın Google Cloud’unuzu yönetmesine izin vermenizi isteyecek. Uygulama bunu yalnızca bu cihazda, yalnızca kurulum bitene kadar kullanır ve hiçbirini saklamaz. Sonrasında uygulamada yalnızca kurduğu şeyi başlatmak, durdurmak, yeniden boyutlandırmak veya silmek için dar kapsamlı bir anahtar kalır.</string>
     <string name="cloud_google_bills">Google Cloud sizi kendi fiyatlarıyla doğrudan faturalandırır. Hiçbir şey URnetwork üzerinden geçmez.</string>
     <string name="cloud_google_sign_in_stays">Google oturum açma bilgileriniz bu cihazda kalır. URnetwork bunu asla görmez.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Daha fazla bilgi</string>
     <string name="learn_more_about_multiplier">Çarpan hakkında daha fazla bilgi</string>
     <string name="learn_more_protocol_page">Protokol sayfasında daha fazla bilgi edinin</string>
+    <string name="left_data_body">Bu işlem, önceki oturumların burada bıraktığı e-postaları, kayıtlı giriş bilgilerini, oturumları, dosyaları ve bunların anahtarlarını siler. Yalnızca bu cihazda olanlar, onları kullanan diğer cihazlar için de kalıcı olarak kaybolur. Hesap, başka bir cihazda kaldırana kadar bu cihazı listelemeye devam eder.</string>
+    <string name="left_data_erase">Bu cihazın verilerini sil</string>
+    <string name="left_data_title">Bu cihazın verileri silinsin mi?</string>
     <string name="licenses">Lisanslar</string>
     <string name="licenses_data_header">Veri kaynakları</string>
     <string name="licenses_intro">URnetwork, aşağıdaki açık kaynak yazılımlar ve verilerle geliştirilmiştir. Her öğe, lisansını ve varsa gerektirdiği bildirimleri gösterir.</string>

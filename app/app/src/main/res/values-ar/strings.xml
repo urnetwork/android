@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">لا يصل تسجيل الدخول هذا إلى المشروع أو الحساب الذي يوجد فيه هذا الجهاز. لم يتغيّر شيء. سجّل الدخول إلى المشروع أو الحساب الذي أُنشئ فيه.</string>
     <string name="cloud_error_revoke_first">ألغِ وصول هذا الجهاز في «الأجهزة» قبل حذفه.</string>
     <string name="cloud_error_sign_in">هذا الجهاز غير مسجّل الدخول لإدارته.</string>
+    <string name="cloud_error_sign_in_ended">أنهى Google تسجيل دخولك قبل اكتمال الأمر. لم يُفقد شيء. سجّل الدخول إلى Google مرة أخرى للمتابعة.</string>
     <string name="cloud_google_asks">سيطلب منك Google السماح لهذا التطبيق بإدارة Google Cloud الخاص بك. يستخدم التطبيق ذلك على هذا الجهاز فقط، وحتى انتهاء الإعداد فقط، ولا يحتفظ بأي شيء منه. بعد ذلك لا يحتفظ التطبيق إلا بمفتاح محدود لتشغيل ما أعدّه أو إيقافه أو تغيير حجمه أو حذفه.</string>
     <string name="cloud_google_bills">تُرسل Google Cloud الفاتورة إليك مباشرة، بأسعارها الخاصة. لا يمر شيء عبر URnetwork.</string>
     <string name="cloud_google_sign_in_stays">يبقى تسجيل دخولك إلى Google على هذا الجهاز. لا يراه URnetwork أبدًا.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">اعرف المزيد</string>
     <string name="learn_more_about_multiplier">معرفة المزيد حول المضاعف</string>
     <string name="learn_more_protocol_page">معرفة المزيد في صفحة البروتوكول</string>
+    <string name="left_data_body">يمسح هذا البريد وبيانات الدخول المحفوظة والجلسات والملفات التي تركتها عمليات دخول سابقة هنا، مع مفاتيحها. ما لا يوجد إلا على هذا الجهاز يضيع نهائيًا، حتى للأجهزة الأخرى التي تستخدمه. ويبقى هذا الجهاز في قائمة أجهزة الحساب إلى أن تزيله من جهاز آخر.</string>
+    <string name="left_data_erase">امسح بيانات هذا الجهاز</string>
+    <string name="left_data_title">هل تريد مسح بيانات هذا الجهاز؟</string>
     <string name="licenses">التراخيص</string>
     <string name="licenses_data_header">إسناد البيانات</string>
     <string name="licenses_intro">تم بناء URnetwork باستخدام البرمجيات مفتوحة المصدر والبيانات أدناه. يعرض كل إدخال ترخيصه وأي إشعار يتطلبه.</string>

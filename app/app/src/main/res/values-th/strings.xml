@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">การลงชื่อเข้าใช้นั้นเข้าถึงโปรเจ็กต์หรือบัญชีที่เครื่องนี้อยู่ไม่ได้ ไม่มีอะไรเปลี่ยนแปลง โปรดลงชื่อเข้าใช้โปรเจ็กต์หรือบัญชีที่สร้างเครื่องนี้</string>
     <string name="cloud_error_revoke_first">เพิกถอนอุปกรณ์นี้ใน “อุปกรณ์” ก่อนลบ</string>
     <string name="cloud_error_sign_in">อุปกรณ์นี้ยังไม่ได้ลงชื่อเข้าใช้เพื่อจัดการ</string>
+    <string name="cloud_error_sign_in_ended">Google สิ้นสุดการลงชื่อเข้าใช้ของคุณก่อนที่จะเสร็จ ไม่มีอะไรสูญหาย ลงชื่อเข้าใช้ Google อีกครั้งเพื่อทำต่อ</string>
     <string name="cloud_google_asks">Google จะขอให้อนุญาตแอปนี้จัดการ Google Cloud ของคุณ แอปใช้สิทธิ์นี้บนอุปกรณ์นี้เท่านั้น จนกว่าการตั้งค่าจะเสร็จเท่านั้น และไม่เก็บไว้เลย หลังจากนั้นแอปจะมีเพียงคีย์แบบจำกัดสำหรับเริ่ม หยุด ปรับขนาด หรือลบสิ่งที่แอปตั้งค่าไว้</string>
     <string name="cloud_google_bills">Google Cloud เรียกเก็บเงินจากคุณโดยตรงตามราคาของตัวเอง ไม่มีสิ่งใดผ่าน URnetwork</string>
     <string name="cloud_google_sign_in_stays">การลงชื่อเข้าใช้ Google ของคุณอยู่บนอุปกรณ์นี้เท่านั้น URnetwork ไม่เห็นข้อมูลนั้นเลย</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">เรียนรู้เพิ่มเติม</string>
     <string name="learn_more_about_multiplier">เรียนรู้เพิ่มเติมเกี่ยวกับตัวคูณ</string>
     <string name="learn_more_protocol_page">เรียนรู้เพิ่มเติมที่หน้าข้อมูลโปรโตคอล</string>
+    <string name="left_data_body">การดำเนินการนี้จะลบอีเมล ข้อมูลเข้าสู่ระบบที่บันทึกไว้ เซสชัน และไฟล์ที่การเข้าสู่ระบบก่อนหน้านี้ทิ้งไว้ที่นี่ รวมทั้งกุญแจของข้อมูลเหล่านั้น สิ่งที่มีอยู่เฉพาะในอุปกรณ์นี้จะหายไปอย่างถาวร รวมถึงสำหรับอุปกรณ์อื่นที่ใช้อยู่ บัญชีจะยังแสดงอุปกรณ์นี้จนกว่าคุณจะนำออกจากอุปกรณ์อื่น</string>
+    <string name="left_data_erase">ลบข้อมูลของอุปกรณ์นี้</string>
+    <string name="left_data_title">ลบข้อมูลของอุปกรณ์นี้ไหม</string>
     <string name="licenses">สัญญาอนุญาต</string>
     <string name="licenses_data_header">แหล่งที่มาของข้อมูล</string>
     <string name="licenses_intro">URnetwork สร้างขึ้นด้วยซอฟต์แวร์โอเพนซอร์สและข้อมูลด้านล่าง แต่ละรายการแสดงสัญญาอนุญาตและประกาศที่จำเป็น</string>
