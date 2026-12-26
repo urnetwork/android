@@ -69,7 +69,8 @@ class KitKeyboardTest : ScreenshotTest() {
     private fun requireFieldOverKeyboard() {
         assertEquals(height - TABS, bottom("list"), 1f)
         assertTrue("the keyboard would not lie over the field", height - KEYBOARD < bottom("field"))
-        setKeyboard(KEYBOARD)
+        // it slides in
+        for (step in 1..SLIDES) setKeyboard(KEYBOARD * step / SLIDES)
         // to the keyboard, without the tabs' room once more
         assertEquals(height - KEYBOARD, bottom("list"), 1f)
         assertTrue("the field ends at ${bottom("field")} of $height", bottom("field") <= height - KEYBOARD)
@@ -101,5 +102,6 @@ class KitKeyboardTest : ScreenshotTest() {
     private companion object {
         const val TABS = 80
         const val KEYBOARD = 320
+        const val SLIDES = 8
     }
 }
