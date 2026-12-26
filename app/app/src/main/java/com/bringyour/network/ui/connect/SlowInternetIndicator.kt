@@ -63,11 +63,11 @@ import com.bringyour.network.ui.theme.NoticeBackground
 import com.bringyour.network.ui.theme.OnHueFill
 import kotlinx.coroutines.delay
 
-/** The pill's outline: the 35% amber the island draws around a Live Activity. Also the pill stack's notices'. */
+/** The pill's outline: amber at 35%. Also the pill stack's notices'. */
 internal val SlowInternetPillOutline: Color get() = Amber.copy(alpha = 0.35f)
 
-// the design's sizes in the system font, the island's (the app's font ships
-// no semibold); tabular digits so a changing number keeps its width. The
+// the design's sizes in the system font (the app's font ships no
+// semibold); tabular digits so a changing number keeps its width. The
 // recovered copy is set like the numbers
 internal val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 private val SlowInternetNumberStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
