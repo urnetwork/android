@@ -193,14 +193,6 @@ class VpnPacketFlowConfigurationTest {
     }
 
     @Test
-    fun offlineAlwaysRoutesToEscapeEvenWhenConnected() {
-        assertEquals(
-            VpnPacketFlowMode.ESCAPE,
-            vpnPacketFlowMode(offline = true, connected = true, killSwitch = false, connectRequested = false, includedAppIds = setOf("com.example.browser")),
-        )
-    }
-
-    @Test
     fun killSwitchKeepsCapturingEvenWhenNotConnected() {
         // Security regression guard: the kill switch ("Allow local traffic when
         // disconnected" off) is implemented by capturing everything with no
@@ -268,9 +260,10 @@ class VpnPacketFlowConfigurationTest {
 
     // ---------------------------------------------------------------------
     // Corrected-semantics guards (appended). Each of these fails under at
-    // least one of the two superseded rule sets:
+    // least one of the superseded rule sets:
     //   7.22:        escape <=> offline
     //   first pass:  escape <=> offline || !connected   (defeated the kill switch)
+    //   second pass: escape <=> offline || (!connected && !killSwitch && !connectRequested)
     // ---------------------------------------------------------------------
 
     private val someIncludes = setOf("com.example.browser")
@@ -299,53 +292,25 @@ class VpnPacketFlowConfigurationTest {
         "offline=$offline connected=$connected killSwitch=$killSwitch " +
             "connectRequested=$connectRequested includes=${includedAppIds.size}"
 
-    // --- offline dominates every other input -----------------------------
+    // --- offline changes only a tunnel nobody asked to capture ------------
 
     @Test
-    fun offlineWithKillSwitchStillEscapes() {
-        // Offline means there is no underlying network at all, so there is
-        // nothing to leak to: keep the interface but route nothing into it.
-        assertEquals(
-            "offline must escape even with the kill switch on",
-            VpnPacketFlowMode.ESCAPE,
-            mode(offline = true, connected = false, killSwitch = true),
-        )
-    }
-
-    @Test
-    fun offlineWithConnectRequestedStillEscapes() {
-        assertEquals(
-            "offline must escape even when the user requested connect",
-            VpnPacketFlowMode.ESCAPE,
-            mode(offline = true, connected = false, connectRequested = true),
-        )
-    }
-
-    @Test
-    fun offlineWithEveryCaptureReasonSetStillEscapes() {
-        assertEquals(
-            "offline outranks connected + killSwitch + connectRequested + includes",
-            VpnPacketFlowMode.ESCAPE,
-            mode(
-                offline = true,
-                connected = true,
-                killSwitch = true,
-                connectRequested = true,
-                includedAppIds = someIncludes,
-            ),
-        )
-    }
-
-    @Test
-    fun offlineEscapesForEveryCombinationOfTheOtherInputs() {
+    fun offlineKeepsCapturingForTheKillSwitchAndForAConnect() {
+        // With no usable network the session is kept and traffic is held: the
+        // capture reasons are decided before `offline`, so capture does not
+        // depend on when the network callbacks arrive.
         for (connected in listOf(false, true)) {
             for (killSwitch in listOf(false, true)) {
                 for (connectRequested in listOf(false, true)) {
+                    if (!killSwitch && !connectRequested) continue
                     for (includes in listOf(emptySet(), someIncludes)) {
                         assertEquals(
-                            "offline must always escape: " +
-                                describe(true, connected, killSwitch, connectRequested, includes),
-                            VpnPacketFlowMode.ESCAPE,
+                            describe(true, connected, killSwitch, connectRequested, includes),
+                            if (includes.isEmpty()) {
+                                VpnPacketFlowMode.DENYLIST
+                            } else {
+                                VpnPacketFlowMode.PER_APP_ALLOWLIST
+                            },
                             mode(
                                 offline = true,
                                 connected = connected,
@@ -358,6 +323,44 @@ class VpnPacketFlowConfigurationTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun offlineWithNoReasonToCaptureEscapes() {
+        for (connected in listOf(false, true)) {
+            for (includes in listOf(emptySet(), someIncludes)) {
+                assertEquals(
+                    describe(true, connected, false, false, includes),
+                    VpnPacketFlowMode.ESCAPE,
+                    mode(offline = true, connected = connected, includedAppIds = includes),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun aNetworkChangeAloneKeepsTheCapturingInterface() {
+        for (killSwitch in listOf(false, true)) {
+            for (connectRequested in listOf(false, true)) {
+                if (!killSwitch && !connectRequested) continue
+                val online = configuration(killSwitch = killSwitch, connectRequested = connectRequested)
+                val offline = online.copy(offline = true)
+                assertFalse(vpnPacketFlowNeedsRebuild(true, online, offline))
+                assertFalse(vpnPacketFlowNeedsRebuild(true, offline, online))
+                // any other change still establishes, with a network or without
+                assertTrue(vpnPacketFlowNeedsRebuild(true, online, offline.copy(clientIpv4 = "10.0.0.2")))
+                assertTrue(vpnPacketFlowNeedsRebuild(false, online, offline))
+            }
+        }
+    }
+
+    @Test
+    fun aNetworkChangeThatChangesTheModeRebuilds() {
+        // a live exit with nothing else asking for capture
+        val online = configuration(connected = true)
+        val offline = online.copy(offline = true)
+        assertTrue(vpnPacketFlowNeedsRebuild(true, online, offline))
+        assertTrue(vpnPacketFlowNeedsRebuild(true, offline, online))
     }
 
     // --- kill switch must never be defeated by an escape -----------------
