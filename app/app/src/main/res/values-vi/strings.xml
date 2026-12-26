@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Bộ nhớ của mạng bạn nằm trên máy này. Hãy di chuyển bộ nhớ trước.</string>
     <string name="cloud_error_no_browser">Cần có trình duyệt để đăng nhập, nhưng thiết bị này không có.</string>
     <string name="cloud_error_not_offered">Mục này không được cung cấp ở đó cho mạng của bạn.</string>
+    <string name="cloud_error_other_account">Lần đăng nhập đó không truy cập được dự án hoặc tài khoản có máy này. Không có gì thay đổi. Hãy đăng nhập vào nơi máy được tạo.</string>
     <string name="cloud_error_revoke_first">Hãy thu hồi thiết bị này trong Thiết bị trước khi xóa.</string>
     <string name="cloud_error_sign_in">Thiết bị này chưa đăng nhập để quản lý máy.</string>
     <string name="cloud_google_asks">Google sẽ hỏi có cho phép ứng dụng này quản lý Google Cloud của bạn không. Ứng dụng chỉ dùng quyền đó trên thiết bị này, chỉ đến khi thiết lập xong, và không giữ lại gì. Sau đó ứng dụng chỉ giữ một khóa hạn chế để khởi động, dừng, đổi kích thước hoặc xóa những gì đã thiết lập.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s đã dừng máy: %2$s</string>
     <string name="cloud_store_line">Bộ nhớ được chuyển từ thiết bị này sang đó.</string>
     <string name="cloud_store_switch">Giữ bộ nhớ của mạng bạn</string>
-    <string name="cloud_unfinished_line">Không thể hoàn tất vùng bảo mật này. Nó có thể tốn tiền trong tài khoản %1$s của bạn cho đến khi bạn xóa.</string>
+    <string name="cloud_unfinished_line">Việc thiết lập máy này chưa hoàn tất. Máy có thể tốn tiền trong tài khoản %1$s của bạn cho đến khi bạn xóa.</string>
     <string name="cloud_unfinished_signin">Đăng nhập %1$s để xóa toàn bộ.</string>
-    <string name="cloud_unfinished_title">Còn lại một vùng bảo mật chưa hoàn tất</string>
+    <string name="cloud_unfinished_title">Còn lại một máy chưa hoàn tất</string>
     <string name="cloud_waits_approval">Máy đang chờ bạn phê duyệt.</string>
     <string name="cloud_waits_console">Đang chờ stack của bạn</string>
     <string name="cloud_waits_console_line">Hãy phê duyệt trong bảng điều khiển AWS. Khi hoàn tất, mở Return to the app trong phần đầu ra.</string>

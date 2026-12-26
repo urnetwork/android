@@ -171,7 +171,7 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
 }
 
 /**
- * An enclave whose making was cut off, as when the system ended the app (decision 1260): what is left of it, where it is,
+ * A machine whose making was cut off, as when the system ended the app (decision 1260): what is left of it, where it is,
  * and what it may cost, until it is deleted. Where the cloud wants a sign-in for that, [needsSignIn] says so instead.
  */
 @Composable

@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Je na něm úložiště vaší sítě. Nejprve je přesuňte.</string>
     <string name="cloud_error_no_browser">K přihlášení je potřeba prohlížeč a toto zařízení žádný nemá.</string>
     <string name="cloud_error_not_offered">Tohle tam pro vaši síť není dostupné.</string>
+    <string name="cloud_error_other_account">Toto přihlášení nemá přístup k projektu nebo účtu, ve kterém stroj je. Nic se nezměnilo. Přihlaste se k tomu, ve kterém vznikl.</string>
     <string name="cloud_error_revoke_first">Před smazáním zrušte toto zařízení v části Zařízení.</string>
     <string name="cloud_error_sign_in">Toto zařízení není přihlášeno k jeho správě.</string>
     <string name="cloud_google_asks">Google se zeptá, zda smí tato aplikace spravovat váš Google Cloud. Používá to jen na tomto zařízení, jen do konce nastavení, a nic z toho si neponechá. Poté má aplikace jen úzký klíč ke spuštění, zastavení, změně velikosti nebo smazání toho, co nastavila.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">Zastavil ho %1$s: %2$s</string>
     <string name="cloud_store_line">Úložiště se tam přesune z tohoto zařízení.</string>
     <string name="cloud_store_switch">Uchovávat úložiště vaší sítě</string>
-    <string name="cloud_unfinished_line">Nelze ji dokončit. Dokud ji nesmažete, může ve vašem účtu %1$s stát peníze.</string>
+    <string name="cloud_unfinished_line">Jeho nastavení nebylo dokončeno. Dokud ho nesmažete, může ve vašem účtu %1$s stát peníze.</string>
     <string name="cloud_unfinished_signin">Přihlaste se do %1$s, aby se smazala celá.</string>
-    <string name="cloud_unfinished_title">Zůstala nedokončená enkláva</string>
+    <string name="cloud_unfinished_title">Zůstal nedokončený stroj</string>
     <string name="cloud_waits_approval">Stroj čeká na vaše schválení.</string>
     <string name="cloud_waits_console">Čeká se na váš stack</string>
     <string name="cloud_waits_console_line">Schvalte ho v konzoli AWS. Až skončí, otevřete v jeho výstupech Return to the app.</string>

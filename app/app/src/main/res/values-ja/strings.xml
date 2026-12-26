@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">ネットワークのストレージがここにあります。先に移動してください。</string>
     <string name="cloud_error_no_browser">サインインにはブラウザが必要ですが、このデバイスにはありません。</string>
     <string name="cloud_error_not_offered">そこでは、このネットワークには提供されていません。</string>
+    <string name="cloud_error_other_account">このサインインでは、このマシンがあるプロジェクトやアカウントを利用できません。何も変更されていません。作成したプロジェクトまたはアカウントにサインインしてください。</string>
     <string name="cloud_error_revoke_first">削除する前に「デバイス」でこのデバイスを取り消してください。</string>
     <string name="cloud_error_sign_in">管理するためのサインインがこのデバイスで行われていません。</string>
     <string name="cloud_google_asks">Google から、このアプリによる Google Cloud の管理を許可するか尋ねられます。アプリはこの権限をこのデバイス上でのみ、セットアップが終わるまでの間だけ使い、何も保持しません。その後アプリが持つのは、セットアップしたものの起動、停止、サイズ変更、削除だけができる限定的なキーです。</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$sが停止しました: %2$s</string>
     <string name="cloud_store_line">ストレージはこのデバイスからそこへ移動します。</string>
     <string name="cloud_store_switch">ネットワークのストレージを保管する</string>
-    <string name="cloud_unfinished_line">完成させることはできません。削除するまで、%1$s アカウントで料金がかかることがあります。</string>
+    <string name="cloud_unfinished_line">設定が完了しませんでした。削除するまで、%1$s アカウントで料金がかかることがあります。</string>
     <string name="cloud_unfinished_signin">すべて削除するには %1$s にサインインしてください。</string>
-    <string name="cloud_unfinished_title">未完成のエンクレーブが残っています</string>
+    <string name="cloud_unfinished_title">未完成のマシンが残っています</string>
     <string name="cloud_waits_approval">マシンがあなたの承認を待っています。</string>
     <string name="cloud_waits_console">スタックを待っています</string>
     <string name="cloud_waits_console_line">AWS コンソールで承認してください。完了したら、出力の Return to the app を開いてください。</string>

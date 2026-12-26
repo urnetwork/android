@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">네트워크 저장 공간이 여기에 있습니다. 먼저 옮기세요.</string>
     <string name="cloud_error_no_browser">로그인하려면 브라우저가 필요하지만 이 기기에는 없습니다.</string>
     <string name="cloud_error_not_offered">그곳에서는 이 네트워크에 제공되지 않습니다.</string>
+    <string name="cloud_error_other_account">이 로그인으로는 이 머신이 있는 프로젝트나 계정에 접근할 수 없습니다. 변경된 것은 없습니다. 머신을 만든 프로젝트나 계정으로 로그인하세요.</string>
     <string name="cloud_error_revoke_first">삭제하기 전에 ‘기기’에서 이 기기를 해지하세요.</string>
     <string name="cloud_error_sign_in">이 기기는 관리하기 위한 로그인이 되어 있지 않습니다.</string>
     <string name="cloud_google_asks">Google에서 이 앱이 Google Cloud를 관리하도록 허용할지 묻습니다. 앱은 이 권한을 이 기기에서만, 설정이 끝날 때까지만 사용하며 아무것도 보관하지 않습니다. 이후 앱은 설정한 항목을 시작, 중지, 크기 변경 또는 삭제하는 제한된 키만 보유합니다.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s에서 중지함: %2$s</string>
     <string name="cloud_store_line">저장 공간이 이 기기에서 그곳으로 옮겨집니다.</string>
     <string name="cloud_store_switch">네트워크 저장 공간 보관</string>
-    <string name="cloud_unfinished_line">완성할 수 없습니다. 삭제할 때까지 %1$s 계정에서 비용이 발생할 수 있습니다.</string>
+    <string name="cloud_unfinished_line">설정이 끝나지 않았습니다. 삭제할 때까지 %1$s 계정에서 비용이 발생할 수 있습니다.</string>
     <string name="cloud_unfinished_signin">모두 삭제하려면 %1$s에 로그인하세요.</string>
-    <string name="cloud_unfinished_title">완성되지 않은 엔클레이브가 남아 있습니다</string>
+    <string name="cloud_unfinished_title">완성되지 않은 머신이 남아 있습니다</string>
     <string name="cloud_waits_approval">머신이 승인을 기다리고 있습니다.</string>
     <string name="cloud_waits_console">스택을 기다리는 중</string>
     <string name="cloud_waits_console_line">AWS 콘솔에서 승인하세요. 완료되면 출력에서 Return to the app을 여세요.</string>

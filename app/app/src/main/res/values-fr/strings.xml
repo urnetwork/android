@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Le stockage de votre réseau s’y trouve. Déplacez-le d’abord.</string>
     <string name="cloud_error_no_browser">La connexion nécessite un navigateur, et cet appareil n’en a pas.</string>
     <string name="cloud_error_not_offered">Ce n’est pas proposé à cet endroit pour votre réseau.</string>
+    <string name="cloud_error_other_account">Cette connexion n’atteint pas le projet ou le compte où se trouve cette machine. Rien n’a été modifié. Connectez-vous à celui où elle a été créée.</string>
     <string name="cloud_error_revoke_first">Révoquez cet appareil dans Appareils avant de le supprimer.</string>
     <string name="cloud_error_sign_in">Cet appareil n’est pas connecté pour la gérer.</string>
     <string name="cloud_google_asks">Google vous demandera d’autoriser cette app à gérer votre Google Cloud. Elle ne s’en sert que sur cet appareil, que jusqu’à la fin de la configuration, et n’en garde rien. Ensuite, l’app ne conserve qu’une clé restreinte pour démarrer, arrêter, redimensionner ou supprimer ce qu’elle a mis en place.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s l’a arrêtée : %2$s</string>
     <string name="cloud_store_line">Le stockage y est déplacé depuis cet appareil.</string>
     <string name="cloud_store_switch">Héberger le stockage de votre réseau</string>
-    <string name="cloud_unfinished_line">Elle ne peut pas être terminée. Elle peut coûter de l’argent sur votre compte %1$s tant que vous ne la supprimez pas.</string>
+    <string name="cloud_unfinished_line">Sa configuration n’a pas été terminée. Elle peut coûter de l’argent sur votre compte %1$s tant que vous ne la supprimez pas.</string>
     <string name="cloud_unfinished_signin">Connectez-vous à %1$s pour la supprimer entièrement.</string>
-    <string name="cloud_unfinished_title">Il reste une enclave inachevée</string>
+    <string name="cloud_unfinished_title">Il reste une machine inachevée</string>
     <string name="cloud_waits_approval">La machine attend votre approbation.</string>
     <string name="cloud_waits_console">En attente de votre pile</string>
     <string name="cloud_waits_console_line">Approuvez-la dans la console AWS. Une fois terminée, ouvrez Return to the app dans ses sorties.</string>

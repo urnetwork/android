@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Jest na niej magazyn Twojej sieci. Najpierw go przenieś.</string>
     <string name="cloud_error_no_browser">Logowanie wymaga przeglądarki, a na tym urządzeniu jej nie ma.</string>
     <string name="cloud_error_not_offered">Nie jest to tam dostępne dla Twojej sieci.</string>
+    <string name="cloud_error_other_account">To logowanie nie daje dostępu do projektu lub konta, w którym jest ta maszyna. Nic nie zmieniono. Zaloguj się do tego, w którym ją utworzono.</string>
     <string name="cloud_error_revoke_first">Przed usunięciem unieważnij to urządzenie w sekcji Urządzenia.</string>
     <string name="cloud_error_sign_in">To urządzenie nie jest zalogowane, aby nią zarządzać.</string>
     <string name="cloud_google_asks">Google zapyta, czy ta aplikacja może zarządzać Twoim Google Cloud. Aplikacja używa tego tylko na tym urządzeniu, tylko do końca konfiguracji, i niczego z tego nie zachowuje. Potem ma jedynie ograniczony klucz do uruchamiania, zatrzymywania, zmiany rozmiaru lub usuwania tego, co skonfigurowała.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">Zatrzymane przez %1$s: %2$s</string>
     <string name="cloud_store_line">Magazyn przenosi się tam z tego urządzenia.</string>
     <string name="cloud_store_switch">Przechowuj magazyn Twojej sieci</string>
-    <string name="cloud_unfinished_line">Nie można jej dokończyć. Dopóki jej nie usuniesz, może generować koszty na Twoim koncie %1$s.</string>
+    <string name="cloud_unfinished_line">Jej konfiguracja nie została ukończona. Dopóki jej nie usuniesz, może generować koszty na Twoim koncie %1$s.</string>
     <string name="cloud_unfinished_signin">Zaloguj się do %1$s, aby usunąć ją w całości.</string>
-    <string name="cloud_unfinished_title">Została nieukończona enklawa</string>
+    <string name="cloud_unfinished_title">Została nieukończona maszyna</string>
     <string name="cloud_waits_approval">Maszyna czeka na Twoje zatwierdzenie.</string>
     <string name="cloud_waits_console">Oczekiwanie na Twój stos</string>
     <string name="cloud_waits_console_line">Zatwierdź go w konsoli AWS. Po zakończeniu otwórz Return to the app w jego danych wyjściowych.</string>

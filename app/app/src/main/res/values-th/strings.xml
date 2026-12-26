@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">ที่เก็บข้อมูลของเครือข่ายคุณอยู่ในเครื่องนี้ โปรดย้ายก่อน</string>
     <string name="cloud_error_no_browser">การลงชื่อเข้าใช้ต้องใช้เบราว์เซอร์ แต่อุปกรณ์นี้ไม่มี</string>
     <string name="cloud_error_not_offered">ที่นั่นไม่มีบริการนี้สำหรับเครือข่ายของคุณ</string>
+    <string name="cloud_error_other_account">การลงชื่อเข้าใช้นั้นเข้าถึงโปรเจ็กต์หรือบัญชีที่เครื่องนี้อยู่ไม่ได้ ไม่มีอะไรเปลี่ยนแปลง โปรดลงชื่อเข้าใช้โปรเจ็กต์หรือบัญชีที่สร้างเครื่องนี้</string>
     <string name="cloud_error_revoke_first">เพิกถอนอุปกรณ์นี้ใน “อุปกรณ์” ก่อนลบ</string>
     <string name="cloud_error_sign_in">อุปกรณ์นี้ยังไม่ได้ลงชื่อเข้าใช้เพื่อจัดการ</string>
     <string name="cloud_google_asks">Google จะขอให้อนุญาตแอปนี้จัดการ Google Cloud ของคุณ แอปใช้สิทธิ์นี้บนอุปกรณ์นี้เท่านั้น จนกว่าการตั้งค่าจะเสร็จเท่านั้น และไม่เก็บไว้เลย หลังจากนั้นแอปจะมีเพียงคีย์แบบจำกัดสำหรับเริ่ม หยุด ปรับขนาด หรือลบสิ่งที่แอปตั้งค่าไว้</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s หยุดเครื่องนี้: %2$s</string>
     <string name="cloud_store_line">ที่เก็บข้อมูลจะย้ายจากอุปกรณ์นี้ไปที่นั่น</string>
     <string name="cloud_store_switch">เก็บที่เก็บข้อมูลของเครือข่ายคุณ</string>
-    <string name="cloud_unfinished_line">ทำต่อให้เสร็จไม่ได้ และอาจมีค่าใช้จ่ายในบัญชี %1$s ของคุณจนกว่าคุณจะลบ</string>
+    <string name="cloud_unfinished_line">การตั้งค่าไม่เสร็จสมบูรณ์ และอาจมีค่าใช้จ่ายในบัญชี %1$s ของคุณจนกว่าคุณจะลบ</string>
     <string name="cloud_unfinished_signin">ลงชื่อเข้าใช้ %1$s เพื่อลบทั้งหมด</string>
-    <string name="cloud_unfinished_title">มีเอนเคลฟที่ยังไม่เสร็จค้างอยู่</string>
+    <string name="cloud_unfinished_title">มีเครื่องที่ยังไม่เสร็จค้างอยู่</string>
     <string name="cloud_waits_approval">เครื่องกำลังรอการอนุมัติจากคุณ</string>
     <string name="cloud_waits_console">กำลังรอสแตกของคุณ</string>
     <string name="cloud_waits_console_line">อนุมัติในคอนโซล AWS เมื่อเสร็จแล้ว เปิด Return to the app ในเอาต์พุตของสแตก</string>

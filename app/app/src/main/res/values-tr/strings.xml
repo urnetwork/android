@@ -2198,6 +2198,7 @@
     <string name="cloud_error_holds_store">Ağınızın depolaması bunun üzerinde. Önce depolamayı taşıyın.</string>
     <string name="cloud_error_no_browser">Oturum açmak için tarayıcı gerekir ve bu cihazda yok.</string>
     <string name="cloud_error_not_offered">Bu, orada ağınız için sunulmuyor.</string>
+    <string name="cloud_error_other_account">Bu oturum, makinenin bulunduğu projeye veya hesaba erişemiyor. Hiçbir şey değiştirilmedi. Makinenin oluşturulduğu yerde oturum açın.</string>
     <string name="cloud_error_revoke_first">Silmeden önce bu cihazı Cihazlar bölümünde iptal edin.</string>
     <string name="cloud_error_sign_in">Bu cihazda, onu yönetmek için oturum açılmamış.</string>
     <string name="cloud_google_asks">Google, bu uygulamanın Google Cloud’unuzu yönetmesine izin vermenizi isteyecek. Uygulama bunu yalnızca bu cihazda, yalnızca kurulum bitene kadar kullanır ve hiçbirini saklamaz. Sonrasında uygulamada yalnızca kurduğu şeyi başlatmak, durdurmak, yeniden boyutlandırmak veya silmek için dar kapsamlı bir anahtar kalır.</string>
@@ -2266,9 +2267,9 @@
     <string name="cloud_stopped_by">%1$s durdurdu: %2$s</string>
     <string name="cloud_store_line">Depolama bu cihazdan oraya taşınır.</string>
     <string name="cloud_store_switch">Ağınızın depolamasını tutsun</string>
-    <string name="cloud_unfinished_line">Tamamlanamaz. Siz silene kadar %1$s hesabınızda ücret doğurabilir.</string>
+    <string name="cloud_unfinished_line">Kurulumu tamamlanmadı. Siz silene kadar %1$s hesabınızda ücret doğurabilir.</string>
     <string name="cloud_unfinished_signin">Tamamını silmek için %1$s oturumu açın.</string>
-    <string name="cloud_unfinished_title">Tamamlanmamış bir enklav kaldı</string>
+    <string name="cloud_unfinished_title">Tamamlanmamış bir makine kaldı</string>
     <string name="cloud_waits_approval">Makine onayınızı bekliyor.</string>
     <string name="cloud_waits_console">Yığınınız bekleniyor</string>
     <string name="cloud_waits_console_line">AWS konsolunda onaylayın. Bitince çıktılarındaki Return to the app’i açın.</string>
