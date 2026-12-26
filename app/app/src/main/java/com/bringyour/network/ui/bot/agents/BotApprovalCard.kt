@@ -8,8 +8,10 @@ import com.bringyour.network.ui.bot.run.answerElsewhereWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
+import com.bringyour.sdk.Sdk
 
 /**
  * What an agent asks the person to approve, with the decisions this device
@@ -35,7 +37,11 @@ internal fun BotApprovalCard(
             // in the approval page's order, so that a habit from there is right here
             refuse = deny.takeIf { approve != null },
             asks = approve != null,
-            details = { ApprovalPageParts(approval.page, approval.text) },
+            details = {
+                ApprovalPageParts(approval.page, approval.text)
+                // no part of the request, which stays the one that was read
+                if (approval.retired) KitNote(stringResource(R.string.approval_retired), tone = KitTone.Caution)
+            },
             request = approval.text + "\n" + approval.page,
         )
         approvalLine(approval)?.let { KitNote(it) }
@@ -49,6 +55,8 @@ private fun approvalLine(approval: BotApproval): String? = when (approval.outcom
     "changed", "unknown" -> stringResource(R.string.settings_approvals_changed)
     "presence" -> stringResource(R.string.settings_approvals_presence)
     "not_here" -> answerElsewhereWords(approval.devices, approval.moreDevices)
-    "refused" -> kitFacts(approval.outcomeText) ?: stringResource(R.string.something_went_wrong)
-    else -> stringResource(R.string.settings_approvals_recorded)
+    Sdk.SidecarApprovalsOutcomeEnded -> stringResource(R.string.approval_outcome_ended)
+    "done", "cosign" -> stringResource(R.string.settings_approvals_recorded)
+    // one that this build doesn't know is never told as a decision that counts
+    else -> kitFacts(approval.outcomeText) ?: stringResource(R.string.something_went_wrong)
 }

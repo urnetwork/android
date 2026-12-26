@@ -47,6 +47,8 @@ internal data class ApprovalRow(
     val atMillis: Long = 0,
     val eventCount: Long = 0,
     val refused: Boolean = false,
+    // nobody waits for it any more
+    val retired: Boolean = false,
     // what it is about, in somebody's own words: a record's name, an address
     val subject: String = "",
 ) : KitRowValue
@@ -74,6 +76,8 @@ internal data class ApprovalDetail(
     val text: String = "",
     val useCount: Long = 0,
     val template: Boolean = false,
+    // the device that asked no longer waits for it: an approval does nothing and comes back as ended, a denial clears it
+    val retired: Boolean = false,
     // why this device can't sign it, so another of the person's decides: an Sdk.SidecarPresenceKey*, "" where it can
     val elsewhereId: String = "",
     // what it says beside its text
@@ -99,7 +103,7 @@ internal data class ApprovalDetail(
     /**
      * What the item asks, whole, to tell one that changed from one that the person
      * only answered on: neither an event they switched, a number they compared nor
-     * a time they chose makes it another request, though each makes another version.
+     * a time they chose makes it another request, though each makes another version. Neither does the mark that nobody waits any more.
      */
     val asked: String
         get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked)
@@ -156,6 +160,7 @@ private fun approvalRow(row: SidecarApprovalRow) = ApprovalRow(
     atMillis = row.atMillis,
     eventCount = row.eventCount,
     refused = row.refused,
+    retired = row.retired,
     subject = row.subject,
 )
 
@@ -176,6 +181,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     text = detail.text,
     useCount = detail.useCount,
     template = detail.template,
+    retired = detail.retired,
     elsewhereId = detail.elsewhereId,
     page = approvalPage(detail),
     events = sdkValues(detail.events.len(), detail.events::get) { event ->
