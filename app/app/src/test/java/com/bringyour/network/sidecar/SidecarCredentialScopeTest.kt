@@ -1,13 +1,11 @@
-package com.bringyour.network.ui.burner.tools
+package com.bringyour.network.sidecar
 
-import com.bringyour.network.sidecar.SidecarCredentialScope
-import com.bringyour.network.sidecar.sidecarCredentialMatchesScope
 import java.util.Base64
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class CalendarLinksCredentialTest {
+class SidecarCredentialScopeTest {
     @Test
     fun anAbsentOrNullMemberClaimAllowsTheEstablishedPersonalOwnerFallback() {
         assertTrue(sidecarCredentialMatchesScope(scopedToken(), personal))
