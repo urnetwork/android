@@ -2813,6 +2813,7 @@ private fun SettingsScreenNotificationsAllowedPreview() {
 @Composable
 internal fun SettingsScreenDeleteAccountDialogPreview(
     warning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
+    networkName: String? = "ur_network",
 ) {
     val navController = rememberNavController()
     URNetworkTheme {
@@ -2825,7 +2826,7 @@ internal fun SettingsScreenDeleteAccountDialogPreview(
             requestAllowNotifications = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
-            networkName = "ur_network",
+            networkName = networkName,
             showDeleteAccountDialog = true,
             setShowDeleteAccountDialog = {},
             deleteAccount = { onSuccess, onFailure -> },

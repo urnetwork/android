@@ -55,7 +55,8 @@ class DeleteAccountScreenshotTest : ScreenshotTest() {
     private fun capture(name: String, warning: DeleteAccountWarning) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
-                SettingsScreenDeleteAccountDialogPreview(warning)
+                // without the name to type back: a dialog's window that holds a text field never comes to rest here, as it does on a phone
+                SettingsScreenDeleteAccountDialogPreview(warning, networkName = null)
             }
         }
         compose.captureWindow(name)
