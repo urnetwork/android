@@ -7,6 +7,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.account.team.teamProjectsController
 import com.bringyour.network.ui.kit.sidecarPage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -14,7 +15,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 internal class StorageViewModel @Inject constructor(
-    host: SidecarHost,
+    private val host: SidecarHost,
     private val access: SidecarSdkAccess,
     @ApplicationContext context: Context,
 ) : ViewModel() {
@@ -22,6 +23,11 @@ internal class StorageViewModel @Inject constructor(
     val storage = sidecarPage(
         host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController, isLoading = { it.read.isLoading },
     )
+
+    // who may open one of the person's repositories, once the page of one was opened
+    val projects by lazy {
+        sidecarPage(host, access, { sidecar, api -> sidecar.openTeamProjectsViewController(api) }, ::teamProjectsController, isLoading = { it.read.isLoading })
+    }
 
     // what an earlier sign-out left here
     val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)

@@ -78,6 +78,8 @@ internal data class ApprovalDetail(
     val events: List<ApprovalEvent> = emptyList(),
     val onCount: Long = 0,
     val devices: List<ApprovalOldDevice> = emptyList(),
+    // what a teammate asks for, null for every other item
+    val access: ApprovalAccess? = null,
     val asksPresence: Boolean = false,
     // a device is let in only once the person says they compared its number
     val asksCompare: Boolean = false,
@@ -93,11 +95,11 @@ internal data class ApprovalDetail(
 
     /**
      * What the item asks, whole, to tell one that changed from one that the person
-     * only answered on: neither an event they switched nor a number they compared
-     * makes it another request, though both make another version.
+     * only answered on: neither an event they switched, a number they compared nor
+     * a time they chose makes it another request, though each makes another version.
      */
     val asked: String
-        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices)
+        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked)
             .joinToString("\n")
 }
 
@@ -182,6 +184,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
         )
     },
     onCount = detail.onCount,
+    access = detail.access?.let(::approvalAccess),
     devices = sdkValues(detail.workers.len(), detail.workers::get) { device ->
         ApprovalOldDevice(device.deviceId, device.memberId, device.admittedAtMillis)
     },

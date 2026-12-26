@@ -64,6 +64,9 @@ internal interface ApprovalsActions {
     fun closeDetail() = Unit
     fun compare(detail: ApprovalDetail, compared: Boolean) = Unit
     fun setEvent(event: ApprovalEvent, on: Boolean) = Unit
+
+    /** For how long a teammate gets what they asked for: one of the hours offered, 0 for as asked. */
+    fun accessHours(detail: ApprovalDetail, hours: Long) = Unit
     fun decide(detail: ApprovalDetail, decision: String) = Unit
 }
 
@@ -104,6 +107,10 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
 
             override fun setEvent(event: ApprovalEvent, on: Boolean) {
                 page.controller?.setEventOn(event.index, on)
+            }
+
+            override fun accessHours(detail: ApprovalDetail, hours: Long) {
+                page.controller?.setAccessHours(detail.version, hours)
             }
 
             override fun decide(detail: ApprovalDetail, decision: String) {
@@ -245,6 +252,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                     ) { ApprovalNotes(detail.page.reasons, KitTone.Caution) }
                 }
                 if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
+                if (detail.offersApprove) detail.access?.let { ApprovalAccessReplaces(it) }
                 if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions) { revoking = true }
             }
         },
@@ -255,13 +263,20 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
         val safety = stringResource(R.string.team_wait_number)
         val devices = stringResource(R.string.approval_old_devices)
         val support = stringResource(R.string.approval_for_support)
+        val wants = detail.access?.let { approvalAccessWants(it) }
+        val howLong = stringResource(R.string.repo_access_how_long)
+        val askedTime = detail.access?.let { approvalAccessAsked(it) }.orEmpty()
         KitAskedPage(asked, asks = detail.offersApprove) {
             outcome?.let { note(it, key = "outcome") }
             elsewhere?.let { note(it, key = "elsewhere") }
+            wants?.let { note(it, key = "wants") }
             notes("meanings", detail.page.meanings)
             // before the lines, or they stand under all of what they are about
             notes("warnings", warnings, KitTone.Caution)
             if (about.isNotEmpty()) group("about") { ApprovalFieldsCard(about) }
+            detail.access?.let { access ->
+                accessTimes(access, howLong, askedTime, offers = detail.offersApprove, enabled = ui.decidingId.isEmpty()) { actions.accessHours(detail, it) }
+            }
             if (claims.isNotEmpty()) {
                 note(unchecked, key = "claims-note")
                 group("claims") { ApprovalFieldsCard(claims) }
@@ -355,12 +370,16 @@ private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, read: Boo
 @Composable
 private fun approvalAbout(detail: ApprovalDetail): List<ApprovalField> = buildList {
     unnamedApprovalAct(detail.kindId, detail.actionId)?.let { add(aboutField(R.string.approval_field_act, it)) }
-    if (detail.deviceName.isNotEmpty()) add(aboutField(R.string.device, detail.deviceName))
+    // the device of a teammate that asks stands with what they ask for
+    if (detail.deviceName.isNotEmpty() && !(detail.access?.isNamed == true && detail.access.deviceName == detail.deviceName)) {
+        add(aboutField(R.string.device, detail.deviceName))
+    }
     if (detail.atMillis != 0L) add(aboutField(R.string.approval_field_raised, pageTime(detail.atMillis)))
     if (detail.template || 1 < detail.useCount) add(aboutField(R.string.settings_approval_uses, kitCount(detail.useCount)))
     if (detail.asksPresence) add(aboutField(R.string.approval_field_confirm, stringResource(R.string.other_device_presence_required)))
     // that the run read outside content is a warning, and stands over all this
-    addAll(detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal && !it.taints })
+    val fields = detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal && !it.taints }
+    addAll(if (detail.access == null) fields else approvalAccessFields(detail.access, fields))
 }
 
 // what the request says of a new device, over the number that the person compares

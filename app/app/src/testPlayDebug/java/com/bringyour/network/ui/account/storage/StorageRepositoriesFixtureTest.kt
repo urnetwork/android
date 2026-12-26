@@ -114,6 +114,9 @@ class StorageRepositoriesFixtureTest {
     fun copyTakesTheAddressItself() {
         ui = RepositoriesUi(content, listOf(notes))
         page()
+        // on the page of the one that the row leads to
+        button("Copy").assertDoesNotExist()
+        button("notes").performClick()
         button("Copy").performClick()
         compose.runOnIdle {
             val clip = application.getSystemService(ClipboardManager::class.java).primaryClip
