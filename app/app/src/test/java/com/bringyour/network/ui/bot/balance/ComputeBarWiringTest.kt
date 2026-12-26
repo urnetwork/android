@@ -22,6 +22,9 @@ class ComputeBarWiringTest {
     private fun users(call: String): Set<String> = root.walkTopDown().filter { it.extension == "kt" }
         .map { it.relativeTo(root).path }.filter { Regex("""(?<!fun )\b$call\(""").containsMatchIn(code(it)) }.toSet()
 
+    private fun files(text: String): Set<String> = root.walkTopDown().filter { it.extension == "kt" && code(it.relativeTo(root).path).contains(text) }
+        .map { it.relativeTo(root).path }.toSet()
+
     /** The bar is the transfer bar's own part, so a new place of that one has both: only its tap is the place's. */
     @Test
     fun everyTransferBalanceBarHasIt() {
@@ -72,8 +75,48 @@ class ComputeBarWiringTest {
         assertTrue(code("widgets/OverviewWidget.kt").contains("openApp(context, entry, QuickConnectActivity.ROUTE_COMPUTE_BALANCE)"))
         assertTrue(code("ui/components/widgets/QuickConnectAndWidgets.kt").contains("entry.compute?.let { PreviewComputeBar(it) }"))
 
-        val tapped = code("ui/MainNavHost.kt").substringAfter("QuickConnectActivity.ROUTE_COMPUTE_BALANCE) {").substringBefore("return@LaunchedEffect")
-        assertTrue(tapped.contains("navController.navigate(Route.ComputeBalance)"))
+    }
+
+    /**
+     * Only while the beta is on (owner decision 1429), which is while the shell is open: no bar and nothing read, no page,
+     * and a tap from outside waits until that is known, then goes where a link to a closed page goes.
+     */
+    @Test
+    fun itIsThereOnlyWhileTheShellIsOpen() {
+        val host = code("ui/bot/balance/ComputeBarHost.kt")
+        // there is a controller only while it is open, told so before anything starts it
+        assertTrue(host.contains("api.takeIf { open } to sidecar"))
+        assertTrue(host.contains("api.openSidecarComputeBarViewController().apply { setOn(true) }"))
+        assertTrue(host.substringAfter("internal fun ComputeBarHost.shown()").contains("if (!open) return null"))
+        // what an earlier run left in the widgets goes too
+        assertTrue(host.contains("gate.ui.map { it.settled && !it.open }.distinctUntilChanged().collect { closed -> if (closed) widgets.publishCompute(null) }"))
+
+        val nav = code("ui/MainNavHost.kt")
+        for (page in listOf("Route.BotBalance", "Route.ComputeBalance")) {
+            val body = nav.substringAfter("composable<$page>(").substringBefore("composable<")
+            val open = body.indexOf("if (sidecarShell) {")
+            assertTrue(page, 0 <= open && open < body.indexOf("BalanceScreen(") && body.indexOf("BalanceScreen(") < body.indexOf("} else {"))
+            assertTrue(page, body.substringAfter("} else {").contains("navController.popBackStack()"))
+        }
+        val introduction = nav.substringAfter("composable<IntroRoute.IntroductionComputeBalance>").substringBefore("composable<")
+        assertTrue(introduction.indexOf("if (computeBar != null) {") in 0 until introduction.indexOf("BalanceScreen("))
+
+        val tapped = nav.substringAfter("LaunchedEffect(widgetRoute, shell.settled) {").substringBefore("ROUTE_TOP200_CLAIM")
+        val steps = listOf(
+            "route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE",
+            "if (toComputeBalance && !shell.settled) return@LaunchedEffect",
+            "widgetApp?.widgetRoute?.value = null",
+            "if (toComputeBalance) {",
+            "if (!sidecarShell) {",
+            "mainNavViewModel.landing(\"connect\")?.let(openLanding)",
+            "navController.navigate(Route.ComputeBalance)",
+        ).map { tapped.indexOf(it) }
+        assertTrue("$steps", steps.all { 0 <= it } && steps == steps.sorted())
+        // every way there is one of these, each behind the shell: the bar, the bar in the introduction, the widget, Storage's move,
+        // Account's row (its page, which the rows of an open shell alone have) and Burner's page, a page of the open shell
+        assertEquals(3, Regex(Regex.escape("navigate(Route.ComputeBalance)")).findAll(nav).count())
+        assertEquals(setOf("ui/MainNavHost.kt", "ui/burner/BurnerNavGraph.kt"), files("navigate(Route.ComputeBalance)"))
+        assertEquals(setOf("ui/bot/run/BotRunNavigation.kt"), files("navigate(Route.BotBalance)"))
     }
 
     /** The storage the plan includes is used before the balance: first in the bar, in its legend, in what is said, in the widgets and on T7. */

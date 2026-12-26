@@ -601,8 +601,12 @@ private fun MainNavHostContent(
         navController.openShellScreens(landing, sidecarShell)
     }
 
-    LaunchedEffect(widgetRoute) {
+    val widgetRouteTab = remember(widgetRoute) { currentTopLevelRoute }
+    LaunchedEffect(widgetRoute, shell.settled) {
         val route = widgetRoute ?: return@LaunchedEffect
+        val toComputeBalance = route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE
+        // as a link to a section below: it waits until it is known whether the shell is open
+        if (toComputeBalance && !shell.settled) return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
         if (route.startsWith(com.bringyour.network.ui.bot.providers.PROVIDER_ROUTE_PREFIX)) {
             if (sidecarShell) widgetApp?.providerInbox?.openNotification(route)
@@ -618,7 +622,13 @@ private fun MainNavHostContent(
             navController.navigate(Route.HotspotProxy)
             return@LaunchedEffect
         }
-        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE) {
+        if (toComputeBalance) {
+            if (currentTopLevelRoute != widgetRouteTab) return@LaunchedEffect
+            if (!sidecarShell) {
+                // where every link to a page that the closed shell doesn't have lands
+                mainNavViewModel.landing("connect")?.let(openLanding)
+                return@LaunchedEffect
+            }
             // a widget's compute balance bar, tapped: T7, one of it, from the account root as the hotspot proxy's above
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
             navController.popBackStack(Route.Account, inclusive = false)
@@ -1725,7 +1735,12 @@ internal fun IntroNavHost(
 
         // T7 over the usage step, which is there again behind it
         composable<IntroRoute.IntroductionComputeBalance> {
-            planSheets { BalanceScreen(onBack = { introNavController.popBackStack() }) }
+            if (computeBar != null) {
+                planSheets { BalanceScreen(onBack = { introNavController.popBackStack() }) }
+            } else {
+                // the shell closed
+                LaunchedEffect(introNavController) { introNavController.popBackStack() }
+            }
         }
 
         composable<IntroRoute.IntroductionSettings> {
@@ -2250,7 +2265,11 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                    if (sidecarShell) {
+                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
