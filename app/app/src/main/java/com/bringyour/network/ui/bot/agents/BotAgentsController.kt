@@ -57,6 +57,8 @@ internal data class BotAgent(
     val state: String,
     val task: String = "",
     val retired: Boolean = false,
+    // it was stopped: it reads what waits for it at its next prompt, and a message starts no turn of it
+    val stopped: Boolean = false,
 ) : KitRowValue
 
 @Immutable
@@ -120,7 +122,7 @@ internal data class BotFeedComposer(
 
 private fun StringList.values(): List<String> = sdkValues(len(), ::get) { it }
 
-private fun agentOf(agent: SidecarFeedAgent) = BotAgent(agent.key, agent.hostName, agent.state, agent.task, agent.retired)
+private fun agentOf(agent: SidecarFeedAgent) = BotAgent(agent.key, agent.hostName, agent.state, agent.task, agent.retired, agent.stopped)
 
 internal fun feedItemOf(row: SidecarFeedRow): BotFeedItem {
     val replies = row.replies
@@ -247,6 +249,8 @@ internal data class BotAgentFacts(
     // "" for the person
     val parentName: String = "",
     val retired: Boolean = false,
+    // as BotAgent's
+    val stopped: Boolean = false,
     val trusted: Boolean = true,
     val startedAtMillis: Long = 0,
 )
@@ -310,6 +314,7 @@ internal class SdkBotAgentController(
                     runId = it.runId,
                     parentName = it.parentName,
                     retired = it.retired,
+                    stopped = it.stopped,
                     trusted = it.trusted,
                     startedAtMillis = it.startedAtMillis,
                 )

@@ -114,7 +114,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
     private val limiter = BotAgent("limiter-fix", "build1", "working", "Fix the flaky limiter test and open a PR")
     private val docs = BotAgent("docs-sync", "laptop", "waiting")
     private val tests = BotAgent("test-runner", "ci-runner", "idle", "Run the race detector on the limiter")
-    private val reviewer = BotAgent("reviewer", "build1", "blocked")
+    private val reviewer = BotAgent("reviewer", "build1", "idle", stopped = true)
 
     private val waiting = BotApprovalsUi(
         content,
