@@ -35,6 +35,9 @@ internal interface RepositoryActions {
     /** Shows it to the Team, or takes it out of what they see. */
     fun setShown(shown: Boolean) = Unit
 
+    /** What this phone has opened of it stays here, or not any more. */
+    fun keepOffline(keep: Boolean) = Unit
+
     /** Asks before somebody's access ends. */
     fun askEnd(accessKey: String) = Unit
     fun cancelEnd() = Unit
@@ -46,8 +49,12 @@ internal interface RepositoryActions {
 @Composable
 internal fun RepositoryPage(viewModel: StorageViewModel, row: Repository, onClose: () -> Unit) {
     val page = viewModel.projects
-    val actions = remember(viewModel) {
+    val actions = remember(viewModel, row.key) {
         object : RepositoryActions {
+            override fun keepOffline(keep: Boolean) {
+                viewModel.storage.controller?.setRepositoryKeptOffline(row.key, keep)
+            }
+
             override fun setShown(shown: Boolean) {
                 page.controller?.setShown(shown)
             }
@@ -78,12 +85,15 @@ internal fun RepositoryPage(viewModel: StorageViewModel, row: Repository, onClos
     LaunchedEffect(done) {
         if (done == Sdk.SidecarTeamProjectActShow || done == Sdk.SidecarTeamProjectActHide) viewModel.storage.controller?.refresh()
     }
-    RepositoryFrame(row, ui, actions, onClose)
+    RepositoryFrame(row, ui, actions, onClose, storageActId = viewModel.storage.snapshot?.actId.orEmpty())
 }
 
-/** The page in its frame, drawn from state alone. [ui] is null until the Team's part is known: the rest needs none of it. */
+/**
+ * The page in its frame, drawn from state alone. [ui] is null until the Team's part is known: the rest needs none of it.
+ * [storageActId] is what of the storage is being saved, an Sdk.SidecarStorageAct*, or "".
+ */
 @Composable
-internal fun RepositoryFrame(row: Repository, ui: TeamProjectsUi?, actions: RepositoryActions, onClose: () -> Unit) {
+internal fun RepositoryFrame(row: Repository, ui: TeamProjectsUi?, actions: RepositoryActions, onClose: () -> Unit, storageActId: String = "") {
     // never the part of the one that was open before
     val access = ui?.page?.takeIf { it.key == row.key }
     val notice = ui?.notice?.takeIf { access != null }?.let { repoAccessNotice(it) }
@@ -97,6 +107,7 @@ internal fun RepositoryFrame(row: Repository, ui: TeamProjectsUi?, actions: Repo
                 block("notice") { KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true) }
             }
             group("repository") { RepositoryRow(row) }
+            if (row.canKeepOffline) group("offline") { KeepOfflineRow(row.keepsOffline, storageActId, actions::keepOffline) }
             when {
                 access == null -> Unit
                 access.readId == Sdk.SidecarReadLoading -> block("access-loading") { KitSkeleton(1) }
@@ -110,6 +121,19 @@ internal fun RepositoryFrame(row: Repository, ui: TeamProjectsUi?, actions: Repo
         }
     }
     access?.end?.let { RepositoryEndQuestion(it, row, actions) }
+}
+
+/** The switch shows what is saved and never the press: a second one waits until the first is. */
+@Composable
+private fun KeepOfflineRow(keeps: Boolean, storageActId: String, onKeep: (Boolean) -> Unit) {
+    val words = stringResource(R.string.storage_keep_offline)
+    KitRow(
+        title = words,
+        titleLines = KIT_WHOLE,
+        supporting = stringResource(R.string.storage_keep_offline_note),
+        end = if (storageActId == Sdk.SidecarStorageActOffline) KitEnd.Busy(words) else KitEnd.Switch(keeps, onKeep),
+        enabled = storageActId.isEmpty(),
+    )
 }
 
 private fun KitColumnScope.managed(access: TeamProjectPage, title: String, who: String, nobody: String, actions: RepositoryActions) {

@@ -114,6 +114,13 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Storage(StorageUi(PageRead(KitShown(KitBody.Content)), whereNotKnown = true))
     }
 
+    /** This phone goes on with a storage of its own, and another program has it open. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageOfItsOwnThatIsNotOpen() = draw("storage-apart-not-open-compact") {
+        Storage(island.copy(apartId = Sdk.SidecarStorageApartKeeps, notOpenId = Sdk.SidecarStorageNotOpenHeld))
+    }
+
     /** Offline, the page says so at its top, and the line stands alone under it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

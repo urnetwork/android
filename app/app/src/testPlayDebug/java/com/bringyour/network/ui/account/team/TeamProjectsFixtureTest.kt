@@ -10,6 +10,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -77,6 +79,7 @@ class TeamProjectsFixtureTest {
 
     private val repositoryActions = object : RepositoryActions {
         override fun setShown(shown: Boolean) = say("shown $shown")
+        override fun keepOffline(keep: Boolean) = say("offline $keep")
         override fun askEnd(accessKey: String) = say("end $accessKey")
         override fun cancelEnd() = say("cancel")
         override fun confirmEnd(id: Long) = say("confirm $id")
@@ -96,8 +99,11 @@ class TeamProjectsFixtureTest {
 
     private fun list() = compose.setContent { URNetworkTheme { TeamProjectsFrame(ui, SidecarHostState.Online, actions, onBack = {}) } }
 
+    private var own by mutableStateOf(Repository("p9", "notes", "ur://sam-home/id:9"))
+    private var storageActId by mutableStateOf("")
+
     private fun repository() = compose.setContent {
-        URNetworkTheme { RepositoryFrame(Repository("p9", "notes", "ur://sam-home/id:9"), ui, repositoryActions, onClose = {}) }
+        URNetworkTheme { RepositoryFrame(own, ui, repositoryActions, onClose = {}, storageActId = storageActId) }
     }
 
     private fun sheet(first: TeamProjectAsk): (TeamProjectAsk) -> Unit {
@@ -257,6 +263,27 @@ class TeamProjectsFixtureTest {
         has("mara-laptop")
         show(page(managed.copy(access = emptyList())))
         has(words(R.string.repo_access_nobody))
+    }
+
+    @Test
+    fun keepOfflineShowsWhatIsSavedAndNotThePress() {
+        val keep = isToggleable() and hasText(words(R.string.storage_keep_offline))
+        ui = null
+        repository()
+        compose.onNode(keep).assertDoesNotExist()
+        compose.runOnIdle { own = own.copy(canKeepOffline = true) }
+        compose.onNode(keep).assertIsOff().performClick()
+        compose.onNode(keep).assertIsOff()
+        assertAsked("offline true")
+        // while it is saved there is no switch to press again
+        compose.runOnIdle { storageActId = Sdk.SidecarStorageActOffline }
+        compose.onNode(keep).assertDoesNotExist()
+        compose.runOnIdle {
+            storageActId = ""
+            own = own.copy(keepsOffline = true)
+        }
+        compose.onNode(keep).assertIsOn().performClick()
+        assertAsked("offline true", "offline false")
     }
 
     @Test

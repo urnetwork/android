@@ -192,6 +192,7 @@ private fun KitColumnScope.export(ui: RestoreUi, form: RestoreForm, actions: Res
         return choose(KitWeight.Primary, form)
     }
     line("made") { stringResource(R.string.storage_restore_made, storageDay(export.timeMillis)) }
+    line("erased") { stringResource(R.string.storage_restore_erased) }
     group("size") {
         KitRow(
             title = stringResource(R.string.storage_move_size),
