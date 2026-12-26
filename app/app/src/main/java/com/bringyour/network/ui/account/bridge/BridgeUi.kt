@@ -53,6 +53,9 @@ internal data class BridgeUi(
     val rule: BridgeRuleUi?,
     val use: BridgeUseUi?,
     val change: BridgeChangeUi?,
+    // the page of a device or of everyone's endpoints is open: false again once that device is gone
+    val endpointsOpen: Boolean = false,
+    val endpointsDeviceKey: String = "",
 )
 
 @Immutable
@@ -191,6 +194,8 @@ internal fun bridgeController(controller: SidecarBridgeViewController) = object 
             endpointsEmpty = snapshot.endpointsEmpty,
             endpoints = snapshot.endpoints.toWindow(endpoints, KitNewest.First, snapshot.version),
             device = snapshot.device?.let(::bridgeDevice),
+            endpointsOpen = snapshot.endpointsOpen,
+            endpointsDeviceKey = snapshot.endpointsDeviceId,
             harnesses = snapshot.harnesses?.let { rows -> sdkValues(rows.len(), rows::get, ::bridgeHarness) }.orEmpty(),
             enclave = snapshot.enclave?.let(::bridgeEnclave),
             newEnclave = snapshot.newEnclave?.let(::bridgeNewEnclave),

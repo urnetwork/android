@@ -1467,6 +1467,11 @@
     <string name="bridge_device_suspended">Device suspended</string>
     <string name="bridge_enclave">Enclave</string>
     <string name="bridge_enclave_balance">With another enclave, your balance wouldn’t last a day. Add credit, or choose a smaller machine.</string>
+    <string name="bridge_enclave_delete">Delete</string>
+    <string name="bridge_enclave_delete_body">Its name and settings are deleted. This can’t be undone.</string>
+    <string name="bridge_enclave_delete_body_work">Its machine, name and settings are deleted, and work that your agents haven’t pushed to a repository is lost. This can’t be undone.</string>
+    <string name="bridge_enclave_delete_title">Delete this enclave?</string>
+    <string name="bridge_enclave_delete_waits">It’s deleted once you approve the request.</string>
     <string name="bridge_enclave_disclosure">What the seller says about your data changed. Read it before you create the enclave.</string>
     <string name="bridge_enclave_failed">Failed</string>
     <string name="bridge_enclave_month">%1$s is set aside for the month</string>

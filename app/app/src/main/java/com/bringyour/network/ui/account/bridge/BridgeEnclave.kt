@@ -71,7 +71,7 @@ internal data class BridgeHarnessUi(
 @Immutable
 internal data class BridgeEnclaveUi(
     val id: String,
-    // what Stop names
+    // what Stop and Delete name
     val version: Long = 0,
     // an Sdk.SidecarBridgeEnclave*
     val stateId: String = "",
@@ -85,6 +85,11 @@ internal data class BridgeEnclaveUi(
     val canStop: Boolean = false,
     // an Sdk.SidecarBridgeStep*
     val stopStepId: String = "",
+    val canDelete: Boolean = false,
+    // the same, never together with [stopStepId]
+    val deleteStepId: String = "",
+    // its machine is there, or may be, and what is on it goes with it
+    val deleteLosesWork: Boolean = false,
 )
 
 /** New enclave: what one tap would make, where one tap is enough. */
@@ -116,7 +121,7 @@ internal fun bridgeHarness(row: SidecarBridgeHarness) = BridgeHarnessUi(
 
 internal fun bridgeEnclave(enclave: SidecarBridgeEnclave) = BridgeEnclaveUi(
     enclave.id, enclave.version, enclave.stateId, enclave.machine, enclave.sellerName, enclave.tierId, enclave.tierOff, enclave.holderId, enclave.hourNanoUsd,
-    enclave.canStop, enclave.stopStepId,
+    enclave.canStop, enclave.stopStepId, enclave.canDelete, enclave.deleteStepId, enclave.deleteLosesWork,
 )
 
 internal fun bridgeNewEnclave(new: SidecarBridgeNewEnclave) = BridgeNewEnclaveUi(
@@ -157,8 +162,11 @@ internal fun bridgeEnclaveState(stateId: String): Pair<String, KitDot>? = when (
 private fun hourPrice(nanoUsd: Long): String =
     stringResource(R.string.compute_tier_per_hour, kitMoney(nanoUsd, KitMoney.Exact, LocalConfiguration.current.locales[0]))
 
-/** The enclave on its device's page: how it stands with Stop, its machine, who sells it and what an hour costs. */
-internal fun KitColumnScope.enclave(title: String, enclave: BridgeEnclaveUi, onStop: () -> Unit) {
+/**
+ * The enclave on its device's page: how it stands with Stop, its machine, who sells it and what an hour costs, and
+ * Delete, which one that failed or was stopped has too.
+ */
+internal fun KitColumnScope.enclave(title: String, enclave: BridgeEnclaveUi, onStop: () -> Unit, onDelete: () -> Unit) {
     title(title, key = "enclave-title")
     group("enclave") {
         val state = bridgeEnclaveState(enclave.stateId)?.first ?: title
@@ -182,6 +190,24 @@ internal fun KitColumnScope.enclave(title: String, enclave: BridgeEnclaveUi, onS
                 if (enclave.hourNanoUsd == 0L) null else KitFact(stringResource(R.string.compute_launch_price), hourPrice(enclave.hourNanoUsd)),
             ),
         )
+        val deleting = enclave.deleteStepId == Sdk.SidecarBridgeStepWorking
+        val failed = enclave.deleteStepId == Sdk.SidecarBridgeStepFailed
+        if (enclave.canDelete || deleting || failed) {
+            val delete = stringResource(R.string.bridge_enclave_delete)
+            KitRow(
+                title = delete,
+                // the person's approval comes as a request of its own, on any of their devices
+                supporting = when {
+                    deleting -> stringResource(R.string.bridge_enclave_delete_waits)
+                    failed -> stringResource(R.string.compute_launch_failed)
+                    else -> null
+                },
+                end = if (deleting) KitEnd.Busy(delete) else KitEnd.None,
+                enabled = deleting || enclave.canDelete,
+                danger = true,
+                onClick = if (deleting) null else onDelete,
+            )
+        }
     }
     if (enclave.holderId == CATHEDRAL) block("holder") { KitNote(stringResource(R.string.compute_holder_cathedral)) }
 }
@@ -194,6 +220,18 @@ internal fun BridgeStopEnclave(enclave: BridgeEnclaveUi?, onConfirm: () -> Unit,
         title = stringResource(R.string.bridge_enclave_stop_title),
         body = stringResource(R.string.bridge_enclave_stop_body),
         confirm = KitAction(stringResource(R.string.bridge_enclave_stop), danger = true, onClick = onConfirm),
+        onDismiss = onCancel,
+    )
+}
+
+/** Its machine is gone for good, and what is on it, or only a name and settings: it is asked first, in the words of the one. */
+@Composable
+internal fun BridgeDeleteEnclave(enclave: BridgeEnclaveUi?, onConfirm: () -> Unit, onCancel: () -> Unit) {
+    if (enclave?.deleteStepId != Sdk.SidecarBridgeStepConfirm) return
+    KitConfirm(
+        title = stringResource(R.string.bridge_enclave_delete_title),
+        body = stringResource(if (enclave.deleteLosesWork) R.string.bridge_enclave_delete_body_work else R.string.bridge_enclave_delete_body),
+        confirm = KitAction(stringResource(R.string.bridge_enclave_delete), danger = true, onClick = onConfirm),
         onDismiss = onCancel,
     )
 }

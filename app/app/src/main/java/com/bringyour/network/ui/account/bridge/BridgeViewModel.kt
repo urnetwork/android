@@ -72,9 +72,19 @@ internal class BridgeViewModel @Inject constructor(
         if (1 < places.size && bridge.holder != null && bridge.holder !== placesHolder) leaveTo(1)
     }
 
-    fun openDevice(deviceId: String) = openEndpoints { bridge.controller?.openDevice(deviceId) }
+    fun openDevice(deviceId: String) {
+        openEndpoints { bridge.controller?.openDevice(deviceId) }
+        devicePage.open(deviceId)
+    }
 
     fun openEveryone() = openEndpoints { bridge.controller?.openEndpoints("") }
+
+    private val devicePage = BridgeDevicePage()
+
+    /** Goes back to the devices once the one whose page is open is gone, as an enclave that was deleted. */
+    fun endpointsRead(open: Boolean, deviceKey: String) {
+        if (devicePage.isGone(open, deviceKey)) leaveTo(1)
+    }
 
     /** The links to files of this device. */
     fun openFiles() {
@@ -141,7 +151,10 @@ internal class BridgeViewModel @Inject constructor(
                     names = null
                 }
                 BridgePlace.Entry -> bridge.controller?.closeEntry()
-                BridgePlace.Endpoints -> bridge.controller?.closeEndpoints()
+                BridgePlace.Endpoints -> {
+                    devicePage.close()
+                    bridge.controller?.closeEndpoints()
+                }
                 BridgePlace.Devices, BridgePlace.Files -> Unit
             }
         }
@@ -151,5 +164,29 @@ internal class BridgeViewModel @Inject constructor(
     override fun onCleared() {
         signIn?.close()
         names?.close()
+    }
+}
+
+/**
+ * The device whose page the person opened. The controller closes the page by itself once the device is gone; before it
+ * has shown the device, that nothing is open says nothing of it.
+ */
+internal class BridgeDevicePage {
+    private var key = ""
+    private var shown = false
+
+    fun open(deviceKey: String) {
+        key = deviceKey
+        shown = false
+    }
+
+    fun close() = open("")
+
+    /** What the controller answers next: whether its page is [open], and of which device. */
+    fun isGone(open: Boolean, deviceKey: String): Boolean {
+        if (key.isEmpty()) return false
+        // from then on it may go by another key: a device that is found to be an enclave goes by the enclave's
+        if (open && deviceKey == key) shown = true
+        return shown && !open
     }
 }
