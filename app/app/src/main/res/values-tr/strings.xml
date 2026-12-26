@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">O zamana kadar VPN ve hesabınız her zamanki gibi çalışır. Burner, Bot ve Depolama, 12 kelimenizi yeniden girdiğinizde açılır.</string>
     <string name="storage_restore_members_app">Bu dışa aktarımda başka üyeler var. Birinden uygulamayı açıp bu cihazı onaylamasını isteyin.</string>
     <string name="storage_restore_needs_you">Dışa aktarımdan geri yükleme sizi bekliyor.</string>
-    <string name="storage_restore_new_code">Depolamanız geri geldi ve bir adım kaldı. Bu dışa aktarımda, 12 kelimenizle bir cihazı içeri almak için açık bir istek var. Onu kapatmak için yeni bir kod oluşturun.</string>
     <string name="storage_restore_no_room_app">Bu cihazda bu dışa aktarım için yer yok. Biraz yer açıp yeniden deneyin.</string>
     <string name="storage_restore_no_words">Bu dışa aktarım yapıldığında henüz 12 kelimeniz yoktu, bu yüzden kelimeler onu açamaz. Yalnızca içindeki bir cihaz açabilir.</string>
     <string name="storage_restore_none_left">Başka cihazım kalmadı. Bunlar erişimlerini kaybeder.</string>

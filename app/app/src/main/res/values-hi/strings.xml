@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">तब तक VPN और आपका खाता हमेशा की तरह चलते हैं। Burner, Bot और स्टोरेज तब खुलेंगे, जब आप अपने 12 शब्द फिर से डाल देंगे।</string>
     <string name="storage_restore_members_app">इस एक्सपोर्ट में दूसरे सदस्य भी हैं। उनमें से किसी से ऐप खोलकर इस डिवाइस को मंज़ूरी देने को कहें।</string>
     <string name="storage_restore_needs_you">एक्सपोर्ट से वापस लाने में आपका इंतज़ार है।</string>
-    <string name="storage_restore_new_code">आपका स्टोरेज वापस आ गया, और एक कदम बाकी है। इस एक्सपोर्ट में आपके 12 शब्दों से किसी डिवाइस को अंदर आने देने का एक खुला अनुरोध है। उसे बंद करने के लिए नया कोड बनाएँ।</string>
     <string name="storage_restore_no_room_app">इस डिवाइस पर इस एक्सपोर्ट के लिए जगह नहीं है। कुछ जगह खाली करें और फिर से कोशिश करें।</string>
     <string name="storage_restore_no_words">जब यह एक्सपोर्ट बना, तब आपके पास 12 शब्द नहीं थे, इसलिए वे इसे नहीं खोल सकते। सिर्फ़ इसमें मौजूद कोई डिवाइस खोल सकता है।</string>
     <string name="storage_restore_none_left">मेरे पास कोई दूसरा डिवाइस नहीं बचा। इनकी पहुँच ख़त्म हो जाएगी।</string>

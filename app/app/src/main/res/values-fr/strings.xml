@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">D’ici là, le VPN et votre compte fonctionnent comme d’habitude. Burner, Bot et le stockage s’ouvrent une fois vos 12 mots saisis de nouveau.</string>
     <string name="storage_restore_members_app">Cette exportation compte d’autres membres. Demandez à l’un d’eux d’ouvrir l’app et d’admettre cet appareil.</string>
     <string name="storage_restore_needs_you">La restauration depuis une exportation vous attend.</string>
-    <string name="storage_restore_new_code">Votre stockage est de retour, et il reste une étape. Cette exportation contient une demande ouverte pour admettre un appareil avec vos 12 mots. Créez un nouveau code pour la fermer.</string>
     <string name="storage_restore_no_room_app">Cet appareil n’a pas assez de place pour cette exportation. Libérez de l’espace et réessayez.</string>
     <string name="storage_restore_no_words">Lors de cette exportation, vous n’aviez pas encore de 12 mots : ils ne l’ouvrent donc pas. Seul un appareil qui y figure le peut.</string>
     <string name="storage_restore_none_left">Je n’ai plus d’autre appareil. Ceux-ci perdent leur accès.</string>

@@ -607,6 +607,7 @@
     <string name="approval_note_runs_unwatched">Nobody watches these runs. Your plan’s terms apply, and following them is up to you.</string>
     <string name="approval_note_support_files">The files in this message can’t be shown here.</string>
     <string name="approval_note_support_readers">URnetwork’s support, and the companies its disclosure names, will read this message.</string>
+    <string name="approval_note_support_readers_own">A person on URnetwork’s support team and an AI agent on our own machines will read this message.</string>
     <string name="approval_note_support_readers_person">A person on URnetwork’s support team will read this message.</string>
     <string name="approval_note_support_readers_triage">A person on URnetwork’s support team, the AI agent and its model’s provider will read this message.</string>
     <string name="approval_old_devices">Devices to remove</string>
@@ -686,6 +687,7 @@
     <string name="approval_word_push_asks">Each push still asks you</string>
     <string name="approval_word_question">Question</string>
     <string name="approval_word_reaches_people">It reaches other people</string>
+    <string name="approval_word_read_by_own">A person at URnetwork, and an AI agent on our own machines</string>
     <string name="approval_word_read_by_person">A person at URnetwork</string>
     <string name="approval_word_read_by_triage">A person at URnetwork, and an AI model that sorts messages</string>
     <string name="approval_word_read_outside">The agent read content from outside</string>
@@ -2290,6 +2292,8 @@
     <string name="compute_auto_renew_turn_on">Turn on</string>
     <string name="compute_balance_as_of">Balance as of %1$s</string>
     <string name="compute_balance_unread">The balance couldn’t be read.</string>
+    <string name="compute_bar_label">Compute balance: %1$s used, %2$s set aside, %3$s available</string>
+    <string name="compute_bar_label_storage">Compute balance: %1$s of %2$s of included storage used. Then %3$s used, %4$s set aside, %5$s available</string>
     <string name="compute_breakdown_empty">Nothing to show.</string>
     <string name="compute_by_agent">By agent</string>
     <string name="compute_by_agent_month">Agents show their last 30 days only.</string>
@@ -2301,7 +2305,20 @@
     <string name="compute_checkout_threshold">Turn on auto-renew with this purchase</string>
     <string name="compute_cloud_checked">Your devices check everything it boots.</string>
     <string name="compute_cloud_partly_checked">Your devices check its chip’s report and its firmware. Google vouches for the rest of what it boots.</string>
+    <string name="compute_credit_adjustment">Added by support</string>
+    <string name="compute_credit_bought">Bought</string>
+    <string name="compute_credit_expired">%1$s expired</string>
+    <string name="compute_credit_left">%1$s left</string>
+    <string name="compute_credit_plan">Added by your plan</string>
+    <string name="compute_credit_promotion">Promotional credit</string>
+    <string name="compute_credit_refunded">%1$s refunded</string>
+    <string name="compute_credit_reversed">Removed: the payment was returned</string>
+    <string name="compute_credit_used">Used up</string>
+    <string name="compute_credits">Credits</string>
     <string name="compute_credits_lowered">This coin pays for at most %1$s at a time.</string>
+    <string name="compute_credits_none">No credits yet.</string>
+    <string name="compute_credits_not_allowed">Your role can’t see this team’s credits.</string>
+    <string name="compute_credits_unread">The credits couldn’t be read.</string>
     <string name="compute_for_enclaves">For enclaves</string>
     <string name="compute_for_models">For models</string>
     <string name="compute_for_named">For %1$s</string>
@@ -2434,8 +2451,11 @@
     <string name="compute_state_grace">The balance ran out: new model calls and searches are refused, and running enclaves wind down.</string>
     <string name="compute_state_low">The balance is low.</string>
     <string name="compute_state_suspended">Compute is suspended: remote models are refused and enclaves stopped until credit is added.</string>
+    <string name="compute_storage_first">This is used first. Your balance pays only for what’s stored above it.</string>
+    <string name="compute_storage_included">Included storage</string>
     <string name="compute_storage_move_files">These files are read-only. To move them to local storage islands, run %1$s on your computer.</string>
     <string name="compute_storage_reserve">Reserved for storage retention</string>
+    <string name="compute_storage_used_of">%1$s of %2$s</string>
     <string name="compute_takes_over_app_store">%1$s’s days until %2$s are added to this plan. After you buy, end its renewal in the App Store.</string>
     <string name="compute_takes_over_ended">%1$s’s days until %2$s are added to this plan.</string>
     <string name="compute_takes_over_google_play">%1$s in Google Play won’t renew, and its days until %2$s are added to this plan.</string>
@@ -2472,6 +2492,7 @@
     <string name="compute_tier_switch">Switching writes %1$s tokens for %2$s. Reading the current cache costs %3$s. Cached so far · %4$s</string>
     <string name="compute_tier_team">Team shares a balance for mail, search and storage beyond what’s included, and pays by usage.</string>
     <string name="compute_tier_why">Remote models and your mail enclave need compute.</string>
+    <string name="compute_used_since">Used since %1$s</string>
     <string name="compute_window_all">All time</string>
     <string name="compute_window_days">%1$s – %2$s, UTC days</string>
     <string name="compute_window_month">Last 30 days</string>
@@ -5466,7 +5487,7 @@
     <string name="storage_restore_meanwhile">Until then the VPN and your account work as always. Burner, Bot and Storage open once you’ve entered your 12 words again.</string>
     <string name="storage_restore_members_app">This export has other members. Ask one of them to open the app and let this device in.</string>
     <string name="storage_restore_needs_you">The restore from an export is waiting for you.</string>
-    <string name="storage_restore_new_code">Your storage is back, and one step is left. This export holds an open request to let in a device with your 12 words. Create a new code to close it.</string>
+    <string name="storage_restore_new_code">Your storage is back, and one step is left. This export held an open request to let in another device with your 12 words, so somebody else may know them. Create a new code.</string>
     <string name="storage_restore_no_room_app">This device has no room for this export. Free up some space and try again.</string>
     <string name="storage_restore_no_words">This export was made before you had 12 words, so they can’t open it. Only a device that is in it can.</string>
     <string name="storage_restore_none_left">I have no other device left. These lose their access.</string>

@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">それまでの間も、VPN とアカウントはいつもどおり使えます。Burner、Bot、ストレージは、12 個の単語をもう一度入力すると開きます。</string>
     <string name="storage_restore_members_app">この書き出しにはほかのメンバーがいます。そのうちの 1 人に、アプリを開いてこのデバイスを承認するよう頼んでください。</string>
     <string name="storage_restore_needs_you">書き出しからの復元が、あなたの操作を待っています。</string>
-    <string name="storage_restore_new_code">ストレージが戻りました。残りはあと 1 ステップです。この書き出しには、あなたの 12 個の単語でデバイスを参加させる未処理のリクエストが含まれています。それを閉じるには、新しいコードを作成してください。</string>
     <string name="storage_restore_no_room_app">このデバイスには、この書き出しのための空きがありません。空きを増やしてもう一度お試しください。</string>
     <string name="storage_restore_no_words">この書き出しの作成時には 12 個の単語がまだなかったため、単語では開けません。開けるのは、書き出しに含まれるデバイスだけです。</string>
     <string name="storage_restore_none_left">ほかのデバイスはもうありません。これらのデバイスはアクセスできなくなります。</string>

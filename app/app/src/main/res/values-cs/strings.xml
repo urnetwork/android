@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">Do té doby VPN a váš účet fungují jako vždy. Burner, Bot a Úložiště se otevřou, až svých 12 slov zadáte znovu.</string>
     <string name="storage_restore_members_app">V tomto exportu jsou další členové. Požádejte některého z nich, ať otevře aplikaci a schválí toto zařízení.</string>
     <string name="storage_restore_needs_you">Obnovení z exportu na vás čeká.</string>
-    <string name="storage_restore_new_code">Vaše úložiště je zpět a zbývá jeden krok. Tento export obsahuje otevřenou žádost o vpuštění zařízení pomocí vašich 12 slov. Vytvořte nový kód, aby se uzavřela.</string>
     <string name="storage_restore_no_room_app">Na tomto zařízení není pro tento export místo. Uvolněte místo a zkuste to znovu.</string>
     <string name="storage_restore_no_words">Když tento export vznikl, ještě jste neměli svých 12 slov, takže ho neotevřou. Dokáže to jen zařízení, které v něm je.</string>
     <string name="storage_restore_none_left">Žádné jiné zařízení už nemám. Tato zařízení ztratí přístup.</string>

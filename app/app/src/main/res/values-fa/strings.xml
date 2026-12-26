@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">تا آن زمان VPN و حساب شما مثل همیشه کار می‌کنند. Burner، Bot و فضای ذخیره‌سازی پس از وارد کردن دوبارهٔ 12 واژه‌تان باز می‌شوند.</string>
     <string name="storage_restore_members_app">این برون‌بری اعضای دیگری هم دارد. از یکی از آن‌ها بخواهید برنامه را باز کند و این دستگاه را بپذیرد.</string>
     <string name="storage_restore_needs_you">بازیابی از برون‌بری منتظر شماست.</string>
-    <string name="storage_restore_new_code">فضای ذخیره‌سازی شما برگشت و یک گام مانده است. در این برون‌بری درخواست بازی برای راه دادن یک دستگاه با 12 واژهٔ شما هست. برای بستن آن، کد تازه‌ای بسازید.</string>
     <string name="storage_restore_no_room_app">این دستگاه برای این برون‌بری جا ندارد. کمی جا باز کنید و دوباره تلاش کنید.</string>
     <string name="storage_restore_no_words">هنگام ساختن این برون‌بری هنوز 12 واژه نداشتید، پس نمی‌توانند بازش کنند. فقط دستگاهی که در آن است می‌تواند.</string>
     <string name="storage_restore_none_left">دستگاه دیگری برایم نمانده است. این دستگاه‌ها دسترسی‌شان را از دست می‌دهند.</string>

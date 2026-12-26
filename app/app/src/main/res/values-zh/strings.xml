@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">在此之前，VPN 和你的账户照常可用。再次输入你的 12 个词后，Burner、Bot 和存储才会打开。</string>
     <string name="storage_restore_members_app">此导出还有其他成员。请其中一位打开应用并准许此设备。</string>
     <string name="storage_restore_needs_you">从导出文件的恢复正在等你操作。</string>
-    <string name="storage_restore_new_code">你的存储已恢复，还剩一步。此导出中有一个未关闭的请求，要用你的 12 个词让一台设备加入。请创建新代码来关闭它。</string>
     <string name="storage_restore_no_room_app">此设备没有空间存放此导出。请腾出一些空间后重试。</string>
     <string name="storage_restore_no_words">创建此导出时你还没有 12 个词，因此它们无法打开它。只有其中列出的设备可以。</string>
     <string name="storage_restore_none_left">我没有其他设备了。这些设备将失去访问权限。</string>

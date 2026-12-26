@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">그때까지 VPN과 계정은 평소처럼 작동합니다. Burner, Bot, 저장 공간은 12개 단어를 다시 입력하면 열립니다.</string>
     <string name="storage_restore_members_app">이 내보내기에는 다른 구성원이 있습니다. 그중 한 명에게 앱을 열어 이 기기를 승인해 달라고 하세요.</string>
     <string name="storage_restore_needs_you">내보낸 파일에서 하는 복원이 입력을 기다리고 있습니다.</string>
-    <string name="storage_restore_new_code">저장 공간이 돌아왔고 한 단계가 남았습니다. 이 내보내기에는 내 12개 단어로 기기를 들이려는 열린 요청이 있습니다. 그 요청을 닫으려면 새 코드를 만드세요.</string>
     <string name="storage_restore_no_room_app">이 기기에는 이 내보내기를 위한 공간이 없습니다. 공간을 확보하고 다시 시도하세요.</string>
     <string name="storage_restore_no_words">이 내보내기를 만들 때는 아직 12개 단어가 없었기 때문에 단어로 열 수 없습니다. 그 안에 있는 기기만 열 수 있습니다.</string>
     <string name="storage_restore_none_left">다른 기기가 남아 있지 않습니다. 이 기기들은 접근 권한을 잃습니다.</string>

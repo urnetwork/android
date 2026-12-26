@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">Tot dan werken de VPN en je account zoals altijd. Burner, Bot en Opslag gaan open zodra je je 12 woorden opnieuw hebt ingevoerd.</string>
     <string name="storage_restore_members_app">Deze export heeft andere leden. Vraag een van hen de app te openen en dit apparaat toe te laten.</string>
     <string name="storage_restore_needs_you">Het herstel vanuit een export wacht op je.</string>
-    <string name="storage_restore_new_code">Je opslag is terug en er is nog één stap. Deze export bevat een open verzoek om met je 12 woorden een apparaat toe te laten. Maak een nieuwe code om dat verzoek te sluiten.</string>
     <string name="storage_restore_no_room_app">Dit apparaat heeft geen ruimte voor deze export. Maak wat ruimte vrij en probeer het opnieuw.</string>
     <string name="storage_restore_no_words">Toen deze export werd gemaakt, had je nog geen 12 woorden, dus ze openen hem niet. Dat kan alleen een apparaat dat erin staat.</string>
     <string name="storage_restore_none_left">Ik heb geen ander apparaat meer. Deze verliezen hun toegang.</string>

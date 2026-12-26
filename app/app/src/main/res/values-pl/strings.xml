@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">Do tego czasu VPN i Twoje konto działają jak zawsze. Burner, Bot i Pamięć otworzą się, gdy ponownie wpiszesz swoje 12 słów.</string>
     <string name="storage_restore_members_app">Ten eksport ma innych członków. Poproś jednego z nich, aby otworzył aplikację i zatwierdził to urządzenie.</string>
     <string name="storage_restore_needs_you">Przywracanie z eksportu czeka na Ciebie.</string>
-    <string name="storage_restore_new_code">Twoja pamięć wróciła i został jeden krok. Ten eksport zawiera otwartą prośbę o wpuszczenie urządzenia za pomocą Twoich 12 słów. Utwórz nowy kod, aby ją zamknąć.</string>
     <string name="storage_restore_no_room_app">Na tym urządzeniu nie ma miejsca na ten eksport. Zwolnij trochę miejsca i spróbuj ponownie.</string>
     <string name="storage_restore_no_words">Gdy powstawał ten eksport, nie było jeszcze Twoich 12 słów, więc go nie otworzą. Może to zrobić tylko urządzenie, które w nim jest.</string>
     <string name="storage_restore_none_left">Nie mam już żadnego innego urządzenia. Te tracą dostęp.</string>

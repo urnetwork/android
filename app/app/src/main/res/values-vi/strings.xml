@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">Cho đến lúc đó, VPN và tài khoản của bạn vẫn hoạt động như bình thường. Burner, Bot và Lưu trữ sẽ mở khi bạn đã nhập lại 12 từ của mình.</string>
     <string name="storage_restore_members_app">Bản xuất này có các thành viên khác. Hãy nhờ một người trong số họ mở ứng dụng và phê duyệt thiết bị này.</string>
     <string name="storage_restore_needs_you">Việc khôi phục từ bản xuất đang chờ bạn.</string>
-    <string name="storage_restore_new_code">Bộ nhớ lưu trữ của bạn đã trở lại, và còn một bước nữa. Bản xuất này có một yêu cầu đang mở để cho một thiết bị vào bằng 12 từ của bạn. Hãy tạo mã mới để đóng yêu cầu đó.</string>
     <string name="storage_restore_no_room_app">Thiết bị này không đủ chỗ cho bản xuất này. Hãy giải phóng bớt dung lượng rồi thử lại.</string>
     <string name="storage_restore_no_words">Khi tạo bản xuất này bạn chưa có 12 từ, nên chúng không mở được nó. Chỉ thiết bị có trong bản xuất mới mở được.</string>
     <string name="storage_restore_none_left">Tôi không còn thiết bị nào khác. Các thiết bị này sẽ mất quyền truy cập.</string>

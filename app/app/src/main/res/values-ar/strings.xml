@@ -5442,7 +5442,6 @@
     <string name="storage_restore_meanwhile">حتى ذلك الحين يعمل VPN وحسابك كالمعتاد. ويُفتح Burner وBot والتخزين بعد أن تُدخل كلماتك الـ 12 مرة أخرى.</string>
     <string name="storage_restore_members_app">في هذه النسخة أعضاء آخرون. اطلب من أحدهم فتح التطبيق وقبول هذا الجهاز.</string>
     <string name="storage_restore_needs_you">الاستعادة من نسخة مصدّرة في انتظارك.</string>
-    <string name="storage_restore_new_code">عاد تخزينك، وبقيت خطوة واحدة. تحتوي هذه النسخة على طلب مفتوح للسماح لجهاز بالدخول بكلماتك الـ 12. أنشئ رمزًا جديدًا لإغلاقه.</string>
     <string name="storage_restore_no_room_app">لا مساحة على هذا الجهاز لهذه النسخة. وفّر بعض المساحة وحاول مرة أخرى.</string>
     <string name="storage_restore_no_words">أُنشئت هذه النسخة قبل أن تكون لديك 12 كلمة، لذلك لا تفتحها. لا يفتحها إلا جهاز مذكور فيها.</string>
     <string name="storage_restore_none_left">لم يبقَ لدي أي جهاز آخر. ستفقد هذه الأجهزة وصولها.</string>
