@@ -345,14 +345,44 @@ class DeviceManager @Inject constructor(
             }
         }
 
-    var performanceProfile: PerformanceProfile?
+    val performanceProfile: PerformanceProfile?
         get() = device?.performanceProfile ?: asyncLocalState?.localState?.performanceProfile
-        set(it) = synchronized(deviceLock) {
-            // always both: the sdk leaves its saved record, and its device, as
-            // they are when the profile equals the one they have
-            asyncLocalState?.localState?.performanceProfile = it
-            writableDeviceLocked()?.performanceProfile = it
+
+    /**
+     * Saves the connect drawer's options with the advanced provider settings,
+     * a profile the sdk builds and saves in one step
+     * (LocalState.SaveConnectOptionsPerformanceProfile), and has the device
+     * apply what is saved. Always both: the sdk leaves its saved record, and
+     * its device, as they are when nothing changed.
+     */
+    fun saveConnectOptions(windowType: String, fixedIp: Boolean, allowDirect: Boolean) = synchronized(deviceLock) {
+        val localState = asyncLocalState?.localState ?: return@synchronized
+        saveConnectOptionsLocked(localState, writableDeviceLocked(), windowType, fixedIp, allowDirect)
+    }
+
+    // The device shares the local state and saves what is set on it, so it
+    // applies the saved profile and is not given the built one: a change of the
+    // advanced provider settings made meanwhile is never saved over. A device
+    // without auto save has no store to load from and takes the built one.
+    private fun saveConnectOptionsLocked(
+        localState: LocalState,
+        device: DeviceLocal?,
+        windowType: String,
+        fixedIp: Boolean,
+        allowDirect: Boolean,
+    ) {
+        val saved = runCatching {
+            localState.saveConnectOptionsPerformanceProfile(windowType, fixedIp, allowDirect)
+        }.onFailure {
+            Log.e(TAG, "could not save the connect options", it)
+        }.getOrNull() ?: return
+        if (device != null) {
+            runCatching { device.loadPerformanceProfile() }.onFailure {
+                Log.w(TAG, "the device applies the connect options as built", it)
+                device.performanceProfile = saved
+            }
         }
+    }
 
     /**
      * The effective dns resolver settings: the live device's, else the
@@ -698,12 +728,13 @@ class DeviceManager @Inject constructor(
                             // the saved options with the advanced provider settings,
                             // which are their own record; read under the lock, as the
                             // rules and the resolver settings below are
-                            newDevice.performanceProfile = localState.performanceProfile?.let { saved ->
-                                localState.buildPerformanceProfile(
+                            localState.performanceProfile?.let { saved ->
+                                saveConnectOptionsLocked(
+                                    localState,
+                                    newDevice,
                                     saved.windowType,
                                     Sdk.isFixedIpPerformanceProfile(saved),
                                     saved.allowDirect,
-                                    saved.postQuantumEncryption,
                                 )
                             }
                             newDevice.blockerEnabled = localState.blockerEnabled
@@ -803,7 +834,9 @@ class DeviceManager @Inject constructor(
     }
 
     // the device's changes, saved to the local state: each subscription goes
-    // to [localStateChangeSubs], closed with the device
+    // to [localStateChangeSubs], closed with the device. The performance
+    // profile is not one of them: it is saved before the device has it
+    // ([saveConnectOptions])
     private fun addLocalStateChangeSubscriptionsLocked(
         localState: LocalState,
         device: DeviceLocal,
@@ -844,11 +877,6 @@ class DeviceManager @Inject constructor(
                 runCatching {
                     localState.provideControlMode = provideControlMode
                 }
-            }
-        })
-        localStateChangeSubs.add(device.addPerformanceProfileChangeListener { performanceProfile ->
-            runCatching {
-                localState.performanceProfile = performanceProfile
             }
         })
         localStateChangeSubs.add(device.addRouteLocalChangeListener { routeLocal ->

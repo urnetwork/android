@@ -232,6 +232,10 @@ class AdvancedSettingsViewModel @Inject constructor(
         controller?.setFixedIpBackup(location)
     }
 
+    fun setPostQuantumEncryption(postQuantumEncryption: Boolean) {
+        controller?.setPostQuantumEncryption(postQuantumEncryption)
+    }
+
     fun resetToDefaults() {
         controller?.resetToDefaults()
     }
