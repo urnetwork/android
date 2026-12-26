@@ -183,8 +183,8 @@ func advancedContainsInOrder(t *testing.T, what string, source string, lines ...
 	}
 }
 
-// The row is the last of the drawer's provider controls, after the post
-// quantum switch, in both of the drawer's arrangements.
+// The row is the last of the drawer's provider controls, after strong
+// anonymization, in both of the drawer's arrangements.
 func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
 	options := advancedFunction(t, actions, "internal fun ConnectOptions(")
@@ -193,8 +193,6 @@ func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 		"SingleChoiceSegmentedButtonRow(",
 		"R.string.fixed_ip",
 		"R.string.strong_anonymization",
-		"R.string.post_quantum_encryption",
-		"checked = postQuantumEncryption,",
 		"advanced()",
 	)
 	screen := advancedKotlin(t, "ui/connect/ConnectScreen.kt")
@@ -250,6 +248,7 @@ func TestAdvancedRowChips(t *testing.T) {
 		"Sdk.AdvancedSummaryKindCarrier -> stringResource(id = R.string.advanced_chip_carrier, chip.carrierName)",
 		"pluralStringResource(id = R.plurals.advanced_chip_excluded_locations, count = chip.count, chip.count)",
 		"Sdk.AdvancedSummaryKindFixedIpBackup -> stringResource(id = R.string.advanced_fixed_ip_backup)",
+		"Sdk.AdvancedSummaryKindPostQuantumOff -> stringResource(id = R.string.advanced_chip_post_quantum_off)",
 		"else -> null",
 	} {
 		if !strings.Contains(chip, line) {
@@ -476,18 +475,19 @@ func TestAdvancedFixedIpBackup(t *testing.T) {
 func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
 	actions := map[string]string{
-		"fun stepMinProviders(step: Int)":                        "controller?.stepMinProviders(step.toLong())",
-		"fun stepMaxProviders(step: Int)":                        "controller?.stepMaxProviders(step.toLong())",
-		"fun setResidentialOnly(residentialOnly: Boolean)":       "controller?.setResidentialOnly(residentialOnly)",
-		"fun setUniqueIp(uniqueIp: Boolean)":                     "controller?.setUniqueIp(uniqueIp)",
-		"fun setCarrier(carrierId: String, carrierName: String)": "controller?.setCarrier(carrierId, carrierName)",
-		"fun setFixedIpBackup(location: ConnectLocation?)":       "controller?.setFixedIpBackup(location)",
-		"fun resetToDefaults()":                                  "controller?.resetToDefaults()",
-		"fun reloadCarriers()":                                   "controller?.reloadCarriers()",
-		"fun testConnectedProviders()":                           "controller?.testConnectedProviders()",
-		"fun stopTest()":                                         "controller?.stopTest()",
-		"fun removeSlowProviders()":                              "controller?.removeSlowProviders()",
-		"fun removeProvider(clientId: String)":                   "controller?.removeProvider(clientId)",
+		"fun stepMinProviders(step: Int)":                              "controller?.stepMinProviders(step.toLong())",
+		"fun stepMaxProviders(step: Int)":                              "controller?.stepMaxProviders(step.toLong())",
+		"fun setResidentialOnly(residentialOnly: Boolean)":             "controller?.setResidentialOnly(residentialOnly)",
+		"fun setUniqueIp(uniqueIp: Boolean)":                           "controller?.setUniqueIp(uniqueIp)",
+		"fun setCarrier(carrierId: String, carrierName: String)":       "controller?.setCarrier(carrierId, carrierName)",
+		"fun setFixedIpBackup(location: ConnectLocation?)":             "controller?.setFixedIpBackup(location)",
+		"fun setPostQuantumEncryption(postQuantumEncryption: Boolean)": "controller?.setPostQuantumEncryption(postQuantumEncryption)",
+		"fun resetToDefaults()":                                        "controller?.resetToDefaults()",
+		"fun reloadCarriers()":                                         "controller?.reloadCarriers()",
+		"fun testConnectedProviders()":                                 "controller?.testConnectedProviders()",
+		"fun stopTest()":                                               "controller?.stopTest()",
+		"fun removeSlowProviders()":                                    "controller?.removeSlowProviders()",
+		"fun removeProvider(clientId: String)":                         "controller?.removeProvider(clientId)",
 	}
 	for declaration, call := range actions {
 		body := advancedFunction(t, model, declaration)
@@ -525,6 +525,56 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	}
 }
 
+// Post quantum encryption is the editor's last row, a switch alone in its card
+// wherever the panel has it, and no longer one of the drawer's. The notice's
+// Turn off post-quantum writes the same setting, and the page keeps no state of
+// it: the change reaches the profile through the advanced settings' listener.
+func TestAdvancedPostQuantumIsTheEditorsSwitch(t *testing.T) {
+	sheet := advancedFunction(t, advancedKotlin(t, "ui/connect/AdvancedSettings.kt"), "fun AdvancedSettingsSheet(")
+	advancedContainsInOrder(t, "the editor", sheet,
+		"R.string.advanced_fixed_ip_backup",
+		"if (snapshot.postQuantumEncryptionAvailable) {",
+		"AdvancedSection {",
+		"title = stringResource(id = R.string.post_quantum_encryption),",
+		"checked = snapshot.postQuantumEncryption,",
+		"toggle = { viewModel.setPostQuantumEncryption(!snapshot.postQuantumEncryption) },",
+		"viewModel.resetToDefaults()",
+	)
+	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
+	for _, line := range []string{
+		"postQuantumEncryption = snapshot.postQuantumEncryption,",
+		"postQuantumEncryptionAvailable = snapshot.postQuantumEncryptionAvailable,",
+	} {
+		if !strings.Contains(reading, line) {
+			t.Errorf("the panel's reading lost %q", line)
+		}
+	}
+
+	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
+	if strings.Contains(actions, "R.string.post_quantum_encryption") || advancedHasName(actions, "togglePostQuantumEncryption") {
+		t.Error("the drawer still draws the post quantum switch")
+	}
+	model := advancedKotlin(t, "ui/connect/ConnectViewModel.kt")
+	for _, gone := range []string{"togglePostQuantumEncryption", "postQuantumEncryption"} {
+		if advancedHasName(model, gone) {
+			t.Errorf("ConnectViewModel keeps its own %s", gone)
+		}
+	}
+	start := strings.Index(model, "val turnOffPostQuantum: () -> Unit = {")
+	if start < 0 {
+		t.Fatal("ConnectViewModel has no turnOffPostQuantum")
+	}
+	turnOff := model[start:]
+	turnOff = turnOff[:advancedBlockEnd(t, turnOff, 0)+1]
+	if !strings.Contains(turnOff, "localState.setPostQuantumEncryption(false)") {
+		t.Errorf("turnOffPostQuantum is not the sdk's setting: %s", turnOff)
+	}
+	screen := advancedKotlin(t, "ui/connect/ConnectScreen.kt")
+	if got := strings.Count(screen, "turnOffPostQuantum = connectViewModel.turnOffPostQuantum,"); got != 2 {
+		t.Errorf("the notice's Turn off post-quantum is wired %d times, want 2", got)
+	}
+}
+
 // The connection's profile is the sdk's: built from the drawer's options and
 // the advanced provider settings, and again on every change of them; Fixed
 // IP's switch reads the sdk's answer.
@@ -533,12 +583,7 @@ func TestAdvancedProfileIsTheSdks(t *testing.T) {
 	update := model[strings.Index(model, "val updatePerformanceProfile: () -> Unit = {"):]
 	update = update[:advancedBlockEnd(t, update, 0)+1]
 	advancedContainsInOrder(t, "updatePerformanceProfile", update,
-		"deviceManager.asyncLocalState?.localState?.let { localState ->",
-		"deviceManager.performanceProfile = localState.buildPerformanceProfile(",
-		"selectedWindowType.sdkWindowType,",
-		"fixedIpSize,",
-		"allowDirect,",
-		"postQuantumEncryption,",
+		"deviceManager.saveConnectOptions(selectedWindowType.sdkWindowType, fixedIpSize, allowDirect)",
 	)
 	advancedContainsInOrder(t, "WindowType", model[strings.Index(model, "enum class WindowType("):],
 		"val sdkWindowType: String",
@@ -1059,7 +1104,8 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	allowed := map[string]bool{
 		"snapshot": true, "setCarriersWanted": true,
 		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true,
-		"setCarrier": true, "setFixedIpBackup": true, "resetToDefaults": true, "reloadCarriers": true,
+		"setCarrier": true, "setFixedIpBackup": true, "setPostQuantumEncryption": true,
+		"resetToDefaults": true, "reloadCarriers": true,
 		"testConnectedProviders": true, "stopTest": true, "removeSlowProviders": true, "removeProvider": true,
 	}
 	for _, m := range regexp.MustCompile(`viewModel(?:\.|::)(\w+)`).FindAllStringSubmatch(sheet, -1) {

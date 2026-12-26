@@ -148,8 +148,6 @@ internal fun ConnectActions(
     setSelectedWindowType: (WindowType) -> Unit,
     allowDirect: Boolean,
     toggleAllowDirect: () -> Unit,
-    postQuantumEncryption: Boolean,
-    togglePostQuantumEncryption: () -> Unit,
     throughputViewModel: ThroughputViewModel,
     blockActionsViewModel: BlockActionsViewModel,
     dnsSettingsViewModel: DnsSettingsViewModel,
@@ -356,8 +354,6 @@ internal fun ConnectActions(
                 setSelectedWindowType = setSelectedWindowType,
                 allowDirect = allowDirect,
                 toggleAllowDirect = toggleAllowDirect,
-                postQuantumEncryption = postQuantumEncryption,
-                togglePostQuantumEncryption = togglePostQuantumEncryption,
                 advanced = {
                     AdvancedSettingsRow(
                         navController = navController,
@@ -794,9 +790,8 @@ internal fun DeviceDiscoverableLine(
 }
 
 /**
- * The connection options: the window type, Fixed IP, strong anonymization
- * and post quantum encryption, then [advanced]: the Advanced row
- * (AdvancedSettingsRow) under them.
+ * The connection options: the window type, Fixed IP and strong anonymization,
+ * then [advanced]: the Advanced row (AdvancedSettingsRow) under them.
  */
 @Composable
 internal fun ConnectOptions(
@@ -806,8 +801,6 @@ internal fun ConnectOptions(
     setSelectedWindowType: (WindowType) -> Unit,
     allowDirect: Boolean,
     toggleAllowDirect: () -> Unit,
-    postQuantumEncryption: Boolean,
-    togglePostQuantumEncryption: () -> Unit,
     advanced: @Composable () -> Unit = {},
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -902,34 +895,6 @@ internal fun ConnectOptions(
                 checked = !allowDirect,
                 toggle = {
                     toggleAllowDirect()
-                },
-            )
-        }
-
-        // no spacer: the two switches' 48 dp touch targets space these rows
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                stringResource(id = R.string.post_quantum_encryption),
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextPrimary
-            )
-
-            /**
-             * Post quantum encryption
-             * Opportunistic e2e: providers without support fall back to
-             * plaintext at this layer
-             */
-
-            URSwitch(
-                checked = postQuantumEncryption,
-                toggle = {
-                    togglePostQuantumEncryption()
                 },
             )
         }

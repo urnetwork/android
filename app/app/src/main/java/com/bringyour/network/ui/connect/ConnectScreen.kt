@@ -484,7 +484,7 @@ fun ConnectScreen(
                 locationName = connectViewModel.postQuantumUnavailableLocationName,
                 connectStatus = displayConnectStatus,
                 pickAnotherLocation = { presentSelectProvider(true) },
-                turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                turnOffPostQuantum = connectViewModel.turnOffPostQuantum,
             )
             // connected, the window status says the device clock is wrong: how
             // far, and to set the date and time automatically (sdk
@@ -568,8 +568,6 @@ fun ConnectScreen(
                 setSelectedWindowType = connectViewModel.setSelectedWindowType,
                 allowDirect = connectViewModel.allowDirect,
                 toggleAllowDirect = connectViewModel.toggleAllowDirect,
-                postQuantumEncryption = connectViewModel.postQuantumEncryption,
-                togglePostQuantumEncryption = connectViewModel.togglePostQuantumEncryption,
                 throughputViewModel = throughputViewModel,
                 blockActionsViewModel = blockActionsViewModel,
                 dnsSettingsViewModel = dnsSettingsViewModel,
@@ -579,7 +577,7 @@ fun ConnectScreen(
                     navController.navigate(Route.Referrals)
                 },
                 postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
-                turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                turnOffPostQuantum = connectViewModel.turnOffPostQuantum,
                 refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
                 openManageSubscription = openManageSubscription,
                 // a payment that did not go through, and another plan beside a crypto
@@ -780,8 +778,6 @@ fun ConnectScreen(
                                     setSelectedWindowType = connectViewModel.setSelectedWindowType,
                                     allowDirect = connectViewModel.allowDirect,
                                     toggleAllowDirect = connectViewModel.toggleAllowDirect,
-                                    postQuantumEncryption = connectViewModel.postQuantumEncryption,
-                                    togglePostQuantumEncryption = connectViewModel.togglePostQuantumEncryption,
                                     advanced = {
                                         AdvancedSettingsRow(
                                             navController = navController,

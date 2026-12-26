@@ -190,6 +190,7 @@ private fun advancedChipText(chip: AdvancedSummaryChip): String? = when (chip.ki
     Sdk.AdvancedSummaryKindExcludedLocations ->
         pluralStringResource(id = R.plurals.advanced_chip_excluded_locations, count = chip.count, chip.count)
     Sdk.AdvancedSummaryKindFixedIpBackup -> stringResource(id = R.string.advanced_fixed_ip_backup)
+    Sdk.AdvancedSummaryKindPostQuantumOff -> stringResource(id = R.string.advanced_chip_post_quantum_off)
     else -> null
 }
 
@@ -220,8 +221,9 @@ private fun AdvancedChip(text: String) {
 
 /**
  * The Advanced editor (design, AdvancedEditor.dc.html): providers, exit type
- * (Pro), speed check, mobile carrier, excluded locations and Fixed IP's
- * backup; Reset to defaults and Done. It draws the sdk's Advanced panel
+ * (Pro), speed check, mobile carrier, excluded locations, Fixed IP's backup
+ * and post quantum encryption; Reset to defaults and Done. It draws the sdk's
+ * Advanced panel
  * (AdvancedSettingsViewController, through AdvancedSettingsViewModel), which
  * the row holds open: every value, bound, list, state and greyed row is its
  * snapshot's, and every change is its action. Without Pro, turning on an exit
@@ -342,6 +344,16 @@ fun AdvancedSettingsSheet(
                         advancedRowReasonText(snapshot.fixedIpBackupReason)
                             ?: stringResource(id = R.string.advanced_fixed_ip_backup_note)
                     )
+                }
+                if (snapshot.postQuantumEncryptionAvailable) {
+                    // its switch alone, with no title
+                    AdvancedSection {
+                        AdvancedSwitchRow(
+                            title = stringResource(id = R.string.post_quantum_encryption),
+                            checked = snapshot.postQuantumEncryption,
+                            toggle = { viewModel.setPostQuantumEncryption(!snapshot.postQuantumEncryption) },
+                        )
+                    }
                 }
             }
         }
@@ -707,7 +719,7 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
 /** A card of the editor: its heading, a badge beside it, and its rows. */
 @Composable
 private fun AdvancedSection(
-    title: String,
+    title: String? = null,
     badge: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -718,17 +730,19 @@ private fun AdvancedSection(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                title,
-                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                color = TextSubtle,
-                modifier = Modifier.semantics { heading() },
-            )
-            badge?.invoke()
+        if (title != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                    color = TextSubtle,
+                    modifier = Modifier.semantics { heading() },
+                )
+                badge?.invoke()
+            }
         }
         content()
     }
@@ -802,9 +816,9 @@ private fun AdvancedStepperRow(
 @Composable
 private fun AdvancedSwitchRow(
     title: String,
-    note: String,
     checked: Boolean,
     toggle: () -> Unit,
+    note: String? = null,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -817,7 +831,9 @@ private fun AdvancedSwitchRow(
                 .padding(end = 6.dp)
         ) {
             Text(title, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
-            Text(note, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            if (note != null) {
+                Text(note, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
         }
         URSwitch(checked = checked, toggle = toggle)
     }
