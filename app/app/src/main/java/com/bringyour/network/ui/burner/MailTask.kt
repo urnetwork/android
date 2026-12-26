@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.burner
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
@@ -31,3 +32,7 @@ internal fun taskWords(task: MailTask, unknown: Int, refused: (errorId: String) 
     Sdk.SidecarMailTaskUnknown -> stringResource(unknown)
     else -> null
 }
+
+/** Why a change to mail that was asked for wasn't made. Whoever refused it isn't said: the id doesn't tell. */
+@StringRes
+internal fun mailChangeRefusal(errorId: String): Int = if (errorId == "MAIL_REFUSED") R.string.storage_act_refused else R.string.burner_unavailable

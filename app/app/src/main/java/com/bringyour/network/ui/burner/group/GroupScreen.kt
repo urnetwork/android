@@ -18,6 +18,7 @@ import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.category.Said
 import com.bringyour.network.ui.burner.count
 import com.bringyour.network.ui.burner.mail.MailRowItem
+import com.bringyour.network.ui.burner.mailChangeRefusal
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.burner.unreadText
 import com.bringyour.network.ui.kit.KitAction
@@ -173,7 +174,7 @@ internal fun GroupFrame(
         val heading = stringResource(R.string.burner_group_people_heading)
         val inbox = stringResource(R.string.burner_folder_inbox)
         val add = KitAction(stringResource(R.string.burner_group_add_people), enabled = ui?.canManage == true, onClick = actions::openAdd)
-        val said = ui?.let { taskWords(it.task, R.string.burner_group_write_unknown) { R.string.burner_unavailable } }
+        val said = ui?.let { taskWords(it.task, R.string.burner_group_write_unknown, ::mailChangeRefusal) }
         val personCount = count(ui?.personCount ?: 0)
         KitColumn {
             if (ui?.deleted == true) {

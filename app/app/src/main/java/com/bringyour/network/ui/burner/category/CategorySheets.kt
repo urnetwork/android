@@ -18,6 +18,7 @@ import com.bringyour.network.ui.burner.SecretField
 import com.bringyour.network.ui.burner.SecretKind
 import com.bringyour.network.ui.burner.SecretText
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.mailChangeRefusal
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -111,7 +112,7 @@ private fun ColumnScope.LoginFormFoot(form: LoginForm, actions: CategoryActions)
 private fun loginRefusal(errorId: String): Int = when (errorId) {
     Sdk.SidecarMailErrorLogin -> R.string.burner_category_login_unavailable
     Sdk.SidecarMailErrorNotConsented -> R.string.burner_logins_not_consented
-    else -> R.string.burner_unavailable
+    else -> mailChangeRefusal(errorId)
 }
 
 /** Rotate address (B13): what becomes of the old one, and after it which sites are to be told. */
@@ -151,7 +152,7 @@ private fun ColumnScope.AddressRotationFoot(label: String, rotation: AddressRota
         KitButton(KitAction(stringResource(R.string.done), onClick = actions::closeAddressRotation), KitWeight.Primary, fill = true)
         return
     }
-    Said(taskWords(rotation.task, R.string.burner_category_write_unknown) { R.string.burner_unavailable })
+    Said(taskWords(rotation.task, R.string.burner_category_write_unknown, ::mailChangeRefusal))
     KitButton(
         KitAction(stringResource(R.string.burner_category_rotate_address), danger = rotation.stopNow, enabled = rotation.canRotate) {
             actions.rotateAddress(label)
