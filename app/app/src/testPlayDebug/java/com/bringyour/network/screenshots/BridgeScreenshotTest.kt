@@ -1,15 +1,19 @@
 package com.bringyour.network.screenshots
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -160,6 +164,38 @@ class BridgeScreenshotTest : ScreenshotTest() {
             actions,
             onBack = {},
         )
+    }
+
+    // a port of the person's own computer, from its own page and from its computer's
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactPortThatCanHaveAPublicName() {
+        val opened = mutableListOf<String>()
+        val asks = object : BridgeActions {
+            override fun openNames(deviceId: String, port: Long?) {
+                opened += "$deviceId $port"
+            }
+        }
+        val web = entry("web", Sdk.SidecarBridgeSectionServices, "socket", 8080, "100.64.0.2:8080", "reachable").copy(canPublishName = true)
+        val computer = bridge().devices.rows[1].copy(publishNameId = Sdk.SidecarBridgePublishNameCan)
+        var ui by mutableStateOf(bridge().copy(device = computer, entry = web))
+        var ofPort by mutableStateOf(true)
+        capture("bridge-port-public-name-compact", Route.Bridge) {
+            if (ofPort) BridgeEntryFrame(ui, host, asks, onBack = {}) else BridgeEndpointsFrame(ui, host, asks, onBack = {})
+        }
+        val give = ApplicationProvider.getApplicationContext<Context>().getString(R.string.publish_name_give)
+        val names = ApplicationProvider.getApplicationContext<Context>().getString(R.string.publish_name_title)
+        compose.onNodeWithText(give).performClick()
+        ui = ui.copy(entry = web.copy(canPublishName = false))
+        compose.onNodeWithText(give).assertDoesNotExist()
+        ofPort = false
+        compose.onNodeWithText(names).performClick()
+        // an enclave says why not, and another person's device says nothing of it
+        ui = ui.copy(device = computer.copy(publishNameId = Sdk.SidecarBridgePublishNameEnclave))
+        compose.onNodeWithText(names, substring = true).assertIsNotEnabled()
+        ui = ui.copy(device = computer.copy(publishNameId = ""))
+        compose.onNodeWithText(names).assertDoesNotExist()
+        assertEquals(listOf("build 8080", "build null"), opened)
     }
 
     @Test
