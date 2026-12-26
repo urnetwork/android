@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Nhận đến %1$s</string>
     <string name="burner_all">Tất cả</string>
     <string name="burner_all_inboxes">Tất cả hộp thư</string>
+    <string name="burner_allow_domain">Cho phép gửi đến %1$s</string>
+    <string name="burner_allow_domain_body">Không xác thực được máy chủ thư của họ, nên một máy chủ biên đang hoạt động của URnetwork có thể đọc những gì bạn gửi đến đó. Điều này áp dụng cho mọi thư thiết bị này gửi đến %1$s cho đến khi hết hạn. Trong bao lâu?</string>
+    <string name="burner_allow_domain_write">Viết lại cho %1$s</string>
+    <string name="burner_allowed_domains">Tên miền được phép</string>
+    <string name="burner_allowed_domains_note">Thiết bị này gửi thư đến các tên miền này dù không xác thực được máy chủ thư của họ.</string>
+    <string name="burner_allowed_end">Ngừng cho phép</string>
+    <string name="burner_allowed_full">Thiết bị này không chứa thêm được tên miền được phép. Hãy ngừng cho phép một tên miền trước.</string>
+    <string name="burner_allowed_no_end">Được phép cho đến khi bạn kết thúc</string>
+    <string name="burner_allowed_until">Được phép đến %1$s</string>
     <string name="burner_approval_creates">Khi bạn phê duyệt, địa chỉ này sẽ được tạo.</string>
     <string name="burner_approval_sends">Khi bạn phê duyệt, thư này sẽ được gửi.</string>
     <string name="burner_archive">Lưu trữ</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Hiện không có thiết bị nào nhận thư của bạn. Người gửi được báo hãy thử lại sau và sau vài ngày được báo là gửi không thành công.</string>
     <string name="burner_mail_off_here_other_receives">Thư đang tắt trên thiết bị này. Một thiết bị khác trong mạng của bạn vẫn nhận thư.</string>
     <string name="burner_mail_pauses_locked">Thư tạm dừng khi ứng dụng bị khóa.</string>
+    <string name="burner_mail_receive_here">Nhận thư tại đây</string>
+    <string name="burner_mail_receive_here_ask">Một thiết bị khác trong mạng của bạn nhận thư của bạn và hiện không liên lạc được. Nếu thiết bị đó mất hẳn, từ giờ thiết bị này có thể nhận thư. Thư và địa chỉ trên thiết bị cũ sẽ không được chuyển sang.</string>
     <string name="burner_mail_starts_at">Thư đến từ %1$s. Cho đến lúc đó, người gửi sẽ thử lại.</string>
     <string name="burner_mail_tools">Công cụ email</string>
     <string name="burner_mail_tools_checking_access">Đang kiểm tra quyền truy cập công cụ email</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Cho lưu trữ</string>
     <string name="compute_for_web_search">Cho tìm kiếm web</string>
     <string name="compute_held">Giữ lại cho công việc đang chạy</string>
+    <string name="compute_hold">Điện toán đang tạm dừng với mạng này. Các máy tính đám mây của bạn đã bị dừng, và những gì đã đồng bộ vẫn còn. Hãy liên hệ bộ phận hỗ trợ.</string>
+    <string name="compute_hold_refused">Điện toán đang tạm dừng với mạng này. Hãy liên hệ bộ phận hỗ trợ.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork và Cathedral có thể chạy lệnh bên trong</string>
     <string name="compute_holder_claim">Theo người bán, máy đặt tại %1$s</string>
     <string name="compute_holder_indexer">Người nắm giữ có thể đọc thư mà máy nhận cho từng thành viên.</string>

@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">รับถึง %1$s</string>
     <string name="burner_all">ทั้งหมด</string>
     <string name="burner_all_inboxes">กล่องจดหมายทั้งหมด</string>
+    <string name="burner_allow_domain">อนุญาตให้ส่งถึง %1$s</string>
+    <string name="burner_allow_domain_body">ยืนยันตัวตนเซิร์ฟเวอร์อีเมลไม่ได้ เซิร์ฟเวอร์ขอบของ URnetwork ที่ทำงานอยู่จึงอาจอ่านสิ่งที่คุณส่งไปที่นั่นได้ มีผลกับทุกอย่างที่อุปกรณ์นี้ส่งถึง %1$s จนกว่าจะหมดเวลา นานเท่าใด</string>
+    <string name="burner_allow_domain_write">เขียนถึง %1$s อีกครั้ง</string>
+    <string name="burner_allowed_domains">โดเมนที่อนุญาต</string>
+    <string name="burner_allowed_domains_note">อุปกรณ์นี้ส่งอีเมลถึงโดเมนเหล่านี้แม้ยืนยันตัวตนเซิร์ฟเวอร์อีเมลไม่ได้</string>
+    <string name="burner_allowed_end">เลิกอนุญาต</string>
+    <string name="burner_allowed_full">อุปกรณ์นี้เก็บโดเมนที่อนุญาตเพิ่มไม่ได้แล้ว เลิกอนุญาตโดเมนหนึ่งก่อน</string>
+    <string name="burner_allowed_no_end">อนุญาตจนกว่าคุณจะยกเลิก</string>
+    <string name="burner_allowed_until">อนุญาตถึง %1$s</string>
     <string name="burner_approval_creates">เมื่ออนุมัติแล้ว ระบบจะสร้างที่อยู่นี้</string>
     <string name="burner_approval_sends">เมื่ออนุมัติแล้ว ระบบจะส่งข้อความนี้</string>
     <string name="burner_archive">เก็บถาวร</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">ขณะนี้ไม่มีอุปกรณ์ใดรับอีเมลของคุณ ผู้ส่งจะได้รับแจ้งให้ลองอีกครั้งในภายหลัง และหลังจากผ่านไปหลายวันจะได้รับแจ้งว่าส่งไม่สำเร็จ</string>
     <string name="burner_mail_off_here_other_receives">ปิดอีเมลบนอุปกรณ์นี้แล้ว อุปกรณ์อื่นในเครือข่ายของคุณยังคงรับอีเมลอยู่</string>
     <string name="burner_mail_pauses_locked">อีเมลจะหยุดชั่วคราวขณะที่แอปล็อกอยู่</string>
+    <string name="burner_mail_receive_here">รับอีเมลที่นี่</string>
+    <string name="burner_mail_receive_here_ask">อุปกรณ์อื่นในเครือข่ายของคุณเป็นเครื่องที่รับอีเมลของคุณ และติดต่อเครื่องนั้นไม่ได้ หากเครื่องนั้นหายไปถาวร อุปกรณ์นี้รับอีเมลแทนได้ตั้งแต่นี้ไป อีเมลและที่อยู่ในอุปกรณ์เก่าจะไม่ย้ายมาด้วย</string>
     <string name="burner_mail_starts_at">อีเมลจะเข้ามาตั้งแต่ %1$s จนถึงตอนนั้น ผู้ส่งจะลองอีกครั้ง</string>
     <string name="burner_mail_tools">เครื่องมืออีเมล</string>
     <string name="burner_mail_tools_checking_access">กำลังตรวจสอบการเข้าถึงเครื่องมืออีเมล</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">สำหรับพื้นที่จัดเก็บ</string>
     <string name="compute_for_web_search">สำหรับการค้นหาเว็บ</string>
     <string name="compute_held">กันไว้สำหรับงานที่กำลังทำ</string>
+    <string name="compute_hold">การประมวลผลหยุดพักชั่วคราวสำหรับเครือข่ายนี้ คอมพิวเตอร์คลาวด์ของคุณถูกหยุดแล้ว และสิ่งที่ซิงค์ไว้ยังอยู่ ติดต่อฝ่ายสนับสนุน</string>
+    <string name="compute_hold_refused">การประมวลผลหยุดพักชั่วคราวสำหรับเครือข่ายนี้ ติดต่อฝ่ายสนับสนุน</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork และ Cathedral เรียกใช้คำสั่งภายในได้</string>
     <string name="compute_holder_claim">ผู้ขายระบุว่าเครื่องอยู่ใน %1$s</string>
     <string name="compute_holder_indexer">ผู้ครอบครองอาจอ่านอีเมลที่เครื่องนี้รับให้สมาชิกแต่ละคนได้</string>

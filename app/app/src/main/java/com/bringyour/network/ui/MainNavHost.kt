@@ -3076,6 +3076,7 @@ fun MainNavContent(
                             onHarness = navController::openHarness,
                             onNewEnclave = { why -> plans?.openEnclave(false, why) },
                             openApprovals = { navController.navigate(Route.PendingApprovals) },
+                            openSupport = { navController.navigate(Route.SupportConversation) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

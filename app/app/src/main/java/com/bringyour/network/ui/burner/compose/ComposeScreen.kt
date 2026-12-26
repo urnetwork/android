@@ -22,10 +22,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -46,6 +48,10 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.burner.allowed.AllowDomainAct
+import com.bringyour.network.ui.burner.allowed.AllowDomainSheet
+import com.bringyour.network.ui.burner.allowed.MailAllowedUi
+import com.bringyour.network.ui.burner.allowed.mailAllowedController
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -97,6 +103,20 @@ internal sealed interface ComposePlace {
 internal class ComposeViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
     val hostState = host.state
     val message = sidecarPage(host, access, { sidecar, api -> sidecar.openMailComposeViewController(api) }, ::composeController)
+
+    // where mail goes although a server can't be authenticated: opened only for a message that wasn't sent for that
+    val allowed = sidecarPage(host, access, { sidecar, api -> sidecar.openMailAllowedViewController(api) }, ::mailAllowedController)
+
+    // the domain that the person is asked about, "" for none, and for how many days. It outlives the way to the approval
+    // and back, and no domain is ever saved
+    var allowing by mutableStateOf("")
+        private set
+    var allowDays by mutableLongStateOf(Sdk.SidecarMailAllowWeek)
+
+    fun askAllow(domain: String) {
+        allowing = domain
+        allowed.controller?.showDomain(domain)
+    }
 
     // the fields of the message a controller writes
     var texts by mutableStateOf(ComposeTexts())
@@ -186,6 +206,18 @@ internal interface ComposeActions {
 
     /** Fills in the same message anew; nothing goes until the person presses Send. */
     fun sendAgain() = Unit
+
+    /** The same to the people of [domain] alone, once the person allowed it. */
+    fun sendToAllowed(domain: String) = Unit
+
+    /** Asks for how long mail may go to [domain], "" for no question. */
+    fun askAllow(domain: String) = Unit
+    fun setAllowDays(days: Long) = Unit
+    fun allow(domain: String, days: Long) = Unit
+
+    /** When a choice for [days] ends, if it is made now. */
+    fun allowEndMillis(days: Long): Long = 0
+    fun refreshAllowed() = Unit
 }
 
 /** A message being written, an answer or one sent on, and what became of it once it went. */
@@ -225,7 +257,11 @@ internal fun ComposeScreen(place: ComposePlace, viewModel: ComposeViewModel, onB
             runCatching { pick.launch(arrayOf("*/*")) }.onFailure { viewModel.pickFailed() }
         }
     }
-    ComposeFrame(ui, texts, host, actions, onBack, viewModel.picks)
+    // another view of the domains knows nothing yet of the one that is asked about
+    val asks = ui?.sent?.domains.orEmpty().any { it.canAllow }
+    val allowed = if (asks) viewModel.allowed.shown() else null
+    LaunchedEffect(viewModel.allowed.holder) { if (viewModel.allowing.isNotEmpty()) viewModel.askAllow(viewModel.allowing) }
+    ComposeFrame(ui, texts, host, actions, onBack, viewModel.picks, ComposeAllowing(allowed, viewModel.allowing, viewModel.allowDays))
 }
 
 @Composable
@@ -301,6 +337,32 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
     override fun sendAgain() {
         controller?.sendAgain()
     }
+
+    override fun sendToAllowed(domain: String) {
+        controller?.sendToAllowed(domain)
+    }
+
+    override fun askAllow(domain: String) = viewModel.askAllow(domain)
+
+    override fun setAllowDays(days: Long) {
+        viewModel.allowDays = days
+    }
+
+    override fun allow(domain: String, days: Long) {
+        viewModel.allowed.controller?.allow(domain, days)
+    }
+
+    override fun allowEndMillis(days: Long): Long = viewModel.allowed.controller?.endMillis(days) ?: 0
+
+    override fun refreshAllowed() {
+        viewModel.allowed.controller?.refresh()
+    }
+}
+
+/** Where mail goes although a server can't be authenticated, and the domain that the person is asked about, "" for none. */
+@Immutable
+internal data class ComposeAllowing(val ui: MailAllowedUi? = null, val domain: String = "", val days: Long = Sdk.SidecarMailAllowWeek) {
+    override fun toString() = "ComposeAllowing"
 }
 
 /** A message, drawn from state alone but for the texts of its fields, which are ahead of it. */
@@ -312,6 +374,7 @@ internal fun ComposeFrame(
     actions: ComposeActions,
     onBack: () -> Unit,
     picks: ComposePicks = ComposePicks(),
+    allowing: ComposeAllowing = ComposeAllowing(),
 ) {
     var discards by rememberSaveable { mutableStateOf(false) }
     val sent = ui?.sent
@@ -348,8 +411,25 @@ internal fun ComposeFrame(
         if (form) {
             ComposeForm(ui, texts, picks, actions)
         } else {
-            ComposeOther(ui, host, actions)
+            ComposeOther(ui, host, actions, allowing.ui)
         }
+    }
+    // only of a message that wasn't sent there, and gone once the domain is allowed
+    val asked = sent?.domains.orEmpty().firstOrNull { it.canAllow && it.domain == allowing.domain }
+    val allowed = asked != null && allowing.ui?.allows(asked.domain) == true
+    LaunchedEffect(allowed) { if (allowed) actions.askAllow("") }
+    if (asked != null && !allowed) {
+        AllowDomainSheet(
+            domain = asked.domain,
+            ui = allowing.ui,
+            host = host,
+            days = allowing.days,
+            endMillis = actions::allowEndMillis,
+            onDays = actions::setAllowDays,
+            onAllow = { actions.allow(asked.domain, allowing.days) },
+            onRetry = actions::refreshAllowed,
+            onClose = { actions.askAllow("") },
+        )
     }
     if (discards) {
         KitConfirm(
@@ -406,7 +486,7 @@ private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, picks: ComposePicks,
 
 /** What stands in place of the form: what is read, why nothing can be written, or what became of the message. */
 @Composable
-private fun ComposeOther(ui: ComposeUi?, host: SidecarHostState, actions: ComposeActions) {
+private fun ComposeOther(ui: ComposeUi?, host: SidecarHostState, actions: ComposeActions, allowed: MailAllowedUi?) {
     val read = ui?.read ?: pageReadOf(host)
     val gone = stringResource(R.string.burner_gone)
     val words = pageWords(
@@ -425,7 +505,7 @@ private fun ComposeOther(ui: ComposeUi?, host: SidecarHostState, actions: Compos
     }
     KitColumn {
         when {
-            ui?.sent != null -> sentLines(ui.sent, host, actions)
+            ui?.sent != null -> sentLines(ui.sent, host, actions, allowed)
             stands != null -> block("stands") { KitMessage(stands) }
             // what was read is about to be a form
             read.shown.body == KitBody.Content -> block("filling") { KitSkeleton(4) }
@@ -560,7 +640,7 @@ private fun sendRefusal(errorId: String): Int = when (errorId) {
 }
 
 /** What became of a message that went out, a row for each domain and one for the people of the network. */
-private fun KitColumnScope.sentLines(sent: ComposeSent, host: SidecarHostState, actions: ComposeActions) {
+private fun KitColumnScope.sentLines(sent: ComposeSent, host: SidecarHostState, actions: ComposeActions, allowed: MailAllowedUi?) {
     group("message") {
         KitRow(
             title = sent.subject.ifEmpty { stringResource(R.string.burner_no_subject) },
@@ -584,13 +664,23 @@ private fun KitColumnScope.sentLines(sent: ComposeSent, host: SidecarHostState, 
     }
     rows(sent.domains, key = { "domain:" + it.domain }) { row ->
         val (words, tone) = outcomeLine(row)
-        OutcomeRow(
-            recipients = row.recipients.ifEmpty { listOf(row.domain) },
-            words = words,
-            tone = tone,
-            // the label stays with the message (DESIGN.md I-11)
-            readable = row.readable,
-        )
+        Column {
+            OutcomeRow(
+                recipients = row.recipients.ifEmpty { listOf(row.domain) },
+                words = words,
+                tone = tone,
+                // the label stays with the message (DESIGN.md I-11)
+                readable = row.readable,
+            )
+            if (row.canAllow) {
+                AllowDomainAct(
+                    row.domain,
+                    allowed = allowed?.allows(row.domain) == true,
+                    onAllow = { actions.askAllow(row.domain) },
+                    onWrite = { actions.sendToAllowed(row.domain) },
+                )
+            }
+        }
     }
     if (sent.keepOpen) {
         block("keep_open") { KitNote(stringResource(R.string.burner_send_keep_open)) }

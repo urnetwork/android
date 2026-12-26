@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Reçoit jusqu’au %1$s</string>
     <string name="burner_all">Tous</string>
     <string name="burner_all_inboxes">Toutes les boîtes</string>
+    <string name="burner_allow_domain">Autoriser l’envoi à %1$s</string>
+    <string name="burner_allow_domain_body">Son serveur de messagerie ne peut pas être authentifié, donc un serveur de périphérie actif d’URnetwork pourrait lire ce que vous y envoyez. Cela vaut pour tout ce que cet appareil envoie à %1$s jusqu’à la fin du délai. Pour combien de temps ?</string>
+    <string name="burner_allow_domain_write">Écrire de nouveau à %1$s</string>
+    <string name="burner_allowed_domains">Domaines autorisés</string>
+    <string name="burner_allowed_domains_note">Cet appareil envoie du courrier à ces domaines bien que leurs serveurs de messagerie ne puissent pas être authentifiés.</string>
+    <string name="burner_allowed_end">Ne plus autoriser</string>
+    <string name="burner_allowed_full">Cet appareil ne peut pas garder plus de domaines autorisés. Cessez d’abord d’en autoriser un.</string>
+    <string name="burner_allowed_no_end">Autorisé jusqu’à ce que vous y mettiez fin</string>
+    <string name="burner_allowed_until">Autorisé jusqu’au %1$s</string>
     <string name="burner_approval_creates">Votre approbation créera cette adresse.</string>
     <string name="burner_approval_sends">Votre approbation enverra ce message.</string>
     <string name="burner_archive">Archiver</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Personne ne reçoit votre courrier pour le moment. Les expéditeurs sont invités à réessayer plus tard, puis informés après quelques jours que l’envoi a échoué.</string>
     <string name="burner_mail_off_here_other_receives">La messagerie est désactivée sur cet appareil. Un autre appareil de votre réseau reçoit toujours le courrier.</string>
     <string name="burner_mail_pauses_locked">La messagerie est en pause tant que l’application est verrouillée.</string>
+    <string name="burner_mail_receive_here">Recevoir les e-mails ici</string>
+    <string name="burner_mail_receive_here_ask">Un autre appareil de votre réseau reçoit votre courrier et n’est pas joignable. S’il est définitivement perdu, cet appareil peut le recevoir désormais. Le courrier et les adresses de l’ancien appareil ne suivent pas.</string>
     <string name="burner_mail_starts_at">Le courrier arrive à partir de %1$s. D’ici là, les expéditeurs réessaient.</string>
     <string name="burner_mail_tools">Outils de messagerie</string>
     <string name="burner_mail_tools_checking_access">Vérification de l’accès aux outils de messagerie</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Pour le stockage</string>
     <string name="compute_for_web_search">Pour la recherche web</string>
     <string name="compute_held">Réservé pour le travail en cours</string>
+    <string name="compute_hold">Le calcul est suspendu pour ce réseau. Vos ordinateurs cloud ont été arrêtés, et ce qui a été synchronisé est toujours là. Contactez l’assistance.</string>
+    <string name="compute_hold_refused">Le calcul est suspendu pour ce réseau. Contactez l’assistance.</string>
     <string name="compute_holder_cathedral">Cathedral : URnetwork et Cathedral peuvent y exécuter des commandes</string>
     <string name="compute_holder_claim">D’après le vendeur, la machine se trouve dans la région %1$s</string>
     <string name="compute_holder_indexer">Cette personne pourrait lire les courriels que la machine reçoit pour chaque membre.</string>

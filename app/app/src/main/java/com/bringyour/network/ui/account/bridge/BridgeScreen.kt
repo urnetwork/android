@@ -108,6 +108,9 @@ internal interface BridgeActions {
     fun confirmDelete(id: String) = Unit
     fun cancelDelete(id: String) = Unit
     fun openHarness(row: BridgeHarnessUi) = Unit
+
+    /** A message to support, which the person writes and sends. */
+    fun openSupport() = Unit
 }
 
 /** The Bridge: its devices, and beside them what one of them offers, or everyone. */
@@ -120,6 +123,7 @@ internal fun BridgeScreen(
     // T3, with a string resource that says why one tap wasn't enough, or 0
     onNewEnclave: (why: Int) -> Unit,
     openApprovals: () -> Unit,
+    openSupport: () -> Unit,
     files: FileLinksViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.bridge.shown()
@@ -127,7 +131,8 @@ internal fun BridgeScreen(
     LaunchedEffect(ui) { if (ui != null) viewModel.endpointsRead(ui.endpointsOpen, ui.endpointsDeviceKey) }
     val host = viewModel.hostState.now()
     val openHarness by rememberUpdatedState { row: BridgeHarnessUi -> onHarness(row, ui?.device) }
-    val actions = remember(viewModel) { bridgeActions(viewModel) { openHarness(it) } }
+    val toSupport by rememberUpdatedState(openSupport)
+    val actions = remember(viewModel) { bridgeActions(viewModel, onHarness = { openHarness(it) }, onSupport = { toSupport() }) }
     val place = viewModel.places.last()
     val back: () -> Unit = { if (!viewModel.back()) onBack() }
     BackHandler(enabled = 1 < viewModel.places.size, onBack = back)
@@ -159,13 +164,14 @@ internal fun BridgeScreen(
     if (ui != null) BridgeChange(ui, actions)
 }
 
-private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessUi) -> Unit) = object : BridgeActions {
+private fun bridgeActions(viewModel: BridgeViewModel, onHarness: (BridgeHarnessUi) -> Unit, onSupport: () -> Unit) = object : BridgeActions {
     private val controller get() = viewModel.bridge.controller
 
     override fun refresh() {
         controller?.refresh()
     }
 
+    override fun openSupport() = onSupport()
     override fun openDevice(deviceId: String) = viewModel.openDevice(deviceId)
     override fun openEveryone() = viewModel.openEveryone()
     override fun openFiles() = viewModel.openFiles()
@@ -492,7 +498,7 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     if (ui == null) return@read
                     if (device != null) group("device") { KitFacts(device.details()) }
                     if (updated != null) note(updated, key = "updated")
-                    ui.enclave?.let { shown -> enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }) }
+                    ui.enclave?.let { shown -> enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }, actions::openSupport) }
                     harnesses(harnesses, ui.harnesses, actions::openHarness)
                     ui.local?.let { local(it, actions) }
                     device?.let { names(it, names, noNames, actions) }

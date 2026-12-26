@@ -44,7 +44,12 @@ class BridgeDeleteEnclaveTest {
 
     private fun show() = compose.setContent {
         URNetworkTheme {
-            KitColumn { enclave("Enclave", enclave, onStop = { asked += "stop" }, onDelete = { asked += "delete ${enclave.id} ${enclave.version}" }) }
+            KitColumn {
+                enclave(
+                    "Enclave", enclave, onStop = { asked += "stop" }, onDelete = { asked += "delete ${enclave.id} ${enclave.version}" },
+                    onSupport = { asked += "support" },
+                )
+            }
             Column {
                 BridgeStopEnclave(enclave, onConfirm = { asked += "stop yes" }, onCancel = { asked += "stop no" })
                 BridgeDeleteEnclave(enclave, onConfirm = { asked += "yes" }, onCancel = { asked += "no" })
@@ -108,6 +113,18 @@ class BridgeDeleteEnclaveTest {
         assertEquals(listOf("delete e1 7"), asked)
         compose.runOnIdle { enclave = enclave.copy(canDelete = false) }
         compose.onNodeWithText(delete).assertIsNotEnabled()
+    }
+
+    // the reason of the hold is never said, nor guessed at
+    @Test
+    fun aHoldSaysSoAndLeadsToSupport() {
+        enclave = failed.copy(stateId = Sdk.SidecarBridgeEnclaveStopped, stopCause = "person")
+        show()
+        compose.onNodeWithText(words(R.string.compute_hold)).assertDoesNotExist()
+        compose.runOnIdle { enclave = enclave.copy(stopCause = Sdk.SidecarBridgeStopHold) }
+        compose.onNodeWithText(words(R.string.compute_hold)).assertExists()
+        compose.onNodeWithText(words(R.string.storage_move_support)).performClick()
+        assertEquals(listOf("support"), asked)
     }
 
     // the page of a device that is gone closes, and none that the controller has yet to open

@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Přijímá do %1$s</string>
     <string name="burner_all">Vše</string>
     <string name="burner_all_inboxes">Všechny schránky</string>
+    <string name="burner_allow_domain">Povolit odesílání na %1$s</string>
+    <string name="burner_allow_domain_body">Jeho poštovní server nelze ověřit, takže by aktivní okrajový server URnetwork mohl číst, co tam posíláte. Platí to pro všechno, co toto zařízení pošle na %1$s, dokud doba neskončí. Na jak dlouho?</string>
+    <string name="burner_allow_domain_write">Napsat na %1$s znovu</string>
+    <string name="burner_allowed_domains">Povolené domény</string>
+    <string name="burner_allowed_domains_note">Toto zařízení na tyto domény posílá poštu, i když jejich poštovní servery nelze ověřit.</string>
+    <string name="burner_allowed_end">Už nepovolovat</string>
+    <string name="burner_allowed_full">Víc povolených domén se do tohoto zařízení nevejde. Nejdřív některou přestaňte povolovat.</string>
+    <string name="burner_allowed_no_end">Povoleno, dokud to neukončíte</string>
+    <string name="burner_allowed_until">Povoleno do %1$s</string>
     <string name="burner_approval_creates">Schválením tuto adresu vytvoříte.</string>
     <string name="burner_approval_sends">Schválením tuto zprávu odešlete.</string>
     <string name="burner_archive">Archivovat</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Vaši poštu teď nikdo nepřijímá. Odesílatelům se oznámí, aby to zkusili později, a po několika dnech, že doručení selhalo.</string>
     <string name="burner_mail_off_here_other_receives">Pošta je na tomto zařízení vypnutá. Jiné zařízení ve vaší síti ji dál přijímá.</string>
     <string name="burner_mail_pauses_locked">Pošta je pozastavená, dokud je aplikace zamčená.</string>
+    <string name="burner_mail_receive_here">Přijímat poštu zde</string>
+    <string name="burner_mail_receive_here_ask">Vaši poštu přijímá jiné zařízení ve vaší síti a je nedostupné. Pokud o něj nadobro přijdete, může ji odteď přijímat toto zařízení. Pošta a adresy na starém zařízení se sem nepřenesou.</string>
     <string name="burner_mail_starts_at">Pošta přichází od %1$s. Do té doby to odesílatelé zkoušejí znovu.</string>
     <string name="burner_mail_tools">Nástroje pošty</string>
     <string name="burner_mail_tools_checking_access">Ověřuje se přístup k nástrojům pošty</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Pro úložiště</string>
     <string name="compute_for_web_search">Pro vyhledávání na webu</string>
     <string name="compute_held">Blokováno pro probíhající práci</string>
+    <string name="compute_hold">Výpočty jsou pro tuto síť pozastaveny. Vaše cloudové počítače byly zastaveny a vše, co se synchronizovalo, je stále na místě. Kontaktujte podporu.</string>
+    <string name="compute_hold_refused">Výpočty jsou pro tuto síť pozastaveny. Kontaktujte podporu.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork a Cathedral mohou uvnitř spouštět příkazy</string>
     <string name="compute_holder_claim">Podle prodejce je stroj v oblasti %1$s</string>
     <string name="compute_holder_indexer">Držitel stroje by mohl číst poštu, kterou stroj přijme pro kteréhokoli člena.</string>

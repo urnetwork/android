@@ -44,8 +44,11 @@ import com.bringyour.network.ui.burner.category.LoginEndFoot
 import com.bringyour.network.ui.burner.category.PasswordRotation
 import com.bringyour.network.ui.burner.category.PasswordRotationContent
 import com.bringyour.network.ui.burner.category.PasswordRotationFoot
+import com.bringyour.network.ui.burner.allowed.AllowedDomain
+import com.bringyour.network.ui.burner.allowed.MailAllowedUi
 import com.bringyour.network.ui.burner.compose.BurnerOutboxFrame
 import com.bringyour.network.ui.burner.compose.ComposeActions
+import com.bringyour.network.ui.burner.compose.ComposeAllowing
 import com.bringyour.network.ui.burner.compose.ComposeFile
 import com.bringyour.network.ui.burner.compose.ComposeFrame
 import com.bringyour.network.ui.burner.compose.ComposeRecipient
@@ -767,6 +770,35 @@ class BurnerScreenshotTest : ScreenshotTest() {
             domains = listOf(DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT)),
         ),
         SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+    )
+
+    /** The device that has the mail is gone, and a domain is allowed whose server can't be authenticated. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsReceiveHere() = window("burner-records-receive-here-compact") {
+        RecordsFrame(
+            RecordsUi(
+                read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true, canReceiveHere = true,
+                hereState = Sdk.SidecarMailHereOff, others = Sdk.SidecarMailOthersNone,
+                domains = listOf(DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT)),
+            ),
+            SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+            allowed = MailAllowedUi(shown, listOf(AllowedDomain("post.example", allowed = true, endMillis = AT, canEnd = true))),
+        )
+    }
+
+    /** A message that wasn't sent to a domain, before and after the person allowed it. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeMayAllow() = window("burner-compose-may-allow-compact") { NotSentThere(ComposeAllowing()) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeAllowed() = window("burner-compose-allowed-compact") {
+        NotSentThere(ComposeAllowing(MailAllowedUi(shown, listOf(AllowedDomain("post.example", allowed = true)))))
+    }
+
+    @Composable
+    private fun NotSentThere(allowing: ComposeAllowing) = ComposeFrame(
+        sent(Sdk.SidecarMailOutboxProblem, Sdk.SidecarMailOutcomeTlsRefused) { copy(domains = domains.map { it.copy(canAllow = true) }) },
+        ComposeTexts(), SidecarHostState.Online, object : ComposeActions {}, onBack = {}, allowing = allowing,
     )
 
     /** An Owner turned mail off for the whole network: who may turns it on again, everybody else reads whom to ask. */

@@ -1544,6 +1544,15 @@
     <string name="burner_address_receives_until">Принимает до %1$s</string>
     <string name="burner_all">Все</string>
     <string name="burner_all_inboxes">Все ящики</string>
+    <string name="burner_allow_domain">Разрешить отправку на %1$s</string>
+    <string name="burner_allow_domain_body">Подлинность его почтового сервера нельзя проверить, и активный пограничный сервер URnetwork мог бы прочитать то, что вы туда отправляете. Это касается всего, что это устройство отправит на %1$s, пока не истечёт срок. На какой срок?</string>
+    <string name="burner_allow_domain_write">Написать на %1$s ещё раз</string>
+    <string name="burner_allowed_domains">Разрешённые домены</string>
+    <string name="burner_allowed_domains_note">Это устройство отправляет почту на эти домены, хотя подлинность их почтовых серверов нельзя проверить.</string>
+    <string name="burner_allowed_end">Больше не разрешать</string>
+    <string name="burner_allowed_full">На этом устройстве больше нет места для разрешённых доменов. Сначала отмените разрешение для одного из них.</string>
+    <string name="burner_allowed_no_end">Разрешено, пока вы не отмените</string>
+    <string name="burner_allowed_until">Разрешено до %1$s</string>
     <string name="burner_approval_creates">После одобрения этот адрес будет создан.</string>
     <string name="burner_approval_sends">После одобрения это сообщение будет отправлено.</string>
     <string name="burner_archive">В архив</string>
@@ -1834,6 +1843,8 @@
     <string name="burner_mail_off_here_nobody_receives">Сейчас вашу почту никто не принимает. Отправителям сообщается, что нужно повторить попытку позже, а через несколько дней — что доставить письмо не удалось.</string>
     <string name="burner_mail_off_here_other_receives">Почта на этом устройстве выключена. Другое устройство в вашей сети по-прежнему её принимает.</string>
     <string name="burner_mail_pauses_locked">Почта приостанавливается, пока приложение заблокировано.</string>
+    <string name="burner_mail_receive_here">Получать почту здесь</string>
+    <string name="burner_mail_receive_here_ask">Вашу почту принимает другое устройство в вашей сети, и оно недоступно. Если оно утрачено навсегда, теперь её может принимать это устройство. Почта и адреса на старом устройстве сюда не перейдут.</string>
     <string name="burner_mail_starts_at">Почта начнёт приходить с %1$s. До этого отправители повторяют попытки.</string>
     <string name="burner_mail_tools">Инструменты почты</string>
     <string name="burner_mail_tools_checking_access">Проверка доступа к инструментам почты</string>
@@ -2303,6 +2314,8 @@
     <string name="compute_for_storage">Для хранилища</string>
     <string name="compute_for_web_search">Для веб-поиска</string>
     <string name="compute_held">Зарезервировано для текущей работы</string>
+    <string name="compute_hold">Вычисления для этой сети приостановлены. Ваши облачные компьютеры остановлены, а всё, что было синхронизировано, сохранилось. Свяжитесь с поддержкой.</string>
+    <string name="compute_hold_refused">Вычисления для этой сети приостановлены. Свяжитесь с поддержкой.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork и Cathedral могут выполнять команды внутри</string>
     <string name="compute_holder_claim">По словам продавца, машина находится в регионе %1$s</string>
     <string name="compute_holder_indexer">Держатель машины мог бы прочитать почту, которую она получает для каждого участника.</string>

@@ -22,6 +22,7 @@ import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPillLine
@@ -90,6 +91,8 @@ internal data class BridgeEnclaveUi(
     val deleteStepId: String = "",
     // its machine is there, or may be, and what is on it goes with it
     val deleteLosesWork: Boolean = false,
+    // why it is stopped or stopping, an Sdk.SidecarBridgeStop*, "" where nothing says it
+    val stopCause: String = "",
 )
 
 /** New enclave: what one tap would make, where one tap is enough. */
@@ -121,7 +124,7 @@ internal fun bridgeHarness(row: SidecarBridgeHarness) = BridgeHarnessUi(
 
 internal fun bridgeEnclave(enclave: SidecarBridgeEnclave) = BridgeEnclaveUi(
     enclave.id, enclave.version, enclave.stateId, enclave.machine, enclave.sellerName, enclave.tierId, enclave.tierOff, enclave.holderId, enclave.hourNanoUsd,
-    enclave.canStop, enclave.stopStepId, enclave.canDelete, enclave.deleteStepId, enclave.deleteLosesWork,
+    enclave.canStop, enclave.stopStepId, enclave.canDelete, enclave.deleteStepId, enclave.deleteLosesWork, enclave.stopCause,
 )
 
 internal fun bridgeNewEnclave(new: SidecarBridgeNewEnclave) = BridgeNewEnclaveUi(
@@ -164,10 +167,20 @@ private fun hourPrice(nanoUsd: Long): String =
 
 /**
  * The enclave on its device's page: how it stands with Stop, its machine, who sells it and what an hour costs, and
- * Delete, which one that failed or was stopped has too.
+ * Delete, which one that failed or was stopped has too. One that a hold on the network's compute stopped says that
+ * first, with support: nothing the person does starts it, and why there is a hold nobody is told.
  */
-internal fun KitColumnScope.enclave(title: String, enclave: BridgeEnclaveUi, onStop: () -> Unit, onDelete: () -> Unit) {
+internal fun KitColumnScope.enclave(title: String, enclave: BridgeEnclaveUi, onStop: () -> Unit, onDelete: () -> Unit, onSupport: () -> Unit) {
     title(title, key = "enclave-title")
+    if (enclave.stopCause == Sdk.SidecarBridgeStopHold) {
+        block("hold") {
+            KitMessage(
+                stringResource(R.string.compute_hold),
+                action = KitAction(stringResource(R.string.storage_move_support), onClick = onSupport),
+                inCard = true,
+            )
+        }
+    }
     group("enclave") {
         val state = bridgeEnclaveState(enclave.stateId)?.first ?: title
         val stopping = enclave.stopStepId == Sdk.SidecarBridgeStepWorking

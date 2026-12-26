@@ -159,6 +159,7 @@ internal fun remoteLinkWords(id: String, holder: String): String = when (id) {
     Sdk.SidecarThreadLinkNotAnswering -> stringResource(R.string.sidecar_thread_link_not_answering, holder)
     Sdk.SidecarThreadLinkStopped -> stringResource(R.string.sidecar_thread_link_stopped, holder)
     Sdk.SidecarThreadLinkStoppedCredit -> stringResource(R.string.sidecar_thread_link_stopped_credit, holder)
+    Sdk.SidecarThreadLinkStoppedHold -> stringResource(R.string.compute_hold)
     Sdk.SidecarThreadLinkSessionEnded -> stringResource(R.string.sidecar_thread_link_ended, holder)
     // a reason this build doesn't know claims nothing of the other device
     "" -> stringResource(R.string.bot_agents_live_unavailable)

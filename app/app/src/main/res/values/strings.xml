@@ -1563,6 +1563,15 @@
     <string name="burner_address_receives_until">Receives until %1$s</string>
     <string name="burner_all">All</string>
     <string name="burner_all_inboxes">All inboxes</string>
+    <string name="burner_allow_domain">Allow sending to %1$s</string>
+    <string name="burner_allow_domain_body">Its mail server can’t be authenticated, so an active URnetwork edge could read what you send there. This covers everything this device sends to %1$s until the time is up. For how long?</string>
+    <string name="burner_allow_domain_write">Write to %1$s again</string>
+    <string name="burner_allowed_domains">Allowed domains</string>
+    <string name="burner_allowed_domains_note">This device sends mail to these domains although their mail servers can’t be authenticated.</string>
+    <string name="burner_allowed_end">Stop allowing</string>
+    <string name="burner_allowed_full">This device can’t hold more allowed domains. Stop allowing one first.</string>
+    <string name="burner_allowed_no_end">Allowed until you end it</string>
+    <string name="burner_allowed_until">Allowed until %1$s</string>
     <string name="burner_approval_creates">Approving creates this address.</string>
     <string name="burner_approval_sends">Approving sends this message.</string>
     <string name="burner_archive">Archive</string>
@@ -1853,6 +1862,8 @@
     <string name="burner_mail_off_here_nobody_receives">Nobody receives your mail now. Senders are told to try again later, and after some days that it failed.</string>
     <string name="burner_mail_off_here_other_receives">Mail is off on this device. Another device in your network still receives it.</string>
     <string name="burner_mail_pauses_locked">Mail pauses while the app is locked.</string>
+    <string name="burner_mail_receive_here">Receive mail here</string>
+    <string name="burner_mail_receive_here_ask">Another device in your network receives your mail, and it can’t be reached. If it’s gone for good, this device can receive from now on. The mail and addresses on the old device don’t come along.</string>
     <string name="burner_mail_starts_at">Mail comes in from %1$s. Until then, senders try again.</string>
     <string name="burner_mail_tools">Mail tools</string>
     <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
@@ -2412,6 +2423,8 @@
     <string name="compute_for_storage">For storage</string>
     <string name="compute_for_web_search">For web search</string>
     <string name="compute_held">Held for work under way</string>
+    <string name="compute_hold">Compute is paused for this network. Your cloud computers were stopped, and what was synced is still there. Contact support.</string>
+    <string name="compute_hold_refused">Compute is paused for this network. Contact support.</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork and Cathedral can run commands inside</string>
     <string name="compute_holder_claim">The seller says it’s in %1$s</string>
     <string name="compute_holder_indexer">Its holder could read every member’s mail it receives.</string>

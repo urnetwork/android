@@ -22,6 +22,7 @@ import com.bringyour.network.ui.burner.BurnerHomeUi
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.FillRow
 import com.bringyour.network.ui.burner.InboxRow
+import com.bringyour.network.ui.burner.MailTask
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
@@ -50,6 +51,10 @@ class MailSwitchTest : ScreenshotTest() {
 
         override fun turnOffHere() {
             asked += "off here"
+        }
+
+        override fun receiveHere() {
+            asked += "receive here"
         }
     }
 
@@ -93,6 +98,41 @@ class MailSwitchTest : ScreenshotTest() {
         shows(R.string.burner_mail_turned_off, 1)
         shows(R.string.burner_mail_turned_off_ask, 1)
         shows(R.string.burner_mail_turn_on_again, 0)
+    }
+
+    @Test
+    fun receivingInThePlaceOfADeviceThatIsGoneIsAskedFirst() {
+        var ui by mutableStateOf(on.copy(hereState = Sdk.SidecarMailHereOff, others = Sdk.SidecarMailOthersNone, canReceiveHere = true))
+        records { ui }
+        // in the place of the switch, which could only fail
+        shows(R.string.storage_on_this_device, 0)
+        compose.onNodeWithText(text(R.string.burner_mail_receive_here)).performClick()
+        shows(R.string.burner_mail_receive_here_ask, 1)
+        compose.runOnIdle { assertEquals(emptyList<String>(), asked) }
+        // the other device is back: nothing is left to confirm, also when it goes again
+        compose.runOnIdle { ui = ui.copy(canReceiveHere = false, others = Sdk.SidecarMailOthersReceive) }
+        shows(R.string.burner_mail_receive_here_ask, 0)
+        shows(R.string.storage_on_this_device, 1)
+        compose.runOnIdle { ui = ui.copy(canReceiveHere = true) }
+        shows(R.string.burner_mail_receive_here_ask, 0)
+        compose.onNodeWithText(text(R.string.burner_mail_receive_here)).performClick()
+        // the row, the question's title and its yes
+        compose.onAllNodesWithText(text(R.string.burner_mail_receive_here))[2].performClick()
+        compose.runOnIdle { assertEquals(listOf("receive here"), asked) }
+    }
+
+    @Test
+    fun whyThisDeviceDoesNotReceiveIsSaid() {
+        val refused = MailTask(Sdk.SidecarMailTaskRefused, Sdk.SidecarMailErrorReceiveHere)
+        var ui by mutableStateOf(on.copy(act = Sdk.SidecarMailRecordsActReceiveHere, task = refused, others = Sdk.SidecarMailOthersReceive))
+        records { ui }
+        shows(R.string.burner_mail_off_here_other_receives, 1)
+        compose.runOnIdle { ui = ui.copy(others = Sdk.SidecarMailOthersNone) }
+        shows(R.string.burner_mail_off_here_other_receives, 0)
+        shows(R.string.burner_unavailable, 1)
+        // it may be on: never told as failed
+        compose.runOnIdle { ui = ui.copy(task = MailTask(Sdk.SidecarMailTaskUnknown)) }
+        shows(R.string.burner_group_write_unknown, 1)
     }
 
     @Test
