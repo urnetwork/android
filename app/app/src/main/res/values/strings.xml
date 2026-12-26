@@ -6897,6 +6897,14 @@
         <item quantity="one">%1$d unmerged</item>
         <item quantity="other">%1$d unmerged</item>
     </plurals>
+    <plurals name="bot_thr_weekly_new">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
+    <plurals name="bot_thr_weekly_waiting">
+        <item quantity="one">%1$d waiting for over a week</item>
+        <item quantity="other">%1$d waiting for over a week</item>
+    </plurals>
     <plurals name="bot_work_added">
         <item quantity="one">%1$d added</item>
         <item quantity="other">%1$d added</item>

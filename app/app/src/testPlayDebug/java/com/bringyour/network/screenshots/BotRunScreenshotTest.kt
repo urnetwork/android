@@ -38,6 +38,8 @@ import com.bringyour.network.ui.bot.BotQuestionOption
 import com.bringyour.network.ui.bot.BotQuestionPart
 import com.bringyour.network.ui.bot.agents.BotApproval
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
+import com.bringyour.network.ui.bot.leftopen.LeftOpenNotice
+import com.bringyour.network.ui.bot.leftopen.LeftOpenNoticeRow
 import com.bringyour.network.ui.bot.review.DeliveryAct
 import com.bringyour.network.ui.bot.review.DeliveryReason
 import com.bringyour.network.ui.bot.review.DeliveryVerdict
@@ -454,6 +456,25 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText(words).assertDoesNotExist()
         ui = run
         compose.onNodeWithText(words).assertDoesNotExist()
+    }
+
+    // the week's notice of open work (T72), where the system may not show one: Open is the row, and Got it puts it away
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theWeeksNoticeWithoutNotifications() {
+        val did = mutableListOf<String>()
+        page("bot-run-weekly-compact") {
+            LeftOpenNoticeRow(LeftOpenNotice("week", newCount = 3, waitingCount = 2), onOpen = { did.add("open") }, onGotIt = { did.add("got it") })
+        }
+        compose.onNodeWithText("Got it").performClick()
+        compose.onNodeWithText("3 new · 2 waiting for over a week", substring = true).performClick()
+        assertEquals(listOf("got it", "open"), did)
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun theWeeksNoticeOnATablet() = page("bot-run-weekly-expanded") {
+        LeftOpenNoticeRow(LeftOpenNotice("week", newCount = 0, waitingCount = 1), onOpen = {}, onGotIt = {})
     }
 
     @Composable

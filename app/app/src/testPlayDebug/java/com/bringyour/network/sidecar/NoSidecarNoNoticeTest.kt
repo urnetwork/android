@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.os.Looper
 import com.bringyour.network.JwtManager
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.leftopen.LeftOpenNotifications
 import com.bringyour.network.ui.bot.programs.ProgramNotifications
 import com.bringyour.network.ui.bot.review.DeliveryNotifications
 import com.bringyour.network.ui.support.SupportNoticesViewModel
@@ -69,6 +70,7 @@ class NoSidecarNoNoticeTest {
         val scope = CoroutineScope(Job() + Dispatchers.Main.immediate)
         DeliveryNotifications(app, host, host, worker, post = { it() }).start(scope)
         ProgramNotifications(app, host, host, worker).start(scope)
+        LeftOpenNotifications(app, host, host, worker).start(scope)
         SupportNoticesViewModel(app, host, host, SupportPresence(), JwtManager())
         try {
             for (state in listOf(
