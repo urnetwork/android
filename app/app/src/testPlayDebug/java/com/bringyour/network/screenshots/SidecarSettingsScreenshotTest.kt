@@ -347,6 +347,12 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun noKeyWithoutANetwork() = draw("settings-privacy-passkey-offline-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone), Passkeys(asked = true, possible = true, offline = true))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun theLockIsUsedAfterItsQuestion() {
         val asked = mutableListOf<String>()
         val keys = object : ApprovalKeyActions {

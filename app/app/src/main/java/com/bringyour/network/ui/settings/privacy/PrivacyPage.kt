@@ -117,7 +117,8 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: Approv
         }
     }
     val passkeyEnd by model.passkeyEnd.collectAsStateWithLifecycle()
-    val passkeys = Passkeys(keys.asksPasskeyFirst, reading?.canRegister, passkeyEnd)
+    val offline by keys.phoneOffline.collectAsStateWithLifecycle()
+    val passkeys = Passkeys(keys.asksPasskeyFirst, reading?.canRegister, passkeyEnd, offline)
     PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions)
 }
 
