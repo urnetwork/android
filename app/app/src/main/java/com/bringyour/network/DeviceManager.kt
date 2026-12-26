@@ -555,22 +555,6 @@ class DeviceManager @Inject constructor(
         } catch (e: Exception) {
             Log.w(TAG, "split tunnel rules migration failed", e)
         }
-        val routeLocal = localState.routeLocal
-        val connectLocation = localState.connectLocation
-        val defaultLocation = localState.defaultLocation // when user selects location, disconnects, restarts app, we want to persist the location
-        val canShowRatingDialog = localState.canShowRatingDialog
-        val canPromptIntroFunnel = localState.canPromptIntroFunnel
-        val provideControlMode = ProvideControlMode.fromString(localState.provideControlMode) ?: ProvideControlMode.NEVER
-        val provideNetworkMode = ProvideNetworkMode.fromString(localState.provideNetworkMode) ?: ProvideNetworkMode.WIFI
-        val provideMode = when (provideControlMode) {
-            ProvideControlMode.ALWAYS -> Sdk.ProvideModePublic
-            // the private provider: always on, but only for same-network peers
-            ProvideControlMode.NETWORK -> Sdk.ProvideModeNetwork
-            else -> localState.provideMode
-        }
-        val vpnInterfaceWhileOffline = localState.vpnInterfaceWhileOffline
-        val canRefer = localState.canRefer
-        val allowForeground = localState.allowForeground
 
         val provideSecretKeys = localState.provideSecretKeys
         val keyMaterial = try {
@@ -625,6 +609,27 @@ class DeviceManager @Inject constructor(
                     configureLocked(newDevice) {
                         val subs = DeviceSubs()
                         try {
+                            // the saved settings the device starts with, read under
+                            // the lock their setters save under and before the
+                            // device saves any: a change made while the device was
+                            // being created is in them
+                            val routeLocal = localState.routeLocal
+                            val connectLocation = localState.connectLocation
+                            val defaultLocation = localState.defaultLocation // when user selects location, disconnects, restarts app, we want to persist the location
+                            val canShowRatingDialog = localState.canShowRatingDialog
+                            val canPromptIntroFunnel = localState.canPromptIntroFunnel
+                            val provideControlMode = ProvideControlMode.fromString(localState.provideControlMode) ?: ProvideControlMode.NEVER
+                            val provideNetworkMode = ProvideNetworkMode.fromString(localState.provideNetworkMode) ?: ProvideNetworkMode.WIFI
+                            val provideMode = when (provideControlMode) {
+                                ProvideControlMode.ALWAYS -> Sdk.ProvideModePublic
+                                // the private provider: always on, but only for same-network peers
+                                ProvideControlMode.NETWORK -> Sdk.ProvideModeNetwork
+                                else -> localState.provideMode
+                            }
+                            val vpnInterfaceWhileOffline = localState.vpnInterfaceWhileOffline
+                            val canRefer = localState.canRefer
+                            val allowForeground = localState.allowForeground
+
                             // The sdk persists a device-side preference change (split
                             // rules, app rules, dns resolver settings, blocker, ...)
                             // only while auto save is enabled; it defaults off and its
@@ -702,9 +707,8 @@ class DeviceManager @Inject constructor(
                                 )
                             }
                             newDevice.blockerEnabled = localState.blockerEnabled
-                            // read under the lock, not with the other snapshots above:
-                            // an edit made without a device (applyDnsResolverSettings)
-                            // can land while the device is
+                            // read under the lock too: an edit made without a device
+                            // (applyDnsResolverSettings) can land while the device is
                             // being created, and a stale snapshot applied here would
                             // be persisted by the device over that edit. Re-applying
                             // through the setters also dedupes by override id and
