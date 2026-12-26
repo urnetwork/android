@@ -106,6 +106,8 @@ private fun SignOutAsk(ui: SignOutUi, actions: SignOutActions) {
     val signOut = KitAction(stringResource(R.string.sign_out), danger = true) { actions.signOut(ui.version) }
     val unsaved = if (ui.unsavedSessionCount <= 0) "" else pluralStringResource(R.plurals.sign_out_unsaved, ui.unsavedSessionCount, ui.unsavedSessionCount)
     val unread = if (ui.unsavedId == Sdk.SidecarSignOutUnsavedUnknown || 0 < ui.unreadSessionCount) stringResource(R.string.sign_out_unsaved_unknown) else ""
+    val changes = if (ui.unsavedChangeCount <= 0) "" else pluralStringResource(R.plurals.sign_out_unsaved_changes, ui.unsavedChangeCount, ui.unsavedChangeCount)
+    val changesUnread = if (ui.changesUnread) stringResource(R.string.sign_out_unsaved_changes_unknown) else ""
     val storage = when {
         ui.storageHosted -> stringResource(R.string.sign_out_storage_hosted)
         ui.storageDevice.isNotEmpty() -> stringResource(R.string.sign_out_storage_elsewhere, ui.storageDevice)
@@ -114,7 +116,7 @@ private fun SignOutAsk(ui: SignOutUi, actions: SignOutActions) {
     val links = LocalSignOutLinks.current
     // where that work can still be pushed
     val work = links?.takeIf { 0 < ui.unsavedSessionCount || 0 < ui.unreadSessionCount }
-    val body = lines(stringResource(if (ui.lastDevice) R.string.sign_out_last_device else R.string.sign_out_device_leaves), unsaved, unread, storage)
+    val body = lines(stringResource(if (ui.lastDevice) R.string.sign_out_last_device else R.string.sign_out_device_leaves), unsaved, unread, changes, changesUnread, storage)
     if (links == null || !ui.lastDevice) {
         return Ask(body, signOut, actions, if (work == null) null else ({ Link(R.string.kept_title, actions, work.unsavedWork) }))
     }

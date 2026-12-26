@@ -63,6 +63,11 @@ class DeletedNetworkScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
     fun compactLargeTextRtl() = page("deleted-network-large-rtl", offer)
 
+    /** Changes that were made here and are saved nowhere else are named beside the sessions' work. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactWithChanges() = page("deleted-network-changes-compact", offer.copy(unsavedChanges = 12, changesUnread = true))
+
     // the count says what goes, so the button waits for it
     @Test
     fun nothingIsErasedBeforeTheCount() {

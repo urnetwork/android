@@ -76,6 +76,8 @@ internal class StorageLinks(
     val takeBack: (String) -> Unit = {},
     // ST19, the versions that each change of a file left
     val oldVersions: () -> Unit = {},
+    // T45, the changes made here that the storage didn't take
+    val unsent: () -> Unit = {},
 )
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
@@ -223,6 +225,7 @@ private fun StorageList(
                         ui.backup?.let { BackupRow(it, busy = ui.actId == Sdk.SidecarStorageActBackup, actions::setBackup) }
                     }
                 }
+                if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
                 oldVersions(links.oldVersions)
                 val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
                 if (ui.canPair || choose != null || ui.canMoveToHosted || ui.canExport) {
@@ -263,6 +266,11 @@ private fun StorageList(
             leftStorage(left, leftWords, actions::deleteLeft, links.takeBack)
         }
     }
+}
+
+private fun KitColumnScope.unsent(count: Long, onOpen: () -> Unit) = group("unsent") {
+    val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    KitRow(pluralStringResource(R.plurals.unsent_row, shown, shown), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = onOpen)
 }
 
 private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions") {
@@ -331,6 +339,8 @@ private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: (
 internal fun storageSyncLine(sync: StorageSync): String {
     val count = sync.queuedCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
     return when {
+        sync.waitsId == Sdk.SidecarStorageWaitsFull -> pluralStringResource(R.plurals.unsaved_waits_full, count, count)
+        sync.waitsId == Sdk.SidecarStorageWaitsLocked -> pluralStringResource(R.plurals.unsaved_waits_locked, count, count)
         sync.stateId != Sdk.SidecarStorageSyncOffline ->
             pluralStringResource(R.plurals.storage_sync_waiting_for_holder, count, count, pageName(sync.holderName))
         count == 0 -> stringResource(R.string.storage_sync_offline, pageName(sync.holderName))
@@ -510,7 +520,7 @@ private fun ExportPane(ui: StorageUi, actions: StorageActions, onClose: () -> Un
 }
 
 /** A folder the app may read and write from now on: an export resumes in it. */
-private class WritableFolder : ActivityResultContracts.OpenDocumentTree() {
+internal class WritableFolder : ActivityResultContracts.OpenDocumentTree() {
     override fun createIntent(context: Context, input: Uri?): Intent = super.createIntent(context, input).addFlags(
         Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION,
     )

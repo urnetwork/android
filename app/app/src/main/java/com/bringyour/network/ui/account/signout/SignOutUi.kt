@@ -28,6 +28,9 @@ internal data class SignOutUi(
     val unsavedId: String = "",
     val unsavedSessionCount: Int = 0,
     val unreadSessionCount: Int = 0,
+    // the changes made here that the storage doesn't have, and whether there may be more that nobody could count
+    val unsavedChangeCount: Int = 0,
+    val changesUnread: Boolean = false,
     // where the network's storage stays: a device by its name, or with URnetwork. Neither while that isn't known
     val storageDevice: String = "",
     val storageHosted: Boolean = false,
@@ -69,6 +72,8 @@ private fun signOutController(controller: SidecarSignOutViewController) = object
             unsavedId = snapshot.unsavedId,
             unsavedSessionCount = snapshot.unsavedSessionCount.toInt(),
             unreadSessionCount = snapshot.unreadSessionCount.toInt(),
+            unsavedChangeCount = snapshot.unsavedChangeCount.toInt(),
+            changesUnread = snapshot.changesUnread,
             storageDevice = where?.holderName.orEmpty(),
             storageHosted = where?.id == Sdk.SidecarStorageWhereHosted,
             lastDevice = snapshot.lastDevice,
