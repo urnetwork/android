@@ -460,7 +460,7 @@ class SdkSidecarHost @Inject constructor(
         // A fill is itself an activity. Process ON_START alone would open
         // every app component and could even enroll the user during a fill.
         (context.applicationContext as Application).registerActivityLifecycleCallbacks(
-            SidecarActivityStarts {
+            SidecarActivityStarts(resumed = ::tellNotificationsAllowed) {
                 gate.setForeground(true)
                 tell { setForeground(true) }
                 sendWindow.end()
@@ -495,6 +495,15 @@ class SdkSidecarHost @Inject constructor(
         // Sign-out and reauthentication can precede a change of device or jwt.
         scope.launch {
             teamSignIns.changes.collect { updateAccount() }
+        }
+    }
+
+    /** What may show no notifications doesn't wake the closed app (sidecar_app_host_wakes.go). */
+    private fun tellNotificationsAllowed() {
+        scope.launch(Dispatchers.IO) {
+            val approvals = SidecarNotices.allowed(context, SidecarNotices.APPROVALS_CHANNEL_ID)
+            val mail = SidecarNotices.allowed(context, SidecarNotices.MAIL_CHANNEL_ID)
+            mainHandler.post { tell { setNotificationsAllowed(approvals, mail) } }
         }
     }
 

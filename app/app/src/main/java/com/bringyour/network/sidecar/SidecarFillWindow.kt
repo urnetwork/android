@@ -12,7 +12,9 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Only regular activities bring the full app role to the foreground. */
 interface SidecarFillActivity
 
+/** [resumed] also follows a dialog over the app, such as the system's question for notifications. */
 internal class SidecarActivityStarts(
+    private val resumed: () -> Unit = {},
     private val foreground: () -> Unit,
 ) : Application.ActivityLifecycleCallbacks {
     override fun onActivityStarted(activity: Activity) {
@@ -20,7 +22,10 @@ internal class SidecarActivityStarts(
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-    override fun onActivityResumed(activity: Activity) = Unit
+    override fun onActivityResumed(activity: Activity) {
+        if (activity !is SidecarFillActivity) resumed()
+    }
+
     override fun onActivityPaused(activity: Activity) = Unit
     override fun onActivityStopped(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
