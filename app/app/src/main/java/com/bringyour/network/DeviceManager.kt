@@ -348,23 +348,10 @@ class DeviceManager @Inject constructor(
     var performanceProfile: PerformanceProfile?
         get() = device?.performanceProfile ?: asyncLocalState?.localState?.performanceProfile
         set(it) = synchronized(deviceLock) {
-            val localState = asyncLocalState?.localState
-            val liveDevice = writableDeviceLocked()
-            val plan = performanceProfileWritePlan(
-                stored = localState?.let { state ->
-                    performanceProfileSnapshot(state.performanceProfile)
-                },
-                live = liveDevice?.let { currentDevice ->
-                    performanceProfileSnapshot(currentDevice.performanceProfile)
-                },
-                target = performanceProfileSnapshot(it),
-            )
-            if (plan.persist) {
-                localState?.performanceProfile = it
-            }
-            if (plan.applyLive) {
-                liveDevice?.performanceProfile = it
-            }
+            // always both: the sdk leaves its saved record, and its device, as
+            // they are when the profile equals the one they have
+            asyncLocalState?.localState?.performanceProfile = it
+            writableDeviceLocked()?.performanceProfile = it
         }
 
     /**
@@ -584,7 +571,6 @@ class DeviceManager @Inject constructor(
         val vpnInterfaceWhileOffline = localState.vpnInterfaceWhileOffline
         val canRefer = localState.canRefer
         val allowForeground = localState.allowForeground
-        val performanceProfile = localState.performanceProfile
 
         val provideSecretKeys = localState.provideSecretKeys
         val keyMaterial = try {
@@ -704,7 +690,17 @@ class DeviceManager @Inject constructor(
                             newDevice.allowForeground = allowForeground
                             newDevice.provideNetworkMode = ProvideNetworkMode.toString(provideNetworkMode)
                             newDevice.canPromptIntroFunnel = canPromptIntroFunnel
-                            newDevice.performanceProfile = performanceProfile
+                            // the saved options with the advanced provider settings,
+                            // which are their own record; read under the lock, as the
+                            // rules and the resolver settings below are
+                            newDevice.performanceProfile = localState.performanceProfile?.let { saved ->
+                                localState.buildPerformanceProfile(
+                                    saved.windowType,
+                                    Sdk.isFixedIpPerformanceProfile(saved),
+                                    saved.allowDirect,
+                                    saved.postQuantumEncryption,
+                                )
+                            }
                             newDevice.blockerEnabled = localState.blockerEnabled
                             // read under the lock, not with the other snapshots above:
                             // an edit made without a device (applyDnsResolverSettings)
