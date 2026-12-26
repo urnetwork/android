@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">कोई ऐप नहीं मिला</string>
     <string name="no_blocked_locations">कोई अवरुद्ध स्थान नहीं</string>
     <string name="no_compatible_wallet_app_found">इस डिवाइस पर कोई संगत वॉलेट ऐप नहीं मिला।</string>
-    <string name="no_ethos_wallet_found">कोई EthOs वॉलेट नहीं मिला</string>
     <string name="no_excluded_exit_locations">अभी कोई स्थान बाहर नहीं रखा गया है। किसी देश, क्षेत्र या शहर को बाहर रखने के लिए उसे खोजें।</string>
     <string name="no_extender_reachable">कोई एक्सटेंडर पहुँच में नहीं है</string>
     <string name="no_locations_found">कोई स्थान नहीं मिला</string>

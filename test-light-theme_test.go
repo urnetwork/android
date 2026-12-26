@@ -42,7 +42,7 @@ import (
 
 const lightThemeSourceRoot = "app/app/src/main/java/com/bringyour/network"
 
-var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "ethos_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
+var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
 
 func lightThemeRoot(t *testing.T) string {
 	t.Helper()
@@ -977,7 +977,7 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 // Every activity applies the setting as it is created and again right before
 // it sets its content, once the state it is read from is ready.
 func TestLightThemeActivitiesApplyTheAppearance(t *testing.T) {
-	for _, flavor := range []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"} {
+	for _, flavor := range []string{"google", "ungoogle", "solana_dapp"} {
 		for _, activity := range []string{"MainActivity", "LoginActivity"} {
 			rel := filepath.Join("app/app/src", flavor, "java/com/bringyour/network", activity+".kt")
 			code := lightThemeKotlin(t, rel)

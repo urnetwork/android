@@ -163,7 +163,6 @@ class SessionsWiringTest {
             "github" to "android_direct",
             "play" to "play",
             "solana_dapp" to "solana_dapp",
-            "ethos_dapp" to "ethos_dapp",
         )
         val field = Regex("""buildConfigField "String", "BRINGYOUR_BUNDLE_DISTRIBUTION", '"([a-z_]+)"'""")
         for ((flavor, distribution) in want) {

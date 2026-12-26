@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Keine Apps gefunden</string>
     <string name="no_blocked_locations">Keine blockierten Standorte</string>
     <string name="no_compatible_wallet_app_found">Auf diesem Gerät wurde keine kompatible Wallet-App gefunden.</string>
-    <string name="no_ethos_wallet_found">Keine EthOs-Wallet gefunden</string>
     <string name="no_excluded_exit_locations">Noch keine ausgeschlossenen Orte. Suche nach einem Land, einer Region oder einer Stadt, um sie auszuschließen.</string>
     <string name="no_extender_reachable">Kein Extender erreichbar</string>
     <string name="no_locations_found">Keine Standorte gefunden</string>

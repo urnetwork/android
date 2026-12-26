@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Приложения не найдены</string>
     <string name="no_blocked_locations">Нет заблокированных локаций</string>
     <string name="no_compatible_wallet_app_found">На этом устройстве не найдено совместимое приложение кошелька.</string>
-    <string name="no_ethos_wallet_found">Кошелек EthOs не найден</string>
     <string name="no_excluded_exit_locations">Исключённых мест пока нет. Найдите страну, регион или город, чтобы исключить их.</string>
     <string name="no_extender_reachable">Нет доступных экстендеров</string>
     <string name="no_locations_found">Локации не найдены</string>

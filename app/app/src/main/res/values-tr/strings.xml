@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Uygulama bulunamadı</string>
     <string name="no_blocked_locations">Engellenen konum yok</string>
     <string name="no_compatible_wallet_app_found">Bu cihazda uyumlu bir cüzdan uygulaması bulunamadı.</string>
-    <string name="no_ethos_wallet_found">EthOs cüzdanı bulunamadı</string>
     <string name="no_excluded_exit_locations">Henüz hariç tutulan konum yok. Hariç tutmak için bir ülke, bölge veya şehir arayın.</string>
     <string name="no_extender_reachable">Erişilebilir genişletici yok</string>
     <string name="no_locations_found">Konum bulunamadı</string>

@@ -1129,7 +1129,6 @@
     <string name="no_apps_found">No apps found</string>
     <string name="no_blocked_locations">No blocked locations</string>
     <string name="no_compatible_wallet_app_found">No compatible wallet app found on this device.</string>
-    <string name="no_ethos_wallet_found">No EthOs wallet found</string>
     <string name="no_excluded_exit_locations">No excluded locations yet. Search for a country, region or city to exclude it.</string>
     <string name="no_extender_reachable">No extender reachable</string>
     <string name="no_locations_found">No locations found</string>

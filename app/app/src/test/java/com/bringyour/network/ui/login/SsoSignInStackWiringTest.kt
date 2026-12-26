@@ -30,8 +30,8 @@ class SsoSignInStackWiringTest {
             return file!!
         }
 
-        // play, github, solana_dapp and ethos_dapp
-        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // play, github and solana_dapp
+        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp")
 
         // the text between two markers, failing when either is missing
         private fun between(source: String, start: String, end: String): String {

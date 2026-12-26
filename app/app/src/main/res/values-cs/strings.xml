@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Nebyly nalezeny žádné aplikace</string>
     <string name="no_blocked_locations">Žádné blokované lokality</string>
     <string name="no_compatible_wallet_app_found">Na tomto zařízení nebyla nalezena žádná kompatibilní aplikace peněženky.</string>
-    <string name="no_ethos_wallet_found">Peněženka EthOs nebyla nalezena</string>
     <string name="no_excluded_exit_locations">Zatím žádná vyloučená místa. Vyhledejte zemi, region nebo město, které chcete vyloučit.</string>
     <string name="no_extender_reachable">Žádný extender není dostupný</string>
     <string name="no_locations_found">Nebyly nalezeny žádné lokality</string>

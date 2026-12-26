@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">No se encontraron aplicaciones</string>
     <string name="no_blocked_locations">No hay ubicaciones bloqueadas</string>
     <string name="no_compatible_wallet_app_found">No se encontró ninguna app de billetera compatible en este dispositivo.</string>
-    <string name="no_ethos_wallet_found">No se encontró ninguna billetera EthOs</string>
     <string name="no_excluded_exit_locations">Aún no hay ubicaciones excluidas. Busca un país, región o ciudad para excluirlo.</string>
     <string name="no_extender_reachable">Ningún extensor accesible</string>
     <string name="no_locations_found">No se encontraron ubicaciones</string>

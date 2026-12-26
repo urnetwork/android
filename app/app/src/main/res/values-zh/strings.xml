@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">未找到应用</string>
     <string name="no_blocked_locations">没有被屏蔽的位置</string>
     <string name="no_compatible_wallet_app_found">此设备上未找到兼容的钱包应用。</string>
-    <string name="no_ethos_wallet_found">未找到 EthOs 钱包</string>
     <string name="no_excluded_exit_locations">还没有排除的位置。搜索国家、地区或城市即可排除。</string>
     <string name="no_extender_reachable">无法连接任何扩展器</string>
     <string name="no_locations_found">未找到任何位置</string>

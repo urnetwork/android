@@ -82,7 +82,7 @@ func walletLogUnguarded(call string) string {
 	}
 }
 
-var privateLogFlavors = []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"}
+var privateLogFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
 // the values in a string: ${…} and $name
 var privateLogValue = regexp.MustCompile(`\$\{[^}]*\}|\$[A-Za-z_]+`)

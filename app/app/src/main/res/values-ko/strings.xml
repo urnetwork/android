@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">앱을 찾을 수 없습니다</string>
     <string name="no_blocked_locations">차단된 위치 없음</string>
     <string name="no_compatible_wallet_app_found">이 기기에서 호환되는 지갑 앱을 찾을 수 없습니다.</string>
-    <string name="no_ethos_wallet_found">EthOs 지갑을 찾을 수 없습니다</string>
     <string name="no_excluded_exit_locations">아직 제외된 위치가 없습니다. 제외할 국가, 지역 또는 도시를 검색하세요.</string>
     <string name="no_extender_reachable">연결할 수 있는 익스텐더 없음</string>
     <string name="no_locations_found">위치를 찾을 수 없습니다</string>

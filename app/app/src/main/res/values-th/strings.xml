@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">ไม่พบแอป</string>
     <string name="no_blocked_locations">ไม่มีตำแหน่งที่ถูกบล็อก</string>
     <string name="no_compatible_wallet_app_found">ไม่พบแอปกระเป๋าที่รองรับบนอุปกรณ์นี้</string>
-    <string name="no_ethos_wallet_found">ไม่พบกระเป๋า EthOs</string>
     <string name="no_excluded_exit_locations">ยังไม่มีตำแหน่งที่ยกเว้น ค้นหาประเทศ ภูมิภาค หรือเมืองเพื่อยกเว้น</string>
     <string name="no_extender_reachable">ไม่มีตัวขยายที่เข้าถึงได้</string>
     <string name="no_locations_found">ไม่พบที่อยู่ดังกล่าว</string>

@@ -532,7 +532,7 @@ fun AddAuthMethodSheet(
                         // Google Sign-In is per-flavor code (com.google.android.gms.*
                         // is not on github's classpath) -- every flavor's source set
                         // provides its own GoogleAddAuthButton with this exact
-                        // signature (Play services on google/solana_dapp/ethos_dapp,
+                        // signature (Play services on google/solana_dapp,
                         // the browser flow on ungoogle/github, whose return
                         // arrives through SsoAddSignInReturns above).
                         GoogleAddAuthButton(

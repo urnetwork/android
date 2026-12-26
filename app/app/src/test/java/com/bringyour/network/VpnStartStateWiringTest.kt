@@ -25,8 +25,8 @@ class VpnStartStateWiringTest {
         private const val MAIN_APPLICATION = "src/main/java/com/bringyour/network/MainApplication.kt"
         private const val MAIN_SERVICE = "src/main/java/com/bringyour/network/MainService.kt"
 
-        // the main screen of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the main screen of every flavor (play, github, solana_dapp)
+        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp")
             .map { "src/$it/java/com/bringyour/network/MainActivity.kt" }
 
         // gradle runs unit tests with the module directory as the working

@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Geen apps gevonden</string>
     <string name="no_blocked_locations">Geen geblokkeerde locaties</string>
     <string name="no_compatible_wallet_app_found">Geen compatibele wallet-app gevonden op dit apparaat.</string>
-    <string name="no_ethos_wallet_found">Geen EthOs-wallet gevonden</string>
     <string name="no_excluded_exit_locations">Nog geen uitgesloten locaties. Zoek een land, regio of stad om die uit te sluiten.</string>
     <string name="no_extender_reachable">Geen extender bereikbaar</string>
     <string name="no_locations_found">Geen locaties gevonden</string>

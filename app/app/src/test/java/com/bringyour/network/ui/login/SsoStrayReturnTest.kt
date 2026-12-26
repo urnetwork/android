@@ -45,8 +45,8 @@ class SsoStrayReturnTest {
             return source.substring(from, to)
         }
 
-        // play, github, solana_dapp and ethos_dapp
-        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // play, github and solana_dapp
+        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp")
 
         // the end of a when branch in the sign-in handlers
         private const val BRANCH_END = "\n            }\n"

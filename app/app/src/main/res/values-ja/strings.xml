@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">アプリが見つかりません</string>
     <string name="no_blocked_locations">ブロックされた場所はありません</string>
     <string name="no_compatible_wallet_app_found">このデバイスに対応するウォレットアプリが見つかりません。</string>
-    <string name="no_ethos_wallet_found">EthOs ウォレットが見つかりません</string>
     <string name="no_excluded_exit_locations">除外した場所はまだありません。除外する国、地域、都市を検索してください。</string>
     <string name="no_extender_reachable">到達できるエクステンダーがありません</string>
     <string name="no_locations_found">場所が見つかりません</string>

@@ -209,15 +209,6 @@ android {
             localProperties.load(new FileInputStream(localPropertiesFile))
         }
 
-        def bundlerRpcUrl = localProperties.getProperty("BUNDLER_RPC_URL", "")
-        if (bundlerRpcUrl) {
-            buildConfigField "String", "BUNDLER_RPC_URL", "\"${bundlerRpcUrl}\""
-        } else {
-            // Optionally, fail the build or set a default
-            buildConfigField "String", "BUNDLER_RPC_URL", "\"\""
-            println("Warning: BUNDLER_RPC_URL not set in local.properties")
-        }
-
         // WalletConnect Cloud project id for the Bittensor wallet sign in.
         // When empty, the ur.io/wallet-connect bridge falls back to injected
         // wallets only (browser extension / wallet in-app browser).
@@ -415,52 +406,6 @@ android {
                 includeInBundle = false
             }
         }
-        ethos_dapp {
-            dimension = 'version'
-            applicationId 'com.bringyour.network'
-            versionNameSuffix '-ethos_dapp'
-
-            buildConfigField "String", "BRINGYOUR_BUNDLE_HOST_NAME", '"bringyour.com"'
-            // the key an earlier bundle stored the operator space under; migrated to
-            // BRINGYOUR_BUNDLE_HOST_NAME at startup (see MainApplication)
-            buildConfigField "String", "BRINGYOUR_BUNDLE_LEGACY_HOST_NAME", '"ur.network"'
-            buildConfigField "String", "BRINGYOUR_BUNDLE_ENV_NAME", '"main"'
-            buildConfigField "String", "BRINGYOUR_BUNDLE_ENV_SECRET", 'null'
-            buildConfigField "boolean", "BRINGYOUR_BUNDLE_NET_EXPOSE_SERVER_IPS", 'true'
-            buildConfigField "boolean", "BRINGYOUR_BUNDLE_NET_EXPOSE_SERVER_HOST_NAMES", 'true'
-            buildConfigField "String", "BRINGYOUR_BUNDLE_LINK_HOST_NAME", '"ur.io"'
-            buildConfigField "String", "BRINGYOUR_BUNDLE_MIGRATION_HOST_NAME", '""'
-            buildConfigField "String", "BRINGYOUR_BUNDLE_STORE", '"ethos_dapp"'
-            // the client info's distribution (see github): the Ethos dApp
-            // store, billed by Stripe
-            buildConfigField "String", "BRINGYOUR_BUNDLE_DISTRIBUTION", '"ethos_dapp"'
-            buildConfigField "String", "BRINGYOUR_BUNDLE_WALLET", '"ethos"'
-            buildConfigField "String[]", "BRINGYOUR_BUNDLE_NET_EXTENDER_NETWORKS", 'new String[]{}'
-            buildConfigField "boolean", "BRINGYOUR_BUNDLE_SSO_GOOGLE", 'true'
-            // every DNS preset is offered; only the play flavor may hide the
-            // ones that block ads (see play)
-            buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-
-            signingConfig = signingConfigs.ethos_dapp
-
-            // Ethos is a general shipping flavor; keep 32-bit ARM coverage for
-            // older supported devices alongside arm64.
-            ndk {
-                //noinspection ChromeOsAbiSupport
-                abiFilters = ['armeabi-v7a', 'arm64-v8a']
-            }
-
-            // remove opaque google metadata blocks
-            // per https://gitlab.com/fdroid/fdroiddata/-/merge_requests/20797#note_2439129271
-            dependenciesInfo {
-                // Disables dependency metadata when building APKs.
-                includeInApk = false
-                // Disables dependency metadata when building Android App Bundles.
-                includeInBundle = false
-            }
-
-            minSdk = 27
-        }
     }
 
     sourceSets {
@@ -478,7 +423,7 @@ android {
             java {
                 // the F-Droid build sells through the ur.io pay page in a web
                 // view: the Stripe SDK depends on Google Play Services (wallet,
-                // maps, identity), which F-Droid rejects. The dapp flavors add
+                // maps, identity), which F-Droid rejects. solana_dapp adds
                 // src/stripeSheet/java (the inline sheet). Every flavor but
                 // play adds src/cryptoPay/java: the Card · USDC · Zcash ·
                 // Monero method row and the crypto invoice (crypto-pay
@@ -497,11 +442,6 @@ android {
                 srcDirs += ['src/solana_dapp/java', 'src/stripeSheet/java', 'src/cryptoPay/java']
             }
         }
-        ethos_dapp {
-            java {
-                srcDirs += ['src/ethos_dapp/java', 'src/stripeSheet/java', 'src/cryptoPay/java']
-            }
-        }
         // the crypto payment tests run with the flavors that compile src/cryptoPay
         testGithub {
             java {
@@ -509,11 +449,6 @@ android {
             }
         }
         testSolana_dapp {
-            java {
-                srcDirs += ['src/testCryptoPay/java']
-            }
-        }
-        testEthos_dapp {
             java {
                 srcDirs += ['src/testCryptoPay/java']
             }
@@ -844,33 +779,6 @@ dependencies {
 /*build:google*/        solana_dappImplementation("com.stripe:stripe-android:23.9.0")
 /*build:google*/        solana_dappImplementation("com.stripe:financial-connections:23.9.0")
 }
-
-// ethos dapp
-dependencies {
-    // force dependencies with known CVE vulnerabilities to newer versions
-    // CVE-2022-2390
-    // CVE-2022-2390
-    // CVE-2022-2390
-/*build:google*/        ethos_dappImplementation 'com.google.android.gms:play-services-location:21.3.0'
-/*build:google*/        ethos_dappImplementation 'com.google.android.gms:play-services-places-placereport:17.1.0'
-/*build:google*/        //noinspection GradleDependency
-/*build:google*/        ethos_dappImplementation 'com.google.android.gms:play-services-fido:21.2.0'
-
-/*build:google*/    ethos_dappImplementation 'com.google.android.gms:play-services-auth:21.5.1'
-    // Sign in with Google: Credential Manager (see play)
-/*build:google*/    ethos_dappImplementation 'androidx.credentials:credentials:1.6.0'
-/*build:google*/    ethos_dappImplementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
-/*build:google*/    ethos_dappImplementation 'com.google.android.libraries.identity.googleid:googleid:1.2.1'
-
-/*build:google*/        ethos_dappImplementation("com.stripe:stripe-android:23.9.0")
-/*build:google*/        ethos_dappImplementation("com.stripe:financial-connections:23.9.0")
-
-    //noinspection NewerVersionAvailable newer version incompatible with the WalletSDK
-    ethos_dappImplementation("org.web3j:core:4.9.4")
-    ethos_dappImplementation("com.github.EthereumPhone:WalletSDK:0.2.0")
-
-}
-
 
 // Allow references to generated code
 kapt {

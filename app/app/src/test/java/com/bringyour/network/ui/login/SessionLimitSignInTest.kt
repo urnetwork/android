@@ -54,8 +54,8 @@ class SessionLimitSignInTest {
             return source.substring(from, to)
         }
 
-        // the sign-in screens of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the sign-in screens of every flavor (play, github, solana_dapp)
+        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp")
     }
 
     @Test

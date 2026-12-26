@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Aucune application trouvée</string>
     <string name="no_blocked_locations">Aucun emplacement bloqué</string>
     <string name="no_compatible_wallet_app_found">Aucune application de portefeuille compatible trouvée sur cet appareil.</string>
-    <string name="no_ethos_wallet_found">Aucun portefeuille EthOs trouvé</string>
     <string name="no_excluded_exit_locations">Aucun emplacement exclu pour l’instant. Recherchez un pays, une région ou une ville pour l’exclure.</string>
     <string name="no_extender_reachable">Aucun extendeur joignable</string>
     <string name="no_locations_found">Aucun emplacement trouvé</string>

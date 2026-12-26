@@ -195,7 +195,7 @@ func ssoOpenEffects(t *testing.T, source string, what string) []ssoOpenEffectBlo
 // .api, and the sign-in methods request by name.
 var ssoOpenApi = regexp.MustCompile(`\bapi\b|\bApi\b|\bauthApi\b|\.api\b|getSignInMethods|requestSignInMethods`)
 
-var ssoOpenFlavors = []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"}
+var ssoOpenFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
 // The stack is the sdk's default list and the build's providers: no request,
 // no effect, no api.

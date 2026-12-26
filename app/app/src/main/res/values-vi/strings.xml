@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">Không tìm thấy ứng dụng</string>
     <string name="no_blocked_locations">Không có vị trí bị chặn</string>
     <string name="no_compatible_wallet_app_found">Không tìm thấy ứng dụng ví tương thích trên thiết bị này.</string>
-    <string name="no_ethos_wallet_found">Không tìm thấy ví EthOs</string>
     <string name="no_excluded_exit_locations">Chưa có vị trí nào bị loại trừ. Tìm một quốc gia, khu vực hoặc thành phố để loại trừ.</string>
     <string name="no_extender_reachable">Không thể kết nối tới bộ mở rộng nào</string>
     <string name="no_locations_found">Không tìm thấy vị trí nào</string>

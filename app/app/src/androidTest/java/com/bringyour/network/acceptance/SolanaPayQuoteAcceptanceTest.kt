@@ -24,7 +24,7 @@ import org.junit.runner.RunWith
  * injected, exactly as a server response would arrive.
  *
  * On the flavors that sell through Solana Pay (github/fdroid via webPay,
- * solana_dapp and ethos_dapp via stripeSheet) this is the request the wallet
+ * solana_dapp via stripeSheet) this is the request the wallet
  * receives. On play there is no Solana surface, but the url builder is shared
  * code in src/main, so the case still guards it.
  *

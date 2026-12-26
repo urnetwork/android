@@ -49,8 +49,8 @@ class ActivityStartWiringTest {
 
         private const val NETWORK = "src/main/java/com/bringyour/network/"
 
-        // the sign-in screen of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val LOGIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the sign-in screen of every flavor (play, github, solana_dapp)
+        private val LOGIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp")
             .map { "src/$it/java/com/bringyour/network/LoginActivity.kt" }
     }
 

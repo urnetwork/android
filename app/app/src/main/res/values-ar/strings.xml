@@ -1121,7 +1121,6 @@
     <string name="no_apps_found">لم يتم العثور على تطبيقات</string>
     <string name="no_blocked_locations">لا توجد مواقع محجوبة</string>
     <string name="no_compatible_wallet_app_found">لم يتم العثور على تطبيق محفظة متوافق على هذا الجهاز.</string>
-    <string name="no_ethos_wallet_found">لم يتم العثور على محفظة EthOs</string>
     <string name="no_excluded_exit_locations">لا توجد مواقع مستبعدة بعد. ابحث عن بلد أو منطقة أو مدينة لاستبعادها.</string>
     <string name="no_extender_reachable">لا يمكن الوصول إلى أي موسّع</string>
     <string name="no_locations_found">لم يتم العثور على مواقع</string>

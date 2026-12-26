@@ -7,7 +7,6 @@ The channels and the keys they ship with (`app/app/build.gradle` signingConfigs)
 - Google Play: Play App Signing re-signs with Google's app signing key (Play Console > App integrity), not the `play` upload key.
 - GitHub releases and F-Droid (the github flavor, built reproducibly): alias `github` (urnetwork/android#490: this one was missing until 2026-12-17).
 - Solana dApp Store: alias `solana_dapp`.
-- Ethos dApp Store: alias `ethos_dapp`.
 
 ```
 # a key's SHA-256, e.g.
