@@ -6057,6 +6057,7 @@
     <string name="team_audit_person_approved">Person approved</string>
     <string name="team_audit_person_asked">Person requested</string>
     <string name="team_audit_person_invited">Person invited</string>
+    <string name="team_audit_person_left">Person left</string>
     <string name="team_audit_person_removed">Person removed</string>
     <string name="team_audit_person_restored">Person’s access given back</string>
     <string name="team_audit_person_suspended">Person’s access suspended</string>
