@@ -99,6 +99,24 @@ internal sealed interface ComposePlace {
     data class Kept(val key: String) : ComposePlace
 }
 
+/** The domain that the person is asked about, "" for none, and for how many days: another one starts at a week again. */
+internal class ComposeAllowAsk {
+    var domain by mutableStateOf("")
+        private set
+    var days by mutableLongStateOf(Sdk.SidecarMailAllowWeek)
+
+    // the one that the days were chosen for, also once its sheet is closed
+    private var daysFor = ""
+
+    fun about(domain: String) {
+        if (domain.isNotEmpty() && domain != daysFor) {
+            daysFor = domain
+            days = Sdk.SidecarMailAllowWeek
+        }
+        this.domain = domain
+    }
+}
+
 @HiltViewModel
 internal class ComposeViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
     val hostState = host.state
@@ -107,14 +125,11 @@ internal class ComposeViewModel @Inject constructor(host: SidecarHost, access: S
     // where mail goes although a server can't be authenticated: opened only for a message that wasn't sent for that
     val allowed = sidecarPage(host, access, { sidecar, api -> sidecar.openMailAllowedViewController(api) }, ::mailAllowedController)
 
-    // the domain that the person is asked about, "" for none, and for how many days. It outlives the way to the approval
-    // and back, and no domain is ever saved
-    var allowing by mutableStateOf("")
-        private set
-    var allowDays by mutableLongStateOf(Sdk.SidecarMailAllowWeek)
+    // it outlives the way to the approval and back, and no domain is ever saved
+    val asking = ComposeAllowAsk()
 
     fun askAllow(domain: String) {
-        allowing = domain
+        asking.about(domain)
         allowed.controller?.showDomain(domain)
     }
 
@@ -260,8 +275,8 @@ internal fun ComposeScreen(place: ComposePlace, viewModel: ComposeViewModel, onB
     // another view of the domains knows nothing yet of the one that is asked about
     val asks = ui?.sent?.domains.orEmpty().any { it.canAllow }
     val allowed = if (asks) viewModel.allowed.shown() else null
-    LaunchedEffect(viewModel.allowed.holder) { if (viewModel.allowing.isNotEmpty()) viewModel.askAllow(viewModel.allowing) }
-    ComposeFrame(ui, texts, host, actions, onBack, viewModel.picks, ComposeAllowing(allowed, viewModel.allowing, viewModel.allowDays))
+    LaunchedEffect(viewModel.allowed.holder) { if (viewModel.asking.domain.isNotEmpty()) viewModel.askAllow(viewModel.asking.domain) }
+    ComposeFrame(ui, texts, host, actions, onBack, viewModel.picks, ComposeAllowing(allowed, viewModel.asking.domain, viewModel.asking.days))
 }
 
 @Composable
@@ -345,7 +360,7 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
     override fun askAllow(domain: String) = viewModel.askAllow(domain)
 
     override fun setAllowDays(days: Long) {
-        viewModel.allowDays = days
+        viewModel.asking.days = days
     }
 
     override fun allow(domain: String, days: Long) {

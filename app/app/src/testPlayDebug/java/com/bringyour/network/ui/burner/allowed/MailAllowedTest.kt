@@ -19,6 +19,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.MailTask
 import com.bringyour.network.ui.burner.compose.ComposeActions
+import com.bringyour.network.ui.burner.compose.ComposeAllowAsk
 import com.bringyour.network.ui.burner.compose.ComposeAllowing
 import com.bringyour.network.ui.burner.compose.ComposeFrame
 import com.bringyour.network.ui.burner.compose.ComposeSent
@@ -189,5 +190,20 @@ class MailAllowedTest {
     fun noDomainStandsInALog() {
         val ui = MailAllowedUi(content, listOf(shown), shown)
         for (said in listOf(ui.toString(), ComposeAllowing(ui, "post.example").toString())) assertFalse(said, said.contains("post.example"))
+    }
+
+    // the days outlive the sheet, for the way to the approval, and are never those of another domain
+    @Test
+    fun theDaysAreThoseOfOneDomain() {
+        val asking = ComposeAllowAsk()
+        asking.about("post.example")
+        assertEquals(Sdk.SidecarMailAllowWeek, asking.days)
+        asking.days = Sdk.SidecarMailAllowMonth
+        asking.about("")
+        asking.about("post.example")
+        assertEquals(Sdk.SidecarMailAllowMonth, asking.days)
+        asking.about("")
+        asking.about("mail.example")
+        assertEquals(Sdk.SidecarMailAllowWeek, asking.days)
     }
 }
