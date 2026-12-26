@@ -103,6 +103,9 @@ class ConnectStartHoldTest {
         // the sdk device: its destination is set by a connect command it runs
         var connectEnabled = false
         var connectFails = false
+        // the sdk device's offline state, which MainApplication's network
+        // callback sets
+        var offline = false
         // runs inside a connect command, before the destination applies
         var duringConnect: () -> Unit = {}
         val queue = HeldQueue()
@@ -138,7 +141,7 @@ class ConnectStartHoldTest {
                 killSwitch = killSwitch,
             )
             return VpnPacketFlowConfiguration(
-                offline = false,
+                offline = offline,
                 connected = false,
                 killSwitch = killSwitch,
                 connectRequested = intent.connectRequested,
@@ -185,6 +188,16 @@ class ConnectStartHoldTest {
         /** The sdk's connect listener: the service reconciles on the destination change. */
         fun runCommands() {
             queue.runAll()
+            reconcile()
+        }
+
+        /**
+         * The phone's networks go or come back. [beforeTheServiceKnows] runs
+         * before the callback reaches the service.
+         */
+        fun network(available: Boolean, beforeTheServiceKnows: () -> Unit = {}) {
+            beforeTheServiceKnows()
+            offline = !available
             reconcile()
         }
 
@@ -283,6 +296,53 @@ class ConnectStartHoldTest {
         assertFalse(phone.tunnel.applied!!.held)
         assertTrue(phone.tunnel.applied!!.connectRequested)
         assertEquals(0, phone.upgradeScreens)
+    }
+
+    @Test
+    fun aNetworkThatComesBackFindsTheConnectedTunnelStillCapturing() {
+        val phone = Phone(AtOnceGate(StartGateValues.ADMITTED))
+        phone.tap(connect = true)
+        phone.runCommands()
+        assertEquals(Route.TUNNEL, phone.userPacket())
+        val establishes = phone.establishes
+
+        phone.network(available = false)
+        assertEquals(Route.TUNNEL, phone.userPacket())
+        phone.network(available = true) {
+            assertEquals(Route.TUNNEL, phone.userPacket())
+        }
+        assertEquals(Route.TUNNEL, phone.userPacket())
+        // and on the same interface throughout
+        assertEquals(establishes, phone.establishes)
+    }
+
+    @Test
+    fun aNetworkThatComesBackFindsTheKillSwitchStillHolding() {
+        val phone = Phone(AtOnceGate(StartGateValues.ADMITTED), killSwitch = true)
+        assertEquals(Route.DROPPED, phone.userPacket())
+        phone.network(available = false)
+        phone.network(available = true) {
+            assertEquals(Route.DROPPED, phone.userPacket())
+        }
+        assertEquals(Route.DROPPED, phone.userPacket())
+    }
+
+    @Test
+    fun aDeviceThatNeverHearsOfANetworkStillCapturesForAConnect() {
+        // the device starts offline, until the first network callback
+        val gate = HeldGate()
+        val phone = Phone(gate)
+        phone.offline = true
+        phone.tap(connect = true)
+        assertEquals(Route.HELD, phone.userPacket())
+        gate.decide(blocked = false)
+        // the first network callback, while the connect is held
+        phone.network(available = true)
+        assertEquals(Route.HELD, phone.userPacket())
+        phone.runCommands()
+        assertEquals(Route.TUNNEL, phone.userPacket())
+        assertEquals(1, phone.establishes)
+        assertEquals(1, phone.heldFlowStarts)
     }
 
     @Test

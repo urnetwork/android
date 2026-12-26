@@ -228,9 +228,9 @@ internal fun vpnServiceSystemStart(source: String?, frameworkAlwaysOn: Boolean):
 
 /**
  * Hold a fail-closed interface while an always-on service has no device, or
- * while the tunnel the device wants would escape (offline, or before the
- * always-on connect is requested). Once connect is requested the capture
- * tunnel already fails closed through a provider dip; swapping in the guard
+ * while the tunnel the device wants would escape (before the always-on connect
+ * is requested). Once connect is requested the capture tunnel already fails
+ * closed through a provider dip and with no network; swapping in the guard
  * then would close the packet flow, blackhole the excluded apps and, when the
  * allow/deny lists differ, make Android replace the VPN network twice.
  */
