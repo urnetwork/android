@@ -524,6 +524,26 @@ class MainActivity: AppCompatActivity() {
             return
         }
 
+        // A Team has a plan of its own in place of Pro. Asked last, with nothing
+        // that waits before the sheet: Play takes the money first, and every
+        // launch passes here too, wherever its tap came from.
+        when (subscriptionBalanceViewModel.canBuyPro()) {
+            true -> Unit
+            false -> {
+                planViewModel.endPurchase { it.fail("team_has_own_plan", "") }
+                planViewModel.setInProgress(false)
+                subscriptionBalanceViewModel.openTeamPlan()
+                return
+            }
+            // nobody is signed in now, so no one can say: the same tap goes on once they are
+            null -> {
+                planViewModel.endPurchase { it.fail("network_not_found", "") }
+                planViewModel.setChangePlanError(getString(R.string.account_isn_t_ready_for_purchases))
+                planViewModel.setInProgress(false)
+                return
+            }
+        }
+
         activity.let { a ->
             val billingResult = billingClient?.launchBillingFlow(a, billingFlowParams)
             Log.i("MainActivity", "billing result: $billingResult")

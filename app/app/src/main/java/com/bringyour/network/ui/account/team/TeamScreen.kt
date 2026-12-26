@@ -6,7 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
@@ -51,10 +54,21 @@ internal fun TeamScreen(
     onSupport: () -> Unit,
     // the Team that another page leads to, once
     takeWanted: () -> String? = { null },
+    // whether it leads to the page of the Team's plan, once
+    takeWantedPlan: () -> Boolean = { false },
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
     LaunchedEffect(Unit) { takeWanted()?.let(viewModel::openTeam) }
+    var wantsPlan by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { if (takeWantedPlan()) wantsPlan = true }
+    // whoever can't buy it stays on the Team's own page, which has no row for it then
+    val buysPlan = viewModel.overview.shown()?.buysPlan == true
+    LaunchedEffect(wantsPlan, buysPlan) {
+        if (!wantsPlan || !buysPlan) return@LaunchedEffect
+        wantsPlan = false
+        if (viewModel.places.last() == TeamPlace.Overview) viewModel.openFromTeam(TeamPlace.Plan)
+    }
     if (!open) return
 
     val place = viewModel.places.last()
