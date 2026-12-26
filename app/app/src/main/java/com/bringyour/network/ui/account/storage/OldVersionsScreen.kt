@@ -324,8 +324,10 @@ private fun CheckPane(choice: OldVersionsChoice, actions: OldVersionsActions) {
                 }
                 else -> {
                     if (choice.isFolder) checkedFiles(choice.files, filesTitle, allFiles) { allFiles = !allFiles }
-                    title(staysTitle, "stays")
-                    group("stays:lines") { stays.forEach { KitRow(it, titleLines = KIT_WHOLE) } }
+                    if (stays.isNotEmpty()) {
+                        title(staysTitle, "stays")
+                        group("stays:lines") { stays.forEach { KitRow(it, titleLines = KIT_WHOLE) } }
+                    }
                     title(whenTitle, "when")
                     block("when:choice") { WhenChoice(choice, actions::setWhen) }
                     block("typed") {
@@ -358,10 +360,10 @@ private fun checkGoes(choice: OldVersionsChoice): String? {
     ).joinToString("\n")
 }
 
-/** What stays: each in the order it came, and one that this app has no words for as that. */
+/** What stays, in the order it came. One that this app has no words for is said at the button, which is off then. */
 @Composable
 private fun checkStays(choice: OldVersionsChoice): List<String> =
-    choice.stayIds.map { stringResource(stayWords[it] ?: R.string.agent_prefs_update) }.distinct() + listOfNotNull(
+    choice.stayIds.mapNotNull { stayWords[it] }.map { stringResource(it) } + listOfNotNull(
         if (choice.sharedByteCount == 0L) null else stringResource(R.string.old_versions_shared, storageSize(choice.sharedByteCount)),
         if (choice.keptByteCount == 0L) null else stringResource(R.string.old_versions_kept, storageSize(choice.keptByteCount)),
     )
@@ -404,8 +406,9 @@ private fun DeleteFoot(choice: OldVersionsChoice, failed: String?, name: String,
     // what stays is said before the button: with a line that this app can't say there is none
     val said = choice.stayIds.all { it in stayWords }
     val can = remember(choice, name, word, actions) { said && !choice.deleting && actions.canDelete(choice.checkKey, name, word) }
+    val why = if (said) failed else stringResource(R.string.old_versions_stays_unknown)
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        if (failed != null) KitNote(failed, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Danger)
+        if (why != null) KitNote(why, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Danger)
         KitButtonPair(
             secondary = {
                 KitButton(KitAction(stringResource(R.string.cancel), enabled = !choice.deleting, onClick = actions::clearChoice), KitWeight.Secondary, fill = true)
