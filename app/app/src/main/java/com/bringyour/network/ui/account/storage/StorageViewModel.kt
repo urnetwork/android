@@ -43,6 +43,14 @@ internal class StorageViewModel @Inject constructor(
 }
 
 @HiltViewModel
+internal class OldVersionsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+
+    // nothing is kept over a background: a check that was left is made again
+    val versions = sidecarPage(host, access, { sidecar, api -> sidecar.openOldVersionsViewController(api) }, ::oldVersionsController)
+}
+
+@HiltViewModel
 internal class StoragePairViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
     val hostState = host.state
     val pairings = sidecarPage(

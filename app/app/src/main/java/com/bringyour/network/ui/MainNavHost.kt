@@ -129,6 +129,7 @@ import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.signout.LocalSignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutQuestionHost
+import com.bringyour.network.ui.account.storage.OldVersionsScreen
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
@@ -3061,9 +3062,22 @@ fun MainNavContent(
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
+                                oldVersions = { navController.navigate(Route.OldVersions) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.OldVersions>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        OldVersionsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
