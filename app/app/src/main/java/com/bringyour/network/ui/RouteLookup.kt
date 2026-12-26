@@ -23,7 +23,7 @@ import kotlinx.serialization.KSerializer
  * A route added to Route or IntroRoute belongs in objectRoutesByName.
  * RouteLookupTest checks the table against Route's sealed serializer, which
  * lists every subclass. The data class routes (LicenseDetail, ContractStats,
- * TransportSettings, AlarmedDevice, StorageMove, CloudSetup, CloudMachines) have no one instance: they are
+ * TransportSettings, AlarmedDevice, CalendarSetAgain, StorageMove, CloudSetup, CloudMachines) have no one instance: they are
  * not in the table and look up as null, as they did through kotlin-reflect. A string that names no route
  * looks up as null too, never a crash (C12's fallback).
  */

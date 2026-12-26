@@ -17,6 +17,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitColumn
@@ -72,6 +73,9 @@ internal interface OtherDevicesActions {
     // the storage still moves from the device: it is lost or stolen after all, or the move goes on without it
     fun isGone() = Unit
     fun openMove() = Unit
+
+    /** Connected services, where what a removed device could still sign in to is replaced. */
+    fun openReplaces() = Unit
 }
 
 /**
@@ -86,6 +90,7 @@ internal fun OtherDevicesScreen(
     viewModel: OtherDevicesViewModel,
     openApproval: (String, String) -> Unit,
     openMove: () -> Unit,
+    openConnectedServices: () -> Unit,
     onBack: () -> Unit,
     alarm: String = "",
     alarmDevice: String = "",
@@ -109,6 +114,7 @@ internal fun OtherDevicesScreen(
     }
     val host by viewModel.hostState.collectAsState()
     val toMove by rememberUpdatedState(openMove)
+    val toServices by rememberUpdatedState(openConnectedServices)
     val actions = remember(viewModel) {
         object : OtherDevicesActions {
             override fun refresh() {
@@ -172,6 +178,8 @@ internal fun OtherDevicesScreen(
 
             override fun openMove() = toMove()
 
+            override fun openReplaces() = toServices()
+
             override fun keep(keepId: String) {
                 page.controller?.setKeep(keepId)
             }
@@ -224,6 +232,10 @@ private fun OtherDeviceList(
     val waitingTitle = stringResource(R.string.waiting_for_approval)
     val waitingError = waitingError(waiting)
     val devicesTitle = stringResource(R.string.other_device_title)
+    val replaces = ui?.replaces
+    val replacesTitle = stringResource(R.string.removed_access_title)
+    val replacesLine = stringResource(R.string.removed_access_intro)
+    val replacesUnknown = stringResource(R.string.removed_access_failed)
     KitScreen(title = stringResource(R.string.other_device_title), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noDevices,
@@ -236,6 +248,19 @@ private fun OtherDeviceList(
                 if (again.isNotEmpty()) {
                     note(againTitle, key = "again")
                     group("again:settings") { again.forEach { KitRow(it, titleLines = KIT_WHOLE) } }
+                }
+                // removing them ended none of it. It is seen to where the accounts are
+                if (replaces != null && replaces.read.shown.body !in quiet && (read.shown.body in answered || replaces.rows.isNotEmpty())) {
+                    val known = replaces.read.shown.body == KitBody.Content
+                    group("replaces") {
+                        KitRow(
+                            title = replacesTitle,
+                            titleLines = KIT_WHOLE,
+                            supporting = if (known) replacesLine else replacesUnknown,
+                            end = if (known) KitEnd.Go(kitCount(replaces.rows.size)) else KitEnd.Go(),
+                            onClick = actions::openReplaces,
+                        )
+                    }
                 }
                 if (waiting.isShown) {
                     title(waitingTitle, key = "waiting-title")
@@ -266,6 +291,10 @@ private fun OtherDeviceList(
         }
     }
 }
+
+// nothing to say of what removed devices could still sign in to: there is none, or no answer yet
+private val quiet = setOf(KitBody.Skeleton, KitBody.Empty)
+private val answered = setOf(KitBody.Content, KitBody.Empty)
 
 /** Whose it is nobody has signed, so the row doesn't say: the request's page does, with the number. */
 @Composable

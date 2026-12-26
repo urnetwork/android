@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.calendars
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,9 +39,30 @@ import com.bringyour.sdk.Sdk
 
 /** Settings > Calendars: the calendars the person's agents may use, adding one, taking one away, and the events of the coming days. */
 @Composable
-internal fun CalendarsScreen(viewModel: CalendarsViewModel, openConnectedServices: () -> Unit, onBack: () -> Unit) {
+internal fun CalendarsScreen(
+    viewModel: CalendarsViewModel,
+    openConnectedServices: () -> Unit,
+    onBack: () -> Unit,
+    // the calendar to set up again, "" for none
+    setAgain: String = "",
+) {
     val host by viewModel.host.collectAsState()
-    CalendarsFrame(viewModel.page.shown(), host, viewModel, openConnectedServices, onBack)
+    val ui = viewModel.page.shown()
+    // over a background there is no controller, and nothing would open
+    SetCalendarAgain(setAgain, ui.takeIf { viewModel.page.controller != null }, viewModel)
+    CalendarsFrame(ui, host, viewModel, openConnectedServices, onBack)
+}
+
+/** Opens that calendar's form once its row is there, and only once: closing it, or coming back, leaves the calendars. */
+@Composable
+internal fun SetCalendarAgain(key: String, ui: CalendarsUi?, actions: CalendarsActions) {
+    var waits by rememberSaveable(key) { mutableStateOf(key.isNotEmpty()) }
+    val opens = ui != null && ui.actId.isEmpty() && ui.calendars.any { it.key == key }
+    LaunchedEffect(waits, opens) {
+        if (!waits || !opens) return@LaunchedEffect
+        waits = false
+        actions.setAgain(key)
+    }
 }
 
 /** The page in its frame, drawn from state alone. */

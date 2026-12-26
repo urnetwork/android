@@ -10,6 +10,8 @@ import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.connections.ReplacesUi
+import com.bringyour.network.ui.settings.connections.replacesUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarDeviceRevocation
 import com.bringyour.sdk.SidecarOtherDeviceRow
@@ -29,6 +31,8 @@ internal data class OtherDevicesUi(
     // what came of keeping its notes and settings, an Sdk.SidecarRevokeKept*, and the settings to set again
     val outcomeKeptId: String = "",
     val outcomeSetAgain: List<String> = emptyList(),
+    // what removed devices could still sign in to; null from an sdk that doesn't tell
+    val replaces: ReplacesUi? = null,
 )
 
 @Immutable
@@ -119,6 +123,7 @@ internal fun otherDevicesController(controller: SidecarOtherDevicesViewControlle
                 outcomeName = snapshot.outcomeName,
                 outcomeKeptId = snapshot.outcomeKeptId,
                 outcomeSetAgain = snapshot.outcomeSetAgain.values(),
+                replaces = snapshot.replacesRead?.let { replacesUi(it, snapshot.replaces) },
             )
         }
     }
