@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -95,6 +94,7 @@ import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.LocalKitCardRoom
+import com.bringyour.network.ui.kit.aboveKeyboard
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMark
 import com.bringyour.network.ui.kit.kitMoney
@@ -258,7 +258,7 @@ internal fun BotConversation(
     KitFrame(KitSurface.Page) {
         // no bar of the kit's stands here to keep clear of the status bar and a cut-out
         val bars = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
-        BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).windowInsetsPadding(bars).imePadding()) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).windowInsetsPadding(bars).aboveKeyboard()) {
             val scale = LocalDensity.current.fontScale
             val room = BotRoom(maxHeight, maxHeight / scale, maxWidth / scale)
             Layout(

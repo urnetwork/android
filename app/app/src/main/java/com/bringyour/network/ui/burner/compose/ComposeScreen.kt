@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -329,7 +328,6 @@ internal fun ComposeFrame(
             else -> stringResource(R.string.burner_new_message)
         },
         onBack = onBack,
-        modifier = Modifier.imePadding(),
         action = if (form && ui.canDiscard) {
             KitAction(stringResource(R.string.burner_discard), Icons.Outlined.Delete) { discards = true }
         } else {

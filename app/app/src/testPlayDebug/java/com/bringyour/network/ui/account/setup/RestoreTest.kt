@@ -209,6 +209,17 @@ class RestoreTest : ScreenshotTest() {
         saysNot("Choose the export’s folder")
     }
 
+    // the last step was done, and the host says a moment later that the storage runs
+    @Test
+    fun theEndOfARestoreIsNoStorageInUse() {
+        host = SidecarHostState.Waiting(SidecarHostState.WAITING_RESTORE_WORDS)
+        show()
+        set(READY.copy(stateId = Sdk.SidecarStorageRestoreNone, offered = false))
+        saysNot("This device already holds storage")
+        compose.runOnIdle { host = SidecarHostState.Online }
+        compose.runOnIdle { assertEquals(1, left) }
+    }
+
     @Test
     fun eachErrorHasItsLine() {
         assertNull(restoreError(""))

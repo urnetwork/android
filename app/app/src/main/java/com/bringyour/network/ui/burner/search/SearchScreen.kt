@@ -4,7 +4,6 @@ import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -15,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -155,7 +153,7 @@ internal fun SearchFrame(
         failed = stringResource(R.string.burner_search_unavailable),
         unavailable = stringResource(R.string.burner_search_unavailable),
     )
-    KitScreen(title = stringResource(R.string.burner_search_title), onBack = onBack, modifier = Modifier.imePadding()) {
+    KitScreen(title = stringResource(R.string.burner_search_title), onBack = onBack) {
         val status = ui?.let { searchStatus(it) }
         // said once when a search is done, not again with each page of what it found (B5)
         val said by rememberUpdatedState(status)

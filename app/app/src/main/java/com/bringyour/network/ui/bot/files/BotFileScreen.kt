@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Redo
@@ -155,7 +154,6 @@ private fun EditorFrame(
     KitScreen(
         title = untrusted(file.path.substringAfterLast('/')),
         onBack = back,
-        modifier = Modifier.imePadding(),
         action = if (file.readOnly.isNotEmpty()) null else {
             KitAction(stringResource(if (ui.waiter.isEmpty()) R.string.save else R.string.bot_file_save_now), enabled = ui.canSave) {
                 typing.flush()

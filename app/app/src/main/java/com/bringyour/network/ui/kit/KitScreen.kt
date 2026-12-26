@@ -8,10 +8,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -48,7 +50,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -59,6 +65,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.DialogColor
@@ -79,6 +86,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
+import kotlin.math.roundToInt
 
 /**
  * A page: its bar, its content, and the one primary at its [foot]. The bar is
@@ -109,7 +117,7 @@ internal fun KitScreen(
     val scroll = if (short) TopAppBarDefaults.enterAlwaysScrollBehavior() else null
     KitFrame(KitSurface.Page) {
         Scaffold(
-            modifier = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection),
+            modifier = modifier.aboveKeyboard().let { if (scroll == null) it else it.nestedScroll(scroll.nestedScrollConnection) },
             containerColor = PageBackground,
             topBar = { KitBar(title, onBack, if (inBar) primary else action, overflow, scroll) },
             bottomBar = {
@@ -128,6 +136,24 @@ internal fun KitScreen(
             Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) { content() }
         }
     }
+}
+
+/**
+ * Room for the keyboard, as much of it as lies over this: the tabs' bar under a
+ * page is covered too, and nothing is owed for it. A field in a list then
+ * stays in view, and what is under it can be scrolled to.
+ */
+@Composable
+internal fun Modifier.aboveKeyboard(): Modifier {
+    val keyboard = WindowInsets.ime
+    var below by remember { mutableIntStateOf(0) }
+    return onPlaced { page ->
+        below = (page.findRootCoordinates().size.height - (page.positionInRoot().y.roundToInt() + page.size.height)).coerceAtLeast(0)
+    }.layout { measurable, constraints ->
+        val covered = (keyboard.getBottom(this) - below).coerceIn(0, constraints.maxHeight)
+        val page = measurable.measure(constraints.offset(vertical = -covered))
+        layout(page.width, page.height + covered) { page.place(0, 0) }
+    }.consumeWindowInsets(keyboard)
 }
 
 /** What every part of a page or a sheet reads: its motion, once, and the surface its cards lie on. */

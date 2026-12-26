@@ -86,8 +86,10 @@ internal fun RestoreFrame(
 ) {
     // it is over, and the storage runs: back to the page that waited for it
     if (host == SidecarHostState.Online) LaunchedEffect(Unit) { onBack() }
+    // the last step is done, and the host has yet to say that the storage runs: nothing here is in use by another
+    val settles = ui?.stateId == Sdk.SidecarStorageRestoreNone && host is SidecarHostState.Waiting && host.restores
     val read = when {
-        ui != null -> ui.read
+        ui != null && !settles -> ui.read
         // the host's own line for this state leads here
         host is SidecarHostState.Waiting && host.restores || host is SidecarHostState.SetUp || host == SidecarHostState.Online ->
             PageRead(KitShown(KitBody.Skeleton))

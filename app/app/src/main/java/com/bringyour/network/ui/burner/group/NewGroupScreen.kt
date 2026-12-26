@@ -2,7 +2,6 @@ package com.bringyour.network.ui.burner.group
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -11,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
@@ -144,7 +142,6 @@ internal fun NewGroupFrame(
     KitScreen(
         title = stringResource(if (created.isEmpty()) R.string.burner_new_group else R.string.burner_group_created),
         onBack = onBack,
-        modifier = Modifier.imePadding(),
         foot = when {
             !shows -> null
             created.isEmpty() -> ({ AddressCreateButton(ui.form.copy(canCreate = ui.canCreate), R.string.burner_group_create, actions.address) })

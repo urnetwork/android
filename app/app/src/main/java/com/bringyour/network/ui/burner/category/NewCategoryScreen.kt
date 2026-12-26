@@ -3,12 +3,10 @@ package com.bringyour.network.ui.burner.category
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
@@ -127,7 +125,6 @@ internal fun NewCategoryFrame(
     KitScreen(
         title = stringResource(if (created == null) R.string.burner_new_category else R.string.burner_category_created),
         onBack = onBack,
-        modifier = Modifier.imePadding(),
         foot = if (shows) ({ NewCategoryFoot(ui, actions, open) }) else null,
     ) {
         val existing = stringResource(R.string.burner_category_use_existing)
