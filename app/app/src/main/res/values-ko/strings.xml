@@ -56,6 +56,7 @@
     <string name="advanced_residential_only_note">최근 하루 안에 확인된 가정용 인터넷 연결입니다. 호스팅 프록시와 같은 규칙입니다.</string>
     <string name="advanced_residential_requires_pro">\'주거용 출구만\'은 Pro에 포함된 기능입니다.</string>
     <string name="advanced_speed">속도</string>
+    <string name="advanced_speed_at_least">%1$dMbps 이상</string>
     <string name="advanced_speed_check">속도 확인</string>
     <string name="advanced_speed_check_note">연결된 각 제공자를 통해 지연 시간과 속도를 측정한 다음 느린 제공자를 제외합니다.</string>
     <string name="advanced_speed_connect_first">제공자를 테스트하려면 연결하세요.</string>

@@ -624,7 +624,7 @@ func TestAdvancedStringsAreInTheCatalogs(t *testing.T) {
 	for _, m := range regexp.MustCompile(`R\.(string|plurals)\.(\w+)`).FindAllStringSubmatch(ui, -1) {
 		used[m[2]] = true
 	}
-	for _, key := range []string{"advanced", "close", "done", "none", "supporter", "site_app_providers", "widget_provider_count", "excluded_exit_locations", "dns_lookup_latency", "provide_share_speed_mbps"} {
+	for _, key := range []string{"advanced", "close", "done", "none", "supporter", "site_app_providers", "widget_provider_count", "excluded_exit_locations", "dns_lookup_latency", "provide_share_speed_mbps", "advanced_speed_at_least"} {
 		if !used[key] {
 			t.Errorf("the Advanced screens no longer use the shared key %s", key)
 		}
@@ -758,7 +758,10 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 	advancedContainsInOrder(t, "a speed check row", row,
 		"val place = row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) }",
 		"R.string.dns_lookup_latency, row.latencyMillis.toInt()",
-		"R.string.provide_share_speed_mbps, row.speedMbps.toInt()",
+		// a test that could measure no more says so: the provider may be faster
+		"!row.hasSpeed -> null",
+		"row.speedAtLeast -> stringResource(id = R.string.advanced_speed_at_least, row.speedMbps.toInt())",
+		"else -> stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt())",
 		"R.string.advanced_speed_no_answer",
 		".heightIn(min = 48.dp)",
 	)

@@ -56,6 +56,7 @@
     <string name="advanced_residential_only_note">اتصال‌های اینترنت خانگی که در یک روز گذشته بررسی شده‌اند. همان قاعدهٔ پروکسی‌های میزبانی‌شده.</string>
     <string name="advanced_residential_requires_pro">«فقط خروجی‌های خانگی» بخشی از Pro است.</string>
     <string name="advanced_speed">سرعت</string>
+    <string name="advanced_speed_at_least">%1$d مگابیت بر ثانیه یا بیشتر</string>
     <string name="advanced_speed_check">بررسی سرعت</string>
     <string name="advanced_speed_check_note">تأخیر و سرعت را از طریق هر ارائه‌دهندهٔ متصل اندازه بگیرید، سپس کندها را حذف کنید.</string>
     <string name="advanced_speed_connect_first">برای آزمایش ارائه‌دهندگان خود وصل شوید.</string>

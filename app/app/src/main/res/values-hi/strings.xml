@@ -56,6 +56,7 @@
     <string name="advanced_residential_only_note">घरेलू इंटरनेट कनेक्शन, जिनकी पिछले एक दिन में जाँच हुई है। होस्ट की गई प्रॉक्सी वाला ही नियम।</string>
     <string name="advanced_residential_requires_pro">\"केवल आवासीय एग्ज़िट\" Pro का हिस्सा है।</string>
     <string name="advanced_speed">स्पीड</string>
+    <string name="advanced_speed_at_least">%1$d Mbps या अधिक</string>
     <string name="advanced_speed_check">स्पीड जाँच</string>
     <string name="advanced_speed_check_note">हर कनेक्टेड प्रदाता के ज़रिए लेटेंसी और स्पीड मापें, फिर धीमे प्रदाता हटाएँ।</string>
     <string name="advanced_speed_connect_first">अपने प्रदाताओं का टेस्ट करने के लिए कनेक्ट करें।</string>

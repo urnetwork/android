@@ -598,7 +598,8 @@ private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\
  * A provider's row in the speed check (owner, 2026-12-07: "the latency and
  * speed should be combined into a single component with a single progress
  * spinner"), as the sdk draws it: the place on its first line; its latency
- * and speed on one line under it, in tabular figures, a pending value a dash
+ * and speed ("10 Mbps or more" when the test could measure no more) on one
+ * line under it, in tabular figures, a pending value a dash
  * with its unit kept so nothing jumps, in the row's tone, with Slow for a
  * slow provider, Speed test not supported in place of a legacy provider's
  * speed, and No answer in its place for one that answered no ping; and
@@ -614,7 +615,11 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
     val progress = row.indicatorProgress.toFloat()
 
     val latencyValue = if (row.hasLatency) stringResource(id = R.string.dns_lookup_latency, row.latencyMillis.toInt()) else null
-    val speedValue = if (row.hasSpeed) stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt()) else null
+    val speedValue = when {
+        !row.hasSpeed -> null
+        row.speedAtLeast -> stringResource(id = R.string.advanced_speed_at_least, row.speedMbps.toInt())
+        else -> stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt())
+    }
     val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))
     val notSupported = stringResource(id = R.string.advanced_speed_not_supported)
     val speedText = when {

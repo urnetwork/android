@@ -56,6 +56,7 @@
     <string name="advanced_residential_only_note">Miunganisho ya intaneti ya nyumbani, iliyokaguliwa ndani ya siku moja iliyopita. Kanuni ileile kama ya proksi zilizopangishwa.</string>
     <string name="advanced_residential_requires_pro">\"Njia za kutoka za makazi pekee\" ni sehemu ya Pro.</string>
     <string name="advanced_speed">Kasi</string>
+    <string name="advanced_speed_at_least">%1$d Mbps au zaidi</string>
     <string name="advanced_speed_check">Ukaguzi wa kasi</string>
     <string name="advanced_speed_check_note">Pima muda wa kusubiri na kasi kupitia kila mtoa huduma aliyeunganishwa, kisha ondoa walio polepole.</string>
     <string name="advanced_speed_connect_first">Unganisha ili kujaribu watoa huduma wako.</string>

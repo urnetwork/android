@@ -56,6 +56,7 @@
     <string name="advanced_residential_only_note">Домашние интернет-подключения, проверенные за последние сутки. То же правило, что и для размещённых прокси.</string>
     <string name="advanced_residential_requires_pro">Функция «Только резидентные выходы» входит в Pro.</string>
     <string name="advanced_speed">Скорость</string>
+    <string name="advanced_speed_at_least">%1$d Мбит/с или больше</string>
     <string name="advanced_speed_check">Проверка скорости</string>
     <string name="advanced_speed_check_note">Измерьте задержку и скорость через каждого подключённого провайдера, затем уберите медленных.</string>
     <string name="advanced_speed_connect_first">Подключитесь, чтобы проверить провайдеров.</string>
