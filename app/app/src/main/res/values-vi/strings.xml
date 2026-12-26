@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Kết nối internet gia đình, đã được kiểm tra trong ngày qua. Cùng quy tắc với proxy được lưu trữ.</string>
     <string name="advanced_residential_requires_pro">“Chỉ điểm thoát dân cư” thuộc gói Pro.</string>
     <string name="advanced_speed">Tốc độ</string>
+    <string name="advanced_speed_at_least">%1$d Mbps trở lên</string>
     <string name="advanced_speed_check">Kiểm tra tốc độ</string>
     <string name="advanced_speed_check_note">Đo độ trễ và tốc độ qua từng nhà cung cấp đang kết nối, rồi bỏ những nhà cung cấp chậm.</string>
     <string name="advanced_speed_connect_first">Kết nối để kiểm tra các nhà cung cấp của bạn.</string>

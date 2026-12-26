@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">過去1日以内に確認された家庭用インターネット回線です。ホスト型プロキシと同じルールです。</string>
     <string name="advanced_residential_requires_pro">「住宅用の出口のみ」は Pro の機能です。</string>
     <string name="advanced_speed">速度</string>
+    <string name="advanced_speed_at_least">%1$d Mbps以上</string>
     <string name="advanced_speed_check">速度チェック</string>
     <string name="advanced_speed_check_note">接続中の各プロバイダー経由でレイテンシと速度を測定し、遅いものを外します。</string>
     <string name="advanced_speed_connect_first">プロバイダーをテストするには接続してください。</string>

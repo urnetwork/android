@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Domowe łącza internetowe, sprawdzone w ciągu ostatniej doby. Ta sama zasada co w hostowanych serwerach proxy.</string>
     <string name="advanced_residential_requires_pro">Opcja „Tylko wyjścia domowe” jest częścią Pro.</string>
     <string name="advanced_speed">Prędkość</string>
+    <string name="advanced_speed_at_least">%1$d Mb/s lub więcej</string>
     <string name="advanced_speed_check">Sprawdzanie prędkości</string>
     <string name="advanced_speed_check_note">Zmierz opóźnienie i prędkość przez każdego połączonego dostawcę, a potem usuń wolnych.</string>
     <string name="advanced_speed_connect_first">Połącz się, aby przetestować swoich dostawców.</string>

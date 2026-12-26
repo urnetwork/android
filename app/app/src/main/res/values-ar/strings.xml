@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">اتصالات إنترنت منزلية، جرى التحقق منها خلال آخر يوم. القاعدة نفسها المطبّقة على الوكلاء المستضافين.</string>
     <string name="advanced_residential_requires_pro">«مخارج سكنية فقط» جزء من Pro.</string>
     <string name="advanced_speed">السرعة</string>
+    <string name="advanced_speed_at_least">%1$d ميغابت/ث أو أكثر</string>
     <string name="advanced_speed_check">فحص السرعة</string>
     <string name="advanced_speed_check_note">قِس زمن الاستجابة والسرعة عبر كل مزود متصل، ثم أزِل المزودين البطيئين.</string>
     <string name="advanced_speed_connect_first">اتصل لاختبار المزودين.</string>

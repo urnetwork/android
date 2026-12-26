@@ -55,6 +55,7 @@
     <string name="advanced_residential_only_note">Domácí připojení k internetu ověřená během posledního dne. Stejné pravidlo jako u hostovaných proxy.</string>
     <string name="advanced_residential_requires_pro">Funkce „Pouze rezidenční výstupy“ je součástí Pro.</string>
     <string name="advanced_speed">Rychlost</string>
+    <string name="advanced_speed_at_least">%1$d Mb/s nebo více</string>
     <string name="advanced_speed_check">Kontrola rychlosti</string>
     <string name="advanced_speed_check_note">Změřte latenci a rychlost přes každého připojeného poskytovatele a pak odeberte ty pomalé.</string>
     <string name="advanced_speed_connect_first">Připojte se, abyste mohli otestovat poskytovatele.</string>
