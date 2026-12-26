@@ -18,6 +18,7 @@ import com.bringyour.network.ui.burner.MailElsewhere
 import com.bringyour.network.ui.burner.SecretField
 import com.bringyour.network.ui.burner.SecretText
 import com.bringyour.network.ui.burner.SecureWindow
+import com.bringyour.network.ui.burner.addressRefusal
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -219,4 +220,4 @@ private fun ColumnScope.NewCategoryFoot(ui: NewCategoryUi, actions: NewCategoryA
 }
 
 private fun creationRefusal(errorId: String): Int =
-    if (errorId == Sdk.SidecarMailErrorNotConsented) R.string.burner_logins_not_consented else R.string.burner_unavailable
+    if (errorId == Sdk.SidecarMailErrorNotConsented) R.string.burner_logins_not_consented else addressRefusal(errorId)
