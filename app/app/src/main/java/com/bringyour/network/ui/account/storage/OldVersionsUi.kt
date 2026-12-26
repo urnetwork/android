@@ -89,6 +89,8 @@ internal data class OldVersionsChoice(
     val freedByteCount: Long = 0,
     val sharedByteCount: Long = 0,
     val keptByteCount: Long = 0,
+    // changes to deleted files that this device alone has, and that go too
+    val unsentCount: Long = 0,
     // Sdk.SidecarOldVersionsStay* values
     val stayIds: List<String> = emptyList(),
     // an Sdk.SidecarOldVersionsWhen*, "" until the person said
@@ -195,6 +197,7 @@ private fun SidecarOldVersionsChoice.toUi(): OldVersionsChoice {
         freedByteCount = freedByteCount,
         sharedByteCount = sharedByteCount,
         keptByteCount = keptByteCount,
+        unsentCount = unsentCount,
         stayIds = stayIds.values(),
         whenId = whenId,
         confirmName = confirmName,

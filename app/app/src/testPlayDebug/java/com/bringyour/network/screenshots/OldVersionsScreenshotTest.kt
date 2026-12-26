@@ -67,6 +67,11 @@ class OldVersionsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theCheck() = page("old-versions-check-compact", open.copy(choice = check))
 
+    /** Some of what goes was changed on this phone alone. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theCheckOfChangesMadeHere() = page("old-versions-check-unsent-compact", open.copy(choice = check.copy(unsentCount = 3)))
+
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun wide() = page("old-versions-check-expanded", open.copy(choice = now))

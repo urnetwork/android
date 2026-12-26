@@ -136,6 +136,19 @@ class OldVersionsFixtureTest {
     }
 
     @Test
+    fun changesThatNoOtherDeviceHasAreSaidBeforeTheYes() {
+        fun line(count: Int) = application.resources.getQuantityString(R.plurals.old_versions_unsent, count, count)
+        ui = ui.copy(choice = check)
+        page()
+        compose.onNodeWithText(line(0), substring = true).assertDoesNotExist()
+        for (count in listOf(1, 3)) {
+            compose.runOnIdle { ui = ui.copy(choice = check.copy(unsentCount = count.toLong())) }
+            // it stands there without anything being opened first
+            compose.onNodeWithText(line(count), substring = true).assertExists()
+        }
+    }
+
+    @Test
     fun whatWasTypedIsSentAsItWasTyped() {
         ui = ui.copy(choice = check.copy(whenId = Sdk.SidecarOldVersionsWhenWeek))
         page()

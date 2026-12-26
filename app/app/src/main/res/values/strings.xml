@@ -5652,6 +5652,8 @@
     <string name="still_working">Still working…</string>
     <string name="storage_act_check">No answer came for that change. Check what’s shown here.</string>
     <string name="storage_act_refused">That change didn’t go through.</string>
+    <string name="storage_apart_keeps_own">This device keeps its own storage. Its files can’t move to your network’s storage yet, so your other devices don’t show them.</string>
+    <string name="storage_apart_outside">This device keeps its own storage. It can’t join your network’s storage yet, so your other devices don’t show what you save here.</string>
     <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
     <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
     <string name="storage_aside_row">Storage this device used before</string>
@@ -5699,6 +5701,8 @@
     <string name="storage_hosted_line">Compute plans and Team keep a hosted copy of your storage, encrypted so only your devices can read it.</string>
     <string name="storage_included">%1$s of %2$s included</string>
     <string name="storage_indexer">Store indexer</string>
+    <string name="storage_keep_offline">Keep offline</string>
+    <string name="storage_keep_offline_note">What you open from it stays on this device, so it opens while the device that holds your storage is away. Nothing is downloaded ahead.</string>
     <string name="storage_kept_shared">Others use it, so it stays here.</string>
     <string name="storage_kept_unread">It can’t be read right now, so it stays here. Try again later.</string>
     <string name="storage_key_no_device">No other device of yours is known to hold the key to your private storage. Open your other devices: one of them may still have it.</string>
@@ -5840,6 +5844,11 @@
     <string name="storage_moving">Your storage is moving. Try again in a moment.</string>
     <string name="storage_moving_waits">Your storage is still moving. It continues when %1$s is online.</string>
     <string name="storage_moving_waits_unnamed">Your storage is still moving. It continues when the device that holds it is online.</string>
+    <string name="storage_not_open_disk_full">Your storage can’t open: this device has no room left. Make some room.</string>
+    <string name="storage_not_open_failed">Your storage couldn’t be opened on this device. We keep trying.</string>
+    <string name="storage_not_open_held">Another program on this device has your storage open. Close it, then start this app again.</string>
+    <string name="storage_not_open_unreachable">Your storage stopped right after it opened. We try it again soon.</string>
+    <string name="storage_not_open_unsupported">This device can’t keep your storage.</string>
     <string name="storage_old_delete_body">It holds what this device stored before it started over: files, mail, saved logins and sessions.</string>
     <string name="storage_old_delete_final">After this, your recovery code can’t bring it back.</string>
     <string name="storage_old_row">Storage of the old device</string>
@@ -5915,6 +5924,7 @@
     <string name="storage_restore_device">Let in on %1$s</string>
     <string name="storage_restore_devices">Devices in this export</string>
     <string name="storage_restore_enter">Enter your 12 words</string>
+    <string name="storage_restore_erased">What was erased since then comes back.</string>
     <string name="storage_restore_files_app">This isn’t a whole export of your network. Choose the folder it’s in, with all its files.</string>
     <string name="storage_restore_folder">Choose the export’s folder</string>
     <string name="storage_restore_folder_unread">The app can’t read this folder. Copy the export to this device and choose it there.</string>
@@ -7473,6 +7483,10 @@
     <plurals name="old_versions_more">
         <item quantity="one">and %1$d more</item>
         <item quantity="other">and %1$d more</item>
+    </plurals>
+    <plurals name="old_versions_unsent">
+        <item quantity="one">%1$d change to a deleted file that was made on this device and never got into your storage goes too. No other device has it.</item>
+        <item quantity="other">%1$d changes to deleted files that were made on this device and never got into your storage go too. No other device has them.</item>
     </plurals>
     <plurals name="picker_hidden">
         <item quantity="one">%1$d more model</item>

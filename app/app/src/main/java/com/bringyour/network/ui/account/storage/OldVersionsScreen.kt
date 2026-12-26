@@ -354,6 +354,8 @@ private fun checkGoes(choice: OldVersionsChoice): String? {
     }
     return listOfNotNull(
         kitFacts(versionCount(choice.versionCount), if (choice.isFolder) fileCount(choice.fileCount) else null),
+        // no other device has these, so they are said here and never folded away
+        if (choice.unsentCount <= 0L) null else plural(R.plurals.old_versions_unsent, choice.unsentCount),
         dates,
         if (choice.freedByteCount == 0L) stringResource(R.string.old_versions_frees_none)
         else stringResource(R.string.old_versions_frees, storageSize(choice.freedByteCount)),
