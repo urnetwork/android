@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Tạo và sử dụng vùng bảo mật.</string>
     <string name="go_app_area_evs">Đọc và ghi tệp trong EVS.</string>
     <string name="go_app_area_fetch">Mở trang web.</string>
+    <string name="go_app_area_internet">Kết nối với internet.</string>
+    <string name="go_app_area_listen">Nhận kết nối từ các thiết bị trong mạng của bạn.</string>
     <string name="go_app_area_mail">Gửi thư.</string>
     <string name="go_app_area_models">Hỏi các mô hình AI.</string>
+    <string name="go_app_area_net">Kết nối với các máy tính khác và nhận kết nối.</string>
     <string name="go_app_area_other">Sử dụng “%1$s”, thứ mà ứng dụng này không biết.</string>
     <string name="go_app_area_record">Đọc bản ghi về những gì đã thực hiện.</string>
     <string name="go_app_area_search">Tìm kiếm trên web.</string>
     <string name="go_app_area_tls">Xuất bản địa chỉ web.</string>
+    <string name="go_app_ask_connect">%1$s muốn kết nối với %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s muốn đọc thư mục %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s muốn đọc và ghi thư mục %2$s.</string>
+    <string name="go_app_ask_listen">%1$s muốn nhận kết nối dưới tên %2$s.</string>
     <string name="go_app_ask_mail">%1$s muốn gửi thư đến %2$s.</string>
     <string name="go_app_ask_thing">%1$s muốn sử dụng %2$s.</string>
     <string name="go_app_asks_offline">Bạn có thể trả lời khi %1$s bật.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Đang hoạt động</string>
     <string name="other_device_lost">Tôi đã làm mất thiết bị</string>
     <string name="other_device_lost_effect">Thiết bị sẽ không nhận dữ liệu mới và không thể hành động thay bạn. Dữ liệu đã tải xuống vẫn còn trên thiết bị.</string>
+    <string name="other_device_moving">Bộ nhớ lưu trữ của bạn vẫn đang được chuyển từ %1$s. Những gì chưa đến nơi chỉ có ở đó, nên hiện không thể gỡ thiết bị này.</string>
     <string name="other_device_no_key_here">Cần xác minh sự hiện diện, nhưng thiết bị này không có khóa cho việc đó. Hãy dùng thiết bị khác.</string>
     <string name="other_device_not_sure">Không chắc? Hãy chọn ngày cuối cùng bạn chắc chắn còn giữ thiết bị. Những gì thiết bị làm sau đó không còn được tính.</string>
     <string name="other_device_park">Tạm dừng cho đến khi được xác nhận</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Rời khỏi mà không bật mã này?</string>
     <string name="recovery_code_leave_words">Những từ này sẽ không dùng được.</string>
     <string name="recovery_code_length">Mã khôi phục có 12 từ.</string>
-    <string name="recovery_code_needs_admin">Một quản trị viên khác phải phê duyệt mã này. Cho đến lúc đó, mã chưa hoạt động.</string>
     <string name="recovery_code_not_active">Mã này không hoạt động. Hãy tạo mã mới.</string>
     <string name="recovery_code_not_yours">Đây không phải là mã khôi phục đang hoạt động của bạn.</string>
     <string name="recovery_code_old_stays">Mã cũ của bạn vẫn hoạt động.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Với thiết bị thứ hai, bạn vào lại được ngay. Nếu chỉ có các từ này thì mất ba ngày.</string>
     <string name="recovery_code_too_many">Quá nhiều lần thử. Hãy thử lại lúc %1$s.</string>
     <string name="recovery_code_use">Dùng mã khôi phục của bạn</string>
+    <string name="recovery_code_waits">Trước tiên, chủ sở hữu hoặc quản trị viên phải phê duyệt mã của bạn. Cho đến lúc đó, mã chưa hoạt động.</string>
+    <string name="recovery_code_waits_replace">Nếu bạn tạo mã mới, mã đang chờ sẽ không bao giờ hoạt động.</string>
     <string name="recovery_code_word">Từ thứ %1$d không có trong danh sách. Hãy kiểm tra chính tả.</string>
     <string name="recovery_code_wrong">Đây không phải là mã khôi phục cho khóa của thiết bị này.</string>
     <string name="redeem">Đổi mã</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s phải cho phép thiết bị này chuyển một số tệp của bạn trước.</string>
     <string name="storage_move_blocked_room">Hãy giải phóng %1$s trên thiết bị này trước. Việc chuyển cần chỗ trống đó trong thời gian ngắn.</string>
     <string name="storage_move_blocked_update">Hãy cập nhật URnetwork trên %1$s trước.</string>
+    <string name="storage_move_closed">Các thay đổi đối với %1$s phải chờ đến lúc đó. Bạn vẫn đọc được thư mục này.</string>
+    <string name="storage_move_depositing">Cho đến khi bạn kết nối lại, những mục này không thể gửi gì vào các thư mục của thiết bị này: %1$s</string>
     <string name="storage_move_device_progress">%1$s trên %2$s</string>
     <string name="storage_move_device_waits">Bắt đầu khi bạn đồng ý ở đó</string>
     <string name="storage_move_device_waits_payment">Bắt đầu sau khi bạn thanh toán</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Tín hiệu gần nhất: %1$s</string>
     <string name="storage_move_kept">Một phần không đọc hoặc so sánh được và ở lại thiết bị này (%1$s).</string>
     <string name="storage_move_kept_until">Mọi thứ vẫn ở nguyên chỗ cho đến khi được kiểm tra ở nơi đến.</string>
+    <string name="storage_move_left_ask">Tiếp tục mà không có cả những thư mục này?</string>
+    <string name="storage_move_left_body">Các thư mục của bạn sẽ vào thùng rác trong 7 ngày. Nếu bạn vẫn bật được %1$s, hãy làm việc đó thay vì tiếp tục, và việc chuyển sẽ tự chạy tiếp.</string>
+    <string name="storage_move_left_broken">Thư mục không đến nơi đầy đủ hoặc là của người khác</string>
+    <string name="storage_move_left_keyless">Chỉ %1$s đọc được thư mục này</string>
+    <string name="storage_move_left_title">Không thể giữ lại các thư mục này từ %1$s</string>
     <string name="storage_move_listed_first">Những gì sẽ chuyển được liệt kê trước. Nếu có mục cần xem, bạn sẽ được hỏi trước khi chuyển.</string>
     <string name="storage_move_lost_body">Việc chuyển đã dừng giữa chừng, và %1$s không trả lời từ %2$s. Chỉ tiếp tục nếu thiết bị đó bị mất hoặc sẽ không được dùng nữa. Nó sẽ bị gỡ khỏi mạng của bạn.</string>
     <string name="storage_move_lost_changes">Các thay đổi sau %1$s cũng có thể bị thiếu: người hoặc thiết bị bạn đã thêm hay gỡ, và các cài đặt. Các thiết bị khác của bạn mang trở lại những gì chúng đã thấy, nên hãy để chúng bật cho đến khi xong. Sau đó hãy kiểm tra danh sách thiết bị và người của bạn.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Hãy mở URnetwork trên %1$s và để mở cho đến khi bộ nhớ của bạn chuyển xong.</string>
     <string name="storage_move_pause">Tạm dừng</string>
     <string name="storage_move_pause_session">Tạm dừng</string>
+    <string name="storage_move_readers">Theo quy tắc của mạng của bạn, những đối tượng này đọc được các thư mục của thiết bị này khi các thư mục đã ở đó: %1$s</string>
     <string name="storage_move_readmit">Các tác nhân và máy chủ chỉ được bộ nhớ cũ cho phép cần được cho phép lại.</string>
     <string name="storage_move_reconnect">Sau đó hãy kết nối lại những mục này: %1$s</string>
     <string name="storage_move_removed_body">Bạn đã gỡ %1$s trên thiết bị này, nhưng nó vẫn còn trong danh sách của mạng. Có cho nó rời khỏi mạng của bạn không?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Chuyển đến URnetwork</string>
     <string name="storage_move_together">Đang gộp các phiên, tác nhân và thư của bạn</string>
     <string name="storage_move_trash">Những mục này vẫn còn trong thùng rác trên thiết bị này và không thể khôi phục sau khi chuyển đổi: %1$s. Hãy khôi phục ngay những gì bạn muốn giữ.</string>
+    <string name="storage_move_turn_on_body">Mỗi thiết bị này có thể có khóa của các thư mục từ %1$s. Hãy bật từng thiết bị trong vài phút, hoặc gỡ những thiết bị sẽ không trở lại. Sau đó hãy thử lại.</string>
+    <string name="storage_move_turn_on_first">Hãy bật những thiết bị này trước trong vài phút, hoặc gỡ những thiết bị sẽ không trở lại.</string>
+    <string name="storage_move_turn_on_phone">Hãy mở URnetwork trên thiết bị đó</string>
+    <string name="storage_move_turn_on_title">Hãy bật những thiết bị này trước</string>
     <string name="storage_move_unpaid">Cài đặt và danh sách thiết bị của bạn hiện đã ở URnetwork. Thư, phiên và tệp của bạn ở lại thiết bị này cho đến khi bạn thanh toán cho Team. Mọi thứ hoạt động như trước.</string>
     <string name="storage_move_unpaid_action">Tiếp tục đến thanh toán</string>
     <string name="storage_move_unpaid_there">Cài đặt và danh sách thiết bị của bạn hiện đã ở URnetwork. Thư, phiên và tệp của bạn ở lại %1$s cho đến khi bạn thanh toán cho Team. Mọi thứ hoạt động như trước.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Đang chờ Wi-Fi để không dùng dữ liệu di động của bạn. Còn phải gửi: %1$s.</string>
     <string name="storage_move_where">Đến đâu</string>
     <string name="storage_move_which">Lần chuyển nào</string>
+    <string name="storage_move_whole_arrival">Trong lúc các thư mục này được chuyển, bạn đọc được chúng, còn các thay đổi phải chờ đến khi mọi thứ đã đến nơi: %1$s</string>
     <string name="storage_moving">Bộ nhớ của bạn đang được chuyển. Hãy thử lại sau giây lát.</string>
     <string name="storage_moving_waits">Bộ nhớ của bạn vẫn đang được chuyển. Quá trình sẽ tiếp tục khi %1$s trực tuyến.</string>
     <string name="storage_moving_waits_unnamed">Bộ nhớ của bạn vẫn đang được chuyển. Quá trình sẽ tiếp tục khi thiết bị lưu giữ bộ nhớ đó trực tuyến.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">Cho đến lúc đó, VPN và tài khoản của bạn vẫn hoạt động như bình thường. Burner, Bot và Lưu trữ sẽ mở khi bạn đã nhập lại 12 từ của mình.</string>
     <string name="storage_restore_members_app">Bản xuất này có các thành viên khác. Hãy nhờ một người trong số họ mở ứng dụng và phê duyệt thiết bị này.</string>
     <string name="storage_restore_needs_you">Việc khôi phục từ bản xuất đang chờ bạn.</string>
+    <string name="storage_restore_new_code">Bộ nhớ lưu trữ của bạn đã trở lại, và còn một bước nữa. Bản xuất này có một yêu cầu đang mở để cho một thiết bị vào bằng 12 từ của bạn. Hãy tạo mã mới để đóng yêu cầu đó.</string>
     <string name="storage_restore_no_room_app">Thiết bị này không đủ chỗ cho bản xuất này. Hãy giải phóng bớt dung lượng rồi thử lại.</string>
     <string name="storage_restore_no_words">Khi tạo bản xuất này bạn chưa có 12 từ, nên chúng không mở được nó. Chỉ thiết bị có trong bản xuất mới mở được.</string>
     <string name="storage_restore_none_left">Tôi không còn thiết bị nào khác. Các thiết bị này sẽ mất quyền truy cập.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Ứng dụng này không hiện được toàn bộ thay đổi, nên bạn không thể đồng ý ở đây. Hãy cập nhật ứng dụng.</string>
     <string name="team_change_other">Một thay đổi mà ứng dụng này không hiện được</string>
     <string name="team_change_recovery">Bằng khóa khôi phục</string>
+    <string name="team_change_recovery_code">Phê duyệt mã khôi phục</string>
+    <string name="team_change_recovery_code_body">Với mã này, người đó có thể cho thiết bị tiếp theo của mình vào. Chỉ ký nếu chính người đó đã nói với bạn rằng họ yêu cầu mã này.</string>
+    <string name="team_change_recovery_code_compromised">Có thể người khác đang có mã cũ của người này.</string>
+    <string name="team_change_recovery_code_first">Người này chưa có mã khôi phục.</string>
+    <string name="team_change_recovery_code_replaces">Mã này thay thế mã mà người này đang có, và mã đang có sẽ ngừng hoạt động.</string>
     <string name="team_change_recovery_wait">Thay đổi này được ký bằng khóa khôi phục, nên sớm nhất ba ngày sau mới có hiệu lực, dù có bao nhiêu quản trị viên ký. Trước lúc đó, một quản trị viên có thể dừng nó.</string>
     <string name="team_change_recovery_wait_owner">Thay đổi này được ký bằng mã khôi phục của một Chủ sở hữu nên có hiệu lực sau ba ngày mà không cần chữ ký khác. Cho đến lúc đó, chỉ một Chủ sở hữu hoặc thiết bị khác của người này mới có thể dừng.</string>
     <string name="team_change_role">Vai trò</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Xóa kiểm tra</string>
     <string name="team_rules_test_unknown">Thiết bị này không thể chạy một kiểm tra: %1$s</string>
     <string name="team_rules_tests">Số kiểm tra chạy trước mỗi lần lưu: %1$s</string>
+    <string name="team_rules_tests_fail">Một kiểm tra trong chính sách không đạt, nên không thể lưu gì. Hãy thay đổi kiểm tra hoặc quy tắc trước.</string>
     <string name="team_rules_unknown">Thiết bị này không xác định được</string>
+    <string name="team_rules_unlock">Mọi người có thể phê duyệt những gì một tác nhân trên máy tính của chính mình yêu cầu bằng cách mở khóa máy tính đó.</string>
+    <string name="team_rules_unlock_ask_off">Khi đó, việc mở khóa máy tính không phê duyệt gì nữa, kể cả các yêu cầu đang mở. Các yêu cầu đó vẫn mở cho những thiết bị khác của người đó.</string>
+    <string name="team_rules_unlock_ask_on">Khi đó, mọi người có thể phê duyệt bằng cách mở khóa máy tính của mình. Việc này chỉ có giá trị cho đúng một yêu cầu mà họ thấy.</string>
+    <string name="team_rules_unlock_note">Đây là Windows Hello, Touch ID hoặc mật khẩu của máy tính, mỗi lần cho một yêu cầu. Khi tắt, một thiết bị khác của người đó phải phê duyệt.</string>
+    <string name="team_rules_unlock_on_except">Một số quy tắc nêu cách xác minh riêng, và những cách đó không chấp nhận việc mở khóa. Công tắc không thay đổi các quy tắc đó.</string>
+    <string name="team_rules_unlock_some">Một số quy tắc vẫn chấp nhận việc mở khóa máy tính. Công tắc không thay đổi các quy tắc đó.</string>
     <string name="team_rules_unsaved">Thay đổi chưa lưu: %1$s</string>
     <string name="team_rules_via">Chỉ qua</string>
     <string name="team_rules_warn_admins">Không quản trị viên nào còn truy cập được: %1$s</string>
@@ -6834,6 +6867,9 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d quy tắc phân tách</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="other">Tiếp tục mà không có %1$d thư mục</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="other">%1$s đang ngoại tuyến · %2$d thay đổi đang chờ</item>

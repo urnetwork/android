@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">ينشئ بيئات معزولة ويستخدمها.</string>
     <string name="go_app_area_evs">يقرأ الملفات ويكتبها في EVS.</string>
     <string name="go_app_area_fetch">يفتح صفحات الويب.</string>
+    <string name="go_app_area_internet">يتصل بالإنترنت.</string>
+    <string name="go_app_area_listen">يستقبل الاتصالات من أجهزة شبكتك.</string>
     <string name="go_app_area_mail">يرسل البريد.</string>
     <string name="go_app_area_models">يسأل نماذج الذكاء الاصطناعي.</string>
+    <string name="go_app_area_net">يتصل بأجهزة كمبيوتر أخرى ويستقبل الاتصالات.</string>
     <string name="go_app_area_other">يستخدم “%1$s”، وهو ما لا يعرفه هذا التطبيق.</string>
     <string name="go_app_area_record">يقرأ سجل ما تم فعله.</string>
     <string name="go_app_area_search">يبحث في الويب.</string>
     <string name="go_app_area_tls">ينشر عناوين ويب.</string>
+    <string name="go_app_ask_connect">يريد %1$s الاتصال بـ %2$s.</string>
     <string name="go_app_ask_folder_read">يريد %1$s قراءة المجلد %2$s.</string>
     <string name="go_app_ask_folder_write">يريد %1$s قراءة المجلد %2$s والكتابة فيه.</string>
+    <string name="go_app_ask_listen">يريد %1$s استقبال الاتصالات باسم %2$s.</string>
     <string name="go_app_ask_mail">يريد %1$s إرسال بريد إلى %2$s.</string>
     <string name="go_app_ask_thing">يريد %1$s استخدام %2$s.</string>
     <string name="go_app_asks_offline">يمكنك الإجابة عندما يعمل %1$s.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">نشط</string>
     <string name="other_device_lost">فقدت الجهاز</string>
     <string name="other_device_lost_effect">لن يتلقى الجهاز أي شيء جديد ولن يتمكن من التصرف نيابة عنك. وسيحتفظ بما نزّله سابقًا.</string>
+    <string name="other_device_moving">لا يزال تخزينك يُنقل من %1$s. ما لم يصل بعد موجود هناك فقط، لذا لا يمكن إزالة الجهاز الآن.</string>
     <string name="other_device_no_key_here">يلزم إثبات الحضور، ولا يملك هذا الجهاز مفتاحًا لذلك. استخدم جهازًا آخر.</string>
     <string name="other_device_not_sure">لست متأكدًا؟ اختر آخر يوم أنت متأكد من أنه كان معك فيه. ما فعله بعد ذلك لن يُحتسب.</string>
     <string name="other_device_park">موقوف مؤقتًا حتى التأكيد</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">هل تريد المغادرة من دون تفعيل هذا الرمز؟</string>
     <string name="recovery_code_leave_words">لن تعمل هذه الكلمات.</string>
     <string name="recovery_code_length">يتكون رمز الاسترداد من 12 كلمة.</string>
-    <string name="recovery_code_needs_admin">يجب أن يوافق مشرف آخر على هذا الرمز. حتى ذلك الحين لن يكون مفعّلًا.</string>
     <string name="recovery_code_not_active">هذا الرمز غير مفعّل. أنشئ رمزًا جديدًا.</string>
     <string name="recovery_code_not_yours">هذا ليس رمز الاسترداد المفعّل لديك.</string>
     <string name="recovery_code_old_stays">يبقى رمزك القديم مفعّلًا.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">بجهاز ثانٍ تستعيد الوصول فورًا. أما بالكلمات وحدها فيستغرق ذلك ثلاثة أيام.</string>
     <string name="recovery_code_too_many">محاولات كثيرة جدًا. أعد المحاولة في الساعة %1$s.</string>
     <string name="recovery_code_use">استخدام رمز الاسترداد</string>
+    <string name="recovery_code_waits">يجب أن يوافق أحد المالكين أو المشرفين على رمزك أولًا. حتى ذلك الحين لن يكون مفعّلًا.</string>
+    <string name="recovery_code_waits_replace">إذا أنشأت رمزًا جديدًا، فلن يُفعَّل الرمز المنتظر أبدًا.</string>
     <string name="recovery_code_word">الكلمة رقم %1$d ليست في القائمة. تحقق من كتابتها.</string>
     <string name="recovery_code_wrong">هذا ليس رمز استرداد مفاتيح هذا الجهاز.</string>
     <string name="redeem">استرداد</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">يجب أولًا أن يسمح %1$s لهذا الجهاز بنقل بعض ملفاتك.</string>
     <string name="storage_move_blocked_room">وفّر %1$s على هذا الجهاز أولًا. يحتاج النقل إلى هذه المساحة لوقت قصير.</string>
     <string name="storage_move_blocked_update">حدّث URnetwork على %1$s أولًا.</string>
+    <string name="storage_move_closed">تنتظر التغييرات على %1$s حتى ذلك الحين. يمكنك قراءة المجلد.</string>
+    <string name="storage_move_depositing">إلى أن تعيد توصيلها، لا يمكن لهذه تسليم أي شيء إلى مجلدات هذا الجهاز: %1$s</string>
     <string name="storage_move_device_progress">%1$s من %2$s</string>
     <string name="storage_move_device_waits">يبدأ عندما توافق هناك</string>
     <string name="storage_move_device_waits_payment">يبدأ بعد أن تدفع</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">آخر إشارة منه: %1$s</string>
     <string name="storage_move_kept">تعذرت قراءة جزء منها أو مقارنته، ويبقى على هذا الجهاز (%1$s).</string>
     <string name="storage_move_kept_until">يبقى كل شيء في مكانه حتى يُتحقق منه في الوجهة.</string>
+    <string name="storage_move_left_ask">هل تريد المتابعة من دون هذه المجلدات أيضًا؟</string>
+    <string name="storage_move_left_body">تنتقل مجلداتك أنت إلى المهملات لمدة 7 أيام. إذا كان لا يزال بإمكانك تشغيل %1$s، فافعل ذلك بدلًا من المتابعة، وسيستمر النقل من تلقاء نفسه.</string>
+    <string name="storage_move_left_broken">لم يصل كاملًا، أو أنه يخص شخصًا آخر</string>
+    <string name="storage_move_left_keyless">لا يستطيع قراءته إلا %1$s</string>
+    <string name="storage_move_left_title">لا يمكن الاحتفاظ بهذه المجلدات من %1$s</string>
     <string name="storage_move_listed_first">يُدرج أولًا ما سيُنقل. إن احتاج شيء إلى نظرك، سُئلت قبل نقل أي شيء.</string>
     <string name="storage_move_lost_body">توقف النقل في منتصفه، ولم يستجب %1$s منذ %2$s. لا تتابع إلا إذا كان مفقودًا أو لن يُستخدم مجددًا. ستجري إزالته من شبكتك.</string>
     <string name="storage_move_lost_changes">قد تُفقد أيضًا التغييرات التي أُجريت بعد %1$s: الأشخاص أو الأجهزة التي أضفتها أو أزلتها، والإعدادات. تعيد أجهزتك الأخرى ما رأته، لذا أبقها قيد التشغيل حتى ينتهي ذلك. ثم راجع قائمة أجهزتك والأشخاص.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">افتح URnetwork على %1$s وأبقه مفتوحًا حتى تُنقل مساحة تخزينك.</string>
     <string name="storage_move_pause">إيقاف مؤقت</string>
     <string name="storage_move_pause_session">إيقافها مؤقتًا</string>
+    <string name="storage_move_readers">وفق قواعد شبكتك، يمكن لهؤلاء قراءة مجلدات هذا الجهاز بمجرد وصولها إلى هناك: %1$s</string>
     <string name="storage_move_readmit">الوكلاء والخوادم التي كان يقبلها التخزين القديم وحده تحتاج إلى قبول جديد.</string>
     <string name="storage_move_reconnect">أعد توصيل هذه بعد ذلك: %1$s</string>
     <string name="storage_move_removed_body">أزلتَ %1$s على هذا الجهاز، لكنه لا يزال في قائمة شبكتك. هل يغادر شبكتك أيضًا؟</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">النقل إلى URnetwork</string>
     <string name="storage_move_together">يجري جمع جلساتك ووكلائك وبريدك معًا</string>
     <string name="storage_move_trash">لا تزال هذه في مهملات هذا الجهاز ولا يمكن استعادتها بعد أن ينتقل الجهاز إلى التخزين الجديد: %1$s. استعد الآن ما تريد الاحتفاظ به.</string>
+    <string name="storage_move_turn_on_body">قد يكون لدى كل جهاز من هذه الأجهزة مفتاح مجلدات من %1$s. شغّل كل واحد منها لبضع دقائق، أو أزل الأجهزة التي لن تعود. ثم حاول مرة أخرى.</string>
+    <string name="storage_move_turn_on_first">شغّل هذه الأجهزة أولًا لبضع دقائق، أو أزل الأجهزة التي لن تعود.</string>
+    <string name="storage_move_turn_on_phone">افتح URnetwork عليه</string>
+    <string name="storage_move_turn_on_title">شغّل هذه الأجهزة أولًا</string>
     <string name="storage_move_unpaid">أصبحت إعداداتك وقائمة أجهزتك لدى URnetwork. يبقى بريدك وجلساتك وملفاتك على هذا الجهاز حتى تدفع ثمن Team. كل شيء يعمل كما كان.</string>
     <string name="storage_move_unpaid_action">المتابعة إلى الدفع</string>
     <string name="storage_move_unpaid_there">أصبحت إعداداتك وقائمة أجهزتك لدى URnetwork. يبقى بريدك وجلساتك وملفاتك على %1$s حتى تدفع ثمن Team. كل شيء يعمل كما كان.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">في انتظار Wi-Fi حتى لا تُستهلك بيانات الجوال لديك. المتبقي للإرسال: %1$s.</string>
     <string name="storage_move_where">إلى أين</string>
     <string name="storage_move_which">أيّ نقل</string>
+    <string name="storage_move_whole_arrival">أثناء نقل هذه المجلدات يمكنك قراءتها، أما التغييرات عليها فتنتظر حتى يصل كل شيء: %1$s</string>
     <string name="storage_moving">يجري نقل مساحة التخزين الخاصة بك. حاول مرة أخرى بعد لحظات.</string>
     <string name="storage_moving_waits">لا يزال نقل مساحة التخزين الخاصة بك جاريًا. سيُستأنف عندما يكون %1$s متصلًا.</string>
     <string name="storage_moving_waits_unnamed">لا يزال نقل مساحة التخزين الخاصة بك جاريًا. سيُستأنف عندما يكون الجهاز الذي يحتفظ بها متصلًا.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">حتى ذلك الحين يعمل VPN وحسابك كالمعتاد. ويُفتح Burner وBot والتخزين بعد أن تُدخل كلماتك الـ 12 مرة أخرى.</string>
     <string name="storage_restore_members_app">في هذه النسخة أعضاء آخرون. اطلب من أحدهم فتح التطبيق وقبول هذا الجهاز.</string>
     <string name="storage_restore_needs_you">الاستعادة من نسخة مصدّرة في انتظارك.</string>
+    <string name="storage_restore_new_code">عاد تخزينك، وبقيت خطوة واحدة. تحتوي هذه النسخة على طلب مفتوح للسماح لجهاز بالدخول بكلماتك الـ 12. أنشئ رمزًا جديدًا لإغلاقه.</string>
     <string name="storage_restore_no_room_app">لا مساحة على هذا الجهاز لهذه النسخة. وفّر بعض المساحة وحاول مرة أخرى.</string>
     <string name="storage_restore_no_words">أُنشئت هذه النسخة قبل أن تكون لديك 12 كلمة، لذلك لا تفتحها. لا يفتحها إلا جهاز مذكور فيها.</string>
     <string name="storage_restore_none_left">لم يبقَ لدي أي جهاز آخر. ستفقد هذه الأجهزة وصولها.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">لا يستطيع هذا التطبيق عرض هذا التغيير كاملًا، لذا لا يمكنك الموافقة عليه هنا. حدّث التطبيق.</string>
     <string name="team_change_other">تغيير لا يستطيع هذا التطبيق عرضه</string>
     <string name="team_change_recovery">بمفتاح استرداد</string>
+    <string name="team_change_recovery_code">الموافقة على رمز استرداد</string>
+    <string name="team_change_recovery_code_body">بهذا الرمز يمكن لهذا الشخص السماح لجهازه التالي بالدخول. لا توقّع إلا إذا أخبرك هو بنفسه أنه طلبه.</string>
+    <string name="team_change_recovery_code_compromised">ربما يكون الرمز القديم لهذا الشخص لدى شخص آخر.</string>
+    <string name="team_change_recovery_code_first">ليس لدى هذا الشخص رمز استرداد بعد.</string>
+    <string name="team_change_recovery_code_replaces">يحل محل الرمز الموجود لدى هذا الشخص الآن، والذي سيتوقف عن العمل.</string>
     <string name="team_change_recovery_wait">تم توقيعه بمفتاح استرداد، لذا لا يسري إلا بعد ثلاثة أيام من ذلك على الأقل، مهما كان عدد المشرفين الموقّعين. ويمكن لأي مشرف إيقافه حتى ذلك الحين.</string>
     <string name="team_change_recovery_wait_owner">تم توقيعه برمز استرداد أحد المالكين، لذا يسري بعد ثلاثة أيام من دون توقيع آخر. وحتى ذلك الحين لا يمكن إيقافه إلا من أحد المالكين أو من جهاز آخر لهذا الشخص.</string>
     <string name="team_change_role">الدور</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">إزالة الاختبار</string>
     <string name="team_rules_test_unknown">لا يستطيع هذا الجهاز إجراء أحد الاختبارات: %1$s</string>
     <string name="team_rules_tests">الاختبارات التي تُجرى قبل كل حفظ: %1$s</string>
+    <string name="team_rules_tests_fail">يفشل أحد الاختبارات في السياسة، لذا لا يمكن حفظ أي شيء. غيّر الاختبار أو القاعدة أولًا.</string>
     <string name="team_rules_unknown">لا يستطيع هذا الجهاز معرفة ذلك</string>
+    <string name="team_rules_unlock">يمكن للأشخاص الموافقة على ما يطلبه وكيل على الكمبيوتر الخاص بهم بفتح قفل ذلك الكمبيوتر.</string>
+    <string name="team_rules_unlock_ask_off">عندها لا يوافق فتح قفل الكمبيوتر على أي شيء، بما في ذلك الطلبات المفتوحة. وتبقى هذه الطلبات مفتوحة لأجهزة الشخص الأخرى.</string>
+    <string name="team_rules_unlock_ask_on">عندها يمكن للأشخاص الموافقة بفتح قفل الكمبيوتر الخاص بهم. ولا يسري ذلك إلا على الطلب الواحد الذي يرونه.</string>
+    <string name="team_rules_unlock_note">هذا هو Windows Hello أو Touch ID أو كلمة مرور الكمبيوتر، لطلب واحد في كل مرة. وعند إيقافه، يجب أن يوافق جهاز آخر للشخص.</string>
+    <string name="team_rules_unlock_on_except">تحدد بعض القواعد إثباتاتها الخاصة، وهذه لا تقبل فتح القفل. لا يغيّر المفتاح هذه القواعد.</string>
+    <string name="team_rules_unlock_some">لا تزال بعض القواعد تقبل فتح قفل الكمبيوتر. لا يغيّر المفتاح هذه القواعد.</string>
     <string name="team_rules_unsaved">تغييرات غير محفوظة: %1$s</string>
     <string name="team_rules_via">عبر هذا فقط</string>
     <string name="team_rules_warn_admins">لم يعد بإمكان أي مشرف الوصول إلى: %1$s</string>
@@ -7309,6 +7342,14 @@
         <item quantity="few">%1$d قواعد تقسيم</item>
         <item quantity="many">%1$d قاعدة تقسيم</item>
         <item quantity="other">%1$d قاعدة تقسيم</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="zero">المتابعة من دون %1$d مجلد</item>
+        <item quantity="one">المتابعة من دون مجلد واحد</item>
+        <item quantity="two">المتابعة من دون مجلدين</item>
+        <item quantity="few">المتابعة من دون %1$d مجلدات</item>
+        <item quantity="many">المتابعة من دون %1$d مجلدًا</item>
+        <item quantity="other">المتابعة من دون %1$d مجلد</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="zero">%1$s غير متصل، %2$d تغييرات في الانتظار</item>

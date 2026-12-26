@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">エンクレーブを作成し、使用します。</string>
     <string name="go_app_area_evs">EVS のファイルを読み書きします。</string>
     <string name="go_app_area_fetch">Web ページを開きます。</string>
+    <string name="go_app_area_internet">インターネットに接続します。</string>
+    <string name="go_app_area_listen">ネットワークのデバイスからの接続を受け付けます。</string>
     <string name="go_app_area_mail">メールを送信します。</string>
     <string name="go_app_area_models">AI モデルに問い合わせます。</string>
+    <string name="go_app_area_net">ほかのコンピューターに接続し、接続を受け付けます。</string>
     <string name="go_app_area_other">このアプリの知らない「%1$s」を使います。</string>
     <string name="go_app_area_record">行われたことの記録を読み取ります。</string>
     <string name="go_app_area_search">Web を検索します。</string>
     <string name="go_app_area_tls">Web アドレスを公開します。</string>
+    <string name="go_app_ask_connect">%1$s が %2$s への接続を求めています。</string>
     <string name="go_app_ask_folder_read">%1$s がフォルダ %2$s の読み取りを求めています。</string>
     <string name="go_app_ask_folder_write">%1$s がフォルダ %2$s の読み書きを求めています。</string>
+    <string name="go_app_ask_listen">%1$s が %2$s として接続を受け付けることを求めています。</string>
     <string name="go_app_ask_mail">%1$s が %2$s へのメール送信を求めています。</string>
     <string name="go_app_ask_thing">%1$s が %2$s の使用を求めています。</string>
     <string name="go_app_asks_offline">%1$s がオンになると回答できます。</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">有効</string>
     <string name="other_device_lost">紛失した</string>
     <string name="other_device_lost_effect">このデバイスは新しいデータを受信できず、あなたに代わって操作することもできなくなります。ダウンロード済みのデータは残ります。</string>
+    <string name="other_device_moving">ストレージはまだ %1$s から移動中です。まだ届いていないものはそこにしかないため、このデバイスは今は削除できません。</string>
     <string name="other_device_no_key_here">本人の立ち会いの確認が必要ですが、このデバイスにはそのキーがありません。別のデバイスを使用してください。</string>
     <string name="other_device_not_sure">はっきりしない場合は、確実に手元にあった最後の日を選んでください。その後にデバイスが行ったことは無効になります。</string>
     <string name="other_device_park">確認するまで一時停止</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">このコードを有効にせずに退出しますか？</string>
     <string name="recovery_code_leave_words">これらの単語は使えません。</string>
     <string name="recovery_code_length">復元コードは 12 個の単語です。</string>
-    <string name="recovery_code_needs_admin">別の管理者がこのコードを承認する必要があります。それまでは有効になりません。</string>
     <string name="recovery_code_not_active">このコードは有効ではありません。新しいコードを作成してください。</string>
     <string name="recovery_code_not_yours">これは現在有効な復元コードではありません。</string>
     <string name="recovery_code_old_stays">以前のコードは引き続き有効です。</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">2 台目のデバイスがあれば、すぐに再び使えます。単語だけの場合は 3 日かかります。</string>
     <string name="recovery_code_too_many">試行回数が多すぎます。%1$s にもう一度お試しください。</string>
     <string name="recovery_code_use">復元コードを使う</string>
+    <string name="recovery_code_waits">先にオーナーか管理者があなたのコードを承認する必要があります。それまでは有効になりません。</string>
+    <string name="recovery_code_waits_replace">新しいコードを作成すると、承認待ちのコードが有効になることはありません。</string>
     <string name="recovery_code_word">%1$d 番目の単語はリストにありません。つづりを確認してください。</string>
     <string name="recovery_code_wrong">これはこのデバイスの鍵の復元コードではありません。</string>
     <string name="redeem">引き換える</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">先に %1$s で、このデバイスが一部のファイルを移動することを許可する必要があります。</string>
     <string name="storage_move_blocked_room">先にこのデバイスで %1$s の空きを作ってください。移動には一時的にその容量が必要です。</string>
     <string name="storage_move_blocked_update">先に %1$s の URnetwork を更新してください。</string>
+    <string name="storage_move_closed">%1$s への変更はそれまで保留されます。フォルダを読むことはできます。</string>
+    <string name="storage_move_depositing">もう一度接続するまで、次のものはこのデバイスのフォルダに何も届けられません: %1$s</string>
     <string name="storage_move_device_progress">%1$s / %2$s</string>
     <string name="storage_move_device_waits">そのデバイスで同意すると始まります</string>
     <string name="storage_move_device_waits_payment">お支払いが済むと始まります</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">最後の応答: %1$s</string>
     <string name="storage_move_kept">一部は読み取りまたは比較ができなかったため、このデバイスに残ります（%1$s）。</string>
     <string name="storage_move_kept_until">移動先で確認が済むまで、すべて元の場所に残ります。</string>
+    <string name="storage_move_left_ask">これらのフォルダもなしで続けますか？</string>
+    <string name="storage_move_left_body">あなたのフォルダは 7 日間ゴミ箱に入ります。%1$s の電源をまだ入れられる場合は、続けずに電源を入れてください。移動は自動的に再開します。</string>
+    <string name="storage_move_left_broken">完全には届かなかったか、ほかの人のものです</string>
+    <string name="storage_move_left_keyless">読めるのは %1$s だけです</string>
+    <string name="storage_move_left_title">%1$s のこれらのフォルダは残せません</string>
     <string name="storage_move_listed_first">まず移動するものを一覧にします。確認が必要なものがあれば、移動する前にお聞きします。</string>
     <string name="storage_move_lost_body">移動が途中で止まり、%1$s は %2$s から応答していません。紛失したか、もう使わない場合にだけ続けてください。そのデバイスはネットワークから削除されます。</string>
     <string name="storage_move_lost_changes">%1$s より後の変更も失われる可能性があります。追加または削除した人やデバイス、設定などです。ほかのデバイスは自分が見たものを戻すので、完了するまで電源を入れたままにしてください。その後、デバイスと人の一覧を確認してください。</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">%1$s で URnetwork を開き、ストレージの移動が終わるまで開いたままにしてください。</string>
     <string name="storage_move_pause">一時停止</string>
     <string name="storage_move_pause_session">一時停止する</string>
+    <string name="storage_move_readers">ネットワークのルールでは、このデバイスのフォルダが移動先に届くと、次の相手がそれらを読めるようになります: %1$s</string>
     <string name="storage_move_readmit">以前のストレージだけが許可していたエージェントとサーバーは、もう一度許可が必要です。</string>
     <string name="storage_move_reconnect">後で次のものをもう一度接続してください: %1$s</string>
     <string name="storage_move_removed_body">このデバイスで %1$s を削除しましたが、ネットワークの一覧にはまだ残っています。ネットワークからも外しますか？</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">URnetwork に移動</string>
     <string name="storage_move_together">セッション、エージェント、メールをまとめています</string>
     <string name="storage_move_trash">次のものはこのデバイスのゴミ箱に残っており、切り替えた後は復元できません: %1$s。残したいものは今のうちに復元してください。</string>
+    <string name="storage_move_turn_on_body">これらのデバイスはそれぞれ、%1$s のフォルダの鍵を持っている可能性があります。それぞれの電源を数分間入れるか、もう戻らないデバイスを削除してください。その後、もう一度お試しください。</string>
+    <string name="storage_move_turn_on_first">先にこれらの電源を数分間入れるか、もう戻らないデバイスを削除してください。</string>
+    <string name="storage_move_turn_on_phone">そのデバイスで URnetwork を開いてください</string>
+    <string name="storage_move_turn_on_title">先にこれらの電源を入れてください</string>
     <string name="storage_move_unpaid">設定とデバイスの一覧は URnetwork に移りました。Team のお支払いが済むまで、メール、セッション、ファイルはこのデバイスに残ります。すべてこれまでどおり使えます。</string>
     <string name="storage_move_unpaid_action">お支払いに進む</string>
     <string name="storage_move_unpaid_there">設定とデバイスの一覧は URnetwork に移りました。Team のお支払いが済むまで、メール、セッション、ファイルは %1$s に残ります。すべてこれまでどおり使えます。</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">モバイルデータを使わないよう、Wi-Fi を待っています。残りの送信量: %1$s。</string>
     <string name="storage_move_where">移動先</string>
     <string name="storage_move_which">どの移動</string>
+    <string name="storage_move_whole_arrival">次のものは移動中も読めます。変更は、すべてが届くまで保留されます: %1$s</string>
     <string name="storage_moving">ストレージを移動しています。しばらくしてからもう一度お試しください。</string>
     <string name="storage_moving_waits">ストレージはまだ移動中です。%1$s がオンラインになると続行します。</string>
     <string name="storage_moving_waits_unnamed">ストレージはまだ移動中です。保存先のデバイスがオンラインになると続行します。</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">それまでの間も、VPN とアカウントはいつもどおり使えます。Burner、Bot、ストレージは、12 個の単語をもう一度入力すると開きます。</string>
     <string name="storage_restore_members_app">この書き出しにはほかのメンバーがいます。そのうちの 1 人に、アプリを開いてこのデバイスを承認するよう頼んでください。</string>
     <string name="storage_restore_needs_you">書き出しからの復元が、あなたの操作を待っています。</string>
+    <string name="storage_restore_new_code">ストレージが戻りました。残りはあと 1 ステップです。この書き出しには、あなたの 12 個の単語でデバイスを参加させる未処理のリクエストが含まれています。それを閉じるには、新しいコードを作成してください。</string>
     <string name="storage_restore_no_room_app">このデバイスには、この書き出しのための空きがありません。空きを増やしてもう一度お試しください。</string>
     <string name="storage_restore_no_words">この書き出しの作成時には 12 個の単語がまだなかったため、単語では開けません。開けるのは、書き出しに含まれるデバイスだけです。</string>
     <string name="storage_restore_none_left">ほかのデバイスはもうありません。これらのデバイスはアクセスできなくなります。</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">このアプリではこの変更のすべてを表示できないため、ここでは同意できません。アプリを更新してください。</string>
     <string name="team_change_other">このアプリでは表示できない変更</string>
     <string name="team_change_recovery">リカバリーキーを使用</string>
+    <string name="team_change_recovery_code">復元コードの承認</string>
+    <string name="team_change_recovery_code_body">このコードがあれば、この人は次のデバイスを参加させることができます。コードを依頼したと本人から直接聞いた場合にだけ署名してください。</string>
+    <string name="team_change_recovery_code_compromised">ほかの誰かがこの人の以前のコードを持っている可能性があります。</string>
+    <string name="team_change_recovery_code_first">この人にはまだ復元コードがありません。</string>
+    <string name="team_change_recovery_code_replaces">この人が今持っているコードと置き換わります。今のコードは使えなくなります。</string>
     <string name="team_change_recovery_wait">リカバリーキーで署名されているため、何人の管理者が署名しても、有効になるのは早くても 3 日後です。それまでは管理者が止められます。</string>
     <string name="team_change_recovery_wait_owner">オーナーの復元コードで署名されているため、ほかの署名がなくても3日後に有効になります。それまでは、オーナーまたはこの人の別のデバイスだけが止められます。</string>
     <string name="team_change_role">ロール</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">テストを削除</string>
     <string name="team_rules_test_unknown">このデバイスではテストを実行できません: %1$s</string>
     <string name="team_rules_tests">保存のたびに実行されるテスト: %1$s</string>
+    <string name="team_rules_tests_fail">ポリシー内のテストが失敗しているため、何も保存できません。先にテストかルールを変更してください。</string>
     <string name="team_rules_unknown">このデバイスでは判断できません</string>
+    <string name="team_rules_unlock">メンバーは、自分のコンピューター上のエージェントが求めることを、そのコンピューターのロック解除で承認できます。</string>
+    <string name="team_rules_unlock_ask_off">オフにすると、コンピューターのロック解除では、未処理のリクエストも含めて何も承認できなくなります。未処理のリクエストは、その人のほかのデバイスで引き続き承認できます。</string>
+    <string name="team_rules_unlock_ask_on">オンにすると、メンバーは自分のコンピューターのロック解除で承認できます。有効なのは、表示されている 1 件のリクエストだけです。</string>
+    <string name="team_rules_unlock_note">Windows Hello、Touch ID、またはコンピューターのパスワードのことで、1 回につき 1 件のリクエストに使えます。オフのときは、その人の別のデバイスで承認する必要があります。</string>
+    <string name="team_rules_unlock_on_except">一部のルールは独自の本人確認方法を指定しており、それらではロック解除は使えません。このスイッチはそれらのルールを変更しません。</string>
+    <string name="team_rules_unlock_some">一部のルールでは、引き続きコンピューターのロック解除を使えます。このスイッチはそれらのルールを変更しません。</string>
     <string name="team_rules_unsaved">未保存の変更: %1$s</string>
     <string name="team_rules_via">経由先の限定</string>
     <string name="team_rules_warn_admins">どの管理者もアクセスできなくなります: %1$s</string>
@@ -6834,6 +6867,9 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d件の分割ルール</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="other">%1$d 個のフォルダなしで続ける</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="other">%1$s はオフラインです · 待機中の変更: %2$d 件</item>

@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Enklavlar oluşturur ve kullanır.</string>
     <string name="go_app_area_evs">EVS’deki dosyaları okur ve yazar.</string>
     <string name="go_app_area_fetch">Web sayfalarını açar.</string>
+    <string name="go_app_area_internet">İnternete bağlanır.</string>
+    <string name="go_app_area_listen">Ağınızdaki cihazlardan gelen bağlantıları kabul eder.</string>
     <string name="go_app_area_mail">E-posta gönderir.</string>
     <string name="go_app_area_models">Yapay zekâ modellerine sorar.</string>
+    <string name="go_app_area_net">Başka bilgisayarlara bağlanır ve bağlantıları kabul eder.</string>
     <string name="go_app_area_other">Bu uygulamanın bilmediği “%1$s” öğesini kullanır.</string>
     <string name="go_app_area_record">Yapılanların kaydını okur.</string>
     <string name="go_app_area_search">Web’de arama yapar.</string>
     <string name="go_app_area_tls">Web adresleri yayınlar.</string>
+    <string name="go_app_ask_connect">%1$s, şuraya bağlanmak istiyor: %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s, %2$s klasörünü okumak istiyor.</string>
     <string name="go_app_ask_folder_write">%1$s, %2$s klasörünü okumak ve değiştirmek istiyor.</string>
+    <string name="go_app_ask_listen">%1$s, %2$s adıyla bağlantı kabul etmek istiyor.</string>
     <string name="go_app_ask_mail">%1$s, %2$s adresine e-posta göndermek istiyor.</string>
     <string name="go_app_ask_thing">%1$s, %2$s öğesini kullanmak istiyor.</string>
     <string name="go_app_asks_offline">%1$s açıldığında yanıtlayabilirsiniz.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Etkin</string>
     <string name="other_device_lost">Cihazımı kaybettim</string>
     <string name="other_device_lost_effect">Cihaz yeni veri alamaz ve adınıza işlem yapamaz. Önceden indirdiği veriler cihazda kalır.</string>
+    <string name="other_device_moving">Depolamanız hâlâ %1$s cihazından taşınıyor. Henüz ulaşmamış olanlar yalnızca orada, bu yüzden cihaz şimdi kaldırılamaz.</string>
     <string name="other_device_no_key_here">Fiziksel varlığınız doğrulanmalı, ancak bu cihazda bunun için bir anahtar yok. Başka bir cihaz kullanın.</string>
     <string name="other_device_not_sure">Emin değil misiniz? Kesinlikle sizde olduğu son günü seçin. Ondan sonra yaptıkları artık sayılmaz.</string>
     <string name="other_device_park">Onaylanana kadar duraklatılır</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Bu kodu etkinleştirmeden ayrılmak istiyor musunuz?</string>
     <string name="recovery_code_leave_words">Bu kelimeler çalışmayacak.</string>
     <string name="recovery_code_length">Kurtarma kodu 12 kelimeden oluşur.</string>
-    <string name="recovery_code_needs_admin">Bu kodu başka bir yönetici onaylamalıdır. O zamana kadar etkin değildir.</string>
     <string name="recovery_code_not_active">Bu kod etkin değil. Yenisini oluşturun.</string>
     <string name="recovery_code_not_yours">Bu, etkin kurtarma kodunuz değil.</string>
     <string name="recovery_code_old_stays">Eski kodunuz etkin kalır.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">İkinci bir cihazla hemen yeniden erişirsiniz. Yalnızca kelimelerle bu üç gün sürer.</string>
     <string name="recovery_code_too_many">Çok fazla deneme yapıldı. Saat %1$s olduğunda tekrar deneyin.</string>
     <string name="recovery_code_use">Kurtarma kodunuzu kullanın</string>
+    <string name="recovery_code_waits">Önce bir sahip veya yönetici kodunuzu onaylamalıdır. O zamana kadar etkin değildir.</string>
+    <string name="recovery_code_waits_replace">Yeni bir kod oluşturursanız bekleyen kod hiçbir zaman etkinleşmez.</string>
     <string name="recovery_code_word">%1$d. kelime listede yok. Yazımını kontrol edin.</string>
     <string name="recovery_code_wrong">Bu, bu cihazın anahtarlarının kurtarma kodu değil.</string>
     <string name="redeem">Kullan</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">Önce %1$s cihazının bu cihaza bazı dosyalarınızı taşıma izni vermesi gerekir.</string>
     <string name="storage_move_blocked_room">Önce bu cihazda %1$s yer açın. Taşıma bu alana kısa bir süre ihtiyaç duyar.</string>
     <string name="storage_move_blocked_update">Önce %1$s cihazında URnetwork’ü güncelleyin.</string>
+    <string name="storage_move_closed">%1$s klasöründeki değişiklikler o zamana kadar bekler. Klasörü okuyabilirsiniz.</string>
+    <string name="storage_move_depositing">Siz yeniden bağlayana kadar bunlar bu cihazın klasörlerine hiçbir şey teslim edemez: %1$s</string>
     <string name="storage_move_device_progress">%1$s / %2$s</string>
     <string name="storage_move_device_waits">Orada onayladığınızda başlar</string>
     <string name="storage_move_device_waits_payment">Ödeme yaptığınızda başlar</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Son haber: %1$s</string>
     <string name="storage_move_kept">Bir kısmı okunamadı veya karşılaştırılamadı ve bu cihazda kalıyor (%1$s).</string>
     <string name="storage_move_kept_until">Hedefte denetlenene kadar her şey yerinde kalır.</string>
+    <string name="storage_move_left_ask">Bu klasörler de olmadan devam edilsin mi?</string>
+    <string name="storage_move_left_body">Sizin olanlar 7 günlüğüne çöp kutusuna gider. %1$s cihazını hâlâ açabiliyorsanız bunun yerine onu yapın; taşıma kendiliğinden devam eder.</string>
+    <string name="storage_move_left_broken">Eksiksiz ulaşmadı veya başka birine ait</string>
+    <string name="storage_move_left_keyless">Yalnızca %1$s okuyabilir</string>
+    <string name="storage_move_left_title">%1$s cihazındaki bu klasörler korunamaz</string>
     <string name="storage_move_listed_first">Önce taşınacaklar listelenir. Bakılması gereken bir şey varsa, taşımadan önce size sorulur.</string>
     <string name="storage_move_lost_body">Taşıma yarıda durdu ve %1$s şu zamandan beri yanıt vermiyor: %2$s. Yalnızca kaybolduysa veya bir daha kullanılmayacaksa devam edin. Cihaz ağınızdan kaldırılacak.</string>
     <string name="storage_move_lost_changes">Şu zamandan sonra yapılan değişiklikler de eksik olabilir: %1$s. Eklediğiniz veya kaldırdığınız kişiler ya da cihazlar ve ayarlar bunlara dahildir. Diğer cihazlarınız gördüklerini geri getirir, bu yüzden bitene kadar onları açık tutun. Sonra cihaz ve kişi listenizi kontrol edin.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">%1$s cihazında URnetwork’ü açın ve depolamanız taşınana kadar açık tutun.</string>
     <string name="storage_move_pause">Duraklat</string>
     <string name="storage_move_pause_session">Duraklat</string>
+    <string name="storage_move_readers">Ağınızın kurallarına göre, bu cihazın klasörleri oraya ulaştığında onları şunlar okuyabilir: %1$s</string>
     <string name="storage_move_readmit">Yalnızca eski depolamanın kabul ettiği ajanlar ve sunucular yeniden kabul edilmelidir.</string>
     <string name="storage_move_reconnect">Bunları sonra yeniden bağlayın: %1$s</string>
     <string name="storage_move_removed_body">%1$s cihazını bu cihazda kaldırdınız ama hâlâ ağınızın listesinde. Ağınızdan da çıksın mı?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">URnetwork’e taşı</string>
     <string name="storage_move_together">Oturumlarınız, ajanlarınız ve postalarınız birleştiriliyor</string>
     <string name="storage_move_trash">Bunlar bu cihazda hâlâ çöp kutusunda ve geçişten sonra geri yüklenemez: %1$s. Saklamak istediklerinizi şimdi geri yükleyin.</string>
+    <string name="storage_move_turn_on_body">Bu cihazların her birinde %1$s cihazındaki klasörlerin anahtarı olabilir. Her birini birkaç dakikalığına açın veya geri gelmeyecek olanları kaldırın. Sonra tekrar deneyin.</string>
+    <string name="storage_move_turn_on_first">Önce bunları birkaç dakikalığına açın veya geri gelmeyecek olanları kaldırın.</string>
+    <string name="storage_move_turn_on_phone">Bu cihazda URnetwork’ü açın</string>
+    <string name="storage_move_turn_on_title">Önce bunları açın</string>
     <string name="storage_move_unpaid">Ayarlarınız ve cihaz listeniz artık URnetwork’te. Team için ödeme yapana kadar postalarınız, oturumlarınız ve dosyalarınız bu cihazda kalır. Her şey eskisi gibi çalışıyor.</string>
     <string name="storage_move_unpaid_action">Ödemeye geç</string>
     <string name="storage_move_unpaid_there">Ayarlarınız ve cihaz listeniz artık URnetwork’te. Team için ödeme yapana kadar postalarınız, oturumlarınız ve dosyalarınız %1$s cihazında kalır. Her şey eskisi gibi çalışıyor.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Mobil verinizin kullanılmaması için Wi-Fi bekleniyor. Gönderilecek kalan: %1$s.</string>
     <string name="storage_move_where">Nereye</string>
     <string name="storage_move_which">Hangi taşıma</string>
+    <string name="storage_move_whole_arrival">Bunlar taşınırken onları okuyabilirsiniz; değişiklikler ise tümü ulaşana kadar bekler: %1$s</string>
     <string name="storage_moving">Depolamanız taşınıyor. Birazdan tekrar deneyin.</string>
     <string name="storage_moving_waits">Depolamanız hâlâ taşınıyor. %1$s çevrimiçi olduğunda devam eder.</string>
     <string name="storage_moving_waits_unnamed">Depolamanız hâlâ taşınıyor. Onu tutan cihaz çevrimiçi olduğunda devam eder.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">O zamana kadar VPN ve hesabınız her zamanki gibi çalışır. Burner, Bot ve Depolama, 12 kelimenizi yeniden girdiğinizde açılır.</string>
     <string name="storage_restore_members_app">Bu dışa aktarımda başka üyeler var. Birinden uygulamayı açıp bu cihazı onaylamasını isteyin.</string>
     <string name="storage_restore_needs_you">Dışa aktarımdan geri yükleme sizi bekliyor.</string>
+    <string name="storage_restore_new_code">Depolamanız geri geldi ve bir adım kaldı. Bu dışa aktarımda, 12 kelimenizle bir cihazı içeri almak için açık bir istek var. Onu kapatmak için yeni bir kod oluşturun.</string>
     <string name="storage_restore_no_room_app">Bu cihazda bu dışa aktarım için yer yok. Biraz yer açıp yeniden deneyin.</string>
     <string name="storage_restore_no_words">Bu dışa aktarım yapıldığında henüz 12 kelimeniz yoktu, bu yüzden kelimeler onu açamaz. Yalnızca içindeki bir cihaz açabilir.</string>
     <string name="storage_restore_none_left">Başka cihazım kalmadı. Bunlar erişimlerini kaybeder.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Bu uygulama değişikliğin tamamını gösteremiyor, bu yüzden burada kabul edemezsiniz. Uygulamayı güncelleyin.</string>
     <string name="team_change_other">Bu uygulamanın gösteremediği bir değişiklik</string>
     <string name="team_change_recovery">Kurtarma anahtarıyla</string>
+    <string name="team_change_recovery_code">Bir kurtarma kodunu onaylama</string>
+    <string name="team_change_recovery_code_body">Bu kodla kişi bir sonraki cihazını içeri alabilir. Yalnızca kodu istediğini size kendisi söylediyse imzalayın.</string>
+    <string name="team_change_recovery_code_compromised">Bu kişinin eski kodu başka birinde olabilir.</string>
+    <string name="team_change_recovery_code_first">Bu kişinin henüz kurtarma kodu yok.</string>
+    <string name="team_change_recovery_code_replaces">Bu kişinin şu anki kodunun yerini alır; o kod çalışmayı durdurur.</string>
     <string name="team_change_recovery_wait">Bir kurtarma anahtarıyla imzalandı; bu yüzden kaç yönetici imzalarsa imzalasın en erken üç gün sonra geçerli olur. O zamana kadar bir yönetici durdurabilir.</string>
     <string name="team_change_recovery_wait_owner">Bir sahibin kurtarma koduyla imzalandı, bu yüzden başka imza olmadan üç gün sonra geçerli olur. O zamana kadar yalnızca bir sahip veya bu kişinin başka bir cihazı durdurabilir.</string>
     <string name="team_change_role">Rol</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Testi kaldır</string>
     <string name="team_rules_test_unknown">Bu cihaz bir testi çalıştıramıyor: %1$s</string>
     <string name="team_rules_tests">Her kayıttan önce çalışan testler: %1$s</string>
+    <string name="team_rules_tests_fail">İlkedeki bir test başarısız oluyor, bu yüzden hiçbir şey kaydedilemez. Önce testi veya kuralı değiştirin.</string>
     <string name="team_rules_unknown">Bu cihaz bilemiyor</string>
+    <string name="team_rules_unlock">Herkes, kendi bilgisayarındaki bir ajanın istediklerini o bilgisayarın kilidini açarak onaylayabilir.</string>
+    <string name="team_rules_unlock_ask_off">O zaman bir bilgisayarın kilidini açmak hiçbir şeyi onaylamaz, açık istekler de buna dahildir. Bunlar kişinin diğer cihazları için açık kalır.</string>
+    <string name="team_rules_unlock_ask_on">O zaman herkes bilgisayarının kilidini açarak onaylayabilir. Bu yalnızca gördüğü tek istek için geçerlidir.</string>
+    <string name="team_rules_unlock_note">Bu, Windows Hello, Touch ID veya bilgisayarın parolasıdır ve her seferinde tek bir istek içindir. Kapalıyken kişinin başka bir cihazı onaylamalıdır.</string>
+    <string name="team_rules_unlock_on_except">Bazı kurallar kendi kanıtlarını belirtir ve bunlar kilit açmayı kabul etmez. Anahtar bu kuralları değiştirmez.</string>
+    <string name="team_rules_unlock_some">Bazı kurallar bir bilgisayarın kilidini açmayı hâlâ kabul ediyor. Anahtar bunları değiştirmez.</string>
     <string name="team_rules_unsaved">Kaydedilmemiş değişiklikler: %1$s</string>
     <string name="team_rules_via">Yalnızca şunun üzerinden</string>
     <string name="team_rules_warn_admins">Artık hiçbir yönetici şunlara erişemiyor: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d bölünmüş tünel kuralı</item>
         <item quantity="other">%1$d bölünmüş tünel kuralı</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">%1$d klasör olmadan devam et</item>
+        <item quantity="other">%1$d klasör olmadan devam et</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s çevrimdışı · %2$d değişiklik bekliyor</item>

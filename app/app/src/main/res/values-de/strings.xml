@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Erstellt und nutzt Enklaven.</string>
     <string name="go_app_area_evs">Liest und schreibt Dateien in EVS.</string>
     <string name="go_app_area_fetch">Öffnet Webseiten.</string>
+    <string name="go_app_area_internet">Verbindet sich mit dem Internet.</string>
+    <string name="go_app_area_listen">Nimmt Verbindungen von den Geräten deines Netzwerks an.</string>
     <string name="go_app_area_mail">Sendet E-Mails.</string>
     <string name="go_app_area_models">Fragt KI-Modelle.</string>
+    <string name="go_app_area_net">Verbindet sich mit anderen Computern und nimmt Verbindungen an.</string>
     <string name="go_app_area_other">Nutzt „%1$s“, das diese App nicht kennt.</string>
     <string name="go_app_area_record">Liest die Aufzeichnung dessen, was getan wurde.</string>
     <string name="go_app_area_search">Sucht im Web.</string>
     <string name="go_app_area_tls">Veröffentlicht Webadressen.</string>
+    <string name="go_app_ask_connect">%1$s möchte sich mit %2$s verbinden.</string>
     <string name="go_app_ask_folder_read">%1$s möchte den Ordner %2$s lesen.</string>
     <string name="go_app_ask_folder_write">%1$s möchte den Ordner %2$s lesen und beschreiben.</string>
+    <string name="go_app_ask_listen">%1$s möchte als %2$s Verbindungen annehmen.</string>
     <string name="go_app_ask_mail">%1$s möchte E-Mails an %2$s senden.</string>
     <string name="go_app_ask_thing">%1$s möchte %2$s nutzen.</string>
     <string name="go_app_asks_offline">Du kannst antworten, sobald %1$s eingeschaltet ist.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Aktiv</string>
     <string name="other_device_lost">Es ist verloren gegangen</string>
     <string name="other_device_lost_effect">Das Gerät erhält keine neuen Daten und kann nicht mehr in deinem Namen handeln. Bereits heruntergeladene Daten bleiben erhalten.</string>
+    <string name="other_device_moving">Dein Speicher wird noch von %1$s verschoben. Was noch nicht angekommen ist, liegt nur dort. Deshalb kann das Gerät jetzt nicht entfernt werden.</string>
     <string name="other_device_no_key_here">Eine Anwesenheitsprüfung ist nötig, aber dieses Gerät hat keinen Schlüssel dafür. Nutze ein anderes.</string>
     <string name="other_device_not_sure">Nicht sicher? Wähle den letzten Tag, an dem du es sicher noch hattest. Was es danach getan hat, zählt nicht mehr.</string>
     <string name="other_device_park">Bis zur Bestätigung pausiert</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Seite verlassen, ohne diesen Code zu aktivieren?</string>
     <string name="recovery_code_leave_words">Diese Wörter funktionieren dann nicht.</string>
     <string name="recovery_code_length">Ein Wiederherstellungscode hat 12 Wörter.</string>
-    <string name="recovery_code_needs_admin">Ein anderer Admin muss diesen Code genehmigen. Bis dahin ist er nicht aktiv.</string>
     <string name="recovery_code_not_active">Dieser Code ist nicht aktiv. Erstelle einen neuen.</string>
     <string name="recovery_code_not_yours">Das ist nicht dein aktiver Wiederherstellungscode.</string>
     <string name="recovery_code_old_stays">Dein alter Code bleibt aktiv.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Mit einem zweiten Gerät kommst du sofort wieder rein. Mit den Wörtern allein dauert es drei Tage.</string>
     <string name="recovery_code_too_many">Zu viele Versuche. Versuche es um %1$s erneut.</string>
     <string name="recovery_code_use">Wiederherstellungscode verwenden</string>
+    <string name="recovery_code_waits">Zuerst muss ein Inhaber oder Admin deinen Code genehmigen. Bis dahin ist er nicht aktiv.</string>
+    <string name="recovery_code_waits_replace">Wenn du einen neuen Code erstellst, wird der wartende Code nie aktiv.</string>
     <string name="recovery_code_word">Wort %1$d steht nicht auf der Liste. Prüfe die Schreibweise.</string>
     <string name="recovery_code_wrong">Das ist nicht der Wiederherstellungscode für die Schlüssel dieses Geräts.</string>
     <string name="redeem">Einlösen</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s muss diesem Gerät zuerst erlauben, einige deiner Dateien zu verschieben.</string>
     <string name="storage_move_blocked_room">Gib zuerst %1$s auf diesem Gerät frei. Das Verschieben braucht den Platz für kurze Zeit.</string>
     <string name="storage_move_blocked_update">Aktualisiere zuerst URnetwork auf %1$s.</string>
+    <string name="storage_move_closed">Änderungen an %1$s warten bis dahin. Lesen kannst du den Ordner.</string>
+    <string name="storage_move_depositing">Bis du sie wieder verbunden hast, können diese nichts in die Ordner dieses Geräts liefern: %1$s</string>
     <string name="storage_move_device_progress">%1$s von %2$s</string>
     <string name="storage_move_device_waits">Beginnt, sobald du dort zustimmst</string>
     <string name="storage_move_device_waits_payment">Beginnt, sobald du bezahlt hast</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Zuletzt gemeldet: %1$s</string>
     <string name="storage_move_kept">Ein Teil konnte nicht gelesen oder verglichen werden und bleibt auf diesem Gerät (%1$s).</string>
     <string name="storage_move_kept_until">Alles bleibt, wo es ist, bis es am Ziel geprüft ist.</string>
+    <string name="storage_move_left_ask">Auch ohne diese Ordner fortfahren?</string>
+    <string name="storage_move_left_body">Deine eigenen kommen für 7 Tage in den Papierkorb. Wenn du %1$s noch einschalten kannst, tu stattdessen das. Dann geht das Verschieben von selbst weiter.</string>
+    <string name="storage_move_left_broken">Er kam nicht vollständig an oder gehört jemand anderem</string>
+    <string name="storage_move_left_keyless">Nur %1$s kann ihn lesen</string>
+    <string name="storage_move_left_title">Diese Ordner von %1$s können nicht behalten werden</string>
     <string name="storage_move_listed_first">Zuerst wird aufgelistet, was umzieht. Muss etwas angesehen werden, wirst du gefragt, bevor etwas verschoben wird.</string>
     <string name="storage_move_lost_body">Das Verschieben wurde mittendrin angehalten, und %1$s hat seit %2$s nicht geantwortet. Fahre nur fort, wenn das Gerät verloren ist oder nicht mehr genutzt wird. Es wird aus deinem Netzwerk entfernt.</string>
     <string name="storage_move_lost_changes">Auch Änderungen nach %1$s können fehlen: Personen oder Geräte, die du hinzugefügt oder entfernt hast, und Einstellungen. Deine anderen Geräte bringen zurück, was sie gesehen haben, also lass sie eingeschaltet, bis das fertig ist. Prüfe danach deine Liste der Geräte und Personen.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Öffne URnetwork auf %1$s und lass es geöffnet, bis dein Speicher verschoben ist.</string>
     <string name="storage_move_pause">Pausieren</string>
     <string name="storage_move_pause_session">Pausieren</string>
+    <string name="storage_move_readers">Nach den Regeln deines Netzwerks können diese die Ordner dieses Geräts lesen, sobald die Ordner dort sind: %1$s</string>
     <string name="storage_move_readmit">Agenten und Server, die nur der alte Speicher zugelassen hat, müssen neu zugelassen werden.</string>
     <string name="storage_move_reconnect">Verbinde das danach neu: %1$s</string>
     <string name="storage_move_removed_body">Du hast %1$s auf diesem Gerät entfernt, aber es steht noch in der Liste deines Netzwerks. Soll es auch dein Netzwerk verlassen?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Zu URnetwork verschieben</string>
     <string name="storage_move_together">Deine Sitzungen, Agenten und E-Mails werden zusammengeführt</string>
     <string name="storage_move_trash">Das liegt auf diesem Gerät noch im Papierkorb und lässt sich nach dem Wechsel nicht wiederherstellen: %1$s. Stelle jetzt wieder her, was du behalten willst.</string>
+    <string name="storage_move_turn_on_body">Jedes dieser Geräte könnte den Schlüssel zu Ordnern von %1$s haben. Schalte jedes für ein paar Minuten ein oder entferne die, die nicht zurückkommen. Versuche es dann noch einmal.</string>
+    <string name="storage_move_turn_on_first">Schalte zuerst diese Geräte für ein paar Minuten ein oder entferne die, die nicht zurückkommen.</string>
+    <string name="storage_move_turn_on_phone">Öffne URnetwork darauf</string>
+    <string name="storage_move_turn_on_title">Schalte zuerst diese Geräte ein</string>
     <string name="storage_move_unpaid">Deine Einstellungen und deine Geräteliste liegen jetzt bei URnetwork. Deine E-Mails, Sitzungen und Dateien bleiben auf diesem Gerät, bis du das Team bezahlt hast. Alles funktioniert wie bisher.</string>
     <string name="storage_move_unpaid_action">Weiter zur Zahlung</string>
     <string name="storage_move_unpaid_there">Deine Einstellungen und deine Geräteliste liegen jetzt bei URnetwork. Deine E-Mails, Sitzungen und Dateien bleiben auf %1$s, bis du das Team bezahlt hast. Alles funktioniert wie bisher.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Es wird auf WLAN gewartet, damit deine mobilen Daten nicht verbraucht werden. Noch zu senden: %1$s.</string>
     <string name="storage_move_where">Wohin</string>
     <string name="storage_move_which">Welcher Umzug</string>
+    <string name="storage_move_whole_arrival">Diese kannst du lesen, während sie verschoben werden. Änderungen daran warten, bis alles angekommen ist: %1$s</string>
     <string name="storage_moving">Dein Speicher wird gerade verschoben. Versuche es gleich noch einmal.</string>
     <string name="storage_moving_waits">Dein Speicher wird noch verschoben. Es geht weiter, sobald %1$s online ist.</string>
     <string name="storage_moving_waits_unnamed">Dein Speicher wird noch verschoben. Es geht weiter, sobald das Gerät online ist, auf dem er liegt.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">Bis dahin funktionieren das VPN und dein Konto wie immer. Burner, Bot und Speicher öffnen sich, sobald du deine 12 Wörter noch einmal eingegeben hast.</string>
     <string name="storage_restore_members_app">In diesem Export gibt es weitere Mitglieder. Bitte eines davon, die App zu öffnen und dieses Gerät zuzulassen.</string>
     <string name="storage_restore_needs_you">Die Wiederherstellung aus einem Export wartet auf dich.</string>
+    <string name="storage_restore_new_code">Dein Speicher ist wieder da, und ein Schritt fehlt noch. Dieser Export enthält eine offene Anfrage, mit deinen 12 Wörtern ein Gerät zuzulassen. Erstelle einen neuen Code, um sie zu schließen.</string>
     <string name="storage_restore_no_room_app">Auf diesem Gerät ist kein Platz für diesen Export. Schaff etwas Platz und versuch es noch einmal.</string>
     <string name="storage_restore_no_words">Bei diesem Export hattest du noch keine 12 Wörter, deshalb öffnen sie ihn nicht. Das kann nur ein Gerät, das darin steht.</string>
     <string name="storage_restore_none_left">Ich habe kein anderes Gerät mehr. Diese hier verlieren ihren Zugriff.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Diese App kann nicht die ganze Änderung zeigen, deshalb kannst du ihr hier nicht zustimmen. Aktualisiere die App.</string>
     <string name="team_change_other">Eine Änderung, die diese App nicht zeigen kann</string>
     <string name="team_change_recovery">Mit einem Wiederherstellungsschlüssel</string>
+    <string name="team_change_recovery_code">Einen Wiederherstellungscode genehmigen</string>
+    <string name="team_change_recovery_code_body">Mit diesem Code kann die Person ihr nächstes Gerät zulassen. Signiere nur, wenn sie dir selbst gesagt hat, dass sie ihn angefordert hat.</string>
+    <string name="team_change_recovery_code_compromised">Vielleicht hat jemand anderes den alten Code dieser Person.</string>
+    <string name="team_change_recovery_code_first">Die Person hat noch keinen Wiederherstellungscode.</string>
+    <string name="team_change_recovery_code_replaces">Er ersetzt den Code, den die Person jetzt hat. Der bisherige funktioniert dann nicht mehr.</string>
     <string name="team_change_recovery_wait">Die Änderung wurde mit einem Wiederherstellungsschlüssel signiert. Sie gilt daher frühestens drei Tage danach, egal wie viele Admins signieren. Bis dahin kann ein Admin sie stoppen.</string>
     <string name="team_change_recovery_wait_owner">Die Änderung wurde mit dem Wiederherstellungscode eines Inhabers signiert und gilt daher drei Tage danach ohne weitere Signatur. Bis dahin kann nur ein Inhaber oder ein anderes Gerät dieser Person sie stoppen.</string>
     <string name="team_change_role">Rolle</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Test entfernen</string>
     <string name="team_rules_test_unknown">Dieses Gerät kann einen Test nicht ausführen: %1$s</string>
     <string name="team_rules_tests">Tests, die vor jedem Speichern laufen: %1$s</string>
+    <string name="team_rules_tests_fail">Ein Test in der Richtlinie schlägt fehl, deshalb kann nichts gespeichert werden. Ändere zuerst den Test oder die Regel.</string>
     <string name="team_rules_unknown">Dieses Gerät kann das nicht feststellen</string>
+    <string name="team_rules_unlock">Personen können durch Entsperren ihres eigenen Computers genehmigen, worum ein Agent auf diesem Computer bittet.</string>
+    <string name="team_rules_unlock_ask_off">Das Entsperren eines Computers genehmigt dann nichts mehr, auch keine offenen Anfragen. Diese bleiben für die anderen Geräte der Person offen.</string>
+    <string name="team_rules_unlock_ask_on">Personen können dann durch Entsperren ihres Computers genehmigen. Das gilt nur für die eine Anfrage, die sie sehen.</string>
+    <string name="team_rules_unlock_note">Das ist Windows Hello, Touch ID oder das Passwort des Computers, jeweils für eine einzige Anfrage. Ist es aus, muss ein anderes Gerät der Person genehmigen.</string>
+    <string name="team_rules_unlock_on_except">Manche Regeln nennen eigene Nachweise, und die lassen kein Entsperren zu. Der Schalter ändert diese Regeln nicht.</string>
+    <string name="team_rules_unlock_some">Manche Regeln akzeptieren weiterhin das Entsperren eines Computers. Der Schalter ändert sie nicht.</string>
     <string name="team_rules_unsaved">Nicht gespeicherte Änderungen: %1$s</string>
     <string name="team_rules_via">Nur über</string>
     <string name="team_rules_warn_admins">Kein Admin kann das mehr erreichen: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d Split-Regel</item>
         <item quantity="other">%1$d Split-Regeln</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Ohne %1$d Ordner fortfahren</item>
+        <item quantity="other">Ohne %1$d Ordner fortfahren</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s ist offline · %2$d Änderung wartet</item>

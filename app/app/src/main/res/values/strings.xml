@@ -4664,7 +4664,6 @@
     <string name="recovery_code_leave">Leave without turning this code on?</string>
     <string name="recovery_code_leave_words">These words won’t work.</string>
     <string name="recovery_code_length">A recovery code has 12 words.</string>
-    <string name="recovery_code_needs_admin">Another admin must approve this code. Until then it isn’t active.</string>
     <string name="recovery_code_not_active">This code isn’t active. Create a new one.</string>
     <string name="recovery_code_not_yours">This isn’t your active recovery code.</string>
     <string name="recovery_code_old_stays">Your old code stays active.</string>
@@ -5384,6 +5383,7 @@
     <string name="storage_move_together">Bringing your sessions, agents and mail together</string>
     <string name="storage_move_trash">These are still in the trash on this device and can’t be restored once it has changed over: %1$s. Restore now what you want to keep.</string>
     <string name="storage_move_turn_on_body">Each of these may have the key to folders from %1$s. Turn each one on for a few minutes, or remove those that won’t come back. Then try again.</string>
+    <string name="storage_move_turn_on_first">Turn these on first, for a few minutes, or remove those that won’t come back.</string>
     <string name="storage_move_turn_on_phone">Open URnetwork on it</string>
     <string name="storage_move_turn_on_title">Turn these on first</string>
     <string name="storage_move_unpaid">Your settings and your list of devices are with URnetwork now. Your mail, sessions and files stay on this device until you’ve paid for the Team. Everything works as before.</string>
@@ -7040,6 +7040,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d split rule</item>
         <item quantity="other">%1$d split rules</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Continue without %1$d folder</item>
+        <item quantity="other">Continue without %1$d folders</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s is offline · %2$d change waiting</item>

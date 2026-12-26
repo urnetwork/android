@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Создаёт и использует анклавы.</string>
     <string name="go_app_area_evs">Читает и записывает файлы в EVS.</string>
     <string name="go_app_area_fetch">Открывает веб-страницы.</string>
+    <string name="go_app_area_internet">Подключается к интернету.</string>
+    <string name="go_app_area_listen">Принимает подключения от устройств вашей сети.</string>
     <string name="go_app_area_mail">Отправляет почту.</string>
     <string name="go_app_area_models">Обращается к моделям ИИ.</string>
+    <string name="go_app_area_net">Подключается к другим компьютерам и принимает подключения.</string>
     <string name="go_app_area_other">Использует «%1$s», чего это приложение не знает.</string>
     <string name="go_app_area_record">Читает запись о сделанном.</string>
     <string name="go_app_area_search">Ищет в интернете.</string>
     <string name="go_app_area_tls">Публикует веб-адреса.</string>
+    <string name="go_app_ask_connect">%1$s хочет подключиться к %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s хочет читать папку %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s хочет читать и изменять папку %2$s.</string>
+    <string name="go_app_ask_listen">%1$s хочет принимать подключения под именем %2$s.</string>
     <string name="go_app_ask_mail">%1$s хочет отправить письмо на %2$s.</string>
     <string name="go_app_ask_thing">%1$s хочет использовать %2$s.</string>
     <string name="go_app_asks_offline">Ответить можно, когда %1$s включится.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Активно</string>
     <string name="other_device_lost">Устройство потеряно</string>
     <string name="other_device_lost_effect">Устройство перестанет получать новые данные и действовать от вашего имени. Скачанные ранее данные на нём останутся.</string>
+    <string name="other_device_moving">Ваше хранилище ещё переносится с устройства %1$s. То, что ещё не перенесено, есть только там, поэтому сейчас удалить устройство нельзя.</string>
     <string name="other_device_no_key_here">Нужно подтвердить присутствие, а на этом устройстве нет ключа для этого. Используйте другое.</string>
     <string name="other_device_not_sure">Не уверены? Выберите последний день, когда оно точно было у вас. То, что оно сделало после этого, больше не учитывается.</string>
     <string name="other_device_park">Приостановлено до подтверждения</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Выйти, не включив этот код?</string>
     <string name="recovery_code_leave_words">Эти слова не будут работать.</string>
     <string name="recovery_code_length">Код восстановления состоит из 12 слов.</string>
-    <string name="recovery_code_needs_admin">Этот код должен одобрить другой администратор. До этого он не действует.</string>
     <string name="recovery_code_not_active">Этот код не действует. Создайте новый.</string>
     <string name="recovery_code_not_yours">Это не ваш действующий код восстановления.</string>
     <string name="recovery_code_old_stays">Старый код продолжает действовать.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Со вторым устройством вы вернёте доступ сразу. Только со словами это займёт три дня.</string>
     <string name="recovery_code_too_many">Слишком много попыток. Повторите в %1$s.</string>
     <string name="recovery_code_use">Использовать код восстановления</string>
+    <string name="recovery_code_waits">Сначала ваш код должен одобрить владелец или администратор. До этого он не действует.</string>
+    <string name="recovery_code_waits_replace">Если вы создадите новый код, тот, что ждёт одобрения, никогда не начнёт действовать.</string>
     <string name="recovery_code_word">Слова номер %1$d нет в списке. Проверьте, как оно написано.</string>
     <string name="recovery_code_wrong">Это не код восстановления ключей этого устройства.</string>
     <string name="redeem">Активировать</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">Сначала устройство %1$s должно разрешить этому устройству перенести часть ваших файлов.</string>
     <string name="storage_move_blocked_room">Сначала освободите %1$s на этом устройстве. Это место нужно для переноса на короткое время.</string>
     <string name="storage_move_blocked_update">Сначала обновите URnetwork на устройстве %1$s.</string>
+    <string name="storage_move_closed">Изменения в папке %1$s ждут до этого момента. Читать её можно.</string>
+    <string name="storage_move_depositing">Пока вы не подключите их заново, они не могут ничего доставлять в папки этого устройства: %1$s</string>
     <string name="storage_move_device_progress">%1$s из %2$s</string>
     <string name="storage_move_device_waits">Начнётся, когда вы согласитесь там</string>
     <string name="storage_move_device_waits_payment">Начнётся, когда вы оплатите</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Последний сигнал: %1$s</string>
     <string name="storage_move_kept">Часть не удалось прочитать или сравнить, она остаётся на этом устройстве (%1$s).</string>
     <string name="storage_move_kept_until">Всё остаётся на месте, пока не будет проверено в месте назначения.</string>
+    <string name="storage_move_left_ask">Продолжить и без этих папок?</string>
+    <string name="storage_move_left_body">Ваши папки попадут в корзину на 7 дней. Если вы ещё можете включить устройство %1$s, лучше сделайте это, и перенос продолжится сам.</string>
+    <string name="storage_move_left_broken">Она перенесена не полностью или принадлежит кому-то другому</string>
+    <string name="storage_move_left_keyless">Прочитать её может только устройство %1$s</string>
+    <string name="storage_move_left_title">Эти папки с устройства %1$s сохранить нельзя</string>
     <string name="storage_move_listed_first">Сначала составляется список того, что переносится. Если что-то нужно посмотреть, вас спросят до переноса.</string>
     <string name="storage_move_lost_body">Перенос остановился на полпути, и устройство %1$s не отвечает с %2$s. Продолжайте, только если оно потеряно или больше не будет использоваться. Оно будет удалено из вашей сети.</string>
     <string name="storage_move_lost_changes">Могут пропасть и изменения, сделанные после %1$s: добавленные или удалённые люди и устройства, а также настройки. Другие ваши устройства вернут то, что они видели, поэтому не выключайте их, пока всё не закончится. Потом проверьте список устройств и людей.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Откройте URnetwork на устройстве %1$s и не закрывайте, пока хранилище не будет перенесено.</string>
     <string name="storage_move_pause">Приостановить</string>
     <string name="storage_move_pause_session">Приостановить</string>
+    <string name="storage_move_readers">По правилам вашей сети читать папки этого устройства, когда они окажутся там, смогут: %1$s</string>
     <string name="storage_move_readmit">Агентов и серверы, которых допускало только старое хранилище, нужно допустить заново.</string>
     <string name="storage_move_reconnect">Потом подключите заново: %1$s</string>
     <string name="storage_move_removed_body">Вы удалили %1$s на этом устройстве, но оно всё ещё есть в списке вашей сети. Удалить его и из сети?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Перенести в URnetwork</string>
     <string name="storage_move_together">Объединяются ваши сеансы, агенты и почта</string>
     <string name="storage_move_trash">Это ещё лежит в корзине на этом устройстве, и после перехода восстановить его будет нельзя: %1$s. Восстановите сейчас то, что хотите оставить.</string>
+    <string name="storage_move_turn_on_body">У каждого из этих устройств может быть ключ к папкам с устройства %1$s. Включите каждое на несколько минут или удалите те, что уже не вернутся. Затем попробуйте ещё раз.</string>
+    <string name="storage_move_turn_on_first">Сначала включите эти устройства на несколько минут или удалите те, что уже не вернутся.</string>
+    <string name="storage_move_turn_on_phone">Откройте на нём URnetwork</string>
+    <string name="storage_move_turn_on_title">Сначала включите эти устройства</string>
     <string name="storage_move_unpaid">Ваши настройки и список устройств теперь в URnetwork. Почта, сеансы и файлы останутся на этом устройстве, пока вы не оплатите Team. Всё работает как прежде.</string>
     <string name="storage_move_unpaid_action">Перейти к оплате</string>
     <string name="storage_move_unpaid_there">Ваши настройки и список устройств теперь в URnetwork. Почта, сеансы и файлы останутся на устройстве %1$s, пока вы не оплатите Team. Всё работает как прежде.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Ожидание Wi-Fi, чтобы не расходовать мобильный трафик. Осталось отправить: %1$s.</string>
     <string name="storage_move_where">Куда</string>
     <string name="storage_move_which">Какой перенос</string>
+    <string name="storage_move_whole_arrival">Пока эти папки переносятся, их можно читать, а изменения в них ждут, пока не будет перенесено всё: %1$s</string>
     <string name="storage_moving">Ваше хранилище переносится. Повторите попытку чуть позже.</string>
     <string name="storage_moving_waits">Ваше хранилище всё ещё переносится. Перенос продолжится, когда устройство %1$s будет в сети.</string>
     <string name="storage_moving_waits_unnamed">Ваше хранилище всё ещё переносится. Перенос продолжится, когда устройство, на котором оно находится, будет в сети.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">До этого VPN и аккаунт работают как обычно. Burner, Bot и хранилище откроются, когда вы ещё раз введёте свои 12 слов.</string>
     <string name="storage_restore_members_app">В этом экспорте есть другие участники. Попросите одного из них открыть приложение и допустить это устройство.</string>
     <string name="storage_restore_needs_you">Восстановление из экспорта ждёт вас.</string>
+    <string name="storage_restore_new_code">Хранилище восстановлено, остался один шаг. В этом экспорте есть открытый запрос на допуск устройства с вашими 12 словами. Создайте новый код, чтобы закрыть его.</string>
     <string name="storage_restore_no_room_app">На этом устройстве нет места для этого экспорта. Освободите место и попробуйте ещё раз.</string>
     <string name="storage_restore_no_words">Когда делался этот экспорт, у вас ещё не было 12 слов, поэтому они его не откроют. Это может только устройство из него.</string>
     <string name="storage_restore_none_left">У меня не осталось других устройств. Эти потеряют доступ.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Это приложение не может показать всё изменение, поэтому согласиться с ним здесь нельзя. Обновите приложение.</string>
     <string name="team_change_other">Изменение, которое это приложение не может показать</string>
     <string name="team_change_recovery">Ключом восстановления</string>
+    <string name="team_change_recovery_code">Одобрение кода восстановления</string>
+    <string name="team_change_recovery_code_body">С этим кодом человек сможет допустить своё следующее устройство. Подписывайте, только если он сам сказал вам, что запросил этот код.</string>
+    <string name="team_change_recovery_code_compromised">Старый код этого человека может быть у кого-то другого.</string>
+    <string name="team_change_recovery_code_first">У этого человека ещё нет кода восстановления.</string>
+    <string name="team_change_recovery_code_replaces">Он заменяет код, который есть у этого человека сейчас. Прежний код перестанет работать.</string>
     <string name="team_change_recovery_wait">Подписано ключом восстановления, поэтому изменение вступит в силу не раньше чем через три дня после этого, сколько бы администраторов ни подписало. До тех пор администратор может его остановить.</string>
     <string name="team_change_recovery_wait_owner">Изменение подписано кодом восстановления владельца, поэтому оно вступит в силу через три дня без других подписей. До этого остановить его может только владелец или другое устройство этого человека.</string>
     <string name="team_change_role">Роль</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Удалить проверку</string>
     <string name="team_rules_test_unknown">Это устройство не может выполнить проверку: %1$s</string>
     <string name="team_rules_tests">Проверки перед каждым сохранением: %1$s</string>
+    <string name="team_rules_tests_fail">Проверка в политике не проходит, поэтому ничего нельзя сохранить. Сначала измените проверку или правило.</string>
     <string name="team_rules_unknown">Это устройство не может определить</string>
+    <string name="team_rules_unlock">Каждый может одобрять то, что запрашивает агент на его собственном компьютере, разблокировкой этого компьютера.</string>
+    <string name="team_rules_unlock_ask_off">Тогда разблокировка компьютера не одобряет ничего, в том числе открытые запросы. Они остаются открытыми для других устройств этого человека.</string>
+    <string name="team_rules_unlock_ask_on">Тогда каждый сможет одобрять разблокировкой своего компьютера. Она действует только для того одного запроса, который человек видит.</string>
+    <string name="team_rules_unlock_note">Это Windows Hello, Touch ID или пароль компьютера, каждый раз для одного запроса. Когда это выключено, одобрить должно другое устройство этого человека.</string>
+    <string name="team_rules_unlock_on_except">В некоторых правилах указаны свои способы подтверждения, и разблокировка для них не подходит. Переключатель эти правила не меняет.</string>
+    <string name="team_rules_unlock_some">Некоторые правила по-прежнему принимают разблокировку компьютера. Переключатель их не меняет.</string>
     <string name="team_rules_unsaved">Несохранённые изменения: %1$s</string>
     <string name="team_rules_via">Только через</string>
     <string name="team_rules_warn_admins">Ни у одного администратора больше нет доступа: %1$s</string>
@@ -7119,6 +7152,12 @@
         <item quantity="few">%1$d правила разделения</item>
         <item quantity="many">%1$d правил разделения</item>
         <item quantity="other">%1$d правила разделения</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Продолжить без %1$d папки</item>
+        <item quantity="few">Продолжить без %1$d папок</item>
+        <item quantity="many">Продолжить без %1$d папок</item>
+        <item quantity="other">Продолжить без %1$d папки</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">Устройство %1$s не в сети · %2$d изменение ожидает</item>

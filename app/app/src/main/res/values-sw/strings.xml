@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Huunda na kutumia enclave.</string>
     <string name="go_app_area_evs">Husoma na kuandika faili kwenye EVS.</string>
     <string name="go_app_area_fetch">Hufungua kurasa za wavuti.</string>
+    <string name="go_app_area_internet">Huunganisha kwenye intaneti.</string>
+    <string name="go_app_area_listen">Hupokea miunganisho kutoka kwa vifaa vya mtandao wako.</string>
     <string name="go_app_area_mail">Hutuma barua pepe.</string>
     <string name="go_app_area_models">Huuliza miundo ya AI.</string>
+    <string name="go_app_area_net">Huunganisha kwenye kompyuta nyingine na hupokea miunganisho.</string>
     <string name="go_app_area_other">Hutumia “%1$s”, ambayo programu hii haiijui.</string>
     <string name="go_app_area_record">Husoma rekodi ya yaliyofanywa.</string>
     <string name="go_app_area_search">Hutafuta kwenye wavuti.</string>
     <string name="go_app_area_tls">Huchapisha anwani za wavuti.</string>
+    <string name="go_app_ask_connect">%1$s inataka kuunganisha kwenye %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s inataka kusoma folda %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s inataka kusoma na kuandika folda %2$s.</string>
+    <string name="go_app_ask_listen">%1$s inataka kupokea miunganisho kwa jina %2$s.</string>
     <string name="go_app_ask_mail">%1$s inataka kutuma barua pepe kwa %2$s.</string>
     <string name="go_app_ask_thing">%1$s inataka kutumia %2$s.</string>
     <string name="go_app_asks_offline">Unaweza kujibu %1$s ikiwashwa.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Kinatumika</string>
     <string name="other_device_lost">Kimepotea</string>
     <string name="other_device_lost_effect">Kifaa hakitapokea data mpya wala kutenda kwa niaba yako. Kitabaki na data iliyopakuliwa tayari.</string>
+    <string name="other_device_moving">Hifadhi yako bado inahamishwa kutoka %1$s. Ambacho bado hakijafika kipo huko pekee, kwa hiyo kifaa hicho hakiwezi kuondolewa sasa.</string>
     <string name="other_device_no_key_here">Uwepo wako lazima uthibitishwe, na kifaa hiki hakina ufunguo wake. Tumia kifaa kingine.</string>
     <string name="other_device_not_sure">Huna uhakika? Chagua siku ya mwisho ambayo una hakika ulikuwa nacho. Yale ambayo kimefanya baada ya hapo hayahesabiki tena.</string>
     <string name="other_device_park">Kimesitishwa hadi kithibitishwe</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Uondoke bila kuwasha msimbo huu?</string>
     <string name="recovery_code_leave_words">Maneno haya hayatafanya kazi.</string>
     <string name="recovery_code_length">Msimbo wa urejeshaji una maneno 12.</string>
-    <string name="recovery_code_needs_admin">Msimamizi mwingine lazima aidhinishe msimbo huu. Hadi wakati huo haufanyi kazi.</string>
     <string name="recovery_code_not_active">Msimbo huu haufanyi kazi. Tengeneza mpya.</string>
     <string name="recovery_code_not_yours">Huu si msimbo wako wa urejeshaji unaotumika.</string>
     <string name="recovery_code_old_stays">Msimbo wako wa zamani unaendelea kufanya kazi.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Ukiwa na kifaa cha pili, unapata ufikiaji tena mara moja. Kwa maneno peke yake inachukua siku tatu.</string>
     <string name="recovery_code_too_many">Umejaribu mara nyingi mno. Jaribu tena saa %1$s.</string>
     <string name="recovery_code_use">Tumia msimbo wako wa urejeshaji</string>
+    <string name="recovery_code_waits">Mmiliki au msimamizi lazima kwanza aidhinishe msimbo wako. Hadi wakati huo haufanyi kazi.</string>
+    <string name="recovery_code_waits_replace">Ukitengeneza msimbo mpya, ule unaosubiri hautaanza kufanya kazi kamwe.</string>
     <string name="recovery_code_word">Neno la %1$d halipo kwenye orodha. Angalia tahajia yake.</string>
     <string name="recovery_code_wrong">Huu si msimbo wa urejeshaji wa funguo za kifaa hiki.</string>
     <string name="redeem">Komboa</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s lazima kwanza kiruhusu kifaa hiki kuhamisha baadhi ya faili zako.</string>
     <string name="storage_move_blocked_room">Achia %1$s kwenye kifaa hiki kwanza. Uhamisho unahitaji nafasi hiyo kwa muda mfupi.</string>
     <string name="storage_move_blocked_update">Sasisha URnetwork kwenye %1$s kwanza.</string>
+    <string name="storage_move_closed">Mabadiliko kwenye %1$s yanasubiri hadi wakati huo. Unaweza kuisoma folda hiyo.</string>
+    <string name="storage_move_depositing">Hadi utakapoviunganisha tena, hivi haviwezi kuleta chochote kwenye folda za kifaa hiki: %1$s</string>
     <string name="storage_move_device_progress">%1$s kati ya %2$s</string>
     <string name="storage_move_device_waits">Huanza ukikubali huko</string>
     <string name="storage_move_device_waits_payment">Huanza ukishalipa</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Mawasiliano ya mwisho: %1$s</string>
     <string name="storage_move_kept">Sehemu yake haikuweza kusomwa au kulinganishwa na inabaki kwenye kifaa hiki (%1$s).</string>
     <string name="storage_move_kept_until">Kila kitu kinabaki kilipo hadi kikaguliwe kinakoelekea.</string>
+    <string name="storage_move_left_ask">Uendelee bila folda hizi pia?</string>
+    <string name="storage_move_left_body">Zako zinaenda kwenye tupio kwa siku 7. Ikiwa bado unaweza kuwasha %1$s, fanya hivyo badala yake, na uhamisho utaendelea wenyewe.</string>
+    <string name="storage_move_left_broken">Haikufika nzima, au ni ya mtu mwingine</string>
+    <string name="storage_move_left_keyless">Ni %1$s pekee kinachoweza kuisoma</string>
+    <string name="storage_move_left_title">Folda hizi kutoka %1$s haziwezi kubaki</string>
     <string name="storage_move_listed_first">Kinachohamishwa huorodheshwa kwanza. Kitu kikihitaji kuangaliwa, utaulizwa kabla ya chochote kuhamishwa.</string>
     <string name="storage_move_lost_body">Uhamisho ulisimama katikati, na %1$s hakijajibu tangu %2$s. Endelea tu ikiwa kimepotea au hakitatumika tena. Kitaondolewa kwenye mtandao wako.</string>
     <string name="storage_move_lost_changes">Mabadiliko yaliyofanywa baada ya %1$s yanaweza kukosekana pia: watu au vifaa ulivyoongeza au kuondoa, na mipangilio. Vifaa vyako vingine hurudisha vilichoona, kwa hivyo viweke vikiwa vimewashwa hadi hili limalizike. Baadaye, kagua orodha ya vifaa na watu wako.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Fungua URnetwork kwenye %1$s na uiweke wazi hadi hifadhi yako ihamishwe.</string>
     <string name="storage_move_pause">Sitisha</string>
     <string name="storage_move_pause_session">Kisitishe</string>
+    <string name="storage_move_readers">Kwa kanuni za mtandao wako, hawa wanaweza kusoma folda za kifaa hiki folda zikishafika huko: %1$s</string>
     <string name="storage_move_readmit">Mawakala na seva zilizoruhusiwa na hifadhi ya zamani pekee zinahitaji kuruhusiwa tena.</string>
     <string name="storage_move_reconnect">Unganisha hivi tena baadaye: %1$s</string>
     <string name="storage_move_removed_body">Uliondoa %1$s kwenye kifaa hiki, lakini bado kiko kwenye orodha ya mtandao wako. Je, kiondoke pia kwenye mtandao wako?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Hamishia URnetwork</string>
     <string name="storage_move_together">Vipindi, mawakala na barua pepe zako vinaunganishwa pamoja</string>
     <string name="storage_move_trash">Hivi bado viko kwenye tupio la kifaa hiki na haviwezi kurejeshwa kifaa kikishahamia kwenye hifadhi mpya: %1$s. Rejesha sasa unachotaka kubaki nacho.</string>
+    <string name="storage_move_turn_on_body">Kila kimoja cha vifaa hivi huenda kina ufunguo wa folda kutoka %1$s. Washa kila kimoja kwa dakika chache, au uondoe vile ambavyo havitarudi. Kisha ujaribu tena.</string>
+    <string name="storage_move_turn_on_first">Washa hivi kwanza kwa dakika chache, au uondoe vile ambavyo havitarudi.</string>
+    <string name="storage_move_turn_on_phone">Fungua URnetwork kwenye kifaa hicho</string>
+    <string name="storage_move_turn_on_title">Washa hivi kwanza</string>
     <string name="storage_move_unpaid">Mipangilio yako na orodha ya vifaa vyako sasa viko kwa URnetwork. Barua pepe, vipindi na faili zako zinabaki kwenye kifaa hiki hadi ulipie Team. Kila kitu kinafanya kazi kama awali.</string>
     <string name="storage_move_unpaid_action">Endelea kwenye malipo</string>
     <string name="storage_move_unpaid_there">Mipangilio yako na orodha ya vifaa vyako sasa viko kwa URnetwork. Barua pepe, vipindi na faili zako zinabaki kwenye %1$s hadi ulipie Team. Kila kitu kinafanya kazi kama awali.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Inasubiri Wi-Fi ili data yako ya simu isitumike. Bado kutumwa: %1$s.</string>
     <string name="storage_move_where">Wapi</string>
     <string name="storage_move_which">Uhamisho upi</string>
+    <string name="storage_move_whole_arrival">Wakati hizi zinahamishwa, unaweza kuzisoma, na mabadiliko yake yanasubiri hadi vyote vifike: %1$s</string>
     <string name="storage_moving">Hifadhi yako inahamishwa. Jaribu tena baada ya muda mfupi.</string>
     <string name="storage_moving_waits">Hifadhi yako bado inahamishwa. Itaendelea wakati %1$s kiko mtandaoni.</string>
     <string name="storage_moving_waits_unnamed">Hifadhi yako bado inahamishwa. Itaendelea wakati kifaa kinachoihifadhi kiko mtandaoni.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">Hadi wakati huo VPN na akaunti yako hufanya kazi kama kawaida. Burner, Bot na Hifadhi hufunguka ukishaweka maneno yako 12 tena.</string>
     <string name="storage_restore_members_app">Uhamishaji huu una wanachama wengine. Mwombe mmoja wao afungue programu na aidhinishe kifaa hiki.</string>
     <string name="storage_restore_needs_you">Urejeshaji kutoka kwenye uhamishaji unakusubiri.</string>
+    <string name="storage_restore_new_code">Hifadhi yako imerudi, na imebaki hatua moja. Uhamishaji huu una ombi lililo wazi la kuruhusu kifaa kiingie kwa maneno yako 12. Tengeneza msimbo mpya ili kulifunga.</string>
     <string name="storage_restore_no_room_app">Kifaa hiki hakina nafasi ya uhamishaji huu. Ongeza nafasi kisha ujaribu tena.</string>
     <string name="storage_restore_no_words">Uhamishaji huu ulipofanywa hukuwa na maneno 12 bado, kwa hivyo hayawezi kuufungua. Kifaa kilicho ndani yake tu ndicho kinaweza.</string>
     <string name="storage_restore_none_left">Sina kifaa kingine kilichobaki. Hivi vinapoteza ufikiaji wao.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Programu hii haiwezi kuonyesha badiliko hili lote, kwa hiyo huwezi kulikubali hapa. Sasisha programu.</string>
     <string name="team_change_other">Badiliko ambalo programu hii haiwezi kuonyesha</string>
     <string name="team_change_recovery">Kwa ufunguo wa urejeshaji</string>
+    <string name="team_change_recovery_code">Idhinisha msimbo wa urejeshaji</string>
+    <string name="team_change_recovery_code_body">Kwa msimbo huu, mtu huyu anaweza kuruhusu kifaa chake kinachofuata kiingie. Tia saini tu ikiwa yeye mwenyewe amekuambia kwamba aliuomba.</string>
+    <string name="team_change_recovery_code_compromised">Huenda mtu mwingine ana msimbo wa zamani wa mtu huyu.</string>
+    <string name="team_change_recovery_code_first">Mtu huyu bado hana msimbo wa urejeshaji.</string>
+    <string name="team_change_recovery_code_replaces">Unachukua nafasi ya msimbo alionao mtu huyu sasa, ambao utaacha kufanya kazi.</string>
     <string name="team_change_recovery_wait">Ilisainiwa kwa ufunguo wa urejeshaji, kwa hiyo itaanza kutumika siku tatu baadaye au zaidi, bila kujali wasimamizi wangapi wanasaini. Hadi wakati huo msimamizi anaweza kulisimamisha.</string>
     <string name="team_change_recovery_wait_owner">Ilitiwa saini kwa msimbo wa urejeshaji wa mmiliki, kwa hiyo inaanza kutumika siku tatu baadaye bila saini nyingine. Hadi wakati huo, ni mmiliki au kifaa kingine cha mtu huyu pekee kinachoweza kuisimamisha.</string>
     <string name="team_change_role">Jukumu</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Ondoa jaribio</string>
     <string name="team_rules_test_unknown">Kifaa hiki hakiwezi kuendesha jaribio: %1$s</string>
     <string name="team_rules_tests">Majaribio yanayoendeshwa kabla ya kila kuhifadhi: %1$s</string>
+    <string name="team_rules_tests_fail">Jaribio lililo kwenye sera linashindwa, kwa hiyo hakuna kinachoweza kuhifadhiwa. Badilisha kwanza jaribio au kanuni.</string>
     <string name="team_rules_unknown">Kifaa hiki hakiwezi kujua</string>
+    <string name="team_rules_unlock">Watu wanaweza kuidhinisha kile ambacho wakala kwenye kompyuta yao wenyewe anaomba kwa kufungua kompyuta hiyo.</string>
+    <string name="team_rules_unlock_ask_off">Kufungua kompyuta basi hakuidhinishi chochote, hata maombi yaliyo wazi. Hayo yanabaki wazi kwa vifaa vingine vya mtu huyo.</string>
+    <string name="team_rules_unlock_ask_on">Watu wanaweza basi kuidhinisha kwa kufungua kompyuta yao. Hilo linahusu tu ombi moja wanaloliona.</string>
+    <string name="team_rules_unlock_note">Hii ni Windows Hello, Touch ID au nenosiri la kompyuta, kwa ombi moja kwa wakati. Ikiwa imezimwa, kifaa kingine cha mtu huyo lazima kiidhinishe.</string>
+    <string name="team_rules_unlock_on_except">Baadhi ya kanuni zinataja uthibitisho wake zenyewe, na huo haukubali kufungua kompyuta. Swichi haibadilishi kanuni hizo.</string>
+    <string name="team_rules_unlock_some">Baadhi ya kanuni bado zinakubali kufungua kompyuta. Swichi haizibadilishi.</string>
     <string name="team_rules_unsaved">Mabadiliko ambayo hayajahifadhiwa: %1$s</string>
     <string name="team_rules_via">Kupitia tu</string>
     <string name="team_rules_warn_admins">Hakuna msimamizi anayeweza kufikia hivi tena: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d sheria ya mgawanyo</item>
         <item quantity="other">%1$d sheria za mgawanyo</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Endelea bila folda %1$d</item>
+        <item quantity="other">Endelea bila folda %1$d</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s hakijaunganishwa · Badiliko %2$d linasubiri</item>

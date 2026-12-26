@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Crée et utilise des enclaves.</string>
     <string name="go_app_area_evs">Lit et écrit des fichiers dans EVS.</string>
     <string name="go_app_area_fetch">Ouvre des pages web.</string>
+    <string name="go_app_area_internet">Se connecte à Internet.</string>
+    <string name="go_app_area_listen">Accepte les connexions des appareils de votre réseau.</string>
     <string name="go_app_area_mail">Envoie des e-mails.</string>
     <string name="go_app_area_models">Interroge des modèles d’IA.</string>
+    <string name="go_app_area_net">Se connecte à d’autres ordinateurs et accepte des connexions.</string>
     <string name="go_app_area_other">Utilise « %1$s », que cette appli ne connaît pas.</string>
     <string name="go_app_area_record">Lit le relevé de ce qui a été fait.</string>
     <string name="go_app_area_search">Fait des recherches sur le web.</string>
     <string name="go_app_area_tls">Publie des adresses web.</string>
+    <string name="go_app_ask_connect">%1$s veut se connecter à %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s veut lire le dossier %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s veut lire et modifier le dossier %2$s.</string>
+    <string name="go_app_ask_listen">%1$s veut accepter des connexions en tant que %2$s.</string>
     <string name="go_app_ask_mail">%1$s veut envoyer un e-mail à %2$s.</string>
     <string name="go_app_ask_thing">%1$s veut utiliser %2$s.</string>
     <string name="go_app_asks_offline">Vous pourrez répondre quand %1$s sera allumé.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Actif</string>
     <string name="other_device_lost">Je l’ai perdu</string>
     <string name="other_device_lost_effect">L’appareil ne recevra plus rien et ne pourra plus agir en votre nom. Il conserve ce qu’il a déjà téléchargé.</string>
+    <string name="other_device_moving">Votre stockage est encore en cours de déplacement depuis %1$s. Ce qui n’est pas encore arrivé ne se trouve que là-bas, donc cet appareil ne peut pas être retiré maintenant.</string>
     <string name="other_device_no_key_here">Votre présence doit être vérifiée, mais cet appareil n’a pas de clé pour cela. Utilisez-en un autre.</string>
     <string name="other_device_not_sure">Un doute ? Choisissez le dernier jour où vous l’aviez avec certitude. Ce qu’il a fait ensuite ne compte plus.</string>
     <string name="other_device_park">En pause jusqu’à confirmation</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Quitter sans activer ce code ?</string>
     <string name="recovery_code_leave_words">Ces mots ne fonctionneront pas.</string>
     <string name="recovery_code_length">Un code de récupération comporte 12 mots.</string>
-    <string name="recovery_code_needs_admin">Un autre administrateur doit approuver ce code. D’ici là, il n’est pas actif.</string>
     <string name="recovery_code_not_active">Ce code n’est pas actif. Créez-en un nouveau.</string>
     <string name="recovery_code_not_yours">Ce n’est pas votre code de récupération actif.</string>
     <string name="recovery_code_old_stays">Votre ancien code reste actif.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Avec un deuxième appareil, vous retrouvez l’accès tout de suite. Avec les mots seuls, il faut trois jours.</string>
     <string name="recovery_code_too_many">Trop de tentatives. Réessayez à %1$s.</string>
     <string name="recovery_code_use">Utiliser votre code de récupération</string>
+    <string name="recovery_code_waits">Un propriétaire ou un administrateur doit d’abord approuver votre code. D’ici là, il n’est pas actif.</string>
+    <string name="recovery_code_waits_replace">Si vous créez un nouveau code, celui qui est en attente ne deviendra jamais actif.</string>
     <string name="recovery_code_word">Le mot %1$d n’est pas dans la liste. Vérifiez son orthographe.</string>
     <string name="recovery_code_wrong">Ce n’est pas le code de récupération des clés de cet appareil.</string>
     <string name="redeem">Utiliser</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s doit d’abord autoriser cet appareil à déplacer certains de vos fichiers.</string>
     <string name="storage_move_blocked_room">Libérez d’abord %1$s sur cet appareil. Le déplacement a besoin de cet espace pendant un court moment.</string>
     <string name="storage_move_blocked_update">Mettez d’abord à jour URnetwork sur %1$s.</string>
+    <string name="storage_move_closed">Les modifications de %1$s attendent jusque-là. Vous pouvez lire ce dossier.</string>
+    <string name="storage_move_depositing">Tant que vous ne les avez pas reconnectés, ceux-ci ne peuvent rien livrer dans les dossiers de cet appareil : %1$s</string>
     <string name="storage_move_device_progress">%1$s sur %2$s</string>
     <string name="storage_move_device_waits">Commence dès que vous donnez votre accord là-bas</string>
     <string name="storage_move_device_waits_payment">Commence une fois que vous avez payé</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Dernier signe de vie : %1$s</string>
     <string name="storage_move_kept">Une partie n’a pas pu être lue ou comparée et reste sur cet appareil (%1$s).</string>
     <string name="storage_move_kept_until">Tout reste en place jusqu’à sa vérification à destination.</string>
+    <string name="storage_move_left_ask">Continuer aussi sans ces dossiers ?</string>
+    <string name="storage_move_left_body">Les vôtres vont à la corbeille pendant 7 jours. Si vous pouvez encore allumer %1$s, faites-le plutôt, et le déplacement reprendra tout seul.</string>
+    <string name="storage_move_left_broken">Il n’est pas arrivé en entier, ou il appartient à quelqu’un d’autre</string>
+    <string name="storage_move_left_keyless">Seul %1$s peut le lire</string>
+    <string name="storage_move_left_title">Ces dossiers de %1$s ne peuvent pas être conservés</string>
     <string name="storage_move_listed_first">Ce qui se déplace est d’abord listé. Si un élément est à vérifier, on vous demande avant tout déplacement.</string>
     <string name="storage_move_lost_body">Le déplacement s’est arrêté en cours de route, et %1$s n’a pas répondu depuis %2$s. Ne continuez que si cet appareil est perdu ou ne servira plus. Il sera retiré de votre réseau.</string>
     <string name="storage_move_lost_changes">Les modifications faites après %1$s peuvent aussi manquer : personnes ou appareils ajoutés ou retirés, et paramètres. Vos autres appareils rapportent ce qu’ils ont vu, alors laissez-les allumés jusqu’à la fin. Vérifiez ensuite la liste de vos appareils et des personnes.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Ouvrez URnetwork sur %1$s et gardez-le ouvert jusqu’à ce que votre stockage soit déplacé.</string>
     <string name="storage_move_pause">Suspendre</string>
     <string name="storage_move_pause_session">Mettre en pause</string>
+    <string name="storage_move_readers">Selon les règles de votre réseau, ceux-ci pourront lire les dossiers de cet appareil une fois que les dossiers y seront : %1$s</string>
     <string name="storage_move_readmit">Les agents et serveurs que seul l’ancien stockage admettait doivent être admis à nouveau.</string>
     <string name="storage_move_reconnect">Reconnectez ceux-ci ensuite : %1$s</string>
     <string name="storage_move_removed_body">Vous avez retiré %1$s sur cet appareil, mais il figure toujours dans la liste de votre réseau. Doit-il aussi quitter votre réseau ?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Déplacer chez URnetwork</string>
     <string name="storage_move_together">Regroupement de vos sessions, agents et e-mails</string>
     <string name="storage_move_trash">Ces éléments sont encore dans la corbeille de cet appareil et ne pourront plus être restaurés une fois qu’il aura basculé : %1$s. Restaurez maintenant ce que vous voulez garder.</string>
+    <string name="storage_move_turn_on_body">Chacun de ces appareils a peut-être la clé de dossiers de %1$s. Allumez chacun d’eux quelques minutes, ou retirez ceux qui ne reviendront pas. Réessayez ensuite.</string>
+    <string name="storage_move_turn_on_first">Allumez d’abord ces appareils quelques minutes, ou retirez ceux qui ne reviendront pas.</string>
+    <string name="storage_move_turn_on_phone">Ouvrez URnetwork dessus</string>
+    <string name="storage_move_turn_on_title">Allumez d’abord ces appareils</string>
     <string name="storage_move_unpaid">Vos paramètres et la liste de vos appareils sont maintenant chez URnetwork. Vos e-mails, sessions et fichiers restent sur cet appareil jusqu’à ce que vous ayez payé la Team. Tout fonctionne comme avant.</string>
     <string name="storage_move_unpaid_action">Passer au paiement</string>
     <string name="storage_move_unpaid_there">Vos paramètres et la liste de vos appareils sont maintenant chez URnetwork. Vos e-mails, sessions et fichiers restent sur %1$s jusqu’à ce que vous ayez payé la Team. Tout fonctionne comme avant.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">En attente du Wi-Fi, pour ne pas utiliser vos données mobiles. Reste à envoyer : %1$s.</string>
     <string name="storage_move_where">Où</string>
     <string name="storage_move_which">Quel déplacement</string>
+    <string name="storage_move_whole_arrival">Pendant le déplacement de ceux-ci, vous pouvez les lire, et leurs modifications attendent que tout soit arrivé : %1$s</string>
     <string name="storage_moving">Votre stockage est en cours de déplacement. Réessayez dans un instant.</string>
     <string name="storage_moving_waits">Votre stockage est toujours en cours de déplacement. L’opération reprendra lorsque %1$s sera en ligne.</string>
     <string name="storage_moving_waits_unnamed">Votre stockage est toujours en cours de déplacement. L’opération reprendra lorsque l’appareil qui l’héberge sera en ligne.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">D’ici là, le VPN et votre compte fonctionnent comme d’habitude. Burner, Bot et le stockage s’ouvrent une fois vos 12 mots saisis de nouveau.</string>
     <string name="storage_restore_members_app">Cette exportation compte d’autres membres. Demandez à l’un d’eux d’ouvrir l’app et d’admettre cet appareil.</string>
     <string name="storage_restore_needs_you">La restauration depuis une exportation vous attend.</string>
+    <string name="storage_restore_new_code">Votre stockage est de retour, et il reste une étape. Cette exportation contient une demande ouverte pour admettre un appareil avec vos 12 mots. Créez un nouveau code pour la fermer.</string>
     <string name="storage_restore_no_room_app">Cet appareil n’a pas assez de place pour cette exportation. Libérez de l’espace et réessayez.</string>
     <string name="storage_restore_no_words">Lors de cette exportation, vous n’aviez pas encore de 12 mots : ils ne l’ouvrent donc pas. Seul un appareil qui y figure le peut.</string>
     <string name="storage_restore_none_left">Je n’ai plus d’autre appareil. Ceux-ci perdent leur accès.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Cette app ne peut pas afficher tout ce changement, vous ne pouvez donc pas l’accepter ici. Mettez l’app à jour.</string>
     <string name="team_change_other">Un changement que cette app ne peut pas afficher</string>
     <string name="team_change_recovery">Avec une clé de récupération</string>
+    <string name="team_change_recovery_code">Approuver un code de récupération</string>
+    <string name="team_change_recovery_code_body">Avec ce code, cette personne peut admettre son prochain appareil. Ne signez que si elle vous a dit elle-même qu’elle l’a demandé.</string>
+    <string name="team_change_recovery_code_compromised">Quelqu’un d’autre a peut-être l’ancien code de cette personne.</string>
+    <string name="team_change_recovery_code_first">Cette personne n’a pas encore de code de récupération.</string>
+    <string name="team_change_recovery_code_replaces">Il remplace le code que cette personne a maintenant, qui cessera de fonctionner.</string>
     <string name="team_change_recovery_wait">Le changement a été signé avec une clé de récupération : il prend donc effet au plus tôt trois jours après, quel que soit le nombre d’administrateurs qui signent. D’ici là, un administrateur peut l’arrêter.</string>
     <string name="team_change_recovery_wait_owner">Le changement a été signé avec le code de récupération d’un propriétaire : il prend donc effet trois jours après, sans autre signature. D’ici là, seul un propriétaire ou un autre appareil de cette personne peut l’arrêter.</string>
     <string name="team_change_role">Rôle</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Retirer le test</string>
     <string name="team_rules_test_unknown">Cet appareil ne peut pas exécuter un test : %1$s</string>
     <string name="team_rules_tests">Tests exécutés avant chaque enregistrement : %1$s</string>
+    <string name="team_rules_tests_fail">Un test de la politique échoue, donc rien ne peut être enregistré. Modifiez d’abord le test ou la règle.</string>
     <string name="team_rules_unknown">Cet appareil ne peut pas le dire</string>
+    <string name="team_rules_unlock">Chacun peut approuver ce que demande un agent sur son propre ordinateur en déverrouillant cet ordinateur.</string>
+    <string name="team_rules_unlock_ask_off">Le déverrouillage d’un ordinateur n’approuve alors plus rien, y compris les demandes ouvertes. Celles-ci restent ouvertes pour les autres appareils de la personne.</string>
+    <string name="team_rules_unlock_ask_on">Chacun peut alors approuver en déverrouillant son ordinateur. Cela ne vaut que pour la seule demande affichée.</string>
+    <string name="team_rules_unlock_note">Il s’agit de Windows Hello, de Touch ID ou du mot de passe de l’ordinateur, pour une demande à la fois. Quand c’est désactivé, un autre appareil de la personne doit approuver.</string>
+    <string name="team_rules_unlock_on_except">Certaines règles indiquent leurs propres preuves, et celles-ci n’acceptent pas le déverrouillage. L’interrupteur ne change pas ces règles.</string>
+    <string name="team_rules_unlock_some">Certaines règles acceptent toujours le déverrouillage d’un ordinateur. L’interrupteur ne les change pas.</string>
     <string name="team_rules_unsaved">Modifications non enregistrées : %1$s</string>
     <string name="team_rules_via">Uniquement par</string>
     <string name="team_rules_warn_admins">Plus aucun administrateur ne peut y accéder : %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d règle de séparation</item>
         <item quantity="other">%1$d règles de séparation</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Continuer sans %1$d dossier</item>
+        <item quantity="other">Continuer sans %1$d dossiers</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s est hors ligne · %2$d modification en attente</item>

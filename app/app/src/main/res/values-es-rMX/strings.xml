@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Crea y usa enclaves.</string>
     <string name="go_app_area_evs">Lee y escribe archivos en EVS.</string>
     <string name="go_app_area_fetch">Abre páginas web.</string>
+    <string name="go_app_area_internet">Se conecta a internet.</string>
+    <string name="go_app_area_listen">Acepta conexiones de los dispositivos de tu red.</string>
     <string name="go_app_area_mail">Envía correo.</string>
     <string name="go_app_area_models">Consulta modelos de IA.</string>
+    <string name="go_app_area_net">Se conecta a otras computadoras y acepta conexiones.</string>
     <string name="go_app_area_other">Usa «%1$s», que esta app no conoce.</string>
     <string name="go_app_area_record">Lee el registro de lo que se hizo.</string>
     <string name="go_app_area_search">Busca en la web.</string>
     <string name="go_app_area_tls">Publica direcciones web.</string>
+    <string name="go_app_ask_connect">%1$s quiere conectarse a %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s quiere leer la carpeta %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s quiere leer y escribir en la carpeta %2$s.</string>
+    <string name="go_app_ask_listen">%1$s quiere aceptar conexiones como %2$s.</string>
     <string name="go_app_ask_mail">%1$s quiere enviar correo a %2$s.</string>
     <string name="go_app_ask_thing">%1$s quiere usar %2$s.</string>
     <string name="go_app_asks_offline">Podrás responder cuando %1$s esté encendido.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Activo</string>
     <string name="other_device_lost">Lo perdí</string>
     <string name="other_device_lost_effect">El dispositivo no recibirá nada nuevo ni podrá actuar en tu nombre. Conservará lo que ya descargó.</string>
+    <string name="other_device_moving">Tu almacenamiento aún se está trasladando desde %1$s. Lo que todavía no ha llegado solo está allí, así que ahora no se puede quitar ese dispositivo.</string>
     <string name="other_device_no_key_here">Se requiere verificar tu presencia y este dispositivo no tiene una llave para ello. Usa otro.</string>
     <string name="other_device_not_sure">¿No lo sabes con certeza? Elige el último día en que seguro que lo tenías. Lo que hizo después ya no cuenta.</string>
     <string name="other_device_park">En pausa hasta que se confirme</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">¿Salir sin activar este código?</string>
     <string name="recovery_code_leave_words">Estas palabras no funcionarán.</string>
     <string name="recovery_code_length">Un código de recuperación tiene 12 palabras.</string>
-    <string name="recovery_code_needs_admin">Otro administrador debe aprobar este código. Hasta entonces no está activo.</string>
     <string name="recovery_code_not_active">Este código no está activo. Crea uno nuevo.</string>
     <string name="recovery_code_not_yours">Este no es tu código de recuperación activo.</string>
     <string name="recovery_code_old_stays">Tu código anterior sigue activo.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Con un segundo dispositivo vuelves a entrar al instante. Solo con las palabras tardas tres días.</string>
     <string name="recovery_code_too_many">Demasiados intentos. Vuelve a intentarlo a las %1$s.</string>
     <string name="recovery_code_use">Usar tu código de recuperación</string>
+    <string name="recovery_code_waits">Primero un propietario o administrador debe aprobar tu código. Hasta entonces no está activo.</string>
+    <string name="recovery_code_waits_replace">Si creas un código nuevo, el que está en espera nunca se activará.</string>
     <string name="recovery_code_word">La palabra %1$d no está en la lista. Revisa cómo está escrita.</string>
     <string name="recovery_code_wrong">Este no es el código de recuperación de las claves de este dispositivo.</string>
     <string name="redeem">Canjear</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">Primero %1$s tiene que permitir que este dispositivo mueva algunos de tus archivos.</string>
     <string name="storage_move_blocked_room">Primero libera %1$s en este dispositivo. El traslado necesita ese espacio durante poco tiempo.</string>
     <string name="storage_move_blocked_update">Primero actualiza URnetwork en %1$s.</string>
+    <string name="storage_move_closed">Los cambios en %1$s esperan hasta entonces. Puedes leer la carpeta.</string>
+    <string name="storage_move_depositing">Hasta que los vuelvas a conectar, estos no pueden entregar nada en las carpetas de este dispositivo: %1$s</string>
     <string name="storage_move_device_progress">%1$s de %2$s</string>
     <string name="storage_move_device_waits">Empieza cuando lo aceptes allí</string>
     <string name="storage_move_device_waits_payment">Empieza cuando hayas pagado</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Última señal: %1$s</string>
     <string name="storage_move_kept">Una parte no se pudo leer o comparar y se queda en este dispositivo (%1$s).</string>
     <string name="storage_move_kept_until">Todo se queda donde está hasta comprobarse en el destino.</string>
+    <string name="storage_move_left_ask">¿Continuar también sin estas carpetas?</string>
+    <string name="storage_move_left_body">Las tuyas van a la papelera durante 7 días. Si aún puedes encender %1$s, haz eso en su lugar, y el traslado seguirá solo.</string>
+    <string name="storage_move_left_broken">No llegó completa o es de otra persona</string>
+    <string name="storage_move_left_keyless">Solo %1$s puede leerla</string>
+    <string name="storage_move_left_title">Estas carpetas de %1$s no se pueden conservar</string>
     <string name="storage_move_listed_first">Primero se lista lo que se mueve. Si algo necesita revisión, se te pregunta antes de mover nada.</string>
     <string name="storage_move_lost_body">El traslado se detuvo a medias, y %1$s no responde desde %2$s. Continúa solo si se perdió o no se va a volver a usar. Se quitará de tu red.</string>
     <string name="storage_move_lost_changes">También pueden faltar los cambios hechos después de %1$s: personas o dispositivos que añadiste o quitaste, y ajustes. Tus otros dispositivos recuperan lo que hayan visto, así que déjalos encendidos hasta que termine. Después, revisa tu lista de dispositivos y personas.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Abre URnetwork en %1$s y déjalo abierto hasta que tu almacenamiento se haya movido.</string>
     <string name="storage_move_pause">Pausar</string>
     <string name="storage_move_pause_session">Pausarla</string>
+    <string name="storage_move_readers">Según las reglas de tu red, estos podrán leer las carpetas de este dispositivo cuando las carpetas estén allí: %1$s</string>
     <string name="storage_move_readmit">Los agentes y servidores que solo admitía el almacenamiento anterior deben admitirse de nuevo.</string>
     <string name="storage_move_reconnect">Vuelve a conectar esto después: %1$s</string>
     <string name="storage_move_removed_body">Quitaste %1$s en este dispositivo, pero sigue en la lista de tu red. ¿Debe salir también de tu red?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Mover a URnetwork</string>
     <string name="storage_move_together">Reuniendo tus sesiones, agentes y correo</string>
     <string name="storage_move_trash">Esto sigue en la papelera de este dispositivo y no se podrá restaurar cuando el dispositivo haya pasado al nuevo almacenamiento: %1$s. Restaura ahora lo que quieras conservar.</string>
+    <string name="storage_move_turn_on_body">Cada uno de estos dispositivos puede tener la clave de carpetas de %1$s. Enciende cada uno durante unos minutos o quita los que no vayan a volver. Después, inténtalo de nuevo.</string>
+    <string name="storage_move_turn_on_first">Enciende primero estos durante unos minutos o quita los que no vayan a volver.</string>
+    <string name="storage_move_turn_on_phone">Abre URnetwork en él</string>
+    <string name="storage_move_turn_on_title">Enciende primero estos</string>
     <string name="storage_move_unpaid">Tus ajustes y tu lista de dispositivos ya están con URnetwork. Tu correo, tus sesiones y tus archivos se quedan en este dispositivo hasta que hayas pagado el Team. Todo funciona como antes.</string>
     <string name="storage_move_unpaid_action">Continuar al pago</string>
     <string name="storage_move_unpaid_there">Tus ajustes y tu lista de dispositivos ya están con URnetwork. Tu correo, tus sesiones y tus archivos se quedan en %1$s hasta que hayas pagado el Team. Todo funciona como antes.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Esperando una red Wi-Fi para no usar tus datos móviles. Falta por enviar: %1$s.</string>
     <string name="storage_move_where">Adónde</string>
     <string name="storage_move_which">Qué traslado</string>
+    <string name="storage_move_whole_arrival">Mientras estas se trasladan, puedes leerlas, y los cambios en ellas esperan hasta que haya llegado todo: %1$s</string>
     <string name="storage_moving">Tu almacenamiento se está moviendo. Inténtalo de nuevo en un momento.</string>
     <string name="storage_moving_waits">Tu almacenamiento aún se está moviendo. Continuará cuando %1$s esté en línea.</string>
     <string name="storage_moving_waits_unnamed">Tu almacenamiento aún se está moviendo. Continuará cuando el dispositivo que lo guarda esté en línea.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">Hasta entonces la VPN y tu cuenta funcionan como siempre. Burner, Bot y Almacenamiento se abren cuando hayas introducido de nuevo tus 12 palabras.</string>
     <string name="storage_restore_members_app">Esta exportación tiene otros miembros. Pide a uno de ellos que abra la app y admita este dispositivo.</string>
     <string name="storage_restore_needs_you">La restauración desde una exportación te está esperando.</string>
+    <string name="storage_restore_new_code">Tu almacenamiento ha vuelto y queda un paso. Esta exportación contiene una solicitud abierta para admitir un dispositivo con tus 12 palabras. Crea un código nuevo para cerrarla.</string>
     <string name="storage_restore_no_room_app">Este dispositivo no tiene espacio para esta exportación. Libera espacio e inténtalo de nuevo.</string>
     <string name="storage_restore_no_words">Cuando se hizo esta exportación aún no tenías 12 palabras, así que no la abren. Solo puede hacerlo un dispositivo que figure en ella.</string>
     <string name="storage_restore_none_left">No me queda ningún otro dispositivo. Estos pierden el acceso.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Esta app no puede mostrar todo este cambio, así que no puedes aceptarlo aquí. Actualiza la app.</string>
     <string name="team_change_other">Un cambio que esta app no puede mostrar</string>
     <string name="team_change_recovery">Con una clave de recuperación</string>
+    <string name="team_change_recovery_code">Aprobar un código de recuperación</string>
+    <string name="team_change_recovery_code_body">Con este código, esta persona puede admitir su próximo dispositivo. Firma solo si ella misma te dijo que lo pidió.</string>
+    <string name="team_change_recovery_code_compromised">Puede que otra persona tenga su código anterior.</string>
+    <string name="team_change_recovery_code_first">Esta persona aún no tiene código de recuperación.</string>
+    <string name="team_change_recovery_code_replaces">Sustituye al código que esta persona tiene ahora, que dejará de funcionar.</string>
     <string name="team_change_recovery_wait">Se firmó con una clave de recuperación, así que se aplica como mínimo tres días después, sin importar cuántos administradores firmen. Hasta entonces, un administrador puede detenerlo.</string>
     <string name="team_change_recovery_wait_owner">Se firmó con el código de recuperación de un propietario, así que se aplica tres días después sin otra firma. Hasta entonces, solo puede detenerlo un propietario u otro dispositivo de esta persona.</string>
     <string name="team_change_role">Rol</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Quitar la prueba</string>
     <string name="team_rules_test_unknown">Este dispositivo no puede ejecutar una prueba: %1$s</string>
     <string name="team_rules_tests">Pruebas que se ejecutan antes de cada guardado: %1$s</string>
+    <string name="team_rules_tests_fail">Una prueba de la política falla, así que no se puede guardar nada. Cambia primero la prueba o la regla.</string>
     <string name="team_rules_unknown">Este dispositivo no puede saberlo</string>
+    <string name="team_rules_unlock">Cada persona puede aprobar lo que pide un agente en su propia computadora con el desbloqueo de esa computadora.</string>
+    <string name="team_rules_unlock_ask_off">El desbloqueo de una computadora ya no aprueba nada entonces, tampoco las solicitudes abiertas. Esas siguen abiertas para los otros dispositivos de la persona.</string>
+    <string name="team_rules_unlock_ask_on">Cada persona puede aprobar entonces con el desbloqueo de su computadora. Vale solo para la única solicitud que ve.</string>
+    <string name="team_rules_unlock_note">Es Windows Hello, Touch ID o la contraseña de la computadora, para una solicitud cada vez. Cuando está desactivado, tiene que aprobar otro dispositivo de la persona.</string>
+    <string name="team_rules_unlock_on_except">Algunas reglas indican sus propias pruebas de identidad, y esas no aceptan el desbloqueo. El interruptor no cambia esas reglas.</string>
+    <string name="team_rules_unlock_some">Algunas reglas siguen aceptando el desbloqueo de una computadora. El interruptor no las cambia.</string>
     <string name="team_rules_unsaved">Cambios sin guardar: %1$s</string>
     <string name="team_rules_via">Solo a través de</string>
     <string name="team_rules_warn_admins">Ningún administrador podrá llegar ya a esto: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d regla de división</item>
         <item quantity="other">%1$d reglas de división</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Continuar sin %1$d carpeta</item>
+        <item quantity="other">Continuar sin %1$d carpetas</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s está sin conexión · %2$d cambio en espera</item>

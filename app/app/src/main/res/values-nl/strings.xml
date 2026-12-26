@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Maakt en gebruikt enclaves.</string>
     <string name="go_app_area_evs">Leest en schrijft bestanden in EVS.</string>
     <string name="go_app_area_fetch">Opent webpagina’s.</string>
+    <string name="go_app_area_internet">Maakt verbinding met internet.</string>
+    <string name="go_app_area_listen">Accepteert verbindingen van de apparaten van je netwerk.</string>
     <string name="go_app_area_mail">Verstuurt e-mail.</string>
     <string name="go_app_area_models">Raadpleegt AI-modellen.</string>
+    <string name="go_app_area_net">Maakt verbinding met andere computers en accepteert verbindingen.</string>
     <string name="go_app_area_other">Gebruikt “%1$s”, dat deze app niet kent.</string>
     <string name="go_app_area_record">Leest het overzicht van wat er is gedaan.</string>
     <string name="go_app_area_search">Zoekt op het web.</string>
     <string name="go_app_area_tls">Publiceert webadressen.</string>
+    <string name="go_app_ask_connect">%1$s wil verbinding maken met %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s wil de map %2$s lezen.</string>
     <string name="go_app_ask_folder_write">%1$s wil de map %2$s lezen en beschrijven.</string>
+    <string name="go_app_ask_listen">%1$s wil als %2$s verbindingen accepteren.</string>
     <string name="go_app_ask_mail">%1$s wil e-mail sturen naar %2$s.</string>
     <string name="go_app_ask_thing">%1$s wil %2$s gebruiken.</string>
     <string name="go_app_asks_offline">Je kunt antwoorden zodra %1$s aanstaat.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Actief</string>
     <string name="other_device_lost">Ik ben het kwijt</string>
     <string name="other_device_lost_effect">Het apparaat ontvangt niets nieuws meer en kan niet meer namens je handelen. Eerder gedownloade gegevens blijven erop staan.</string>
+    <string name="other_device_moving">Je opslag wordt nog verplaatst vanaf %1$s. Wat nog niet is aangekomen, staat alleen daar. Daarom kan het apparaat nu niet worden verwijderd.</string>
     <string name="other_device_no_key_here">Je aanwezigheid moet worden bevestigd, maar dit apparaat heeft daar geen sleutel voor. Gebruik een ander apparaat.</string>
     <string name="other_device_not_sure">Niet zeker? Kies de laatste dag waarop je het zeker nog had. Wat het daarna heeft gedaan, telt niet meer.</string>
     <string name="other_device_park">Gepauzeerd tot bevestiging</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Verlaten zonder deze code te activeren?</string>
     <string name="recovery_code_leave_words">Deze woorden werken dan niet.</string>
     <string name="recovery_code_length">Een herstelcode heeft 12 woorden.</string>
-    <string name="recovery_code_needs_admin">Een andere beheerder moet deze code goedkeuren. Tot dan is hij niet actief.</string>
     <string name="recovery_code_not_active">Deze code is niet actief. Maak een nieuwe.</string>
     <string name="recovery_code_not_yours">Dit is niet je actieve herstelcode.</string>
     <string name="recovery_code_old_stays">Je oude code blijft actief.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">Met een tweede apparaat heb je meteen weer toegang. Met alleen de woorden duurt het drie dagen.</string>
     <string name="recovery_code_too_many">Te veel pogingen. Probeer het om %1$s opnieuw.</string>
     <string name="recovery_code_use">Je herstelcode gebruiken</string>
+    <string name="recovery_code_waits">Een eigenaar of beheerder moet je code eerst goedkeuren. Tot dan is hij niet actief.</string>
+    <string name="recovery_code_waits_replace">Als je een nieuwe code maakt, wordt de code die nu wacht nooit actief.</string>
     <string name="recovery_code_word">Woord %1$d staat niet op de lijst. Controleer de spelling.</string>
     <string name="recovery_code_wrong">Dit is niet de herstelcode voor de sleutels van dit apparaat.</string>
     <string name="redeem">Inwisselen</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s moet dit apparaat eerst toestaan om een deel van je bestanden te verplaatsen.</string>
     <string name="storage_move_blocked_room">Maak eerst %1$s vrij op dit apparaat. Het verplaatsen heeft die ruimte korte tijd nodig.</string>
     <string name="storage_move_blocked_update">Werk eerst URnetwork bij op %1$s.</string>
+    <string name="storage_move_closed">Wijzigingen in %1$s wachten tot dan. Je kunt de map wel lezen.</string>
+    <string name="storage_move_depositing">Tot je ze opnieuw hebt verbonden, kunnen deze niets in de mappen van dit apparaat afleveren: %1$s</string>
     <string name="storage_move_device_progress">%1$s van %2$s</string>
     <string name="storage_move_device_waits">Begint zodra je daar akkoord gaat</string>
     <string name="storage_move_device_waits_payment">Begint zodra je hebt betaald</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Laatst gehoord: %1$s</string>
     <string name="storage_move_kept">Een deel kon niet worden gelezen of vergeleken en blijft op dit apparaat (%1$s).</string>
     <string name="storage_move_kept_until">Alles blijft waar het is tot het op de bestemming is gecontroleerd.</string>
+    <string name="storage_move_left_ask">Ook zonder deze mappen doorgaan?</string>
+    <string name="storage_move_left_body">Die van jou gaan 7 dagen naar de prullenbak. Als je %1$s nog kunt aanzetten, doe dat dan in plaats hiervan. Het verplaatsen gaat dan vanzelf verder.</string>
+    <string name="storage_move_left_broken">De map is niet volledig aangekomen of is van iemand anders</string>
+    <string name="storage_move_left_keyless">Alleen %1$s kan de map lezen</string>
+    <string name="storage_move_left_title">Deze mappen van %1$s kunnen niet worden bewaard</string>
     <string name="storage_move_listed_first">Eerst komt er een lijst van wat verhuist. Moet je iets bekijken, dan wordt het gevraagd voordat er iets verhuist.</string>
     <string name="storage_move_lost_body">Het verplaatsen is halverwege gestopt en %1$s heeft sinds %2$s niet geantwoord. Ga alleen door als het kwijt is of niet meer wordt gebruikt. Het wordt uit je netwerk verwijderd.</string>
     <string name="storage_move_lost_changes">Ook wijzigingen van na %1$s kunnen ontbreken: mensen of apparaten die je hebt toegevoegd of verwijderd, en instellingen. Je andere apparaten brengen terug wat ze hebben gezien, dus houd ze aan tot dit klaar is. Controleer daarna je lijst met apparaten en mensen.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Open URnetwork op %1$s en houd het open tot je opslag is verplaatst.</string>
     <string name="storage_move_pause">Pauzeren</string>
     <string name="storage_move_pause_session">Pauzeren</string>
+    <string name="storage_move_readers">Volgens de regels van je netwerk kunnen deze de mappen van dit apparaat lezen zodra de mappen daar staan: %1$s</string>
     <string name="storage_move_readmit">Agents en servers die alleen de oude opslag toeliet, moeten opnieuw worden toegelaten.</string>
     <string name="storage_move_reconnect">Verbind deze daarna opnieuw: %1$s</string>
     <string name="storage_move_removed_body">Je hebt %1$s op dit apparaat verwijderd, maar het staat nog in de lijst van je netwerk. Moet het ook uit je netwerk?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Naar URnetwork verplaatsen</string>
     <string name="storage_move_together">Je sessies, agents en mail worden samengevoegd</string>
     <string name="storage_move_trash">Dit staat op dit apparaat nog in de prullenbak en kan na de overstap niet worden teruggezet: %1$s. Zet nu terug wat je wilt houden.</string>
+    <string name="storage_move_turn_on_body">Elk van deze apparaten heeft misschien de sleutel van mappen van %1$s. Zet elk apparaat een paar minuten aan, of verwijder de apparaten die niet terugkomen. Probeer het daarna opnieuw.</string>
+    <string name="storage_move_turn_on_first">Zet deze eerst een paar minuten aan, of verwijder de apparaten die niet terugkomen.</string>
+    <string name="storage_move_turn_on_phone">Open URnetwork daarop</string>
+    <string name="storage_move_turn_on_title">Zet deze eerst aan</string>
     <string name="storage_move_unpaid">Je instellingen en je lijst met apparaten staan nu bij URnetwork. Je mail, sessies en bestanden blijven op dit apparaat totdat je voor het Team hebt betaald. Alles werkt zoals voorheen.</string>
     <string name="storage_move_unpaid_action">Door naar betaling</string>
     <string name="storage_move_unpaid_there">Je instellingen en je lijst met apparaten staan nu bij URnetwork. Je mail, sessies en bestanden blijven op %1$s totdat je voor het Team hebt betaald. Alles werkt zoals voorheen.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Wacht op wifi, zodat je mobiele data niet wordt gebruikt. Nog te verzenden: %1$s.</string>
     <string name="storage_move_where">Waarheen</string>
     <string name="storage_move_which">Welke verhuizing</string>
+    <string name="storage_move_whole_arrival">Terwijl deze worden verplaatst, kun je ze lezen. Wijzigingen erin wachten tot alles is aangekomen: %1$s</string>
     <string name="storage_moving">Je opslag wordt verplaatst. Probeer het zo opnieuw.</string>
     <string name="storage_moving_waits">Je opslag wordt nog verplaatst. Het gaat verder zodra %1$s online is.</string>
     <string name="storage_moving_waits_unnamed">Je opslag wordt nog verplaatst. Het gaat verder zodra het apparaat waarop die staat online is.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">Tot dan werken de VPN en je account zoals altijd. Burner, Bot en Opslag gaan open zodra je je 12 woorden opnieuw hebt ingevoerd.</string>
     <string name="storage_restore_members_app">Deze export heeft andere leden. Vraag een van hen de app te openen en dit apparaat toe te laten.</string>
     <string name="storage_restore_needs_you">Het herstel vanuit een export wacht op je.</string>
+    <string name="storage_restore_new_code">Je opslag is terug en er is nog één stap. Deze export bevat een open verzoek om met je 12 woorden een apparaat toe te laten. Maak een nieuwe code om dat verzoek te sluiten.</string>
     <string name="storage_restore_no_room_app">Dit apparaat heeft geen ruimte voor deze export. Maak wat ruimte vrij en probeer het opnieuw.</string>
     <string name="storage_restore_no_words">Toen deze export werd gemaakt, had je nog geen 12 woorden, dus ze openen hem niet. Dat kan alleen een apparaat dat erin staat.</string>
     <string name="storage_restore_none_left">Ik heb geen ander apparaat meer. Deze verliezen hun toegang.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Deze app kan niet de hele wijziging tonen, dus je kunt er hier niet mee akkoord gaan. Werk de app bij.</string>
     <string name="team_change_other">Een wijziging die deze app niet kan tonen</string>
     <string name="team_change_recovery">Met een herstelsleutel</string>
+    <string name="team_change_recovery_code">Een herstelcode goedkeuren</string>
+    <string name="team_change_recovery_code_body">Met deze code kan deze persoon een volgend apparaat toelaten. Onderteken alleen als deze persoon je zelf heeft verteld de code te hebben aangevraagd.</string>
+    <string name="team_change_recovery_code_compromised">Misschien heeft iemand anders de oude code van deze persoon.</string>
+    <string name="team_change_recovery_code_first">Deze persoon heeft nog geen herstelcode.</string>
+    <string name="team_change_recovery_code_replaces">Deze vervangt de code die deze persoon nu heeft. Die werkt dan niet meer.</string>
     <string name="team_change_recovery_wait">Dit is ondertekend met een herstelsleutel en gaat daarom op zijn vroegst drie dagen later in, hoeveel beheerders ook ondertekenen. Tot die tijd kan een beheerder het tegenhouden.</string>
     <string name="team_change_recovery_wait_owner">Dit is ondertekend met de herstelcode van een eigenaar en gaat daarom drie dagen later in, zonder andere handtekening. Tot die tijd kan alleen een eigenaar of een ander apparaat van deze persoon het stoppen.</string>
     <string name="team_change_role">Rol</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Test verwijderen</string>
     <string name="team_rules_test_unknown">Dit apparaat kan een test niet uitvoeren: %1$s</string>
     <string name="team_rules_tests">Tests die vóór elke keer opslaan draaien: %1$s</string>
+    <string name="team_rules_tests_fail">Een test in het beleid mislukt, dus er kan niets worden opgeslagen. Wijzig eerst de test of de regel.</string>
     <string name="team_rules_unknown">Dit apparaat kan het niet zeggen</string>
+    <string name="team_rules_unlock">Mensen kunnen met de ontgrendeling van hun eigen computer goedkeuren wat een agent op die computer vraagt.</string>
+    <string name="team_rules_unlock_ask_off">De ontgrendeling van een computer keurt dan niets meer goed, ook geen open verzoeken. Die blijven open voor de andere apparaten van de persoon.</string>
+    <string name="team_rules_unlock_ask_on">Mensen kunnen dan goedkeuren met de ontgrendeling van hun computer. Dat geldt alleen voor het ene verzoek dat ze zien.</string>
+    <string name="team_rules_unlock_note">Dit is Windows Hello, Touch ID of het wachtwoord van de computer, voor één verzoek tegelijk. Als dit uit staat, moet een ander apparaat van de persoon goedkeuren.</string>
+    <string name="team_rules_unlock_on_except">Sommige regels noemen hun eigen bewijzen, en die staan geen ontgrendeling toe. De schakelaar verandert die regels niet.</string>
+    <string name="team_rules_unlock_some">Sommige regels accepteren nog steeds de ontgrendeling van een computer. De schakelaar verandert die regels niet.</string>
     <string name="team_rules_unsaved">Niet opgeslagen wijzigingen: %1$s</string>
     <string name="team_rules_via">Alleen via</string>
     <string name="team_rules_warn_admins">Geen enkele beheerder kan dit nog bereiken: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d splitsregel</item>
         <item quantity="other">%1$d splitsregels</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Doorgaan zonder %1$d map</item>
+        <item quantity="other">Doorgaan zonder %1$d mappen</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s is offline · %2$d wijziging wacht</item>

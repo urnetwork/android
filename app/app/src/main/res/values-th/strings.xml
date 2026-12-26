@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">สร้างและใช้เอนเคลฟ</string>
     <string name="go_app_area_evs">อ่านและเขียนไฟล์ใน EVS</string>
     <string name="go_app_area_fetch">เปิดหน้าเว็บ</string>
+    <string name="go_app_area_internet">เชื่อมต่อกับอินเทอร์เน็ต</string>
+    <string name="go_app_area_listen">รับการเชื่อมต่อจากอุปกรณ์ในเครือข่ายของคุณ</string>
     <string name="go_app_area_mail">ส่งอีเมล</string>
     <string name="go_app_area_models">ถามโมเดล AI</string>
+    <string name="go_app_area_net">เชื่อมต่อกับคอมพิวเตอร์เครื่องอื่นและรับการเชื่อมต่อ</string>
     <string name="go_app_area_other">ใช้ “%1$s” ซึ่งแอปนี้ไม่รู้จัก</string>
     <string name="go_app_area_record">อ่านบันทึกสิ่งที่ทำไปแล้ว</string>
     <string name="go_app_area_search">ค้นหาเว็บ</string>
     <string name="go_app_area_tls">เผยแพร่ที่อยู่เว็บ</string>
+    <string name="go_app_ask_connect">%1$s ต้องการเชื่อมต่อกับ %2$s</string>
     <string name="go_app_ask_folder_read">%1$s ต้องการอ่านโฟลเดอร์ %2$s</string>
     <string name="go_app_ask_folder_write">%1$s ต้องการอ่านและเขียนโฟลเดอร์ %2$s</string>
+    <string name="go_app_ask_listen">%1$s ต้องการรับการเชื่อมต่อในชื่อ %2$s</string>
     <string name="go_app_ask_mail">%1$s ต้องการส่งอีเมลถึง %2$s</string>
     <string name="go_app_ask_thing">%1$s ต้องการใช้ %2$s</string>
     <string name="go_app_asks_offline">คุณตอบได้เมื่อ %1$s เปิดอยู่</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">ใช้งานอยู่</string>
     <string name="other_device_lost">อุปกรณ์สูญหาย</string>
     <string name="other_device_lost_effect">อุปกรณ์จะไม่ได้รับข้อมูลใหม่และจะดำเนินการแทนคุณไม่ได้ ข้อมูลที่ดาวน์โหลดแล้วจะยังอยู่ในอุปกรณ์</string>
+    <string name="other_device_moving">พื้นที่จัดเก็บของคุณยังย้ายออกจาก %1$s ไม่เสร็จ สิ่งที่ยังมาไม่ถึงมีอยู่ที่นั่นเท่านั้น จึงยังนำอุปกรณ์นี้ออกไม่ได้ในตอนนี้</string>
     <string name="other_device_no_key_here">ต้องยืนยันตัวบุคคล แต่อุปกรณ์นี้ไม่มีคีย์สำหรับการยืนยัน โปรดใช้อุปกรณ์อื่น</string>
     <string name="other_device_not_sure">ไม่แน่ใจใช่ไหม เลือกวันสุดท้ายที่คุณมั่นใจว่าอุปกรณ์ยังอยู่กับคุณ สิ่งที่อุปกรณ์ทำหลังจากนั้นจะไม่นับอีกต่อไป</string>
     <string name="other_device_park">หยุดชั่วคราวจนกว่าจะยืนยัน</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">ออกโดยไม่เปิดใช้รหัสนี้หรือไม่</string>
     <string name="recovery_code_leave_words">คำเหล่านี้จะใช้ไม่ได้</string>
     <string name="recovery_code_length">รหัสกู้คืนมี 12 คำ</string>
-    <string name="recovery_code_needs_admin">ผู้ดูแลระบบอีกคนต้องอนุมัติรหัสนี้ จนกว่าจะถึงตอนนั้นรหัสยังใช้งานไม่ได้</string>
     <string name="recovery_code_not_active">รหัสนี้ใช้งานไม่ได้ สร้างรหัสใหม่</string>
     <string name="recovery_code_not_yours">นี่ไม่ใช่รหัสกู้คืนที่ใช้งานอยู่ของคุณ</string>
     <string name="recovery_code_old_stays">รหัสเดิมของคุณยังใช้งานได้</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">หากมีอุปกรณ์เครื่องที่สอง คุณจะกลับมาใช้งานได้ทันที แต่ถ้ามีแค่คำเหล่านี้จะใช้เวลาสามวัน</string>
     <string name="recovery_code_too_many">ลองหลายครั้งเกินไป ลองอีกครั้งเวลา %1$s</string>
     <string name="recovery_code_use">ใช้รหัสกู้คืนของคุณ</string>
+    <string name="recovery_code_waits">เจ้าของหรือผู้ดูแลระบบต้องอนุมัติรหัสของคุณก่อน จนกว่าจะถึงตอนนั้นรหัสยังใช้งานไม่ได้</string>
+    <string name="recovery_code_waits_replace">หากคุณสร้างรหัสใหม่ รหัสที่รออยู่จะไม่มีวันใช้งานได้</string>
     <string name="recovery_code_word">คำที่ %1$d ไม่อยู่ในรายการ ตรวจสอบการสะกด</string>
     <string name="recovery_code_wrong">นี่ไม่ใช่รหัสกู้คืนสำหรับคีย์ของอุปกรณ์นี้</string>
     <string name="redeem">แลก</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s ต้องอนุญาตให้อุปกรณ์นี้ย้ายไฟล์บางส่วนของคุณก่อน</string>
     <string name="storage_move_blocked_room">เพิ่มพื้นที่ว่าง %1$s ในอุปกรณ์นี้ก่อน การย้ายต้องใช้พื้นที่นี้เป็นเวลาสั้นๆ</string>
     <string name="storage_move_blocked_update">อัปเดต URnetwork ใน %1$s ก่อน</string>
+    <string name="storage_move_closed">การเปลี่ยนแปลงใน %1$s จะรอจนกว่าจะถึงตอนนั้น คุณอ่านโฟลเดอร์นี้ได้</string>
+    <string name="storage_move_depositing">จนกว่าคุณจะเชื่อมต่ออีกครั้ง รายการเหล่านี้จะส่งอะไรเข้าโฟลเดอร์ของอุปกรณ์นี้ไม่ได้: %1$s</string>
     <string name="storage_move_device_progress">%1$s จาก %2$s</string>
     <string name="storage_move_device_waits">เริ่มเมื่อคุณให้ความยินยอมที่นั่น</string>
     <string name="storage_move_device_waits_payment">เริ่มเมื่อคุณชำระเงินแล้ว</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">ติดต่อได้ล่าสุด: %1$s</string>
     <string name="storage_move_kept">บางส่วนอ่านหรือเปรียบเทียบไม่ได้ และยังอยู่ในอุปกรณ์นี้ (%1$s)</string>
     <string name="storage_move_kept_until">ทุกอย่างจะอยู่ที่เดิมจนกว่าจะตรวจสอบที่ปลายทางแล้ว</string>
+    <string name="storage_move_left_ask">ดำเนินการต่อโดยไม่มีโฟลเดอร์เหล่านี้ด้วยไหม</string>
+    <string name="storage_move_left_body">โฟลเดอร์ของคุณเองจะไปอยู่ในถังขยะเป็นเวลา 7 วัน หากคุณยังเปิดเครื่อง %1$s ได้ ให้ทำอย่างนั้นแทน แล้วการย้ายจะดำเนินต่อเอง</string>
+    <string name="storage_move_left_broken">มาถึงไม่ครบ หรือเป็นของคนอื่น</string>
+    <string name="storage_move_left_keyless">มีเพียง %1$s ที่อ่านได้</string>
+    <string name="storage_move_left_title">เก็บโฟลเดอร์เหล่านี้จาก %1$s ไว้ไม่ได้</string>
     <string name="storage_move_listed_first">จะแสดงรายการสิ่งที่จะย้ายก่อน หากมีสิ่งที่ต้องดู คุณจะถูกถามก่อนย้าย</string>
     <string name="storage_move_lost_body">การย้ายหยุดลงกลางคัน และ %1$s ไม่ตอบสนองตั้งแต่ %2$s ดำเนินการต่อเฉพาะเมื่ออุปกรณ์นั้นหายหรือจะไม่ใช้อีก อุปกรณ์นั้นจะถูกนำออกจากเครือข่ายของคุณ</string>
     <string name="storage_move_lost_changes">การเปลี่ยนแปลงหลัง %1$s อาจหายไปด้วย: คนหรืออุปกรณ์ที่คุณเพิ่มหรือนำออก และการตั้งค่า อุปกรณ์อื่นของคุณจะนำสิ่งที่เคยเห็นกลับมา ดังนั้นเปิดอุปกรณ์เหล่านั้นไว้จนกว่าจะเสร็จ จากนั้นตรวจสอบรายการอุปกรณ์และคนของคุณ</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">เปิด URnetwork ใน %1$s และเปิดไว้จนกว่าพื้นที่จัดเก็บของคุณจะย้ายเสร็จ</string>
     <string name="storage_move_pause">หยุดชั่วคราว</string>
     <string name="storage_move_pause_session">หยุดชั่วคราว</string>
+    <string name="storage_move_readers">ตามกฎของเครือข่ายของคุณ ผู้ใช้และเอเจนต์เหล่านี้จะอ่านโฟลเดอร์ของอุปกรณ์นี้ได้เมื่อโฟลเดอร์ไปอยู่ที่นั่นแล้ว: %1$s</string>
     <string name="storage_move_readmit">เอเจนต์และเซิร์ฟเวอร์ที่มีเพียงพื้นที่จัดเก็บเดิมอนุญาตไว้ ต้องได้รับอนุญาตอีกครั้ง</string>
     <string name="storage_move_reconnect">เชื่อมต่อรายการเหล่านี้อีกครั้งในภายหลัง: %1$s</string>
     <string name="storage_move_removed_body">คุณนำ %1$s ออกในอุปกรณ์นี้แล้ว แต่ยังอยู่ในรายการของเครือข่ายของคุณ จะให้ออกจากเครือข่ายของคุณด้วยไหม</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">ย้ายไปที่ URnetwork</string>
     <string name="storage_move_together">กำลังรวมเซสชัน เอเจนต์ และอีเมลของคุณ</string>
     <string name="storage_move_trash">รายการเหล่านี้ยังอยู่ในถังขยะของอุปกรณ์นี้ และจะกู้คืนไม่ได้หลังจากอุปกรณ์สลับแล้ว: %1$s กู้คืนสิ่งที่คุณต้องการเก็บไว้ตอนนี้</string>
+    <string name="storage_move_turn_on_body">อุปกรณ์แต่ละเครื่องเหล่านี้อาจมีคีย์ของโฟลเดอร์จาก %1$s เปิดเครื่องแต่ละเครื่องไว้สักสองสามนาที หรือนำเครื่องที่จะไม่กลับมาแล้วออก จากนั้นลองอีกครั้ง</string>
+    <string name="storage_move_turn_on_first">เปิดเครื่องเหล่านี้ก่อนสักสองสามนาที หรือนำเครื่องที่จะไม่กลับมาแล้วออก</string>
+    <string name="storage_move_turn_on_phone">เปิด URnetwork บนเครื่องนั้น</string>
+    <string name="storage_move_turn_on_title">เปิดเครื่องเหล่านี้ก่อน</string>
     <string name="storage_move_unpaid">การตั้งค่าและรายการอุปกรณ์ของคุณอยู่กับ URnetwork แล้ว อีเมล เซสชัน และไฟล์ของคุณจะยังอยู่ในอุปกรณ์นี้จนกว่าคุณจะชำระเงินค่า Team ทุกอย่างทำงานเหมือนเดิม</string>
     <string name="storage_move_unpaid_action">ไปที่การชำระเงิน</string>
     <string name="storage_move_unpaid_there">การตั้งค่าและรายการอุปกรณ์ของคุณอยู่กับ URnetwork แล้ว อีเมล เซสชัน และไฟล์ของคุณจะยังอยู่ใน %1$s จนกว่าคุณจะชำระเงินค่า Team ทุกอย่างทำงานเหมือนเดิม</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">กำลังรอ Wi-Fi เพื่อไม่ให้ใช้เน็ตมือถือของคุณ ยังต้องส่งอีก %1$s</string>
     <string name="storage_move_where">ไปที่ไหน</string>
     <string name="storage_move_which">การย้ายใด</string>
+    <string name="storage_move_whole_arrival">ระหว่างที่ย้ายโฟลเดอร์เหล่านี้ คุณอ่านได้ ส่วนการเปลี่ยนแปลงจะรอจนกว่าทั้งหมดจะมาถึง: %1$s</string>
     <string name="storage_moving">กำลังย้ายพื้นที่จัดเก็บของคุณ ลองอีกครั้งในอีกสักครู่</string>
     <string name="storage_moving_waits">ยังย้ายพื้นที่จัดเก็บของคุณอยู่ การย้ายจะดำเนินต่อเมื่อ %1$s ออนไลน์</string>
     <string name="storage_moving_waits_unnamed">ยังย้ายพื้นที่จัดเก็บของคุณอยู่ การย้ายจะดำเนินต่อเมื่ออุปกรณ์ที่เก็บข้อมูลไว้ออนไลน์</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">ระหว่างนั้น VPN และบัญชีของคุณใช้งานได้ตามปกติ ส่วน Burner, Bot และพื้นที่จัดเก็บจะเปิดเมื่อคุณป้อนคำ 12 คำอีกครั้งแล้ว</string>
     <string name="storage_restore_members_app">ข้อมูลที่ส่งออกชุดนี้มีสมาชิกคนอื่น ขอให้คนใดคนหนึ่งเปิดแอปแล้วอนุมัติอุปกรณ์นี้</string>
     <string name="storage_restore_needs_you">การกู้คืนจากข้อมูลที่ส่งออกกำลังรอคุณอยู่</string>
+    <string name="storage_restore_new_code">พื้นที่จัดเก็บของคุณกลับมาแล้ว และเหลืออีกหนึ่งขั้นตอน ข้อมูลที่ส่งออกนี้มีคำขอที่ยังเปิดอยู่เพื่อให้อุปกรณ์เข้ามาด้วยคำ 12 คำของคุณ สร้างรหัสใหม่เพื่อปิดคำขอนั้น</string>
     <string name="storage_restore_no_room_app">อุปกรณ์นี้ไม่มีที่ว่างสำหรับข้อมูลที่ส่งออกชุดนี้ เพิ่มที่ว่างแล้วลองอีกครั้ง</string>
     <string name="storage_restore_no_words">ตอนที่ส่งออกข้อมูลนี้คุณยังไม่มีคำ 12 คำ คำเหล่านั้นจึงเปิดไม่ได้ มีเพียงอุปกรณ์ที่อยู่ในข้อมูลนี้เท่านั้นที่เปิดได้</string>
     <string name="storage_restore_none_left">ฉันไม่มีอุปกรณ์อื่นเหลืออยู่แล้ว อุปกรณ์เหล่านี้จะเสียสิทธิ์เข้าถึง</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">แอปนี้แสดงการเปลี่ยนแปลงนี้ได้ไม่ครบ คุณจึงยอมรับที่นี่ไม่ได้ โปรดอัปเดตแอป</string>
     <string name="team_change_other">การเปลี่ยนแปลงที่แอปนี้แสดงไม่ได้</string>
     <string name="team_change_recovery">ด้วยคีย์กู้คืน</string>
+    <string name="team_change_recovery_code">อนุมัติรหัสกู้คืน</string>
+    <string name="team_change_recovery_code_body">ด้วยรหัสนี้ บุคคลนี้จะให้อุปกรณ์เครื่องถัดไปของตนเข้ามาได้ ลงนามเฉพาะเมื่อเจ้าตัวบอกคุณเองว่าเป็นผู้ขอรหัสนี้</string>
+    <string name="team_change_recovery_code_compromised">อาจมีคนอื่นมีรหัสเดิมของบุคคลนี้</string>
+    <string name="team_change_recovery_code_first">บุคคลนี้ยังไม่มีรหัสกู้คืน</string>
+    <string name="team_change_recovery_code_replaces">รหัสนี้แทนที่รหัสที่บุคคลนี้มีอยู่ตอนนี้ ซึ่งจะหยุดทำงาน</string>
     <string name="team_change_recovery_wait">ลงนามด้วยคีย์กู้คืน จึงมีผลเร็วที่สุดสามวันหลังจากนั้น ไม่ว่าจะมีผู้ดูแลระบบลงนามกี่คน ก่อนถึงเวลานั้นผู้ดูแลระบบหยุดได้</string>
     <string name="team_change_recovery_wait_owner">ลงนามด้วยรหัสกู้คืนของเจ้าของ จึงมีผลในอีกสามวันโดยไม่ต้องมีลายเซ็นอื่น ก่อนถึงเวลานั้น มีเพียงเจ้าของหรืออุปกรณ์อื่นของบุคคลนี้ที่หยุดได้</string>
     <string name="team_change_role">บทบาท</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">ลบการทดสอบ</string>
     <string name="team_rules_test_unknown">อุปกรณ์นี้ทำการทดสอบไม่ได้: %1$s</string>
     <string name="team_rules_tests">การทดสอบที่ทำงานก่อนบันทึกทุกครั้ง: %1$s</string>
+    <string name="team_rules_tests_fail">การทดสอบในนโยบายไม่ผ่าน จึงบันทึกอะไรไม่ได้ เปลี่ยนการทดสอบหรือกฎก่อน</string>
     <string name="team_rules_unknown">อุปกรณ์นี้บอกไม่ได้</string>
+    <string name="team_rules_unlock">ทุกคนอนุมัติสิ่งที่เอเจนต์บนคอมพิวเตอร์ของตนเองขอได้ด้วยการปลดล็อกคอมพิวเตอร์เครื่องนั้น</string>
+    <string name="team_rules_unlock_ask_off">เมื่อนั้นการปลดล็อกคอมพิวเตอร์จะไม่อนุมัติสิ่งใดเลย รวมถึงคำขอที่ยังเปิดอยู่ คำขอเหล่านั้นยังเปิดอยู่สำหรับอุปกรณ์อื่นของบุคคลนั้น</string>
+    <string name="team_rules_unlock_ask_on">เมื่อนั้นทุกคนจะอนุมัติด้วยการปลดล็อกคอมพิวเตอร์ของตนได้ ซึ่งมีผลกับคำขอเดียวที่เห็นอยู่เท่านั้น</string>
+    <string name="team_rules_unlock_note">นี่คือ Windows Hello, Touch ID หรือรหัสผ่านของคอมพิวเตอร์ ใช้กับคำขอครั้งละหนึ่งรายการ เมื่อปิดอยู่ อุปกรณ์อื่นของบุคคลนั้นต้องเป็นผู้อนุมัติ</string>
+    <string name="team_rules_unlock_on_except">กฎบางข้อระบุวิธียืนยันตัวตนของตัวเอง และวิธีเหล่านั้นไม่ยอมรับการปลดล็อก สวิตช์นี้ไม่เปลี่ยนกฎเหล่านั้น</string>
+    <string name="team_rules_unlock_some">กฎบางข้อยังยอมรับการปลดล็อกคอมพิวเตอร์ สวิตช์นี้ไม่เปลี่ยนกฎเหล่านั้น</string>
     <string name="team_rules_unsaved">การเปลี่ยนแปลงที่ยังไม่ได้บันทึก: %1$s</string>
     <string name="team_rules_via">ผ่านทางนี้เท่านั้น</string>
     <string name="team_rules_warn_admins">ไม่มีผู้ดูแลระบบคนใดเข้าถึงสิ่งเหล่านี้ได้อีก: %1$s</string>
@@ -6834,6 +6867,9 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">กฎแยกเส้นทาง %1$d ข้อ</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="other">ดำเนินการต่อโดยไม่มี %1$d โฟลเดอร์</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="other">%1$s ออฟไลน์ · การเปลี่ยนแปลง %2$d รายการกำลังรอ</item>

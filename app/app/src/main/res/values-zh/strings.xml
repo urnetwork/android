@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">创建和使用飞地。</string>
     <string name="go_app_area_evs">读写 EVS 中的文件。</string>
     <string name="go_app_area_fetch">打开网页。</string>
+    <string name="go_app_area_internet">连接到互联网。</string>
+    <string name="go_app_area_listen">接受来自你网络中设备的连接。</string>
     <string name="go_app_area_mail">发送邮件。</string>
     <string name="go_app_area_models">询问 AI 模型。</string>
+    <string name="go_app_area_net">连接到其他电脑并接受连接。</string>
     <string name="go_app_area_other">使用此应用不认识的“%1$s”。</string>
     <string name="go_app_area_record">读取已执行操作的记录。</string>
     <string name="go_app_area_search">搜索网络。</string>
     <string name="go_app_area_tls">发布网址。</string>
+    <string name="go_app_ask_connect">%1$s 想要连接到 %2$s。</string>
     <string name="go_app_ask_folder_read">%1$s 想要读取文件夹 %2$s。</string>
     <string name="go_app_ask_folder_write">%1$s 想要读写文件夹 %2$s。</string>
+    <string name="go_app_ask_listen">%1$s 想要以 %2$s 的名称接受连接。</string>
     <string name="go_app_ask_mail">%1$s 想要向 %2$s 发送邮件。</string>
     <string name="go_app_ask_thing">%1$s 想要使用 %2$s。</string>
     <string name="go_app_asks_offline">%1$s 开启后，你就可以回答。</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">活跃</string>
     <string name="other_device_lost">设备已丢失</string>
     <string name="other_device_lost_effect">设备将无法接收新数据，也无法代你操作。已下载的数据仍会保留。</string>
+    <string name="other_device_moving">你的存储仍在从 %1$s 移出。尚未到达的内容只在那里，因此现在无法移除该设备。</string>
     <string name="other_device_no_key_here">需要验证本人在场，但此设备没有相应的密钥。请使用其他设备。</string>
     <string name="other_device_not_sure">不确定？请选择你能肯定它还在你手上的最后一天。它在那之后所做的操作不再算数。</string>
     <string name="other_device_park">暂停，直至确认</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">不启用此代码就离开吗？</string>
     <string name="recovery_code_leave_words">这些单词将无效。</string>
     <string name="recovery_code_length">恢复码由 12 个单词组成。</string>
-    <string name="recovery_code_needs_admin">必须由另一位管理员批准此代码。在此之前，它不会生效。</string>
     <string name="recovery_code_not_active">此代码未生效。请创建新代码。</string>
     <string name="recovery_code_not_yours">这不是你当前有效的恢复码。</string>
     <string name="recovery_code_old_stays">你的旧代码仍然有效。</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">如果有第二台设备，你可以立即恢复访问。如果只有这些单词，则需要三天。</string>
     <string name="recovery_code_too_many">尝试次数过多。请在 %1$s 重试。</string>
     <string name="recovery_code_use">使用恢复码</string>
+    <string name="recovery_code_waits">必须先由所有者或管理员批准你的代码。在此之前，它不会生效。</string>
+    <string name="recovery_code_waits_replace">如果你创建新代码，正在等待的代码将永远不会生效。</string>
     <string name="recovery_code_word">第 %1$d 个单词不在词表中。请检查拼写。</string>
     <string name="recovery_code_wrong">这不是此设备密钥的恢复码。</string>
     <string name="redeem">兑换</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">%1$s 需要先允许此设备移动你的部分文件。</string>
     <string name="storage_move_blocked_room">请先在此设备上腾出 %1$s。移动只需短时间占用这些空间。</string>
     <string name="storage_move_blocked_update">请先在 %1$s 上更新 URnetwork。</string>
+    <string name="storage_move_closed">对 %1$s 的更改要等到那时才会进行。你可以读取该文件夹。</string>
+    <string name="storage_move_depositing">在你重新连接之前，这些无法向此设备的文件夹传送任何内容：%1$s</string>
     <string name="storage_move_device_progress">%1$s，共 %2$s</string>
     <string name="storage_move_device_waits">你在那里同意后开始</string>
     <string name="storage_move_device_waits_payment">你付款后开始</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">上次收到消息：%1$s</string>
     <string name="storage_move_kept">有一部分无法读取或比较，会留在此设备上（%1$s）。</string>
     <string name="storage_move_kept_until">在目标处核对之前，一切保持原位。</string>
+    <string name="storage_move_left_ask">也不带这些文件夹继续？</string>
+    <string name="storage_move_left_body">你自己的文件夹会移至回收站，保留 7 天。如果你还能打开 %1$s，请改为打开它，移动会自动继续。</string>
+    <string name="storage_move_left_broken">它没有完整到达，或者属于其他人</string>
+    <string name="storage_move_left_keyless">只有 %1$s 可以读取它</string>
+    <string name="storage_move_left_title">无法保留 %1$s 上的这些文件夹</string>
     <string name="storage_move_listed_first">先列出要移动的内容。如有需要查看的，移动前会先问你。</string>
     <string name="storage_move_lost_body">移动中途停止了，%1$s 自 %2$s 起没有响应。只有在它已丢失或不会再使用时才继续。它将从你的网络中移除。</string>
     <string name="storage_move_lost_changes">%1$s 之后的更改也可能缺失：你添加或移除的人员或设备，以及设置。你的其他设备会带回它们见过的内容，所以在完成之前请让它们保持开机。之后请检查你的设备和人员列表。</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">请在 %1$s 上打开 URnetwork，并保持打开，直到你的存储移动完成。</string>
     <string name="storage_move_pause">暂停</string>
     <string name="storage_move_pause_session">暂停</string>
+    <string name="storage_move_readers">按你网络的规则，此设备的文件夹到达那里后，以下各方可以读取它们：%1$s</string>
     <string name="storage_move_readmit">仅由旧存储准入的智能体和服务器需要重新准入。</string>
     <string name="storage_move_reconnect">之后请重新连接这些：%1$s</string>
     <string name="storage_move_removed_body">你在此设备上移除了 %1$s，但它仍在你网络的列表中。是否也让它离开你的网络？</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">移动到 URnetwork</string>
     <string name="storage_move_together">正在合并你的会话、智能体和邮件</string>
     <string name="storage_move_trash">这些内容仍在此设备的回收站中，设备切换后将无法恢复：%1$s。请现在恢复你想保留的内容。</string>
+    <string name="storage_move_turn_on_body">这些设备中的每一台都可能有 %1$s 上文件夹的密钥。请将每台设备打开几分钟，或移除不会再回来的设备。然后重试。</string>
+    <string name="storage_move_turn_on_first">请先将这些设备打开几分钟，或移除不会再回来的设备。</string>
+    <string name="storage_move_turn_on_phone">在该设备上打开 URnetwork</string>
+    <string name="storage_move_turn_on_title">请先打开这些设备</string>
     <string name="storage_move_unpaid">你的设置和设备列表现在已在 URnetwork。在你为 Team 付款之前，你的邮件、会话和文件会留在此设备上。一切照常运行。</string>
     <string name="storage_move_unpaid_action">继续付款</string>
     <string name="storage_move_unpaid_there">你的设置和设备列表现在已在 URnetwork。在你为 Team 付款之前，你的邮件、会话和文件会留在 %1$s 上。一切照常运行。</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">正在等待 Wi-Fi，以免使用你的移动数据。还需发送：%1$s。</string>
     <string name="storage_move_where">移至何处</string>
     <string name="storage_move_which">哪次移动</string>
+    <string name="storage_move_whole_arrival">移动期间你可以读取这些文件夹，对它们的更改要等到全部到达后才会进行：%1$s</string>
     <string name="storage_moving">你的存储正在移动。请稍后再试。</string>
     <string name="storage_moving_waits">你的存储仍在移动。%1$s 在线时会继续。</string>
     <string name="storage_moving_waits_unnamed">你的存储仍在移动。保存它的设备在线时会继续。</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">在此之前，VPN 和你的账户照常可用。再次输入你的 12 个词后，Burner、Bot 和存储才会打开。</string>
     <string name="storage_restore_members_app">此导出还有其他成员。请其中一位打开应用并准许此设备。</string>
     <string name="storage_restore_needs_you">从导出文件的恢复正在等你操作。</string>
+    <string name="storage_restore_new_code">你的存储已恢复，还剩一步。此导出中有一个未关闭的请求，要用你的 12 个词让一台设备加入。请创建新代码来关闭它。</string>
     <string name="storage_restore_no_room_app">此设备没有空间存放此导出。请腾出一些空间后重试。</string>
     <string name="storage_restore_no_words">创建此导出时你还没有 12 个词，因此它们无法打开它。只有其中列出的设备可以。</string>
     <string name="storage_restore_none_left">我没有其他设备了。这些设备将失去访问权限。</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">此应用无法显示此更改的全部内容，因此你无法在这里同意。请更新应用。</string>
     <string name="team_change_other">此应用无法显示的更改</string>
     <string name="team_change_recovery">使用恢复密钥</string>
+    <string name="team_change_recovery_code">批准恢复码</string>
+    <string name="team_change_recovery_code_body">有了此恢复码，此人可以让自己的下一台设备加入。只有当此人亲自告诉你是其本人请求了此恢复码时，才签名。</string>
+    <string name="team_change_recovery_code_compromised">其他人可能持有此人的旧恢复码。</string>
+    <string name="team_change_recovery_code_first">此人还没有恢复码。</string>
+    <string name="team_change_recovery_code_replaces">它会取代此人现在的恢复码，现在的恢复码将停止工作。</string>
     <string name="team_change_recovery_wait">这是用恢复密钥签名的，因此无论有多少管理员签名，最早也要三天后才会生效。在此之前，管理员可以阻止它。</string>
     <string name="team_change_recovery_wait_owner">此更改由所有者的恢复码签名，因此三天后无需其他签名即可生效。在此之前，只有所有者或此人的另一台设备可以将其停止。</string>
     <string name="team_change_role">角色</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">移除测试</string>
     <string name="team_rules_test_unknown">此设备无法运行一项测试：%1$s</string>
     <string name="team_rules_tests">每次保存前运行的测试：%1$s</string>
+    <string name="team_rules_tests_fail">策略中有一项测试未通过，因此无法保存任何内容。请先更改该测试或规则。</string>
     <string name="team_rules_unknown">此设备无法判断</string>
+    <string name="team_rules_unlock">每个人都可以用解锁自己电脑的方式，批准该电脑上的智能体所请求的内容。</string>
+    <string name="team_rules_unlock_ask_off">此后，解锁电脑不再批准任何请求，包括尚未处理的请求。这些请求会继续保留，供此人的其他设备处理。</string>
+    <string name="team_rules_unlock_ask_on">此后，每个人都可以用解锁自己电脑的方式批准。这只对其看到的那一个请求有效。</string>
+    <string name="team_rules_unlock_note">这是指 Windows Hello、Touch ID 或电脑的密码，每次只用于一个请求。关闭时，必须由此人的另一台设备批准。</string>
+    <string name="team_rules_unlock_on_except">有些规则指定了自己的验证方式，这些方式不接受解锁。此开关不会更改这些规则。</string>
+    <string name="team_rules_unlock_some">有些规则仍接受解锁电脑的方式。此开关不会更改这些规则。</string>
     <string name="team_rules_unsaved">未保存的更改：%1$s</string>
     <string name="team_rules_via">仅可经由</string>
     <string name="team_rules_warn_admins">不再有管理员可以访问：%1$s</string>
@@ -6834,6 +6867,9 @@
     </plurals>
     <plurals name="split_rule_count">
         <item quantity="other">%1$d 条分流规则</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="other">不带 %1$d 个文件夹继续</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="other">%1$s 已离线 · %2$d 项更改正在等待同步</item>

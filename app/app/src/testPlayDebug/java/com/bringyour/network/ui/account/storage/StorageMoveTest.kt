@@ -262,7 +262,11 @@ class StorageMoveTest : ScreenshotTest() {
     @Test
     fun theDevicesLockIsAskedFirst() {
         val answers = mutableListOf<CompletableDeferred<Boolean>>()
-        val confirmed = ConfirmedMove(actions, CoroutineScope(Dispatchers.Unconfined)) { CompletableDeferred<Boolean>().also { answers += it }.await() }
+        var folders = -1
+        val confirmed = ConfirmedMove(actions, CoroutineScope(Dispatchers.Unconfined)) { _, count ->
+            folders = count
+            CompletableDeferred<Boolean>().also { answers += it }.await()
+        }
         for ((act, call) in listOf<Pair<() -> Unit, String>>(
             { confirmed.start(OFFER, "") } to "start 7 ''",
             { confirmed.start(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepAsk), "") } to "start 7 ''",
@@ -279,6 +283,11 @@ class StorageMoveTest : ScreenshotTest() {
             assertEquals(listOf(call), calls)
             calls.clear()
         }
+        assertEquals(0, folders)
+        // the prompt says how much the second yes gives up
+        confirmed.goOnWithout(OFFER.copy(left = listOf(MoveLeft("a"), MoveLeft("b", keyless = true))))
+        assertEquals(2, folders)
+        answers.last().complete(false)
         // a move between two places of the person's own, and what a running one asks, take no more than the press
         answers.clear()
         confirmed.start(OFFER.copy(stepId = Sdk.SidecarStorageMoveStepNew), "nas")

@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">محفظه‌های امن می‌سازد و از آن‌ها استفاده می‌کند.</string>
     <string name="go_app_area_evs">فایل‌ها را در EVS می‌خواند و می‌نویسد.</string>
     <string name="go_app_area_fetch">صفحه‌های وب را باز می‌کند.</string>
+    <string name="go_app_area_internet">به اینترنت وصل می‌شود.</string>
+    <string name="go_app_area_listen">اتصال‌های دستگاه‌های شبکهٔ شما را می‌پذیرد.</string>
     <string name="go_app_area_mail">ایمیل می‌فرستد.</string>
     <string name="go_app_area_models">از مدل‌های هوش مصنوعی می‌پرسد.</string>
+    <string name="go_app_area_net">به رایانه‌های دیگر وصل می‌شود و اتصال می‌پذیرد.</string>
     <string name="go_app_area_other">از «%1$s» استفاده می‌کند که این برنامه نمی‌شناسد.</string>
     <string name="go_app_area_record">سابقهٔ کارهای انجام‌شده را می‌خواند.</string>
     <string name="go_app_area_search">در وب جستجو می‌کند.</string>
     <string name="go_app_area_tls">نشانی‌های وب منتشر می‌کند.</string>
+    <string name="go_app_ask_connect">%1$s می‌خواهد به %2$s وصل شود.</string>
     <string name="go_app_ask_folder_read">%1$s می‌خواهد پوشهٔ %2$s را بخواند.</string>
     <string name="go_app_ask_folder_write">%1$s می‌خواهد پوشهٔ %2$s را بخواند و در آن بنویسد.</string>
+    <string name="go_app_ask_listen">%1$s می‌خواهد با نام %2$s اتصال بپذیرد.</string>
     <string name="go_app_ask_mail">%1$s می‌خواهد به %2$s ایمیل بفرستد.</string>
     <string name="go_app_ask_thing">%1$s می‌خواهد از %2$s استفاده کند.</string>
     <string name="go_app_asks_offline">وقتی %1$s روشن باشد می‌توانید پاسخ دهید.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">فعال</string>
     <string name="other_device_lost">دستگاه گم شده است</string>
     <string name="other_device_lost_effect">دستگاه دیگر دادهٔ تازه‌ای دریافت نمی‌کند و نمی‌تواند از طرف شما کاری انجام دهد. آنچه قبلاً دریافت کرده است باقی می‌ماند.</string>
+    <string name="other_device_moving">فضای ذخیره‌سازی شما هنوز در حال انتقال از %1$s است. آنچه هنوز نرسیده فقط آنجاست، پس این دستگاه را اکنون نمی‌توان حذف کرد.</string>
     <string name="other_device_no_key_here">تأیید حضور لازم است و این دستگاه کلیدی برای آن ندارد. از دستگاه دیگری استفاده کنید.</string>
     <string name="other_device_not_sure">مطمئن نیستید؟ آخرین روزی را انتخاب کنید که مطمئنید همراهتان بود. کارهایی که پس از آن انجام داده دیگر به حساب نمی‌آید.</string>
     <string name="other_device_park">توقف تا زمان تأیید</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">بدون فعال کردن این کد بیرون می‌روید؟</string>
     <string name="recovery_code_leave_words">این کلمه‌ها کار نخواهند کرد.</string>
     <string name="recovery_code_length">کد بازیابی ۱۲ کلمه دارد.</string>
-    <string name="recovery_code_needs_admin">مدیر دیگری باید این کد را تأیید کند. تا آن زمان فعال نیست.</string>
     <string name="recovery_code_not_active">این کد فعال نیست. کد تازه‌ای بسازید.</string>
     <string name="recovery_code_not_yours">این کد بازیابی فعال شما نیست.</string>
     <string name="recovery_code_old_stays">کد قبلی شما فعال می‌ماند.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">با یک دستگاه دوم بلافاصله دوباره دسترسی پیدا می‌کنید. فقط با کلمه‌ها سه روز طول می‌کشد.</string>
     <string name="recovery_code_too_many">تلاش‌ها بیش از حد بود. ساعت %1$s دوباره امتحان کنید.</string>
     <string name="recovery_code_use">استفاده از کد بازیابی</string>
+    <string name="recovery_code_waits">ابتدا یک مالک یا مدیر باید کد شما را تأیید کند. تا آن زمان فعال نیست.</string>
+    <string name="recovery_code_waits_replace">اگر کد تازه‌ای بسازید، کدی که در انتظار است هرگز فعال نمی‌شود.</string>
     <string name="recovery_code_word">کلمهٔ شمارهٔ %1$d در فهرست نیست. املای آن را بررسی کنید.</string>
     <string name="recovery_code_wrong">این کد بازیابی کلیدهای این دستگاه نیست.</string>
     <string name="redeem">اعمال</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">ابتدا %1$s باید به این دستگاه اجازه دهد بخشی از فایل‌های شما را منتقل کند.</string>
     <string name="storage_move_blocked_room">ابتدا %1$s روی این دستگاه خالی کنید. انتقال برای مدت کوتاهی به این فضا نیاز دارد.</string>
     <string name="storage_move_blocked_update">ابتدا URnetwork را روی %1$s به‌روزرسانی کنید.</string>
+    <string name="storage_move_closed">تغییرات %1$s تا آن زمان منتظر می‌ماند. می‌توانید این پوشه را بخوانید.</string>
+    <string name="storage_move_depositing">تا وقتی دوباره متصلشان نکرده‌اید، این‌ها نمی‌توانند چیزی به پوشه‌های این دستگاه تحویل دهند: %1$s</string>
     <string name="storage_move_device_progress">%1$s از %2$s</string>
     <string name="storage_move_device_waits">وقتی آنجا موافقت کنید شروع می‌شود</string>
     <string name="storage_move_device_waits_payment">پس از پرداخت شروع می‌شود</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">آخرین خبر از آن: %1$s</string>
     <string name="storage_move_kept">بخشی از آن خوانده یا مقایسه نشد و روی این دستگاه می‌ماند (%1$s).</string>
     <string name="storage_move_kept_until">همه‌چیز سر جایش می‌ماند تا در مقصد بررسی شود.</string>
+    <string name="storage_move_left_ask">بدون این پوشه‌ها هم ادامه می‌دهید؟</string>
+    <string name="storage_move_left_body">پوشه‌های خودتان برای ۷ روز به زباله‌دان می‌روند. اگر هنوز می‌توانید %1$s را روشن کنید، به‌جای این کار همان را انجام دهید تا انتقال خودش ادامه پیدا کند.</string>
+    <string name="storage_move_left_broken">کامل نرسیده یا مال کس دیگری است</string>
+    <string name="storage_move_left_keyless">فقط %1$s می‌تواند آن را بخواند</string>
+    <string name="storage_move_left_title">این پوشه‌های %1$s را نمی‌توان نگه داشت</string>
     <string name="storage_move_listed_first">اول آنچه منتقل می‌شود فهرست می‌شود. اگر چیزی نیاز به بررسی داشته باشد، پیش از انتقال از شما پرسیده می‌شود.</string>
     <string name="storage_move_lost_body">انتقال در نیمهٔ راه متوقف شد و %1$s از %2$s پاسخ نداده است. فقط اگر گم شده یا دیگر استفاده نخواهد شد ادامه دهید. این دستگاه از شبکهٔ شما حذف می‌شود.</string>
     <string name="storage_move_lost_changes">تغییرات پس از %1$s هم ممکن است از دست رفته باشند: افراد یا دستگاه‌هایی که افزوده یا حذف کرده‌اید، و تنظیمات. دستگاه‌های دیگر شما آنچه را دیده‌اند برمی‌گردانند، پس تا پایان کار آن‌ها را روشن نگه دارید. سپس فهرست دستگاه‌ها و افراد خود را بررسی کنید.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">URnetwork را روی %1$s باز کنید و تا انتقال کامل فضای ذخیره‌سازی باز نگه دارید.</string>
     <string name="storage_move_pause">مکث</string>
     <string name="storage_move_pause_session">مکث</string>
+    <string name="storage_move_readers">بر پایهٔ قوانین شبکهٔ شما، وقتی پوشه‌های این دستگاه به آنجا برسند، این‌ها می‌توانند آن پوشه‌ها را بخوانند: %1$s</string>
     <string name="storage_move_readmit">عامل‌ها و سرورهایی که فقط فضای ذخیره‌سازی قبلی می‌پذیرفت باید دوباره پذیرفته شوند.</string>
     <string name="storage_move_reconnect">پس از آن این‌ها را دوباره متصل کنید: %1$s</string>
     <string name="storage_move_removed_body">شما %1$s را روی این دستگاه حذف کرده‌اید، اما هنوز در فهرست شبکهٔ شماست. از شبکهٔ شما هم خارج شود؟</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">انتقال به URnetwork</string>
     <string name="storage_move_together">در حال یکی کردن نشست‌ها، عامل‌ها و ایمیل شما</string>
     <string name="storage_move_trash">این‌ها هنوز در زباله‌دان این دستگاه هستند و پس از رفتن دستگاه به فضای ذخیره‌سازی جدید قابل بازیابی نیستند: %1$s. آنچه را می‌خواهید نگه دارید همین حالا بازیابی کنید.</string>
+    <string name="storage_move_turn_on_body">هر یک از این دستگاه‌ها شاید کلید پوشه‌هایی از %1$s را داشته باشد. هر کدام را چند دقیقه روشن کنید یا آن‌هایی را که برنمی‌گردند حذف کنید. سپس دوباره امتحان کنید.</string>
+    <string name="storage_move_turn_on_first">ابتدا این‌ها را چند دقیقه روشن کنید یا آن‌هایی را که برنمی‌گردند حذف کنید.</string>
+    <string name="storage_move_turn_on_phone">URnetwork را روی آن باز کنید</string>
+    <string name="storage_move_turn_on_title">ابتدا این‌ها را روشن کنید</string>
     <string name="storage_move_unpaid">تنظیمات و فهرست دستگاه‌های شما اکنون نزد URnetwork هستند. ایمیل، نشست‌ها و فایل‌های شما تا وقتی هزینهٔ Team را پرداخت نکنید روی این دستگاه می‌مانند. همه‌چیز مثل قبل کار می‌کند.</string>
     <string name="storage_move_unpaid_action">ادامه به پرداخت</string>
     <string name="storage_move_unpaid_there">تنظیمات و فهرست دستگاه‌های شما اکنون نزد URnetwork هستند. ایمیل، نشست‌ها و فایل‌های شما تا وقتی هزینهٔ Team را پرداخت نکنید روی %1$s می‌مانند. همه‌چیز مثل قبل کار می‌کند.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">در انتظار Wi-Fi تا دادهٔ تلفن همراهتان مصرف نشود. مانده برای ارسال: %1$s.</string>
     <string name="storage_move_where">به کجا</string>
     <string name="storage_move_which">کدام انتقال</string>
+    <string name="storage_move_whole_arrival">هنگام انتقال این پوشه‌ها می‌توانید آن‌ها را بخوانید و تغییراتشان منتظر می‌ماند تا همه‌چیز برسد: %1$s</string>
     <string name="storage_moving">فضای ذخیره‌سازی شما در حال انتقال است. کمی بعد دوباره امتحان کنید.</string>
     <string name="storage_moving_waits">فضای ذخیره‌سازی شما هنوز در حال انتقال است. وقتی %1$s آنلاین باشد، ادامه می‌یابد.</string>
     <string name="storage_moving_waits_unnamed">فضای ذخیره‌سازی شما هنوز در حال انتقال است. وقتی دستگاهی که آن را نگه می‌دارد آنلاین باشد، ادامه می‌یابد.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">تا آن زمان VPN و حساب شما مثل همیشه کار می‌کنند. Burner، Bot و فضای ذخیره‌سازی پس از وارد کردن دوبارهٔ 12 واژه‌تان باز می‌شوند.</string>
     <string name="storage_restore_members_app">این برون‌بری اعضای دیگری هم دارد. از یکی از آن‌ها بخواهید برنامه را باز کند و این دستگاه را بپذیرد.</string>
     <string name="storage_restore_needs_you">بازیابی از برون‌بری منتظر شماست.</string>
+    <string name="storage_restore_new_code">فضای ذخیره‌سازی شما برگشت و یک گام مانده است. در این برون‌بری درخواست بازی برای راه دادن یک دستگاه با 12 واژهٔ شما هست. برای بستن آن، کد تازه‌ای بسازید.</string>
     <string name="storage_restore_no_room_app">این دستگاه برای این برون‌بری جا ندارد. کمی جا باز کنید و دوباره تلاش کنید.</string>
     <string name="storage_restore_no_words">هنگام ساختن این برون‌بری هنوز 12 واژه نداشتید، پس نمی‌توانند بازش کنند. فقط دستگاهی که در آن است می‌تواند.</string>
     <string name="storage_restore_none_left">دستگاه دیگری برایم نمانده است. این دستگاه‌ها دسترسی‌شان را از دست می‌دهند.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">این برنامه نمی‌تواند همهٔ این تغییر را نشان دهد، پس اینجا نمی‌توانید با آن موافقت کنید. برنامه را به‌روزرسانی کنید.</string>
     <string name="team_change_other">تغییری که این برنامه نمی‌تواند نشان دهد</string>
     <string name="team_change_recovery">با کلید بازیابی</string>
+    <string name="team_change_recovery_code">تأیید یک کد بازیابی</string>
+    <string name="team_change_recovery_code_body">این شخص با این کد می‌تواند دستگاه بعدی خود را راه دهد. فقط اگر خودش به شما گفته که آن را درخواست کرده است، امضا کنید.</string>
+    <string name="team_change_recovery_code_compromised">شاید کد قبلی این شخص دست کس دیگری باشد.</string>
+    <string name="team_change_recovery_code_first">این شخص هنوز کد بازیابی ندارد.</string>
+    <string name="team_change_recovery_code_replaces">جای کدی را می‌گیرد که این شخص اکنون دارد و آن کد از کار می‌افتد.</string>
     <string name="team_change_recovery_wait">با کلید بازیابی امضا شده است، پس هر چند مدیر هم که امضا کنند، زودتر از سه روز پس از آن اجرا نمی‌شود. تا آن زمان یک مدیر می‌تواند جلوی آن را بگیرد.</string>
     <string name="team_change_recovery_wait_owner">با کد بازیابی یک مالک امضا شده است، پس سه روز بعد بدون امضای دیگری اجرا می‌شود. تا آن زمان فقط یک مالک یا دستگاه دیگری از همین شخص می‌تواند جلوی آن را بگیرد.</string>
     <string name="team_change_role">نقش</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">حذف آزمون</string>
     <string name="team_rules_test_unknown">این دستگاه نمی‌تواند یک آزمون را اجرا کند: %1$s</string>
     <string name="team_rules_tests">آزمون‌هایی که پیش از هر ذخیره اجرا می‌شوند: %1$s</string>
+    <string name="team_rules_tests_fail">یک آزمون در سیاست ناموفق است، پس هیچ چیز را نمی‌توان ذخیره کرد. ابتدا آزمون یا قانون را تغییر دهید.</string>
     <string name="team_rules_unknown">این دستگاه نمی‌تواند تشخیص دهد</string>
+    <string name="team_rules_unlock">افراد می‌توانند آنچه را عاملی روی رایانهٔ خودشان درخواست می‌کند با باز کردن قفل همان رایانه تأیید کنند.</string>
+    <string name="team_rules_unlock_ask_off">در این حالت باز کردن قفل رایانه هیچ چیز را تأیید نمی‌کند، حتی درخواست‌های باز را. آن‌ها برای دستگاه‌های دیگر آن شخص باز می‌مانند.</string>
+    <string name="team_rules_unlock_ask_on">در این حالت افراد می‌توانند با باز کردن قفل رایانهٔ خود تأیید کنند. این فقط برای همان یک درخواستی است که می‌بینند.</string>
+    <string name="team_rules_unlock_note">این یعنی Windows Hello، Touch ID یا گذرواژهٔ رایانه، هر بار برای یک درخواست. وقتی خاموش است، دستگاه دیگری از آن شخص باید تأیید کند.</string>
+    <string name="team_rules_unlock_on_except">بعضی قوانین روش‌های اثبات هویت خودشان را نام می‌برند و آن‌ها باز کردن قفل را نمی‌پذیرند. این کلید آن قوانین را تغییر نمی‌دهد.</string>
+    <string name="team_rules_unlock_some">بعضی قوانین هنوز باز کردن قفل رایانه را می‌پذیرند. این کلید آن‌ها را تغییر نمی‌دهد.</string>
     <string name="team_rules_unsaved">تغییرات ذخیره‌نشده: %1$s</string>
     <string name="team_rules_via">فقط از طریق</string>
     <string name="team_rules_warn_admins">دیگر هیچ مدیری به این‌ها دسترسی ندارد: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d قانون تونل تفکیکی</item>
         <item quantity="other">%1$d قانون تونل تفکیکی</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">ادامه بدون %1$d پوشه</item>
+        <item quantity="other">ادامه بدون %1$d پوشه</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s آفلاین است، %2$d تغییر در انتظار</item>

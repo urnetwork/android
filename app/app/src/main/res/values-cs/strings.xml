@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">Vytváří a používá enklávy.</string>
     <string name="go_app_area_evs">Čte a zapisuje soubory v EVS.</string>
     <string name="go_app_area_fetch">Otevírá webové stránky.</string>
+    <string name="go_app_area_internet">Připojuje se k internetu.</string>
+    <string name="go_app_area_listen">Přijímá připojení od zařízení vaší sítě.</string>
     <string name="go_app_area_mail">Odesílá poštu.</string>
     <string name="go_app_area_models">Ptá se modelů AI.</string>
+    <string name="go_app_area_net">Připojuje se k jiným počítačům a přijímá připojení.</string>
     <string name="go_app_area_other">Používá „%1$s“, což tato aplikace nezná.</string>
     <string name="go_app_area_record">Čte záznam o tom, co se udělalo.</string>
     <string name="go_app_area_search">Hledá na webu.</string>
     <string name="go_app_area_tls">Zveřejňuje webové adresy.</string>
+    <string name="go_app_ask_connect">%1$s se chce připojit k %2$s.</string>
     <string name="go_app_ask_folder_read">%1$s chce číst složku %2$s.</string>
     <string name="go_app_ask_folder_write">%1$s chce číst a měnit složku %2$s.</string>
+    <string name="go_app_ask_listen">%1$s chce přijímat připojení jako %2$s.</string>
     <string name="go_app_ask_mail">%1$s chce poslat e-mail na %2$s.</string>
     <string name="go_app_ask_thing">%1$s chce použít %2$s.</string>
     <string name="go_app_asks_offline">Odpovědět můžete, až bude %1$s zapnuté.</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">Aktivní</string>
     <string name="other_device_lost">Zařízení je ztracené</string>
     <string name="other_device_lost_effect">Zařízení již nic nového neobdrží a nemůže jednat vaším jménem. Již stažená data mu zůstanou.</string>
+    <string name="other_device_moving">Vaše úložiště se ze zařízení %1$s ještě přesouvá. Co ještě nedorazilo, je jen tam, proto zařízení teď nejde odebrat.</string>
     <string name="other_device_no_key_here">Je třeba ověřit přítomnost, ale toto zařízení k tomu nemá klíč. Použijte jiné.</string>
     <string name="other_device_not_sure">Nejste si jisti? Vyberte poslední den, kdy jste ho určitě měli. Co udělalo potom, už se nepočítá.</string>
     <string name="other_device_park">Pozastaveno do potvrzení</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">Odejít bez aktivace tohoto kódu?</string>
     <string name="recovery_code_leave_words">Tato slova nebudou fungovat.</string>
     <string name="recovery_code_length">Kód pro obnovu má 12 slov.</string>
-    <string name="recovery_code_needs_admin">Tento kód musí schválit jiný správce. Do té doby není aktivní.</string>
     <string name="recovery_code_not_active">Tento kód není aktivní. Vytvořte nový.</string>
     <string name="recovery_code_not_yours">Toto není váš aktivní kód pro obnovu.</string>
     <string name="recovery_code_old_stays">Váš starý kód zůstává aktivní.</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">S druhým zařízením se dostanete zpět hned. Jen se slovy to trvá tři dny.</string>
     <string name="recovery_code_too_many">Příliš mnoho pokusů. Zkuste to znovu v %1$s.</string>
     <string name="recovery_code_use">Použít kód pro obnovu</string>
+    <string name="recovery_code_waits">Váš kód musí nejdřív schválit vlastník nebo správce. Do té doby není aktivní.</string>
+    <string name="recovery_code_waits_replace">Když vytvoříte nový kód, ten, který čeká, se nikdy nestane aktivním.</string>
     <string name="recovery_code_word">Slovo číslo %1$d není na seznamu. Zkontrolujte, jak je napsané.</string>
     <string name="recovery_code_wrong">Toto není kód pro obnovu klíčů tohoto zařízení.</string>
     <string name="redeem">Uplatnit</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">Zařízení %1$s musí nejdřív tomuto zařízení povolit přesun některých vašich souborů.</string>
     <string name="storage_move_blocked_room">Nejdřív na tomto zařízení uvolněte %1$s. Přesun to místo potřebuje jen na krátkou dobu.</string>
     <string name="storage_move_blocked_update">Nejdřív aktualizujte URnetwork na zařízení %1$s.</string>
+    <string name="storage_move_closed">Změny ve složce %1$s do té doby čekají. Číst ji můžete.</string>
+    <string name="storage_move_depositing">Dokud je znovu nepřipojíte, nemohou do složek tohoto zařízení nic doručovat: %1$s</string>
     <string name="storage_move_device_progress">%1$s z %2$s</string>
     <string name="storage_move_device_waits">Začne, až tam dáte souhlas</string>
     <string name="storage_move_device_waits_payment">Začne, až zaplatíte</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">Naposledy se ozvalo: %1$s</string>
     <string name="storage_move_kept">Část se nepodařilo přečíst nebo porovnat a zůstává na tomto zařízení (%1$s).</string>
     <string name="storage_move_kept_until">Vše zůstane na místě, dokud se neověří v cíli.</string>
+    <string name="storage_move_left_ask">Pokračovat i bez těchto složek?</string>
+    <string name="storage_move_left_body">Vaše vlastní složky půjdou na 7 dní do koše. Pokud ještě můžete zařízení %1$s zapnout, udělejte raději to a přesun bude sám pokračovat.</string>
+    <string name="storage_move_left_broken">Nedorazila celá, nebo patří někomu jinému</string>
+    <string name="storage_move_left_keyless">Přečíst ji může jen zařízení %1$s</string>
+    <string name="storage_move_left_title">Tyto složky ze zařízení %1$s nejde zachovat</string>
     <string name="storage_move_listed_first">Nejdřív se vypíše, co se přesune. Pokud bude něco potřeba posoudit, zeptáme se před přesunem.</string>
     <string name="storage_move_lost_body">Přesun se zastavil v půlce a zařízení %1$s neodpovídá od %2$s. Pokračujte, jen pokud je ztracené nebo už se nebude používat. Bude odebráno z vaší sítě.</string>
     <string name="storage_move_lost_changes">Mohou chybět i změny provedené po %1$s: lidé nebo zařízení, které jste přidali nebo odebrali, a nastavení. Vaše ostatní zařízení vrátí to, co viděla, proto je nechte zapnutá, dokud to nebude hotové. Potom zkontrolujte svůj seznam zařízení a lidí.</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">Otevřete URnetwork na zařízení %1$s a nechte ho otevřené, dokud se vaše úložiště nepřesune.</string>
     <string name="storage_move_pause">Pozastavit</string>
     <string name="storage_move_pause_session">Pozastavit</string>
+    <string name="storage_move_readers">Podle pravidel vaší sítě budou složky tohoto zařízení moci číst, jakmile tam složky budou: %1$s</string>
     <string name="storage_move_readmit">Agenty a servery, které pouštělo jen staré úložiště, je třeba znovu povolit.</string>
     <string name="storage_move_reconnect">Potom znovu připojte: %1$s</string>
     <string name="storage_move_removed_body">Na tomto zařízení jste %1$s odebrali, ale v seznamu vaší sítě stále je. Má opustit i vaši síť?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">Přesunout k URnetwork</string>
     <string name="storage_move_together">Spojují se vaše relace, agenti a pošta</string>
     <string name="storage_move_trash">Toto je na tomto zařízení ještě v koši a po přechodu to nepůjde obnovit: %1$s. Obnovte teď to, co si chcete nechat.</string>
+    <string name="storage_move_turn_on_body">Každé z těchto zařízení může mít klíč ke složkám ze zařízení %1$s. Každé na pár minut zapněte, nebo odeberte ta, která se už nevrátí. Potom to zkuste znovu.</string>
+    <string name="storage_move_turn_on_first">Nejdřív tato zařízení na pár minut zapněte, nebo odeberte ta, která se už nevrátí.</string>
+    <string name="storage_move_turn_on_phone">Otevřete na něm URnetwork</string>
+    <string name="storage_move_turn_on_title">Nejdřív zapněte tato zařízení</string>
     <string name="storage_move_unpaid">Vaše nastavení a seznam zařízení jsou teď u URnetwork. Vaše pošta, relace a soubory zůstanou na tomto zařízení, dokud za Team nezaplatíte. Vše funguje jako dřív.</string>
     <string name="storage_move_unpaid_action">Pokračovat k platbě</string>
     <string name="storage_move_unpaid_there">Vaše nastavení a seznam zařízení jsou teď u URnetwork. Vaše pošta, relace a soubory zůstanou na zařízení %1$s, dokud za Team nezaplatíte. Vše funguje jako dřív.</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Čeká se na Wi-Fi, aby se nepoužívala vaše mobilní data. Zbývá odeslat: %1$s.</string>
     <string name="storage_move_where">Kam</string>
     <string name="storage_move_which">Který přesun</string>
+    <string name="storage_move_whole_arrival">Během přesunu můžete tyto složky číst a změny v nich počkají, až dorazí všechno: %1$s</string>
     <string name="storage_moving">Vaše úložiště se právě přesouvá. Zkuste to za chvíli znovu.</string>
     <string name="storage_moving_waits">Vaše úložiště se stále přesouvá. Přesun bude pokračovat, až bude zařízení %1$s online.</string>
     <string name="storage_moving_waits_unnamed">Vaše úložiště se stále přesouvá. Přesun bude pokračovat, až bude online zařízení, na kterém je uložené.</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">Do té doby VPN a váš účet fungují jako vždy. Burner, Bot a Úložiště se otevřou, až svých 12 slov zadáte znovu.</string>
     <string name="storage_restore_members_app">V tomto exportu jsou další členové. Požádejte některého z nich, ať otevře aplikaci a schválí toto zařízení.</string>
     <string name="storage_restore_needs_you">Obnovení z exportu na vás čeká.</string>
+    <string name="storage_restore_new_code">Vaše úložiště je zpět a zbývá jeden krok. Tento export obsahuje otevřenou žádost o vpuštění zařízení pomocí vašich 12 slov. Vytvořte nový kód, aby se uzavřela.</string>
     <string name="storage_restore_no_room_app">Na tomto zařízení není pro tento export místo. Uvolněte místo a zkuste to znovu.</string>
     <string name="storage_restore_no_words">Když tento export vznikl, ještě jste neměli svých 12 slov, takže ho neotevřou. Dokáže to jen zařízení, které v něm je.</string>
     <string name="storage_restore_none_left">Žádné jiné zařízení už nemám. Tato zařízení ztratí přístup.</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">Tato aplikace nedokáže zobrazit celou změnu, proto s ní tady nemůžete souhlasit. Aktualizujte aplikaci.</string>
     <string name="team_change_other">Změna, kterou tato aplikace nedokáže zobrazit</string>
     <string name="team_change_recovery">Obnovovacím klíčem</string>
+    <string name="team_change_recovery_code">Schválit kód pro obnovu</string>
+    <string name="team_change_recovery_code_body">S tímto kódem může tato osoba vpustit své další zařízení. Podepište jen tehdy, když vám sama řekla, že o něj požádala.</string>
+    <string name="team_change_recovery_code_compromised">Starý kód této osoby může mít někdo jiný.</string>
+    <string name="team_change_recovery_code_first">Tato osoba ještě nemá kód pro obnovu.</string>
+    <string name="team_change_recovery_code_replaces">Nahrazuje kód, který tato osoba má teď. Ten přestane fungovat.</string>
     <string name="team_change_recovery_wait">Podepsáno obnovovacím klíčem, proto změna začne platit nejdříve za tři dny od podpisu, ať podepíše kolik správců chce. Do té doby ji může správce zastavit.</string>
     <string name="team_change_recovery_wait_owner">Podepsáno kódem pro obnovu vlastníka, proto začne platit za tři dny bez dalšího podpisu. Do té doby to může zastavit jen vlastník nebo jiné zařízení této osoby.</string>
     <string name="team_change_role">Role</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">Odebrat test</string>
     <string name="team_rules_test_unknown">Toto zařízení nemůže spustit test: %1$s</string>
     <string name="team_rules_tests">Testy, které běží před každým uložením: %1$s</string>
+    <string name="team_rules_tests_fail">Test v zásadách selhal, proto nejde nic uložit. Nejdřív změňte test nebo pravidlo.</string>
     <string name="team_rules_unknown">Toto zařízení to nedokáže určit</string>
+    <string name="team_rules_unlock">Lidé mohou schvalovat to, o co žádá agent na jejich vlastním počítači, odemknutím tohoto počítače.</string>
+    <string name="team_rules_unlock_ask_off">Odemknutí počítače pak neschválí nic, ani otevřené žádosti. Ty zůstanou otevřené pro ostatní zařízení dané osoby.</string>
+    <string name="team_rules_unlock_ask_on">Lidé pak mohou schvalovat odemknutím svého počítače. Platí to jen pro tu jednu žádost, kterou vidí.</string>
+    <string name="team_rules_unlock_note">Jde o Windows Hello, Touch ID nebo heslo počítače, vždy pro jednu žádost. Když je to vypnuté, musí schválit jiné zařízení dané osoby.</string>
+    <string name="team_rules_unlock_on_except">Některá pravidla určují vlastní způsoby ověření a ty odemknutí neuznávají. Přepínač tato pravidla nemění.</string>
+    <string name="team_rules_unlock_some">Některá pravidla odemknutí počítače stále uznávají. Přepínač je nemění.</string>
     <string name="team_rules_unsaved">Neuložené změny: %1$s</string>
     <string name="team_rules_via">Jen přes</string>
     <string name="team_rules_warn_admins">Žádný správce už nemá přístup k: %1$s</string>
@@ -7119,6 +7152,12 @@
         <item quantity="few">%1$d pravidla rozdělení</item>
         <item quantity="many">%1$d pravidla rozdělení</item>
         <item quantity="other">%1$d pravidel rozdělení</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">Pokračovat bez %1$d složky</item>
+        <item quantity="few">Pokračovat bez %1$d složek</item>
+        <item quantity="many">Pokračovat bez %1$d složky</item>
+        <item quantity="other">Pokračovat bez %1$d složek</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s je offline · %2$d změna čeká</item>

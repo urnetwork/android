@@ -96,8 +96,8 @@ internal interface StorageMoveActions {
 internal class ConfirmedMove(
     private val page: StorageMoveActions,
     private val scope: CoroutineScope,
-    // asks under this title
-    private val confirm: suspend (titleId: Int) -> Boolean,
+    // asks under this title, or how many folders the yes gives up, 0 for none
+    private val confirm: suspend (titleId: Int, folderCount: Int) -> Boolean,
 ) : StorageMoveActions by page {
     private var asking: Job? = null
 
@@ -106,11 +106,11 @@ internal class ConfirmedMove(
         else -> page.start(move, placeKey)
     }
 
-    override fun goOnWithout(move: Move) = confirmed(R.string.storage_move_lost_go_on) { page.goOnWithout(move) }
+    override fun goOnWithout(move: Move) = confirmed(R.string.storage_move_lost_go_on, move.left.size) { page.goOnWithout(move) }
 
-    private fun confirmed(titleId: Int, act: () -> Unit) {
+    private fun confirmed(titleId: Int, folderCount: Int = 0, act: () -> Unit) {
         if (asking?.isActive == true) return
-        asking = scope.launch { if (confirm(titleId)) act() }
+        asking = scope.launch { if (confirm(titleId, folderCount)) act() }
     }
 }
 
@@ -199,7 +199,12 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
                 page.controller?.dismissNotice()
             }
         }
-        ConfirmedMove(acts, scope) { titleId -> BittensorDeviceAuthenticator.authenticate(context, context.getString(titleId)) }
+        ConfirmedMove(acts, scope) { titleId, folderCount ->
+            BittensorDeviceAuthenticator.authenticate(
+                context,
+                if (folderCount == 0) context.getString(titleId) else context.resources.getQuantityString(R.plurals.storage_move_left_prompt, folderCount, folderCount),
+            )
+        }
     }
     StorageMoveFrame(ui, host, actions, onBack, links)
 }

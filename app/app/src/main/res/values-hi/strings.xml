@@ -3210,14 +3210,19 @@
     <string name="go_app_area_enclaves">एन्क्लेव बनाता और इस्तेमाल करता है।</string>
     <string name="go_app_area_evs">EVS में फ़ाइलें पढ़ता और लिखता है।</string>
     <string name="go_app_area_fetch">वेब पेज खोलता है।</string>
+    <string name="go_app_area_internet">इंटरनेट से कनेक्ट करता है।</string>
+    <string name="go_app_area_listen">आपके नेटवर्क के डिवाइस से आने वाले कनेक्शन स्वीकार करता है।</string>
     <string name="go_app_area_mail">मेल भेजता है।</string>
     <string name="go_app_area_models">AI मॉडल से पूछता है।</string>
+    <string name="go_app_area_net">दूसरे कंप्यूटरों से कनेक्ट करता है और कनेक्शन स्वीकार करता है।</string>
     <string name="go_app_area_other">“%1$s” का इस्तेमाल करता है, जिसे यह ऐप नहीं जानता।</string>
     <string name="go_app_area_record">जो किया गया उसका रिकॉर्ड पढ़ता है।</string>
     <string name="go_app_area_search">वेब पर खोजता है।</string>
     <string name="go_app_area_tls">वेब पते प्रकाशित करता है।</string>
+    <string name="go_app_ask_connect">%1$s %2$s से कनेक्ट करना चाहता है।</string>
     <string name="go_app_ask_folder_read">%1$s फ़ोल्डर %2$s को पढ़ना चाहता है।</string>
     <string name="go_app_ask_folder_write">%1$s फ़ोल्डर %2$s को पढ़ना और उसमें लिखना चाहता है।</string>
+    <string name="go_app_ask_listen">%1$s %2$s नाम से कनेक्शन स्वीकार करना चाहता है।</string>
     <string name="go_app_ask_mail">%1$s %2$s को मेल भेजना चाहता है।</string>
     <string name="go_app_ask_thing">%1$s %2$s का इस्तेमाल करना चाहता है।</string>
     <string name="go_app_asks_offline">%1$s चालू होने पर आप जवाब दे सकते हैं।</string>
@@ -3843,6 +3848,7 @@
     <string name="other_device_live">सक्रिय</string>
     <string name="other_device_lost">यह खो गया है</string>
     <string name="other_device_lost_effect">डिवाइस को कुछ नया नहीं मिलेगा और वह आपकी ओर से कोई काम नहीं कर सकेगा। पहले से डाउनलोड किया गया डेटा उसके पास रहेगा।</string>
+    <string name="other_device_moving">आपका स्टोरेज अब भी %1$s से ले जाया जा रहा है। जो अभी नहीं पहुँचा है, वह सिर्फ़ वहीं है, इसलिए इस डिवाइस को अभी हटाया नहीं जा सकता।</string>
     <string name="other_device_no_key_here">मौजूदगी की पुष्टि चाहिए और इस डिवाइस में उसकी कुंजी नहीं है। दूसरा डिवाइस इस्तेमाल करें।</string>
     <string name="other_device_not_sure">पक्का याद नहीं? वह आख़िरी दिन चुनें जब यह पक्के तौर पर आपके पास था। उसके बाद इसने जो किया वह अब नहीं गिना जाएगा।</string>
     <string name="other_device_park">पुष्टि तक रोका गया</string>
@@ -4598,7 +4604,6 @@
     <string name="recovery_code_leave">इस कोड को चालू किए बिना छोड़ें?</string>
     <string name="recovery_code_leave_words">ये शब्द काम नहीं करेंगे।</string>
     <string name="recovery_code_length">रिकवरी कोड में 12 शब्द होते हैं।</string>
-    <string name="recovery_code_needs_admin">किसी दूसरे व्यवस्थापक को इस कोड को मंज़ूरी देनी होगी। तब तक यह चालू नहीं है।</string>
     <string name="recovery_code_not_active">यह कोड चालू नहीं है। नया कोड बनाएँ।</string>
     <string name="recovery_code_not_yours">यह आपका सक्रिय रिकवरी कोड नहीं है।</string>
     <string name="recovery_code_old_stays">आपका पुराना कोड चालू रहता है।</string>
@@ -4606,6 +4611,8 @@
     <string name="recovery_code_three_days">दूसरे डिवाइस से आपको तुरंत फिर से एक्सेस मिल जाता है। सिर्फ़ शब्दों से इसमें तीन दिन लगते हैं।</string>
     <string name="recovery_code_too_many">बहुत ज़्यादा कोशिशें हो गईं। %1$s बजे फिर से कोशिश करें।</string>
     <string name="recovery_code_use">अपना रिकवरी कोड इस्तेमाल करें</string>
+    <string name="recovery_code_waits">पहले किसी मालिक या व्यवस्थापक को आपके कोड को मंज़ूरी देनी होगी। तब तक यह चालू नहीं है।</string>
+    <string name="recovery_code_waits_replace">अगर आप नया कोड बनाते हैं, तो जो कोड इंतज़ार में है वह कभी चालू नहीं होगा।</string>
     <string name="recovery_code_word">शब्द %1$d सूची में नहीं है। उसकी वर्तनी देखें।</string>
     <string name="recovery_code_wrong">यह इस डिवाइस की कुंजियों का रिकवरी कोड नहीं है।</string>
     <string name="redeem">रिडीम करें</string>
@@ -5228,6 +5235,8 @@
     <string name="storage_move_blocked_repo_admin">पहले %1$s को इस डिवाइस को आपकी कुछ फ़ाइलें ले जाने की अनुमति देनी होगी।</string>
     <string name="storage_move_blocked_room">पहले इस डिवाइस पर %1$s खाली करें। ले जाने के लिए थोड़ी देर इस जगह की ज़रूरत होती है।</string>
     <string name="storage_move_blocked_update">पहले %1$s पर URnetwork अपडेट करें।</string>
+    <string name="storage_move_closed">%1$s में बदलाव तब तक रुके रहेंगे। आप इस फ़ोल्डर को पढ़ सकते हैं।</string>
+    <string name="storage_move_depositing">जब तक आप इन्हें फिर से कनेक्ट नहीं करते, ये इस डिवाइस के फ़ोल्डर में कुछ भी नहीं पहुँचा सकते: %1$s</string>
     <string name="storage_move_device_progress">%2$s में से %1$s</string>
     <string name="storage_move_device_waits">वहाँ आपकी सहमति के बाद शुरू होगा</string>
     <string name="storage_move_device_waits_payment">भुगतान के बाद शुरू होगा</string>
@@ -5244,6 +5253,11 @@
     <string name="storage_move_heard">उससे आखिरी संपर्क: %1$s</string>
     <string name="storage_move_kept">इसका कुछ हिस्सा पढ़ा या मिलाया नहीं जा सका और इस डिवाइस पर रहेगा (%1$s)।</string>
     <string name="storage_move_kept_until">गंतव्य पर जाँच होने तक सब कुछ अपनी जगह रहता है।</string>
+    <string name="storage_move_left_ask">इन फ़ोल्डर के बिना भी जारी रखें?</string>
+    <string name="storage_move_left_body">आपके अपने फ़ोल्डर 7 दिनों के लिए ट्रैश में जाते हैं। अगर आप अब भी %1$s को चालू कर सकते हैं, तो इसके बजाय वही करें, और ले जाना अपने-आप आगे बढ़ेगा।</string>
+    <string name="storage_move_left_broken">यह पूरा नहीं पहुँचा, या यह किसी और का है</string>
+    <string name="storage_move_left_keyless">इसे सिर्फ़ %1$s पढ़ सकता है</string>
+    <string name="storage_move_left_title">%1$s के ये फ़ोल्डर रखे नहीं जा सकते</string>
     <string name="storage_move_listed_first">पहले सूची बनती है कि क्या जाएगा। अगर कुछ देखना ज़रूरी हो, तो कुछ भी ले जाने से पहले आपसे पूछा जाता है।</string>
     <string name="storage_move_lost_body">ले जाना बीच में रुक गया, और %1$s ने %2$s से जवाब नहीं दिया है। तभी जारी रखें जब वह खो गया हो या फिर कभी इस्तेमाल न होना हो। उसे आपके नेटवर्क से हटा दिया जाएगा।</string>
     <string name="storage_move_lost_changes">%1$s के बाद किए गए बदलाव भी छूट सकते हैं: जो लोग या डिवाइस आपने जोड़े या हटाए, और सेटिंग। आपके बाकी डिवाइस वह वापस लाते हैं जो उन्होंने देखा है, इसलिए पूरा होने तक उन्हें चालू रखें। इसके बाद डिवाइस और लोगों की अपनी सूची जाँचें।</string>
@@ -5282,6 +5296,7 @@
     <string name="storage_move_open_there">%1$s पर URnetwork खोलें और आपका स्टोरेज पूरा ले जाए जाने तक उसे खुला रखें।</string>
     <string name="storage_move_pause">रोकें</string>
     <string name="storage_move_pause_session">इसे रोकें</string>
+    <string name="storage_move_readers">आपके नेटवर्क के नियमों के अनुसार, इस डिवाइस के फ़ोल्डर वहाँ पहुँचने के बाद ये उन्हें पढ़ सकते हैं: %1$s</string>
     <string name="storage_move_readmit">जिन एजेंटों और सर्वरों को सिर्फ़ पुराने स्टोरेज ने मंज़ूरी दी थी, उन्हें फिर से मंज़ूरी चाहिए।</string>
     <string name="storage_move_reconnect">इसके बाद इन्हें फिर से कनेक्ट करें: %1$s</string>
     <string name="storage_move_removed_body">आपने इस डिवाइस पर %1$s को हटाया था, लेकिन वह अब भी आपके नेटवर्क की सूची में है। क्या उसे आपके नेटवर्क से भी निकलना चाहिए?</string>
@@ -5303,6 +5318,10 @@
     <string name="storage_move_to_urnetwork">URnetwork पर ले जाएँ</string>
     <string name="storage_move_together">आपके सत्र, एजेंट और मेल एक साथ लाए जा रहे हैं</string>
     <string name="storage_move_trash">ये अब भी इस डिवाइस के ट्रैश में हैं और डिवाइस के नए स्टोरेज पर जाने के बाद वापस नहीं लाए जा सकते: %1$s। जो रखना चाहते हैं, उसे अभी वापस लाएँ।</string>
+    <string name="storage_move_turn_on_body">हो सकता है कि इनमें से हर डिवाइस के पास %1$s के फ़ोल्डर की कुंजी हो। हर एक को कुछ मिनट के लिए चालू करें, या जो वापस नहीं आएँगे उन्हें हटाएँ। फिर दोबारा कोशिश करें।</string>
+    <string name="storage_move_turn_on_first">पहले इन्हें कुछ मिनट के लिए चालू करें, या जो वापस नहीं आएँगे उन्हें हटाएँ।</string>
+    <string name="storage_move_turn_on_phone">उस पर URnetwork खोलें</string>
+    <string name="storage_move_turn_on_title">पहले इन्हें चालू करें</string>
     <string name="storage_move_unpaid">आपकी सेटिंग और डिवाइस की सूची अब URnetwork के पास हैं। जब तक आप Team का भुगतान नहीं करते, आपके मेल, सत्र और फ़ाइलें इस डिवाइस पर रहेंगी। सब कुछ पहले की तरह काम करता है।</string>
     <string name="storage_move_unpaid_action">भुगतान पर जाएँ</string>
     <string name="storage_move_unpaid_there">आपकी सेटिंग और डिवाइस की सूची अब URnetwork के पास हैं। जब तक आप Team का भुगतान नहीं करते, आपके मेल, सत्र और फ़ाइलें %1$s पर रहेंगी। सब कुछ पहले की तरह काम करता है।</string>
@@ -5320,6 +5339,7 @@
     <string name="storage_move_wait_unmetered">Wi-Fi का इंतज़ार है, ताकि आपका मोबाइल डेटा खर्च न हो। भेजना बाकी: %1$s।</string>
     <string name="storage_move_where">कहाँ</string>
     <string name="storage_move_which">कौन सा</string>
+    <string name="storage_move_whole_arrival">जब तक ये ले जाए जा रहे हैं, आप इन्हें पढ़ सकते हैं, और इनमें बदलाव तब तक रुके रहेंगे जब तक सब कुछ पहुँच न जाए: %1$s</string>
     <string name="storage_moving">आपका स्टोरेज अभी दूसरी जगह ले जाया जा रहा है। थोड़ी देर में फिर से कोशिश करें।</string>
     <string name="storage_moving_waits">आपका स्टोरेज अभी भी दूसरी जगह ले जाया जा रहा है। %1$s के ऑनलाइन होने पर यह जारी रहेगा।</string>
     <string name="storage_moving_waits_unnamed">आपका स्टोरेज अभी भी दूसरी जगह ले जाया जा रहा है। जिस डिवाइस पर वह रखा है, उसके ऑनलाइन होने पर यह जारी रहेगा।</string>
@@ -5384,6 +5404,7 @@
     <string name="storage_restore_meanwhile">तब तक VPN और आपका खाता हमेशा की तरह चलते हैं। Burner, Bot और स्टोरेज तब खुलेंगे, जब आप अपने 12 शब्द फिर से डाल देंगे।</string>
     <string name="storage_restore_members_app">इस एक्सपोर्ट में दूसरे सदस्य भी हैं। उनमें से किसी से ऐप खोलकर इस डिवाइस को मंज़ूरी देने को कहें।</string>
     <string name="storage_restore_needs_you">एक्सपोर्ट से वापस लाने में आपका इंतज़ार है।</string>
+    <string name="storage_restore_new_code">आपका स्टोरेज वापस आ गया, और एक कदम बाकी है। इस एक्सपोर्ट में आपके 12 शब्दों से किसी डिवाइस को अंदर आने देने का एक खुला अनुरोध है। उसे बंद करने के लिए नया कोड बनाएँ।</string>
     <string name="storage_restore_no_room_app">इस डिवाइस पर इस एक्सपोर्ट के लिए जगह नहीं है। कुछ जगह खाली करें और फिर से कोशिश करें।</string>
     <string name="storage_restore_no_words">जब यह एक्सपोर्ट बना, तब आपके पास 12 शब्द नहीं थे, इसलिए वे इसे नहीं खोल सकते। सिर्फ़ इसमें मौजूद कोई डिवाइस खोल सकता है।</string>
     <string name="storage_restore_none_left">मेरे पास कोई दूसरा डिवाइस नहीं बचा। इनकी पहुँच ख़त्म हो जाएगी।</string>
@@ -5608,6 +5629,11 @@
     <string name="team_change_not_shown">यह ऐप इस पूरे बदलाव को नहीं दिखा सकता, इसलिए आप यहाँ इससे सहमत नहीं हो सकते। ऐप अपडेट करें।</string>
     <string name="team_change_other">ऐसा बदलाव जिसे यह ऐप नहीं दिखा सकता</string>
     <string name="team_change_recovery">रिकवरी कुंजी से</string>
+    <string name="team_change_recovery_code">रिकवरी कोड को मंज़ूरी देना</string>
+    <string name="team_change_recovery_code_body">इस कोड से यह व्यक्ति अपने अगले डिवाइस को अंदर आने दे सकता है। हस्ताक्षर तभी करें जब उस व्यक्ति ने खुद आपको बताया हो कि यह कोड उसी ने माँगा है।</string>
+    <string name="team_change_recovery_code_compromised">हो सकता है कि इस व्यक्ति का पुराना कोड किसी और के पास हो।</string>
+    <string name="team_change_recovery_code_first">इस व्यक्ति के पास अभी कोई रिकवरी कोड नहीं है।</string>
+    <string name="team_change_recovery_code_replaces">यह उस कोड की जगह लेता है जो इस व्यक्ति के पास अभी है, और वह कोड काम करना बंद कर देगा।</string>
     <string name="team_change_recovery_wait">इस पर रिकवरी कुंजी से हस्ताक्षर हुए हैं, इसलिए चाहे जितने व्यवस्थापक हस्ताक्षर करें, यह कम से कम तीन दिन बाद ही लागू होगा। तब तक कोई व्यवस्थापक इसे रोक सकता है।</string>
     <string name="team_change_recovery_wait_owner">इस पर किसी मालिक के रिकवरी कोड से हस्ताक्षर हुए हैं, इसलिए यह तीन दिन बाद बिना किसी और हस्ताक्षर के लागू हो जाता है। तब तक केवल कोई मालिक या इसी व्यक्ति का कोई दूसरा डिवाइस इसे रोक सकता है।</string>
     <string name="team_change_role">भूमिका</string>
@@ -5969,7 +5995,14 @@
     <string name="team_rules_test_remove">जाँच हटाएँ</string>
     <string name="team_rules_test_unknown">यह डिवाइस एक जाँच नहीं चला सकता: %1$s</string>
     <string name="team_rules_tests">हर बार सहेजने से पहले चलने वाली जाँचें: %1$s</string>
+    <string name="team_rules_tests_fail">नीति की एक जाँच विफल हो रही है, इसलिए कुछ भी सहेजा नहीं जा सकता। पहले जाँच या नियम बदलें।</string>
     <string name="team_rules_unknown">यह डिवाइस नहीं बता सकता</string>
+    <string name="team_rules_unlock">लोगों के अपने कंप्यूटर पर कोई एजेंट जो माँगता है, उसे वे उसी कंप्यूटर को अनलॉक करके मंज़ूरी दे सकते हैं।</string>
+    <string name="team_rules_unlock_ask_off">तब कंप्यूटर को अनलॉक करने से किसी भी चीज़ को मंज़ूरी नहीं मिलती, खुले अनुरोधों को भी नहीं। वे उस व्यक्ति के दूसरे डिवाइस के लिए खुले रहते हैं।</string>
+    <string name="team_rules_unlock_ask_on">तब लोग अपने कंप्यूटर को अनलॉक करके मंज़ूरी दे सकते हैं। यह सिर्फ़ उस एक अनुरोध के लिए मान्य है जो उन्हें दिख रहा है।</string>
+    <string name="team_rules_unlock_note">यह Windows Hello, Touch ID या कंप्यूटर का पासवर्ड है, एक बार में एक अनुरोध के लिए। जब यह बंद हो, तो उस व्यक्ति के किसी दूसरे डिवाइस को मंज़ूरी देनी होगी।</string>
+    <string name="team_rules_unlock_on_except">कुछ नियम अपने अलग प्रमाण बताते हैं, और वे अनलॉक करना काफ़ी नहीं मानते। यह स्विच उन नियमों को नहीं बदलता।</string>
+    <string name="team_rules_unlock_some">कुछ नियम अब भी कंप्यूटर को अनलॉक करना स्वीकार करते हैं। यह स्विच उन्हें नहीं बदलता।</string>
     <string name="team_rules_unsaved">न सहेजे गए बदलाव: %1$s</string>
     <string name="team_rules_via">केवल इनके ज़रिए</string>
     <string name="team_rules_warn_admins">अब कोई व्यवस्थापक इन तक नहीं पहुँच सकता: %1$s</string>
@@ -6929,6 +6962,10 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d स्प्लिट नियम</item>
         <item quantity="other">%1$d स्प्लिट नियम</item>
+    </plurals>
+    <plurals name="storage_move_left_prompt">
+        <item quantity="one">%1$d फ़ोल्डर के बिना जारी रखें</item>
+        <item quantity="other">%1$d फ़ोल्डर के बिना जारी रखें</item>
     </plurals>
     <plurals name="storage_sync_offline_waiting">
         <item quantity="one">%1$s ऑफ़लाइन है · %2$d बदलाव इंतज़ार में है</item>
