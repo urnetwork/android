@@ -76,6 +76,7 @@ import com.bringyour.network.ui.bot.run.BotThreadDiffLine
 import com.bringyour.network.ui.bot.run.BotThreadLine
 import com.bringyour.network.ui.bot.run.BotThreadLinks
 import com.bringyour.network.ui.bot.run.BotThreadMail
+import com.bringyour.network.ui.bot.run.BotThreadNotAdded
 import com.bringyour.network.ui.bot.run.BotThreadOpen
 import com.bringyour.network.ui.bot.run.BotThreadPart
 import com.bringyour.network.ui.bot.run.BotThreadPlan
@@ -334,6 +335,14 @@ class BotRunScreenshotTest : ScreenshotTest() {
         )
         page("bot-run-needs-compact", thread = thread.copy(window = KitWindow(rows, KitNewest.Last), texts = mapOf("5" to KitText("human input: use a device with a secure dialog"))))
         compose.onNodeWithText("human input", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun eventsThatNoCalendarTook() {
+        val events = BotThreadNotAdded(4, listOf("Dentist", "Rent is due", "Flight home"))
+        val row = BotThreadRow("1", 1, Sdk.SidecarThreadTool, part = BotThreadTool("calendar_add", "4 events", Sdk.SidecarThreadToolDone, notAdded = events))
+        page("bot-run-events-not-added-compact", thread = thread.copy(window = KitWindow(listOf(row), KitNewest.Last), texts = emptyMap()))
     }
 
     @Test

@@ -52,6 +52,7 @@ internal class BotRunDestinations(
     val build: ((path: String) -> Unit)? = null,
     // what the models wait for since a device was removed
     val settingsToConfirm: () -> Unit = {},
+    val calendars: (() -> Unit)? = null,
 )
 
 /**
@@ -80,6 +81,7 @@ internal fun BotRunScreen(
     val links = remember(destinations, session?.runId, answerFiles) {
         object : BotThreadLinks {
             override val files = answerFiles
+            override val calendars = destinations.calendars
             override fun link(url: String) = context.openWeb(url)
             override fun output(rowKey: String) = viewModel.calls.readOutput(rowKey, 0)
             override fun leftOpen(itemKey: String) = destinations.leftOpenItem(session?.runId.orEmpty(), session?.agentId.orEmpty(), itemKey)

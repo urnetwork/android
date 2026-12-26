@@ -93,6 +93,8 @@ internal interface BotThreadLinks {
     fun call(callId: String): (() -> Unit)? = null
     // the model's sheet, for another try with a stronger one
     fun model() = Unit
+    // the calendars' page, null where this device can't open it
+    val calendars: (() -> Unit)? get() = null
     // the other device that a joined session runs on, "" for one that runs here
     val device: String get() = ""
     // the files that an answer names, null where no file can be read here
@@ -253,6 +255,7 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
                 RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.command)
             }
         }
+        tool.notAdded?.let { NotAdded(it, links.calendars) }
         // a search shows what it found only with who saw it: its provider and tier, or from an older core the words the person accepted
         if (tool.search != null && (tool.search.providerName.isNotEmpty() || disclosure != null)) SearchResults(tool.search, disclosure, links)
         if (open && tool.canReadOutput && 0 < tool.omittedLineCount) {
@@ -266,6 +269,25 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
 private fun MailRead(mail: BotThreadMail) {
     if (mail.address.isNotEmpty()) Text(pageAddress("ur://mail/" + mail.address), style = KitType.command, color = TextMuted)
     kitFacts(pageName(mail.sender), pageName(mail.subject))?.let { Text(it, style = KitType.command, color = TextPrimary) }
+}
+
+/** What a call to add events came to where no linked calendar took them. Whether the person added them since isn't known, so nothing says so. */
+@Composable
+private fun NotAdded(events: BotThreadNotAdded, onCalendars: (() -> Unit)?) {
+    val titles = events.titles.take(PROPOSED_EVENTS)
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
+    ) {
+        Text(stringResource(R.string.calendar_not_added), style = KitType.detail, color = TextPrimary)
+        if (titles.isNotEmpty()) {
+            Text(stringResource(R.string.calendar_not_added_proposed), style = KitType.caption, color = TextMuted)
+            titles.forEach { Text(it, style = KitType.detail.merge(writtenText), color = TextPrimary) }
+            val more = (events.count - titles.size).toInt()
+            if (0 < more) Text(pluralStringResource(R.plurals.bridge_holds_more, more, more), style = KitType.detail, color = TextMuted)
+        }
+    }
+    if (onCalendars != null) KitRow(title = stringResource(R.string.calendar_links_title), end = KitEnd.Go(), onClick = onCalendars)
 }
 
 @Composable
@@ -674,6 +696,7 @@ internal fun foldLines(text: String, count: Int, fromEnd: Boolean): String? {
 }
 
 private const val THINKING_LINES = 3
+private const val PROPOSED_EVENTS = 3
 private const val OUTPUT_LINES = 3
 
 // a quicker call shows no time
