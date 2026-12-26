@@ -415,9 +415,15 @@ private fun RequestRow(request: BotThreadRequest) {
     val answered = if (request.closed) stringResource(R.string.bot_run_request_answered) else null
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         // the harness's own title is English, for a log
-        val title = if (request.purpose == Sdk.SidecarRunPurposeModelFailure) stringResource(R.string.bot_run_model_stopped_unnamed) else request.title
+        val ofSettings = request.purpose == Sdk.SidecarRunPurposeSettings
+        val title = when {
+            ofSettings -> stringResource(R.string.settings_confirm_run_title)
+            request.purpose == Sdk.SidecarRunPurposeModelFailure -> stringResource(R.string.bot_run_model_stopped_unnamed)
+            else -> request.title
+        }
         Text(kitFacts(title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
-        if (request.message.isNotEmpty()) Text(request.message, style = KitType.detail.merge(writtenText), color = TextFaint)
+        // that one's message is a terminal's
+        if (request.message.isNotEmpty() && !ofSettings) Text(request.message, style = KitType.detail.merge(writtenText), color = TextFaint)
         if (request.maybeCharged) Text(stringResource(R.string.bot_run_maybe_charged), style = KitType.detail, color = TextFaint)
     }
 }

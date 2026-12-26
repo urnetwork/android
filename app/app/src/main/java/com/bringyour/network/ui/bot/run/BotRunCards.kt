@@ -46,6 +46,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageWritten
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
+import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmLines
 import com.bringyour.sdk.Sdk
 import java.util.Date
 
@@ -262,6 +263,10 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
         BotRunReview(request, enabled, actions)
         return
     }
+    if (request.purpose == Sdk.SidecarRunPurposeSettings) {
+        BotRunSettings(request, enabled, actions)
+        return
+    }
     val cancel = KitAction(stringResource(R.string.cancel), enabled = request.canCancel && !request.sending) { actions.cancel(request.key) }
     val limit = request.purpose == Sdk.SidecarRunPurposePlanLimit
     val ofKey = request.purpose == Sdk.SidecarRunPurposeProviderKey
@@ -377,6 +382,22 @@ private fun BotRunReview(request: BotRunRequest, enabled: Boolean, actions: BotR
     }
 }
 
+/** The run's models wait until the person confirms what a removed device may have set. Its message is a terminal's, and says nothing that these don't. */
+@Composable
+private fun BotRunSettings(request: BotRunRequest, enabled: Boolean, actions: BotRunRequestActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitAttention(
+            stringResource(R.string.settings_confirm_run_title),
+            actions = request.options.map { option ->
+                KitAction(choiceWords(option), enabled = enabled, agrees = option.choice != Sdk.SidecarRunChoiceStop) { actions.choose(request.key, option.option) }
+            },
+            request = request.settings.toString(),
+            details = { SettingsToConfirmLines(request.settings) },
+        )
+        if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
+    }
+}
+
 /** Why a run stopped at one of the person's own provider keys. */
 @Composable
 private fun keyStopWords(request: BotRunRequest): String = stringResource(
@@ -417,6 +438,7 @@ private fun choiceWords(option: BotRunRequestOption): String = when (option.choi
     Sdk.SidecarRunChoiceAlways -> stringResource(R.string.always)
     Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
+    Sdk.SidecarRunChoiceConfirmSettings -> stringResource(R.string.settings_confirm_do)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
     Sdk.SidecarRunChoiceSendAnyway -> stringResource(R.string.delivery_review_send_anyway)
     else -> pageWritten(option.label)

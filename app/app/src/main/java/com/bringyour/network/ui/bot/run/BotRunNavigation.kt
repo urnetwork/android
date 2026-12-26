@@ -105,6 +105,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     cloudMachine = { key -> navigate(Route.CloudMachines(key)) },
     mail = { messageId -> navigate(BurnerRoute.Message(messageId)) },
     build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
+    settingsToConfirm = { navigate(Route.SettingsToConfirm) },
 )
 
 // where BotModels reads the task it opens on, and leaves the one it was left on

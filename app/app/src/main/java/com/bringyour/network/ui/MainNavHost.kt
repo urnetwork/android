@@ -268,6 +268,9 @@ import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
+import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmPlace
+import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmScreen
+import com.bringyour.network.ui.settings.toconfirm.settingsToConfirmRow
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.models.BundleStore
 import com.bringyour.network.ui.shared.models.ProvideControlMode
@@ -2653,6 +2656,9 @@ fun MainNavContent(
                             null
                         },
                         sidecarSettings = sidecarSettings,
+                        settingsToConfirm = if (sidecarSettings == null) null else {
+                            settingsToConfirmRow(SettingsToConfirmPlace.Settings, onOpen = { navController.navigate(Route.SettingsToConfirm) })
+                        },
                         openTeam = if (sidecarShell) {
                             { networkId ->
                                 navController.navigate(Route.Team) { launchSingleTop = true }
@@ -2738,6 +2744,18 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         ApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.SettingsToConfirm>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        SettingsToConfirmScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

@@ -218,6 +218,8 @@ fun SettingsScreen(
     openRateUrnetwork: (() -> Unit)? = null,
     // the sidecar's pages, in the five-tab shell alone; null leaves them out
     sidecarSettings: SidecarSettingsLinks? = null,
+    // the way to what a removed device left to confirm, null for none
+    settingsToConfirm: (@Composable () -> Unit)? = null,
     // leads to one of the person's Teams, in the five-tab shell alone
     openTeam: ((networkId: String) -> Unit)? = null,
     productUpdatesOpenedByPrompt: Boolean = false,
@@ -574,6 +576,7 @@ fun SettingsScreen(
         },
         openRateUrnetwork = openRateUrnetwork,
         sidecarSettings = sidecarSettings,
+        settingsToConfirm = settingsToConfirm,
     )
 
     if (isPresentingRenameDevice) {
@@ -896,6 +899,8 @@ private fun SettingsScreen(
     openRateUrnetwork: (() -> Unit)? = null,
     // the sidecar's pages, in the five-tab shell alone; null leaves them out
     sidecarSettings: SidecarSettingsLinks? = null,
+    // the way to what a removed device left to confirm, null for none
+    settingsToConfirm: (@Composable () -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1212,6 +1217,10 @@ private fun SettingsScreen(
 
             if (sidecarSettings != null) {
                 Spacer(modifier = Modifier.height(32.dp))
+                settingsToConfirm?.let {
+                    it()
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
                 SidecarSettings(sidecarSettings)
             }
 
