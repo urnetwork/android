@@ -3439,6 +3439,8 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         // what a notice of a wake names
         "approval" -> Route.WaitingApproval(itemId)
         "mail_message" -> BurnerRoute.Message(itemId)
+        // Team, whose row opens the repositories, until this app has their page
+        "team_projects" -> Route.Team
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage

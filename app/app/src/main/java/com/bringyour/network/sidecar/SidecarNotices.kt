@@ -55,6 +55,11 @@ internal class SidecarNotices(private val context: Context) : SidecarNoticeShade
         "sidecar_approvals", R.string.settings_group_approvals, R.string.sidecar_notice_approval,
         QuickConnectActivity.ROUTE_APPROVAL, NotificationCompat.CATEGORY_REMINDER,
     )
+    // asked and answered as approvals are, so it goes by their channel
+    private val answer = Kind(
+        approval.channelId, approval.channelName, R.string.sidecar_notice_answer,
+        QuickConnectActivity.ROUTE_ANSWER, NotificationCompat.CATEGORY_STATUS,
+    )
     private val mail = Kind(
         "sidecar_mail", R.string.sidecar_notice_mail_channel, R.string.sidecar_notice_mail,
         QuickConnectActivity.ROUTE_MAIL, NotificationCompat.CATEGORY_EMAIL,
@@ -85,6 +90,7 @@ internal class SidecarNotices(private val context: Context) : SidecarNoticeShade
     override fun show(notice: SidecarNotice, ownerId: String): Boolean {
         val kind = when (notice.kindId) {
             Sdk.SidecarWakeNoticeApproval -> approval
+            Sdk.SidecarWakeNoticeAnswer -> answer
             Sdk.SidecarWakeNoticeMail -> mail
             else -> return false
         }

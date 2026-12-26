@@ -27,6 +27,7 @@ class SidecarNoticesTest {
     private val notices = SidecarNotices(app)
 
     private val approval = SidecarNotice("approval-1f", Sdk.SidecarWakeNoticeApproval, "01890a5d-ac96-774b-bcce-b302099a8057")
+    private val answer = SidecarNotice("answer-3d", Sdk.SidecarWakeNoticeAnswer, "01890a5d-ac96-774b-bcce-b302099a8058")
     private val mail = SidecarNotice("mail-2e", Sdk.SidecarWakeNoticeMail, "202612/01890a5d-ac96-774b-bcce-b302099a8057")
 
     @Before
@@ -36,6 +37,7 @@ class SidecarNoticesTest {
     fun aNoticeSaysOnlyThatSomethingWaitsAndOpensIt() {
         for ((notice, text, route) in listOf(
             Triple(approval, "An approval waits for you", "approval:01890a5d-ac96-774b-bcce-b302099a8057"),
+            Triple(answer, "Your request was answered", "answer:01890a5d-ac96-774b-bcce-b302099a8058"),
             Triple(mail, "New mail in Burner", "mail:202612/01890a5d-ac96-774b-bcce-b302099a8057"),
         )) {
             assertTrue(notices.show(notice, "alice"))
@@ -53,7 +55,7 @@ class SidecarNoticesTest {
         }
         // the same request again is the same notice
         assertTrue(notices.show(approval, "alice"))
-        assertEquals(2, manager.activeNotifications.size)
+        assertEquals(3, manager.activeNotifications.size)
     }
 
     @Test
