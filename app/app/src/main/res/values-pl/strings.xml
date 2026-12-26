@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Dowolny</string>
     <string name="advanced_carrier_note">Najpierw wymaga danych o operatorze każdego dostawcy.</string>
     <string name="advanced_chip_carrier">Operator: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Postkwantowe wyłączone</string>
     <string name="advanced_chip_providers">Dostawcy: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Tylko domowe</string>
     <string name="advanced_excluded_locations">Wykluczone lokalizacje</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Zbyt wiele błędnych kodów. Zacznij od nowa.</string>
     <string name="email_re_highlight_connection_fixes">Stabilniejsze połączenia. Nowa wersja aplikacji naprawia wiele z rozłączeń i ponownych połączeń, o których ludzie do nas pisali.</string>
     <string name="email_re_highlight_connection_region">Ustawienie Region połączenia dla osób w Chinach kontynentalnych. Wybierz Chiny, a aplikacja znajdzie nasze serwery przez lokalne resolwery, gdy zwykłe są zablokowane.</string>
-    <string name="email_re_highlight_post_quantum">Szyfrowanie postkwantowe jest już w aplikacji. Włącz je w opcjach połączenia na ekranie Połącz, aby zapieczętować sesję między twoim urządzeniem a dostawcą.</string>
+    <string name="email_re_highlight_post_quantum">Szyfrowanie postkwantowe jest w aplikacji domyślnie włączone. Pieczętuje sesję między twoim urządzeniem a dostawcą.</string>
     <string name="email_re_r1_subject">Co się zmieniło od twojego ostatniego połączenia</string>
     <string name="email_re_reason_not_needed">Teraz nie potrzebuję VPN-a</string>
     <string name="email_re_reason_other">Coś innego</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Twoja sieć jest wyświetlana jako Anonimowy, dopóki tego nie włączysz.</string>
     <string name="points_short">%1$s pkt</string>
     <string name="post_quantum_encryption">Szyfrowanie postkwantowe</string>
-    <string name="post_quantum_encryption_fallback_note">Tryb awaryjny włączony (tymczasowo)</string>
     <string name="post_quantum_identity">Klucz tożsamości</string>
     <string name="post_quantum_identity_explanation">Twój klucz tożsamości dostawcy jest przechowywany lokalnie na tym urządzeniu. Jeśli klucz któregoś z węzłów różni się od jego klucza zapisanego lokalnie, oznacza to, że operatorowi sieci nie można ufać.</string>
     <string name="post_quantum_no_exits">%1$s: obecnie brak wyjść postkwantowych</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Od twojego ostatniego połączenia aplikacja na platformie %1$s łączy się niezawodniej.</string>
     <string name="reengage_reminder_connection_region">Wcześniej były problemy z połączeniem? Wypróbuj nowe ustawienie Region połączenia w sekcji Własny DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork jest gotowy, kiedy go potrzebujesz. Jedno dotknięcie i masz połączenie.</string>
-    <string name="reengage_reminder_post_quantum">Szyfrowanie postkwantowe jest gotowe do użycia. Włącz je w opcjach połączenia na ekranie Połącz.</string>
+    <string name="reengage_reminder_post_quantum">Szyfrowanie postkwantowe jest domyślnie włączone. Znajdziesz je w sekcji Zaawansowane w opcjach połączenia na ekranie Połącz.</string>
     <string name="reengage_reminders_channel_name">Przypomnienia</string>
     <string name="reengage_reminders_setting_description">Powiadomienie po 14 i 30 dniach bez połączenia, a potem nic, dopóki znów się nie połączysz.</string>
     <string name="reengage_reminders_setting_title">Przypomnienia o połączeniu</string>

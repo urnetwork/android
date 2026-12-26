@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Yoyote</string>
     <string name="advanced_carrier_note">Inahitaji kwanza data ya kampuni ya simu ya kila mtoa huduma.</string>
     <string name="advanced_chip_carrier">Kampuni ya simu: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Baada ya kwantamu imezimwa</string>
     <string name="advanced_chip_providers">Watoa huduma %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Makazi pekee</string>
     <string name="advanced_excluded_locations">Maeneo yaliyoondolewa</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Misimbo mingi mno isiyo sahihi. Anza upya.</string>
     <string name="email_re_highlight_connection_fixes">Miunganisho thabiti zaidi. Toleo jipya la programu linarekebisha mengi ya matatizo ya kukatika na kuunganisha upya ambayo watu walituandikia.</string>
     <string name="email_re_highlight_connection_region">Mpangilio wa “Eneo la muunganisho” kwa watu walioko China bara. Chagua China, na programu itapata seva zetu kupitia visuluhishi vya ndani pale vile vya kawaida vinapozuiwa.</string>
-    <string name="email_re_highlight_post_quantum">“Usimbaji fiche wa baada ya kwantamu” upo kwenye programu. Uwashe katika chaguo za kuunganisha kwenye skrini ya “Unganisha” ili kikao chako kifungwe kwa muhuri kati ya kifaa chako na mtoa huduma.</string>
+    <string name="email_re_highlight_post_quantum">“Usimbaji fiche wa baada ya kwantamu” umewashwa kwa chaguo-msingi kwenye programu. Hufunga kikao chako kwa muhuri kati ya kifaa chako na mtoa huduma.</string>
     <string name="email_re_r1_subject">Kilichobadilika tangu muunganisho wako wa mwisho</string>
     <string name="email_re_reason_not_needed">Sihitaji VPN kwa sasa</string>
     <string name="email_re_reason_other">Kitu kingine</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Mtandao wako unaonekana kama Bila jina hadi uwashe hii.</string>
     <string name="points_short">Pointi %1$s</string>
     <string name="post_quantum_encryption">Usimbaji fiche wa baada ya kwantamu</string>
-    <string name="post_quantum_encryption_fallback_note">Mbadala umewashwa (kwa muda)</string>
     <string name="post_quantum_identity">Ufunguo wa utambulisho</string>
     <string name="post_quantum_identity_explanation">Ufunguo wako wa utambulisho wa mtoa huduma huhifadhiwa ndani ya kifaa hiki. Ikiwa ufunguo wa mshirika yeyote unaonekana tofauti na ufunguo wake uliohifadhiwa ndani ya kifaa, inamaanisha mwendeshaji wa mtandao hawezi kuaminiwa.</string>
     <string name="post_quantum_no_exits">Hakuna njia za kutoka za baada ya kwantamu katika %1$s kwa sasa</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Tangu ulipounganisha mara ya mwisho, miunganisho kwenye %1$s imekuwa ya kuaminika zaidi.</string>
     <string name="reengage_reminder_connection_region">Ulikuwa na shida ya kuunganisha awali? Jaribu mpangilio mpya wa “Eneo la muunganisho” katika “DNS maalum”.</string>
     <string name="reengage_reminder_neutral">URnetwork iko tayari unapoihitaji. Mguso mmoja unakuunganisha.</string>
-    <string name="reengage_reminder_post_quantum">“Usimbaji fiche wa baada ya kwantamu” uko tayari kutumika. Uwashe katika chaguo za kuunganisha kwenye skrini ya “Unganisha”.</string>
+    <string name="reengage_reminder_post_quantum">“Usimbaji fiche wa baada ya kwantamu” umewashwa kwa chaguo-msingi. Utaupata chini ya “Za kina” katika chaguo za kuunganisha kwenye skrini ya “Unganisha”.</string>
     <string name="reengage_reminders_channel_name">Vikumbusho</string>
     <string name="reengage_reminders_setting_description">Arifa baada ya siku 14 na 30 bila kuunganisha, kisha hakuna kitu hadi uunganishe tena.</string>
     <string name="reengage_reminders_setting_title">Vikumbusho vya kuunganisha</string>

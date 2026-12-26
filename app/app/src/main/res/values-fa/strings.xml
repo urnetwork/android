@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">هر کدام</string>
     <string name="advanced_carrier_note">ابتدا به داده‌های اپراتور هر ارائه‌دهنده نیاز دارد.</string>
     <string name="advanced_chip_carrier">اپراتور: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">پساکوانتومی خاموش</string>
     <string name="advanced_chip_providers">%1$d–%2$d ارائه‌دهنده</string>
     <string name="advanced_chip_residential_only">فقط خانگی</string>
     <string name="advanced_excluded_locations">مکان‌های مستثناشده</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">تعداد کدهای اشتباه بیش از حد مجاز است. از نو شروع کنید.</string>
     <string name="email_re_highlight_connection_fixes">اتصال‌های پایدارتر. نسخهٔ جدید برنامه بسیاری از قطعی‌ها و اتصال‌های دوباره‌ای را که افراد درباره‌شان به ما نوشته بودند برطرف می‌کند.</string>
     <string name="email_re_highlight_connection_region">تنظیم «منطقهٔ اتصال» برای کسانی که در سرزمین اصلی چین هستند. «چین» را انتخاب کنید تا برنامه، وقتی سرورهای DNS معمول مسدود هستند، سرورهای ما را از طریق سرورهای DNS محلی پیدا کند.</string>
-    <string name="email_re_highlight_post_quantum">«رمزنگاری پساکوانتومی» به برنامه اضافه شده است. آن را در گزینه‌های اتصال در صفحهٔ «اتصال» روشن کنید تا نشست شما بین دستگاهتان و ارائه‌دهنده مهروموم شود.</string>
+    <string name="email_re_highlight_post_quantum">«رمزنگاری پساکوانتومی» در برنامه به‌طور پیش‌فرض روشن است و نشست شما را بین دستگاهتان و ارائه‌دهنده مهروموم می‌کند.</string>
     <string name="email_re_r1_subject">آنچه از آخرین اتصال شما تغییر کرده</string>
     <string name="email_re_reason_not_needed">فعلاً به VPN نیاز ندارم</string>
     <string name="email_re_reason_other">چیز دیگری</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">تا زمانی که این گزینه را روشن نکنید، شبکهٔ شما با عنوان «ناشناس» نمایش داده می‌شود.</string>
     <string name="points_short">%1$s امتیاز</string>
     <string name="post_quantum_encryption">رمزنگاری پساکوانتومی</string>
-    <string name="post_quantum_encryption_fallback_note">حالت جایگزین فعال است (موقت)</string>
     <string name="post_quantum_identity">کلید هویت</string>
     <string name="post_quantum_identity_explanation">کلید هویت ارائه‌دهندهٔ شما به‌صورت محلی روی این دستگاه ذخیره می‌شود. اگر کلید هر یک از همتاها با کلیدی که به‌صورت محلی برایش ذخیره شده متفاوت به نظر برسد، یعنی نمی‌توان به اپراتور شبکه اعتماد کرد.</string>
     <string name="post_quantum_no_exits">در حال حاضر هیچ خروجی پساکوانتومی در %1$s وجود ندارد</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">از آخرین اتصال شما، اتصال‌ها در %1$s پایدارتر شده‌اند.</string>
     <string name="reengage_reminder_connection_region">قبلاً در اتصال مشکل داشتید؟ تنظیم جدید «منطقهٔ اتصال» را در «DNS سفارشی» امتحان کنید.</string>
     <string name="reengage_reminder_neutral">URnetwork هر وقت لازمش داشته باشید آماده است. با یک ضربه وصل می‌شوید.</string>
-    <string name="reengage_reminder_post_quantum">«رمزنگاری پساکوانتومی» آمادهٔ استفاده است. آن را در گزینه‌های اتصال در صفحهٔ «اتصال» روشن کنید.</string>
+    <string name="reengage_reminder_post_quantum">«رمزنگاری پساکوانتومی» به‌طور پیش‌فرض روشن است. آن را در بخش «پیشرفته» در گزینه‌های اتصال در صفحهٔ «اتصال» پیدا می‌کنید.</string>
     <string name="reengage_reminders_channel_name">یادآورها</string>
     <string name="reengage_reminders_setting_description">یک اعلان پس از ۱۴ و ۳۰ روز بدون اتصال، و بعد هیچ، تا وقتی دوباره وصل شوید.</string>
     <string name="reengage_reminders_setting_title">یادآورهای اتصال</string>

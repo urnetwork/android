@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Tümü</string>
     <string name="advanced_carrier_note">Önce her sağlayıcının operatör verisi gerekir.</string>
     <string name="advanced_chip_carrier">Operatör: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Kuantum sonrası kapalı</string>
     <string name="advanced_chip_providers">%1$d–%2$d sağlayıcı</string>
     <string name="advanced_chip_residential_only">Yalnızca ev bağlantıları</string>
     <string name="advanced_excluded_locations">Hariç tutulan konumlar</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Çok fazla yanlış kod girildi. Yeniden başlayın.</string>
     <string name="email_re_highlight_connection_fixes">Daha kararlı bağlantılar. Uygulamanın yeni sürümü, kullanıcıların bize yazdığı bağlantı kopmalarının ve yeniden bağlanmaların birçoğunu düzeltiyor.</string>
     <string name="email_re_highlight_connection_region">Çin anakarasındaki kullanıcılar için “Bağlantı bölgesi” ayarı. Çin\'i seçin; olağan çözümleyiciler engellendiğinde uygulama sunucularımızı yerel çözümleyiciler üzerinden bulur.</string>
-    <string name="email_re_highlight_post_quantum">Kuantum Sonrası Şifreleme artık uygulamada. Oturumunuzu cihazınız ile sağlayıcı arasında mühürlemek için bu özelliği “Bağlan” ekranındaki bağlantı seçeneklerinden açın.</string>
+    <string name="email_re_highlight_post_quantum">Kuantum Sonrası Şifreleme uygulamada varsayılan olarak açıktır. Oturumunuzu cihazınız ile sağlayıcı arasında mühürler.</string>
     <string name="email_re_r1_subject">Son bağlantınızdan beri neler değişti</string>
     <string name="email_re_reason_not_needed">Şu anda VPN\'e ihtiyacım yok</string>
     <string name="email_re_reason_other">Başka bir şey</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Bunu açana kadar ağınız Anonim olarak görünür.</string>
     <string name="points_short">%1$s puan</string>
     <string name="post_quantum_encryption">Kuantum Sonrası Şifreleme</string>
-    <string name="post_quantum_encryption_fallback_note">Yedek mod etkin (geçici)</string>
     <string name="post_quantum_identity">Kimlik anahtarı</string>
     <string name="post_quantum_identity_explanation">Sağlayıcı kimlik anahtarınız bu cihazda yerel olarak saklanır. Herhangi bir eşin anahtarı, yerel olarak saklanan anahtarından farklı görünürse bu, ağ operatörüne güvenilemeyeceği anlamına gelir.</string>
     <string name="post_quantum_no_exits">%1$s için şu anda kuantum sonrası çıkış noktası yok</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Son bağlandığınızdan beri %1$s üzerindeki bağlantılar daha güvenilir hale geldi.</string>
     <string name="reengage_reminder_connection_region">Daha önce bağlanmakta sorun mu yaşadınız? Özel DNS bölümündeki yeni Bağlantı bölgesi ayarını deneyin.</string>
     <string name="reengage_reminder_neutral">URnetwork ihtiyacınız olduğunda hazır. Tek dokunuşla bağlanırsınız.</string>
-    <string name="reengage_reminder_post_quantum">Kuantum Sonrası Şifreleme kullanıma hazır. “Bağlan” ekranındaki bağlantı seçeneklerinden açın.</string>
+    <string name="reengage_reminder_post_quantum">Kuantum Sonrası Şifreleme varsayılan olarak açıktır. “Bağlan” ekranındaki bağlantı seçeneklerinde “Gelişmiş” altında bulabilirsiniz.</string>
     <string name="reengage_reminders_channel_name">Hatırlatıcılar</string>
     <string name="reengage_reminders_setting_description">14 ve 30 gün bağlanmadığınızda bir bildirim, sonra tekrar bağlanana kadar başka bir şey yok.</string>
     <string name="reengage_reminders_setting_title">Bağlantı hatırlatıcıları</string>

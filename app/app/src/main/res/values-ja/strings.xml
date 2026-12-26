@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">指定なし</string>
     <string name="advanced_carrier_note">先に各プロバイダーのキャリア情報が必要です。</string>
     <string name="advanced_chip_carrier">キャリア: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">ポスト量子オフ</string>
     <string name="advanced_chip_providers">%1$d〜%2$d プロバイダー</string>
     <string name="advanced_chip_residential_only">住宅用のみ</string>
     <string name="advanced_excluded_locations">除外する場所</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">誤ったコードが多すぎます。最初からやり直してください。</string>
     <string name="email_re_highlight_connection_fixes">接続がより安定しました。アプリの新しいバージョンでは、皆さんからご連絡いただいた切断や再接続の問題の多くを修正しています。</string>
     <string name="email_re_highlight_connection_region">中国本土にいる方のための「接続地域」設定。「中国」を選ぶと、通常のリゾルバーがブロックされているときに、アプリが現地のリゾルバーを通じて私たちのサーバーを見つけます。</string>
-    <string name="email_re_highlight_post_quantum">アプリで「ポスト量子暗号」が使えるようになりました。「接続」画面の接続オプションでオンにすると、お使いのデバイスとプロバイダーの間でセッションが密封されます。</string>
+    <string name="email_re_highlight_post_quantum">アプリでは「ポスト量子暗号」が既定でオンです。お使いのデバイスとプロバイダーの間でセッションを密封します。</string>
     <string name="email_re_r1_subject">前回の接続から変わったこと</string>
     <string name="email_re_reason_not_needed">今は VPN が必要ない</string>
     <string name="email_re_reason_other">その他</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">オンにするまで、あなたのネットワークは匿名として表示されます。</string>
     <string name="points_short">%1$s pt</string>
     <string name="post_quantum_encryption">ポスト量子暗号</string>
-    <string name="post_quantum_encryption_fallback_note">フォールバック有効（一時的）</string>
     <string name="post_quantum_identity">IDキー</string>
     <string name="post_quantum_identity_explanation">あなたのプロバイダーIDキーはこのデバイスにローカル保存されます。いずれかのピアのキーがローカルに保存されたキーと異なって表示される場合、そのネットワーク運営者は信頼できません。</string>
     <string name="post_quantum_no_exits">%1$sには現在ポスト量子の出口がありません</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">前回の接続以降、%1$s での接続の信頼性が向上しました。</string>
     <string name="reengage_reminder_connection_region">これまで接続しづらかった場合は、「カスタムDNS」にある新しい「接続地域」設定をお試しください。</string>
     <string name="reengage_reminder_neutral">URnetwork は必要なときにいつでも使えます。タップひとつで接続できます。</string>
-    <string name="reengage_reminder_post_quantum">「ポスト量子暗号」が使えるようになりました。「接続」画面の接続オプションでオンにできます。</string>
+    <string name="reengage_reminder_post_quantum">「ポスト量子暗号」は既定でオンです。「接続」画面の接続オプションの「詳細」にあります。</string>
     <string name="reengage_reminders_channel_name">リマインダー</string>
     <string name="reengage_reminders_setting_description">接続のない状態が14日と30日続いたときに通知します。次に接続するまでそれ以上は通知しません。</string>
     <string name="reengage_reminders_setting_title">接続のリマインダー</string>

@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">कोई भी</string>
     <string name="advanced_carrier_note">पहले हर प्रदाता के ऑपरेटर का डेटा ज़रूरी है।</string>
     <string name="advanced_chip_carrier">ऑपरेटर: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">पोस्ट-क्वांटम बंद</string>
     <string name="advanced_chip_providers">%1$d–%2$d प्रदाता</string>
     <string name="advanced_chip_residential_only">केवल आवासीय</string>
     <string name="advanced_excluded_locations">बाहर रखे गए स्थान</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">बहुत सारे गलत कोड। फिर से शुरू करें।</string>
     <string name="email_re_highlight_connection_fixes">ज़्यादा स्थिर कनेक्शन। ऐप का नया संस्करण कनेक्शन टूटने और दोबारा कनेक्ट होने की उन समस्याओं में से कई को ठीक करता है, जिनके बारे में लोगों ने हमें लिखा था।</string>
     <string name="email_re_highlight_connection_region">मुख्यभूमि चीन में मौजूद लोगों के लिए एक “कनेक्शन क्षेत्र” सेटिंग। चीन चुनें, और जब सामान्य रिज़ॉल्वर ब्लॉक हों, तब ऐप स्थानीय रिज़ॉल्वर के ज़रिए हमारे सर्वर ढूँढ लेता है।</string>
-    <string name="email_re_highlight_post_quantum">“पोस्ट-क्वांटम एन्क्रिप्शन” ऐप में उपलब्ध है। अपने डिवाइस और प्रदाता के बीच अपना सेशन सील करने के लिए इसे “कनेक्ट करें” स्क्रीन पर कनेक्शन विकल्पों में चालू करें।</string>
+    <string name="email_re_highlight_post_quantum">“पोस्ट-क्वांटम एन्क्रिप्शन” ऐप में डिफ़ॉल्ट रूप से चालू है। यह आपके डिवाइस और प्रदाता के बीच आपका सेशन सील करता है।</string>
     <string name="email_re_r1_subject">पिछले कनेक्शन के बाद से क्या बदला</string>
     <string name="email_re_reason_not_needed">मुझे अभी VPN की ज़रूरत नहीं है</string>
     <string name="email_re_reason_other">कुछ और</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">जब तक आप इसे चालू नहीं करते, आपका नेटवर्क अनाम के रूप में दिखता है।</string>
     <string name="points_short">%1$s पॉइंट</string>
     <string name="post_quantum_encryption">पोस्ट-क्वांटम एन्क्रिप्शन</string>
-    <string name="post_quantum_encryption_fallback_note">फ़ॉलबैक चालू (अस्थायी)</string>
     <string name="post_quantum_identity">पहचान कुंजी</string>
     <string name="post_quantum_identity_explanation">आपकी प्रदाता पहचान कुंजी इस डिवाइस पर स्थानीय रूप से संग्रहीत होती है। अगर किसी पीयर की कुंजी स्थानीय रूप से संग्रहीत कुंजी से अलग दिखती है, तो इसका मतलब है कि नेटवर्क ऑपरेटर पर भरोसा नहीं किया जा सकता।</string>
     <string name="post_quantum_no_exits">%1$s में अभी कोई पोस्ट-क्वांटम एग्ज़िट नहीं है</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">आपके पिछली बार कनेक्ट होने के बाद से %1$s पर कनेक्शन ज़्यादा भरोसेमंद हो गए हैं।</string>
     <string name="reengage_reminder_connection_region">पहले कनेक्ट करने में दिक्कत हुई थी? “कस्टम DNS” में नई “कनेक्शन क्षेत्र” सेटिंग आज़माएँ।</string>
     <string name="reengage_reminder_neutral">जब भी ज़रूरत हो, URnetwork तैयार है। एक टैप से कनेक्ट हो जाइए।</string>
-    <string name="reengage_reminder_post_quantum">“पोस्ट-क्वांटम एन्क्रिप्शन” इस्तेमाल के लिए तैयार है। इसे “कनेक्ट करें” स्क्रीन पर कनेक्शन विकल्पों में चालू करें।</string>
+    <string name="reengage_reminder_post_quantum">“पोस्ट-क्वांटम एन्क्रिप्शन” डिफ़ॉल्ट रूप से चालू है। यह “कनेक्ट करें” स्क्रीन पर कनेक्शन विकल्पों में “उन्नत” के अंदर मिलेगा।</string>
     <string name="reengage_reminders_channel_name">रिमाइंडर</string>
     <string name="reengage_reminders_setting_description">बिना कनेक्शन के 14 और 30 दिन बाद एक सूचना, फिर दोबारा कनेक्ट होने तक कुछ नहीं।</string>
     <string name="reengage_reminders_setting_title">कनेक्शन रिमाइंडर</string>

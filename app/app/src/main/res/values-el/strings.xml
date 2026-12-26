@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Οποιαδήποτε</string>
     <string name="advanced_carrier_note">Απαιτούνται πρώτα δεδομένα εταιρείας κινητής για κάθε πάροχο.</string>
     <string name="advanced_chip_carrier">Εταιρεία κινητής: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Μετακβαντική ανενεργή</string>
     <string name="advanced_chip_providers">%1$d–%2$d πάροχοι</string>
     <string name="advanced_chip_residential_only">Μόνο οικιακές</string>
     <string name="advanced_excluded_locations">Εξαιρεμένες τοποθεσίες</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Πάρα πολλοί λάθος κωδικοί. Ξεκινήστε ξανά.</string>
     <string name="email_re_highlight_connection_fixes">Πιο σταθερές συνδέσεις. Η νέα έκδοση της εφαρμογής διορθώνει πολλές από τις αποσυνδέσεις και τις επανασυνδέσεις για τις οποίες μας έγραψε ο κόσμος.</string>
     <string name="email_re_highlight_connection_region">Περιοχή σύνδεσης: μια ρύθμιση για όσους βρίσκονται στην ηπειρωτική Κίνα. Διάλεξε την Κίνα και η εφαρμογή βρίσκει τους διακομιστές μας μέσω τοπικών επιλυτών όταν οι συνηθισμένοι είναι αποκλεισμένοι.</string>
-    <string name="email_re_highlight_post_quantum">Η Μετακβαντική κρυπτογράφηση είναι πλέον στην εφαρμογή. Ενεργοποίησέ την στις επιλογές σύνδεσης, στην οθόνη Σύνδεση, για να σφραγίσεις τη συνεδρία σου ανάμεσα στη συσκευή σου και τον πάροχο.</string>
+    <string name="email_re_highlight_post_quantum">Η Μετακβαντική κρυπτογράφηση είναι ενεργή από προεπιλογή στην εφαρμογή. Σφραγίζει τη συνεδρία σου ανάμεσα στη συσκευή σου και τον πάροχο.</string>
     <string name="email_re_r1_subject">Τι άλλαξε από την τελευταία σου σύνδεση</string>
     <string name="email_re_reason_not_needed">Δεν χρειάζομαι VPN αυτή τη στιγμή</string>
     <string name="email_re_reason_other">Κάτι άλλο</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Το δίκτυό σας εμφανίζεται ως Ανώνυμο μέχρι να το ενεργοποιήσετε.</string>
     <string name="points_short">%1$s πόντ.</string>
     <string name="post_quantum_encryption">Μετακβαντική κρυπτογράφηση</string>
-    <string name="post_quantum_encryption_fallback_note">Εφεδρική λειτουργία ενεργή (προσωρινά)</string>
     <string name="post_quantum_identity">Κλειδί ταυτότητας</string>
     <string name="post_quantum_identity_explanation">Το κλειδί ταυτότητας παρόχου σας αποθηκεύεται τοπικά σε αυτή τη συσκευή. Αν το κλειδί κάποιου κόμβου εμφανίζεται διαφορετικό από το τοπικά αποθηκευμένο κλειδί του, σημαίνει ότι δεν μπορείτε να εμπιστευτείτε τον διαχειριστή του δικτύου.</string>
     <string name="post_quantum_no_exits">%1$s: προς το παρόν καμία μετακβαντική έξοδος</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Από την τελευταία σου σύνδεση, οι συνδέσεις στο %1$s έγιναν πιο αξιόπιστες.</string>
     <string name="reengage_reminder_connection_region">Είχες πρόβλημα σύνδεσης στο παρελθόν; Δοκίμασε τη νέα ρύθμιση Περιοχή σύνδεσης στο Προσαρμοσμένο DNS.</string>
     <string name="reengage_reminder_neutral">Το URnetwork είναι έτοιμο όποτε το χρειαστείς. Ένα πάτημα σε συνδέει.</string>
-    <string name="reengage_reminder_post_quantum">Η Μετακβαντική κρυπτογράφηση είναι έτοιμη για χρήση. Ενεργοποίησέ την στις επιλογές σύνδεσης, στην οθόνη Σύνδεση.</string>
+    <string name="reengage_reminder_post_quantum">Η Μετακβαντική κρυπτογράφηση είναι ενεργή από προεπιλογή. Θα τη βρεις στην ενότητα Για προχωρημένους, στις επιλογές σύνδεσης της οθόνης Σύνδεση.</string>
     <string name="reengage_reminders_channel_name">Υπενθυμίσεις</string>
     <string name="reengage_reminders_setting_description">Μια ειδοποίηση μετά από 14 και 30 ημέρες χωρίς σύνδεση και μετά τίποτα, μέχρι να συνδεθείς ξανά.</string>
     <string name="reengage_reminders_setting_title">Υπενθυμίσεις σύνδεσης</string>

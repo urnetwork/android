@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Alle</string>
     <string name="advanced_carrier_note">Vereist eerst operatorgegevens van elke provider.</string>
     <string name="advanced_chip_carrier">Operator: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Post-quantum uit</string>
     <string name="advanced_chip_providers">%1$d–%2$d providers</string>
     <string name="advanced_chip_residential_only">Alleen residentieel</string>
     <string name="advanced_excluded_locations">Uitgesloten locaties</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Te veel foute codes. Begin opnieuw.</string>
     <string name="email_re_highlight_connection_fixes">Stabielere verbindingen. De nieuwe versie van de app verhelpt veel van de onderbrekingen en herverbindingen waarover mensen ons schreven.</string>
     <string name="email_re_highlight_connection_region">Een instelling Verbindingsregio voor mensen op het Chinese vasteland. Kies China, en de app vindt onze servers via lokale resolvers als de gebruikelijke geblokkeerd zijn.</string>
-    <string name="email_re_highlight_post_quantum">Post-quantumversleuteling zit nu in de app. Zet die aan in de verbindingsopties op het scherm Verbinden om je sessie tussen je apparaat en de provider te verzegelen.</string>
+    <string name="email_re_highlight_post_quantum">Post-quantumversleuteling staat standaard aan in de app. Die verzegelt je sessie tussen je apparaat en de provider.</string>
     <string name="email_re_r1_subject">Wat er veranderd is sinds je laatste verbinding</string>
     <string name="email_re_reason_not_needed">Ik heb nu geen VPN nodig</string>
     <string name="email_re_reason_other">Iets anders</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Je netwerk wordt als Anoniem getoond totdat je dit aanzet.</string>
     <string name="points_short">%1$s ptn</string>
     <string name="post_quantum_encryption">Post-quantumversleuteling</string>
-    <string name="post_quantum_encryption_fallback_note">Fallback ingeschakeld (tijdelijk)</string>
     <string name="post_quantum_identity">Identiteitssleutel</string>
     <string name="post_quantum_identity_explanation">Je provider-identiteitssleutel wordt lokaal op dit apparaat opgeslagen. Als de sleutel van een peer afwijkt van de lokaal opgeslagen sleutel, betekent dit dat de netwerkbeheerder niet te vertrouwen is.</string>
     <string name="post_quantum_no_exits">Op dit moment geen post-quantumexits in %1$s</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Sinds je laatste verbinding zijn verbindingen op %1$s betrouwbaarder geworden.</string>
     <string name="reengage_reminder_connection_region">Had je eerder moeite met verbinden? Probeer de nieuwe instelling Verbindingsregio onder Aangepaste DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork staat klaar wanneer je het nodig hebt. Eén tik en je bent verbonden.</string>
-    <string name="reengage_reminder_post_quantum">Post-quantumversleuteling is klaar voor gebruik. Zet die aan in de verbindingsopties op het scherm Verbinden.</string>
+    <string name="reengage_reminder_post_quantum">Post-quantumversleuteling staat standaard aan. Je vindt die onder Geavanceerd in de verbindingsopties op het scherm Verbinden.</string>
     <string name="reengage_reminders_channel_name">Herinneringen</string>
     <string name="reengage_reminders_setting_description">Een melding na 14 en 30 dagen zonder verbinding, daarna niets tot je weer verbinding maakt.</string>
     <string name="reengage_reminders_setting_title">Verbindingsherinneringen</string>

@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">أي مشغّل</string>
     <string name="advanced_carrier_note">يحتاج أولًا إلى بيانات المشغّل لكل مزود.</string>
     <string name="advanced_chip_carrier">المشغّل: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">ما بعد الكمومي متوقف</string>
     <string name="advanced_chip_providers">المزوّدون: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">سكنية فقط</string>
     <string name="advanced_excluded_locations">المواقع المستبعدة</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">رموز خاطئة كثيرة جدًا. ابدأ من جديد.</string>
     <string name="email_re_highlight_connection_fixes">اتصالات أكثر ثباتاً. يُصلح الإصدار الجديد من التطبيق كثيراً من حالات الانقطاع وإعادة الاتصال التي كتب إلينا الناس عنها.</string>
     <string name="email_re_highlight_connection_region">إعداد «منطقة الاتصال» للأشخاص في البر الرئيسي للصين. اختر الصين، وسيجد التطبيق خوادمنا عبر محلّلات DNS محلية عندما تكون المحلّلات المعتادة محجوبة.</string>
-    <string name="email_re_highlight_post_quantum">«التشفير ما بعد الكمومي» متوفر في التطبيق. فعّله من خيارات الاتصال في شاشة «اربط» لتكون جلستك محكمة الإغلاق بين جهازك والمزوّد.</string>
+    <string name="email_re_highlight_post_quantum">«التشفير ما بعد الكمومي» مفعّل افتراضيًا في التطبيق، ويجعل جلستك محكمة الإغلاق بين جهازك والمزوّد.</string>
     <string name="email_re_r1_subject">ما الذي تغيّر منذ آخر اتصال لك</string>
     <string name="email_re_reason_not_needed">لا أحتاج إلى VPN حالياً</string>
     <string name="email_re_reason_other">شيء آخر</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">تظهر شبكتك باسم «مجهول» حتى تفعّل هذا الخيار.</string>
     <string name="points_short">%1$s نقطة</string>
     <string name="post_quantum_encryption">التشفير ما بعد الكمومي</string>
-    <string name="post_quantum_encryption_fallback_note">الرجوع الاحتياطي مفعّل (مؤقتًا)</string>
     <string name="post_quantum_identity">مفتاح الهوية</string>
     <string name="post_quantum_identity_explanation">يُخزَّن مفتاح هوية المزوّد الخاص بك محليًا على هذا الجهاز. إذا ظهر مفتاح أي قرين مختلفًا عن مفتاحه المخزَّن محليًا، فهذا يعني أنه لا يمكن الوثوق بمشغّل الشبكة.</string>
     <string name="post_quantum_no_exits">لا توجد مخارج ما بعد الكمومية في %1$s حاليًا</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">أصبحت الاتصالات على %1$s أكثر موثوقية منذ آخر اتصال لك.</string>
     <string name="reengage_reminder_connection_region">هل واجهت صعوبة في الاتصال من قبل؟ جرّب إعداد «منطقة الاتصال» الجديد في «DNS مخصص».</string>
     <string name="reengage_reminder_neutral">URnetwork جاهز متى احتجت إليه. نقرة واحدة تكفي للاتصال.</string>
-    <string name="reengage_reminder_post_quantum">«التشفير ما بعد الكمومي» جاهز للاستخدام. فعّله من خيارات الاتصال في شاشة «اربط».</string>
+    <string name="reengage_reminder_post_quantum">«التشفير ما بعد الكمومي» مفعّل افتراضيًا. تجده ضمن «متقدم» في خيارات الاتصال في شاشة «اربط».</string>
     <string name="reengage_reminders_channel_name">التذكيرات</string>
     <string name="reengage_reminders_setting_description">إشعار بعد 14 و30 يومًا دون اتصال، ثم لا شيء حتى تتصل مجددًا.</string>
     <string name="reengage_reminders_setting_title">تذكيرات الاتصال</string>

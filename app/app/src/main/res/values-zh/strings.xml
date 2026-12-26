@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">任意</string>
     <string name="advanced_carrier_note">需要先获取每个提供商的运营商数据。</string>
     <string name="advanced_chip_carrier">运营商：%1$s</string>
+    <string name="advanced_chip_post_quantum_off">后量子已关闭</string>
     <string name="advanced_chip_providers">%1$d–%2$d 个提供商</string>
     <string name="advanced_chip_residential_only">仅限住宅</string>
     <string name="advanced_excluded_locations">排除的位置</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">错误的验证码次数过多。请重新开始。</string>
     <string name="email_re_highlight_connection_fixes">连接更稳定了。大家来信反映的断线和重连问题，新版应用修复了其中的许多。</string>
     <string name="email_re_highlight_connection_region">面向中国大陆用户的“连接地区”设置。选择“中国”后，当常用的解析器被屏蔽时，应用会通过本地解析器找到我们的服务器。</string>
-    <string name="email_re_highlight_post_quantum">应用里已经有“后量子加密”了。在“连接”页面的连接选项中开启它，就能在你的设备和提供者之间密封你的会话。</string>
+    <string name="email_re_highlight_post_quantum">应用中的“后量子加密”默认开启。它会在你的设备和提供者之间密封你的会话。</string>
     <string name="email_re_r1_subject">你上次连接之后的变化</string>
     <string name="email_re_reason_not_needed">目前不需要 VPN</string>
     <string name="email_re_reason_other">其他原因</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">在你开启此项之前，你的网络显示为匿名。</string>
     <string name="points_short">%1$s 积分</string>
     <string name="post_quantum_encryption">后量子加密</string>
-    <string name="post_quantum_encryption_fallback_note">已启用回退（临时）</string>
     <string name="post_quantum_identity">身份密钥</string>
     <string name="post_quantum_identity_explanation">你的提供商身份密钥存储在本设备本地。如果某个对等节点的密钥与本地存储的密钥不一致，说明网络运营方不可信。</string>
     <string name="post_quantum_no_exits">%1$s 目前没有后量子出口</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">自你上次连接以来，%1$s 上的连接变得更可靠了。</string>
     <string name="reengage_reminder_connection_region">之前连接不上？试试“自定义 DNS”中新的“连接地区”设置。</string>
     <string name="reengage_reminder_neutral">需要时 URnetwork 随时可用，轻点一下即可连接。</string>
-    <string name="reengage_reminder_post_quantum">“后量子加密”已可使用。在“连接”页面的连接选项中开启它。</string>
+    <string name="reengage_reminder_post_quantum">“后量子加密”默认开启。你可以在“连接”页面连接选项的“高级”中找到它。</string>
     <string name="reengage_reminders_channel_name">提醒</string>
     <string name="reengage_reminders_setting_description">连续 14 天和 30 天未连接时各通知一次，之后在你再次连接前不再通知。</string>
     <string name="reengage_reminders_setting_title">连接提醒</string>

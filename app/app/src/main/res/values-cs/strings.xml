@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Libovolný</string>
     <string name="advanced_carrier_note">Vyžaduje nejprve údaje o operátorovi u každého poskytovatele.</string>
     <string name="advanced_chip_carrier">Operátor: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Postkvantové vypnuto</string>
     <string name="advanced_chip_providers">Poskytovatelé: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Pouze rezidenční</string>
     <string name="advanced_excluded_locations">Vyloučená místa</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Příliš mnoho chybných kódů. Začněte znovu.</string>
     <string name="email_re_highlight_connection_fixes">Stabilnější připojení. Nová verze aplikace opravuje mnoho z výpadků a opětovných připojení, o kterých nám lidé psali.</string>
     <string name="email_re_highlight_connection_region">Nastavení Oblast připojení pro lidi v pevninské Číně. Zvolte Čínu a aplikace najde naše servery přes místní resolvery, když jsou ty obvyklé zablokované.</string>
-    <string name="email_re_highlight_post_quantum">Postkvantové šifrování je teď v aplikaci. Zapněte ho v možnostech připojení na obrazovce Připojit, abyste svou relaci zapečetili mezi svým zařízením a poskytovatelem.</string>
+    <string name="email_re_highlight_post_quantum">Postkvantové šifrování je v aplikaci ve výchozím nastavení zapnuté. Zapečetí vaši relaci mezi vaším zařízením a poskytovatelem.</string>
     <string name="email_re_r1_subject">Co se změnilo od vašeho posledního připojení</string>
     <string name="email_re_reason_not_needed">Teď VPN nepotřebuji</string>
     <string name="email_re_reason_other">Něco jiného</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Vaše síť se zobrazuje jako Anonymní, dokud to nezapnete.</string>
     <string name="points_short">%1$s b.</string>
     <string name="post_quantum_encryption">Postkvantové šifrování</string>
-    <string name="post_quantum_encryption_fallback_note">Záložní režim zapnut (dočasně)</string>
     <string name="post_quantum_identity">Identitní klíč</string>
     <string name="post_quantum_identity_explanation">Váš identitní klíč poskytovatele je uložen lokálně v tomto zařízení. Pokud se klíč některého uzlu liší od jeho lokálně uloženého klíče, znamená to, že provozovateli sítě nelze důvěřovat.</string>
     <string name="post_quantum_no_exits">%1$s: momentálně žádné postkvantové výstupy</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Od vašeho posledního připojení jsou připojení na platformě %1$s spolehlivější.</string>
     <string name="reengage_reminder_connection_region">Měli jste dříve potíže s připojením? Vyzkoušejte nové nastavení Oblast připojení v části Vlastní DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork je připravený, kdykoli ho budete potřebovat. Připojíte se jedním klepnutím.</string>
-    <string name="reengage_reminder_post_quantum">Postkvantové šifrování je připravené k použití. Zapněte ho v možnostech připojení na obrazovce Připojit.</string>
+    <string name="reengage_reminder_post_quantum">Postkvantové šifrování je ve výchozím nastavení zapnuté. Najdete ho pod položkou Pokročilé v možnostech připojení na obrazovce Připojit.</string>
     <string name="reengage_reminders_channel_name">Připomenutí</string>
     <string name="reengage_reminders_setting_description">Oznámení po 14 a 30 dnech bez připojení, pak už nic, dokud se znovu nepřipojíte.</string>
     <string name="reengage_reminders_setting_title">Připomenutí připojení</string>

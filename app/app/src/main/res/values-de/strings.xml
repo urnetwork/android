@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Beliebig</string>
     <string name="advanced_carrier_note">Erfordert zuerst Netzbetreiberdaten zu jedem Anbieter.</string>
     <string name="advanced_chip_carrier">Netzbetreiber: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Post-Quanten aus</string>
     <string name="advanced_chip_providers">%1$d–%2$d Anbieter</string>
     <string name="advanced_chip_residential_only">Nur Privatanschlüsse</string>
     <string name="advanced_excluded_locations">Ausgeschlossene Standorte</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Zu viele falsche Codes. Starte neu.</string>
     <string name="email_re_highlight_connection_fixes">Stabilere Verbindungen. Die neue Version der App behebt viele der Abbrüche und Neuverbindungen, von denen uns Leute geschrieben haben.</string>
     <string name="email_re_highlight_connection_region">Eine Einstellung „Verbindungsregion“ für Menschen in Festlandchina. Wähle China, und die App findet unsere Server über lokale Resolver, wenn die üblichen blockiert sind.</string>
-    <string name="email_re_highlight_post_quantum">Die „Post-Quanten-Verschlüsselung“ ist jetzt in der App. Schalte sie in den Verbindungsoptionen auf dem Bildschirm „Verbinde“ ein, um deine Sitzung zwischen deinem Gerät und dem Anbieter zu versiegeln.</string>
+    <string name="email_re_highlight_post_quantum">Die „Post-Quanten-Verschlüsselung“ ist in der App standardmäßig eingeschaltet. Sie versiegelt deine Sitzung zwischen deinem Gerät und dem Anbieter.</string>
     <string name="email_re_r1_subject">Was sich seit deiner letzten Verbindung geändert hat</string>
     <string name="email_re_reason_not_needed">Ich brauche gerade kein VPN</string>
     <string name="email_re_reason_other">Etwas anderes</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Dein Netzwerk erscheint als Anonym, bis du das einschaltest.</string>
     <string name="points_short">%1$s Pkt.</string>
     <string name="post_quantum_encryption">Post-Quanten-Verschlüsselung</string>
-    <string name="post_quantum_encryption_fallback_note">Fallback aktiv (vorübergehend)</string>
     <string name="post_quantum_identity">Identitätsschlüssel</string>
     <string name="post_quantum_identity_explanation">Dein Anbieter-Identitätsschlüssel wird lokal auf diesem Gerät gespeichert. Wenn der Schlüssel eines Peers von seinem lokal gespeicherten Schlüssel abweicht, bedeutet das, dass dem Netzwerkbetreiber nicht vertraut werden kann.</string>
     <string name="post_quantum_no_exits">%1$s: zurzeit keine Post-Quanten-Exits</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Seit deiner letzten Verbindung sind die Verbindungen unter %1$s zuverlässiger geworden.</string>
     <string name="reengage_reminder_connection_region">Hattest du bisher Probleme beim Verbinden? Probier die neue Einstellung „Verbindungsregion“ unter „Eigenes DNS“ aus.</string>
     <string name="reengage_reminder_neutral">URnetwork ist bereit, wenn du es brauchst. Ein Tippen verbindet dich.</string>
-    <string name="reengage_reminder_post_quantum">Die „Post-Quanten-Verschlüsselung“ ist bereit. Schalte sie in den Verbindungsoptionen auf dem Bildschirm „Verbinde“ ein.</string>
+    <string name="reengage_reminder_post_quantum">Die „Post-Quanten-Verschlüsselung“ ist standardmäßig eingeschaltet. Du findest sie unter „Erweitert“ in den Verbindungsoptionen auf dem Bildschirm „Verbinde“.</string>
     <string name="reengage_reminders_channel_name">Erinnerungen</string>
     <string name="reengage_reminders_setting_description">Eine Mitteilung nach 14 und 30 Tagen ohne Verbindung, danach nichts, bis du dich wieder verbindest.</string>
     <string name="reengage_reminders_setting_title">Verbindungserinnerungen</string>

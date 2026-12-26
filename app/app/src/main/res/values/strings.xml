@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Any</string>
     <string name="advanced_carrier_note">Needs carrier data on each provider first.</string>
     <string name="advanced_chip_carrier">Carrier: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Post-quantum off</string>
     <string name="advanced_chip_providers">%1$d–%2$d providers</string>
     <string name="advanced_chip_residential_only">Residential only</string>
     <string name="advanced_excluded_locations">Excluded locations</string>
@@ -768,7 +769,7 @@
     <string name="email_change_too_many_tries">Too many wrong codes. Start again.</string>
     <string name="email_re_highlight_connection_fixes">Steadier connections. The new version of the app fixes many of the drops and reconnects people wrote to us about.</string>
     <string name="email_re_highlight_connection_region">A Connection region setting for people in mainland China. Choose China, and the app finds our servers through local resolvers when the usual ones are blocked.</string>
-    <string name="email_re_highlight_post_quantum">Post Quantum Encryption is in the app. Turn it on in the connection options on the Connect screen to seal your session between your device and the provider.</string>
+    <string name="email_re_highlight_post_quantum">Post Quantum Encryption is on by default in the app. It seals your session between your device and the provider.</string>
     <string name="email_re_r1_subject">What changed since you last connected</string>
     <string name="email_re_reason_not_needed">I don\'t need a VPN right now</string>
     <string name="email_re_reason_other">Something else</string>
@@ -1255,7 +1256,6 @@
     <string name="points_leaderboard_private_hint">Your network appears as Anonymous until you turn this on.</string>
     <string name="points_short">%1$s pts</string>
     <string name="post_quantum_encryption">Post Quantum Encryption</string>
-    <string name="post_quantum_encryption_fallback_note">Fallback enabled (temporary)</string>
     <string name="post_quantum_identity">Identity key</string>
     <string name="post_quantum_identity_explanation">Your provider identity key is stored locally on this device. If any peer\'s key appears different than their locally stored key, it means the network operator cannot be trusted.</string>
     <string name="post_quantum_no_exits">No post-quantum exits in %1$s right now</string>
@@ -1402,7 +1402,7 @@
     <string name="reengage_reminder_connection_fixes">Connections on %1$s got more reliable since you last connected.</string>
     <string name="reengage_reminder_connection_region">Trouble connecting before? Try the new Connection region setting in Custom DNS.</string>
     <string name="reengage_reminder_neutral">URnetwork is ready when you need it. One tap connects you.</string>
-    <string name="reengage_reminder_post_quantum">Post Quantum Encryption is ready to use. Turn it on in the connection options on the Connect screen.</string>
+    <string name="reengage_reminder_post_quantum">Post Quantum Encryption is on by default. Find it under Advanced in the connection options on the Connect screen.</string>
     <string name="reengage_reminders_channel_name">Reminders</string>
     <string name="reengage_reminders_setting_description">A notification after 14 and 30 days without a connection, then nothing until you connect again.</string>
     <string name="reengage_reminders_setting_title">Connection reminders</string>

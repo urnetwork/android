@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Indifférent</string>
     <string name="advanced_carrier_note">Nécessite d’abord les données d’opérateur de chaque fournisseur.</string>
     <string name="advanced_chip_carrier">Opérateur : %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Post-quantique désactivé</string>
     <string name="advanced_chip_providers">%1$d–%2$d fournisseurs</string>
     <string name="advanced_chip_residential_only">Résidentiel uniquement</string>
     <string name="advanced_excluded_locations">Emplacements exclus</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Trop de codes incorrects. Recommencez.</string>
     <string name="email_re_highlight_connection_fixes">Des connexions plus stables. La nouvelle version de l\'app corrige bon nombre des coupures et des reconnexions que les gens nous ont signalées.</string>
     <string name="email_re_highlight_connection_region">Région de connexion, un réglage pour les personnes en Chine continentale. Une fois la Chine choisie, l\'app trouve nos serveurs via des résolveurs locaux quand les résolveurs habituels sont bloqués.</string>
-    <string name="email_re_highlight_post_quantum">Le Chiffrement post-quantique est disponible dans l\'app. Il s\'active dans les options de connexion de l\'écran Connecte et scelle la session entre l\'appareil et le fournisseur.</string>
+    <string name="email_re_highlight_post_quantum">Le Chiffrement post-quantique est activé par défaut dans l\'app. Il scelle la session entre l\'appareil et le fournisseur.</string>
     <string name="email_re_r1_subject">Ce qui a changé depuis la dernière connexion</string>
     <string name="email_re_reason_not_needed">Je n\'ai pas besoin d\'un VPN pour l\'instant</string>
     <string name="email_re_reason_other">Autre chose</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Votre réseau apparaît comme Anonyme tant que cette option est désactivée.</string>
     <string name="points_short">%1$s pts</string>
     <string name="post_quantum_encryption">Chiffrement post-quantique</string>
-    <string name="post_quantum_encryption_fallback_note">Secours activé (temporaire)</string>
     <string name="post_quantum_identity">Clé d\'identité</string>
     <string name="post_quantum_identity_explanation">Votre clé d\'identité de fournisseur est stockée localement sur cet appareil. Si la clé d\'un pair diffère de sa clé stockée localement, cela signifie que l\'opérateur du réseau n\'est pas digne de confiance.</string>
     <string name="post_quantum_no_exits">%1$s : aucune sortie post-quantique pour le moment</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Depuis votre dernière connexion, les connexions sur %1$s sont plus fiables.</string>
     <string name="reengage_reminder_connection_region">Vous aviez du mal à vous connecter ? Essayez le nouveau réglage Région de connexion dans DNS personnalisé.</string>
     <string name="reengage_reminder_neutral">URnetwork est prêt quand vous en avez besoin. Un appui suffit pour vous connecter.</string>
-    <string name="reengage_reminder_post_quantum">Le Chiffrement post-quantique est prêt. Activez-le dans les options de connexion de l\'écran Connecte.</string>
+    <string name="reengage_reminder_post_quantum">Le Chiffrement post-quantique est activé par défaut. Il se trouve sous Avancé, dans les options de connexion de l\'écran Connecte.</string>
     <string name="reengage_reminders_channel_name">Rappels</string>
     <string name="reengage_reminders_setting_description">Une notification après 14 et 30 jours sans connexion, puis plus rien jusqu\'à votre prochaine connexion.</string>
     <string name="reengage_reminders_setting_title">Rappels de connexion</string>

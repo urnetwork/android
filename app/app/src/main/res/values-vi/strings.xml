@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Bất kỳ</string>
     <string name="advanced_carrier_note">Trước tiên cần có dữ liệu nhà mạng của từng nhà cung cấp.</string>
     <string name="advanced_chip_carrier">Nhà mạng: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Hậu lượng tử đang tắt</string>
     <string name="advanced_chip_providers">%1$d–%2$d nhà cung cấp</string>
     <string name="advanced_chip_residential_only">Chỉ dân cư</string>
     <string name="advanced_excluded_locations">Vị trí bị loại trừ</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Nhập sai mã quá nhiều lần. Hãy bắt đầu lại.</string>
     <string name="email_re_highlight_connection_fixes">Kết nối ổn định hơn. Phiên bản mới của ứng dụng khắc phục nhiều trong số các trường hợp rớt kết nối và phải kết nối lại mà mọi người đã báo với chúng tôi.</string>
     <string name="email_re_highlight_connection_region">Cài đặt “Khu vực kết nối” cho những người ở Trung Quốc đại lục. Chọn Trung Quốc, và ứng dụng sẽ tìm máy chủ của chúng tôi qua các trình phân giải trong nước khi những trình phân giải thông thường bị chặn.</string>
-    <string name="email_re_highlight_post_quantum">“Mã hóa hậu lượng tử” đã có trong ứng dụng. Hãy bật nó trong tùy chọn kết nối trên màn hình “Kết nối” để niêm phong phiên của bạn giữa thiết bị và nhà cung cấp.</string>
+    <string name="email_re_highlight_post_quantum">“Mã hóa hậu lượng tử” được bật theo mặc định trong ứng dụng. Tính năng này niêm phong phiên của bạn giữa thiết bị và nhà cung cấp.</string>
     <string name="email_re_r1_subject">Những gì đã thay đổi từ lần cuối bạn kết nối</string>
     <string name="email_re_reason_not_needed">Hiện tôi không cần VPN</string>
     <string name="email_re_reason_other">Lý do khác</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Mạng của bạn hiển thị là Ẩn danh cho đến khi bạn bật tùy chọn này.</string>
     <string name="points_short">%1$s điểm</string>
     <string name="post_quantum_encryption">Mã hóa hậu lượng tử</string>
-    <string name="post_quantum_encryption_fallback_note">Đã bật dự phòng (tạm thời)</string>
     <string name="post_quantum_identity">Khóa danh tính</string>
     <string name="post_quantum_identity_explanation">Khóa danh tính nhà cung cấp của bạn được lưu cục bộ trên thiết bị này. Nếu khóa của bất kỳ nút ngang hàng nào khác với khóa đã lưu cục bộ, điều đó có nghĩa là không thể tin tưởng nhà vận hành mạng.</string>
     <string name="post_quantum_no_exits">Hiện không có điểm thoát hậu lượng tử tại %1$s</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">Từ lần kết nối gần nhất của bạn, kết nối trên %1$s đã ổn định hơn.</string>
     <string name="reengage_reminder_connection_region">Trước đây khó kết nối? Hãy thử cài đặt “Khu vực kết nối” mới trong “DNS tùy chỉnh”.</string>
     <string name="reengage_reminder_neutral">URnetwork luôn sẵn sàng khi bạn cần. Chỉ một chạm là kết nối.</string>
-    <string name="reengage_reminder_post_quantum">“Mã hóa hậu lượng tử” đã sẵn sàng. Hãy bật nó trong tùy chọn kết nối trên màn hình “Kết nối”.</string>
+    <string name="reengage_reminder_post_quantum">“Mã hóa hậu lượng tử” được bật theo mặc định. Bạn có thể tìm thấy nó trong mục “Nâng cao” của tùy chọn kết nối trên màn hình “Kết nối”.</string>
     <string name="reengage_reminders_channel_name">Lời nhắc</string>
     <string name="reengage_reminders_setting_description">Một thông báo sau 14 và 30 ngày không kết nối, rồi không có gì nữa cho đến khi bạn kết nối lại.</string>
     <string name="reengage_reminders_setting_title">Nhắc nhở kết nối</string>

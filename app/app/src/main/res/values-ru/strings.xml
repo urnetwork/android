@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Любой</string>
     <string name="advanced_carrier_note">Сначала нужны данные об операторе каждого провайдера.</string>
     <string name="advanced_chip_carrier">Оператор: %1$s</string>
+    <string name="advanced_chip_post_quantum_off">Постквантовое выключено</string>
     <string name="advanced_chip_providers">Провайдеры: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Только резидентные</string>
     <string name="advanced_excluded_locations">Исключённые места</string>
@@ -762,7 +763,7 @@
     <string name="email_change_too_many_tries">Слишком много неверных кодов. Начните заново.</string>
     <string name="email_re_highlight_connection_fixes">Более стабильные подключения. Новая версия приложения устраняет многие обрывы и переподключения, о которых нам писали.</string>
     <string name="email_re_highlight_connection_region">Настройка «Регион подключения» для тех, кто находится в материковом Китае. Выберите Китай, и приложение найдёт наши серверы через локальные резолверы, когда обычные заблокированы.</string>
-    <string name="email_re_highlight_post_quantum">«Постквантовое шифрование» теперь есть в приложении. Включите его в параметрах подключения на экране «Подключить», чтобы запечатать сеанс между вашим устройством и провайдером.</string>
+    <string name="email_re_highlight_post_quantum">«Постквантовое шифрование» в приложении включено по умолчанию. Оно запечатывает сеанс между вашим устройством и провайдером.</string>
     <string name="email_re_r1_subject">Что изменилось с вашего последнего подключения</string>
     <string name="email_re_reason_not_needed">Сейчас мне не нужен VPN</string>
     <string name="email_re_reason_other">Другое</string>
@@ -1240,7 +1241,6 @@
     <string name="points_leaderboard_private_hint">Ваша сеть отображается как «Анонимно», пока вы не включите этот параметр.</string>
     <string name="points_short">%1$s очк.</string>
     <string name="post_quantum_encryption">Постквантовое шифрование</string>
-    <string name="post_quantum_encryption_fallback_note">Резервный режим включён (временно)</string>
     <string name="post_quantum_identity">Ключ идентификации</string>
     <string name="post_quantum_identity_explanation">Ваш ключ идентификации провайдера хранится локально на этом устройстве. Если ключ какого-либо узла отличается от сохранённого локально, это значит, что оператору сети нельзя доверять.</string>
     <string name="post_quantum_no_exits">%1$s: сейчас нет постквантовых выходов</string>
@@ -1387,7 +1387,7 @@
     <string name="reengage_reminder_connection_fixes">С вашего последнего подключения соединения на %1$s стали надёжнее.</string>
     <string name="reengage_reminder_connection_region">Раньше не удавалось подключиться? Попробуйте новую настройку «Регион подключения» в разделе «Пользовательский DNS».</string>
     <string name="reengage_reminder_neutral">URnetwork готов, когда он вам нужен. Подключение — одним касанием.</string>
-    <string name="reengage_reminder_post_quantum">«Постквантовое шифрование» готово к работе. Включите его в параметрах подключения на экране «Подключить».</string>
+    <string name="reengage_reminder_post_quantum">«Постквантовое шифрование» включено по умолчанию. Оно находится в разделе «Дополнительно» в параметрах подключения на экране «Подключить».</string>
     <string name="reengage_reminders_channel_name">Напоминания</string>
     <string name="reengage_reminders_setting_description">Уведомление через 14 и 30 дней без подключения, а затем ничего, пока вы снова не подключитесь.</string>
     <string name="reengage_reminders_setting_title">Напоминания о подключении</string>
