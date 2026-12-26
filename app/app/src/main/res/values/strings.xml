@@ -3971,6 +3971,7 @@
     <string name="netshare_accept_line">Every admin and device of yours sees the share. %1$s sees your network’s name. Nothing of yours is shared.</string>
     <string name="netshare_blocked_device">This device only shows shares. Use another device.</string>
     <string name="netshare_blocked_not_admin">Only an admin can share with other networks.</string>
+    <string name="netshare_blocked_own_storage">Sharing with another network needs your storage with us for now.</string>
     <string name="netshare_blocked_plan">Your plan doesn’t include sharing with other networks.</string>
     <string name="netshare_check_line">Compare it with the other person first. If it differs, don’t turn it on.</string>
     <string name="netshare_check_number">Check number</string>
@@ -4015,6 +4016,7 @@
     <string name="netshare_reason_other_network">The other network can’t share right now</string>
     <string name="netshare_reason_own_plan">Your plan doesn’t include it now</string>
     <string name="netshare_reason_own_standing">Your network can’t share right now</string>
+    <string name="netshare_reason_own_storage">It needs your storage with us for now</string>
     <string name="netshare_reason_renewal">Open Sidecar on %1$s</string>
     <string name="netshare_reason_targets_gone">What was shared isn’t there any more</string>
     <string name="netshare_reason_time">Its time is over</string>

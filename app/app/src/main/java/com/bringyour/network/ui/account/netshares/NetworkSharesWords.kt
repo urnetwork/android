@@ -54,6 +54,7 @@ private fun shareReason(share: NetworkShareUi): String? = when (share.reasonId) 
     Sdk.SidecarNetworkShareReasonTooLarge -> stringResource(R.string.netshare_reason_too_large)
     Sdk.SidecarNetworkShareReasonOwnPlan -> stringResource(R.string.netshare_reason_own_plan)
     Sdk.SidecarNetworkShareReasonOwnStanding -> stringResource(R.string.netshare_reason_own_standing)
+    Sdk.SidecarNetworkShareReasonOwnStorage -> stringResource(R.string.netshare_reason_own_storage)
     Sdk.SidecarNetworkShareReasonOtherNetwork -> stringResource(R.string.netshare_reason_other_network)
     Sdk.SidecarNetworkShareReasonRenewal -> stringResource(R.string.netshare_reason_renewal, pageName(share.keyDeviceName))
     Sdk.SidecarNetworkShareReasonTime -> stringResource(R.string.netshare_reason_time)
@@ -69,6 +70,7 @@ internal fun shareBlocked(blockedId: String): Int? = when (blockedId) {
     Sdk.SidecarNetworkSharesBlockedNotAdmin -> R.string.netshare_blocked_not_admin
     Sdk.SidecarNetworkSharesBlockedDevice -> R.string.netshare_blocked_device
     Sdk.SidecarNetworkSharesBlockedPlan -> R.string.netshare_blocked_plan
+    Sdk.SidecarNetworkSharesBlockedOwnStorage -> R.string.netshare_blocked_own_storage
     Sdk.SidecarNetworkSharesBlockedBetaOff -> R.string.coming_soon
     else -> null
 }
@@ -86,6 +88,7 @@ internal fun shareOutcome(outcomeId: String): Int = when (outcomeId) {
     Sdk.SidecarNetworkShareOutcomeNotConfirmed -> R.string.netshare_notice_not_confirmed
     Sdk.SidecarNetworkShareOutcomeNotAllowed -> R.string.team_reason_role
     Sdk.SidecarNetworkShareOutcomePlan -> R.string.netshare_blocked_plan
+    Sdk.SidecarNetworkShareOutcomeOwnStorage -> R.string.netshare_blocked_own_storage
     Sdk.SidecarNetworkShareOutcomeStanding -> R.string.netshare_reason_own_standing
     Sdk.SidecarNetworkShareOutcomeNoRoom -> R.string.netshare_look_no_room
     Sdk.SidecarNetworkShareOutcomeTooLarge -> R.string.netshare_look_too_large
