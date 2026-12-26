@@ -152,7 +152,7 @@ class OldVersionsFixtureTest {
         ui = ui.copy(choice = check.copy(whenId = Sdk.SidecarOldVersionsWhenWeek, stayIds = check.stayIds + "later"))
         page()
         compose.onNode(hasSetTextAction()).performTextInput("report.odt")
-        compose.onNodeWithText(words(R.string.agent_prefs_update)).assertExists()
+        compose.onNodeWithText(words(R.string.old_versions_stays_unknown)).assertExists()
         button(R.string.old_versions_delete).assertIsNotEnabled()
     }
 

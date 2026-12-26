@@ -4098,6 +4098,7 @@
     <string name="old_versions_stays_offline_devices">A device that is offline can still open old versions it opened before.</string>
     <string name="old_versions_stays_small_files">Small files (up to about 16 KB) aren’t deleted. They stay encrypted in storage, but can’t be opened from there. If one held a password or a key, change it.</string>
     <string name="old_versions_stays_undo_copies">Copies this device made for undoing an agent’s changes stay on it too.</string>
+    <string name="old_versions_stays_unknown">This app can’t show everything that stays. Update it to delete here.</string>
     <string name="old_versions_stop">Stop it</string>
     <string name="old_versions_stop_line">Every old version it lists stays.</string>
     <string name="old_versions_stop_title">Stop this deletion?</string>
