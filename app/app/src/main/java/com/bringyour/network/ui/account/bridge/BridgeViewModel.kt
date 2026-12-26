@@ -11,11 +11,12 @@ import com.bringyour.network.ui.kit.KitHolder
 import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.sdk.SidecarBridgeSignInViewController
+import com.bringyour.sdk.SidecarPublishNameViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 /** Where a person is in the Bridge. Endpoints are one device's or everyone's, as the controller has them. */
-internal enum class BridgePlace { Devices, Endpoints, Entry, SignIn, Files }
+internal enum class BridgePlace { Devices, Endpoints, Entry, SignIn, Files, Names }
 
 /**
  * The Bridge (BR1 to BR5): its sdk controllers and where the person is. What
@@ -35,6 +36,14 @@ internal class BridgeViewModel @Inject constructor(
 
     /** The sign-in of the public name that is open (BR5), closed as its place is left. */
     var signIn: SidecarPage<*, SidecarBridgeSignInViewController, BridgeSignInUi>? by mutableStateOf(null)
+        private set
+
+    /** The public names of one computer's ports, for as long as their place is open: they are read over a link to it. */
+    var names: SidecarPage<*, SidecarPublishNameViewController, PublishNamesUi>? by mutableStateOf(null)
+        private set
+
+    /** The port that the person came to publish, null for none. */
+    var namesPort: Long? = null
         private set
 
     /** The places under the one shown, which is the last. */
@@ -98,6 +107,21 @@ internal class BridgeViewModel @Inject constructor(
         places = places.takeWhile { it != BridgePlace.SignIn } + BridgePlace.SignIn
     }
 
+    /** The public names of the ports of [deviceId], and to publish [port]. */
+    fun openNames(deviceId: String, port: Long?) {
+        names?.close()
+        namesPort = port
+        names = sidecarPage(
+            viewModelScope,
+            host,
+            access,
+            { sidecar, api -> sidecar.openPublishNameViewController(api, deviceId) },
+            ::publishNamesController,
+            isLoading = { it.read.isLoading },
+        )
+        places = places.takeWhile { it != BridgePlace.Names } + BridgePlace.Names
+    }
+
     /** Whether there was a place to go back to. */
     fun back(): Boolean {
         if (places.size == 1) return false
@@ -112,6 +136,10 @@ internal class BridgeViewModel @Inject constructor(
                     signIn?.close()
                     signIn = null
                 }
+                BridgePlace.Names -> {
+                    names?.close()
+                    names = null
+                }
                 BridgePlace.Entry -> bridge.controller?.closeEntry()
                 BridgePlace.Endpoints -> bridge.controller?.closeEndpoints()
                 BridgePlace.Devices, BridgePlace.Files -> Unit
@@ -122,5 +150,6 @@ internal class BridgeViewModel @Inject constructor(
 
     override fun onCleared() {
         signIn?.close()
+        names?.close()
     }
 }

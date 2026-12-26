@@ -2981,6 +2981,7 @@ fun MainNavContent(
                             onHarness = navController::openHarness,
                             onNewEnclave = { why -> plans?.openEnclave(false, why) },
                             onNetworkShares = { targetKey -> navController.navigate(Route.NetworkShares(targetKey)) },
+                            openApprovals = { navController.navigate(Route.PendingApprovals) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

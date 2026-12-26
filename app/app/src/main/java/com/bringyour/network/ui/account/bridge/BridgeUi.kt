@@ -82,6 +82,8 @@ internal data class BridgeDeviceUi(
     val enclaveStateId: String = "",
     val tierId: String = "",
     val tierOff: Boolean = false,
+    // whether its ports can have public names, an Sdk.SidecarBridgePublishName*; "" for no word of it
+    val publishNameId: String = "",
 ) : KitRowValue
 
 @Immutable
@@ -110,6 +112,7 @@ internal data class BridgeEntryUi(
     val canCopy: Boolean,
     val canOpen: Boolean,
     val canSignIn: Boolean,
+    val canPublishName: Boolean = false,
 ) : KitRowValue
 
 @Immutable
@@ -218,6 +221,7 @@ private fun bridgeDevice(row: SidecarBridgeDeviceRow) = BridgeDeviceUi(
     enclaveStateId = row.enclaveStateId,
     tierId = row.tierId,
     tierOff = row.tierOff,
+    publishNameId = row.publishNameId,
 )
 
 private fun bridgeEntry(row: SidecarBridgeEntryRow) = BridgeEntryUi(
@@ -243,6 +247,7 @@ private fun bridgeEntry(row: SidecarBridgeEntryRow) = BridgeEntryUi(
     canCopy = row.canCopy,
     canOpen = row.canOpen,
     canSignIn = row.canSignIn,
+    canPublishName = row.canPublishName,
 )
 
 // the text is read again only when it changed: it can be long
