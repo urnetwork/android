@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">承認した本人が取り消せます。</string>
     <string name="approvals_lasting_ask">この承認を取り消しますか？</string>
     <string name="approvals_lasting_ask_access">%1$sはこのアクセスを失います。もう一度使うには、あなたへの確認が必要です。</string>
+    <string name="approvals_lasting_ask_address">アドレスは削除され、グループはそのアドレスでメールを受け取れなくなります。そのための承認が求められます。</string>
     <string name="approvals_lasting_ask_body">今後、エージェントはもう一度あなたに確認します。すでに行ったことはそのままです。</string>
+    <string name="approvals_lasting_ask_egress">インターネット接続は自動に戻ります。そのための承認が求められます。</string>
+    <string name="approvals_lasting_ask_expose">ほかのお使いのデバイスからは接続できなくなります。</string>
+    <string name="approvals_lasting_ask_limit">以前の上限に戻ります。すでに使った分は戻りません。</string>
     <string name="approvals_lasting_ask_network">相手のネットワークとあなたのネットワークは、この方法では接続できなくなります。</string>
+    <string name="approvals_lasting_asks">これを取り消すにも承認が必要です。リクエストは「承認」で待っています。</string>
     <string name="approvals_lasting_cloud">クラウドコンピューター上のエージェントも使用できます</string>
     <string name="approvals_lasting_cut">ここに表示されていない古い承認があります。</string>
     <string name="approvals_lasting_device">ほかのデバイスで取り消してください。このデバイスではできません。</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">このコードを有効にせずに退出しますか？</string>
     <string name="recovery_code_leave_words">これらの単語は使えません。</string>
     <string name="recovery_code_length">復元コードは 12 個の単語です。</string>
+    <string name="recovery_code_made">作成日: %1$s</string>
     <string name="recovery_code_not_active">このコードは有効ではありません。新しいコードを作成してください。</string>
     <string name="recovery_code_not_yours">これは現在有効な復元コードではありません。</string>
     <string name="recovery_code_old_stays">以前のコードは引き続き有効です。</string>

@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">Это может отозвать тот, кто это одобрил.</string>
     <string name="approvals_lasting_ask">Отозвать это одобрение?</string>
     <string name="approvals_lasting_ask_access">%1$s теряет этот доступ. Чтобы получить его снова, устройство должно спросить вас.</string>
+    <string name="approvals_lasting_ask_address">Адрес будет удалён, и группа больше не будет получать на него почту. Вас попросят это одобрить.</string>
     <string name="approvals_lasting_ask_body">С этого момента агент снова будет спрашивать вас. То, что он уже сделал, останется как есть.</string>
+    <string name="approvals_lasting_ask_egress">Доступ в интернет снова станет автоматическим. Вас попросят это одобрить.</string>
+    <string name="approvals_lasting_ask_expose">Другие ваши устройства больше не смогут к этому подключаться.</string>
+    <string name="approvals_lasting_ask_limit">Снова действует прежний лимит. Уже потраченное не возвращается.</string>
     <string name="approvals_lasting_ask_network">Другая сеть и ваша больше не смогут связываться таким способом.</string>
+    <string name="approvals_lasting_asks">Чтобы отозвать это, тоже нужно ваше одобрение. Запрос ждёт в разделе одобрений.</string>
     <string name="approvals_lasting_cloud">Им могут пользоваться и агенты на ваших облачных компьютерах</string>
     <string name="approvals_lasting_cut">У вас есть более старые одобрения, которые здесь не показаны.</string>
     <string name="approvals_lasting_device">Отзовите это на другом своём устройстве. На этом нельзя.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">Выйти, не включив этот код?</string>
     <string name="recovery_code_leave_words">Эти слова не будут работать.</string>
     <string name="recovery_code_length">Код восстановления состоит из 12 слов.</string>
+    <string name="recovery_code_made">Создан: %1$s</string>
     <string name="recovery_code_not_active">Этот код не действует. Создайте новый.</string>
     <string name="recovery_code_not_yours">Это не ваш действующий код восстановления.</string>
     <string name="recovery_code_old_stays">Старый код продолжает действовать.</string>

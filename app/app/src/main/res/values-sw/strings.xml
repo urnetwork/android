@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">Aliyeidhinisha anaweza kuiondoa.</string>
     <string name="approvals_lasting_ask">Ondoa idhini hii?</string>
     <string name="approvals_lasting_ask_access">%1$s kinapoteza ufikiaji huu. Ili kuupata tena, lazima kikuombe.</string>
+    <string name="approvals_lasting_ask_address">Anwani inafutwa, na kikundi hakitapokea barua pepe tena hapo. Utaombwa kuidhinisha hilo.</string>
     <string name="approvals_lasting_ask_body">Kuanzia sasa, wakala wako atakuuliza tena. Alichokwisha kufanya kinabaki kama kilivyo.</string>
+    <string name="approvals_lasting_ask_egress">Ufikiaji wa intaneti unarudi kuwa wa kiotomatiki. Utaombwa kuidhinisha hilo.</string>
+    <string name="approvals_lasting_ask_expose">Vifaa vyako vingine havitaweza tena kufikia hii.</string>
+    <string name="approvals_lasting_ask_limit">Kikomo cha awali kinatumika tena. Kilichokwisha tumika hakirudi.</string>
     <string name="approvals_lasting_ask_network">Mtandao huo mwingine na wako havitaweza tena kufikiana kwa njia hii.</string>
+    <string name="approvals_lasting_asks">Kuondoa hii pia kunahitaji idhini yako. Ombi linasubiri kwenye Idhini.</string>
     <string name="approvals_lasting_cloud">Mawakala kwenye kompyuta zako za wingu wanaweza kuitumia pia</string>
     <string name="approvals_lasting_cut">Una idhini za zamani zaidi ambazo hazionyeshwi hapa.</string>
     <string name="approvals_lasting_device">Iondoe kwenye kifaa chako kingine. Hiki hakiwezi.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">Uondoke bila kuwasha msimbo huu?</string>
     <string name="recovery_code_leave_words">Maneno haya hayatafanya kazi.</string>
     <string name="recovery_code_length">Msimbo wa urejeshaji una maneno 12.</string>
+    <string name="recovery_code_made">Uliundwa %1$s</string>
     <string name="recovery_code_not_active">Msimbo huu haufanyi kazi. Tengeneza mpya.</string>
     <string name="recovery_code_not_yours">Huu si msimbo wako wa urejeshaji unaotumika.</string>
     <string name="recovery_code_old_stays">Msimbo wako wa zamani unaendelea kufanya kazi.</string>

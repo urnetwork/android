@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">Odvolat to může ten, kdo to schválil.</string>
     <string name="approvals_lasting_ask">Odvolat toto schválení?</string>
     <string name="approvals_lasting_ask_access">%1$s o tento přístup přijde. Aby ho získalo znovu, musí vás požádat.</string>
+    <string name="approvals_lasting_ask_address">Adresa se smaže a skupině na ni už nepřijde žádná pošta. Budete požádáni o schválení.</string>
     <string name="approvals_lasting_ask_body">Od této chvíle se vás agent znovu zeptá. Co už udělal, zůstane, jak je.</string>
+    <string name="approvals_lasting_ask_egress">Přístup k internetu se vrátí na automatický. Budete požádáni o schválení.</string>
+    <string name="approvals_lasting_ask_expose">Vaše ostatní zařízení se k tomuto už nedostanou.</string>
+    <string name="approvals_lasting_ask_limit">Znovu platí předchozí limit. Co už bylo utraceno, zůstává utracené.</string>
     <string name="approvals_lasting_ask_network">Druhá síť a ta vaše se už tímto způsobem nespojí.</string>
+    <string name="approvals_lasting_asks">I odvolání potřebuje vaše schválení. Žádost čeká ve schváleních.</string>
     <string name="approvals_lasting_cloud">Mohou ho používat i agenti na vašich cloudových počítačích</string>
     <string name="approvals_lasting_cut">Máte starší schválení, která tu nejsou vidět.</string>
     <string name="approvals_lasting_device">Odvolejte to na jiném svém zařízení. Na tomto to nejde.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">Odejít bez aktivace tohoto kódu?</string>
     <string name="recovery_code_leave_words">Tato slova nebudou fungovat.</string>
     <string name="recovery_code_length">Kód pro obnovu má 12 slov.</string>
+    <string name="recovery_code_made">Vytvořeno: %1$s</string>
     <string name="recovery_code_not_active">Tento kód není aktivní. Vytvořte nový.</string>
     <string name="recovery_code_not_yours">Toto není váš aktivní kód pro obnovu.</string>
     <string name="recovery_code_old_stays">Váš starý kód zůstává aktivní.</string>

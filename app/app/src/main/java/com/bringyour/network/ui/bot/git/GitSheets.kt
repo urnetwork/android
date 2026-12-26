@@ -76,7 +76,30 @@ internal fun GitSheets(ui: GitUi, actions: GitActions, sheet: GitSheet, about: S
             KitSheet(
                 stringResource(R.string.programs_repository), close,
                 foot = if (!ui.canChange) null else ({ GitRemoveButton { open(GitSheet.RemoveRepository, about) } }),
-            ) { GitRepositoryDetail(repository, canChooseKey = ui.canChange && ui.keys.any { !it.unread }) { open(GitSheet.RepositoryKey, about) } }
+            ) {
+                GitRepositoryDetail(
+                    repository,
+                    canChooseKey = ui.canChange && ui.keys.any { !it.unread },
+                    cloudBusy = ui.actId == Sdk.SidecarGitActSetRepositoryCloud && ui.actKey == repository.name,
+                    // letting them in asks first, ending it doesn't
+                    onCloud = if (!ui.canChange) null else ({
+                        if (it) open(GitSheet.RepositoryCloud, about) else actions.setRepositoryCloudComputers(repository.name, false)
+                    }),
+                ) { open(GitSheet.RepositoryKey, about) }
+                GitFormNotice(ui)
+            }
+        }
+        GitSheet.RepositoryCloud -> if (repository != null) {
+            KitConfirm(
+                title = stringResource(R.string.approval_act_git_repository_use),
+                body = stringResource(R.string.approval_note_does_git_cloud),
+                confirm = KitAction(stringResource(R.string.turn_on)) {
+                    open(GitSheet.Repository, about)
+                    actions.setRepositoryCloudComputers(repository.name, true)
+                },
+                onDismiss = { open(GitSheet.Repository, about) },
+                extra = { KitCode(repository.name) },
+            )
         }
         GitSheet.RepositoryKey -> if (repository != null) {
             GitKeyChoice(ui, chosen = repository.keyKey, body = null, onDismiss = close) { actions.setRepositoryKey(repository.name, it) }
@@ -312,7 +335,14 @@ internal fun GitKeyActions(key: GitKey, open: (GitSheet, String) -> Unit) {
 }
 
 @Composable
-internal fun GitRepositoryDetail(repository: GitRepository, canChooseKey: Boolean, onChooseKey: () -> Unit) {
+internal fun GitRepositoryDetail(
+    repository: GitRepository,
+    canChooseKey: Boolean,
+    cloudBusy: Boolean = false,
+    // null where it can't be changed here
+    onCloud: ((Boolean) -> Unit)? = null,
+    onChooseKey: () -> Unit,
+) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
         if (repository.blockedId.isNotEmpty()) KitNote(gitRefusalText(GitNotice(refusalId = repository.blockedId, hostName = repository.hostName)))
         KitCode(repository.address)
@@ -323,6 +353,12 @@ internal fun GitRepositoryDetail(repository: GitRepository, canChooseKey: Boolea
                 end = if (canChooseKey) KitEnd.Go() else KitEnd.None,
                 onClick = if (canChooseKey) onChooseKey else null,
             )
+            val cloud = stringResource(R.string.approvals_lasting_cloud)
+            when {
+                cloudBusy -> KitRow(cloud, end = KitEnd.Busy(cloud))
+                onCloud != null -> KitRow(cloud, end = KitEnd.Switch(repository.cloudComputers, onCloud))
+                repository.cloudComputers -> KitRow(cloud, titleLines = KIT_WHOLE)
+            }
             if (0 < repository.allowedAtMillis) KitFacts(listOf(KitFact(stringResource(R.string.git_added_at), pageTime(repository.allowedAtMillis))))
         }
         KitNote(stringResource(R.string.git_repositories_note))

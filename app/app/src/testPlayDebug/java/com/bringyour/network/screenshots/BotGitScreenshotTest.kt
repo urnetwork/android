@@ -134,7 +134,9 @@ class BotGitScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun repository() = sheet("bot-git-repository", R.string.programs_repository) { GitRepositoryDetail(sample.repositories[1], canChooseKey = true) {} }
+    fun repository() = sheet("bot-git-repository", R.string.programs_repository) {
+        GitRepositoryDetail(sample.repositories[1].copy(cloudComputers = true), canChooseKey = true, onCloud = {}) {}
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

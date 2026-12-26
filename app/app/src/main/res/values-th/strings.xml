@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">ผู้ที่อนุมัติรายการนี้เป็นผู้เพิกถอนได้</string>
     <string name="approvals_lasting_ask">เพิกถอนการอนุมัตินี้หรือไม่</string>
     <string name="approvals_lasting_ask_access">%1$s จะเสียสิทธิ์เข้าถึงนี้ หากต้องการใช้อีก ต้องถามคุณใหม่</string>
+    <string name="approvals_lasting_ask_address">ที่อยู่นี้จะถูกลบ และกลุ่มจะไม่ได้รับอีเมลที่นั่นอีก ระบบจะขอให้คุณอนุมัติ</string>
     <string name="approvals_lasting_ask_body">นับจากนี้เอเจนต์ของคุณจะถามคุณอีกครั้ง สิ่งที่ทำไปแล้วจะคงอยู่ตามเดิม</string>
+    <string name="approvals_lasting_ask_egress">การเข้าถึงอินเทอร์เน็ตจะกลับเป็นอัตโนมัติ ระบบจะขอให้คุณอนุมัติ</string>
+    <string name="approvals_lasting_ask_expose">อุปกรณ์เครื่องอื่นของคุณจะเข้าถึงสิ่งนี้ไม่ได้อีก</string>
+    <string name="approvals_lasting_ask_limit">ขีดจำกัดเดิมจะมีผลอีกครั้ง ส่วนที่ใช้ไปแล้วจะไม่ได้คืน</string>
     <string name="approvals_lasting_ask_network">เครือข่ายอื่นกับเครือข่ายของคุณจะเข้าถึงกันด้วยวิธีนี้ไม่ได้อีก</string>
+    <string name="approvals_lasting_asks">การยกเลิกสิ่งนี้ต้องได้รับการอนุมัติจากคุณด้วย คำขอกำลังรออยู่ในรายการอนุมัติ</string>
     <string name="approvals_lasting_cloud">เอเจนต์บนคอมพิวเตอร์คลาวด์ของคุณก็ใช้ได้เช่นกัน</string>
     <string name="approvals_lasting_cut">คุณมีการอนุมัติที่เก่ากว่าซึ่งไม่ได้แสดงที่นี่</string>
     <string name="approvals_lasting_device">เพิกถอนรายการนี้บนอุปกรณ์อื่นของคุณ อุปกรณ์นี้ทำไม่ได้</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">ออกโดยไม่เปิดใช้รหัสนี้หรือไม่</string>
     <string name="recovery_code_leave_words">คำเหล่านี้จะใช้ไม่ได้</string>
     <string name="recovery_code_length">รหัสกู้คืนมี 12 คำ</string>
+    <string name="recovery_code_made">สร้างเมื่อ %1$s</string>
     <string name="recovery_code_not_active">รหัสนี้ใช้งานไม่ได้ สร้างรหัสใหม่</string>
     <string name="recovery_code_not_yours">นี่ไม่ใช่รหัสกู้คืนที่ใช้งานอยู่ของคุณ</string>
     <string name="recovery_code_old_stays">รหัสเดิมของคุณยังใช้งานได้</string>

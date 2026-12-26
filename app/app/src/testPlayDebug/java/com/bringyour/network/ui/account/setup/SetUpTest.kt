@@ -197,6 +197,16 @@ class SetUpTest : ScreenshotTest() {
         assertEquals("later", called())
     }
 
+    @Test
+    fun aCodeThatCountsSaysWhenItWasMade() {
+        ui = SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeMadeMs = 1_772_444_460_000, codeOnly = true, canCreateCode = true)
+        show()
+        compose.onNodeWithText("Created ", substring = true).assertExists()
+        // where that isn't known nothing is said, and least of all 1970
+        set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true, canCreateCode = true))
+        compose.onNodeWithText("Created ", substring = true).assertDoesNotExist()
+    }
+
     // nothing brings a store of the device's own back, so the page says so and offers no words
     @Test
     fun theFreePlanSaysWhatIsLostAndOffersNoCode() {

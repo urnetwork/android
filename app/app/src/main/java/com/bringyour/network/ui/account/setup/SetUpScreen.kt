@@ -49,6 +49,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
@@ -201,6 +202,7 @@ private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions, restoreNeeds
             else -> if (ui.ownStore) R.string.only_device_store else R.string.only_device_hosted
         },
     )
+    if (0 < ui.codeMadeMs) block("made") { KitNote(stringResource(R.string.recovery_code_made, pageDate(ui.codeMadeMs))) }
     if (ui.replaces) more(if (ui.codeId == Sdk.SidecarSetUpCodeOff) R.string.recovery_code_old_stays else R.string.recovery_code_old_until, "old")
     words(ui)
     said(ui)

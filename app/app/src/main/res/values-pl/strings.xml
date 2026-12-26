@@ -728,8 +728,13 @@
     <string name="approvals_lasting_approver">Może to cofnąć osoba, która to zatwierdziła.</string>
     <string name="approvals_lasting_ask">Cofnąć to zatwierdzenie?</string>
     <string name="approvals_lasting_ask_access">%1$s traci ten dostęp. Aby go odzyskać, urządzenie musi Cię o niego poprosić.</string>
+    <string name="approvals_lasting_ask_address">Adres zostanie usunięty, a grupa nie będzie już dostawać na niego poczty. Pojawi się prośba o zatwierdzenie.</string>
     <string name="approvals_lasting_ask_body">Od teraz agent znowu będzie pytać. To, co już zrobił, pozostaje bez zmian.</string>
+    <string name="approvals_lasting_ask_egress">Dostęp do internetu wróci do automatycznego. Pojawi się prośba o zatwierdzenie.</string>
+    <string name="approvals_lasting_ask_expose">Twoje pozostałe urządzenia nie będą już miały do tego dostępu.</string>
+    <string name="approvals_lasting_ask_limit">Znów obowiązuje poprzedni limit. To, co już wydano, nie wraca.</string>
     <string name="approvals_lasting_ask_network">Druga sieć i Twoja nie będą już mogły łączyć się w ten sposób.</string>
+    <string name="approvals_lasting_asks">Cofnięcie też wymaga Twojego zatwierdzenia. Prośba czeka w zatwierdzeniach.</string>
     <string name="approvals_lasting_cloud">Mogą go używać także agenci na Twoich komputerach w chmurze</string>
     <string name="approvals_lasting_cut">Masz starsze zatwierdzenia, których tu nie widać.</string>
     <string name="approvals_lasting_device">Cofnij to na innym swoim urządzeniu. Na tym się nie da.</string>
@@ -4675,6 +4680,7 @@
     <string name="recovery_code_leave">Opuścić bez aktywowania tego kodu?</string>
     <string name="recovery_code_leave_words">Te słowa nie będą działać.</string>
     <string name="recovery_code_length">Kod odzyskiwania ma 12 słów.</string>
+    <string name="recovery_code_made">Utworzono: %1$s</string>
     <string name="recovery_code_not_active">Ten kod nie jest aktywny. Utwórz nowy.</string>
     <string name="recovery_code_not_yours">To nie jest Twój aktywny kod odzyskiwania.</string>
     <string name="recovery_code_old_stays">Twój stary kod pozostaje aktywny.</string>

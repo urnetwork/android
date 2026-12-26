@@ -56,6 +56,11 @@ internal data class LastingApproval(
     val deviceName: String = "",
     val targetDeviceName: String = "",
     val agentName: String = "",
+    // the agent whose spending limit it is, and the limit's Sdk.SidecarStandingPeriod*
+    val forAgentName: String = "",
+    val periodId: String = "",
+    // an Sdk.SidecarStandingEgress*, "" for every other kind
+    val egressModeId: String = "",
     val tainted: Boolean = false,
     val approvedOnName: String = "",
     // 0 where nobody asked for it: the person set it up
@@ -132,6 +137,9 @@ private fun lastingApproval(approval: SidecarStandingApproval) = LastingApproval
     deviceName = approval.deviceName,
     targetDeviceName = approval.targetDeviceName,
     agentName = approval.agentName,
+    forAgentName = approval.forAgentName,
+    periodId = approval.periodId,
+    egressModeId = approval.egressModeId,
     tainted = approval.tainted,
     approvedOnName = approval.approvedOnDeviceName,
     approvedAtMillis = approval.approvedAtMillis,

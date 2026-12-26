@@ -87,6 +87,8 @@ internal data class GitRepository(
     val allowedAtMillis: Long = 0,
     // a SidecarGitRefused* value, "" for nothing known against it
     val blockedId: String = "",
+    // agents on the person's cloud computers may use it too
+    val cloudComputers: Boolean = false,
 )
 
 /** A question on the way of what is added: a SidecarGitAsk* value and what it is about. */
@@ -182,6 +184,7 @@ internal class SdkGitController(override val viewController: SidecarGitViewContr
         keyName = repository.keyName,
         allowedAtMillis = repository.allowedAtMillis,
         blockedId = repository.blockedId,
+        cloudComputers = repository.cloudComputers,
     )
 
     override fun close() = viewController.close()
