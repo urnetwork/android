@@ -147,6 +147,11 @@ import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
+import com.bringyour.network.ui.bot.balance.PlanSheetHost
+import com.bringyour.network.ui.bot.balance.shown
+import com.bringyour.network.ui.components.ComputeBarPlace
+import com.bringyour.network.ui.components.ComputeBarUi
+import com.bringyour.network.ui.components.LocalComputeBar
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.git.GitPages
 import com.bringyour.network.ui.bot.git.GitRoute
@@ -611,6 +616,13 @@ private fun MainNavHostContent(
             navController.popBackStack(Route.Account, inclusive = false)
             navController.navigate(Route.Settings)
             navController.navigate(Route.HotspotProxy)
+            return@LaunchedEffect
+        }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE) {
+            // a widget's compute balance bar, tapped: T7, one of it, from the account root as the hotspot proxy's above
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
+            navController.navigate(Route.ComputeBalance)
             return@LaunchedEffect
         }
         if (route == com.bringyour.network.QuickConnectActivity.ROUTE_TOP200_CLAIM) {
@@ -1226,6 +1238,42 @@ private fun MainNavHostContent(
         }
     }
 
+    // the plan sheets over whichever screen asks for one, and in the introduction over the compute balance it opened
+    val planSheets: @Composable (@Composable () -> Unit) -> Unit = { content ->
+        // what a sheet leads to is behind the introduction, which it ends
+        val leading: (() -> Unit) -> Unit = { lead -> if (displayIntroFunnel) mainNavViewModel.setDisplayIntroFunnel(false) else lead() }
+        PlanSheetHost(
+            enabled = sidecarShell,
+            balance = subscriptionBalanceViewModel,
+            openCloud = { indexer ->
+                val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
+                leading { navController.navigate(Route.CloudSetup(entry.name)) }
+            },
+            openSupport = { leading { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) } },
+            signIn = { added, left ->
+                GuestConversionSheet(
+                    settingsViewModel = settingsViewModel,
+                    activityResultSender = activityResultSender,
+                    refreshJwt = subscriptionBalanceViewModel.refreshJwt,
+                    onAdded = {
+                        subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                        added()
+                    },
+                    onDismiss = left,
+                )
+            },
+            switchTab = { burner ->
+                leading {
+                    selectTopLevelRoute(if (burner) TopLevelScaffoldRoutes.BURNER_CONTAINER else TopLevelScaffoldRoutes.BOT_CONTAINER)
+                }
+            },
+            content = content,
+        )
+    }
+
+    // the compute balance bar under every transfer balance bar, whose tap opens T7 over the screen it stands on
+    val computeBar = widgetApp?.computeBar?.shown()
+
     // The Pro celebration flight clock. Everything under the flight (the nav
     // content and the overlays) sits in one layer that pixelates while a
     // flight is in the air; the flight itself draws above it, sharp.
@@ -1259,6 +1307,8 @@ private fun MainNavHostContent(
     ) { introIsVisible ->
         if (introIsVisible) {
             IntroNavHost(
+                computeBar = computeBar,
+                planSheets = planSheets,
                 dismiss = {
                     mainNavViewModel.setDisplayIntroFunnel(false)
                 },
@@ -1389,32 +1439,7 @@ private fun MainNavHostContent(
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
                             if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)
-                            com.bringyour.network.ui.bot.balance.PlanSheetHost(
-                                enabled = sidecarShell,
-                                balance = subscriptionBalanceViewModel,
-                                openCloud = { indexer ->
-                                    val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
-                                    navController.navigate(Route.CloudSetup(entry.name))
-                                },
-                                openSupport = { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) },
-                                signIn = { added, left ->
-                                    GuestConversionSheet(
-                                        settingsViewModel = settingsViewModel,
-                                        activityResultSender = activityResultSender,
-                                        refreshJwt = subscriptionBalanceViewModel.refreshJwt,
-                                        onAdded = {
-                                            subscriptionBalanceViewModel.fetchSubscriptionBalance()
-                                            added()
-                                        },
-                                        onDismiss = left,
-                                    )
-                                },
-                                switchTab = { burner ->
-                                    selectTopLevelRoute(
-                                        if (burner) TopLevelScaffoldRoutes.BURNER_CONTAINER else TopLevelScaffoldRoutes.BOT_CONTAINER,
-                                    )
-                                },
-                            ) {
+                            planSheets {
                             // a sign out that would lose what a guest paid for asks first, and its
                             // first button opens what the request after the payment opens
                             val guestPaidSignOut = remember(subscriptionBalanceViewModel, navController) {
@@ -1426,7 +1451,10 @@ private fun MainNavHostContent(
                                     },
                                 )
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks) {
+                            val computeBarPlace = computeBar?.let { bar ->
+                                ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
+                            }
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -1582,7 +1610,7 @@ private fun MainNavHostContent(
 }
 
 @Composable
-fun IntroNavHost(
+internal fun IntroNavHost(
     dismiss: () -> Unit,
     meanReliabilityWeight: Double,
     totalReferralCount: Long,
@@ -1596,7 +1624,10 @@ fun IntroNavHost(
     toggleProvideCell: () -> Unit,
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     planViewModel: PlanViewModel,
-    overlayViewModel: OverlayViewModel
+    overlayViewModel: OverlayViewModel,
+    // the compute balance bar under the transfer balance's, null for none, and the sheets that its page buys on
+    computeBar: ComputeBarUi? = null,
+    planSheets: @Composable (@Composable () -> Unit) -> Unit = { it() },
 ) {
 
     val introNavController = rememberNavController()
@@ -1675,16 +1706,26 @@ fun IntroNavHost(
         }
 
         composable<IntroRoute.IntroductionUsageBar> {
-            IntroductionUsageBar(
-                navController = introNavController,
-                dismiss = skipToOffer,
-                usedBytes = subscriptionBalanceViewModel.usedBalanceByteCount,
-                pendingBytes = subscriptionBalanceViewModel.pendingBalanceByteCount,
-                availableBytes = subscriptionBalanceViewModel.availableBalanceByteCount.collectAsState().value,
-                meanReliabilityWeight = meanReliabilityWeight,
-                totalReferrals = totalReferralCount,
-                dailyByteCount = subscriptionBalanceViewModel.startBalanceByteCount.collectAsState().value
-            )
+            val place = computeBar?.let { bar ->
+                ComputeBarPlace(bar) { introNavController.navigate(IntroRoute.IntroductionComputeBalance) { launchSingleTop = true } }
+            }
+            CompositionLocalProvider(LocalComputeBar provides place) {
+                IntroductionUsageBar(
+                    navController = introNavController,
+                    dismiss = skipToOffer,
+                    usedBytes = subscriptionBalanceViewModel.usedBalanceByteCount,
+                    pendingBytes = subscriptionBalanceViewModel.pendingBalanceByteCount,
+                    availableBytes = subscriptionBalanceViewModel.availableBalanceByteCount.collectAsState().value,
+                    meanReliabilityWeight = meanReliabilityWeight,
+                    totalReferrals = totalReferralCount,
+                    dailyByteCount = subscriptionBalanceViewModel.startBalanceByteCount.collectAsState().value
+                )
+            }
+        }
+
+        // T7 over the usage step, which is there again behind it
+        composable<IntroRoute.IntroductionComputeBalance> {
+            planSheets { BalanceScreen(onBack = { introNavController.popBackStack() }) }
         }
 
         composable<IntroRoute.IntroductionSettings> {
@@ -2209,7 +2250,7 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    BalanceScreen(onBack = { navController.popBackStack() })
+                    BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
@@ -2852,7 +2893,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     if (sidecarShell) {
-                        BalanceScreen(onBack = { navController.popBackStack() })
+                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {

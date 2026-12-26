@@ -72,6 +72,8 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_TOP200_CLAIM = "top200_claim"
         /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
         const val ROUTE_SUBSCRIPTION = "subscription"
+        /** A widget's compute balance bar, tapped: Compute balance (T7). */
+        const val ROUTE_COMPUTE_BALANCE = "compute_balance"
         /** Open the current user's Needs you list without passing a request or decision. */
         const val ROUTE_NEEDS_YOU = "needs_you"
         /** A program that finished, tapped: its page (ProgramNotifications). Its id follows. */

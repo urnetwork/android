@@ -293,6 +293,9 @@ fun UsageBar(
             showFreeRefresh = showFreeRefresh,
         )
 
+        // the compute balance, under every transfer balance there is
+        LocalComputeBar.current?.let { ComputeBar(it.ui, onOpen = it.open) }
+
         if (!showReferrals) {
             return@Column
         }

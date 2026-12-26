@@ -81,6 +81,8 @@ private const val QUICK_CONNECT_HEIGHT_DP = 36f
 private const val SHORT_HEADER_SPACE_DP = 10f
 private const val BALANCE_LABEL_SPACE_DP = 4f
 private const val BALANCE_BAR_DP = 8f
+/** Over the compute balance, under the transfer balance's bar. */
+internal const val COMPUTE_SPACE_DP = 6f
 
 /** What the pill shows: the tunnel at [level], 1 to 4 (ic_tunnel_<level>), and what it says. */
 internal data class DashboardSlowInternet(
@@ -217,6 +219,33 @@ internal fun dashboardShortKeepsBalanceLabel(
         paint.lineDp(context.getString(R.string.balance), PILL_TEXT_SP, metrics),
     )
     return dashboardShortKeepsBalanceLabel(roomDp, paint.lineDp(title, TITLE_SP, metrics), lineDp)
+}
+
+/** Which of the short dashboard's two balances have their words over the bar. */
+internal data class DashboardLabels(val balance: Boolean, val compute: Boolean)
+
+/**
+ * The short dashboard's words with the compute balance under the transfer
+ * balance, in [roomDp] under a header [headerDp] tall. Both bars always stay:
+ * where the room is short the compute balance's words go first, then the
+ * other's.
+ */
+internal fun dashboardShortLabels(roomDp: Float, headerDp: Float, lineDp: Float): DashboardLabels {
+    val barsDp = headerDp + SHORT_HEADER_SPACE_DP + BALANCE_BAR_DP + COMPUTE_SPACE_DP + BALANCE_BAR_DP
+    val labelDp = lineDp + BALANCE_LABEL_SPACE_DP
+    return DashboardLabels(balance = barsDp + labelDp <= roomDp, compute = barsDp + 2 * labelDp <= roomDp)
+}
+
+/** [dashboardShortLabels] under [title] and the [pill], or the provider count where it is null, measured as the launcher sets them. */
+internal fun dashboardShortLabels(context: Context, pill: DashboardSlowInternet?, title: String, roomDp: Float): DashboardLabels {
+    val paint = pillTextPaint(context)
+    val metrics = context.resources.displayMetrics
+    val titleDp = paint.lineDp(title, TITLE_SP, metrics)
+    val lineDp = paint.lineDp(context.getString(R.string.account_compute_balance), PILL_TEXT_SP, metrics)
+    val headerDp = if (pill == null) maxOf(QUICK_CONNECT_HEIGHT_DP, titleDp + lineDp) else {
+        dashboardShortHeightDp(titleDp, lineDp, balanceLabel = false) - SHORT_HEADER_SPACE_DP - BALANCE_BAR_DP
+    }
+    return dashboardShortLabels(roomDp, headerDp, lineDp)
 }
 
 /** The directions that show, upload first, each with its number. */

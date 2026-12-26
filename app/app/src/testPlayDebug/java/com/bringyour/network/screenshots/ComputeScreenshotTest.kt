@@ -16,6 +16,7 @@ import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.balance.BalanceActions
 import com.bringyour.network.ui.bot.balance.BalanceFrame
 import com.bringyour.network.ui.bot.balance.BalanceUi
+import com.bringyour.network.ui.bot.balance.CreditUi
 import com.bringyour.network.ui.bot.balance.OtherRenewals
 import com.bringyour.network.ui.bot.balance.PaygoUi
 import com.bringyour.network.ui.bot.balance.PlanRow
@@ -28,6 +29,9 @@ import com.bringyour.network.ui.bot.balance.SpendDayUi
 import com.bringyour.network.ui.bot.balance.SpendRowUi
 import com.bringyour.network.ui.bot.balance.SpendUi
 import com.bringyour.network.ui.components.LoginMode
+import com.bringyour.network.ui.components.ComputeBarUi
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.kit.pageReadOf
@@ -132,6 +136,64 @@ class ComputeScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("Retry").assertIsDisplayed()
     }
 
+    /** The storage the plan includes is before the money, says that it is used first, and opens Storage. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun includedStorage() {
+        var opened = 0
+        capture("compute-included-storage") { opened++ }
+        compose.onNodeWithText("3.2 GB of 10 GB", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("This is used first. Your balance pays only for what’s stored above it.", substring = true).performClick()
+        compose.runOnIdle { assertEquals(1, opened) }
+    }
+
+    /** Without a plan there is no such line, and the bar is money alone. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noIncludedStorage() {
+        capture(
+            "compute-no-included-storage",
+            bar = ComputeBarUi(shown = true, read = content, availableNanoUsd = 1_240 * CENT, availablePoints = 10_000),
+        )
+        compose.onNodeWithText("Included storage", substring = true, useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    /** What was added to the balance, by day: each kind, and what became of it. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun credits() {
+        captureCredits("compute-credits", sample.copy(creditRead = content, credits = KitWindow(credits, KitNewest.First)))
+        for (words in listOf("+$15.00", "Added by your plan", "Used up", "$5.00 refunded", "Removed: the payment was returned")) {
+            compose.onNode(hasText(words, substring = true)).assertExists()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noCredits() = captureCredits("compute-credits-empty", sample.copy(creditRead = kitShown("empty", "", false)))
+
+    /** Someone whose role may not see them has no row that leads there. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun creditsOfAnotherRole() {
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) {
+                BalanceFrame(sample.copy(creditRead = kitShown("not_allowed", "", false)), Actions, onBack = {}, openPlans = {})
+            }
+        }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Activity"))
+        compose.onNodeWithText("Credits").assertDoesNotExist()
+    }
+
+    private fun captureCredits(name: String, ui: BalanceUi) {
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) { BalanceFrame(ui, Actions, onBack = {}, openPlans = {}) }
+        }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Credits"))
+        compose.onNodeWithText("Credits").performClick()
+        compose.captureWindow(name)
+    }
+
     // the terms' date shows in local time: the samples are drawn in UTC on every machine
     private var zone: TimeZone? = null
 
@@ -153,6 +215,10 @@ class ComputeScreenshotTest : ScreenshotTest() {
         override fun loadOlder() = Unit
         override fun loadNewer() = Unit
         override fun setAtNewest(atNewest: Boolean) = Unit
+        override fun setCreditsShown(shown: Boolean) = Unit
+        override fun loadOlderCredits() = Unit
+        override fun loadNewerCredits() = Unit
+        override fun setCreditsAtNewest(atNewest: Boolean) = Unit
         override fun redeem(code: String) = Unit
         override fun clearNotices() = Unit
         override fun acceptTerms(version: String) = Unit
@@ -166,6 +232,18 @@ class ComputeScreenshotTest : ScreenshotTest() {
         val cents = listOf(61L, 107, 143, 81, 21, 168, 114).getOrElse(i - 23) { 0 }
         SpendDayUi(LocalDate.of(2026, 11, 9).plusDays(i.toLong()).toString(), cents * CENT)
     }
+
+    private val credits = listOf(
+        CreditUi("f", "2026-12-14", Sdk.SidecarComputeCreditPlan, Sdk.SidecarComputeCreditOpen, 1_500 * CENT, leftNanoUsd = 1_240 * CENT),
+        CreditUi(
+            "e", "2026-12-14", Sdk.SidecarComputeCreditPromotion, Sdk.SidecarComputeCreditOpen, 200 * CENT, leftNanoUsd = 200 * CENT,
+            expireMillis = 1_831_464_000_000,
+        ),
+        CreditUi("d", "2026-11-30", Sdk.SidecarComputeCreditPaygo, Sdk.SidecarComputeCreditUsed, 500 * CENT),
+        CreditUi("c", "2026-11-14", Sdk.SidecarComputeCreditPromotion, Sdk.SidecarComputeCreditExpired, 500 * CENT, expiredNanoUsd = 200 * CENT),
+        CreditUi("b", "2026-11-02", Sdk.SidecarComputeCreditBought, Sdk.SidecarComputeCreditRefunded, 2_000 * CENT, leftNanoUsd = 300 * CENT, refundedNanoUsd = 500 * CENT),
+        CreditUi("a", "2026-11-02", Sdk.SidecarComputeCreditBought, Sdk.SidecarComputeCreditReversed, 1_000 * CENT),
+    )
 
     private val sample = BalanceUi(
         read = content, state = "active", balanceNanoUsd = 1_240 * CENT, availableNanoUsd = 1_190 * CENT, heldNanoUsd = 50 * CENT,
@@ -195,10 +273,27 @@ class ComputeScreenshotTest : ScreenshotTest() {
         ),
     )
 
-    private fun capture(name: String, ui: BalanceUi = sample, plans: PlansUi? = null, host: SidecarHostState = SidecarHostState.Online) {
+    // the balance bar of a plan with storage, once the page's own read is there
+    private fun barOf(ui: BalanceUi): ComputeBarUi? = if (ui.read != content) null else ComputeBarUi(
+        shown = true, read = content, usedNanoUsd = 912 * CENT, setAsideNanoUsd = ui.heldNanoUsd, availableNanoUsd = ui.availableNanoUsd,
+        usedPoints = 3_729, setAsidePoints = 204, availablePoints = 4_867,
+        storageShown = true, storageUsedByteCount = 3_200_000_000, storageIncludedByteCount = 10_000_000_000, storageUsedPoints = 384, storageLeftPoints = 816,
+    )
+
+    private fun capture(
+        name: String,
+        ui: BalanceUi = sample,
+        plans: PlansUi? = null,
+        host: SidecarHostState = SidecarHostState.Online,
+        bar: ComputeBarUi? = barOf(ui),
+        openStorage: () -> Unit = {},
+    ) {
         compose.setContent {
             AccountPageWindow(viewModels, Route.ComputeBalance) {
-                BalanceFrame(ui, Actions, onBack = {}, openPlans = {}, host = host, renewals = plans?.let { { OtherRenewals(it) {} } })
+                BalanceFrame(
+                    ui, Actions, onBack = {}, openPlans = {}, host = host, renewals = plans?.let { { OtherRenewals(it) {} } }, bar = bar,
+                    openStorage = openStorage,
+                )
             }
         }
         compose.captureWindow(name)

@@ -634,6 +634,10 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var providerInbox: com.bringyour.network.ui.bot.providers.ProviderInbox
 
+    // the compute balance bar's one reading, for every screen and widget that has the transfer balance bar
+    @Inject
+    lateinit var computeBar: com.bringyour.network.ui.bot.balance.ComputeBarHost
+
     // tells the open Sidecar's search whether the app is in the foreground and
     // what network and power the phone has, and runs search's background
     // windows; with the gate closed it does nothing
@@ -1986,7 +1990,10 @@ class MainApplication : Application(), Configuration.Provider {
                 this,
                 deviceManager,
                 com.bringyour.network.widgets.GlanceWidgetRefresh(this),
-            ).also { it.start() }
+            ).also {
+                it.start()
+                computeBar.start(it)
+            }
         }
         // the Quick Settings tile is active: the system shows it again only
         // when the app asks, so ask from this process start on, and whenever

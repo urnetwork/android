@@ -11,6 +11,7 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.cornerRadius
@@ -30,6 +31,8 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
+import androidx.glance.semantics.contentDescription
+import androidx.glance.semantics.semantics
 import androidx.glance.text.Text
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
@@ -267,9 +270,13 @@ private fun OverviewTiles(entry: WidgetEntry, overview: Overview, widthDp: Float
                 contentScale = ContentScale.FillBounds,
             )
         }
+        entry.compute?.let { compute ->
+            Spacer(GlanceModifier.height(TILE_SPACE_DP.dp))
+            ComputeTile(entry, compute, widthDp)
+        }
         Spacer(GlanceModifier.height(TILE_SPACE_DP.dp))
         Tile(context.getString(R.string.widget_traffic_today), overview.traffic, GlanceModifier.defaultWeight()) {
-            overview.trafficHours?.let { hours ->
+            overview.trafficHours?.takeIf { overviewFitsHours(LocalSize.current.height.value, entry.compute != null) }?.let { hours ->
                 Spacer(GlanceModifier.height(5.dp))
                 Image(
                     provider = ImageProvider(
@@ -323,6 +330,27 @@ private fun OverviewTiles(entry: WidgetEntry, overview: Overview, widthDp: Float
 }
 
 /** One tile: its name, its figure, then what [content] draws under them. */
+/** The compute balance in a tile of its own under the balance's. A tap opens the app on Compute balance (T7). */
+@Composable
+private fun ComputeTile(entry: WidgetEntry, compute: WidgetComputeSnapshot, widthDp: Float) {
+    val context = LocalContext.current
+    val words = computeWords(context, compute)
+    val open = openApp(context, entry, QuickConnectActivity.ROUTE_COMPUTE_BALANCE)
+    Tile(
+        context.getString(R.string.account_compute_balance),
+        words.amount,
+        GlanceModifier.clickable(open).semantics { contentDescription = words.spoken },
+    ) {
+        Spacer(GlanceModifier.height(5.dp))
+        ComputeBarImage(compute, widthDp = widthDp - 2 * TILE_PADDING_HORIZONTAL_DP, heightDp = BALANCE_BAR_HEIGHT_DP)
+    }
+}
+
+/** Whether today's hours are drawn in the traffic's tile: the compute balance's tile takes their room in a widget as low as the cover screen's. */
+internal fun overviewFitsHours(heightDp: Float, compute: Boolean): Boolean = !compute || HOURS_MIN_HEIGHT_DP <= heightDp
+
+private const val HOURS_MIN_HEIGHT_DP = 370f
+
 @Composable
 private fun Tile(
     name: String,

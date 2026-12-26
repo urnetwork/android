@@ -9,6 +9,9 @@ import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.kitMore
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.kitSpliced
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.SidecarComputeCreditRow
 import com.bringyour.sdk.SidecarComputeSpendRowList
 import com.bringyour.sdk.SidecarComputeViewSnapshot
 import com.bringyour.sdk.SidecarReadState
@@ -50,6 +53,8 @@ internal data class BalanceUi(
     val redeem: RedeemUi = RedeemUi(),
     val activityRead: KitShown = read,
     val charges: KitWindow<ChargeUi> = KitWindow(emptyList(), KitNewest.First),
+    val creditRead: KitShown = read,
+    val credits: KitWindow<CreditUi> = KitWindow(emptyList(), KitNewest.First),
 )
 
 @Immutable
@@ -149,7 +154,25 @@ internal data class ChargeUi(
     override val group: String get() = day
 }
 
-/** The [snapshot] as plain values: the activity's rows are the changes to [previous]'s, and its others are whole. */
+/** One credit that was added to the balance, and what became of it. */
+@Immutable
+internal data class CreditUi(
+    override val key: String,
+    // the UTC day it was added on
+    val day: String,
+    // a Sdk.SidecarComputeCredit* kind and state
+    val kind: String,
+    val state: String,
+    val nanoUsd: Long,
+    val leftNanoUsd: Long = 0,
+    val expireMillis: Long = 0,
+    val expiredNanoUsd: Long = 0,
+    val refundedNanoUsd: Long = 0,
+) : KitRowValue {
+    override val group: String get() = day
+}
+
+/** The [snapshot] as plain values: the rows of the activity and the credits are the changes to [previous]'s, and its others are whole. */
 internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi?): BalanceUi = BalanceUi(
     read = shown(snapshot.read),
     state = snapshot.state,
@@ -189,6 +212,17 @@ internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi
     redeem = RedeemUi(snapshot.redeemState, snapshot.redeemErrorId, snapshot.redeemedNanoUsd, snapshot.redeemedExpireMillis),
     activityRead = shown(snapshot.activityRead),
     charges = charges(snapshot, previous),
+    creditRead = shown(snapshot.creditRead),
+    credits = snapshot.creditList.toWindow(
+        snapshot.creditList.rows(previous?.credits?.rows, snapshot.credits::get, ::credit),
+        KitNewest.First,
+        snapshot.version,
+    ),
+)
+
+private fun credit(row: SidecarComputeCreditRow) = CreditUi(
+    key = row.key, day = row.day, kind = row.kind, state = row.state, nanoUsd = row.amountNanoUsd, leftNanoUsd = row.leftNanoUsd,
+    expireMillis = row.expireMillis, expiredNanoUsd = row.expiredNanoUsd, refundedNanoUsd = row.refundedNanoUsd,
 )
 
 private fun spend(snapshot: SidecarComputeViewSnapshot) = SpendUi(

@@ -169,7 +169,11 @@ class ShellWiringTest {
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
-        assertTrue(openComputeBalance.contains("BalanceScreen(onBack = { navController.popBackStack() })"))
+        assertTrue(
+            openComputeBalance.contains(
+                "BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })"
+            )
+        )
         assertTrue(computeBalance.contains("if (currentEntry === entry) navController.popBackStack()"))
         val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
         val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")

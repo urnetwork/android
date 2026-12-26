@@ -11,11 +11,14 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.BuildConfig
+import com.bringyour.network.DeviceManager
 import com.bringyour.network.ProWindow
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.apiPage
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
@@ -32,8 +35,12 @@ import java.util.Base64
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** What a screen asks of the plan sheets. */
@@ -49,6 +56,9 @@ internal interface PlanSheets {
 
     /** Opens the page where a renewal is ended ([ProRenewal.market]). It ends nothing by itself. */
     fun manageRenewal(market: String)
+
+    /** A page that says something of the plans shows: they are read also where this phone runs no Sidecar. */
+    fun need()
 }
 
 /** What a person does on a plan sheet. Each is the controller's own action. */
@@ -91,15 +101,28 @@ internal class PlansViewModel @Inject constructor(
     private val gate: SidecarAppGate,
     host: SidecarHost,
     private val access: SidecarSdkAccess,
+    private val devices: DeviceManager,
 ) : ViewModel(), PlanSheets, PlanSheetActions {
 
     /** What a controller was opened with, and for whom what it keeps is written. */
-    internal class Opened(val sidecar: Sidecar, val memberKey: String, val controller: SidecarComputePlansViewController) {
+    internal class Opened(val memberKey: String, val controller: SidecarComputePlansViewController, val api: () -> Api?) {
         var savedState = ""
         var savedSuggestion = ""
     }
 
-    internal val page = sidecarPage(host, access, ::open, { PlansController(it.controller) })
+    private val onSidecar = sidecarPage(host, access, ::open, { PlansController(it.controller) })
+
+    // a plan is the account's: it is bought where this phone runs no Sidecar as well, and read there once somebody asks
+    private val needed = MutableStateFlow(false)
+    private val onAccount = apiPage(
+        devices,
+        ::openForAccount,
+        { PlansController(it.controller) },
+        wanted = combine(host.state, needed) { state, needed -> needed && !sidecarSurfaceShows(state) }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, false),
+    )
+
+    internal val page get() = if (onAccount.controller != null) onAccount else onSidecar
 
     /** Stays through a background, so the sheet a person left is there when they come back. */
     override val ui: PlansUi get() = page.snapshot ?: PlansUi()
@@ -135,18 +158,31 @@ internal class PlansViewModel @Inject constructor(
     }
 
     /** The signed-in network's Api, to report a purchase with. */
-    internal fun api(): Api? = access.sidecar.value?.let { access.teamSignIn(it)?.api() }
+    internal fun api(): Api? = onAccount.controller?.api?.invoke() ?: access.sidecar.value?.let { access.teamSignIn(it)?.api() }
 
     // off the main thread
     private fun open(sidecar: Sidecar, api: Api): Opened? {
         val enrollment = access.memberEnrollment(sidecar) ?: return null
-        val memberKey = memberKey(enrollment.expectedMemberId)
-        val opened = Opened(sidecar, memberKey, sidecar.openComputePlansViewController(api))
+        // the language of a disclosure (T67)
+        sidecar.setDisclosureLocale(Locale.getDefault().toLanguageTag())
+        return opened(memberKey(enrollment.expectedMemberId), sidecar.openComputePlansViewController(api)) {
+            access.teamSignIn(sidecar)?.api()
+        }
+    }
+
+    // off the main thread
+    private fun openForAccount(api: Api): Opened? {
+        val signIn = runCatching { devices.asyncLocalState?.localState?.parseByJwt() }.getOrNull() ?: return null
+        val network = signIn.networkId?.idStr ?: return null
+        val user = signIn.userId?.idStr ?: return null
+        return opened(memberKey("$network/$user"), api.openSidecarComputePlansViewController()) { api }
+    }
+
+    private fun opened(memberKey: String, controller: SidecarComputePlansViewController, api: () -> Api?): Opened {
+        val opened = Opened(memberKey, controller, api)
         opened.savedState = states().getString(memberKey, null).orEmpty()
         opened.savedSuggestion = SUGGESTIONS.getOrNull(suggestions().getInt(memberKey, 0)).orEmpty()
         opened.controller.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel)
-        // the language of a disclosure (T67)
-        sidecar.setDisclosureLocale(Locale.getDefault().toLanguageTag())
         opened.controller.setSuggestion(opened.savedSuggestion)
         if (opened.savedState.isNotEmpty()) opened.controller.restoreState(opened.savedState)
         return opened
@@ -200,7 +236,7 @@ internal class PlansViewModel @Inject constructor(
     private fun attachHandoffs() {
         val app = handoffApp ?: return
         val opened = page.controller ?: return
-        val next = PlanHandoffs(PlansHandoffTarget(opened.controller) { access.teamSignIn(opened.sidecar)?.api() }, store, app)
+        val next = PlanHandoffs(PlansHandoffTarget(opened.controller, opened.api), store, app)
         handoffs = next
         viewModelScope.launch(Dispatchers.IO) { next.reportKept() }
     }
@@ -261,7 +297,16 @@ internal class PlansViewModel @Inject constructor(
     // a press that asks for a sheet while the sidecar is still opening is not lost
     private fun ask(open: SidecarComputePlansViewController.() -> Unit) {
         val controller = page.controller?.controller
-        if (controller == null) asked.ask(open) else controller.open()
+        if (controller != null) {
+            controller.open()
+            return
+        }
+        asked.ask(open)
+        need()
+    }
+
+    override fun need() {
+        needed.value = true
     }
 
     override fun open(sheet: String, action: String) = ask { open(sheet, action) }

@@ -35,6 +35,7 @@ private fun <T : Route> named(route: T, serializer: KSerializer<T>): Pair<String
 private val objectRoutesByName: Map<String, Route> = mapOf(
     named(IntroRoute.IntroductionInitial, IntroRoute.IntroductionInitial.serializer()),
     named(IntroRoute.IntroductionUsageBar, IntroRoute.IntroductionUsageBar.serializer()),
+    named(IntroRoute.IntroductionComputeBalance, IntroRoute.IntroductionComputeBalance.serializer()),
     named(IntroRoute.IntroductionSettings, IntroRoute.IntroductionSettings.serializer()),
     named(IntroRoute.IntroductionReferral, IntroRoute.IntroductionReferral.serializer()),
     named(IntroRoute.IntroductionQuickConnect, IntroRoute.IntroductionQuickConnect.serializer()),
