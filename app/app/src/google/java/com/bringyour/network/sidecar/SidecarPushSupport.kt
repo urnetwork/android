@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import android.annotation.SuppressLint
 import android.content.Context
 import com.bringyour.network.BuildConfig
 import com.bringyour.sdk.Sdk
@@ -25,8 +26,52 @@ import com.google.firebase.messaging.FirebaseMessaging
 /** The flavor's source: Firebase Messaging's with the owner's project in the build, else none. */
 internal fun sidecarPushTokenSource(context: Context): SidecarPushTokenSource =
     sidecarPushTokenSourceFor(sidecarFirebaseProject()) { project ->
-        FirebasePushTokens(SidecarFirebase(context.applicationContext, project), SidecarPushTokenEvents.fcm)
+        FirebasePushTokens(
+            SidecarFirebase(context.applicationContext, project), SidecarPushTokenEvents.fcm, sidecarPushTokenDrop(context, project),
+        )
     }
+
+// one in the process, whichever of the source and the work asks first
+@Volatile
+private var tokenDrop: SidecarPushTokenDrop? = null
+private val tokenDropLock = Any()
+
+/** The deletion of this phone's Firebase Messaging token with its person's sign-out. */
+internal fun sidecarPushTokenDrop(context: Context, project: SidecarFirebaseProject): SidecarPushTokenDrop =
+    tokenDrop ?: synchronized(tokenDropLock) {
+        tokenDrop ?: run {
+            val application = context.applicationContext
+            val firebase = SidecarFirebase(application, project)
+            SidecarPushTokenDrop(
+                file = SidecarHeldTokenPreferences(application),
+                delete = { answer ->
+                    val messaging = firebase.messaging()
+                    if (messaging == null) {
+                        answer(false)
+                    } else {
+                        messaging.deleteToken().addOnCompleteListener { task -> answer(task.isSuccessful) }
+                    }
+                },
+                later = { SidecarTokenDropWorker.enqueue(application) },
+            ).also { tokenDrop = it }
+        }
+    }
+
+private class SidecarHeldTokenPreferences(private val context: Context) : SidecarHeldTokenFile {
+    // credential storage, first read after the unlock: the push host starts then, and so does the work
+    private val preferences by lazy { context.getSharedPreferences("sidecar_push_token", Context.MODE_PRIVATE) }
+
+    override var held: SidecarHeldToken
+        get() = SidecarHeldToken.entries.getOrElse(preferences.getInt(KEY, 0)) { SidecarHeldToken.DROPPED }
+        @SuppressLint("ApplySharedPref")
+        set(value) {
+            preferences.edit().putInt(KEY, value.ordinal).commit()
+        }
+
+    private companion object {
+        const val KEY = "held"
+    }
+}
 
 /** This build's Firebase project, null where the owner's google-services.json was not in place. */
 internal fun sidecarFirebaseProject(): SidecarFirebaseProject? = SidecarFirebaseProject.of(
@@ -69,10 +114,15 @@ internal class SidecarFirebase(
 internal class FirebasePushTokens(
     private val firebase: SidecarFirebase,
     private val events: SidecarPushTokenEvents,
+    private val deletion: SidecarPushTokenDrop,
 ) : SidecarPushTokenSource {
     override val platform: String = Sdk.SidecarPushPlatformFcm
 
-    override fun token(answer: (SidecarPushToken) -> Unit) {
+    override fun token(answer: (SidecarPushToken) -> Unit) = deletion.token(::ask, answer)
+
+    override fun drop() = deletion.drop()
+
+    private fun ask(answer: (SidecarPushToken) -> Unit) {
         val messaging = firebase.messaging()
         if (messaging == null) {
             answer(SidecarPushToken.None(REASON_FCM_UNAVAILABLE))

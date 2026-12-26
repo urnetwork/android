@@ -52,8 +52,12 @@ internal class SidecarNoticeWakes(
     private val owner = NoticeOwner(shade::withdraw)
     private var member: SidecarNoticeMember? = null
 
+    // the person signs out, and the host is still to hear of it
+    private var leaving = false
+
     /** The host's state, and its word for whether the person it was for has left. */
     fun host(state: SidecarHostState, forgets: Boolean) = work {
+        if (forgets) leaving = false
         owner.host(state, forgets)
         // the host can take a moment to know the person who is signed in
         if (!forgets && owner.id.isEmpty()) member?.let { owner.member(it.networkId, it.memberId) }
@@ -61,12 +65,19 @@ internal class SidecarNoticeWakes(
 
     /** Who is signed in, null for nobody known: what the last one was told goes by the host's word. */
     fun member(next: SidecarNoticeMember?) = work {
+        if (next != member) leaving = false
         member = next
         if (next != null) owner.member(next.networkId, next.memberId)
     }
 
-    /** The app is in front, where the person sees what waits, or the person signs out. Once the host knows it. */
+    /** The app is in front, where the person sees what waits. Once the host knows it. */
     fun clear() = work { shade.withdraw { false } }
+
+    /** The person signs out: a wake that is under way shows them nothing more. Before the host knows it. */
+    fun leave() = work {
+        leaving = true
+        shade.withdraw { false }
+    }
 
     /** A wake of [classId], an Sdk.SidecarWakeClass* value; [done] says how it ended, once, on the main thread. Main thread. */
     fun wake(classId: String, version: String, done: (SidecarWakeEnd) -> Unit): SidecarTimer {
@@ -98,7 +109,7 @@ internal class SidecarNoticeWakes(
         shade.takeAway(answer.endedKeys)
         for (notice in answer.notices) {
             // nobody known, so nobody's to take away later
-            if (owner.id.isEmpty() || !core.mayShowNotice(notice.key)) continue
+            if (leaving || owner.id.isEmpty() || !core.mayShowNotice(notice.key)) continue
             if (shade.show(notice, owner.id)) core.noticeShown(notice.key)
         }
     }

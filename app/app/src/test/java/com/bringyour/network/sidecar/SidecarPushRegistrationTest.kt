@@ -138,6 +138,29 @@ class SidecarPushRegistrationTest {
     }
 
     @Test
+    fun aSignOutPostsNoTokenForTheSidecarThatIsStillOpen() {
+        val source = FakeSource()
+        val fixture = Fixture(source)
+        val leaving = FakeSidecar()
+        fixture.registration.setRuns(true)
+        fixture.registration.setTarget(leaving)
+        val late = source.asks.removeFirst()
+        fixture.registration.leave()
+        late(SidecarPushToken.Token(token))
+        fixture.runPosted()
+        // the vendor gives a new token, and the sidecar goes offline and back, before it closes
+        source.changed!!()
+        fixture.runPosted()
+        fixture.registration.setRuns(false)
+        fixture.registration.setRuns(true)
+        assertTrue(source.asks.isEmpty())
+        assertTrue(leaving.posts.isEmpty())
+        // the next person's
+        fixture.registration.setTarget(FakeSidecar())
+        assertEquals(1, source.asks.size)
+    }
+
+    @Test
     fun noTokenPostsNothingAndKeepsWhatTheServerHolds() {
         val source = FakeSource()
         val fixture = Fixture(source)

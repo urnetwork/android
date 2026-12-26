@@ -170,6 +170,27 @@ class SidecarNoticeWakesTest {
     }
 
     @Test
+    fun aWakeUnderWayAsThePersonSignsOutShowsNothing() {
+        val app = App()
+        app.starts()
+        app.wake()
+        app.answers(read(approval("one")))
+        app.wake()
+        // the host still has the account, and would let it show
+        app.wakes.leave()
+        app.answers(read(approval("two")))
+        assertTrue(app.shade.standing.isEmpty())
+        assertEquals(listOf("approval-one"), app.core.shown)
+
+        // the same person signs in again
+        app.wakes.member(null)
+        app.starts()
+        app.wake()
+        app.answers(read(approval("three")))
+        assertEquals(setOf("approval-three"), app.shade.standing.keys)
+    }
+
+    @Test
     fun aNoticeStaysOverTheStartsOfTheAppAndGoesForAnotherPerson() {
         val app = App()
         app.starts()

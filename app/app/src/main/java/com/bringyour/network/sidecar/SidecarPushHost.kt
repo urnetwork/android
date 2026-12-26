@@ -36,7 +36,7 @@ import javax.inject.Singleton
  * [SidecarWakeEnd.OFF].
  *
  * What a wake shows ([SidecarNoticeWakes]) goes as the app opens or the person
- * signs out ([signedOut]).
+ * signs out, and the phone's token with the sign-out ([signedOut]).
  *
  * The vendor's side is the play flavor's: its messaging service tells the
  * source each new token and hands each data message to a wake's work, which
@@ -69,10 +69,12 @@ class SidecarPushHost @Inject constructor(
         Executors.newSingleThreadExecutor { Thread(it, "sidecar-push") }
     }
 
+    private val tokens = sidecarPushTokenSource(context)
+
     private val pushStatus = MutableStateFlow<SidecarPushStatus>(SidecarPushStatus.Idle)
 
     private val registration = SidecarPushRegistration(
-        source = sidecarPushTokenSource(context),
+        source = tokens,
         post = post,
         onStatus = { status ->
             Log.i(TAG, "[push]token: ${status.javaClass.simpleName}")
@@ -168,12 +170,15 @@ class SidecarPushHost @Inject constructor(
     internal fun look(done: (SidecarWakeEnd) -> Unit): SidecarTimer = notices.wake(Sdk.SidecarWakeClassLook, "", done)
 
     /**
-     * The person signs out, or their account was deleted: what they were told
-     * goes, and the app looks for nothing more. Any thread.
+     * The person signs out, or their account was deleted: before the account's
+     * data goes, so that no push for them reaches this phone, also where there
+     * is no network to tell the server. Any thread.
      */
     internal fun signedOut() {
+        tokens.drop()
         SidecarLookWorker.cancel(context)
-        notices.clear()
+        notices.leave()
+        if (Looper.myLooper() == Looper.getMainLooper()) registration.leave() else post(registration::leave)
     }
 
     /**

@@ -91,6 +91,10 @@ interface SidecarPushTokenSource {
     // calls changed, on any thread, at each new token (the messaging
     // service's onNewToken) until the returned function is called
     fun watch(changed: () -> Unit): () -> Unit
+
+    // the person signs out: the vendor deletes the token, at once or as soon as there is a network, and it is never answered
+    // again. It is on file as this returns, so the end of the process loses nothing. Any thread
+    fun drop() {}
 }
 
 /** The source of a flavor without a push service: no token, ever. */
@@ -160,6 +164,8 @@ class SidecarPushRegistration(
     private var done = false
     private var inFlight = false
     private var again = false
+    // the target's person has signed out, and it is still to close
+    private var left = false
     private var generation = 0L
     private var unwatch: (() -> Unit)? = null
 
@@ -173,6 +179,7 @@ class SidecarPushRegistration(
         }
         generation += 1
         target = next
+        left = false
         done = false
         inFlight = false
         again = false
@@ -216,8 +223,18 @@ class SidecarPushRegistration(
         setTarget(null)
     }
 
+    /** The person signs out: no token is asked for or posted for the Sidecar that is still open. */
+    fun leave() {
+        generation += 1
+        done = true
+        inFlight = false
+        again = false
+        left = true
+        setStatus(SidecarPushStatus.Idle)
+    }
+
     private fun onNewToken() {
-        if (target == null) {
+        if (target == null || left) {
             return
         }
         if (inFlight) {

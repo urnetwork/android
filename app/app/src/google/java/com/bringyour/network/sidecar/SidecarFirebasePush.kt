@@ -6,9 +6,10 @@ import java.util.concurrent.CopyOnWriteArraySet
  * The play flavor's FCM side (ANDROID-UI.md L26; QD-1833) in the parts that
  * hold no Firebase, WorkManager or Android type, so the JVM tests drive them:
  * the owner's project values, the source they choose, what a token request
- * answers, the new-token events, and which vendor messages become a wake's
- * work. SidecarPushSupport.kt, SidecarMessagingService and SidecarWakeWorker
- * put them on Firebase and WorkManager.
+ * answers, the new-token events, how a token goes with its person's sign-out,
+ * and which vendor messages become a wake's work. SidecarPushSupport.kt,
+ * SidecarMessagingService, SidecarWakeWorker and SidecarTokenDropWorker put
+ * them on Firebase and WorkManager.
  */
 
 // Firebase would not start, or gave no token now (no Play services, no
@@ -54,6 +55,105 @@ internal fun fcmTokenAnswer(succeeded: Boolean, token: String?): SidecarPushToke
     } else {
         SidecarPushToken.None(REASON_FCM_UNAVAILABLE)
     }
+
+/** What is on file of the phone's token, and never the token. */
+internal enum class SidecarHeldToken {
+    // none was made since the last one was deleted
+    NONE,
+
+    // the vendor made one
+    MADE,
+
+    // its person has signed out: the vendor is to delete it
+    DROPPED,
+}
+
+/** Where [SidecarHeldToken] is kept, so that a token still goes after the process ended. Any thread. */
+internal interface SidecarHeldTokenFile {
+    // written as it returns
+    var held: SidecarHeldToken
+}
+
+/**
+ * The token goes with its person's sign-out: until the vendor has deleted it,
+ * nobody is given one, so the next person never has the last one's. Without a
+ * network the server can't be told of the sign-out, and still has the token;
+ * once the vendor has deleted it, no push of the server's reaches the phone.
+ *
+ * One deletion at a time: a second could take the token that was made after
+ * the first. Any thread.
+ */
+internal class SidecarPushTokenDrop(
+    private val file: SidecarHeldTokenFile,
+    // asks the vendor to delete the token, and answers whether it did
+    private val delete: (answer: (Boolean) -> Unit) -> Unit,
+    // asks for [settle] once there is a network
+    private val later: () -> Unit,
+) {
+    private val waiting = mutableListOf<(Boolean) -> Unit>()
+    private var deleting = false
+    private var drops = 0L
+
+    /** The person signs out. */
+    fun drop() {
+        val made = synchronized(this) {
+            drops += 1
+            val made = file.held != SidecarHeldToken.NONE
+            if (made) file.held = SidecarHeldToken.DROPPED
+            made
+        }
+        if (made) settle {}
+    }
+
+    /** Has a dropped token deleted, and says whether none stands any more. */
+    fun settle(answer: (Boolean) -> Unit) {
+        val begins = synchronized(this) {
+            if (!deleting && file.held != SidecarHeldToken.DROPPED) {
+                null
+            } else {
+                waiting.add(answer)
+                val begins = !deleting
+                deleting = true
+                begins
+            }
+        }
+        when (begins) {
+            null -> answer(true)
+            true -> delete(::deleted)
+            false -> Unit
+        }
+    }
+
+    private fun deleted(done: Boolean) {
+        val answers = synchronized(this) {
+            if (done) file.held = SidecarHeldToken.NONE
+            deleting = false
+            waiting.toList().also { waiting.clear() }
+        }
+        if (!done) later()
+        answers.forEach { it(done) }
+    }
+
+    /** Asks the vendor for the token through [ask], none while a dropped one stands, or where its person left meanwhile. */
+    fun token(ask: (answer: (SidecarPushToken) -> Unit) -> Unit, answer: (SidecarPushToken) -> Unit) {
+        val asked = synchronized(this) { drops }
+        settle { none ->
+            if (!none) {
+                answer(SidecarPushToken.None(REASON_FCM_UNAVAILABLE))
+                return@settle
+            }
+            ask { token ->
+                val left = synchronized(this) {
+                    val left = drops != asked
+                    if (token is SidecarPushToken.Token) file.held = if (left) SidecarHeldToken.DROPPED else SidecarHeldToken.MADE
+                    left
+                }
+                if (left) settle {}
+                answer(if (left) SidecarPushToken.None(REASON_FCM_UNAVAILABLE) else token)
+            }
+        }
+    }
+}
 
 /**
  * Says a vendor token changed to everyone watching (the messaging service's

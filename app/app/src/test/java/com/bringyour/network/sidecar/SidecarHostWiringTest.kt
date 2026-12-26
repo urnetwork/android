@@ -131,6 +131,19 @@ class SidecarHostWiringTest {
         assertTrue(initialize.contains("sidecarHost.start()"))
     }
 
+    @Test
+    fun aSignOutDropsThePhonesTokenBeforeTheAccountsDataGoes() {
+        val application = source("MainApplication.kt")
+        // each sign-out, a deleted account's too, ends here
+        val signOut = between(application, "    private fun logoutInternal() {", "\n    }\n")
+        val drop = signOut.indexOf("sidecarPushHost.signedOut()")
+        assertTrue(0 <= drop && drop < signOut.indexOf("localState?.logout()"))
+        val push = between(source("sidecar/SidecarPushHost.kt"), "    internal fun signedOut() {", "\n    }\n")
+        for (step in listOf("tokens.drop()", "SidecarLookWorker.cancel(context)", "notices.leave()", "registration.leave()")) {
+            assertTrue(step, push.contains(step))
+        }
+    }
+
     // a wake can be what started the app, so no screen has told the sdk what may be shown
     @Test
     fun aWakeTellsTheHostWhatMayBeShownFirst() {
