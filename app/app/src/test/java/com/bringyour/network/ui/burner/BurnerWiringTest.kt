@@ -162,7 +162,7 @@ class BurnerWiringTest {
         assertTrue(sheet.contains("R.string.burner_link_other"))
         // one to write to opens the message, which the person sends
         assertTrue(source("mail/MessageScreen.kt").contains("if (link.url.isEmpty()) open(BurnerRoute.ComposeLink(id, link.number)) else asked = link"))
-        assertTrue(source("compose/ComposeScreen.kt").contains("if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))"))
+        assertTrue(source("compose/ComposeScreen.kt").contains("if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link), "))
         assertTrue(source("senders/BlockedScreen.kt").contains("LinkSheet(asked, \"\")"))
         // a login's own site, whose account only the person can end
         assertTrue(source("category/LoginEnd.kt").contains("LinkSheet(end.siteUrl, \"\")"))

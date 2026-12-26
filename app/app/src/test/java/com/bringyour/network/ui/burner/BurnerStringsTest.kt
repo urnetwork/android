@@ -94,8 +94,10 @@ class BurnerStringsTest {
             for ((name, catalog) in catalogs) {
                 val forms = catalog.plurals[id]
                 assertNotNull("$name $id", forms)
-                // the form every count can fall back to names the count
-                assertEquals("$name $id", listOf("%1\$d"), placeholders(forms!!.getValue("other")))
+                // the form every count can fall back to names the count, and what the English says beside it
+                val named = placeholders(forms!!.getValue("other"))
+                assertEquals("$name $id", placeholders(catalogs.getValue("values").plurals.getValue(id).getValue("other")), named)
+                assertTrue("$name $id", "%1\$d" in named)
                 assertTrue("$name $id", forms.values.all { it.isNotBlank() })
             }
         }
