@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.bot.balance
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -30,8 +29,6 @@ import com.bringyour.sdk.Sub
 import com.bringyour.sdk.ViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.security.MessageDigest
-import java.util.Base64
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -110,6 +107,8 @@ internal class PlansViewModel @Inject constructor(
         var savedSuggestion = ""
     }
 
+    private val kept = PlansKept(app)
+
     private val onSidecar = sidecarPage(host, access, ::open, { PlansController(it.controller) })
 
     // a plan is the account's: it is bought where this phone runs no Sidecar as well, and read there once somebody asks
@@ -162,10 +161,11 @@ internal class PlansViewModel @Inject constructor(
 
     // off the main thread
     private fun open(sidecar: Sidecar, api: Api): Opened? {
+        val network = access.teamNetworkId(sidecar) ?: return null
         val enrollment = access.memberEnrollment(sidecar) ?: return null
         // the language of a disclosure (T67)
         sidecar.setDisclosureLocale(Locale.getDefault().toLanguageTag())
-        return opened(memberKey(enrollment.expectedMemberId), sidecar.openComputePlansViewController(api)) {
+        return opened(PlansKept.rowOf(network, enrollment.expectedMemberId), sidecar.openComputePlansViewController(api)) {
             access.teamSignIn(sidecar)?.api()
         }
     }
@@ -175,13 +175,13 @@ internal class PlansViewModel @Inject constructor(
         val signIn = runCatching { devices.asyncLocalState?.localState?.parseByJwt() }.getOrNull() ?: return null
         val network = signIn.networkId?.idStr ?: return null
         val user = signIn.userId?.idStr ?: return null
-        return opened(memberKey("$network/$user"), api.openSidecarComputePlansViewController()) { api }
+        return opened(PlansKept.rowOf(network, user), api.openSidecarComputePlansViewController()) { api }
     }
 
     private fun opened(memberKey: String, controller: SidecarComputePlansViewController, api: () -> Api?): Opened {
         val opened = Opened(memberKey, controller, api)
-        opened.savedState = states().getString(memberKey, null).orEmpty()
-        opened.savedSuggestion = SUGGESTIONS.getOrNull(suggestions().getInt(memberKey, 0)).orEmpty()
+        opened.savedState = kept.state(memberKey)
+        opened.savedSuggestion = SUGGESTIONS.getOrNull(kept.suggestion(memberKey)).orEmpty()
         opened.controller.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel)
         opened.controller.setSuggestion(opened.savedSuggestion)
         if (opened.savedState.isNotEmpty()) opened.controller.restoreState(opened.savedState)
@@ -202,15 +202,14 @@ internal class PlansViewModel @Inject constructor(
         asked.take()?.invoke(controller)
     }
 
-    // both are written in the background, and on disk before the process may end
     private fun keep(opened: Opened, values: PlansUi) {
         if (values.saved != opened.savedState) {
             opened.savedState = values.saved
-            states().edit().putString(opened.memberKey, values.saved).apply()
+            kept.keepState(opened.memberKey, values.saved)
         }
         if (values.suggestion != opened.savedSuggestion && values.suggestion in SUGGESTIONS) {
             opened.savedSuggestion = values.suggestion
-            suggestions().edit().putInt(opened.memberKey, SUGGESTIONS.indexOf(values.suggestion)).apply()
+            kept.keepSuggestion(opened.memberKey, SUGGESTIONS.indexOf(values.suggestion))
         }
         runHandoffs()
     }
@@ -351,14 +350,8 @@ internal class PlansViewModel @Inject constructor(
         cloud(indexer)
     }
 
-    // The device's own storage, left out of every backup, by a digest that names no one.
-    private fun states(): SharedPreferences = app.getSharedPreferences("compute_plans", Context.MODE_PRIVATE)
-    private fun suggestions(): SharedPreferences = app.getSharedPreferences("first_suggestions", Context.MODE_PRIVATE)
-    private fun memberKey(memberId: String): String =
-        Base64.getUrlEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(memberId.toByteArray()))
-
     private companion object {
-        // in the order that "first_suggestions" counts them
+        // in the order that PlansKept counts them
         val SUGGESTIONS = listOf(
             Sdk.SidecarComputeSuggestionBurner, Sdk.SidecarComputeSuggestionBot,
             Sdk.SidecarComputeSuggestionCompute, Sdk.SidecarComputeSuggestionDone,

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +24,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.account.storage.storageSize
+import com.bringyour.network.ui.bot.balance.PlansKept
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -41,6 +43,7 @@ import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
@@ -118,6 +121,7 @@ internal class LeftData(
 
 @HiltViewModel
 internal class LeftDataViewModel @Inject constructor(
+    @ApplicationContext context: Context,
     private val access: SidecarSdkAccess,
     private val networkSpaces: NetworkSpaceManagerProvider,
 ) : ViewModel() {
@@ -133,7 +137,11 @@ internal class LeftDataViewModel @Inject constructor(
             }
             // without one nothing can say that nobody is signed in
             networkSpaces.getNetworkSpace()?.let { space ->
-                access.eraseLeftData(space) { refused(if (it is SidecarAnswer.Done) "" else (it as? SidecarAnswer.Refused)?.code.orEmpty().ifEmpty { REFUSED }) }
+                access.eraseLeftData(space) {
+                    // the app's own part, once the sdk says that nobody is signed in and all is gone
+                    if (it is SidecarAnswer.Done) PlansKept(context).eraseAll()
+                    refused(if (it is SidecarAnswer.Done) "" else (it as? SidecarAnswer.Refused)?.code.orEmpty().ifEmpty { REFUSED })
+                }
             } ?: refused(REFUSED)
         },
     )
