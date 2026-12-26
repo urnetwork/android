@@ -42,6 +42,10 @@ internal data class PublishedNameUi(
     val endedId: String = "",
     // the approval that it waits for
     val approvalId: String = "",
+    // whoever has [url] gets in
+    val urlSecret: Boolean = false,
+    // another can be made, which ends the one before; with no [url] none could be made yet
+    val canNewLink: Boolean = false,
     val canStop: Boolean = false,
     val canAgain: Boolean = false,
     val canForget: Boolean = false,
@@ -95,6 +99,8 @@ internal interface PublishNamesActions {
     /** Asks that computer for what [digest] stands for. An approval comes before anything opens. */
     fun publish(digest: String) = Unit
     fun closeForm() = Unit
+    /** Ends the link there is, for everybody who has it. */
+    fun newLink(key: String) = Unit
     fun stop(key: String) = Unit
     fun forget(key: String) = Unit
 }
@@ -119,6 +125,8 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     key = name.key,
     host = name.host,
     url = name.url,
+    urlSecret = name.urlSecret,
+    canNewLink = name.canNewLink,
     port = name.port,
     service = name.service,
     audienceId = name.audienceId,

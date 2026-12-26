@@ -73,6 +73,13 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
     fun listLargeRightToLeft() = draw("publish-names-large-rtl") { Page(names) }
 
+    // the links themselves are secrets, and stand in no picture
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun links() = draw("publish-names-link-compact") {
+        val linked = names.names[2].copy(audienceId = Sdk.SidecarBridgeAudienceLink, urlSecret = true, canNewLink = true)
+        Page(names.copy(names = listOf(linked, linked.copy(key = "n5", host = "notes.example.ur.network", url = "", urlSecret = false))))
+    }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun none() = draw("publish-names-none-compact") { Page(PublishNamesUi(PageRead(KitShown(KitBody.Empty)), deviceName = "Build server")) }
 
