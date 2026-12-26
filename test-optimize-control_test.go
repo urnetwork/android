@@ -106,10 +106,19 @@ func TestOptimizeLineKeepsItsPlaceUnderTheStatus(t *testing.T) {
 
 func TestOptimizeLineOnlyDraws(t *testing.T) {
 	line := optimizeKotlin(t, "OptimizeLine.kt")
+	// one clickable in every state: a remote's or a keyboard's focus stays on
+	// the line when the tap starts the run. Outside of it, so in place of what
+	// it says of itself, a screen reader is told of a button only while the
+	// line is one
 	optimizeHas(t, "the button", line,
-		"if (line.canTap) { Modifier .focusRing(OptimizeShape)",
-		".clickable(role = Role.Button) { tapped = true onOptimize() } } else { Modifier }",
-		".clearAndSetSemantics { contentDescription = spoken }")
+		"val tap = { if (canTap) { tapped = true onOptimize() } }",
+		".clearAndSetSemantics { contentDescription = spoken if (canTap) { role = Role.Button onClick { tap() true } } }",
+		".focusRing(OptimizeShape)",
+		".pointerHoverIcon(if (canTap) PointerIcon.Hand else PointerIcon.Default)",
+		".clickable( interactionSource = interactionSource, indication = if (canTap) LocalIndication.current else null, onClick = tap, )")
+	if strings.Count(line, ".clickable(") != 1 || strings.Contains(line, "else { Modifier }") {
+		t.Error("the line changes its modifiers with its state: the focus is lost when it stops being a button")
+	}
 	optimizeHas(t, "the ring", line,
 		"CircularProgressIndicator( progress = { shown },", "color = ButtonBlue, strokeWidth = 2.dp, trackColor = TextMuted.copy(alpha = 0.24f),")
 	optimizeHas(t, "the controller is open while the line shows", line,

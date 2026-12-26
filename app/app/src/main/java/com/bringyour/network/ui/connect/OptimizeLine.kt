@@ -5,8 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
@@ -48,6 +48,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -133,8 +135,15 @@ internal fun OptimizeLine(line: OptimizeLineReading?, onOptimize: () -> Unit) {
             ) { }
         }
         if (line != null && words != null) {
+            val canTap = line.canTap
+            val tap = {
+                if (canTap) {
+                    tapped = true
+                    onOptimize()
+                }
+            }
             val spoken = when {
-                line.canTap -> "$words\n${stringResource(id = R.string.connect_optimize_hint)}"
+                canTap -> "$words\n${stringResource(id = R.string.connect_optimize_hint)}"
                 line.state == Sdk.OptimizeStateRunning ->
                     "$words ${NumberFormat.getPercentInstance().format(line.progress)}"
                 else -> words
@@ -143,26 +152,31 @@ internal fun OptimizeLine(line: OptimizeLineReading?, onOptimize: () -> Unit) {
             val hovered by interactionSource.collectIsHoveredAsState()
             OptimizeRow(
                 words = words,
-                color = if (hovered && line.canTap) TextPrimary else TextMuted,
+                color = if (hovered && canTap) TextPrimary else TextMuted,
+                // the same modifiers in every state, so a remote's or a
+                // keyboard's focus stays here when the tap starts the run
                 modifier = Modifier
                     .testTag("acceptance.connect.optimize")
-                    .then(
-                        // a button only while it can be tapped: never a dead one
-                        if (line.canTap) {
-                            Modifier
-                                .focusRing(OptimizeShape)
-                                .clip(OptimizeShape)
-                                .pointerHoverIcon(PointerIcon.Hand)
-                                .hoverable(interactionSource)
-                                .clickable(role = Role.Button) {
-                                    tapped = true
-                                    onOptimize()
-                                }
-                        } else {
-                            Modifier
+                    // in place of the clickable's own: a button only while it
+                    // can be tapped, never a dead one
+                    .clearAndSetSemantics {
+                        contentDescription = spoken
+                        if (canTap) {
+                            role = Role.Button
+                            onClick {
+                                tap()
+                                true
+                            }
                         }
+                    }
+                    .focusRing(OptimizeShape)
+                    .clip(OptimizeShape)
+                    .pointerHoverIcon(if (canTap) PointerIcon.Hand else PointerIcon.Default)
+                    .clickable(
+                        interactionSource = interactionSource,
+                        indication = if (canTap) LocalIndication.current else null,
+                        onClick = tap,
                     )
-                    .clearAndSetSemantics { contentDescription = spoken }
                     .resultFade(line.state),
             ) {
                 OptimizeMarkIcon(optimizeMark(line), line.progress)
