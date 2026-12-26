@@ -2024,6 +2024,7 @@
     <string name="vless_settings_saved">已保存 VLESS 设置</string>
     <string name="vless_short_id">短 ID</string>
     <string name="vless_user_id">用户 ID（UUID）</string>
+    <string name="vpn_blocked_by_android">Android 不允许 URnetwork 启动 VPN。如果其他 VPN 应用开启了“始终开启的 VPN”，请在 VPN 设置中将其关闭，然后重新连接。在工作或学校的设备上，管理员可能不允许使用 VPN。</string>
     <string name="vpn_notification_protected">受保护 · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN 每次启动都会停止。URnetwork 会继续尝试，但频率降低。</string>
     <string name="wait_for_refresh">等待更新</string>

@@ -2024,6 +2024,7 @@
     <string name="vless_settings_saved">Đã lưu cài đặt VLESS</string>
     <string name="vless_short_id">ID ngắn</string>
     <string name="vless_user_id">ID người dùng (UUID)</string>
+    <string name="vpn_blocked_by_android">Android không cho URnetwork khởi động VPN. Nếu một ứng dụng VPN khác đang bật “VPN luôn bật”, hãy tắt tùy chọn đó trong cài đặt VPN rồi kết nối lại. Trên thiết bị của cơ quan hoặc trường học, quản trị viên có thể không cho phép VPN.</string>
     <string name="vpn_notification_protected">Được bảo vệ · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN cứ dừng lại mỗi khi khởi động. URnetwork sẽ tiếp tục thử, thưa hơn.</string>
     <string name="wait_for_refresh">Chờ làm mới</string>

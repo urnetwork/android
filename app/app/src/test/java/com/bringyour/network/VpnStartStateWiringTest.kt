@@ -85,7 +85,7 @@ class VpnStartStateWiringTest {
         for (path in MAIN_ACTIVITIES) {
             val activity = normalized(path)
             val launcher = body(activity, "vpnLauncher = registerForActivityResult(")
-            assertTrue(path, launcher.contains("if (result.resultCode == RESULT_OK) { app.whenApplicationStateReady(this) { app.startVpnService() } } else { app.whenApplicationStateReady(this) { app.vpnPermissionDeclined() } }"))
+            assertTrue(path, launcher.contains("if (result.resultCode == RESULT_OK) { app.whenApplicationStateReady(this) { app.startVpnService() } } else { app.whenApplicationStateReady(this) { app.vpnPermissionDeclined(byAndroid = unseen) } }"))
         }
     }
 
@@ -111,7 +111,7 @@ class VpnStartStateWiringTest {
             }
             assertFalse(path, activity.contains("vpnLauncher?.launch("))
             val launcher = body(activity, "vpnLauncher = registerForActivityResult(")
-            assertTrue(path, launcher.startsWith("{ result -> app.vpnConsentLaunch.answered() if (result.resultCode == RESULT_OK) {"))
+            assertTrue(path, launcher.startsWith("{ result -> val unseen = app.vpnConsentLaunch.answered() if (result.resultCode == RESULT_OK) {"))
             val destroy = body(activity, "override fun onDestroy(")
             assertTrue(path, destroy.contains("if (isFinishing) { (application as MainApplication).vpnConsentLaunch.answered() }"))
         }
@@ -123,7 +123,7 @@ class VpnStartStateWiringTest {
         val application = normalized(MAIN_APPLICATION)
         val declined = body(application, "fun vpnPermissionDeclined(")
         for (step in listOf(
-            "vpnConsentRequests.declined()",
+            "vpnConsentRequests.declined(byAndroid)",
             "vpnRequestStart = false",
             "connectCommands.runOnDevice(connectDevice, connect = false)",
             "updateVpnService()",
@@ -133,6 +133,18 @@ class VpnStartStateWiringTest {
         val launch = body(application, "private fun launchVpnService(")
         val ask = launch.indexOf("if (!vpnConsentRequests.ask(connectRequested)) {")
         assertTrue(ask in 0 until launch.indexOf("vpnRequestStart = true"))
+    }
+
+    /** The main screens tell the user when Android declined the request itself. */
+    @Test
+    fun theMainScreensSayThatAndroidDeclinedTheRequest() {
+        val application = normalized(MAIN_APPLICATION)
+        assertTrue(application.contains("val vpnBlockedByAndroid: kotlinx.coroutines.flow.StateFlow<Boolean> = vpnConsentRequests.blockedByAndroid"))
+        val main = "src/main/java/com/bringyour/network/ui"
+        assertTrue(normalized("$main/MainNavHost.kt").contains(" VpnBlockedByAndroidPrompt() "))
+        val prompt = body(normalized("$main/VpnBlockedByAndroidPrompt.kt"), "fun VpnBlockedByAndroidPrompt(")
+        assertTrue(prompt.contains("val blocked by app.vpnBlockedByAndroid.collectAsState() if (!blocked) return"))
+        assertTrue(prompt.contains("R.string.vpn_blocked_by_android"))
     }
 
     /** Always-on's reconnect and the refusal of a Disconnect wait for Android's answer on the queue. */

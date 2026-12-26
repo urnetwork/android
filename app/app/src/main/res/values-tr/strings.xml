@@ -2024,6 +2024,7 @@
     <string name="vless_settings_saved">VLESS ayarları kaydedildi</string>
     <string name="vless_short_id">Kısa kimlik</string>
     <string name="vless_user_id">Kullanıcı kimliği (UUID)</string>
+    <string name="vpn_blocked_by_android">Android, URnetwork\'ün VPN\'ini başlatmasına izin vermedi. Başka bir VPN uygulaması için “Her zaman açık VPN” açıksa VPN ayarlarından kapatın ve yeniden bağlanın. İş veya okul cihazında yönetici VPN\'lere izin vermiyor olabilir.</string>
     <string name="vpn_notification_protected">Korunuyor · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN her başlatıldığında duruyor. URnetwork daha seyrek olarak denemeye devam edecek.</string>
     <string name="wait_for_refresh">Yenilenmeyi bekle</string>

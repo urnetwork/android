@@ -2024,6 +2024,7 @@
     <string name="vless_settings_saved">Nastavení VLESS bylo uloženo</string>
     <string name="vless_short_id">Krátké ID</string>
     <string name="vless_user_id">ID uživatele (UUID)</string>
+    <string name="vpn_blocked_by_android">Android nedovolil aplikaci URnetwork spustit VPN. Pokud má jiná aplikace VPN zapnutou možnost Trvalá síť VPN, vypněte ji v nastavení VPN a připojte se znovu. Na pracovním nebo školním zařízení nemusí správce VPN povolit.</string>
     <string name="vpn_notification_protected">Chráněno · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN se při spuštění opakovaně zastavuje. URnetwork to bude zkoušet dál, méně často.</string>
     <string name="wait_for_refresh">Počkat na obnovení</string>

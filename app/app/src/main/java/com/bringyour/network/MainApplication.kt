@@ -694,6 +694,12 @@ class MainApplication : Application(), Configuration.Provider {
     // the app's own starts do not ask again (vpnPermissionDeclined)
     private val vpnConsentRequests = VpnConsentRequests()
 
+    /** Android declined the VPN connection request itself: the main screen says so. */
+    val vpnBlockedByAndroid: kotlinx.coroutines.flow.StateFlow<Boolean> = vpnConsentRequests.blockedByAndroid
+
+    /** The user closed that notice. */
+    fun vpnBlockedNoticeClosed() = vpnConsentRequests.blockedNoticeClosed()
+
     // Android's VPN connection request while it is up: a main screen shows
     // one at a time (askVpnConsent), whichever start asked for it
     internal val vpnConsentLaunch = VpnConsentLaunch()
@@ -4085,14 +4091,18 @@ class MainApplication : Application(), Configuration.Provider {
      * the next connect the user requests does (VpnConsentRequests). Before,
      * the decline was ignored: the connect stayed requested with no VPN, and
      * vpnRequestStart stayed set, so the screen's next start asked again
-     * (device checks vpn-consent).
+     * (device checks vpn-consent). [byAndroid]: Android declined it before the
+     * user could see it, and the main screen tells them (vpnBlockedByAndroid).
      */
-    fun vpnPermissionDeclined() {
+    fun vpnPermissionDeclined(byAndroid: Boolean) {
         if (android.os.Looper.myLooper() != mainLooper) {
-            mainHandler.post { vpnPermissionDeclined() }
+            mainHandler.post { vpnPermissionDeclined(byAndroid) }
             return
         }
-        vpnConsentRequests.declined()
+        if (byAndroid) {
+            Log.i(TAG, "Android declined the VPN connection request without showing it: another Always-on VPN or a device policy")
+        }
+        vpnConsentRequests.declined(byAndroid)
         vpnRequestStart = false
         cancelVpnStartRetry()
         val current = device ?: return

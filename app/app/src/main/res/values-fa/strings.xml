@@ -2024,6 +2024,7 @@
     <string name="vless_settings_saved">تنظیمات VLESS ذخیره شد</string>
     <string name="vless_short_id">شناسهٔ کوتاه</string>
     <string name="vless_user_id">شناسهٔ کاربر (UUID)</string>
+    <string name="vpn_blocked_by_android">Android اجازه نداد URnetwork سرویس VPN خود را شروع کند. اگر «VPN همیشه روشن» برای برنامهٔ VPN دیگری روشن است، آن را در تنظیمات VPN خاموش کنید و دوباره وصل شوید. در دستگاه محل کار یا مدرسه، ممکن است سرپرست اجازهٔ استفاده از VPN را ندهد.</string>
     <string name="vpn_notification_protected">محافظت‌شده · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">VPN هر بار که شروع می‌شود متوقف می‌شود. URnetwork به تلاش ادامه می‌دهد، با فاصلهٔ بیشتر.</string>
     <string name="wait_for_refresh">انتظار برای تجدید</string>

@@ -2024,6 +2024,7 @@
     <string name="vless_settings_saved">Οι ρυθμίσεις VLESS αποθηκεύτηκαν</string>
     <string name="vless_short_id">Σύντομο αναγνωριστικό</string>
     <string name="vless_user_id">Αναγνωριστικό χρήστη (UUID)</string>
+    <string name="vpn_blocked_by_android">Το Android δεν επέτρεψε στο URnetwork να ξεκινήσει το VPN. Αν μια άλλη εφαρμογή VPN έχει ενεργό το «Μόνιμα ενεργό VPN», απενεργοποίησέ το στις ρυθμίσεις VPN και συνδέσου ξανά. Σε συσκευή εργασίας ή σχολείου, ο διαχειριστής μπορεί να μην επιτρέπει VPN.</string>
     <string name="vpn_notification_protected">Προστατευμένο · %1$s</string>
     <string name="vpn_tunnel_keeps_stopping">Το VPN σταματά συνεχώς καθώς ξεκινά. Το URnetwork θα συνεχίσει να προσπαθεί, πιο αραιά.</string>
     <string name="wait_for_refresh">Αναμονή για ανανέωση</string>

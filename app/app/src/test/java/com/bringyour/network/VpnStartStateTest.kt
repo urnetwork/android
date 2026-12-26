@@ -100,7 +100,7 @@ class VpnStartStateTest {
 
         /** The user's answer: Cancel. */
         fun decline() {
-            consent.declined()
+            consent.declined(byAndroid = false)
             connectRequested = false
         }
     }
