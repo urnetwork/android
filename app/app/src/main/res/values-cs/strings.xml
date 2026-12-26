@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Přesunout k URnetwork</string>
     <string name="storage_move_together">Spojují se vaše relace, agenti a pošta</string>
     <string name="storage_move_trash">Toto je na tomto zařízení ještě v koši a po přechodu to nepůjde obnovit: %1$s. Obnovte teď to, co si chcete nechat.</string>
-    <string name="storage_move_turn_on_body">Každé z těchto zařízení může mít klíč ke složkám ze zařízení %1$s. Každé na pár minut zapněte, nebo odeberte ta, která se už nevrátí. Potom to zkuste znovu.</string>
     <string name="storage_move_turn_on_first">Nejdřív tato zařízení na pár minut zapněte, nebo odeberte ta, která se už nevrátí.</string>
     <string name="storage_move_turn_on_phone">Otevřete na něm URnetwork</string>
-    <string name="storage_move_turn_on_title">Nejdřív zapněte tato zařízení</string>
     <string name="storage_move_unpaid">Vaše nastavení a seznam zařízení jsou teď u URnetwork. Vaše pošta, relace a soubory zůstanou na tomto zařízení, dokud za Team nezaplatíte. Vše funguje jako dřív.</string>
     <string name="storage_move_unpaid_action">Pokračovat k platbě</string>
     <string name="storage_move_unpaid_there">Vaše nastavení a seznam zařízení jsou teď u URnetwork. Vaše pošta, relace a soubory zůstanou na zařízení %1$s, dokud za Team nezaplatíte. Vše funguje jako dřív.</string>

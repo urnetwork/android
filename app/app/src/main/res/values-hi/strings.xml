@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">URnetwork पर ले जाएँ</string>
     <string name="storage_move_together">आपके सत्र, एजेंट और मेल एक साथ लाए जा रहे हैं</string>
     <string name="storage_move_trash">ये अब भी इस डिवाइस के ट्रैश में हैं और डिवाइस के नए स्टोरेज पर जाने के बाद वापस नहीं लाए जा सकते: %1$s। जो रखना चाहते हैं, उसे अभी वापस लाएँ।</string>
-    <string name="storage_move_turn_on_body">हो सकता है कि इनमें से हर डिवाइस के पास %1$s के फ़ोल्डर की कुंजी हो। हर एक को कुछ मिनट के लिए चालू करें, या जो वापस नहीं आएँगे उन्हें हटाएँ। फिर दोबारा कोशिश करें।</string>
     <string name="storage_move_turn_on_first">पहले इन्हें कुछ मिनट के लिए चालू करें, या जो वापस नहीं आएँगे उन्हें हटाएँ।</string>
     <string name="storage_move_turn_on_phone">उस पर URnetwork खोलें</string>
-    <string name="storage_move_turn_on_title">पहले इन्हें चालू करें</string>
     <string name="storage_move_unpaid">आपकी सेटिंग और डिवाइस की सूची अब URnetwork के पास हैं। जब तक आप Team का भुगतान नहीं करते, आपके मेल, सत्र और फ़ाइलें इस डिवाइस पर रहेंगी। सब कुछ पहले की तरह काम करता है।</string>
     <string name="storage_move_unpaid_action">भुगतान पर जाएँ</string>
     <string name="storage_move_unpaid_there">आपकी सेटिंग और डिवाइस की सूची अब URnetwork के पास हैं। जब तक आप Team का भुगतान नहीं करते, आपके मेल, सत्र और फ़ाइलें %1$s पर रहेंगी। सब कुछ पहले की तरह काम करता है।</string>

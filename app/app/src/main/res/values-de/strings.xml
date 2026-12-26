@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Zu URnetwork verschieben</string>
     <string name="storage_move_together">Deine Sitzungen, Agenten und E-Mails werden zusammengeführt</string>
     <string name="storage_move_trash">Das liegt auf diesem Gerät noch im Papierkorb und lässt sich nach dem Wechsel nicht wiederherstellen: %1$s. Stelle jetzt wieder her, was du behalten willst.</string>
-    <string name="storage_move_turn_on_body">Jedes dieser Geräte könnte den Schlüssel zu Ordnern von %1$s haben. Schalte jedes für ein paar Minuten ein oder entferne die, die nicht zurückkommen. Versuche es dann noch einmal.</string>
     <string name="storage_move_turn_on_first">Schalte zuerst diese Geräte für ein paar Minuten ein oder entferne die, die nicht zurückkommen.</string>
     <string name="storage_move_turn_on_phone">Öffne URnetwork darauf</string>
-    <string name="storage_move_turn_on_title">Schalte zuerst diese Geräte ein</string>
     <string name="storage_move_unpaid">Deine Einstellungen und deine Geräteliste liegen jetzt bei URnetwork. Deine E-Mails, Sitzungen und Dateien bleiben auf diesem Gerät, bis du das Team bezahlt hast. Alles funktioniert wie bisher.</string>
     <string name="storage_move_unpaid_action">Weiter zur Zahlung</string>
     <string name="storage_move_unpaid_there">Deine Einstellungen und deine Geräteliste liegen jetzt bei URnetwork. Deine E-Mails, Sitzungen und Dateien bleiben auf %1$s, bis du das Team bezahlt hast. Alles funktioniert wie bisher.</string>

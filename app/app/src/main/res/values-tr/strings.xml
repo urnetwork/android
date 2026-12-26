@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">URnetwork’e taşı</string>
     <string name="storage_move_together">Oturumlarınız, ajanlarınız ve postalarınız birleştiriliyor</string>
     <string name="storage_move_trash">Bunlar bu cihazda hâlâ çöp kutusunda ve geçişten sonra geri yüklenemez: %1$s. Saklamak istediklerinizi şimdi geri yükleyin.</string>
-    <string name="storage_move_turn_on_body">Bu cihazların her birinde %1$s cihazındaki klasörlerin anahtarı olabilir. Her birini birkaç dakikalığına açın veya geri gelmeyecek olanları kaldırın. Sonra tekrar deneyin.</string>
     <string name="storage_move_turn_on_first">Önce bunları birkaç dakikalığına açın veya geri gelmeyecek olanları kaldırın.</string>
     <string name="storage_move_turn_on_phone">Bu cihazda URnetwork’ü açın</string>
-    <string name="storage_move_turn_on_title">Önce bunları açın</string>
     <string name="storage_move_unpaid">Ayarlarınız ve cihaz listeniz artık URnetwork’te. Team için ödeme yapana kadar postalarınız, oturumlarınız ve dosyalarınız bu cihazda kalır. Her şey eskisi gibi çalışıyor.</string>
     <string name="storage_move_unpaid_action">Ödemeye geç</string>
     <string name="storage_move_unpaid_there">Ayarlarınız ve cihaz listeniz artık URnetwork’te. Team için ödeme yapana kadar postalarınız, oturumlarınız ve dosyalarınız %1$s cihazında kalır. Her şey eskisi gibi çalışıyor.</string>

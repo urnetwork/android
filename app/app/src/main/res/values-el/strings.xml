@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Μετακίνηση στο URnetwork</string>
     <string name="storage_move_together">Ενώνονται οι συνεδρίες, οι πράκτορες και η αλληλογραφία σας</string>
     <string name="storage_move_trash">Αυτά βρίσκονται ακόμη στον κάδο αυτής της συσκευής και δεν μπορούν να επαναφερθούν μετά την αλλαγή: %1$s. Επαναφέρετε τώρα ό,τι θέλετε να κρατήσετε.</string>
-    <string name="storage_move_turn_on_body">Καθεμία από αυτές τις συσκευές μπορεί να έχει το κλειδί για φακέλους από τη συσκευή %1$s. Ενεργοποιήστε την καθεμία για λίγα λεπτά ή αφαιρέστε όσες δεν θα επιστρέψουν. Μετά δοκιμάστε ξανά.</string>
     <string name="storage_move_turn_on_first">Ενεργοποιήστε πρώτα αυτές για λίγα λεπτά ή αφαιρέστε όσες δεν θα επιστρέψουν.</string>
     <string name="storage_move_turn_on_phone">Ανοίξτε εκεί το URnetwork</string>
-    <string name="storage_move_turn_on_title">Ενεργοποιήστε πρώτα αυτές</string>
     <string name="storage_move_unpaid">Οι ρυθμίσεις και η λίστα των συσκευών σας βρίσκονται πλέον στο URnetwork. Η αλληλογραφία, οι συνεδρίες και τα αρχεία σας μένουν σε αυτήν τη συσκευή μέχρι να πληρώσετε το Team. Όλα λειτουργούν όπως πριν.</string>
     <string name="storage_move_unpaid_action">Συνέχεια στην πληρωμή</string>
     <string name="storage_move_unpaid_there">Οι ρυθμίσεις και η λίστα των συσκευών σας βρίσκονται πλέον στο URnetwork. Η αλληλογραφία, οι συνεδρίες και τα αρχεία σας μένουν στη συσκευή %1$s μέχρι να πληρώσετε το Team. Όλα λειτουργούν όπως πριν.</string>

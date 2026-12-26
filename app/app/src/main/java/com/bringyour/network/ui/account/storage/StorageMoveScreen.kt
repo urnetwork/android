@@ -254,7 +254,6 @@ internal fun StorageMoveFrame(
     val losses = move?.let { moveLosses(it) }.orEmpty()
     val whole = wholeWords(ui)
     val leftTitle = move?.let { leftTitle(it) }.orEmpty()
-    val turnOnTitle = stringResource(R.string.storage_move_turn_on_title)
     val keepOpen = stringResource(R.string.storage_move_offer_keep_open)
     KitScreen(
         title = stringResource(
@@ -336,7 +335,7 @@ internal fun StorageMoveFrame(
                             title(leftTitle, key = "left-title")
                             group("left") { move.left.forEach { LeftRow(it, move) } }
                         }
-                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, turnOnTitle, links)
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, links)
                         moveAct(ui, move, actions, links)
                         support(move, links)
                         losses.forEach { text -> block("loss:$text") { KitMessage(text, inCard = true) } }
@@ -724,9 +723,8 @@ internal fun GoOnWithoutQuestion(move: Move, onGoOn: () -> Unit, onDismiss: () -
 }
 
 /** Which devices have to be on for a while, or to go, before the move can go on without the one that is lost. */
-private fun KitColumnScope.turnOn(move: Move, heading: String, links: StorageMoveLinks) {
-    title(heading, key = "turn-on-title")
-    block("turn-on-why") { KitMessage(stringResource(R.string.storage_move_turn_on_body, pageName(move.doneByName)), inCard = true) }
+private fun KitColumnScope.turnOn(move: Move, links: StorageMoveLinks) {
+    block("turn-on-first") { KitMessage(stringResource(R.string.storage_move_turn_on_first), inCard = true) }
     group("turn-on") { move.turnOn.forEach { TurnOnRow(it) } }
     if (links.devices != null) {
         block("turn-on-devices") { KitButton(KitAction(stringResource(R.string.other_device_title), onClick = links.devices), KitWeight.Text) }

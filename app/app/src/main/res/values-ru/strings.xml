@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Перенести в URnetwork</string>
     <string name="storage_move_together">Объединяются ваши сеансы, агенты и почта</string>
     <string name="storage_move_trash">Это ещё лежит в корзине на этом устройстве, и после перехода восстановить его будет нельзя: %1$s. Восстановите сейчас то, что хотите оставить.</string>
-    <string name="storage_move_turn_on_body">У каждого из этих устройств может быть ключ к папкам с устройства %1$s. Включите каждое на несколько минут или удалите те, что уже не вернутся. Затем попробуйте ещё раз.</string>
     <string name="storage_move_turn_on_first">Сначала включите эти устройства на несколько минут или удалите те, что уже не вернутся.</string>
     <string name="storage_move_turn_on_phone">Откройте на нём URnetwork</string>
-    <string name="storage_move_turn_on_title">Сначала включите эти устройства</string>
     <string name="storage_move_unpaid">Ваши настройки и список устройств теперь в URnetwork. Почта, сеансы и файлы останутся на этом устройстве, пока вы не оплатите Team. Всё работает как прежде.</string>
     <string name="storage_move_unpaid_action">Перейти к оплате</string>
     <string name="storage_move_unpaid_there">Ваши настройки и список устройств теперь в URnetwork. Почта, сеансы и файлы останутся на устройстве %1$s, пока вы не оплатите Team. Всё работает как прежде.</string>

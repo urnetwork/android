@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Hamishia URnetwork</string>
     <string name="storage_move_together">Vipindi, mawakala na barua pepe zako vinaunganishwa pamoja</string>
     <string name="storage_move_trash">Hivi bado viko kwenye tupio la kifaa hiki na haviwezi kurejeshwa kifaa kikishahamia kwenye hifadhi mpya: %1$s. Rejesha sasa unachotaka kubaki nacho.</string>
-    <string name="storage_move_turn_on_body">Kila kimoja cha vifaa hivi huenda kina ufunguo wa folda kutoka %1$s. Washa kila kimoja kwa dakika chache, au uondoe vile ambavyo havitarudi. Kisha ujaribu tena.</string>
     <string name="storage_move_turn_on_first">Washa hivi kwanza kwa dakika chache, au uondoe vile ambavyo havitarudi.</string>
     <string name="storage_move_turn_on_phone">Fungua URnetwork kwenye kifaa hicho</string>
-    <string name="storage_move_turn_on_title">Washa hivi kwanza</string>
     <string name="storage_move_unpaid">Mipangilio yako na orodha ya vifaa vyako sasa viko kwa URnetwork. Barua pepe, vipindi na faili zako zinabaki kwenye kifaa hiki hadi ulipie Team. Kila kitu kinafanya kazi kama awali.</string>
     <string name="storage_move_unpaid_action">Endelea kwenye malipo</string>
     <string name="storage_move_unpaid_there">Mipangilio yako na orodha ya vifaa vyako sasa viko kwa URnetwork. Barua pepe, vipindi na faili zako zinabaki kwenye %1$s hadi ulipie Team. Kila kitu kinafanya kazi kama awali.</string>

@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Mover para a URnetwork</string>
     <string name="storage_move_together">A juntar as suas sessões, os seus agentes e o seu correio</string>
     <string name="storage_move_trash">Estes itens ainda estão no lixo deste dispositivo e não podem ser restaurados depois da troca: %1$s. Restaure agora o que quiser manter.</string>
-    <string name="storage_move_turn_on_body">Cada um destes dispositivos pode ter a chave de pastas de %1$s. Ligue cada um durante alguns minutos ou remova os que não vão voltar. Depois, tente novamente.</string>
     <string name="storage_move_turn_on_first">Ligue primeiro estes durante alguns minutos ou remova os que não vão voltar.</string>
     <string name="storage_move_turn_on_phone">Abra a URnetwork nele</string>
-    <string name="storage_move_turn_on_title">Ligue primeiro estes</string>
     <string name="storage_move_unpaid">As suas definições e a sua lista de dispositivos já estão na URnetwork. O seu correio, as sessões e os ficheiros ficam neste dispositivo até pagar o Team. Tudo funciona como antes.</string>
     <string name="storage_move_unpaid_action">Continuar para o pagamento</string>
     <string name="storage_move_unpaid_there">As suas definições e a sua lista de dispositivos já estão na URnetwork. O seu correio, as sessões e os ficheiros ficam em %1$s até pagar o Team. Tudo funciona como antes.</string>

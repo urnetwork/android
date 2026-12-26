@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Déplacer chez URnetwork</string>
     <string name="storage_move_together">Regroupement de vos sessions, agents et e-mails</string>
     <string name="storage_move_trash">Ces éléments sont encore dans la corbeille de cet appareil et ne pourront plus être restaurés une fois qu’il aura basculé : %1$s. Restaurez maintenant ce que vous voulez garder.</string>
-    <string name="storage_move_turn_on_body">Chacun de ces appareils a peut-être la clé de dossiers de %1$s. Allumez chacun d’eux quelques minutes, ou retirez ceux qui ne reviendront pas. Réessayez ensuite.</string>
     <string name="storage_move_turn_on_first">Allumez d’abord ces appareils quelques minutes, ou retirez ceux qui ne reviendront pas.</string>
     <string name="storage_move_turn_on_phone">Ouvrez URnetwork dessus</string>
-    <string name="storage_move_turn_on_title">Allumez d’abord ces appareils</string>
     <string name="storage_move_unpaid">Vos paramètres et la liste de vos appareils sont maintenant chez URnetwork. Vos e-mails, sessions et fichiers restent sur cet appareil jusqu’à ce que vous ayez payé la Team. Tout fonctionne comme avant.</string>
     <string name="storage_move_unpaid_action">Passer au paiement</string>
     <string name="storage_move_unpaid_there">Vos paramètres et la liste de vos appareils sont maintenant chez URnetwork. Vos e-mails, sessions et fichiers restent sur %1$s jusqu’à ce que vous ayez payé la Team. Tout fonctionne comme avant.</string>

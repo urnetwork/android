@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">ย้ายไปที่ URnetwork</string>
     <string name="storage_move_together">กำลังรวมเซสชัน เอเจนต์ และอีเมลของคุณ</string>
     <string name="storage_move_trash">รายการเหล่านี้ยังอยู่ในถังขยะของอุปกรณ์นี้ และจะกู้คืนไม่ได้หลังจากอุปกรณ์สลับแล้ว: %1$s กู้คืนสิ่งที่คุณต้องการเก็บไว้ตอนนี้</string>
-    <string name="storage_move_turn_on_body">อุปกรณ์แต่ละเครื่องเหล่านี้อาจมีคีย์ของโฟลเดอร์จาก %1$s เปิดเครื่องแต่ละเครื่องไว้สักสองสามนาที หรือนำเครื่องที่จะไม่กลับมาแล้วออก จากนั้นลองอีกครั้ง</string>
     <string name="storage_move_turn_on_first">เปิดเครื่องเหล่านี้ก่อนสักสองสามนาที หรือนำเครื่องที่จะไม่กลับมาแล้วออก</string>
     <string name="storage_move_turn_on_phone">เปิด URnetwork บนเครื่องนั้น</string>
-    <string name="storage_move_turn_on_title">เปิดเครื่องเหล่านี้ก่อน</string>
     <string name="storage_move_unpaid">การตั้งค่าและรายการอุปกรณ์ของคุณอยู่กับ URnetwork แล้ว อีเมล เซสชัน และไฟล์ของคุณจะยังอยู่ในอุปกรณ์นี้จนกว่าคุณจะชำระเงินค่า Team ทุกอย่างทำงานเหมือนเดิม</string>
     <string name="storage_move_unpaid_action">ไปที่การชำระเงิน</string>
     <string name="storage_move_unpaid_there">การตั้งค่าและรายการอุปกรณ์ของคุณอยู่กับ URnetwork แล้ว อีเมล เซสชัน และไฟล์ของคุณจะยังอยู่ใน %1$s จนกว่าคุณจะชำระเงินค่า Team ทุกอย่างทำงานเหมือนเดิม</string>

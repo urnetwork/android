@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">النقل إلى URnetwork</string>
     <string name="storage_move_together">يجري جمع جلساتك ووكلائك وبريدك معًا</string>
     <string name="storage_move_trash">لا تزال هذه في مهملات هذا الجهاز ولا يمكن استعادتها بعد أن ينتقل الجهاز إلى التخزين الجديد: %1$s. استعد الآن ما تريد الاحتفاظ به.</string>
-    <string name="storage_move_turn_on_body">قد يكون لدى كل جهاز من هذه الأجهزة مفتاح مجلدات من %1$s. شغّل كل واحد منها لبضع دقائق، أو أزل الأجهزة التي لن تعود. ثم حاول مرة أخرى.</string>
     <string name="storage_move_turn_on_first">شغّل هذه الأجهزة أولًا لبضع دقائق، أو أزل الأجهزة التي لن تعود.</string>
     <string name="storage_move_turn_on_phone">افتح URnetwork عليه</string>
-    <string name="storage_move_turn_on_title">شغّل هذه الأجهزة أولًا</string>
     <string name="storage_move_unpaid">أصبحت إعداداتك وقائمة أجهزتك لدى URnetwork. يبقى بريدك وجلساتك وملفاتك على هذا الجهاز حتى تدفع ثمن Team. كل شيء يعمل كما كان.</string>
     <string name="storage_move_unpaid_action">المتابعة إلى الدفع</string>
     <string name="storage_move_unpaid_there">أصبحت إعداداتك وقائمة أجهزتك لدى URnetwork. يبقى بريدك وجلساتك وملفاتك على %1$s حتى تدفع ثمن Team. كل شيء يعمل كما كان.</string>

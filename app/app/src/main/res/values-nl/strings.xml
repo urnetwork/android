@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Naar URnetwork verplaatsen</string>
     <string name="storage_move_together">Je sessies, agents en mail worden samengevoegd</string>
     <string name="storage_move_trash">Dit staat op dit apparaat nog in de prullenbak en kan na de overstap niet worden teruggezet: %1$s. Zet nu terug wat je wilt houden.</string>
-    <string name="storage_move_turn_on_body">Elk van deze apparaten heeft misschien de sleutel van mappen van %1$s. Zet elk apparaat een paar minuten aan, of verwijder de apparaten die niet terugkomen. Probeer het daarna opnieuw.</string>
     <string name="storage_move_turn_on_first">Zet deze eerst een paar minuten aan, of verwijder de apparaten die niet terugkomen.</string>
     <string name="storage_move_turn_on_phone">Open URnetwork daarop</string>
-    <string name="storage_move_turn_on_title">Zet deze eerst aan</string>
     <string name="storage_move_unpaid">Je instellingen en je lijst met apparaten staan nu bij URnetwork. Je mail, sessies en bestanden blijven op dit apparaat totdat je voor het Team hebt betaald. Alles werkt zoals voorheen.</string>
     <string name="storage_move_unpaid_action">Door naar betaling</string>
     <string name="storage_move_unpaid_there">Je instellingen en je lijst met apparaten staan nu bij URnetwork. Je mail, sessies en bestanden blijven op %1$s totdat je voor het Team hebt betaald. Alles werkt zoals voorheen.</string>

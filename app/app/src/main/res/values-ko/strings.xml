@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">URnetwork로 옮기기</string>
     <string name="storage_move_together">세션, 에이전트, 메일을 합치는 중</string>
     <string name="storage_move_trash">다음은 이 기기의 휴지통에 아직 있으며, 전환한 뒤에는 복원할 수 없습니다: %1$s. 보관할 것은 지금 복원하세요.</string>
-    <string name="storage_move_turn_on_body">이 기기들은 각각 %1$s의 폴더 키를 가지고 있을 수 있습니다. 각 기기를 몇 분 동안 켜 두거나, 돌아오지 않을 기기는 제거하세요. 그런 다음 다시 시도하세요.</string>
     <string name="storage_move_turn_on_first">먼저 이 기기들을 몇 분 동안 켜 두거나, 돌아오지 않을 기기는 제거하세요.</string>
     <string name="storage_move_turn_on_phone">그 기기에서 URnetwork를 여세요</string>
-    <string name="storage_move_turn_on_title">먼저 이 기기들을 켜세요</string>
     <string name="storage_move_unpaid">설정과 기기 목록이 이제 URnetwork에 있습니다. Team 요금을 결제할 때까지 메일, 세션, 파일은 이 기기에 남습니다. 모든 것이 전처럼 작동합니다.</string>
     <string name="storage_move_unpaid_action">결제로 계속</string>
     <string name="storage_move_unpaid_there">설정과 기기 목록이 이제 URnetwork에 있습니다. Team 요금을 결제할 때까지 메일, 세션, 파일은 %1$s에 남습니다. 모든 것이 전처럼 작동합니다.</string>

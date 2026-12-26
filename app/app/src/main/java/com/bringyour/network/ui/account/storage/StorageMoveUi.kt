@@ -253,6 +253,7 @@ private fun move(move: SidecarStorageMove) = Move(
     readerNames = moveNames(move.readerNames),
     closedName = move.closedName,
     left = move.left?.let { left -> sdkValues(left.len(), left::get) { MoveLeft(it.key, it.name, it.keyless) } }.orEmpty(),
+    turnOn = move.turnOn?.let { devices -> sdkValues(devices.len(), devices::get) { MoveTurnOn(it.name, it.phone, it.heardAtMillis) } }.orEmpty(),
     keptByteCount = move.keptByteCount,
     supportId = move.supportId,
     lostChanges = move.lostChanges,

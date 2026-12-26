@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">URnetwork に移動</string>
     <string name="storage_move_together">セッション、エージェント、メールをまとめています</string>
     <string name="storage_move_trash">次のものはこのデバイスのゴミ箱に残っており、切り替えた後は復元できません: %1$s。残したいものは今のうちに復元してください。</string>
-    <string name="storage_move_turn_on_body">これらのデバイスはそれぞれ、%1$s のフォルダの鍵を持っている可能性があります。それぞれの電源を数分間入れるか、もう戻らないデバイスを削除してください。その後、もう一度お試しください。</string>
     <string name="storage_move_turn_on_first">先にこれらの電源を数分間入れるか、もう戻らないデバイスを削除してください。</string>
     <string name="storage_move_turn_on_phone">そのデバイスで URnetwork を開いてください</string>
-    <string name="storage_move_turn_on_title">先にこれらの電源を入れてください</string>
     <string name="storage_move_unpaid">設定とデバイスの一覧は URnetwork に移りました。Team のお支払いが済むまで、メール、セッション、ファイルはこのデバイスに残ります。すべてこれまでどおり使えます。</string>
     <string name="storage_move_unpaid_action">お支払いに進む</string>
     <string name="storage_move_unpaid_there">設定とデバイスの一覧は URnetwork に移りました。Team のお支払いが済むまで、メール、セッション、ファイルは %1$s に残ります。すべてこれまでどおり使えます。</string>

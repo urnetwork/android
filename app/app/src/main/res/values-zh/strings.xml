@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">移动到 URnetwork</string>
     <string name="storage_move_together">正在合并你的会话、智能体和邮件</string>
     <string name="storage_move_trash">这些内容仍在此设备的回收站中，设备切换后将无法恢复：%1$s。请现在恢复你想保留的内容。</string>
-    <string name="storage_move_turn_on_body">这些设备中的每一台都可能有 %1$s 上文件夹的密钥。请将每台设备打开几分钟，或移除不会再回来的设备。然后重试。</string>
     <string name="storage_move_turn_on_first">请先将这些设备打开几分钟，或移除不会再回来的设备。</string>
     <string name="storage_move_turn_on_phone">在该设备上打开 URnetwork</string>
-    <string name="storage_move_turn_on_title">请先打开这些设备</string>
     <string name="storage_move_unpaid">你的设置和设备列表现在已在 URnetwork。在你为 Team 付款之前，你的邮件、会话和文件会留在此设备上。一切照常运行。</string>
     <string name="storage_move_unpaid_action">继续付款</string>
     <string name="storage_move_unpaid_there">你的设置和设备列表现在已在 URnetwork。在你为 Team 付款之前，你的邮件、会话和文件会留在 %1$s 上。一切照常运行。</string>

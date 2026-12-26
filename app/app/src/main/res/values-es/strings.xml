@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Mover a URnetwork</string>
     <string name="storage_move_together">Reuniendo tus sesiones, agentes y correo</string>
     <string name="storage_move_trash">Esto sigue en la papelera de este dispositivo y no se podrá restaurar cuando el dispositivo haya pasado al nuevo almacenamiento: %1$s. Restaura ahora lo que quieras conservar.</string>
-    <string name="storage_move_turn_on_body">Cada uno de estos dispositivos puede tener la clave de carpetas de %1$s. Enciende cada uno durante unos minutos o quita los que no vayan a volver. Después, inténtalo de nuevo.</string>
     <string name="storage_move_turn_on_first">Enciende primero estos durante unos minutos o quita los que no vayan a volver.</string>
     <string name="storage_move_turn_on_phone">Abre URnetwork en él</string>
-    <string name="storage_move_turn_on_title">Enciende primero estos</string>
     <string name="storage_move_unpaid">Tus ajustes y tu lista de dispositivos ya están con URnetwork. Tu correo, tus sesiones y tus archivos se quedan en este dispositivo hasta que hayas pagado el Team. Todo funciona como antes.</string>
     <string name="storage_move_unpaid_action">Continuar al pago</string>
     <string name="storage_move_unpaid_there">Tus ajustes y tu lista de dispositivos ya están con URnetwork. Tu correo, tus sesiones y tus archivos se quedan en %1$s hasta que hayas pagado el Team. Todo funciona como antes.</string>

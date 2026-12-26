@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Przenieś do URnetwork</string>
     <string name="storage_move_together">Łączenie Twoich sesji, agentów i poczty</string>
     <string name="storage_move_trash">Te elementy są jeszcze w koszu na tym urządzeniu i po przełączeniu nie będzie można ich przywrócić: %1$s. Przywróć teraz to, co chcesz zachować.</string>
-    <string name="storage_move_turn_on_body">Każde z tych urządzeń może mieć klucz do folderów z urządzenia %1$s. Włącz każde na kilka minut albo usuń te, które już nie wrócą. Potem spróbuj ponownie.</string>
     <string name="storage_move_turn_on_first">Najpierw włącz te urządzenia na kilka minut albo usuń te, które już nie wrócą.</string>
     <string name="storage_move_turn_on_phone">Otwórz na nim URnetwork</string>
-    <string name="storage_move_turn_on_title">Najpierw włącz te urządzenia</string>
     <string name="storage_move_unpaid">Twoje ustawienia i lista urządzeń są już w URnetwork. Twoja poczta, sesje i pliki zostają na tym urządzeniu, dopóki nie zapłacisz za Team. Wszystko działa jak wcześniej.</string>
     <string name="storage_move_unpaid_action">Przejdź do płatności</string>
     <string name="storage_move_unpaid_there">Twoje ustawienia i lista urządzeń są już w URnetwork. Twoja poczta, sesje i pliki zostają na urządzeniu %1$s, dopóki nie zapłacisz za Team. Wszystko działa jak wcześniej.</string>

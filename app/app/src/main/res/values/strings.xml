@@ -5382,10 +5382,8 @@
     <string name="storage_move_to_urnetwork">Move to URnetwork</string>
     <string name="storage_move_together">Bringing your sessions, agents and mail together</string>
     <string name="storage_move_trash">These are still in the trash on this device and can’t be restored once it has changed over: %1$s. Restore now what you want to keep.</string>
-    <string name="storage_move_turn_on_body">Each of these may have the key to folders from %1$s. Turn each one on for a few minutes, or remove those that won’t come back. Then try again.</string>
     <string name="storage_move_turn_on_first">Turn these on first, for a few minutes, or remove those that won’t come back.</string>
     <string name="storage_move_turn_on_phone">Open URnetwork on it</string>
-    <string name="storage_move_turn_on_title">Turn these on first</string>
     <string name="storage_move_unpaid">Your settings and your list of devices are with URnetwork now. Your mail, sessions and files stay on this device until you’ve paid for the Team. Everything works as before.</string>
     <string name="storage_move_unpaid_action">Continue to payment</string>
     <string name="storage_move_unpaid_there">Your settings and your list of devices are with URnetwork now. Your mail, sessions and files stay on %1$s until you’ve paid for the Team. Everything works as before.</string>

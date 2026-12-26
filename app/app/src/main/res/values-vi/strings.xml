@@ -5318,10 +5318,8 @@
     <string name="storage_move_to_urnetwork">Chuyển đến URnetwork</string>
     <string name="storage_move_together">Đang gộp các phiên, tác nhân và thư của bạn</string>
     <string name="storage_move_trash">Những mục này vẫn còn trong thùng rác trên thiết bị này và không thể khôi phục sau khi chuyển đổi: %1$s. Hãy khôi phục ngay những gì bạn muốn giữ.</string>
-    <string name="storage_move_turn_on_body">Mỗi thiết bị này có thể có khóa của các thư mục từ %1$s. Hãy bật từng thiết bị trong vài phút, hoặc gỡ những thiết bị sẽ không trở lại. Sau đó hãy thử lại.</string>
     <string name="storage_move_turn_on_first">Hãy bật những thiết bị này trước trong vài phút, hoặc gỡ những thiết bị sẽ không trở lại.</string>
     <string name="storage_move_turn_on_phone">Hãy mở URnetwork trên thiết bị đó</string>
-    <string name="storage_move_turn_on_title">Hãy bật những thiết bị này trước</string>
     <string name="storage_move_unpaid">Cài đặt và danh sách thiết bị của bạn hiện đã ở URnetwork. Thư, phiên và tệp của bạn ở lại thiết bị này cho đến khi bạn thanh toán cho Team. Mọi thứ hoạt động như trước.</string>
     <string name="storage_move_unpaid_action">Tiếp tục đến thanh toán</string>
     <string name="storage_move_unpaid_there">Cài đặt và danh sách thiết bị của bạn hiện đã ở URnetwork. Thư, phiên và tệp của bạn ở lại %1$s cho đến khi bạn thanh toán cho Team. Mọi thứ hoạt động như trước.</string>
