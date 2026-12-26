@@ -15,6 +15,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -382,6 +383,35 @@ class ComputeScreenshotTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("bill_at 22", "send r2", "send r2"), said) }
         show(asked.copy(revision = "r2", state = Sdk.SidecarComputeActionDone))
         compose.runOnIdle { assertEquals("ask ", said.last()) }
+    }
+
+    /** Android ended the app behind Stripe's page: the new form has the controller's amounts, which are what is sent. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoShowsWhatIsSent() {
+        val said = mutableListOf<String>()
+        val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOn, revision = "r1", thresholdText = "5", billAtText = "50", capText = "100")
+        val shown = mutableStateOf(paygo.copy(ask = asked))
+        val restoring = StateRestorationTester(compose)
+        restoring.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) {
+                PaygoPage(shown.value, Paygo(said), SidecarHostState.Online, onBack = {})
+            }
+        }
+        compose.onNodeWithText("100").performTextReplacement("20")
+        compose.onNodeWithText("20").assertExists()
+        restoring.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("100").assertExists()
+        compose.onNodeWithText("20").assertDoesNotExist()
+        // the same controller, whose form was made anew, has what was typed
+        compose.runOnIdle { shown.value = paygo.copy(ask = asked.copy(revision = "r2", capText = "20")) }
+        compose.onNodeWithText("20").assertExists()
+        compose.onNodeWithText("100").assertDoesNotExist()
+        // typed after the button was pressed: the controller takes nothing more
+        compose.onNodeWithText("20").performTextReplacement("150")
+        compose.runOnIdle { shown.value = paygo.copy(ask = asked.copy(state = Sdk.SidecarComputeActionSending, capText = "20")) }
+        compose.onNodeWithText("20").assertExists()
+        compose.onNodeWithText("150").assertDoesNotExist()
     }
 
     /** Off holds with the answer. Without one it is told neither as off nor as failed, and the same can be sent again. */

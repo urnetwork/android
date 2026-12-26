@@ -56,6 +56,8 @@ class ComputeBalanceWiringTest {
         val page = source("bot/balance/Paygo.kt")
         assertEquals(2, Regex("""actions\.sendPaygo\(ask\.revision\)""").findAll(page).count())
         for (own in listOf("BuildConfig", "Distribution", "http")) assertFalse(own, page.contains(own))
+        // an amount that outlives the controller would be shown while the service's own is sent
+        assertFalse("an amount is saved", page.contains("rememberSaveable"))
     }
 
     /** ur.io's subscription page opens signed in, as Account opens it, and no other page gets the code. */

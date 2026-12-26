@@ -9,7 +9,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -77,6 +76,7 @@ internal data class PaygoAskUi(
     // Sdk.SidecarComputePaygoOn or Off, "" for no question
     val kind: String = "",
     val revision: String = "",
+    // the limits as the person typed them last, at first as they are: what is sent
     val thresholdText: String = "",
     val billAtText: String = "",
     val capText: String = "",
@@ -229,10 +229,6 @@ private fun PaygoActions.takeBack(ask: PaygoAskUi) {
 private fun PaygoOnSheet(ui: PaygoPageUi, actions: PaygoActions) {
     val ask = ui.ask
     val locale = planLocale()
-    // filled as the form opens, and the person's from then on
-    var threshold by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ask.thresholdText)) }
-    var billAt by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ask.billAtText)) }
-    var cap by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ask.capText)) }
     LaunchedEffect(ask.state) { if (ask.state == Sdk.SidecarComputeActionDone) actions.askPaygo("") }
     KitSheet(
         title = stringResource(R.string.compute_tier_paygo),
@@ -251,29 +247,38 @@ private fun PaygoOnSheet(ui: PaygoPageUi, actions: PaygoActions) {
                 Sdk.SidecarComputeActionOpened -> SheetText(stringResource(R.string.compute_paygo_opened))
                 Sdk.SidecarComputeActionFailed -> SheetText(stringResource(paygoErrorWords(ask.kind, ask.errorId)), TextDanger)
             }
-            LimitField(R.string.site_compute_paygo_threshold, Sdk.SidecarComputePaygoThreshold, threshold, ask, locale) {
-                threshold = it
-                actions.setPaygoLimit(Sdk.SidecarComputePaygoThreshold, it.text)
-            }
-            LimitField(R.string.site_compute_paygo_bill, Sdk.SidecarComputePaygoBillAt, billAt, ask, locale) {
-                billAt = it
-                actions.setPaygoLimit(Sdk.SidecarComputePaygoBillAt, it.text)
-            }
-            LimitField(R.string.site_compute_paygo_cap, Sdk.SidecarComputePaygoCap, cap, ask, locale) {
-                cap = it
-                actions.setPaygoLimit(Sdk.SidecarComputePaygoCap, it.text)
-            }
+            LimitField(R.string.site_compute_paygo_threshold, Sdk.SidecarComputePaygoThreshold, ask.thresholdText, ask, actions, locale)
+            LimitField(R.string.site_compute_paygo_bill, Sdk.SidecarComputePaygoBillAt, ask.billAtText, ask, actions, locale)
+            LimitField(R.string.site_compute_paygo_cap, Sdk.SidecarComputePaygoCap, ask.capText, ask, actions, locale)
             KitNote(stringResource(R.string.site_compute_paygo_blocks, kitMoney(ui.blockNanoUsd, KitMoney.Balance, locale)))
         }
     }
 }
 
+/**
+ * A limit: the controller's [text] until the person types here. What they type is kept by the controller
+ * alone, so a field that is made anew, also after the app was ended, never shows another amount than the
+ * one that is sent. Once it is sent, it has what was sent, not what was typed too late to go with it.
+ */
 @Composable
-private fun LimitField(label: Int, limitId: String, value: TextFieldValue, ask: PaygoAskUi, locale: Locale, onChange: (TextFieldValue) -> Unit) {
+private fun LimitField(label: Int, limitId: String, text: String, ask: PaygoAskUi, actions: PaygoActions, locale: Locale) {
+    var edited by remember(ask.state == Sdk.SidecarComputeActionSending) { mutableStateOf(false) }
+    // with the cursor
+    var field by remember { mutableStateOf(TextFieldValue(text)) }
+    val shown = if (edited || field.text == text) field else TextFieldValue(text)
     val wrong = ask.limitId == limitId
     URTextInput(
-        value = value,
-        onValueChange = onChange,
+        value = shown,
+        onValueChange = {
+            // several may come before the field is drawn again
+            val before = if (edited) field.text else text
+            field = it
+            // a cursor that moved is no edit
+            if (it.text != before) {
+                edited = true
+                actions.setPaygoLimit(limitId, it.text)
+            }
+        },
         label = stringResource(label),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         enabled = ask.state != Sdk.SidecarComputeActionSending,
