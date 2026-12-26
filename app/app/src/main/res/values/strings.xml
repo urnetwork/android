@@ -618,10 +618,12 @@
     <string name="approval_note_support_readers_triage">A person on URnetwork’s support team, the AI agent and its model’s provider will read this message.</string>
     <string name="approval_old_devices">Devices to remove</string>
     <string name="approval_outcome_cosign">Signed. Another admin must sign too.</string>
+    <string name="approval_outcome_ended">The run had already ended. Nothing was done.</string>
     <string name="approval_outcome_not_here">This device can’t record the decision. Use another device.</string>
     <string name="approval_outcome_refused">The network didn’t record the decision.</string>
     <string name="approval_outcome_unknown">The decision may have been recorded. Check the list before you try again.</string>
     <string name="approval_refused_here">This device can’t approve this</string>
+    <string name="approval_retired">No longer waited for</string>
     <string name="approval_revoke_title">Revoke this device?</string>
     <string name="approval_word_afterwards">After the work that is running</string>
     <string name="approval_word_all_work">All work in this repository from now on, until you revoke it</string>

@@ -346,6 +346,8 @@ internal data class BotApproval(
     val tainted: Boolean = false,
     val canApprove: Boolean = false,
     val canDeny: Boolean = false,
+    // nobody waits for it any more, as after its run ended
+    val retired: Boolean = false,
     val deciding: Boolean = false,
     // a SidecarApprovalsOutcome* value, and the core's own line for one it refused
     val outcome: String = "",
@@ -391,6 +393,7 @@ internal class SdkBotApprovalsController(
             tainted = approval.tainted,
             canApprove = detail.canApprove,
             canDeny = detail.canDeny,
+            retired = detail.retired,
             deciding = approval.decidingId.isNotEmpty(),
             outcome = approval.outcomeId,
             outcomeText = approval.outcomeText,

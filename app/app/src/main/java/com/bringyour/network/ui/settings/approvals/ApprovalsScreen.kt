@@ -35,6 +35,7 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
@@ -219,6 +220,7 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
             row.deviceName,
             if (row.atMillis == 0L) null else pageTime(row.atMillis),
             if (row.refused) stringResource(R.string.approval_refused_here) else null,
+            if (row.retired) stringResource(R.string.approval_retired) else null,
         ),
         end = KitEnd.Go(),
         selected = selected,
@@ -267,7 +269,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
     KitScreen(
         title = approvalTitle(detail.kindId, detail.actionId),
         onBack = actions::closeDetail,
-        foot = if (!detail.decides && detail.page.reasons.isEmpty()) null else {
+        foot = if (!detail.decides && detail.page.reasons.isEmpty() && !detail.retired) null else {
             {
                 // where Approve would be
                 if (detail.page.reasons.isNotEmpty()) {
@@ -278,6 +280,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                 }
                 if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
                 if (detail.offersApprove) detail.access?.let { ApprovalAccessReplaces(it) }
+                if (detail.retired) KitNote(stringResource(R.string.approval_retired), Modifier.padding(bottom = KitSpace.s), KitTone.Caution)
                 if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions) { revoking = true }
             }
         },

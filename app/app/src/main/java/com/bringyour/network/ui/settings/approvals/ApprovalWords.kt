@@ -164,6 +164,7 @@ internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: S
     Sdk.SidecarApprovalsOutcomePresence -> stringResource(presenceText(presenceId) ?: R.string.settings_approvals_presence)
     Sdk.SidecarApprovalsOutcomeNotHere -> stringResource(R.string.approval_outcome_not_here)
     Sdk.SidecarApprovalsOutcomeUnknown -> stringResource(R.string.approval_outcome_unknown)
+    Sdk.SidecarApprovalsOutcomeEnded -> stringResource(R.string.approval_outcome_ended)
     // the removal's own page says it
     Sdk.SidecarApprovalsOutcomeLosesFiles -> null
     else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }
