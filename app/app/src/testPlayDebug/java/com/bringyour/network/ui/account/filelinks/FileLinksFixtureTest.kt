@@ -264,7 +264,7 @@ class FileLinksFixtureTest {
             }
         }
         compose.onNodeWithText("For people and devices in your network").assertExists()
-        compose.onNodeWithText("It works while this app is open.", substring = true).assertExists()
+        compose.onNodeWithText("It works only while this app is open on your screen.", substring = true).assertExists()
         val make = compose.onNode(hasText("Make link") and hasClickAction()).assertIsEnabled()
         make.performClick()
         compose.onNodeWithText("7 days").performClick()
