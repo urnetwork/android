@@ -129,10 +129,6 @@ import com.bringyour.network.ui.burner.senders.CleanupFrame
 import com.bringyour.network.ui.burner.senders.CleanupPlace
 import com.bringyour.network.ui.burner.senders.CleanupUi
 import com.bringyour.network.ui.burner.senders.SenderCard
-import com.bringyour.network.ui.burner.tools.CalendarLinkRow
-import com.bringyour.network.ui.burner.tools.CalendarLinksFrame
-import com.bringyour.network.ui.burner.tools.CalendarLinksStatus
-import com.bringyour.network.ui.burner.tools.CalendarLinksUi
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitConfirmContent
@@ -1105,30 +1101,6 @@ class BurnerScreenshotTest : ScreenshotTest() {
         onBack = {},
         older = "c",
     )
-
-    @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun calendarsCompact() = window("burner-calendars-compact") {
-        CalendarLinksFrame(
-            CalendarLinksUi(
-                CalendarLinksStatus.Loaded,
-                listOf(
-                    CalendarLinkRow("10000000-0000-4000-8000-000000000001", "Work", "sam@net.example", "caldav.net.example", writable = true, isDefault = true),
-                    CalendarLinkRow("10000000-0000-4000-8000-000000000002", "Holidays", null, "ics.calendar.example", writable = false, isDefault = false),
-                ),
-            ),
-            onRetry = {},
-            onBack = {},
-        )
-    }
-
-    @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun calendarsUnavailableCompact() = window("burner-calendars-unavailable-compact") {
-        CalendarLinksFrame(
-            CalendarLinksUi(CalendarLinksStatus.Host(SidecarHostState.Unavailable("unavailable", "http request attempts exhausted", retry = {}))),
-            onRetry = {},
-            onBack = {},
-        )
-    }
 
     @Composable
     private fun Indexer(ui: IndexerUi) = IndexerFrame(ui, SidecarHostState.Online, object : IndexerActions {}, IndexerPlaces(), onBack = {})
