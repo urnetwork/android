@@ -379,6 +379,21 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("extend r1 7 15", "stop r1 9", "choose p1 Wait for the reset"), said) }
     }
 
+    // credit is added on the balance's own page, and the call's question stays for the person's "Retry" after that
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aCallThatNobodyCouldPayOpensTheBalance() {
+        val said = mutableListOf<String>()
+        val asked = object : BotRunRequestActions {
+            override fun choose(key: String, option: String) { said += "choose $key $option" }
+        }
+        val unpaid = lost.copy(options = listOf(BotRunRequestOption("add", Sdk.SidecarRunChoiceAddCredit), BotRunRequestOption("retry", Sdk.SidecarRunChoiceRetry)), maybeCharged = false)
+        page("bot-run-unpaid-compact") { BotRunRequestCard(unpaid, asked, openBalance = { said += "balance" }) }
+        compose.onNodeWithText("Add credit").performScrollTo().performClick()
+        compose.onNodeWithText("Retry").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("balance", "choose f1 retry"), said) }
+    }
+
     // the composer keeps its place while a message steers, and Queue and Stop are one tap away
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

@@ -256,7 +256,7 @@ internal interface BotRunRequestActions {
 
 /** What the run waits for the person to say: a choice, a yes or no, a word, or a notice to read (T22). A plan's limit is T23. */
 @Composable
-internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions, openKey: ((String) -> Unit)? = null) {
+internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions, openKey: ((String) -> Unit)? = null, openBalance: (() -> Unit)? = null) {
     val enabled = request.canAnswer && !request.sending
     if (request.purpose == Sdk.SidecarRunPurposeDeliveryReview) {
         BotRunReview(request, enabled, actions)
@@ -310,7 +310,10 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                             titleLines = KIT_WHOLE,
                             enabled = enabled,
                             end = KitEnd.Go(),
-                            onClick = { actions.choose(request.key, option.option) },
+                            onClick = {
+                                // credit is added on its own page, and the question stays for "Retry" after that
+                                if (option.choice == Sdk.SidecarRunChoiceAddCredit && openBalance != null) openBalance() else actions.choose(request.key, option.option)
+                            },
                         )
                     }
                     if (request.canAlwaysWait) {

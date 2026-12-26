@@ -68,10 +68,10 @@ import com.bringyour.sdk.Sdk
 
 /** The page of a [BotRemoteSessionRoute], over its controller. */
 @Composable
-internal fun BotRemoteSessionPage(viewModel: BotRemoteSessionViewModel, onBack: () -> Unit) {
+internal fun BotRemoteSessionPage(viewModel: BotRemoteSessionViewModel, onBack: () -> Unit, openBalance: (() -> Unit)? = null) {
     val host by viewModel.host.collectAsStateWithLifecycle()
     val ui = viewModel.sidecar.shown()
-    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack)
+    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance)
 }
 
 /**
@@ -87,6 +87,7 @@ internal fun BotRemoteSessionScreen(
     host: SidecarHostState?,
     actions: BotRemoteSessionActions,
     onBack: () -> Unit,
+    openBalance: (() -> Unit)? = null,
 ) {
     val holder = if (session.holder.isEmpty()) stringResource(R.string.bot_sessions_another_device) else pageName(session.holder)
     val state = rememberKitWindowState()
@@ -111,7 +112,7 @@ internal fun BotRemoteSessionScreen(
                 BoxWithConstraints(Modifier.weight(1f, fill = false).heightIn(max = room.height / 2)) {
                     CompositionLocalProvider(LocalKitCardRoom provides maxHeight) {
                         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
-                            waiting.forEach { RemoteWaiting(it, ui, links, actions) }
+                            waiting.forEach { RemoteWaiting(it, ui, links, actions, openBalance) }
                         }
                     }
                 }
@@ -194,7 +195,7 @@ private fun RemoteBar(session: BotRemoteSessionRoute, holder: String, ui: BotThr
 
 // an approval is the person's own to give, and its card names where; a dialog is answered here where the session takes that
 @Composable
-private fun RemoteWaiting(row: BotThreadRow, ui: BotThreadUi, links: BotThreadLinks, actions: BotRemoteSessionActions) {
+private fun RemoteWaiting(row: BotThreadRow, ui: BotThreadUi, links: BotThreadLinks, actions: BotRemoteSessionActions, openBalance: (() -> Unit)?) {
     val request = row.part as? BotThreadRequest
     if (request == null) {
         BotThreadRowContent(row, ui.texts[row.key]?.string.orEmpty(), links) { null }
@@ -215,6 +216,7 @@ private fun RemoteWaiting(row: BotThreadRow, ui: BotThreadUi, links: BotThreadLi
                 override fun sendText(key: String) = actions.choose(request.requestId, text)
             }
         },
+        openBalance = openBalance,
     )
 }
 

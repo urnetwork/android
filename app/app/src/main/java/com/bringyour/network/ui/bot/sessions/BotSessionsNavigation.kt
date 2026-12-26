@@ -178,7 +178,9 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
             onBack = { navController.popBackStack() },
         )
     }
-    botPage<BotRemoteSessionRoute> { BotRemoteSessionPage(hiltViewModel(), onBack = { navController.popBackStack() }) }
+    botPage<BotRemoteSessionRoute> {
+        BotRemoteSessionPage(hiltViewModel(), onBack = { navController.popBackStack() }, openBalance = { navController.navigate(Route.BotBalance) })
+    }
     botPage<BotSwitchModelRoute> {
         PickerScreen(
             target = remember { PickerTarget(choice = true) },

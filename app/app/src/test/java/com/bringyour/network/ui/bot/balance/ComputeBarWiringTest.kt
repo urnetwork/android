@@ -116,7 +116,10 @@ class ComputeBarWiringTest {
         // Account's row (its page, which the rows of an open shell alone have) and Burner's page, a page of the open shell
         assertEquals(3, Regex(Regex.escape("navigate(Route.ComputeBalance)")).findAll(nav).count())
         assertEquals(setOf("ui/MainNavHost.kt", "ui/burner/BurnerNavGraph.kt"), files("navigate(Route.ComputeBalance)"))
-        assertEquals(setOf("ui/bot/run/BotRunNavigation.kt"), files("navigate(Route.BotBalance)"))
+        // the run, and "Add credit" at a call in another device's session, each a Bot page
+        assertEquals(setOf("ui/bot/run/BotRunNavigation.kt", "ui/bot/sessions/BotSessionsNavigation.kt"), files("navigate(Route.BotBalance)"))
+        val session = code("ui/bot/sessions/BotSessionsNavigation.kt").substringAfter("botPage<BotRemoteSessionRoute> {").substringBefore("botPage<")
+        assertTrue(session.contains("openBalance = { navController.navigate(Route.BotBalance) }"))
     }
 
     /** The storage the plan includes is used before the balance: first in the bar, in its legend, in what is said, in the widgets and on T7. */

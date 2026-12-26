@@ -42,6 +42,14 @@ class ComputeBalanceWiringTest {
         assertTrue(screen.contains("onDismiss = actions::closeRefund"))
     }
 
+    /** "Add credit" at a call that nobody could pay opens the balance, in a session here and in one elsewhere. */
+    @Test
+    fun aCallThatNobodyCouldPayOpensTheBalance() {
+        assertTrue(source("bot/run/BotRunConnected.kt").contains("BotRunRequestCard(it, calls, openKey = routes.key, openBalance = routes.balance)"))
+        assertTrue(source("bot/run/BotRunNavigation.kt").contains("balance = { navigate(Route.BotBalance) }"))
+        assertTrue(source("bot/sessions/BotSessionsNavigation.kt").contains("openBalance = { navController.navigate(Route.BotBalance) }"))
+    }
+
     private fun source(path: String): String {
         val modulePath = "src/main/java/com/bringyour/network/ui/$path"
         return listOf("", "app/", "app/app/").map { File(it + modulePath) }
