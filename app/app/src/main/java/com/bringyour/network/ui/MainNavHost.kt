@@ -162,6 +162,7 @@ import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.intent.BotAgentInstructionsRoute
 import com.bringyour.network.ui.bot.intent.BotAgentInstructionsScreen
 import com.bringyour.network.ui.bot.kept.KeptRoute
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.leftopen.botLeftOpenScreens
 import com.bringyour.network.ui.bot.models.ModelSettingsScreen
 import com.bringyour.network.ui.bot.models.PickerRoutes
@@ -623,6 +624,15 @@ private fun MainNavHostContent(
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
             navController.popBackStack(Route.Account, inclusive = false)
             navController.navigate(Route.ComputeBalance)
+            return@LaunchedEffect
+        }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_LEFT_OPEN) {
+            // the week's notice of open work, tapped: the list over the Bot's own page, one of it
+            if (sidecarShell) {
+                selectTopLevelRoute(TopLevelScaffoldRoutes.BOT_CONTAINER)
+                navController.popBackStack(Route.BotHome, inclusive = false)
+                navController.navigate(BotLeftOpenRoute())
+            }
             return@LaunchedEffect
         }
         if (route == com.bringyour.network.QuickConnectActivity.ROUTE_TOP200_CLAIM) {

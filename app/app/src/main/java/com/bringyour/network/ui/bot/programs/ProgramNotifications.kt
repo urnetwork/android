@@ -4,16 +4,17 @@ import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
-import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.MemberFollow
-import com.bringyour.network.sidecar.NoticeOwner
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.bot.BOT_NOTICE_CHANNEL
+import com.bringyour.network.ui.bot.createBotNoticeChannel
+import com.bringyour.network.ui.bot.ofOwner
+import com.bringyour.network.ui.bot.systemNoticeOwner
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarProgramNotice
 import com.bringyour.sdk.SidecarProgramNoticesViewController
@@ -35,13 +36,7 @@ internal class ProgramNotifications(
     private val manager by lazy { NotificationManagerCompat.from(context) }
 
     // on the worker. They name the member's programs.
-    private val owner = NoticeOwner { keep ->
-        runCatching {
-            manager.activeNotifications
-                .filter { it.id == ID && !keep(it.notification.extras.getString(OWNER).orEmpty()) }
-                .forEach { manager.cancel(it.tag, ID) }
-        }
-    }
+    private val owner = systemNoticeOwner(context, ID)
 
     private val follow: MemberFollow<SidecarProgramNoticesViewController> = MemberFollow(
         host,
@@ -68,9 +63,7 @@ internal class ProgramNotifications(
     @SuppressLint("MissingPermission")
     private fun show(notice: SidecarProgramNotice): Boolean = runCatching {
         val programs = context.getString(R.string.bot_programs_title)
-        manager.createNotificationChannel(
-            NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName(programs).build(),
-        )
+        createBotNoticeChannel(context)
         val target = PendingIntent.getActivity(
             context,
             0,
@@ -82,7 +75,7 @@ internal class ProgramNotifications(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val word = context.getString(programNoticeWord(notice.reason))
-        fun of(title: String) = NotificationCompat.Builder(context, CHANNEL)
+        fun of(title: String) = NotificationCompat.Builder(context, BOT_NOTICE_CHANNEL)
             .setSmallIcon(R.drawable.ic_status)
             .setContentTitle(title)
             .setContentText(word)
@@ -95,15 +88,13 @@ internal class ProgramNotifications(
             of(untrusted(notice.name).ifEmpty { programs })
                 .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
                 .setPublicVersion(of(programs).build())
-                .addExtras(Bundle().apply { putString(OWNER, owner.id) })
+                .ofOwner(owner.id)
                 .build(),
         )
     }.isSuccess
 
     private companion object {
-        const val CHANNEL = "program_finishes"
         const val ID = 7_503
-        const val OWNER = "com.bringyour.network.notice_owner"
     }
 }
 

@@ -6,6 +6,7 @@ import android.os.Looper
 import android.util.Log
 import com.bringyour.network.JwtManager
 import com.bringyour.network.signedInPerson
+import com.bringyour.network.ui.bot.leftopen.LeftOpenNotifications
 import com.bringyour.network.ui.bot.programs.ProgramNotifications
 import com.bringyour.network.ui.bot.review.DeliveryNotifications
 import com.bringyour.network.ui.support.SdkSupportWakeSurface
@@ -100,6 +101,7 @@ class SidecarPushHost @Inject constructor(
         val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-notices") }
         DeliveryNotifications(context, host, host, deliveryWorker, post).start(scope)
         ProgramNotifications(context, host, host, deliveryWorker).start(scope)
+        LeftOpenNotifications(context, host, host, deliveryWorker).start(scope)
         scope.launch { supportNotice.follow(jwtManager.jwtFlow.map(::signedInPerson)) }
         scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
         scope.launch {

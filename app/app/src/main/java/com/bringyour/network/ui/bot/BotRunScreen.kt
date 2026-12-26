@@ -19,6 +19,7 @@ import com.bringyour.network.ui.bot.attached.BotAttachedSendSheet
 import com.bringyour.network.ui.bot.attached.BotAttachedViewModel
 import com.bringyour.network.ui.bot.balance.FirstSuggestion
 import com.bringyour.network.ui.bot.files.BotFileScreen
+import com.bringyour.network.ui.bot.leftopen.leftOpenNoticeRow
 import com.bringyour.network.ui.bot.run.BotRunHere
 import com.bringyour.network.ui.bot.run.BotRunOpen
 import com.bringyour.network.ui.bot.run.BotRunPlanRoute
@@ -84,6 +85,7 @@ internal fun BotRunScreen(
     }
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content
     val unfinished = unfinishedEnclaves(cloud, open = destinations.cloudMachine)
+    val weekly = leftOpenNoticeRow(onOpen = { destinations.routes.leftOpen?.invoke() })
     val plan = botRunWork(viewModel.pages.plan?.shown(), onOpen = openPlan)
     RunPrivacy(run = session?.runId.orEmpty(), runName = session?.name.orEmpty(), openPrivacy = destinations.privacy) { secrets ->
         val runs = elsewhere?.open.orEmpty()
@@ -96,10 +98,11 @@ internal fun BotRunScreen(
             },
             onOpen = { destinations.open(it) },
             onFirstPass = { viewModel.tellFirstPass() },
-            aside = if (secrets == null && unfinished == null && runs.isEmpty()) null else ({
+            aside = if (secrets == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
                     secrets?.invoke()
                     unfinished?.invoke()
+                    weekly?.invoke()
                     BotAttachedCards(
                         elsewhere, attached.actions,
                         onOpen = { destinations.attachedRuns(BotAttachedRunsRoute(it.key)) },
