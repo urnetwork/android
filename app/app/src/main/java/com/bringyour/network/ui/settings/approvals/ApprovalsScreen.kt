@@ -7,11 +7,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -69,7 +71,12 @@ internal interface ApprovalsActions {
 
 /** Settings > Pending approvals: what waits for this device's decision, and one of them whole. */
 @Composable
-internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) {
+internal fun ApprovalsScreen(
+    viewModel: ApprovalsViewModel,
+    onBack: () -> Unit,
+    // the approval that a notice named, which opens as it is read; "" for the list alone
+    approvalId: String = "",
+) {
     val page = viewModel.approvals
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) {
@@ -111,13 +118,22 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
             }
         }
     }
+    val ui = page.shown()
+    // once: the person may have closed it, or gone on to another, before the page is made again
+    var opened by rememberSaveable(approvalId) { mutableStateOf(approvalId.isEmpty()) }
+    val reads = ui?.detail != null
+    val controller = page.controller
+    LaunchedEffect(controller, approvalId, reads) {
+        if (reads) opened = true
+        if (!opened) controller?.openApproval(approvalId)
+    }
     val plans = LocalPlanSheets.current
     // read here too: the list draws what members ask for only once there is some
     LifecycleResumeEffect(plans) {
         plans?.refresh()
         onPauseOrDispose {}
     }
-    ApprovalsFrame(page.shown(), host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
+    ApprovalsFrame(ui, host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
         plans?.let { PlanRequestList(it.ui, it::openRequest) }
     }
 }

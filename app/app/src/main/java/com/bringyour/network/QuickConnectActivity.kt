@@ -78,6 +78,10 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_NEEDS_YOU = "needs_you"
         /** A program that finished, tapped: its page (ProgramNotifications). Its id follows. */
         const val ROUTE_PROGRAM = "program:"
+        /** An approval that waits, tapped: that one, open to read (SidecarNotices). Its id follows. */
+        const val ROUTE_APPROVAL = "approval:"
+        /** New mail, tapped: the message (SidecarNotices). Its id follows. */
+        const val ROUTE_MAIL = "mail:"
         /** A support reply's notification, tapped: the Support tab's conversation (SupportReplyNotification). */
         const val ROUTE_SUPPORT = "support"
         /** A hotspot proxy devices link, a join notification's tap: Settings > Hotspot proxy (HotspotProxyLinks). */

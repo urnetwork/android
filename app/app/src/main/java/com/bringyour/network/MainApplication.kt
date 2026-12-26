@@ -3570,6 +3570,8 @@ class MainApplication : Application(), Configuration.Provider {
         // no re-engagement call writes into the state the sign-out clears
         // below, and its prompts end with the sign-in
         reengage.beginSignOut()
+        // nor does a notice of what waited for the signed-out person stand
+        sidecarPushHost.signedOut()
         // nor does a question about the signed-out account's sign-out stand in the next person's way
         signOutScope.launch { sidecarSignOut.forget() }
         // signed out, by the user or by the sdk: the account's sign-in notice

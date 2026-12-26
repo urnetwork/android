@@ -131,6 +131,14 @@ class SidecarHostWiringTest {
         assertTrue(initialize.contains("sidecarHost.start()"))
     }
 
+    // a wake can be what started the app, so no screen has told the sdk what may be shown
+    @Test
+    fun aWakeTellsTheHostWhatMayBeShownFirst() {
+        val wake = between(source("sidecar/SdkSidecarHost.kt"), "        override fun wake(", "\n        }\n")
+        val told = wake.indexOf("opener.setNotificationsAllowed(")
+        assertTrue(0 <= told && told < wake.indexOf("opener.wake("))
+    }
+
     @Test
     fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
         val developer = source("ui/settings/DeveloperScreen.kt")

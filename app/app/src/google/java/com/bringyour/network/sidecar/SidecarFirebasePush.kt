@@ -1,19 +1,14 @@
 package com.bringyour.network.sidecar
 
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
 import java.util.concurrent.CopyOnWriteArraySet
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.resume
 
 /*
  * The play flavor's FCM side (ANDROID-UI.md L26; QD-1833) in the parts that
  * hold no Firebase, WorkManager or Android type, so the JVM tests drive them:
  * the owner's project values, the source they choose, what a token request
- * answers, the new-token events, which vendor messages become a wake's work,
- * and how that work holds its window until the wake ends. SidecarPushSupport.kt,
- * SidecarMessagingService and SidecarWakeWorker put them on Firebase and
- * WorkManager.
+ * answers, the new-token events, and which vendor messages become a wake's
+ * work. SidecarPushSupport.kt, SidecarMessagingService and SidecarWakeWorker
+ * put them on Firebase and WorkManager.
  */
 
 // Firebase would not start, or gave no token now (no Play services, no
@@ -105,23 +100,3 @@ internal fun sidecarVendorMessage(
 /** A wake's data fields back from its work's input: its string values alone. */
 internal fun sidecarWakeDataOf(input: Map<String, Any?>): Map<String, String> =
     input.mapNotNull { (key, value) -> (value as? String)?.let { key to it } }.toMap()
-
-/**
- * Runs one wake through [start] on [main], the thread SidecarWakes is confined
- * to, and answers how it ended. Cancelled, as when the OS stops the work, it
- * stops the wake through the returned timer, on [post]'s thread.
- */
-internal suspend fun runSidecarWake(
-    main: CoroutineContext,
-    post: (() -> Unit) -> Unit,
-    start: (done: (SidecarWakeEnd) -> Unit) -> SidecarTimer,
-): SidecarWakeEnd = withContext(main) {
-    suspendCancellableCoroutine { continuation ->
-        val timer = start { end ->
-            if (continuation.isActive) {
-                continuation.resume(end)
-            }
-        }
-        continuation.invokeOnCancellation { post { timer.cancel() } }
-    }
-}

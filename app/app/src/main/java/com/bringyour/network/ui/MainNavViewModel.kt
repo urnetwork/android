@@ -149,6 +149,9 @@ sealed class Route {
     @Serializable object AutomaticApprovals : Route()
     @Serializable object LastingApprovals : Route()
     @Serializable object PendingApprovals : Route()
+
+    /** The same page, open at the approval a notice named. */
+    @Serializable data class WaitingApproval(val approvalId: String) : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
     @Serializable object OtherDevices : Route()

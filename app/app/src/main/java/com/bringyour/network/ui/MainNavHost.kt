@@ -175,6 +175,7 @@ import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
 import com.bringyour.network.ui.bot.tiers.TiersScreen
 import com.bringyour.network.ui.bot.tuning.TuningScreen
+import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -2743,6 +2744,22 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                composable<Route.WaitingApproval>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        ApprovalsScreen(
+                            viewModel = hiltViewModel(entry),
+                            onBack = { navController.popBackStack() },
+                            approvalId = entry.toRoute<Route.WaitingApproval>().approvalId,
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
                 composable<Route.Privacy>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3419,6 +3436,9 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "needs_you" -> BotAgentsFeedRoute
         // a program that finished (T14)
         "program" -> BotProgramsPage.Program(itemId)
+        // what a notice of a wake names
+        "approval" -> Route.WaitingApproval(itemId)
+        "mail_message" -> BurnerRoute.Message(itemId)
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
