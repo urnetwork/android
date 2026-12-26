@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.bridge
 
 import android.app.Application
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.provider.Settings
 import androidx.annotation.StringRes
@@ -8,11 +9,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -27,7 +30,9 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -131,6 +136,8 @@ class PublishNamesFixtureTest {
         compose.runOnIdle {
             val clip = application.getSystemService(ClipboardManager::class.java).primaryClip
             assertEquals(up.url, clip?.getItemAt(0)?.text?.toString())
+            // for whoever has the link it is what lets them in
+            assertTrue(clip?.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true)
         }
         menuOf(up.host).performClick()
         button(words(R.string.publish_name_stop)).performClick()
@@ -138,6 +145,28 @@ class PublishNamesFixtureTest {
         compose.onNodeWithText(words(R.string.publish_name_stop_line)).assertExists()
         button(words(R.string.publish_name_stop)).performClick()
         assertAsked("stop n1")
+    }
+
+    @Test
+    fun theLinkOfAnOpenNameStandsNowhere() {
+        open()
+        ui = ui!!.copy(names = listOf(up.copy(url = "https://wiki.example.ur.network/?key=a-secret")))
+        compose.waitForIdle()
+        compose.onNodeWithText(up.host, substring = true).assertExists()
+        menuOf(up.host).performClick()
+        for (all in compose.onAllNodes(isRoot()).fetchSemanticsNodes()) assertFalse(all.said().contains("a-secret"))
+        assertFalse(ui.toString().contains("a-secret"))
+    }
+
+    private fun SemanticsNode.said(): String = config.joinToString { it.value.toString() } + children.joinToString { it.said() }
+
+    @Test
+    fun aStopThatDidNotComeThroughSaysSoAndStaysToAskAgain() {
+        open()
+        ui = ui!!.copy(names = listOf(up.copy(errorId = Sdk.SidecarPublishNameErrorNotReached)))
+        compose.onNodeWithText(words(R.string.publish_name_error_not_reached), substring = true).assertExists()
+        menuOf(up.host).performClick()
+        button(words(R.string.publish_name_stop)).assertIsEnabled()
     }
 
     @Test

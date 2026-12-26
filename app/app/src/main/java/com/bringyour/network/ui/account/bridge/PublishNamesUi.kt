@@ -27,8 +27,9 @@ internal data class PublishNamesUi(
 @Immutable
 internal data class PublishedNameUi(
     val key: String,
-    // the whole name, and the page it opens
+    // the whole name
     val host: String,
+    // what Open and Copy take, and nothing draws: for "whoever has the link" it is a secret
     val url: String,
     val port: Long,
     // what answers on the port, as that says of itself; "" where nobody knows
@@ -45,7 +46,11 @@ internal data class PublishedNameUi(
     val canAgain: Boolean = false,
     val canForget: Boolean = false,
     val working: Boolean = false,
-)
+    // an Sdk.SidecarPublishNameError*: stopping it, or taking it off the list, didn't come through
+    val errorId: String = "",
+) {
+    override fun toString() = "PublishedNameUi"
+}
 
 /** What the person is about to publish. [digest] stands for all of it as it was read. */
 @Immutable
@@ -97,7 +102,7 @@ internal interface PublishNamesActions {
 internal fun publishNamesController(controller: SidecarPublishNameViewController) = object : KitController<SidecarPublishNameSnapshot, PublishNamesUi> {
     override val viewController = controller
     override fun listen(changed: () -> Unit) = controller.addListener { changed() }
-    override fun snapshotSince(version: Long): SidecarPublishNameSnapshot? = controller.getSnapshotSince(version)
+    override fun snapshotSince(version: Long): SidecarPublishNameSnapshot? = controller.snapshot
     override fun version(snapshot: SidecarPublishNameSnapshot) = snapshot.version
     override fun close() = controller.close()
 
@@ -126,6 +131,7 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     canAgain = name.canAgain,
     canForget = name.canForget,
     working = name.working,
+    errorId = name.errorId,
 )
 
 private fun publishNameForm(form: SidecarPublishNameForm) = PublishNameFormUi(
