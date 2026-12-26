@@ -46,6 +46,24 @@ abstract class RemovalPagesScreenshots(private val name: String) : ScreenshotTes
     )
 
     @Test
+    fun filesWouldNoLongerOpen() = device(
+        "loses-files",
+        RevocationUi(
+            1, "2", NAME, Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeCompromise, heldAtMillis = 1_700_000_000_000, canRevoke = true,
+            keepsFromMillis = 1_700_086_400_000, lossId = "ab12", lostProjects = 12, lostVaults = 1, lostOthers = 3,
+            lossHintId = Sdk.SidecarRevokeLossHintLater,
+        ),
+    )
+
+    @Test
+    fun itsNotesAndSettings() = device(
+        "keep",
+        RevocationUi(
+            1, "2", NAME, Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost, asksKeep = true, keepAtMillis = 1_700_000_000_000,
+        ),
+    )
+
+    @Test
     fun noApprovals() {
         val read = PageRead(KitShown(KitBody.Empty, KitStale.Offline, retry = true))
         compose.setContent {
