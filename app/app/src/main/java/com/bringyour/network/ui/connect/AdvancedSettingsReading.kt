@@ -68,6 +68,8 @@ data class AdvancedSpeedRowReading(
     val latencyMillis: Long,
     val hasSpeed: Boolean,
     val speedMbps: Long,
+    // the test could measure no more: the provider may be faster
+    val speedAtLeast: Boolean,
     val slow: Boolean,
     // too old to answer the speed test: "Speed test not supported" in place
     // of its speed
@@ -126,6 +128,7 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
                 latencyMillis = row.latencyMillis,
                 hasSpeed = row.hasSpeed,
                 speedMbps = row.speedMbps,
+                speedAtLeast = row.speedAtLeast,
                 slow = row.slow,
                 legacy = row.legacy,
                 removable = row.removable,
