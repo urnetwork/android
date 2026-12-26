@@ -55,13 +55,19 @@ interface SidecarSdkAccess {
     /** The signed-in device's committed enrollment once its generation is runnable on this Sidecar. */
     fun memberEnrollment(sidecar: Sidecar): SidecarMemberEnrollment?
 
-    /** One confirmed enrollment action on this app session. No action on unsupported hosts. */
-    fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? = null
+    /**
+     * One confirmed enrollment of a passkey on this app session, once. Null
+     * where this phone can make none now. Neither on the main thread.
+     */
+    fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> PasskeyEnd)? = null
+
+    /** Whether this build's first way to an approval key is a passkey, whatever this phone can do. */
+    val asksPasskeyFirst: Boolean get() = false
 
     /**
-     * Whether this phone can keep an approval key in its own key store, an
-     * Sdk.SidecarPresenceKey*. Null where its build signs with a passkey
-     * instead. Not on the main thread.
+     * Whether this phone can have an approval key, an
+     * Sdk.SidecarPresenceKey*: in its own key store, or as a passkey. Null
+     * before that can be said. Not on the main thread.
      */
     fun ownPresenceKey(): String? = null
 

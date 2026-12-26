@@ -314,10 +314,51 @@ class SidecarPresenceTest {
             val none = moduleFile("src/$flavor/java/com/bringyour/network/sidecar/SidecarPresenceAuthenticators.kt").readText()
             assertTrue(flavor, none.contains("SidecarPresenceAuthenticatorFactory { null }"))
             assertFalse(flavor, none.contains("Fido"))
-            // its phone signs with a key of its own (owner decision 1154), and Play's keeps its passkey
+            // its phone signs with a key of its own (owner decision 1154)
             assertTrue(flavor, none.contains("SidecarPresenceKeyHost? = phonePresenceKeyHost(context)"))
         }
-        assertTrue(play.contains("SidecarPresenceKeyHost? = null"))
+        // and Play's can, where there is no passkey (owner decision 1455): the same key, and the same checks of it
+        assertTrue(play.contains("SidecarPresenceKeyHost? = phonePresenceKeyHost(context)"))
+        val page = moduleFile("src/main/java/com/bringyour/network/ui/settings/privacy/PrivacyPage.kt").readText()
+        // it is made after the person's tap and yes, and nowhere else
+        assertEquals(1, Regex("keyActions\\.add\\(\\)").findAll(page).count())
+        assertTrue(page.contains("if (addingOwnKey && approvalKey?.canAdd == true && offer?.lock == true) {"))
+    }
+
+    @Test
+    fun aPasskeysEndIsToldApart() {
+        fun ended(making: () -> SidecarPresenceCreation?, proof: SidecarPresenceAssertion? = assertion()): PasskeyEnd {
+            val platform = object : SidecarPresenceAuthenticator {
+                override fun create(request: SidecarPresenceCreationRequest) = making()
+                override fun assert(request: SidecarPresenceAssertionRequest) = proof
+            }
+            val enrollment = SidecarPresenceEnrollment(signing(platform, keys = NoRegisteredPresenceKeys), { true }) { base64(it.keyId) }
+            if (enrollment.createCredential(message, keyId).isNotEmpty()) enrollment.proveCredential(keyId, messageBase64)
+            return enrollment.end
+        }
+        val made = { SidecarPresenceCreation(keyId, byteArrayOf(1), byteArrayOf(2)) }
+        assertEquals(PasskeyEnd.Made, ended(made))
+        assertEquals(PasskeyEnd.Cancelled, ended(made, proof = null))
+        assertEquals(PasskeyEnd.Cancelled, ended({ throw PasskeyNotMade(PasskeyEnd.Cancelled) }))
+        assertEquals(PasskeyEnd.Impossible, ended({ throw PasskeyNotMade(PasskeyEnd.Impossible) }))
+        assertEquals(PasskeyEnd.Impossible, ended({ throw IllegalStateException() }))
+        assertEquals(PasskeyEnd.Impossible, ended({ null }))
+        // a session that changed meanwhile makes none either
+        assertEquals(PasskeyEnd.Impossible, SidecarPresenceEnrollment(signing(FakeAuthenticator { assertion() }), { false }) { "create" }.also {
+            assertEquals("", it.createCredential(message, keyId))
+        }.end)
+    }
+
+    @Test
+    fun aPasskeyIsOfferedOnlyWhereThePlatformSaysThatItCan() {
+        fun can(answer: () -> Boolean) = signing(object : SidecarPresenceAuthenticator {
+            override fun canCreate() = answer()
+            override fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion? = null
+        }).canCreateCredential()
+        assertTrue(can { true })
+        assertFalse(can { false })
+        assertFalse(can { throw IllegalStateException() })
+        assertFalse(signing(FakeAuthenticator { assertion() }).canCreateCredential())
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.privacy
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.sidecar.PasskeyEnd
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
@@ -52,8 +53,13 @@ class PrivateScreens @Inject constructor(
         val valid: () -> Boolean,
         val privacy: SidecarPrivacyViewController?,
         val input: SidecarHumanInputViewController?,
-        val register: (() -> Boolean)?,
+        val register: (() -> PasskeyEnd)?,
     )
+
+    private val passkeyEndFlow = MutableStateFlow<PasskeyEnd?>(null)
+
+    /** How the last attempt to make a passkey here ended, null before one and while one runs. It outlives the platform's page over this one. */
+    internal val passkeyEnd = passkeyEndFlow.asStateFlow()
 
     /** Replace the entire binding on sign-out or reconnection. */
     internal fun show(run: String? = null, prompts: Boolean = false) {
@@ -142,7 +148,7 @@ class PrivateScreens @Inject constructor(
     private fun act(
         displayed: PrivateReading,
         release: () -> Unit = {},
-        action: (Session) -> Unit,
+        action: suspend (Session) -> Unit,
     ) {
         val bound = session
         if (bound == null || displayed !== current.value) {
@@ -175,11 +181,11 @@ class PrivateScreens @Inject constructor(
 
     /** The explicit confirmation belongs to the exact settings reading that displayed it. */
     internal fun register(displayed: PrivateReading) = act(displayed) {
-        if (it.register?.invoke() != true) {
-            if (displayed === current.value) current.value = null
-        } else if (displayed === current.value) {
-            current.value = PrivateReading(privacy = displayed.privacy, page = displayed.page)
-        }
+        val register = it.register ?: return@act
+        passkeyEndFlow.value = null
+        passkeyEndFlow.value = register()
+        // the action is spent. Under the platform's page this reading went, and coming back made the next one
+        if (displayed === current.value) withContext(Dispatchers.Main) { show() }
     }
 
     /** Read the live list, leaving a visible confirmation untouched. */

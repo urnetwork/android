@@ -7,9 +7,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.sidecar.PasskeyEnd
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.kit.KitBody
@@ -59,8 +64,10 @@ import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.DisclosuresActions
 import com.bringyour.network.ui.settings.disclosures.DisclosuresFrame
 import com.bringyour.network.ui.settings.disclosures.DisclosuresUi
+import com.bringyour.network.ui.settings.privacy.ApprovalKeyActions
 import com.bringyour.network.ui.settings.privacy.ApprovalKeyUi
 import com.bringyour.network.ui.settings.privacy.OtherApprovalKey
+import com.bringyour.network.ui.settings.privacy.Passkeys
 import com.bringyour.network.ui.settings.privacy.PriorCopy
 import com.bringyour.network.ui.settings.privacy.PrivacyActions
 import com.bringyour.network.ui.settings.privacy.PrivacyEntry
@@ -69,7 +76,9 @@ import com.bringyour.network.ui.settings.privacy.PrivacyUi
 import com.bringyour.network.ui.settings.privacy.SavedSecret
 import com.bringyour.network.ui.shell.ShellRow
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -319,6 +328,54 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun noScreenLockForAKey() = draw("settings-privacy-key-no-lock-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNoPasscode, canChange = false)) }
 
+    // the app from Google Play: a passkey first, and the phone's lock beside it once that was left
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPasskeyFirst() = draw("settings-privacy-passkey-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNone), Passkeys(asked = true, possible = true)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theLockAfterAPasskeyThatWasLeft() = draw("settings-privacy-passkey-left-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone), Passkeys(asked = true, possible = true, end = PasskeyEnd.Cancelled))
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun theLockWithoutAPasskey() = draw("settings-privacy-no-passkey-large-rtl") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone), Passkeys(asked = true, possible = false))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theLockIsUsedAfterItsQuestion() {
+        val asked = mutableListOf<String>()
+        val keys = object : ApprovalKeyActions {
+            override fun add() {
+                asked += "lock"
+            }
+        }
+        val page = object : PrivacyActions {
+            override fun addKey() {
+                asked += "passkey"
+            }
+        }
+        compose.setContent {
+            URNetworkTheme {
+                PrivacyFrame(
+                    PrivacyUi(), token = Unit, actions = page, onBack = {}, approvalKey = key(Sdk.SidecarPresenceKeyNone),
+                    passkeys = Passkeys(asked = true, possible = true, end = PasskeyEnd.Cancelled), keyActions = keys,
+                )
+            }
+        }
+        compose.onNodeWithText("No passkey was made.").assertExists()
+        compose.onNodeWithText("Use this phone’s lock").performClick()
+        compose.runOnIdle { assertEquals(emptyList<String>(), asked) }
+        // the question says what turning the lock off does, before the yes
+        compose.onNode(hasText("If you turn off your screen lock", substring = true) and hasAnyAncestor(isDialog())).assertExists()
+        compose.onNode(hasText("Add") and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        compose.runOnIdle { assertEquals(listOf("lock"), asked) }
+    }
+
     /** The sidecar's part of Settings, without the app's own rows around it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -366,12 +423,15 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private fun Connections(ui: ConnectionsUi) = ConnectionsFrame(ui, SidecarHostState.Online, object : ConnectionsActions {}, onBack = {})
 
     @Composable
-    private fun Privacy(ui: PrivacyUi) = PrivacyFrame(ui, canAddKey = true, token = ui, actions = object : PrivacyActions {}, onBack = {})
+    private fun Privacy(ui: PrivacyUi) = PrivacyFrame(
+        ui, token = ui, actions = object : PrivacyActions {}, onBack = {},
+        approvalKey = key(Sdk.SidecarPresenceKeyNone), passkeys = Passkeys(asked = true, possible = true),
+    )
 
-    /** The page on a phone that keeps its approval key itself, which Play's app doesn't. */
+    /** The page's part of the approval key, by default on a phone whose app makes no passkeys. */
     @Composable
-    private fun OwnKey(key: ApprovalKeyUi) =
-        PrivacyFrame(PrivacyUi(), canAddKey = false, token = key, actions = object : PrivacyActions {}, onBack = {}, approvalKey = key)
+    private fun OwnKey(key: ApprovalKeyUi, passkeys: Passkeys = Passkeys()) =
+        PrivacyFrame(PrivacyUi(), token = key, actions = object : PrivacyActions {}, onBack = {}, approvalKey = key, passkeys = passkeys)
 
     private fun key(stateId: String, expiresAtMillis: Long = 0, canChange: Boolean = true, others: List<OtherApprovalKey> = emptyList()) =
         ApprovalKeyUi(PageRead(KitShown(KitBody.Content)), stateId, expiresAtMillis, canAdd = canChange, canRemove = canChange, others = others)

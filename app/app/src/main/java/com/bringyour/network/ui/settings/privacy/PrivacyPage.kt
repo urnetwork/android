@@ -116,20 +116,22 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: Approv
             onPauseOrDispose { }
         }
     }
-    PrivacyFrame(reading?.page, reading?.canRegister == true, reading, actions, onBack, host, approvalKey, keyActions)
+    val passkeyEnd by model.passkeyEnd.collectAsStateWithLifecycle()
+    val passkeys = Passkeys(keys.asksPasskeyFirst, reading?.canRegister, passkeyEnd)
+    PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions)
 }
 
 /** The page in its frame. A new [token] is a new reading, which no open question outlives. */
 @Composable
 internal fun PrivacyFrame(
     ui: PrivacyUi?,
-    canAddKey: Boolean,
     token: Any?,
     actions: PrivacyActions,
     onBack: () -> Unit,
     host: SidecarHostState = SidecarHostState.Online,
-    // null where the phone keeps no key of its own, as Play's, whose passkey canAddKey offers
+    // null until it is known
     approvalKey: ApprovalKeyUi? = null,
+    passkeys: Passkeys = Passkeys(),
     keyActions: ApprovalKeyActions = object : ApprovalKeyActions {},
 ) {
     var openKey by rememberSaveable { mutableStateOf("") }
@@ -157,7 +159,7 @@ internal fun PrivacyFrame(
         onCloseDetail = { openKey = "" },
         list = {
             if (ui == null || openList.isEmpty()) {
-                PrivacyList(ui, canAddKey, token, openKey, actions, onBack, ::show, host, approvalKey, keyActions) { openKey = it }
+                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions) { openKey = it }
             } else {
                 PrivacyLongList(
                     ui, openList, query, { query = it }, sectionId, { sectionId = it },
@@ -171,7 +173,6 @@ internal fun PrivacyFrame(
 @Composable
 private fun PrivacyList(
     ui: PrivacyUi?,
-    canAddKey: Boolean,
     token: Any?,
     openKey: String,
     actions: PrivacyActions,
@@ -179,6 +180,7 @@ private fun PrivacyList(
     onOpenList: (String) -> Unit,
     host: SidecarHostState,
     approvalKey: ApprovalKeyUi?,
+    passkeys: Passkeys,
     keyActions: ApprovalKeyActions,
     onOpen: (String) -> Unit,
 ) {
@@ -187,7 +189,8 @@ private fun PrivacyList(
     var addingOwnKey by remember(approvalKey?.stateId) { mutableStateOf(false) }
     var removingKey by remember(approvalKey?.stateId) { mutableStateOf<String?>(null) }
     val context = LocalContext.current
-    val keyWords = approvalKey?.let { approvalKeyWords(it) }
+    val offer = approvalKey?.let { approvalKeyOffer(it.stateId, passkeys) }
+    val keyWords = approvalKey?.let { approvalKeyWords(it, offer) }
     val unavailable = stringResource(R.string.sidecar_state_unavailable)
     val retry = stringResource(R.string.retry)
     // why there is no sidecar here, in the words that every page of its has
@@ -234,15 +237,11 @@ private fun PrivacyList(
                     }
                 }
             }
-            if (canAddKey && ui?.busy == false) {
-                group("key") {
-                    KitRow(title = stringResource(R.string.private_add_key), end = KitEnd.Go(), onClick = { addingKey = true })
-                }
-            }
             if (approvalKey != null && keyWords != null) {
                 approvalKeySection(
-                    approvalKey, keyWords,
+                    approvalKey, offer, keyWords,
                     onRetry = keyActions::refresh,
+                    onPasskey = { addingKey = true },
                     onAdd = { addingOwnKey = true },
                     onRemove = { removingKey = it?.key.orEmpty() },
                     onSetLock = { openLockSettings(context) },
@@ -250,7 +249,7 @@ private fun PrivacyList(
             }
         }
     }
-    if (addingOwnKey && approvalKey?.canAdd == true) {
+    if (addingOwnKey && approvalKey?.canAdd == true && offer?.lock == true) {
         PrivateConfirm(
             title = stringResource(R.string.private_add_key),
             body = approvalKeyWarning(),
@@ -274,7 +273,7 @@ private fun PrivacyList(
             onDismiss = { removingKey = null },
         )
     }
-    if (addingKey) {
+    if (addingKey && offer?.passkey == true) {
         PrivateConfirm(
             title = stringResource(R.string.private_add_key),
             body = stringResource(R.string.private_add_key_confirm),
