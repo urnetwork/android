@@ -57,12 +57,14 @@ internal fun sidecarPushTokenDrop(context: Context, project: SidecarFirebaseProj
         }
     }
 
-private class SidecarHeldTokenPreferences(private val context: Context) : SidecarHeldTokenFile {
+/** [SidecarHeldTokenFile] in the app's preferences. */
+internal class SidecarHeldTokenPreferences(private val context: Context) : SidecarHeldTokenFile {
     // credential storage, first read after the unlock: the push host starts then, and so does the work
     private val preferences by lazy { context.getSharedPreferences("sidecar_push_token", Context.MODE_PRIVATE) }
 
     override var held: SidecarHeldToken
-        get() = SidecarHeldToken.entries.getOrElse(preferences.getInt(KEY, 0)) { SidecarHeldToken.DROPPED }
+        // nothing on file: an earlier build may have had one made, and wrote nothing of it
+        get() = SidecarHeldToken.entries.getOrElse(preferences.getInt(KEY, SidecarHeldToken.MADE.ordinal)) { SidecarHeldToken.DROPPED }
         @SuppressLint("ApplySharedPref")
         set(value) {
             preferences.edit().putInt(KEY, value.ordinal).commit()
