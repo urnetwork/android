@@ -135,6 +135,7 @@ import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.storage.UnsentScreen
 import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
 import com.bringyour.network.ui.account.team.TeamAskScreen
@@ -3119,6 +3120,7 @@ fun MainNavContent(
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                                 oldVersions = { navController.navigate(Route.OldVersions) },
+                                unsent = { navController.navigate(Route.UnsentChanges) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -3134,6 +3136,18 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         OldVersionsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.UnsentChanges>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        UnsentScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

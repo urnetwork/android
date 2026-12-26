@@ -2851,6 +2851,7 @@
     <string name="deleted_network_failed">Something couldn’t be erased. You can’t open it any more.</string>
     <string name="deleted_network_team">Your team was deleted</string>
     <string name="deleted_network_unchecked">The sessions here couldn’t be checked for unsaved work. If they have any, it goes too.</string>
+    <string name="deleted_network_unsaved_changes_unknown">Changes that were never saved couldn’t be counted. If there are any, they go too.</string>
     <string name="deleted_network_waits">Something couldn’t be erased yet. It goes the next time URnetwork starts.</string>
     <string name="delivery_changed">It changed before your answer reached it. Read it again.</string>
     <string name="delivery_dropped_at">Dropped if you don’t answer by %1$s</string>
@@ -5467,6 +5468,7 @@
     <string name="sign_out_storage_unreadable">The storage on this device can’t be read. If you sign out, it stays here, and other devices of your network may still need it. Signing in to this network here finds it again. Without another device, you need a recovery code to open it.</string>
     <string name="sign_out_title">Sign out?</string>
     <string name="sign_out_unlock_first">Unlock Burner and Bot first, then sign out.</string>
+    <string name="sign_out_unsaved_changes_unknown">Changes that aren’t in your storage yet couldn’t be counted. Signing out deletes them.</string>
     <string name="sign_out_unsaved_unknown">Some sessions couldn’t be checked. They may have work that isn’t saved.</string>
     <string name="site_app_contracts">Contracts</string>
     <string name="site_app_email">Email</string>
@@ -7046,6 +7048,59 @@
     <string name="unlink_referral_network">Unlink referral network</string>
     <string name="unpaid_data_provided">Unpaid data provided</string>
     <string name="unpaid_data_provided_help">Data SN25 counted in epoch %1$d but did not pay, because no payout wallet was connected. This is data, not money owed.</string>
+    <string name="unsaved_queue_full">This device has no room for more changes until your storage takes some. This one wasn’t saved.</string>
+    <string name="unsent_again">Try again</string>
+    <string name="unsent_again_twice">If you try again, it may arrive twice.</string>
+    <string name="unsent_compare">Show what they say</string>
+    <string name="unsent_delete_line">It is only on this device and can’t be brought back.</string>
+    <string name="unsent_delete_title">Delete your version?</string>
+    <string name="unsent_deposit">Something left for somebody else</string>
+    <string name="unsent_done_copy">Your version is now beside it, as %1$s.</string>
+    <string name="unsent_done_waits">Your choice is sent once the device that holds your storage is back.</string>
+    <string name="unsent_error_failed">That didn’t work. What you wrote is still here.</string>
+    <string name="unsent_error_folder">That folder isn’t there, or nothing can be saved in it.</string>
+    <string name="unsent_error_holder_offline">The device that holds your storage is offline. Nothing changed.</string>
+    <string name="unsent_error_moved">The file changed again. Look at both versions once more.</string>
+    <string name="unsent_error_unsure">We don’t know whether that worked. This list shows what is left.</string>
+    <string name="unsent_error_waits">A newer change of this file still waits to be sent. Choose once it is.</string>
+    <string name="unsent_forget">Forget it</string>
+    <string name="unsent_here">This device, %1$s, %2$s</string>
+    <string name="unsent_here_agent">An agent on this device, %1$s, %2$s</string>
+    <string name="unsent_here_deleted">Deleted on this device, %1$s</string>
+    <string name="unsent_here_deleted_agent">Deleted by an agent on this device, %1$s</string>
+    <string name="unsent_intro">You made these while the device that holds your storage was away. What you wrote is only on this device, and stays until you decide.</string>
+    <string name="unsent_keep_back">Put the file back</string>
+    <string name="unsent_keep_deleted">Delete the file</string>
+    <string name="unsent_keep_deleted_title">Delete the file?</string>
+    <string name="unsent_keep_line">The other version stays among the file’s old versions.</string>
+    <string name="unsent_keep_line_none">This file keeps no old versions, so the other version can’t be brought back.</string>
+    <string name="unsent_keep_title">Keep your version?</string>
+    <string name="unsent_mail">A message to send</string>
+    <string name="unsent_none">There’s nothing to decide.</string>
+    <string name="unsent_reason_changed">This file changed on another device too.</string>
+    <string name="unsent_reason_content_lost">What you wrote couldn’t be read on this device, after several tries.</string>
+    <string name="unsent_reason_failed">It couldn’t be sent, after several tries.</string>
+    <string name="unsent_reason_no_room">The storage had no room for it.</string>
+    <string name="unsent_reason_not_allowed">You can’t save there any more.</string>
+    <string name="unsent_reason_not_storable">The storage can’t hold a file with this name in this place.</string>
+    <string name="unsent_reason_refused">The storage didn’t take it.</string>
+    <string name="unsent_reason_repository_gone">Its repository was deleted, or isn’t shared with you any more.</string>
+    <string name="unsent_reason_uncertain">It was sent, but nobody can tell whether it arrived.</string>
+    <string name="unsent_save_both">Save both as files</string>
+    <string name="unsent_save_one">Save as a file</string>
+    <string name="unsent_saved">Saved in %1$s</string>
+    <string name="unsent_take_kept">Keep the file</string>
+    <string name="unsent_take_line">Your version is only on this device and can’t be brought back.</string>
+    <string name="unsent_take_title">Take the other version?</string>
+    <string name="unsent_take_unseen">You haven’t seen the other version: it can’t be read now.</string>
+    <string name="unsent_text_failed">This version couldn’t be read.</string>
+    <string name="unsent_text_other">This version can’t be shown here.</string>
+    <string name="unsent_there">%1$s, %2$s</string>
+    <string name="unsent_there_deleted">Deleted on %1$s, %2$s</string>
+    <string name="unsent_there_deleted_unnamed">Deleted on another device, %1$s</string>
+    <string name="unsent_there_offline">The other version is on a device that is offline now.</string>
+    <string name="unsent_there_unread">The other version can’t be read now.</string>
+    <string name="unsent_title">Changes that aren’t in your storage</string>
     <string name="unstable_connection">Unstable connection</string>
     <string name="unstable_providers_warning">* (may be unstable)</string>
     <string name="update">Update</string>
@@ -7390,6 +7445,10 @@
         <item quantity="one">%1$d session here has work that isn’t saved anywhere else. It goes too.</item>
         <item quantity="other">%1$d sessions here have work that isn’t saved anywhere else. It goes too.</item>
     </plurals>
+    <plurals name="deleted_network_unsaved_changes">
+        <item quantity="one">%1$d change made here isn’t saved anywhere else. It goes too.</item>
+        <item quantity="other">%1$d changes made here aren’t saved anywhere else. They go too.</item>
+    </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Exported %1$d log file (%2$s)</item>
         <item quantity="other">Exported %1$d log files (%2$s)</item>
@@ -7602,6 +7661,10 @@
         <item quantity="one">%1$d session has work that isn’t saved. Signing out deletes it.</item>
         <item quantity="other">%1$d sessions have work that isn’t saved. Signing out deletes it.</item>
     </plurals>
+    <plurals name="sign_out_unsaved_changes">
+        <item quantity="one">%1$d change isn’t in your storage. Signing out deletes it.</item>
+        <item quantity="other">%1$d changes aren’t in your storage. Signing out deletes them.</item>
+    </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Claim now is paid by URnetwork, once a day.</item>
         <item quantity="other">Claim now is paid by URnetwork, once every %1$d days.</item>
@@ -7685,6 +7748,18 @@
     <plurals name="total_referral_count">
         <item quantity="one">Total referrals: %1$d</item>
         <item quantity="other">Total referrals: %1$d</item>
+    </plurals>
+    <plurals name="unsaved_waits_full">
+        <item quantity="one">%1$d change waits until your storage has room</item>
+        <item quantity="other">%1$d changes wait until your storage has room</item>
+    </plurals>
+    <plurals name="unsaved_waits_locked">
+        <item quantity="one">%1$d change waits until this device is unlocked</item>
+        <item quantity="other">%1$d changes wait until this device is unlocked</item>
+    </plurals>
+    <plurals name="unsent_row">
+        <item quantity="one">%1$d change made here isn’t in your storage</item>
+        <item quantity="other">%1$d changes made here aren’t in your storage</item>
     </plurals>
     <plurals name="verify_code_rate_limited">
         <item quantity="one">Too many attempts. You can request a new code in %1$d minute.</item>

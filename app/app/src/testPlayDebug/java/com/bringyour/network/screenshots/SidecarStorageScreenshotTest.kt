@@ -94,6 +94,13 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOnAnIndexer() = draw("storage-indexer-compact") { Storage(storage) }
 
+    /** What the storage has no room for yet, and what it didn't take, which has a page of its own. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageWithoutRoom() = draw("storage-unsent-compact") {
+        Storage(storage.copy(unsentCount = 2, sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12, Sdk.SidecarStorageWaitsFull)))
+    }
+
     /** The session was ended elsewhere, and a guest needs a way to sign in before a new one. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)

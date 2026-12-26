@@ -78,7 +78,13 @@ private fun deletedNetworkLines(ui: DeletedNetworkUi): List<String> = when (ui.s
 
 /** What goes that is saved nowhere else. Where nobody could tell, it says that, never that there is nothing. */
 @Composable
-private fun unsavedLines(ui: DeletedNetworkUi): List<String> = when (ui.unsavedId) {
+private fun unsavedLines(ui: DeletedNetworkUi): List<String> = sessionLines(ui) + listOfNotNull(
+    sessionsLine(R.plurals.deleted_network_unsaved_changes, ui.unsavedChanges),
+    if (ui.changesUnread) stringResource(R.string.deleted_network_unsaved_changes_unknown) else null,
+)
+
+@Composable
+private fun sessionLines(ui: DeletedNetworkUi): List<String> = when (ui.unsavedId) {
     Sdk.SidecarDeletedNetworkUnsavedReading -> listOf(stringResource(R.string.deleted_network_checking))
     Sdk.SidecarDeletedNetworkUnsavedKnown -> listOfNotNull(
         sessionsLine(R.plurals.deleted_network_unsaved, ui.unsavedSessions),

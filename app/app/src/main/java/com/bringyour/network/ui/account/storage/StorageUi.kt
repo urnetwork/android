@@ -20,6 +20,8 @@ internal data class StorageUi(
     // the plan isn't known yet, so nothing failed
     val whereNotKnown: Boolean = false,
     // an Sdk.SidecarStorageApart*: why this phone goes on with a storage of its own beside its network's, "" where it doesn't
+    // the changes made here that the storage didn't take, which wait for the person
+    val unsentCount: Long = 0,
     val apartId: String = "",
     // an Sdk.SidecarStorageNotOpen*: why the storage that this phone is to hold isn't open, "" for none
     val notOpenId: String = "",
@@ -82,7 +84,13 @@ internal data class StoragePart(
 )
 
 @Immutable
-internal data class StorageSync(val stateId: String, val holderName: String, val queuedCount: Long)
+internal data class StorageSync(
+    val stateId: String,
+    val holderName: String,
+    val queuedCount: Long,
+    // an Sdk.SidecarStorageWaits*, where one cause holds all of them up
+    val waitsId: String = "",
+)
 
 @Immutable
 internal data class StorageBackup(val on: Boolean, val applied: Boolean)
@@ -114,7 +122,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
                     sdkValues(choices.len(), choices::get) { it },
                 )
             },
-            sync = snapshot.sync?.let { StorageSync(it.stateId, it.holderName, it.queuedCount) },
+            sync = snapshot.sync?.let { StorageSync(it.stateId, it.holderName, it.queuedCount, it.waitsId) },
             moving = snapshot.moving?.let { StorageMoving(it.stateId, it.holderName) },
             fullHolderName = snapshot.fullHolderName,
             backup = snapshot.backup?.let { StorageBackup(it.on, it.applied) },
@@ -122,6 +130,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
             canPair = snapshot.canPair,
             pairedCount = snapshot.pairedCount,
             whereNotKnown = snapshot.whereNotKnown,
+            unsentCount = snapshot.conflictCount,
             apartId = snapshot.apartId,
             notOpenId = snapshot.notOpenId,
             joinedAfterStartOver = snapshot.joinedAfterStartOver,

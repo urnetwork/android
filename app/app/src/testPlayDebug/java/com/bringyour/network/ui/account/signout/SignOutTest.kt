@@ -76,6 +76,17 @@ class SignOutTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("cancel", "sign out 7", "cancel", "work"), did) }
     }
 
+    /** Changes that no storage has go with the sign-in, and a count that may be too low says so beside it (owner decision 1480). */
+    @Test
+    fun itCountsTheChangesThatAreNowhereElse() {
+        show()
+        saysNot(words(R.string.sign_out_unsaved_changes_unknown))
+        set(ask.copy(unsavedChangeCount = 3, changesUnread = true))
+        says("3 changes aren’t in your storage. Signing out deletes them.")
+        says(words(R.string.sign_out_unsaved_changes_unknown))
+        saysNot(words(R.string.sign_out_unsaved_unknown))
+    }
+
     // nobody could let the person in again, so the way to a recovery code is the page's own button
     @Test
     fun thePersonsOnlyDeviceOffersARecoveryCodeFirst() {

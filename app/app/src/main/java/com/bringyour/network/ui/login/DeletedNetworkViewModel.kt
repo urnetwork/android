@@ -28,6 +28,9 @@ internal data class DeletedNetworkUi(
     val unsavedId: String = Sdk.SidecarDeletedNetworkUnsavedNone,
     val unsavedSessions: Int = 0,
     val unreadSessions: Int = 0,
+    // the changes made here that no storage has, and whether there may be more that nobody could count
+    val unsavedChanges: Int = 0,
+    val changesUnread: Boolean = false,
     val canErase: Boolean = false,
 ) {
     val shows: Boolean get() = stateId != Sdk.SidecarDeletedNetworkNone
@@ -72,6 +75,8 @@ private fun deletedNetworkController(controller: SidecarDeletedNetworkViewContro
             unsavedId = snapshot.unsavedId,
             unsavedSessions = snapshot.unsavedSessionCount.toInt(),
             unreadSessions = snapshot.unreadSessionCount.toInt(),
+            unsavedChanges = snapshot.unsavedChangeCount.toInt(),
+            changesUnread = snapshot.changesUnread,
             canErase = snapshot.canErase,
         )
     }
