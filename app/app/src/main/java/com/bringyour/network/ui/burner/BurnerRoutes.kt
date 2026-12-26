@@ -79,6 +79,10 @@ sealed interface BurnerRoute {
     @Serializable
     data object Records : BurnerRoute
 
+    // what devices that were removed had deleted, for the person to delete or keep
+    @Serializable
+    data object RemovedDeletions : BurnerRoute
+
     // B10 and B11
     @Serializable
     data object Indexer : BurnerRoute

@@ -15,6 +15,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.deletions.RemovedDeletionsUi
+import com.bringyour.network.ui.burner.deletions.removedDeletionsRow
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -76,6 +78,9 @@ internal interface OtherDevicesActions {
 
     /** Connected services, where what a removed device could still sign in to is replaced. */
     fun openReplaces() = Unit
+
+    /** What a removed device had deleted, for the person to delete or keep. */
+    fun openDeletions() = Unit
 }
 
 /**
@@ -91,6 +96,7 @@ internal fun OtherDevicesScreen(
     openApproval: (String, String) -> Unit,
     openMove: () -> Unit,
     openConnectedServices: () -> Unit,
+    openDeletions: () -> Unit,
     onBack: () -> Unit,
     alarm: String = "",
     alarmDevice: String = "",
@@ -115,6 +121,7 @@ internal fun OtherDevicesScreen(
     val host by viewModel.hostState.collectAsState()
     val toMove by rememberUpdatedState(openMove)
     val toServices by rememberUpdatedState(openConnectedServices)
+    val toDeletions by rememberUpdatedState(openDeletions)
     val actions = remember(viewModel) {
         object : OtherDevicesActions {
             override fun refresh() {
@@ -180,6 +187,8 @@ internal fun OtherDevicesScreen(
 
             override fun openReplaces() = toServices()
 
+            override fun openDeletions() = toDeletions()
+
             override fun keep(keepId: String) {
                 page.controller?.setKeep(keepId)
             }
@@ -190,7 +199,7 @@ internal fun OtherDevicesScreen(
             }
         }
     }
-    OtherDevicesFrame(page.shown(), host, actions, onBack, waiting ?: WaitingDevicesUi())
+    OtherDevicesFrame(page.shown(), host, actions, onBack, waiting ?: WaitingDevicesUi(), viewModel.deletions.shown())
 }
 
 /** The page in its frame, drawn from state alone. */
@@ -201,12 +210,13 @@ internal fun OtherDevicesFrame(
     actions: OtherDevicesActions,
     onBack: () -> Unit,
     waiting: WaitingDevicesUi = WaitingDevicesUi(),
+    deletions: RemovedDeletionsUi? = null,
 ) {
     val revocation = ui?.revocation
     KitPanes(
         detail = if (revocation == null) null else ({ RevocationPane(revocation, actions) }),
         onCloseDetail = actions::back,
-        list = { OtherDeviceList(ui, waiting, host, actions, onBack) },
+        list = { OtherDeviceList(ui, waiting, deletions, host, actions, onBack) },
     )
 }
 
@@ -214,6 +224,7 @@ internal fun OtherDevicesFrame(
 private fun OtherDeviceList(
     ui: OtherDevicesUi?,
     waiting: WaitingDevicesUi,
+    deletions: RemovedDeletionsUi?,
     host: SidecarHostState,
     actions: OtherDevicesActions,
     onBack: () -> Unit,
@@ -262,6 +273,7 @@ private fun OtherDeviceList(
                         )
                     }
                 }
+                removedDeletionsRow(deletions, tellsFailed = true, onOpen = actions::openDeletions)
                 if (waiting.isShown) {
                     title(waitingTitle, key = "waiting-title")
                     rows(waiting.rows, key = { "waiting:" + it.key }) { device -> WaitingRow(device, waiting, actions) }
