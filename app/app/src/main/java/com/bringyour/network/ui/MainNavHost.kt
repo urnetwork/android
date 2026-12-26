@@ -177,8 +177,6 @@ import com.bringyour.network.ui.bot.tiers.TiersScreen
 import com.bringyour.network.ui.bot.tuning.TuningScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
-import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
-import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.burner.tools.burnerStoreAction
 import com.bringyour.network.ui.components.ConnectArrangement
 import com.bringyour.network.ui.components.DialogAnchor
@@ -260,6 +258,7 @@ import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.VlessSettingsScreen
 import com.bringyour.network.ui.settings.approvals.ApprovalsScreen
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsScreen
+import com.bringyour.network.ui.settings.calendars.CalendarsScreen
 import com.bringyour.network.ui.settings.connections.ConnectionsScreen
 import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
@@ -2772,8 +2771,9 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        CalendarLinksScreen(
-                            viewModel = hiltViewModel<CalendarLinksViewModel>(),
+                        CalendarsScreen(
+                            viewModel = hiltViewModel(),
+                            openConnectedServices = { navController.navigate(Route.ConnectedServices) },
                             onBack = { navController.popBackStack() },
                         )
                     } else {
