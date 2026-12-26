@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Esse login não alcança o projeto ou a conta em que esta máquina está. Nada foi alterado. Entre onde ela foi criada.</string>
     <string name="cloud_error_revoke_first">Revogue este dispositivo em Dispositivos antes de excluí-lo.</string>
     <string name="cloud_error_sign_in">Este dispositivo não está conectado para gerenciá-la.</string>
+    <string name="cloud_error_sign_in_ended">O Google encerrou seu login antes da conclusão. Nada foi perdido. Entre no Google novamente para continuar.</string>
     <string name="cloud_google_asks">O Google vai pedir para permitir que este app gerencie o seu Google Cloud. O app usa isso só neste dispositivo, só até o fim da configuração, e não guarda nada. Depois, o app mantém apenas uma chave limitada para iniciar, parar, redimensionar ou excluir o que configurou.</string>
     <string name="cloud_google_bills">O Google Cloud cobra você diretamente, pelos próprios preços. Nada passa pela URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Seu login do Google fica neste dispositivo. A URnetwork nunca o vê.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Saiba mais</string>
     <string name="learn_more_about_multiplier">Saiba mais sobre o multiplicador</string>
     <string name="learn_more_protocol_page">Saiba mais na página do protocolo</string>
+    <string name="left_data_body">Isso apaga os e-mails, os logins salvos, as sessões e os arquivos que logins anteriores deixaram aqui, e as chaves deles. O que só está neste dispositivo se perde para sempre, também para outros dispositivos que o usam. A conta continua mostrando este dispositivo até você removê-lo em outro.</string>
+    <string name="left_data_erase">Apagar os dados deste dispositivo</string>
+    <string name="left_data_title">Apagar os dados deste dispositivo?</string>
     <string name="licenses">Licenças</string>
     <string name="licenses_data_header">Atribuições de dados</string>
     <string name="licenses_intro">O URnetwork é feito com o software de código aberto e os dados abaixo. Cada item mostra sua licença e qualquer aviso exigido.</string>

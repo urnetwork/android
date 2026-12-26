@@ -2310,6 +2310,7 @@
     <string name="cloud_error_other_account">That sign-in doesn’t reach the project or account this machine is in. Nothing was changed. Sign in to the one it was made in.</string>
     <string name="cloud_error_revoke_first">Revoke this device in Devices before you delete it.</string>
     <string name="cloud_error_sign_in">This device isn’t signed in to manage it.</string>
+    <string name="cloud_error_sign_in_ended">Google ended your sign-in before this was done. Nothing was lost. Sign in to Google again to go on.</string>
     <string name="cloud_forget">Take it off the list</string>
     <string name="cloud_forget_ask">Take this server off the list?</string>
     <string name="cloud_forget_done">It’s off the list. If it still runs, it goes on costing money until you delete it in the cloud’s console.</string>
@@ -3795,6 +3796,9 @@
     <string name="learn_more">Learn more</string>
     <string name="learn_more_about_multiplier">Learn more about the multiplier</string>
     <string name="learn_more_protocol_page">Learn more at the protocol page</string>
+    <string name="left_data_body">This erases the mail, saved logins, sessions and files that earlier sign-ins left here, and their keys. What is only on this device is lost for good, also for other devices that use it. The account still lists this device until you remove it on another one.</string>
+    <string name="left_data_erase">Erase this device’s data</string>
+    <string name="left_data_title">Erase this device’s data?</string>
     <string name="licenses">Licenses</string>
     <string name="licenses_data_header">Data attributions</string>
     <string name="licenses_intro">URnetwork is built with the open source software and data below. Each entry shows its license and any notice it requires.</string>

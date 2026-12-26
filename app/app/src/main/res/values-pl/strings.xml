@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">To logowanie nie daje dostępu do projektu lub konta, w którym jest ta maszyna. Nic nie zmieniono. Zaloguj się do tego, w którym ją utworzono.</string>
     <string name="cloud_error_revoke_first">Przed usunięciem unieważnij to urządzenie w sekcji Urządzenia.</string>
     <string name="cloud_error_sign_in">To urządzenie nie jest zalogowane, aby nią zarządzać.</string>
+    <string name="cloud_error_sign_in_ended">Google zakończył logowanie, zanim to się skończyło. Nic nie przepadło. Zaloguj się ponownie do Google, aby kontynuować.</string>
     <string name="cloud_google_asks">Google zapyta, czy ta aplikacja może zarządzać Twoim Google Cloud. Aplikacja używa tego tylko na tym urządzeniu, tylko do końca konfiguracji, i niczego z tego nie zachowuje. Potem ma jedynie ograniczony klucz do uruchamiania, zatrzymywania, zmiany rozmiaru lub usuwania tego, co skonfigurowała.</string>
     <string name="cloud_google_bills">Google Cloud obciąża Cię bezpośrednio, według własnych cen. Nic nie przechodzi przez URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Twoje logowanie do Google pozostaje na tym urządzeniu. URnetwork nigdy go nie widzi.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Dowiedz się więcej</string>
     <string name="learn_more_about_multiplier">Dowiedz się więcej o mnożniku</string>
     <string name="learn_more_protocol_page">Dowiedz się więcej na stronie protokołu</string>
+    <string name="left_data_body">Usuwa pocztę, zapisane dane logowania, sesje i pliki pozostawione tu przez wcześniejsze logowania oraz ich klucze. To, co jest tylko na tym urządzeniu, przepada na zawsze, także dla innych urządzeń, które z tego korzystają. Konto nadal pokazuje to urządzenie, dopóki nie usuniesz go na innym.</string>
+    <string name="left_data_erase">Usuń dane z tego urządzenia</string>
+    <string name="left_data_title">Usunąć dane z tego urządzenia?</string>
     <string name="licenses">Licencje</string>
     <string name="licenses_data_header">Źródła danych</string>
     <string name="licenses_intro">URnetwork korzysta z poniższego oprogramowania open source i danych. Przy każdej pozycji podano jej licencję oraz wymagane informacje.</string>

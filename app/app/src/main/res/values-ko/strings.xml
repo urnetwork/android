@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">이 로그인으로는 이 머신이 있는 프로젝트나 계정에 접근할 수 없습니다. 변경된 것은 없습니다. 머신을 만든 프로젝트나 계정으로 로그인하세요.</string>
     <string name="cloud_error_revoke_first">삭제하기 전에 ‘기기’에서 이 기기를 해지하세요.</string>
     <string name="cloud_error_sign_in">이 기기는 관리하기 위한 로그인이 되어 있지 않습니다.</string>
+    <string name="cloud_error_sign_in_ended">완료되기 전에 Google이 로그인을 종료했습니다. 잃은 것은 없습니다. 계속하려면 Google에 다시 로그인하세요.</string>
     <string name="cloud_google_asks">Google에서 이 앱이 Google Cloud를 관리하도록 허용할지 묻습니다. 앱은 이 권한을 이 기기에서만, 설정이 끝날 때까지만 사용하며 아무것도 보관하지 않습니다. 이후 앱은 설정한 항목을 시작, 중지, 크기 변경 또는 삭제하는 제한된 키만 보유합니다.</string>
     <string name="cloud_google_bills">Google Cloud가 자체 요금으로 직접 청구합니다. URnetwork를 거치는 것은 없습니다.</string>
     <string name="cloud_google_sign_in_stays">Google 로그인은 이 기기에만 남습니다. URnetwork는 이를 볼 수 없습니다.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">자세히 알아보기</string>
     <string name="learn_more_about_multiplier">배수에 대해 자세히 알아보기</string>
     <string name="learn_more_protocol_page">프로토콜 페이지에서 자세히 알아보기</string>
+    <string name="left_data_body">이전 로그인이 여기에 남긴 메일, 저장된 로그인 정보, 세션, 파일과 그 키를 지웁니다. 이 기기에만 있는 것은 영구히 사라지며, 이를 사용하는 다른 기기에서도 마찬가지입니다. 다른 기기에서 제거할 때까지 계정에는 이 기기가 계속 표시됩니다.</string>
+    <string name="left_data_erase">이 기기의 데이터 지우기</string>
+    <string name="left_data_title">이 기기의 데이터를 지울까요?</string>
     <string name="licenses">라이선스</string>
     <string name="licenses_data_header">데이터 출처</string>
     <string name="licenses_intro">URnetwork는 아래의 오픈 소스 소프트웨어와 데이터로 만들어졌습니다. 각 항목에는 해당 라이선스와 필요한 고지가 표시됩니다.</string>

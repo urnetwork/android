@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Met deze login kun je niet bij het project of account waarin deze machine staat. Er is niets gewijzigd. Log in bij het project of account waarin hij is gemaakt.</string>
     <string name="cloud_error_revoke_first">Trek dit apparaat in bij Apparaten voordat je het verwijdert.</string>
     <string name="cloud_error_sign_in">Dit apparaat is niet ingelogd om de machine te beheren.</string>
+    <string name="cloud_error_sign_in_ended">Google heeft je aanmelding beëindigd voordat dit klaar was. Er is niets verloren gegaan. Log opnieuw in bij Google om verder te gaan.</string>
     <string name="cloud_google_asks">Google vraagt of deze app je Google Cloud mag beheren. De app gebruikt dat alleen op dit apparaat, alleen tot de installatie klaar is, en bewaart er niets van. Daarna heeft de app alleen een beperkte sleutel om te starten, te stoppen, te vergroten of verkleinen of te verwijderen wat ze heeft ingesteld.</string>
     <string name="cloud_google_bills">Google Cloud factureert je rechtstreeks, tegen eigen prijzen. Niets loopt via URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Je Google-aanmelding blijft op dit apparaat. URnetwork ziet die nooit.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Meer informatie</string>
     <string name="learn_more_about_multiplier">Meer informatie over de vermenigvuldiger</string>
     <string name="learn_more_protocol_page">Meer informatie op de protocolpagina</string>
+    <string name="left_data_body">Dit wist de e-mail, opgeslagen logins, sessies en bestanden die eerdere aanmeldingen hier hebben achtergelaten, en hun sleutels. Wat alleen op dit apparaat staat, is voorgoed weg, ook voor andere apparaten die het gebruiken. Het account blijft dit apparaat tonen tot je het op een ander verwijdert.</string>
+    <string name="left_data_erase">Gegevens van dit apparaat wissen</string>
+    <string name="left_data_title">Gegevens van dit apparaat wissen?</string>
     <string name="licenses">Licenties</string>
     <string name="licenses_data_header">Gegevensbronnen</string>
     <string name="licenses_intro">URnetwork is gebouwd met de onderstaande opensourcesoftware en gegevens. Bij elk item staan de licentie en eventuele verplichte vermeldingen.</string>

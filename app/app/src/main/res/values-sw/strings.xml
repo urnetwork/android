@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Uingiaji huo haufikii mradi au akaunti ambamo mashine hii ipo. Hakuna kilichobadilishwa. Ingia pale ilipoundwa.</string>
     <string name="cloud_error_revoke_first">Batilisha kifaa hiki kwenye Vifaa kabla ya kukifuta.</string>
     <string name="cloud_error_sign_in">Kifaa hiki hakijaingia ili kuisimamia.</string>
+    <string name="cloud_error_sign_in_ended">Google ilimaliza kuingia kwako kabla hili halijakamilika. Hakuna kilichopotea. Ingia tena kwenye Google ili kuendelea.</string>
     <string name="cloud_google_asks">Google itaomba kuruhusu programu hii kusimamia Google Cloud yako. Programu hutumia ruhusa hiyo kwenye kifaa hiki pekee, hadi usanidi uishe tu, na haihifadhi chochote. Baada ya hapo programu inabaki na ufunguo finyu wa kuanzisha, kusimamisha, kubadilisha ukubwa au kufuta ilichosanidi pekee.</string>
     <string name="cloud_google_bills">Google Cloud hukutoza moja kwa moja, kwa bei zake. Hakuna kinachopitia URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Kuingia kwako kwa Google kunabaki kwenye kifaa hiki. URnetwork haikuoni kamwe.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Pata maelezo zaidi</string>
     <string name="learn_more_about_multiplier">Jifunze zaidi kuhusu kizidishi</string>
     <string name="learn_more_protocol_page">Jifunze zaidi kwenye ukurasa wa itifaki</string>
+    <string name="left_data_body">Hii inafuta barua, taarifa za kuingia zilizohifadhiwa, vipindi na faili zilizoachwa hapa na walioingia awali, pamoja na funguo zao. Kilicho kwenye kifaa hiki pekee kinapotea kabisa, hata kwa vifaa vingine vinavyokitumia. Akaunti itaendelea kuonyesha kifaa hiki hadi ukiondoe kwenye kifaa kingine.</string>
+    <string name="left_data_erase">Futa data ya kifaa hiki</string>
+    <string name="left_data_title">Ufute data ya kifaa hiki?</string>
     <string name="licenses">Leseni</string>
     <string name="licenses_data_header">Vyanzo vya data</string>
     <string name="licenses_intro">URnetwork imejengwa kwa programu huria na data zilizo hapa chini. Kila kipengee kinaonyesha leseni yake na ilani yoyote inayohitajika.</string>

@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Cette connexion n’atteint pas le projet ou le compte où se trouve cette machine. Rien n’a été modifié. Connectez-vous à celui où elle a été créée.</string>
     <string name="cloud_error_revoke_first">Révoquez cet appareil dans Appareils avant de le supprimer.</string>
     <string name="cloud_error_sign_in">Cet appareil n’est pas connecté pour la gérer.</string>
+    <string name="cloud_error_sign_in_ended">Google a mis fin à votre connexion avant la fin. Rien n’a été perdu. Reconnectez-vous à Google pour continuer.</string>
     <string name="cloud_google_asks">Google vous demandera d’autoriser cette app à gérer votre Google Cloud. Elle ne s’en sert que sur cet appareil, que jusqu’à la fin de la configuration, et n’en garde rien. Ensuite, l’app ne conserve qu’une clé restreinte pour démarrer, arrêter, redimensionner ou supprimer ce qu’elle a mis en place.</string>
     <string name="cloud_google_bills">Google Cloud vous facture directement, à ses propres tarifs. Rien ne passe par URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Votre connexion Google reste sur cet appareil. URnetwork ne la voit jamais.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">En savoir plus</string>
     <string name="learn_more_about_multiplier">En savoir plus sur le multiplicateur</string>
     <string name="learn_more_protocol_page">En savoir plus sur la page du protocole</string>
+    <string name="left_data_body">Cela efface les e-mails, les identifiants enregistrés, les sessions et les fichiers laissés ici par des connexions précédentes, ainsi que leurs clés. Ce qui n’existe que sur cet appareil est définitivement perdu, y compris pour les autres appareils qui l’utilisent. Le compte continue d’afficher cet appareil jusqu’à ce que vous le retiriez sur un autre.</string>
+    <string name="left_data_erase">Effacer les données de cet appareil</string>
+    <string name="left_data_title">Effacer les données de cet appareil ?</string>
     <string name="licenses">Licences</string>
     <string name="licenses_data_header">Attributions des données</string>
     <string name="licenses_intro">URnetwork est conçu avec les logiciels open source et les données ci-dessous. Chaque entrée indique sa licence et toute mention qu\'elle exige.</string>

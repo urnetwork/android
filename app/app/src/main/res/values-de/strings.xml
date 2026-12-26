@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Diese Anmeldung reicht nicht an das Projekt oder Konto, in dem die Maschine ist. Es wurde nichts geändert. Melde dich bei dem an, in dem sie erstellt wurde.</string>
     <string name="cloud_error_revoke_first">Widerrufe dieses Gerät unter „Geräte“, bevor du es löschst.</string>
     <string name="cloud_error_sign_in">Dieses Gerät ist nicht angemeldet, um sie zu verwalten.</string>
+    <string name="cloud_error_sign_in_ended">Google hat deine Anmeldung beendet, bevor alles fertig war. Es ist nichts verloren. Melde dich noch einmal bei Google an, um weiterzumachen.</string>
     <string name="cloud_google_asks">Google fragt, ob diese App deine Google Cloud verwalten darf. Sie nutzt das nur auf diesem Gerät, nur bis die Einrichtung endet, und behält nichts davon. Danach hat die App nur einen eng begrenzten Schlüssel, um das Eingerichtete zu starten, zu stoppen, in der Größe zu ändern oder zu löschen.</string>
     <string name="cloud_google_bills">Google Cloud rechnet direkt mit dir ab, zu eigenen Preisen. Nichts läuft über URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Deine Google-Anmeldung bleibt auf diesem Gerät. URnetwork sieht sie nie.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Mehr erfahren</string>
     <string name="learn_more_about_multiplier">Mehr über den Multiplikator erfahren</string>
     <string name="learn_more_protocol_page">Mehr erfahren auf der Protokollseite</string>
+    <string name="left_data_body">Das löscht die E-Mails, gespeicherten Zugangsdaten, Sitzungen und Dateien, die frühere Anmeldungen hier gelassen haben, und ihre Schlüssel. Was nur auf diesem Gerät ist, geht endgültig verloren, auch für andere Geräte, die es nutzen. Das Konto führt dieses Gerät weiter auf, bis du es auf einem anderen entfernst.</string>
+    <string name="left_data_erase">Daten dieses Geräts löschen</string>
+    <string name="left_data_title">Daten dieses Geräts löschen?</string>
     <string name="licenses">Lizenzen</string>
     <string name="licenses_data_header">Datenquellen</string>
     <string name="licenses_intro">URnetwork basiert auf der unten aufgeführten Open-Source-Software und den unten aufgeführten Daten. Jeder Eintrag zeigt seine Lizenz und alle erforderlichen Hinweise.</string>

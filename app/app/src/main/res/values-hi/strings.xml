@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">यह साइन इन उस प्रोजेक्ट या खाते तक नहीं पहुँचता जिसमें यह मशीन है। कुछ भी नहीं बदला गया। उसी में साइन इन करें जिसमें इसे बनाया गया था।</string>
     <string name="cloud_error_revoke_first">हटाने से पहले “डिवाइस” में इस डिवाइस को निरस्त करें।</string>
     <string name="cloud_error_sign_in">इसे प्रबंधित करने के लिए यह डिवाइस साइन इन नहीं है।</string>
+    <string name="cloud_error_sign_in_ended">काम पूरा होने से पहले Google ने आपका साइन इन समाप्त कर दिया। कुछ भी नहीं खोया। आगे बढ़ने के लिए Google में फिर से साइन इन करें।</string>
     <string name="cloud_google_asks">Google पूछेगा कि क्या यह ऐप आपका Google Cloud प्रबंधित कर सकता है। ऐप इसका उपयोग केवल इस डिवाइस पर, केवल सेटअप पूरा होने तक करता है और कुछ भी नहीं रखता। उसके बाद ऐप के पास केवल एक सीमित कुंजी रहती है, जिससे वह अपने सेट किए हुए को शुरू, बंद, आकार बदल या हटा सकता है।</string>
     <string name="cloud_google_bills">Google Cloud आपसे सीधे, अपनी कीमतों पर बिल लेता है। URnetwork से होकर कुछ नहीं जाता।</string>
     <string name="cloud_google_sign_in_stays">आपका Google साइन-इन इसी डिवाइस पर रहता है। URnetwork इसे कभी नहीं देखता।</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">और जानें</string>
     <string name="learn_more_about_multiplier">गुणक के बारे में और जानें</string>
     <string name="learn_more_protocol_page">प्रोटोकॉल पेज पर और जानें</string>
+    <string name="left_data_body">इससे पिछले साइन-इन की यहाँ छोड़ी गई मेल, सेव किए गए लॉगिन, सेशन, फ़ाइलें और उनकी कुंजियाँ मिट जाती हैं। जो सिर्फ़ इस डिवाइस पर है, वह हमेशा के लिए चला जाता है, उन दूसरे डिवाइसों के लिए भी जो उसका इस्तेमाल करते हैं। अकाउंट इस डिवाइस को तब तक दिखाता रहेगा, जब तक आप इसे किसी दूसरे डिवाइस पर न हटाएँ।</string>
+    <string name="left_data_erase">इस डिवाइस का डेटा मिटाएँ</string>
+    <string name="left_data_title">इस डिवाइस का डेटा मिटाएँ?</string>
     <string name="licenses">लाइसेंस</string>
     <string name="licenses_data_header">डेटा श्रेय</string>
     <string name="licenses_intro">URnetwork नीचे दिए गए ओपन सोर्स सॉफ़्टवेयर और डेटा से बना है। हर प्रविष्टि अपना लाइसेंस और ज़रूरी सूचना दिखाती है।</string>

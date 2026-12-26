@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">Toto přihlášení nemá přístup k projektu nebo účtu, ve kterém stroj je. Nic se nezměnilo. Přihlaste se k tomu, ve kterém vznikl.</string>
     <string name="cloud_error_revoke_first">Před smazáním zrušte toto zařízení v části Zařízení.</string>
     <string name="cloud_error_sign_in">Toto zařízení není přihlášeno k jeho správě.</string>
+    <string name="cloud_error_sign_in_ended">Google ukončil vaše přihlášení, než to bylo hotové. Nic se neztratilo. Pokračujte novým přihlášením ke Googlu.</string>
     <string name="cloud_google_asks">Google se zeptá, zda smí tato aplikace spravovat váš Google Cloud. Používá to jen na tomto zařízení, jen do konce nastavení, a nic z toho si neponechá. Poté má aplikace jen úzký klíč ke spuštění, zastavení, změně velikosti nebo smazání toho, co nastavila.</string>
     <string name="cloud_google_bills">Google Cloud vám účtuje přímo, za své vlastní ceny. Nic nejde přes URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Vaše přihlášení ke Googlu zůstává v tomto zařízení. URnetwork ho nikdy neuvidí.</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">Zjistit více</string>
     <string name="learn_more_about_multiplier">Další informace o násobiteli</string>
     <string name="learn_more_protocol_page">Další informace najdete na stránce protokolu</string>
+    <string name="left_data_body">Vymaže poštu, uložená přihlášení, relace a soubory, které tu zůstaly po dřívějších přihlášeních, i jejich klíče. Co je jen na tomto zařízení, je navždy ztraceno, i pro jiná zařízení, která to používají. Účet bude toto zařízení uvádět, dokud ho neodeberete na jiném.</string>
+    <string name="left_data_erase">Vymazat data tohoto zařízení</string>
+    <string name="left_data_title">Vymazat data tohoto zařízení?</string>
     <string name="licenses">Licence</string>
     <string name="licenses_data_header">Zdroje dat</string>
     <string name="licenses_intro">URnetwork je postaven na níže uvedeném open source softwaru a datech. U každé položky je uvedena její licence a případná povinná upozornění.</string>

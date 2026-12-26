@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">このサインインでは、このマシンがあるプロジェクトやアカウントを利用できません。何も変更されていません。作成したプロジェクトまたはアカウントにサインインしてください。</string>
     <string name="cloud_error_revoke_first">削除する前に「デバイス」でこのデバイスを取り消してください。</string>
     <string name="cloud_error_sign_in">管理するためのサインインがこのデバイスで行われていません。</string>
+    <string name="cloud_error_sign_in_ended">完了する前に Google がサインインを終了しました。失われたものはありません。続けるには、もう一度 Google にサインインしてください。</string>
     <string name="cloud_google_asks">Google から、このアプリによる Google Cloud の管理を許可するか尋ねられます。アプリはこの権限をこのデバイス上でのみ、セットアップが終わるまでの間だけ使い、何も保持しません。その後アプリが持つのは、セットアップしたものの起動、停止、サイズ変更、削除だけができる限定的なキーです。</string>
     <string name="cloud_google_bills">Google Cloud が独自の料金で直接請求します。URnetwork を経由するものはありません。</string>
     <string name="cloud_google_sign_in_stays">Google へのサインインはこのデバイスにとどまります。URnetwork がそれを見ることはありません。</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">詳しく見る</string>
     <string name="learn_more_about_multiplier">倍率について詳しく見る</string>
     <string name="learn_more_protocol_page">プロトコルページでさらに詳しく</string>
+    <string name="left_data_body">以前のサインインがここに残したメール、保存済みのログイン情報、セッション、ファイルとその鍵を消去します。このデバイスにしかないものは完全に失われ、それを使っているほかのデバイスからも使えなくなります。別のデバイスで削除するまで、アカウントにはこのデバイスが表示されたままです。</string>
+    <string name="left_data_erase">このデバイスのデータを消去</string>
+    <string name="left_data_title">このデバイスのデータを消去しますか？</string>
     <string name="licenses">ライセンス</string>
     <string name="licenses_data_header">データの出典</string>
     <string name="licenses_intro">URnetwork は以下のオープンソースソフトウェアとデータを使用しています。各項目にはそのライセンスと必要な告知が表示されます。</string>

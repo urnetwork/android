@@ -2225,6 +2225,7 @@
     <string name="cloud_error_other_account">此次登录无法访问这台机器所在的项目或账户。未做任何更改。请登录创建它时所用的项目或账户。</string>
     <string name="cloud_error_revoke_first">删除前，请先在“设备”中撤销此设备。</string>
     <string name="cloud_error_sign_in">此设备尚未登录，无法管理它。</string>
+    <string name="cloud_error_sign_in_ended">在完成之前，Google 结束了你的登录。没有丢失任何内容。请重新登录 Google 以继续。</string>
     <string name="cloud_google_asks">Google 会请求允许此应用管理你的 Google Cloud。应用仅在此设备上、仅在设置结束前使用该权限，且不会保留。之后，应用只持有一个受限密钥，用于启动、停止、调整大小或删除其设置的内容。</string>
     <string name="cloud_google_bills">Google Cloud 按其自身价格直接向你收费。不经过 URnetwork。</string>
     <string name="cloud_google_sign_in_stays">你的 Google 登录信息只留在此设备上。URnetwork 永远看不到。</string>
@@ -3606,6 +3607,9 @@
     <string name="learn_more">了解更多</string>
     <string name="learn_more_about_multiplier">了解更多关于倍数的信息</string>
     <string name="learn_more_protocol_page">在协议页面了解更多信息</string>
+    <string name="left_data_body">这会清除之前的登录留在此处的邮件、已保存的登录信息、会话和文件，以及它们的密钥。仅存于此设备上的内容将永久丢失，正在使用这些内容的其他设备也无法再使用。在您从其他设备上移除此设备之前，账户仍会列出它。</string>
+    <string name="left_data_erase">清除此设备的数据</string>
+    <string name="left_data_title">清除此设备的数据？</string>
     <string name="licenses">许可</string>
     <string name="licenses_data_header">数据来源</string>
     <string name="licenses_intro">URnetwork 使用了以下开源软件和数据。每一项都列出了其许可及所需的声明。</string>
