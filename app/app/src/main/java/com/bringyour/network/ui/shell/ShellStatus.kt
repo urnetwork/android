@@ -97,7 +97,8 @@ internal fun ShellUpdateLine(required: Boolean, onUpdate: () -> Unit) {
  */
 @Composable
 internal fun Modifier.shellLinesTop(shown: Boolean): Modifier =
-    if (shown) windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top)) else this
+    // one padding whose room changes: the page below hears what is taken only from one that stays
+    windowInsetsPadding(if (shown) WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top) else WindowInsets(0))
 
 @Composable
 private fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unspecified) {
