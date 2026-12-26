@@ -145,6 +145,7 @@
     <string name="available_data_key">可用</string>
     <string name="average_reliability">平均可靠性</string>
     <string name="back">返回</string>
+    <string name="background_restricted">Android 已设置为限制 URnetwork 在后台运行，因此你离开应用后 VPN 可能会停止。如需更改，请打开应用的设置，点按“电池”，然后允许后台使用或选择“优化”。</string>
     <string name="balance">余额</string>
     <string name="balance_code">余额码</string>
     <string name="balance_code_already_redeemed_message">此余额码已被兑换。如果您之前已兑换过，数据已计入您的余额。</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">用户 ID（UUID）</string>
     <string name="vpn_blocked_by_android">Android 不允许 URnetwork 启动 VPN。如果其他 VPN 应用开启了“始终开启的 VPN”，请在 VPN 设置中将其关闭，然后重新连接。在工作或学校的设备上，管理员可能不允许使用 VPN。</string>
     <string name="vpn_notification_protected">受保护 · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN 已停止或无法在后台启动。请打开 URnetwork 重新连接。</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork 未连接</string>
     <string name="vpn_tunnel_keeps_stopping">VPN 每次启动都会停止。URnetwork 会继续尝试，但频率降低。</string>
     <string name="wait_for_refresh">等待更新</string>
     <string name="waiting_for_this_exit_through_extender">正在通过扩展器 %1$s 等待此出口。</string>

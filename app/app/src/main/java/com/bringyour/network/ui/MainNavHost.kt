@@ -752,6 +752,16 @@ private fun MainNavHostContent(
 
     VpnBlockedByAndroidPrompt()
 
+    BackgroundRestrictedPrompt(
+        mainReady = postLoginMainNavigationReady(
+            isPro = isPro,
+            isGuest = isGuestNetworkForIntro,
+            guestStatusKnown = guestStatusKnownForIntro,
+            allowPrompt = mainNavViewModel.allowDisplayIntroFunnel.value,
+            introDisplayed = mainNavViewModel.displayIntroFunnel.value,
+        ),
+    )
+
     planViewModel.changePlanError?.let { changePlanError ->
         FoldSafeAlertDialog(
             onDismissRequest = { planViewModel.setChangePlanError(null) },

@@ -145,6 +145,7 @@
     <string name="available_data_key">Διαθέσιμα</string>
     <string name="average_reliability">Μέση αξιοπιστία</string>
     <string name="back">Πίσω</string>
+    <string name="background_restricted">Το Android έχει ρυθμιστεί να περιορίζει το URnetwork στο παρασκήνιο, οπότε το VPN μπορεί να σταματήσει όταν φύγετε από την εφαρμογή. Για να το αλλάξετε, ανοίξτε τις ρυθμίσεις της εφαρμογής, πατήστε «Μπαταρία» και μετά επιτρέψτε τη χρήση στο παρασκήνιο ή επιλέξτε «Βελτιστοποιημένη».</string>
     <string name="balance">Υπόλοιπο</string>
     <string name="balance_code">Κωδικός υπολοίπου</string>
     <string name="balance_code_already_redeemed_message">Αυτός ο κωδικός υπολοίπου έχει ήδη εξαργυρωθεί. Αν τον εξαργυρώσατε νωρίτερα, τα δεδομένα βρίσκονται ήδη στο υπόλοιπό σας.</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">Αναγνωριστικό χρήστη (UUID)</string>
     <string name="vpn_blocked_by_android">Το Android δεν επέτρεψε στο URnetwork να ξεκινήσει το VPN. Αν μια άλλη εφαρμογή VPN έχει ενεργό το «Μόνιμα ενεργό VPN», απενεργοποίησέ το στις ρυθμίσεις VPN και συνδέσου ξανά. Σε συσκευή εργασίας ή σχολείου, ο διαχειριστής μπορεί να μην επιτρέπει VPN.</string>
     <string name="vpn_notification_protected">Προστατευμένο · %1$s</string>
+    <string name="vpn_start_waits_for_app">Το VPN σταμάτησε ή δεν μπόρεσε να ξεκινήσει στο παρασκήνιο. Ανοίξτε το URnetwork για να συνδεθείτε ξανά.</string>
+    <string name="vpn_start_waits_for_app_title">Το URnetwork δεν είναι συνδεδεμένο</string>
     <string name="vpn_tunnel_keeps_stopping">Το VPN σταματά συνεχώς καθώς ξεκινά. Το URnetwork θα συνεχίσει να προσπαθεί, πιο αραιά.</string>
     <string name="wait_for_refresh">Αναμονή για ανανέωση</string>
     <string name="waiting_for_this_exit_through_extender">Αναμονή για αυτή την έξοδο μέσω του επεκτατή %1$s.</string>

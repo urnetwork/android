@@ -145,6 +145,7 @@
     <string name="available_data_key">Доступно</string>
     <string name="average_reliability">Средняя надёжность</string>
     <string name="back">Назад</string>
+    <string name="background_restricted">В настройках Android работа URnetwork в фоновом режиме ограничена, поэтому VPN может остановиться, когда вы выйдете из приложения. Чтобы изменить это, откройте настройки приложения, нажмите «Батарея», затем разрешите использование в фоновом режиме или выберите «С оптимизацией».</string>
     <string name="balance">Баланс</string>
     <string name="balance_code">Код баланса</string>
     <string name="balance_code_already_redeemed_message">Этот код баланса уже активирован. Если вы активировали его ранее, данные уже зачислены на ваш баланс.</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">ID пользователя (UUID)</string>
     <string name="vpn_blocked_by_android">Android не разрешил URnetwork запустить VPN. Если для другого VPN-приложения включена «Постоянная VPN», отключите её в настройках VPN и подключитесь снова. На рабочем или учебном устройстве администратор может не разрешать VPN.</string>
     <string name="vpn_notification_protected">Защищено · %1$s</string>
+    <string name="vpn_start_waits_for_app">VPN остановился или не смог запуститься в фоновом режиме. Откройте URnetwork, чтобы подключиться снова.</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork не подключён</string>
     <string name="vpn_tunnel_keeps_stopping">VPN останавливается при каждом запуске. URnetwork продолжит попытки, но реже.</string>
     <string name="wait_for_refresh">Дождаться обновления</string>
     <string name="waiting_for_this_exit_through_extender">Ожидание этого выхода через экстендер %1$s.</string>

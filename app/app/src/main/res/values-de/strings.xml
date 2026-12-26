@@ -145,6 +145,7 @@
     <string name="available_data_key">Verfügbar</string>
     <string name="average_reliability">Durchschnittliche Zuverlässigkeit</string>
     <string name="back">Zurück</string>
+    <string name="background_restricted">Android ist so eingestellt, dass URnetwork im Hintergrund eingeschränkt wird. Deshalb kann das VPN stoppen, wenn du die App verlässt. Um das zu ändern, öffne die Einstellungen der App, tippe auf „Akku“ und lass dann die Hintergrundnutzung zu oder wähle „Optimiert“.</string>
     <string name="balance">Guthaben</string>
     <string name="balance_code">Guthabencode</string>
     <string name="balance_code_already_redeemed_message">Dieser Guthabencode wurde bereits eingelöst. Wenn du ihn schon früher eingelöst hast, sind die Daten bereits in deinem Guthaben.</string>
@@ -1942,6 +1943,8 @@
     <string name="vless_user_id">Benutzer-ID (UUID)</string>
     <string name="vpn_blocked_by_android">Android hat URnetwork nicht erlaubt, das VPN zu starten. Wenn für eine andere VPN-App „Durchgehend aktives VPN“ eingeschaltet ist, schalte das in den VPN-Einstellungen aus und verbinde dich erneut. Auf einem Arbeits- oder Schulgerät erlaubt der Administrator VPNs möglicherweise nicht.</string>
     <string name="vpn_notification_protected">Geschützt · %1$s</string>
+    <string name="vpn_start_waits_for_app">Das VPN wurde gestoppt oder konnte im Hintergrund nicht starten. Öffne URnetwork, um dich wieder zu verbinden.</string>
+    <string name="vpn_start_waits_for_app_title">URnetwork ist nicht verbunden</string>
     <string name="vpn_tunnel_keeps_stopping">Das VPN stoppt immer wieder beim Start. URnetwork versucht es weiter, seltener.</string>
     <string name="wait_for_refresh">Auf Erneuerung warten</string>
     <string name="waiting_for_this_exit_through_extender">Warte auf diesen Exit über den Extender %1$s.</string>
