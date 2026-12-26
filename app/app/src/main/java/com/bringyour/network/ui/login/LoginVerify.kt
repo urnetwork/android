@@ -215,7 +215,7 @@ fun LoginVerify(
                     }
                 } else if (result.error != null) {
                     // the sdk's kind, in this app's words, never the server's English
-                    val errorMessage = verifyFailureMessage(
+                    val errorMessage = signInErrorMessage(context, result.error.code, null) ?: verifyFailureMessage(
                         context,
                         Sdk.verifyRefusalKindForError(null, true, result.error.code ?: "", result.error.message ?: ""),
                         verifyErrMsg,
@@ -229,7 +229,7 @@ fun LoginVerify(
                     }
                 } else if (result.network != null && result.network.byJwt.isNotEmpty()) {
                     // a verified sign-up is a new network: it gets the onboarding flow
-                    application.authenticateNetworkSession(
+                    application.authenticateOwnSignIn(
                         request,
                         result.network.byJwt,
                         newNetwork = true,

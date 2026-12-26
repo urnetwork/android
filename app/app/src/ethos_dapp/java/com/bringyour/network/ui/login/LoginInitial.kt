@@ -135,10 +135,11 @@ fun LoginInitial(
         onPauseOrDispose {}
     }
 
-    val onLogin: (LoginRequest, String) -> Unit = { request, networkJwt ->
+    val signIn: (LoginRequest, String, Boolean) -> Unit = { request, networkJwt, ownSignIn ->
         handleLoginFlow(
             request = request,
             networkJwt = networkJwt,
+            ownSignIn = ownSignIn,
             scope = scope,
             application = application,
             onContentVisibilityChange = {
@@ -160,6 +161,9 @@ fun LoginInitial(
             }
         )
     }
+    val onLogin: (LoginRequest, String) -> Unit = { request, networkJwt -> signIn(request, networkJwt, true) }
+    // an auth code was made elsewhere, by whoever is signed in there
+    val onAuthCodeLogin: (LoginRequest, String) -> Unit = { request, networkJwt -> signIn(request, networkJwt, false) }
 
     // a wallet that did not sign: the sdk's message for why, every app's; no
     // wallet app is the no-wallets alert, whose text is that message
@@ -438,6 +442,7 @@ fun LoginInitial(
         },
         xAuthInProgress = loginViewModel.xAuthInProgress,
         onLogin = onLogin,
+        onAuthCodeLogin = onAuthCodeLogin,
         contentVisible = contentVisible,
         setContentVisible = {
             contentVisible = it
@@ -466,7 +471,7 @@ fun LoginInitial(
         onLogin = { request, jwt ->
             val application = context.applicationContext as? com.bringyour.network.MainApplication
             val loginActivity = context as? com.bringyour.network.LoginActivity
-            application?.authenticateNetworkSession(request, jwt, newNetwork = false) { completion ->
+            application?.authenticateOwnSignIn(request, jwt, newNetwork = false) { completion ->
                 when (completion) {
                     is com.bringyour.network.LoginClientCompletion.Ready ->
                         loginActivity?.finishAuthenticatedLoginNow(request)
@@ -539,6 +544,7 @@ fun LoginInitial(
     xLogin: () -> Unit = {},
     xAuthInProgress: Boolean = false,
     onLogin: (LoginRequest, String) -> Unit,
+    onAuthCodeLogin: (LoginRequest, String) -> Unit,
     contentVisible: Boolean,
     setContentVisible: (Boolean) -> Unit,
     welcomeOverlayVisible: Boolean,
@@ -654,6 +660,7 @@ fun LoginInitial(
                         googleAuthInProgress = googleAuthInProgress,
                         loginError = loginError,
                         onLogin = {
+                            (context.applicationContext as? MainApplication)?.teamSignIn?.look(userAuth.text)
                             login(
                                 context,
                                 application?.api,
@@ -700,9 +707,7 @@ fun LoginInitial(
         setIsPresenting = {
             setAuthCodeLoginSheetVisible(it)
         },
-        onLogin = { request, jwt ->
-            onLogin(request, jwt)
-        }
+        onLogin = onAuthCodeLogin
     )
 
     if (welcomeOverlayVisible) {
@@ -751,6 +756,8 @@ fun LoginInitialActions(
                 .tabletForm(),
             horizontalAlignment = Alignment.Start
         ) {
+
+            TeamLinkNotice()
 
             // the login stack rule (LoginStack.kt): this flavor's wallet leads,
             // then the single sign-on stack (the sdk's providers, in its
@@ -836,6 +843,8 @@ fun LoginInitialActions(
                 URInlineErrorText(loginError, Modifier.testTag("acceptance.password.discovery-error"))
             }
 
+            TeamSignInSection()
+
             Spacer(modifier = Modifier.height(16.dp))
 
             NetworkServerSelector(enabled = !isLoginInProgress)
@@ -904,6 +913,7 @@ private fun LoginInitialPreview() {
                     bittensorAuthInProgress = false,
                     bittensorLogin = {},
                     onLogin = { _, _ -> },
+                    onAuthCodeLogin = { _, _ -> },
                     contentVisible = true,
                     setContentVisible = {},
                     welcomeOverlayVisible = false,
@@ -973,6 +983,7 @@ private fun LoginInitialLandscapePreview() {
                     bittensorAuthInProgress = false,
                     bittensorLogin = {},
                     onLogin = { _, _ -> },
+                    onAuthCodeLogin = { _, _ -> },
                     contentVisible = true,
                     setContentVisible = {},
                     welcomeOverlayVisible = false,

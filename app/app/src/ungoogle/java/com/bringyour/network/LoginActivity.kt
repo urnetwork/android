@@ -183,7 +183,15 @@ class LoginActivity : AppCompatActivity() {
                 }
                 // a Microsoft or X sign-in return, else null
                 val browserSignIn = browserSignInReturnProvider(u)
-                if (isAppleOAuthReturn(u)) {
+                if (Sdk.isTeamSignInReturnUrl(u.toString())) {
+                    // a Team's own provider (ur://oauth/sso, TeamSignIn.kt): the attempt that
+                    // waits for it signs in on the sign-in screen; never over an account
+                    if (app.device != null) {
+                        navigateToMain()
+                        return
+                    }
+                    app.teamSignIn.returned(u.toString())
+                } else if (isAppleOAuthReturn(u)) {
                     if (app.device != null && ssoOAuthReturnRoute(
                             AppleOAuthSession.attempts(this),
                             u.getQueryParameter("state"),
@@ -547,6 +555,7 @@ class LoginActivity : AppCompatActivity() {
                     welcomeThenAuthClientAndFinish(
                         request = request,
                         byJwt = networkJwt,
+                        ownSignIn = true,
                         callback = { finishError ->
                             if (finishError != null) {
                                 Log.i(TAG, "authClientAndFinish error: $finishError")
@@ -645,6 +654,7 @@ class LoginActivity : AppCompatActivity() {
                     welcomeThenAuthClientAndFinish(
                         request = request,
                         byJwt = networkJwt,
+                        ownSignIn = true,
                         callback = { finishError ->
                             if (finishError != null) {
                                 Log.i(TAG, "authClientAndFinish error: $finishError")
@@ -734,6 +744,7 @@ class LoginActivity : AppCompatActivity() {
                     welcomeThenAuthClientAndFinish(
                         request = request,
                         byJwt = networkJwt,
+                        ownSignIn = true,
                         callback = { finishError ->
                             if (finishError != null) {
                                 Log.i(TAG, "authClientAndFinish error: $finishError")
@@ -990,6 +1001,7 @@ class LoginActivity : AppCompatActivity() {
                         welcomeThenAuthClientAndFinish(
                             request = request,
                             byJwt = byJwt,
+                            ownSignIn = startedByApp,
                             callback = { error ->
                                 if (error != null) {
                                     Log.i(TAG, "authClientAndFinish error: $error")
@@ -1030,6 +1042,7 @@ class LoginActivity : AppCompatActivity() {
         welcomeThenAuthClientAndFinish(
             request = request,
             byJwt = byJwt,
+            ownSignIn = false,
             callback = { error ->
                 if (error != null) {
                     Log.i(TAG, "authClientAndFinish error: $error")
@@ -1059,13 +1072,15 @@ class LoginActivity : AppCompatActivity() {
     private fun welcomeThenAuthClientAndFinish(
         request: LoginRequest,
         byJwt: String,
+        // the end of an attempt this app started, never a link's sign-in (MainApplication.authenticateOwnSignIn)
+        ownSignIn: Boolean,
         callback: (String?) -> Unit,
     ) {
         val app = app ?: run {
             callback(getString(R.string.login_client_error))
             return
         }
-        app.authenticateNetworkSession(request, byJwt, newNetwork = false) { completion ->
+        val completed: (LoginClientCompletion) -> Unit = { completion ->
             lifecycleScope.launch(Dispatchers.Main) {
                 if (!app.ownsLoginRequest(request)) return@launch
                 if (completion is LoginClientCompletion.Failed) {
@@ -1081,6 +1096,11 @@ class LoginActivity : AppCompatActivity() {
                 finishAuthenticatedLogin()
                 callback(null)
             }
+        }
+        if (ownSignIn) {
+            app.authenticateOwnSignIn(request, byJwt, newNetwork = false, completed)
+        } else {
+            app.authenticateNetworkSession(request, byJwt, newNetwork = false, completed)
         }
     }
 

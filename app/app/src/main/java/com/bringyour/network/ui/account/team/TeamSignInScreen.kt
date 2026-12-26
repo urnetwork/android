@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
@@ -47,6 +48,7 @@ import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamProviderRowList
 import com.bringyour.sdk.SidecarTeamSignInSnapshot
 import com.bringyour.sdk.SidecarTeamSignInViewController
 
@@ -57,16 +59,32 @@ internal data class TeamSignInUi(
     val providers: List<TeamProvider>,
     // null where it isn't known, which is never told as no
     val required: Boolean?,
+    // for how many days somebody turned off at the provider can keep access, null where the page doesn't say it
+    val accessDays: Long?,
+    val late: TeamLate,
     val syncOn: Boolean?,
     val syncUrl: String,
     val changeReasonId: String,
     val groupsReasonId: String,
     val form: TeamProviderFormUi?,
     val sync: TeamSyncUi?,
+    val change: TeamSignInChangeUi?,
 )
 
+/** [used] is the one that the Team's sign-ins go to; [canRenew] says that it has a secret, which can be replaced. */
 @Immutable
-internal data class TeamProvider(val id: String, val issuer: String, val clientId: String, val authId: String)
+internal data class TeamProvider(
+    val id: String,
+    val issuer: String,
+    val clientId: String,
+    val authId: String,
+    val used: Boolean,
+    val canRenew: Boolean,
+)
+
+internal fun teamProviders(list: SidecarTeamProviderRowList): List<TeamProvider> = sdkValues(list.len(), list::get) {
+    TeamProvider(it.id, it.issuer, it.clientId, it.authId, it.used, it.canRenew)
+}
 
 @Immutable
 internal data class TeamProviderFormUi(
@@ -107,8 +125,10 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
 
         override fun read(snapshot: SidecarTeamSignInSnapshot, previous: TeamSignInUi?) = TeamSignInUi(
             read = snapshot.read.toPage(),
-            providers = sdkValues(snapshot.providers.len(), snapshot.providers::get) { TeamProvider(it.id, it.issuer, it.clientId, it.authId) },
+            providers = teamProviders(snapshot.providers),
             required = if (snapshot.requiredKnown) snapshot.required else null,
+            accessDays = if (snapshot.tellsDays) snapshot.accessDays else null,
+            late = TeamLate(teamLatePeople(snapshot.late), snapshot.hasMoreLate, snapshot.lateReasonId),
             syncOn = if (snapshot.syncKnown) snapshot.syncOn else null,
             syncUrl = snapshot.syncUrl,
             changeReasonId = snapshot.changeReasonId,
@@ -132,10 +152,11 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
             sync = snapshot.sync?.let {
                 TeamSyncUi(it.id, it.actId, it.stateId, it.endsToken, it.secret, it.url, teamRefusal(it.errorId, it.errorMessage))
             },
+            change = snapshot.change?.let(::teamSignInChange),
         )
     }
 
-internal interface TeamSignInActions {
+internal interface TeamSignInActions : TeamSignInChangeActions {
     fun refresh() = Unit
     fun openConnect() = Unit
     fun issuer(id: Long, issuer: String) = Unit
@@ -149,6 +170,12 @@ internal interface TeamSignInActions {
     fun openTurnOff() = Unit
     fun confirmSync(id: Long) = Unit
     fun closeSync(id: Long) = Unit
+    fun openRenew(providerId: String) = Unit
+    fun openRemove(providerId: String) = Unit
+    fun openRequire(required: Boolean) = Unit
+    fun chooseLate(memberId: String, chosen: Boolean) = Unit
+    fun openReadmitChosen() = Unit
+    fun openReadmitAll() = Unit
 }
 
 @Composable
@@ -208,14 +235,51 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun closeSync(id: Long) {
                 page.controller?.closeSync(id)
             }
+
+            override fun openRenew(providerId: String) {
+                page.controller?.openRenew(providerId)
+            }
+
+            override fun openRemove(providerId: String) {
+                page.controller?.openRemove(providerId)
+            }
+
+            override fun openRequire(required: Boolean) {
+                page.controller?.openRequire(required)
+            }
+
+            override fun chooseLate(memberId: String, chosen: Boolean) {
+                page.controller?.chooseLate(memberId, chosen)
+            }
+
+            override fun openReadmitChosen() {
+                page.controller?.openReadmitChosen()
+            }
+
+            override fun openReadmitAll() {
+                page.controller?.openReadmitAll()
+            }
+
+            override fun newSecret(id: Long, clientSecret: String) {
+                page.controller?.setNewSecret(id, clientSecret)
+            }
+
+            override fun confirmChange(id: Long) {
+                page.controller?.confirmChange(id)
+            }
+
+            override fun closeChange(id: Long) {
+                page.controller?.closeChange(id)
+            }
         }
     }
     TeamSignInFrame(ui, viewModel.hostState.now(), actions, onBack)
     ui?.form?.let { TeamProviderSheet(it, actions) }
     ui?.sync?.let { TeamSyncStep(it, actions) }
+    ui?.change?.let { TeamSignInChangeStep(it, actions) }
 }
 
-/** TM8 in its frame: the provider, whether people must use it, and the directory sync. */
+/** TM8 in its frame: the provider, whether people must use it, who is outside since one was removed, and the directory sync. */
 @Composable
 internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions: TeamSignInActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
@@ -223,6 +287,8 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
     val none = stringResource(R.string.team_provider_none)
     val waits = stringResource(R.string.team_provider_note)
     val sync = stringResource(R.string.team_sync)
+    val lateWords = teamLateWords()
+    val days = ui?.accessDays?.toInt()?.let { pluralStringResource(R.plurals.team_provider_days, it, it) }
     val copy = rememberKitCopy()
     KitScreen(
         title = stringResource(R.string.team_identity_provider),
@@ -244,17 +310,22 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
                 if (ui.providers.isEmpty()) {
                     group("no-provider") { KitRow(title = none) }
                 } else {
-                    rows(ui.providers, key = { it.id }) { provider ->
-                        KitRow(
-                            title = pageAddress(provider.issuer),
-                            supporting = kitFacts(
-                                pageAddress(provider.clientId),
-                                if (ui.required == true) stringResource(R.string.team_provider_required) else null,
-                            ),
-                        )
+                    val changes = ui.changeReasonId.isEmpty()
+                    ui.providers.forEach { provider ->
+                        group("provider:${provider.id}") {
+                            TeamProviderLine(provider, several = ui.providers.size > 1, required = ui.required == true)
+                            if (changes) TeamProviderActs(provider, canRemove = true, actions::openRenew, actions::openRemove)
+                        }
+                    }
+                    if (changes && ui.required != null) {
+                        group("require") {
+                            KitRow(stringResource(R.string.team_provider_require), end = KitEnd.Switch(ui.required, actions::openRequire))
+                        }
                     }
                 }
                 note(waits, key = "waits")
+                if (days != null) note(days, key = "days")
+                teamLate(ui.late, lateWords, actions)
                 val on = ui.syncOn
                 if (on != null) {
                     title(sync, key = "sync-title")
@@ -277,6 +348,28 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
             }
         }
     }
+}
+
+/** One provider: where it signs in, whether it is the one in use where there are several, and whether it is required. */
+@Composable
+internal fun TeamProviderLine(provider: TeamProvider, several: Boolean, required: Boolean) {
+    KitRow(
+        title = pageAddress(provider.issuer),
+        supporting = kitFacts(
+            pageAddress(provider.clientId),
+            if (several && provider.used) stringResource(R.string.team_provider_used) else null,
+            if (required) stringResource(R.string.team_provider_required) else null,
+        ),
+    )
+}
+
+/** Its secret and its removal, each asked before it is made. */
+@Composable
+internal fun TeamProviderActs(provider: TeamProvider, canRemove: Boolean, onRenew: (String) -> Unit, onRemove: (String) -> Unit, canRenew: Boolean = true) {
+    if (canRenew && provider.canRenew) {
+        KitRow(stringResource(R.string.team_provider_renew), end = KitEnd.Go(), onClick = { onRenew(provider.id) })
+    }
+    if (canRemove) KitRow(stringResource(R.string.team_provider_remove), end = KitEnd.Go(), onClick = { onRemove(provider.id) })
 }
 
 @Composable

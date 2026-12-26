@@ -457,6 +457,8 @@ fun LoginCreateNetwork(
 
                 Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
 
+                TeamLinkNotice()
+
                 NetworkCreateForm(
                     params = params,
                     emailOrPhone = emailOrPhone,
@@ -590,7 +592,7 @@ private class CreateNetworkAppSession(
             return
         }
         this.request = request
-        app.authenticateNetworkSession(request, byJwt, newNetwork = true) { completion ->
+        app.authenticateOwnSignIn(request, byJwt, newNetwork = true) { completion ->
             if (completion is LoginClientCompletion.Ready) {
                 loginActivity?.finishAuthenticatedLoginAfterWelcome(request)
             }
@@ -892,6 +894,8 @@ private fun NetworkCreateForm(
                     Modifier
                 },
             )
+            // the address belongs to a Team's domain: its people need no account's password here
+            if (params is LoginCreateNetworkParams.LoginCreateUserAuthParams) TeamSignInSection()
         }
     }
 }

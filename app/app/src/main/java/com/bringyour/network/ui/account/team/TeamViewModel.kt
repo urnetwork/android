@@ -23,6 +23,7 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarTeamDeletedListener
 import com.bringyour.sdk.SidecarTeamGroupViewController
+import com.bringyour.sdk.TeamRepairViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -131,7 +132,30 @@ internal class TeamViewModel @Inject constructor(
         open(TeamPlace.Group)
     }
 
+    /**
+     * An Owner's repair of another Team's sign-in, which the server gave when they
+     * asked for it (RepairSignIn), null for none. It is kept over a background: the
+     * new secret is made on the provider's own page.
+     */
+    var repair by mutableStateOf<TeamRepairViewController?>(null)
+        private set
+
+    fun openRepair() {
+        val controller = access.sidecar.value?.let { access.teamSignIn(it)?.api()?.openTeamRepairViewController() }
+        repair?.close()
+        repair = controller
+        if (controller == null) overview.controller?.stayHere()
+    }
+
+    fun closeRepair() {
+        val open = repair ?: return
+        repair = null
+        open.close()
+        overview.controller?.stayHere()
+    }
+
     override fun onCleared() {
+        repair?.close()
         group?.close()
     }
 
@@ -224,6 +248,7 @@ internal class TeamViewModel @Inject constructor(
 
     private fun leave(place: TeamPlace) {
         when (place) {
+            TeamPlace.Networks -> closeRepair()
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
             // a new one without a name goes with its page, and what was chosen of the rights

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.team
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -13,21 +14,26 @@ import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.signInAgain
+import com.bringyour.sdk.Sdk
 
 /** What the network switcher asks for. */
 internal interface TeamNetworksActions {
     fun refresh() = Unit
     fun choose(network: TeamNetwork) = Unit
+    fun repair(networkId: String) = Unit
 }
 
 /** The person's networks, and going to another of them (A3). */
@@ -46,10 +52,21 @@ internal fun TeamNetworksPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun choose(network: TeamNetwork) {
                 chosen = network
             }
+
+            override fun repair(networkId: String) {
+                viewModel.overview.controller?.repairSignIn(networkId)
+            }
         }
     }
     val byJwt = ui?.switch?.byJwt.orEmpty()
     LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
+    val repairs = ui?.switch?.stateId == Sdk.SidecarTeamStepRepair
+    LaunchedEffect(repairs) { if (repairs) viewModel.openRepair() }
+    // alone, with no way into the rest of the Team
+    viewModel.repair?.let {
+        TeamRepairPage(it, onClose = viewModel::closeRepair)
+        return
+    }
     TeamNetworksFrame(ui, viewModel.hostState.now(), actions, onBack)
     chosen?.let { network ->
         TeamNetworkConfirm(
@@ -70,6 +87,8 @@ internal fun TeamNetworksFrame(ui: TeamUi?, host: SidecarHostState, actions: Tea
     val words = teamWords(read, host)
     val switch = ui?.switch
     val going = switch != null && switch.error == null
+    val closed = ui?.networksClosed.orEmpty()
+    val closedTitle = stringResource(R.string.team_networks_closed)
     KitScreen(title = stringResource(R.string.team_network_switch), onBack = onBack) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 3) {
@@ -91,10 +110,45 @@ internal fun TeamNetworksFrame(ui: TeamUi?, host: SidecarHostState, actions: Tea
                         onClick = { if (!network.current) actions.choose(network) },
                     )
                 }
-                switch?.error?.let { error -> block("error") { KitNote(teamRefusalText(error)) } }
+                val refused = switch?.error
+                if (refused != null) {
+                    block("error") { KitNote(teamRefusalText(refused)) }
+                    if (refused.id == Sdk.SidecarTeamErrorSignInAgain) block("sign-in-again") { KitButton(signInAgain(), KitWeight.Text) }
+                    // a closed Team below has the button in its own row
+                    if (switch.canRepair && closed.none { it.id == switch.networkId }) {
+                        group("repair") { TeamRepairRow(enabled = true) { actions.repair(switch.networkId) } }
+                    }
+                }
+                if (closed.isNotEmpty()) {
+                    title(closedTitle, key = "closed-title")
+                    closed.forEach { network ->
+                        group("closed:${network.id}") {
+                            KitRow(
+                                title = network.name,
+                                modifier = Modifier.semantics { isSensitiveData = true },
+                                supporting = teamClosedReason(network.reasonId)?.let { stringResource(it) },
+                            )
+                            if (network.canRepair) TeamRepairRow(enabled = !going) { actions.repair(network.id) }
+                        }
+                    }
+                }
             }
         }
     }
+}
+
+@Composable
+private fun TeamRepairRow(enabled: Boolean, onRepair: () -> Unit) {
+    KitRow(stringResource(R.string.team_repair_open), end = KitEnd.Go(), enabled = enabled, onClick = onRepair)
+}
+
+/** Why a Team of the person's is closed to them; null where the server gave a reason this app doesn't know. */
+@StringRes
+internal fun teamClosedReason(id: String): Int? = when (id) {
+    Sdk.SidecarTeamClosedAwaitsAdmin -> R.string.team_sso_waiting_text
+    Sdk.SidecarTeamClosedAwaitsSeat -> R.string.team_seat_waiting_self
+    Sdk.SidecarTeamClosedSignInDue -> R.string.team_sso_access_ended
+    else -> null
 }
 
 @Composable
