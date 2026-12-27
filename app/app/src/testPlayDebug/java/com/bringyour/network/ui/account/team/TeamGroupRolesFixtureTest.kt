@@ -184,14 +184,14 @@ class TeamGroupRolesFixtureTest {
 
     @Test
     fun whoLeftTheGroupKeepsTheRoleUntilItIsTaken() {
-        showList(some.copy(leaving = listOf(kim.copy(reasonId = Sdk.SidecarTeamGroupSignatures))))
+        showList(some.copy(leaving = listOf(kim.copy(reasonId = Sdk.SidecarTeamGroupSignatures, canTake = true))))
         text(R.string.team_groups_leaving_text).assertExists()
         text(R.string.team_groups_reason_signatures).assertExists()
         button(R.string.team_groups_take).performClick()
         assertEquals(listOf("take p1"), asked)
-        // somebody who may not do it reads why
-        compose.runOnIdle { ui = ui.copy(leaving = listOf(kim.copy(reasonId = Sdk.SidecarTeamNotRole))) }
-        text(R.string.team_reason_role).assertExists()
+        // no button for somebody who may not do it, whatever the row's reason
+        compose.runOnIdle { ui = ui.copy(leaving = listOf(kim.copy(reasonId = Sdk.SidecarTeamGroupSignatures))) }
+        text(R.string.team_groups_reason_signatures).assertExists()
         button(R.string.team_groups_take).assertDoesNotExist()
     }
 
@@ -240,12 +240,12 @@ class TeamGroupRolesFixtureTest {
         text(words(R.string.team_groups_follow_title, words(R.string.team_people_role_admin), "Engineering")).assertExists()
         text(R.string.team_groups_follow_effect).assertExists()
         text(R.string.team_groups_follow_manages).assertDoesNotExist()
-        text(words(R.string.team_groups_signatures, 2)).assertDoesNotExist()
+        text(counted(R.plurals.team_groups_signatures, 2)).assertDoesNotExist()
         show(follow.copy(manages = true, lackCount = 4, besideCount = 1, neededCount = 2))
         text(R.string.team_groups_follow_manages).assertExists()
         text(counted(R.plurals.team_groups_follow_lack, 4)).assertExists()
         text(counted(R.plurals.team_groups_follow_beside, 1)).assertExists()
-        text(words(R.string.team_groups_signatures, 2)).assertExists()
+        text(counted(R.plurals.team_groups_signatures, 2)).assertExists()
         button(R.string.cancel).performClick()
         assertEquals(listOf("close 7"), asked)
         button(R.string.save).assertIsEnabled().performClick()
@@ -348,13 +348,14 @@ class TeamGroupRolesFixtureTest {
 
     @Test
     fun onlyARoleThatAGroupCanStandForLeadsThere() {
-        var row by mutableStateOf(TeamRoleRow("r", Sdk.SidecarTeamAccessBuiltIn, roleId = Sdk.SidecarTeamRoleMember))
+        val row = TeamRoleRow("r", Sdk.SidecarTeamAccessBuiltIn, roleId = Sdk.SidecarTeamRoleMember)
+        var canFollow by mutableStateOf(true)
         compose.setContent {
             URNetworkTheme {
                 TeamRoleFrame(
                     TeamRolesUi(
                         content, hasPolicy = true, addresses = null, query = "", showSearch = false, roles = KitWindow(emptyList(), KitNewest.First), held = emptyList(),
-                        role = TeamRoleUi(row.key, row, manages = emptyList(), owners = emptyList(), rules = emptyList()),
+                        role = TeamRoleUi(row.key, row, manages = emptyList(), canFollow = canFollow, owners = emptyList(), rules = emptyList()),
                         holderQuery = "", showHolderSearch = false, holders = KitWindow(emptyList(), KitNewest.First),
                     ),
                     SidecarHostState.Online,
@@ -369,16 +370,8 @@ class TeamGroupRolesFixtureTest {
         }
         button(R.string.team_groups_follow).performClick()
         assertEquals(listOf("groups"), asked)
-        val others = listOf(
-            row.copy(roleId = Sdk.SidecarTeamRoleOwner),
-            TeamRoleRow("g", Sdk.SidecarTeamAccessGroup, name = "design"),
-            TeamRoleRow("t", Sdk.SidecarTeamAccessTag, name = "db"),
-        )
-        for (other in others) {
-            compose.runOnIdle { row = other }
-            compose.onAllNodesWithText(words(R.string.team_groups_follow)).assertCountEquals(0)
-        }
-        compose.runOnIdle { row = TeamRoleRow("o", KIND_OWN, name = "Support") }
-        button(R.string.team_groups_follow).assertExists()
+        // which role a group can give is the sdk's word, whatever kind of row it is
+        compose.runOnIdle { canFollow = false }
+        compose.onAllNodesWithText(words(R.string.team_groups_follow)).assertCountEquals(0)
     }
 }

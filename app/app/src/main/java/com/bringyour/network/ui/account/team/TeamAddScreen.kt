@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
@@ -297,7 +298,7 @@ internal fun TeamOauthClientsFrame(ui: TeamAddUi?, host: SidecarHostState, actio
 @Composable
 private fun teamKeyLetsIn(key: TeamAuthKey): String? = when {
     !key.preApproved -> null
-    0 < key.admitsUntilMillis -> stringResource(R.string.team_key_lets_in_left, key.letInLeft, pageTime(key.admitsUntilMillis))
+    0 < key.admitsUntilMillis -> pluralStringResource(R.plurals.team_key_lets_in_left, key.letInLeft.toInt(), key.letInLeft, pageTime(key.admitsUntilMillis))
     else -> stringResource(R.string.team_key_lets_in_short)
 }
 
@@ -508,7 +509,7 @@ private fun KeyLetsIn(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
     }
     if (form.key.preApproved) {
         val end = teamDays(listOf(form.expireSeconds / DAY_SECONDS), enabled = true).first().label
-        KitNote(stringResource(R.string.team_key_lets_in_note, form.uses, end), tone = KitTone.Caution)
+        KitNote(pluralStringResource(R.plurals.team_key_lets_in_note, form.uses.toInt(), form.uses, end), tone = KitTone.Caution)
     }
 }
 

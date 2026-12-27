@@ -293,6 +293,9 @@ internal fun TeamAgentAskContent(ask: TeamAgentAsk, actions: TeamAgentsActions) 
                 KitChoice(ask.limitChoices.map { KitOption(it, dollars(it), enabled = enabled) }, ask.limitUsd, onSelect = { actions.setLimit(ask.id, it) })
             }
         }
+        if (ask.agent?.otherHarness == true && ask.levelId == Sdk.SidecarAgentLevelPrompt) {
+            KitNote(stringResource(R.string.agent_access_way_asked, agentPersonName(ask.agent.personName, ask.agent.deviceName)))
+        }
         URTextInput(
             value = reason.field,
             onValueChange = { next -> reason.type(next) { actions.setReason(ask.id, it) } },

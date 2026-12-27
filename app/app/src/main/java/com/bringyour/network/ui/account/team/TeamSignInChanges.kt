@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
@@ -70,6 +71,8 @@ internal data class TeamSignInChangeUi(
     val letInCount: Long,
     val canSend: Boolean,
     val error: TeamRefusal?,
+    // the new key is so new that a provider can still have the old one
+    val keyFresh: Boolean = false,
 )
 
 internal fun teamLatePeople(list: SidecarTeamLatePersonList): List<TeamLatePerson> = sdkValues(list.len(), list::get) {
@@ -87,6 +90,7 @@ internal fun teamSignInChange(change: SidecarTeamSignInChange) = TeamSignInChang
     letInCount = change.letInCount,
     canSend = change.canSend,
     error = teamRefusal(change.errorId, change.errorMessage),
+    keyFresh = change.keyFresh,
 )
 
 /** What an open change can do. */
@@ -116,6 +120,11 @@ private fun teamSignInActWords(actId: String): TeamSignInActWords? = when (actId
         TeamSignInActWords(R.string.team_provider_not_require_title, R.string.continue_txt, R.string.team_provider_not_require_effect)
     Sdk.SidecarTeamSignInReadmit ->
         TeamSignInActWords(R.string.team_late_confirm, R.string.team_late_let_in, R.string.team_late_effect)
+    Sdk.SidecarTeamSignInNewKey ->
+        TeamSignInActWords(R.string.team_key_new_title, R.string.team_key_new, R.string.team_key_new_text, R.string.team_key_new_done)
+    Sdk.SidecarTeamSignInUseKey ->
+        TeamSignInActWords(R.string.team_key_use_title, R.string.team_key_use, R.string.team_key_use_text, R.string.team_key_use_done)
+    // Sdk.SidecarTeamSignInMakeKey asks nothing: its block shows it
     else -> null
 }
 
@@ -189,13 +198,14 @@ internal fun TeamSignInChangeStep(
         ),
         onDismiss = close,
         busy = sending,
-        extra = if (change.people.isEmpty() && refused == null) {
+        extra = if (change.people.isEmpty() && refused == null && !change.keyFresh) {
             null
         } else {
             {
                 if (change.people.isNotEmpty()) {
                     KitGroup { change.people.forEach { KitRow(teamPersonName(it.email), supporting = teamLateLine(it)) } }
                 }
+                if (change.keyFresh) KitNote(stringResource(R.string.team_key_use_fresh), tone = KitTone.Caution)
                 TeamFormNote(refused)
             }
         },

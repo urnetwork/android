@@ -65,6 +65,8 @@ fun LocationsList(
     isRefreshing: Boolean,
     networkPeers: List<NetworkPeerUi> = listOf(),
     onConnectPeer: (NetworkPeerUi) -> Unit = {},
+    // opens Manage devices where the live list of peers is off
+    onPeerListOff: (() -> Unit)? = null,
     // whether a connection is requested (connecting or connected), and the
     // connect screen's Disconnect: the menu of the row it is on offers it
     connectRequested: Boolean = false,
@@ -196,6 +198,7 @@ fun LocationsList(
                     selectedLocation = selectedLocation,
                     getLocationColor = getLocationColor,
                     onConnectPeer = onConnectPeer,
+                    onListOff = onPeerListOff,
                     peerMenu = locationMenu,
                 )
 

@@ -124,7 +124,9 @@ internal fun StorageJoinFrame(ui: StorageJoinUi?, host: SidecarHostState, action
  * files come in without a number to compare, it is the answer itself.
  */
 @Composable
-internal fun StorageJoinFirstSheet(viewModel: StorageJoinFirstViewModel = hiltViewModel()) {
+internal fun StorageJoinFirstSheet(opens: Boolean, viewModel: StorageJoinFirstViewModel = hiltViewModel()) {
+    // it goes false once the page has started, and the page stays
+    if (opens) LaunchedEffect(viewModel) { viewModel.open() }
     val page = viewModel.join ?: return
     val ui = page.shown() ?: return
     val actions = remember(page) { storageJoinActions { page.controller } }
@@ -226,7 +228,7 @@ private fun JoinLine(ui: StorageJoinUi) {
 }
 
 @Composable
-private fun storageJoinAbout(holderKindId: String, holder: String): String =
+internal fun storageJoinAbout(holderKindId: String, holder: String): String =
     if (holderKindId == Sdk.SidecarStorageHolderHosted) stringResource(R.string.storage_join_about_hosted) else stringResource(R.string.storage_join_about, holder)
 
 // what the page says now, read out as it changes

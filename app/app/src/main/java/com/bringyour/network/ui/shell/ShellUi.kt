@@ -19,6 +19,8 @@ data class ShellUi(
     val warningId: String = "",
     // the network uses something that this version doesn't know (decision 1264)
     val updateRequired: Boolean = false,
+    // the page of the files that this device has of its own opens by itself, once
+    val opensStorageJoin: Boolean = false,
     // the network has as many devices connected as its plan allows, so this one isn't
     val deviceLimit: LimitUi? = null,
 ) {

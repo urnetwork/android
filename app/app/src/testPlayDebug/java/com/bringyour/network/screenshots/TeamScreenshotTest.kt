@@ -81,6 +81,8 @@ import com.bringyour.network.ui.account.team.TeamSeats
 import com.bringyour.network.ui.account.team.TeamSection
 import com.bringyour.network.ui.account.team.TeamSignInActions
 import com.bringyour.network.ui.account.team.TeamSignInFrame
+import com.bringyour.network.ui.account.team.TeamSignInKeyUi
+import com.bringyour.network.ui.account.team.TeamSignInKeysUi
 import com.bringyour.network.ui.account.team.TeamSignInUi
 import com.bringyour.network.ui.account.team.TeamUi
 import com.bringyour.network.ui.account.team.TeamWaitingActions
@@ -660,6 +662,30 @@ class TeamScreenshotTest : ScreenshotTest() {
                 listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
                 required = true, syncOn = true, syncUrl = "https://scim.example.test/v2", changeReasonId = "",
                 form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null, groupsWaitingCount = 3,
+            ),
+            host,
+            object : TeamSignInActions {},
+            onBack = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactSignInKey() = capture("team-admin-idp-key-compact") {
+        val made = ZonedDateTime.of(2026, 1, 1, 12, 0, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli()
+        TeamSignInFrame(
+            TeamSignInUi(
+                content,
+                listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
+                required = true, syncOn = null, syncUrl = "", changeReasonId = "",
+                form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null,
+                keys = TeamSignInKeysUi(
+                    shown = true, url = "https://keys.example.test/k/7f3a",
+                    keys = listOf(
+                        TeamSignInKeyUi("1", Sdk.SidecarTeamKeyUsed, made, 0, "-"),
+                        TeamSignInKeyUi("2", Sdk.SidecarTeamKeyNext, made, 0, "-", canUse = true),
+                    ),
+                ),
             ),
             host,
             object : TeamSignInActions {},

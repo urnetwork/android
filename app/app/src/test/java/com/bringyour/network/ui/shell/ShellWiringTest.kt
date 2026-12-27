@@ -168,7 +168,7 @@ class ShellWiringTest {
             assertTrue(link, storage.contains("$link = { navController.navigate(Route.$route) },"))
         }
         // the question of this phone's own files opens by itself, over whatever page is open
-        assertTrue(host.contains("if (sidecarShell) StorageJoinFirstSheet()"))
+        assertTrue(host.contains("if (sidecarShell) StorageJoinFirstSheet(opens = shell.opensStorageJoin)"))
         for (page in listOf("Storage", "StoragePairing", "StorageMove", "StorageJoin", "StorageBringBack", "StorageCopies")) {
             assertTrue(page, between(accountGraph, "composable<Route.$page>(", "\n                }\n").contains("if (sidecarShell) {"))
         }

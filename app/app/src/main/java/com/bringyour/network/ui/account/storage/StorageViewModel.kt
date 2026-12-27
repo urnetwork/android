@@ -25,8 +25,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @HiltViewModel
@@ -94,40 +92,22 @@ internal class StorageJoinViewModel @Inject constructor(host: SidecarHost, acces
 }
 
 /**
- * The first time the app opens and Storage asks for the files that this phone
- * has of its own, the page of it opens by itself, once for a network on this
- * phone. After that Account > Storage has its row.
+ * The page of this phone's own files opens by itself once, over whatever shows,
+ * when the sdk's shell says so. That it did is the sdk's to remember: it holds
+ * from when the page's controller starts.
  */
 @HiltViewModel
-internal class StorageJoinFirstViewModel @Inject constructor(
-    private val host: SidecarHost,
-    private val access: SidecarSdkAccess,
-    @ApplicationContext context: Context,
-) : ViewModel() {
-    private val shown = context.getSharedPreferences("storage_join_first", Context.MODE_PRIVATE)
-
+internal class StorageJoinFirstViewModel @Inject constructor(private val host: SidecarHost, private val access: SidecarSdkAccess) : ViewModel() {
     /** The open page, null while nothing is asked. */
     var join: SidecarPage<*, SidecarStorageJoinViewController, StorageJoinUi>? by mutableStateOf(null)
         private set
 
-    init {
-        viewModelScope.launch {
-            val asks = sidecarPage(
-                viewModelScope, host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController, isLoading = { it.read.isLoading },
-            ).use { storage ->
-                // it is watched only while it may still come to a question
-                snapshotFlow { storage.current }.filterNotNull()
-                    .first { it.joinFirst || it.read.shown.body == KitBody.Content && it.joinStateId !in unsettled }
-                    .joinFirst
-            }
-            val network = access.sidecar.value?.let(access::teamNetworkId) ?: return@launch
-            if (!asks || shown.getBoolean(network, false)) return@launch
-            shown.edit().putBoolean(network, true).apply()
-            join = sidecarPage(
-                viewModelScope, host, access, { sidecar, api -> sidecar.openStorageJoinViewController(api) }, ::storageJoinController,
-                isLoading = { it.read.isLoading },
-            )
-        }
+    fun open() {
+        if (join != null) return
+        join = sidecarPage(
+            viewModelScope, host, access, { sidecar, api -> sidecar.openStorageJoinViewController(api) }, ::storageJoinController,
+            isLoading = { it.read.isLoading },
+        )
     }
 
     fun close() {
@@ -136,10 +116,6 @@ internal class StorageJoinFirstViewModel @Inject constructor(
     }
 
     override fun onCleared() = close()
-
-    private companion object {
-        val unsettled = setOf(Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinAway)
-    }
 }
 
 @HiltViewModel

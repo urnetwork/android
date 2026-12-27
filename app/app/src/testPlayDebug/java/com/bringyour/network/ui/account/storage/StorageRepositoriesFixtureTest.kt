@@ -63,12 +63,13 @@ class StorageRepositoriesFixtureTest {
     }
 
     private var joinStateId by mutableStateOf("")
+    private var joinHolderKindId by mutableStateOf(Sdk.SidecarStorageHolderDevice)
     private var notOpenId by mutableStateOf("")
 
     private fun page() = compose.setContent {
         URNetworkTheme {
             StorageFrame(
-                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, joinStateId = joinStateId, notOpenId = notOpenId),
+                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, joinStateId = joinStateId, joinHolderKindId = joinHolderKindId, joinHolderName = "studio", notOpenId = notOpenId),
                 SidecarHostState.Online, actions, StorageLinks(), onBack = {},
             )
         }
@@ -115,7 +116,7 @@ class StorageRepositoriesFixtureTest {
 
     @Test
     fun whereItsOwnFilesStandAndWhyItsStorageIsNotOpenAreSaid() {
-        val join = listOf(R.string.storage_join_looking, R.string.storage_join_bringing, R.string.storage_join_done, R.string.storage_join_declined)
+        val join = listOf(R.string.storage_join_looking, R.string.storage_join_bringing, R.string.storage_join_declined, R.string.storage_join_done)
         val notOpen = listOf(
             R.string.storage_not_open_unsupported, R.string.storage_not_open_held, R.string.storage_not_open_disk_full,
             R.string.storage_not_open_unreachable, R.string.storage_not_open_failed,
@@ -126,15 +127,26 @@ class StorageRepositoriesFixtureTest {
         }
         page()
         said(null, join + notOpen + R.string.storage_join_title)
-        // each has the row, and one that this app doesn't know has it without a line
+        // each has the row. One that is done may have left something here, which its page says: the row doesn't call it everything
         val joinIds = listOf(
-            Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinBringing, Sdk.SidecarStorageJoinDone, Sdk.SidecarStorageJoinDeclined, "later",
+            Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinBringing, Sdk.SidecarStorageJoinDeclined, Sdk.SidecarStorageJoinDone, "later",
         )
         joinIds.forEachIndexed { index, id ->
             compose.runOnIdle { joinStateId = id }
-            said(join.getOrNull(index), join)
+            said(join.getOrNull(index).takeIf { id != Sdk.SidecarStorageJoinDone }, join)
             said(R.string.storage_join_title, listOf(R.string.storage_join_title))
         }
+        // the ones that wait for the person or for the storage name what holds it
+        fun line(stateId: String, words: String) {
+            compose.runOnIdle { joinStateId = stateId }
+            compose.onNodeWithText(words).assertExists()
+        }
+        line(Sdk.SidecarStorageJoinAway, application.getString(R.string.storage_join_away, "studio"))
+        line(Sdk.SidecarStorageJoinLetIn, application.getString(R.string.storage_join_let_in, "studio"))
+        line(Sdk.SidecarStorageJoinAsk, application.getString(R.string.storage_join_about, "studio"))
+        line(Sdk.SidecarStorageJoinCompare, application.getString(R.string.storage_join_about, "studio"))
+        compose.runOnIdle { joinHolderKindId = Sdk.SidecarStorageHolderHosted }
+        line(Sdk.SidecarStorageJoinAsk, application.getString(R.string.storage_join_about_hosted))
         // a later sdk's reason not to be open is a failure
         val notOpenIds = listOf(
             Sdk.SidecarStorageNotOpenUnsupported, Sdk.SidecarStorageNotOpenHeld, Sdk.SidecarStorageNotOpenDiskFull,

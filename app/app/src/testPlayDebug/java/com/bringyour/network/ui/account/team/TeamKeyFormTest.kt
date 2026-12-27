@@ -96,7 +96,7 @@ class TeamKeyFormTest {
     fun whatItMeansStandsThereWhileItIsOn() {
         open()
         show(TeamKeyFields(role = servers, roles = listOf(servers), preApproved = true))
-        compose.onNodeWithText(words(R.string.team_key_lets_in_note, 5, "30 days")).assertExists()
+        compose.onNodeWithText(application.resources.getQuantityString(R.plurals.team_key_lets_in_note, 5, 5, "30 days")).assertExists()
         // its devices wait for nobody
         compose.onNodeWithText(words(R.string.team_key_still_waits)).assertDoesNotExist()
         show(TeamKeyFields(role = servers, preApproved = true, nameUnsaved = true), stateId = Sdk.SidecarTeamStepDone)

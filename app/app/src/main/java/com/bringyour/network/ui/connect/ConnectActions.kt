@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.R
+import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.stats.NetworkPeersListOff
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.PlanAccountNameLine
@@ -91,6 +93,7 @@ internal fun ConnectActions(
     navController: NavController,
     selectedLocation: SelectedLocationUi?,
     peerCount: Int,
+    peerListOff: Boolean,
     providerDiscoverable: Boolean,
     deviceName: String,
     selectedPeerName: String?,
@@ -336,6 +339,8 @@ internal fun ConnectActions(
              */
             NetworkPeersStatusLine(
                 peerCount = peerCount,
+                listOff = peerListOff,
+                onManageDevices = { navController.navigate(Route.ManageDevices) },
                 onClick = { presentSelectProvider(true) }
             )
 
@@ -1211,9 +1216,16 @@ fun OpenProviderListButton(
 fun NetworkPeersStatusLine(
     peerCount: Int,
     onClick: () -> Unit,
+    // the network has more devices than the live list carries: never "0 peers" then
+    listOff: Boolean,
+    onManageDevices: () -> Unit,
     // centered under the connect status in the stacked arrangement
     horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
 ) {
+    if (listOff) {
+        NetworkPeersListOff(onManageDevices, horizontalArrangement = horizontalArrangement)
+        return
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()

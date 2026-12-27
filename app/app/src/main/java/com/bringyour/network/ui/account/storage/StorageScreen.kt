@@ -232,7 +232,7 @@ private fun StorageList(
                         KitRow(
                             title = stringResource(R.string.storage_join_title),
                             titleLines = KIT_WHOLE,
-                            supporting = storageJoinLine(ui.joinStateId),
+                            supporting = storageJoinLine(ui.joinStateId, ui.joinHolderKindId, pageName(ui.joinHolderName)),
                             end = KitEnd.Go(),
                             onClick = links.join,
                         )
@@ -326,13 +326,16 @@ private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions
     )
 }
 
-/** Where bringing this phone's files in stands. The states that name the storage's device say so on the page of it. */
+/** Where bringing this phone's files in stands, as the page of it says it. */
 @Composable
-private fun storageJoinLine(stateId: String): String? = when (stateId) {
+private fun storageJoinLine(stateId: String, holderKindId: String, holder: String): String? = when (stateId) {
+    Sdk.SidecarStorageJoinAway -> stringResource(R.string.storage_join_away, holder)
+    Sdk.SidecarStorageJoinCompare, Sdk.SidecarStorageJoinAsk -> storageJoinAbout(holderKindId, holder)
+    Sdk.SidecarStorageJoinLetIn -> stringResource(R.string.storage_join_let_in, holder)
     Sdk.SidecarStorageJoinLooking -> stringResource(R.string.storage_join_looking)
     Sdk.SidecarStorageJoinBringing -> stringResource(R.string.storage_join_bringing)
-    Sdk.SidecarStorageJoinDone -> stringResource(R.string.storage_join_done)
     Sdk.SidecarStorageJoinDeclined -> stringResource(R.string.storage_join_declined)
+    // of one that is done, only its page knows whether something stayed here
     else -> null
 }
 
@@ -351,7 +354,8 @@ internal fun storageNotOpen(notOpenId: String): String? = when (notOpenId) {
 @Composable
 internal fun storageNotice(noticeId: String, text: String): String? = when (noticeId) {
     Sdk.SidecarStorageNoticeNone -> null
-    Sdk.SidecarStorageNoticeRefused -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
+    // NoUnlock is of a computer that has no window to ask in: nothing was done there either
+    Sdk.SidecarStorageNoticeRefused, Sdk.SidecarStorageNoticeNoUnlock -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
     else -> stringResource(R.string.storage_act_check)
 }
 

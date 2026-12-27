@@ -71,6 +71,8 @@ internal data class TeamSignInUi(
     val change: TeamSignInChangeUi?,
     // how many people wait for the role of their group
     val groupsWaitingCount: Long = 0,
+    // the Team's own key, for a provider that takes no secret
+    val keys: TeamSignInKeysUi = TeamSignInKeysUi(),
 )
 
 /** [used] is the one that the Team's sign-ins go to; [canRenew] says that it has a secret, which can be replaced. */
@@ -97,6 +99,8 @@ internal data class TeamProviderFormUi(
     val authId: String,
     val auths: List<String>,
     val needsSecret: Boolean,
+    // its method takes a key of the Team
+    val needsKey: Boolean = false,
     val hasSecret: Boolean,
     val issuerErrorId: String,
     val canSend: Boolean,
@@ -143,6 +147,7 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
                     authId = it.authId,
                     auths = it.auths.texts(),
                     needsSecret = it.needsSecret,
+                    needsKey = it.needsKey,
                     hasSecret = it.hasSecret,
                     issuerErrorId = it.issuerErrorId,
                     canSend = it.canSend,
@@ -155,10 +160,12 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
             },
             change = snapshot.change?.let(::teamSignInChange),
             groupsWaitingCount = snapshot.groupsWaitingCount,
+            keys = teamSignInKeys(snapshot.keys),
         )
     }
 
-internal interface TeamSignInActions : TeamSignInChangeActions {
+internal interface TeamSignInActions : TeamSignInChangeActions, TeamSignInKeyActions {
+    override fun closeChange(id: Long) = Unit
     fun refresh() = Unit
     fun openConnect() = Unit
     fun issuer(id: Long, issuer: String) = Unit
@@ -266,6 +273,18 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
 
             override fun openGroups() = viewModel.open(TeamPlace.GroupRoles)
 
+            override fun makeKey() {
+                page.controller?.makeKey()
+            }
+
+            override fun openNewKey() {
+                page.controller?.openNewKey()
+            }
+
+            override fun openUseKey(keyId: String) {
+                page.controller?.openUseKey(keyId)
+            }
+
             override fun newSecret(id: Long, clientSecret: String) {
                 page.controller?.setNewSecret(id, clientSecret)
             }
@@ -280,7 +299,7 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
         }
     }
     TeamSignInFrame(ui, viewModel.hostState.now(), actions, onBack)
-    ui?.form?.let { TeamProviderSheet(it, actions) }
+    ui?.form?.let { TeamProviderSheet(it, ui.keys, ui.change, actions) }
     ui?.sync?.let { TeamSyncStep(it, actions) }
     ui?.change?.let { TeamSignInChangeStep(it, actions) }
 }
@@ -293,6 +312,7 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
     val none = stringResource(R.string.team_provider_none)
     val waits = stringResource(R.string.team_provider_note)
     val sync = stringResource(R.string.team_sync)
+    val keyTitle = stringResource(R.string.team_key_title)
     val lateWords = teamLateWords()
     val days = ui?.accessDays?.toInt()?.let { pluralStringResource(R.plurals.team_provider_days, it, it) }
     val copy = rememberKitCopy()
@@ -329,6 +349,7 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
                         }
                     }
                 }
+                teamSignInKeys(ui.keys, ui.change, keyTitle, actions)
                 note(waits, key = "waits")
                 if (days != null) note(days, key = "days")
                 teamLate(ui.late, lateWords, actions)
@@ -386,7 +407,7 @@ internal fun TeamProviderActs(provider: TeamProvider, canRemove: Boolean, onRene
 }
 
 @Composable
-private fun TeamProviderSheet(form: TeamProviderFormUi, actions: TeamSignInActions) {
+private fun TeamProviderSheet(form: TeamProviderFormUi, keys: TeamSignInKeysUi, change: TeamSignInChangeUi?, actions: TeamSignInActions) {
     val sending = form.stateId == Sdk.SidecarTeamStepSending
     val over = form.stateId == Sdk.SidecarTeamStepDone ||
         form.stateId == Sdk.SidecarTeamStepFailed && form.error?.id == Sdk.SidecarTeamErrorUnknown
@@ -416,11 +437,17 @@ private fun TeamProviderSheet(form: TeamProviderFormUi, actions: TeamSignInActio
                 },
             )
         },
-    ) { TeamProviderFields(form, enabled = !sending && !over, actions) }
+    ) { TeamProviderFields(form, enabled = !sending && !over, actions, keys, change) }
 }
 
 @Composable
-internal fun TeamProviderFields(form: TeamProviderFormUi, enabled: Boolean, actions: TeamSignInActions) {
+internal fun TeamProviderFields(
+    form: TeamProviderFormUi,
+    enabled: Boolean,
+    actions: TeamSignInActions,
+    keys: TeamSignInKeysUi = TeamSignInKeysUi(),
+    change: TeamSignInChangeUi? = null,
+) {
     var issuer by remember(form.id) { mutableStateOf(TextFieldValue(form.issuer)) }
     var clientId by remember(form.id) { mutableStateOf(TextFieldValue(form.clientId)) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
@@ -451,6 +478,8 @@ internal fun TeamProviderFields(form: TeamProviderFormUi, enabled: Boolean, acti
             selected = form.authId,
             onSelect = { actions.auth(form.id, it) },
         )
+        // the provider asks for the key first, so it is there before anything is typed
+        if (form.needsKey) TeamSignInKeySection(keys, change, actions)
         if (form.needsSecret) {
             // kept in no saved state. A refused one was let go of by the controller, so it is typed again
             var secret by remember(form.id) { mutableStateOf(TextFieldValue()) }

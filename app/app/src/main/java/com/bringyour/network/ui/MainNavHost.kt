@@ -2058,7 +2058,7 @@ fun MainNavContent(
         )
 
         if (sidecarShell) HumanInputPrompt()
-        if (sidecarShell) StorageJoinFirstSheet()
+        if (sidecarShell) StorageJoinFirstSheet(opens = shell.opensStorageJoin)
 
         NavHost(
             navController = navController,

@@ -23,8 +23,9 @@ internal data class StorageUi(
     val unsentCount: Long = 0,
     // an Sdk.SidecarStorageJoin*: where bringing in the files that this phone has beside its network's storage stands, "" for none
     val joinStateId: String = "",
-    // the page of it opens by itself, once
-    val joinFirst: Boolean = false,
+    // which device holds the network's storage, an Sdk.SidecarStorageHolder* and its name
+    val joinHolderKindId: String = "",
+    val joinHolderName: String = "",
     val canBringBack: Boolean = false,
     val canKeepCopies: Boolean = false,
     val copyCount: Long = 0,
@@ -137,7 +138,8 @@ internal fun storageController(controller: SidecarStorageViewController) =
             whereNotKnown = snapshot.whereNotKnown,
             unsentCount = snapshot.conflictCount,
             joinStateId = snapshot.joinStateId,
-            joinFirst = snapshot.joinFirst,
+            joinHolderKindId = snapshot.joinHolderKindId,
+            joinHolderName = snapshot.joinHolderName,
             canBringBack = snapshot.canBringBack,
             canKeepCopies = snapshot.canKeepCopies,
             copyCount = snapshot.copyCount,
