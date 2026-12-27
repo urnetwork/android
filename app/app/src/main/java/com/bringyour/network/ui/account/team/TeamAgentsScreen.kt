@@ -208,7 +208,11 @@ private fun TeamAgentRow(agent: TeamAgent, actions: TeamAgentsActions) {
     }
     KitRow(
         title = pageName(agent.name),
-        supporting = kitFacts(agentWorkWord(agent.workId), teamAgentState(agent)),
+        supporting = agentWorkWord(agent.workId).let { work ->
+            // who asked for more has what they had still
+            if (!agent.canOpen || agent.stateId == Sdk.SidecarTeamAgentAllowed) kitFacts(work, teamAgentState(agent))
+            else listOfNotNull(kitFacts(work, teamAgentAllowed(agent)), teamAgentState(agent)).joinToString("\n")
+        },
         end = when {
             agent.isTakingBack -> KitEnd.Busy(takeBack)
             agent.canTakeBack -> KitEnd.Act(KitAction(takeBack) { actions.takeBack(agent.key) })
