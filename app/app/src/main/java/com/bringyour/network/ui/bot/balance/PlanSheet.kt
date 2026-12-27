@@ -222,6 +222,8 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions, read: Boolean = tr
         if (button.chargesNow) KitNote(stringResource(R.string.compute_tier_charge_now))
         // why a guest is asked for a sign-in, before the press that asks
         if (button.signInFirst) KitNote(stringResource(R.string.compute_pay_guest))
+        // PlanStatus says it once it was pressed
+        if (button.accountSignInFirst && ui.purchase.state != Sdk.SidecarComputePurchaseAccountSignIn) KitNote(stringResource(R.string.compute_buy_sign_in))
         if (button.act == Sdk.SidecarComputeActCheck) {
             PlanCheck(ui, actions)
             return@Column
@@ -326,6 +328,7 @@ private fun planButtonWords(ui: PlansUi): String {
             Sdk.SidecarComputeActQuote -> PLAN_QUOTE_WORDS
             Sdk.SidecarComputeActRequest -> R.string.compute_request_send
             Sdk.SidecarComputeActSignIn -> R.string.add_sign_in_method
+            Sdk.SidecarComputeActAccountSignIn -> R.string.sign_in
             Sdk.SidecarComputeActPage -> R.string.compute_pay_open_page
             Sdk.SidecarComputeActRetry -> R.string.retry
             Sdk.SidecarComputeActReview -> R.string.continue_txt

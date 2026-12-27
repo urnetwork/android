@@ -71,6 +71,8 @@ internal data class PaygoPageUi(
     val reasonId: String = "",
     // why the setup finished last on Stripe's page isn't used, a Sdk.SidecarComputePaygoSetup* value, "" for no such setup
     val setupRefusedId: String = "",
+    // what changes it asks for the account's own sign-in first
+    val accountSignInFirst: Boolean = false,
     val canOpenBilling: Boolean = false,
     // of the card company's page, a Sdk.SidecarComputeAction* value
     val pageState: String = "",
@@ -187,6 +189,9 @@ internal fun PaygoPage(ui: PaygoPageUi, actions: PaygoActions, host: SidecarHost
                         LimitRow(R.string.site_compute_paygo_bill, ui.billAtNanoUsd, locale)
                         LimitRow(R.string.site_compute_paygo_cap, ui.capNanoUsd, locale)
                     }
+                }
+                if (ui.accountSignInFirst && (ui.canTurnOn || ui.canTurnOff || ui.canOpenBilling)) {
+                    block("sign-in") { KitNote(stringResource(R.string.compute_paygo_sign_in)) }
                 }
                 if (ui.canTurnOn) {
                     block("on") {

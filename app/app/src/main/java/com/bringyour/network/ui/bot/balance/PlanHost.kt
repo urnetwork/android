@@ -18,7 +18,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.rememberAppSignOut
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitRow
@@ -61,6 +63,7 @@ internal fun PlanSheetHost(
                 override fun openPage(url: String): Boolean = openPlanPage(context, url)
                 override fun addSignIn() = plans.signIn()
                 override fun checkGuest() = balance.refreshSubscriptionBalance()
+                override fun signInAgain() = plans.signInAgain()
             },
             openCloud = { cloud(it) },
             openSupport = { support() },
@@ -88,7 +91,27 @@ internal fun PlanSheetHost(
         return
     }
     PlanSheet(ui, plans, webLinks = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION), why = plans.enclaveWhy)
+    plans.asksAccount?.let { ask ->
+        val signOut = rememberAppSignOut()
+        AskAccount(
+            ask,
+            onSignOut = {
+                plans.accountAnswered()
+                signOut()
+            },
+            onDismiss = plans::accountAnswered,
+        )
+    }
 }
+
+/** Why the account's own sign-in is asked for, and that this phone signs out for it. */
+@Composable
+internal fun AskAccount(ask: AccountAsk, onSignOut: () -> Unit, onDismiss: () -> Unit) = KitConfirm(
+    title = stringResource(R.string.sidecar_sign_in_again_title),
+    body = stringResource(ask.words) + "\n\n" + stringResource(R.string.sidecar_sign_in_again_body),
+    confirm = KitAction(stringResource(R.string.sign_out), danger = true, onClick = onSignOut),
+    onDismiss = onDismiss,
+)
 
 /** A page of a plan, as its address is: it gets no code of a sign-in. */
 internal fun openPlanPage(context: Context, url: String): Boolean = Uri.parse(url).scheme == "https" && openPayment(context, url)

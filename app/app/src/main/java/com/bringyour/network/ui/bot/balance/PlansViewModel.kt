@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ProWindow
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
@@ -59,6 +60,9 @@ internal interface PlanSheets : PaygoActions {
     /** A page that says something of the plans shows: they are read also where this phone runs no Sidecar. */
     fun need()
 }
+
+/** What the account's own sign-in is for. */
+internal enum class AccountAsk(val words: Int) { Buy(R.string.compute_buy_sign_in), Paygo(R.string.compute_paygo_sign_in) }
 
 /** What a person does on a plan sheet. Each is the controller's own action. */
 internal interface PlanSheetActions {
@@ -269,6 +273,24 @@ internal class PlansViewModel @Inject constructor(
         signingIn = false
         val outcome = if (added) Sdk.SidecarComputeOutcomeDone else Sdk.SidecarComputeOutcomeCancelled
         if (page.controller == null) signInOutcome = outcome else act { handoffDone(0, Sdk.SidecarComputeHandoffAddSignIn, outcome) }
+    }
+
+    /** The question before the account's own sign-in, which the person's press asked for. Null for none. */
+    internal var asksAccount by mutableStateOf<AccountAsk?>(null)
+        private set
+
+    internal fun signInAgain() {
+        asksAccount = if (ui.purchase.state == Sdk.SidecarComputePurchaseAccountSignIn) AccountAsk.Buy else AccountAsk.Paygo
+    }
+
+    /**
+     * The question was answered. This app signs in anew only once it is signed out, which ends the payment here
+     * either way: nothing was bought, and nothing goes on by itself in the next sign-in.
+     */
+    internal fun accountAnswered() {
+        if (asksAccount == null) return
+        asksAccount = null
+        act { handoffDone(0, Sdk.SidecarComputeHandoffAccountSignIn, Sdk.SidecarComputeOutcomeCancelled) }
     }
 
     internal fun setProStore(store: String?) {

@@ -23,6 +23,8 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.bot.balance.AccountAsk
+import com.bringyour.network.ui.bot.balance.AskAccount
 import com.bringyour.network.ui.bot.balance.BalanceActions
 import com.bringyour.network.ui.bot.balance.BalanceFrame
 import com.bringyour.network.ui.bot.balance.BalanceUi
@@ -434,6 +436,39 @@ class ComputeScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("Try again").performClick()
         compose.onNodeWithText("Cancel").performClick()
         compose.runOnIdle { assertEquals(listOf("send r1", "send r2", "ask "), said) }
+    }
+
+    /** What changes it asks for the account's own sign-in first, which the page says over the buttons that still can be pressed. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoAsksForTheAccountsSignIn() {
+        val why = "To change this, sign in to your account again."
+        val said = mutableListOf<String>()
+        val shown = mutableStateOf(paygo)
+        showPaygo(shown, said)
+        compose.onNodeWithText(why, substring = true).assertDoesNotExist()
+        compose.runOnIdle { shown.value = paygo.copy(accountSignInFirst = true) }
+        compose.onNodeWithText(why, substring = true).assertExists()
+        compose.captureWindow("compute-paygo-sign-in")
+        compose.onNodeWithText("Turn off automatic credit").performClick()
+        compose.runOnIdle { assertEquals(listOf("ask off"), said) }
+        // with nothing to press there is nothing to sign in for
+        compose.runOnIdle { shown.value = paygo.copy(accountSignInFirst = true, canTurnOn = false, canTurnOff = false, canOpenBilling = false) }
+        compose.onNodeWithText(why, substring = true).assertDoesNotExist()
+    }
+
+    /** The question before the sign-in says that this phone signs out, and Cancel buys nothing. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theAccountsSignInIsAskedForFirst() {
+        val said = mutableListOf<String>()
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) { AskAccount(AccountAsk.Buy, onSignOut = { said += "sign out" }, onDismiss = { said += "leave" }) }
+        }
+        compose.onNodeWithText("To buy, sign in to your account again.", substring = true).assertExists()
+        compose.onNodeWithText("This signs you out on this device", substring = true).assertExists()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.runOnIdle { assertEquals(listOf("leave"), said) }
     }
 
     /** A setup that was finished and isn't used says why, once: on the form that waited for it, else on the page. */

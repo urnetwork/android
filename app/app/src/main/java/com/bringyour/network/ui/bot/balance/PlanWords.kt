@@ -13,6 +13,9 @@ internal data class PlanSays(@param:StringRes val money: Int = 0, @param:StringR
  */
 internal fun planSays(purchase: PlanPurchase): PlanSays = when (purchase.state) {
     Sdk.SidecarComputePurchaseSignIn -> PlanSays(why = R.string.compute_pay_guest)
+    // no money moved: the sign-in comes first, and once more where the last one is no longer taken
+    Sdk.SidecarComputePurchaseAccountSignIn ->
+        PlanSays(R.string.compute_buy_sign_in, if (purchase.errorId == Sdk.SidecarComputeErrorSignInAgain) R.string.api_error_sign_in_again else 0)
     Sdk.SidecarComputePurchaseBrowser -> PlanSays(why = planErrorWords(purchase.errorId, R.string.compute_pay_in_browser))
     Sdk.SidecarComputePurchaseStorePending -> PlanSays(why = R.string.compute_pay_waiting_store)
     // PlanStatus names what was paid for

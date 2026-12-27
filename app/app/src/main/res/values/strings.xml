@@ -2297,6 +2297,7 @@
     <string name="compute_billing_none">No card has paid for anything yet, so there are no invoices.</string>
     <string name="compute_billing_open">Invoices, card and plans</string>
     <string name="compute_breakdown_empty">Nothing to show.</string>
+    <string name="compute_buy_sign_in">To buy, sign in to your account again. No agent on this device can buy for you.</string>
     <string name="compute_by_agent">By agent</string>
     <string name="compute_by_agent_month">Agents show their last 30 days only.</string>
     <string name="compute_by_agent_week">Agents show their last 7 days only.</string>
@@ -2403,6 +2404,7 @@
     <string name="compute_paygo_opened">Finish on Stripe’s page. This updates when you come back.</string>
     <string name="compute_paygo_page_failed">Stripe’s page didn’t open. Nothing was changed.</string>
     <string name="compute_paygo_pay">Pay the invoice</string>
+    <string name="compute_paygo_sign_in">To change this, sign in to your account again. No agent on this device can change it for you.</string>
     <string name="compute_paygo_state">Adding %1$s as you use it · %2$s of %3$s this month</string>
     <string name="compute_per_month">%1$s a month</string>
     <string name="compute_plan_change_there">Your plan is billed somewhere else, so change it there.</string>

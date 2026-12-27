@@ -105,6 +105,8 @@ internal data class PlanButton(
     val storePrice: String = "",
     val chargesNow: Boolean = false,
     val signInFirst: Boolean = false,
+    // a press asks for the account's own sign-in: no device's token buys for this network
+    val accountSignInFirst: Boolean = false,
 ) {
     val ready: Boolean get() = state == Sdk.SidecarComputeButtonReady
     val busy: Boolean get() = state == Sdk.SidecarComputeButtonBusy
@@ -283,7 +285,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     storageGbMonthNanoUsd = snapshot.storageGbMonthNanoUsd,
     searchNanoUsd = snapshot.searchNanoUsd,
     button = snapshot.button.let {
-        PlanButton(it.act, it.state, it.reason, it.offerId, it.nanoUsd, it.storePrice, it.chargesNow, it.signInFirst)
+        PlanButton(it.act, it.state, it.reason, it.offerId, it.nanoUsd, it.storePrice, it.chargesNow, it.signInFirst, it.accountSignInFirst)
     },
     purchase = snapshot.purchase.let {
         PlanPurchase(
@@ -338,6 +340,7 @@ private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(
     webId = paygo.webId,
     reasonId = paygo.reasonId,
     setupRefusedId = paygo.setupRefusedId,
+    accountSignInFirst = paygo.accountSignInFirst,
     canOpenBilling = paygo.canOpenBilling,
     pageState = paygo.pageState,
     pageErrorId = paygo.pageErrorId,

@@ -57,6 +57,14 @@ class PlanWordsTest {
         assertEquals(R.string.compute_service_enclaves, enclaveOfferWords("mini", indexer = false))
     }
 
+    /** No money moved: what is said is why the sign-in is asked for, and once more where the last one is no longer taken. */
+    @Test
+    fun theAccountsSignInIsAskedForInItsOwnWords() {
+        val asks = PlanPurchase(Sdk.SidecarComputePurchaseAccountSignIn, Sdk.SidecarComputeMoneyNo)
+        assertEquals(PlanSays(R.string.compute_buy_sign_in), planSays(asks))
+        assertEquals(PlanSays(R.string.compute_buy_sign_in, R.string.api_error_sign_in_again), planSays(asks.copy(errorId = Sdk.SidecarComputeErrorSignInAgain)))
+    }
+
     /** After a charge nothing says that it failed to be read, or that nothing was charged. */
     @Test
     fun aChargeIsSaidFirst() {
