@@ -149,7 +149,7 @@ internal fun StorageJoinFirstSheet(opens: Boolean, viewModel: StorageJoinFirstVi
 internal fun JoinSheetFoot(ui: StorageJoinUi, actions: StorageJoinActions, read: Boolean, onNotNow: () -> Unit) {
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.s)) {
         if (ui.hasButtons) JoinButtons(ui, actions, read)
-        if (ui.stateId != Sdk.SidecarStorageJoinAsk && ui.stateId != Sdk.SidecarStorageJoinDone) {
+        if (ui.stateId != Sdk.SidecarStorageJoinAsk && !ui.isDone) {
             KitButton(KitAction(stringResource(R.string.not_now), onClick = onNotNow), KitWeight.Text, fill = true)
         }
     }
@@ -158,13 +158,15 @@ internal fun JoinSheetFoot(ui: StorageJoinUi, actions: StorageJoinActions, read:
 // there is nothing to bring in, or the person has read the end
 private val StorageJoinUi.isOver get() = read.shown.body == KitBody.Content && stateId.isEmpty()
 
+private val StorageJoinUi.isDone get() = stateId == Sdk.SidecarStorageJoinDone || stateId == Sdk.SidecarStorageJoinDoneSome
+
 private val StorageJoinUi.asks get() = stateId == Sdk.SidecarStorageJoinCompare || stateId == Sdk.SidecarStorageJoinAsk
 
 /** All that the person says yes to: with other words it is another question. */
 private val StorageJoinUi.asked get() = listOf(stateId, holderKindId, holderName, numberText, parts, names, readers, stays).joinToString("\n")
 
 private val StorageJoinUi.hasButtons
-    get() = asks || stateId == Sdk.SidecarStorageJoinDone || stateId == Sdk.SidecarStorageJoinDeclined
+    get() = asks || isDone || stateId == Sdk.SidecarStorageJoinDeclined
 
 /** What a state says, what comes along and what stays: the same on the page and on the sheet. */
 @Composable
@@ -186,7 +188,7 @@ internal fun JoinContent(ui: StorageJoinUi, actions: StorageJoinActions) {
         }
         if (ui.asks) KitNote(stringResource(R.string.storage_join_both_stay))
         if (ui.names.isNotEmpty()) {
-            val named = ui.stateId == Sdk.SidecarStorageJoinBringing || ui.stateId == Sdk.SidecarStorageJoinDone
+            val named = ui.stateId == Sdk.SidecarStorageJoinBringing || ui.isDone
             val line = if (named) R.string.storage_join_name_is else R.string.storage_join_name_will
             KitGroup { for (name in ui.names) KitRow(stringResource(line, pageName(name.name), pageName(name.asName)), titleLines = JOIN_LINES) }
         }
@@ -222,7 +224,8 @@ private fun JoinLine(ui: StorageJoinUi) {
             if (ui.numberText.isNotEmpty()) KitCode(ui.numberText)
         }
         Sdk.SidecarStorageJoinBringing -> StorageBringingLines(ui.bringing, stringResource(R.string.storage_join_bringing), ui.holderName)
-        Sdk.SidecarStorageJoinDone -> Line(stringResource(if (ui.stays.isEmpty()) R.string.storage_join_done else R.string.storage_join_done_some))
+        Sdk.SidecarStorageJoinDone -> Line(stringResource(R.string.storage_join_done))
+        Sdk.SidecarStorageJoinDoneSome -> Line(stringResource(R.string.storage_join_done_some))
         Sdk.SidecarStorageJoinDeclined -> Line(stringResource(R.string.storage_join_declined))
     }
 }
@@ -291,7 +294,7 @@ private fun JoinButtons(ui: StorageJoinUi, actions: StorageJoinActions, read: Bo
             fill = true,
             busy = ui.actId == Sdk.SidecarStorageJoinActAskAgain,
         )
-        Sdk.SidecarStorageJoinDone -> KitButton(
+        Sdk.SidecarStorageJoinDone, Sdk.SidecarStorageJoinDoneSome -> KitButton(
             KitAction(stringResource(R.string.done), enabled = ui.actId.isEmpty(), onClick = actions::done),
             KitWeight.Primary,
             fill = true,

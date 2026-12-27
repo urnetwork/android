@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Bộ nhớ lưu trữ %1$s / %2$s</string>
     <string name="bot_deadline_tried">Đã thử, không giữ</string>
     <string name="bot_feed_title">Phiên đang hoạt động</string>
-    <string name="bot_file_cant_edit">Chưa thể chỉnh sửa tại đây</string>
     <string name="bot_file_changed">Thay đổi %1$s</string>
     <string name="bot_file_changed_by">%2$s thay đổi %1$s</string>
     <string name="bot_file_changed_by_on">%2$s thay đổi %1$s trên %3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">Ứng dụng này không kèm trình biên dịch Go. Bạn có thể dựng tệp này trong URnetwork trên một thiết bị khác của mình.</string>
     <string name="go_app_changed">Đã thay đổi</string>
     <string name="go_app_changes">Những gì đã thay đổi trong mã nguồn</string>
+    <string name="go_app_compiler">Trình biên dịch Go</string>
+    <string name="go_app_compiler_busy">Một ứng dụng Go đang được dựng. Hãy thử lại sau đó.</string>
     <string name="go_app_compiling">Đang biên dịch</string>
     <string name="go_app_data_here">Dữ liệu được lưu trên thiết bị này. Khi ứng dụng này đóng, những gì được lưu sẽ chờ, và chỉ có thể đọc những gì được giữ trên %1$s.</string>
     <string name="go_app_did">Những gì ứng dụng đã làm</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">Lần dựng gần nhất</string>
     <string name="go_app_last_seen">Tính đến %1$s</string>
     <string name="go_app_log">Nhật ký</string>
-    <string name="go_app_log_elsewhere">Nhật ký nằm trên %1$s, và ứng dụng này chưa thể đọc từ đây.</string>
     <string name="go_app_log_empty">Ứng dụng chưa in ra gì.</string>
     <string name="go_app_log_failed">Không thể đọc nhật ký.</string>
     <string name="go_app_log_none_found">Không có dòng nào khớp với “%1$s”.</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">Người lạ có thể truy cập, nên mọi thứ được gửi hoặc chi tiêu đều chờ bạn.</string>
     <string name="go_app_tools">Đang tải xuống công cụ dựng</string>
     <string name="go_app_tools_first">Lần dựng đầu tiên ở đây tải xuống công cụ dựng một lần: %1$s.</string>
+    <string name="go_app_tools_title">Tải xuống công cụ dựng?</string>
     <string name="go_app_uncertain">Có thể đã thực hiện</string>
     <string name="go_app_until">Đến %1$s</string>
     <string name="go_app_withdraw_body">%1$s sẽ hỏi lại vào lần tới khi cần.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">Mọi quản trị viên và thiết bị của bạn đều thấy những gì được chia sẻ. %1$s thấy tên mạng của bạn. Không có gì của bạn được chia sẻ.</string>
     <string name="netshare_blocked_device">Thiết bị này chỉ hiển thị các mục chia sẻ. Hãy dùng thiết bị khác.</string>
     <string name="netshare_blocked_not_admin">Chỉ quản trị viên mới có thể chia sẻ với mạng khác.</string>
-    <string name="netshare_blocked_own_storage">Để chia sẻ với mạng khác, hiện tại bộ nhớ lưu trữ của bạn cần nằm ở chỗ chúng tôi.</string>
     <string name="netshare_blocked_plan">Gói của bạn không bao gồm việc chia sẻ với mạng khác.</string>
     <string name="netshare_check_line">Trước tiên, hãy so sánh với người kia. Nếu khác nhau, đừng bật.</string>
     <string name="netshare_check_number">Số kiểm tra</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">Mạng kia hiện không thể chia sẻ</string>
     <string name="netshare_reason_own_plan">Gói của bạn hiện không bao gồm mục này</string>
     <string name="netshare_reason_own_standing">Mạng của bạn hiện không thể chia sẻ</string>
-    <string name="netshare_reason_own_storage">Hiện tại, việc này cần bộ nhớ lưu trữ của bạn nằm ở chỗ chúng tôi</string>
     <string name="netshare_reason_renewal">Hãy mở Sidecar trên %1$s</string>
     <string name="netshare_reason_targets_gone">Mục đã chia sẻ không còn nữa</string>
     <string name="netshare_reason_time">Đã hết thời hạn</string>

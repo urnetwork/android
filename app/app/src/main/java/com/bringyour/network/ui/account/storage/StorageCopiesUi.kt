@@ -23,12 +23,30 @@ internal data class StorageCopiesUi(
     val takeOverId: String = "",
     val takeOverName: String = "",
     val takingOver: StorageBringing = StorageBringing(),
+    // the question whether a copy takes the holder's place, null while none is asked
+    val question: StorageTakeOverQuestion? = null,
     // the Sdk.SidecarStorageCopyAction* that is under way, and its row
     val actId: String = "",
     val actKey: String = "",
     // an Sdk.SidecarStorageNotice*, with the core's words
     val noticeId: String = "",
     val noticeText: String = "",
+)
+
+/** What is lost where a copy takes the holder's place. [version] is what the person's yes names. */
+@Immutable
+internal data class StorageTakeOverQuestion(
+    val version: Long,
+    val deviceName: String,
+    val oldName: String,
+    // the copy is as of then, 0 for one that never came to its end
+    val currentAtMillis: Long = 0,
+    // false while the holder's list and the copy's are being compared
+    val missingKnown: Boolean = false,
+    val missingCount: Long = 0,
+    val missingNames: List<String> = emptyList(),
+    val moreCount: Long = 0,
+    val canConfirm: Boolean = false,
 )
 
 /** One device and its copy. [groupId] is an Sdk.SidecarStorageCopyGroup*, [stateId] an Sdk.SidecarStorageCopy*. */
@@ -43,7 +61,7 @@ internal data class StorageCopyRow(
     val totalByteCount: Long = 0,
     // repositories that the device may not read, and so doesn't hold
     val unreadCount: Long = 0,
-    // everything until then is in the copy, 0 before its first pass
+    // what the copy holds is as of then, 0 before its first pass
     val currentAtMillis: Long = 0,
     // an Sdk.SidecarStorageCopyAction*
     val actionId: String = "",
@@ -74,6 +92,12 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             takeOverId = snapshot.takeOverId,
             takeOverName = snapshot.takeOverName,
             takingOver = StorageBringing(snapshot.doneByteCount, snapshot.totalByteCount, snapshot.waitsId),
+            question = snapshot.takeOverQuestion?.let { asks ->
+                StorageTakeOverQuestion(
+                    asks.questionVersion, asks.deviceName, asks.oldName, asks.currentAtMillis, asks.missingKnown, asks.missingCount,
+                    sdkValues(asks.missingNames.len(), asks.missingNames::get) { it }, asks.moreCount, asks.canConfirm,
+                )
+            },
             actId = snapshot.actId,
             actKey = snapshot.actKey,
             noticeId = snapshot.noticeId,

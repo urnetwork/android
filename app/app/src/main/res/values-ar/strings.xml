@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">التخزين %1$s / %2$s</string>
     <string name="bot_deadline_tried">جُرّب ولم يُعتمد</string>
     <string name="bot_feed_title">الجلسات النشطة</string>
-    <string name="bot_file_cant_edit">لا يمكن تعديله هنا بعد</string>
     <string name="bot_file_changed">تغيّر %1$s</string>
     <string name="bot_file_changed_by">تغيّر %1$s بواسطة %2$s</string>
     <string name="bot_file_changed_by_on">تغيّر %1$s بواسطة %2$s على %3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">جاء هذا التطبيق بلا مترجم Go. يمكنك بناء هذا في URnetwork على جهاز آخر من أجهزتك.</string>
     <string name="go_app_changed">تغيّر</string>
     <string name="go_app_changes">ما تغيّر في المصدر</string>
+    <string name="go_app_compiler">مترجم Go</string>
+    <string name="go_app_compiler_busy">يجري الآن بناء تطبيق Go. حاول مرة أخرى بعد ذلك.</string>
     <string name="go_app_compiling">جارٍ الترجمة البرمجية</string>
     <string name="go_app_data_here">بياناته مخزّنة على هذا الجهاز. ما دام هذا التطبيق مغلقًا، ينتظر ما يحفظه، ولا يمكنه قراءة إلا ما حُفظ على %1$s.</string>
     <string name="go_app_did">ما فعله</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">آخر بناء</string>
     <string name="go_app_last_seen">الحالة حتى %1$s</string>
     <string name="go_app_log">السجل</string>
-    <string name="go_app_log_elsewhere">سجله على %1$s، ولا يمكن لهذا التطبيق قراءته من هنا بعد.</string>
     <string name="go_app_log_empty">لم يُخرج شيئًا بعد.</string>
     <string name="go_app_log_failed">تعذّرت قراءة السجل.</string>
     <string name="go_app_log_none_found">لا توجد أسطر تطابق “%1$s”.</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">يمكن للغرباء الوصول إليه، لذلك ينتظرك كل ما يرسله أو ينفقه.</string>
     <string name="go_app_tools">جارٍ تنزيل أدوات البناء</string>
     <string name="go_app_tools_first">يُنزّل البناء الأول هنا أدوات البناء مرة واحدة: %1$s.</string>
+    <string name="go_app_tools_title">هل تريد تنزيل أدوات البناء؟</string>
     <string name="go_app_uncertain">ربما تم ذلك</string>
     <string name="go_app_until">حتى %1$s</string>
     <string name="go_app_withdraw_body">سيسأل %1$s مجددًا في المرة القادمة التي يحتاج فيها إلى هذا.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">يرى جميع مشرفيك وأجهزتك هذه المشاركة. ترى %1$s اسم شبكتك. لا يُشارَك أي شيء يخصك.</string>
     <string name="netshare_blocked_device">يعرض هذا الجهاز المشاركات فقط. استخدم جهازًا آخر.</string>
     <string name="netshare_blocked_not_admin">لا يمكن المشاركة مع الشبكات الأخرى إلا لمشرف.</string>
-    <string name="netshare_blocked_own_storage">تتطلب المشاركة مع شبكة أخرى أن يكون تخزينك لدينا في الوقت الحالي.</string>
     <string name="netshare_blocked_plan">لا تتضمن خطتك المشاركة مع الشبكات الأخرى.</string>
     <string name="netshare_check_line">قارنه مع الشخص الآخر أولًا. إذا كان مختلفًا، فلا تشغّل المشاركة.</string>
     <string name="netshare_check_number">رقم التحقق</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">لا يمكن للشبكة الأخرى المشاركة الآن</string>
     <string name="netshare_reason_own_plan">لم تعد خطتك تتضمنها</string>
     <string name="netshare_reason_own_standing">لا يمكن لشبكتك المشاركة الآن</string>
-    <string name="netshare_reason_own_storage">يتطلب أن يكون تخزينك لدينا في الوقت الحالي</string>
     <string name="netshare_reason_renewal">افتح Sidecar على %1$s</string>
     <string name="netshare_reason_targets_gone">لم يعد ما تمت مشاركته موجودًا</string>
     <string name="netshare_reason_time">انتهت مدتها</string>

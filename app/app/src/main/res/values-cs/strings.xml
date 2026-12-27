@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Úložiště %1$s / %2$s</string>
     <string name="bot_deadline_tried">Vyzkoušeno, neponecháno</string>
     <string name="bot_feed_title">Aktivní relace</string>
-    <string name="bot_file_cant_edit">Zatím nelze upravit zde</string>
     <string name="bot_file_changed">Změněno %1$s</string>
     <string name="bot_file_changed_by">Změněno %1$s, autor: %2$s</string>
     <string name="bot_file_changed_by_on">Změněno %1$s, autor: %2$s, zařízení: %3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">Tato aplikace neobsahuje kompilátor Go. Sestavit to můžete v URnetwork na jiném svém zařízení.</string>
     <string name="go_app_changed">Změněno</string>
     <string name="go_app_changes">Co se změnilo ve zdrojovém kódu</string>
+    <string name="go_app_compiler">Kompilátor Go</string>
+    <string name="go_app_compiler_busy">Právě se sestavuje aplikace Go. Zkuste to potom znovu.</string>
     <string name="go_app_compiling">Kompiluje se</string>
     <string name="go_app_data_here">Její data jsou uložená na tomto zařízení. Dokud je tato aplikace zavřená, to, co ukládá, čeká a číst může jen to, co zůstalo na %1$s.</string>
     <string name="go_app_did">Co udělala</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">Poslední sestavení</string>
     <string name="go_app_last_seen">Stav: %1$s</string>
     <string name="go_app_log">Protokol</string>
-    <string name="go_app_log_elsewhere">Protokol je na zařízení %1$s a tato aplikace ho odsud zatím nemůže číst.</string>
     <string name="go_app_log_empty">Zatím nic nevypsala.</string>
     <string name="go_app_log_failed">Protokol se nepodařilo načíst.</string>
     <string name="go_app_log_none_found">Hledání „%1$s“ neodpovídá žádný řádek.</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">Dostanou se k ní i cizí lidé, takže to, co odešle nebo utratí, čeká na vás.</string>
     <string name="go_app_tools">Stahují se nástroje pro sestavení</string>
     <string name="go_app_tools_first">První sestavení tady jednorázově stáhne nástroje: %1$s.</string>
+    <string name="go_app_tools_title">Stáhnout nástroje pro sestavení?</string>
     <string name="go_app_uncertain">Možná provedeno</string>
     <string name="go_app_until">Do %1$s</string>
     <string name="go_app_withdraw_body">%1$s se zeptá znovu, až to bude potřeba.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">Sdílení uvidí všichni vaši správci a všechna vaše zařízení. %1$s uvidí název vaší sítě. Nic vašeho se nesdílí.</string>
     <string name="netshare_blocked_device">Toto zařízení sdílení jen zobrazuje. Použijte jiné zařízení.</string>
     <string name="netshare_blocked_not_admin">S jinými sítěmi může sdílet jen správce.</string>
-    <string name="netshare_blocked_own_storage">Sdílení s jinou sítí zatím vyžaduje, abyste měli úložiště u nás.</string>
     <string name="netshare_blocked_plan">Váš tarif nezahrnuje sdílení s jinými sítěmi.</string>
     <string name="netshare_check_line">Nejprve ho porovnejte s druhou osobou. Pokud se liší, sdílení nezapínejte.</string>
     <string name="netshare_check_number">Kontrolní číslo</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">Druhá síť teď nemůže sdílet</string>
     <string name="netshare_reason_own_plan">Váš tarif to už nezahrnuje</string>
     <string name="netshare_reason_own_standing">Vaše síť teď nemůže sdílet</string>
-    <string name="netshare_reason_own_storage">Zatím vyžaduje úložiště u nás</string>
     <string name="netshare_reason_renewal">Otevřete Sidecar na %1$s</string>
     <string name="netshare_reason_targets_gone">To, co se sdílelo, už neexistuje</string>
     <string name="netshare_reason_time">Jeho čas vypršel</string>

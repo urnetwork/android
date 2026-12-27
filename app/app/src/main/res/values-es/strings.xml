@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Almacenamiento %1$s / %2$s</string>
     <string name="bot_deadline_tried">Probado y descartado</string>
     <string name="bot_feed_title">Sesiones activas</string>
-    <string name="bot_file_cant_edit">Aún no se puede editar aquí</string>
     <string name="bot_file_changed">Modificado %1$s</string>
     <string name="bot_file_changed_by">Modificado %1$s por %2$s</string>
     <string name="bot_file_changed_by_on">Modificado %1$s por %2$s en %3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">Esta app no incluye el compilador de Go. Puedes compilar esto en URnetwork en otro de tus dispositivos.</string>
     <string name="go_app_changed">Cambiado</string>
     <string name="go_app_changes">Qué cambió en el código fuente</string>
+    <string name="go_app_compiler">Compilador de Go</string>
+    <string name="go_app_compiler_busy">Se está compilando una app de Go. Inténtalo de nuevo después.</string>
     <string name="go_app_compiling">Compilando el código</string>
     <string name="go_app_data_here">Sus datos están guardados en este dispositivo. Mientras esta app esté cerrada, lo que guarda espera, y solo puede leer lo que se conservó en %1$s.</string>
     <string name="go_app_did">Qué hizo</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">Última compilación</string>
     <string name="go_app_last_seen">Datos de %1$s</string>
     <string name="go_app_log">Registro</string>
-    <string name="go_app_log_elsewhere">Su registro está en %1$s, y esta app todavía no puede leerlo desde aquí.</string>
     <string name="go_app_log_empty">Todavía no ha escrito nada.</string>
     <string name="go_app_log_failed">No se pudo leer el registro.</string>
     <string name="go_app_log_none_found">Ninguna línea coincide con «%1$s».</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">Cualquier desconocido puede llegar a ella, así que lo que envíe o gaste te espera a ti.</string>
     <string name="go_app_tools">Descargando las herramientas de compilación</string>
     <string name="go_app_tools_first">La primera compilación aquí descarga las herramientas una sola vez: %1$s.</string>
+    <string name="go_app_tools_title">¿Descargar las herramientas de compilación?</string>
     <string name="go_app_uncertain">Quizá hecho</string>
     <string name="go_app_until">Hasta %1$s</string>
     <string name="go_app_withdraw_body">%1$s volverá a preguntar la próxima vez que lo necesite.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">Todos tus administradores y dispositivos ven lo compartido. %1$s ve el nombre de tu red. No se comparte nada tuyo.</string>
     <string name="netshare_blocked_device">Este dispositivo solo muestra lo compartido. Usa otro dispositivo.</string>
     <string name="netshare_blocked_not_admin">Solo un administrador puede compartir con otras redes.</string>
-    <string name="netshare_blocked_own_storage">Por ahora, para compartir con otra red tu almacenamiento tiene que estar con nosotros.</string>
     <string name="netshare_blocked_plan">Tu plan no incluye compartir con otras redes.</string>
     <string name="netshare_check_line">Compáralo primero con la otra persona. Si es distinto, no lo actives.</string>
     <string name="netshare_check_number">Número de comprobación</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">La otra red no puede compartir ahora mismo</string>
     <string name="netshare_reason_own_plan">Tu plan ya no lo incluye</string>
     <string name="netshare_reason_own_standing">Tu red no puede compartir ahora mismo</string>
-    <string name="netshare_reason_own_storage">Por ahora necesita que tu almacenamiento esté con nosotros</string>
     <string name="netshare_reason_renewal">Abre Sidecar en %1$s</string>
     <string name="netshare_reason_targets_gone">Lo que se compartía ya no está</string>
     <string name="netshare_reason_time">Se ha acabado su tiempo</string>

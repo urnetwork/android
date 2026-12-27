@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">存储空间 %1$s / %2$s</string>
     <string name="bot_deadline_tried">已尝试，未保留</string>
     <string name="bot_feed_title">活跃的会话</string>
-    <string name="bot_file_cant_edit">暂时无法在此编辑</string>
     <string name="bot_file_changed">%1$s更改</string>
     <string name="bot_file_changed_by">%2$s 更改于 %1$s</string>
     <string name="bot_file_changed_by_on">%2$s 更改于 %1$s，设备：%3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">此应用不包含 Go 编译器。你可以在自己的其他设备上用 URnetwork 构建。</string>
     <string name="go_app_changed">已更改</string>
     <string name="go_app_changes">源代码中的更改</string>
+    <string name="go_app_compiler">Go 编译器</string>
+    <string name="go_app_compiler_busy">正在构建一个 Go 应用。请在完成后重试。</string>
     <string name="go_app_compiling">正在编译</string>
     <string name="go_app_data_here">它的数据存储在此设备上。此应用关闭期间，它保存的内容会等待，并且只能读取保留在 %1$s 上的内容。</string>
     <string name="go_app_did">它做了什么</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">上次构建</string>
     <string name="go_app_last_seen">截至 %1$s</string>
     <string name="go_app_log">日志</string>
-    <string name="go_app_log_elsewhere">它的日志在 %1$s 上，此应用目前还无法从这里读取。</string>
     <string name="go_app_log_empty">它还没有输出任何内容。</string>
     <string name="go_app_log_failed">无法读取日志。</string>
     <string name="go_app_log_none_found">没有与“%1$s”匹配的行。</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">陌生人可以访问它，因此它发送或花费的一切都会等待你处理。</string>
     <string name="go_app_tools">正在下载构建工具</string>
     <string name="go_app_tools_first">首次在这里构建时会下载一次构建工具：%1$s。</string>
+    <string name="go_app_tools_title">要下载构建工具吗？</string>
     <string name="go_app_uncertain">可能已执行</string>
     <string name="go_app_until">到 %1$s 为止</string>
     <string name="go_app_withdraw_body">%1$s 下次需要时会再次询问。</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">你的所有管理员和设备都会看到共享内容。%1$s 会看到你的网络名称。你的任何内容都不会被共享。</string>
     <string name="netshare_blocked_device">此设备只显示共享内容。请使用其他设备。</string>
     <string name="netshare_blocked_not_admin">只有管理员可以与其他网络共享。</string>
-    <string name="netshare_blocked_own_storage">要与另一个网络共享，目前需要将你的存储放在我们这里。</string>
     <string name="netshare_blocked_plan">你的套餐不包含与其他网络共享。</string>
     <string name="netshare_check_line">请先与对方核对。如果不一致，请勿开启。</string>
     <string name="netshare_check_number">校验号码</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">对方网络目前无法共享</string>
     <string name="netshare_reason_own_plan">你的套餐目前不包含此功能</string>
     <string name="netshare_reason_own_standing">你的网络目前无法共享</string>
-    <string name="netshare_reason_own_storage">目前需要将你的存储放在我们这里</string>
     <string name="netshare_reason_renewal">请在 %1$s 上打开 Sidecar</string>
     <string name="netshare_reason_targets_gone">共享的内容已不存在</string>
     <string name="netshare_reason_time">期限已到</string>

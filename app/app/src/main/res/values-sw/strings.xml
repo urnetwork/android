@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Hifadhi %1$s / %2$s</string>
     <string name="bot_deadline_tried">Imejaribiwa, haikuhifadhiwa</string>
     <string name="bot_feed_title">Vipindi vilivyo hai</string>
-    <string name="bot_file_cant_edit">Bado haiwezi kuhaririwa hapa</string>
     <string name="bot_file_changed">Ilibadilishwa %1$s</string>
     <string name="bot_file_changed_by">Ilibadilishwa %1$s na %2$s</string>
     <string name="bot_file_changed_by_on">Ilibadilishwa %1$s na %2$s kwenye %3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">Programu hii haina kikusanyaji cha Go. Unaweza kujenga hii katika URnetwork kwenye kifaa chako kingine.</string>
     <string name="go_app_changed">Imebadilika</string>
     <string name="go_app_changes">Kilichobadilika kwenye msimbo wa chanzo</string>
+    <string name="go_app_compiler">Kikusanyaji cha Go</string>
+    <string name="go_app_compiler_busy">Programu ya Go inajengwa sasa. Jaribu tena baada ya hapo.</string>
     <string name="go_app_compiling">Inakusanya msimbo</string>
     <string name="go_app_data_here">Data yake imehifadhiwa kwenye kifaa hiki. Programu hii ikiwa imefungwa, inachohifadhi husubiri, na inaweza kusoma tu kilichowekwa kwenye %1$s.</string>
     <string name="go_app_did">Ilichofanya</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">Ujenzi wa mwisho</string>
     <string name="go_app_last_seen">Hali kufikia %1$s</string>
     <string name="go_app_log">Kumbukumbu</string>
-    <string name="go_app_log_elsewhere">Kumbukumbu yake iko kwenye %1$s, na programu hii bado haiwezi kuisoma kutoka hapa.</string>
     <string name="go_app_log_empty">Bado haijachapisha chochote.</string>
     <string name="go_app_log_failed">Kumbukumbu haikuweza kusomwa.</string>
     <string name="go_app_log_none_found">Hakuna mstari unaolingana na “%1$s”.</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">Watu usiowajua wanaweza kuifikia, kwa hiyo inachotuma au kutumia kinakusubiri.</string>
     <string name="go_app_tools">Inapakua zana za kujenga</string>
     <string name="go_app_tools_first">Ujenzi wa kwanza hapa hupakua zana za kujenga mara moja: %1$s.</string>
+    <string name="go_app_tools_title">Upakue zana za kujenga?</string>
     <string name="go_app_uncertain">Huenda imefanywa</string>
     <string name="go_app_until">Hadi %1$s</string>
     <string name="go_app_withdraw_body">%1$s itauliza tena itakapohitaji hii.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">Kila msimamizi na kifaa chako kitaona kinachoshirikiwa. %1$s itaona jina la mtandao wako. Hakuna chako kinachoshirikiwa.</string>
     <string name="netshare_blocked_device">Kifaa hiki kinaonyesha tu vinavyoshirikiwa. Tumia kifaa kingine.</string>
     <string name="netshare_blocked_not_admin">Msimamizi pekee ndiye anayeweza kushiriki na mitandao mingine.</string>
-    <string name="netshare_blocked_own_storage">Ili kushiriki na mtandao mwingine, hifadhi yako inahitaji kuwa kwetu kwa sasa.</string>
     <string name="netshare_blocked_plan">Mpango wako haujumuishi kushiriki na mitandao mingine.</string>
     <string name="netshare_check_line">Ilinganishe na mtu mwingine kwanza. Ikiwa ni tofauti, usiwashe.</string>
     <string name="netshare_check_number">Nambari ya ukaguzi</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">Mtandao mwingine hauwezi kushiriki kwa sasa</string>
     <string name="netshare_reason_own_plan">Mpango wako haujumuishi hili kwa sasa</string>
     <string name="netshare_reason_own_standing">Mtandao wako hauwezi kushiriki kwa sasa</string>
-    <string name="netshare_reason_own_storage">Hili linahitaji hifadhi yako iwe kwetu kwa sasa</string>
     <string name="netshare_reason_renewal">Fungua Sidecar kwenye %1$s</string>
     <string name="netshare_reason_targets_gone">Kilichoshirikiwa hakipo tena</string>
     <string name="netshare_reason_time">Muda wake umeisha</string>

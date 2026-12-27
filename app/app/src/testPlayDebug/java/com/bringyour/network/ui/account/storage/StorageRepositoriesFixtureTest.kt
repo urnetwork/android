@@ -116,7 +116,7 @@ class StorageRepositoriesFixtureTest {
 
     @Test
     fun whereItsOwnFilesStandAndWhyItsStorageIsNotOpenAreSaid() {
-        val join = listOf(R.string.storage_join_looking, R.string.storage_join_bringing, R.string.storage_join_declined, R.string.storage_join_done)
+        val join = listOf(R.string.storage_join_looking, R.string.storage_join_bringing, R.string.storage_join_declined, R.string.storage_join_done, R.string.storage_join_done_some)
         val notOpen = listOf(
             R.string.storage_not_open_unsupported, R.string.storage_not_open_held, R.string.storage_not_open_disk_full,
             R.string.storage_not_open_unreachable, R.string.storage_not_open_failed,
@@ -127,13 +127,13 @@ class StorageRepositoriesFixtureTest {
         }
         page()
         said(null, join + notOpen + R.string.storage_join_title)
-        // each has the row. One that is done may have left something here, which its page says: the row doesn't call it everything
+        // each has the row, and the sdk says which one brought everything
         val joinIds = listOf(
-            Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinBringing, Sdk.SidecarStorageJoinDeclined, Sdk.SidecarStorageJoinDone, "later",
+            Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinBringing, Sdk.SidecarStorageJoinDeclined, Sdk.SidecarStorageJoinDone, Sdk.SidecarStorageJoinDoneSome, "later",
         )
         joinIds.forEachIndexed { index, id ->
             compose.runOnIdle { joinStateId = id }
-            said(join.getOrNull(index).takeIf { id != Sdk.SidecarStorageJoinDone }, join)
+            said(join.getOrNull(index), join)
             said(R.string.storage_join_title, listOf(R.string.storage_join_title))
         }
         // the ones that wait for the person or for the storage name what holds it

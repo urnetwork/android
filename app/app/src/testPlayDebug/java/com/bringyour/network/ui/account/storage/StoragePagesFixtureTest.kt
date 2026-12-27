@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -130,7 +131,7 @@ class StoragePagesFixtureTest {
 
         change {
             asked.clear()
-            ui = compare.copy(stateId = Sdk.SidecarStorageJoinDone, stays = listOf(StorageStayed("payroll", Sdk.SidecarStorageStaysOtherMember)))
+            ui = compare.copy(stateId = Sdk.SidecarStorageJoinDoneSome, stays = listOf(StorageStayed("payroll", Sdk.SidecarStorageStaysOtherMember)))
         }
         has(words(R.string.storage_join_done_some))
         has(words(R.string.storage_stays_other_member))
@@ -249,7 +250,9 @@ class StoragePagesFixtureTest {
     private val copiesActions = object : StorageCopiesActions {
         override fun add(key: String) = say("add $key")
         override fun remove(key: String) = say("remove $key")
-        override fun takeOver(key: String) = say("take over $key")
+        override fun askTakeOver(key: String) = say("ask take over $key")
+        override fun confirmTakeOver(questionVersion: Long) = say("take over $questionVersion")
+        override fun cancelTakeOver() = say("cancel take over")
     }
 
     private val copies = StorageCopiesUi(
@@ -275,13 +278,7 @@ class StoragePagesFixtureTest {
         assertAsked("add c")
 
         button(R.string.storage_copy_take_over).performClick()
-        has(words(R.string.storage_copy_take_over_title, "desk"))
-        has("can’t be used for storage again")
-        button(R.string.cancel).performClick()
-        assertAsked("add c")
-        button(R.string.storage_copy_take_over).performClick()
-        compose.onAllNodesWithText(words(R.string.storage_copy_take_over)).let { it[it.fetchSemanticsNodes().lastIndex] }.performClick()
-        assertAsked("add c", "take over a")
+        assertAsked("add c", "ask take over a")
 
         // beside the way that goes first, removing is in the row's menu
         compose.onNodeWithContentDescription("desk", substring = true).performClick()
@@ -290,13 +287,41 @@ class StoragePagesFixtureTest {
         // the copy ended by itself, and took its question with it
         change { ui = copies.copy(rows = copies.rows.drop(1)) }
         hasNot(words(R.string.storage_copy_remove_title, "desk"))
-        assertAsked("add c", "take over a")
+        assertAsked("add c", "ask take over a")
     }
 
-    /** Until when a copy has everything is all that is said of it. */
+    /** A copy takes over only by the yes to the question that is on the screen, with every name of what it lacks. */
+    @Test
+    fun whatACopyLacksStandsInTheQuestionBeforeTheYes() {
+        var asks by mutableStateOf(StorageTakeOverQuestion(4, "desk", "nas"))
+        draw {
+            Column {
+                TakeOverContent(asks)
+                TakeOverFoot(asks, read = true, busy = false, copiesActions)
+            }
+        }
+        has(words(R.string.storage_copy_take_over_unfinished))
+        has(words(R.string.storage_copy_take_over_checking))
+        button(R.string.storage_copy_take_over).assertIsNotEnabled()
+
+        change {
+            asks = asks.copy(version = 5, currentAtMillis = AT, missingKnown = true, missingCount = 4, missingNames = listOf("ledger", "notes"), moreCount = 2, canConfirm = true)
+        }
+        has("can’t be used for storage again")
+        has(application.resources.getQuantityString(R.plurals.storage_copy_take_over_missing, 4, 4))
+        has("ledger")
+        has("notes")
+        has(application.resources.getQuantityString(R.plurals.storage_copy_take_over_missing_more, 2, 2))
+        hasNot(words(R.string.storage_copy_take_over_checking))
+        button(R.string.storage_copy_take_over).performClick()
+        button(R.string.cancel).performClick()
+        assertAsked("take over 5", "cancel take over")
+    }
+
+    /** Of when a copy is, is all that is said of it. */
     @Test
     fun noCopyIsCalledSafe() {
         draw { StorageCopiesFrame(copies, SidecarHostState.Online, copiesActions) {} }
-        for (word in listOf("safe", "backed up", "backup", "complete")) hasNot(word)
+        for (word in listOf("safe", "backed up", "backup", "complete", "everything")) hasNot(word)
     }
 }

@@ -1,7 +1,9 @@
 package com.bringyour.network.ui.account.storage
 
 import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -18,23 +20,32 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 /** What Full copies asks for. */
@@ -42,7 +53,9 @@ internal interface StorageCopiesActions {
     fun refresh() = Unit
     fun add(key: String) = Unit
     fun remove(key: String) = Unit
-    fun takeOver(key: String) = Unit
+    fun askTakeOver(key: String) = Unit
+    fun confirmTakeOver(questionVersion: Long) = Unit
+    fun cancelTakeOver() = Unit
     fun dismissNotice() = Unit
 }
 
@@ -65,8 +78,16 @@ internal fun StorageCopiesScreen(onBack: () -> Unit, viewModel: StorageCopiesVie
                 page.controller?.remove(key)
             }
 
-            override fun takeOver(key: String) {
-                page.controller?.takeOver(key)
+            override fun askTakeOver(key: String) {
+                page.controller?.askTakeOver(key)
+            }
+
+            override fun confirmTakeOver(questionVersion: Long) {
+                page.controller?.confirmTakeOver(questionVersion)
+            }
+
+            override fun cancelTakeOver() {
+                page.controller?.cancelTakeOver()
             }
 
             override fun dismissNotice() {
@@ -77,16 +98,14 @@ internal fun StorageCopiesScreen(onBack: () -> Unit, viewModel: StorageCopiesVie
     StorageCopiesFrame(page.shown(), host, actions, onBack)
 }
 
-/** What the person is asked before it is done: [actionId] is an Sdk.SidecarStorageCopyAction*. */
-private data class CopyQuestion(val key: String, val actionId: String)
-
 /**
- * The page in its frame, drawn from state alone. A row says until when its copy has everything, and no more: nothing
- * here calls a copy safe or complete.
+ * The page in its frame, drawn from state alone. A row says of when its copy is, and no more: nothing here calls a
+ * copy safe or complete.
  */
 @Composable
 internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, actions: StorageCopiesActions, onBack: () -> Unit) {
-    var question by remember { mutableStateOf<CopyQuestion?>(null) }
+    // the row whose copy is to be removed, once the person was asked
+    var removing by remember { mutableStateOf<String?>(null) }
     // the storage went to URnetwork meanwhile
     if (ui != null && !ui.offered && ui.read.shown.body == KitBody.Content) LaunchedEffect(Unit) { onBack() }
     val read = ui?.read ?: pageReadOf(host)
@@ -117,38 +136,86 @@ internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, ac
                 // the rows come in their groups' order
                 for ((groupId, rows) in ui.rows.groupBy { it.groupId }) {
                     groups[groupId]?.let { title(it, key = "group:$groupId") }
-                    rows(rows, key = { it.key }) { row -> CopyRow(row, ui, actions) { question = CopyQuestion(row.key, it) } }
+                    rows(rows, key = { it.key }) { row -> CopyRow(row, ui, actions) { removing = row.key } }
                 }
             }
         }
     }
+    ui?.question?.let { TakeOverSheet(it, busy = ui.actId == Sdk.SidecarStorageCopyActionTakeOver, actions) }
     // a copy that ended by itself meanwhile takes its question with it
-    val asked = question?.let { asks -> ui?.rows?.firstOrNull { it.key == asks.key && it.may(asks.actionId) } } ?: return
-    val name = pageName(asked.deviceName)
-    if (question?.actionId == Sdk.SidecarStorageCopyActionRemove) {
-        KitConfirm(
-            title = stringResource(R.string.storage_copy_remove_title, name),
-            body = stringResource(R.string.storage_copy_remove_body),
-            confirm = KitAction(stringResource(R.string.storage_copy_remove), danger = true) {
-                question = null
-                actions.remove(asked.key)
-            },
-            onDismiss = { question = null },
-        )
-    } else {
-        KitConfirm(
-            title = stringResource(R.string.storage_copy_take_over_title, name),
-            body = stringResource(R.string.storage_copy_take_over_body, name, pageDate(asked.currentAtMillis, time = true), pageName(ui?.holderName.orEmpty())),
-            confirm = KitAction(stringResource(R.string.storage_copy_take_over), danger = true) {
-                question = null
-                actions.takeOver(asked.key)
-            },
-            onDismiss = { question = null },
-        )
+    val asked = ui?.rows?.firstOrNull { it.key == removing && (it.canRemove || it.actionId == Sdk.SidecarStorageCopyActionRemove) } ?: return
+    KitConfirm(
+        title = stringResource(R.string.storage_copy_remove_title, pageName(asked.deviceName)),
+        body = stringResource(R.string.storage_copy_remove_body),
+        confirm = KitAction(stringResource(R.string.storage_copy_remove), danger = true) {
+            removing = null
+            actions.remove(asked.key)
+        },
+        onDismiss = { removing = null },
+    )
+}
+
+/** What the copy doesn't have is lost with the old device, so all of it is on the screen before the person can say yes. */
+@Composable
+private fun TakeOverSheet(question: StorageTakeOverQuestion, busy: Boolean, actions: StorageCopiesActions) {
+    val words = takeOverWords(question)
+    // another list or time is another question
+    val asked = rememberKitAsked((listOf(question.version.toString()) + words + question.missingNames).joinToString("\n"))
+    KitSheet(
+        title = stringResource(R.string.storage_copy_take_over_title, pageName(question.deviceName)),
+        onDismiss = actions::cancelTakeOver,
+        asked = asked,
+        foot = { TakeOverFoot(question, asked.read, busy, actions) },
+    ) { TakeOverContent(question) }
+}
+
+/** The question's sentences without its names, from the top. */
+@Composable
+private fun takeOverWords(question: StorageTakeOverQuestion): List<String> {
+    val old = pageName(question.oldName)
+    return listOf(
+        stringResource(R.string.storage_copy_take_over_body, pageName(question.deviceName), old),
+        if (0 < question.currentAtMillis) {
+            stringResource(R.string.storage_copy_take_over_time, copyMoment(question.currentAtMillis), old)
+        } else {
+            stringResource(R.string.storage_copy_take_over_unfinished)
+        },
+    )
+}
+
+@Composable
+internal fun TakeOverContent(question: StorageTakeOverQuestion) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+        for (line in takeOverWords(question)) KitText(line, KitType.body, TextPrimary)
+        if (!question.missingKnown) {
+            StorageBringingLines(StorageBringing(), stringResource(R.string.storage_copy_take_over_checking))
+            return@Column
+        }
+        if (question.missingCount <= 0) return@Column
+        KitText(copyCount(R.plurals.storage_copy_take_over_missing, question.missingCount), KitType.body, TextPrimary)
+        KitGroup { for (name in question.missingNames) KitRow(pageName(name), titleLines = KIT_WHOLE) }
+        if (0 < question.moreCount) KitNote(copyCount(R.plurals.storage_copy_take_over_missing_more, question.moreCount))
     }
 }
 
-private fun StorageCopyRow.may(asked: String) = actionId == asked || asked == Sdk.SidecarStorageCopyActionRemove && canRemove
+@Composable
+internal fun TakeOverFoot(question: StorageTakeOverQuestion, read: Boolean, busy: Boolean, actions: StorageCopiesActions) = KitButtonPair(
+    secondary = { KitButton(KitAction(stringResource(R.string.cancel), enabled = !busy, onClick = actions::cancelTakeOver), KitWeight.Secondary, fill = true) },
+    primary = {
+        KitButton(
+            KitAction(stringResource(R.string.storage_copy_take_over), danger = true, enabled = question.canConfirm && read) { actions.confirmTakeOver(question.version) },
+            KitWeight.Primary,
+            fill = true,
+            busy = busy,
+        )
+    },
+)
+
+@Composable
+private fun copyCount(words: Int, count: Long): String {
+    val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    return pluralStringResource(words, shown, shown)
+}
 
 /** What the copies are for, and what is wrong with the device that holds the storage. */
 @Composable
@@ -166,17 +233,16 @@ private fun copiesHead(ui: StorageCopiesUi): List<String> {
 }
 
 @Composable
-private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCopiesActions, onAsk: (String) -> Unit) {
+private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCopiesActions, onRemove: () -> Unit) {
     val waits = ui.actId.isNotEmpty()
     val busy = waits && ui.actKey == row.key
-    val unreadable = row.unreadCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-    val remove = KitAction(stringResource(R.string.storage_copy_remove), danger = true, enabled = !waits) { onAsk(Sdk.SidecarStorageCopyActionRemove) }
+    val remove = KitAction(stringResource(R.string.storage_copy_remove), danger = true, enabled = !waits, onClick = onRemove)
     KitRow(
         title = row.deviceName,
         supporting = kitFacts(
             if (row.thisDevice) stringResource(R.string.manage_devices_this_device) else null,
             copyState(row),
-            if (0 < unreadable) pluralStringResource(R.plurals.storage_copy_unread, unreadable, unreadable) else null,
+            if (0 < row.unreadCount) copyCount(R.plurals.storage_copy_unread, row.unreadCount) else null,
         ),
         end = when {
             busy -> KitEnd.Busy(row.deviceName)
@@ -190,7 +256,7 @@ private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCo
     if (row.actionId == Sdk.SidecarStorageCopyActionTakeOver) {
         Box(Modifier.fillMaxWidth().padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m)) {
             KitButton(
-                KitAction(stringResource(R.string.storage_copy_take_over), danger = true, enabled = !waits) { onAsk(Sdk.SidecarStorageCopyActionTakeOver) },
+                KitAction(stringResource(R.string.storage_copy_take_over), danger = true, enabled = !waits) { actions.askTakeOver(row.key) },
                 KitWeight.Secondary,
             )
         }
@@ -209,7 +275,7 @@ private fun copyState(row: StorageCopyRow): String? = when (row.stateId) {
     else -> null
 }
 
-/** The time where it is today, else the day. */
+/** The time where it is today, else the day with its time. */
 @Composable
 private fun copyMoment(millis: Long): String =
-    if (DateUtils.isToday(millis)) DateUtils.formatDateTime(LocalContext.current, millis, DateUtils.FORMAT_SHOW_TIME) else pageDate(millis)
+    if (DateUtils.isToday(millis)) DateUtils.formatDateTime(LocalContext.current, millis, DateUtils.FORMAT_SHOW_TIME) else pageDate(millis, time = true)

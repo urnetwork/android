@@ -18,6 +18,9 @@ import com.bringyour.network.ui.account.storage.StorageBroughtPart
 import com.bringyour.network.ui.account.storage.StorageCopiesActions
 import com.bringyour.network.ui.account.storage.StorageCopiesFrame
 import com.bringyour.network.ui.account.storage.StorageCopiesUi
+import com.bringyour.network.ui.account.storage.StorageTakeOverQuestion
+import com.bringyour.network.ui.account.storage.TakeOverContent
+import com.bringyour.network.ui.account.storage.TakeOverFoot
 import com.bringyour.network.ui.account.storage.StorageCopyRow
 import com.bringyour.network.ui.account.storage.StorageJoinActions
 import com.bringyour.network.ui.account.storage.StorageJoinFrame
@@ -51,7 +54,7 @@ class StoragePagesScreenshotTest : ScreenshotTest() {
         content, Sdk.SidecarStorageJoinCompare, Sdk.SidecarStorageHolderDevice, "nas",
         numberText = "48210 97361 05528\n61947 30285 77140\n29063 84417 51396", numberVersion = 1, canAnswer = true,
         parts = listOf(
-            StorageBroughtPart(Sdk.SidecarStorageBroughtRepositories, 3, 4 * GB), StorageBroughtPart(Sdk.SidecarStorageBroughtMail, 1240, GB),
+            StorageBroughtPart(Sdk.SidecarStorageBroughtRepositories, 3, 4 * GB), StorageBroughtPart(Sdk.SidecarStorageBroughtMail, 0, GB),
             StorageBroughtPart(Sdk.SidecarStorageBroughtVault, 0, 0), StorageBroughtPart(Sdk.SidecarStorageBroughtSettings, 0, 0),
         ),
         names = listOf(StorageBroughtName("notes", "notes (Pixel 9)")),
@@ -144,6 +147,18 @@ class StoragePagesScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun aCopyCanTakeOver() = draw("storage-copies-lost-compact") {
         Copies(copies.copy(holderRemoved = true, rows = copies.rows.map { if (it.key == "a") it.copy(actionId = Sdk.SidecarStorageCopyActionTakeOver, canRemove = true) else it }))
+    }
+
+    /** What it lacks stands over the yes. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun aCopyLacksSomething() = draw("storage-copies-question-compact") {
+        val question = StorageTakeOverQuestion(5, "desk", "nas", AT, missingKnown = true, missingCount = 3, missingNames = listOf("ledger", "notes"), moreCount = 1, canConfirm = true)
+        SheetOver(page = { Copies(copies.copy(holderRemoved = true)) }) {
+            KitSheetContent(
+                stringResource(R.string.storage_copy_take_over_title, "desk"),
+                foot = { TakeOverFoot(question, read = true, busy = false, object : StorageCopiesActions {}) },
+            ) { TakeOverContent(question) }
+        }
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)

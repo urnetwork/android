@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Depolama %1$s / %2$s</string>
     <string name="bot_deadline_tried">Denendi, saklanmadı</string>
     <string name="bot_feed_title">Etkin oturumlar</string>
-    <string name="bot_file_cant_edit">Henüz burada düzenlenemez</string>
     <string name="bot_file_changed">Değiştirildi: %1$s</string>
     <string name="bot_file_changed_by">%2$s tarafından değiştirildi: %1$s</string>
     <string name="bot_file_changed_by_on">%3$s cihazında %2$s tarafından değiştirildi: %1$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">Bu uygulama Go derleyicisi içermiyor. Bunu başka bir cihazınızdaki URnetwork’te derleyebilirsiniz.</string>
     <string name="go_app_changed">Değişti</string>
     <string name="go_app_changes">Kaynak kodda değişenler</string>
+    <string name="go_app_compiler">Go derleyicisi</string>
+    <string name="go_app_compiler_busy">Bir Go uygulaması derleniyor. Bittikten sonra yeniden deneyin.</string>
     <string name="go_app_compiling">Kod derleniyor</string>
     <string name="go_app_data_here">Verileri bu cihazda saklanıyor. Bu uygulama kapalıyken kaydettikleri bekler ve yalnızca %1$s üzerinde saklananları okuyabilir.</string>
     <string name="go_app_did">Ne yaptı</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">Son derleme</string>
     <string name="go_app_last_seen">Durum: %1$s</string>
     <string name="go_app_log">Günlük</string>
-    <string name="go_app_log_elsewhere">Günlüğü %1$s cihazında ve bu uygulama onu henüz buradan okuyamıyor.</string>
     <string name="go_app_log_empty">Henüz hiçbir çıktı vermedi.</string>
     <string name="go_app_log_failed">Günlük okunamadı.</string>
     <string name="go_app_log_none_found">“%1$s” ile eşleşen satır yok.</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">Yabancılar ona erişebilir, bu yüzden gönderdiği veya harcadığı her şey sizi bekler.</string>
     <string name="go_app_tools">Derleme araçları indiriliyor</string>
     <string name="go_app_tools_first">Buradaki ilk derleme, derleme araçlarını bir kez indirir: %1$s.</string>
+    <string name="go_app_tools_title">Derleme araçları indirilsin mi?</string>
     <string name="go_app_uncertain">Yapılmış olabilir</string>
     <string name="go_app_until">Bitiş: %1$s</string>
     <string name="go_app_withdraw_body">%1$s buna tekrar ihtiyaç duyduğunda yeniden sorar.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">Tüm yöneticileriniz ve cihazlarınız paylaşılanları görür. %1$s ağınızın adını görür. Size ait hiçbir şey paylaşılmaz.</string>
     <string name="netshare_blocked_device">Bu cihaz yalnızca paylaşımları gösterir. Başka bir cihaz kullanın.</string>
     <string name="netshare_blocked_not_admin">Yalnızca bir yönetici başka ağlarla paylaşabilir.</string>
-    <string name="netshare_blocked_own_storage">Başka bir ağla paylaşmak için depolama alanınızın şimdilik bizde olması gerekiyor.</string>
     <string name="netshare_blocked_plan">Planınız başka ağlarla paylaşımı içermiyor.</string>
     <string name="netshare_check_line">Önce diğer kişiyle karşılaştırın. Farklıysa paylaşımı açmayın.</string>
     <string name="netshare_check_number">Kontrol numarası</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">Diğer ağ şu anda paylaşamıyor</string>
     <string name="netshare_reason_own_plan">Planınız şu anda bunu içermiyor</string>
     <string name="netshare_reason_own_standing">Ağınız şu anda paylaşamıyor</string>
-    <string name="netshare_reason_own_storage">Bunun için depolama alanınızın şimdilik bizde olması gerekiyor</string>
     <string name="netshare_reason_renewal">%1$s cihazında Sidecar’ı açın</string>
     <string name="netshare_reason_targets_gone">Paylaşılan şey artık orada değil</string>
     <string name="netshare_reason_time">Süresi doldu</string>

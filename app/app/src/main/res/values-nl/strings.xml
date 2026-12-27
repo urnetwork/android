@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Opslag %1$s / %2$s</string>
     <string name="bot_deadline_tried">Geprobeerd, niet behouden</string>
     <string name="bot_feed_title">Actieve sessies</string>
-    <string name="bot_file_cant_edit">Hier nog niet te bewerken</string>
     <string name="bot_file_changed">%1$s gewijzigd</string>
     <string name="bot_file_changed_by">%1$s gewijzigd door %2$s</string>
     <string name="bot_file_changed_by_on">%1$s gewijzigd door %2$s op %3$s</string>
@@ -3558,6 +3557,8 @@
     <string name="go_app_cannot_build_tools">Deze app bevat geen Go-compiler. Je kunt dit in URnetwork op een ander apparaat van jou bouwen.</string>
     <string name="go_app_changed">Gewijzigd</string>
     <string name="go_app_changes">Wat er in de broncode is veranderd</string>
+    <string name="go_app_compiler">Go-compiler</string>
+    <string name="go_app_compiler_busy">Er wordt een Go-app gebouwd. Probeer het daarna opnieuw.</string>
     <string name="go_app_compiling">Compileren</string>
     <string name="go_app_data_here">De gegevens staan op dit apparaat. Zolang deze app gesloten is, wacht wat hij opslaat, en kan hij alleen lezen wat op %1$s is bewaard.</string>
     <string name="go_app_did">Wat hij heeft gedaan</string>
@@ -3584,7 +3585,6 @@
     <string name="go_app_last_build">Laatst gebouwd</string>
     <string name="go_app_last_seen">Stand: %1$s</string>
     <string name="go_app_log">Logboek</string>
-    <string name="go_app_log_elsewhere">Het logboek staat op %1$s, en deze app kan het hier nog niet lezen.</string>
     <string name="go_app_log_empty">Hij heeft nog niets weergegeven.</string>
     <string name="go_app_log_failed">Het logboek kon niet worden gelezen.</string>
     <string name="go_app_log_none_found">Geen regel komt overeen met “%1$s”.</string>
@@ -3638,6 +3638,7 @@
     <string name="go_app_strangers">Onbekenden kunnen erbij, dus wat hij verstuurt of uitgeeft, wacht op jou.</string>
     <string name="go_app_tools">De bouwtools downloaden</string>
     <string name="go_app_tools_first">De eerste keer bouwen worden hier eenmalig de bouwtools gedownload: %1$s.</string>
+    <string name="go_app_tools_title">De bouwtools downloaden?</string>
     <string name="go_app_uncertain">Misschien uitgevoerd</string>
     <string name="go_app_until">Tot %1$s</string>
     <string name="go_app_withdraw_body">%1$s vraagt het opnieuw als het weer nodig is.</string>
@@ -4101,7 +4102,6 @@
     <string name="netshare_accept_line">Elke beheerder en elk apparaat van jou ziet wat er wordt gedeeld. %1$s ziet de naam van je netwerk. Er wordt niets van jou gedeeld.</string>
     <string name="netshare_blocked_device">Dit apparaat toont alleen wat er wordt gedeeld. Gebruik een ander apparaat.</string>
     <string name="netshare_blocked_not_admin">Alleen een beheerder kan delen met andere netwerken.</string>
-    <string name="netshare_blocked_own_storage">Om met een ander netwerk te delen, moet je opslag voorlopig bij ons staan.</string>
     <string name="netshare_blocked_plan">Delen met andere netwerken zit niet in je abonnement.</string>
     <string name="netshare_check_line">Vergelijk het eerst met de ander. Als het verschilt, schakel het dan niet in.</string>
     <string name="netshare_check_number">Controlegetal</string>
@@ -4149,7 +4149,6 @@
     <string name="netshare_reason_other_network">Het andere netwerk kan nu niet delen</string>
     <string name="netshare_reason_own_plan">Het zit nu niet in je abonnement</string>
     <string name="netshare_reason_own_standing">Je netwerk kan nu niet delen</string>
-    <string name="netshare_reason_own_storage">Hiervoor moet je opslag voorlopig bij ons staan</string>
     <string name="netshare_reason_renewal">Open Sidecar op %1$s</string>
     <string name="netshare_reason_targets_gone">Wat werd gedeeld, is er niet meer</string>
     <string name="netshare_reason_time">De tijd is om</string>
