@@ -62,6 +62,15 @@ class SidecarHostWiringTest {
         assertTrue(moduleFile("local-engine.gradle").readText().contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
     }
 
+    // the snapshot's own version moves with every request that waits behind: it would empty a password half typed
+    @Test
+    fun whatIsTypedForAQuestionStaysWhenAnotherOneComes() {
+        assertTrue(source("ui/settings/privacy/PrivatePrompt.kt").contains("return PrivatePrompt(\n        requestVersion, "))
+        assertTrue(source("ui/settings/privacy/SecurePrompt.kt").contains("    key(prompt.version) {"))
+        val screens = source("ui/settings/privacy/PrivateScreens.kt")
+        for (answer in listOf("submit", "decline")) assertTrue(answer, screens.contains("it.input?.$answer(displayed.prompt!!.version"))
+    }
+
     @Test
     fun theHostIsToldOfTheShellTheDeviceTheForegroundTheUnlockTheClockAndTheMemory() {
         val host = source("sidecar/SdkSidecarHost.kt")

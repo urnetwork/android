@@ -7,6 +7,7 @@ import com.bringyour.sdk.SidecarHumanInputSnapshot
 /** What T42 draws: the sdk's SidecarHumanInputSnapshot. */
 @Immutable
 internal data class PrivatePrompt(
+    // of the request that is shown, whatever comes or goes behind it: what was typed belongs to it, and an answer names it
     val version: Long,
     // "here", "unavailable" where this device can't check the person, or "" while nothing is asked
     val answer: String = "",
@@ -36,7 +37,7 @@ internal data class PrivateField(val label: String, val saved: Boolean = false, 
 internal fun SidecarHumanInputSnapshot.toUi(): PrivatePrompt {
     val list = fields
     return PrivatePrompt(
-        version, answer, agent, task, call, callCharCount.toInt(), hiddenCount.toInt(), tainted, destination, destinationFlag, provider = provider, label = label, egress = egress,
+        requestVersion, answer, agent, task, call, callCharCount.toInt(), hiddenCount.toInt(), tainted, destination, destinationFlag, provider = provider, label = label, egress = egress,
         fields = if (list == null) emptyList() else sdkValues(list.len(), list::get) { PrivateField(it.label, it.saved, it.canUseForRun, it.canSave) },
         ended = endedReason,
         pending = pendingCount.toInt(),
