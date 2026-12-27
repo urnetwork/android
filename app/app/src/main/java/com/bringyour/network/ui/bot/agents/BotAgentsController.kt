@@ -12,6 +12,7 @@ import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toWindow
 import com.bringyour.network.ui.settings.approvals.ApprovalPage
 import com.bringyour.network.ui.settings.approvals.approvalPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarAgentApproval
 import com.bringyour.sdk.SidecarAgentApprovalsSnapshot
 import com.bringyour.sdk.SidecarAgentApprovalsViewController
@@ -375,6 +376,14 @@ internal data class BotApproval(
     val moreDevices: Boolean = false,
 )
 
+/**
+ * Whether a request is decided on the card of what a session asks. A result that did not pass its review has its own
+ * card (T71). A teammate's request for a session is asked by nobody here: it is decided in Pending approvals alone,
+ * where what a yes gives them stands over Approve.
+ */
+internal fun isOnBotCard(reviewRunId: String, actionId: String): Boolean =
+    reviewRunId.isEmpty() && actionId != Sdk.SidecarApprovalKindAgentRequest
+
 /** The sdk's controller of the agents' requests (SidecarAgentApprovalsViewController). */
 internal class SdkBotApprovalsController(
     override val viewController: SidecarAgentApprovalsViewController,
@@ -392,8 +401,7 @@ internal class SdkBotApprovalsController(
         return BotApprovalsUi(
             shown = kitShown(snapshot.read.state, snapshot.read.stale, snapshot.read.canRetry),
             agentId = snapshot.agentId,
-            // a result that did not pass its review is decided on its own card (T71)
-            approvals = sdkValues(approvals.len(), approvals::get) { if (it.reviewRunId.isEmpty()) approvalOf(it) else null }.filterNotNull(),
+            approvals = sdkValues(approvals.len(), approvals::get) { if (isOnBotCard(it.reviewRunId, it.detail.actionId)) approvalOf(it) else null }.filterNotNull(),
             waitingCount = snapshot.waitingCount.toInt(),
         )
     }
