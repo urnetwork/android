@@ -91,6 +91,7 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
     // it stands under the repository, which a plan has no field for
     val problem = form?.repositoryProblem?.takeIf { plan == null && receipt == null }
     val list = rememberLazyListState()
+    var picksRepository by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(problem) { if (problem != null) list.showRepository() }
     val change = form?.changeId ?: Sdk.SidecarTemplateInstall
     val act = stringResource(
@@ -138,7 +139,7 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
                     }
                     form != null -> {
                         form.template?.let { about(it, form.changeId, text) }
-                        if (!ui.notYet) choices(form, text, actions)
+                        if (!ui.notYet) choices(form, text, actions) { picksRepository = true }
                     }
                     else -> {
                         note(text.signed, key = "signed")
@@ -149,6 +150,9 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
         }
     }
     ui?.file?.let { FileSheet(it, actions::closeFile) }
+    if (picksRepository && form?.changeId == Sdk.SidecarTemplateInstall && plan == null && receipt == null) {
+        OwnRepositorySheet(form.repositories, form.repositoryName, host, actions::refresh, { picksRepository = false }, actions::repository)
+    }
 }
 
 private class TemplatesText(
@@ -246,7 +250,7 @@ private suspend fun LazyListState.showRepository() {
     if (part.offset < 0 || shown.viewportEndOffset < part.offset + part.size) animateScrollToItem(part.index)
 }
 
-private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions) {
+private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions, onPickRepository: () -> Unit) {
     if (form.changeId == Sdk.SidecarTemplateInstall) {
         if (form.template?.canTeach == true) {
             block("teach") {
@@ -260,13 +264,14 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
         }
         block(REPOSITORY) {
             FormField(stringResource(R.string.programs_repository), form.repository, actions::repository)
-            form.repositoryProblem?.let { RepositoryProblem(it, actions) }
+            OwnRepositoryRow(form.repositoryName, onPickRepository)
+            form.repositoryProblem?.let { RepositoryProblem(it, actions, Modifier.padding(top = KitSpace.s)) }
         }
         if (form.teach) block("library") { FormField(stringResource(R.string.templates_teach_library), form.library, actions::library) }
     } else {
         block(REPOSITORY, KitBlock.Card) {
             KitGroup {
-                KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(form.repository)))
+                KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(form.shownRepository)))
                 if (form.teach) KitRow(title = stringResource(R.string.templates_teach_library), end = KitEnd.Value(untrusted(form.library)))
             }
             form.repositoryProblem?.let { RepositoryProblem(it, actions, Modifier.padding(top = KitSpace.s)) }

@@ -8439,6 +8439,8 @@
     <string name="templates_repository_large">This repository is larger than a template can read.</string>
     <string name="templates_repository_models">%1$s lets only some models read what it answers, so a template can’t work on its repositories.</string>
     <string name="templates_repository_name">Pick a repository of yours, or type the owner and name of one on your git host, as in acme/api.</string>
+    <string name="templates_repository_pick">Pick one of yours</string>
+    <string name="templates_repository_pick_none">You have no repository that you can write to. You can make one in Storage.</string>
     <string name="templates_repository_read">%1$s can’t read this repository’s files.</string>
     <string name="templates_repository_renamed">Its host calls this repository %1$s now.</string>
     <string name="templates_repository_two_connections">%1$s and %2$s both read this repository. Turn one of them off for service calls first.</string>

@@ -64,6 +64,14 @@ class TemplateRepositoryTest {
             asked += "connections"
         }
 
+        override fun repository(text: String) {
+            asked += "repository:$text"
+        }
+
+        override fun refresh() {
+            asked += "refresh"
+        }
+
         override fun repositoryAccess(repositoryKey: String) {
             asked += "access:$repositoryKey"
         }
@@ -153,6 +161,51 @@ class TemplateRepositoryTest {
         found(problem.copy(repositoryKey = ""))
         button("Change who can write").performClick()
         compose.runOnIdle { assertEquals(listOf("access:r1", "access:"), asked) }
+    }
+
+    private fun list(state: KitShown, vararg rows: TemplateOwnRepository) = TemplateRepositories(PageRead(state), rows.toList())
+
+    // the controller is told the key, and only the name is ever on the page
+    @Test
+    fun oneOfTheirOwnIsPickedByItsName() {
+        val own = list(KitShown(KitBody.Content), TemplateOwnRepository("0193-key-a", "limiter"), TemplateOwnRepository("0193-key-b", "notes"))
+        ui = ui.copy(form = form.copy(repositories = own))
+        page()
+        button("Pick one of yours").performClick()
+        button("notes").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf("repository:0193-key-b"), asked)
+            // as the sdk has it then: the name stands, and the field is empty
+            ui = ui.copy(form = form.copy(repository = "", repositoryName = "notes", repositories = own))
+        }
+        compose.waitForIdle()
+        compose.onAllNodesWithText("limiter").assertCountEquals(0)
+        button("notes").assertIsDisplayed()
+        compose.onAllNodesWithText("Pick one of yours").assertCountEquals(0)
+        compose.onAllNodes(hasSetTextAction() and hasText("acme/api")).assertCountEquals(0)
+        compose.onAllNodesWithText("0193", substring = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun aListThatIsEmptyOrWasNotReadLeavesTheFieldAlone() {
+        ui = ui.copy(form = form.copy(repositories = list(KitShown(KitBody.Empty))))
+        page()
+        button("Pick one of yours").performClick()
+        compose.onNodeWithText("You have no repository that you can write to. You can make one in Storage.").assertIsDisplayed()
+        compose.runOnIdle { ui = ui.copy(form = form.copy(repositories = list(KitShown(KitBody.Failed, retry = true)))) }
+        compose.onNodeWithText("Your repositories couldn’t be read.").assertIsDisplayed()
+        button("Retry").performClick()
+        compose.runOnIdle { assertEquals(listOf("refresh"), asked) }
+        compose.onNode(hasSetTextAction() and hasText("acme/api")).assertExists()
+    }
+
+    // a program that has a repository keeps it: its name, and nothing to pick
+    @Test
+    fun anUpdateNamesItsOwnRepository() {
+        ui = ui.copy(form = form.copy(changeId = Sdk.SidecarTemplateUpdate, programName = "Tidy code", repository = "", repositoryName = "notes"))
+        page()
+        compose.onNodeWithText("notes", substring = true).assertIsDisplayed()
+        compose.onAllNodesWithText("Pick one of yours").assertCountEquals(0)
     }
 
     @Test

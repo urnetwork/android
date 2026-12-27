@@ -50,6 +50,7 @@ internal data class TemplateForm(
     // an Sdk.SidecarTemplate* value: install, update or drafts
     val changeId: String,
     val programName: String,
+    // as it was typed, "" while [repositoryName] isn't
     val repository: String,
     val time: ScheduleTime?,
     val hourChoices: List<Long>,
@@ -63,7 +64,12 @@ internal data class TemplateForm(
     val needsDraftModel: Boolean = false,
     // null until a review found one, and again once the form changes
     val repositoryProblem: TemplateRepositoryProblem? = null,
-)
+    // the one of the person's own that it is, "" for one on a git host, and those to pick from
+    val repositoryName: String = "",
+    val repositories: TemplateRepositories = TemplateRepositories(),
+) {
+    val shownRepository: String get() = repositoryName.ifEmpty { repository }
+}
 
 /** Why the form's repository gets no plan. [name] and [other] are what the sentence names, other people's words. */
 @Immutable
@@ -82,6 +88,7 @@ internal data class TemplateRepositoryProblem(
 @Immutable
 internal data class TemplatePlan(
     val template: Template?,
+    // its name where it is one of the person's own
     val repository: String,
     val base: String,
     val previous: String,
@@ -191,6 +198,8 @@ internal fun templatesController(controller: SidecarTemplatesViewController) = o
                 library = form.library,
                 needsDraftModel = form.needsDraftModel,
                 repositoryProblem = form.repositoryProblem?.let { TemplateRepositoryProblem(it.id, it.wayId, it.name, it.other, it.repositoryKey) },
+                repositoryName = form.repositoryName,
+                repositories = templateRepositories(form),
             )
         },
         review = snapshot.review.toUi(),
@@ -224,7 +233,7 @@ private fun SidecarTemplateFileList.files(): List<TemplateFile> = sdkValues(len(
 
 private fun SidecarTemplatePlan.toUi() = TemplatePlan(
     template = template?.toUi(),
-    repository = repository,
+    repository = repositoryName.ifEmpty { repository },
     base = base,
     previous = previous,
     blockedId = blocked,

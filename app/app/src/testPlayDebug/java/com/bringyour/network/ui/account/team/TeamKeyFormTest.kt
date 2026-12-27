@@ -56,11 +56,11 @@ class TeamKeyFormTest {
         asked += what
     }
 
-    private fun form(key: TeamKeyFields, wayId: String = Sdk.SidecarTeamWayAuthKey, stateId: String = Sdk.SidecarTeamStepEdit) = TeamAddFormUi(
+    private fun form(key: TeamKeyFields, wayId: String = Sdk.SidecarTeamWayAuthKey, stateId: String = Sdk.SidecarTeamStepEdit, error: TeamRefusal? = null) = TeamAddFormUi(
         id = 1, wayId = wayId, stateId = stateId, email = "", emailErrorId = "", roleId = "", roles = emptyList(), expireDays = 0, expireDaysChoices = emptyList(),
         seatsFull = false, uses = 5, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60,
         expireSecondsChoices = listOf(1L, 30L, 90L).map { it * 24 * 60 * 60 }, ephemeral = false, key = key, scopes = emptyList(),
-        chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = null,
+        chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = error,
     )
 
     private fun open() = compose.setContent {
@@ -98,12 +98,12 @@ class TeamKeyFormTest {
     @Test
     fun aKeyThatThePhoneDidNotConfirmSaysWhy() {
         open()
-        compose.runOnIdle {
-            form = form(TeamKeyFields(role = servers, roles = listOf(servers), preApproved = true), stateId = Sdk.SidecarTeamStepFailed)
-                .copy(error = teamRefusal(Sdk.SidecarTeamErrorPresence, "", Sdk.SidecarPresenceKeyLost))
-        }
+        val key = TeamKeyFields(role = servers, roles = listOf(servers), preApproved = true)
+        fun failed(presenceId: String) =
+            form(key, stateId = Sdk.SidecarTeamStepFailed, error = teamRefusal(Sdk.SidecarTeamErrorPresence, "", presenceId))
+        compose.runOnIdle { form = failed(Sdk.SidecarPresenceKeyLost) }
         compose.onNodeWithText(words(presenceText(Sdk.SidecarPresenceKeyLost)!!), substring = true).assertExists()
-        compose.runOnIdle { form = form.copy(error = teamRefusal(Sdk.SidecarTeamErrorPresence, "", "a reason of next year")) }
+        compose.runOnIdle { form = failed("a reason of next year") }
         compose.onNodeWithText(words(R.string.settings_approvals_presence), substring = true).assertExists()
     }
 
