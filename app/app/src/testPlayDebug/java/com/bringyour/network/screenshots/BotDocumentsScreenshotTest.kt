@@ -9,7 +9,10 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -72,6 +75,12 @@ class BotDocumentsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.EXPANDED)
     fun pageExpandedLight() = drawPage("bot-document-page-light-expanded", light = true)
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun pageWithRowsSelected() = drawPage("bot-document-page-selected-compact") { selectRows() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun pageWithRowsSelectedRightToLeft() = drawPage("bot-document-page-selected-rtl", light = true) { selectRows() }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun sheet() = drawSheet("bot-document-sheet-compact")
@@ -153,14 +162,30 @@ class BotDocumentsScreenshotTest : ScreenshotTest() {
         PageRow(9, kindId = Sdk.FileRowCode, text = "beds = 6\nwater = beds * 12", language = "python"),
     )
 
-    /** The person writes in a box's row: on a phone the tools are there with it. */
-    private fun drawPage(name: String, light: Boolean = false) {
+    /** A finger that stays on a word, and goes on to a row under it. */
+    private fun selectRows() {
+        val middle = { text: String -> compose.onNode(hasText(text) and hasClickAction()).fetchSemanticsNode().boundsInRoot.center }
+        val from = middle("This week")
+        val to = middle("Water the young trees")
+        compose.onAllNodes(isRoot()).onLast().performTouchInput {
+            down(from)
+            advanceEventTime(viewConfiguration.longPressTimeoutMillis + 100)
+            moveTo(to)
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    /** The person writes in a box's row, on a phone with the tools at hand, or does what [first] does. */
+    private fun drawPage(
+        name: String,
+        light: Boolean = false,
+        first: () -> Unit = { compose.onNode(hasText("Water the young trees") and hasClickAction()).begin() },
+    ) {
         reads.rows = rows
         val page = PageUi(rowCount = rows.size, selectedRowId = 5, selectedKindId = Sdk.FileRowCheck, styleIds = listOf(Sdk.FileMarkItalic), canIndent = true)
         val lines = rows.filter { it.text.isNotEmpty() }.map { hasText(it.text) }.reduce(SemanticsMatcher::or) and (hasClickAction() or hasSetTextAction())
-        draw(name, "garden.md", DocumentUi(Sdk.FileDocumentMarkdown, Sdk.FileDocumentShowsPage, canShowSource = true, page = page), light, lines) {
-            compose.onNode(hasText("Water the young trees") and hasClickAction()).begin()
-        }
+        draw(name, "garden.md", DocumentUi(Sdk.FileDocumentMarkdown, Sdk.FileDocumentShowsPage, canShowSource = true, page = page), light, lines, first)
     }
 
     private fun drawSheet(name: String) {
