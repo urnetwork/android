@@ -196,6 +196,8 @@ class CalendarsFixtureTest {
         open()
         show(adding(details.copy(hasSecret = true, errorId = Sdk.SidecarCalendarErrorRejected)))
         compose.onNodeWithText("The server didn\u2019t accept the username or the password.").assertIsDisplayed()
+        // a calendar at home: where it does work is said, not that it failed
+        assertEquals(R.string.calendar_add_error_private_name, calendarError(Sdk.SidecarCalendarErrorPrivateName, Sdk.SidecarCalendarFormCaldav))
         show(adding(details.copy(formId = Sdk.SidecarCalendarFormIcs, hasSecret = true, errorId = Sdk.SidecarCalendarErrorRejected)))
         compose.onNodeWithText("The server didn\u2019t accept this address.").assertIsDisplayed()
         // a secret address needs neither a server nor a name

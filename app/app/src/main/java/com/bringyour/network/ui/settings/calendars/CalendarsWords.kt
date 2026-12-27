@@ -78,6 +78,7 @@ internal fun calendarError(errorId: String, formId: String): Int = when (errorId
     Sdk.SidecarCalendarErrorRejected ->
         if (formId == Sdk.SidecarCalendarFormIcs) R.string.calendar_add_error_rejected_address else R.string.calendar_add_error_rejected
     Sdk.SidecarCalendarErrorAddress -> R.string.calendar_add_error_address
+    Sdk.SidecarCalendarErrorPrivateName -> R.string.calendar_add_error_private_name
     Sdk.SidecarCalendarErrorUnanswered -> R.string.calendar_add_error_unanswered
     Sdk.SidecarCalendarErrorTooLarge -> R.string.calendar_add_error_too_large
     Sdk.SidecarCalendarErrorMaxCount -> R.string.calendar_add_full
