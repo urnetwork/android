@@ -1,5 +1,10 @@
 package com.bringyour.network.sidecar
 
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.resume
+
 /*
  * The app's wake pushes (§18.7's Wake pushes; D-SDK-16; owner decisions 88
  * and 783; ANDROID-UI.md L26), in two parts that hold no platform type, so the
@@ -14,14 +19,14 @@ package com.bringyour.network.sidecar
  *   runs only while the app is open. The token is the vendor registration's
  *   credential (I-7): it goes to the sdk alone, and nothing here prints,
  *   logs or keeps it.
- * - The wakes ([SidecarWakes]): a vendor message's data fields, §18.7's
- *   {"t": class, "v": version} (classifyWake), name a topic class, and a class
- *   with an sdk call runs it in the open Sidecar: the app's in the
- *   foreground, else the one the host lets run for it in a window the OS
- *   granted ([SdkSidecarHost.setWakeWindow]), which ends with the call. Today only
- *   support has one, Support().Wake (owner decision 783); mail, team, evs and
- *   core wakes have none in the sdk (AN-135) and end [SidecarWakeEnd.NOT_BUILT],
- *   opening nothing.
+ * - The wakes: a vendor message's data fields, §18.7's {"t": class, "v":
+ *   version} (classifyWake), name a topic class. Those of approvals, mail, the
+ *   team and the core are the sdk host's own, which opens a Sidecar for them and
+ *   answers what to show ([SidecarNoticeWakes]). Support's runs its call,
+ *   Support().Wake (owner decision 783), in the open Sidecar ([SidecarWakes]):
+ *   the app's in the foreground, else the one the host lets run for it in a
+ *   window the OS granted ([SdkSidecarHost.setWakeWindow]), which ends with the
+ *   call.
  */
 
 /**
@@ -86,6 +91,10 @@ interface SidecarPushTokenSource {
     // calls changed, on any thread, at each new token (the messaging
     // service's onNewToken) until the returned function is called
     fun watch(changed: () -> Unit): () -> Unit
+
+    // the person signs out: the vendor deletes the token, at once or as soon as there is a network, and it is never answered
+    // again. It is on file as this returns, so the end of the process loses nothing. Any thread
+    fun drop() {}
 }
 
 /** The source of a flavor without a push service: no token, ever. */
@@ -155,6 +164,8 @@ class SidecarPushRegistration(
     private var done = false
     private var inFlight = false
     private var again = false
+    // the target's person has signed out, and it is still to close
+    private var left = false
     private var generation = 0L
     private var unwatch: (() -> Unit)? = null
 
@@ -168,6 +179,7 @@ class SidecarPushRegistration(
         }
         generation += 1
         target = next
+        left = false
         done = false
         inFlight = false
         again = false
@@ -211,8 +223,18 @@ class SidecarPushRegistration(
         setTarget(null)
     }
 
+    /** The person signs out: no token is asked for or posted for the Sidecar that is still open. */
+    fun leave() {
+        generation += 1
+        done = true
+        inFlight = false
+        again = false
+        left = true
+        setStatus(SidecarPushStatus.Idle)
+    }
+
     private fun onNewToken() {
-        if (target == null) {
+        if (target == null || left) {
             return
         }
         if (inFlight) {
@@ -310,11 +332,14 @@ enum class SidecarWakeEnd {
     // the data is no wake of §18.7's form: nothing ran
     NOT_A_WAKE,
 
-    // its class has no call in the sdk yet (AN-135): nothing ran
+    // a class that nothing here runs
     NOT_BUILT,
 
-    // the sidecar does not run here: the gate is closed
+    // the sidecar does not run here: the gate is closed, or nobody it knows is signed in
     OFF,
+
+    // the sidecar is locked, or the phone wasn't unlocked since it started: nothing was read, and it is told after the unlock
+    LOCKED,
 
     // the call answered a refusal
     REFUSED,
@@ -333,6 +358,26 @@ enum class SidecarWakeEnd {
 
     // a wake of another class holds the window
     BUSY,
+}
+
+/**
+ * Runs one wake through [start] on [main], the thread SidecarWakes is confined
+ * to, and answers how it ended. Cancelled, as when the OS stops the work, it
+ * stops the wake through the returned timer, on [post]'s thread.
+ */
+internal suspend fun runSidecarWake(
+    main: CoroutineContext,
+    post: (() -> Unit) -> Unit,
+    start: (done: (SidecarWakeEnd) -> Unit) -> SidecarTimer,
+): SidecarWakeEnd = withContext(main) {
+    suspendCancellableCoroutine { continuation ->
+        val timer = start { end ->
+            if (continuation.isActive) {
+                continuation.resume(end)
+            }
+        }
+        continuation.invokeOnCancellation { post { timer.cancel() } }
+    }
 }
 
 /** Runs one class's wake in an open Sidecar. */
@@ -358,7 +403,7 @@ fun interface SidecarWakeHandler<S : Any> {
  * same class while one runs is folded into it: the running one reads once
  * more after its read, up to the settings' rounds, so a reply that came
  * during the first read is not missed. A wake of another class waits for
- * nothing: no other class has a call yet.
+ * nothing: no other class runs here.
  */
 internal class SidecarWakes<S : Any>(
     private val handlers: Map<WakeClass, SidecarWakeHandler<S>>,
@@ -441,7 +486,7 @@ internal class SidecarWakes<S : Any>(
         }
         if (running != null) {
             // one window at a time: another class's waits for its next vendor
-            // message (only support has a call today, so none waits yet)
+            // message (support's alone runs here, so none waits)
             done(SidecarWakeEnd.BUSY)
             return SidecarTimer {}
         }

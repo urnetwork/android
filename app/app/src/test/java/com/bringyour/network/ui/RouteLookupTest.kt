@@ -58,8 +58,8 @@ class RouteLookupTest {
     @Test
     fun aDataClassRouteLooksUpAsNull() {
         val names = routeDescriptors().filter { it.kind != StructureKind.OBJECT }.map { it.serialName }
-        // LicenseDetail, ContractStats, TransportSettings, and the sidecar's AlarmedDevice, DeviceApproval, TakeBack, StorageMove, CloudSetup, CloudMachines and NetworkShares
-        assertEquals(10, names.size)
+        // LicenseDetail, ContractStats, TransportSettings, and the sidecar's CalendarSetAgain, WaitingApproval, AlarmedDevice, DeviceApproval, TakeBack, StorageMove, CloudSetup, CloudMachines and NetworkShares
+        assertEquals(12, names.size)
         for (name in names) {
             assertNull(Route.fromString(name))
             assertNull(Route.fromString("$name/{index}"))

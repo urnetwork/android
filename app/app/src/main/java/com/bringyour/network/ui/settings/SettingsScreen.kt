@@ -1693,6 +1693,13 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
+            if (sidecarSettings != null && notificationsAllowed) {
+                Text(
+                    stringResource(id = R.string.sidecar_notice_late),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 

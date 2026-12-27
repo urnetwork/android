@@ -153,6 +153,9 @@ sealed class Route {
     @Serializable object PendingApprovals : Route()
     // what a removed device may have set, until the person says that it is theirs
     @Serializable object SettingsToConfirm : Route()
+
+    /** The same page, open at the approval a notice named. */
+    @Serializable data class WaitingApproval(val approvalId: String) : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
     @Serializable object OtherDevices : Route()

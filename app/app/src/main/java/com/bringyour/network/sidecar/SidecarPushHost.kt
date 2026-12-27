@@ -12,11 +12,15 @@ import com.bringyour.network.ui.bot.review.DeliveryNotifications
 import com.bringyour.network.ui.support.SdkSupportWakeSurface
 import com.bringyour.network.ui.support.SupportReplyNotification
 import com.bringyour.network.ui.support.SupportWakeHandler
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
@@ -31,6 +35,9 @@ import javax.inject.Singleton
  * singleton the application starts after the sidecar host. With the gate
  * closed the host opens no Sidecar, so nothing is posted and every wake ends
  * [SidecarWakeEnd.OFF].
+ *
+ * What a wake shows ([SidecarNoticeWakes]) goes as the app opens or the person
+ * signs out, and the phone's token with the sign-out ([signedOut]).
  *
  * The vendor's side is the play flavor's: its messaging service tells the
  * source each new token and hands each data message to a wake's work, which
@@ -63,10 +70,32 @@ class SidecarPushHost @Inject constructor(
         Executors.newSingleThreadExecutor { Thread(it, "sidecar-push") }
     }
 
+    private val tokens = sidecarPushTokenSource(context)
+
+    private val pushStatus = MutableStateFlow<SidecarPushStatus>(SidecarPushStatus.Idle)
+
     private val registration = SidecarPushRegistration(
-        source = sidecarPushTokenSource(context),
+        source = tokens,
         post = post,
-        onStatus = { status -> Log.i(TAG, "[push]token: ${status.javaClass.simpleName}") },
+        onStatus = { status ->
+            Log.i(TAG, "[push]token: ${status.javaClass.simpleName}")
+            pushStatus.value = status
+        },
+    )
+
+    private val shade = SidecarNotices(context)
+
+    // the notices of what waits, one after the other
+    private val noticeWorker: ExecutorService by lazy {
+        Executors.newSingleThreadExecutor { Thread(it, "sidecar-waiting") }
+    }
+
+    private val notices = SidecarNoticeWakes(
+        core = host.wakeCore,
+        shade = shade,
+        work = { block -> noticeWorker.execute(block) },
+        post = post,
+        budgetMillis = settings.wakeBudgetMillis,
     )
 
     private val supportNotice =
@@ -113,6 +142,45 @@ class SidecarPushHost @Inject constructor(
         // a paused one runs a wake under the window's own grant alone
         scope.launch { host.frontSidecar.collect { sidecar -> wakes.setAppSidecar(sidecar) } }
         scope.launch { host.wakeSidecar.collect { sidecar -> wakes.setWindowSidecar(sidecar) } }
+
+        host.opened = notices::clear
+        scope.launch {
+            jwtManager.jwtFlow
+                .map { jwt -> jwt?.networkId?.idStr?.let { SidecarNoticeMember(it, jwt.userId?.idStr.orEmpty()) } }
+                .distinctUntilChanged()
+                .collect(notices::member)
+        }
+        scope.launch {
+            combine(host.state, host.forgets) { state, forgets -> state to forgets }
+                .collect { (state, forgets) -> notices.host(state, forgets) }
+        }
+        scope.launch {
+            combine(host.state, pushStatus) { state, status ->
+                // once it is known whether a push can wake the phone
+                status.takeIf { sidecarSurfaceRuns(state) && it != SidecarPushStatus.Idle && it != SidecarPushStatus.Registering }
+            }.distinctUntilChanged().collect { status -> status?.let(::followLook) }
+        }
+    }
+
+    private fun followLook(status: SidecarPushStatus) = noticeWorker.execute {
+        // the person can turn either off before the first notice
+        shade.createChannels()
+        SidecarLookWorker.schedule(context, sidecarLookHours(status, shade.allowed()))
+    }
+
+    /** The look the app takes by itself (SidecarLookWorker): a wake with no push. Main thread. */
+    internal fun look(done: (SidecarWakeEnd) -> Unit): SidecarTimer = notices.wake(Sdk.SidecarWakeClassLook, "", done)
+
+    /**
+     * The person signs out, or their account was deleted: before the account's
+     * data goes, so that no push for them reaches this phone, also where there
+     * is no network to tell the server. Any thread.
+     */
+    internal fun signedOut() {
+        tokens.drop()
+        SidecarLookWorker.cancel(context)
+        notices.leave()
+        if (Looper.myLooper() == Looper.getMainLooper()) registration.leave() else post(registration::leave)
     }
 
     /**
@@ -120,11 +188,17 @@ class SidecarPushHost @Inject constructor(
      * the main thread; [done] says how its wake ended, once. The returned
      * timer stops it, as when the OS takes the window back.
      */
-    internal fun onVendorWake(data: Map<String, String>, done: (SidecarWakeEnd) -> Unit): SidecarTimer =
-        wakes.wake(data) { end ->
+    internal fun onVendorWake(data: Map<String, String>, done: (SidecarWakeEnd) -> Unit): SidecarTimer {
+        val ended: (SidecarWakeEnd) -> Unit = { end ->
             Log.i(TAG, "[push]wake ended: $end")
             done(end)
         }
+        val hint = classifyWake(data)
+        val classId = if (hint == null) null else sidecarWakeClassId(hint.topicClass)
+        // support's, and what is no wake
+        if (hint == null || classId == null) return wakes.wake(data, ended)
+        return notices.wake(classId, hint.version, ended)
+    }
 
     private companion object {
         const val TAG = "SidecarPushHost"
