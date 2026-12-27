@@ -179,9 +179,9 @@ internal fun TeamGroupRolesFrame(ui: TeamGroupRolesUi?, host: SidecarHostState, 
         ) { group ->
             KitRow(
                 title = pageName(group.name),
-                supporting = kitFacts(teamGroupPeople(group), if (group.gone) text.gone else null),
+                supporting = kitFacts(teamGroupPeople(group), if (group.gone) text.gone else null, if (group.unsigned) text.unsigned else null),
                 end = KitEnd.Go(group.role?.let { teamChoiceName(it) } ?: text.noRole),
-                supportingTone = if (group.gone) KitTone.Caution else KitTone.Neutral,
+                supportingTone = if (group.gone || group.unsigned) KitTone.Caution else KitTone.Neutral,
                 onClick = { actions.open(group.key) },
             )
         }
@@ -202,6 +202,7 @@ private class TeamGroupRolesWords(
     val groups: String,
     val noRole: String,
     val gone: String,
+    val unsigned: String,
 )
 
 @Composable
@@ -218,6 +219,7 @@ private fun teamGroupRolesWords() = TeamGroupRolesWords(
     groups = stringResource(R.string.burner_groups),
     noRole = stringResource(R.string.team_groups_no_role),
     gone = stringResource(R.string.team_groups_gone),
+    unsigned = stringResource(R.string.team_groups_unsigned),
 )
 
 /** Who gets a role by their group once somebody says so: nobody has it by the provider's word alone. */
@@ -277,6 +279,7 @@ internal fun TeamProviderGroupFrame(ui: TeamGroupRolesUi?, host: SidecarHostStat
     val words = teamPolicyWords(read, host)
     val shown = ui?.group
     val gone = stringResource(R.string.team_groups_gone)
+    val unsigned = stringResource(R.string.team_groups_unsigned)
     val role = stringResource(R.string.team_change_role)
     val none = stringResource(R.string.none)
     val neverOwner = stringResource(R.string.team_groups_never_owner)
@@ -289,6 +292,7 @@ internal fun TeamProviderGroupFrame(ui: TeamGroupRolesUi?, host: SidecarHostStat
                     return@read
                 }
                 if (shown.gone) note(gone, key = "gone", tone = KitTone.Caution)
+                if (shown.unsigned) note(unsigned, key = "unsigned", tone = KitTone.Caution)
                 group("people") {
                     KitRow(
                         title = teamGroupPeople(shown),

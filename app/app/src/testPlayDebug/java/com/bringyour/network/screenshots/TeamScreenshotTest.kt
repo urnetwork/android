@@ -638,7 +638,7 @@ class TeamScreenshotTest : ScreenshotTest() {
                 content,
                 listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
                 required = true, syncOn = true, syncUrl = "https://scim.example.test/v2", changeReasonId = "",
-                form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null,
+                form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null, groupsWaitingCount = 3,
             ),
             host,
             object : TeamSignInActions {},

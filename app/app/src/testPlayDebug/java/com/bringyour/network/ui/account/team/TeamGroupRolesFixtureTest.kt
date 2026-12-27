@@ -27,7 +27,6 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -141,6 +140,9 @@ class TeamGroupRolesFixtureTest {
         compose.runOnIdle { ui = some.copy(signInsOnly = true, groups = KitWindow(listOf(engineering.copy(gone = true)), KitNewest.First)) }
         text(R.string.team_groups_sign_ins_only).assertExists()
         text(R.string.team_groups_gone).assertExists()
+        text(R.string.team_groups_unsigned).assertDoesNotExist()
+        compose.runOnIdle { ui = some.copy(groups = KitWindow(listOf(engineering.copy(unsigned = true)), KitNewest.First)) }
+        text(R.string.team_groups_unsigned).assertExists()
     }
 
     @Test
@@ -206,6 +208,11 @@ class TeamGroupRolesFixtureTest {
         assertEquals(listOf("role support", "role "), asked)
         // the check stays until the change is made
         button(R.string.team_people_role_admin).assertIsSelected()
+        // choosing it once more signs what isn't signed
+        compose.runOnIdle { ui = ui.copy(group = engineering.copy(unsigned = true)) }
+        text(R.string.team_groups_unsigned).assertExists()
+        button(R.string.team_people_role_admin).performClick()
+        assertEquals("role admin", asked.last())
         compose.runOnIdle { ui = ui.copy(changeReasonId = Sdk.SidecarTeamNotRole) }
         text(R.string.team_reason_role).assertExists()
         button("Support").assertIsNotEnabled()
@@ -313,17 +320,16 @@ class TeamGroupRolesFixtureTest {
 
     @Test
     fun theProvidersPageSaysHowManyWait() {
-        assertNull(teamGroupsWaiting(null))
-        assertNull(teamGroupsWaiting(some))
-        assertEquals("2", teamGroupsWaiting(some.copy(waiting = listOf(kim, lee))))
-        assertEquals("2+", teamGroupsWaiting(some.copy(waiting = listOf(kim, lee), moreWaiting = true)))
+        var provider by mutableStateOf(
+            TeamSignInUi(
+                content, emptyList(), required = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""),
+                syncOn = null, syncUrl = "", changeReasonId = "", form = null, sync = null, change = null,
+            ),
+        )
         compose.setContent {
             URNetworkTheme {
                 TeamSignInFrame(
-                    TeamSignInUi(
-                        content, emptyList(), required = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""),
-                        syncOn = null, syncUrl = "", changeReasonId = "", form = null, sync = null, change = null,
-                    ),
+                    provider,
                     SidecarHostState.Online,
                     object : TeamSignInActions {
                         override fun openGroups() {
@@ -331,11 +337,12 @@ class TeamGroupRolesFixtureTest {
                         }
                     },
                     onBack = {},
-                    groupsWaiting = "2+",
                 )
             }
         }
-        compose.onNode(hasText(words(R.string.team_groups_row)) and hasText("2+")).performClick()
+        compose.onNodeWithText("0").assertDoesNotExist()
+        compose.runOnIdle { provider = provider.copy(groupsWaitingCount = 2) }
+        compose.onNode(hasText(words(R.string.team_groups_row)) and hasText("2")).performClick()
         assertEquals(listOf("groups"), asked)
     }
 

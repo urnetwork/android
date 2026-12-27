@@ -10,7 +10,6 @@ import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
-import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
@@ -66,6 +65,8 @@ internal data class TeamProviderGroup(
     val role: TeamAccessChoice? = null,
     // a role follows it, and the provider doesn't tell of it any more
     val gone: Boolean = false,
+    // the Owners and Admins haven't signed that the role follows it. Choosing the role again does
+    val unsigned: Boolean = false,
 ) : KitRowValue
 
 /** Somebody whose group and role differ: they wait for the role, or left the group and still have it. */
@@ -149,6 +150,7 @@ private fun teamProviderGroup(group: SidecarTeamProviderGroup) = TeamProviderGro
     outsideCount = group.outsideCount,
     role = group.role?.let(::teamAccessChoice),
     gone = group.gone,
+    unsigned = group.unsigned,
 )
 
 private fun teamGroupRolePerson(person: SidecarTeamGroupPerson) = TeamGroupRolePerson(
@@ -177,12 +179,6 @@ private fun teamGroupRolesChange(change: SidecarTeamGroupRolesChange) = TeamGrou
     canSend = change.canSend,
     error = teamRefusal(change.errorId, change.errorMessage),
 )
-
-/** How many people wait for a role, for a row that leads to them; null for nobody. */
-internal fun teamGroupsWaiting(ui: TeamGroupRolesUi?): String? {
-    val count = ui?.waiting?.size ?: 0
-    return if (count == 0) null else kitCount(count) + if (ui?.moreWaiting == true) "+" else ""
-}
 
 /** What a person's group and role stand in the way of; null for a reason that is every Team page's. */
 @StringRes

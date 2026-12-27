@@ -48,6 +48,7 @@ class TeamGroupRolesScreenshotTest : ScreenshotTest() {
         TeamProviderGroup("2", "Help desk", personCount = 4, role = support),
         TeamProviderGroup("3", "Contractors 2025", personCount = 1, role = roles[4], gone = true),
         TeamProviderGroup("4", "Sales", personCount = 9),
+        TeamProviderGroup("5", "Network", personCount = 2, role = roles[1], unsigned = true),
     )
     private val people = listOf(
         TeamGroupRolePerson("1", "noor@example.org", "Engineering", admin, chosen = true),

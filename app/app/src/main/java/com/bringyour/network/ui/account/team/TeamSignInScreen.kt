@@ -40,6 +40,7 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
@@ -68,6 +69,8 @@ internal data class TeamSignInUi(
     val form: TeamProviderFormUi?,
     val sync: TeamSyncUi?,
     val change: TeamSignInChangeUi?,
+    // how many people wait for the role of their group
+    val groupsWaitingCount: Long = 0,
 )
 
 /** [used] is the one that the Team's sign-ins go to; [canRenew] says that it has a secret, which can be replaced. */
@@ -151,6 +154,7 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
                 TeamSyncUi(it.id, it.actId, it.stateId, it.endsToken, it.secret, it.url, teamRefusal(it.errorId, it.errorMessage))
             },
             change = snapshot.change?.let(::teamSignInChange),
+            groupsWaitingCount = snapshot.groupsWaitingCount,
         )
     }
 
@@ -275,7 +279,7 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             }
         }
     }
-    TeamSignInFrame(ui, viewModel.hostState.now(), actions, onBack, groupsWaiting = teamGroupsWaiting(viewModel.groupRoles.shown()))
+    TeamSignInFrame(ui, viewModel.hostState.now(), actions, onBack)
     ui?.form?.let { TeamProviderSheet(it, actions) }
     ui?.sync?.let { TeamSyncStep(it, actions) }
     ui?.change?.let { TeamSignInChangeStep(it, actions) }
@@ -283,14 +287,7 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
 
 /** TM8 in its frame: the provider, whether people must use it, who is outside since one was removed, and the directory sync. */
 @Composable
-internal fun TeamSignInFrame(
-    ui: TeamSignInUi?,
-    host: SidecarHostState,
-    actions: TeamSignInActions,
-    onBack: () -> Unit,
-    // how many people wait for the role of their group, null for nobody
-    groupsWaiting: String? = null,
-) {
+internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions: TeamSignInActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host)
     val none = stringResource(R.string.team_provider_none)
@@ -355,7 +352,11 @@ internal fun TeamSignInFrame(
                     }
                 }
                 group("groups") {
-                    KitRow(stringResource(R.string.team_groups_row), end = KitEnd.Go(groupsWaiting), onClick = actions::openGroups)
+                    KitRow(
+                        title = stringResource(R.string.team_groups_row),
+                        end = KitEnd.Go(if (ui.groupsWaitingCount == 0L) null else kitCount(ui.groupsWaitingCount)),
+                        onClick = actions::openGroups,
+                    )
                 }
             }
         }
