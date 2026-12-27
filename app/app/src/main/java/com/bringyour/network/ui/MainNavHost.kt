@@ -253,6 +253,7 @@ import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
+import com.bringyour.network.ui.limits.LocalSellsBiggerPlan
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
 import com.bringyour.network.ui.referrals.ReferralsScreen
@@ -296,6 +297,7 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.ShellLimitLine
 import com.bringyour.network.ui.shell.openAppUpdate
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
@@ -1501,9 +1503,12 @@ private fun MainNavHostContent(
                             }
 
                             val warns = warnsOnTop(navController, shell.warningId)
-                            Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.bar != null || warns)) {
+                            // a Team and a plan that is paid have no bigger one here
+                            val sellsBiggerPlan = !isPro && subscriptionBalanceViewModel.canBuyPro() == true && planViewModel.storePaywall == com.bringyour.sdk.Sdk.StorePaywallSell
+                            Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.deviceLimit != null || shell.bar != null || warns)) {
                             // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
                             ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
+                            CompositionLocalProvider(LocalSellsBiggerPlan provides sellsBiggerPlan) { ShellLimitLine(shell.deviceLimit) }
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
@@ -1512,7 +1517,7 @@ private fun MainNavHostContent(
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,

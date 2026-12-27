@@ -5,6 +5,8 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.limits.LimitUi
+import com.bringyour.network.ui.limits.toUi
 import com.bringyour.sdk.SidecarPublishNameForm
 import com.bringyour.sdk.SidecarPublishNameSnapshot
 import com.bringyour.sdk.SidecarPublishNameViewController
@@ -43,6 +45,8 @@ internal data class PublishedNameUi(
     // an Sdk.SidecarPublishNameState*, and for one that ended an Sdk.SidecarPublishNameEnded*
     val stateId: String,
     val endedId: String = "",
+    // the limit that ended it, for Sdk.SidecarPublishNameEndedLimit
+    val limit: LimitUi? = null,
     // the approval that it waits for
     val approvalId: String = "",
     // whoever has [url] gets in
@@ -188,6 +192,7 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     untilEnded = name.untilEnded,
     stateId = name.stateId,
     endedId = name.endedId,
+    limit = name.limit?.toUi(),
     approvalId = name.approvalId,
     canStop = name.canStop,
     canAgain = name.canAgain,

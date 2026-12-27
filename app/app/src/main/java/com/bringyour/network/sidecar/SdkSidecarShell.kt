@@ -1,6 +1,7 @@
 package com.bringyour.network.sidecar
 
 import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.limits.toUi
 import com.bringyour.network.ui.shell.ShellBar
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellRow
@@ -78,6 +79,7 @@ private fun SidecarShellSnapshot.toUi(settled: Boolean) = ShellUi(
     settled = settled,
     warningId = warningId,
     updateRequired = updateRequired,
+    deviceLimit = deviceLimit?.toUi(),
 )
 
 private fun SidecarShellRowList.toUi() = sdkValues(len(), ::get) { ShellRow(it.id, it.groupId, it.enabled) }

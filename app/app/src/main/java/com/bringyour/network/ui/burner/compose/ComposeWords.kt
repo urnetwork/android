@@ -14,6 +14,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.limits.limitText
 import com.bringyour.sdk.Sdk
 import java.math.BigDecimal
 
@@ -37,6 +38,8 @@ internal fun sendLine(line: ComposeLine): Pair<String, KitTone> {
 @Composable
 internal fun outcomeLine(row: SentDomain): Pair<String, KitTone> {
     val domain = pageAddress(row.domain)
+    // a limit of the person's own network, and not an answer of the domain's server
+    if (row.limit != null) return limitText(row.limit) to if (row.outcome == Sdk.SidecarMailOutcomeDeferred) KitTone.Caution else KitTone.Danger
     return when (row.outcome) {
         Sdk.SidecarMailOutcomeSent -> stringResource(R.string.burner_state_sent) to KitTone.Good
         Sdk.SidecarMailOutcomeQueuedHere -> if (row.size == null) {
@@ -73,7 +76,7 @@ internal fun outcomeLine(row: SentDomain): Pair<String, KitTone> {
 
 /** A size in the platform's own words, such as 1.0 MB. */
 @Composable
-private fun sizeText(size: MailSize?): String {
+internal fun sizeText(size: MailSize?): String {
     if (size == null) return ""
     val locale = LocalConfiguration.current.locales[0]
     val number = NumberFormat.getInstance(locale).apply {

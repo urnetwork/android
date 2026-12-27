@@ -293,6 +293,8 @@ class ShellWiringTest {
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // that the network needs a newer version (decision 1264) stands over every tab, whichever the gate shows
         assertTrue(between(host, "Column(Modifier.shellLinesTop(", "ShellBarLine(").contains("ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }"))
+        // so does the limit of connected devices that holds this one off, which names a bigger plan only where the app sells it
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "ShellBarLine(").contains("CompositionLocalProvider(LocalSellsBiggerPlan provides sellsBiggerPlan) { ShellLimitLine(shell.deviceLimit) }"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
         // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
@@ -300,7 +302,7 @@ class ShellWiringTest {
         assertTrue(host.contains("val warns = warnsOnTop(navController, shell.warningId)"))
         assertTrue(host.contains("shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()"))
         // whichever of them stands, it begins below the system's bar
-        assertTrue(host.contains("Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.bar != null || warns)) {"))
+        assertTrue(host.contains("Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.deviceLimit != null || shell.bar != null || warns)) {"))
     }
 
     @Test

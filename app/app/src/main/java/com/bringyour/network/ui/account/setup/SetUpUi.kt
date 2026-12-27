@@ -10,6 +10,8 @@ import com.bringyour.network.ui.account.storage.leftStorageController
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.network.ui.limits.LimitUi
+import com.bringyour.network.ui.limits.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarSetUpSnapshot
 import com.bringyour.sdk.SidecarSetUpViewController
@@ -31,6 +33,8 @@ internal data class SetUpUi(
     val codeMadeMs: Long = 0,
     // Sdk.SidecarSetUpError*, "" for none
     val errorId: String = "",
+    // the limit of the network that stopped it, null for none
+    val limit: LimitUi? = null,
     val offline: Boolean = false,
     // while the page shows them
     val words: SetUpWords? = null,
@@ -68,6 +72,7 @@ internal fun setUpController(controller: SidecarSetUpViewController) = object : 
         codeId = snapshot.codeId,
         codeMadeMs = snapshot.codeMadeMs,
         errorId = snapshot.errorId,
+        limit = snapshot.limit?.toUi(),
         offline = snapshot.offline,
         // none where they went since the snapshot
         words = controller.words().takeIf { snapshot.hasWords && 0 < it.len() }?.let { SetUpWords(sdkValues(it.len(), it::get) { word -> word }) },

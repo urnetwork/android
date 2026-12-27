@@ -17,7 +17,7 @@ import org.w3c.dom.Element
 /**
  * The device-limit notice on a free plan says the free plan's limit
  * (client_limit_upgrade_message_count, owner 2026-12-21: "Your free plan
- * connects 2 devices at once. …"), in the connect screen's notice, the
+ * connects 4 devices at once. …"), in the connect screen's notice, the
  * sign-in device list and the notification, where it said "a limited number"
  * before (client_limit_upgrade_message). A refusal no upgrade lifts (a Pro
  * network at the Pro limit, an Embed allowance) keeps its own words, which
@@ -79,9 +79,9 @@ class ClientLimitMessageTest {
             string = { fail("a free plan's words are the plural with the count"); "" },
             plural = { id, count -> asked += id to count; "plural $count" },
         )
-        assertEquals(listOf(R.plurals.client_limit_upgrade_message_count to 2), asked)
-        assertEquals("plural 2", message)
-        assertEquals(2, FREE_PLAN_CONCURRENT_CLIENTS)
+        assertEquals(listOf(R.plurals.client_limit_upgrade_message_count to 4), asked)
+        assertEquals("plural 4", message)
+        assertEquals(4, FREE_PLAN_CONCURRENT_CLIENTS)
     }
 
     @Test
@@ -109,7 +109,7 @@ class ClientLimitMessageTest {
         assertEquals(ENGLISH_ONE, english!!["one"])
         assertEquals(ENGLISH_OTHER, english["other"])
         assertEquals(
-            "Your free plan connects 2 devices at once. Upgrade to UR Pro to connect more, or disconnect URnetwork on another device.",
+            "Your free plan connects 4 devices at once. Upgrade to UR Pro to connect more, or disconnect URnetwork on another device.",
             String.format(Locale.ROOT, english.getValue("other"), FREE_PLAN_CONCURRENT_CLIENTS),
         )
 

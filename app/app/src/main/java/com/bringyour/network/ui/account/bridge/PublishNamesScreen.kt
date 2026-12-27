@@ -58,6 +58,7 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.limits.limitText
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarPublishNameViewController
 
@@ -272,7 +273,7 @@ internal fun publishNameState(name: PublishedNameUi): String? = when (name.state
         name.untilMillis <= 0 -> null
         else -> stringResource(R.string.bot_thr_until, pageDate(name.untilMillis, time = true))
     }
-    Sdk.SidecarPublishNameStateEnded -> stringResource(publishNameEnded(name.endedId))
+    Sdk.SidecarPublishNameStateEnded -> name.limit?.let { limitText(it) } ?: stringResource(publishNameEnded(name.endedId))
     else -> null
 }
 
