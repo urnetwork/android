@@ -31,7 +31,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, Invites, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, Invites, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, GroupRoles, ProviderGroup, Domains, Domain, DomainMail, Audit, Webhooks }
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -60,6 +60,8 @@ internal class TeamViewModel @Inject constructor(
     val roleEdit by lazy { page({ sidecar, api -> sidecar.openTeamRoleEditViewController(api) }, ::teamRoleEditController) { it.read } }
 
     val rules by lazy { page({ sidecar, api -> sidecar.openTeamRulesViewController(api) }, ::teamRulesController) { it.read } }
+
+    val groupRoles by lazy { page({ sidecar, api -> sidecar.openTeamGroupRolesViewController(api) }, ::teamGroupRolesController) { it.read } }
 
     val domains by lazy { page({ sidecar, api -> sidecar.openTeamDomainsViewController(api) }, ::teamDomainsController) { it.read } }
 
@@ -118,6 +120,21 @@ internal class TeamViewModel @Inject constructor(
     fun roleEditOpened() {
         val edits = places.last() == TeamPlace.OwnRole || places.last() == TeamPlace.Rights
         if (edits && roleEdit.holder != null && roleEdit.holder !== roleEditHolder) places = places.dropLast(1)
+    }
+
+    // the controller that holds the provider's group whose page is open
+    private var providerGroupHolder: KitHolder<*, *>? = null
+
+    fun openProviderGroup(key: String) {
+        groupRoles.controller?.openGroup(key) ?: return
+        providerGroupHolder = groupRoles.holder
+        open(TeamPlace.ProviderGroup)
+    }
+
+    /** Leaves the page of a provider's group that the controller which opened after a background doesn't hold. */
+    fun groupRolesOpened() {
+        val held = groupRoles.holder ?: return
+        if (places.last() == TeamPlace.ProviderGroup && held !== providerGroupHolder) places = places.dropLast(1)
     }
 
     /** The people of the group whose page is open. */
@@ -325,6 +342,9 @@ internal class TeamViewModel @Inject constructor(
             }
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
+            TeamPlace.ProviderGroup -> groupRoles.controller?.closeGroup()
+            // the next time it opens with every group
+            TeamPlace.GroupRoles -> groupRoles.controller?.setQuery("")
             // a new one without a name goes with its page, and what was chosen of the rights
             TeamPlace.OwnRole, TeamPlace.Rights -> roleEdit.controller?.leaveRole()
             TeamPlace.Group -> {

@@ -113,6 +113,7 @@ internal fun TeamScreen(
                     TeamPlace.Group -> TeamGroupPage(viewModel, back)
                     TeamPlace.Rules, TeamPlace.Rule, TeamPlace.WaitingChange, TeamPlace.Check -> TeamRulesPage(viewModel, place, onOpenApprovals, back)
                     TeamPlace.SignIn -> TeamSignInPage(viewModel, back)
+                    TeamPlace.GroupRoles, TeamPlace.ProviderGroup -> TeamGroupRolesPage(viewModel, place, back)
                     TeamPlace.Domains, TeamPlace.Domain, TeamPlace.DomainMail -> TeamDomainsPage(viewModel, place, back)
                     TeamPlace.Audit, TeamPlace.Webhooks -> TeamAuditPage(viewModel, place, back)
                 }

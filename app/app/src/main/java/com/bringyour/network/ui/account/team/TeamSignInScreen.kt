@@ -65,7 +65,6 @@ internal data class TeamSignInUi(
     val syncOn: Boolean?,
     val syncUrl: String,
     val changeReasonId: String,
-    val groupsReasonId: String,
     val form: TeamProviderFormUi?,
     val sync: TeamSyncUi?,
     val change: TeamSignInChangeUi?,
@@ -132,7 +131,6 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
             syncOn = if (snapshot.syncKnown) snapshot.syncOn else null,
             syncUrl = snapshot.syncUrl,
             changeReasonId = snapshot.changeReasonId,
-            groupsReasonId = snapshot.groupsReasonId,
             form = snapshot.form?.let {
                 TeamProviderFormUi(
                     id = it.id,
@@ -176,6 +174,8 @@ internal interface TeamSignInActions : TeamSignInChangeActions {
     fun chooseLate(memberId: String, chosen: Boolean) = Unit
     fun openReadmitChosen() = Unit
     fun openReadmitAll() = Unit
+    // the roles that follow the provider's groups
+    fun openGroups() = Unit
 }
 
 @Composable
@@ -260,6 +260,8 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
                 page.controller?.openReadmitAll()
             }
 
+            override fun openGroups() = viewModel.open(TeamPlace.GroupRoles)
+
             override fun newSecret(id: Long, clientSecret: String) {
                 page.controller?.setNewSecret(id, clientSecret)
             }
@@ -273,7 +275,7 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             }
         }
     }
-    TeamSignInFrame(ui, viewModel.hostState.now(), actions, onBack)
+    TeamSignInFrame(ui, viewModel.hostState.now(), actions, onBack, groupsWaiting = teamGroupsWaiting(viewModel.groupRoles.shown()))
     ui?.form?.let { TeamProviderSheet(it, actions) }
     ui?.sync?.let { TeamSyncStep(it, actions) }
     ui?.change?.let { TeamSignInChangeStep(it, actions) }
@@ -281,7 +283,14 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
 
 /** TM8 in its frame: the provider, whether people must use it, who is outside since one was removed, and the directory sync. */
 @Composable
-internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions: TeamSignInActions, onBack: () -> Unit) {
+internal fun TeamSignInFrame(
+    ui: TeamSignInUi?,
+    host: SidecarHostState,
+    actions: TeamSignInActions,
+    onBack: () -> Unit,
+    // how many people wait for the role of their group, null for nobody
+    groupsWaiting: String? = null,
+) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host)
     val none = stringResource(R.string.team_provider_none)
@@ -344,6 +353,9 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
                             if (on) KitRow(stringResource(R.string.team_sync_turn_off), end = KitEnd.Go(), onClick = actions::openTurnOff)
                         }
                     }
+                }
+                group("groups") {
+                    KitRow(stringResource(R.string.team_groups_row), end = KitEnd.Go(groupsWaiting), onClick = actions::openGroups)
                 }
             }
         }
