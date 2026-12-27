@@ -70,7 +70,10 @@ class ComputeBalanceViewModel @Inject constructor(
                 val enrollment = access.memberEnrollment(sidecar) ?: return@withContext null
                 val amounts = loadComputeBalance(
                     verified = { isActive && sameTarget() && enrollment.verifiedForRead() && sameTarget() },
-                    read = { sidecar.compute().balance() },
+                    read = {
+                        // a network that keeps its own log reads with the person's sign-in (DESIGN-COMPUTE 14.3)
+                        sidecar.compute().apply { setApi(signIn.api()) }.balance()
+                    },
                 )
                 ComputeBalanceRead(enrollment, amounts)
             }

@@ -114,7 +114,7 @@ internal fun Modifier.shellLinesTop(shown: Boolean): Modifier =
     windowInsetsPadding(if (shown) WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top) else WindowInsets(0))
 
 @Composable
-private fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unspecified) {
+internal fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unspecified) {
     KitFrame(KitSurface.Page) {
         Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
             Row(

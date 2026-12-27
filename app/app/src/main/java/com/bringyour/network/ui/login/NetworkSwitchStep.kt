@@ -47,6 +47,8 @@ internal fun switchesNetwork(setLoginError: (String?) -> Unit): Boolean {
             return@LaunchedEffect
         }
         application.networkSwitch.compareAndSet(switch, null)
+        // said here, so it isn't tried again by itself
+        application.pendingAccounts.notOpened(switch.byJwt)
         seen = null
         if (completion is LoginClientCompletion.Failed && application.ownsLoginRequest(switch.request)) {
             application.offerSignInClientLimit(switch.request, switch.byJwt, newNetwork = false, completion.failure)

@@ -18,6 +18,7 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.apiPage
 import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.SidecarSupport
 import com.bringyour.sdk.SidecarSupportViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -42,7 +43,7 @@ import kotlinx.coroutines.withContext
 internal class SupportViewModel @Inject constructor(
     @ApplicationContext context: Context,
     host: SidecarHost,
-    access: SidecarSdkAccess,
+    private val access: SidecarSdkAccess,
     devices: DeviceManager,
     private val presence: SupportPresence,
     saved: SavedStateHandle,
@@ -175,6 +176,29 @@ internal class SupportViewModel @Inject constructor(
         if (ui.sending || ui.selectionBusy || picking) return
         val named = (ui.attached.files + ui.selection.files).map { it.path }.toSet()
         viewModelScope.launch(Dispatchers.IO) { images.sweep(named) }
+    }
+
+    private val automaticReports = SupportAutomaticReports(
+        read = { onSupport { it.automaticReports() } },
+        write = { requestJson -> onSupport { it.setAutomaticReports(requestJson) } },
+    )
+
+    /** The person's grant of automatic failure reports, null while there is none to show. */
+    val automatic: SupportAutomatic? get() = automaticReports.shown
+
+    fun readAutomatic() {
+        viewModelScope.launch { automaticReports.load() }
+    }
+
+    fun setAutomatic(on: Boolean) {
+        viewModelScope.launch { automaticReports.set(on) }
+    }
+
+    /** The open Sidecar's answer, null without one and where another opened meanwhile. */
+    private suspend fun onSupport(ask: (SidecarSupport) -> String): String? {
+        val sidecar = access.sidecar.value ?: return null
+        val answer = withContext(Dispatchers.IO) { ask(sidecar.support()) }
+        return answer.takeIf { access.sidecar.value === sidecar }
     }
 
     fun setShowing(showing: Boolean) = presence.setShowing(showing)

@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.MainApplication
+import com.bringyour.network.PendingAccountOffer
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -29,6 +30,9 @@ import com.bringyour.sdk.TeamRepairViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
 internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
@@ -312,14 +316,23 @@ internal class TeamViewModel @Inject constructor(
         return true
     }
 
+    /** The person stays in this network: the switch would sign them out of an account whose recovery phrase nobody saved. */
+    var phraseUnsaved by mutableStateOf(false)
+        private set
+
     /** Signs this device in to the network that the person chose, with the sign-in the sdk gave for it. */
-    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt) { overview.controller?.stayHere() }
+    fun enter(byJwt: String) {
+        viewModelScope.launch {
+            phraseUnsaved = !enterNetwork(context, deviceManager, byJwt) { overview.controller?.stayHere() }
+        }
+    }
 
     private fun leave(place: TeamPlace) {
         when (place) {
             TeamPlace.Networks -> {
                 closeRepair()
                 wantedNetwork = ""
+                phraseUnsaved = false
             }
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
@@ -411,16 +424,29 @@ internal class DeviceApprovalViewModel @Inject constructor(
  * Leaves the network this device is signed in to for the one of [byJwt], as a
  * switch of accounts does, or [stayed] where the person keeps it once they hear
  * what they would lose of it here. Never one that was asked for under another
- * sign-in: the controller that gave it ends with that one.
+ * sign-in: the controller that gave it ends with that one. False, with the
+ * person [stayed] and nothing asked, where nobody saved the recovery phrase of
+ * the account it would sign out of: without it they can't come back to it.
  */
-internal fun enterNetwork(
+internal suspend fun enterNetwork(
     context: Context,
     deviceManager: DeviceManager,
     byJwt: String,
     // the invitation this person joined the Team of [byJwt] with, for the device to ask with there; "" for none
     invite: String = "",
     stayed: () -> Unit,
-) {
-    val application = context.applicationContext as? MainApplication ?: return
-    application.switchNetwork(deviceManager.device ?: return, byJwt, invite, stayed)
+): Boolean {
+    val application = context.applicationContext as? MainApplication ?: return true
+    val device = deviceManager.device ?: return true
+    val networkId = deviceManager.jwtFlow.value?.networkId?.toString()
+    // the store opens a file that the Keystore seals
+    val phraseUnsaved = withContext(Dispatchers.IO) {
+        application.pendingAccounts.offer(networkId) == PendingAccountOffer.ShowRecoveryPhrase
+    }
+    if (phraseUnsaved) {
+        stayed()
+        return false
+    }
+    if (deviceManager.device === device) application.switchNetwork(device, byJwt, invite, stayed)
+    return true
 }

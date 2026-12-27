@@ -94,16 +94,16 @@ internal fun RunPrivacy(
     val decide: (PrivacyEntry, Boolean, Boolean) -> Unit = { entry, keep, all ->
         if (displayed != null) model.decide(displayed, entry.index, keep, all)
     }
-    val asks = ui != null && ui.entries.any { it.canKeep }
+    val says = ui != null && (ui.entries.any { it.canKeep } || ui.unreached || ui.copies.isNotEmpty())
     RunSelection(if (displayed == null) null else ({ bytes -> model.preview(displayed, bytes) })) {
-        content(if (ui == null || !asks) null else ({ RunPrivacyCard(ui, run, runName, decide, openPrivacy) }))
+        content(if (ui == null || !says) null else ({ RunPrivacyCard(ui, run, runName, decide, openPrivacy) }))
     }
     if (displayed != null && ui != null && preview != null) {
         PrivacyPreviewDialog(ui, preview, onDecide = { model.confirm(displayed, it) })
     }
 }
 
-/** One line in the run, which opens to a question for each value. */
+/** One line in the run, which opens to a question for each value, after what a redaction just made does not reach. */
 @Composable
 internal fun RunPrivacyCard(
     ui: PrivacyUi,
@@ -118,6 +118,8 @@ internal fun RunPrivacyCard(
         pluralStringResource(R.plurals.private_run_questions, asked.size, asked.size, runName)
     }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        redactedWords(ui).forEach { KitNote(it) }
+        if (asked.isEmpty()) return@Column
         KitGroup { KitRow(title = title, titleLines = KIT_WHOLE, end = if (open) KitEnd.None else KitEnd.Go(), onClick = { open = !open }) }
         if (!open) return@Column
         asked.forEach { PrivacyQuestion(it, onDecide) }
@@ -149,12 +151,17 @@ private fun PrivacyQuestion(entry: PrivacyEntry, onDecide: (PrivacyEntry, keep: 
 
 /** Each place it went as it was, with the advice to replace it: a redaction does not reach there. */
 @Composable
-private fun List<PriorCopy>.words(): List<String> = map { copy ->
+internal fun List<PriorCopy>.words(): List<String> = map { copy ->
     listOfNotNull(
         kitFacts(*copy.who.toTypedArray(), protectionWords(copy.label), pageTime(copy.atMillis))?.let { stringResource(R.string.private_already_sent, it) },
         if (copy.rotate) stringResource(R.string.private_sent) else null,
     ).joinToString("\n")
 }
+
+/** What a redaction just made does not reach (T39): what left the history before it, and who was sent the value. */
+@Composable
+internal fun redactedWords(ui: PrivacyUi): List<String> =
+    listOfNotNull(if (ui.unreached) stringResource(R.string.private_unreached) else null) + ui.copies.words()
 
 /** What a redaction of the selected text would reach (T39). */
 @Immutable
@@ -163,6 +170,10 @@ internal data class PrivacyPreview(
     val runCount: Long,
     val exportCount: Long,
     val complete: Boolean,
+    // the memory's notes, the threads and the other records that have it
+    val noteCount: Long = 0,
+    val threadCount: Long = 0,
+    val otherCount: Long = 0,
     // those that have it in the name of a file
     val repositories: List<String> = emptyList(),
     val copies: List<PriorCopy> = emptyList(),
@@ -190,6 +201,12 @@ private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
 internal fun PrivacyPreviewDialog(ui: PrivacyUi, preview: PrivacyPreview, onDecide: (confirm: Boolean) -> Unit) {
     val body = listOfNotNull(
         stringResource(R.string.private_counts, preview.placeCount, preview.runCount, preview.exportCount),
+        // a value in the memory or a thread alone would read as one that stands nowhere
+        if (0 < preview.noteCount || 0 < preview.threadCount || 0 < preview.otherCount) {
+            stringResource(R.string.private_counts_more, preview.noteCount, preview.threadCount, preview.otherCount)
+        } else {
+            null
+        },
         // a count that is not whole is never said as one that is
         if (preview.complete) null else stringResource(R.string.private_incomplete),
     ) + preview.repositories.map { stringResource(R.string.private_repository, it) } + preview.copies.words() + listOfNotNull(

@@ -26,6 +26,8 @@ internal data class PrivatePrompt(
     val fields: List<PrivateField> = emptyList(),
     // a SidecarHumanInput* reason of the last request that ended without the person's word
     val ended: String = "",
+    // the last answer to this very request was not confirmed: nothing was sent, and it is asked again
+    val unverified: Boolean = false,
     // the requests that wait, the shown one among them
     val pending: Int = 0,
 )

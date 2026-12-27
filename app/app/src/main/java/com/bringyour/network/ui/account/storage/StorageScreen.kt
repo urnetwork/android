@@ -9,6 +9,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -45,6 +46,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.delay
 
 /** What Storage asks for. */
 internal interface StorageActions {
@@ -62,6 +64,10 @@ internal interface StorageActions {
     /** Makes a git repository, or finishes the one of that name. [forTeam] lets the Team see it. */
     fun makeRepository(name: String, forTeam: Boolean) = Unit
     fun dismissRepositoryAnswer() = Unit
+
+    /** The person's word on a store of their network, whose number they compared. */
+    fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean) = Unit
+    fun dismissJoinRefusal() = Unit
 }
 
 /** Where Storage leads. [chooseIndexer] is null for a person who may not choose. */
@@ -124,9 +130,27 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             override fun dismissRepositoryAnswer() {
                 page.controller?.dismissRepositoryAnswer()
             }
+
+            override fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean) {
+                viewModel.join.controller?.model?.judge(shown, matches)
+            }
+
+            override fun dismissJoinRefusal() {
+                viewModel.join.controller?.model?.dismissRefusal()
+            }
         }
     }
-    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty(), takeout = viewModel.takeout.shown()) { row, close ->
+    // nothing tells of a join's progress, which waits on another device
+    LaunchedEffect(viewModel) {
+        while (true) {
+            delay(STORAGE_JOIN_READ_MILLIS)
+            viewModel.join.controller?.model?.readJoin()
+        }
+    }
+    StorageFrame(
+        page.shown(), host, actions, links, onBack,
+        left = viewModel.left.shown().orEmpty(), takeout = viewModel.takeout.shown(), join = viewModel.join.shown(),
+    ) { row, close ->
         RepositoryPage(viewModel, row, close)
     }
 }
@@ -134,6 +158,9 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
 private const val CAP = "cap"
 private const val EXPORT = "export"
 private const val REPOSITORY = "repository:"
+
+// how often the page reads a join again while it shows
+private const val STORAGE_JOIN_READ_MILLIS = 5_000L
 
 /** The page in its frame, drawn from state alone. */
 @Composable
@@ -147,6 +174,8 @@ internal fun StorageFrame(
     left: List<LeftStorage> = emptyList(),
     // the readable copy, null until it is known: its row is there all the same
     takeout: TakeoutUi? = null,
+    // this phone's join of another store of its network
+    join: StorageJoinUi? = null,
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onClose: () -> Unit) -> Unit = { row, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -166,7 +195,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, join = join) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -184,12 +213,14 @@ private fun StorageList(
     formOpen: Boolean,
     onForm: (String) -> Unit,
     takeout: TakeoutUi?,
+    join: StorageJoinUi?,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val unread = stringResource(R.string.storage_unread)
     val words = pageWords(read, host, empty = unread, failed = unread)
     val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
+    val joinRefusal = join?.refusal?.let { storageJoinWords(it) }
     val partUnread = stringResource(R.string.storage_part_unread)
     val about = storageAbout(ui)
     val apart = ui?.let { storageApart(it.apartId) }
@@ -206,6 +237,11 @@ private fun StorageList(
             if (notice != null) {
                 block("notice") {
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
+                }
+            }
+            if (joinRefusal != null) {
+                block("join-notice") {
+                    KitMessage(joinRefusal, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissJoinRefusal), inCard = true)
                 }
             }
             // over the read, which fails meanwhile
@@ -225,6 +261,11 @@ private fun StorageList(
                 if (apart != null) note(apart, "apart")
                 about.forEach { note(it) }
                 if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
+                join?.join?.let { found ->
+                    found.shown.forEach { candidate ->
+                        block("join:" + candidate.holderId) { StorageJoinPart(found, candidate, sending = join.sending, onJudge = actions::judgeJoin) }
+                    }
+                }
                 if (ui.part != null || ui.backup != null) {
                     title(thisDevice, key = "part-title")
                     group("part") {
@@ -323,6 +364,10 @@ internal fun storageNotice(noticeId: String, text: String): String? = when (noti
     Sdk.SidecarStorageNoticeRefused -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
     else -> stringResource(R.string.storage_act_check)
 }
+
+@Composable
+private fun storageJoinWords(refusal: StorageJoinRefusal): String =
+    if (refusal.known) refusal.text.ifEmpty { stringResource(R.string.storage_act_refused) } else stringResource(R.string.storage_act_check)
 
 @Composable
 private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: () -> Unit) {

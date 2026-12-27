@@ -134,7 +134,14 @@ internal data class SupportAgents(
 
 /** The erasure of the person's own record of an item they deleted: an Sdk.SidecarSupportErasure* and which item. */
 @Immutable
-internal data class SupportErasure(val stateId: String = "", val entry: String = "", val teamKeepsRow: Boolean = false)
+internal data class SupportErasure(
+    val stateId: String = "",
+    val entry: String = "",
+    val teamKeepsRow: Boolean = false,
+    // how far it has gone
+    val entryCount: Int = 0,
+    val erasedCount: Int = 0,
+)
 
 /** [closing] has the message being written as the controller ends: what is typed outlives the Sidecar. Main thread. */
 internal fun supportController(controller: SidecarSupportViewController, closing: (String) -> Unit) =
@@ -194,7 +201,7 @@ internal fun supportController(controller: SidecarSupportViewController, closing
                 busyIds = sdkValues(snapshot.busyIds.len(), snapshot.busyIds::get) { it }.toSet(),
                 failedActId = snapshot.failedActId,
                 failedId = snapshot.failedId,
-                erasure = snapshot.erasure.let { SupportErasure(it.stateId, it.entry, it.teamKeepsRow) },
+                erasure = snapshot.erasure.let { SupportErasure(it.stateId, it.entry, it.teamKeepsRow, it.entryCount.toInt(), it.erasedCount.toInt()) },
             )
         }
     }

@@ -33,6 +33,9 @@ internal class StorageViewModel @Inject constructor(
     val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
     private val resolver: ContentResolver = context.contentResolver
 
+    // the join of the network's store, which the sdk's page doesn't say yet
+    val join = sidecarPage(host, access, { sidecar, _ -> StorageJoinController(sidecar) }, { it })
+
     // the readable copy, for the row's line: this counts nothing
     val takeout = takeoutPage(host, access, resolver)
 

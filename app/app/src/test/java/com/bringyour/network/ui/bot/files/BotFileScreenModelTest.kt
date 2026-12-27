@@ -50,6 +50,28 @@ class BotFileScreenModelTest {
     }
 
     @Test
+    fun aCardsShareReachesOnlyTheBoundDevice() = runTest {
+        val model = model()
+        val window = Port()
+        val reached = mutableListOf<String>()
+        val handing = object : BotFilePort by window {
+            override val controller: FileEditorViewController get() {
+                reached += "editor"
+                error("the editor was used")
+            }
+        }
+        val actions = BotFileModelActions(model) { reached += "to an app" }
+        model.bind(handing)
+        for (share in listOf(true, false)) runCatching { actions.handOver("map.png", share) }
+        // the picker is for another app before the editor is asked, as for the editor's own Share
+        assertEquals(listOf("to an app", "editor", "to an app", "editor"), reached)
+        window.live = false
+        actions.handOver("map.png", share = true)
+        assertEquals(listOf("to an app"), reached.drop(4))
+        assertTrue(window.closed)
+    }
+
+    @Test
     fun aMemberThatChangedLosesTheTextAndTheGesture() = runTest {
         val model = model()
         val port = Port(shown(1, "earlier"))

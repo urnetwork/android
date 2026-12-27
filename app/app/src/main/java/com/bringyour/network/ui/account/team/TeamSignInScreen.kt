@@ -69,6 +69,8 @@ internal data class TeamSignInUi(
     val form: TeamProviderFormUi?,
     val sync: TeamSyncUi?,
     val change: TeamSignInChangeUi?,
+    // the Team has more providers than these
+    val moreProviders: Boolean = false,
 )
 
 /** [used] is the one that the Team's sign-ins go to; [canRenew] says that it has a secret, which can be replaced. */
@@ -153,6 +155,7 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
                 TeamSyncUi(it.id, it.actId, it.stateId, it.endsToken, it.secret, it.url, teamRefusal(it.errorId, it.errorMessage))
             },
             change = snapshot.change?.let(::teamSignInChange),
+            moreProviders = snapshot.hasMore,
         )
     }
 
@@ -288,6 +291,7 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
     val waits = stringResource(R.string.team_provider_note)
     val sync = stringResource(R.string.team_sync)
     val lateWords = teamLateWords()
+    val more = stringResource(R.string.team_idp_more)
     val days = ui?.accessDays?.toInt()?.let { pluralStringResource(R.plurals.team_provider_days, it, it) }
     val copy = rememberKitCopy()
     KitScreen(
@@ -317,6 +321,7 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
                             if (changes) TeamProviderActs(provider, canRemove = true, actions::openRenew, actions::openRemove)
                         }
                     }
+                    if (ui.moreProviders) note(more, key = "more-providers")
                     if (changes && ui.required != null) {
                         group("require") {
                             KitRow(stringResource(R.string.team_provider_require), end = KitEnd.Switch(ui.required, actions::openRequire))

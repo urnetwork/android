@@ -187,7 +187,7 @@ internal fun modelMemberWords(member: ModelMemberUi, named: Boolean = true): Str
         member.label,
         if (member.labelSigned) null else stringResource(R.string.models_unsigned),
         strength,
-        if (strength == null) null else if (member.harnessMeasured) member.harnessMeasuredOn else stringResource(R.string.models_default),
+        if (strength == null) null else if (member.harnessMeasured) member.harnessMeasuredOn else stringResource(R.string.bot_harness_unmeasured),
         member.disclosure,
     ).orEmpty()
 }

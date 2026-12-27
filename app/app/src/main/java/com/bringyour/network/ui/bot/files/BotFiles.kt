@@ -32,6 +32,7 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
@@ -57,6 +58,9 @@ internal fun FilesFrame(ui: BotFileUi, actions: BotFileActions, onMail: ((messag
     val back = { actions.back(false) }
     // what a deleted mail found stays folded away, and is again for other words
     var deletedShown by rememberSaveable(looking) { mutableStateOf(false) }
+    // a file on its way out of sidecar, once the person said so under the warning: its path, and Share or Export
+    var handing by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    val handOver = { card: BotFileCard, act: Int -> handing = card.path to act }
     val deleted = if (ui.deletedCount == 0) "" else pluralStringResource(R.plurals.bot_file_deleted_mail, ui.deletedCount, ui.deletedCount)
     BackHandler(onBack = back)
     KitScreen(title = stringResource(R.string.bot_file_which), onBack = back) {
@@ -100,7 +104,7 @@ internal fun FilesFrame(ui: BotFileUi, actions: BotFileActions, onMail: ((messag
                         )
                     }
                 }
-                else -> found(cards, ui, actions, onMail)
+                else -> found(cards, ui, actions, handOver, onMail)
             }
             if (0 < ui.moreCount) {
                 block("more") {
@@ -115,14 +119,34 @@ internal fun FilesFrame(ui: BotFileUi, actions: BotFileActions, onMail: ((messag
             }
             if (deleted.isNotEmpty()) {
                 fold(deleted, deletedShown, key = "deleted") { deletedShown = !deletedShown }
-                if (deletedShown) found(ui.deletedCards, ui, actions, onMail)
+                if (deletedShown) found(ui.deletedCards, ui, actions, handOver, onMail)
             }
         }
     }
+    handing?.let { (path, act) ->
+        KitConfirm(
+            title = stringResource(act),
+            body = stringResource(R.string.bot_file_warning),
+            confirm = KitAction(stringResource(act)) {
+                handing = null
+                actions.handOver(path, act == R.string.share)
+            },
+            onDismiss = { handing = null },
+        )
+    }
 }
 
+// what a card offers for a file that the editor can't take
+private val HAND_OVER = listOf(R.string.share, R.string.bot_file_export)
+
 /** The files, a card each. The first tap shows the first lines of one, and a tap on those opens it. */
-private fun KitColumnScope.found(cards: List<BotFileCard>, ui: BotFileUi, actions: BotFileActions, onMail: ((messageId: String) -> Unit)?) {
+private fun KitColumnScope.found(
+    cards: List<BotFileCard>,
+    ui: BotFileUi,
+    actions: BotFileActions,
+    onHandOver: (card: BotFileCard, act: Int) -> Unit,
+    onMail: ((messageId: String) -> Unit)?,
+) {
     cards.forEach { card ->
         group("card:" + card.key) {
             var shown by rememberSaveable(card.key) { mutableStateOf(false) }
@@ -147,6 +171,9 @@ private fun KitColumnScope.found(cards: List<BotFileCard>, ui: BotFileUi, action
                         onClick = { actions.choose(card.key, id) },
                     )
                 }
+            }
+            if (card.handOver) {
+                for (act in HAND_OVER) KitRow(title = stringResource(act), enabled = !ui.busy, onClick = { onHandOver(card, act) })
             }
         }
     }
@@ -186,6 +213,7 @@ internal fun BotFileDetails(
         }
         if (card.readOnly.isNotEmpty()) KitNote(kitFacts(stringResource(R.string.bot_file_cant_edit), untrusted(card.readOnly)).orEmpty())
         if (card.draftIds.isNotEmpty()) KitNote(stringResource(R.string.bot_file_draft))
+        if (card.openIn.isNotEmpty()) KitNote(stringResource(R.string.bot_file_open_in, untrusted(card.openIn), untrusted(card.openOn)))
     }
 }
 

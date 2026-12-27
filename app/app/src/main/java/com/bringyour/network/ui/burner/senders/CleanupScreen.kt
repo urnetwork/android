@@ -66,7 +66,11 @@ internal sealed interface CleanupPlace {
 }
 
 @HiltViewModel
-internal class CleanupViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+internal class CleanupViewModel @Inject constructor(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    val contacts: CleanupContacts,
+) : ViewModel() {
     val hostState = host.state
     val cleanup = sidecarPage(host, access, { sidecar, api -> sidecar.openMailCleanupViewController(api) }, ::cleanupController)
 }
@@ -94,7 +98,12 @@ internal fun CleanupScreen(place: CleanupPlace, viewModel: CleanupViewModel, onB
     SecureWindow()
     val page = viewModel.cleanup
     val host by viewModel.hostState.collectAsState()
-    LaunchedEffect(page.holder, place) { page.controller?.show(place) }
+    LaunchedEffect(page.holder, place) {
+        val controller = page.controller ?: return@LaunchedEffect
+        // before the first card, so none is of someone in the phone's contacts
+        if (place is CleanupPlace.Senders) viewModel.contacts.handOver()
+        controller.show(place)
+    }
     val actions = remember(viewModel) {
         object : CleanupActions {
             override fun refresh() {

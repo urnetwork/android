@@ -25,6 +25,12 @@
         android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus"
         android:required="false" />
+
+    <!-- Block Wizard never offers a person's contact for blocking (sidecar
+         DESIGN 15.9.2, D-BW-12): asked at the tap on "Leave out people in my
+         contacts" and never otherwise. Only email addresses are read, and they
+         stay in the memory of this app's process. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 <!--    This is automatically added by the billing library -->
 <!--    <uses-permission android:name="com.android.vending.BILLING" />-->
 

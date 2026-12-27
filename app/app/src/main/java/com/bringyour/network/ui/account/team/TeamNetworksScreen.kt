@@ -74,7 +74,7 @@ internal fun TeamNetworksPage(viewModel: TeamViewModel, onBack: () -> Unit) {
         TeamRepairPage(it, onClose = viewModel::closeRepair)
         return
     }
-    TeamNetworksFrame(ui, viewModel.hostState.now(), actions, onBack)
+    TeamNetworksFrame(ui, viewModel.hostState.now(), actions, onBack, viewModel.phraseUnsaved)
     chosen?.let { network ->
         TeamNetworkConfirm(
             network = network,
@@ -89,13 +89,21 @@ internal fun TeamNetworksPage(viewModel: TeamViewModel, onBack: () -> Unit) {
 }
 
 @Composable
-internal fun TeamNetworksFrame(ui: TeamUi?, host: SidecarHostState, actions: TeamNetworksActions, onBack: () -> Unit) {
+internal fun TeamNetworksFrame(
+    ui: TeamUi?,
+    host: SidecarHostState,
+    actions: TeamNetworksActions,
+    onBack: () -> Unit,
+    // the account this phone would be signed out of has a recovery phrase that nobody saved
+    phraseUnsaved: Boolean = false,
+) {
     val read = ui?.networksRead ?: pageReadOf(host)
     val words = teamWords(read, host)
     val switch = ui?.switch
     val going = switch != null && switch.error == null
     val closed = ui?.networksClosed.orEmpty()
     val closedTitle = stringResource(R.string.team_networks_closed)
+    val more = stringResource(R.string.team_network_more)
     KitScreen(title = stringResource(R.string.team_network_switch), onBack = onBack) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 3) {
@@ -117,6 +125,8 @@ internal fun TeamNetworksFrame(ui: TeamUi?, host: SidecarHostState, actions: Tea
                         onClick = { if (!network.current) actions.choose(network) },
                     )
                 }
+                if (ui?.networksMore == true) note(more, key = "networks-more")
+                if (phraseUnsaved && switch == null) block("phrase-unsaved") { KitNote(stringResource(R.string.team_open_phrase)) }
                 val refused = switch?.error
                 if (refused != null) {
                     block("error") { KitNote(teamRefusalText(refused)) }

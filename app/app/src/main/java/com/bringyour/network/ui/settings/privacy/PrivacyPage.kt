@@ -363,8 +363,9 @@ private fun SavedRow(secret: SavedSecret, supporting: String?, selected: Boolean
 
 /** What is still to be done, in full: an earlier copy is never said to be gone. */
 @Composable
-private fun privacyNotices(ui: PrivacyUi?): List<String> = buildList {
+internal fun privacyNotices(ui: PrivacyUi?): List<String> = buildList {
     if (ui == null) return@buildList
+    addAll(redactedWords(ui))
     privacyNote(ui.noteId)?.let { add(it) }
     if (ui.deviceOnly) add(stringResource(R.string.private_local))
     if (ui.rewritePending) add(stringResource(R.string.private_copies))

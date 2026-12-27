@@ -2,10 +2,12 @@ package com.bringyour.network.ui.device_clock
 
 import android.app.Application
 import android.provider.Settings
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.bringyour.network.ui.shell.LocalDeviceClockSaid
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -115,6 +117,18 @@ class DeviceClockUiTest {
         }
         compose.onNodeWithText("Die Uhr dieses Geräts geht 2 Stunden, 5 Minuten vor.", substring = true)
             .assertExists()
+    }
+
+    @Test
+    fun `no banner while the line above the tabs says it`() {
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalDeviceClockSaid provides true) {
+                    DeviceClockNotice(connected = true, message = message(twoHoursFiveMinutes))
+                }
+            }
+        }
+        compose.onNodeWithTag("acceptance.device_clock_notice").assertDoesNotExist()
     }
 
     @Test

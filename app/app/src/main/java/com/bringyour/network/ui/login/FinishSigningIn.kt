@@ -32,6 +32,10 @@ import kotlinx.coroutines.withContext
  * created again. Its failure is worded as every client step's is, never by
  * the call's own text. Closing the dialog leaves the token saved, so the
  * sign-in screens offer it again next time.
+ *
+ * Another network of the person's (MainApplication.switchNetwork), whose
+ * sign-in the app stopped in, signs in at once: they asked for it before. The
+ * button is there to try again.
  */
 @Composable
 fun FinishSigningInOffer() {
@@ -56,6 +60,27 @@ fun FinishSigningInOffer() {
         return
     }
     val clientError = stringResource(id = R.string.login_client_error)
+    val signIn: () -> Unit = {
+        inProgress = true
+        error = null
+        application.finishSigningIn(finish.byJwt, finish.newNetwork) { request, completion ->
+            if (completion is LoginClientCompletion.Ready && request != null) {
+                loginActivity?.finishAuthenticatedLoginNow(request)
+            }
+            scope.launch {
+                inProgress = false
+                if (completion is LoginClientCompletion.Failed) {
+                    // the client step's words by the sdk's kind, or a refusal's
+                    error = signInClientFailureMessage(context, completion)
+                        ?: completion.message
+                        ?: clientError
+                } else {
+                    dismissed = true
+                }
+            }
+        }
+    }
+    LaunchedEffect(finish) { if (!finish.newNetwork && !inProgress) signIn() }
     FoldSafeAlertDialog(
         onDismissRequest = { if (!inProgress) dismissed = true },
         text = {
@@ -68,26 +93,7 @@ fun FinishSigningInOffer() {
         confirmButton = {
             TextButton(
                 enabled = !inProgress,
-                onClick = {
-                    inProgress = true
-                    error = null
-                    application.finishSigningIn(finish.byJwt) { request, completion ->
-                        if (completion is LoginClientCompletion.Ready && request != null) {
-                            loginActivity?.finishAuthenticatedLoginNow(request)
-                        }
-                        scope.launch {
-                            inProgress = false
-                            if (completion is LoginClientCompletion.Failed) {
-                                // the client step's words by the sdk's kind, or a refusal's
-                                error = signInClientFailureMessage(context, completion)
-                                    ?: completion.message
-                                    ?: clientError
-                            } else {
-                                dismissed = true
-                            }
-                        }
-                    }
-                },
+                onClick = signIn,
             ) {
                 Text(stringResource(id = R.string.finish_signing_in))
             }

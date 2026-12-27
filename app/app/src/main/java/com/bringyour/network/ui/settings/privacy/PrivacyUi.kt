@@ -24,6 +24,10 @@ internal data class PrivacyUi(
     val teamDeliveryPending: Boolean = false,
     // what a redaction just made leaves as it is, an Sdk.SidecarPrivacyNote*
     val noteId: String = "",
+    // that one could not reach what was shown, printed or copied outside the history
+    val unreached: Boolean = false,
+    // who was sent the value it redacted
+    val copies: List<PriorCopy> = emptyList(),
     // each list has a page of its own, as one of them is long
     val split: Boolean = false,
     // how many there are, before a search or a filter

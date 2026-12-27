@@ -68,6 +68,11 @@ internal data class BotFileCard(
     val draftIds: List<String>,
     // the mail it was found by, null for another reason, which is [why]
     val mail: BotFileMail? = null,
+    // the editor can't take the file, so Share and Export stand on its card
+    val handOver: Boolean = false,
+    // the person's own editor that has the file open now and the device it is on, both untrusted; "" for none
+    val openIn: String = "",
+    val openOn: String = "",
 )
 
 /** Who changed a file, and where: an Sdk.FileEditorBy* value, "" where it is not known, and names that are untrusted. */

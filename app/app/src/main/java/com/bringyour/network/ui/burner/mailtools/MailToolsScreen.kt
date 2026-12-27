@@ -1,10 +1,15 @@
 package com.bringyour.network.ui.burner.mailtools
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -15,6 +20,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.senders.CleanupContacts
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
@@ -35,9 +41,14 @@ import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 @HiltViewModel
-internal class MailToolsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+internal class MailToolsViewModel @Inject constructor(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    val contacts: CleanupContacts,
+) : ViewModel() {
     val hostState = host.state
     val tools = sidecarPage(
         host, access, { sidecar, api -> sidecar.openMailToolsViewController(api) }, ::mailToolsController,
@@ -52,6 +63,9 @@ internal interface MailToolsActions {
     fun moreInboxes() = Unit
     fun show(inbox: ToolsInbox) = Unit
     fun countCleanup() = Unit
+
+    /** Asks the person for the phone's contacts, whose senders Block Wizard then leaves out. */
+    fun askContacts() = Unit
 }
 
 /** The tools of one inbox (B18), or the inboxes to choose one from with no [address]. */
@@ -67,13 +81,30 @@ internal fun MailToolsScreen(
 ) {
     val page = viewModel.tools
     val host by viewModel.hostState.collectAsState()
-    LaunchedEffect(page.holder, address, groupRepoId) { page.controller?.show(address, groupRepoId) }
+    LaunchedEffect(page.holder, address, groupRepoId) {
+        val controller = page.controller ?: return@LaunchedEffect
+        // before the count, so no sender in the phone's contacts is in it
+        if (address.isNotEmpty()) viewModel.contacts.handOver()
+        controller.show(address, groupRepoId)
+    }
+    val scope = rememberCoroutineScope()
+    var offersContacts by remember(viewModel) { mutableStateOf(!viewModel.contacts.allowed()) }
+    val contactsRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        // asked once while the page shows, whatever the answer
+        offersContacts = false
+        if (granted) {
+            scope.launch {
+                viewModel.contacts.handOver()
+                page.controller?.countCleanup()
+            }
+        }
+    }
     // a rule was turned on or off on its page meanwhile
     LifecycleResumeEffect(page.holder) {
         page.controller?.countRules()
         onPauseOrDispose {}
     }
-    val actions = remember(viewModel, open) {
+    val actions = remember(viewModel, open, contactsRequest) {
         object : MailToolsActions {
             override fun refresh() {
                 page.controller?.refresh()
@@ -92,9 +123,11 @@ internal fun MailToolsScreen(
             override fun countCleanup() {
                 page.controller?.countCleanup()
             }
+
+            override fun askContacts() = contactsRequest.launch(CleanupContacts.PERMISSION)
         }
     }
-    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals)
+    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals, offersContacts)
 }
 
 /** The mail tools, drawn from state alone. */
@@ -108,11 +141,13 @@ internal fun MailToolsFrame(
     onBack: () -> Unit,
     open: (BurnerRoute) -> Unit = {},
     openApprovals: () -> Unit = {},
+    // the phone's contacts are not read yet, and the person was not asked
+    offersContacts: Boolean = false,
 ) {
     val title = stringResource(R.string.burner_mail_tools)
     val name = ui?.name.orEmpty().ifEmpty { ui?.address.orEmpty() }
     KitScreen(title = if (chosen && name.isNotEmpty()) pageAddress(name) else title, onBack = onBack) {
-        if (chosen) Tools(ui, host, actions, open, openApprovals) else Inboxes(ui, host, actions)
+        if (chosen) Tools(ui, host, actions, open, openApprovals, offersContacts) else Inboxes(ui, host, actions)
     }
 }
 
@@ -149,6 +184,7 @@ private fun Tools(
     actions: MailToolsActions,
     open: (BurnerRoute) -> Unit,
     openApprovals: () -> Unit,
+    offersContacts: Boolean,
 ) {
     val calendarTitle = stringResource(R.string.calendar_links_title)
     val calendarRead = ui?.calendarRead ?: pageReadOf(host)
@@ -165,7 +201,7 @@ private fun Tools(
     KitColumn {
         when (ui?.target) {
             Sdk.SidecarMailToolsAvailable -> {
-                if (ui.canClean) senders(ui, actions, open)
+                if (ui.canClean) senders(ui, actions, open, offersContacts)
                 title(calendarTitle, key = "calendars-title")
                 read(calendarRead.shown, calendarWords, onRetry = actions::refresh, key = "calendars", skeletonRows = 1, inCard = true) {
                     rows(ui.calendars, key = { "calendar:" + it.repoId }) { CalendarLine(it) }
@@ -198,7 +234,7 @@ private fun Tools(
 }
 
 /** The Block Wizard, with how many senders it would show, and those already decided on. */
-private fun KitColumnScope.senders(ui: MailToolsUi, actions: MailToolsActions, open: (BurnerRoute) -> Unit) {
+private fun KitColumnScope.senders(ui: MailToolsUi, actions: MailToolsActions, open: (BurnerRoute) -> Unit, offersContacts: Boolean) {
     group("senders") {
         val body = ui.cleanupRead.shown.body
         val label = stringResource(R.string.burner_cleanup_title)
@@ -219,6 +255,13 @@ private fun KitColumnScope.senders(ui: MailToolsUi, actions: MailToolsActions, o
             },
             onClick = if (body == KitBody.Content) ({ open(BurnerRoute.Cleanup()) }) else null,
         )
+        if (offersContacts) {
+            KitRow(
+                title = stringResource(R.string.burner_cleanup_contacts),
+                supporting = stringResource(R.string.burner_cleanup_contacts_line),
+                onClick = actions::askContacts,
+            )
+        }
         KitRow(title = stringResource(R.string.burner_cleanup_history), end = KitEnd.Go(), onClick = { open(BurnerRoute.Blocked()) })
         if (ui.canRule) {
             KitRow(
