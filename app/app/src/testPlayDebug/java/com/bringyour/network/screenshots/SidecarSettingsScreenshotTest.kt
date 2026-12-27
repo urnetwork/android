@@ -86,6 +86,7 @@ import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
+import com.bringyour.network.ui.settings.privacy.TeamRecordFlag
 
 // in an earlier year, so that a time is drawn as its whole date
 private const val AT = 1_735_819_200_000L
@@ -322,6 +323,11 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun privacy() = draw("settings-privacy-compact") { Privacy(privacy) }
 
+    /** Entries of the Team's record that hold a value somebody redacted, last on the page. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun flaggedForTheTeam() = draw("settings-privacy-flags-compact") { Privacy(flaggedPrivacy) }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun nothingPrivateYet() = draw("settings-privacy-empty-compact") { Privacy(PrivacyUi()) }
@@ -506,6 +512,14 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                 decidedMillis = AT, kept = true, canRedact = true),
         ),
         saved = listOf(SavedSecret("3", 0, "Home router", "router.example", AT, lastUsedMillis = AT, canErase = true)),
+    )
+
+    private val flaggedPrivacy = privacy.copy(
+        rewritePending = false, noteId = "", teamNoticeCount = 1, teamFlagCount = 9, teamFlagMoreCount = 7,
+        teamFlags = listOf(
+            TeamRecordFlag("7c1f09a2b4d84e11", listOf("subject", "detail"), canErase = true, eraseCommand = "ur record erase 7c1f09a2b4d84e11"),
+            TeamRecordFlag("a90210ce5f3b4c77", listOf("detail")),
+        ),
     )
 
     private val longPrivacy = List(104) { index ->

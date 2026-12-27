@@ -50,6 +50,7 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
+import androidx.compose.ui.res.pluralStringResource
 
 /** What the page asks for. An act is of the reading it was made for, and of none after it. */
 internal interface PrivacyActions {
@@ -157,10 +158,12 @@ internal fun PrivacyFrame(
     BackHandler(enabled = openList.isNotEmpty()) { show("") }
     val entry = ui?.entries?.firstOrNull { it.key == openKey }
     val secret = ui?.saved?.firstOrNull { it.key == openKey }
+    val flag = ui?.teamFlags?.firstOrNull { teamFlagKey(it) == openKey }
     KitPanes(
         detail = when {
             entry != null -> ({ EntryPane(entry, actions) { openKey = "" } })
             secret != null -> ({ SecretPane(secret, token, actions) { openKey = "" } })
+            flag != null -> ({ TeamFlagPane(flag) { openKey = "" } })
             else -> null
         },
         onCloseDetail = { openKey = "" },
@@ -211,6 +214,7 @@ private fun PrivacyList(
     val saved = stringResource(R.string.private_saved)
     val noEntries = stringResource(R.string.private_none)
     val noSaved = stringResource(R.string.private_saved_none)
+    val flags = teamFlagsSection(ui?.takeUnless { it.busy }?.teamFlags.orEmpty(), ui?.teamFlagMoreCount ?: 0, openKey) { onOpen(teamFlagKey(it)) }
     val questions = ui?.questionCount?.takeIf { 0 < it }?.let { stringResource(R.string.private_questions, it) }
     KitScreen(title = stringResource(R.string.private_title), onBack = onBack) {
         KitColumn {
@@ -258,6 +262,7 @@ private fun PrivacyList(
                     onMakeCode = onMakeCode,
                 )
             }
+            flags()
         }
     }
     if (addingOwnKey && approvalKey?.canAdd == true && offer?.lock == true) {
@@ -381,6 +386,8 @@ internal fun privacyNotices(ui: PrivacyUi?): List<String> = buildList {
     if (ui.rewritePending) add(stringResource(R.string.private_copies))
     if (ui.rescanPending) add(stringResource(R.string.private_rescan))
     if (ui.teamDeliveryPending) add(stringResource(R.string.private_team_pending))
+    if (0 < ui.teamNoticeCount) add(pluralStringResource(R.plurals.private_team_told, ui.teamNoticeCount, ui.teamNoticeCount))
+    if (0 < ui.teamFlagCount) add(pluralStringResource(R.plurals.private_team_flagged, ui.teamFlagCount, ui.teamFlagCount))
 }
 
 /** What a redaction leaves as it is, by its id (T39). */

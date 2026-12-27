@@ -28,6 +28,14 @@ internal data class PrivacyUi(
     val unreached: Boolean = false,
     // who was sent the value it redacted
     val copies: List<PriorCopy> = emptyList(),
+    // of a value that the person redacted themselves: how many exports made earlier hold it, and that it went nowhere else in the clear
+    val exportCount: Int = 0,
+    val neverLeft: Boolean = false,
+    // entries of the Team's record that hold a value redacted here, whose people were told, and those that this person was told of
+    val teamNoticeCount: Int = 0,
+    val teamFlagCount: Int = 0,
+    val teamFlags: List<TeamRecordFlag> = emptyList(),
+    val teamFlagMoreCount: Long = 0,
     // each list has a page of its own, as one of them is long
     val split: Boolean = false,
     // how many there are, before a search or a filter
@@ -39,6 +47,8 @@ internal data class PrivacyUi(
     val entries: List<PrivacyEntry> = emptyList(),
     val saved: List<SavedSecret> = emptyList(),
 ) {
+    // a redaction that was just made left something to say (redactedWords)
+    val saysRedacted: Boolean get() = unreached || copies.isNotEmpty() || 0 < exportCount || neverLeft
     val entryCount: Int get() = questionCount + decidedCount + keptCount
 }
 
@@ -113,6 +123,12 @@ internal fun SidecarPrivacySnapshot.toUi() = PrivacyUi(
     },
     unreached = unreached.isNotEmpty(),
     copies = caveats?.let { list -> sdkValues(list.len(), list::get, SidecarPrivacyCaveat::toCopy) }.orEmpty(),
+    exportCount = exportCount.toInt(),
+    neverLeft = neverLeft,
+    teamNoticeCount = teamNoticeCount.toInt(),
+    teamFlagCount = teamFlagCount.toInt(),
+    teamFlags = toTeamFlags(),
+    teamFlagMoreCount = teamFlagMoreCount,
 )
 
 private fun SidecarPrivacyRow.toEntry() = PrivacyEntry(

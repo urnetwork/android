@@ -21,6 +21,10 @@ internal data class PrivatePrompt(
     val destination: String = "",
     // a SidecarHumanInputAddress* reason to read [destination] twice
     val flag: String = "",
+    // the well-known domain that [destination] can be taken for, "" for none
+    val resembles: String = "",
+    // the command runs in an enclave, where what it stores stays
+    val inEnclave: Boolean = false,
     val provider: String = "",
     val label: String = "",
     val egress: String = "",
@@ -34,13 +38,21 @@ internal data class PrivatePrompt(
 )
 
 @Immutable
-internal data class PrivateField(val label: String, val saved: Boolean = false, val canUseForRun: Boolean = false, val canSave: Boolean = false)
+internal data class PrivateField(
+    val label: String,
+    val saved: Boolean = false,
+    val canUseForRun: Boolean = false,
+    val canSave: Boolean = false,
+    // the person has a value of this name for this address, which isn't used here; the prompt's own address is another connection to it
+    val savedFor: String = "",
+)
 
 internal fun SidecarHumanInputSnapshot.toUi(): PrivatePrompt {
     val list = fields
     return PrivatePrompt(
-        requestVersion, answer, agent, task, call, callCharCount.toInt(), hiddenCount.toInt(), tainted, destination, destinationFlag, provider = provider, label = label, egress = egress,
-        fields = if (list == null) emptyList() else sdkValues(list.len(), list::get) { PrivateField(it.label, it.saved, it.canUseForRun, it.canSave) },
+        requestVersion, answer, agent, task, call, callCharCount.toInt(), hiddenCount.toInt(), tainted, destination, destinationFlag, resembles, inEnclave,
+        provider = provider, label = label, egress = egress,
+        fields = if (list == null) emptyList() else sdkValues(list.len(), list::get) { PrivateField(it.label, it.saved, it.canUseForRun, it.canSave, it.savedFor) },
         ended = endedReason,
         unverified = unverified,
         pending = pendingCount.toInt(),
