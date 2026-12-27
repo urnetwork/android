@@ -153,7 +153,7 @@ private fun DisclosureItem(row: DisclosureRow, selected: Boolean, onOpen: () -> 
 
 /** One disclosure whole, and its acknowledgment under it. */
 @Composable
-private fun DisclosurePane(detail: DisclosureDetail, noticeId: String, actions: DisclosuresActions) {
+internal fun DisclosurePane(detail: DisclosureDetail, noticeId: String, actions: DisclosuresActions) {
     val network = detail.groupId == Sdk.SidecarDisclosureGroupNetwork
     var confirming by remember(detail.key, detail.version) { mutableStateOf(false) }
     val acknowledge = stringResource(if (network) R.string.network_disclosures_ack else R.string.bot_run_understand)

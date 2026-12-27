@@ -47,6 +47,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.kit.writtenText
@@ -164,7 +165,8 @@ private fun OneLine(text: String, style: TextStyle) {
 private fun MailFacts(row: MailRow) {
     val label = mailLabel(row.label)
     val facts = kitFacts(
-        spamWords(row.spamReason, row.spamPercent),
+        spamWords(row.spamReason, row.spamPercent, row.spamModelName),
+        if (row.spamReported) stringResource(R.string.burner_spam_reported) else null,
         row.inboxName.ifEmpty { null }?.let { pageAddress(it) },
         label?.first,
         if (row.attachmentCount == 0) {
@@ -191,7 +193,7 @@ internal fun mailLabel(label: String): Pair<String, KitTone>? = when (label) {
 
 /** Why a message is in Spam, null for one that is not. */
 @Composable
-internal fun spamWords(reason: String, percent: Int): String? = when (reason) {
+internal fun spamWords(reason: String, percent: Int, modelName: String = ""): String? = when (reason) {
     "" -> null
     Sdk.SidecarMailSpamVerdict -> stringResource(R.string.burner_spam_you)
     Sdk.SidecarMailSpamSenderCheck -> stringResource(R.string.burner_spam_sender)
@@ -200,6 +202,8 @@ internal fun spamWords(reason: String, percent: Int): String? = when (reason) {
     } else {
         stringResource(R.string.burner_spam_filter, NumberFormat.getPercentInstance().format(percent / 100.0))
     }
+    // it says yes or no, and not how sure it is
+    Sdk.SidecarMailSpamModel -> if (modelName.isEmpty()) stringResource(R.string.burner_spam_by_model_plain) else stringResource(R.string.burner_spam_by_model, pageName(modelName))
     else -> stringResource(R.string.burner_folder_spam)
 }
 

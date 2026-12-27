@@ -31,6 +31,7 @@ class BurnerRoutesTest {
         BurnerRoute.BlockSender(message),
         BurnerRoute.Blocked(),
         BurnerRoute.Rules,
+        BurnerRoute.Spam,
         BurnerRoute.ChangeSender("sender", "block"),
         BurnerRoute.Records,
         BurnerRoute.RemovedDeletions,

@@ -116,6 +116,9 @@ internal interface MessageActions {
     fun dropFile() = Unit
     fun undo(number: Long) = Unit
     fun dismiss(number: Long) = Unit
+
+    /** Whether the spam of the notice [number] may be reported to URnetwork. */
+    fun answerReport(number: Long, report: Boolean) = Unit
 }
 
 /** A message (B12). [neighbor] gives the one beside it in the list it was opened from, "" for none. */
@@ -194,6 +197,10 @@ internal fun MessageScreen(
             override fun dismiss(number: Long) {
                 page.controller?.dismissNotice(number)
             }
+
+            override fun answerReport(number: Long, report: Boolean) {
+                page.controller?.answerSpamReport(number, report)
+            }
         }
     }
     val newer = remember(id, listed) { neighbor(id, false) }
@@ -264,7 +271,7 @@ internal fun MessageFrame(
             )
         },
         foot = when {
-            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss) })
+            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport) })
             message != null && ui.bar.isNotEmpty() -> ({ MessageBar(ui.bar, act) })
             else -> null
         },
@@ -392,7 +399,13 @@ private fun MessageFrom(message: Message, onCategory: () -> Unit) {
 private fun KitColumnScope.standing(message: Message) {
     if (message.inSpam) {
         group("spam") {
-            KitRow(title = stringResource(R.string.burner_in_spam), supporting = spamWords(message.spamReason, message.spamPercent))
+            KitRow(
+                title = stringResource(R.string.burner_in_spam),
+                supporting = kitFacts(
+                    spamWords(message.spamReason, message.spamPercent, message.spamModelName),
+                    if (message.spamReported) stringResource(R.string.burner_spam_reported) else null,
+                ),
+            )
         }
     }
     if (message.inTrash) group("trash") { KitRow(title = stringResource(R.string.burner_in_trash)) }

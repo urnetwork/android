@@ -71,6 +71,8 @@ internal data class Message(
     val inSpam: Boolean = false,
     val spamReason: String = "",
     val spamPercent: Int = -1,
+    val spamModelName: String = "",
+    val spamReported: Boolean = false,
     // an Sdk.SidecarMailLabel*, and the receiver's words on what it rests on
     val label: String = "",
     val labelStatement: String = "",
@@ -172,6 +174,8 @@ private fun message(message: SidecarMailMessage) = Message(
     inSpam = message.inSpam,
     spamReason = message.spamReason,
     spamPercent = message.spamPercent.toInt(),
+    spamModelName = message.spamModelName,
+    spamReported = message.spamReported,
     label = message.label,
     labelStatement = message.labelStatement,
     code = message.code,

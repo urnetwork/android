@@ -15,6 +15,8 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.spam.SpamUi
+import com.bringyour.network.ui.burner.spam.mailSpamController
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
@@ -28,6 +30,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
@@ -43,6 +46,9 @@ internal class MailToolsViewModel @Inject constructor(host: SidecarHost, access:
         host, access, { sidecar, api -> sidecar.openMailToolsViewController(api) }, ::mailToolsController,
         isLoading = { it.read.isLoading },
     )
+
+    /** What reads new mail for spam, for the row that leads there. */
+    val spam = sidecarPage(host, access, { sidecar, api -> sidecar.openMailSpamViewController(api) }, ::mailSpamController, isLoading = { it.read.isLoading })
 }
 
 /** What the mail tools ask for. */
@@ -94,7 +100,7 @@ internal fun MailToolsScreen(
             }
         }
     }
-    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals)
+    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals, spam = viewModel.spam.shown())
 }
 
 /** The mail tools, drawn from state alone. */
@@ -108,11 +114,12 @@ internal fun MailToolsFrame(
     onBack: () -> Unit,
     open: (BurnerRoute) -> Unit = {},
     openApprovals: () -> Unit = {},
+    spam: SpamUi? = null,
 ) {
     val title = stringResource(R.string.burner_mail_tools)
     val name = ui?.name.orEmpty().ifEmpty { ui?.address.orEmpty() }
     KitScreen(title = if (chosen && name.isNotEmpty()) pageAddress(name) else title, onBack = onBack) {
-        if (chosen) Tools(ui, host, actions, open, openApprovals) else Inboxes(ui, host, actions)
+        if (chosen) Tools(ui, host, actions, open, openApprovals, spam) else Inboxes(ui, host, actions)
     }
 }
 
@@ -149,6 +156,7 @@ private fun Tools(
     actions: MailToolsActions,
     open: (BurnerRoute) -> Unit,
     openApprovals: () -> Unit,
+    spam: SpamUi?,
 ) {
     val calendarTitle = stringResource(R.string.calendar_links_title)
     val calendarRead = ui?.calendarRead ?: pageReadOf(host)
@@ -166,6 +174,16 @@ private fun Tools(
         when (ui?.target) {
             Sdk.SidecarMailToolsAvailable -> {
                 if (ui.canClean) senders(ui, actions, open)
+                if (spam != null && spam.read.shown.body == KitBody.Content) {
+                    group("spam") {
+                        KitRow(
+                            title = stringResource(R.string.burner_spam_title),
+                            supporting = if (spam.chosenName.isEmpty()) stringResource(R.string.burner_spam_model_filter) else pageName(spam.chosenName),
+                            end = KitEnd.Go(),
+                            onClick = { open(BurnerRoute.Spam) },
+                        )
+                    }
+                }
                 title(calendarTitle, key = "calendars-title")
                 read(calendarRead.shown, calendarWords, onRetry = actions::refresh, key = "calendars", skeletonRows = 1, inCard = true) {
                     rows(ui.calendars, key = { "calendar:" + it.repoId }) { CalendarLine(it) }

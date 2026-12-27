@@ -35,6 +35,7 @@ import com.bringyour.network.ui.burner.search.SearchScreen
 import com.bringyour.network.ui.burner.senders.BlockedScreen
 import com.bringyour.network.ui.burner.senders.CleanupPlace
 import com.bringyour.network.ui.burner.senders.CleanupScreen
+import com.bringyour.network.ui.burner.spam.SpamScreen
 import com.bringyour.network.ui.burner.tools.BurnerSetupActivity
 import com.bringyour.network.ui.kit.shown
 
@@ -118,6 +119,9 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
     }
     burnerScreen<BurnerRoute.Rules> {
         RulesScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Rules>(), open, openModels = { navController.navigate(Route.BotModels) })
+    }
+    burnerScreen<BurnerRoute.Spam> {
+        SpamScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Spam>(), openModels = { navController.navigate(Route.BotModels) })
     }
     burnerScreen<BurnerRoute.Records> {
         RecordsScreen(

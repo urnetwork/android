@@ -95,6 +95,9 @@ internal interface MailListActions {
     fun change(change: String, key: String) = Unit
     fun undo(number: Long) = Unit
     fun dismiss(number: Long) = Unit
+
+    /** Whether the spam of the notice [number] may be reported to URnetwork. */
+    fun answerReport(number: Long, report: Boolean) = Unit
 }
 
 private fun SidecarMailListViewController.show(place: MailPlace) {
@@ -170,6 +173,10 @@ internal fun MailListScreen(
 
             override fun dismiss(number: Long) {
                 page.controller?.dismissNotice(number)
+            }
+
+            override fun answerReport(number: Long, report: Boolean) {
+                page.controller?.answerSpamReport(number, report)
             }
         }
     }
@@ -263,7 +270,7 @@ internal fun MailListFrame(
             )
         },
         foot = when {
-            ui?.notice != null -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss) })
+            ui?.notice != null -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport) })
             // several pages held none of this list's mail: the person says whether to look on
             ui?.paused == true -> ({
                 KitButton(KitAction(stringResource(R.string.burner_look_further), onClick = actions::lookFurther), KitWeight.Secondary, fill = true)
