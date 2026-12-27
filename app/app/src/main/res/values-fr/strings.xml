@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Me désabonner des listes que je n’ouvre jamais</string>
     <string name="burner_rule_unopened_lists_line">Les listes qui vous ont envoyé au moins %1$d e-mails en %2$d jours et dont vous n’avez rien ouvert. %3$d par jour au maximum.</string>
     <string name="burner_rules">Règles</string>
-    <string name="burner_rules_ask_admin">Personne ne peut encore avoir d’adresse dans ce réseau. Demandez à un propriétaire ou à un administrateur de ce réseau d’activer les adresses.</string>
-    <string name="burner_rules_failed">Impossible d’activer les adresses. Réessayez.</string>
-    <string name="burner_rules_older_devices">Les appareils dotés d’une version antérieure d’URnetwork cessent de se synchroniser jusqu’à leur mise à jour.</string>
     <string name="burner_rules_policy">La politique de votre réseau ne vous donne aucune adresse. Un propriétaire ou un administrateur peut changer cela.</string>
-    <string name="burner_rules_turn_on">Personne ne peut encore avoir d’adresse dans ce réseau. Activez les adresses une fois pour tout le monde.</string>
-    <string name="burner_rules_turn_on_button">Activer les adresses</string>
-    <string name="burner_rules_wait">Personne ne peut encore avoir d’adresse dans ce réseau, car les serveurs d’URnetwork ne sont pas prêts. Réessayez plus tard.</string>
     <string name="burner_search_all">Rechercher dans toutes les boîtes</string>
     <string name="burner_search_close_match">Correspondance proche</string>
     <string name="burner_search_device_offline">%1$s est hors ligne</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Inclure dans la sauvegarde de ce téléphone</string>
     <string name="storage_being_set_up">Votre stockage privé est encore en cours de configuration. Réessayez dans un instant.</string>
     <string name="storage_cache_change">Réglages du cache</string>
-    <string name="storage_cache_default">Valeur par défaut de ce téléphone</string>
     <string name="storage_cache_line">Les éléments synchronisés que vous n’avez pas utilisés depuis le plus longtemps partent en premier. Ce que vous gardez hors ligne et les modifications en attente de synchronisation restent.</string>
     <string name="storage_cap">Limite de stockage</string>
     <string name="storage_cap_cache_note">Les copies utilisées il y a le plus longtemps partent en premier. Ce qui attend la synchronisation ou reste hors ligne n’est jamais supprimé.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Invitation</string>
     <string name="team_join_malformed">Ce n’est pas une invitation entière. Copiez-la en entier, de ur-invite- jusqu’à la fin.</string>
     <string name="team_join_no_address">Une invitation est destinée à une adresse e-mail, et cette connexion n’en a pas. Ajoutez-en d’abord une à votre compte.</string>
-    <string name="team_join_not_kept">Cet appareil n’a pas pu garder l’invitation, dont il a besoin pour entrer dans l’équipe. Rejoignez-la de nouveau avec la même invitation.</string>
     <string name="team_join_note">Collez l’invitation entière que l’équipe vous a envoyée.</string>
     <string name="team_join_open">Ouvrir l’équipe</string>
     <string name="team_join_role">Votre rôle</string>

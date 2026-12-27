@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Rušit odběr seznamů, které nikdy neotvírám</string>
     <string name="burner_rule_unopened_lists_line">Seznamy, které vám za %2$d dní poslaly aspoň %1$d e-maily a žádný jste neotevřeli. Nejvýše %3$d denně.</string>
     <string name="burner_rules">Pravidla</string>
-    <string name="burner_rules_ask_admin">V této síti zatím nikdo nemůže mít adresu. Požádejte vlastníka nebo správce této sítě, aby adresy zapnul.</string>
-    <string name="burner_rules_failed">Adresy se nepodařilo zapnout. Zkuste to znovu.</string>
-    <string name="burner_rules_older_devices">Zařízení se starší verzí URnetwork se přestanou synchronizovat, dokud je neaktualizujete.</string>
     <string name="burner_rules_policy">Zásady vaší sítě vám nedávají žádnou adresu. Vlastník nebo správce to může změnit.</string>
-    <string name="burner_rules_turn_on">V této síti zatím nikdo nemůže mít adresu. Zapněte adresy jednou pro všechny.</string>
-    <string name="burner_rules_turn_on_button">Zapnout adresy</string>
-    <string name="burner_rules_wait">V této síti zatím nikdo nemůže mít adresu, protože na to servery URnetwork nejsou připravené. Zkuste to později.</string>
     <string name="burner_search_all">Hledat ve všech schránkách</string>
     <string name="burner_search_close_match">Podobná shoda</string>
     <string name="burner_search_device_offline">%1$s je offline</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Zahrnout do zálohy tohoto telefonu</string>
     <string name="storage_being_set_up">Vaše soukromé úložiště se ještě nastavuje. Zkuste to za chvíli znovu.</string>
     <string name="storage_cache_change">Nastavení mezipaměti</string>
-    <string name="storage_cache_default">Výchozí nastavení tohoto telefonu</string>
     <string name="storage_cache_line">Jako první odejdou synchronizované položky, které jste nejdéle nepoužili. Co máte uložené offline a změny čekající na synchronizaci zůstanou.</string>
     <string name="storage_cap">Limit úložiště</string>
     <string name="storage_cap_cache_note">Nejdřív se odstraní nejdéle nepoužité kopie. Co čeká na synchronizaci nebo je ponecháno offline, se neodstraní nikdy.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Pozvánka</string>
     <string name="team_join_malformed">Tohle není celá pozvánka. Zkopírujte ji celou, od ur-invite- až do konce.</string>
     <string name="team_join_no_address">Pozvánka je vždy pro e-mailovou adresu a toto přihlášení žádnou nemá. Nejdřív si ji přidejte k účtu.</string>
-    <string name="team_join_not_kept">Zařízení nemohlo pozvánku uložit a potřebuje ji ke vstupu do týmu. Připojte se znovu stejnou pozvánkou.</string>
     <string name="team_join_note">Vložte celou pozvánku, kterou vám tým poslal.</string>
     <string name="team_join_open">Otevřít tým</string>
     <string name="team_join_role">Vaše role</string>

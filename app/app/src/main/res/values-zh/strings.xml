@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">退订我从不打开的邮件列表</string>
     <string name="burner_rule_unopened_lists_line">%2$d 天内向你发送了至少 %1$d 封邮件、而你一封都没打开的列表。每天最多 %3$d 个。</string>
     <string name="burner_rules">规则</string>
-    <string name="burner_rules_ask_admin">此网络中还没有人可以拥有地址。请让此网络的所有者或管理员开启地址。</string>
-    <string name="burner_rules_failed">无法开启地址。请重试。</string>
-    <string name="burner_rules_older_devices">使用旧版 URnetwork 的设备会停止同步，直到更新为止。</string>
     <string name="burner_rules_policy">你网络的策略没有为你提供地址。所有者或管理员可以更改。</string>
-    <string name="burner_rules_turn_on">此网络中还没有人可以拥有地址。只需为所有人开启一次地址。</string>
-    <string name="burner_rules_turn_on_button">开启地址</string>
-    <string name="burner_rules_wait">此网络中还没有人可以拥有地址，因为 URnetwork 的服务器尚未准备好。请稍后再试。</string>
     <string name="burner_search_all">搜索所有收件箱</string>
     <string name="burner_search_close_match">近似匹配</string>
     <string name="burner_search_device_offline">%1$s 已离线</string>
@@ -3732,6 +3726,17 @@
     <string name="import_extenders_foreign_host">此代码适用于 %1$s，而不是当前网络。请在扩展器设置中切换网络。</string>
     <string name="import_extenders_invalid">此代码不是扩展器分享码。</string>
     <string name="in_guest_mode">您处于访客模式</string>
+    <string name="inbox_keys_admin">管理员的收件箱</string>
+    <string name="inbox_keys_group">共享收件箱</string>
+    <string name="inbox_keys_moved">项目</string>
+    <string name="inbox_keys_moved_nobody">留下的人中没有人能为移入其中的内容签名，因此以后启动或加入的设备将无法读取这些内容。请先让另一台设备成为其管理员。</string>
+    <string name="inbox_keys_moved_others">另一台管理它的设备上线后会自动为移入其中的内容签名。在此之前，以后启动或加入的设备无法读取移入的内容。</string>
+    <string name="inbox_keys_moved_unread">留下的人中没有人管理它，而此设备也不读取它，因此无法判断是否有内容移入其中。请先询问读取它的人。</string>
+    <string name="inbox_keys_moved_waiting">此设备尚未读取移入其中的内容，其他人也无法为其签名。请先在此处打开该项目，否则以后启动或加入的设备将无法读取移入的内容。</string>
+    <string name="inbox_keys_nobody">没有其他人读取它，因此其中的内容将对所有人变得不可读。请先让其他人读取它。</string>
+    <string name="inbox_keys_others">此设备不读取它，因此无法判断读取它的人是否拥有其密钥。请先询问他们中的一位。</string>
+    <string name="inbox_keys_record">团队的记录</string>
+    <string name="inbox_keys_waiting">其密钥尚未到达此设备，因此其中的内容可能对所有人变得不可读。请让一台读取它的设备保持在线，稍后再查看。</string>
     <string name="include_app">通过 VPN 路由</string>
     <string name="include_app_description">只有已包含的应用会使用隧道。</string>
     <string name="include_extender_settings">包含扩展器设置</string>
@@ -5911,7 +5916,6 @@
     <string name="storage_backup_switch">包含在此手机的备份中</string>
     <string name="storage_being_set_up">你的私人存储仍在设置中。请稍后再试。</string>
     <string name="storage_cache_change">缓存设置</string>
-    <string name="storage_cache_default">此手机的默认值</string>
     <string name="storage_cache_line">最久未使用的已同步项目会最先移除。您保留供离线使用的内容和等待同步的更改会保留。</string>
     <string name="storage_cap">存储上限</string>
     <string name="storage_cap_cache_note">最久未使用的副本先被移除。等待同步或保留离线的内容绝不会被移除。</string>
@@ -6593,7 +6597,6 @@
     <string name="team_join_invite">邀请</string>
     <string name="team_join_malformed">这不是完整的邀请。请从 ur-invite- 开始复制到末尾。</string>
     <string name="team_join_no_address">邀请是发给电子邮件地址的，而此登录方式没有邮箱。请先在账户中添加一个。</string>
-    <string name="team_join_not_kept">此设备未能保存邀请，而进入团队需要它。请用同一邀请再次加入。</string>
     <string name="team_join_note">粘贴团队发给你的完整邀请。</string>
     <string name="team_join_open">打开团队</string>
     <string name="team_join_role">你的角色</string>
@@ -6626,6 +6629,7 @@
     <string name="team_leave_signs">你不再为此团队签署更改。</string>
     <string name="team_leave_title">离开 %1$s？</string>
     <string name="team_left">你已离开 %1$s。</string>
+    <string name="team_loses_title">可能永久丢失</string>
     <string name="team_mdm_profile">MDM 描述文件</string>
     <string name="team_network_here">已在此设备上打开</string>
     <string name="team_network_more">你还有其他网络未在此显示。</string>
@@ -6786,6 +6790,7 @@
     <string name="team_right_review">检查权限</string>
     <string name="team_right_too_few">团队中能签署此项的人太少。</string>
     <string name="team_role_change">更改角色</string>
+    <string name="team_role_change_anyway">我已阅读。仍然更改角色。</string>
     <string name="team_role_change_done">角色已更改。</string>
     <string name="team_role_change_invites">对方发出的未接受邀请也会失效。</string>
     <string name="team_role_change_last_owner">这是团队的最后一位所有者。请先将其他人设为所有者。</string>

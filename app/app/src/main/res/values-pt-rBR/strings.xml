@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Cancelar a inscrição nas listas que nunca abro</string>
     <string name="burner_rule_unopened_lists_line">Listas que enviaram a você pelo menos %1$d e-mails em %2$d dias e das quais você não abriu nenhum. No máximo %3$d por dia.</string>
     <string name="burner_rules">Regras</string>
-    <string name="burner_rules_ask_admin">Ninguém nesta rede pode ter um endereço ainda. Peça a um proprietário ou administrador desta rede para ativar os endereços.</string>
-    <string name="burner_rules_failed">Não foi possível ativar os endereços. Tente novamente.</string>
-    <string name="burner_rules_older_devices">Dispositivos com uma versão mais antiga do URnetwork param de sincronizar até serem atualizados.</string>
     <string name="burner_rules_policy">A política da sua rede não dá nenhum endereço a você. Um proprietário ou administrador pode mudar isso.</string>
-    <string name="burner_rules_turn_on">Ninguém nesta rede pode ter um endereço ainda. Ative os endereços uma vez para todos.</string>
-    <string name="burner_rules_turn_on_button">Ativar endereços</string>
-    <string name="burner_rules_wait">Ninguém nesta rede pode ter um endereço ainda, porque os servidores do URnetwork não estão prontos. Tente novamente mais tarde.</string>
     <string name="burner_search_all">Buscar em todas as caixas</string>
     <string name="burner_search_close_match">Correspondência próxima</string>
     <string name="burner_search_device_offline">%1$s está off-line</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Incluir no backup deste celular</string>
     <string name="storage_being_set_up">Seu armazenamento privado ainda está sendo configurado. Tente novamente daqui a pouco.</string>
     <string name="storage_cache_change">Configurações do cache</string>
-    <string name="storage_cache_default">Padrão deste celular</string>
     <string name="storage_cache_line">Saem primeiro os itens sincronizados que você não usa há mais tempo. O que você mantém offline e as alterações aguardando sincronização ficam.</string>
     <string name="storage_cap">Limite de armazenamento</string>
     <string name="storage_cap_cache_note">As cópias usadas há mais tempo saem primeiro. O que espera para sincronizar ou é mantido offline nunca sai.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Convite</string>
     <string name="team_join_malformed">Isto não é um convite completo. Copie tudo, de ur-invite- até o fim.</string>
     <string name="team_join_no_address">Um convite é para um endereço de e-mail, e este login não tem nenhum. Primeiro adicione um à sua conta.</string>
-    <string name="team_join_not_kept">Este dispositivo não conseguiu guardar o convite e precisa dele para entrar na equipe. Entre novamente com o mesmo convite.</string>
     <string name="team_join_note">Cole o convite completo que a equipe enviou para você.</string>
     <string name="team_join_open">Abrir a equipe</string>
     <string name="team_join_role">Sua função</string>

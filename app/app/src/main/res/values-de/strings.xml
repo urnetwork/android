@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Von Verteilern abmelden, die ich nie öffne</string>
     <string name="burner_rule_unopened_lists_line">Verteiler, die dir in %2$d Tagen mindestens %1$d E-Mails geschickt haben, von denen du keine geöffnet hast. Höchstens %3$d am Tag.</string>
     <string name="burner_rules">Regeln</string>
-    <string name="burner_rules_ask_admin">In diesem Netzwerk kann noch niemand eine Adresse haben. Bitte einen Inhaber oder Admin dieses Netzwerks, Adressen zu aktivieren.</string>
-    <string name="burner_rules_failed">Adressen konnten nicht aktiviert werden. Versuche es erneut.</string>
-    <string name="burner_rules_older_devices">Geräte mit einer älteren Version von URnetwork synchronisieren nicht mehr, bis sie aktualisiert werden.</string>
     <string name="burner_rules_policy">Die Richtlinie deines Netzwerks gibt dir keine Adresse. Ein Inhaber oder Admin kann das ändern.</string>
-    <string name="burner_rules_turn_on">In diesem Netzwerk kann noch niemand eine Adresse haben. Aktiviere Adressen einmal für alle.</string>
-    <string name="burner_rules_turn_on_button">Adressen aktivieren</string>
-    <string name="burner_rules_wait">In diesem Netzwerk kann noch niemand eine Adresse haben, weil die Server von URnetwork dafür noch nicht bereit sind. Versuche es später erneut.</string>
     <string name="burner_search_all">Alle Posteingänge durchsuchen</string>
     <string name="burner_search_close_match">Ähnlicher Treffer</string>
     <string name="burner_search_device_offline">%1$s ist offline</string>
@@ -3732,6 +3726,17 @@
     <string name="import_extenders_foreign_host">Dieser Code ist für %1$s, nicht für dieses Netzwerk. Wechsle das Netzwerk in den Extender-Einstellungen.</string>
     <string name="import_extenders_invalid">Dieser Code ist keine Extender-Freigabe.</string>
     <string name="in_guest_mode">Du befindest dich im Gastmodus</string>
+    <string name="inbox_keys_admin">Der Posteingang der Admins</string>
+    <string name="inbox_keys_group">Ein gemeinsamer Posteingang</string>
+    <string name="inbox_keys_moved">Ein Projekt</string>
+    <string name="inbox_keys_moved_nobody">Niemand, der bleibt, kann für das signieren, was hierher verschoben wurde. Geräte, die später starten oder dazukommen, können es deshalb nicht lesen. Mach zuerst ein anderes Gerät zum Admin des Projekts.</string>
+    <string name="inbox_keys_moved_others">Ein anderes Gerät, das es verwaltet, signiert von selbst für das, was hierher verschoben wurde, sobald es online ist. Bis dahin können Geräte, die später starten oder dazukommen, das Verschobene nicht lesen.</string>
+    <string name="inbox_keys_moved_unread">Niemand, der bleibt, verwaltet es, und dieses Gerät liest es nicht. Es kann deshalb nicht erkennen, ob etwas hierher verschoben wurde. Frag zuerst jemanden, der es liest.</string>
+    <string name="inbox_keys_moved_waiting">Dieses Gerät hat noch nicht gelesen, was hierher verschoben wurde, und niemand sonst kann dafür signieren. Öffne das Projekt zuerst hier. Sonst können Geräte, die später starten oder dazukommen, das Verschobene nicht lesen.</string>
+    <string name="inbox_keys_nobody">Niemand sonst liest das, deshalb wird der Inhalt für alle unlesbar. Lass es zuerst jemand anderen lesen.</string>
+    <string name="inbox_keys_others">Dieses Gerät liest das nicht und kann deshalb nicht erkennen, ob die, die es lesen, die Schlüssel haben. Frag zuerst jemanden von ihnen.</string>
+    <string name="inbox_keys_record">Das Verzeichnis des Teams</string>
+    <string name="inbox_keys_waiting">Die Schlüssel sind noch nicht auf diesem Gerät angekommen, deshalb kann der Inhalt für alle unlesbar werden. Lass ein Gerät, das es liest, online und sieh später noch einmal nach.</string>
     <string name="include_app">Über VPN leiten</string>
     <string name="include_app_description">Nur eingeschlossene Apps nutzen den Tunnel.</string>
     <string name="include_extender_settings">Extender-Einstellungen einbeziehen</string>
@@ -5911,7 +5916,6 @@
     <string name="storage_backup_switch">In die Sicherung dieses Telefons aufnehmen</string>
     <string name="storage_being_set_up">Dein privater Speicher wird noch eingerichtet. Versuche es gleich noch einmal.</string>
     <string name="storage_cache_change">Cache-Einstellungen</string>
-    <string name="storage_cache_default">Standard dieses Telefons</string>
     <string name="storage_cache_line">Synchronisierte Elemente, die du am längsten nicht verwendet hast, werden zuerst entfernt. Was du offline behältst und Änderungen, die auf die Synchronisierung warten, bleiben.</string>
     <string name="storage_cap">Speicherlimit</string>
     <string name="storage_cap_cache_note">Am längsten nicht genutzte Kopien werden zuerst entfernt. Was auf die Synchronisierung wartet oder offline behalten wird, bleibt immer.</string>
@@ -6593,7 +6597,6 @@
     <string name="team_join_invite">Einladung</string>
     <string name="team_join_malformed">Das ist keine vollständige Einladung. Kopiere sie ganz, von ur-invite- bis zum Ende.</string>
     <string name="team_join_no_address">Eine Einladung gilt für eine E-Mail-Adresse, und diese Anmeldung hat keine. Füge deinem Konto zuerst eine hinzu.</string>
-    <string name="team_join_not_kept">Dieses Gerät konnte die Einladung nicht speichern und braucht sie, um ins Team zu kommen. Tritt mit derselben Einladung noch einmal bei.</string>
     <string name="team_join_note">Füge die ganze Einladung ein, die du vom Team bekommen hast.</string>
     <string name="team_join_open">Team öffnen</string>
     <string name="team_join_role">Deine Rolle</string>
@@ -6626,6 +6629,7 @@
     <string name="team_leave_signs">Du signierst keine Änderungen mehr für dieses Team.</string>
     <string name="team_leave_title">%1$s verlassen?</string>
     <string name="team_left">Du hast %1$s verlassen.</string>
+    <string name="team_loses_title">Kann endgültig verloren gehen</string>
     <string name="team_mdm_profile">MDM-Profil</string>
     <string name="team_network_here">Auf diesem Gerät geöffnet</string>
     <string name="team_network_more">Du hast weitere Netzwerke, die hier nicht stehen.</string>
@@ -6786,6 +6790,7 @@
     <string name="team_right_review">Rechte prüfen</string>
     <string name="team_right_too_few">Zu wenige im Team könnten das signieren.</string>
     <string name="team_role_change">Rolle ändern</string>
+    <string name="team_role_change_anyway">Ich habe das gelesen. Rolle trotzdem ändern.</string>
     <string name="team_role_change_done">Die Rolle wurde geändert.</string>
     <string name="team_role_change_invites">Offene Einladungen, die diese Person verschickt hat, enden ebenfalls.</string>
     <string name="team_role_change_last_owner">Das ist der letzte Inhaber des Teams. Mach zuerst jemand anderen zum Inhaber.</string>

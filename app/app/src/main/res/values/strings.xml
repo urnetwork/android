@@ -102,9 +102,11 @@
     <string name="agent_access_cant_yours">For them it can\'t run shell commands, open web pages, read your mail or calendar, use your other sessions, or change what others in the team can read. It can read and change the files it works with, also ones that you or your sessions run later. You read its answer first and decide whether they get it.</string>
     <string name="agent_access_copy_asked">Their tasks are worked on by URnetwork\'s harness, on a copy of your session in %1$s. Your session and your files stay as they are.</string>
     <string name="agent_access_copy_files">Copied files: %1$d</string>
-    <string name="agent_access_copy_left_out">Files left out because of their size: %1$d</string>
+    <string name="agent_access_copy_folder">The files that git tracks in %1$s are copied too.</string>
+    <string name="agent_access_copy_left_out">Files left out because of their size, their number, or a secret in them: %1$d</string>
+    <string name="agent_access_copy_no_folder">No files are copied: this device knows no folder of the session.</string>
     <string name="agent_access_copy_theirs">What you ask for is worked on by URnetwork\'s harness, on a copy of this session. It doesn\'t know what %1$s did in %2$s after the copy was made.</string>
-    <string name="agent_access_copy_yours">What teammates ask for is worked on by URnetwork\'s harness, on a copy that is made when you show this session: the conversation so far, and the files that git tracks in its folder. It doesn\'t use %1$s, and your session and your files stay as they are.</string>
+    <string name="agent_access_copy_yours">What teammates ask for is worked on by URnetwork\'s harness, on a copy that is made when you show this session: the conversation so far, which it can quote in an answer. It doesn\'t use %1$s, and your session and your files stay as they are.</string>
     <string name="agent_access_empty">Nobody shares a session yet</string>
     <string name="agent_access_empty_line">To share one of yours, open it and turn on “Show this session to the team”.</string>
     <string name="agent_access_end_done">%1$s can\'t use this session any more</string>
@@ -274,6 +276,27 @@
     <string name="appearance_light">Light</string>
     <string name="apple">Apple</string>
     <string name="apple_sign_in_method_added">Apple sign-in method added</string>
+    <string name="applications_allowed_by">Allowed by</string>
+    <string name="applications_allowed_when">Allowed</string>
+    <string name="applications_empty">You haven’t allowed any applications.</string>
+    <string name="applications_end_body">It loses its access at once. To get it back it has to ask you again.</string>
+    <string name="applications_end_body_other">It loses its access to %1$s’s account at once. To get it back it has to ask them again.</string>
+    <string name="applications_end_enclave">It could start your network’s MCP enclave. If one is running, it keeps running and costs you until someone stops it.</string>
+    <string name="applications_end_not_allowed">Only the Team’s Owners and Admins can disconnect what somebody else allowed.</string>
+    <string name="applications_end_unconfirmed">The server didn’t confirm that it is disconnected. Try again.</string>
+    <string name="applications_end_until">It can still use %1$s until %2$s.</string>
+    <string name="applications_failed">Couldn’t load the applications.</string>
+    <string name="applications_from">Goes to %1$s</string>
+    <string name="applications_from_app">An app: %1$s</string>
+    <string name="applications_from_computer">A program on your computer</string>
+    <string name="applications_line">What can use your account without asking you each time</string>
+    <string name="applications_may">What it can do</string>
+    <string name="applications_no_matches">No matching applications.</string>
+    <string name="applications_own_name">The application gave itself this name.</string>
+    <string name="applications_renewed_when">Last renewed its access</string>
+    <string name="applications_search">Search applications</string>
+    <string name="applications_title">Applications you allowed</string>
+    <string name="applications_unnamed">An application</string>
     <string name="approval_act_access_request">Access request</string>
     <string name="approval_act_agent_config_delete">Delete agent settings</string>
     <string name="approval_act_agent_config_write">Change agent settings</string>
@@ -1427,6 +1450,7 @@
     <string name="bot_run_show_less">Show less</string>
     <string name="bot_run_show_more">Show more</string>
     <string name="bot_run_spawned">Started %1$s</string>
+    <string name="bot_run_spawned_on">Started %1$s on %2$s</string>
     <string name="bot_run_start_failed">The session didn’t start</string>
     <string name="bot_run_steer">Send now to steer</string>
     <string name="bot_run_stop">Stop</string>
@@ -1496,10 +1520,18 @@
     <string name="bot_thr_always">Always for this repository</string>
     <string name="bot_thr_backlog">Older work in %1$s</string>
     <string name="bot_thr_blocked_answer">Choose or write an answer first.</string>
+    <string name="bot_thr_blocked_approval">Decide its request first.</string>
     <string name="bot_thr_blocked_busy">Its run isn’t open here, or it’s working.</string>
+    <string name="bot_thr_blocked_changed">This changed since it was found. Open it alone to see how.</string>
+    <string name="bot_thr_blocked_enclave">The enclave %1$s can’t be reached now.</string>
     <string name="bot_thr_blocked_harness">No harness with URnetwork is open on %1$s.</string>
+    <string name="bot_thr_blocked_needs_branch">The changes in %1$s aren’t on a branch of their own, so they can’t be merged yet.</string>
+    <string name="bot_thr_blocked_other_device">Only %1$s can restore this. Do it there.</string>
+    <string name="bot_thr_blocked_other_first">Other work goes into %1$s first.</string>
     <string name="bot_thr_blocked_practice">Choose how this repository’s work is finished.</string>
+    <string name="bot_thr_blocked_returning">It’s on its way back to %1$s, which goes on with it by itself.</string>
     <string name="bot_thr_blocked_session">Its run isn’t open on this device.</string>
+    <string name="bot_thr_blocked_unreadable">Its repository can’t be read on this device now.</string>
     <string name="bot_thr_branches">Branches</string>
     <string name="bot_thr_change_deleted">Deleted</string>
     <string name="bot_thr_change_partly">Partly staged</string>
@@ -1541,8 +1573,10 @@
     <string name="bot_thr_merge">Merge and push</string>
     <string name="bot_thr_note_action_dropped">An approval given later does nothing. The agent has to ask again.</string>
     <string name="bot_thr_note_archive_bytes">The archive takes %1$s.</string>
+    <string name="bot_thr_note_archive_partial">The repository is too large to archive whole. To restore this, you need the repository too.</string>
     <string name="bot_thr_note_archived">Archived for %1$d days, except ignored files. Only %2$s can restore it.</string>
     <string name="bot_thr_note_continue">The run goes on with: %1$s</string>
+    <string name="bot_thr_note_enclave_ends">You can restore this only until the enclave %1$s is stopped.</string>
     <string name="bot_thr_note_fixed">Marks it fixed. Runs that reported it: %1$d.</string>
     <string name="bot_thr_note_pull_closes">After this you’re asked to close pull request %1$s. Restore can’t reopen it.</string>
     <string name="bot_thr_note_pull_dropped">Drops only this entry, no branch or file. You can restore it for %1$d days.</string>
@@ -1554,6 +1588,7 @@
     <string name="bot_thr_note_restores">Comes back on %1$s, over no other work.</string>
     <string name="bot_thr_note_standing">%1$s finishes without asking.</string>
     <string name="bot_thr_note_stands">Already going on with: %1$s</string>
+    <string name="bot_thr_note_stays_open">%1$s stays open. Open it alone to see why.</string>
     <string name="bot_thr_note_waits">%1$s does this, and asks there first.</string>
     <string name="bot_thr_offline">You’re offline. Nothing was done.</string>
     <string name="bot_thr_one_repository">Choose a practice in each repository first</string>
@@ -1634,6 +1669,10 @@
     <string name="bridge_enclave_delete_waits">It’s deleted once you approve the request.</string>
     <string name="bridge_enclave_disclosure">What the seller says about your data changed. Read it before you create the enclave.</string>
     <string name="bridge_enclave_failed">Failed</string>
+    <string name="bridge_enclave_keys_body">They can spend from each key up to its limit, with the models you chose. The enclave keeps a copy of the keys, out of its agents’ reach.</string>
+    <string name="bridge_enclave_keys_cathedral">On Cathedral, URnetwork’s account key and Cathedral’s staff could read your provider keys.</string>
+    <string name="bridge_enclave_keys_note">Its agents can use them, up to each key’s limit.</string>
+    <string name="bridge_enclave_keys_title">Let this enclave’s agents use your provider keys?</string>
     <string name="bridge_enclave_month">%1$s is set aside for the month</string>
     <string name="bridge_enclave_no_machine">The seller doesn’t have this machine now. Choose another one.</string>
     <string name="bridge_enclave_price">The price went up. Check it before you create the enclave.</string>
@@ -1737,6 +1776,7 @@
     <string name="burner_agent_address_delete_line">Mail to it is refused from then on. Mail that’s already here stays.</string>
     <string name="burner_agent_address_line">Mail to it comes to your Burner, in an inbox of its own. The agent treats every message as a stranger’s words.</string>
     <string name="burner_agent_address_none">This agent has no email address of its own.</string>
+    <string name="burner_agent_address_refused">No email address can have this agent’s name.</string>
     <string name="burner_agent_address_taken">%1$s is already in use in your network.</string>
     <string name="burner_all">All</string>
     <string name="burner_all_inboxes">All inboxes</string>
@@ -1827,6 +1867,7 @@
     <string name="burner_cleanup_capacity">%1$s blocked of 5,000</string>
     <string name="burner_cleanup_cleaned">Cleaned up %1$s senders</string>
     <string name="burner_cleanup_contacts">Leave out people in my contacts</string>
+    <string name="burner_cleanup_contacts_here">Your contacts’ email addresses are read on this device and never leave it.</string>
     <string name="burner_cleanup_contacts_line">Your contacts’ email addresses are read on this phone and never leave it.</string>
     <string name="burner_cleanup_count">Block Wizard · %1$s senders to review</string>
     <string name="burner_cleanup_delivery">Couldn’t deliver the unsubscribe request</string>
@@ -2293,13 +2334,7 @@
     <string name="burner_rule_unopened_lists">Unsubscribe from lists I never open</string>
     <string name="burner_rule_unopened_lists_line">Lists that sent you at least %1$d emails in %2$d days and you opened none of. At most %3$d a day.</string>
     <string name="burner_rules">Rules</string>
-    <string name="burner_rules_ask_admin">Nobody in this network can have an address yet. Ask an Owner or Admin of this network to turn addresses on.</string>
-    <string name="burner_rules_failed">Couldn’t turn on addresses. Try again.</string>
-    <string name="burner_rules_older_devices">Devices with an older version of URnetwork stop syncing until they’re updated.</string>
     <string name="burner_rules_policy">Your network’s policy gives you no address. An Owner or Admin can change that.</string>
-    <string name="burner_rules_turn_on">Nobody in this network can have an address yet. Turn addresses on once, for everyone.</string>
-    <string name="burner_rules_turn_on_button">Turn on addresses</string>
-    <string name="burner_rules_wait">Nobody in this network can have an address yet, because URnetwork’s servers aren’t ready for it. Try again later.</string>
     <string name="burner_search_all">Search all inboxes</string>
     <string name="burner_search_close_match">Close match</string>
     <string name="burner_search_device_offline">%1$s is offline</string>
@@ -2359,13 +2394,20 @@
     <string name="burner_spam_report">Report spam to URnetwork</string>
     <string name="burner_spam_report_agree">Agree</string>
     <string name="burner_spam_report_ask">Report this spam to URnetwork?</string>
+    <string name="burner_spam_report_ask_provider">Report this spam to the sender’s provider?</string>
+    <string name="burner_spam_report_failed">The report didn’t go out. Try again.</string>
     <string name="burner_spam_report_no">Don’t report</string>
-    <string name="burner_spam_report_notice">When you report spam that was sent through URnetwork, this device sends URnetwork the message’s headers, never its text or attachments. Headers name the sender, the subject, your address and the servers the message passed through. URnetwork uses them only to find the network that sent the message, then deletes them, your address included. The report is not linked to your account. Reporting is on at first; you can turn it off here.</string>
+    <string name="burner_spam_report_nobody">There’s nobody to report this message to. Mail tools shows who your reports tell.</string>
+    <string name="burner_spam_report_notice">When you report spam that was sent through URnetwork, this device sends URnetwork the message’s headers, never its text or attachments. Headers name the sender, the subject, your address and the servers the message passed through. URnetwork uses them only to find the network that sent the message, then deletes them, your address included. The report is not linked to your account. Reporting is on at first; you can turn it off here. If you also turn on reporting to the sender’s provider, that provider gets the whole message and your address.</string>
     <string name="burner_spam_report_provider">Report other spam to the sender’s provider</string>
     <string name="burner_spam_report_provider_line">The provider gets the whole message and your address. You approve each report before it goes.</string>
+    <string name="burner_spam_report_refused">This message can’t be reported.</string>
+    <string name="burner_spam_report_sending">Reporting…</string>
+    <string name="burner_spam_report_tap">Marking a message as spam reports nothing. It’s reported when you choose Report spam.</string>
     <string name="burner_spam_report_wait">Nothing is sent before you agree.</string>
+    <string name="burner_spam_report_waiting">This report waits for your approval. Approve it, then choose Report spam again.</string>
     <string name="burner_spam_report_yes">Report spam</string>
-    <string name="burner_spam_reported">Reported to URnetwork</string>
+    <string name="burner_spam_reported">Reported</string>
     <string name="burner_spam_sender">Sender check failed</string>
     <string name="burner_spam_title">Spam</string>
     <string name="burner_spam_why_day_limit">It has read as many emails as it may today. It goes on tomorrow.</string>
@@ -2619,7 +2661,7 @@
     <string name="cloud_notice_signed_in">This device can manage it now.</string>
     <string name="cloud_part_access">Your devices’ access</string>
     <string name="cloud_part_address">Its public address</string>
-    <string name="cloud_part_boot_disk">Its small start disk</string>
+    <string name="cloud_part_boot_disk">Its own disks</string>
     <string name="cloud_part_costs">Costs money</string>
     <string name="cloud_part_disk">Its disk with your data</string>
     <string name="cloud_part_network">Its network</string>
@@ -2629,7 +2671,7 @@
     <string name="cloud_price_about">About %1$s a month at %2$s’s list prices, billed by %2$s. Traffic comes on top.</string>
     <string name="cloud_price_address">Public address</string>
     <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %3$s. Traffic comes on top.</string>
-    <string name="cloud_price_boot_disk">Small start disk</string>
+    <string name="cloud_price_boot_disk">The machine\'s own disks</string>
     <string name="cloud_price_date">%1$s’s prices of %2$s</string>
     <string name="cloud_price_needs_region">Choose a region to see the price.</string>
     <string name="cloud_price_reading">Reading the price…</string>
@@ -4022,6 +4064,7 @@
     <string name="go_app_new_team">An Owner or Admin has to make your team’s first private repository.</string>
     <string name="go_app_no_source">Add a Go file and a go.mod.</string>
     <string name="go_app_not_found">There is no Go app here. A Go app is a folder with a go.mod file.</string>
+    <string name="go_app_not_here">This device can’t build or run Go apps. Use a computer of yours.</string>
     <string name="go_app_nothing_allowed">You haven’t allowed anything yet. It asks when it needs something.</string>
     <string name="go_app_older_go">This app builds with a newer Go version now.</string>
     <string name="go_app_publish">Publish</string>
@@ -4651,6 +4694,7 @@
     <string name="name_disclosure_summary">What you send here isn’t end-to-end encrypted. URnetwork’s people read it, and an AI agent on our own machines helps them. Nobody reads anything else of yours.</string>
     <string name="name_disclosure_title">Who reads this</string>
     <string name="name_error_changed">Something changed meanwhile. Look at it again.</string>
+    <string name="name_error_claim_open">Your claim on this name is still open. Add to it in its case.</string>
     <string name="name_error_email">That isn’t an email address.</string>
     <string name="name_error_expired">That took too long. Start again.</string>
     <string name="name_error_failed">That didn’t work. Nothing changed.</string>
@@ -5362,6 +5406,7 @@
     <string name="private_address_letters">This address has letters that can pass for others. Check it letter by letter.</string>
     <string name="private_address_lookalike">This address looks like a well-known name, but it’s spelled differently.</string>
     <string name="private_address_number">This address is a number, not a name. Make sure you know where it goes.</string>
+    <string name="private_address_resembles">This address looks like %1$s, but it isn’t.</string>
     <string name="private_address_unreadable">This address can’t be read. Make sure you know where it goes.</string>
     <string name="private_already_sent">Already sent to %1$s</string>
     <string name="private_call_length">Characters: %1$d</string>
@@ -5391,12 +5436,14 @@
     <string name="private_extender_secret">Secret</string>
     <string name="private_found_at">Found</string>
     <string name="private_found_in">Found in</string>
+    <string name="private_in_enclave">What this command stores stays in the enclave, where your agents can use and read it.</string>
     <string name="private_incomplete">Only some history could be checked.</string>
     <string name="private_keep">Keep</string>
     <string name="private_kept">Kept by you</string>
     <string name="private_local">Only on this device</string>
     <string name="private_more_waiting">%1$d more waiting</string>
     <string name="private_network">Private Network</string>
+    <string name="private_never_left">It never left your devices in the clear.</string>
     <string name="private_no_matches">Nothing matches.</string>
     <string name="private_none">No saved decisions.</string>
     <string name="private_outside">This run read outside content. Check the destination.</string>
@@ -5414,7 +5461,9 @@
     <string name="private_saved">Saved secrets</string>
     <string name="private_saved_at">Saved %1$s</string>
     <string name="private_saved_check">Use this saved secret for this run?</string>
+    <string name="private_saved_elsewhere">Your saved %1$s is for %2$s and isn’t used here.</string>
     <string name="private_saved_none">No saved secrets.</string>
+    <string name="private_saved_other_connection">Your saved %1$s is for another connection to %2$s and isn’t used here.</string>
     <string name="private_secret">Secret</string>
     <string name="private_sent">A recipient may still have a copy. Rotate this secret.</string>
     <string name="private_submit">Submit</string>
@@ -5612,7 +5661,6 @@
     <string name="programs_run">Run</string>
     <string name="programs_run_again">Run again</string>
     <string name="programs_run_budget">USD per run</string>
-    <string name="programs_run_refused_budget">%1$s asks for a larger budget than you allow an agent.</string>
     <string name="programs_run_refused_changed">The program was changed meanwhile. Look at it again, then start it.</string>
     <string name="programs_run_refused_disclosure">First read who can see what this run sends, and accept it.</string>
     <string name="programs_run_refused_due">The time that it must end by has passed. Choose a later one.</string>
@@ -5629,7 +5677,6 @@
     <string name="programs_run_refused_tools">%1$s asks for tools that it can’t have here, or for more than %2$s can take.</string>
     <string name="programs_run_refused_unsure">The answer didn’t come. It may have started, so look at its runs before you start it again.</string>
     <string name="programs_run_untrusted">You haven’t trusted it yet, so every outward action asks first.</string>
-    <string name="programs_run_way_budget">See your budgets</string>
     <string name="programs_run_way_disclosure">Read it</string>
     <string name="programs_run_way_enclave">Create an enclave</string>
     <string name="programs_run_way_import">Open its page</string>
@@ -6614,6 +6661,11 @@
     <string name="site_compute_paygo_stop">Turn off automatic credit</string>
     <string name="site_compute_paygo_threshold">Add credit below (USD)</string>
     <string name="site_compute_paygo_usage">Added this month: %1$s of %2$s.</string>
+    <string name="site_consent_scope_mcp_enclave">Start your network’s own MCP enclave, which you pay for while it runs</string>
+    <string name="site_consent_scope_mcp_fetch">Load pages from a location you choose, using your network\'s data. URnetwork\'s server loads each page for the agent and reads it and its cookies, so a site login carries across calls. This tool will be retired when Bot launches.</string>
+    <string name="site_consent_scope_mcp_read">See the provider locations available on the network</string>
+    <string name="site_consent_scope_offline_access">Stay connected without asking you again</string>
+    <string name="site_consent_scope_openid">Confirm your identity</string>
     <string name="site_manage">Manage</string>
     <string name="site_payment_error_already_subscribed">You already have Pro, so nothing was charged. Manage your subscription from your account.</string>
     <string name="site_payment_error_network">Could not connect. Check your internet connection and try again.</string>
@@ -6858,7 +6910,7 @@
     <string name="storage_brought_waits_room_here">This device is full. Goes on when there’s room.</string>
     <string name="storage_brought_waits_unmetered">Goes on over Wi-Fi.</string>
     <string name="storage_cache_change">Cache settings</string>
-    <string name="storage_cache_default">This phone\'s default</string>
+    <string name="storage_cache_default">The usual size</string>
     <string name="storage_cache_line">Synced items you used least recently go first. Things you keep offline and changes waiting to sync stay.</string>
     <string name="storage_cap">Storage cap</string>
     <string name="storage_cap_cache_note">Copies used longest ago leave first. What waits to sync or is kept offline never does.</string>
@@ -6894,13 +6946,15 @@
     <string name="storage_copy_damaged">Part of it is damaged and is copied again</string>
     <string name="storage_copy_full">No room left on %1$s</string>
     <string name="storage_copy_leaving">Being deleted</string>
+    <string name="storage_copy_lost_remove">Remove %1$s</string>
+    <string name="storage_copy_lost_stays">%1$s still has access to your network. Remove it so that it can’t bring old files back.</string>
     <string name="storage_copy_none">Your files are on one device only.</string>
     <string name="storage_copy_remove">Remove copy</string>
     <string name="storage_copy_remove_body">Your files stay in your network’s storage.</string>
     <string name="storage_copy_remove_title">Remove the copy on %1$s?</string>
     <string name="storage_copy_removed">%1$s is no longer in your network.</string>
     <string name="storage_copy_take_over">Use this copy</string>
-    <string name="storage_copy_take_over_body">%1$s keeps your network’s storage from now on, and %2$s can’t be used for storage again.</string>
+    <string name="storage_copy_take_over_body">%1$s keeps your network’s storage from now on, and %2$s loses its access to your network.</string>
     <string name="storage_copy_take_over_checking">Checking what this copy doesn’t have</string>
     <string name="storage_copy_take_over_time">The copy is from %1$s. What was saved only on %2$s after that is gone.</string>
     <string name="storage_copy_take_over_title">Use the copy on %1$s?</string>
@@ -7626,11 +7680,13 @@
     <string name="team_groups_empty">Your provider hasn’t listed any groups.</string>
     <string name="team_groups_error_policy">The access rules don’t allow this change. Open them to see why.</string>
     <string name="team_groups_follow">Follows a group</string>
+    <string name="team_groups_follow_by_sign_in">A person whose sign-in names no groups counts as in none, and loses the role.</string>
     <string name="team_groups_follow_effect">People who leave the group lose the role by themselves. People who join it get the role once you confirm them.</string>
     <string name="team_groups_follow_manages">This role manages the team. One Owner’s or Admin’s device can then take it from somebody who left the group.</string>
     <string name="team_groups_follow_title">Let %1$s follow %2$s?</string>
     <string name="team_groups_give_title">Give these people their role?</string>
     <string name="team_groups_gone">The provider no longer lists this group.</string>
+    <string name="team_groups_keys_until">Loses the role once a device that has its keys is on, and at the latest at %1$s.</string>
     <string name="team_groups_leaving">Left their group</string>
     <string name="team_groups_leaving_text">They still have the role. Taking it from them needs a person.</string>
     <string name="team_groups_never_owner">Nobody becomes an Owner through a group.</string>
@@ -7703,7 +7759,7 @@
     <string name="team_join_invite">Invite</string>
     <string name="team_join_malformed">That isn’t a whole invite. Copy all of it, from ur-invite- to its end.</string>
     <string name="team_join_no_address">An invitation is for an email address, and this sign-in has none. Add one to your account first.</string>
-    <string name="team_join_not_kept">This device couldn’t keep the invite, and it needs it to enter the Team. Join again with the same invite.</string>
+    <string name="team_join_not_kept">This device couldn’t save the invitation. Keep it until someone lets this device in.</string>
     <string name="team_join_note">Paste the whole invite your Team sent you.</string>
     <string name="team_join_open">Open the team</string>
     <string name="team_join_role">Your role</string>
@@ -7939,6 +7995,7 @@
     <string name="team_role_change">Change role</string>
     <string name="team_role_change_anyway">I read this. Change the role anyway.</string>
     <string name="team_role_change_done">The role was changed.</string>
+    <string name="team_role_change_follows_group">%1$s follows the group %2$s at your sign-in provider. A person who has left that group loses the role again, usually within minutes. An Admin, Billing admin or Auditor may keep it for up to a day.</string>
     <string name="team_role_change_invites">Open invites they sent end too.</string>
     <string name="team_role_change_last_owner">This is the team’s last Owner. Make someone else an Owner first.</string>
     <string name="team_role_change_member_first">An admin can’t get this role directly. Make them a Member first.</string>
@@ -8180,6 +8237,7 @@
     <string name="team_rules_warn_admins">No admin can reach these anymore: %1$s</string>
     <string name="team_rules_warn_approver">People can ask, but nobody can approve: %1$s</string>
     <string name="team_rules_warn_everyone">Everyone in the team can reach every device.</string>
+    <string name="team_rules_warn_follows_group">%1$s: the role follows the group %2$s at your sign-in provider. A person who has left that group loses the role again, usually within minutes. An Admin, Billing admin or Auditor may keep it for up to a day.</string>
     <string name="team_rules_warn_nobody">No rule is left, so nobody can reach anything.</string>
     <string name="team_rules_warn_outside">Someone outside the team gets access: %1$s</string>
     <string name="team_rules_warn_own">They can’t reach their own devices anymore: %1$s</string>
@@ -8223,6 +8281,7 @@
     <string name="team_sign_completes">The change takes effect with your signature.</string>
     <string name="team_sign_done">Signed. The change is in effect.</string>
     <string name="team_sign_missing">Signatures still missing after yours: %1$s</string>
+    <string name="team_sign_no_answer">Your signature got no answer, so it may be there already. Open this change again to see.</string>
     <string name="team_sign_on_approvals">Approve or deny this device in Approvals.</string>
     <string name="team_sign_owed">Changes to sign</string>
     <string name="team_sign_owner_needed">An Owner has to sign it too.</string>
@@ -9193,9 +9252,21 @@
         <item quantity="one">+ %1$d more</item>
         <item quantity="other">+ %1$d more</item>
     </plurals>
+    <plurals name="private_exports_hold">
+        <item quantity="one">%1$d earlier export still contains it.</item>
+        <item quantity="other">%1$d earlier exports still contain it.</item>
+    </plurals>
     <plurals name="private_run_questions">
         <item quantity="one">%1$d new secret in run %2$s: redact it from history?</item>
         <item quantity="other">%1$d new secrets in run %2$s: redact them from history?</item>
+    </plurals>
+    <plurals name="private_team_flagged">
+        <item quantity="one">%1$d entry of the Team’s record that you wrote or can erase holds a value that somebody redacted.</item>
+        <item quantity="other">%1$d entries of the Team’s record that you wrote or can erase hold a value that somebody redacted.</item>
+    </plurals>
+    <plurals name="private_team_told">
+        <item quantity="one">%1$d entry of the Team’s record holds a value you redacted. Its Owners and Admins, who can erase it, and its author were told.</item>
+        <item quantity="other">%1$d entries of the Team’s record hold a value you redacted. Its Owners and Admins, who can erase them, and their authors were told.</item>
     </plurals>
     <plurals name="program_status_agents_running">
         <item quantity="one">%1$d agent running</item>
@@ -9460,6 +9531,10 @@
     <plurals name="team_groups_follow_lack">
         <item quantity="one">%1$d person in the group doesn’t have the role.</item>
         <item quantity="other">%1$d people in the group don’t have the role.</item>
+    </plurals>
+    <plurals name="team_groups_follow_losing">
+        <item quantity="one">%1$d person left the group earlier. They lose the role:</item>
+        <item quantity="other">%1$d people left the group earlier. They lose the role:</item>
     </plurals>
     <plurals name="team_groups_give">
         <item quantity="one">Give %1$d person their role</item>

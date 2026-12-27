@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">إلغاء الاشتراك في القوائم التي لا أفتحها أبدًا</string>
     <string name="burner_rule_unopened_lists_line">القوائم التي أرسلت إليك %1$d رسائل على الأقل خلال %2$d يومًا ولم تفتح أيًا منها. %3$d قوائم في اليوم على الأكثر.</string>
     <string name="burner_rules">القواعد</string>
-    <string name="burner_rules_ask_admin">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد. اطلب من مالك هذه الشبكة أو أحد مشرفيها تشغيل العناوين.</string>
-    <string name="burner_rules_failed">تعذّر تشغيل العناوين. حاول مرة أخرى.</string>
-    <string name="burner_rules_older_devices">تتوقف الأجهزة التي تعمل بإصدار أقدم من URnetwork عن المزامنة حتى يتم تحديثها.</string>
     <string name="burner_rules_policy">لا تمنحك سياسة شبكتك أي عنوان. يمكن للمالك أو المشرف تغيير ذلك.</string>
-    <string name="burner_rules_turn_on">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد. شغّل العناوين مرة واحدة للجميع.</string>
-    <string name="burner_rules_turn_on_button">تشغيل العناوين</string>
-    <string name="burner_rules_wait">لا يمكن لأحد في هذه الشبكة الحصول على عنوان بعد، لأن خوادم URnetwork ليست جاهزة لذلك. حاول مرة أخرى لاحقًا.</string>
     <string name="burner_search_all">البحث في كل صناديق الوارد</string>
     <string name="burner_search_close_match">مطابقة قريبة</string>
     <string name="burner_search_device_offline">%1$s غير متصل</string>
@@ -3732,6 +3726,17 @@
     <string name="import_extenders_foreign_host">هذا الرمز مخصص لـ %1$s وليس لهذه الشبكة. استخدم إعدادات الموسّع لتبديل الشبكة.</string>
     <string name="import_extenders_invalid">هذا الرمز ليس رمز مشاركة موسّعات.</string>
     <string name="in_guest_mode">أنت في وضع الضيف</string>
+    <string name="inbox_keys_admin">صندوق وارد المشرفين</string>
+    <string name="inbox_keys_group">صندوق وارد مشترك</string>
+    <string name="inbox_keys_moved">مشروع</string>
+    <string name="inbox_keys_moved_nobody">لا يمكن لأحد ممن سيبقون التوقيع على ما نُقل إليه، لذا لن تتمكن الأجهزة التي تبدأ أو تنضم لاحقًا من قراءته. اجعل جهازًا آخر مشرفًا عليه أولًا.</string>
+    <string name="inbox_keys_moved_others">سيوقّع جهاز آخر يديره على ما نُقل إليه تلقائيًا عندما يتصل. وحتى ذلك الحين، لن تتمكن الأجهزة التي تبدأ أو تنضم لاحقًا من قراءة ما نُقل.</string>
+    <string name="inbox_keys_moved_unread">لا أحد ممن سيبقون يديره، وهذا الجهاز لا يقرؤه، لذا لا يمكنه معرفة ما إذا كان قد نُقل إليه شيء. اسأل أولًا شخصًا يقرؤه.</string>
+    <string name="inbox_keys_moved_waiting">لم يقرأ هذا الجهاز بعد ما نُقل إليه، ولا يمكن لأحد غيره التوقيع عليه. افتح المشروع هنا أولًا، وإلا فلن تتمكن الأجهزة التي تبدأ أو تنضم لاحقًا من قراءة ما نُقل.</string>
+    <string name="inbox_keys_nobody">لا أحد غيره يقرؤه، لذا سيصبح ما فيه غير قابل للقراءة للجميع. اجعل شخصًا آخر يقرؤه أولًا.</string>
+    <string name="inbox_keys_others">هذا الجهاز لا يقرؤه، لذا لا يمكنه معرفة ما إذا كانت مفاتيحه لدى من يقرؤونه. اسأل أحدهم أولًا.</string>
+    <string name="inbox_keys_record">سجل الفريق</string>
+    <string name="inbox_keys_waiting">لم تصل مفاتيحه إلى هذا الجهاز بعد، لذا قد يصبح ما فيه غير قابل للقراءة للجميع. أبقِ جهازًا يقرؤه متصلًا، وانظر مرة أخرى لاحقًا.</string>
     <string name="include_app">التوجيه عبر VPN</string>
     <string name="include_app_description">التطبيقات المشمولة فقط تستخدم النفق.</string>
     <string name="include_extender_settings">تضمين إعدادات الموسّع</string>
@@ -5911,7 +5916,6 @@
     <string name="storage_backup_switch">تضمين في النسخة الاحتياطية لهذا الهاتف</string>
     <string name="storage_being_set_up">لا يزال إعداد مساحة التخزين الخاصة بك جاريًا. حاول مرة أخرى بعد لحظات.</string>
     <string name="storage_cache_change">إعدادات ذاكرة التخزين المؤقت</string>
-    <string name="storage_cache_default">الإعداد الافتراضي لهذا الهاتف</string>
     <string name="storage_cache_line">تُزال أولاً العناصر المتزامنة التي لم تستخدمها منذ أطول مدة. ويبقى ما تحتفظ به دون اتصال والتغييرات التي تنتظر المزامنة.</string>
     <string name="storage_cap">حد التخزين</string>
     <string name="storage_cap_cache_note">تُزال النسخ الأقدم استخدامًا أولًا. لا يُزال أبدًا ما ينتظر المزامنة أو ما أبقيته متاحًا دون اتصال.</string>
@@ -6593,7 +6597,6 @@
     <string name="team_join_invite">الدعوة</string>
     <string name="team_join_malformed">هذه ليست دعوة كاملة. انسخها كلها، من ur-invite- حتى نهايتها.</string>
     <string name="team_join_no_address">تكون الدعوة لعنوان بريد إلكتروني، وتسجيل الدخول هذا بلا عنوان. أضف بريدًا إلكترونيًا إلى حسابك أولًا.</string>
-    <string name="team_join_not_kept">لم يتمكن هذا الجهاز من حفظ الدعوة، وهو يحتاج إليها لدخول الفريق. انضم مرة أخرى بالدعوة نفسها.</string>
     <string name="team_join_note">الصق الدعوة التي أرسلها إليك فريقك كاملةً.</string>
     <string name="team_join_open">فتح الفريق</string>
     <string name="team_join_role">دورك</string>
@@ -6626,6 +6629,7 @@
     <string name="team_leave_signs">لم تعد توقّع تغييرات هذا الفريق.</string>
     <string name="team_leave_title">هل تريد مغادرة %1$s؟</string>
     <string name="team_left">غادرت %1$s.</string>
+    <string name="team_loses_title">قد يُفقد نهائيًا</string>
     <string name="team_mdm_profile">ملف تعريف MDM</string>
     <string name="team_network_here">مفتوحة على هذا الجهاز</string>
     <string name="team_network_more">لديك شبكات أخرى لا تظهر هنا.</string>
@@ -6786,6 +6790,7 @@
     <string name="team_right_review">مراجعة الحقوق</string>
     <string name="team_right_too_few">عدد من يمكنهم توقيع هذا في الفريق قليل جدًا.</string>
     <string name="team_role_change">تغيير الدور</string>
+    <string name="team_role_change_anyway">قرأت هذا. غيّر الدور رغم ذلك.</string>
     <string name="team_role_change_done">تم تغيير الدور.</string>
     <string name="team_role_change_invites">تنتهي أيضًا الدعوات المفتوحة التي أرسلها.</string>
     <string name="team_role_change_last_owner">هذا آخر مالك في الفريق. عيّن شخصًا آخر مالكًا أولًا.</string>

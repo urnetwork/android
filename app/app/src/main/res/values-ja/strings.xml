@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">一度も開かないメーリングリストを登録解除する</string>
     <string name="burner_rule_unopened_lists_line">%2$d日間に%1$d通以上届き、1通も開いていないメーリングリストが対象です。1日に最大%3$d件です。</string>
     <string name="burner_rules">ルール</string>
-    <string name="burner_rules_ask_admin">このネットワークではまだ誰もアドレスを持てません。このネットワークのオーナーか管理者に、アドレスをオンにするよう依頼してください。</string>
-    <string name="burner_rules_failed">アドレスをオンにできませんでした。もう一度お試しください。</string>
-    <string name="burner_rules_older_devices">古いバージョンのURnetworkを使っているデバイスは、更新するまで同期が止まります。</string>
     <string name="burner_rules_policy">ネットワークのポリシーにより、あなたにはアドレスがありません。オーナーか管理者が変更できます。</string>
-    <string name="burner_rules_turn_on">このネットワークではまだ誰もアドレスを持てません。全員分のアドレスを一度だけオンにしてください。</string>
-    <string name="burner_rules_turn_on_button">アドレスをオンにする</string>
-    <string name="burner_rules_wait">URnetworkのサーバーの準備ができていないため、このネットワークではまだ誰もアドレスを持てません。後でもう一度お試しください。</string>
     <string name="burner_search_all">すべての受信トレイを検索</string>
     <string name="burner_search_close_match">類似する結果</string>
     <string name="burner_search_device_offline">%1$s はオフラインです</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">この携帯電話のバックアップに含める</string>
     <string name="storage_being_set_up">プライベートストレージを設定しています。しばらくしてからもう一度お試しください。</string>
     <string name="storage_cache_change">キャッシュの設定</string>
-    <string name="storage_cache_default">この携帯電話のデフォルト</string>
     <string name="storage_cache_line">同期済みの項目のうち、最も長く使っていないものから消えます。オフラインで保存しているものと、同期を待っている変更は残ります。</string>
     <string name="storage_cap">ストレージの上限</string>
     <string name="storage_cap_cache_note">使われていない期間が長いコピーから削除されます。同期待ちのものやオフラインで保持しているものは削除されません。</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">招待</string>
     <string name="team_join_malformed">招待の全体ではありません。ur-invite- から最後まですべてコピーしてください。</string>
     <string name="team_join_no_address">招待はメールアドレス宛てですが、このサインインにはありません。先にアカウントに追加してください。</string>
-    <string name="team_join_not_kept">この端末は招待を保存できませんでした。チームに入るために必要なので、同じ招待でもう一度参加してください。</string>
     <string name="team_join_note">チームから届いた招待をすべて貼り付けてください。</string>
     <string name="team_join_open">チームを開く</string>
     <string name="team_join_role">あなたのロール</string>

@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Отписываться от рассылок, которые я никогда не открываю</string>
     <string name="burner_rule_unopened_lists_line">Рассылки, из которых вы не открыли ни одного письма (дней: %2$d, писем: от %1$d). Не больше %3$d в день.</string>
     <string name="burner_rules">Правила</string>
-    <string name="burner_rules_ask_admin">В этой сети пока ни у кого не может быть адреса. Попросите владельца или администратора этой сети включить адреса.</string>
-    <string name="burner_rules_failed">Не удалось включить адреса. Повторите попытку.</string>
-    <string name="burner_rules_older_devices">Устройства с более старой версией URnetwork перестанут синхронизироваться, пока их не обновят.</string>
     <string name="burner_rules_policy">Политика вашей сети не даёт вам адреса. Владелец или администратор может это изменить.</string>
-    <string name="burner_rules_turn_on">В этой сети пока ни у кого не может быть адреса. Включите адреса один раз для всех.</string>
-    <string name="burner_rules_turn_on_button">Включить адреса</string>
-    <string name="burner_rules_wait">В этой сети пока ни у кого не может быть адреса: серверы URnetwork к этому ещё не готовы. Повторите попытку позже.</string>
     <string name="burner_search_all">Искать во всех ящиках</string>
     <string name="burner_search_close_match">Близкое совпадение</string>
     <string name="burner_search_device_offline">Устройство %1$s не в сети</string>
@@ -3732,6 +3726,17 @@
     <string name="import_extenders_foreign_host">Этот код предназначен для %1$s, а не для этой сети. Чтобы сменить сеть, используйте настройки экстендера.</string>
     <string name="import_extenders_invalid">Это не код экстендеров.</string>
     <string name="in_guest_mode">Вы в гостевом режиме</string>
+    <string name="inbox_keys_admin">Папка входящих администраторов</string>
+    <string name="inbox_keys_group">Общая папка входящих</string>
+    <string name="inbox_keys_moved">Проект</string>
+    <string name="inbox_keys_moved_nobody">Никто из остающихся не может подписать то, что было сюда перемещено, поэтому устройства, которые запустятся или присоединятся позже, не смогут это прочитать. Сначала сделайте администратором проекта другое устройство.</string>
+    <string name="inbox_keys_moved_others">Другое устройство, которое им управляет, само подпишет то, что было сюда перемещено, когда выйдет в сеть. До тех пор устройства, которые запустятся или присоединятся позже, не смогут прочитать перемещённое.</string>
+    <string name="inbox_keys_moved_unread">Никто из остающихся им не управляет, а это устройство его не читает, поэтому не может определить, было ли сюда что-то перемещено. Сначала спросите того, кто его читает.</string>
+    <string name="inbox_keys_moved_waiting">Это устройство ещё не прочитало то, что было сюда перемещено, и больше никто не может это подписать. Сначала откройте проект здесь. Иначе устройства, которые запустятся или присоединятся позже, не смогут прочитать перемещённое.</string>
+    <string name="inbox_keys_nobody">Больше никто это не читает, поэтому содержимое станет нечитаемым для всех. Сначала дайте прочитать это кому-то ещё.</string>
+    <string name="inbox_keys_others">Это устройство это не читает, поэтому не может определить, есть ли ключи у тех, кто читает. Сначала спросите кого-нибудь из них.</string>
+    <string name="inbox_keys_record">Записи команды</string>
+    <string name="inbox_keys_waiting">Ключи ещё не дошли до этого устройства, поэтому содержимое может стать нечитаемым для всех. Оставьте в сети устройство, которое это читает, и проверьте позже.</string>
     <string name="include_app">Направить через VPN</string>
     <string name="include_app_description">Туннель используют только включённые приложения.</string>
     <string name="include_extender_settings">Включить настройки экстендера</string>
@@ -5911,7 +5916,6 @@
     <string name="storage_backup_switch">Включать в резервную копию этого телефона</string>
     <string name="storage_being_set_up">Ваше личное хранилище ещё настраивается. Повторите попытку чуть позже.</string>
     <string name="storage_cache_change">Настройки кэша</string>
-    <string name="storage_cache_default">По умолчанию для этого телефона</string>
     <string name="storage_cache_line">Первыми уходят синхронизированные элементы, которыми вы дольше всего не пользовались. То, что вы храните офлайн, и изменения, ожидающие синхронизации, остаются.</string>
     <string name="storage_cap">Лимит хранилища</string>
     <string name="storage_cap_cache_note">Первыми удаляются копии, которые дольше всего не использовались. То, что ждёт синхронизации или хранится офлайн, не удаляется никогда.</string>
@@ -6593,7 +6597,6 @@
     <string name="team_join_invite">Приглашение</string>
     <string name="team_join_malformed">Это не всё приглашение. Скопируйте его целиком, от ur-invite- до конца.</string>
     <string name="team_join_no_address">Приглашение выдаётся на адрес эл. почты, а у этого входа его нет. Сначала добавьте адрес в аккаунт.</string>
-    <string name="team_join_not_kept">Устройство не смогло сохранить приглашение, а оно нужно для входа в команду. Вступите ещё раз по тому же приглашению.</string>
     <string name="team_join_note">Вставьте целиком приглашение, которое прислала команда.</string>
     <string name="team_join_open">Открыть команду</string>
     <string name="team_join_role">Ваша роль</string>
@@ -6626,6 +6629,7 @@
     <string name="team_leave_signs">Вы больше не подписываете изменения этой команды.</string>
     <string name="team_leave_title">Покинуть %1$s?</string>
     <string name="team_left">Вы больше не в команде %1$s.</string>
+    <string name="team_loses_title">Может быть потеряно навсегда</string>
     <string name="team_mdm_profile">Профиль MDM</string>
     <string name="team_network_here">Открыта на этом устройстве</string>
     <string name="team_network_more">У вас есть и другие сети, которые здесь не показаны.</string>
@@ -6786,6 +6790,7 @@
     <string name="team_right_review">Проверить права</string>
     <string name="team_right_too_few">В команде слишком мало людей, которые могли бы это подписать.</string>
     <string name="team_role_change">Изменить роль</string>
+    <string name="team_role_change_anyway">Я прочитал(а) это. Всё равно изменить роль.</string>
     <string name="team_role_change_done">Роль изменена.</string>
     <string name="team_role_change_invites">Открытые приглашения, которые этот человек отправил, тоже перестанут действовать.</string>
     <string name="team_role_change_last_owner">Это последний владелец команды. Сначала сделайте владельцем кого-то другого.</string>

@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Cancelar la suscripción a las listas que nunca abro</string>
     <string name="burner_rule_unopened_lists_line">Listas que te enviaron al menos %1$d correos en %2$d días y de las que no abriste ninguno. Como máximo %3$d al día.</string>
     <string name="burner_rules">Reglas</string>
-    <string name="burner_rules_ask_admin">Nadie en esta red puede tener una dirección todavía. Pide a un propietario o administrador de esta red que active las direcciones.</string>
-    <string name="burner_rules_failed">No se pudieron activar las direcciones. Inténtalo de nuevo.</string>
-    <string name="burner_rules_older_devices">Los dispositivos con una versión anterior de URnetwork dejan de sincronizarse hasta que se actualicen.</string>
     <string name="burner_rules_policy">La política de tu red no te da ninguna dirección. Un propietario o administrador puede cambiarlo.</string>
-    <string name="burner_rules_turn_on">Nadie en esta red puede tener una dirección todavía. Activa las direcciones una vez para todos.</string>
-    <string name="burner_rules_turn_on_button">Activar direcciones</string>
-    <string name="burner_rules_wait">Nadie en esta red puede tener una dirección todavía, porque los servidores de URnetwork no están listos. Inténtalo de nuevo más tarde.</string>
     <string name="burner_search_all">Buscar en todas las bandejas</string>
     <string name="burner_search_close_match">Coincidencia cercana</string>
     <string name="burner_search_device_offline">%1$s está sin conexión</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Incluir en la copia de seguridad de este teléfono</string>
     <string name="storage_being_set_up">Tu almacenamiento privado aún se está configurando. Inténtalo de nuevo en un momento.</string>
     <string name="storage_cache_change">Ajustes de la caché</string>
-    <string name="storage_cache_default">Valor predeterminado de este teléfono</string>
     <string name="storage_cache_line">Primero se quitan los elementos sincronizados que llevas más tiempo sin usar. Lo que conservas sin conexión y los cambios pendientes de sincronizar se quedan.</string>
     <string name="storage_cap">Límite de almacenamiento</string>
     <string name="storage_cap_cache_note">Primero se quitan las copias usadas hace más tiempo. Lo que espera para sincronizarse o se guarda sin conexión nunca se quita.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Invitación</string>
     <string name="team_join_malformed">Esa no es una invitación completa. Cópiala entera, desde ur-invite- hasta el final.</string>
     <string name="team_join_no_address">Una invitación es para una dirección de correo, y este inicio de sesión no tiene ninguna. Primero añade una a tu cuenta.</string>
-    <string name="team_join_not_kept">Este dispositivo no pudo guardar la invitación y la necesita para entrar en el equipo. Únete otra vez con la misma invitación.</string>
     <string name="team_join_note">Pega la invitación completa que te envió el equipo.</string>
     <string name="team_join_open">Abrir el equipo</string>
     <string name="team_join_role">Tu rol</string>

@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Wypisuj mnie z list, których nigdy nie otwieram</string>
     <string name="burner_rule_unopened_lists_line">Listy, które w ciągu %2$d dni wysłały Ci co najmniej %1$d e-maile, a żadnego nie otwarto. Najwyżej %3$d dziennie.</string>
     <string name="burner_rules">Reguły</string>
-    <string name="burner_rules_ask_admin">Nikt w tej sieci nie może jeszcze mieć adresu. Poproś właściciela lub administratora tej sieci o włączenie adresów.</string>
-    <string name="burner_rules_failed">Nie udało się włączyć adresów. Spróbuj ponownie.</string>
-    <string name="burner_rules_older_devices">Urządzenia ze starszą wersją URnetwork przestaną się synchronizować do czasu aktualizacji.</string>
     <string name="burner_rules_policy">Zasady Twojej sieci nie dają Ci adresu. Właściciel lub administrator może to zmienić.</string>
-    <string name="burner_rules_turn_on">Nikt w tej sieci nie może jeszcze mieć adresu. Włącz adresy raz dla wszystkich.</string>
-    <string name="burner_rules_turn_on_button">Włącz adresy</string>
-    <string name="burner_rules_wait">Nikt w tej sieci nie może jeszcze mieć adresu, ponieważ serwery URnetwork nie są na to gotowe. Spróbuj ponownie później.</string>
     <string name="burner_search_all">Szukaj we wszystkich skrzynkach</string>
     <string name="burner_search_close_match">Zbliżony wynik</string>
     <string name="burner_search_device_offline">Urządzenie %1$s jest offline</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Uwzględnij w kopii zapasowej tego telefonu</string>
     <string name="storage_being_set_up">Twoja prywatna pamięć jest jeszcze konfigurowana. Spróbuj ponownie za chwilę.</string>
     <string name="storage_cache_change">Ustawienia pamięci podręcznej</string>
-    <string name="storage_cache_default">Domyślne dla tego telefonu</string>
     <string name="storage_cache_line">Najpierw znikają zsynchronizowane elementy, których najdłużej nie używano. To, co trzymasz offline, i zmiany czekające na synchronizację zostają.</string>
     <string name="storage_cap">Limit pamięci</string>
     <string name="storage_cap_cache_note">Najpierw usuwane są najdawniej używane kopie. To, co czeka na synchronizację lub jest trzymane offline, nigdy nie jest usuwane.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Zaproszenie</string>
     <string name="team_join_malformed">To nie jest całe zaproszenie. Skopiuj je w całości, od ur-invite- do końca.</string>
     <string name="team_join_no_address">Zaproszenie jest dla adresu e-mail, a to logowanie go nie ma. Najpierw dodaj adres do konta.</string>
-    <string name="team_join_not_kept">To urządzenie nie mogło zapisać zaproszenia, a potrzebuje go, by wejść do zespołu. Dołącz ponownie tym samym zaproszeniem.</string>
     <string name="team_join_note">Wklej całe zaproszenie, które wysłał ci zespół.</string>
     <string name="team_join_open">Otwórz zespół</string>
     <string name="team_join_role">Twoja rola</string>

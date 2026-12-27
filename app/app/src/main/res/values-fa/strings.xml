@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">لغو اشتراک فهرست‌هایی که هرگز باز نمی‌کنم</string>
     <string name="burner_rule_unopened_lists_line">فهرست‌هایی که در %2$d روز دست‌کم %1$d ایمیل برایتان فرستاده‌اند و هیچ‌کدام را باز نکرده‌اید. حداکثر %3$d فهرست در روز.</string>
     <string name="burner_rules">قوانین</string>
-    <string name="burner_rules_ask_admin">هنوز هیچ‌کس در این شبکه نمی‌تواند نشانی داشته باشد. از مالک یا مدیر این شبکه بخواهید نشانی‌ها را روشن کند.</string>
-    <string name="burner_rules_failed">نشانی‌ها روشن نشدند. دوباره امتحان کنید.</string>
-    <string name="burner_rules_older_devices">دستگاه‌هایی که نسخهٔ قدیمی‌تر URnetwork دارند تا زمان به‌روزرسانی همگام نمی‌شوند.</string>
     <string name="burner_rules_policy">سیاست شبکهٔ شما نشانی‌ای به شما نمی‌دهد. مالک یا مدیر می‌تواند آن را تغییر دهد.</string>
-    <string name="burner_rules_turn_on">هنوز هیچ‌کس در این شبکه نمی‌تواند نشانی داشته باشد. نشانی‌ها را یک بار برای همه روشن کنید.</string>
-    <string name="burner_rules_turn_on_button">روشن کردن نشانی‌ها</string>
-    <string name="burner_rules_wait">هنوز هیچ‌کس در این شبکه نمی‌تواند نشانی داشته باشد، چون سرورهای URnetwork برای آن آماده نیستند. بعداً دوباره امتحان کنید.</string>
     <string name="burner_search_all">جستجو در همهٔ صندوق‌ها</string>
     <string name="burner_search_close_match">مطابقت نزدیک</string>
     <string name="burner_search_device_offline">%1$s آفلاین است</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">گنجاندن در پشتیبان این گوشی</string>
     <string name="storage_being_set_up">فضای ذخیره‌سازی خصوصی شما هنوز در حال راه‌اندازی است. کمی بعد دوباره امتحان کنید.</string>
     <string name="storage_cache_change">تنظیمات حافظهٔ پنهان</string>
-    <string name="storage_cache_default">پیش‌فرض این گوشی</string>
     <string name="storage_cache_line">اول موارد همگام‌شده‌ای می‌روند که دیرتر از همه استفاده کرده‌اید. آنچه آفلاین نگه می‌دارید و تغییراتی که منتظر همگام‌سازی‌اند می‌مانند.</string>
     <string name="storage_cap">سقف ذخیره‌سازی</string>
     <string name="storage_cap_cache_note">نسخه‌هایی که دیرتر استفاده شده‌اند اول حذف می‌شوند. آنچه منتظر همگام‌سازی است یا آفلاین نگه داشته شده هرگز حذف نمی‌شود.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">دعوت‌نامه</string>
     <string name="team_join_malformed">این دعوت‌نامه کامل نیست. همهٔ آن را از ur-invite- تا پایان کپی کنید.</string>
     <string name="team_join_no_address">دعوت برای یک نشانی ایمیل است و این ورود ایمیلی ندارد. اول یک ایمیل به حسابتان اضافه کنید.</string>
-    <string name="team_join_not_kept">این دستگاه نتوانست دعوت‌نامه را نگه دارد و برای ورود به تیم به آن نیاز دارد. با همان دعوت‌نامه دوباره بپیوندید.</string>
     <string name="team_join_note">دعوت‌نامه‌ای را که تیم برایتان فرستاده کامل جای‌گذاری کنید.</string>
     <string name="team_join_open">باز کردن تیم</string>
     <string name="team_join_role">نقش شما</string>

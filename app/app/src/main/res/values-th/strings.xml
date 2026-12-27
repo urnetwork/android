@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">ยกเลิกการรับข่าวสารจากรายชื่อที่ฉันไม่เคยเปิดอ่าน</string>
     <string name="burner_rule_unopened_lists_line">รายชื่อที่ส่งอีเมลถึงคุณอย่างน้อย %1$d ฉบับใน %2$d วันและคุณไม่ได้เปิดเลย ไม่เกิน %3$d รายชื่อต่อวัน</string>
     <string name="burner_rules">กฎ</string>
-    <string name="burner_rules_ask_admin">ยังไม่มีใครในเครือข่ายนี้มีที่อยู่อีเมลได้ ขอให้เจ้าของหรือผู้ดูแลเครือข่ายนี้เปิดใช้ที่อยู่</string>
-    <string name="burner_rules_failed">เปิดใช้ที่อยู่ไม่ได้ ลองอีกครั้ง</string>
-    <string name="burner_rules_older_devices">อุปกรณ์ที่ใช้ URnetwork เวอร์ชันเก่าจะหยุดซิงค์จนกว่าจะอัปเดต</string>
     <string name="burner_rules_policy">นโยบายของเครือข่ายไม่ได้ให้ที่อยู่แก่คุณ เจ้าของหรือผู้ดูแลเปลี่ยนได้</string>
-    <string name="burner_rules_turn_on">ยังไม่มีใครในเครือข่ายนี้มีที่อยู่อีเมลได้ เปิดใช้ที่อยู่เพียงครั้งเดียวสำหรับทุกคน</string>
-    <string name="burner_rules_turn_on_button">เปิดใช้ที่อยู่</string>
-    <string name="burner_rules_wait">ยังไม่มีใครในเครือข่ายนี้มีที่อยู่อีเมลได้ เพราะเซิร์ฟเวอร์ของ URnetwork ยังไม่พร้อม ลองอีกครั้งในภายหลัง</string>
     <string name="burner_search_all">ค้นหาในกล่องจดหมายทั้งหมด</string>
     <string name="burner_search_close_match">ผลใกล้เคียง</string>
     <string name="burner_search_device_offline">%1$s ออฟไลน์</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">รวมไว้ในข้อมูลสำรองของโทรศัพท์นี้</string>
     <string name="storage_being_set_up">ยังตั้งค่าพื้นที่จัดเก็บส่วนตัวของคุณอยู่ ลองอีกครั้งในอีกสักครู่</string>
     <string name="storage_cache_change">การตั้งค่าแคช</string>
-    <string name="storage_cache_default">ค่าเริ่มต้นของโทรศัพท์นี้</string>
     <string name="storage_cache_line">รายการที่ซิงค์แล้วซึ่งคุณไม่ได้ใช้นานที่สุดจะถูกนำออกก่อน สิ่งที่คุณเก็บไว้แบบออฟไลน์และการเปลี่ยนแปลงที่รอซิงค์จะยังอยู่</string>
     <string name="storage_cap">ขีดจำกัดพื้นที่เก็บข้อมูล</string>
     <string name="storage_cap_cache_note">สำเนาที่ไม่ได้ใช้นานที่สุดจะถูกลบก่อน สิ่งที่รอซิงค์หรือเก็บไว้ออฟไลน์จะไม่ถูกลบ</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">คำเชิญ</string>
     <string name="team_join_malformed">นี่ไม่ใช่คำเชิญทั้งหมด คัดลอกให้ครบตั้งแต่ ur-invite- จนจบ</string>
     <string name="team_join_no_address">คำเชิญออกให้ที่อยู่อีเมล แต่การลงชื่อเข้าใช้นี้ไม่มีอีเมล เพิ่มอีเมลในบัญชีของคุณก่อน</string>
-    <string name="team_join_not_kept">อุปกรณ์นี้เก็บคำเชิญไว้ไม่ได้ และต้องใช้เพื่อเข้าทีม เข้าร่วมอีกครั้งด้วยคำเชิญเดิม</string>
     <string name="team_join_note">วางคำเชิญทั้งหมดที่ทีมส่งให้คุณ</string>
     <string name="team_join_open">เปิดทีม</string>
     <string name="team_join_role">บทบาทของคุณ</string>

@@ -73,6 +73,9 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "mail_unsubscribe" to R.string.approval_act_mail_unsubscribe,
     "delivery_review" to R.string.approval_act_delivery_review,
     "threads_finish" to R.string.approval_act_threads_finish,
+    "git_repository_use" to R.string.approval_act_git_repository_use,
+    "git_push" to R.string.approval_act_git_push,
+    "given_folder_change" to R.string.approval_act_given_folder_change,
 )
 
 /** The labels that other pages have too. The rest are approvalFieldLabels. */

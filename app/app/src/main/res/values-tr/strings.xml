@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Hiç açmadığım listelerin aboneliğinden çık</string>
     <string name="burner_rule_unopened_lists_line">%2$d gün içinde size en az %1$d e-posta gönderen ve hiçbirini açmadığınız listeler. Günde en çok %3$d.</string>
     <string name="burner_rules">Kurallar</string>
-    <string name="burner_rules_ask_admin">Bu ağda henüz kimsenin adresi olamaz. Bu ağın bir sahibinden veya yöneticisinden adresleri açmasını isteyin.</string>
-    <string name="burner_rules_failed">Adresler açılamadı. Tekrar deneyin.</string>
-    <string name="burner_rules_older_devices">URnetwork’ün daha eski bir sürümünü kullanan cihazlar, güncellenene kadar eşitlemeyi durdurur.</string>
     <string name="burner_rules_policy">Ağınızın ilkesi size adres vermiyor. Bir sahip veya yönetici bunu değiştirebilir.</string>
-    <string name="burner_rules_turn_on">Bu ağda henüz kimsenin adresi olamaz. Adresleri herkes için bir kez açın.</string>
-    <string name="burner_rules_turn_on_button">Adresleri aç</string>
-    <string name="burner_rules_wait">URnetwork sunucuları henüz hazır olmadığı için bu ağda kimsenin adresi olamaz. Daha sonra tekrar deneyin.</string>
     <string name="burner_search_all">Tüm gelen kutularında ara</string>
     <string name="burner_search_close_match">Yakın eşleşme</string>
     <string name="burner_search_device_offline">%1$s çevrimdışı</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Bu telefonun yedeğine dahil et</string>
     <string name="storage_being_set_up">Özel depolamanız hâlâ kuruluyor. Birazdan tekrar deneyin.</string>
     <string name="storage_cache_change">Önbellek ayarları</string>
-    <string name="storage_cache_default">Bu telefonun varsayılanı</string>
     <string name="storage_cache_line">En uzun süredir kullanmadığınız eşitlenmiş öğeler önce gider. Çevrimdışı tuttuklarınız ve eşitlenmeyi bekleyen değişiklikler kalır.</string>
     <string name="storage_cap">Depolama sınırı</string>
     <string name="storage_cap_cache_note">En uzun süredir kullanılmayan kopyalar önce silinir. Eşitlenmeyi bekleyen veya çevrimdışı tutulanlar asla silinmez.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Davet</string>
     <string name="team_join_malformed">Bu, davetin tamamı değil. ur-invite- kısmından sonuna kadar hepsini kopyalayın.</string>
     <string name="team_join_no_address">Davet bir e-posta adresi içindir ve bu oturumun e-postası yok. Önce hesabınıza bir adres ekleyin.</string>
-    <string name="team_join_not_kept">Bu cihaz daveti saklayamadı ve ekibe girmek için ona ihtiyacı var. Aynı davetle yeniden katılın.</string>
     <string name="team_join_note">Ekibinizin gönderdiği davetin tamamını yapıştırın.</string>
     <string name="team_join_open">Ekibi aç</string>
     <string name="team_join_role">Rolünüz</string>

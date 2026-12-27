@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Niondoe kwenye orodha ambazo sizifungui kamwe</string>
     <string name="burner_rule_unopened_lists_line">Orodha zilizokutumia angalau barua pepe %1$d ndani ya siku %2$d na hukufungua hata moja. Zisizozidi %3$d kwa siku.</string>
     <string name="burner_rules">Sheria</string>
-    <string name="burner_rules_ask_admin">Hakuna mtu katika mtandao huu anayeweza kuwa na anwani bado. Mwombe mmiliki au msimamizi wa mtandao huu awashe anwani.</string>
-    <string name="burner_rules_failed">Haikuwezekana kuwasha anwani. Jaribu tena.</string>
-    <string name="burner_rules_older_devices">Vifaa vyenye toleo la zamani la URnetwork vitaacha kusawazisha hadi visasishwe.</string>
     <string name="burner_rules_policy">Sera ya mtandao wako haikupi anwani. Mmiliki au msimamizi anaweza kubadilisha hilo.</string>
-    <string name="burner_rules_turn_on">Hakuna mtu katika mtandao huu anayeweza kuwa na anwani bado. Washa anwani mara moja kwa ajili ya wote.</string>
-    <string name="burner_rules_turn_on_button">Washa anwani</string>
-    <string name="burner_rules_wait">Hakuna mtu katika mtandao huu anayeweza kuwa na anwani bado, kwa sababu seva za URnetwork haziko tayari. Jaribu tena baadaye.</string>
     <string name="burner_search_all">Tafuta katika vikasha vyote</string>
     <string name="burner_search_close_match">Inakaribiana</string>
     <string name="burner_search_device_offline">%1$s hakijaunganishwa</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Jumuisha kwenye nakala rudufu ya simu hii</string>
     <string name="storage_being_set_up">Hifadhi yako ya faragha bado inaandaliwa. Jaribu tena baada ya muda mfupi.</string>
     <string name="storage_cache_change">Mipangilio ya kache</string>
-    <string name="storage_cache_default">Chaguomsingi la simu hii</string>
     <string name="storage_cache_line">Vitu vilivyosawazishwa ambavyo hujavitumia kwa muda mrefu zaidi huondoka kwanza. Unavyoweka nje ya mtandao na mabadiliko yanayosubiri kusawazishwa hubaki.</string>
     <string name="storage_cap">Kikomo cha hifadhi</string>
     <string name="storage_cap_cache_note">Nakala zilizotumika zamani zaidi huondolewa kwanza. Kinachosubiri kusawazishwa au kilichowekwa nje ya mtandao hakiondolewi kamwe.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Mwaliko</string>
     <string name="team_join_malformed">Huu si mwaliko kamili. Nakili wote, kuanzia ur-invite- hadi mwisho.</string>
     <string name="team_join_no_address">Mwaliko ni wa anwani ya barua pepe, na njia hii ya kuingia haina. Ongeza moja kwenye akaunti yako kwanza.</string>
-    <string name="team_join_not_kept">Kifaa hiki hakikuweza kuhifadhi mwaliko, na kinauhitaji ili kuingia kwenye timu. Jiunge tena kwa mwaliko uleule.</string>
     <string name="team_join_note">Bandika mwaliko wote uliotumiwa na timu yako.</string>
     <string name="team_join_open">Fungua timu</string>
     <string name="team_join_role">Jukumu lako</string>

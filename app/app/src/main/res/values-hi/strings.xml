@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">कभी न खोली गई सूचियों की सदस्यता रद्द करें</string>
     <string name="burner_rule_unopened_lists_line">वे सूचियाँ जिन्होंने %2$d दिनों में आपको कम से कम %1$d ईमेल भेजे और आपने एक भी नहीं खोला। एक दिन में ज़्यादा से ज़्यादा %3$d।</string>
     <string name="burner_rules">नियम</string>
-    <string name="burner_rules_ask_admin">इस नेटवर्क में अभी किसी का पता नहीं हो सकता। इस नेटवर्क के मालिक या व्यवस्थापक से पते चालू करने को कहें।</string>
-    <string name="burner_rules_failed">पते चालू नहीं हो सके। फिर से कोशिश करें।</string>
-    <string name="burner_rules_older_devices">URnetwork के पुराने वर्शन वाले डिवाइस अपडेट होने तक सिंक नहीं होंगे।</string>
     <string name="burner_rules_policy">आपके नेटवर्क की नीति आपको कोई पता नहीं देती। मालिक या व्यवस्थापक इसे बदल सकते हैं।</string>
-    <string name="burner_rules_turn_on">इस नेटवर्क में अभी किसी का पता नहीं हो सकता। सभी के लिए पते एक बार चालू करें।</string>
-    <string name="burner_rules_turn_on_button">पते चालू करें</string>
-    <string name="burner_rules_wait">इस नेटवर्क में अभी किसी का पता नहीं हो सकता, क्योंकि URnetwork के सर्वर इसके लिए तैयार नहीं हैं। बाद में फिर कोशिश करें।</string>
     <string name="burner_search_all">सभी इनबॉक्स में खोजें</string>
     <string name="burner_search_close_match">मिलता-जुलता नतीजा</string>
     <string name="burner_search_device_offline">%1$s ऑफ़लाइन है</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">इस फ़ोन के बैकअप में शामिल करें</string>
     <string name="storage_being_set_up">आपका निजी स्टोरेज अभी सेट अप हो रहा है। थोड़ी देर में फिर से कोशिश करें।</string>
     <string name="storage_cache_change">कैश सेटिंग</string>
-    <string name="storage_cache_default">इस फ़ोन का डिफ़ॉल्ट</string>
     <string name="storage_cache_line">सबसे पहले वे सिंक की गई चीज़ें हटती हैं जिन्हें आपने सबसे लंबे समय से इस्तेमाल नहीं किया। जो आप ऑफ़लाइन रखते हैं और जो बदलाव सिंक का इंतज़ार कर रहे हैं, वे बने रहते हैं।</string>
     <string name="storage_cap">स्टोरेज सीमा</string>
     <string name="storage_cap_cache_note">सबसे पहले इस्तेमाल हुई प्रतियाँ पहले हटती हैं। जो सिंक का इंतज़ार कर रहा है या ऑफ़लाइन रखा गया है, वह कभी नहीं हटता।</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">निमंत्रण</string>
     <string name="team_join_malformed">यह पूरा निमंत्रण नहीं है। इसे ur-invite- से आखिर तक पूरा कॉपी करें।</string>
     <string name="team_join_no_address">निमंत्रण किसी ईमेल पते के लिए होता है, और इस साइन-इन में कोई ईमेल नहीं है। पहले अपने खाते में एक ईमेल जोड़ें।</string>
-    <string name="team_join_not_kept">यह डिवाइस निमंत्रण सहेज नहीं सका, और टीम में आने के लिए इसे उसकी ज़रूरत है। उसी निमंत्रण से फिर शामिल हों।</string>
     <string name="team_join_note">टीम का भेजा पूरा निमंत्रण पेस्ट करें।</string>
     <string name="team_join_open">टीम खोलें</string>
     <string name="team_join_role">आपकी भूमिका</string>

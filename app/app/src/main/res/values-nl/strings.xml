@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Afmelden bij lijsten die ik nooit open</string>
     <string name="burner_rule_unopened_lists_line">Lijsten die je in %2$d dagen minstens %1$d e-mails stuurden en waarvan je er geen hebt geopend. Hooguit %3$d per dag.</string>
     <string name="burner_rules">Regels</string>
-    <string name="burner_rules_ask_admin">Niemand in dit netwerk kan al een adres hebben. Vraag een eigenaar of beheerder van dit netwerk om adressen aan te zetten.</string>
-    <string name="burner_rules_failed">Adressen aanzetten is niet gelukt. Probeer het opnieuw.</string>
-    <string name="burner_rules_older_devices">Apparaten met een oudere versie van URnetwork synchroniseren niet meer tot ze zijn bijgewerkt.</string>
     <string name="burner_rules_policy">Het beleid van je netwerk geeft je geen adres. Een eigenaar of beheerder kan dat wijzigen.</string>
-    <string name="burner_rules_turn_on">Niemand in dit netwerk kan al een adres hebben. Zet adressen één keer aan voor iedereen.</string>
-    <string name="burner_rules_turn_on_button">Adressen aanzetten</string>
-    <string name="burner_rules_wait">Niemand in dit netwerk kan al een adres hebben, omdat de servers van URnetwork er nog niet klaar voor zijn. Probeer het later opnieuw.</string>
     <string name="burner_search_all">Alle inboxen doorzoeken</string>
     <string name="burner_search_close_match">Bijna overeenkomend</string>
     <string name="burner_search_device_offline">%1$s is offline</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Opnemen in de back-up van deze telefoon</string>
     <string name="storage_being_set_up">Je privéopslag wordt nog ingesteld. Probeer het zo opnieuw.</string>
     <string name="storage_cache_change">Cache-instellingen</string>
-    <string name="storage_cache_default">Standaard van deze telefoon</string>
     <string name="storage_cache_line">Gesynchroniseerde items die je het langst niet hebt gebruikt, gaan als eerste weg. Wat je offline bewaart en wijzigingen die op synchronisatie wachten, blijven.</string>
     <string name="storage_cap">Opslaglimiet</string>
     <string name="storage_cap_cache_note">Kopieën die het langst niet gebruikt zijn, gaan eerst weg. Wat op synchronisatie wacht of offline wordt bewaard, blijft altijd.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Uitnodiging</string>
     <string name="team_join_malformed">Dit is geen hele uitnodiging. Kopieer alles, van ur-invite- tot het einde.</string>
     <string name="team_join_no_address">Een uitnodiging is voor een e-mailadres, en deze aanmelding heeft er geen. Voeg er eerst een toe aan je account.</string>
-    <string name="team_join_not_kept">Dit apparaat kon de uitnodiging niet bewaren en heeft die nodig om in het team te komen. Neem opnieuw deel met dezelfde uitnodiging.</string>
     <string name="team_join_note">Plak de hele uitnodiging die je team je heeft gestuurd.</string>
     <string name="team_join_open">Team openen</string>
     <string name="team_join_role">Jouw rol</string>

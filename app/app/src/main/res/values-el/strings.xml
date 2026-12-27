@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Κατάργηση εγγραφής από λίστες που δεν ανοίγω ποτέ</string>
     <string name="burner_rule_unopened_lists_line">Λίστες που σας έστειλαν τουλάχιστον %1$d email σε %2$d ημέρες και δεν ανοίξατε κανένα. Το πολύ %3$d την ημέρα.</string>
     <string name="burner_rules">Κανόνες</string>
-    <string name="burner_rules_ask_admin">Κανείς σε αυτό το δίκτυο δεν μπορεί να έχει ακόμη διεύθυνση. Ζητήστε από έναν ιδιοκτήτη ή διαχειριστή του δικτύου να ενεργοποιήσει τις διευθύνσεις.</string>
-    <string name="burner_rules_failed">Δεν ήταν δυνατή η ενεργοποίηση των διευθύνσεων. Δοκιμάστε ξανά.</string>
-    <string name="burner_rules_older_devices">Οι συσκευές με παλαιότερη έκδοση του URnetwork σταματούν να συγχρονίζονται μέχρι να ενημερωθούν.</string>
     <string name="burner_rules_policy">Η πολιτική του δικτύου σας δεν σας δίνει διεύθυνση. Ένας ιδιοκτήτης ή διαχειριστής μπορεί να το αλλάξει.</string>
-    <string name="burner_rules_turn_on">Κανείς σε αυτό το δίκτυο δεν μπορεί να έχει ακόμη διεύθυνση. Ενεργοποιήστε τις διευθύνσεις μία φορά για όλους.</string>
-    <string name="burner_rules_turn_on_button">Ενεργοποίηση διευθύνσεων</string>
-    <string name="burner_rules_wait">Κανείς σε αυτό το δίκτυο δεν μπορεί να έχει ακόμη διεύθυνση, επειδή οι διακομιστές του URnetwork δεν είναι έτοιμοι. Δοκιμάστε ξανά αργότερα.</string>
     <string name="burner_search_all">Αναζήτηση σε όλα τα εισερχόμενα</string>
     <string name="burner_search_close_match">Κοντινή αντιστοιχία</string>
     <string name="burner_search_device_offline">Η συσκευή %1$s είναι εκτός σύνδεσης</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Συμπερίληψη στο αντίγραφο ασφαλείας αυτού του τηλεφώνου</string>
     <string name="storage_being_set_up">Ο ιδιωτικός χώρος αποθήκευσής σας ρυθμίζεται ακόμη. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="storage_cache_change">Ρυθμίσεις προσωρινής μνήμης</string>
-    <string name="storage_cache_default">Προεπιλογή αυτού του τηλεφώνου</string>
     <string name="storage_cache_line">Φεύγουν πρώτα τα συγχρονισμένα στοιχεία που έχετε να χρησιμοποιήσετε περισσότερο καιρό. Όσα κρατάτε εκτός σύνδεσης και οι αλλαγές που περιμένουν συγχρονισμό μένουν.</string>
     <string name="storage_cap">Όριο χώρου</string>
     <string name="storage_cap_cache_note">Πρώτα αφαιρούνται τα αντίγραφα που δεν χρησιμοποιήθηκαν για περισσότερο καιρό. Ό,τι περιμένει συγχρονισμό ή κρατιέται εκτός σύνδεσης δεν αφαιρείται ποτέ.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Πρόσκληση</string>
     <string name="team_join_malformed">Αυτή δεν είναι ολόκληρη πρόσκληση. Αντιγράψτε την όλη, από το ur-invite- έως το τέλος.</string>
     <string name="team_join_no_address">Η πρόσκληση αφορά μια διεύθυνση email και αυτή η σύνδεση δεν έχει. Προσθέστε πρώτα μία στον λογαριασμό σας.</string>
-    <string name="team_join_not_kept">Η συσκευή δεν μπόρεσε να αποθηκεύσει την πρόσκληση, που τη χρειάζεται για να μπει στην ομάδα. Συμμετάσχετε ξανά με την ίδια πρόσκληση.</string>
     <string name="team_join_note">Επικολλήστε ολόκληρη την πρόσκληση που σας έστειλε η ομάδα.</string>
     <string name="team_join_open">Άνοιγμα ομάδας</string>
     <string name="team_join_role">Ο ρόλος σας</string>

@@ -2132,13 +2132,7 @@
     <string name="burner_rule_unopened_lists">Hủy đăng ký các danh sách tôi không bao giờ mở</string>
     <string name="burner_rule_unopened_lists_line">Các danh sách đã gửi cho bạn ít nhất %1$d email trong %2$d ngày mà bạn không mở email nào. Tối đa %3$d danh sách mỗi ngày.</string>
     <string name="burner_rules">Quy tắc</string>
-    <string name="burner_rules_ask_admin">Chưa ai trong mạng này có thể có địa chỉ. Hãy nhờ chủ sở hữu hoặc quản trị viên của mạng này bật địa chỉ.</string>
-    <string name="burner_rules_failed">Không thể bật địa chỉ. Hãy thử lại.</string>
-    <string name="burner_rules_older_devices">Các thiết bị dùng phiên bản URnetwork cũ hơn sẽ ngừng đồng bộ cho đến khi được cập nhật.</string>
     <string name="burner_rules_policy">Chính sách của mạng không cấp địa chỉ cho bạn. Chủ sở hữu hoặc quản trị viên có thể thay đổi điều đó.</string>
-    <string name="burner_rules_turn_on">Chưa ai trong mạng này có thể có địa chỉ. Hãy bật địa chỉ một lần cho mọi người.</string>
-    <string name="burner_rules_turn_on_button">Bật địa chỉ</string>
-    <string name="burner_rules_wait">Chưa ai trong mạng này có thể có địa chỉ vì máy chủ của URnetwork chưa sẵn sàng. Hãy thử lại sau.</string>
     <string name="burner_search_all">Tìm trong mọi hộp thư</string>
     <string name="burner_search_close_match">Gần khớp</string>
     <string name="burner_search_device_offline">%1$s đang ngoại tuyến</string>
@@ -5911,7 +5905,6 @@
     <string name="storage_backup_switch">Đưa vào bản sao lưu của điện thoại này</string>
     <string name="storage_being_set_up">Bộ nhớ riêng tư của bạn vẫn đang được thiết lập. Hãy thử lại sau giây lát.</string>
     <string name="storage_cache_change">Cài đặt bộ nhớ đệm</string>
-    <string name="storage_cache_default">Mặc định của điện thoại này</string>
     <string name="storage_cache_line">Các mục đã đồng bộ mà bạn lâu không dùng nhất sẽ bị gỡ trước. Những gì bạn giữ ngoại tuyến và thay đổi đang chờ đồng bộ vẫn còn.</string>
     <string name="storage_cap">Giới hạn lưu trữ</string>
     <string name="storage_cap_cache_note">Bản sao lâu không dùng nhất bị xóa trước. Mục đang chờ đồng bộ hoặc được giữ ngoại tuyến không bao giờ bị xóa.</string>
@@ -6593,7 +6586,6 @@
     <string name="team_join_invite">Lời mời</string>
     <string name="team_join_malformed">Đó không phải là toàn bộ lời mời. Hãy sao chép tất cả, từ ur-invite- đến hết.</string>
     <string name="team_join_no_address">Lời mời dành cho một địa chỉ email, nhưng lần đăng nhập này không có email. Hãy thêm email vào tài khoản trước.</string>
-    <string name="team_join_not_kept">Thiết bị này không lưu được lời mời và cần nó để vào nhóm. Hãy tham gia lại bằng chính lời mời đó.</string>
     <string name="team_join_note">Dán toàn bộ lời mời mà nhóm đã gửi cho bạn.</string>
     <string name="team_join_open">Mở nhóm</string>
     <string name="team_join_role">Vai trò của bạn</string>
