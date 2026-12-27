@@ -76,7 +76,7 @@ class ProgramRunRefusalTest {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             val form = checkNotNull(ui.form)
             RunFields(ui, form, actions)
-            RunFoot(ui, form, actions, links)
+            RunFoot(ui, form, actions, links) { asked += "tiers" }
         }
     }
 
@@ -132,6 +132,24 @@ class ProgramRunRefusalTest {
             text(button).performScrollTo().performClick()
             compose.runOnIdle { assertEquals(listOf(to), asked) }
         }
+    }
+
+    // nearly every first run: who can read the work is asked over the form, and Disclosures isn't where that page is
+    @Test
+    fun theFirstRunLeadsToThePrivacyTiers() {
+        sheet()
+        refuse(
+            ProgramRunRefusal(
+                Sdk.SidecarProgramRunRefusedDisclosure, Sdk.SidecarProgramRunWayDisclosure, disclosureId = "models:tiers", needsTiers = true,
+            ),
+        )
+        text(R.string.programs_run_way_disclosure).performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("tiers"), asked) }
+        // accepted: the refusal is gone, the form stands, and nothing started
+        refuse(null)
+        text(R.string.programs_run_refused_disclosure).assertDoesNotExist()
+        compose.onNode(hasSetTextAction() and hasText("main")).assertExists()
+        compose.runOnIdle { assertEquals(listOf("tiers"), asked) }
     }
 
     // what helps is in the form, so there is no button that leads away

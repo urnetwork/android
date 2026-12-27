@@ -217,6 +217,8 @@ internal data class ProgramRunRefusal(
     val model: String = "",
     val place: String = "",
     val disclosureId: String = "",
+    // the page of the privacy tiers is what waits, in place of Disclosures
+    val needsTiers: Boolean = false,
 )
 
 @Immutable
@@ -277,7 +279,7 @@ internal fun programController(controller: SidecarProgramViewController) =
                     )
                 },
                 refusal = snapshot.refusal?.let {
-                    ProgramRunRefusal(it.reasonId, it.wayId, it.agent, it.input, it.model, it.place, it.disclosureId)
+                    ProgramRunRefusal(it.reasonId, it.wayId, it.agent, it.input, it.model, it.place, it.disclosureId, it.needsTiers)
                 },
                 review = snapshot.review.toUi(),
                 trust = snapshot.trust?.let { agents ->
