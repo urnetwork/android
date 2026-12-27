@@ -59,6 +59,8 @@ internal fun TeamScreen(
     // whether it leads to the Team's repositories, until they are open. It can come while another place is
     wantsProjects: Boolean = false,
     onProjectsOpened: () -> Unit = {},
+    // the page of one of the person's own agents, in the Bot area
+    onOpenAgent: (name: String) -> Unit = {},
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -102,6 +104,7 @@ internal fun TeamScreen(
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
                     TeamPlace.Projects -> TeamProjectsPage(viewModel, back)
+                    TeamPlace.Agents, TeamPlace.Agent -> TeamAgentsPage(viewModel, place, onOpenAgent, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
                     TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
@@ -463,6 +466,7 @@ private fun TeamOwnKeysRow(keys: TeamOwnKeysUi, onChange: (Boolean) -> Unit) {
 internal fun teamRowTitle(id: String): Int? = when (id) {
     Sdk.SidecarTeamRowPeople -> R.string.team_people
     Sdk.SidecarTeamRowProjects -> R.string.git_repositories
+    Sdk.SidecarTeamRowAgents -> R.string.agent_access_title
     Sdk.SidecarTeamRowBilling -> R.string.team_billing
     Sdk.SidecarTeamRowDevices -> R.string.devices
     Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
@@ -480,6 +484,7 @@ internal fun teamRowTitle(id: String): Int? = when (id) {
 private fun teamRowPlace(id: String): TeamPlace? = when (id) {
     Sdk.SidecarTeamRowPeople -> TeamPlace.People
     Sdk.SidecarTeamRowProjects -> TeamPlace.Projects
+    Sdk.SidecarTeamRowAgents -> TeamPlace.Agents
     Sdk.SidecarTeamRowBilling -> TeamPlace.Plan
     Sdk.SidecarTeamRowWaiting -> TeamPlace.Waiting
     Sdk.SidecarTeamRowAuthKeys -> TeamPlace.AuthKeys

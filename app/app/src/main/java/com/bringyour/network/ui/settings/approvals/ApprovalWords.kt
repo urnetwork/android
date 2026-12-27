@@ -31,6 +31,7 @@ private val approvalKinds: Map<String, Int> by lazy {
         Sdk.SidecarApprovalKindRecoveryRebind to R.string.approval_kind_recovery_rebind,
         Sdk.SidecarApprovalKindRecoveryUnseen to R.string.approval_kind_recovery_unseen,
         Sdk.SidecarApprovalKindAccessRequest to R.string.approval_act_access_request,
+        Sdk.SidecarApprovalKindAgentRequest to R.string.approval_act_agent_request,
         Sdk.SidecarApprovalKindRevocationProposal to R.string.approval_kind_revocation_proposal,
         Sdk.SidecarApprovalKindAdmissionsNearCap to R.string.approval_kind_admissions_near_cap,
     )
@@ -53,6 +54,7 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "dns_delete" to R.string.approval_act_dns_delete,
     "mail_send" to R.string.approval_act_mail_send,
     "access_request" to R.string.approval_act_access_request,
+    "agent_request" to R.string.approval_act_agent_request,
     "payment" to R.string.approval_act_payment,
     "restore" to R.string.approval_act_restore,
     "mail_tls_unauthenticated" to R.string.approval_act_mail_tls_unauthenticated,

@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.account.team.TeamAgentsUi
+import com.bringyour.network.ui.account.team.teamAgentsController
 import com.bringyour.network.ui.bot.review.DeliveriesUi
 import com.bringyour.network.ui.bot.review.deliveriesController
 import com.bringyour.network.ui.kit.KitBody
@@ -142,5 +144,26 @@ class BotAgentViewModel @Inject constructor(host: SidecarHost, access: SidecarSd
         override fun openThread(key: String) = controller?.openThread(key) ?: Unit
         override fun closeThread() = controller?.closeThread() ?: Unit
         override fun end() = controller?.end() ?: Unit
+    }
+
+    /** Who of the Team may use it, and the answers that wait to go out. */
+    internal val access = sidecarPage(
+        host = host,
+        access = access,
+        isLoading = { ui: TeamAgentsUi -> ui.read.isLoading },
+        adapt = ::teamAgentsController,
+        open = { sidecar, api -> sidecar.openTeamAgentsViewController(api) },
+    )
+
+    internal val accessActions: BotAgentAccessActions = object : BotAgentAccessActions {
+        private val controller get() = this@BotAgentViewModel.access.controller
+
+        override fun setShown(shown: Boolean) = controller?.setShown(shown) ?: Unit
+        override fun askEnd(accessKey: String) = controller?.askEnd(accessKey) ?: Unit
+        override fun cancelEnd() = controller?.cancelEnd() ?: Unit
+        override fun confirmEnd(id: Long) = controller?.confirmEnd(id) ?: Unit
+        override fun sendAnswer(id: String) = controller?.sendAnswer(id) ?: Unit
+        override fun keepAnswer(id: String) = controller?.keepAnswer(id) ?: Unit
+        override fun dismissNotice() = controller?.dismissNotice() ?: Unit
     }
 }

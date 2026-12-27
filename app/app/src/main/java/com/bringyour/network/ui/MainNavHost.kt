@@ -146,6 +146,7 @@ import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
 import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
+import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
@@ -2776,6 +2777,7 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                            openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
                 composable<Route.SettingsToConfirm>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3037,6 +3039,7 @@ fun MainNavContent(
                 // whoever was sent an invitation, whatever their own network has
                 composable<Route.TeamJoin>(
                     enterTransition = NavigationAnimations.enterTransition(),
+                        onOpenAgent = { name -> if (shows()) navController.navigate(BotAgentCardRoute(name)) },
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()

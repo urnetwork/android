@@ -179,6 +179,7 @@ private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, d
 @Composable
 private fun PromptRow(row: BotThreadRow, text: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+    if (row.guest) return GuestRow(row, text)
         Text(if (row.continues) " " else "›", style = KitType.body, color = BlueMedium, fontWeight = FontWeight.Bold)
         val style = if (row.person) KitType.body.copy(fontWeight = FontWeight.Medium) else KitType.body
         RunSelectableText(text, if (row.person) TextPrimary else TextMuted, style, Modifier.weight(1f, fill = false))
@@ -186,6 +187,15 @@ private fun PromptRow(row: BotThreadRow, text: String) {
 }
 
 @Composable
+// another person's words, as text alone: whose they are stands over them, and never the person's own mark
+@Composable
+private fun GuestRow(row: BotThreadRow, text: String) = Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+    if (!row.continues) {
+        KitNote(if (row.guestName.isEmpty()) stringResource(R.string.agent_access_from_teammate) else stringResource(R.string.agent_access_from, pageAddress(row.guestName)))
+    }
+    RunSelectableText(text, TextMuted, KitType.body)
+}
+
 private fun AnswerRow(row: BotThreadRow, text: String, files: BotThreadFiles?) {
     if (text.isEmpty() && row.writing) {
         KitSpinner(stringResource(R.string.bot_work_working))

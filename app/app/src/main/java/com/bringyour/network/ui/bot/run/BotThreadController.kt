@@ -82,6 +82,9 @@ internal data class BotThreadRow(
     val writing: Boolean = false,
     // a person wrote it, not a program, a job or another agent
     val person: Boolean = false,
+    // a teammate who may use the session gave it, and who, "" where they have no name here
+    val guest: Boolean = false,
+    val guestName: String = "",
     // text from outside, which the run read
     val untrusted: Boolean = false,
     // an Sdk.SidecarThreadGone* reason for a row with no text
@@ -359,6 +362,8 @@ private fun botThreadRow(row: SidecarThreadRow) = BotThreadRow(
 )
 
 private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
+    guest = row.isGuest,
+    guestName = row.guestName,
     row.tool?.let { tool ->
         return BotThreadTool(
             name = tool.name,
