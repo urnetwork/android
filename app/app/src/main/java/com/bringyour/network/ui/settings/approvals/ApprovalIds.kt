@@ -273,6 +273,7 @@ internal val approvalNoteWords: Map<String, Int> = mapOf(
     "does_admit_browser" to R.string.approval_note_does_admit_browser,
     "does_admit_device" to R.string.approval_note_does_admit_device,
     "does_assistant_change" to R.string.approval_note_does_assistant_change,
+    "does_assistant_code" to R.string.approval_note_does_assistant_code,
     "does_assistant_read" to R.string.approval_note_does_assistant_read,
     "does_attached_task" to R.string.approval_note_does_attached_task,
     "does_call_service" to R.string.approval_note_does_call_service,
