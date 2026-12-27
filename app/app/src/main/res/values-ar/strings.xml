@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">تذهب عمليات البحث إلى %1$s وحده. إذا لم يستطع تلقّي بحث، فلن يتم البحث.</string>
     <string name="models_search_engine_price">%1$s لكل بحث</string>
     <string name="models_search_engine_team_off">لا يسمح فريقك بالبحث باستخدام %1$s.</string>
-    <string name="models_search_engine_tier_off">لا يتلقى %1$s أي عمليات بحث ما دام مستوى خصوصيته متوقفًا.</string>
+    <string name="models_search_engine_tier_off">متوقف ما دام «%1$s» متوقفًا. تجد الإعداد في «من يمكنه قراءة عملك».</string>
     <string name="models_team_rule">قاعدة فريقك</string>
     <string name="models_team_tee_floor">يسمح فريقك بالنماذج التي تعمل في بيئة تنفيذ موثوقة (TEE) أو على جهازك</string>
     <string name="models_team_unsupported_harness">فريقك لا يسمح باستخدام %1$s</string>

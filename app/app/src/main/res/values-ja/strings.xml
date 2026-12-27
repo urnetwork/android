@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">検索は %1$s だけに送られます。受けられない場合、検索は行われません。</string>
     <string name="models_search_engine_price">検索 1 回 %1$s</string>
     <string name="models_search_engine_team_off">チームは %1$s での検索を許可していません。</string>
-    <string name="models_search_engine_tier_off">%1$s のプライバシー階層がオフの間、検索は %1$s に送られません。</string>
+    <string name="models_search_engine_tier_off">「%1$s」がオフの間はオフです。設定は「あなたの作業を読める相手」にあります。</string>
     <string name="models_team_rule">チームのルール</string>
     <string name="models_team_tee_floor">チームでは TEE またはお使いのデバイスで動作するモデルを許可しています</string>
     <string name="models_team_unsupported_harness">チームは %1$s を許可していません</string>

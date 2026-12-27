@@ -4158,7 +4158,7 @@
     <string name="models_search_engine_one_note">Searches go to %1$s alone. If it can\'t take one, there is no search.</string>
     <string name="models_search_engine_price">%1$s a search</string>
     <string name="models_search_engine_team_off">Your team doesn\'t allow searches with %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s gets no searches while its privacy tier is off.</string>
+    <string name="models_search_engine_tier_off">Off while %1$s is off. The setting is in Who can read your work.</string>
     <string name="models_team_rule">Your team\'s rule</string>
     <string name="models_team_tee_floor">Your team allows models in a TEE or on your device</string>
     <string name="models_team_unsupported_harness">Your team doesn’t allow %1$s</string>

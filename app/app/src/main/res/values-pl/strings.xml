@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Zapytania trafiają tylko do %1$s. Jeśli nie może przyjąć zapytania, nie ma wyszukiwania.</string>
     <string name="models_search_engine_price">%1$s za wyszukiwanie</string>
     <string name="models_search_engine_team_off">Twój zespół nie pozwala na wyszukiwanie przez %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s nie dostaje żadnych zapytań, dopóki jego poziom prywatności jest wyłączony.</string>
+    <string name="models_search_engine_tier_off">Wyłączone, dopóki poziom „%1$s” jest wyłączony. To ustawienie jest na stronie „Kto może czytać Twoją pracę”.</string>
     <string name="models_team_rule">Reguła Twojego zespołu</string>
     <string name="models_team_tee_floor">Twój zespół zezwala na modele w TEE lub na Twoim urządzeniu</string>
     <string name="models_team_unsupported_harness">Twój zespół nie zezwala na korzystanie z %1$s</string>

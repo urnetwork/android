@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">As pesquisas vão apenas para %1$s. Se este não puder fazer uma, não há pesquisa.</string>
     <string name="models_search_engine_price">%1$s por pesquisa</string>
     <string name="models_search_engine_team_off">A sua equipa não permite pesquisas com %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s não recebe pesquisas enquanto o seu nível de privacidade estiver desativado.</string>
+    <string name="models_search_engine_tier_off">Desativado enquanto «%1$s» estiver desativado. A definição está em «Quem pode ler o seu trabalho».</string>
     <string name="models_team_rule">A regra da sua equipa</string>
     <string name="models_team_tee_floor">A sua equipa permite modelos num TEE ou no seu dispositivo</string>
     <string name="models_team_unsupported_harness">A sua equipa não permite %1$s</string>

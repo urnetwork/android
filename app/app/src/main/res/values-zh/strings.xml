@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">搜索只会发送给 %1$s。如果它无法处理某次搜索，就不会进行搜索。</string>
     <string name="models_search_engine_price">每次搜索 %1$s</string>
     <string name="models_search_engine_team_off">你的团队不允许使用 %1$s 搜索。</string>
-    <string name="models_search_engine_tier_off">%1$s 的隐私级别关闭期间，不会收到任何搜索。</string>
+    <string name="models_search_engine_tier_off">“%1$s”关闭期间，此项也关闭。可在“谁能读到你的工作内容”中找到该设置。</string>
     <string name="models_team_rule">团队的规则</string>
     <string name="models_team_tee_floor">团队允许使用在 TEE 或你的设备上运行的模型</string>
     <string name="models_team_unsupported_harness">你的团队不允许使用 %1$s</string>

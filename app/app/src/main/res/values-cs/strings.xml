@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Hledání dostává jen %1$s. Když některé nemůže přijmout, nic se nevyhledá.</string>
     <string name="models_search_engine_price">%1$s za hledání</string>
     <string name="models_search_engine_team_off">Váš tým nepovoluje hledání přes %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s nedostává žádná hledání, dokud je jeho úroveň soukromí vypnutá.</string>
+    <string name="models_search_engine_tier_off">Vypnuto, dokud je vypnutá úroveň „%1$s“. Nastavení je na stránce „Kdo může číst vaši práci“.</string>
     <string name="models_team_rule">Pravidlo vašeho týmu</string>
     <string name="models_team_tee_floor">Váš tým povoluje modely v TEE nebo na vašem zařízení</string>
     <string name="models_team_unsupported_harness">Váš tým nepovoluje %1$s</string>

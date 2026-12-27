@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Suchen gehen nur an %1$s. Kann eine nicht angenommen werden, wird nicht gesucht.</string>
     <string name="models_search_engine_price">%1$s pro Suche</string>
     <string name="models_search_engine_team_off">Dein Team erlaubt keine Suchen mit %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s bekommt keine Suchen, solange die Datenschutzstufe dafür aus ist.</string>
+    <string name="models_search_engine_tier_off">Aus, solange „%1$s“ aus ist. Die Einstellung steht unter „Wer deine Arbeit lesen kann“.</string>
     <string name="models_team_rule">Regel deines Teams</string>
     <string name="models_team_tee_floor">Dein Team erlaubt Modelle in einer TEE oder auf deinem Gerät</string>
     <string name="models_team_unsupported_harness">Dein Team erlaubt %1$s nicht</string>

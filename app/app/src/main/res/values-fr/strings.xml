@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Les recherches vont uniquement à %1$s. S’il ne peut pas en prendre une, il n’y a pas de recherche.</string>
     <string name="models_search_engine_price">%1$s par recherche</string>
     <string name="models_search_engine_team_off">Votre équipe n’autorise pas les recherches avec %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s ne reçoit aucune recherche tant que son niveau de confidentialité est désactivé.</string>
+    <string name="models_search_engine_tier_off">Désactivé tant que « %1$s » est désactivé. Le réglage se trouve dans « Qui peut lire votre travail ».</string>
     <string name="models_team_rule">La règle de votre équipe</string>
     <string name="models_team_tee_floor">Votre équipe autorise les modèles dans un TEE ou sur votre appareil</string>
     <string name="models_team_unsupported_harness">Votre équipe n’autorise pas %1$s</string>

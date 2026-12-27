@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Utafutaji huenda kwa %1$s pekee. Isipoweza kuufanya, hakuna utafutaji.</string>
     <string name="models_search_engine_price">%1$s kwa kila utafutaji</string>
     <string name="models_search_engine_team_off">Timu yako hairuhusu utafutaji kwa %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s haipati utafutaji wowote wakati kiwango chake cha faragha kimezimwa.</string>
+    <string name="models_search_engine_tier_off">Imezimwa wakati “%1$s” imezimwa. Mpangilio huu uko kwenye “Nani anaweza kusoma kazi yako”.</string>
     <string name="models_team_rule">Kanuni ya timu yako</string>
     <string name="models_team_tee_floor">Timu yako inaruhusu modeli kwenye TEE au kwenye kifaa chako</string>
     <string name="models_team_unsupported_harness">Timu yako hairuhusu %1$s</string>

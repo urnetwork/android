@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Zoekopdrachten gaan alleen naar %1$s. Als die er een niet kan uitvoeren, wordt er niet gezocht.</string>
     <string name="models_search_engine_price">%1$s per zoekopdracht</string>
     <string name="models_search_engine_team_off">Je team staat zoeken met %1$s niet toe.</string>
-    <string name="models_search_engine_tier_off">%1$s krijgt geen zoekopdrachten zolang het privacyniveau ervan uit staat.</string>
+    <string name="models_search_engine_tier_off">Uit zolang ‘%1$s’ uit staat. De instelling staat in ‘Wie je werk kan lezen’.</string>
     <string name="models_team_rule">De regel van je team</string>
     <string name="models_team_tee_floor">Je team staat modellen in een TEE of op je apparaat toe</string>
     <string name="models_team_unsupported_harness">Je team staat %1$s niet toe</string>

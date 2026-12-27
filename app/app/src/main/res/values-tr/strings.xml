@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Aramalar yalnızca %1$s sağlayıcısına gider. Bir aramayı yapamazsa arama yapılmaz.</string>
     <string name="models_search_engine_price">Arama başına %1$s</string>
     <string name="models_search_engine_team_off">Ekibiniz %1$s ile aramaya izin vermiyor.</string>
-    <string name="models_search_engine_tier_off">Gizlilik düzeyi kapalıyken %1$s hiçbir arama almaz.</string>
+    <string name="models_search_engine_tier_off">“%1$s” kapalıyken bu da kapalıdır. Ayar, “İşinizi kimler okuyabilir” sayfasındadır.</string>
     <string name="models_team_rule">Ekibinizin kuralı</string>
     <string name="models_team_tee_floor">Ekibiniz TEE içinde veya cihazınızda çalışan modellere izin veriyor</string>
     <string name="models_team_unsupported_harness">Ekibiniz %1$s kullanımına izin vermiyor</string>

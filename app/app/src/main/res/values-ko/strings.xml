@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">검색은 %1$s에만 전달됩니다. 받을 수 없으면 검색하지 않습니다.</string>
     <string name="models_search_engine_price">검색 1회 %1$s</string>
     <string name="models_search_engine_team_off">팀에서 %1$s 검색을 허용하지 않습니다.</string>
-    <string name="models_search_engine_tier_off">%1$s의 개인정보 보호 등급이 꺼져 있는 동안에는 검색이 전달되지 않습니다.</string>
+    <string name="models_search_engine_tier_off">‘%1$s’ 등급이 꺼져 있는 동안 꺼져 있습니다. 설정은 ‘내 작업을 읽을 수 있는 대상’에 있습니다.</string>
     <string name="models_team_rule">팀 규칙</string>
     <string name="models_team_tee_floor">팀에서 TEE 또는 내 기기에서 실행되는 모델을 허용합니다</string>
     <string name="models_team_unsupported_harness">팀에서 %1$s 사용을 허용하지 않습니다</string>

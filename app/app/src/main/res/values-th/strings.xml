@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">การค้นหาจะส่งไปที่ %1$s เท่านั้น หากทำการค้นหาใดไม่ได้ จะไม่มีการค้นหา</string>
     <string name="models_search_engine_price">%1$s ต่อการค้นหาหนึ่งครั้ง</string>
     <string name="models_search_engine_team_off">ทีมของคุณไม่อนุญาตให้ค้นหาด้วย %1$s</string>
-    <string name="models_search_engine_tier_off">%1$s จะไม่ได้รับการค้นหาใด ๆ ขณะที่ระดับความเป็นส่วนตัวของรายนี้ปิดอยู่</string>
+    <string name="models_search_engine_tier_off">ปิดอยู่ตราบใดที่ “%1$s” ปิดอยู่ การตั้งค่านี้อยู่ใน “ใครอ่านงานของคุณได้บ้าง”</string>
     <string name="models_team_rule">กฎของทีมคุณ</string>
     <string name="models_team_tee_floor">ทีมของคุณอนุญาตโมเดลใน TEE หรือบนอุปกรณ์ของคุณ</string>
     <string name="models_team_unsupported_harness">ทีมของคุณไม่อนุญาตให้ใช้ %1$s</string>

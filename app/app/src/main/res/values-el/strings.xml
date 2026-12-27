@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Οι αναζητήσεις πηγαίνουν μόνο στην %1$s. Αν δεν μπορεί να δεχτεί κάποια, δεν γίνεται αναζήτηση.</string>
     <string name="models_search_engine_price">%1$s ανά αναζήτηση</string>
     <string name="models_search_engine_team_off">Η ομάδα σας δεν επιτρέπει αναζητήσεις με την %1$s.</string>
-    <string name="models_search_engine_tier_off">Η %1$s δεν παίρνει αναζητήσεις όσο το επίπεδο απορρήτου της είναι ανενεργό.</string>
+    <string name="models_search_engine_tier_off">Ανενεργό όσο το «%1$s» είναι ανενεργό. Η ρύθμιση βρίσκεται στη σελίδα «Ποιος μπορεί να διαβάσει την εργασία σας».</string>
     <string name="models_team_rule">Ο κανόνας της ομάδας σας</string>
     <string name="models_team_tee_floor">Η ομάδα σας επιτρέπει μοντέλα σε TEE ή στη συσκευή σας</string>
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>

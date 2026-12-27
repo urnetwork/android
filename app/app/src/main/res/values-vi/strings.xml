@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Lượt tìm kiếm chỉ được gửi đến %1$s. Nếu nhà cung cấp này không thực hiện được thì sẽ không có tìm kiếm.</string>
     <string name="models_search_engine_price">%1$s mỗi lượt tìm kiếm</string>
     <string name="models_search_engine_team_off">Nhóm của bạn không cho phép tìm kiếm bằng %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s không nhận lượt tìm kiếm nào khi mức riêng tư của nhà cung cấp này đang tắt.</string>
+    <string name="models_search_engine_tier_off">Tắt khi “%1$s” đang tắt. Cài đặt này nằm trong “Ai có thể đọc công việc của bạn”.</string>
     <string name="models_team_rule">Quy tắc của nhóm bạn</string>
     <string name="models_team_tee_floor">Nhóm của bạn cho phép các mô hình trong TEE hoặc trên thiết bị của bạn</string>
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>

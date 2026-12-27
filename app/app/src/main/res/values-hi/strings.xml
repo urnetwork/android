@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">खोजें सिर्फ़ %1$s को जाती हैं। अगर वह कोई खोज नहीं ले सकता, तो खोज नहीं होती।</string>
     <string name="models_search_engine_price">हर खोज %1$s</string>
     <string name="models_search_engine_team_off">आपकी टीम %1$s से खोजने की अनुमति नहीं देती।</string>
-    <string name="models_search_engine_tier_off">जब तक %1$s का निजता स्तर बंद है, उसे कोई खोज नहीं मिलती।</string>
+    <string name="models_search_engine_tier_off">जब तक “%1$s” बंद है, यह भी बंद है। यह सेटिंग “आपका काम कौन पढ़ सकता है” में है।</string>
     <string name="models_team_rule">आपकी टीम का नियम</string>
     <string name="models_team_tee_floor">आपकी टीम TEE या आपके डिवाइस पर चलने वाले मॉडल की अनुमति देती है</string>
     <string name="models_team_unsupported_harness">आपकी टीम %1$s की अनुमति नहीं देती</string>

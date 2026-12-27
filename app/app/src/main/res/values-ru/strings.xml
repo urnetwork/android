@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">Поисковые запросы получает только %1$s. Если выполнить запрос не удастся, поиска не будет.</string>
     <string name="models_search_engine_price">%1$s за поиск</string>
     <string name="models_search_engine_team_off">Ваша команда не разрешает поиск через %1$s.</string>
-    <string name="models_search_engine_tier_off">%1$s не получает запросов, пока отключён его уровень конфиденциальности.</string>
+    <string name="models_search_engine_tier_off">Отключено, пока отключён уровень «%1$s». Настройка находится на странице «Кто может читать вашу работу».</string>
     <string name="models_team_rule">Правило вашей команды</string>
     <string name="models_team_tee_floor">Ваша команда разрешает модели в TEE или на вашем устройстве</string>
     <string name="models_team_unsupported_harness">Ваша команда не разрешает использовать %1$s</string>

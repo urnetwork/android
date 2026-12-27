@@ -4145,7 +4145,7 @@
     <string name="models_search_engine_one_note">جستجوها فقط به %1$s می‌روند. اگر نتواند یکی را بپذیرد، جستجویی انجام نمی‌شود.</string>
     <string name="models_search_engine_price">%1$s برای هر جستجو</string>
     <string name="models_search_engine_team_off">تیم شما جستجو با %1$s را مجاز نمی‌داند.</string>
-    <string name="models_search_engine_tier_off">تا وقتی سطح حریم خصوصی %1$s خاموش است، هیچ جستجویی به آن نمی‌رسد.</string>
+    <string name="models_search_engine_tier_off">تا وقتی «%1$s» خاموش است، این هم خاموش است. این تنظیم در «چه کسی می‌تواند کار شما را بخواند» است.</string>
     <string name="models_team_rule">قانون تیم شما</string>
     <string name="models_team_tee_floor">تیم شما مدل‌ها را در محیط اجرای مورد اعتماد (TEE) یا در دستگاه شما مجاز می‌داند</string>
     <string name="models_team_unsupported_harness">تیم شما اجازهٔ استفاده از %1$s را نمی‌دهد</string>

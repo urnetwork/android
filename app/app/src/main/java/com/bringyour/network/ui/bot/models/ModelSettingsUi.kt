@@ -93,9 +93,9 @@ internal data class ModelSearchEnginesUi(val chosen: String, val rows: List<Mode
     val asked: List<ModelSearchEngineUi> get() = rows.filter { it.id != Sdk.SidecarModelSearchEngineAuto && it.stateId.isEmpty() }.take(2)
 }
 
-/** [stateId] is why it can't be chosen, a Sdk.SidecarModelSearchEngine*, "" where it can. */
+/** [stateId] is why it can't be chosen, a Sdk.SidecarModelSearchEngine*, "" where it can. [tierId] is the company's privacy tier, "" for Automatic. */
 @Immutable
-internal data class ModelSearchEngineUi(val id: String, val name: String = "", val usdPerSearch: String = "", val stateId: String = "")
+internal data class ModelSearchEngineUi(val id: String, val name: String = "", val usdPerSearch: String = "", val stateId: String = "", val tierId: String = "")
 
 /** How much of a model's input came from a cache, of 10,000. */
 @Immutable
@@ -200,7 +200,7 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
             null
         },
         search = sdkValues(snapshot.searchEngines.len(), snapshot.searchEngines::get) {
-            ModelSearchEngineUi(it.id, it.name, it.usdPerSearch, it.stateId)
+            ModelSearchEngineUi(it.id, it.name, it.usdPerSearch, it.stateId, it.tierId)
         }.takeIf { it.isNotEmpty() }?.let { ModelSearchEnginesUi(snapshot.searchEngine, it) },
         allowsEvery = snapshot.allowsEvery,
         allowedCount = snapshot.allowedCount.toInt(),
