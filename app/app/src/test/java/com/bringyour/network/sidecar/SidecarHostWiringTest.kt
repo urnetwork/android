@@ -121,11 +121,13 @@ class SidecarHostWiringTest {
         val host = source("sidecar/SdkSidecarHost.kt")
         val clock = between(host, "    private fun followClock() {", "\n    }\n")
         for (change in listOf(
-            "Intent.ACTION_TIME_CHANGED", "Intent.ACTION_SCREEN_ON", "PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED",
+            "Intent.ACTION_TIME_CHANGED", "Intent.ACTION_TIMEZONE_CHANGED", "Intent.ACTION_SCREEN_ON",
+            "PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED",
         )) {
             assertTrue(change, clock.contains(change))
         }
         assertTrue(clock.contains("if (!intoIdle) tell { checkClock() }"))
+        assertTrue(clock.contains("tell { setPhoneTimeZone() }"))
         assertFalse(host.contains("unregisterReceiver(clock"))
     }
 
@@ -171,6 +173,9 @@ class SidecarHostWiringTest {
         val wake = between(source("sidecar/SdkSidecarHost.kt"), "        override fun wake(", "\n        }\n")
         val told = wake.indexOf("opener.setNotificationsAllowed(")
         assertTrue(0 <= told && told < wake.indexOf("opener.wake("))
+        // and the hour, for the quiet hours
+        val zone = wake.indexOf("opener.setPhoneTimeZone()")
+        assertTrue(0 <= zone && zone < wake.indexOf("opener.wake("))
     }
 
     @Test

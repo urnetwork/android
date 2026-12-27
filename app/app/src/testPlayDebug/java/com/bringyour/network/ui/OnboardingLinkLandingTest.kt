@@ -29,9 +29,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.bringyour.network.analytics.OnboardingLink
-import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
-import com.bringyour.network.ui.bot.sessions.SHOWN_AGENT
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -266,28 +266,33 @@ class OnboardingLinkLandingTest {
         shows("approvals")
     }
 
-    /** The notice of an agent that is done: its session on Bot's own page, which comes forward from under another. */
+    /** The notice of an agent that is done on another device: its session there, which stays where it shows already. */
     @Test
-    fun anAgentThatIsDoneOpensItsSessionInBot() {
+    fun anAgentThatIsDoneOpensItsSession() {
         compose.setContent {
             nav = rememberNavController()
             NavHost(nav, startDestination = Route.BotHome) {
                 composable<Route.BotHome> { Page("bot") }
-                composable<BotSessionListRoute> { Page("sessions") }
+                composable<BotRemoteSessionRoute> { entry -> entry.toRoute<BotRemoteSessionRoute>().let { Page("${it.harnessId} ${it.agentId} ${it.runId}") } }
             }
         }
         compose.waitForIdle()
-        for (agentId in listOf("agent-1", "agent-2")) {
-            val done = ShellLanding("bot", tap = false, screenIds = listOf(Sdk.SidecarShellScreenAgent), once = true, itemId = agentId)
-            compose.runOnIdle { nav.openShellScreens(done, shellOpen = true) }
-            shows("bot")
-            compose.runOnIdle {
-                assertEquals(agentId, checkNotNull(nav.currentBackStackEntry).savedStateHandle.get<String>(SHOWN_AGENT))
-                // under it is nothing but where Bot began
-                assertNull(nav.previousBackStackEntry)
-                nav.navigate(BotSessionListRoute())
-            }
-            shows("sessions")
+        fun pages() = compose.runOnIdle { nav.currentBackStack.value.size }
+        // one that a list opened, with its names
+        compose.runOnIdle { nav.navigate(BotRemoteSessionRoute("device:1", "agent-1", "run-1", holder = "Studio", label = "Fix the build")) }
+        shows("device:1 agent-1 run-1")
+        val before = pages()
+        val done = ShellLanding(
+            "bot", tap = false, screenIds = listOf(Sdk.SidecarShellScreenSession), once = true, itemId = "agent-1", harnessId = "device:1", runId = "run-1",
+        )
+        compose.runOnIdle { nav.openShellScreens(done, shellOpen = true) }
+        assertEquals(before, pages())
+
+        // the same agent's next run, and another device's: each is a page of its own
+        for ((more, landing) in listOf(done.copy(runId = "run-2"), done.copy(harnessId = "device:2")).withIndex()) {
+            compose.runOnIdle { nav.openShellScreens(landing, shellOpen = true) }
+            shows("${landing.harnessId} agent-1 ${landing.runId}")
+            assertEquals(before + more + 1, pages())
         }
     }
 

@@ -54,6 +54,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Base64
+import java.util.TimeZone
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -474,6 +475,7 @@ class SdkSidecarHost @Inject constructor(
             sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             sidecarSafetyChecker(context)?.let(it::setSafetyClassifierHost)
             it.setLocale(languageTagOf(context.resources.configuration))
+            it.setPhoneTimeZone()
         }
         gate.handShells { shell -> tell { setShell((shell as? SdkSidecarShell)?.controller) } }
         followUserUnlock()
@@ -552,6 +554,7 @@ class SdkSidecarHost @Inject constructor(
                 return SidecarTimer {}
             }
             opener.setNotificationsAllowed(allowed.toSdk())
+            opener.setPhoneTimeZone()
             val sub = opener.wake(classId, version, budgetMillis) { result -> ended(sidecarWakeAnswerOf(result)) }
             follow()
             return SidecarTimer { sub.close() }
@@ -645,7 +648,8 @@ class SdkSidecarHost @Inject constructor(
      * The clock was set, or the phone woke: the sdk's timers stood still as
      * it slept, and what ended meanwhile ends now, an expired forward of the
      * VPN component's among it (the sdk's sidecar_clock_check.go names these
-     * three). For as long as the process, since the VPN runs with no screen.
+     * three). A new zone moves the quiet hours alone. For as long as the
+     * process, since the VPN runs with no screen.
      */
     private fun followClock() {
         val receiver = object : BroadcastReceiver() {
@@ -653,9 +657,12 @@ class SdkSidecarHost @Inject constructor(
                 val intoIdle = intent?.action == PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED &&
                     context.getSystemService(PowerManager::class.java)?.isDeviceIdleMode == true
                 if (!intoIdle) tell { checkClock() }
+                // a journey's end, or summer time that began meanwhile
+                tell { setPhoneTimeZone() }
             }
         }
         val changes = IntentFilter(Intent.ACTION_TIME_CHANGED).apply {
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
         }
@@ -744,6 +751,12 @@ internal class SdkSidecarSession(
     fun close() {
         eventSub?.close()
     }
+}
+
+/** The quiet hours are in the phone's own time, which the sdk can't read here. */
+private fun SidecarAppHost.setPhoneTimeZone() {
+    val zone = TimeZone.getDefault()
+    setTimeZone(zone.id, zone.getOffset(System.currentTimeMillis()) / 1000L)
 }
 
 private fun SidecarNoticesAllowed.toSdk() = SidecarNotificationsAllowed().also {

@@ -184,7 +184,7 @@ import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
-import com.bringyour.network.ui.bot.sessions.SHOWN_AGENT
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
@@ -3667,7 +3667,9 @@ internal fun NavController.openShellScreens(landing: ShellLanding, shellOpen: Bo
         return
     }
     landing.screenIds.forEach { screenId ->
-        openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
+        // an agent that is done on another device: its session there
+        if (screenId == "session") openSession(BotRemoteSessionRoute(landing.harnessId, landing.itemId, landing.runId), landing.once)
+        else openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
     }
 }
 
@@ -3688,13 +3690,14 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
             navigate(Route.Team) { launchSingleTop = true }
             currentBackStackEntry?.savedStateHandle?.set(WANTED_TEAM_PROJECTS, true)
         }
-        // an agent that is done: its session, on the page that Bot begins with
-        "agent" -> {
-            if (!popBackStack(Route.BotHome, inclusive = false)) navigate(Route.BotHome) { launchSingleTop = true }
-            currentBackStackEntry?.savedStateHandle?.set(SHOWN_AGENT, itemId)
-        }
         else -> shellPage(screenId, shellOpen, itemId)?.let { page -> navigate(page) { launchSingleTop = once } }
     }
+}
+
+/** Opens [session] over what shows, unless [once] and it shows already, by whatever name it was opened. */
+private fun NavController.openSession(session: BotRemoteSessionRoute, once: Boolean) {
+    val shown = currentBackStackEntry?.takeIf { it.destination.hasRoute<BotRemoteSessionRoute>() }?.toRoute<BotRemoteSessionRoute>()
+    if (!once || shown?.copy(holder = "", label = "") != session) navigate(session)
 }
 
 /** The page behind a SidecarShellScreen id; null for one that is no page of its own or not in this app. */
