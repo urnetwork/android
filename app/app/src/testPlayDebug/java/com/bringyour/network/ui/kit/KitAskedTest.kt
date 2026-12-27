@@ -429,7 +429,7 @@ class KitAskedTest : ScreenshotTest() {
 
     @Test
     fun aShortPageIsAcceptedAtOnce() {
-        companies = listOf("Parallel")
+        companies = listOf("Northwind")
         tiers()
         more.assertDoesNotExist()
         goOn.assertIsEnabled()

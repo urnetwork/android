@@ -142,7 +142,13 @@ internal data class BotThreadSearch(
     val providerName: String = "",
     // a Sdk.SidecarModelTier* value
     val tierId: String = "",
+    // the companies that it was sent on from, which may have read it too
+    val passedOver: List<BotThreadSearchPassed> = emptyList(),
 )
+
+/** A company that a search went on from. [reasonId] is a Sdk.SidecarThreadSearchPassed*. */
+@Immutable
+internal data class BotThreadSearchPassed(val providerName: String, val reasonId: String)
 
 /** [url] is an https link that opens when the person asks, or "". */
 @Immutable
@@ -356,14 +362,14 @@ private fun botThreadRow(row: SidecarThreadRow) = BotThreadRow(
     continues = row.continues,
     writing = row.writing,
     person = row.person,
+    guest = row.isGuest,
+    guestName = row.guestName,
     untrusted = row.untrusted,
     gone = row.gone,
     part = botThreadPart(row),
 )
 
 private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
-    guest = row.isGuest,
-    guestName = row.guestName,
     row.tool?.let { tool ->
         return BotThreadTool(
             name = tool.name,
@@ -384,6 +390,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
                 BotThreadSearch(
                     sdkValues(results.len(), results::get) { BotThreadSearchResult(it.title, it.url, it.site, it.excerpt) },
                     search.nanoUsd, search.disclosureId, search.providerName, search.tierId,
+                    sdkValues(search.passedOver.len(), search.passedOver::get) { BotThreadSearchPassed(it.providerName, it.reasonId) },
                 )
             },
             parkedOutcome = tool.parkedOutcome,

@@ -36,6 +36,7 @@ private val settingLabels = mapOf(
     Sdk.SidecarSettingModelsMcpMail to R.string.settings_confirm_name_mcp_mail,
     Sdk.SidecarSettingModelsSignInMail to R.string.settings_confirm_name_sign_in_mail,
     Sdk.SidecarSettingCacheLonger to R.string.models_cache_longer,
+    Sdk.SidecarSettingModelsSearchEngine to R.string.models_search_engine,
     Sdk.SidecarSettingDeadlines to R.string.settings_confirm_name_deadlines,
     Sdk.SidecarSettingDisclosures to R.string.settings_confirm_name_disclosures,
     Sdk.SidecarSettingIndexerGrant to R.string.settings_confirm_name_indexer,

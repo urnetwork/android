@@ -20,6 +20,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
@@ -39,6 +40,7 @@ import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
@@ -169,6 +171,9 @@ private fun ModelSettingsList(
             ui.cache?.let { cache ->
                 block("cache") { ModelCache(cache, ui.canChange, actions, locale) }
             }
+            ui.search?.let { search ->
+                group("search") { ModelSearchEngine(search, ui.canChange, actions, locale) }
+            }
             group("more") {
                 if (openTuning != null) KitRow(stringResource(R.string.tuning_title), end = KitEnd.Go(), onClick = openTuning)
                 if (openPlans != null) KitRow(stringResource(R.string.account_plans), end = KitEnd.Go(), onClick = openPlans)
@@ -283,6 +288,64 @@ private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSett
                 }
             }
         }
+    }
+}
+
+/** Who web searches go to: its row, and the sheet with what each choice means. */
+@Composable
+private fun ModelSearchEngine(search: ModelSearchEnginesUi, enabled: Boolean, actions: ModelSettingsActions, locale: Locale) {
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val title = stringResource(R.string.models_search_engine)
+    KitRow(title, enabled = enabled, end = KitEnd.Go(searchEngineName(search.chosen, search.rows)), onClick = { choosing = true })
+    if (!choosing) return
+    KitSheet(title = title, onDismiss = { choosing = false }) {
+        ModelSearchEngineChoice(search, enabled, locale) { engine ->
+            choosing = false
+            if (engine != search.chosen) actions.setSearchEngine(engine)
+        }
+    }
+}
+
+/** The choices, each with whom a search then goes to. One that can't be chosen says why, in its place. */
+@Composable
+internal fun ModelSearchEngineChoice(search: ModelSearchEnginesUi, enabled: Boolean, locale: Locale, onChoose: (engine: String) -> Unit) = KitGroup {
+    search.rows.forEach { row ->
+        KitRow(
+            title = kitFacts(
+                searchEngineName(row.id, search.rows),
+                searchPrice(row.usdPerSearch, locale)?.let { stringResource(R.string.models_search_engine_price, it) },
+            ).orEmpty(),
+            supporting = searchEngineNote(row, search),
+            supportingLines = KIT_WHOLE,
+            enabled = enabled && row.stateId.isEmpty(),
+            end = KitEnd.Choice(row.id == search.chosen),
+            selected = row.id == search.chosen,
+            onClick = { onChoose(row.id) },
+        )
+    }
+}
+
+@Composable
+private fun searchEngineName(id: String, rows: List<ModelSearchEngineUi>): String =
+    if (id == Sdk.SidecarModelSearchEngineAuto) stringResource(R.string.models_search_engine_auto) else pageName(rows.firstOrNull { it.id == id }?.name.orEmpty().ifEmpty { id })
+
+/** Whom a search goes to with this choice: with Automatic the second of two may read it as well as the first. */
+@Composable
+private fun searchEngineNote(row: ModelSearchEngineUi, search: ModelSearchEnginesUi): String? {
+    val name = pageName(row.name.ifEmpty { row.id })
+    if (row.id == Sdk.SidecarModelSearchEngineAuto) {
+        val asked = search.asked.map { pageName(it.name) }
+        return when (asked.size) {
+            0 -> null
+            1 -> stringResource(R.string.models_search_engine_one_note, asked[0])
+            else -> stringResource(R.string.models_search_engine_auto_note, asked[0], asked[1])
+        }
+    }
+    return when (row.stateId) {
+        "" -> stringResource(R.string.models_search_engine_one_note, name)
+        Sdk.SidecarModelSearchEngineTeamOff -> stringResource(R.string.models_search_engine_team_off, name)
+        // any other reason of a later version: it can't be chosen now
+        else -> stringResource(R.string.models_search_engine_not_offered, name)
     }
 }
 
