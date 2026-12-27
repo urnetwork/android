@@ -52,7 +52,7 @@ class BridgeEnclaveInternetTest {
             KitColumn {
                 enclave(
                     "Enclave", BridgeEnclaveUi("e1", version = 7, stateId = Sdk.SidecarBridgeEnclaveRunning, internet = internet),
-                    onStop = {}, onDelete = {}, onSupport = {}, onInternet = { asked += "open" },
+                    onStop = {}, onDelete = {}, onSupport = {}, onInternet = { asked += "open" }, onProviderKeys = {},
                 )
             }
             BridgeInternetConfirm(internet, onConfirm = { asked += "yes" }, onCancel = { asked += "no" })

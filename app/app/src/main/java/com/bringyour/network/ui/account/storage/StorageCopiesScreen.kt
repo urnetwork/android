@@ -56,6 +56,9 @@ internal interface StorageCopiesActions {
     fun askTakeOver(key: String) = Unit
     fun confirmTakeOver(questionVersion: Long) = Unit
     fun cancelTakeOver() = Unit
+
+    /** Takes the lost device out of the network. The device's unlock comes, and no question of the page's. */
+    fun removeLost() = Unit
     fun dismissNotice() = Unit
 }
 
@@ -88,6 +91,10 @@ internal fun StorageCopiesScreen(onBack: () -> Unit, viewModel: StorageCopiesVie
 
             override fun cancelTakeOver() {
                 page.controller?.cancelTakeOver()
+            }
+
+            override fun removeLost() {
+                page.controller?.removeLost()
             }
 
             override fun dismissNotice() {
@@ -128,7 +135,20 @@ internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, ac
                     }
                 }
                 head.forEach { note(it) }
-                if (ui.takeOverId == Sdk.SidecarStorageTakeOverRunning || ui.takeOverId == Sdk.SidecarStorageTakeOverWaits) {
+                if (ui.takeOverId == Sdk.SidecarStorageTakeOverWaits) {
+                    block("lost") {
+                        val old = pageName(ui.takeOverOldName)
+                        KitNote(stringResource(R.string.storage_copy_lost_stays, old))
+                        KitButton(
+                            KitAction(stringResource(R.string.storage_copy_lost_remove, old), danger = true, enabled = ui.actId.isEmpty(), onClick = actions::removeLost),
+                            KitWeight.Primary,
+                            Modifier.padding(top = KitSpace.s),
+                            fill = true,
+                            busy = ui.actId == Sdk.SidecarStorageCopyActionRemoveLost,
+                        )
+                    }
+                }
+                if (ui.takeOverId == Sdk.SidecarStorageTakeOverRunning) {
                     block("take-over") {
                         StorageBringingLines(ui.takingOver, stringResource(R.string.storage_copy_taking_over, pageName(ui.takeOverName)), ui.takeOverName)
                     }
@@ -228,7 +248,11 @@ private fun copiesHead(ui: StorageCopiesUi): List<String> {
             0 < ui.awaySinceMillis -> stringResource(R.string.storage_copy_away, holder, copyMoment(ui.awaySinceMillis))
             else -> null
         },
-        if (ui.takeOverId == Sdk.SidecarStorageTakeOverDone) stringResource(R.string.storage_copy_took_over, pageName(ui.takeOverName)) else null,
+        when (ui.takeOverId) {
+            // it is there in both: with the first the lost device is still in the network
+            Sdk.SidecarStorageTakeOverWaits, Sdk.SidecarStorageTakeOverDone -> stringResource(R.string.storage_copy_took_over, pageName(ui.takeOverName))
+            else -> null
+        },
     )
 }
 

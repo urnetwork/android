@@ -92,6 +92,8 @@ internal data class StoragePart(
     val diskFreeByteCount: Long = 0,
     // the caps to choose from, smallest first and none before them (ST4)
     val capChoices: List<Long> = emptyList(),
+    // a cache's own size can be had back, which is Sdk.SidecarStorageCapUsual
+    val hasUsualCap: Boolean = false,
 )
 
 @Immutable
@@ -130,7 +132,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
                 val choices = part.capChoices
                 StoragePart(
                     part.id, part.usedByteCount, part.capByteCount, part.diskByteCount, part.diskFreeByteCount,
-                    sdkValues(choices.len(), choices::get) { it },
+                    sdkValues(choices.len(), choices::get) { it }, part.hasUsualCap,
                 )
             },
             sync = snapshot.sync?.let { StorageSync(it.stateId, it.holderName, it.queuedCount, it.waitsId) },

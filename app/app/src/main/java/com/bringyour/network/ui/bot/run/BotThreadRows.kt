@@ -692,7 +692,9 @@ private fun lineWords(line: BotThreadLine): String? = when (line.what) {
     Sdk.SidecarThreadLineWaited -> waitedWords(line.waitCause, waitWords(line.first))
     Sdk.SidecarThreadLineFailed -> stringResource(R.string.bot_run_run_failed)
     Sdk.SidecarThreadLineRetrying -> stringResource(R.string.bot_run_retrying, line.first, line.second)
-    Sdk.SidecarThreadLineSpawned -> stringResource(R.string.bot_run_spawned, line.text)
+    Sdk.SidecarThreadLineSpawned ->
+        // the device or cloud computer it runs on, where that isn't this one
+        if (line.detail.isEmpty()) stringResource(R.string.bot_run_spawned, line.text) else stringResource(R.string.bot_run_spawned_on, line.text, line.detail)
     Sdk.SidecarThreadLineExited -> stringResource(R.string.bot_run_exited, line.text)
     Sdk.SidecarThreadLinePlanLimit -> stringResource(R.string.plan_limit_title, line.text)
     Sdk.SidecarThreadLineEnded -> stringResource(R.string.bot_run_ended)

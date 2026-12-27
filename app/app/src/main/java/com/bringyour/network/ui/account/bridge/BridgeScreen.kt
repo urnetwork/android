@@ -115,6 +115,11 @@ internal interface BridgeActions {
     fun chooseInternet(enclave: BridgeEnclaveUi, key: String) = Unit
     fun confirmInternet(id: String) = Unit
     fun cancelInternet(id: String) = Unit
+
+    /** On is asked first, off happens at once. */
+    fun setProviderKeys(enclave: BridgeEnclaveUi, on: Boolean) = Unit
+    fun confirmProviderKeys(id: String) = Unit
+    fun cancelProviderKeys(id: String) = Unit
     fun openHarness(row: BridgeHarnessUi) = Unit
 
     /** A message to support, which the person writes and sends. */
@@ -173,6 +178,7 @@ internal fun BridgeScreen(
         BridgeStopEnclave(it, onConfirm = { actions.confirmStop(it.id) }, onCancel = { actions.cancelStop(it.id) })
         BridgeDeleteEnclave(it, onConfirm = { actions.confirmDelete(it.id) }, onCancel = { actions.cancelDelete(it.id) })
         BridgeInternetConfirm(it.internet, onConfirm = { actions.confirmInternet(it.id) }, onCancel = { actions.cancelInternet(it.id) })
+        BridgeProviderKeysConfirm(it.providerKeys, onConfirm = { actions.confirmProviderKeys(it.id) }, onCancel = { actions.cancelProviderKeys(it.id) })
     }
     if (ui != null) BridgeUse(ui.use, actions)
     if (ui != null) BridgeChange(ui, actions)
@@ -321,6 +327,18 @@ private fun bridgeActions(
 
     override fun cancelInternet(id: String) {
         controller?.cancelEnclaveInternet(id)
+    }
+
+    override fun setProviderKeys(enclave: BridgeEnclaveUi, on: Boolean) {
+        controller?.setEnclaveProviderKeys(enclave.id, enclave.version, on)
+    }
+
+    override fun confirmProviderKeys(id: String) {
+        controller?.confirmEnclaveProviderKeys(id)
+    }
+
+    override fun cancelProviderKeys(id: String) {
+        controller?.cancelEnclaveProviderKeys(id)
     }
 
     override fun openHarness(row: BridgeHarnessUi) = onHarness(row)
@@ -549,7 +567,10 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     if (device != null) group("device") { KitFacts(device.details()) }
                     if (updated != null) note(updated, key = "updated")
                     ui.enclave?.let { shown ->
-                        enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }, actions::openSupport, onInternet = { ways = true })
+                        enclave(
+                            enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }, actions::openSupport,
+                            onInternet = { ways = true }, onProviderKeys = { actions.setProviderKeys(shown, it) },
+                        )
                     }
                     harnesses(harnesses, ui.harnesses) { row -> if (row.openId == Sdk.SidecarBridgeOpenSessions) opened = row.key else actions.openHarness(row) }
                     ui.local?.let { local(it, actions) }

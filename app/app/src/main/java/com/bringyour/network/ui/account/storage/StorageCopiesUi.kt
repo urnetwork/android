@@ -22,6 +22,8 @@ internal data class StorageCopiesUi(
     // an Sdk.SidecarStorageTakeOver*, and the device that takes the holder's place
     val takeOverId: String = "",
     val takeOverName: String = "",
+    // the lost device, while the storage is at takeOverName already and it is still in the network
+    val takeOverOldName: String = "",
     val takingOver: StorageBringing = StorageBringing(),
     // the question whether a copy takes the holder's place, null while none is asked
     val question: StorageTakeOverQuestion? = null,
@@ -91,6 +93,7 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             },
             takeOverId = snapshot.takeOverId,
             takeOverName = snapshot.takeOverName,
+            takeOverOldName = snapshot.takeOverOldName,
             takingOver = StorageBringing(snapshot.doneByteCount, snapshot.totalByteCount, snapshot.waitsId),
             question = snapshot.takeOverQuestion?.let { asks ->
                 StorageTakeOverQuestion(

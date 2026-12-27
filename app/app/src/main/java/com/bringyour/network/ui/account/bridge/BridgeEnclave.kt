@@ -102,6 +102,8 @@ internal data class BridgeEnclaveUi(
     val stopCause: String = "",
     // null where nothing is to be said of it
     val internet: BridgeInternetUi? = null,
+    // null where the person has no key, and for an enclave that can use none
+    val providerKeys: BridgeProviderKeysUi? = null,
 )
 
 /** New enclave: what one tap would make, where one tap is enough. */
@@ -135,7 +137,7 @@ internal fun bridgeHarness(row: SidecarBridgeHarness): BridgeHarnessUi = BridgeH
 internal fun bridgeEnclave(enclave: SidecarBridgeEnclave) = BridgeEnclaveUi(
     enclave.id, enclave.version, enclave.stateId, enclave.machine, enclave.sellerName, enclave.tierId, enclave.tierOff, enclave.holderId, enclave.hourNanoUsd,
     enclave.canStop, enclave.stopStepId, enclave.canDelete, enclave.deleteStepId, enclave.deleteLosesWork, enclave.stopCause,
-    enclave.internet?.let(::bridgeInternet),
+    enclave.internet?.let(::bridgeInternet), enclave.providerKeys?.let(::bridgeProviderKeys),
 )
 
 internal fun bridgeNewEnclave(new: SidecarBridgeNewEnclave) = BridgeNewEnclaveUi(
@@ -178,8 +180,8 @@ private fun hourPrice(nanoUsd: Long): String =
 
 /**
  * The enclave on its device's page: how it stands with Stop, its machine, who sells it and what an hour costs, how it
- * reaches the internet, and Delete, which one that failed or was stopped has too. One that a hold on the network's compute stopped says that
- * first, with support: nothing the person does starts it, and why there is a hold nobody is told.
+ * reaches the internet, whether its agents may use the person's provider keys, and Delete, which one that failed or was
+ * stopped has too. One that a hold on the network's compute stopped says that first, with support: nothing the person does starts it, and why there is a hold nobody is told.
  */
 internal fun KitColumnScope.enclave(
     title: String,
@@ -188,6 +190,7 @@ internal fun KitColumnScope.enclave(
     onDelete: () -> Unit,
     onSupport: () -> Unit,
     onInternet: () -> Unit,
+    onProviderKeys: (on: Boolean) -> Unit,
 ) {
     title(title, key = "enclave-title")
     if (enclave.stopCause == Sdk.SidecarBridgeStopHold) {
@@ -222,6 +225,7 @@ internal fun KitColumnScope.enclave(
             ),
         )
         enclave.internet?.let { BridgeInternetRow(it, onInternet) }
+        enclave.providerKeys?.let { BridgeProviderKeysRow(it, onProviderKeys) }
         val deleting = enclave.deleteStepId == Sdk.SidecarBridgeStepWorking
         val failed = enclave.deleteStepId == Sdk.SidecarBridgeStepFailed
         if (enclave.canDelete || deleting || failed) {

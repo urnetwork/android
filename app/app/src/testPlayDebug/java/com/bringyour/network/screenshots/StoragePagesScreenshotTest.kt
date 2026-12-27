@@ -166,6 +166,12 @@ class StoragePagesScreenshotTest : ScreenshotTest() {
         Copies(copies.copy(holderRemoved = true, takeOverId = Sdk.SidecarStorageTakeOverRunning, takeOverName = "desk", takingOver = StorageBringing(GB, 3 * GB)))
     }
 
+    /** The storage is at the copy, and the lost device still has access to the network. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun aLostDeviceStays() = draw("storage-copies-lost-stays-compact") {
+        Copies(copies.copy(holderRemoved = false, takeOverId = Sdk.SidecarStorageTakeOverWaits, takeOverName = "desk", takeOverOldName = "nas"))
+    }
+
     private val joinActions = object : StorageJoinActions {}
 
     @Composable

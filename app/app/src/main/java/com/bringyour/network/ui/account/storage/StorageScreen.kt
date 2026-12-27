@@ -540,7 +540,7 @@ private fun BackupRow(backup: StorageBackup, busy: Boolean, onChange: (Boolean) 
 private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions, onClose: () -> Unit) {
     // the choice is of the cap it was made over
     var chosen by rememberSaveable(part.id, part.capByteCount) { mutableLongStateOf(part.capByteCount) }
-    val choices = part.capChoices
+    val choices = if (part.hasUsualCap) listOf(Sdk.SidecarStorageCapUsual) + part.capChoices else part.capChoices
     val store = part.id == Sdk.SidecarStoragePartStore
     val used = stringResource(R.string.storage_used_now, storageSize(part.usedByteCount))
     val effect = when (remember(actions, chosen, part) { actions.capEffect(chosen) }) {
@@ -565,7 +565,11 @@ private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions,
             group("sizes") {
                 choices.forEach { byteCount ->
                     KitRow(
-                        title = if (byteCount == 0L) stringResource(R.string.storage_cap_none) else storageSize(byteCount),
+                        title = when (byteCount) {
+                            Sdk.SidecarStorageCapUsual -> stringResource(R.string.storage_cache_default)
+                            0L -> stringResource(R.string.storage_cap_none)
+                            else -> storageSize(byteCount)
+                        },
                         end = KitEnd.Choice(byteCount == chosen),
                         enabled = !saving,
                         onClick = { chosen = byteCount },

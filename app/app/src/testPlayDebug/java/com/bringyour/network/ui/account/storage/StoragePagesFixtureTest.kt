@@ -274,6 +274,7 @@ class StoragePagesFixtureTest {
         override fun askTakeOver(key: String) = say("ask take over $key")
         override fun confirmTakeOver(questionVersion: Long) = say("take over $questionVersion")
         override fun cancelTakeOver() = say("cancel take over")
+        override fun removeLost() = say("remove lost")
     }
 
     private val copies = StorageCopiesUi(
@@ -337,6 +338,20 @@ class StoragePagesFixtureTest {
         button(R.string.storage_copy_take_over).performClick()
         button(R.string.cancel).performClick()
         assertAsked("take over 5", "cancel take over")
+    }
+
+    /** The storage is at the copy already: that is said, and the lost device can be taken out of the network. */
+    @Test
+    fun aLostDeviceIsRemovedFromHere() {
+        var ui by mutableStateOf(copies.copy(takeOverId = Sdk.SidecarStorageTakeOverWaits, takeOverName = "desk", takeOverOldName = "nas"))
+        draw { StorageCopiesFrame(ui, SidecarHostState.Online, copiesActions) {} }
+        has(words(R.string.storage_copy_took_over, "desk"))
+        has(words(R.string.storage_copy_lost_stays, "nas"))
+        compose.onNode(hasText(words(R.string.storage_copy_lost_remove, "nas")) and hasClickAction()).performClick()
+        assertAsked("remove lost")
+        compose.runOnIdle { ui = ui.copy(takeOverId = Sdk.SidecarStorageTakeOverDone, takeOverOldName = "") }
+        has(words(R.string.storage_copy_took_over, "desk"))
+        hasNot(words(R.string.storage_copy_lost_stays, "nas"))
     }
 
     /** Of when a copy is, is all that is said of it. */
