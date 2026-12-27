@@ -5030,6 +5030,7 @@
     <string name="site_save_your_seedphrase">Sichere deine Seedphrase</string>
     <string name="site_sub_cancel">Abo kündigen</string>
     <string name="site_sub_ends_on">Endet am %1$s</string>
+    <string name="site_sub_past_due_title">Deine Zahlung ist fehlgeschlagen</string>
     <string name="site_sub_renews_on">Verlängert sich am %1$s</string>
     <string name="skills_an_hour">%1$s pro Stunde</string>
     <string name="skills_before">vorher %1$s</string>

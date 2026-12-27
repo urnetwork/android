@@ -5030,6 +5030,7 @@
     <string name="site_save_your_seedphrase">Сохраните сид-фразу</string>
     <string name="site_sub_cancel">Отменить подписку</string>
     <string name="site_sub_ends_on">Заканчивается %1$s</string>
+    <string name="site_sub_past_due_title">Платёж не прошёл</string>
     <string name="site_sub_renews_on">Продление %1$s</string>
     <string name="skills_an_hour">%1$s в час</string>
     <string name="skills_before">было %1$s</string>

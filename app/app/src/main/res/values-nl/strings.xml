@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">Bewaar je seedphrase</string>
     <string name="site_sub_cancel">Abonnement opzeggen</string>
     <string name="site_sub_ends_on">Eindigt op %1$s</string>
+    <string name="site_sub_past_due_title">Je betaling is niet gelukt</string>
     <string name="site_sub_renews_on">Wordt verlengd op %1$s</string>
     <string name="skills_an_hour">%1$s per uur</string>
     <string name="skills_before">was %1$s</string>

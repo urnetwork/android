@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">Salve sua frase-semente</string>
     <string name="site_sub_cancel">Cancelar assinatura</string>
     <string name="site_sub_ends_on">Termina em %1$s</string>
+    <string name="site_sub_past_due_title">Seu pagamento não foi concluído</string>
     <string name="site_sub_renews_on">Renova em %1$s</string>
     <string name="skills_an_hour">%1$s por hora</string>
     <string name="skills_before">antes %1$s</string>

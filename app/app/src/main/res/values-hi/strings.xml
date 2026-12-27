@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">अपना सीडफ़्रेज़ सहेजें</string>
     <string name="site_sub_cancel">सदस्यता रद्द करें</string>
     <string name="site_sub_ends_on">%1$s को समाप्त होगा</string>
+    <string name="site_sub_past_due_title">आपका भुगतान पूरा नहीं हो सका</string>
     <string name="site_sub_renews_on">%1$s को नवीनीकृत होगा</string>
     <string name="skills_an_hour">%1$s प्रति घंटा</string>
     <string name="skills_before">पहले %1$s</string>

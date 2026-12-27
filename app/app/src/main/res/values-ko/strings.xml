@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">시드 문구를 저장하세요</string>
     <string name="site_sub_cancel">구독 해지</string>
     <string name="site_sub_ends_on">%1$s에 종료</string>
+    <string name="site_sub_past_due_title">결제가 처리되지 않았습니다</string>
     <string name="site_sub_renews_on">%1$s에 갱신</string>
     <string name="skills_an_hour">시간당 %1$s</string>
     <string name="skills_before">이전 %1$s</string>

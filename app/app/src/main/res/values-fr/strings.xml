@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">Enregistrez votre phrase de récupération</string>
     <string name="site_sub_cancel">Annuler l\'abonnement</string>
     <string name="site_sub_ends_on">Se termine le %1$s</string>
+    <string name="site_sub_past_due_title">Votre paiement n’a pas abouti</string>
     <string name="site_sub_renews_on">Renouvellement le %1$s</string>
     <string name="skills_an_hour">%1$s par heure</string>
     <string name="skills_before">avant : %1$s</string>

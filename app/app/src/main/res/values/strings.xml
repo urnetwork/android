@@ -5102,6 +5102,7 @@
     <string name="site_save_your_seedphrase">Save Your Seedphrase</string>
     <string name="site_sub_cancel">Cancel subscription</string>
     <string name="site_sub_ends_on">Ends on %1$s</string>
+    <string name="site_sub_past_due_title">Your payment didn\'t go through</string>
     <string name="site_sub_renews_on">Renews on %1$s</string>
     <string name="skills_an_hour">%1$s an hour</string>
     <string name="skills_before">was %1$s</string>

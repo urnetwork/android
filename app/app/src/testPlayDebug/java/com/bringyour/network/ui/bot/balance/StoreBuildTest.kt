@@ -33,6 +33,7 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.upgrade.ProOutOfDataActions
+import com.bringyour.network.ui.upgrade.SubscriptionStateText
 import com.bringyour.network.ui.upgrade.WhereDataCodesAreSold
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import com.bringyour.sdk.Sdk
@@ -102,6 +103,15 @@ class StoreBuildTest {
         assertEquals(listOf("google_play"), called)
         val card = OtherPlan("Compute Mini", elsewhere, Sdk.SidecarComputeRenewalStopping, 25)
         assertEquals(R.string.compute_takes_over_ended, takesOverWords(card))
+    }
+
+    /** After a failed payment the notice says what happened, and asks for nothing. */
+    @Test
+    fun aFailedPaymentIsSaidWithoutAWayToPay() {
+        for (key in listOf(Sdk.PaymentFailedMessageFirstCharge, Sdk.PaymentFailedMessageRenewal, "")) {
+            assertEquals(R.string.site_sub_past_due_title, SubscriptionStateText.paymentFailedMessage(key))
+        }
+        assertEquals("Your payment didn't go through", words(R.string.site_sub_past_due_title))
     }
 
     /** Owner decision 1538: a data code is redeemed here, and nothing says where one is sold. */

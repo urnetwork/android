@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">Lưu seedphrase của bạn</string>
     <string name="site_sub_cancel">Hủy đăng ký</string>
     <string name="site_sub_ends_on">Kết thúc vào %1$s</string>
+    <string name="site_sub_past_due_title">Thanh toán của bạn không thành công</string>
     <string name="site_sub_renews_on">Gia hạn vào %1$s</string>
     <string name="skills_an_hour">%1$s mỗi giờ</string>
     <string name="skills_before">trước đây %1$s</string>

@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">Αποθηκεύστε τη seedphrase σας</string>
     <string name="site_sub_cancel">Ακύρωση συνδρομής</string>
     <string name="site_sub_ends_on">Λήγει στις %1$s</string>
+    <string name="site_sub_past_due_title">Η πληρωμή σας δεν ολοκληρώθηκε</string>
     <string name="site_sub_renews_on">Ανανεώνεται στις %1$s</string>
     <string name="skills_an_hour">%1$s ανά ώρα</string>
     <string name="skills_before">ήταν %1$s</string>

@@ -5015,6 +5015,7 @@
     <string name="site_save_your_seedphrase">シードフレーズを保存</string>
     <string name="site_sub_cancel">サブスクリプションを解約</string>
     <string name="site_sub_ends_on">%1$sに終了</string>
+    <string name="site_sub_past_due_title">お支払いが完了しませんでした</string>
     <string name="site_sub_renews_on">%1$sに更新</string>
     <string name="skills_an_hour">1 時間あたり %1$s</string>
     <string name="skills_before">変更前 %1$s</string>
