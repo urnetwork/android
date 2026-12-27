@@ -54,6 +54,7 @@ import com.bringyour.network.ui.settings.connections.ConnectionsFrame
 import com.bringyour.network.ui.settings.connections.ConnectionsUi
 import com.bringyour.network.ui.settings.connections.ReplacePane
 import com.bringyour.network.ui.settings.connections.ReplacesUi
+import com.bringyour.network.ui.settings.devices.DeviceLetIn
 import com.bringyour.network.ui.settings.devices.OtherDevice
 import com.bringyour.network.ui.settings.devices.OtherDevicesActions
 import com.bringyour.network.ui.settings.devices.OtherDevicesFrame
@@ -694,6 +695,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                 OtherDevice("3", "", Sdk.SidecarDeviceRevoked, AT, canRevoke = false),
             ),
         ),
+        thisLetIn = DeviceLetIn(Sdk.SidecarLetInKey, "mara@example.com", "Office phones", "Member", keyStands = true),
     )
 
     private val waiting = WaitingDevicesUi(

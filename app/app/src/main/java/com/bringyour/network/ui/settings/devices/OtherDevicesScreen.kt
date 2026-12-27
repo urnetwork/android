@@ -243,6 +243,8 @@ private fun OtherDeviceList(
     val waitingTitle = stringResource(R.string.waiting_for_approval)
     val waitingError = waitingError(waiting)
     val devicesTitle = stringResource(R.string.other_device_title)
+    val thisDevice = stringResource(R.string.manage_devices_this_device)
+    val thisLetIn = ui?.thisLetIn?.let { deviceLetInLines(it) }.orEmpty()
     val replaces = ui?.replaces
     val replacesTitle = stringResource(R.string.removed_access_title)
     val replacesLine = stringResource(R.string.removed_access_intro)
@@ -278,9 +280,10 @@ private fun OtherDeviceList(
                     title(waitingTitle, key = "waiting-title")
                     rows(waiting.rows, key = { "waiting:" + it.key }) { device -> WaitingRow(device, waiting, actions) }
                     waitingError?.let { note(it, key = "waiting-error") }
-                    // the others have a name of their own only beside these
-                    title(devicesTitle, key = "devices-title")
                 }
+                if (thisLetIn.isNotEmpty()) group("this") { KitRow(thisDevice, supporting = thisLetIn.joinToString("\n")) }
+                // the others have a name of their own only beside these
+                if (waiting.isShown || thisLetIn.isNotEmpty()) title(devicesTitle, key = "devices-title")
                 read(read.shown, words, onRetry = actions::refresh) {}
             },
         ) { device ->

@@ -33,6 +33,8 @@ internal data class OtherDevicesUi(
     val outcomeSetAgain: List<String> = emptyList(),
     // what removed devices could still sign in to; null from an sdk that doesn't tell
     val replaces: ReplacesUi? = null,
+    // what let this phone itself in, null where that isn't known
+    val thisLetIn: DeviceLetIn? = null,
 )
 
 @Immutable
@@ -126,6 +128,7 @@ internal fun otherDevicesController(controller: SidecarOtherDevicesViewControlle
                 outcomeKeptId = snapshot.outcomeKeptId,
                 outcomeSetAgain = snapshot.outcomeSetAgain.values(),
                 replaces = snapshot.replacesRead?.let { replacesUi(it, snapshot.replaces) },
+                thisLetIn = snapshot.thisLetIn?.toUi(),
             )
         }
     }

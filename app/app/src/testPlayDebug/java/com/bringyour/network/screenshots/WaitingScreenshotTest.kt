@@ -40,6 +40,14 @@ class WaitingScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anAdmin() = draw("waiting-admin-compact", waits.copy(byId = Sdk.SidecarWaitingByAdmin, urCommand = "", canEnterCode = false))
 
+    // its auth key was used up or ended, so it waits like any other
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun itsKeyWasRefused() = draw(
+        "waiting-key-refused-compact",
+        waits.copy(byId = Sdk.SidecarWaitingByAdmin, urCommand = "", canEnterCode = false, keyRefused = true),
+    )
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theCode() = draw(
