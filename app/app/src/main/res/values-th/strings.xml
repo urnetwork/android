@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">เครื่อง</string>
     <string name="compute_launch_name">ชื่อเอนเคลฟ</string>
     <string name="compute_launch_name_needed">ตั้งชื่อเอนเคลฟก่อน</string>
-    <string name="compute_launch_no_room">การตั้งค่าและไฟล์ของเครือข่ายนี้อยู่ในอุปกรณ์ของคุณเอง คุณจึงเช่าเอนเคลฟที่นี่ไม่ได้ แต่ใช้เอนเคลฟในคลาวด์ของคุณเองได้</string>
+    <string name="compute_launch_no_room">การตั้งค่าและไฟล์ของเครือข่ายนี้อยู่ในอุปกรณ์ของคุณเอง คุณจึงเช่าเอนเคลฟที่นี่ไม่ได้</string>
     <string name="compute_launch_no_sellers">ตอนนี้ไม่มีผู้ขายรายใดเสนอเครื่องนี้</string>
     <string name="compute_launch_price">ราคา</string>
     <string name="compute_launch_read_first">อ่านข้อความด้านบนก่อน</string>

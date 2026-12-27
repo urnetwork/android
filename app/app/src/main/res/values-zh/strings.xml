@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">机器</string>
     <string name="compute_launch_name">飞地名称</string>
     <string name="compute_launch_name_needed">请先为飞地命名。</string>
-    <string name="compute_launch_no_room">此网络的设置和文件在你自己的设备上。因此你无法在这里租用飞地，但可以使用你自己云中的飞地。</string>
+    <string name="compute_launch_no_room">此网络的设置和文件在你自己的设备上。因此你无法在这里租用飞地。</string>
     <string name="compute_launch_no_sellers">目前没有卖家提供这种机器。</string>
     <string name="compute_launch_price">价格</string>
     <string name="compute_launch_read_first">请先阅读上面的内容。</string>
@@ -5074,6 +5074,18 @@
     <string name="site_app_email">电子邮箱</string>
     <string name="site_app_phone">电话</string>
     <string name="site_app_providers">提供者</string>
+    <string name="site_compute_paygo_bill">计费阈值（美元）</string>
+    <string name="site_compute_paygo_blocks">计费阈值和每月上限须为 %1$s 的整数倍。</string>
+    <string name="site_compute_paygo_cap">每月上限（美元）</string>
+    <string name="site_compute_paygo_closed">目前无法新增自动充值。</string>
+    <string name="site_compute_paygo_failed">账单尚未支付，自动充值已暂停。</string>
+    <string name="site_compute_paygo_first">在首张账单支付前，计费阈值不得超过 %1$s。</string>
+    <string name="site_compute_paygo_owed">关闭后将停止新充值，已充值的额度仍须付款。</string>
+    <string name="site_compute_paygo_role">只有所有者或账单管理员可以更改这些设置。</string>
+    <string name="site_compute_paygo_rule">余额低于设定值时，我们将充值 %1$s 的算力额度。Stripe 会在达到计费阈值或月末时收取费用。</string>
+    <string name="site_compute_paygo_setup">在 Stripe 中设置</string>
+    <string name="site_compute_paygo_stop">关闭自动充值</string>
+    <string name="site_compute_paygo_threshold">低于此余额时充值（美元）</string>
     <string name="site_manage">管理</string>
     <string name="site_payment_error_already_subscribed">您已拥有 Pro，因此未扣款。请在您的账户中管理订阅。</string>
     <string name="site_payment_error_network">无法连接。请检查您的网络连接后重试。</string>

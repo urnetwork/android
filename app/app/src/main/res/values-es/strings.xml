@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
-    <string name="compute_launch_no_room">Los ajustes y los archivos de esta red están en tus propios dispositivos. Por eso no puedes alquilar un enclave aquí, pero puedes usar uno en tu propia nube.</string>
+    <string name="compute_launch_no_room">Los ajustes y los archivos de esta red están en tus propios dispositivos. Por eso no puedes alquilar un enclave aquí.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>
@@ -5074,6 +5074,18 @@
     <string name="site_app_email">Correo electrónico</string>
     <string name="site_app_phone">Teléfono</string>
     <string name="site_app_providers">Proveedores</string>
+    <string name="site_compute_paygo_bill">Umbral de facturación (USD)</string>
+    <string name="site_compute_paygo_blocks">Usa múltiplos de %1$s para el umbral de facturación y el límite mensual.</string>
+    <string name="site_compute_paygo_cap">Límite mensual (USD)</string>
+    <string name="site_compute_paygo_closed">Las nuevas recargas automáticas no están disponibles.</string>
+    <string name="site_compute_paygo_failed">Una factura pendiente ha pausado el crédito automático.</string>
+    <string name="site_compute_paygo_first">Hasta que se pague la primera factura, el umbral de facturación no puede superar %1$s.</string>
+    <string name="site_compute_paygo_owed">Al desactivarlo se detienen las recargas nuevas. Los créditos ya añadidos se siguen cobrando.</string>
+    <string name="site_compute_paygo_role">Solo el propietario o un administrador de facturación pueden cambiar estos ajustes.</string>
+    <string name="site_compute_paygo_rule">Si el saldo baja del límite, añadimos %1$s en crédito de cómputo. Stripe factura estos créditos al alcanzar el umbral de facturación o al final del mes.</string>
+    <string name="site_compute_paygo_setup">Configurar en Stripe</string>
+    <string name="site_compute_paygo_stop">Desactivar el crédito automático</string>
+    <string name="site_compute_paygo_threshold">Añadir crédito por debajo de (USD)</string>
     <string name="site_manage">Gestionar</string>
     <string name="site_payment_error_already_subscribed">Ya tienes Pro, así que no se te cobró nada. Gestiona tu suscripción desde tu cuenta.</string>
     <string name="site_payment_error_network">No se pudo conectar. Comprueba tu conexión a internet e inténtalo de nuevo.</string>

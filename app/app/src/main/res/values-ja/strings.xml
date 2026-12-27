@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">マシン</string>
     <string name="compute_launch_name">エンクレーブ名</string>
     <string name="compute_launch_name_needed">先にエンクレーブに名前を付けてください。</string>
-    <string name="compute_launch_no_room">このネットワークの設定とファイルは、あなた自身のデバイスにあります。そのため、ここではエンクレーブを借りられませんが、自分のクラウドのエンクレーブは使えます。</string>
+    <string name="compute_launch_no_room">このネットワークの設定とファイルは、あなた自身のデバイスにあります。そのため、ここではエンクレーブを借りられません。</string>
     <string name="compute_launch_no_sellers">現在このマシンを提供している販売者はいません。</string>
     <string name="compute_launch_price">価格</string>
     <string name="compute_launch_read_first">先に上の文章をお読みください。</string>
