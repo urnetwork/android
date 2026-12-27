@@ -239,6 +239,8 @@ class ComputeScreenshotTest : ScreenshotTest() {
             "e", "2026-12-14", Sdk.SidecarComputeCreditPromotion, Sdk.SidecarComputeCreditOpen, 200 * CENT, leftNanoUsd = 200 * CENT,
             expireMillis = 1_831_464_000_000,
         ),
+        // no credit: all of it is valid longer
+        CreditUi("x", "2026-12-05", Sdk.SidecarComputeCreditExtended, state = "", nanoUsd = 0, extendedDays = 3),
         CreditUi("d", "2026-11-30", Sdk.SidecarComputeCreditPaygo, Sdk.SidecarComputeCreditUsed, 500 * CENT),
         CreditUi("c", "2026-11-14", Sdk.SidecarComputeCreditPromotion, Sdk.SidecarComputeCreditExpired, 500 * CENT, expiredNanoUsd = 200 * CENT),
         CreditUi("b", "2026-11-02", Sdk.SidecarComputeCreditBought, Sdk.SidecarComputeCreditRefunded, 2_000 * CENT, leftNanoUsd = 300 * CENT, refundedNanoUsd = 500 * CENT),

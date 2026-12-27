@@ -2625,6 +2625,7 @@
     <string name="compute_plan_test_build">This test build can’t sell plans.</string>
     <string name="compute_plan_yours">Your plan</string>
     <string name="compute_plan_yours_already">You already have this plan.</string>
+    <string name="compute_plans_closed">Not available yet</string>
     <string name="compute_plans_failed">The plans couldn’t be read.</string>
     <string name="compute_plans_include">Each includes Pro and your mail enclave all month.</string>
     <string name="compute_plans_title">Compute plans</string>
@@ -7666,6 +7667,10 @@
     <plurals name="compute_at_risk_enclaves">
         <item quantity="one">%1$d enclave would stop if the balance runs out</item>
         <item quantity="other">%1$d enclaves would stop if the balance runs out</item>
+    </plurals>
+    <plurals name="compute_credit_extended">
+        <item quantity="one">Extended by %1$d day while compute was unavailable</item>
+        <item quantity="other">Extended by %1$d days while compute was unavailable</item>
     </plurals>
     <plurals name="compute_inference_models">
         <item quantity="one">Local models free · %1$d remote model</item>

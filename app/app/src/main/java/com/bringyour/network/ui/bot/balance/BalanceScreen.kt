@@ -41,6 +41,7 @@ import com.bringyour.network.ui.components.LocalComputeBar
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.computeBarSpoken
 import com.bringyour.network.ui.components.computeStorageAmount
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
@@ -662,11 +663,18 @@ private fun BalanceCredits(ui: BalanceUi, actions: BalanceActions, host: Sidecar
 
 @Composable
 private fun CreditLine(credit: CreditUi, locale: Locale) {
+    if (credit.kind == Sdk.SidecarComputeCreditExtended) {
+        // no money was added, so none is named
+        KitRow(title = pluralStringResource(R.plurals.compute_credit_extended, credit.extendedDays, credit.extendedDays), titleLines = KIT_WHOLE)
+        return
+    }
+    val kind = creditKindWords(credit.kind)
+    if (kind == 0) return
     val left = if (credit.leftNanoUsd == 0L) null else {
         stringResource(R.string.compute_credit_left, kitMoney(credit.leftNanoUsd, KitMoney.Balance, locale))
     }
     KitRow(
-        title = stringResource(creditKindWords(credit.kind)),
+        title = stringResource(kind),
         supporting = kitFacts(
             when (credit.state) {
                 Sdk.SidecarComputeCreditUsed -> stringResource(R.string.compute_credit_used)
@@ -687,12 +695,14 @@ private fun CreditLine(credit: CreditUi, locale: Locale) {
     )
 }
 
+/** What was added, 0 for a kind that this build doesn't know: it is never said to be bought. */
 internal fun creditKindWords(kind: String): Int = when (kind) {
+    Sdk.SidecarComputeCreditBought -> R.string.compute_credit_bought
     Sdk.SidecarComputeCreditPlan -> R.string.compute_credit_plan
     Sdk.SidecarComputeCreditPromotion -> R.string.compute_credit_promotion
     Sdk.SidecarComputeCreditAdjustment -> R.string.compute_credit_adjustment
     Sdk.SidecarComputeCreditPaygo -> R.string.compute_tier_paygo
-    else -> R.string.compute_credit_bought
+    else -> 0
 }
 
 /** The words for the account's state, 0 for one that needs none. */
