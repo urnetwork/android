@@ -16,6 +16,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -63,6 +64,8 @@ class IndexerNoticeTest {
     private fun words(@StringRes id: Int, vararg values: Any) = application.getString(id, *values)
 
     private fun button(name: String) = compose.onNode(hasText(name) and hasClickAction())
+
+    private fun openMenu() = compose.onNodeWithContentDescription("mail").performClick()
 
     private fun has(name: String) = assertNotEquals(name, 0, compose.onAllNodesWithText(name, substring = true).fetchSemanticsNodes().size)
 
@@ -184,14 +187,49 @@ class IndexerNoticeTest {
         assertEquals(false, savedMail(Sdk.SidecarMailSavedNotShared))
     }
 
+    /** What was shared is taken back also while nobody can say who reads it there. */
+    @Test
+    fun endingItNeedsNoNotice() {
+        page = page.copy(savedMail = true, canShareMail = false, canChange = true)
+        page()
+        compose.onNode(isToggleable()).assertIsEnabled().performClick()
+        showPage(page.copy(savedMail = false))
+        compose.onNode(isToggleable()).assertIsNotEnabled()
+        assertAsked("mailbox false")
+    }
+
+    /** With no notice there is no switch, and the machine's own menu has both, each by its own right. */
+    @Test
+    fun withoutANoticeTheMachinesMenuHasIt() {
+        page = page.copy(notice = null, canChange = true, machines = listOf(IndexerMachine("e1", "mail", state = "running")))
+        page()
+        compose.onNode(isToggleable()).assertDoesNotExist()
+        openMenu()
+        button(words(R.string.burner_indexer_mail_allow)).assertIsNotEnabled()
+        button(words(R.string.burner_indexer_mail_stop)).assertIsEnabled().performClick()
+        // in a cloud of the network's own nobody else reads it
+        showPage(page.copy(canShareMail = true))
+        openMenu()
+        button(words(R.string.burner_indexer_mail_allow)).assertIsEnabled().performClick()
+        assertAsked("mailbox false", "mailbox true")
+        // the switch says it once it is known, and the menu no longer does
+        showPage(page.copy(notice = notice, savedMail = false))
+        openMenu()
+        compose.onNodeWithText(words(R.string.burner_indexer_delete)).assertExists()
+        compose.onNodeWithText(words(R.string.burner_indexer_mail_stop)).assertDoesNotExist()
+    }
+
     @Test
     fun theQuestionBeforeItReadsTheMailHasTheWarning() {
-        page = page.copy(review = IndexerReview(5, Sdk.SidecarMailIndexerMailbox, on = true, canConfirm = true))
+        page = page.copy(review = IndexerReview(5, Sdk.SidecarMailIndexerMailbox, readers = Sdk.SidecarMailReadersCathedral, on = true, canConfirm = true))
         page()
         // on the page's own card, and in the question
         compose.onAllNodesWithText(words(R.string.burner_indexer_readers_cathedral)).assertCountEquals(2)
-        showPage(page.copy(review = page.review?.copy(on = false)))
+        // the question says it by itself, also where the notice couldn't be read
+        showPage(page.copy(notice = null))
         compose.onAllNodesWithText(words(R.string.burner_indexer_readers_cathedral)).assertCountEquals(1)
+        showPage(page.copy(review = page.review?.copy(on = false)))
+        compose.onAllNodesWithText(words(R.string.burner_indexer_readers_cathedral)).assertCountEquals(0)
     }
 
     @Test

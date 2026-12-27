@@ -113,6 +113,8 @@ internal data class IndexerReview(
     val enclaveId: String = "",
     val name: String = "",
     val provider: String = "",
+    // who can read the mail there, an Sdk.SidecarMailReaders*, "" for nobody that is known of: said over Confirm
+    val readers: String = "",
     val label: String = "",
     val shape: String = "",
     val on: Boolean = false,
@@ -208,6 +210,7 @@ private fun indexerReview(review: SidecarMailIndexerReview) = IndexerReview(
     enclaveId = review.enclaveId,
     name = review.name,
     provider = review.provider,
+    readers = review.readers,
     label = review.label,
     shape = review.shape,
     on = review.on,

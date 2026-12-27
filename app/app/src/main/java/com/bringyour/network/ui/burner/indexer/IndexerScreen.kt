@@ -264,7 +264,8 @@ private fun SavedMailRows(shared: Boolean, ui: IndexerUi, actions: IndexerAction
         title = title,
         supporting = stringResource(if (shared) R.string.burner_indexer_mail_shared else R.string.burner_indexer_mail_allow_line),
         supportingLines = KIT_WHOLE,
-        enabled = ui.canShareMail && !ui.mailboxTask.running,
+        // let in only where it is known who can read it there, and taken back without that
+        enabled = (ui.canShareMail || shared && ui.canChange) && !ui.mailboxTask.running,
         end = if (ui.mailboxTask.running) KitEnd.Busy(title) else KitEnd.Switch(shared, actions::reviewMailbox),
     )
     indexerTaskWords(ui.mailboxTask)?.let { KitRow(title = it) }
@@ -298,6 +299,8 @@ private fun MachineRows(
             KitRow(title = said)
         }
     }
+    // asked for in this menu, where there is no switch that says it
+    if (ui.savedMail == null) indexerTaskWords(ui.mailboxTask)?.let { KitRow(title = it) }
     if (0 < machine.monthNanoUsd) {
         KitRow(title = stringResource(R.string.compute_per_month, kitMoney(machine.monthNanoUsd, KitMoney.Price, locale)))
     }
@@ -332,7 +335,17 @@ private fun MachineRows(
 @Composable
 private fun machineActions(machine: IndexerMachine, ui: IndexerUi, actions: IndexerActions): List<KitAction> {
     val stopped = machine.state in setOf("stopped", "stopping", "failed")
-    return listOfNotNull(
+    // the page's switch has both, unless nobody could say whether the mail is shared. It is let
+    // in only where it is known who can read it there, and taken back without that
+    val mailbox = if (ui.savedMail != null) {
+        emptyList()
+    } else {
+        listOf(
+            KitAction(stringResource(R.string.burner_indexer_mail_allow), enabled = ui.canShareMail && !ui.mailboxTask.running) { actions.reviewMailbox(true) },
+            KitAction(stringResource(R.string.burner_indexer_mail_stop), enabled = ui.canChange && !ui.mailboxTask.running) { actions.reviewMailbox(false) },
+        )
+    }
+    return mailbox + listOfNotNull(
         if (stopped) {
             null
         } else {
@@ -470,7 +483,8 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
             Triple(R.string.burner_indexer_mail_stop, stringResource(R.string.burner_indexer_mail_stop_line), R.string.burner_indexer_mail_stop)
         }
     }
-    val readers = if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on) ui.notice?.readers.orEmpty() else ""
+    // by the review itself: the notice may be missing
+    val readers = if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on) review.readers else ""
     val danger = review.kind == Sdk.SidecarMailIndexerStop || review.kind == Sdk.SidecarMailIndexerDelete
     KitConfirm(
         title = stringResource(title),
