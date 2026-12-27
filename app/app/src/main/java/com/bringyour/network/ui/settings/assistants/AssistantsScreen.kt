@@ -59,6 +59,9 @@ internal interface AssistantsActions {
     fun askTurnOn() = Unit
     fun askTurnOff() = Unit
     fun connect() = Unit
+    fun askTurnOnCloud(key: String) = Unit
+    fun askTurnOffCloud(key: String) = Unit
+    fun connectCloud(key: String) = Unit
     fun askRemove(key: String) = Unit
     fun confirm(revision: String) = Unit
     fun cancelReview() = Unit
@@ -75,6 +78,9 @@ internal fun AssistantsScreen(viewModel: AssistantsViewModel, onBack: () -> Unit
             override fun askTurnOn() { page.controller?.askTurnOn() }
             override fun askTurnOff() { page.controller?.askTurnOff() }
             override fun connect() { page.controller?.connect() }
+            override fun askTurnOnCloud(key: String) { page.controller?.askTurnOnCloud(key) }
+            override fun askTurnOffCloud(key: String) { page.controller?.askTurnOffCloud(key) }
+            override fun connectCloud(key: String) { page.controller?.connectCloud(key) }
             override fun askRemove(key: String) { page.controller?.askRemove(key) }
             override fun confirm(revision: String) { page.controller?.confirm(revision) }
             override fun cancelReview() { page.controller?.cancelReview() }
@@ -123,7 +129,8 @@ private fun AssistantsFrame(
                 }
             }
             read(ui.read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
-                here(ui, text, actions, openApprovals)
+                title(text.here)
+                serving("here", null, ui.here, ui.actId, text.awake, openApprovals, actions::connect, actions::askTurnOff, actions::askTurnOn)
                 if (ui.computersUnread) {
                     title(text.computers)
                     note(text.computersUnread, "computers:unread")
@@ -131,6 +138,21 @@ private fun AssistantsFrame(
                     title(text.computers)
                     rows(ui.computers, { "computer:" + it.deviceId }) { ComputerRow(it) }
                     note(text.awake, "computers:awake")
+                }
+                if (ui.cloudsUnread) {
+                    title(text.clouds)
+                    note(text.cloudsUnread, "clouds:unread")
+                } else if (ui.clouds.isNotEmpty()) {
+                    title(text.clouds)
+                    for (cloud in ui.clouds) {
+                        serving(
+                            "cloud:" + cloud.key, cloud.name, cloud.status, cloud.actId, awake = null, openApprovals,
+                            onConnect = { actions.connectCloud(cloud.key) },
+                            onTurnOff = { actions.askTurnOffCloud(cloud.key) },
+                            onTurnOn = { actions.askTurnOnCloud(cloud.key) },
+                        )
+                    }
+                    note(text.cloudsNote, "clouds:note")
                 }
                 title(text.list)
                 when {
@@ -152,6 +174,9 @@ private class AssistantsText(
     val computers: String,
     val computersUnread: String,
     val awake: String,
+    val clouds: String,
+    val cloudsNote: String,
+    val cloudsUnread: String,
     val list: String,
     val empty: String,
     val unread: String,
@@ -164,17 +189,41 @@ private fun assistantsText() = AssistantsText(
     computers = stringResource(R.string.assistants_computers),
     computersUnread = stringResource(R.string.assistants_computers_unread),
     awake = stringResource(R.string.assistants_awake),
+    clouds = stringResource(R.string.assistants_clouds),
+    cloudsNote = stringResource(R.string.assistants_clouds_note),
+    cloudsUnread = stringResource(R.string.assistants_clouds_unread),
     list = stringResource(R.string.assistants_list),
     empty = stringResource(R.string.assistants_empty),
     unread = stringResource(R.string.assistants_list_unread),
 )
 
-/** This device: how it stands, its address, and what may be done. */
-private fun KitColumnScope.here(ui: AssistantsUi, text: AssistantsText, actions: AssistantsActions, openApprovals: () -> Unit) {
-    val here = ui.here
-    title(text.here)
-    group("here") {
-        KitRow(title = assistantsHereLine(here), titleLines = KIT_WHOLE)
+/**
+ * One computer as it serves: how it stands, its address, and what may be done. A cloud computer has its [name], and
+ * says nothing of being [awake]. Every button is one that the sdk offers now.
+ */
+private fun KitColumnScope.serving(
+    key: String,
+    name: String?,
+    here: AssistantsHere,
+    actId: String,
+    awake: String?,
+    openApprovals: () -> Unit,
+    onConnect: () -> Unit,
+    onTurnOff: () -> Unit,
+    onTurnOn: () -> Unit,
+) {
+    group(key) {
+        val line = assistantsHereLine(here)
+        val asks = here.stateId == Sdk.SidecarAssistantsAsked
+        KitRow(
+            title = name?.let { computerTitle(it) } ?: line,
+            titleLines = KIT_WHOLE,
+            supporting = if (name == null) null else line,
+            supportingLines = KIT_WHOLE,
+            // its request to be turned on waits there
+            end = if (asks) KitEnd.Go() else KitEnd.None,
+            onClick = if (asks) openApprovals else null,
+        )
         if (0 < here.waitingCount) {
             KitRow(
                 pluralStringResource(R.plurals.assistants_waiting, here.waitingCount.toInt(), here.waitingCount.toInt()),
@@ -183,22 +232,29 @@ private fun KitColumnScope.here(ui: AssistantsUi, text: AssistantsText, actions:
         }
     }
     if (here.address.isNotEmpty()) {
-        block("here:address") { AddressBlock(here.address) }
-        note(text.awake, "here:awake")
+        block("$key:address") { AddressBlock(here.address) }
+        if (awake != null) note(awake, "$key:awake")
     }
-    if (!here.canConnect && !here.canTurnOff && !here.canTurnOn) return
-    block("here:acts") {
+    // the button of the act under way stays, and shows that it works
+    val connects = here.canConnect || actId == Sdk.SidecarAssistantsActConnect
+    val turnsOff = here.canTurnOff || actId == Sdk.SidecarAssistantsActTurnOff
+    val turnsOn = here.canTurnOn || actId == Sdk.SidecarAssistantsActTurnOn
+    if (!connects && !turnsOff && !turnsOn) return
+    block("$key:acts") {
         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-            if (here.canConnect) ActButton(ui, R.string.assistants_connect, Sdk.SidecarAssistantsActConnect, KitWeight.Primary, actions::connect)
-            if (here.canTurnOff) ActButton(ui, R.string.assistants_turn_off, Sdk.SidecarAssistantsActTurnOff, KitWeight.Secondary, actions::askTurnOff)
-            if (here.canTurnOn) ActButton(ui, R.string.assistants_turn_on, Sdk.SidecarAssistantsActTurnOn, KitWeight.Primary, actions::askTurnOn)
+            if (connects) ActButton(R.string.assistants_connect, actId == Sdk.SidecarAssistantsActConnect, KitWeight.Primary, onConnect)
+            if (turnsOff) ActButton(R.string.assistants_turn_off, actId == Sdk.SidecarAssistantsActTurnOff, KitWeight.Secondary, onTurnOff)
+            if (turnsOn) ActButton(R.string.assistants_turn_on, actId == Sdk.SidecarAssistantsActTurnOn, KitWeight.Primary, onTurnOn)
         }
     }
 }
 
 @Composable
-private fun ActButton(ui: AssistantsUi, @StringRes label: Int, actId: String, weight: KitWeight, onPress: () -> Unit) =
-    KitButton(KitAction(stringResource(label), onClick = onPress), weight, fill = true, busy = ui.actId == actId)
+private fun computerTitle(name: String): String = if (name.isEmpty()) stringResource(R.string.remote_harnesses_unnamed) else pageName(name)
+
+@Composable
+private fun ActButton(@StringRes label: Int, runs: Boolean, weight: KitWeight, onPress: () -> Unit) =
+    KitButton(KitAction(stringResource(label), enabled = !runs, onClick = onPress), weight, fill = true, busy = runs)
 
 @Composable
 internal fun assistantsHereLine(here: AssistantsHere): String = when (here.stateId) {
@@ -208,6 +264,7 @@ internal fun assistantsHereLine(here: AssistantsHere): String = when (here.state
     Sdk.SidecarAssistantsTaking ->
         stringResource(R.string.assistants_taking, DateFormat.getTimeFormat(LocalContext.current).format(Date(here.windowEndMillis)))
     Sdk.SidecarAssistantsUnread -> stringResource(R.string.assistants_unread)
+    Sdk.SidecarAssistantsAsked -> stringResource(R.string.assistants_cloud_asked)
     else -> stringResource(
         when (here.refusalId) {
             Sdk.SidecarAssistantsRefusedPhone -> R.string.assistants_refused_phone
@@ -215,6 +272,8 @@ internal fun assistantsHereLine(here: AssistantsHere): String = when (here.state
             Sdk.SidecarAssistantsRefusedEnclave -> R.string.assistants_refused_enclave
             Sdk.SidecarAssistantsRefusedNetwork -> R.string.assistants_refused_network
             Sdk.SidecarAssistantsRefusedApp -> R.string.assistants_refused_app
+            Sdk.SidecarAssistantsRefusedNoInternet -> R.string.assistants_refused_no_internet
+            Sdk.SidecarAssistantsRefusedUnreachable -> R.string.assistants_refused_unreachable
             else -> R.string.assistants_refused_device
         },
     )
@@ -237,7 +296,7 @@ private fun ComputerRow(computer: AssistantsComputer) {
     val copy = rememberKitCopy()
     val label = stringResource(R.string.assistants_address)
     KitRow(
-        title = if (computer.name.isEmpty()) stringResource(R.string.remote_harnesses_unnamed) else pageName(computer.name),
+        title = computerTitle(computer.name),
         supporting = pageAddress(computer.address),
         end = KitEnd.Act(KitAction(stringResource(R.string.copy)) { copy(label, computer.address, sensitive = false) }),
     )
@@ -312,13 +371,24 @@ private fun assistantReads(assistant: Assistant): String = listOfNotNull(
     if (assistant.readsNetwork) stringResource(R.string.approval_word_assistant_network) else null,
 ).ifEmpty { listOf(stringResource(R.string.none)) }.joinToString("\n")
 
-/** The question before an act. One that this app doesn't know has no words, so it asks nothing. */
+/** The question before an act. One that this app doesn't know, or that warns of what it doesn't, has no words, so it asks nothing. */
 @Composable
 private fun AssistantsQuestion(review: AssistantsReview, actions: AssistantsActions) {
+    // part of the question itself, whose button waits until all of it was on the screen
+    val warning = when (review.warningId) {
+        "" -> null
+        Sdk.SidecarAssistantsWarningCathedral -> stringResource(R.string.assistants_cloud_cathedral)
+        else -> return
+    }
     val (title, body, label) = when (review.actId) {
-        Sdk.SidecarAssistantsActTurnOn -> Triple(
-            stringResource(R.string.assistants_turn_on_ask), stringResource(R.string.assistants_turn_on_body), stringResource(R.string.assistants_turn_on),
-        )
+        Sdk.SidecarAssistantsActTurnOn -> if (review.cloudName == null) {
+            Triple(stringResource(R.string.assistants_turn_on_ask), stringResource(R.string.assistants_turn_on_body), stringResource(R.string.assistants_turn_on))
+        } else {
+            Triple(
+                stringResource(R.string.assistants_cloud_turn_on_ask, computerTitle(review.cloudName)),
+                stringResource(R.string.assistants_cloud_turn_on_body), stringResource(R.string.assistants_turn_on),
+            )
+        }
         Sdk.SidecarAssistantsActTurnOff -> Triple(
             stringResource(R.string.assistants_turn_off_ask),
             if (review.assistantCount == 0L) stringResource(R.string.assistants_turn_off_none) else {
@@ -334,7 +404,7 @@ private fun AssistantsQuestion(review: AssistantsReview, actions: AssistantsActi
     }
     KitConfirm(
         title = title,
-        body = body,
+        body = listOfNotNull(body, warning).joinToString("\n\n"),
         confirm = KitAction(label, danger = review.actId != Sdk.SidecarAssistantsActTurnOn) { actions.confirm(review.revision) },
         onDismiss = actions::cancelReview,
     )
@@ -342,9 +412,10 @@ private fun AssistantsQuestion(review: AssistantsReview, actions: AssistantsActi
 
 @Composable
 internal fun assistantsNotice(notice: AssistantsNotice): String = when (notice.id) {
-    Sdk.SidecarAssistantsNoticeTurnedOff -> stringResource(R.string.assistants_turned_off)
-    Sdk.SidecarAssistantsNoticeNotKept -> stringResource(R.string.assistants_not_kept)
-    Sdk.SidecarAssistantsNoticeUnanswered -> stringResource(R.string.assistants_unanswered)
+    Sdk.SidecarAssistantsNoticeTurnedOff -> ofCloud(notice, stringResource(R.string.assistants_turned_off))
+    Sdk.SidecarAssistantsNoticeNotKept -> ofCloud(notice, stringResource(R.string.assistants_not_kept))
+    Sdk.SidecarAssistantsNoticeUnanswered -> ofCloud(notice, stringResource(R.string.assistants_unanswered))
+    Sdk.SidecarAssistantsNoticeAsked -> ofCloud(notice, stringResource(R.string.assistants_cloud_asked))
     Sdk.SidecarAssistantsNoticeRemove -> kitFacts(
         notice.approval?.name?.ifEmpty { null }?.let { pageName(it) },
         when (notice.outcomeId) {
@@ -352,5 +423,9 @@ internal fun assistantsNotice(notice: AssistantsNotice): String = when (notice.i
             else -> lastingOutcome(notice.outcomeId, notice.approval)
         },
     ).orEmpty()
-    else -> stringResource(R.string.assistants_refused)
+    else -> ofCloud(notice, stringResource(R.string.assistants_refused))
 }
+
+/** [words] under the name of the cloud computer that they are about: "this computer" is that one. */
+@Composable
+private fun ofCloud(notice: AssistantsNotice, words: String): String = notice.cloudName?.let { computerTitle(it) + "\n" + words } ?: words

@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -45,6 +46,9 @@ class AssistantsTest {
         override fun askTurnOn() { asked += "turn on" }
         override fun askTurnOff() { asked += "turn off" }
         override fun connect() { asked += "connect" }
+        override fun askTurnOnCloud(key: String) { asked += "turn on $key" }
+        override fun askTurnOffCloud(key: String) { asked += "turn off $key" }
+        override fun connectCloud(key: String) { asked += "connect $key" }
         override fun askRemove(key: String) { asked += "remove $key" }
         override fun confirm(revision: String) { asked += "yes $revision" }
         override fun cancelReview() { asked += "no" }
@@ -158,5 +162,64 @@ class AssistantsTest {
         becomes(ui.copy(assistants = emptyList()))
         hasNot(words(R.string.assistants_own_name))
         has(words(R.string.assistants_empty))
+    }
+
+    private fun cloud(stateId: String, refusalId: String = "", actId: String = "", change: AssistantsHere.() -> AssistantsHere = { this }) =
+        ui.copy(clouds = listOf(AssistantsCloud("c1", "Build box", AssistantsHere(stateId, refusalId).change(), actId)))
+
+    /** A phone turns a cloud computer on, connects to it and turns it off, each by the computer's own key. */
+    @Test
+    fun aCloudComputerIsSwitchedFromHere() {
+        show(cloud(Sdk.SidecarAssistantsOff) { copy(canTurnOn = true) })
+        has(words(R.string.assistants_clouds_note))
+        has("Build box")
+        has(words(R.string.assistants_off))
+        button(R.string.assistants_turn_on).performClick()
+        // while it runs the sdk offers nothing, and the button shows that it works
+        becomes(cloud(Sdk.SidecarAssistantsOff, actId = Sdk.SidecarAssistantsActTurnOn))
+        compose.onNodeWithText("Build box").assertExists()
+        compose.onNode(hasText(words(R.string.assistants_turn_on))).assertIsNotEnabled()
+        becomes(cloud(Sdk.SidecarAssistantsAsked) { copy(canTurnOff = true) })
+        compose.onNodeWithText(words(R.string.assistants_cloud_asked), substring = true).performClick()
+        button(R.string.assistants_turn_off).performClick()
+        becomes(cloud(Sdk.SidecarAssistantsOn) { copy(address = "https://box.example/mcp", waitingCount = 1, canConnect = true, canTurnOff = true) })
+        has("https://box.example/mcp")
+        hasNot(words(R.string.assistants_awake))
+        button(R.string.assistants_connect).performClick()
+        assertEquals(listOf("turn on c1", "approvals", "turn off c1", "connect c1"), asked)
+    }
+
+    @Test
+    fun aCloudComputerThatCantServeSaysWhyAndCanStillBeTurnedOff() {
+        show(cloud(Sdk.SidecarAssistantsCantServe, Sdk.SidecarAssistantsRefusedNoInternet))
+        has(words(R.string.assistants_refused_no_internet))
+        button(R.string.assistants_turn_off).assertDoesNotExist()
+        becomes(cloud(Sdk.SidecarAssistantsCantServe, Sdk.SidecarAssistantsRefusedUnreachable) { copy(canTurnOff = true) })
+        has(words(R.string.assistants_refused_unreachable))
+        button(R.string.assistants_turn_off).performClick()
+        becomes(ui.copy(clouds = emptyList(), cloudsUnread = true))
+        has(words(R.string.assistants_clouds_unread))
+        hasNot(words(R.string.assistants_clouds_note))
+        becomes(ui.copy(cloudsUnread = false))
+        hasNot(words(R.string.assistants_clouds_unread))
+        assertEquals(listOf("turn off c1"), asked)
+    }
+
+    /** Who else could read there is part of the question, and a warning without words here asks nothing. */
+    @Test
+    fun theQuestionNamesTheCloudComputerAndWarnsOfItsProvider() {
+        val on = AssistantsReview("r1", Sdk.SidecarAssistantsActTurnOn, cloudName = "Build box")
+        show(ui.copy(review = on))
+        has(words(R.string.assistants_cloud_turn_on_ask, "Build box"))
+        has(words(R.string.assistants_cloud_turn_on_body))
+        hasNot(words(R.string.assistants_cloud_cathedral))
+        becomes(ui.copy(review = on.copy(warningId = Sdk.SidecarAssistantsWarningCathedral)))
+        has(words(R.string.assistants_cloud_cathedral))
+        answer(R.string.assistants_turn_on).performClick()
+        becomes(ui.copy(review = on.copy(warningId = "later")))
+        compose.onNode(isDialog()).assertDoesNotExist()
+        becomes(ui.copy(review = null, notice = AssistantsNotice(Sdk.SidecarAssistantsNoticeAsked, cloudName = "Build box")))
+        has("Build box\n" + words(R.string.assistants_cloud_asked))
+        assertEquals(listOf("yes r1"), asked)
     }
 }
