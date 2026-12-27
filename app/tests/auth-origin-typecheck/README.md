@@ -14,7 +14,7 @@ GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOTELEMETRY=off \
   -sdk /absolute/path/URnetworkSdk.aar -output /tmp/auth-source -flavor google
 ```
 
-Supported source flavors are `google`, `ungoogle`, `solana_dapp`, and `ethos_dapp`.
+Supported source flavors are `google`, `ungoogle`, and `solana_dapp`.
 `-source-root` overlays captured preimage files over the same current dependencies
 and binary classpath. Compare normalized frontend errors with the candidate:
 no newly introduced diagnostics is a bounded comparison, not a successful app

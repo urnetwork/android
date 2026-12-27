@@ -55,9 +55,11 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -190,6 +192,7 @@ private fun advancedChipText(chip: AdvancedSummaryChip): String? = when (chip.ki
     Sdk.AdvancedSummaryKindExcludedLocations ->
         pluralStringResource(id = R.plurals.advanced_chip_excluded_locations, count = chip.count, chip.count)
     Sdk.AdvancedSummaryKindFixedIpBackup -> stringResource(id = R.string.advanced_fixed_ip_backup)
+    Sdk.AdvancedSummaryKindPostQuantumOff -> stringResource(id = R.string.advanced_chip_post_quantum_off)
     else -> null
 }
 
@@ -220,8 +223,9 @@ private fun AdvancedChip(text: String) {
 
 /**
  * The Advanced editor (design, AdvancedEditor.dc.html): providers, exit type
- * (Pro), speed check, mobile carrier, excluded locations and Fixed IP's
- * backup; Reset to defaults and Done. It draws the sdk's Advanced panel
+ * (Pro), speed check, mobile carrier, excluded locations, Fixed IP's backup
+ * and post quantum encryption; Reset to defaults and Done. It draws the sdk's
+ * Advanced panel
  * (AdvancedSettingsViewController, through AdvancedSettingsViewModel), which
  * the row holds open: every value, bound, list, state and greyed row is its
  * snapshot's, and every change is its action. Without Pro, turning on an exit
@@ -285,6 +289,7 @@ fun AdvancedSettingsSheet(
                     isPro = isPro,
                     setResidentialOnly = viewModel::setResidentialOnly,
                     setUniqueIp = viewModel::setUniqueIp,
+                    requestNewAddress = viewModel::requestNewAddress,
                     upgrade = { feature ->
                         close()
                         navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, feature)
@@ -342,6 +347,16 @@ fun AdvancedSettingsSheet(
                         advancedRowReasonText(snapshot.fixedIpBackupReason)
                             ?: stringResource(id = R.string.advanced_fixed_ip_backup_note)
                     )
+                }
+                if (snapshot.postQuantumEncryptionAvailable) {
+                    // its switch alone, with no title
+                    AdvancedSection {
+                        AdvancedSwitchRow(
+                            title = stringResource(id = R.string.post_quantum_encryption),
+                            checked = snapshot.postQuantumEncryption,
+                            toggle = { viewModel.setPostQuantumEncryption(!snapshot.postQuantumEncryption) },
+                        )
+                    }
                 }
             }
         }
@@ -434,6 +449,8 @@ private fun AdvancedExitTypeSection(
     isPro: Boolean,
     setResidentialOnly: (Boolean) -> Unit,
     setUniqueIp: (Boolean) -> Unit,
+    // another unique exit in the same location
+    requestNewAddress: () -> Unit,
     // the upgrade screen, for a Pro feature (Sdk.PaywallFeature*, or "")
     upgrade: (String) -> Unit,
 ) {
@@ -466,6 +483,9 @@ private fun AdvancedExitTypeSection(
                 }
             },
         )
+        if (snapshot.uniqueIp) {
+            AdvancedNewAddress(snapshot, requestNewAddress)
+        }
         // why the exit type cannot be met (the snapshot's exit filter status)
         when (snapshot.exitFilterStatus) {
             Sdk.ExitFilterStatusUpgradeRequired -> {
@@ -485,6 +505,82 @@ private fun AdvancedExitTypeSection(
             Sdk.ExitFilterStatusUniqueRateLimited ->
                 AdvancedStatus(stringResource(id = R.string.advanced_unique_rate_limited))
         }
+    }
+}
+
+/** The words of a New address note (Sdk.AdvancedNewAddressNote*), or null for none. */
+@Composable
+private fun advancedNewAddressText(note: String): String? = when (note) {
+    Sdk.AdvancedNewAddressNoteNotConnected -> stringResource(id = R.string.advanced_new_address_not_connected)
+    Sdk.AdvancedNewAddressNoteChanging -> stringResource(id = R.string.advanced_new_address_changing)
+    Sdk.AdvancedNewAddressNoteChanged -> stringResource(id = R.string.advanced_new_address_changed)
+    Sdk.AdvancedNewAddressNoteRateLimited -> stringResource(id = R.string.advanced_new_address_rate_limited)
+    Sdk.AdvancedNewAddressNoteNoSupply -> stringResource(id = R.string.advanced_new_address_no_supply)
+    Sdk.AdvancedNewAddressNoteUnconfirmed -> stringResource(id = R.string.advanced_new_address_unconfirmed)
+    Sdk.AdvancedNewAddressNoteFailed -> stringResource(id = R.string.advanced_new_address_failed)
+    else -> null
+}
+
+/** Whether a New address note says that the address could not be changed. */
+internal fun isAdvancedNewAddressRefusal(note: String): Boolean =
+    note == Sdk.AdvancedNewAddressNoteRateLimited ||
+        note == Sdk.AdvancedNewAddressNoteNoSupply ||
+        note == Sdk.AdvancedNewAddressNoteFailed
+
+// every note, for the room the note's line keeps
+private val AdvancedNewAddressNotes = listOf(
+    Sdk.AdvancedNewAddressNoteNotConnected,
+    Sdk.AdvancedNewAddressNoteChanging,
+    Sdk.AdvancedNewAddressNoteChanged,
+    Sdk.AdvancedNewAddressNoteRateLimited,
+    Sdk.AdvancedNewAddressNoteNoSupply,
+    Sdk.AdvancedNewAddressNoteUnconfirmed,
+    Sdk.AdvancedNewAddressNoteFailed,
+)
+
+/**
+ * Unique IP's New address, while Unique IP is on: another exit that no other
+ * device of the network uses, in the same location, as ur.io has it for a
+ * hosted proxy. The panel says when it can be pressed and what its note is.
+ * The note's place is as tall as the longest note in the language, so a note
+ * that comes, changes or goes moves nothing under it.
+ */
+@Composable
+private fun AdvancedNewAddress(
+    snapshot: AdvancedSettingsReading,
+    requestNewAddress: () -> Unit,
+) {
+    // URButton is at least 48 dp tall
+    URButton(
+        onClick = requestNewAddress,
+        style = ButtonStyle.OUTLINE,
+        enabled = snapshot.newAddressEnabled,
+        borderColor = BlueMedium,
+        modifier = Modifier.fillMaxWidth(),
+    ) { _ ->
+        Text(
+            stringResource(id = R.string.advanced_new_address),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (snapshot.newAddressEnabled) TextPrimary else TextMuted
+        )
+    }
+    Box(modifier = Modifier.fillMaxWidth()) {
+        AdvancedNewAddressNotes.forEach { note ->
+            Text(
+                advancedNewAddressText(note).orEmpty(),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier
+                    .alpha(0f)
+                    .clearAndSetSemantics {},
+            )
+        }
+        Text(
+            advancedNewAddressText(snapshot.newAddressNote).orEmpty(),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (isAdvancedNewAddressRefusal(snapshot.newAddressNote)) Amber else TextMuted,
+            // TalkBack says a note that comes after the press
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
     }
 }
 
@@ -586,7 +682,8 @@ private fun pendingValue(format: String): String = format.replace(Regex("%(\\d+\
  * A provider's row in the speed check (owner, 2026-12-07: "the latency and
  * speed should be combined into a single component with a single progress
  * spinner"), as the sdk draws it: the place on its first line; its latency
- * and speed on one line under it, in tabular figures, a pending value a dash
+ * and speed ("10 Mbps or more" when the test could measure no more) on one
+ * line under it, in tabular figures, a pending value a dash
  * with its unit kept so nothing jumps, in the row's tone, with Slow for a
  * slow provider, Speed test not supported in place of a legacy provider's
  * speed, and No answer in its place for one that answered no ping; and
@@ -602,7 +699,11 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
     val progress = row.indicatorProgress.toFloat()
 
     val latencyValue = if (row.hasLatency) stringResource(id = R.string.dns_lookup_latency, row.latencyMillis.toInt()) else null
-    val speedValue = if (row.hasSpeed) stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt()) else null
+    val speedValue = when {
+        !row.hasSpeed -> null
+        row.speedAtLeast -> stringResource(id = R.string.advanced_speed_at_least, row.speedMbps.toInt())
+        else -> stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt())
+    }
     val latencyText = latencyValue ?: pendingValue(stringResource(id = R.string.dns_lookup_latency))
     val notSupported = stringResource(id = R.string.advanced_speed_not_supported)
     val speedText = when {
@@ -707,7 +808,7 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
 /** A card of the editor: its heading, a badge beside it, and its rows. */
 @Composable
 private fun AdvancedSection(
-    title: String,
+    title: String? = null,
     badge: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -718,17 +819,19 @@ private fun AdvancedSection(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                title,
-                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                color = TextSubtle,
-                modifier = Modifier.semantics { heading() },
-            )
-            badge?.invoke()
+        if (title != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                    color = TextSubtle,
+                    modifier = Modifier.semantics { heading() },
+                )
+                badge?.invoke()
+            }
         }
         content()
     }
@@ -802,9 +905,9 @@ private fun AdvancedStepperRow(
 @Composable
 private fun AdvancedSwitchRow(
     title: String,
-    note: String,
     checked: Boolean,
     toggle: () -> Unit,
+    note: String? = null,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -817,7 +920,9 @@ private fun AdvancedSwitchRow(
                 .padding(end = 6.dp)
         ) {
             Text(title, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
-            Text(note, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            if (note != null) {
+                Text(note, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
         }
         URSwitch(checked = checked, toggle = toggle)
     }

@@ -42,7 +42,7 @@ import (
 
 const lightThemeSourceRoot = "app/app/src/main/java/com/bringyour/network"
 
-var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "ethos_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
+var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
 
 func lightThemeRoot(t *testing.T) string {
 	t.Helper()
@@ -981,7 +981,7 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 // Every activity applies the setting as it is created and again right before
 // it sets its content, once the state it is read from is ready.
 func TestLightThemeActivitiesApplyTheAppearance(t *testing.T) {
-	for _, flavor := range []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"} {
+	for _, flavor := range []string{"google", "ungoogle", "solana_dapp"} {
 		for _, activity := range []string{"MainActivity", "LoginActivity"} {
 			rel := filepath.Join("app/app/src", flavor, "java/com/bringyour/network", activity+".kt")
 			code := lightThemeKotlin(t, rel)
@@ -1450,7 +1450,11 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"hoveredAlpha = 0f,",
 		"drawRect(HoverLighten)",
 	)
-	expect("ui/theme/Theme.kt", "if (colors.isDark) LocalIndication.current else HoverLightenIndication,")
+	// one provider holds the content in both themes, and the light theme's
+	// indication is the app's
+	expect("ui/theme/Theme.kt",
+		"LocalIndication provides\n                if (colors.isDark) LocalIndication.current else HoverLightenIndication,",
+	)
 	// every menu takes the floating hairline
 	for _, rel := range lightThemeAppFiles(t) {
 		code := lightThemeCode(lightThemeRead(t, rel), true)
@@ -1848,7 +1852,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		"pressedAlpha = 0.06f,",
 		"focusedAlpha = 0.05f,",
 		"hoveredAlpha = 0.05f,",
-		"if (colors.isDark) URDarkRippleConfiguration else URRippleConfiguration,",
+		"LocalRippleConfiguration provides\n                if (colors.isDark) URDarkRippleConfiguration else URRippleConfiguration,",
 	)
 	expect("ui/components/URButton.kt",
 		"val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {",

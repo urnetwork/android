@@ -42,8 +42,8 @@ class SignInScreenWiringTest {
             return source.substring(from, to)
         }
 
-        // the main screen of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the main screen of every flavor (play, github, solana_dapp)
+        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp")
             .map { "src/$it/java/com/bringyour/network/MainActivity.kt" }
 
         private const val HAND_OVER = "        if (app.leaveMainScreenIfSignedOut(this)) {\n            return\n        }\n"
@@ -113,5 +113,14 @@ class SignInScreenWiringTest {
             val finish = between(moduleFile(path).readText(), "    private fun finishAuthenticatedLogin() {", "\n    }\n")
             assertTrue(path, finish.contains("Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK"))
         }
+    }
+
+    // a payment sheet waits for no application state, as a main screen does: it is watched from the process's start
+    @Test
+    fun paymentSheetsAreWatchedBeforeAnyScreenIsMade() {
+        val create = between(application(), "    override fun onCreate() {", "\n    }\n")
+        val watched = create.indexOf("registerActivityLifecycleCallbacks(PaymentScreens(deviceManager.jwtFlow.map(::signedInPerson)))")
+        assertTrue(create, create.indexOf("super.onCreate()") in 0 until watched)
+        assertTrue(create, watched < create.indexOf("return\n"))
     }
 }

@@ -20,7 +20,7 @@ import org.junit.Test
  */
 class GetProSheetTest {
 
-    private val flavors = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+    private val flavors = listOf("google", "ungoogle", "solana_dapp")
 
     private fun srcRoot(): File {
         val root = listOf("", "app/", "app/app/")

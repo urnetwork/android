@@ -9,19 +9,20 @@ import (
 	"testing"
 )
 
-// The sign-in screen and Add a sign-in method open without an api call
-// (owner, 2026-12-07: Microsoft and X are assumed on the api from the next
-// release, and the app can't call the api when it opens). The single sign-on
-// stack asked the api for the providers it completes (Api.GetSignInMethods,
-// GET /auth/sign-in-methods) each time either screen appeared. The stack is
-// now the sdk's SignInStack of its default list and the build's providers,
-// which needs no request.
+// The single sign-on stack follows the server (owner, 2026-12-25: "Yes, all
+// apps follow the server"): it was a fixed list, so a provider with a security
+// problem stayed on every sign-in screen until an app release. The app asks for
+// the list only when the sign-in screen shows, never when it opens signed in,
+// and the screen draws before the answer. That is the one request the screen
+// makes by showing. Add a sign-in method asks nothing: it offers every provider
+// the build runs, and the server refuses one that is off with words the sheet
+// shows.
 //
 // These read the Kotlin, which can't run here, with its comments and string
 // contents blanked so prose can't satisfy or fail a check.
 //
 // No Gradle runs here (owner rule: no app suites).
-// Run: GOWORK=off go test -count=1 test-sso-stack-no-request_test.go
+// Run: GOWORK=off go test -count=1 test-sso-stack-follows-server_test.go
 
 const ssoOpenSourceRoot = "app/app/src"
 
@@ -195,50 +196,64 @@ func ssoOpenEffects(t *testing.T, source string, what string) []ssoOpenEffectBlo
 // .api, and the sign-in methods request by name.
 var ssoOpenApi = regexp.MustCompile(`\bapi\b|\bApi\b|\bauthApi\b|\.api\b|getSignInMethods|requestSignInMethods`)
 
-var ssoOpenFlavors = []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"}
+var ssoOpenFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
-// The stack is the sdk's default list and the build's providers: no request,
-// no effect, no api.
-func TestSsoStackMakesNoRequest(t *testing.T) {
-	const rel = "main/java/com/bringyour/network/ui/login/SsoSignInStack.kt"
-	code := ssoOpenKotlin(t, rel)
-	for _, gone := range []string{
-		"getSignInMethods",
-		"requestSignInMethods",
-		"import com.bringyour.sdk.Api",
-		"LaunchedEffect",
-		"suspendCancellableCoroutine",
-		"networkSpace",
-		"MainApplication",
-		".api",
+const ssoOpenStack = "main/java/com/bringyour/network/ui/login/SsoSignInStack.kt"
+const ssoOpenSheet = "main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt"
+
+// The stack is drawn from the sdk controller's snapshot at once. The one effect
+// follows the controller, then starts it (which asks the server), and closes it
+// when the surface goes or the network space changes.
+func TestSsoStackDrawsThenAsksTheServer(t *testing.T) {
+	code := ssoOpenKotlin(t, ssoOpenStack)
+	remembered := ssoOpenFunction(t, code, "fun rememberSsoSignInStack(")
+	for _, want := range []string{
+		"networkSpace?.openSignInMethodsViewController(listToSdkStringList(ssoBuildSignInMethods(ssoOffered)))",
+		"ssoSignInStack(controller.snapshot)",
+		// an sdk object's equals is not identity
+		"remember(SameObject(networkSpace), ssoOffered) {",
+		"remember(SameObject(controller), ssoOffered) {",
+		"DisposableEffect(SameObject(controller)) {",
 	} {
-		if strings.Contains(code, gone) {
-			t.Errorf("%s still has %q", rel, gone)
+		if !strings.Contains(remembered, want) {
+			t.Errorf("rememberSsoSignInStack has no %q", want)
 		}
 	}
-	stack := ssoOpenFunction(t, code, "fun ssoSignInStack(")
-	if !strings.Contains(stack, "fun ssoSignInStack(buildMethods: List<String>)") {
-		t.Errorf("ssoSignInStack takes an api list: %s", stack)
+	effects := ssoOpenEffects(t, remembered, "rememberSsoSignInStack")
+	if len(effects) != 1 {
+		t.Fatalf("rememberSsoSignInStack runs %d effects", len(effects))
 	}
-	if !strings.Contains(stack, "Sdk.signInStack(null, listToSdkStringList(buildMethods))") {
-		t.Errorf("ssoSignInStack is not the sdk's default list and the build's: %s", stack)
+	at := -1
+	for _, step := range []string{
+		"controller?.addSignInMethodsListener {",
+		"controller?.start()",
+		"onDispose {",
+		"sub?.close()",
+		"controller?.close()",
+	} {
+		next := strings.Index(effects[0].body, step)
+		if next <= at {
+			t.Errorf("the effect does not run %q in its turn: %s", step, effects[0].body)
+		}
+		at = next
 	}
-	remembered := ssoOpenFunction(t, code, "fun rememberSsoSignInStack(")
-	if !strings.Contains(remembered, "remember(ssoOffered) {") ||
-		!strings.Contains(remembered, "ssoSignInStack(ssoBuildSignInMethods(ssoOffered))") {
-		t.Errorf("rememberSsoSignInStack is not the remembered stack of the build's providers: %s", remembered)
-	}
-	if effects := ssoOpenEffects(t, remembered, "rememberSsoSignInStack"); len(effects) != 0 {
-		t.Errorf("rememberSsoSignInStack runs %d effects", len(effects))
+	// nothing asks before the first draw
+	if count := strings.Count(code, ".start()"); count != 1 {
+		t.Errorf("%s starts %d times", ssoOpenStack, count)
 	}
 }
 
-// No source set of the app asks for the sign-in methods.
-func TestNoScreenAsksForTheSignInMethods(t *testing.T) {
+// The request is the stack's alone, and only the sign-in screen shows that
+// stack: an app that opens signed in asks nothing, in Add a sign-in method too.
+func TestOnlyTheSignInScreenAsksForTheSignInMethods(t *testing.T) {
 	root := filepath.Join(ssoOpenRoot(t), ssoOpenSourceRoot)
 	entries, err := os.ReadDir(root)
 	if err != nil {
 		t.Fatal(err)
+	}
+	surfaces := map[string]bool{}
+	for _, flavor := range ssoOpenFlavors {
+		surfaces[flavor+"/java/com/bringyour/network/ui/login/LoginInitial.kt"] = true
 	}
 	read := 0
 	for _, entry := range entries {
@@ -258,12 +273,22 @@ func TestNoScreenAsksForTheSignInMethods(t *testing.T) {
 				return err
 			}
 			read++
+			rel, err := filepath.Rel(root, path)
+			if err != nil {
+				return err
+			}
+			rel = filepath.ToSlash(rel)
+			if rel == ssoOpenStack {
+				return nil
+			}
 			code := ssoOpenCode(string(data))
-			for _, gone := range []string{"getSignInMethods", "SignInMethodsResult"} {
-				if strings.Contains(code, gone) {
-					rel, _ := filepath.Rel(root, path)
-					t.Errorf("%s calls %s", rel, gone)
+			for _, asks := range []string{"getSignInMethods", "SignInMethodsResult", "openSignInMethodsViewController"} {
+				if strings.Contains(code, asks) {
+					t.Errorf("%s asks for the sign-in methods (%s)", rel, asks)
 				}
+			}
+			if strings.Contains(code, "rememberSsoSignInStack(") && !surfaces[rel] {
+				t.Errorf("%s shows the stack that asks and is no sign-in screen", rel)
 			}
 			return nil
 		})
@@ -274,22 +299,37 @@ func TestNoScreenAsksForTheSignInMethods(t *testing.T) {
 	if read < 100 {
 		t.Fatalf("read only %d Kotlin files", read)
 	}
+
+	// the sheet's stack is the build's, from the sdk's default list
+	sheet := ssoOpenFunction(t, ssoOpenKotlin(t, ssoOpenSheet), "fun AddAuthMethodSheet(")
+	if !strings.Contains(sheet, "rememberSsoDefaultStack(") {
+		t.Errorf("%s does not show the stack that asks nothing", ssoOpenSheet)
+	}
+	code := ssoOpenKotlin(t, ssoOpenStack)
+	remembered := ssoOpenFunction(t, code, "fun rememberSsoDefaultStack(")
+	if strings.Contains(remembered, "networkSpace") || len(ssoOpenEffects(t, remembered, "rememberSsoDefaultStack")) != 0 {
+		t.Error("rememberSsoDefaultStack reaches for the server")
+	}
+	if !strings.Contains(code, "sdkStringListToList(Sdk.signInStack(null, listToSdkStringList(buildMethods)))") {
+		t.Error("ssoDefaultStack is not the sdk's stack with no api list")
+	}
 }
 
 // Opening the sign-in screen (every flavor's) or the Add a sign-in method
-// sheet runs no api call: no effect of theirs, or of what they draw, reaches
-// the api, and the sign-in screen's view model starts without it. The api is
-// called from a tap, and from a sign-in or add return handed to the screen.
-func TestSignInScreensOpenWithoutAnApiCall(t *testing.T) {
+// sheet runs no other api call: no effect of theirs, or of what they draw,
+// reaches the api, and the sign-in screen's view model starts without it. The
+// api is called from a tap, and from a sign-in or add return handed to the
+// screen.
+func TestSignInScreensOpenWithoutAnotherApiCall(t *testing.T) {
 	files := []string{
-		"main/java/com/bringyour/network/ui/login/SsoSignInStack.kt",
+		ssoOpenStack,
 		"main/java/com/bringyour/network/ui/login/SsoSignInButton.kt",
 		"main/java/com/bringyour/network/ui/login/LoginStack.kt",
 		"main/java/com/bringyour/network/ui/login/OnboardingCarousel.kt",
 		"main/java/com/bringyour/network/ui/login/OnboardingCarouselSlide.kt",
 		"main/java/com/bringyour/network/ui/login/NetworkServerSelector.kt",
 		"main/java/com/bringyour/network/ui/connection_region/ConnectionRegionUi.kt",
-		"main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt",
+		ssoOpenSheet,
 		"main/java/com/bringyour/network/ui/settings/AddAuthMethods.kt",
 	}
 	for _, flavor := range ssoOpenFlavors {
@@ -314,16 +354,15 @@ func TestSignInScreensOpenWithoutAnApiCall(t *testing.T) {
 		t.Fatalf("read only %d effects", effects)
 	}
 
-	// both screens show the stack above
+	// both screens show their stack above
 	for _, flavor := range ssoOpenFlavors {
 		rel := flavor + "/java/com/bringyour/network/ui/login/LoginInitial.kt"
 		if !strings.Contains(ssoOpenKotlin(t, rel), "val ssoStack = rememberSsoSignInStack()") {
 			t.Errorf("%s does not show the stack", rel)
 		}
 	}
-	const sheet = "main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt"
-	if !strings.Contains(ssoOpenKotlin(t, sheet), "val ssoStack = rememberSsoSignInStack(showSsoOptions)") {
-		t.Errorf("%s does not show the stack", sheet)
+	if !strings.Contains(ssoOpenKotlin(t, ssoOpenSheet), "val ssoStack = rememberSsoDefaultStack(showSsoOptions)") {
+		t.Errorf("%s does not show the stack", ssoOpenSheet)
 	}
 
 	// the sign-in screen's view model starts without the api

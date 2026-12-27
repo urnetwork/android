@@ -20,7 +20,7 @@ import (
 //     device appeared, into stripePortalUrl, and the button did nothing while
 //     that was null: a fetch that failed (not_sent among others) left a
 //     button that did nothing, and a fetch that worked left a link that
-//     expires minutes after it is made. Each dapp flavor kept its own copy.
+//     expires minutes after it is made.
 //   - The delete dialog's Cancel subscription read every page the controller
 //     could not make as "Couldn't open the subscription portal. Please try
 //     again.", also the sdk's sign_in_again (sdk
@@ -163,7 +163,7 @@ func TestManageSubscriptionMakesThePortalOnTheTap(t *testing.T) {
 	}
 }
 
-// One Manage subscription for both dapp flavors (src/stripeSheet), which opens
+// One Manage subscription for the dapp flavor (src/stripeSheet), which opens
 // the page or shows the line that says why it did not open.
 func TestDappManageSubscriptionSaysWhyThePortalDidNotOpen(t *testing.T) {
 	button := portalSignInAgainKotlin(t, portalSignInAgainButton)
@@ -174,11 +174,9 @@ func TestDappManageSubscriptionSaysWhyThePortalDidNotOpen(t *testing.T) {
 		`Toast.makeText(context, context.getString(line), Toast.LENGTH_LONG).show()`,
 		`enabled = !opening,`,
 	)
-	for _, flavor := range []string{"solana_dapp", "ethos_dapp"} {
-		rel := "app/app/src/" + flavor + "/java/com/bringyour/network/ui/settings/ManageSubscriptionButton.kt"
-		if _, err := os.Stat(filepath.Join(portalSignInAgainRoot(t), rel)); err == nil {
-			t.Errorf("%s keeps its own Manage subscription (%s)", flavor, rel)
-		}
+	rel := "app/app/src/solana_dapp/java/com/bringyour/network/ui/settings/ManageSubscriptionButton.kt"
+	if _, err := os.Stat(filepath.Join(portalSignInAgainRoot(t), rel)); err == nil {
+		t.Errorf("solana_dapp keeps its own Manage subscription (%s)", rel)
 	}
 }
 

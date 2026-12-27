@@ -70,3 +70,35 @@ func TestVerifyRefusalIsTheSdksKind(t *testing.T) {
 		}
 	}
 }
+
+// An email or phone added to the account has the same code step, and its sheet
+// words a failed verify by the same kind. It showed one generic line for a code
+// that was not checked, and the server's English for a refused one.
+func TestAddedSignInVerifyIsTheSdksKind(t *testing.T) {
+	sheet := verifyKindRead(t, "../settings/AddAuthMethodSheet.kt")
+	start := strings.Index(sheet, "override fun verifyCode(")
+	if start < 0 {
+		t.Fatal("AddAuthMethodSheet.kt has no verifyCode")
+	}
+	verify := sheet[start:]
+	if end := strings.Index(verify, "nowMillis = "); 0 <= end {
+		verify = verify[:end]
+	}
+	for _, want := range []string{
+		"Sdk.verifyRefusalKindForError(",
+		"signedInErrorMessage(context, refusalCode, null)",
+		"verifyFailureMessage(context, refusalKind, verifyErrMsg, verifyCodeErrMsg)",
+	} {
+		if !strings.Contains(verify, want) {
+			t.Errorf("AddAuthMethodSheet.kt verifyCode has no %q", want)
+		}
+	}
+	for _, unwanted := range []string{"signInMethodFailure(", "refusalMessage"} {
+		if strings.Contains(verify, unwanted) {
+			t.Errorf("AddAuthMethodSheet.kt verifyCode still has %q", unwanted)
+		}
+	}
+	if !strings.Contains(sheet, "val verifyCodeErrMsg = stringResource(id = R.string.verify_input_invalid)") {
+		t.Error("AddAuthMethodSheet.kt has no line for a refused code")
+	}
+}

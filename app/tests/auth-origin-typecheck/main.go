@@ -75,7 +75,7 @@ func main() {
 	home, e := os.UserHomeDir()
 	require(e)
 	cache := filepath.Join(home, ".gradle/caches/modules-2/files-2.1")
-	variant := map[string]string{"google": "playDebug", "ungoogle": "githubDebug", "solana_dapp": "solana_dappDebug", "ethos_dapp": "ethos_dappDebug"}[*flavor]
+	variant := map[string]string{"google": "playDebug", "ungoogle": "githubDebug", "solana_dapp": "solana_dappDebug"}[*flavor]
 	if variant == "" {
 		panic("flavor")
 	}

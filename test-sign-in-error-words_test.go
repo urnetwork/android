@@ -25,7 +25,7 @@ import (
 
 const signInWordsSourceRoot = "app/app/src"
 
-var signInWordsFlavors = []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"}
+var signInWordsFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
 func signInWordsRead(t *testing.T, rel string) string {
 	t.Helper()

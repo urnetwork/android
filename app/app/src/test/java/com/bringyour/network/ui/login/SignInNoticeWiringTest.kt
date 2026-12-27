@@ -41,8 +41,8 @@ class SignInNoticeWiringTest {
             return source.substring(from, to)
         }
 
-        // the sign-in activity of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val LOGIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the sign-in activity of every flavor (play, github, solana_dapp)
+        private val LOGIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp")
             .map { "src/$it/java/com/bringyour/network/LoginActivity.kt" }
     }
 

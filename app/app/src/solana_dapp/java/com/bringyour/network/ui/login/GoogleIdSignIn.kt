@@ -22,7 +22,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingExcept
  * the server reads as before (auth jwt type "google").
  *
  * The same file is in each flavor with Google Play services (google,
- * solana_dapp, ethos_dapp); the others sign in with Google's web flow
+ * solana_dapp); the others sign in with Google's web flow
  * (ungoogle GoogleAddAuthButton, LoginUtils launchSsoOAuth).
  */
 

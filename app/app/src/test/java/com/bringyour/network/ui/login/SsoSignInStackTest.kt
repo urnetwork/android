@@ -5,6 +5,7 @@ import com.bringyour.sdk.Sdk
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -15,11 +16,11 @@ import org.w3c.dom.Element
  * in that order, each a button of one look, and each shown when the sdk's
  * stack holds it. On 2026-12-06 the sign-in screen showed Sign in with
  * Microsoft as a tile, and every attempt ended in not_configured because the
- * api had no Microsoft client. The stack is the sdk's SignInStack of its
- * default list and this build's, read without an api call (2026-12-07), which
- * these tests cannot run (it needs the sdk's library):
- * they hold the app to rendering exactly the stack it returns, in its order,
- * and to the build list it passes. Reads the module's resources; no device.
+ * api had no Microsoft client. The stack is the sdk's
+ * SignInMethodsViewController's, which follows the server and which these
+ * tests cannot run (it needs the sdk's library): they hold the app to
+ * rendering exactly the rows it returns, in its order, and to the build list
+ * it passes. Reads the module's resources; no device.
  */
 class SsoSignInStackTest {
 
@@ -75,6 +76,48 @@ class SsoSignInStackTest {
             listOf(SsoSignInMethod.GOOGLE, SsoSignInMethod.APPLE, SsoSignInMethod.X),
             ssoSignInMethods(listOf(Sdk.SignInMethodGoogle, Sdk.SignInMethodApple, Sdk.SignInMethodX)),
         )
+    }
+
+    // a provider the server switched off keeps its place in the stack; the
+    // screens ask the stack which are off
+    @Test
+    fun aProviderThatIsOffKeepsItsPlace() {
+        val stack = ssoSignInStack(listOf("google" to false, "apple" to true, "facebook" to true, "x" to false))
+        assertEquals(listOf(SsoSignInMethod.GOOGLE, SsoSignInMethod.APPLE, SsoSignInMethod.X), stack.toList())
+        assertEquals(setOf(SsoSignInMethod.APPLE), stack.off)
+        assertEquals(setOf<SsoSignInMethod>(), ssoSignInStack(listOf("google" to false)).off)
+    }
+
+    // two sdk objects can be equal and still be two: another network space
+    // must get a stack of its own
+    @Test
+    fun aRememberKeyIsTheSameOnlyForTheSameObject() {
+        val one = listOf("space")
+        val other = listOf("space")
+        assertEquals(one, other)
+        assertEquals(SameObject(one), SameObject(one))
+        assertEquals(SameObject(one).hashCode(), SameObject(one).hashCode())
+        assertNotEquals(SameObject(one), SameObject(other))
+        assertEquals(SameObject(null), SameObject(null))
+        assertNotEquals(SameObject(null), SameObject(one))
+    }
+
+    // the line a tap on a greyed button shows names the provider
+    @Test
+    fun everyLanguageNamesTheProviderThatIsOff() {
+        assertEquals(
+            listOf(R.string.google, R.string.apple, R.string.microsoft, R.string.x),
+            SsoSignInMethod.entries.map { it.nameRes },
+        )
+        val res = moduleFile("src/main/res/values/strings.xml").parentFile!!.parentFile!!
+        val locales = res.listFiles { file -> file.name == "values" || file.name.startsWith("values-") }!!
+            .filter { File(it, "strings.xml").isFile }
+        assertTrue(locales.size > 1)
+        for (locale in locales) {
+            val line = strings(File(locale, "strings.xml"))["sign_in_method_off"]
+            assertNotNull(locale.name, line)
+            assertEquals(locale.name, 1, Regex("%(1\\$)?s").findAll(line!!).count())
+        }
     }
 
     // the build list: every provider where the build offers single sign-on,

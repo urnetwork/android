@@ -14,7 +14,7 @@ import (
 // the SDK"). Each flavor's LoginViewModel took Android's own email pattern
 // (Patterns.EMAIL_ADDRESS) beside the sdk phone rule, and the create-network
 // and reset screens took the platform phone pattern, which passes
-// "(555) 123-4567", a format the login does not send. The four flavor copies
+// "(555) 123-4567", a format the login does not send. The flavor copies
 // of sign-in each held the rule.
 //
 // These read the Kotlin, which can't run here, with its comments and string
@@ -25,7 +25,7 @@ import (
 
 const userAuthFieldSourceRoot = "app/app/src"
 
-var userAuthFieldFlavors = []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"}
+var userAuthFieldFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
 func userAuthFieldRead(t *testing.T, rel string) string {
 	t.Helper()

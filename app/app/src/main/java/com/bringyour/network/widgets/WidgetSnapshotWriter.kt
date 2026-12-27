@@ -204,10 +204,10 @@ class WidgetSnapshotWriter(
             return
         }
         this.device = device
-        connectEnabled = device.connectEnabled
-        providing = device.provideEnabled
-        provideMode = device.provideControlMode ?: ""
-        location = locationSnapshot(device.connectLocation)
+        // the counters are asked for before their listeners are added: a
+        // change missed in between is in the next report, which counts on
+        // from here, and a report older than the answer would read as a
+        // counter that started over
         device.packetStats?.let { accumulator.recordClient(it.remoteEgressByteCount, it.remoteIngressByteCount) }
         device.providerPacketStats?.let {
             accumulator.recordProvider(
@@ -253,6 +253,13 @@ class WidgetSnapshotWriter(
                 routineReload.request(urgent = true)
             }
         }
+        // asked only now, with the listeners in place: a change that comes
+        // while the device answers is posted to this thread, so it is applied
+        // after the answer and the newest state stays
+        connectEnabled = device.connectEnabled
+        providing = device.provideEnabled
+        provideMode = device.provideControlMode ?: ""
+        location = locationSnapshot(device.connectLocation)
         // the dashboard says connected only once the window holds its
         // providers and the tunnel is up: follow both, re-rendering it when
         // what it says changes
