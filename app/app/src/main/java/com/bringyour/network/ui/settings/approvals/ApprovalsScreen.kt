@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.agentPersonName
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.bot.balance.PlanRequestList
@@ -79,7 +80,12 @@ internal interface ApprovalsActions {
  * of them whole. [openRemoval] takes an alarm's id and its device's key.
  */
 @Composable
-internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit, openRemoval: (String, String) -> Unit) {
+internal fun ApprovalsScreen(
+    viewModel: ApprovalsViewModel,
+    onBack: () -> Unit,
+    openRemoval: (String, String) -> Unit,
+    openSession: (name: String) -> Unit,
+) {
     val page = viewModel.approvals
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) {
@@ -133,7 +139,7 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit, 
     }
     val ui = page.shown()
     ApprovalToRemoval(ui, openRemoval)
-    ApprovalsFrame(ui, host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
+    ApprovalsFrame(ui, host, actions, onBack, openSession, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
         plans?.let { PlanRequestList(it.ui, it::openRequest) }
     }
 }
@@ -162,6 +168,7 @@ internal fun ApprovalsFrame(
     host: SidecarHostState,
     actions: ApprovalsActions,
     onBack: () -> Unit,
+    openSession: (name: String) -> Unit = {},
     // what members ask to buy, which the network's billing holds and this page's read does not
     memberAsks: Boolean = false,
     planRequests: @Composable () -> Unit = {},
@@ -170,7 +177,7 @@ internal fun ApprovalsFrame(
     KitPanes(
         detail = if (detail == null) null else ({ ApprovalDetailPane(ui, detail, actions) }),
         onCloseDetail = actions::closeDetail,
-        list = { ApprovalsList(ui, host, actions, onBack, memberAsks, planRequests) },
+        list = { ApprovalsList(ui, host, actions, onBack, openSession, memberAsks, planRequests) },
     )
 }
 
@@ -180,6 +187,7 @@ private fun ApprovalsList(
     host: SidecarHostState,
     actions: ApprovalsActions,
     onBack: () -> Unit,
+    openSession: (name: String) -> Unit,
     memberAsks: Boolean,
     planRequests: @Composable () -> Unit,
 ) {
@@ -201,14 +209,27 @@ private fun ApprovalsList(
             head = {
                 outcome?.let { note(it, key = "outcome") }
                 if (memberAsks) block("plan-requests") { planRequests() }
-                // a member's request waits too, so with one the page doesn't say that nothing does
-                if (!memberAsks || read.shown.body != KitBody.Empty || read.shown.stale != KitStale.None) read(read.shown, words, onRetry = actions::refresh) {}
+                val answers = ui?.answers.orEmpty()
+                rows(answers, key = { "answer:" + it.id }) { ApprovalAnswerItem(it, openSession) }
+                // these wait too, so with one the page doesn't say that nothing does
+                if (!memberAsks && answers.isEmpty() || read.shown.body != KitBody.Empty || read.shown.stale != KitStale.None) read(read.shown, words, onRetry = actions::refresh) {}
             },
         ) { row -> ApprovalItem(row, selected = row.key == ui?.detail?.key) { actions.open(row) } }
     }
 }
 
 private val noApprovals = KitWindow<ApprovalRow>(emptyList(), KitNewest.First)
+
+/** Says only that it waits. It is read whole, and sent or kept, on the session's own page. */
+@Composable
+private fun ApprovalAnswerItem(answer: ApprovalAnswer, openSession: (name: String) -> Unit) {
+    KitRow(
+        title = stringResource(R.string.agent_access_answer_ready, pageName(answer.agentName), agentPersonName(answer.personName)),
+        titleLines = KIT_WHOLE,
+        end = KitEnd.Go(),
+        onClick = { openSession(answer.agentName) },
+    )
+}
 
 @Composable
 private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit) {
@@ -232,8 +253,9 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
 @Composable
 private fun approvalWarnings(detail: ApprovalDetail): List<ApprovalNote> {
     val outside = stringResource(R.string.private_outside)
-    return remember(detail, outside) {
-        listOfNotNull(ApprovalNote(outside).takeIf { detail.page.tainted && !detail.page.saysOutside }) + detail.page.warnings
+    val agent = detail.agent?.let { approvalAgentWarnings(it) }.orEmpty()
+    return remember(detail, outside, agent) {
+        listOfNotNull(ApprovalNote(outside).takeIf { detail.page.tainted && !detail.page.saysOutside }) + agent + detail.page.warnings
     }
 }
 
@@ -280,6 +302,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                 }
                 if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
                 if (detail.offersApprove) detail.access?.let { ApprovalAccessReplaces(it) }
+                if (detail.offersApprove) detail.agent?.let { ApprovalAgentPromise(it) }
                 if (detail.retired) KitNote(stringResource(R.string.approval_retired), Modifier.padding(bottom = KitSpace.s), KitTone.Caution)
                 if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions) { revoking = true }
             }
@@ -291,7 +314,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
         val safety = stringResource(R.string.team_wait_number)
         val devices = stringResource(R.string.approval_old_devices)
         val support = stringResource(R.string.approval_for_support)
-        val wants = detail.access?.let { approvalAccessWants(it) }
+        val wants = detail.access?.let { approvalAccessWants(it) } ?: detail.agent?.let { approvalAgentWants(it) }
         val howLong = stringResource(R.string.repo_access_how_long)
         val askedTime = detail.access?.let { approvalAccessAsked(it) }.orEmpty()
         KitAskedPage(asked, asks = detail.offersApprove) {
@@ -399,7 +422,9 @@ private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, read: Boo
 private fun approvalAbout(detail: ApprovalDetail): List<ApprovalField> = buildList {
     unnamedApprovalAct(detail.kindId, detail.actionId)?.let { add(aboutField(R.string.approval_field_act, it)) }
     // the device of a teammate that asks stands with what they ask for
-    if (detail.deviceName.isNotEmpty() && !(detail.access?.isNamed == true && detail.access.deviceName == detail.deviceName)) {
+    val saysDevice = detail.access?.isNamed == true && detail.access.deviceName == detail.deviceName ||
+        detail.agent?.isNamed == true && detail.agent.deviceName == detail.deviceName
+    if (detail.deviceName.isNotEmpty() && !saysDevice) {
         add(aboutField(R.string.device, detail.deviceName))
     }
     if (detail.atMillis != 0L) add(aboutField(R.string.approval_field_raised, pageTime(detail.atMillis)))
@@ -407,7 +432,13 @@ private fun approvalAbout(detail: ApprovalDetail): List<ApprovalField> = buildLi
     if (detail.asksPresence) add(aboutField(R.string.approval_field_confirm, stringResource(R.string.other_device_presence_required)))
     // that the run read outside content is a warning, and stands over all this
     val fields = detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal && !it.taints }
-    addAll(if (detail.access == null) fields else approvalAccessFields(detail.access, fields))
+    addAll(
+        when {
+            detail.access != null -> approvalAccessFields(detail.access, fields)
+            detail.agent != null -> approvalAgentFields(detail.agent, fields)
+            else -> fields
+        },
+    )
 }
 
 // what the request says of a new device, over the number that the person compares

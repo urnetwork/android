@@ -35,7 +35,13 @@ internal data class ApprovalsUi(
     // where the answer to an alarm would lose files: nothing was signed, and the removal of this device shows them and asks
     val outcomeAlarmId: String = "",
     val outcomeDeviceKey: String = "",
+    // the answers of the person's own sessions that wait for their OK to go to a teammate
+    val answers: List<ApprovalAnswer> = emptyList(),
 )
+
+/** An answer that waits: the person reads it whole on its session's own page, and sends it or keeps it there. */
+@Immutable
+internal data class ApprovalAnswer(val id: String, val agentName: String, val personName: String)
 
 @Immutable
 internal data class ApprovalRow(
@@ -87,6 +93,8 @@ internal data class ApprovalDetail(
     val devices: List<ApprovalOldDevice> = emptyList(),
     // what a teammate asks for, null for every other item
     val access: ApprovalAccess? = null,
+    // which of the person's agents a teammate asks to use, null for every other item
+    val agent: ApprovalAgent? = null,
     val asksPresence: Boolean = false,
     // a device is let in only once the person says they compared its number
     val asksCompare: Boolean = false,
@@ -106,7 +114,7 @@ internal data class ApprovalDetail(
      * a time they chose makes it another request, though each makes another version. Neither does the mark that nobody waits any more.
      */
     val asked: String
-        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked)
+        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked, agent)
             .joinToString("\n")
 }
 
@@ -148,6 +156,7 @@ internal fun approvalsController(controller: SidecarApprovalsViewController) =
                 outcomePresenceId = snapshot.outcomePresenceId,
                 outcomeAlarmId = snapshot.outcomeAlarmId,
                 outcomeDeviceKey = snapshot.outcomeDeviceKey,
+                answers = sdkValues(snapshot.answers.len(), snapshot.answers::get) { ApprovalAnswer(it.id, it.agentName, it.personName) },
             )
         }
     }
@@ -196,6 +205,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     },
     onCount = detail.onCount,
     access = detail.access?.let(::approvalAccess),
+    agent = detail.agent?.let(::approvalAgent),
     devices = sdkValues(detail.workers.len(), detail.workers::get) { device ->
         ApprovalOldDevice(device.deviceId, device.memberId, device.admittedAtMillis)
     },

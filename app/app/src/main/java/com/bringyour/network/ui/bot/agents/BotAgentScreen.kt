@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.account.team.TeamAgentsUi
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
@@ -66,6 +67,9 @@ internal fun BotAgentPage(
 ) {
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
+    val access = viewModel.access.shown()
+    // the controller that opens after a background holds no page
+    LaunchedEffect(viewModel.access.holder) { viewModel.access.controller?.openPage(viewModel.name) }
     val now = rememberMinute()
     var part by rememberSaveable { mutableStateOf<BotAgentPart?>(null) }
     BotAgentFrame(
@@ -82,6 +86,8 @@ internal fun BotAgentPage(
         onAmplifiers = onAmplifiers,
         part = part,
         onPart = { part = it },
+        access = access,
+        accessActions = viewModel.accessActions,
     )
     ui?.threadShown?.let { BotThreadSheet(ui.thread, it, now, viewModel.actions::closeThread, viewModel.actions::retry) }
 }
@@ -105,6 +111,9 @@ internal fun BotAgentFrame(
     onAmplifiers: ((agentId: String) -> Unit)? = null,
     part: BotAgentPart? = null,
     onPart: (BotAgentPart?) -> Unit = {},
+    // who of the Team may use it, null where there is no Team or this isn't known yet
+    access: TeamAgentsUi? = null,
+    accessActions: BotAgentAccessActions = object : BotAgentAccessActions {},
 ) {
     val unavailable = stringResource(R.string.sidecar_state_unavailable)
     val words = KitReadWords(
@@ -118,6 +127,7 @@ internal fun BotAgentFrame(
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val facts = ui?.facts
     val endWords = ui?.let { agentEndWords(it.end, name) }.orEmpty()
+    val accessWords = botAgentAccessWords(access)
     if (part != null && facts != null) {
         BackHandler { onPart(null) }
         KitScreen(title = partTitle(part, name, ui), onBack = { onPart(null) }) {
@@ -144,6 +154,7 @@ internal fun BotAgentFrame(
         KitColumn {
             read(shown, words, onRetry = actions::retry, skeletonRows = 4) {
                 if (facts == null) return@read
+                agentAnswers(access, accessWords, accessActions)
                 group("facts") { KitFacts(agentFacts(facts)) }
                 group("parts") {
                     BotAgentStartedRow(facts, nowMillis, onAgent)
@@ -181,12 +192,14 @@ internal fun BotAgentFrame(
                         }
                     }
                 }
+                agentAccess(access?.page, accessWords, accessActions)
             }
             // apart from the rest, and what came of it stands also once the agent has left the lists
             ui?.let { agentEnd(it.end) { asksEnd = true } }
             endWords.forEachIndexed { at, line -> note(line, key = "end:$at") }
         }
     }
+    access?.end?.takeUnless { it.isOwnAccess }?.let { AgentEndQuestion(it, accessActions) }
     if (asksEnd && ui?.end?.canEnd == true) {
         KitConfirm(
             title = stringResource(R.string.bot_agent_end_title, pageName(name)),
