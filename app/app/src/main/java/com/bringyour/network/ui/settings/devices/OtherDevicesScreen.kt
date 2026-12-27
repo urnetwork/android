@@ -237,6 +237,7 @@ private fun OtherDeviceList(
         failed = stringResource(R.string.manage_devices_load_failed),
     )
     val outcome = ui?.let { revokeOutcome(it.outcomeId, it.outcomeName) }
+    val stillSignedIn = if (ui?.outcomeStillSignedIn == true) stringResource(R.string.other_device_still_signed_in) else null
     val kept = ui?.let { keptWords(it.outcomeKeptId) }
     val again = ui?.outcomeSetAgain.orEmpty().map { settingLabel(it) }
     val againTitle = stringResource(R.string.other_device_set_again)
@@ -257,6 +258,7 @@ private fun OtherDeviceList(
             onNewer = actions::newer,
             head = {
                 outcome?.let { note(it, key = "outcome") }
+                stillSignedIn?.let { note(it, key = "still-signed-in") }
                 kept?.let { note(it, key = "kept") }
                 if (again.isNotEmpty()) {
                     note(againTitle, key = "again")
@@ -415,7 +417,6 @@ private fun RevokeReasonStep(revocation: RevocationUi, actions: OtherDevicesActi
     val question = stringResource(if (revocation.removed) R.string.other_device_was_gone else R.string.other_device_question)
     val gone = stringResource(R.string.other_device_compromise_effect)
     val notSure = stringResource(R.string.other_device_not_sure)
-    val signsOut = if (revocation.signsOut) stringResource(R.string.other_device_signs_out) else null
     val options = listOf(
         KitOption(Sdk.SidecarRevokeCompromise, stringResource(R.string.other_device_gone), detail = gone),
         KitOption(
@@ -442,7 +443,6 @@ private fun RevokeReasonStep(revocation: RevocationUi, actions: OtherDevicesActi
             } else {
                 block("answer") { KitChoice(options, revocation.reasonId, actions::answer) }
             }
-            signsOut?.let { note(it, key = "signs-out") }
             if (revocation.reasonId == Sdk.SidecarRevokeCompromise) {
                 group("held") {
                     KitRow(
@@ -474,7 +474,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
     val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
     val lost = stringResource(R.string.other_device_lost_effect)
     val plans = stringResource(R.string.plans_lost_device)
-    val signsOut = if (revocation.signsOut) stringResource(R.string.other_device_signs_out) else null
+    val signsOut = signOutHint(revocation.signOutHintId)
     val loses = revocation.lossId.isNotEmpty()
     val remove = stringResource(if (loses) R.string.other_device_files_confirm else R.string.agent_prefs_revoke)
     val files = if (loses) lostFiles(revocation) else null
@@ -512,6 +512,10 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
                 }
             },
         ) { line ->
+            if (line.group == Sdk.SidecarRevokeEffectLose) {
+                KitRow(title = inboxKeysName(line.inboxId, line.name), titleLines = KIT_WHOLE, supporting = inboxKeysWords(line.inboxId, line.keysId))
+                return@KitWindowList
+            }
             KitRow(
                 title = line.name.ifEmpty { revokeKind(line.kindId)?.let { stringResource(it) } ?: line.kindId },
                 supporting = if (line.name.isEmpty()) pageAddress(line.idText) else revokeKind(line.kindId)?.let { stringResource(it) } ?: line.kindId,
@@ -644,7 +648,16 @@ private fun revokeEffect(effectId: String): Int = when (effectId) {
     Sdk.SidecarRevokeEffectPark -> R.string.other_device_park
     Sdk.SidecarRevokeEffectReseal -> R.string.other_device_reseal
     Sdk.SidecarRevokeEffectKey -> R.string.other_device_keys_removed
+    Sdk.SidecarRevokeEffectLose -> R.string.other_device_lose
     else -> R.string.other_device_stands
+}
+
+/** What a removal does to the device's app, an Sdk.SidecarSignOutHint*. Null for nothing, and for a value this build doesn't know. */
+@Composable
+internal fun signOutHint(hintId: String): String? = when (hintId) {
+    Sdk.SidecarSignOutHintEnds -> stringResource(R.string.other_device_signs_out)
+    Sdk.SidecarSignOutHintUnless -> stringResource(R.string.other_device_signs_out_unless)
+    else -> null
 }
 
 /** Null for a kind this build has no words for, which shows its own name. */

@@ -92,6 +92,17 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
         TeamFailedCheck(it.key, it.asker?.let(::teamRulePart), it.check, it.wantsAllowed, it.unknown)
     },
     departed = change.departed.texts(),
+    addresses = change.addresses?.let { addresses ->
+        TeamAddressMoves(
+            stateId = addresses.stateId,
+            updates = teamSubjects(addresses.updates),
+            moreUpdates = addresses.moreUpdates,
+            moves = sdkValues(addresses.moves.len(), addresses.moves::get) {
+                TeamAddressMove(teamSubject(it.device), it.address, it.range, it.roleId, it.role, it.waits)
+            },
+            moveCount = addresses.moveCount,
+        )
+    },
 )
 
 private fun teamEffects(effects: SidecarTeamRulesEffectList) = sdkValues(effects.len(), effects::get) {

@@ -56,6 +56,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.theme.TextFaint
@@ -592,7 +593,10 @@ private fun PlanInForce(ui: PlansUi, manage: (String) -> Unit) {
             supporting = if (ui.paidEndMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.paidEndMillis, locale)),
         )
         val market = planMarketWords(ui.paidMarket)
-        if (market != 0) WordsRow(stringResource(market), onClick = manageOf(ui.paidMarket, manage))
+        if (market != 0) {
+            val device = if (ui.paidDeviceName.isEmpty()) null else stringResource(R.string.compute_monthly_device, pageName(ui.paidDeviceName))
+            WordsRow(listOfNotNull(stringResource(market), device).joinToString("\n"), onClick = manageOf(ui.paidMarket, manage))
+        }
     }
 }
 

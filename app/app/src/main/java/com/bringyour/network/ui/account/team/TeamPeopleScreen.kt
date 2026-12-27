@@ -62,6 +62,7 @@ internal interface TeamPeopleActions {
     fun remove(memberId: String) = Unit
     fun changeRole(memberId: String) = Unit
     fun confirmRemoval(id: Long) = Unit
+    fun losesKeys(id: Long, loses: Boolean) = Unit
     fun closeRemoval(id: Long) = Unit
 
     /** Ends a person's access, after the question. */
@@ -111,6 +112,10 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
                 page.controller?.confirmRemoval(id)
             }
 
+            override fun losesKeys(id: Long, loses: Boolean) {
+                page.controller?.setRemovalLosesKeys(id, loses)
+            }
+
             override fun closeRemoval(id: Long) {
                 page.controller?.cancelRemoval(id)
             }
@@ -132,6 +137,10 @@ internal fun TeamPeoplePage(viewModel: TeamViewModel, onBack: () -> Unit) {
         object : TeamRoleChangeActions {
             override fun choose(id: Long, roleId: String) {
                 page.controller?.chooseRole(id, roleId)
+            }
+
+            override fun losesKeys(id: Long, loses: Boolean) {
+                page.controller?.setRoleChangeLosesKeys(id, loses)
             }
 
             override fun confirm(id: Long) {
@@ -377,7 +386,7 @@ internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions
     val asks = removal.stateId != Sdk.SidecarTeamStepDone && removal.stateId != Sdk.SidecarTeamStepFailed
     // nothing is said before it was checked
     val asked = if (!asks) null else rememberKitAsked(
-        remember(removal) { if (removal.stateId == Sdk.SidecarTeamStepChecking) "" else removal.copy(stateId = "", error = null).toString() },
+        remember(removal) { if (removal.stateId == Sdk.SidecarTeamStepChecking) "" else removal.copy(stateId = "", error = null, losesKeys = false, canConfirm = false).toString() },
     )
     KitSheet(
         title = if (removal.email.isEmpty()) stringResource(R.string.team_remove) else stringResource(R.string.models_remove_title, pageAddress(removal.email)),
@@ -444,7 +453,7 @@ internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions,
                 KitAction(
                     stringResource(R.string.remove),
                     danger = true,
-                    enabled = removal.stateId == Sdk.SidecarTeamStepConfirm && read,
+                    enabled = removal.canConfirm && read,
                     onClick = { actions.confirmRemoval(removal.id) },
                 ),
                 KitWeight.Primary,
@@ -505,6 +514,10 @@ internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi, first: List<
                 )
             }
             if (removal.needsOwner) KitNote(stringResource(R.string.team_sign_owner_needed))
+            val sending = removal.stateId == Sdk.SidecarTeamStepSending
+            TeamKeysLoss(removal.losses, removal.asksLoseKeys, removal.losesKeys, stringResource(R.string.team_remove_anyway), enabled = !sending) {
+                actions?.losesKeys(removal.id, it)
+            }
         }
     }
 }

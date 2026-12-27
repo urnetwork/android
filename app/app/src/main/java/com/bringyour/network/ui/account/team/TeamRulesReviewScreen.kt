@@ -163,6 +163,7 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
     val pendingWhy = stringResource(R.string.team_rules_pending)
     val leftOut = stringResource(R.string.approval_field_left_out)
     val leftOutWhy = stringResource(R.string.team_rules_left_out)
+    val addresses = change.addresses?.let { teamAddressMoves(it) }
     return {
         when {
             change.working -> block("reading") { KitSkeleton(4) }
@@ -209,6 +210,7 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
                     }
                 }
                 if (0 < change.repoCount) note(repos, key = "repos")
+                addresses?.invoke(this)
                 // the save also puts in force what others changed, and drops what its signer may not sign, whatever it is about itself
                 if (change.pending.isNotEmpty()) {
                     title(pending, key = "title:pending")
@@ -226,6 +228,51 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
                 }
             }
         }
+    }
+}
+
+/**
+ * What a changed role does to the addresses of the Team's devices: nothing
+ * before those listed are updated, else each device that takes another. The
+ * save that turns this on for good says so.
+ */
+@Composable
+private fun teamAddressMoves(addresses: TeamAddressMoves): (KitColumnScope.() -> Unit)? {
+    val stay = addresses.stateId == Sdk.SidecarTeamAddressesStay
+    val turnsOn = addresses.stateId == Sdk.SidecarTeamAddressesTurnOn
+    val heading = stringResource(R.string.team_addresses_title)
+    val update = stringResource(R.string.team_role_moves_update)
+    val moreUpdates = stringResource(R.string.team_role_moves_more)
+    val save = stringResource(R.string.team_role_moves_save)
+    val more = stringResource(R.string.team_rules_effects_more, kitCount(addresses.moveCount - addresses.moves.size))
+    val reconnect = stringResource(R.string.team_addresses_reconnect)
+    if (!stay && !turnsOn && addresses.moves.isEmpty()) return null
+    return {
+        title(heading, key = "title:addresses")
+        if (stay) {
+            note(update, key = "addresses:update")
+            rows(addresses.updates.withIndex().toList(), key = { "update:" + it.index }) { (_, device) ->
+                KitRow(teamSubjectName(device), Modifier.semantics { isSensitiveData = true }, titleLines = KIT_WHOLE)
+            }
+            if (addresses.moreUpdates) note(moreUpdates, key = "addresses:more-updates")
+        } else {
+            if (turnsOn) note(save, key = "addresses:save")
+            rows(addresses.moves.withIndex().toList(), key = { "address:" + it.index }) { (_, move) ->
+                KitRow(teamSubjectName(move.device), Modifier.semantics { isSensitiveData = true }, titleLines = KIT_WHOLE, supporting = teamAddressMove(move))
+            }
+            if (addresses.moves.size < addresses.moveCount) note(more, key = "addresses:more")
+            if (addresses.moves.any { !it.waits }) note(reconnect, key = "addresses:reconnect")
+        }
+    }
+}
+
+@Composable
+private fun teamAddressMove(move: TeamAddressMove): String {
+    val role = if (move.roleId.isEmpty()) move.roleName else stringResource(teamRole(move.roleId))
+    return when {
+        move.waits -> stringResource(R.string.team_address_waits, move.address, move.range)
+        role.isEmpty() -> stringResource(R.string.team_address_moves_out, move.address, move.range)
+        else -> stringResource(R.string.team_address_moves_to, move.address, role, move.range)
     }
 }
 

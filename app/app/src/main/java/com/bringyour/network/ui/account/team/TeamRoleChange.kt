@@ -20,6 +20,7 @@ import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
@@ -29,6 +30,8 @@ import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.settings.approvals.presenceText
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.InboxKeysLosses
 import com.bringyour.sdk.Sdk
 
 /** A person's built-in role being changed (TM1), or what became of it (plan of the sdk's people controller). */
@@ -65,6 +68,10 @@ internal data class TeamRoleChangeUi(
     // why the person's check didn't pass
     val presenceId: String = "",
     val canConfirm: Boolean = false,
+    // what may lose its keys with the role, and whether the change waits for a yes of its own to that
+    val losses: List<InboxKeysLoss> = emptyList(),
+    val asksLoseKeys: Boolean = false,
+    val losesKeys: Boolean = false,
 ) {
     val asks: Boolean get() = stateId == Sdk.SidecarTeamStepConfirm || sending
 
@@ -74,6 +81,7 @@ internal data class TeamRoleChangeUi(
 /** What a role's change asks for. Only [confirm] signs. */
 internal interface TeamRoleChangeActions {
     fun choose(id: Long, roleId: String) = Unit
+    fun losesKeys(id: Long, loses: Boolean) = Unit
     fun confirm(id: Long) = Unit
     fun close(id: Long) = Unit
 }
@@ -81,7 +89,7 @@ internal interface TeamRoleChangeActions {
 /** The roles to choose from, what the chosen one does, and then what became of it. */
 @Composable
 internal fun TeamRoleChangeSheet(change: TeamRoleChangeUi, actions: TeamRoleChangeActions) {
-    val asked = if (!change.asks) null else rememberKitAsked(remember(change) { change.copy(stateId = "").toString() })
+    val asked = if (!change.asks) null else rememberKitAsked(remember(change) { change.copy(stateId = "", losesKeys = false, canConfirm = false).toString() })
     KitSheet(
         title = teamRoleChangeTitle(change),
         onDismiss = { actions.close(change.id) },
@@ -146,7 +154,12 @@ internal fun TeamRoleChangeContent(change: TeamRoleChangeUi, actions: TeamRoleCh
         when {
             change.stateId == Sdk.SidecarTeamStepChecking -> KitSkeleton(1)
             change.stateId == Sdk.SidecarTeamStepFailed -> KitMessage(teamSignRefusal(change.errorId, change.presenceId))
-            change.asks -> TeamRoleChangeEffects(change)
+            change.asks -> {
+                TeamRoleChangeEffects(change)
+                TeamKeysLoss(change.losses, change.asksLoseKeys, change.losesKeys, stringResource(R.string.team_role_change_anyway), enabled = !change.sending) {
+                    actions.losesKeys(change.id, it)
+                }
+            }
         }
     }
 }
@@ -171,6 +184,19 @@ private fun TeamRoleChangeEffects(change: TeamRoleChangeUi) {
     if (0 < change.neededAfter) {
         KitNote(stringResource(R.string.team_role_change_needed, kitCount(change.neededBefore), kitCount(change.neededAfter)))
     }
+}
+
+/**
+ * What may be lost for good with a person's devices, whole and before the yes.
+ * Where the sdk [asks] for it, a yes of its own stands under it, and the button
+ * waits for that one.
+ */
+@Composable
+internal fun TeamKeysLoss(losses: List<InboxKeysLoss>, asks: Boolean, loses: Boolean, yes: String, enabled: Boolean, onChange: (Boolean) -> Unit) {
+    if (losses.isEmpty() && !asks) return
+    KitSectionTitle(stringResource(R.string.team_loses_title))
+    InboxKeysLosses(losses)
+    if (asks) KitGroup { KitRow(title = yes, end = KitEnd.Switch(loses, onChange), enabled = enabled) }
 }
 
 /** What a signature made on this device did: the change is in force ([done]), or it waits for other admins or for a connection. */

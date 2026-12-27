@@ -28,6 +28,8 @@ internal data class OtherDevicesUi(
     // an Sdk.SidecarRevokeOutcome*, and the name of the device it is about
     val outcomeId: String = "",
     val outcomeName: String = "",
+    // our servers refused to sign its app out
+    val outcomeStillSignedIn: Boolean = false,
     // what came of keeping its notes and settings, an Sdk.SidecarRevokeKept*, and the settings to set again
     val outcomeKeptId: String = "",
     val outcomeSetAgain: List<String> = emptyList(),
@@ -65,8 +67,8 @@ internal data class RevocationUi(
     val stepId: String,
     // it already went the ordinary way: this reports it as lost or stolen
     val removed: Boolean = false,
-    // its app is signed out of URnetwork too, whatever the answer
-    val signsOut: Boolean = false,
+    // what the removal does to its app, an Sdk.SidecarSignOutHint*, known with the plan
+    val signOutHintId: String = "",
     // the person's answer, "" until they gave one
     val reasonId: String = "",
     val heldAtMillis: Long = 0,
@@ -109,6 +111,9 @@ internal data class RevokeLine(
     val idText: String,
     val canChoose: Boolean = false,
     val on: Boolean = false,
+    // of Sdk.SidecarRevokeEffectLose: what may lose its keys with the device ([inboxKeysName], [inboxKeysWords])
+    val inboxId: String = "",
+    val keysId: String = "",
 ) : KitRowValue
 
 internal fun otherDevicesController(controller: SidecarOtherDevicesViewController) =
@@ -127,6 +132,7 @@ internal fun otherDevicesController(controller: SidecarOtherDevicesViewControlle
                 revocation = snapshot.revocation?.let { revocation(it, previous?.revocation, snapshot.version) },
                 outcomeId = snapshot.outcomeId,
                 outcomeName = snapshot.outcomeName,
+                outcomeStillSignedIn = snapshot.outcomeStillSignedIn,
                 outcomeKeptId = snapshot.outcomeKeptId,
                 outcomeSetAgain = snapshot.outcomeSetAgain.values(),
                 replaces = snapshot.replacesRead?.let { replacesUi(it, snapshot.replaces) },
@@ -154,7 +160,7 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
         deviceName = revocation.deviceName,
         stepId = revocation.stepId,
         removed = revocation.removed,
-        signsOut = revocation.signsOut,
+        signOutHintId = revocation.signOutHintId,
         reasonId = revocation.reasonId,
         heldAtMillis = revocation.heldAtMillis,
         keepsFromMillis = revocation.keepsFromMillis,
@@ -167,6 +173,7 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
             Sdk.SidecarRevokeEffectReseal to revocation.resealCount,
             Sdk.SidecarRevokeEffectStands to revocation.standsCount,
             Sdk.SidecarRevokeEffectKey to revocation.keyCount,
+            Sdk.SidecarRevokeEffectLose to revocation.loseCount,
         ),
         lossId = revocation.lossId,
         lostProjects = revocation.lostProjectCount,
@@ -195,4 +202,6 @@ private fun revokeLine(row: SidecarRevokeRow) = RevokeLine(
     idText = row.idText,
     canChoose = row.canChoose,
     on = row.on,
+    inboxId = row.inboxId,
+    keysId = row.keysId,
 )

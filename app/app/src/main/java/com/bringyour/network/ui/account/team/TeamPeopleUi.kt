@@ -10,6 +10,8 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamPeopleSnapshot
 import com.bringyour.sdk.SidecarTeamPeopleViewController
@@ -101,6 +103,11 @@ internal data class TeamRemovalUi(
     val canSuspend: Boolean = false,
     // whose removals come first
     val unsignedMemberIds: List<String> = emptyList(),
+    // what may lose its keys with their devices, and whether the removal waits for a yes of its own to that
+    val losses: List<InboxKeysLoss> = emptyList(),
+    val asksLoseKeys: Boolean = false,
+    val losesKeys: Boolean = false,
+    val canConfirm: Boolean = false,
 )
 
 internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
@@ -134,6 +141,9 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                         devices = teamDevices(it.devices),
                         addressId = it.addressId,
                         canConfirm = it.canConfirm,
+                        losses = it.inboxKeys.toUi(),
+                        asksLoseKeys = it.asksLoseKeys,
+                        losesKeys = it.losesKeys,
                         stateId = it.stateId,
                         choices = it.choices.texts(),
                         fromRoleId = it.fromRoleId,
@@ -172,4 +182,8 @@ private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     error = teamRefusal(removal.errorId, removal.errorMessage),
     canSuspend = removal.canSuspend,
     unsignedMemberIds = sdkValues(removal.unsignedMemberIds.len(), removal.unsignedMemberIds::get) { it },
+    losses = removal.inboxKeys.toUi(),
+    asksLoseKeys = removal.asksLoseKeys,
+    losesKeys = removal.losesKeys,
+    canConfirm = removal.canConfirm,
 )

@@ -22,6 +22,7 @@ import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -49,6 +50,8 @@ class TeamSuspensionFixtureTest {
 
     private val actions = object : TeamPeopleActions {
         override fun remove(memberId: String) = say("remove $memberId")
+        override fun confirmRemoval(id: Long) = say("confirm $id")
+        override fun losesKeys(id: Long, loses: Boolean) = say("loses $id $loses")
         override fun closeRemoval(id: Long) = say("close $id")
         override fun suspend(memberId: String) = say("suspend $memberId")
         override fun restore(memberId: String) = say("restore $memberId")
@@ -109,6 +112,62 @@ class TeamSuspensionFixtureTest {
         compose.runOnIdle { removal = waits.copy(id = 2, canSuspend = false, error = TeamRefusal(Sdk.SidecarTeamErrorUnknown, "")) }
         compose.waitForIdle()
         buttons(suspend).assertCountEquals(0)
+    }
+
+    /** Where a shared inbox would lose its keys, each is named, and Remove waits for a yes of its own to that. */
+    @Test
+    fun aRemovalThatLosesKeysWaitsForAYesToThat() {
+        val asks = waits.copy(
+            stateId = Sdk.SidecarTeamStepConfirm, error = null, canSuspend = false, canConfirm = false, asksLoseKeys = true,
+            losses = listOf(
+                InboxKeysLoss(Sdk.SidecarInboxKindGroup, Sdk.SidecarInboxKeysNobody),
+                InboxKeysLoss(Sdk.SidecarInboxKindRecord, Sdk.SidecarInboxKeysOthers),
+                InboxKeysLoss(Sdk.SidecarInboxKindMoved, Sdk.SidecarInboxKeysWaiting, "Plans"),
+            ),
+        )
+        var removal by mutableStateOf(asks)
+        compose.setContent { URNetworkTheme { TeamRemovalSheet(removal, actions) } }
+        for (line in listOf(
+            R.string.team_loses_title, R.string.inbox_keys_group, R.string.inbox_keys_nobody, R.string.inbox_keys_record, R.string.inbox_keys_others,
+            R.string.inbox_keys_moved_waiting,
+        )) has(line)
+        compose.onAllNodesWithText("Plans").assertCountEquals(1)
+        val remove = words(R.string.remove)
+        buttons(remove).onLast().assertIsNotEnabled()
+        buttons(words(R.string.team_remove_anyway)).onLast().performClick()
+        assertAsked("loses 1 true")
+        compose.runOnIdle { removal = asks.copy(losesKeys = true, canConfirm = true) }
+        buttons(remove).onLast().performClick()
+        assertAsked("loses 1 true", "confirm 1")
+        // none that holds it: they are named, and nothing more is asked
+        compose.runOnIdle { removal = asks.copy(id = 2, asksLoseKeys = false, canConfirm = true, losses = asks.losses.drop(1).take(1)) }
+        has(R.string.inbox_keys_others)
+        hasNot(R.string.team_remove_anyway)
+    }
+
+    /** The same before a role is changed. */
+    @Test
+    fun aRoleThatLosesKeysWaitsForAYesToThat() {
+        val asks = TeamRoleChangeUi(
+            id = 3, memberId = sam.key, email = sam.email, stateId = Sdk.SidecarTeamStepConfirm, choices = listOf(Sdk.SidecarTeamRoleMember),
+            fromRoleId = Sdk.SidecarTeamRoleAdmin, toRoleId = Sdk.SidecarTeamRoleMember, asksLoseKeys = true,
+            losses = listOf(InboxKeysLoss(Sdk.SidecarInboxKindAdmin, Sdk.SidecarInboxKeysWaiting)),
+        )
+        var change by mutableStateOf(asks)
+        val acts = object : TeamRoleChangeActions {
+            override fun losesKeys(id: Long, loses: Boolean) = say("loses $id $loses")
+            override fun confirm(id: Long) = say("confirm $id")
+        }
+        compose.setContent { URNetworkTheme { TeamRoleChangeSheet(change, acts) } }
+        has(R.string.inbox_keys_admin)
+        has(R.string.inbox_keys_waiting)
+        val give = words(R.string.team_role_change)
+        buttons(give).onLast().assertIsNotEnabled()
+        buttons(words(R.string.team_role_change_anyway)).onLast().performClick()
+        assertAsked("loses 3 true")
+        compose.runOnIdle { change = asks.copy(losesKeys = true, canConfirm = true) }
+        buttons(give).onLast().performClick()
+        assertAsked("loses 3 true", "confirm 3")
     }
 
     @Test

@@ -107,15 +107,37 @@ class OtherDevicesAnswerTest {
     }
 
     @Test
-    fun aDeviceWithAnAppSaysThatItIsSignedOutTooWithTheQuestionAndWithThePlan() {
-        show(question)
+    fun thePlanSaysWhetherTheDevicesAppIsSignedOutToo() {
+        // the answer decides it, so the question says nothing of it
+        show(question.copy(reasonId = Sdk.SidecarRevokeLost))
         compose.onNode(hasText(SIGNED_OUT, substring = true)).assertDoesNotExist()
-        for (reason in listOf("", Sdk.SidecarRevokeLost, Sdk.SidecarRevokeCompromise)) {
-            revocation.value = question.copy(reasonId = reason, signsOut = true)
-            compose.onNode(hasText(SIGNED_OUT, substring = true)).assertExists()
+        val plan = question.copy(stepId = Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost)
+        for ((hint, line) in listOf(Sdk.SidecarSignOutHintEnds to SIGNED_OUT, Sdk.SidecarSignOutHintUnless to UNLESS)) {
+            revocation.value = plan.copy(signOutHintId = hint)
+            compose.onNode(hasText(line, substring = true)).assertExists()
         }
-        revocation.value = question.copy(stepId = Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost, signsOut = true)
-        compose.onNode(hasText(SIGNED_OUT, substring = true)).assertExists()
+        for (hint in listOf(Sdk.SidecarSignOutHintNone, "one that this build doesn't know")) {
+            revocation.value = plan.copy(signOutHintId = hint)
+            compose.onNode(hasText(SIGNED_OUT, substring = true)).assertDoesNotExist()
+        }
+    }
+
+    /** What everyone may lose with the device stands in its plan by name, with what to do first. */
+    @Test
+    fun thePlanNamesWhatLosesItsKeysWithTheDevice() {
+        val rows = listOf(
+            RevokeLine("a", Sdk.SidecarRevokeEffectLose, "inbox", "", "0a", inboxId = Sdk.SidecarInboxKindGroup, keysId = Sdk.SidecarInboxKeysNobody),
+            RevokeLine("b", Sdk.SidecarRevokeEffectLose, "moved", "Plans", "0b", inboxId = Sdk.SidecarInboxKindMoved, keysId = Sdk.SidecarInboxKeysUnread),
+        )
+        show(
+            question.copy(
+                stepId = Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost,
+                plan = KitWindow(rows, KitNewest.First), counts = mapOf(Sdk.SidecarRevokeEffectLose to 2L),
+            ),
+        )
+        for (line in listOf("May be lost with this device", "A shared inbox", "Nobody else reads it", "Plans", "Nobody who stays manages it")) {
+            compose.onNode(hasText(line, substring = true)).assertExists()
+        }
     }
 
     @Test
@@ -271,6 +293,7 @@ class OtherDevicesAnswerTest {
         const val GONE = "Lost or stolen"
         const val HAVE = "I still have it"
         const val SIGNED_OUT = "signed out of URnetwork"
+        const val UNLESS = "unless you’ve set up Sidecar there again"
         const val SINCE_WHEN = "When did you last have this device?"
         const val CONTINUE = "Continue"
     }

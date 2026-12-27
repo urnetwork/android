@@ -447,7 +447,7 @@ class KitYesWaitsTest : ScreenshotTest() {
             })
         }
         button("Remove").assertIsNotEnabled()
-        compose.runOnIdle { removal = checking.copy(stateId = Sdk.SidecarTeamStepConfirm) }
+        compose.runOnIdle { removal = checking.copy(stateId = Sdk.SidecarTeamStepConfirm, canConfirm = true) }
         waits("Remove")
         button("Cancel").assertIsEnabled()
         readsAndDecides("Remove", "remove 1")

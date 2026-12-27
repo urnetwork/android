@@ -200,6 +200,7 @@ internal fun BotAgentsFrame(
     )
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val content = ui?.takeIf { host == null }
+    val requestsUnread = stringResource(R.string.bot_agents_requests_unread)
     val searchLabel = stringResource(R.string.bot_agents_search)
     val noMatch = stringResource(R.string.bot_agents_no_match)
     val waiting = remember(actions, onOpenRun) {
@@ -225,6 +226,7 @@ internal fun BotAgentsFrame(
             head = {
                 if (toConfirm != null) block("settings-to-confirm") { toConfirm() }
                 if (content != null) {
+                    if (approvals?.unread == true) note(requestsUnread, key = "approvals:unread")
                     approvals?.approvals?.forEach { approval ->
                         block("approval:${approval.key}") {
                             BotApprovalCard(approval, onDecide = { actions.decide(approval, it) })

@@ -9,6 +9,8 @@ import androidx.compose.runtime.snapshotFlow
 import com.bringyour.network.ui.bot.programs.strings
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitHolder
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarSignOutSnapshot
 import com.bringyour.sdk.SidecarSignOutViewController
@@ -31,6 +33,9 @@ internal data class SignOutUi(
     // the changes made here that the storage doesn't have, and whether there may be more that nobody could count
     val unsavedChangeCount: Int = 0,
     val changesUnread: Boolean = false,
+    // what everyone may lose with this phone, and whether it can't tell
+    val losses: List<InboxKeysLoss> = emptyList(),
+    val lossesUnread: Boolean = false,
     // where the network's storage stays: a device by its name, or with URnetwork. Neither while that isn't known
     val storageDevice: String = "",
     val storageHosted: Boolean = false,
@@ -74,6 +79,8 @@ private fun signOutController(controller: SidecarSignOutViewController) = object
             unreadSessionCount = snapshot.unreadSessionCount.toInt(),
             unsavedChangeCount = snapshot.unsavedChangeCount.toInt(),
             changesUnread = snapshot.changesUnread,
+            losses = snapshot.lostInboxes.toUi(),
+            lossesUnread = snapshot.lossesUnread,
             storageDevice = where?.holderName.orEmpty(),
             storageHosted = where?.id == Sdk.SidecarStorageWhereHosted,
             lastDevice = snapshot.lastDevice,

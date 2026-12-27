@@ -94,6 +94,8 @@ internal data class TeamRulesChangeUi(
     val problems: List<TeamRuleProblem> = emptyList(),
     val failed: List<TeamFailedCheck> = emptyList(),
     val departed: List<String> = emptyList(),
+    // what it does to the addresses of the devices, null where it changes no role
+    val addresses: TeamAddressMoves? = null,
 ) {
     /** It is shown as a page: a person's own draft, or the first policy of a Team. */
     val isReview: Boolean get() = changeId in REVIEWS
@@ -109,6 +111,30 @@ internal val REVIEWS = setOf(CHANGE_EDITS, CHANGE_PEOPLE, CHANGE_START)
 
 internal const val STEP_BLOCKED = "blocked"
 internal const val STEP_SAME = "same"
+
+/** Which devices take another address as a role changes, or which are to be updated before any does. */
+@Immutable
+internal data class TeamAddressMoves(
+    // an Sdk.SidecarTeamAddresses*
+    val stateId: String,
+    val updates: List<TeamSubject> = emptyList(),
+    val moreUpdates: Boolean = false,
+    // the first of them, and how many there are
+    val moves: List<TeamAddressMove> = emptyList(),
+    val moveCount: Long = moves.size.toLong(),
+)
+
+/** A device whose [address] lies outside of [range], which is its role's: a built-in one by its id, an own one by its name, neither for one without a role. */
+@Immutable
+internal data class TeamAddressMove(
+    val device: TeamSubject,
+    val address: String,
+    val range: String,
+    val roleId: String = "",
+    val roleName: String = "",
+    // it stays where it is for now
+    val waits: Boolean = false,
+)
 
 /** One rule or one of a group's people that a draft adds, changes, moves or takes out. */
 @Immutable

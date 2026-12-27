@@ -62,6 +62,7 @@ import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.text
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.settings.devices.signOutHint
 
 /** What Pending approvals asks for. An item's version goes with what is said of it, so a decision is of what the person read. */
 internal interface ApprovalsActions {
@@ -408,7 +409,7 @@ private fun ApprovalDetailPage(
             title = stringResource(R.string.approval_revoke_title),
             body = listOfNotNull(
                 stringResource(R.string.other_device_lost_effect),
-                if (detail.signsOut) stringResource(R.string.other_device_signs_out) else null,
+                signOutHint(detail.signOutHintId),
             ).joinToString("\n\n"),
             confirm = KitAction(
                 stringResource(R.string.agent_prefs_revoke),

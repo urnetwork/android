@@ -30,6 +30,8 @@ import com.bringyour.network.ui.account.team.REVIEW_CONFLICT
 import com.bringyour.network.ui.account.team.STEP_BLOCKED
 import com.bringyour.network.ui.account.team.STEP_SAME
 import com.bringyour.network.ui.account.team.TeamAccessChoice
+import com.bringyour.network.ui.account.team.TeamAddressMove
+import com.bringyour.network.ui.account.team.TeamAddressMoves
 import com.bringyour.network.ui.account.team.TeamChangeItem
 import com.bringyour.network.ui.account.team.TeamCheckUi
 import com.bringyour.network.ui.account.team.TeamDraftUi
@@ -323,6 +325,23 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun expandedReviewPending() = drawReview("team-rules-review-pending-expanded", others)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactReviewAddresses() = drawReview(
+        "team-rules-review-addresses-compact",
+        TeamRulesChangeUi(
+            id = 4, changeId = CHANGE_EDITS, stateId = Sdk.SidecarTeamRulesStepConfirm, canConfirm = true,
+            addresses = TeamAddressMoves(
+                Sdk.SidecarTeamAddressesTurnOn,
+                moves = listOf(
+                    TeamAddressMove(TeamSubject(deviceId = "d1", deviceName = "laptop"), "100.64.0.9", "100.64.8.0/24", roleId = Sdk.SidecarTeamRoleAdmin),
+                    TeamAddressMove(TeamSubject(deviceId = "d2", deviceName = "nas"), "100.64.0.7", "100.64.9.0/24", roleName = "servers", waits = true),
+                ),
+                moveCount = 5,
+            ),
+        ),
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
