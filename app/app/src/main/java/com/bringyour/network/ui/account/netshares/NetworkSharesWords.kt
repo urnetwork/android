@@ -28,7 +28,9 @@ internal fun foreignName(name: String): String {
 internal fun networkName(name: String): String = if (name.isBlank()) stringResource(R.string.netshare_other_network) else foreignName(name)
 
 /** What tells the network apart, whatever it calls itself, beside its name wherever that stands. */
-internal fun networkIdLine(networkId: String): String? = networkId.ifEmpty { null }?.let(::pageAddress)
+@Composable
+internal fun networkIdLine(networkId: String): String? =
+    if (networkId.isEmpty()) null else stringResource(R.string.netshare_network_id, pageAddress(networkId))
 
 /** Where a share stands, whole. */
 @Composable
@@ -59,7 +61,14 @@ private fun shareReason(share: NetworkShareUi): String? = when (share.reasonId) 
     Sdk.SidecarNetworkShareReasonRenewal -> stringResource(R.string.netshare_reason_renewal, pageName(share.keyDeviceName))
     Sdk.SidecarNetworkShareReasonTime -> stringResource(R.string.netshare_reason_time)
     Sdk.SidecarNetworkShareReasonEndedThere -> stringResource(R.string.netshare_reason_ended_there)
-    Sdk.SidecarNetworkShareReasonMakerLeft -> stringResource(R.string.netshare_reason_maker_left)
+    // paused, it goes on by itself once that person is an admin again
+    Sdk.SidecarNetworkShareReasonMakerLeft -> stringResource(
+        when {
+            share.stateId != Sdk.SidecarNetworkShareStatePaused -> R.string.netshare_reason_maker_left
+            share.given -> R.string.netshare_reason_maker_no_admin
+            else -> R.string.netshare_reason_accepter_no_admin
+        },
+    )
     Sdk.SidecarNetworkShareReasonAddressesChanged -> stringResource(R.string.netshare_reason_addresses_changed)
     Sdk.SidecarNetworkShareReasonTargetsGone -> stringResource(R.string.netshare_reason_targets_gone)
     else -> null

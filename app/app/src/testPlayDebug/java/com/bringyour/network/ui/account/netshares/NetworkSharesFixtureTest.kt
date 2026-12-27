@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -104,6 +106,25 @@ class NetworkSharesFixtureTest {
         assertAsked("ask s1 turn_on", "ask s1 withdraw")
     }
 
+    /** A pause goes on by itself once the person is an admin again, so it isn't told as an end. */
+    @Test
+    fun aPauseSaysWhoIsNoAdminNow() {
+        open()
+        val left = Sdk.SidecarNetworkShareReasonMakerLeft
+        val lines = listOf(
+            Triple(true, Sdk.SidecarNetworkShareStatePaused, R.string.netshare_reason_maker_no_admin),
+            Triple(false, Sdk.SidecarNetworkShareStatePaused, R.string.netshare_reason_accepter_no_admin),
+            Triple(true, Sdk.SidecarNetworkShareStateEnded, R.string.netshare_reason_maker_left),
+        )
+        for ((given, state, words) in lines) {
+            val share = accepted.copy(given = given, stateId = state, reasonId = left, actIds = emptyList())
+            show(NetworkSharesUi(content, mayShare = true, given = listOf(share).filter { given }, taken = listOf(share).filterNot { given }))
+            for (each in lines.map { it.third }) {
+                compose.onAllNodesWithText(application.getString(each), substring = true).assertCountEquals(if (each == words) 1 else 0)
+            }
+        }
+    }
+
     @Test
     fun whoMayNotShareIsToldWhy() {
         open()
@@ -144,7 +165,7 @@ class NetworkSharesFixtureTest {
         button("Continue").performClick()
         compose.runOnIdle { shown = look }
         compose.onNodeWithText("Example Labs shares this with your network:").assertExists()
-        compose.onNodeWithText("a1b2-c3d4").assertExists()
+        compose.onNodeWithText("Network ID a1b2-c3d4").assertExists()
         compose.onNodeWithText("Printer").assertExists()
         compose.onNodeWithText("Nothing of yours is shared.", substring = true).assertExists()
         button("Accept").performClick()
