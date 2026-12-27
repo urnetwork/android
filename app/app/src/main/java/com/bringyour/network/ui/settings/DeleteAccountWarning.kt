@@ -80,6 +80,8 @@ data class DeleteAccountWarning(
     val subscriptions: List<DeleteAccountSubscription> = emptyList(),
     // Sdk.AccountDeletionStorage*: where the network's own content is, empty for a network with no sidecar
     val storage: String = "",
+    // it takes another network than the one that is open here, as from a Team: a copy made here has nothing of it
+    val otherNetwork: Boolean = false,
     // the Teams that still need the person's signature, and whether they couldn't be read. Neither holds up the deletion
     val teams: List<DeleteAccountTeam> = emptyList(),
     val teamsUnread: Boolean = false,
@@ -118,6 +120,7 @@ data class DeleteAccountWarning(
                 showWarning = snapshot.showWarning,
                 subscriptions = subscriptions,
                 storage = snapshot.storage,
+                otherNetwork = snapshot.otherNetwork,
                 teams = snapshot.teams?.let { teams ->
                     (0 until teams.len()).mapNotNull { i -> teams.get(i) }.map { DeleteAccountTeam(it.networkId, it.name, it.reasonId) }
                 }.orEmpty(),

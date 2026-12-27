@@ -24,5 +24,5 @@ internal fun DeleteAccountStorage(warning: DeleteAccountWarning, enabled: Boolea
     Text(stringResource(id = lost), style = MaterialTheme.typography.bodyLarge)
     Spacer(modifier = Modifier.height(8.dp))
     Text(stringResource(id = R.string.delete_account_take_out_first), style = MaterialTheme.typography.bodyLarge)
-    TakeoutBeforeDelete(enabled, onTakeOut)
+    TakeoutBeforeDelete(enabled, warning.otherNetwork, onTakeOut)
 }

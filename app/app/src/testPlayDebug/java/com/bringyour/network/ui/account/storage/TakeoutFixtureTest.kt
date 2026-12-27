@@ -23,6 +23,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -52,7 +53,8 @@ class TakeoutFixtureTest {
         canLogins = true,
         left = listOf(
             TakeoutLeft(Sdk.SidecarTakeoutLeftPasskeys), TakeoutLeft(Sdk.SidecarTakeoutLeftLogins), TakeoutLeft(Sdk.SidecarTakeoutLeftCalendars),
-            TakeoutLeft(Sdk.SidecarTakeoutLeftMailElsewhere), TakeoutLeft(Sdk.SidecarTakeoutLeftMembers, 3), TakeoutLeft(Sdk.SidecarTakeoutLeftDrafts, 1), TakeoutLeft("made_up"),
+            TakeoutLeft(Sdk.SidecarTakeoutLeftMailElsewhere), TakeoutLeft(Sdk.SidecarTakeoutLeftMembers, 3), TakeoutLeft(Sdk.SidecarTakeoutLeftDrafts, 1),
+            TakeoutLeft(Sdk.SidecarTakeoutLeftTeamClosed, 2), TakeoutLeft(Sdk.SidecarTakeoutLeftGroups, 1), TakeoutLeft("made_up"),
         ),
     )
     private var ui by mutableStateOf<TakeoutUi?>(ready)
@@ -116,6 +118,8 @@ class TakeoutFixtureTest {
         // what others in the Team keep to themselves, and the work of single devices
         has(application.resources.getQuantityString(R.plurals.takeout_left_members, 3, 3))
         has(application.resources.getQuantityString(R.plurals.takeout_left_drafts, 1, 1))
+        has(application.resources.getQuantityString(R.plurals.takeout_left_team_closed, 2, 2))
+        has(application.resources.getQuantityString(R.plurals.takeout_left_groups, 1, 1))
         button(words(R.string.takeout_begin)).assertIsEnabled().performClick()
         assertAsked("logins true", "pick")
     }
@@ -219,6 +223,63 @@ class TakeoutFixtureTest {
         has(application.resources.getQuantityString(R.plurals.takeout_left_unread, 2, 2))
         button(words(R.string.done)).performClick()
         assertAsked("close")
+    }
+
+    private val lacking = listOf(TakeoutMissing(Sdk.SidecarTakeoutPartMail)) +
+        List(6) { TakeoutMissing(Sdk.SidecarTakeoutPartFiles, "Folder $it", count = 3, byteCount = GB) }
+
+    /** What can't be read is said before the button, and never folded away as a whole. */
+    @Test
+    fun whatACopyMadeNowGoesWithoutStandsBeforeTheButton() {
+        page()
+        hasNot(words(R.string.takeout_missing_now))
+        show(ready.copy(missing = lacking, missingCount = 7))
+        has(words(R.string.takeout_missing_now))
+        has(words(R.string.takeout_part_mail))
+        has("Folder 0")
+        has(application.resources.getQuantityString(R.plurals.takeout_missing_count, 3, 3))
+        hasNot("Folder 5")
+        compose.onAllNodes(hasText(words(R.string.bot_run_show_more)) and hasClickAction())[0].performClick()
+        has("Folder 5")
+        hasNot("index.csv")
+        button(words(R.string.takeout_begin)).assertIsEnabled()
+    }
+
+    /** A copy that isn't whole is never called ready, on its page or in the row that leads there. */
+    @Test
+    fun aCopyThatIsNotWholeIsNeverCalledReady() {
+        val done = ready.copy(stateId = Sdk.SidecarTakeoutStateDone, done = TakeoutDone("USB drive", 3 * GB), missing = lacking, missingCount = 40)
+        var row by mutableStateOf(false)
+        compose.setContent {
+            URNetworkTheme { if (row) KitNote(takeoutLine(ui)) else TakeoutFrame(ui, SidecarHostState.Online, press, actions, onBack = {}) }
+        }
+        show(done, TakeoutPress(place = "content://x"))
+        has(words(R.string.takeout_missing_done))
+        hasNot(words(R.string.takeout_done))
+        has("Folder 0")
+        // those that have no row are in the copy's own list
+        has(application.resources.getQuantityString(R.plurals.takeout_missing_more, 35, 35))
+        button(words(R.string.bot_run_show_more)).performClick()
+        has(application.resources.getQuantityString(R.plurals.takeout_missing_more, 33, 33))
+        button(words(R.string.takeout_open_folder)).assertIsEnabled()
+        compose.runOnIdle { row = true }
+        compose.waitForIdle()
+        hasNot(words(R.string.takeout_done))
+        show(done.copy(missing = emptyList(), missingCount = 0))
+        has(words(R.string.takeout_done))
+    }
+
+    /** From a Team the account's deletion takes the personal network: a copy made here would be the Team's. */
+    @Test
+    fun beforeADeletionOfAnotherNetworkItSaysWhereToMakeTheCopy() {
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalTakeout provides { say("open") }) { TakeoutBeforeDelete(enabled = true, otherNetwork = true) { say("closed") } }
+            }
+        }
+        has(words(R.string.takeout_before_delete_personal))
+        noButton(words(R.string.takeout_before_delete))
+        assertAsked()
     }
 
     /** Before a deletion it opens the page, and the question is gone. Without a Sidecar there is nothing to take out. */

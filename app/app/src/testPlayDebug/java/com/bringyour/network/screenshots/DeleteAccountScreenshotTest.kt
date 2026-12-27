@@ -1,7 +1,9 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.runtime.CompositionLocalProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.settings.DeleteAccountTeam
 import com.bringyour.network.ui.settings.DeleteAccountWarning
 import com.bringyour.network.ui.settings.SettingsScreenDeleteAccountDialogPreview
@@ -28,6 +30,15 @@ class DeleteAccountScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
     fun compactOwnDevicesLargeTextRtl() = capture("delete-account-own-devices-large-rtl", ownDevices)
+
+    // from a Team it takes the personal network, where the copy has to be made
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactFromATeam() = capture(
+        "delete-account-from-team-compact",
+        DeleteAccountWarning(checking = false, storage = Sdk.AccountDeletionStorageEither, otherNetwork = true),
+        takeOut = {},
+    )
 
     // the dialog as every network without the sidecar has it
     @Test
@@ -83,11 +94,11 @@ class DeleteAccountScreenshotTest : ScreenshotTest() {
 
     private val ownDevices = DeleteAccountWarning(checking = false, storage = Sdk.AccountDeletionStorageOwnDevices)
 
-    private fun capture(name: String, warning: DeleteAccountWarning) {
+    private fun capture(name: String, warning: DeleteAccountWarning, takeOut: (() -> Unit)? = null) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
                 // without the name to type back: a dialog's window that holds a text field never comes to rest here, as it does on a phone
-                SettingsScreenDeleteAccountDialogPreview(warning, networkName = null)
+                CompositionLocalProvider(LocalTakeout provides takeOut) { SettingsScreenDeleteAccountDialogPreview(warning, networkName = null) }
             }
         }
         compose.captureWindow(name)
