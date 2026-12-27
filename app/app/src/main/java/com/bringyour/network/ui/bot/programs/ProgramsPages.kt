@@ -64,6 +64,10 @@ internal interface ProgramsRoutes {
     fun approvals() = Unit
     fun moveStorage() = Unit
 
+    // where a person sets which models their agents may use, and starts a first enclave
+    fun modelRules() = Unit
+    fun enclave() = Unit
+
     // where a file of a Go app's source opens, null where this device reads none
     val editor: GoAppEditor? get() = null
     fun open(page: BotProgramsPage) = Unit
@@ -162,6 +166,7 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun openRun() { controller?.openRun() }
             override fun input(name: String, value: String) { controller?.setInput(name, value) }
             override fun due(atMillis: Long) { controller?.setDueAtMillis(atMillis) }
+            override fun place(key: String) { controller?.pickPlace(key) }
             override fun startRun() { controller?.startRun() }
             override fun reviewTrust() { controller?.reviewTrust() }
             override fun reviewRefine(on: Boolean, model: String) { controller?.reviewRefine(on, model) }
@@ -189,6 +194,10 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun model() = routes.open(BotProgramsPage.ProgramModel(programId))
             override fun mentor() = routes.open(BotProgramsPage.ProgramModel(programId))
             override fun refineModel() { refining = true }
+            override fun modelRules() = routes.modelRules()
+            override fun disclosure(id: String) = routes.open(BotProgramsPage.Disclosure(id))
+            override fun enclave() = routes.enclave()
+            override fun import(name: String) = routes.open(BotProgramsPage.SkillImport(name))
         }
     }
     // the run that was started here opens once
@@ -362,6 +371,7 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
             override fun discardProposal(proposalVersion: Long) { controller?.discardProposal(proposalVersion) }
             override fun citation(proposalVersion: Long, key: String, included: Boolean) { controller?.setCitation(proposalVersion, key, included) }
             override fun history(on: Boolean) { controller?.setHistory(on) }
+            override fun description(text: String) { controller?.setDescription(text) }
             override fun audience(id: String) { controller?.setAudience(id) }
             override fun binary(reviewVersion: Long, key: String, included: Boolean) { controller?.setBinary(reviewVersion, key, included) }
             override fun review() { controller?.review() }

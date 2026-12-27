@@ -158,10 +158,11 @@ private fun SupportFailure(ui: SupportUi) {
     }
 }
 
-/** What goes with the message: the item it goes on with, the pictures and the support bundle, each with its Remove. */
+/** What goes with the message: the item it goes on with, the pictures, this phone's logs and the support bundle, each with its Remove. */
 @Composable
 private fun SupportAttached(ui: SupportUi, actions: SupportActions) {
-    val files = if (ui.attached.filesChecked) ui.attached.files else emptyList()
+    // the logs have a switch of their own, and are here only while it is on
+    val files = ui.attached.files.filter { ui.attached.filesChecked || it.deviceLogs }
     if (ui.replyEntry.isEmpty() && files.isEmpty() && !ui.attached.bundleChecked) return
     FlowRow(
         Modifier.fillMaxWidth(),

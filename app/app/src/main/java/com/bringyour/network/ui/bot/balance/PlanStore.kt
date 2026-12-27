@@ -33,6 +33,14 @@ internal class PlanStoreRead(val products: List<Product>, val subscriptions: Lis
 /** How often a product is billed, as a store writes it. What it is called and what it charges have to agree, or it isn't sold here. */
 internal fun planPeriod(productId: String): String = if (productId.endsWith(".yearly")) "P1Y" else "P1M"
 
+/**
+ * Whether a purchase of [products] is the one that the sheet was opened for. A
+ * plan that starts at the renewal is a new purchase at once, which Google Play
+ * gives with the plan in force until then.
+ */
+internal fun planBoughtFor(handoff: PlanHandoff, products: List<String>): Boolean =
+    handoff.productId in products || handoff.replaceMode == Sdk.SidecarComputeReplaceAtRenewal && handoff.replaceProductId in products
+
 /** How the store's sheet ended: a Sdk.SidecarComputeOutcome* value, with the proof of a purchase it finished. */
 internal class PlanStoreAnswer(val outcome: String, val proof: PlanProof? = null)
 

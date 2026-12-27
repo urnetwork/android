@@ -24,7 +24,7 @@ class LostKeysScreenshotTest : ScreenshotTest() {
     private val lost = LostKeysUi(PageRead(KitShown(KitBody.Content)), Sdk.SidecarLostKeysChoose)
     private val withCode = lost.copy(
         hasCodeField = true, codeErrorId = Sdk.SidecarCodeRecoveryWords, codeWordPosition = 4,
-        admitterId = Sdk.SidecarLostKeysAdmitterDevice, canStartNew = true,
+        admitterId = Sdk.SidecarLostKeysAdmitterDevice, offersStartNew = true, canStartNew = true,
     )
     private val kept = TakeBackUi(
         PageRead(KitShown(KitBody.Content)),
@@ -58,7 +58,7 @@ class LostKeysScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun itCantTell() = draw("lost-keys-unknown-expanded") {
-        Lost(lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterUnknown, canStartNew = true))
+        Lost(lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterUnknown, offersStartNew = true, canStartNew = true))
     }
 
     @Test

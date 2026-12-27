@@ -136,8 +136,7 @@ private fun StartNew(ui: LostKeysUi, onAsk: () -> Unit) {
         if (admitter != null) KitNote(admitter)
         if (ui.offline) KitNote(stringResource(R.string.lost_keys_no_connection))
         if (ui.startErrorId.isNotEmpty() && !ui.offline) Said(stringResource(lostKeysStartError(ui.startErrorId)))
-        // not offered where nobody could let the new device in
-        if (ui.admitterId != Sdk.SidecarLostKeysAdmitterNobody) {
+        if (ui.offersStartNew) {
             KitButton(
                 KitAction(stringResource(R.string.lost_keys_start), enabled = ui.canStartNew, onClick = onAsk),
                 if (ui.hasCodeField) KitWeight.Text else KitWeight.Secondary,

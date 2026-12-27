@@ -9,6 +9,7 @@ import com.bringyour.network.ui.kit.kitMore
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarMailContent
 import com.bringyour.sdk.SidecarMailFile
 import com.bringyour.sdk.SidecarMailMessage
@@ -56,6 +57,8 @@ internal data class Message(
     // the sender's own claim, and the address that it is beside
     val senderName: String = "",
     val senderAddress: String = "",
+    // the network whose address it is, "" for a sender that is none
+    val senderNetwork: String = "",
     val senderInitial: String = "",
     val senderColor: Int = 0,
     val subject: String = "",
@@ -68,6 +71,8 @@ internal data class Message(
     val inSpam: Boolean = false,
     val spamReason: String = "",
     val spamPercent: Int = -1,
+    val spamModelName: String = "",
+    val spamReported: Boolean = false,
     // an Sdk.SidecarMailLabel*, and the receiver's words on what it rests on
     val label: String = "",
     val labelStatement: String = "",
@@ -157,6 +162,7 @@ internal fun messageController(controller: SidecarMailMessageViewController) =
 private fun message(message: SidecarMailMessage) = Message(
     senderName = message.senderName,
     senderAddress = message.senderAddress,
+    senderNetwork = Sdk.sidecarNameOfMailAddress(message.senderAddress),
     senderInitial = message.senderInitial,
     senderColor = message.senderColor.toInt(),
     subject = message.subject,
@@ -168,6 +174,8 @@ private fun message(message: SidecarMailMessage) = Message(
     inSpam = message.inSpam,
     spamReason = message.spamReason,
     spamPercent = message.spamPercent.toInt(),
+    spamModelName = message.spamModelName,
+    spamReported = message.spamReported,
     label = message.label,
     labelStatement = message.labelStatement,
     code = message.code,

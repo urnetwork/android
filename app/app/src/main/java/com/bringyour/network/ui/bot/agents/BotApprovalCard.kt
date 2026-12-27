@@ -64,7 +64,9 @@ private fun approvalLine(approval: BotApproval): String? = when (approval.outcom
     "not_here" -> answerElsewhereWords(approval.devices, approval.moreDevices)
     Sdk.SidecarApprovalsOutcomeEnded -> stringResource(R.string.approval_outcome_ended)
     // answered here, and the answer waits to go out
-    "unsent" -> stringResource(R.string.bot_run_approval_unsent)
+    Sdk.SidecarApprovalsOutcomeUnsent -> stringResource(R.string.bot_run_approval_unsent)
+    // nothing was signed: not every file of the message was seen whole yet
+    Sdk.SidecarApprovalsOutcomeFiles -> stringResource(R.string.approval_files_first)
     "done", "cosign" -> stringResource(R.string.settings_approvals_recorded)
     // one that this build doesn't know is never told as a decision that counts
     else -> kitFacts(approval.outcomeText) ?: stringResource(R.string.something_went_wrong)

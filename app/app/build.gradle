@@ -45,13 +45,13 @@ if (!(urnetworkMemoryProfileRateBytes ==~ /[0-9]+/)) {
     throw new GradleException('urnetworkMemoryProfileRateBytes must be a non-negative integer')
 }
 
-// The Burner and Bot beta's test-channel switch (QD-1902): the Play testing
-// build, the one the Play open-testing track gets, is built with
+// Whether this is the store's test build (QD-1902): the Play testing build,
+// the one the Play open-testing track gets, is built with
 // -PurnetworkBetaTestChannel=true by the owner's release step; without the
-// property every build is the production build and shows nothing about the
-// beta (owner decision Q15). Only the play flavor reads it (Q11): the other
-// flavors ship through no testing track. Even on, the account decides what
-// turns on, never the build (Q1; ui/account/beta).
+// property every build is the production build. Only the play flavor reads
+// it (Q11): the other flavors ship through no testing track. The plans' pages
+// go by it, since a test build can't sell, and nothing else that a person
+// sees does (sidecar/BetaChannel.kt).
 def urnetworkBetaTestChannel =
         (project.findProperty('urnetworkBetaTestChannel') ?: 'false').toString()
 if (!(urnetworkBetaTestChannel in ['true', 'false'])) {
@@ -160,6 +160,8 @@ ext.envSecret = { envName ->
 // and puts the library among the native ones. An F-Droid build has no program built by others, so no engine.
 ext.localEngineLibrary = ''
 /*build:google*/apply from: 'local-engine.gradle'
+// The engine that Automatic approvals check with on the phone. F-Droid takes packages from Maven Central, so every build has it
+apply from: 'check-engine.gradle'
 
 android {
     ext.appVersion = { ->
@@ -367,7 +369,7 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // never the beta's test channel: only the play flavor has one
+            // never the store's test build: only the play flavor has one
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.github
@@ -416,8 +418,8 @@ android {
             // filtering, personal IDs and Custom stay. MainApplication hands it
             // to Sdk.setDnsPresetsHideAdBlocking before any device is built.
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // the beta's test-channel switch: the property's value, off when
-            // absent (urnetworkBetaTestChannel above)
+            // the store's test build: the property's value, off when absent
+            // (urnetworkBetaTestChannel above)
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", urnetworkBetaTestChannel
 
             // the owner's Firebase project for FCM wake pushes (firebaseProject
@@ -460,7 +462,7 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // never the beta's test channel: only the play flavor has one
+            // never the store's test build: only the play flavor has one
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.solana_dapp
@@ -505,7 +507,7 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // never the beta's test channel: only the play flavor has one
+            // never the store's test build: only the play flavor has one
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.ethos_dapp

@@ -10,6 +10,8 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamPeopleSnapshot
 import com.bringyour.sdk.SidecarTeamPeopleViewController
@@ -76,6 +78,8 @@ internal data class TeamPersonUi(
     val roleReasonId: String = Sdk.SidecarTeamNotRole,
     // their access was ended and may be given back here
     val canRestore: Boolean = false,
+    // their access can be ended here, also without a removal
+    val canSuspend: Boolean = false,
 )
 
 @Immutable
@@ -99,6 +103,11 @@ internal data class TeamRemovalUi(
     val canSuspend: Boolean = false,
     // whose removals come first
     val unsignedMemberIds: List<String> = emptyList(),
+    // what may lose its keys with their devices, and whether the removal waits for a yes of its own to that
+    val losses: List<InboxKeysLoss> = emptyList(),
+    val asksLoseKeys: Boolean = false,
+    val losesKeys: Boolean = false,
+    val canConfirm: Boolean = false,
 )
 
 internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
@@ -117,7 +126,7 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                 showSearch = snapshot.showSearch,
                 query = snapshot.query,
                 owedMemberIds = sdkValues(snapshot.owedMemberIds.len(), snapshot.owedMemberIds::get) { it },
-                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId, it.canRestore) },
+                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId, it.canRestore, it.canSuspend) },
                 removal = snapshot.removal?.let(::teamRemoval),
                 oneOwner = snapshot.oneOwner,
                 adminsStandingId = snapshot.adminsStandingId,
@@ -131,6 +140,10 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                         email = it.email,
                         devices = teamDevices(it.devices),
                         addressId = it.addressId,
+                        canConfirm = it.canConfirm,
+                        losses = it.inboxKeys.toUi(),
+                        asksLoseKeys = it.asksLoseKeys,
+                        losesKeys = it.losesKeys,
                         stateId = it.stateId,
                         choices = it.choices.texts(),
                         fromRoleId = it.fromRoleId,
@@ -140,6 +153,7 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                         neededBefore = it.neededBefore,
                         neededAfter = it.neededAfter,
                         replacesWaiting = it.replacesWaiting,
+                        followsGroup = it.followsGroup,
                         endsInvites = it.endsInvites,
                         endsMillis = it.endsMillis,
                         signatureId = it.signatureId,
@@ -169,4 +183,8 @@ private fun teamRemoval(removal: SidecarTeamRemoval) = TeamRemovalUi(
     error = teamRefusal(removal.errorId, removal.errorMessage),
     canSuspend = removal.canSuspend,
     unsignedMemberIds = sdkValues(removal.unsignedMemberIds.len(), removal.unsignedMemberIds::get) { it },
+    losses = removal.inboxKeys.toUi(),
+    asksLoseKeys = removal.asksLoseKeys,
+    losesKeys = removal.losesKeys,
+    canConfirm = removal.canConfirm,
 )

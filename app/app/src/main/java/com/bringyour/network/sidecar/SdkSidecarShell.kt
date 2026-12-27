@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import com.bringyour.network.ui.account.storage.storageLines
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.limits.toUi
 import com.bringyour.network.ui.shell.ShellBar
@@ -20,28 +21,23 @@ internal class SdkSidecarShell private constructor(
     api: Api,
     private val apiInUse: () -> Api?,
     developerSwitchAllowed: Boolean,
-    testChannel: Boolean,
     changed: () -> Unit,
 ) : SidecarShell {
     internal val controller = api.openSidecarShellViewController()
     private val sub: Sub? = controller.addListener { changed() }
 
     init {
-        controller.setBuild(developerSwitchAllowed, testChannel)
+        controller.setBuild(developerSwitchAllowed)
         controller.start()
     }
 
     override val isOpen: Boolean get() = controller.isOpen
-
-    override val signInId: Long get() = controller.signInId
 
     override val isCurrent: Boolean get() = controller.readsApi(apiInUse())
 
     override fun read(): ShellUi = controller.snapshot.toUi(settled = controller.isSettled)
 
     override fun setDeveloperShell(on: Boolean) = controller.setDeveloperShell(on)
-
-    override fun setBeta(stateId: String, signInId: Long) = controller.setBeta(stateId, signInId)
 
     override fun setForeground(foreground: Boolean) = controller.setForeground(foreground)
 
@@ -62,8 +58,8 @@ internal class SdkSidecarShell private constructor(
     }
 
     companion object {
-        fun open(apiInUse: () -> Api?, developerSwitchAllowed: Boolean, testChannel: Boolean, changed: () -> Unit): SidecarShell? =
-            apiInUse()?.let { SdkSidecarShell(it, apiInUse, developerSwitchAllowed, testChannel, changed) }
+        fun open(apiInUse: () -> Api?, developerSwitchAllowed: Boolean, changed: () -> Unit): SidecarShell? =
+            apiInUse()?.let { SdkSidecarShell(it, apiInUse, developerSwitchAllowed, changed) }
     }
 }
 
@@ -79,6 +75,7 @@ private fun SidecarShellSnapshot.toUi(settled: Boolean) = ShellUi(
     settled = settled,
     warningId = warningId,
     updateRequired = updateRequired,
+    opensStorageJoin = opensStorageJoin,
     deviceLimit = deviceLimit?.toUi(),
 )
 
@@ -94,12 +91,13 @@ private fun SidecarShellBar.toUi(): ShellBar? {
         holderName = holderName,
         destinationName = destinationName,
         skippedRepoNames = skippedRepoNames.toUi(),
-        endsAtMillis = endsAtMillis,
+        daysLeft = daysLeft,
         actionId = actionId,
         screenId = screenId,
+        lines = storageLines(lines),
     )
 }
 
-private fun SidecarShellLanding.toUi() = ShellLanding(tabId, tap, screenIds.toUi(), once, itemId)
+private fun SidecarShellLanding.toUi() = ShellLanding(tabId, tap, screenIds.toUi(), once, itemId, harnessId, runId)
 
 private fun StringList?.toUi(): List<String> = if (this == null) emptyList() else sdkValues(len(), ::get) { it }

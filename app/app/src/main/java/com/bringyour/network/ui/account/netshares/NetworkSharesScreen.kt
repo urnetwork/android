@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.kit.KitAction
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
 
 /** What is shared with other networks, and what they share. [targetKey] is a row of Bridge that the person came to share, or "". */
 @Composable
@@ -179,6 +181,10 @@ private fun NetworkSharePage(ui: NetworkSharesUi?, actions: NetworkSharesActions
     KitScreen(
         title = networkName(share.networkName),
         onBack = onBack,
+        // one that somebody sent: the name is their word
+        overflow = if (share.given || share.networkName.isBlank()) emptyList() else {
+            listOfNotNull(reportNameAction(share.networkName, Sdk.SidecarNameReportPlaceShare))
+        },
         foot = if (acts.isEmpty()) null else ({ NetworkShareFoot(share, acts, actions) }),
     ) {
         KitColumn {

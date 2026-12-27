@@ -8,28 +8,26 @@ import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
-/** The sdk's calls that a start is made of. */
+/** The sdk's calls that a start is made of. [word] is what the person typed where the sdk asks for one. */
 internal interface TakeoutCalls {
-    fun setLogins(include: Boolean)
-    fun choosePlace(folder: String, name: String)
     fun cannotUnlock()
 
-    // word is what the person typed where the sdk asks for one
-    fun begin(word: String)
+    /** The copy begins by itself once the folder is looked at and what there is is counted, and not where something stands in the way. */
+    fun choosePlaceAndBegin(folder: String, name: String, logins: Boolean, word: String)
     fun goOn(folder: String, name: String, word: String)
 }
 
 /**
- * From the person's press to the copy: the folder, the phone's own unlock,
- * and then the sdk's call. The picker and the prompt are in front of the app,
- * which closes its Sidecar meanwhile, so what the person chose is told to a
- * new controller once more. Nothing of it is kept beyond the press: an app
- * that was ended in between, or a page that was left, begins nothing. Main
- * thread.
+ * From the person's press to the sdk's call: the folder, and the phone's own
+ * unlock. The picker and the prompt are in front of the app, which closes its
+ * Sidecar meanwhile, so each step waits for a controller that has read. When
+ * the copy begins, and whether it can, is the sdk's. Nothing is kept beyond
+ * the press: an app that was ended in between, or a page that was left, begins
+ * nothing. Main thread.
  */
 internal class TakeoutStart(
     private val scope: CoroutineScope,
@@ -49,7 +47,7 @@ internal class TakeoutStart(
     private var asked: CompletableDeferred<Boolean>? = null
     private var prompts = 0L
 
-    /** From the folder until the copy runs, for the button. */
+    /** From the folder until the sdk was told, for the button. */
     var busy by mutableStateOf(false)
         private set
 
@@ -93,26 +91,34 @@ internal class TakeoutStart(
                 if (folder != null) keep(folder)
                 val place = folder?.toString().orEmpty()
                 val name = folder?.let { nameOf(it) }.orEmpty()
-                var page = ready(now, place, name) ?: return@launch
-                if (page.asksDeviceUnlock) {
-                    if (!prompt()) {
+                if (shown().asksDeviceUnlock) {
+                    // without a lock the sdk asks for a word instead, and leaves the logins out
+                    if (!canUnlock()) {
+                        calls()?.cannotUnlock()
+                        ui.first { it != null && it.stateId.isNotEmpty() && !it.asksDeviceUnlock }
+                    } else if (!prompt()) {
                         refused = true
                         return@launch
                     }
-                    // the prompt may have closed the controller it was asked for
-                    page = ready(now, place, name) ?: return@launch
                 }
-                // the page asks for the word then
-                if (page.asksWord.isNotEmpty() && now.word.isBlank()) return@launch
-                val started = calls() ?: return@launch
-                val word = if (page.asksWord.isEmpty()) "" else now.word.trim()
-                if (now.goesOn) started.goOn(place, name, word) else started.begin(word)
-                withTimeoutOrNull(STARTS_MILLIS) { ui.first { it != null && (it.stateId in goingOn || it.errorId.isNotEmpty()) } }
+                // the prompt may have closed the controller it was asked for
+                shown()
+                val told = calls() ?: return@launch
+                if (now.goesOn) {
+                    told.goOn(place, name, now.word.trim())
+                } else {
+                    told.choosePlaceAndBegin(place, name, now.logins, now.word.trim())
+                    // the folder is let go of where the page doesn't have it
+                    ui.first { it == null || it.place == place || it.actId.isNotEmpty() || it.stateId !in BEGINS }
+                }
             } finally {
                 busy = false
             }
         }
     }
+
+    /** The page of a controller that has read. */
+    private suspend fun shown(): TakeoutUi = ui.filterNotNull().first { it.stateId.isNotEmpty() }
 
     private suspend fun prompt(): Boolean {
         val answer = CompletableDeferred<Boolean>()
@@ -126,58 +132,7 @@ internal class TakeoutStart(
             unlock = 0
         }
     }
-
-    /** The page once it can start as the person asked, null where it can't: the page then says why. */
-    private suspend fun ready(now: Pressed, place: String, name: String): TakeoutUi? {
-        var told = false
-        var toldNoLock = false
-        var counting = false
-        val isReady: (TakeoutUi?) -> Boolean = { shown ->
-            counting = shown?.stateId == Sdk.SidecarTakeoutStateCounting
-            when {
-                // each new controller is told once
-                shown == null -> {
-                    told = false
-                    toldNoLock = false
-                    false
-                }
-                shown.stateId.isEmpty() -> false
-                // without a lock the sdk asks for a word instead, and leaves the logins out
-                shown.asksDeviceUnlock && !canUnlock() -> {
-                    if (!toldNoLock) {
-                        toldNoLock = true
-                        calls()?.cannotUnlock()
-                    }
-                    false
-                }
-                now.goesOn -> shown.canGoOn || shown.stateId != Sdk.SidecarTakeoutStateStopped || shown.errorId.isNotEmpty()
-                // what it has already is not told again: nothing would change then, and nothing be told back
-                !told && !(shown.place == place && shown.logins == now.logins && shown.errorId.isEmpty()) -> {
-                    told = true
-                    if (shown.place != place || shown.errorId.isNotEmpty()) calls()?.choosePlace(place, name)
-                    if (shown.logins != now.logins) calls()?.setLogins(now.logins)
-                    false
-                }
-                shown.place != place || shown.readingPlace -> false
-                else -> can(shown, now) || shown.errorId.isNotEmpty() || 0 <= shown.freeByteCount && !shown.hasRoom || now.logins && !shown.canLogins
-            }
-        }
-        while (true) {
-            val shown = withTimeoutOrNull(READY_MILLIS) { ui.first { isReady(it) } }
-            if (shown != null) return shown.takeIf { can(it, now) }
-            // to count much of a network's storage takes its time, and the page says that it does
-            if (!counting) return null
-        }
-    }
-
-    // never without the logins that were asked for, and never with ones that weren't
-    private fun can(shown: TakeoutUi, now: Pressed): Boolean = if (now.goesOn) shown.canGoOn else shown.canBegin && shown.logins == now.logins
-
-    private companion object {
-        const val STARTS_MILLIS = 15_000L
-
-        // a folder that takes longer to look at is asked for again with the next press
-        const val READY_MILLIS = 60_000L
-        val goingOn = setOf(Sdk.SidecarTakeoutStateRunning, Sdk.SidecarTakeoutStateWaiting, Sdk.SidecarTakeoutStateDone)
-    }
 }
+
+// where a copy can begin, now or once it is counted
+internal val BEGINS = setOf(Sdk.SidecarTakeoutStateIdle, Sdk.SidecarTakeoutStateCounting, Sdk.SidecarTakeoutStateReady)

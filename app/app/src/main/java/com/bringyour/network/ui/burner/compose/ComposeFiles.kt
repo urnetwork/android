@@ -44,24 +44,18 @@ internal data class ComposePicks(val busy: Boolean = false, val failed: Boolean 
 /** Attaches files, and says before any is chosen how much one message takes. */
 @Composable
 internal fun AttachButton(ui: ComposeUi, picks: ComposePicks, actions: ComposeActions) {
-    val context = LocalContext.current
-    when {
-        ui.filesOnReceiver -> KitNote(
-            stringResource(R.string.burner_attach_other_device, ui.receiver.ifEmpty { stringResource(R.string.burner_provider_other_device) }),
-            Modifier.padding(vertical = KitSpace.m),
-        )
-        ui.canAttach -> KitButton(
-            KitAction(
-                stringResource(R.string.burner_attach_files, Formatter.formatShortFileSize(context, ui.filesMaxByteCount)),
-                onClick = actions::attach,
-            ),
-            KitWeight.Text,
-            busy = picks.busy,
-        )
-    }
+    if (!ui.canAttach) return
+    KitButton(
+        KitAction(
+            stringResource(R.string.burner_attach_files, Formatter.formatShortFileSize(LocalContext.current, ui.filesMaxByteCount)),
+            onClick = actions::attach,
+        ),
+        KitWeight.Text,
+        busy = picks.busy,
+    )
 }
 
-/** What goes along, a row each. A tap takes one off. */
+/** What goes along, a row each. A tap takes one off. Under them, that some files of a message that is sent on are not there. */
 @Composable
 internal fun AttachedFiles(ui: ComposeUi, actions: ComposeActions) {
     if (ui.files.isEmpty()) return
@@ -82,6 +76,10 @@ internal fun AttachedFiles(ui: ComposeUi, actions: ComposeActions) {
                 leading = { KitRowIcon(Icons.Outlined.AttachFile) },
             )
         }
+    }
+    if (ui.canCopyFilesAgain) {
+        KitNote(stringResource(R.string.burner_files_not_copied), Modifier.padding(top = KitSpace.s))
+        KitButton(KitAction(stringResource(R.string.try_again), onClick = actions::copyFilesAgain), KitWeight.Text)
     }
 }
 

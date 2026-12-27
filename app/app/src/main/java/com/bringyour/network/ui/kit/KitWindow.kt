@@ -108,6 +108,8 @@ internal fun <R : KitRowValue> KitWindowList(
     groupTitle: (String) -> String = { it },
     // over the rows and scrolling with them: a search field, filters, what the read shows
     head: KitColumnScope.() -> Unit = {},
+    // under the last row of a list that starts at its newest: a setting of what is listed
+    tail: KitColumnScope.() -> Unit = {},
     row: @Composable (R) -> Unit,
 ) {
     val entries = remember(window.rows, window.before, window.after) { kitEntries(window) }
@@ -139,6 +141,7 @@ internal fun <R : KitRowValue> KitWindowList(
                 }
             }
         }
+        column.tail()
     }
 }
 

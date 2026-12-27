@@ -1,11 +1,14 @@
 package com.bringyour.network.ui.settings.devices
 
 import android.app.Application
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -101,6 +104,40 @@ class OtherDevicesAnswerTest {
         compose.onNodeWithText(SINCE_WHEN).assertDoesNotExist()
         compose.onNodeWithText(CONTINUE).assertIsEnabled().performClick()
         assertEquals(listOf("preview"), asked)
+    }
+
+    @Test
+    fun thePlanSaysWhetherTheDevicesAppIsSignedOutToo() {
+        // the answer decides it, so the question says nothing of it
+        show(question.copy(reasonId = Sdk.SidecarRevokeLost))
+        compose.onNode(hasText(SIGNED_OUT, substring = true)).assertDoesNotExist()
+        val plan = question.copy(stepId = Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost)
+        for ((hint, line) in listOf(Sdk.SidecarSignOutHintEnds to SIGNED_OUT, Sdk.SidecarSignOutHintUnless to UNLESS)) {
+            revocation.value = plan.copy(signOutHintId = hint)
+            compose.onNode(hasText(line, substring = true)).assertExists()
+        }
+        for (hint in listOf(Sdk.SidecarSignOutHintNone, "one that this build doesn't know")) {
+            revocation.value = plan.copy(signOutHintId = hint)
+            compose.onNode(hasText(SIGNED_OUT, substring = true)).assertDoesNotExist()
+        }
+    }
+
+    /** What everyone may lose with the device stands in its plan by name, with what to do first. */
+    @Test
+    fun thePlanNamesWhatLosesItsKeysWithTheDevice() {
+        val rows = listOf(
+            RevokeLine("a", Sdk.SidecarRevokeEffectLose, "inbox", "", "0a", inboxId = Sdk.SidecarInboxKindGroup, keysId = Sdk.SidecarInboxKeysNobody),
+            RevokeLine("b", Sdk.SidecarRevokeEffectLose, "moved", "Plans", "0b", inboxId = Sdk.SidecarInboxKindMoved, keysId = Sdk.SidecarInboxKeysUnread),
+        )
+        show(
+            question.copy(
+                stepId = Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost,
+                plan = KitWindow(rows, KitNewest.First), counts = mapOf(Sdk.SidecarRevokeEffectLose to 2L),
+            ),
+        )
+        for (line in listOf("May be lost with this device", "A shared inbox", "Nobody else reads it", "Plans", "Nobody who stays manages it")) {
+            compose.onNode(hasText(line, substring = true)).assertExists()
+        }
     }
 
     @Test
@@ -206,6 +243,36 @@ class OtherDevicesAnswerTest {
         compose.onNode(hasText("another removal of it came first", substring = true)).assertExists()
     }
 
+    /** A browser that wasn't open for long comes a moment after the others, with a state that this app has no word of its own for. */
+    @Test
+    fun aBrowserThatIsNoLongerOpenedJoinsTheListAndCanBeRemoved() {
+        val laptop = OtherDevice("one", "Laptop", Sdk.SidecarDeviceLive, 0, canRevoke = true)
+        val browser = OtherDevice("two", "Browser at work", "stale", 0, canRevoke = true)
+        var devices by mutableStateOf(listOf(laptop))
+        val chosen = mutableListOf<String>()
+        compose.setContent {
+            URNetworkTheme {
+                OtherDevicesFrame(
+                    OtherDevicesUi(PageRead(KitShown(KitBody.Content)), KitWindow(devices, KitNewest.First)), SidecarHostState.Online,
+                    object : OtherDevicesActions {
+                        override fun choose(device: OtherDevice) {
+                            chosen += device.key
+                        }
+                    },
+                    onBack = {},
+                )
+            }
+        }
+        // the list waits for no other
+        compose.onNodeWithText("Laptop").assertExists()
+        compose.onNodeWithText("Inactive").assertDoesNotExist()
+
+        devices = listOf(laptop, browser)
+        compose.onNodeWithText("Laptop").assertExists()
+        compose.onNode(hasText("Browser at work") and hasText("Inactive") and hasClickAction()).performClick()
+        assertEquals(listOf("two"), chosen)
+    }
+
     @Test
     fun aTimeThatNobodyChoseLosesNoFiles() {
         val day = Calendar.getInstance().apply {
@@ -225,6 +292,8 @@ class OtherDevicesAnswerTest {
         const val REVOKE = "Revoke"
         const val GONE = "Lost or stolen"
         const val HAVE = "I still have it"
+        const val SIGNED_OUT = "signed out of URnetwork"
+        const val UNLESS = "unless you’ve set up Sidecar there again"
         const val SINCE_WHEN = "When did you last have this device?"
         const val CONTINUE = "Continue"
     }

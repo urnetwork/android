@@ -62,6 +62,27 @@ class SidecarHostWiringTest {
         assertTrue(moduleFile("local-engine.gradle").readText().contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
     }
 
+    // SidecarSafetyCheck.kt: without it no request is approved by the check here, and the page says so
+    @Test
+    fun theHostIsGivenTheCheckThatTheAppCarries() {
+        val start = between(source("sidecar/SdkSidecarHost.kt"), "    fun start() {", "\n    }\n")
+        assertTrue(start.contains("sidecarSafetyChecker(context)?.let(it::setSafetyClassifierHost)"))
+        assertTrue(moduleFile("build.gradle").readText().contains("\napply from: 'check-engine.gradle'"))
+        val engine = moduleFile("check-engine.gradle").readText()
+        // the library alone: its publisher's classes and manifest stay out of the app
+        assertTrue(engine.contains("    checkEngine 'com.microsoft.onnxruntime:onnxruntime-android:"))
+        assertTrue(engine.contains("include \"jni/${'$'}{abi}/${'$'}{checkEngineLibrary}\""))
+    }
+
+    // the snapshot's own version moves with every request that waits behind: it would empty a password half typed
+    @Test
+    fun whatIsTypedForAQuestionStaysWhenAnotherOneComes() {
+        assertTrue(source("ui/settings/privacy/PrivatePrompt.kt").contains("return PrivatePrompt(\n        requestVersion, "))
+        assertTrue(source("ui/settings/privacy/SecurePrompt.kt").contains("    key(prompt.version) {"))
+        val screens = source("ui/settings/privacy/PrivateScreens.kt")
+        for (answer in listOf("submit", "decline")) assertTrue(answer, screens.contains("it.input?.$answer(displayed.prompt!!.version"))
+    }
+
     @Test
     fun theHostIsToldOfTheShellTheDeviceTheForegroundTheUnlockTheClockAndTheMemory() {
         val host = source("sidecar/SdkSidecarHost.kt")
@@ -73,7 +94,7 @@ class SidecarHostWiringTest {
         assertTrue(start.contains("ProcessLifecycleOwner.get().lifecycle.addObserver("))
         // the shell hears it beside the host: its moving icons ask for nothing while the app is behind
         assertTrue(start.contains("gate.setForeground(true)\n                tell { setForeground(true) }"))
-        assertTrue(start.contains("gate.setForeground(false)\n                tell { setForeground(false) }"))
+        assertTrue(start.contains("gate.setForeground(false)\n                var asksTime = false\n                tell { asksTime = leaveForeground() }"))
         assertTrue(start.contains("deviceManager.addDeviceChangeListener"))
         assertTrue(start.contains("deviceManager.jwtFlow.collect"))
         assertTrue(start.contains("teamSignIns.changes.collect { updateAccount() }"))
@@ -85,10 +106,6 @@ class SidecarHostWiringTest {
     fun theHostReadsTheCurrentNetworksAvailabilityBeforeHandingOverTheDevice() {
         val host = source("sidecar/SdkSidecarHost.kt")
         val update = between(host, "    private fun updateAccount() {", "\n    }\n")
-        val binding = between(host, "    private fun bindAccount(", "\n    }\n")
-        assertTrue(binding.contains("teamSignIns.bind("))
-        assertTrue(binding.contains("generation == deviceManager.deviceGeneration"))
-        assertTrue(binding.contains("current?.device === account.device && account.isSameSignIn(current)"))
         assertFalse(update.contains("enroll", ignoreCase = true))
         val read = update.indexOf("gate.follow()")
         val handover = update.indexOf("tell { setDevice(device?.takeIf { deviceManager.device === it }) }")
@@ -100,11 +117,13 @@ class SidecarHostWiringTest {
         val host = source("sidecar/SdkSidecarHost.kt")
         val clock = between(host, "    private fun followClock() {", "\n    }\n")
         for (change in listOf(
-            "Intent.ACTION_TIME_CHANGED", "Intent.ACTION_SCREEN_ON", "PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED",
+            "Intent.ACTION_TIME_CHANGED", "Intent.ACTION_TIMEZONE_CHANGED", "Intent.ACTION_SCREEN_ON",
+            "PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED",
         )) {
             assertTrue(change, clock.contains(change))
         }
         assertTrue(clock.contains("if (!intoIdle) tell { checkClock() }"))
+        assertTrue(clock.contains("tell { setPhoneTimeZone() }"))
         assertFalse(host.contains("unregisterReceiver(clock"))
     }
 
@@ -150,12 +169,15 @@ class SidecarHostWiringTest {
         val wake = between(source("sidecar/SdkSidecarHost.kt"), "        override fun wake(", "\n        }\n")
         val told = wake.indexOf("opener.setNotificationsAllowed(")
         assertTrue(0 <= told && told < wake.indexOf("opener.wake("))
+        // and the hour, for the quiet hours
+        val zone = wake.indexOf("opener.setPhoneTimeZone()")
+        assertTrue(0 <= zone && zone < wake.indexOf("opener.wake("))
     }
 
     @Test
     fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        val channel = source("ui/account/beta/BetaAccess.kt")
+        val channel = source("sidecar/BetaChannel.kt")
         assertTrue(channel.contains("get() = BuildConfig.DEBUG && !testChannel"))
         val debug = between(developer, "if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting(", "\n    }\n")
         assertTrue(debug.contains("SidecarHostLine("))

@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -80,5 +81,50 @@ class RedactionReachTest {
         compose.runOnIdle { prompt.value = prompt.value.copy(unverified = true) }
         said(notice).assertExists()
         said("example.invalid").assertExists()
+    }
+
+    /** What only the record of a value the person redacted themselves can say: which exports hold it, and that it never left. */
+    @Test
+    fun aRedactionSaysWhichExportsHoldItAndThatItNeverLeft() {
+        val ui = mutableStateOf(PrivacyUi(unreached = true))
+        show { RunPrivacyCard(ui.value, "run", "fix-login", { _, _, _ -> }, openPrivacy = null) }
+        val neverLeft = app.getString(R.string.private_never_left)
+        said(neverLeft).assertDoesNotExist()
+        compose.runOnIdle { ui.value = PrivacyUi(exportCount = 2, neverLeft = true) }
+        said(neverLeft).assertExists()
+        said(app.resources.getQuantityString(R.plurals.private_exports_hold, 2, 2)).assertExists()
+    }
+
+    @Test
+    fun thePreviewSaysThatItNeverLeft() {
+        val preview = mutableStateOf(PrivacyPreview(1, 1, 0, complete = true))
+        show { PrivacyPreviewDialog(PrivacyUi(), preview.value, onDecide = {}) }
+        val neverLeft = app.getString(R.string.private_never_left)
+        said(neverLeft).assertDoesNotExist()
+        compose.runOnIdle { preview.value = preview.value.copy(neverLeft = true) }
+        said(neverLeft).assertExists()
+    }
+
+    /** Before a person types a secret: whose address it isn't, why a saved one isn't used, and where it stays. */
+    @Test
+    fun theDialogSaysWhatTheAddressIsNotAndWhereTheValueStays() {
+        val asks = PrivatePrompt(
+            1, answer = Sdk.SidecarHumanInputAnswerHere, agent = "Fixture", call = "POST", destination = "examp1e.test",
+            flag = Sdk.SidecarHumanInputAddressLookalike, fields = listOf(PrivateField("Password")),
+        )
+        val prompt = mutableStateOf(asks)
+        show { Column { PrivateInputForm(prompt.value, onSubmit = {}, onCancel = {}) } }
+        said(app.getString(R.string.private_address_lookalike)).assertExists()
+        said(app.getString(R.string.private_in_enclave)).assertDoesNotExist()
+        compose.runOnIdle {
+            prompt.value = asks.copy(resembles = "example.test", inEnclave = true, fields = listOf(PrivateField("Password", savedFor = "old.test")))
+        }
+        said(app.getString(R.string.private_address_resembles, "example.test")).assertExists()
+        said(app.getString(R.string.private_address_lookalike)).assertDoesNotExist()
+        said(app.getString(R.string.private_in_enclave)).assertExists()
+        said(app.getString(R.string.private_saved_elsewhere, "Password", "old.test")).assertExists()
+        // the same address over another connection
+        compose.runOnIdle { prompt.value = asks.copy(fields = listOf(PrivateField("Password", savedFor = asks.destination))) }
+        said(app.getString(R.string.private_saved_other_connection, "Password", asks.destination)).assertExists()
     }
 }

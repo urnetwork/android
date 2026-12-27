@@ -15,6 +15,7 @@ import com.bringyour.network.ui.account.team.TeamProjectAsk
 import com.bringyour.network.ui.account.team.TeamProjectAskContent
 import com.bringyour.network.ui.account.team.TeamProjectAskFoot
 import com.bringyour.network.ui.account.team.TeamProjectEnd
+import com.bringyour.network.ui.account.team.TeamProjectFrame
 import com.bringyour.network.ui.account.team.TeamProjectNotice
 import com.bringyour.network.ui.account.team.TeamProjectPage
 import com.bringyour.network.ui.account.team.TeamProjectsActions
@@ -76,7 +77,7 @@ class TeamProjectsScreenshotTest : ScreenshotTest() {
         hourChoices = listOf(1, 24, 168, 720), hours = 24, reason = "I fix the start page before the launch.", canSend = true,
     )
 
-    private val row = Repository("p", "website", "ur://noor-home/id:7c1e")
+    private val row = Repository("p", "website", "ur://noor-home/id:7c1e", canOpenFolders = true)
     private val people = listOf(
         TeamProjectAccess("1", "mara@example.org", "mara-laptop", accessId = Sdk.SidecarAccessWriter, untilMillis = AT + DAY),
         TeamProjectAccess("2", "sam@example.com", "sam-phone", oneDevice = true, accessId = Sdk.SidecarAccessReader, untilMillis = AT + 7 * DAY),
@@ -202,6 +203,19 @@ class TeamProjectsScreenshotTest : ScreenshotTest() {
     fun approvalRightToLeft() = draw("settings-approval-access-rtl") { Approval(less) }
 
     private val less = wanted.copy(hours = 1, replaces = true, replacesAccessId = Sdk.SidecarAccessWriter, replacesUntilMillis = AT + 3 * DAY, replacesMore = true)
+
+    private val readable = projects[3].copy(
+        description = "Phones and tablets.\nThe pictures of the stores are in their own folder, with the words beside them.", canOpenFolders = true,
+    )
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun oneOfTheTeam() = draw("team-repository-page-compact") { Project(readable) }
+
+    @Test @Config(qualifiers = WindowSizes.EXPANDED)
+    fun oneOfTheTeamLight() = draw("team-repository-page-light-expanded", light = true) { Project(projects[1]) }
+
+    @Composable
+    private fun Project(project: TeamProject) = TeamProjectFrame(project, notice = null, object : TeamProjectsActions {}, onBack = {})
 
     @Composable
     private fun Projects(ui: TeamProjectsUi) = TeamProjectsFrame(ui, SidecarHostState.Online, object : TeamProjectsActions {}, onBack = {})

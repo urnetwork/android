@@ -39,9 +39,6 @@ import com.bringyour.network.ui.shared.models.provideIndicatorDotColorFor
 import com.bringyour.network.ui.shared.models.provideIndicatorRingColorFor
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
 import com.bringyour.network.ui.shared.models.ProvidePowerMode
-import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.sdk.AccountDeletionViewController
 import com.bringyour.sdk.AccountPreferencesViewController
 import com.bringyour.sdk.AddAuthArgs
@@ -57,12 +54,12 @@ import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.bringyour.sdk.Api
 
 /** The values shown by the existing notification setting. */
 internal data class NotificationPermissionRead(
@@ -163,36 +160,18 @@ class SettingsViewModel @Inject constructor(
     // The sign-ins at other companies that go with the account, which this
     // device ends before it asks for the deletion (DeleteAccountConnections)
     private var accountDeletionConnections: AccountDeletionConnections? = null
-    private var accountDeletionConnectionsCheck: Job? = null
     private val _deleteAccountConnections =
-        MutableStateFlow<DeleteAccountConnections>(DeleteAccountConnections.Checking)
+        MutableStateFlow(DeleteAccountConnections.Reading)
     internal val deleteAccountConnections: StateFlow<DeleteAccountConnections> = _deleteAccountConnections
 
-    /**
-     * This device's Sidecar for the dialog's calls, or null on one that holds
-     * no sign-in: it runs none, or never joined the network. One of another
-     * sign-in than the app's throws.
-     */
-    private fun deletionSidecar(): Sidecar? {
-        val sidecar = sidecars.sidecar.value ?: return null
-        check(sidecars.teamSignIn(sidecar)?.current == true) { "the Sidecar is of another sign-in" }
-        return sidecar.takeUnless { it.state == SidecarHostState.CORE_STATE_UNENROLLED }
-    }
-
-    private fun openDeletionConnections() {
+    /** The sdk's controller of them, null on a device that holds none: it runs no Sidecar, or never joined the network. */
+    private fun openDeletionConnections(api: Api) {
+        val sidecar = sidecars.sidecar.value?.takeUnless { it.state == SidecarHostState.CORE_STATE_UNENROLLED }
         var opened: AccountDeletionConnections? = null
-        val connections = AccountDeletionConnections(
-            readPlan = { withContext(Dispatchers.IO) { deletionSidecar()?.connections()?.leavePlan() } },
-            leave = { planJson, anyway ->
-                withContext(Dispatchers.IO) {
-                    checkNotNull(deletionSidecar()) { "the Sidecar closed" }.connections().leave(planJson, anyway)
-                }
-            },
-            publish = { shown -> if (accountDeletionConnections === opened) _deleteAccountConnections.value = shown },
-        )
-        opened = connections
-        accountDeletionConnections = connections
-        accountDeletionConnectionsCheck = viewModelScope.launch { connections.check() }
+        opened = AccountDeletionConnections(viewModelScope, sidecar?.openAccountSignInsViewController(api)) { shown ->
+            if (opened == null || accountDeletionConnections === opened) _deleteAccountConnections.value = shown
+        }
+        accountDeletionConnections = opened
     }
 
     /**
@@ -232,7 +211,7 @@ class SettingsViewModel @Inject constructor(
             },
             start = { opened.start() },
         )
-        openDeletionConnections()
+        openDeletionConnections(api)
     }
 
     private fun closeAccountDeletion() {
@@ -245,10 +224,9 @@ class SettingsViewModel @Inject constructor(
         accountDeletionVc = null
         accountDeletionSession = null
         _deleteAccountWarning.value = DeleteAccountWarning()
-        accountDeletionConnectionsCheck?.cancel()
-        accountDeletionConnectionsCheck = null
+        accountDeletionConnections?.close()
         accountDeletionConnections = null
-        _deleteAccountConnections.value = DeleteAccountConnections.Checking
+        _deleteAccountConnections.value = DeleteAccountConnections.Reading
     }
 
     /**

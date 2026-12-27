@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.ReportableName
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.indexedLazyListKey
@@ -325,11 +326,10 @@ fun PointsLeaderboardTab(
                 ) { _, row ->
                     Column {
                         HorizontalDivider()
-                        PointsRow(
-                            row = row,
-                            sort = viewModel.sort,
-                            isNetworkRow = ownNetworkId != null && ownNetworkId == row.networkId,
-                        )
+                        val isOwn = ownNetworkId != null && ownNetworkId == row.networkId
+                        ReportableName(if (isOwn || row.anonymous) "" else row.displayName, Sdk.SidecarNameReportPlaceLeaderboard) { modifier ->
+                            PointsRow(row = row, sort = viewModel.sort, isNetworkRow = isOwn, modifier = modifier)
+                        }
                     }
                 }
 
@@ -603,6 +603,7 @@ private fun PointsRow(
     row: PointsLeaderboardRowUi,
     sort: String,
     isNetworkRow: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val rank = when (sort) {
         Sdk.PointsLeaderboardSortBlocks -> row.rankBlocksText
@@ -625,7 +626,7 @@ private fun PointsRow(
     }
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

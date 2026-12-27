@@ -9,6 +9,8 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamAccessChange
 import com.bringyour.sdk.SidecarTeamAccessCheck
@@ -90,10 +92,16 @@ internal data class TeamRulesChangeUi(
     // whom the policy names for the first time
     val people: List<TeamNamedPerson> = emptyList(),
     val repoCount: Long = 0,
+    // the first of those whose readers it moves
+    val repos: List<TeamRulesRepo> = emptyList(),
+    // enclaves that an SSH rule names and lets nobody into
+    val closedEnclaves: List<TeamRulePart> = emptyList(),
     // why it can't be saved as it is
     val problems: List<TeamRuleProblem> = emptyList(),
     val failed: List<TeamFailedCheck> = emptyList(),
     val departed: List<String> = emptyList(),
+    // what it does to the addresses of the devices, null where it changes no role
+    val addresses: TeamAddressMoves? = null,
 ) {
     /** It is shown as a page: a person's own draft, or the first policy of a Team. */
     val isReview: Boolean get() = changeId in REVIEWS
@@ -109,6 +117,30 @@ internal val REVIEWS = setOf(CHANGE_EDITS, CHANGE_PEOPLE, CHANGE_START)
 
 internal const val STEP_BLOCKED = "blocked"
 internal const val STEP_SAME = "same"
+
+/** Which devices take another address as a role changes, or which are to be updated before any does. */
+@Immutable
+internal data class TeamAddressMoves(
+    // an Sdk.SidecarTeamAddresses*
+    val stateId: String,
+    val updates: List<TeamSubject> = emptyList(),
+    val moreUpdates: Boolean = false,
+    // the first of them, and how many there are
+    val moves: List<TeamAddressMove> = emptyList(),
+    val moveCount: Long = moves.size.toLong(),
+)
+
+/** A device whose [address] lies outside of [range], which is its role's: a built-in one by its id, an own one by its name, neither for one without a role. */
+@Immutable
+internal data class TeamAddressMove(
+    val device: TeamSubject,
+    val address: String,
+    val range: String,
+    val roleId: String = "",
+    val roleName: String = "",
+    // it stays where it is for now
+    val waits: Boolean = false,
+)
 
 /** One rule or one of a group's people that a draft adds, changes, moves or takes out. */
 @Immutable
@@ -208,35 +240,31 @@ internal data class TeamWaitingChange(
     val rightsBefore: List<String> = emptyList(),
     val rightsAfter: List<String> = emptyList(),
     val rights: List<TeamRightsMove> = emptyList(),
+    // of a role that follows a group at the provider from then on, or stops following one: the role is roleName or roleId
+    val follows: Boolean = false,
+    val followGroup: String = "",
     // of an enclave: until when it is let in, and its key's hash in hex
     val enclaveEndsMillis: Long = 0,
     val enclaveKeySha256: String = "",
+    // what may be lost for everyone with a removal or a change of a role, as this device sees it
+    val losses: List<InboxKeysLoss> = emptyList(),
     // why the person can't sign it here
     val reasonId: String = "",
 ) {
-    /** Whether somebody would get something by an address that may be another person's. The sdk refuses it, and so does the page. */
-    val unconfirmed: Boolean
-        get() = rights.any { it.unconfirmed } || roles.any { it.addressId.isNotEmpty() && it.afterRoleId != Sdk.SidecarTeamRoleMember }
-
-    /** Whether the page can say all that a signature would do. */
+    /** Whether this app has words for all that a signature would do: no words, no button. Everything else that keeps it unsigned is the [reasonId]'s. */
     val sayable: Boolean
-        get() = when (changeId) {
-            Sdk.SidecarTeamChangeRoles -> roles.isNotEmpty()
-            CHANGE_ROLE_RIGHTS -> teamRightsSayable(rightsBefore, rightsAfter, rights)
-            Sdk.SidecarTeamChangeMemberAdmit, Sdk.SidecarTeamChangeMemberRemove, Sdk.SidecarTeamChangeDeviceAdmit,
-            Sdk.SidecarTeamChangeDeviceRevoke, Sdk.SidecarTeamChangeSuspend, Sdk.SidecarTeamChangeUnsuspend,
-            -> true
-            // whose code it is has to stand there
-            Sdk.SidecarTeamChangeRecoveryCode -> subject != null
-            // and whose agents work on it, until when and by which key
-            Sdk.SidecarTeamChangeEnclaveAdmit -> subject != null && 0 < enclaveEndsMillis && enclaveKeySha256.isNotEmpty()
-            // no words, no signature
-            else -> false
-        }
+        get() = changeId in CHANGES && (rightsBefore + rightsAfter + rights.flatMap { it.gains + it.loses }).all { teamRight(it) != null }
 }
 
 /** The rights that a role of the Team's own gives (plan/TEAM-ROLE-PAGES.md, section 3). */
 internal const val CHANGE_ROLE_RIGHTS = "role_rights"
+
+// those that the page has words for
+private val CHANGES = setOf(
+    Sdk.SidecarTeamChangeRoles, CHANGE_ROLE_RIGHTS, Sdk.SidecarTeamChangeMemberAdmit, Sdk.SidecarTeamChangeMemberRemove, Sdk.SidecarTeamChangeDeviceAdmit,
+    Sdk.SidecarTeamChangeDeviceRevoke, Sdk.SidecarTeamChangeSuspend, Sdk.SidecarTeamChangeUnsuspend, Sdk.SidecarTeamChangeRecoveryCode,
+    Sdk.SidecarTeamChangeEnclaveAdmit, Sdk.SidecarTeamChangeRoleFollow,
+)
 
 /** This person's signature of the waiting change whose page is open. */
 @Immutable
@@ -248,12 +276,20 @@ internal data class TeamSignUi(
     val stateId: String,
     // it takes effect with this signature
     val completes: Boolean = false,
+    // how many signatures it still takes after this one
+    val missingAfter: Long = 0,
     // Sdk.SidecarTeamSignature*
     val signatureId: String = "",
     val errorId: String = "",
     val presenceId: String = "",
+    // of a role that is to follow a group: who loses it as soon as it does, as the page that asks for it says
+    val losing: List<TeamGroupRolePerson> = emptyList(),
+    val bySignIn: Boolean = false,
 ) {
     val sending: Boolean get() = stateId == Sdk.SidecarTeamStepSending
+
+    // the provider's groups are being read: nobody can sign before the page names who loses the role
+    val checking: Boolean get() = stateId == Sdk.SidecarTeamStepChecking
 }
 
 /** One person's role before and after. */
@@ -342,7 +378,11 @@ internal fun teamRulesController(controller: SidecarTeamRulesViewController) =
                 rules = snapshot.list.toWindow(rules, KitNewest.First, snapshot.version),
                 waiting = sdkValues(snapshot.waiting.len(), snapshot.waiting::get, ::teamWaitingChange),
                 sign = snapshot.sign?.let {
-                    TeamSignUi(it.id, it.key, it.stateId, it.completes, it.signatureId, it.errorId, it.presenceId)
+                    TeamSignUi(
+                        it.id, it.key, it.stateId, it.completes, it.missingAfter, it.signatureId, it.errorId, it.presenceId,
+                        losing = it.losing?.let(::teamGroupRolePeople).orEmpty(),
+                        bySignIn = it.bySignIn,
+                    )
                 },
                 editReasonId = snapshot.editReasonId,
                 draft = teamDraft(snapshot.draft),
@@ -378,7 +418,7 @@ private fun teamCheck(check: SidecarTeamAccessCheck) = TeamCheckUi(
     moreHosts = check.moreHosts,
 )
 
-private fun teamAccessChoices(choices: SidecarTeamAccessChoiceList) = sdkValues(choices.len(), choices::get, ::teamAccessChoice)
+internal fun teamAccessChoices(choices: SidecarTeamAccessChoiceList) = sdkValues(choices.len(), choices::get, ::teamAccessChoice)
 
 internal fun teamAccessChoice(choice: SidecarTeamAccessChoice) = TeamAccessChoice(
     key = choice.key,
@@ -413,8 +453,11 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     rightsBefore = change.rightsBefore.texts(),
     rightsAfter = change.rightsAfter.texts(),
     rights = sdkValues(change.people.len(), change.people::get, ::teamRightsMove),
+    follows = change.follows,
+    followGroup = change.followGroup,
     enclaveEndsMillis = change.enclaveEndsMillis,
     enclaveKeySha256 = change.enclaveKeySha256,
+    losses = change.inboxKeys.toUi(),
     reasonId = change.reasonId,
 )
 

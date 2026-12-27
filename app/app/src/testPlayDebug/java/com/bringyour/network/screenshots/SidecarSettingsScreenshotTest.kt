@@ -43,6 +43,7 @@ import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsActions
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsFrame
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsUi
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApproved
+import com.bringyour.network.ui.settings.automaticapprovals.SafetyCheckUi
 import com.bringyour.network.ui.settings.connections.ConnectService
 import com.bringyour.network.ui.settings.connections.Connection
 import com.bringyour.network.ui.settings.connections.ConnectionEnding
@@ -53,6 +54,7 @@ import com.bringyour.network.ui.settings.connections.ConnectionsFrame
 import com.bringyour.network.ui.settings.connections.ConnectionsUi
 import com.bringyour.network.ui.settings.connections.ReplacePane
 import com.bringyour.network.ui.settings.connections.ReplacesUi
+import com.bringyour.network.ui.settings.devices.DeviceLetIn
 import com.bringyour.network.ui.settings.devices.OtherDevice
 import com.bringyour.network.ui.settings.devices.OtherDevicesActions
 import com.bringyour.network.ui.settings.devices.OtherDevicesFrame
@@ -84,6 +86,7 @@ import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
+import com.bringyour.network.ui.settings.privacy.TeamRecordFlag
 
 // in an earlier year, so that a time is drawn as its whole date
 private const val AT = 1_735_819_200_000L
@@ -217,6 +220,18 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     fun automaticApprovals() = draw("settings-auto-approvals-compact") { AutoApprovals(automatic) }
 
     @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theApprovalCheckDownloads() = draw("settings-auto-approvals-download-compact") {
+        AutoApprovals(automatic.copy(check = SafetyCheckUi(Sdk.SidecarSafetyCheckGetting, byteCount = 300_000_000, doneByteCount = 90_000_000, canCancel = true)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noApprovalCheckOnThisPhone() = draw("settings-auto-approvals-none-compact") {
+        AutoApprovals(automatic.copy(check = SafetyCheckUi(Sdk.SidecarSafetyCheckNone, Sdk.SidecarSafetyCheckReasonMemory)))
+    }
+
+    @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun turningOnAutomaticApprovals() = draw("settings-auto-approvals-expanded") {
         AutoApprovals(automatic.copy(modeId = Sdk.SidecarAutoApprovalAsk, review = AutoApprovalReview(1, disclosure, canSave = true)))
@@ -308,6 +323,11 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun privacy() = draw("settings-privacy-compact") { Privacy(privacy) }
 
+    /** Entries of the Team's record that hold a value somebody redacted, last on the page. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun flaggedForTheTeam() = draw("settings-privacy-flags-compact") { Privacy(flaggedPrivacy) }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun nothingPrivateYet() = draw("settings-privacy-empty-compact") { Privacy(PrivacyUi()) }
@@ -332,6 +352,19 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun noApprovalKeyYet() = draw("settings-privacy-key-none-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNone)) }
+
+    // the person's only device, and no recovery code: that comes first
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theRecoveryCodeBeforeAKey() = draw("settings-privacy-key-code-first-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone).copy(asksRecoveryCode = true))
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun theRecoveryCodeBeforeAPasskey() = draw("settings-privacy-key-code-first-large-rtl") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone).copy(asksRecoveryCode = true), Passkeys(asked = true, possible = true, end = PasskeyEnd.Cancelled))
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -481,6 +514,14 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         saved = listOf(SavedSecret("3", 0, "Home router", "router.example", AT, lastUsedMillis = AT, canErase = true)),
     )
 
+    private val flaggedPrivacy = privacy.copy(
+        rewritePending = false, noteId = "", teamNoticeCount = 1, teamFlagCount = 9, teamFlagMoreCount = 7,
+        teamFlags = listOf(
+            TeamRecordFlag("7c1f09a2b4d84e11", listOf("subject", "detail"), canErase = true, eraseCommand = "ur record erase 7c1f09a2b4d84e11"),
+            TeamRecordFlag("a90210ce5f3b4c77", listOf("detail")),
+        ),
+    )
+
     private val longPrivacy = List(104) { index ->
         PrivacyEntry(
             "long-$index", index.toLong(),
@@ -506,7 +547,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
             Sdk.SidecarShellRowPendingApprovals, Sdk.SidecarShellRowAutomaticApprovals, Sdk.SidecarShellRowLastingApprovals,
             Sdk.SidecarShellRowModelProviders,
         ),
-        Sdk.SidecarShellGroupPrivacy to listOf(Sdk.SidecarShellRowPrivacy, Sdk.SidecarShellRowDisclosures),
+        Sdk.SidecarShellGroupPrivacy to listOf(Sdk.SidecarShellRowPrivacy, Sdk.SidecarShellRowDisclosures, Sdk.SidecarShellRowNotices),
         Sdk.SidecarShellGroupDevices to listOf(
             Sdk.SidecarShellRowOtherDevices, Sdk.SidecarShellRowConnectedServices, Sdk.SidecarShellRowCalendars,
         ),
@@ -607,12 +648,16 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     )
 
     private val automatic = AutoApprovalsUi(
-        read = content, modeId = Sdk.SidecarAutoApprovalAuto, autoOffered = true, todayCount = 2, canChange = true,
+        read = content, modeId = Sdk.SidecarAutoApprovalAuto, autoOffered = true, todayCount = 1, todayAskedCount = 1, canChange = true,
+        check = SafetyCheckUi(Sdk.SidecarSafetyCheckReady, modelName = "Example check", publisherName = "Example Labs", licenseName = "MIT"),
         historyRead = content, historyComplete = false,
         history = window(
             listOf(
-                AutoApproved("1", "fetch_unlisted_url", AT, "Studio desktop", reviewText = "Routine"),
-                AutoApproved("2", "calendar_write", AT, "Studio desktop", reviewText = "Routine"),
+                AutoApproved("1", Sdk.SidecarAutoApprovalApproved, Sdk.SidecarAutoApprovalKindAddress, "example.com", "fetch_unlisted_url", AT, "Studio desktop", canMark = true),
+                AutoApproved(
+                    "2", Sdk.SidecarAutoApprovalAsked, Sdk.SidecarAutoApprovalKindCalendar, "Work", "calendar_write", AT, "Studio desktop",
+                    reasons = listOf(ApprovalNote("", "check_people")),
+                ),
             ),
         ),
     )
@@ -677,6 +722,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                 OtherDevice("3", "", Sdk.SidecarDeviceRevoked, AT, canRevoke = false),
             ),
         ),
+        thisLetIn = DeviceLetIn(Sdk.SidecarLetInKey, "mara@example.com", "Office phones", "Member", keyStands = true),
     )
 
     private val waiting = WaitingDevicesUi(

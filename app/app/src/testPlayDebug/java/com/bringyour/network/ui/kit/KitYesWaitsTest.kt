@@ -26,6 +26,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.TeamPeopleActions
 import com.bringyour.network.ui.account.team.TeamRemovalSheet
 import com.bringyour.network.ui.account.team.TeamRemovalUi
+import com.bringyour.network.ui.account.team.TeamSignsOut
 import com.bringyour.network.ui.account.team.TeamWaitingActions
 import com.bringyour.network.ui.account.team.TeamWaitingDevice
 import com.bringyour.network.ui.account.team.TeamWaitingRequest
@@ -77,6 +78,9 @@ import com.bringyour.network.ui.burner.records.FixSheet
 import com.bringyour.network.ui.burner.records.RecordsActions
 import com.bringyour.network.ui.burner.records.RecordsFix
 import com.bringyour.network.ui.burner.records.RecordsUi
+import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import java.lang.reflect.Proxy
@@ -148,6 +152,7 @@ class KitYesWaitsTest : ScreenshotTest() {
     private val values = SkillValues(
         name = "pdf-forms", source = "github.com/example/pdf-skills", ref = "main", commit = "9b1f2c4", harness = "claude", model = "model-a", size = "4 CPU, 8 GB",
         setupHosts = emptyList(), egress = "hosts", runtimeHosts = emptyList(), env = emptyList(), repository = "", onCount = 1, offCount = 0, idleStopMinutes = 15,
+        setupMinutes = 20,
         budgetMonthNanoUsd = 20_000_000_000, licences = emptyList(), featured = false,
     )
     private val preview = SkillPreview(
@@ -362,6 +367,47 @@ class KitYesWaitsTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf(1L, 2L), said) }
     }
 
+    /** One that only reads has no word of its code, but what letting it in signs out is said, and waited for, in the same way. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aBrowserIsLetInOnlyAfterWhichOnesItSignsOut() {
+        val device = TeamWaitingDevice("d1", "m1", "", mine = true, raisedMillis = 0, signatures = 0, signaturesNeeded = 1, reasonId = "", browser = true)
+        val gone = listOf("Firefox on sam-laptop", "Chrome on sam-desk").map {
+            ApprovalField(
+                Sdk.SidecarApprovalFieldSignsOut, "",
+                values = listOf(ApprovalValue("device", Sdk.SidecarApprovalValueDevice, it), ApprovalValue("day", Sdk.SidecarApprovalValueDay, number = 1_766_059_200_000)),
+            )
+        }
+        val note = ApprovalNote(
+            "Two go.", Sdk.SidecarApprovalNoteSignsOutBrowsers,
+            values = listOf(ApprovalValue("count", Sdk.SidecarApprovalValueCount, number = 2), ApprovalValue("days", Sdk.SidecarApprovalValueCount, number = 90)),
+        )
+        val said = mutableListOf<Long>()
+        var request by mutableStateOf(
+            TeamWaitingRequest(
+                id = 1, device = device, safetyNumber = (1..12).map { it.toString().padStart(5, '0') }, canApprove = false, readsId = Sdk.SidecarTeamDeviceReadsAll,
+                mismatch = false, canRefuse = false, sending = false, error = null, signsOut = TeamSignsOut(note, gone),
+            ),
+        )
+        show {
+            TeamWaitingRequestFrame(request, object : TeamWaitingActions {
+                override fun approve(id: Long) {
+                    decided += "approve $id"
+                }
+
+                override fun browserNoteShown(id: Long) {
+                    said += id
+                    request = request.copy(canApprove = true)
+                }
+            }, onBack = {})
+        }
+        compose.onNodeWithText("This also signs out 2 browsers you haven't used for 90 days.").assertExists()
+        for (name in listOf("Firefox on sam-laptop", "Chrome on sam-desk")) compose.onNodeWithText(name).assertExists()
+        compose.runOnIdle { assertEquals(listOf(1L), said) }
+        waits("It matches. Approve")
+        readsAndDecides("It matches. Approve", "approve 1")
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
     fun aSessionIsSwitchedOnceAllThatComesWithItWasShown() {
@@ -402,7 +448,7 @@ class KitYesWaitsTest : ScreenshotTest() {
             })
         }
         button("Remove").assertIsNotEnabled()
-        compose.runOnIdle { removal = checking.copy(stateId = Sdk.SidecarTeamStepConfirm) }
+        compose.runOnIdle { removal = checking.copy(stateId = Sdk.SidecarTeamStepConfirm, canConfirm = true) }
         waits("Remove")
         button("Cancel").assertIsEnabled()
         readsAndDecides("Remove", "remove 1")

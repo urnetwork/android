@@ -8,6 +8,7 @@ import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotHomeSideBySide
 import com.bringyour.network.ui.bot.agents.BotAgent
 import com.bringyour.network.ui.bot.agents.BotAgentActions
+import com.bringyour.network.ui.bot.agents.BotAgentAddressUi
 import com.bringyour.network.ui.bot.agents.BotAgentEnd
 import com.bringyour.network.ui.bot.agents.BotAgentFacts
 import com.bringyour.network.ui.bot.agents.BotAgentFrame
@@ -30,7 +31,10 @@ import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -218,6 +222,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
                 BotAgentFrame(
                     name = "limiter-fix", ui = page, host = null, nowMillis = now, actions = object : BotAgentActions {},
                     onBack = {}, onAgent = {}, onMessage = {}, onRun = {}, onReviewer = {}, onAmplifiers = {}, part = part,
+                    address = BotAgentAddressUi(PageRead(kitShown("content", "", false)), Sdk.SidecarAgentMailAddressOwn, "limiter-fix@net.example", canDelete = true),
                 )
             }
         }

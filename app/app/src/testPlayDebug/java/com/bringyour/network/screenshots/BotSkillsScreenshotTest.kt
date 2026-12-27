@@ -370,7 +370,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
     private val values = SkillValues(
         name = "pdf-forms", source = "github.com/example/pdf-skills", ref = "main", commit = "9b1f2c4", harness = "claude", model = "qwen3.8-27b",
         size = "4 CPU, 8 GB", setupHosts = listOf("pypi.org"), egress = "hosts", runtimeHosts = listOf("pypi.org"), env = emptyList(), repository = "",
-        onCount = 3, offCount = 1, idleStopMinutes = 15, budgetMonthNanoUsd = 20_000_000_000, licences = listOf(licence), featured = true,
+        onCount = 3, offCount = 1, idleStopMinutes = 15, setupMinutes = 20, budgetMonthNanoUsd = 20_000_000_000, licences = listOf(licence), featured = true,
     )
 
     private val preview = SkillPreview(

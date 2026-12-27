@@ -205,11 +205,6 @@ class TeamAgentsScreenshotTest : ScreenshotTest() {
     fun shownRightToLeft() = draw("bot-session-access-rtl") { Own(page) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun anotherMakers() = draw("bot-session-access-harness-compact") {
-        Own(page.copy(shown = false, canShow = false, showReasonId = Sdk.SidecarAgentShowHarness, access = emptyList()))
-    }
-
-    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun elsewhere() = draw("bot-session-access-elsewhere-compact") { Own(TeamAgentPage("s", readId = Sdk.SidecarReadContent, answeredOnName = "studio")) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -265,6 +260,11 @@ class TeamAgentsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.EXPANDED)
     fun approvalReplacesLight() = draw("settings-approval-session-replaces-light-expanded", light = true) { Approval(wanted.copy(replaces = true, replacesUntilMillis = AT + DAY)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalAnotherMakers() = draw("settings-approval-session-harness-compact") {
+        Approval(wanted.copy(harnessName = "Codex", isCopied = true))
+    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun approvalUnknown() = draw("settings-approval-session-unknown-compact") { Approval(wanted.copy(agentName = "")) }

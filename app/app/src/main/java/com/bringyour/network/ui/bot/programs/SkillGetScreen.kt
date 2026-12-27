@@ -222,6 +222,7 @@ internal fun ValueRows(preview: SkillPreview, onEdit: (() -> Unit)?) {
     }
     if (values.repository.isNotEmpty()) KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(values.repository)))
     KitRow(title = stringResource(R.string.skills_idle), end = KitEnd.Value(workDuration(values.idleStopMinutes * 60L, locale)))
+    KitRow(title = stringResource(R.string.skills_setup_minutes), end = KitEnd.Value(locale.count(values.setupMinutes.toLong())))
     if (onEdit != null) KitRow(title = stringResource(R.string.change), end = KitEnd.Go(), onClick = onEdit)
 }
 
@@ -297,6 +298,7 @@ internal fun fieldWord(key: String): String = when (key) {
     Sdk.SidecarSkillFieldEnv -> stringResource(R.string.skills_variables)
     Sdk.SidecarSkillFieldRepository -> stringResource(R.string.programs_repository)
     Sdk.SidecarSkillFieldIdleStop -> stringResource(R.string.skills_idle)
+    Sdk.SidecarSkillFieldSetupMinutes -> stringResource(R.string.skills_setup_minutes)
     Sdk.SidecarSkillFieldBudget -> stringResource(R.string.skills_limit)
     Sdk.SidecarSkillChangePrice -> stringResource(R.string.skills_hour)
     Sdk.SidecarSkillChangeCommit -> stringResource(R.string.skills_commit)

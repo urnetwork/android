@@ -198,10 +198,22 @@ private fun blockedWords(review: BotLeftOpenReview): String? = when (review.bloc
     "answer" -> stringResource(R.string.bot_thr_blocked_answer)
     "no_session" -> stringResource(R.string.bot_thr_blocked_session)
     "run_busy" -> stringResource(R.string.bot_thr_blocked_busy)
-    "open_harness" -> stringResource(R.string.bot_thr_blocked_harness, review.blockedText)
+    "open_harness" -> stringResource(R.string.bot_thr_blocked_harness, deviceWords(review.blockedText))
     "practice" -> stringResource(if (review.canSetPractice) R.string.bot_thr_blocked_practice else R.string.bot_thr_one_repository)
+    "approval" -> stringResource(R.string.bot_thr_blocked_approval)
+    "returning" -> stringResource(R.string.bot_thr_blocked_returning, deviceWords(review.blockedText))
+    "enclave" -> stringResource(R.string.bot_thr_blocked_enclave, review.blockedText)
+    "other_device" -> stringResource(R.string.bot_thr_blocked_other_device, deviceWords(review.blockedText))
+    "needs_branch" -> stringResource(R.string.bot_thr_blocked_needs_branch, review.blockedText)
+    "changed" -> stringResource(R.string.bot_thr_blocked_changed)
+    "unreadable" -> stringResource(R.string.bot_thr_blocked_unreadable)
+    "other_first" -> stringResource(R.string.bot_thr_blocked_other_first, review.blockedText)
     else -> stringResource(R.string.sidecar_state_unavailable)
 }
+
+/** A device in the middle of a sentence, also one that has no name here. */
+@Composable
+private fun deviceWords(name: String): String = name.ifEmpty { stringResource(R.string.burner_provider_other_device) }
 
 /** How much a review takes: the conflicts first, then what is committed, or what is lost. */
 @Composable
@@ -252,9 +264,12 @@ private fun noteWords(note: BotLeftOpenNote): String = when (note.id) {
     "pull_left" -> stringResource(R.string.bot_thr_note_pull_left, note.text)
     "pull_closes" -> stringResource(R.string.bot_thr_note_pull_closes, note.text)
     "action_dropped" -> stringResource(R.string.bot_thr_note_action_dropped)
-    "drop_waits" -> stringResource(R.string.bot_thr_note_waits, note.text)
-    "archived" -> stringResource(R.string.bot_thr_note_archived, note.count, note.text)
-    "restores" -> stringResource(R.string.bot_thr_note_restores, note.text)
+    "drop_waits" -> stringResource(R.string.bot_thr_note_waits, deviceWords(note.text))
+    "archived" -> stringResource(R.string.bot_thr_note_archived, note.count, deviceWords(note.text))
+    "archive_partial" -> stringResource(R.string.bot_thr_note_archive_partial)
+    "enclave_ends" -> stringResource(R.string.bot_thr_note_enclave_ends, note.text)
+    "stays_open" -> stringResource(R.string.bot_thr_note_stays_open, note.text)
+    "restores" -> stringResource(R.string.bot_thr_note_restores, deviceWords(note.text))
     "archive_bytes" -> stringResource(R.string.bot_thr_note_archive_bytes, bytes(note.count) ?: "0")
     "standing" -> stringResource(R.string.bot_thr_note_standing, note.text)
     else -> kitFacts(note.id.replace('_', ' '), note.text).orEmpty()

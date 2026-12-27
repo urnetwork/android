@@ -95,6 +95,7 @@ internal fun WaitingFrame(
 }
 
 private fun KitColumnScope.content(ui: WaitingUi, code: TypedCode, actions: WaitingActions, opened: Boolean, onOpen: () -> Unit) {
+    if (ui.keyRefused && ui.stateId != Sdk.SidecarWaitingLetIn) note("key") { stringResource(R.string.device_key_refused) }
     if (ui.stateId == Sdk.SidecarWaitingLetIn) {
         // a recovery can need the code once more, which the line under it asks for
         if (ui.codeId != Sdk.SidecarWaitingCodeAgain) line { stringResource(R.string.waiting_let_in) }

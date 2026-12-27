@@ -28,7 +28,11 @@ internal data class PlansUi(
     val currentPlan: String = "",
     val mayBuy: Boolean = false,
     val paidMarket: String = "",
+    // the device whose store account pays for it, "" where none can be named
+    val paidDeviceName: String = "",
     val paidEndMillis: Long = 0,
+    // its renewal is off: it ends then
+    val paidEnding: Boolean = false,
     val proRenewals: List<ProRenewal> = emptyList(),
     // the plan another store bills: the one a plan bought here takes over from, and, once that is paid, the one left there
     val takesOver: OtherPlan? = null,
@@ -47,6 +51,10 @@ internal data class PlansUi(
     val purchase: PlanPurchase = PlanPurchase(),
     val credits: PlanCredits = PlanCredits(),
     val invoice: PlanInvoice? = null,
+    // the sheet tells of the payment alone: nothing to choose, to compare or to go on to until it closes
+    val paymentOnly: Boolean = false,
+    // a payment page that was left for another choice can still be paid
+    val pageLeft: Boolean = false,
     val requestState: String = "",
     val requestErrorId: String = "",
     // the enclave a request is for, as the person named it, "" where the action says it all
@@ -56,9 +64,8 @@ internal data class PlansUi(
     val storage: PlanStorage? = null,
     val suggestion: String = "",
     val paygo: PaygoPageUi = PaygoPageUi(),
+    val change: PlanChangeUi = PlanChangeUi(),
     val handoffs: List<PlanHandoff> = emptyList(),
-    // what the app keeps for the next start, not to be read by it
-    val saved: String = "",
 ) {
     fun plan(id: String): PlanRow? = plans.firstOrNull { it.plan == id }
 
@@ -133,6 +140,8 @@ internal data class PlanPurchase(
     val balanceNanoUsd: Long? = null,
     // it is done, and another payment's page may still be open, where paying is a charge of its own
     val pageOpen: Boolean = false,
+    // whether its page or its invoice can be left for another choice: a Sdk.SidecarComputeButton* value, "" for no
+    val chooseAnother: String = "",
 )
 
 @Immutable
@@ -266,7 +275,7 @@ internal data class PlanHandoff(
 )
 
 /** The [snapshot] as plain values, in the reading thread. */
-internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): PlansUi = PlansUi(
+internal fun plansUi(snapshot: SidecarComputePlansSnapshot): PlansUi = PlansUi(
     read = shown(snapshot.read),
     sheet = snapshot.sheet,
     action = snapshot.action,
@@ -274,7 +283,9 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     currentPlan = snapshot.currentPlan,
     mayBuy = snapshot.mayBuy,
     paidMarket = snapshot.paidMarket,
+    paidDeviceName = snapshot.paidDeviceName,
     paidEndMillis = snapshot.paidEndMillis,
+    paidEnding = snapshot.paidEnding,
     proRenewals = List(snapshot.proRenewals.len().toInt()) { i ->
         snapshot.proRenewals.get(i.toLong()).let { ProRenewal(it.market, it.renewMillis) }
     },
@@ -294,7 +305,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     purchase = snapshot.purchase.let {
         PlanPurchase(
             it.state, it.moneyMoved, it.errorId, it.plan, it.credits, it.url, it.limitCredits, it.limitMillis, it.checkErrorId,
-            it.againMillis, it.canPayAgain, it.purchaseId, it.balanceNanoUsd.takeIf { _ -> it.hasBalance }, it.pageOpen,
+            it.againMillis, it.canPayAgain, it.purchaseId, it.balanceNanoUsd.takeIf { _ -> it.hasBalance }, it.pageOpen, it.chooseAnother,
         )
     },
     credits = PlanCredits(
@@ -308,6 +319,8 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
             expired = it.expired,
         )
     },
+    paymentOnly = snapshot.paymentOnly,
+    pageLeft = snapshot.pageLeft,
     requestState = snapshot.requestState,
     requestErrorId = snapshot.requestErrorId,
     requestName = snapshot.requestName,
@@ -320,12 +333,12 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     },
     suggestion = snapshot.suggestion,
     paygo = paygoPage(snapshot.paygo),
+    change = planChange(snapshot.change, shown(snapshot.read), snapshot.manageState),
     handoffs = List(snapshot.handoffs.len().toInt()) { i ->
         snapshot.handoffs.get(i.toLong()).let {
             PlanHandoff(it.handoffId, it.kind, it.productId, it.accountId, it.replaceProductId, it.replaceMode, it.url, it.proofId)
         }
     },
-    saved = saved,
 )
 
 private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(

@@ -3,6 +3,7 @@ package com.bringyour.network.screenshots
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.storage.UnsentActions
+import com.bringyour.network.ui.account.storage.UnsentChoice
 import com.bringyour.network.ui.account.storage.UnsentDone
 import com.bringyour.network.ui.account.storage.UnsentFrame
 import com.bringyour.network.ui.account.storage.UnsentRow
@@ -21,23 +22,32 @@ import org.robolectric.annotation.Config
 class UnsentScreenshotTest : ScreenshotTest() {
 
     private val made = 1_797_552_000_000
+    private val keep = UnsentChoice(Sdk.SidecarStorageConflictTakeMine, asksId = Sdk.SidecarStorageConflictAsksKeep)
+    private val take = UnsentChoice(Sdk.SidecarStorageConflictTakeTheirs, asksId = Sdk.SidecarStorageConflictAsksTake, danger = true)
+    private val again = UnsentChoice(Sdk.SidecarStorageConflictTakeAgain)
+    private val delete = UnsentChoice(Sdk.SidecarStorageConflictTakeDelete, asksId = Sdk.SidecarStorageConflictAsksDelete, danger = true)
+    private val keepDeleted = UnsentChoice(
+        Sdk.SidecarStorageConflictTakeMine, Sdk.SidecarStorageConflictLabelKeepDeleted, Sdk.SidecarStorageConflictAsksKeepDeleted, danger = true, keepsNoOldVersions = true,
+    )
+    private val keepFile = UnsentChoice(Sdk.SidecarStorageConflictTakeTheirs, Sdk.SidecarStorageConflictLabelKeepFile)
     private val changed = UnsentRow(
         "q1", "changed v4", name = "plan for the spring.md", folderPath = "Notes/Garden", reasonId = Sdk.SidecarStorageConflictReasonChanged,
         mine = UnsentVersion(atMillis = made, byteCount = 4_200), theirs = UnsentVersion(deviceName = "nas", atMillis = made + 5_400_000),
-        canTakeMine = true, canTakeTheirs = true, canTakeBoth = true, canSave = true,
+        choices = listOf(keep, take, UnsentChoice(Sdk.SidecarStorageConflictTakeBoth)), canSave = true,
     )
     private val mail = UnsentRow(
         "q2", "uncertain", kindId = Sdk.SidecarStorageConflictKindMail, reasonId = Sdk.SidecarStorageConflictReasonUncertain,
-        mine = UnsentVersion(atMillis = made - 90_000_000, byteCount = 1_800, byAgent = true), canTakeAgain = true, canDelete = true, canSave = true,
+        mine = UnsentVersion(atMillis = made - 90_000_000, byteCount = 1_800, byAgent = true),
+        choices = listOf(again.copy(mayBeTwice = true), delete), canSave = true,
     )
     private val left = UnsentRow(
         "q3", "no_room", kindId = Sdk.SidecarStorageConflictKindDeposit, reasonId = Sdk.SidecarStorageConflictReasonNoRoom,
-        mine = UnsentVersion(atMillis = made - 190_000_000, byteCount = 88_000_000), canTakeAgain = true, canDelete = true, canSave = true,
+        mine = UnsentVersion(atMillis = made - 190_000_000, byteCount = 88_000_000), choices = listOf(again, delete), canSave = true,
         errorId = Sdk.SidecarStorageConflictErrorHolderOffline,
     )
     private val deleted = changed.copy(
         key = "q4", name = "old list.txt", folderPath = "", mine = UnsentVersion(atMillis = made, removed = true),
-        theirs = UnsentVersion(atMillis = made + 60_000), keepsNoOldVersions = true,
+        theirs = UnsentVersion(atMillis = made + 60_000), choices = listOf(keepDeleted, keepFile),
     )
     private val list = UnsentUi(PageRead(KitShown(KitBody.Content)), listOf(changed, mail, left, deleted))
     private val compared = list.copy(

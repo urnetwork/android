@@ -13,7 +13,8 @@ class CloudWordsTest {
         val errors = listOf(
             Sdk.SidecarCloudErrorNotOffered, Sdk.SidecarCloudErrorSignIn, Sdk.SidecarCloudErrorHoldsStore, Sdk.SidecarCloudErrorEnroll,
             Sdk.SidecarCloudErrorConsole, Sdk.SidecarCloudErrorRevokeFirst, Sdk.SidecarCloudErrorEvidence, Sdk.SidecarCloudErrorDenied,
-            Sdk.SidecarCloudErrorNoBrowser, Sdk.SidecarCloudErrorTierOff,
+            Sdk.SidecarCloudErrorNoBrowser, Sdk.SidecarCloudErrorTierOff, Sdk.SidecarCloudErrorNotReleased, Sdk.SidecarCloudErrorDeviceLimit,
+            Sdk.SidecarCloudErrorUnchecked, Sdk.SidecarCloudErrorConsoleLink, Sdk.SidecarPresenceKeyOutcomeNotConfirmed,
         )
         assertEquals(errors.size, errors.map(::cloudErrorWord).toSet().size)
         assertTrue(errors.none { cloudErrorWord(it) == 0 })

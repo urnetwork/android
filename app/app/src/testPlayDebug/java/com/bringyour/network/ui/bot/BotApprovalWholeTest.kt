@@ -135,17 +135,22 @@ class BotApprovalWholeTest {
         }
         val approval = mutableStateOf(BotApproval("p1", version = 3, text = action, tainted = true, canApprove = true, canDeny = true))
         val content = KitShown(KitBody.Content)
+        val unread = mutableStateOf(false)
         compose.setContent {
             URNetworkTheme {
                 BotAgentsFrame(
                     ui = BotAgentsUi(content, KitWindow(emptyList(), KitNewest.First), shown = content, window = KitWindow(emptyList(), KitNewest.First)),
-                    approvals = BotApprovalsUi(content, approvals = listOf(approval.value), waitingCount = 1),
+                    approvals = BotApprovalsUi(content, approvals = listOf(approval.value), waitingCount = 1, unread = unread.value),
                     deliveries = null,
                     host = null, query = TextFieldValue(), draft = TextFieldValue(), nowMillis = 61_000, actions = actions,
                     onQuery = {}, onDraft = {}, onBack = {}, onAgent = {}, onOpenRun = {},
                 )
             }
         }
+        // while not all requests could be read, the page says so over those that it has
+        compose.onNodeWithText("Still reading your agents", substring = true).assertDoesNotExist()
+        compose.runOnIdle { unread.value = true }
+        compose.onNodeWithText("Still reading your agents", substring = true).assertExists()
         assertWhole(action)
         compose.onNodeWithText("This run read outside content. Check the destination.", substring = true).assertExists()
         compose.onNodeWithText("Approve").performScrollTo().assertIsEnabled()

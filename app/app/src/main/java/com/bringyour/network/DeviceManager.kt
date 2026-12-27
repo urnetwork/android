@@ -825,10 +825,8 @@ class DeviceManager @Inject constructor(
      * Every phone device carries the VPN component's forwarding store and
      * directory (§18.6). Build the sdk's settings from the selected target
      * so the provider's queues and peer limits use that target too (AN-34).
-     *
-     * The sdk's own switch for forwarding (EnableBridge) stays off, its
-     * default. Until a release turns it on, the sdk forwards nothing and uses
-     * neither the store nor the directory.
+     * The device forwards for its network from its first start; there is no
+     * switch for it.
      */
     private fun createDeviceLocalWithForwarding(
         networkSpace: NetworkSpace,

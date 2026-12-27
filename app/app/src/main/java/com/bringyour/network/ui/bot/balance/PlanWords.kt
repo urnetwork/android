@@ -46,6 +46,8 @@ internal fun planErrorWords(errorId: String, @StringRes other: Int): Int = when 
     Sdk.SidecarComputeErrorOffline -> R.string.compute_pay_offline
     Sdk.SidecarComputeErrorBusy -> R.string.compute_redeem_rate_limited
     Sdk.SidecarComputeErrorMayNotBuy -> R.string.compute_may_not_buy
+    // a plan can be another member's to change, who pays for it
+    Sdk.SidecarComputeErrorPlanPayer -> R.string.compute_change_payer
     Sdk.SidecarComputeErrorSalesClosed -> R.string.compute_sales_closed
     Sdk.SidecarComputeErrorPlansClosed -> R.string.compute_plans_closed
     Sdk.SidecarComputeErrorOwnStorage -> R.string.plan_own_storage
@@ -55,6 +57,10 @@ internal fun planErrorWords(errorId: String, @StringRes other: Int): Int = when 
     Sdk.SidecarComputeErrorDailyLimit -> R.string.compute_pay_daily_limit
     Sdk.SidecarComputeErrorGuest -> R.string.compute_pay_guest
     Sdk.SidecarComputeErrorGuestUnknown -> R.string.compute_pay_guest_unknown
+    // this phone couldn't write the payment down, so none began
+    Sdk.SidecarComputeErrorNotKept -> R.string.compute_pay_not_kept
+    // on another device or by another member, a moment ago
+    Sdk.SidecarComputeErrorPlanPaid -> R.string.compute_pay_plan_paid
     Sdk.SidecarComputeErrorNoBrowser -> R.string.compute_pay_no_browser
     Sdk.SidecarComputeErrorStore -> R.string.compute_pay_store_failed
     Sdk.SidecarComputeErrorStoreMissing -> R.string.compute_pay_store_missing

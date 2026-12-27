@@ -71,6 +71,14 @@ sealed interface BurnerRoute {
     @Serializable
     data object Rules : BurnerRoute
 
+    // B18's Spam
+    @Serializable
+    data object Spam : BurnerRoute
+
+    // B18's Forwarding
+    @Serializable
+    data object Forwarding : BurnerRoute
+
     // one decision of B25 by its key, changed to choice
     @Serializable
     data class ChangeSender(val key: String, val choice: String) : BurnerRoute

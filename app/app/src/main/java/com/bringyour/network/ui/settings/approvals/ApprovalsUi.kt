@@ -68,6 +68,12 @@ internal data class ApprovalDetail(
     val kindId: String,
     val actionId: String = "",
     val approvalId: String = "",
+    // the first device of somebody whom this device invited: a yes lets them into the Team too, as [givesRoleId],
+    // unless they are in it
+    val invited: Boolean = false,
+    val invitedEmail: String = "",
+    val givesRoleId: String = "",
+    val inTeam: Boolean = false,
     val deviceName: String = "",
     val deviceId: String = "",
     val memberId: String = "",
@@ -104,7 +110,14 @@ internal data class ApprovalDetail(
     val canApprove: Boolean = false,
     val canDeny: Boolean = false,
     val canRevoke: Boolean = false,
+    // revoking it signs the device's app out of URnetwork too
+    val signOutHintId: String = "",
 ) {
+    /** A device that waits to be let in, whose request has a page of its own. */
+    val refusedOnItsPage: Boolean get() = kindId == Sdk.SidecarApprovalKindAdmission && approvalId.isNotEmpty() && deviceId.isNotEmpty()
+
+    val letsPersonIn: Boolean get() = invited && !inTeam
+
     /** This device has a decision to offer. */
     val decides: Boolean get() = offersApprove || canDeny || canRevoke
 
@@ -114,7 +127,7 @@ internal data class ApprovalDetail(
      * a time they chose makes it another request, though each makes another version. Neither does the mark that nobody waits any more.
      */
     val asked: String
-        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked, agent)
+        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, invited, invitedEmail, givesRoleId, inTeam, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked, agent)
             .joinToString("\n")
 }
 
@@ -179,6 +192,10 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     kindId = detail.kindId,
     actionId = detail.actionId,
     approvalId = detail.approvalId,
+    invited = detail.invited,
+    invitedEmail = detail.invitedEmail,
+    givesRoleId = detail.givesRoleId,
+    inTeam = detail.inTeam,
     deviceName = detail.deviceName,
     deviceId = detail.deviceId,
     memberId = detail.memberId,
@@ -217,6 +234,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     canApprove = detail.canApprove && detail.reasons.len() == 0L,
     canDeny = detail.canDeny,
     canRevoke = detail.canRevoke,
+    signOutHintId = detail.signOutHintId,
 )
 
 /** What an item says beside its text, in the ids that this build has words for (ApprovalParts). */

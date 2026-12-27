@@ -59,14 +59,14 @@ class LostKeysTest : ScreenshotTest() {
         set(lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterNobody))
         compose.onNodeWithText("Nobody can let this device back in", substring = true).assertExists()
         compose.onNodeWithText("Start new").assertDoesNotExist()
-        set(lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterDevice, canStartNew = true))
+        set(lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterDevice, offersStartNew = true, canStartNew = true))
         compose.onNodeWithText("Start new").assertIsEnabled()
     }
 
     // who lets the device in, and how long that takes, stands in the question too
     @Test
     fun theQuestionSaysWhatIsLostAndWhoLetsTheDeviceIn() {
-        ui = lost.copy(hasCodeField = true, admitterId = Sdk.SidecarLostKeysAdmitterCode, canStartNew = true, codeAdmits = true, codeWaits = true)
+        ui = lost.copy(hasCodeField = true, admitterId = Sdk.SidecarLostKeysAdmitterCode, offersStartNew = true, canStartNew = true, codeAdmits = true, codeWaits = true)
         show()
         compose.onNodeWithText("Start new").performClick()
         compose.onNodeWithText(words(R.string.lost_keys_start_body), substring = true).assertExists()
@@ -82,7 +82,7 @@ class LostKeysTest : ScreenshotTest() {
     // where the old device can come back for a while, the question says until when instead of that it is lost
     @Test
     fun theQuestionSaysThatTheOldDeviceCanComeBack() {
-        ui = lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterDevice, canStartNew = true, canComeBack = true)
+        ui = lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterDevice, offersStartNew = true, canStartNew = true, canComeBack = true)
         show()
         compose.onNodeWithText("Start new").performClick()
         compose.onNodeWithText(words(R.string.lost_keys_start_back), substring = true).assertExists()

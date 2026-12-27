@@ -36,6 +36,8 @@ internal data class ProgramUi(
     // an Sdk.SidecarProgramSheet* value, and what is open over the page
     val sheetId: String = "",
     val form: ProgramRunForm? = null,
+    // why the run of the form didn't start, null for nothing known
+    val refusal: ProgramRunRefusal? = null,
     val review: ReviewUi = ReviewUi(),
     val trust: List<ProgramTrustAgent>? = null,
     val refine: ProgramRefineTerms? = null,
@@ -71,10 +73,11 @@ internal data class ProgramPageUi(
     val canUnschedule: Boolean = false,
     val canTrust: Boolean = false,
     val canRefine: Boolean = false,
-    val canRunBy: Boolean = false,
     val updateVersion: String = "",
     val updateIsProposal: Boolean = false,
     val canSetDrafts: Boolean = false,
+    // a skill's import, which has a room of its own to run in, "" for every other program
+    val importName: String = "",
     val partial: Boolean = false,
 )
 
@@ -192,6 +195,28 @@ internal data class ProgramRunForm(
     val dueFits: Boolean,
     val untrusted: Boolean,
     val canStart: Boolean,
+    // where it can start, none where there is no choice, and the key of the chosen one: "" is this phone
+    val places: List<ProgramRunPlace> = emptyList(),
+    val placeKey: String = "",
+    // the time it must end by can be set
+    val canRunBy: Boolean = false,
+)
+
+/** One of the person's enclaves by its name, which is untrusted, or this phone. */
+@Immutable
+internal data class ProgramRunPlace(val key: String, val name: String, val here: Boolean = false)
+
+/** Why a run didn't start, and what helps. What it names is untrusted. */
+@Immutable
+internal data class ProgramRunRefusal(
+    // Sdk.SidecarProgramRunRefused* and SidecarProgramRunWay* values
+    val reasonId: String,
+    val wayId: String = "",
+    val agent: String = "",
+    val input: String = "",
+    val model: String = "",
+    val place: String = "",
+    val disclosureId: String = "",
 )
 
 @Immutable
@@ -246,7 +271,13 @@ internal fun programController(controller: SidecarProgramViewController) =
                         dueFits = form.dueFits,
                         untrusted = form.untrusted,
                         canStart = form.canStart,
+                        places = sdkValues(form.places.len(), form.places::get) { ProgramRunPlace(it.key, it.name, here = it.`this`) },
+                        placeKey = form.placeKey,
+                        canRunBy = form.canRunBy,
                     )
+                },
+                refusal = snapshot.refusal?.let {
+                    ProgramRunRefusal(it.reasonId, it.wayId, it.agent, it.input, it.model, it.place, it.disclosureId)
                 },
                 review = snapshot.review.toUi(),
                 trust = snapshot.trust?.let { agents ->
@@ -299,10 +330,10 @@ private fun SidecarProgramPage.toUi() = ProgramPageUi(
     canUnschedule = canUnschedule,
     canTrust = canTrust,
     canRefine = canRefine,
-    canRunBy = canRunBy,
     updateVersion = updateVersion,
     updateIsProposal = updateIsProposal,
     canSetDrafts = canSetDrafts,
+    importName = importName,
     partial = partial,
 )
 

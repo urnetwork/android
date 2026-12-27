@@ -222,6 +222,7 @@ private fun KitColumnScope.export(ui: RestoreUi, form: RestoreForm, actions: Res
             KitRow(title = device.id, supporting = since)
         }
     }
+    if (export.signOutHintId == Sdk.SidecarSignOutHintEnds) note("signs-out") { stringResource(R.string.storage_restore_none_left_signs_out) }
     note("other") { stringResource(R.string.storage_restore_other_device_app) }
     days(export.admitsAtMillis, export.lapsesAtMillis)
     group("none-left") {

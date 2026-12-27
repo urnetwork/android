@@ -451,10 +451,10 @@ class TeamAgentsFixtureTest {
         has(words(R.string.agent_access_works_for_them))
         button(words(R.string.repo_access_end)).performClick()
         assertAsked("shown true", "end a1")
-        // another maker's session can't be shared, and who has access of before is there to be ended
-        show(managed.copy(canShow = false, harnessName = "Codex", showReasonId = Sdk.SidecarAgentShowHarness, access = listOf(access)))
+        // a session that its rules closed can't be shared, and who has access of before is there to be ended
+        show(managed.copy(canShow = false, harnessName = "Codex", showReasonId = Sdk.SidecarAgentShowClosed, access = listOf(access)))
         compose.onNode(isToggleable()).assertDoesNotExist()
-        has("can't be shared yet")
+        has(words(R.string.agent_access_rules_closed))
         button(words(R.string.repo_access_end)).assertIsEnabled()
         // another device of the person decides
         show(managed.copy(canManage = false, answeredOnName = "studio", access = listOf(access)))
@@ -495,6 +495,39 @@ class TeamAgentsFixtureTest {
         compose.waitForIdle()
         has(words(R.string.agent_access_agent_unknown))
         hasNot("asks to use your session")
+    }
+
+    /** The limit in dollars holds for every harness; that a copy is worked on is said beside it. */
+    @Test
+    fun theApprovalSaysThatACopyIsWorkedOn() {
+        var agent by mutableStateOf(wanted.copy(harnessName = "UR"))
+        compose.setContent {
+            URNetworkTheme {
+                ApprovalsFrame(
+                    ApprovalsUi(content, KitWindow(emptyList(), KitNewest.First), request.copy(agent = agent)), SidecarHostState.Online,
+                    object : ApprovalsActions {}, onBack = {},
+                )
+            }
+        }
+        hasNot(words(R.string.agent_access_copy_asked, "UR"))
+        compose.runOnIdle { agent = wanted.copy(harnessName = "Codex", isCopied = true) }
+        has("$5")
+        has(words(R.string.agent_access_limit_note_yours))
+        has(words(R.string.agent_access_copy_asked, "Codex"))
+        has(words(R.string.agent_access_cant_yours))
+        // a program that gave no name of its own
+        compose.runOnIdle { agent = wanted.copy(isCopied = true) }
+        has(words(R.string.agent_access_copy_asked, words(R.string.agent_access_other_harness)))
+    }
+
+    @Test
+    fun aTeammateReadsThatACopyIsWorkedOn() {
+        use(used)
+        hasNot("on a copy of this session")
+        val copied = used.agent.copy(harnessName = "Codex", isCopied = true)
+        show(TeamAgentsUi(content, use = used.copy(agent = copied)))
+        has("on a copy of this session")
+        has(" in Codex after the copy was made")
     }
 
     private fun answersStayInView(how: String) {

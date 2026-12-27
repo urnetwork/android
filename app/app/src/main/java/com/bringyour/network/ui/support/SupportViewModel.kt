@@ -18,7 +18,6 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.apiPage
 import com.bringyour.network.ui.kit.sidecarPage
-import com.bringyour.sdk.SidecarSupport
 import com.bringyour.sdk.SidecarSupportViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -60,6 +59,8 @@ internal class SupportViewModel @Inject constructor(
     val support = sidecarPage(host, access, { sidecar, api ->
         sidecar.openSupportViewController(api).also { opened ->
             opened.setFileRoot(images.directory.absolutePath)
+            // the sdk reads the app's logs itself, and there is nothing to add
+            opened.setDeviceLogsHost { "" }
             // before it shows anything, since [sweep] deletes the pictures that no message names
             if (kept.isNotEmpty()) opened.restore(kept)
             kept = ""
@@ -178,27 +179,11 @@ internal class SupportViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) { images.sweep(named) }
     }
 
-    private val automaticReports = SupportAutomaticReports(
-        read = { onSupport { it.automaticReports() } },
-        write = { requestJson -> onSupport { it.setAutomaticReports(requestJson) } },
-    )
-
-    /** The person's grant of automatic failure reports, null while there is none to show. */
-    val automatic: SupportAutomatic? get() = automaticReports.shown
-
-    fun readAutomatic() {
-        viewModelScope.launch { automaticReports.load() }
-    }
+    /** The person's grant of automatic failure reports. */
+    val automatic = sidecarPage(host, access, { sidecar, api -> sidecar.openSupportAutomaticViewController(api) }, ::supportAutomaticController)
 
     fun setAutomatic(on: Boolean) {
-        viewModelScope.launch { automaticReports.set(on) }
-    }
-
-    /** The open Sidecar's answer, null without one and where another opened meanwhile. */
-    private suspend fun onSupport(ask: (SidecarSupport) -> String): String? {
-        val sidecar = access.sidecar.value ?: return null
-        val answer = withContext(Dispatchers.IO) { ask(sidecar.support()) }
-        return answer.takeIf { access.sidecar.value === sidecar }
+        automatic.controller?.set(on)
     }
 
     fun setShowing(showing: Boolean) = presence.setShowing(showing)

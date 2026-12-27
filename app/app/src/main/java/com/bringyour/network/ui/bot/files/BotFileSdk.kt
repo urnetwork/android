@@ -16,6 +16,7 @@ internal class BotFileSdk(
     private val device: DeviceLocal,
     private val sidecar: Sidecar,
     host: BotFileHost,
+    private val elsewhereFolder: String,
     private val observation: () -> Boolean,
     private val member: () -> Boolean,
 ) : BotFilePort {
@@ -34,6 +35,8 @@ internal class BotFileSdk(
             device.closeFileEditorViewController(controller)
             error("Editor is unavailable")
         }
+        // the sdk puts a copy for another app in a folder of its own in it, and takes it away as the file is closed
+        controller.setElsewhereFolder(elsewhereFolder)
     }
 
     override fun current(): Boolean = !revoked && !closed && observation()
@@ -66,12 +69,14 @@ internal class BotFileSdk(
         val ui = controller.view.toUi()
         // a file alone has a text, and its revision is read after the text it is of
         val text = when {
-            ui.file == null -> null
+            ui.file == null || !ui.showsText -> null
             held.text?.revision == ui.textRevision -> held.text
             else -> controller.text.toUi()
         }
         return BotFileShown(ui, text)
     }
+
+    override fun refused(): String = controller.view.document?.refusedId.orEmpty()
 
     override fun close() {
         if (closed) return

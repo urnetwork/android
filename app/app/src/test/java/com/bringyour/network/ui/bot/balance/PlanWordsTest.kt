@@ -18,7 +18,7 @@ class PlanWordsTest {
         Sdk.SidecarComputeErrorStoreMissing, Sdk.SidecarComputeErrorStorePending, Sdk.SidecarComputeErrorStoreOtherNetwork,
         Sdk.SidecarComputeErrorStoreOtherAccount, Sdk.SidecarComputeErrorStoreTwoPlans, Sdk.SidecarComputeErrorTermsChanged,
         Sdk.SidecarComputeErrorOwnStorage, Sdk.SidecarComputeErrorTierOff, Sdk.SidecarComputeErrorHold,
-        Sdk.SidecarComputeErrorPlansClosed,
+        Sdk.SidecarComputeErrorPlansClosed, Sdk.SidecarComputeErrorNotKept, Sdk.SidecarComputeErrorPlanPayer, Sdk.SidecarComputeErrorPlanPaid,
     )
 
     @Test
@@ -104,24 +104,6 @@ class PlanWordsTest {
         )) assertEquals(money, told, planReadFails(failed.copy(purchase = PlanPurchase(moneyMoved = money))))
         assertEquals(false, planReadFails(PlansUi()))
         assertEquals(false, planReadFails(PlansUi(read = kitShown("content", "", false))))
-    }
-
-    /** While a payment that was made, or may have been, is only checked, and once it went through, its sheet has nothing to choose. */
-    @Test
-    fun nothingIsChosenBesideAPayment() {
-        val check = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady)
-        for (state in listOf(
-            Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputePurchaseStorePending, Sdk.SidecarComputePurchaseBrowser,
-            Sdk.SidecarComputePurchaseFailed,
-        )) {
-            assertEquals(state, true, planPaymentOnly(PlansUi(button = check, purchase = PlanPurchase(state))))
-            assertEquals(state, true, planPaymentOnly(PlansUi(button = check.copy(state = Sdk.SidecarComputeButtonBusy), purchase = PlanPurchase(state))))
-        }
-        assertEquals(true, planPaymentOnly(PlansUi(purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone))))
-        val buy = PlanButton(Sdk.SidecarComputeActPlan, Sdk.SidecarComputeButtonReady)
-        for (state in listOf(Sdk.SidecarComputePurchaseNone, Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputePurchaseNotPaid)) {
-            assertEquals(state, false, planPaymentOnly(PlansUi(button = buy, purchase = PlanPurchase(state))))
-        }
     }
 
     @Test

@@ -17,10 +17,11 @@ import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitConfirmContent
-import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.settings.devices.inboxKeysName
+import com.bringyour.network.ui.settings.devices.inboxKeysWords
 import com.bringyour.sdk.Sdk
 
 /** The pages a sign-out leads to instead. */
@@ -108,6 +109,10 @@ private fun SignOutAsk(ui: SignOutUi, actions: SignOutActions) {
     val unread = if (ui.unsavedId == Sdk.SidecarSignOutUnsavedUnknown || 0 < ui.unreadSessionCount) stringResource(R.string.sign_out_unsaved_unknown) else ""
     val changes = if (ui.unsavedChangeCount <= 0) "" else pluralStringResource(R.plurals.sign_out_unsaved_changes, ui.unsavedChangeCount, ui.unsavedChangeCount)
     val changesUnread = if (ui.changesUnread) stringResource(R.string.sign_out_unsaved_changes_unknown) else ""
+    // each by its name, since the yes stands for them all
+    val lost = ui.losses.map { inboxKeysName(it.kindId, it.name) + "\n" + inboxKeysWords(it.kindId, it.keysId) }
+    val losses = if (lost.isEmpty()) "" else lines(stringResource(R.string.other_device_lose), *lost.toTypedArray())
+    val lossesUnread = if (ui.lossesUnread) stringResource(R.string.sign_out_lost_unread) else ""
     val storage = when {
         ui.storageHosted -> stringResource(R.string.sign_out_storage_hosted)
         ui.storageDevice.isNotEmpty() -> stringResource(R.string.sign_out_storage_elsewhere, ui.storageDevice)
@@ -116,7 +121,7 @@ private fun SignOutAsk(ui: SignOutUi, actions: SignOutActions) {
     val links = LocalSignOutLinks.current
     // where that work can still be pushed
     val work = links?.takeIf { 0 < ui.unsavedSessionCount || 0 < ui.unreadSessionCount }
-    val body = lines(stringResource(if (ui.lastDevice) R.string.sign_out_last_device else R.string.sign_out_device_leaves), unsaved, unread, changes, changesUnread, storage)
+    val body = lines(stringResource(if (ui.lastDevice) R.string.sign_out_last_device else R.string.sign_out_device_leaves), unsaved, unread, changes, changesUnread, losses, lossesUnread, storage)
     if (links == null || !ui.lastDevice) {
         return Ask(body, signOut, actions, if (work == null) null else ({ Link(R.string.kept_title, actions, work.unsavedWork) }))
     }

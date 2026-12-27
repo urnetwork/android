@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -257,7 +258,14 @@ internal interface BotRunRequestActions {
 
 /** What the run waits for the person to say: a choice, a yes or no, a word, or a notice to read (T22). A plan's limit is T23. */
 @Composable
-internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions, openKey: ((String) -> Unit)? = null, openBalance: (() -> Unit)? = null) {
+internal fun BotRunRequestCard(
+    request: BotRunRequest,
+    actions: BotRunRequestActions,
+    openKey: ((String) -> Unit)? = null,
+    openBalance: (() -> Unit)? = null,
+    // the connected services, with what the agent asks for chosen
+    openService: ((AskedService) -> Unit)? = null,
+) {
     val enabled = request.canAnswer && !request.sending
     if (request.purpose == Sdk.SidecarRunPurposeDeliveryReview) {
         BotRunReview(request, enabled, actions)
@@ -310,7 +318,7 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                     request.options.forEach { option ->
                         KitRow(
                             // an answer is chosen by its words, and a paid model by its price
-                            title = choiceWords(option),
+                            title = choiceWords(option, request),
                             pill = tierPill(option.tierId),
                             titleLines = KIT_WHOLE,
                             enabled = enabled,
@@ -320,6 +328,10 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                                 if (option.choice == Sdk.SidecarRunChoiceAddCredit && openBalance != null) openBalance() else actions.choose(request.key, option.option)
                             },
                         )
+                    }
+                    if (request.usageUrl.isNotEmpty()) {
+                        val links = LocalUriHandler.current
+                        KitRow(stringResource(R.string.plans_manage_usage), end = KitEnd.Go(), onClick = { runCatching { links.openUri(request.usageUrl) } })
                     }
                     if (request.canAlwaysWait) {
                         KitRow(
@@ -360,12 +372,25 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 )
                 if (reading) TiersOverAct(onNotNow = { reading = false }, onAccepted = { reading = false })
             }
-            // a connection is made on its own page, and one this build does not know is answered elsewhere
-            else -> KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
+            Sdk.SidecarRunRequestConnect -> if (request.connect != null && openService != null) {
+                BotRunConnect(
+                    request.connect,
+                    notNow = KitAction(stringResource(R.string.bot_run_not_now), enabled = cancel.enabled, onClick = cancel.onClick),
+                    onConnect = { openService(request.connect) },
+                )
+            } else {
+                AnsweredElsewhere(title, body, cancel.takeIf { request.canCancel })
+            }
+            // one that this build does not know
+            else -> AnsweredElsewhere(title, body, cancel.takeIf { request.canCancel })
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
     }
 }
+
+@Composable
+private fun AnsweredElsewhere(title: String, body: String?, cancel: KitAction?) =
+    KitAttention(title, actions = listOfNotNull(cancel), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
 
 // T70's order; one that this app does not know stands first, in its own words
 private val reviewOrder = listOf(Sdk.SidecarRunChoiceSendAnyway, Sdk.SidecarRunChoiceRetry, Sdk.SidecarRunChoiceStop)
@@ -378,7 +403,7 @@ private fun BotRunReview(request: BotRunRequest, enabled: Boolean, actions: BotR
         if (request.review == null) KitCode(request.message, words = true) else KitGroup { VerdictText(request.review) }
         KitGroup {
             request.options.sortedBy { reviewOrder.indexOf(it.choice) }.forEach { option ->
-                KitRow(title = choiceWords(option), titleLines = KIT_WHOLE, enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
+                KitRow(title = choiceWords(option, request), titleLines = KIT_WHOLE, enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
             }
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
@@ -392,7 +417,7 @@ private fun BotRunSettings(request: BotRunRequest, enabled: Boolean, actions: Bo
         KitAttention(
             stringResource(R.string.settings_confirm_run_title),
             actions = request.options.map { option ->
-                KitAction(choiceWords(option), enabled = enabled, agrees = option.choice != Sdk.SidecarRunChoiceStop) { actions.choose(request.key, option.option) }
+                KitAction(choiceWords(option, request), enabled = enabled, agrees = option.choice != Sdk.SidecarRunChoiceStop) { actions.choose(request.key, option.option) }
             },
             request = request.settings.toString(),
             details = { SettingsToConfirmLines(request.settings) },
@@ -423,23 +448,25 @@ private fun keyMendWords(request: BotRunRequest): String = when (request.provide
 @Composable
 private fun limitWords(request: BotRunRequest): String {
     val reset = if (0 < request.resetMillis) stringResource(R.string.plan_limit_resets, clockTime(request.resetMillis)) else stringResource(R.string.plan_limit_resets_unknown)
-    return reset + "\n" + stringResource(R.string.plan_limit_nothing_yet)
+    val again = if (0 < request.retryMillis) stringResource(R.string.plans_retry_at, request.planCompany, clockTime(request.retryMillis)) else null
+    return listOfNotNull(reset, again, stringResource(R.string.plan_limit_nothing_yet)).joinToString("\n")
 }
 
 /** An answer the app has words for; else the program's own. */
 @Composable
-private fun choiceWords(option: BotRunRequestOption): String = when (option.choice) {
+private fun choiceWords(option: BotRunRequestOption, request: BotRunRequest): String = when (option.choice) {
     // the model itself, or the way to the list of them
     Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: stringResource(R.string.bot_run_choose_paid)
     Sdk.SidecarRunChoiceLocalModel -> stringResource(R.string.bot_run_use_local)
-    Sdk.SidecarRunChoiceRetry -> stringResource(R.string.retry)
+    Sdk.SidecarRunChoiceRetry -> stringResource(if (request.purpose == Sdk.SidecarRunPurposePlanLimit) R.string.plans_try_again else R.string.retry)
     Sdk.SidecarRunChoiceAnotherModel -> stringResource(R.string.bot_run_another_model)
     Sdk.SidecarRunChoiceAnotherProvider -> stringResource(R.string.bot_run_another_provider)
     Sdk.SidecarRunChoiceAddCredit -> stringResource(R.string.compute_add_credit)
     Sdk.SidecarRunChoiceRaiseBudget -> stringResource(R.string.bot_run_raise_budget)
     Sdk.SidecarRunChoiceOnce -> stringResource(R.string.approval_word_once)
     Sdk.SidecarRunChoiceAlways -> stringResource(R.string.always)
-    Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
+    // it can't wait for a time that nobody gave: it waits, and asks again
+    Sdk.SidecarRunChoiceWaitForReset -> stringResource(if (0 < request.resetMillis) R.string.plan_limit_wait else R.string.plan_limit_wait_unknown)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceConfirmSettings -> stringResource(R.string.settings_confirm_do)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)

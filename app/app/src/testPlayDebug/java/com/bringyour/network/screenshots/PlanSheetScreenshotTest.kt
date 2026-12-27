@@ -68,6 +68,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     private object Actions : PlanSheetActions {
         override fun next(offerId: String) = Unit
         override fun payAgain(purchaseId: Long) = Unit
+        override fun chooseAnother(purchaseId: Long) = Unit
         override fun openSupport() = Unit
         override fun dismiss() = Unit
         override fun cancelStart() = Unit
@@ -76,7 +77,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         override fun choose(plan: String) = Unit
         override fun setCredits(credits: Long) = Unit
         override fun setMethod(method: String) = Unit
-        override fun openPage(url: String) = Unit
+        override fun raiseCap() = Unit
         override fun setName(name: String) = Unit
         override fun setShape(shape: String) = Unit
         override fun chooseSeller(provider: String) = Unit
@@ -142,7 +143,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     fun paidWithoutARead() = sheet(
         "paid-unread",
         PlansUi(
-            read = kitShown("failed", "", true), sheet = Sdk.SidecarComputeSheetPlans,
+            read = kitShown("failed", "", true), sheet = Sdk.SidecarComputeSheetPlans, paymentOnly = true,
             purchase = PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes, plan = "mini"),
             button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
         ),
@@ -150,7 +151,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
 
     /** Paid and being added: the plan that was paid for alone, so nobody chooses and pays a second time meanwhile. */
     private val adding = choosing.copy(
-        chosenPlan = "pro", purchase = PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes, plan = "pro"),
+        chosenPlan = "pro", paymentOnly = true, purchase = PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes, plan = "pro"),
         button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
     )
 
@@ -204,7 +205,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     fun creditsNotKnown() = sheet(
         "not-known-credits",
         choosing.copy(
-            sheet = Sdk.SidecarComputeSheetCredits,
+            sheet = Sdk.SidecarComputeSheetCredits, paymentOnly = true,
             purchase = PlanPurchase(
                 Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyUnknown, Sdk.SidecarComputeErrorUnanswered, credits = 25,
                 canPayAgain = true, balanceNanoUsd = 12_340_000_000,
@@ -216,7 +217,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     /** An earlier payment showed up while a second page is open: that page still takes money, so the sheet says to close it. */
     private val secondPage = choosing.copy(
         currentPlan = "mini", chosenPlan = "mini", plans = plans.map { it.copy(current = it.plan == "mini", chosen = it.plan == "mini") },
-        purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, plan = "mini", pageOpen = true),
+        paymentOnly = true, purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, plan = "mini", pageOpen = true),
         button = PlanButton(),
     )
 
@@ -228,7 +229,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     fun secondPageOpenInLargeGerman() = sheet("second-page-german", secondPage)
 
     private fun unsettled(money: String, errorId: String, change: PlanPurchase.() -> PlanPurchase) = choosing.copy(
-        purchase = PlanPurchase(Sdk.SidecarComputePurchaseFailed, money, errorId, plan = "mini").change(),
+        paymentOnly = true, purchase = PlanPurchase(Sdk.SidecarComputePurchaseFailed, money, errorId, plan = "mini").change(),
         button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
     )
 
@@ -264,14 +265,14 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
             sheet = Sdk.SidecarComputeSheetUpgrade, currentPlan = "pro", chosenPlan = "pro",
             plans = plans.map { it.copy(current = it.plan == "pro", chosen = it.plan == "pro") },
             otherPlan = OtherPlan("Compute Mini", "app_store", Sdk.SidecarComputeRenewalOn, 1_799_000_000_000),
-            purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, plan = "pro"),
+            paymentOnly = true, purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, plan = "pro"),
             button = PlanButton(),
         ),
     )
 
     /** Credit came: another member may have bought it, so the sheet says that and the balance, and nothing of this person's payment. */
     private val creditCame = choosing.copy(
-        sheet = Sdk.SidecarComputeSheetCredits,
+        sheet = Sdk.SidecarComputeSheetCredits, paymentOnly = true,
         purchase = PlanPurchase(
             Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, credits = 25, balanceNanoUsd = 43_160_000_000, pageOpen = true,
         ),
@@ -315,17 +316,32 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         ),
     )
 
-    @Test
-    fun browser() = sheet(
-        "browser",
-        choosing.copy(
-            sheet = Sdk.SidecarComputeSheetCredits,
-            purchase = PlanPurchase(
-                Sdk.SidecarComputePurchaseBrowser, Sdk.SidecarComputeMoneyUnknown, credits = 25, url = "https://pay.example/checkout",
-            ),
-            button = PlanButton(Sdk.SidecarComputeActPage, Sdk.SidecarComputeButtonReady),
+    /** The payment page is open: that payment alone, and the way back to the amount and the ways to pay. */
+    private val page = choosing.copy(
+        sheet = Sdk.SidecarComputeSheetCredits, paymentOnly = true,
+        purchase = PlanPurchase(
+            Sdk.SidecarComputePurchaseBrowser, Sdk.SidecarComputeMoneyUnknown, credits = 25, url = "https://pay.example/checkout",
+            chooseAnother = Sdk.SidecarComputeButtonReady,
         ),
+        button = PlanButton(Sdk.SidecarComputeActPage, Sdk.SidecarComputeButtonReady),
     )
+
+    @Test
+    fun browser() {
+        sheet("browser", page.copy(raiseCap = true))
+        compose.onNodeWithText("Choose another amount or way to pay").assertExists()
+        for (other in listOf("Raise your monthly cap", "+")) compose.onNodeWithText(other).assertDoesNotExist()
+    }
+
+    /** The look whether it was paid didn't answer, so the page stays and says why. */
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun browserNotLeftInLargeGerman() =
+        sheet("browser-not-left-german", page.copy(purchase = page.purchase.copy(checkErrorId = Sdk.SidecarComputeErrorOffline)))
+
+    /** A page that was left can still be paid: that is said over the choices. */
+    @Test
+    fun pageLeft() = sheet("page-left", choosing.copy(pageLeft = true))
 
     @Test
     fun ask() = sheet(

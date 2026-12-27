@@ -21,7 +21,6 @@ import com.bringyour.sdk.SidecarBurnerHomeViewController
 import com.bringyour.sdk.SidecarBurnerInboxRow
 import com.bringyour.sdk.SidecarMailCount
 import com.bringyour.sdk.SidecarMailReceiver
-import com.bringyour.sdk.SidecarMailRules
 import com.bringyour.sdk.SidecarNewInbox
 
 /** Burner's home: B1, B2 and B9 (sdk, sidecar_burner_home_view_controller.go). */
@@ -41,8 +40,8 @@ internal data class BurnerHomeUi(
     // mail comes in on this device from then on, 0 for nothing to wait for
     val startsAtMillis: Long = 0,
     val storageFull: Boolean = false,
-    // why nobody can have an address, null for nothing: in the place of `create`, and of turning mail on
-    val mailRules: NetworkMailRules? = null,
+    // the network's own policy leaves mail out for this person: said in the place of `create`, and of turning mail on
+    val policyLeavesMailOut: Boolean = false,
     // the person's first address, null once they have one
     val create: AddressForm? = null,
     val newInbox: NewInbox? = null,
@@ -90,19 +89,6 @@ internal data class MailReceiver(
     val offlineSinceMillis: Long = 0,
     val canPair: Boolean = false,
     val canStoreIndexer: Boolean = false,
-)
-
-/** Mail in a network that is older than mail's rules (sdk, sidecar_mail_rules_older.go). */
-@Immutable
-internal data class NetworkMailRules(
-    // an Sdk.SidecarMailRules*
-    val stateId: String,
-    val canTurnOn: Boolean = false,
-    val turningOn: Boolean = false,
-    // devices of the network stop until they are updated
-    val pausesDevices: Boolean = false,
-    // an Sdk.SidecarMailRulesError*
-    val errorId: String = "",
 )
 
 /** An unread count: at least [count] where there are [more]. */
@@ -195,7 +181,7 @@ internal fun burnerHomeController(controller: SidecarBurnerHomeViewController) =
             turnedOff = snapshot.turnedOff,
             startsAtMillis = snapshot.startsAtMillis,
             storageFull = snapshot.storageFull,
-            mailRules = snapshot.rules?.let(::networkMailRules),
+            policyLeavesMailOut = snapshot.policyLeavesMailOut,
             create = snapshot.create?.toUi(),
             newInbox = snapshot.newInbox?.let(::newInbox),
             canAddInbox = snapshot.canAddInbox,
@@ -233,14 +219,6 @@ internal fun SidecarMailReceiver.toUi() = MailReceiver(
     offlineSinceMillis = offlineSinceMillis,
     canPair = canPair,
     canStoreIndexer = canStoreIndexer,
-)
-
-private fun networkMailRules(rules: SidecarMailRules) = NetworkMailRules(
-    stateId = rules.stateId,
-    canTurnOn = rules.canTurnOn,
-    turningOn = rules.turningOn,
-    pausesDevices = 0 < rules.pausingCount || rules.pausingMore,
-    errorId = rules.errorId,
 )
 
 internal fun SidecarMailCount.toUi() = MailCount(count.toInt(), more)

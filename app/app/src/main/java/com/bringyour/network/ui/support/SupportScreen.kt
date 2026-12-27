@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
@@ -110,8 +109,14 @@ internal interface SupportActions {
     fun removeBundle() = Unit
     fun readBundle() = Unit
     fun closeBundle() = Unit
+    fun readDeviceLogs() = Unit
+
+    /** One part of the text that is shown, from 0 to partCount - 1. */
+    fun deviceLogsPart(index: Int): String = ""
+    fun addDeviceLogs() = Unit
+    fun closeDeviceLogs() = Unit
+    fun removeDeviceLogs() = Unit
     fun setAgents(mayWrite: Boolean, mayAttach: Boolean) = Unit
-    fun readAutomatic() = Unit
     fun setAutomatic(on: Boolean) = Unit
     fun rate() = Unit
 }
@@ -155,8 +160,12 @@ private class SupportCalls(private val viewModel: SupportViewModel, private val 
     override fun removeBundle() = call { removeBundle() }
     override fun readBundle() = call { readBundle() }
     override fun closeBundle() = call { closeBundle() }
+    override fun readDeviceLogs() = call { readDeviceLogs() }
+    override fun deviceLogsPart(index: Int) = viewModel.support.controller?.deviceLogsPart(index.toLong()).orEmpty()
+    override fun addDeviceLogs() = call { addDeviceLogs() }
+    override fun closeDeviceLogs() = call { closeDeviceLogs() }
+    override fun removeDeviceLogs() = call { removeDeviceLogs() }
     override fun setAgents(mayWrite: Boolean, mayAttach: Boolean) = call { setAgents(mayWrite, mayAttach) }
-    override fun readAutomatic() = viewModel.readAutomatic()
     override fun setAutomatic(on: Boolean) = viewModel.setAutomatic(on)
     override fun rate() = openRate()
 }
@@ -189,7 +198,7 @@ internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = h
     LaunchedEffect(viewModel.support.controller, ui?.draftVersion) { if (ui != null) viewModel.take(ui) }
     AskOnce(asked, ready = ui != null, onAsked) { viewModel.ask(asked, form = false) }
     LaunchedEffect(ui?.attached?.files, ui?.selection?.files, ui?.sending) { if (ui != null) viewModel.sweep(ui) }
-    SupportFrame(ui, host, viewModel.field, actions, SupportPicking(viewModel.picking, viewModel.pickFailed, viewModel.settings), viewModel.automatic)
+    SupportFrame(ui, host, viewModel.field, actions, SupportPicking(viewModel.picking, viewModel.pickFailed, viewModel.settings), viewModel.automatic.shown())
 }
 
 /** Runs [ask] once the draft that was kept is in the field, so after the effect that puts it there. */
@@ -255,6 +264,7 @@ internal fun SupportFrame(
     }
     when {
         ui.bundle != null -> SupportBundleSheet(ui.bundle, actions)
+        ui.deviceLogs?.stateId == Sdk.SidecarSupportDeviceLogsShown -> SupportDeviceLogsSheet(ui.deviceLogs, actions)
         ui.attachOpen -> SupportAttachSheet(ui, picking, actions)
         ui.notice != null && (sheet == SupportSheet.Notice || ui.noticeWaits) ->
             SupportNoticeSheet(ui, ui.notice, actions) {

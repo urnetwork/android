@@ -353,14 +353,16 @@ internal fun GitRepositoryDetail(
                 end = if (canChooseKey) KitEnd.Go() else KitEnd.None,
                 onClick = if (canChooseKey) onChooseKey else null,
             )
-            val cloud = stringResource(R.string.approvals_lasting_cloud)
-            when {
-                cloudBusy -> KitRow(cloud, end = KitEnd.Busy(cloud))
-                onCloud != null -> KitRow(cloud, end = KitEnd.Switch(repository.cloudComputers, onCloud))
-                repository.cloudComputers -> KitRow(cloud, titleLines = KIT_WHOLE)
-            }
+            val cloud = stringResource(R.string.git_repository_cloud)
+            KitRow(
+                cloud,
+                titleLines = KIT_WHOLE,
+                enabled = cloudBusy || onCloud != null,
+                end = if (cloudBusy) KitEnd.Busy(cloud) else KitEnd.Switch(repository.cloudComputers) { onCloud?.invoke(it) },
+            )
             if (0 < repository.allowedAtMillis) KitFacts(listOf(KitFact(stringResource(R.string.git_added_at), pageTime(repository.allowedAtMillis))))
         }
+        KitNote(stringResource(R.string.git_repository_cloud_note))
         KitNote(stringResource(R.string.git_repositories_note))
     }
 }

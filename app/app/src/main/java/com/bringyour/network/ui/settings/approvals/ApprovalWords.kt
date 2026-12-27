@@ -54,6 +54,7 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "dns_delete" to R.string.approval_act_dns_delete,
     "mail_send" to R.string.approval_act_mail_send,
     "access_request" to R.string.approval_act_access_request,
+    "assistant_use" to R.string.approval_act_assistant_use,
     "agent_request" to R.string.approval_act_agent_request,
     "payment" to R.string.approval_act_payment,
     "restore" to R.string.approval_act_restore,
@@ -72,6 +73,9 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "mail_unsubscribe" to R.string.approval_act_mail_unsubscribe,
     "delivery_review" to R.string.approval_act_delivery_review,
     "threads_finish" to R.string.approval_act_threads_finish,
+    "git_repository_use" to R.string.approval_act_git_repository_use,
+    "git_push" to R.string.approval_act_git_push,
+    "given_folder_change" to R.string.approval_act_given_folder_change,
 )
 
 /** The labels that other pages have too. The rest are approvalFieldLabels. */
@@ -168,7 +172,9 @@ internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: S
     Sdk.SidecarApprovalsOutcomeUnknown -> stringResource(R.string.approval_outcome_unknown)
     Sdk.SidecarApprovalsOutcomeEnded -> stringResource(R.string.approval_outcome_ended)
     // answered here, and the answer waits to go out
-    "unsent" -> stringResource(R.string.bot_run_approval_unsent)
+    Sdk.SidecarApprovalsOutcomeUnsent -> stringResource(R.string.bot_run_approval_unsent)
+    // nothing was signed: not every file of the message was seen whole yet
+    Sdk.SidecarApprovalsOutcomeFiles -> stringResource(R.string.approval_files_first)
     // the removal's own page says it
     Sdk.SidecarApprovalsOutcomeLosesFiles -> null
     else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }

@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
@@ -31,12 +32,16 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.kit.KitNote
 
 /** What the page that joins a Team asks for. */
 internal interface TeamJoinActions {
     fun refresh() = Unit
     fun type(invite: TextFieldValue) = Unit
     fun join() = Unit
+
+    /** Reads an invitation again that couldn't be read. */
+    fun readInvitation() = Unit
     fun openTeam() = Unit
 }
 
@@ -53,6 +58,8 @@ internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
             override fun type(invite: TextFieldValue) = viewModel.type(invite)
 
             override fun join() = viewModel.join()
+
+            override fun readInvitation() = viewModel.tell()
 
             override fun openTeam() {
                 viewModel.page.controller?.openTeam()
@@ -91,15 +98,29 @@ internal fun TeamJoinFrame(
     KitScreen(
         title = stringResource(R.string.team_join),
         onBack = onBack,
+        // the name that the invitation shows, which is typed there where it says none
+        overflow = listOfNotNull(reportNameAction(ui?.invitation?.teamName.orEmpty(), Sdk.SidecarNameReportPlaceInvite)),
         foot = if (ui == null || ui.read.isLoading) null else ({ TeamJoinFoot(ui, actions, phraseUnsaved) }),
     ) {
         KitColumn {
+            // it is read before the sign-in is, and without one
+            val invitation = ui?.invitation?.takeIf { !ui.joined }
+            if (invitation != null) teamInvitation(invitation, ui.addresses, onRetry = actions::readInvitation)
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
                 if (ui.joined) {
                     block("joined") {
-                        KitMessage(stringResource(if (ui.waitingForSeat) R.string.team_seat_waiting_self else R.string.team_join_done))
+                        KitMessage(
+                            stringResource(
+                                when {
+                                    ui.waitingForSeat -> R.string.team_seat_waiting_self
+                                    ui.wasMember -> R.string.team_invitation_already_member
+                                    else -> R.string.team_join_done
+                                },
+                            ),
+                        )
                     }
+                    if (ui.notKept) block("not-kept") { KitNote(stringResource(R.string.team_join_not_kept)) }
                     if (ui.roleId.isNotEmpty()) {
                         group("role") { KitFacts(listOf(KitFact(stringResource(R.string.team_join_role), stringResource(teamRole(ui.roleId))))) }
                     }
@@ -117,7 +138,7 @@ internal fun TeamJoinFrame(
                         modifier = Modifier.semantics { isSensitiveData = true },
                     )
                 }
-                if (ui.addresses.isNotEmpty()) {
+                if (ui.addresses.isNotEmpty() && ui.invitation?.stateId != Sdk.SidecarTeamInvitationReady) {
                     group("as") {
                         KitRow(
                             title = stringResource(R.string.team_join_as),
@@ -153,7 +174,7 @@ private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions, p
         return
     }
     val reason = if (ui.signInReasonId == Sdk.SidecarTeamJoinNoAddress) stringResource(R.string.team_join_no_address) else null
-    TeamFootNote(reason ?: ui.error?.let { teamRefusalText(it) })
+    TeamFootNote(reason ?: ui.error?.let { error -> teamInviteRefusal(error.id)?.let { stringResource(it) } ?: teamRefusalText(error) })
     KitButton(
         KitAction(stringResource(R.string.bot_sessions_join), enabled = ui.canJoin, onClick = actions::join),
         KitWeight.Primary,

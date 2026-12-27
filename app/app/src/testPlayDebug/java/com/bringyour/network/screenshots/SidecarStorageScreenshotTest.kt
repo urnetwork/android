@@ -9,6 +9,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.cloud.CloudChoice
+import com.bringyour.network.ui.account.cloud.CloudLeft
 import com.bringyour.network.ui.account.cloud.CloudLinks
 import com.bringyour.network.ui.account.cloud.CloudMachine
 import com.bringyour.network.ui.account.cloud.CloudMachineLinks
@@ -17,6 +18,7 @@ import com.bringyour.network.ui.account.cloud.CloudMachinesFrame
 import com.bringyour.network.ui.account.cloud.CloudMachinesUi
 import com.bringyour.network.ui.account.cloud.CloudNotice
 import com.bringyour.network.ui.account.cloud.CloudOffer
+import com.bringyour.network.ui.account.cloud.CloudPart
 import com.bringyour.network.ui.account.cloud.CloudPrice
 import com.bringyour.network.ui.account.cloud.CloudProject
 import com.bringyour.network.ui.account.cloud.CloudRegion
@@ -24,6 +26,7 @@ import com.bringyour.network.ui.account.cloud.CloudSetupActions
 import com.bringyour.network.ui.account.cloud.CloudSetupFrame
 import com.bringyour.network.ui.account.cloud.CloudSetupUi
 import com.bringyour.network.ui.account.cloud.CloudStep
+import com.bringyour.network.ui.account.storage.GoCompilerUi
 import com.bringyour.network.ui.account.storage.LeftStorage
 import com.bringyour.network.ui.account.storage.Move
 import com.bringyour.network.ui.account.storage.MoveClash
@@ -38,7 +41,9 @@ import com.bringyour.network.ui.account.storage.RepositoryForm
 import com.bringyour.network.ui.account.storage.RepositoryFormContent
 import com.bringyour.network.ui.account.storage.RepositoryFormFoot
 import com.bringyour.network.ui.account.storage.StorageActions
+import com.bringyour.network.ui.account.storage.StorageButton
 import com.bringyour.network.ui.account.storage.StorageFrame
+import com.bringyour.network.ui.account.storage.StorageLine
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveActions
 import com.bringyour.network.ui.account.storage.StorageMoveFrame
@@ -94,6 +99,13 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOnAnIndexer() = draw("storage-indexer-compact") { Storage(storage) }
 
+    /** An app from F-Droid that got the Go compiler for its first build. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageWithTheCompiler() = draw("storage-go-compiler-compact") {
+        Storage(island, compiler = GoCompilerUi(PageRead(KitShown(KitBody.Content)), byteCount = 48_000_000, canRemove = true))
+    }
+
     /** What the storage has no room for yet, and what it didn't take, which has a page of its own. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -125,7 +137,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOfItsOwnThatIsNotOpen() = draw("storage-apart-not-open-compact") {
-        Storage(island.copy(apartId = Sdk.SidecarStorageApartKeeps, notOpenId = Sdk.SidecarStorageNotOpenHeld))
+        Storage(island.copy(joinStateId = Sdk.SidecarStorageJoinDeclined, notOpenId = Sdk.SidecarStorageNotOpenHeld))
     }
 
     /** Offline, the page says so at its top, and the line stands alone under it. */
@@ -177,7 +189,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     fun moveClash() = draw("storage-move-clash-compact") {
         Moving(
             move.copy(
-                move = review.copy(stepId = Sdk.SidecarStorageMoveStepClash, openClashCount = 2),
+                move = review.copy(stepId = Sdk.SidecarStorageMoveStepClash, lines = emptyList(), buttons = emptyList()),
                 repos = waiting,
                 clash = MoveClash(1, 1, 2, "notes", byteCount = 4 * GIB, choiceIds = listOf(Sdk.SidecarMigrationKeepBoth, Sdk.SidecarMigrationSkip), keepBothName = "notes-2"),
             ),
@@ -320,6 +332,33 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Machines(machines.copy(openKey = machine.key, machine = machine, machineRead = content, needsSignIn = true, canSignIn = true))
     }
 
+    /** A machine whose costly parts are gone, and what is left of one once it was deleted. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun emptiedMachine() = draw("cloud-machine-emptied-compact") {
+        val emptied = machine.copy(stateId = Sdk.SidecarCloudMachineEmptied, holdsStore = false, parts = machine.parts.drop(2))
+        Machines(machines.copy(openKey = machine.key, machine = emptied, machineRead = content, canFinishDelete = true, finishSignsIn = true))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun machineLeftParts() = draw("cloud-machines-left-compact") {
+        val parts = listOf(
+            CloudPart(Sdk.SidecarCloudPartDisk, "vol-0a1b", Sdk.SidecarCloudPartMaybe, costs = true, consoleUrl = "https://console.example/vol-0a1b"),
+            CloudPart(Sdk.SidecarCloudPartStack, "ur-9f2c", Sdk.SidecarCloudPartMaybe),
+        )
+        val left = CloudLeft(Sdk.SidecarCloudAmazon, parts, indexerStands = true)
+        Machines(machines.copy(machines = listOf(machine), notice = CloudNotice(Sdk.SidecarCloudMachineNoticeDeleted), left = left, leftCloudId = left.cloudId))
+    }
+
+    /** Only a removed device wrote it down. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun uncheckedMachine() = draw("cloud-machine-unchecked-compact") {
+        val unchecked = unfinished.copy(isUnfinished = false, isUnchecked = true, byDeviceName = "Old phone", consoleUrl = "https://console.example/vm")
+        Machines(machines.copy(openKey = unchecked.key, machine = unchecked, machineRead = content))
+    }
+
     @After
     fun dark() {
         URTheme.colors = DarkURColors
@@ -409,8 +448,8 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online, left: List<LeftStorage> = emptyList()) =
-        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {}, left = left)
+    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online, left: List<LeftStorage> = emptyList(), compiler: GoCompilerUi? = null) =
+        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {}, left = left, compiler = compiler)
 
     @Composable
     private fun Pairing(ui: StoragePairUi) = StoragePairFrame(ui, SidecarHostState.Online, object : StoragePairActions {}, onBack = {})
@@ -437,7 +476,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         where = StoragePlace(Sdk.SidecarStorageWhereIndexer, "nas"),
         part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB, caps),
         sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12),
-        canChooseIndexer = true, canExport = true,
+        canChooseIndexer = true, canExport = true, canKeepCopies = true, copyCount = 1, canBringBack = true,
     )
 
     // this phone's own store, which pairs and has no indexer
@@ -476,15 +515,26 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     private val nas = MovePlace("n", "s2", "nas")
 
     private val review = Move(
-        "m", Sdk.SidecarStorageMoveStepReview, phone, nas, listOf(nas), planVersion = 1, repoCount = 14, byteCount = 6 * GIB,
-        roomByteCount = 90 * GIB, canStart = true,
+        "m", Sdk.SidecarStorageMoveStepReview, phone, nas, listOf(nas), planVersion = 1, byteCount = 6 * GIB, roomByteCount = 90 * GIB,
+        lines = listOf(
+            StorageLine("storage_move_title", Sdk.SidecarStorageLineToneTitle),
+            StorageLine("storage_move_whole_arrival", Sdk.SidecarStorageLineToneCard, names = listOf("notes")),
+            StorageLine("storage_move_kept_until", Sdk.SidecarStorageLineToneQuiet),
+        ),
+        buttons = listOf(StorageButton(Sdk.SidecarStorageActionStart, "storage_move_title", primary = true)),
     )
 
     private val move = StorageMoveUi(
         read = content,
         move = Move(
-            "m", Sdk.SidecarStorageMoveStepMoving, phone, nas, repoCount = 14, byteCount = 6 * GIB, remainingMillis = 240_000,
-            movedRepoCount = 5, movedByteCount = 2 * GIB, nowRepoName = "notes", canPause = true,
+            "m", Sdk.SidecarStorageMoveStepMoving, phone, nas, byteCount = 6 * GIB, remainingMillis = 240_000,
+            lines = listOf(
+                StorageLine("storage_move_now", Sdk.SidecarStorageLineToneTitle, name = "notes"),
+                StorageLine("storage_move_device_progress", Sdk.SidecarStorageLineToneProgress, byteCount = 2 * GIB, totalByteCount = 6 * GIB),
+                StorageLine("storage_move_time_left", Sdk.SidecarStorageLineToneQuiet, millis = 240_000),
+                StorageLine("storage_move_kept_until", Sdk.SidecarStorageLineToneQuiet),
+            ),
+            buttons = listOf(StorageButton(Sdk.SidecarStorageActionPause, "storage_move_pause")),
         ),
         repos = window(
             listOf(
@@ -512,12 +562,17 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
 
     private val placed = setup.copy(
         stepId = Sdk.SidecarCloudSetupPlace, canGoBack = true, choice = chosen, accountName = "sam-home",
-        regions = listOf(CloudRegion("us-central1", 68_000_000, 23_000)), price = CloudPrice(1, 31_000_000, confidentialId = "tdx"),
+        regions = listOf(CloudRegion("us-central1", 68_000_000, 23_000)), price = CloudPrice(1, 31_000_000, 22_000_000, 5_000_000, "tdx", 400_000, 3_600_000, "2026-12-24"),
     )
 
     private val machine = CloudMachine(
         "k", Sdk.SidecarCloudGoogle, "sam-home", "us-central1", Sdk.SidecarCloudKindIndexerEnclave, "cpu-2", 50, "tdx",
         Sdk.SidecarCloudMachineRunning, holdsStore = true, monthlyMicros = 31_000_000,
+        parts = listOf(
+            CloudPart(Sdk.SidecarCloudPartVm, "ur-9f2c", Sdk.SidecarCloudPartThere, costs = true),
+            CloudPart(Sdk.SidecarCloudPartDisk, "ur-9f2c-data", Sdk.SidecarCloudPartThere, costs = true),
+            CloudPart(Sdk.SidecarCloudPartNetwork, "ur-9f2c-net", Sdk.SidecarCloudPartThere),
+        ),
     )
 
     private val unfinished = CloudMachine(

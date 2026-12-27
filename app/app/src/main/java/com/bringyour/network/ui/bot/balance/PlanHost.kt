@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -44,6 +43,8 @@ internal fun PlanSheetHost(
     switchTab: (Boolean) -> Unit,
     openCloud: (Boolean) -> Unit,
     openSupport: () -> Unit,
+    // the balance's page, which shows pay as you go ([PlanSheets.raisesCap])
+    openPaygoPage: () -> Unit,
     signIn: @Composable (added: () -> Unit, left: () -> Unit) -> Unit,
     content: @Composable () -> Unit,
 ) {
@@ -56,6 +57,7 @@ internal fun PlanSheetHost(
     val store = rememberPlanStore(plans::api)
     val cloud by rememberUpdatedState(openCloud)
     val support by rememberUpdatedState(openSupport)
+    val paygoPage by rememberUpdatedState(openPaygoPage)
     DisposableEffect(plans, store, balance) {
         plans.attach(
             store,
@@ -67,17 +69,10 @@ internal fun PlanSheetHost(
             },
             openCloud = { cloud(it) },
             openSupport = { support() },
+            openPaygoPage = { paygoPage() },
         )
         onDispose { plans.detach() }
     }
-
-    val guest by balance.isGuestNetwork.collectAsState()
-    val guestKnown by balance.guestStatusKnown.collectAsState()
-    val proStore by balance.currentStore.collectAsState()
-    val proWindows by balance.computeProWindows.collectAsState()
-    LaunchedEffect(plans, guest, guestKnown) { plans.setGuest(guestKnown, guest) }
-    LaunchedEffect(plans, proStore) { plans.setProStore(proStore) }
-    LaunchedEffect(plans, proWindows) { plans.setProWindows(proWindows) }
 
     plans.page.shown()
     val ui = plans.ui

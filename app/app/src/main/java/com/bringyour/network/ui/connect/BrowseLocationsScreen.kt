@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
+import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -101,6 +102,11 @@ fun BrowseLocationsScreen(
                 lazyListState = lazyListState,
                 refreshLocations = locationsListViewModel.refreshLocations,
                 networkPeers = networkPeersViewModel.connectedProvidePeers,
+                onPeerListOff = if (networkPeersViewModel.listOff) {
+                    { navController.navigate(Route.ManageDevices) }
+                } else {
+                    null
+                },
                 onConnectPeer = { peer ->
                     networkPeersViewModel.connectLocationForPeer(peer)?.let { location ->
                         connectViewModel.connect(location)

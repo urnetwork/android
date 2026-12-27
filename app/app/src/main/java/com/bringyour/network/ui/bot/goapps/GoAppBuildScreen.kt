@@ -95,6 +95,7 @@ internal fun GoAppBuildFrame(ui: GoAppUi?, host: SidecarHostState, actions: GoAp
 /** The titles of the page's cards, read before its column is laid out. */
 private class GoAppBuildText(
     val toolsFirst: String?,
+    val toolsFailed: String?,
     val errors: String,
     val noFile: String,
     val noneFound: String,
@@ -116,6 +117,7 @@ private fun goAppBuildText(ui: GoAppUi?): GoAppBuildText {
     val more = ((ui?.sourceCount ?: 0) - (ui?.sources?.size ?: 0)).toInt()
     return GoAppBuildText(
         toolsFirst = if (tools == 0L) null else stringResource(R.string.go_app_tools_first, bytes(tools)),
+        toolsFailed = ui?.let { goAppToolsProblem(it.build) },
         errors = stringResource(R.string.bot_sessions_group_count, stringResource(R.string.go_app_errors), (ui?.faults?.count ?: 0).toInt()),
         noFile = stringResource(R.string.go_app_errors_no_file),
         noneFound = stringResource(R.string.go_app_errors_none_found, ui?.faults?.search.orEmpty()),
@@ -159,6 +161,8 @@ private fun KitColumnScope.building(ui: GoAppUi, text: GoAppBuildText) {
     if (build.missingModules.isNotEmpty()) {
         note(text.modulesMissing, key = "modules", tone = KitTone.Danger)
         rows(build.missingModules, key = { "module:$it" }) { KitRow(title = pageAddress(it), titleLines = 2) }
+    } else if (text.toolsFailed != null) {
+        note(text.toolsFailed, key = "tools-failed", tone = KitTone.Danger)
     } else if (build.errorText.isNotEmpty()) {
         note(text.failed, key = "failed", tone = KitTone.Danger)
         note(untrusted(build.errorText), key = "failed-why")

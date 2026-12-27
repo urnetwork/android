@@ -63,6 +63,25 @@ class DocumentFoldersTest {
     }
 
     @Test
+    fun severalPickedFilesAreAFolderOfTheirOwn() {
+        File(root, "a").mkdir()
+        File(root, "takeout-1.zip").writeText("one")
+        File(root, "takeout-2.zip").writeText("two")
+        File(root, "a/takeout-2.zip").writeText("another two")
+        fun picked(vararg ids: String) = filesDir(ids.map { DocumentsContract.buildDocumentUri(AUTHORITY, it) })
+        fun names(dir: String) = folders.listFiles(dir).let { list -> List(list.len().toInt()) { list.get(it.toLong()) } }.sorted()
+
+        val both = picked("root/takeout-1.zip", "root/takeout-2.zip")
+        assertEquals(listOf("takeout-1.zip", "takeout-2.zip"), names(both))
+        assertTrue(0 <= folders.openFile(both, "takeout-2.zip"))
+        assertEquals("one that wasn't picked", -1, folders.openFile(picked("root/takeout-1.zip"), "takeout-2.zip"))
+        assertEquals("which of two is meant can't be said", listOf("takeout-1.zip"), names(picked("root/takeout-1.zip", "root/takeout-2.zip", "root/a/takeout-2.zip")))
+        assertEquals("picked files are only read", -1, folders.createFile(both, "takeout-3.zip"))
+        assertEquals(-1, folders.removeFile(both, "takeout-1.zip"))
+        assertTrue(File(root, "takeout-1.zip").isFile)
+    }
+
+    @Test
     fun aRenameTakesTheOldFilesPlace() {
         folders.createFile(tree, "packs/a.part")
         File(root, "packs/a.part").writeText("new")

@@ -42,7 +42,7 @@ class GoAppEngineService : Service() {
     override fun onBind(intent: Intent): IBinder = appProcessBinder(::open)
 
     private fun open(input: ParcelFileDescriptor, output: ParcelFileDescriptor, extras: Bundle) {
-        val toolchain = if (extras.getBoolean(TOOLCHAIN)) GoAppToolchain(assets) else null
+        val toolchain = if (extras.getBoolean(TOOLCHAIN)) GoAppToolchain(assets, extras.getString(PACK).orEmpty()) else null
         val handler = Handler(Looper.getMainLooper())
         // the pipe's reader starts before `pipe` is set, but what it reads runs on this thread, after
         lateinit var pipe: AppProcessPipe
@@ -93,6 +93,7 @@ class GoAppEngineService : Service() {
 
     companion object {
         internal const val TOOLCHAIN = "toolchain"
+        internal const val PACK = "toolchain_pack"
         private const val DATA_SUFFIX = "goapp"
         private const val PROCESS_SUFFIX = ":goapp"
 

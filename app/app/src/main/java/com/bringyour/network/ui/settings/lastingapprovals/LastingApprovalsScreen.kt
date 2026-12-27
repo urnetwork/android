@@ -14,7 +14,6 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
-import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -98,7 +97,7 @@ internal fun LastingApprovalsPage(
     )
     ui?.review?.let { review ->
         KitConfirm(
-            title = stringResource(R.string.approvals_lasting_ask),
+            title = lastingQuestion(review.approval),
             body = lastingWhat(review.approval) + "\n" + lastingConsequence(review.approval),
             confirm = KitAction(stringResource(R.string.approvals_lasting_take_back), danger = true) { actions.confirm(review.revision) },
             onDismiss = actions::cancelReview,
@@ -290,7 +289,7 @@ internal fun LastingApprovalFrame(approval: LastingApproval, actions: LastingApp
 
 /** Where and when the yes was given; or that nobody asked, where the person set it up. */
 @Composable
-private fun lastingApproved(approval: LastingApproval): List<String> {
+internal fun lastingApproved(approval: LastingApproval): List<String> {
     if (approval.approvedAtMillis == 0L) return listOf(stringResource(R.string.approvals_lasting_no_record))
     val date = pageDate(approval.approvedAtMillis, time = true)
     val where = when {

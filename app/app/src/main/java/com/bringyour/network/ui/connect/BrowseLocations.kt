@@ -60,6 +60,9 @@ fun BrowseLocations(
     refreshLocations: () -> Unit,
     networkPeers: List<com.bringyour.network.ui.stats.NetworkPeerUi> = listOf(),
     onConnectPeer: (com.bringyour.network.ui.stats.NetworkPeerUi) -> Unit = {},
+    // opens Manage devices where the network has too many devices for the live
+    // list of peers, null where the list is live
+    onPeerListOff: (() -> Unit)? = null,
     // a connection requested, and Disconnect, for the context menu of the row
     // it is on (LocationsList)
     connectRequested: Boolean = false,
@@ -163,6 +166,7 @@ fun BrowseLocations(
                 isRefreshing = fetchLocationsState == FilterLocationsState.Loading,
                 networkPeers = networkPeers,
                 onConnectPeer = onConnectPeer,
+                onPeerListOff = onPeerListOff,
                 connectRequested = connectRequested,
                 onDisconnect = disconnect,
                 favorites = favorites,

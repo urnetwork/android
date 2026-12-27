@@ -207,6 +207,34 @@ class NetworkSharesFixtureTest {
     }
 
     @Test
+    fun aQuestionSaysWhatTheServersLearnByIt() {
+        open()
+        val learnOn = application.getString(R.string.netshare_servers_turn_on)
+        val learnUse = application.getString(R.string.netshare_servers_use)
+        show(ui!!.copy(review = NetworkShareReviewUi(3, Sdk.SidecarNetworkShareActTurnOn, accepted, listOf("week"), "week", serversLearnId = "turn_on")))
+        compose.onNodeWithText(learnOn).assertExists()
+        show(ui!!.copy(review = NetworkShareReviewUi(4, Sdk.SidecarNetworkShareActUse, ready, serversLearnId = "use")))
+        compose.onNodeWithText(learnUse).assertExists()
+        // ending tells them nothing new
+        show(ui!!.copy(review = NetworkShareReviewUi(5, Sdk.SidecarNetworkShareActEnd, ready)))
+        compose.onNodeWithText(learnOn).assertDoesNotExist()
+        compose.onNodeWithText(learnUse).assertDoesNotExist()
+    }
+
+    /** With the device that holds the storage offline a share ends all the same, and what needs that device says so. */
+    @Test
+    fun aStorageThatIsOfflineIsNamed() {
+        open()
+        val over = accepted.copy(stateId = Sdk.SidecarNetworkShareStateEnded, reasonId = Sdk.SidecarNetworkShareReasonEndedHere, actIds = emptyList())
+        show(ui!!.copy(given = listOf(over.copy(storageDeviceName = "Home server"))))
+        compose.onNodeWithText(application.getString(R.string.netshare_reason_ended_here, "Home server"), substring = true).assertExists()
+        show(ui!!.copy(given = listOf(over)))
+        compose.onNodeWithText(application.getString(R.string.netshare_reason_ended_here_unnamed), substring = true).assertExists()
+        show(ui!!.copy(outcomeId = Sdk.SidecarNetworkShareOutcomeStorageOffline))
+        compose.onNodeWithText("The device that holds your storage is offline. Nothing changed.").assertIsDisplayed()
+    }
+
+    @Test
     fun anActThatNeedsAnApprovalLeadsToThem() {
         open()
         show(ui!!.copy(waiting = true, outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure))
@@ -282,7 +310,7 @@ class NetworkSharesFixtureTest {
     fun everyIdHasItsWordsAndAnUnknownOneOffersNothing() {
         val outcomes = listOf(
             "invited", "accepted", "on", "using", "ended", "withdrawn", "removed", "changed", "not_confirmed", "not_allowed", "plan", "standing", "no_room", "too_large",
-            "no_code", "offline", "unsure",
+            "no_code", "offline", "storage_offline", "unsure",
         )
         assertEquals(outcomes.size, outcomes.map(::shareOutcome).distinct().size)
         assertEquals(R.string.storage_act_refused, shareOutcome("made_up"))

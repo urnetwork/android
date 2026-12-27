@@ -20,6 +20,8 @@ internal data class PublishNamesUi(
     val unavailableId: String = "",
     // as the computer calls itself
     val deviceName: String = "",
+    // an enclave of the person's, whose agents can change what a name reaches
+    val cloudComputer: Boolean = false,
     // the newest first
     val names: List<PublishedNameUi> = emptyList(),
     // null for no sheet
@@ -45,6 +47,8 @@ internal data class PublishedNameUi(
     // an Sdk.SidecarPublishNameState*, and for one that ended an Sdk.SidecarPublishNameEnded*
     val stateId: String,
     val endedId: String = "",
+    // for one that waits to come back after a restart, an Sdk.SidecarPublishNameWaits*
+    val waitsId: String = "",
     // the limit that ended it, for Sdk.SidecarPublishNameEndedLimit
     val limit: LimitUi? = null,
     // the approval that it waits for
@@ -173,6 +177,7 @@ internal fun publishNamesController(controller: SidecarPublishNameViewController
         read = snapshot.read.toPage(),
         unavailableId = snapshot.unavailableId,
         deviceName = snapshot.deviceName,
+        cloudComputer = snapshot.cloudComputer,
         names = sdkValues(snapshot.names.len(), snapshot.names::get, ::publishedName),
         form = snapshot.form?.let(::publishNameForm),
     )
@@ -192,6 +197,7 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     untilEnded = name.untilEnded,
     stateId = name.stateId,
     endedId = name.endedId,
+    waitsId = name.waitsId,
     limit = name.limit?.toUi(),
     approvalId = name.approvalId,
     canStop = name.canStop,

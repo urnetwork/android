@@ -51,6 +51,7 @@ import com.bringyour.network.ui.login.browserSignInReturnRoute
 import com.bringyour.network.ui.login.browserSignInStore
 import com.bringyour.network.ui.settings.bittensorAddReturn
 import com.bringyour.network.ui.settings.forwardBrowserAddSignInReturn
+import com.bringyour.network.ui.settings.forwardNameReturn
 import com.bringyour.network.ui.settings.forwardSsoAddSignInReturn
 import com.bringyour.network.ui.login.SsoProvider
 import com.bringyour.network.ui.settings.forwardBittensorAddSignInReturn
@@ -178,7 +179,14 @@ class LoginActivity : AppCompatActivity() {
                 }
                 // a Microsoft or X sign-in return, else null
                 val browserSignIn = browserSignInReturnProvider(u)
-                if (Sdk.isTeamSignInReturnUrl(u.toString())) {
+                if (Sdk.isSidecarNameReturnUrl(u.toString())) {
+                    // X's answer to a claim of the network's name (ur://oauth/x-name): the
+                    // page Name takes it. It signs nobody in, and signed out it does nothing
+                    if (app.device != null) {
+                        forwardNameReturn(this, u, MainActivity::class.java)
+                        return
+                    }
+                } else if (Sdk.isTeamSignInReturnUrl(u.toString())) {
                     // a Team's own provider (ur://oauth/sso, TeamSignIn.kt): the attempt that
                     // waits for it signs in on the sign-in screen; never over an account
                     if (app.device != null) {

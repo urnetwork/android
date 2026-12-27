@@ -34,6 +34,15 @@ internal class BridgeViewModel @Inject constructor(
         host, access, { sidecar, api -> sidecar.openBridgeViewController(api) }, ::bridgeController, isLoading = { it.read.isLoading },
     )
 
+    /** Whether the network's devices connect straight to each other: one switch under them, by a controller of its own. */
+    val directLinks = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openDirectLinksViewController(api) }, ::directLinksController, isLoading = { it.read.isLoading },
+    )
+
+    fun setDirectLinks(on: Boolean) {
+        directLinks.controller?.setOn(on)
+    }
+
     /** The sign-in of the public name that is open (BR5), closed as its place is left. */
     var signIn: SidecarPage<*, SidecarBridgeSignInViewController, BridgeSignInUi>? by mutableStateOf(null)
         private set

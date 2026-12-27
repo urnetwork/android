@@ -22,8 +22,11 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
@@ -62,13 +65,14 @@ class StorageRepositoriesFixtureTest {
         Settings.Global.putFloat(application.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
     }
 
-    private var apartId by mutableStateOf("")
+    private var joinStateId by mutableStateOf("")
+    private var joinHolderKindId by mutableStateOf(Sdk.SidecarStorageHolderDevice)
     private var notOpenId by mutableStateOf("")
 
     private fun page() = compose.setContent {
         URNetworkTheme {
             StorageFrame(
-                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, apartId = apartId, notOpenId = notOpenId),
+                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, joinStateId = joinStateId, joinHolderKindId = joinHolderKindId, joinHolderName = "studio", notOpenId = notOpenId),
                 SidecarHostState.Online, actions, StorageLinks(), onBack = {},
             )
         }
@@ -114,8 +118,8 @@ class StorageRepositoriesFixtureTest {
     }
 
     @Test
-    fun whyThisPhoneKeepsItsOwnStorageAndWhyItIsNotOpenAreSaid() {
-        val apart = listOf(R.string.storage_apart_keeps_own, R.string.storage_apart_outside)
+    fun whereItsOwnFilesStandAndWhyItsStorageIsNotOpenAreSaid() {
+        val join = listOf(R.string.storage_join_looking, R.string.storage_join_bringing, R.string.storage_join_declined, R.string.storage_join_done, R.string.storage_join_done_some)
         val notOpen = listOf(
             R.string.storage_not_open_unsupported, R.string.storage_not_open_held, R.string.storage_not_open_disk_full,
             R.string.storage_not_open_unreachable, R.string.storage_not_open_failed,
@@ -125,13 +129,27 @@ class StorageRepositoriesFixtureTest {
             for (id in among) compose.onNodeWithText(application.getString(id)).let { if (id == expected) it.assertExists() else it.assertDoesNotExist() }
         }
         page()
-        said(null, apart + notOpen)
-        // a later sdk's reason to be apart says nothing, for nothing is wrong
-        val apartIds = listOf(Sdk.SidecarStorageApartKeeps, Sdk.SidecarStorageApartOutside, "later")
-        apartIds.forEachIndexed { index, id ->
-            compose.runOnIdle { apartId = id }
-            said(apart.getOrNull(index), apart)
+        said(null, join + notOpen + R.string.storage_join_title)
+        // each has the row, and the sdk says which one brought everything
+        val joinIds = listOf(
+            Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinBringing, Sdk.SidecarStorageJoinDeclined, Sdk.SidecarStorageJoinDone, Sdk.SidecarStorageJoinDoneSome, "later",
+        )
+        joinIds.forEachIndexed { index, id ->
+            compose.runOnIdle { joinStateId = id }
+            said(join.getOrNull(index), join)
+            said(R.string.storage_join_title, listOf(R.string.storage_join_title))
         }
+        // the ones that wait for the person or for the storage name what holds it
+        fun line(stateId: String, words: String) {
+            compose.runOnIdle { joinStateId = stateId }
+            compose.onNodeWithText(words).assertExists()
+        }
+        line(Sdk.SidecarStorageJoinAway, application.getString(R.string.storage_join_away, "studio"))
+        line(Sdk.SidecarStorageJoinLetIn, application.getString(R.string.storage_join_let_in, "studio"))
+        line(Sdk.SidecarStorageJoinAsk, application.getString(R.string.storage_join_about, "studio"))
+        line(Sdk.SidecarStorageJoinCompare, application.getString(R.string.storage_join_about, "studio"))
+        compose.runOnIdle { joinHolderKindId = Sdk.SidecarStorageHolderHosted }
+        line(Sdk.SidecarStorageJoinAsk, application.getString(R.string.storage_join_about_hosted))
         // a later sdk's reason not to be open is a failure
         val notOpenIds = listOf(
             Sdk.SidecarStorageNotOpenUnsupported, Sdk.SidecarStorageNotOpenHeld, Sdk.SidecarStorageNotOpenDiskFull,
@@ -167,6 +185,38 @@ class StorageRepositoriesFixtureTest {
         // one button alone, on the row of this device's own
         button("Finish").performClick()
         assertMade("notes" to false)
+    }
+
+    private fun leading(wants: () -> Boolean, onOpened: () -> Unit) = compose.setContent {
+        URNetworkTheme {
+            StorageFrame(
+                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui), SidecarHostState.Online, actions, StorageLinks(), onBack = {},
+                wantsRepository = wants(), onRepositoryOpened = onOpened,
+            ) { row, new, _ -> KitButton(KitAction("New beside ${row.name}", onClick = new), KitWeight.Text) }
+        }
+    }
+
+    @Test
+    fun anotherPageLeadsToTheFormOnceOneCanBeMade() {
+        var wants by mutableStateOf(true)
+        var opened = 0
+        ui = RepositoriesUi(content, listOf(notes))
+        leading({ wants }) {
+            opened += 1
+            wants = false
+        }
+        compose.runOnIdle { assertEquals(0, opened) }
+        show(ui.copy(canMake = true))
+        compose.runOnIdle { assertEquals(1, opened) }
+    }
+
+    @Test
+    fun theFormTakesThePlaceOfTheRepositorysPageThatLedToIt() {
+        ui = RepositoriesUi(content, listOf(notes), canMake = true)
+        leading({ false }) {}
+        button("notes").performClick()
+        button("New beside notes").performClick()
+        button("New beside notes").assertDoesNotExist()
     }
 
     @Test

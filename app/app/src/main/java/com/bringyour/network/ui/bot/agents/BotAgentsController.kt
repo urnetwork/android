@@ -348,6 +348,8 @@ internal data class BotApprovalsUi(
     val approvals: List<BotApproval> = emptyList(),
     // those that are not shown here among them
     val waitingCount: Int = 0,
+    // the last read lacked some of them, so nothing here says that these are all
+    val unread: Boolean = false,
 )
 
 /** One request, whole: what the person decides on is every word of it. */
@@ -406,6 +408,7 @@ internal class SdkBotApprovalsController(
             agentId = snapshot.agentId,
             approvals = sdkValues(approvals.len(), approvals::get) { if (isOnBotCard(it.reviewRunId, it.detail.actionId)) approvalOf(it) else null }.filterNotNull(),
             waitingCount = snapshot.waitingCount.toInt(),
+            unread = snapshot.requestsUnread,
         )
     }
 

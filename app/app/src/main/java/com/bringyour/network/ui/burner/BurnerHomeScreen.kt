@@ -20,9 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.TextFieldValue
@@ -56,7 +54,6 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTier
-import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
@@ -91,7 +88,6 @@ internal interface BurnerHomeActions {
     fun setBurnedOpen(open: Boolean) = Unit
     fun moreBurned() = Unit
     fun moreLogins() = Unit
-    fun turnOnMailRules() = Unit
     fun gotIndexerNotice(key: String) = Unit
 }
 
@@ -184,10 +180,6 @@ internal fun BurnerHomeScreen(
 
             override fun moreLogins() {
                 page.controller?.loadMoreLogins()
-            }
-
-            override fun turnOnMailRules() {
-                page.controller?.turnOnMailRules()
             }
 
             override fun gotIndexerNotice(key: String) {
@@ -322,7 +314,7 @@ private fun KitColumnScope.mail(
     indexerNotice(ui, actions, open)
     ui.receiver?.let { receiver -> block("receiver") { ReceiverLine(receiver) } }
     if (ui.startsAtMillis != 0L) block("starts") { KitNote(mailStartsText(ui.startsAtMillis)) }
-    ui.mailRules?.let { rules -> block("mail-rules") { MailRulesCard(rules, actions::turnOnMailRules) } }
+    if (ui.policyLeavesMailOut) block("policy") { PolicyCard() }
     ui.create?.let { form -> block("create") { CreateAddress(form, ui.sendWhenApproved, actions) } }
     if (ui.storageFull) {
         block("storage-full") { KitMessage(stringResource(R.string.burner_storage_full), inCard = true) }
@@ -331,7 +323,7 @@ private fun KitColumnScope.mail(
         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
             KitGroup {
                 // before the first address there is nothing to search
-                if (ui.create == null && (ui.mailRules == null || 0 < ui.inboxCount)) {
+                if (ui.create == null && (!ui.policyLeavesMailOut || 0 < ui.inboxCount)) {
                     KitRow(
                         title = stringResource(R.string.burner_search_hint),
                         leading = { KitRowIcon(Icons.Outlined.Search) },
@@ -381,8 +373,8 @@ private fun KitColumnScope.mailOff(
     chosen: BurnerRoute?,
 ) {
     val alone = ui.loginCount == 0 && ui.addLoginKey.isEmpty() && ui.loginsErrorId.isEmpty()
-    if (ui.mailRules != null) {
-        block("mail-rules") { MailRulesCard(ui.mailRules, actions::turnOnMailRules) }
+    if (ui.policyLeavesMailOut) {
+        block("policy") { PolicyCard() }
     } else {
         block("off") { MailOff(records, ui.turnedOff, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
     }
@@ -633,44 +625,10 @@ private fun IndexerRow(ui: BurnerHomeUi, open: (BurnerRoute) -> Unit) {
     )
 }
 
-/**
- * In the place of Create your address, and of turning mail on: why nobody in
- * this network has an address yet, and who changes that.
- */
+/** In the place of Create your address, and of turning mail on: the network's own policy leaves mail out for this person. */
 @Composable
-private fun MailRulesCard(rules: NetworkMailRules, onTurnOn: () -> Unit) {
-    KitGroup {
-        Column(Modifier.padding(KitSpace.edge), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-            Text(stringResource(mailRulesText(rules.stateId)), style = KitType.detail, color = TextMuted)
-            if (rules.stateId == Sdk.SidecarMailRulesTurnOn) {
-                if (rules.pausesDevices) KitNote(stringResource(R.string.burner_rules_older_devices))
-                if (rules.errorId.isNotEmpty()) {
-                    val offline = rules.errorId == Sdk.SidecarMailRulesErrorOffline
-                    Text(
-                        stringResource(if (offline) R.string.compute_pay_offline else R.string.burner_rules_failed),
-                        style = KitType.detail,
-                        color = KitTone.Caution.text,
-                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                }
-                KitButton(
-                    KitAction(stringResource(R.string.burner_rules_turn_on_button), enabled = rules.canTurnOn, onClick = onTurnOn),
-                    KitWeight.Primary,
-                    fill = true,
-                    busy = rules.turningOn,
-                )
-            }
-        }
-    }
-}
-
-private fun mailRulesText(stateId: String): Int = when (stateId) {
-    Sdk.SidecarMailRulesTurnOn -> R.string.burner_rules_turn_on
-    Sdk.SidecarMailRulesAskAdmin -> R.string.burner_rules_ask_admin
-    Sdk.SidecarMailRulesWait -> R.string.burner_rules_wait
-    Sdk.SidecarMailRulesPolicy -> R.string.burner_rules_policy
-    // one this build does not know
-    else -> R.string.burner_unavailable
+private fun PolicyCard() {
+    KitMessage(stringResource(R.string.burner_rules_policy), inCard = true)
 }
 
 /** B2: the person's first address. */

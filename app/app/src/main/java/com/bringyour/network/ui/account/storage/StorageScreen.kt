@@ -46,7 +46,6 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
-import kotlinx.coroutines.delay
 
 /** What Storage asks for. */
 internal interface StorageActions {
@@ -60,14 +59,11 @@ internal interface StorageActions {
     fun resumeExport() = Unit
     fun dismissNotice() = Unit
     fun deleteLeft(key: String) = Unit
+    fun removeCompiler() = Unit
 
     /** Makes a git repository, or finishes the one of that name. [forTeam] lets the Team see it. */
     fun makeRepository(name: String, forTeam: Boolean) = Unit
     fun dismissRepositoryAnswer() = Unit
-
-    /** The person's word on a store of their network, whose number they compared. */
-    fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean) = Unit
-    fun dismissJoinRefusal() = Unit
 }
 
 /** Where Storage leads. [chooseIndexer] is null for a person who may not choose. */
@@ -78,6 +74,11 @@ internal class StorageLinks(
     val cloudMachines: () -> Unit = {},
     // moves this network's storage to URnetwork, as Pro includes it
     val moveToHosted: () -> Unit = {},
+    // moves it to this phone, or to another of the person's devices
+    val moveHome: () -> Unit = {},
+    val moveToDevice: () -> Unit = {},
+    // the pages that the card about a plan's end opens; the export is this page's own
+    val planEnd: StorageMoveLinks = StorageMoveLinks(),
     // to a storage of this device's own that isn't in use, by the id the device had with it
     val takeBack: (String) -> Unit = {},
     // ST19, the versions that each change of a file left
@@ -86,11 +87,27 @@ internal class StorageLinks(
     val unsent: () -> Unit = {},
     // a whole copy of what the person has, readable without the app
     val takeout: () -> Unit = {},
+    // the files that this phone has beside its network's storage come into it
+    val join: () -> Unit = {},
+    // the devices that keep a full copy
+    val copies: () -> Unit = {},
+    // an export or a takeout comes back into the storage
+    val bringBack: () -> Unit = {},
 )
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
 @Composable
-internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onBack: () -> Unit) {
+internal fun StorageScreen(
+    viewModel: StorageViewModel,
+    links: StorageLinks,
+    onBack: () -> Unit,
+    // whether another page leads to "New repository", until its form is open
+    wantsRepository: Boolean = false,
+    onRepositoryOpened: () -> Unit = {},
+    // the same for the export
+    wantsExport: Boolean = false,
+    onExportOpened: () -> Unit = {},
+) {
     val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) {
@@ -123,6 +140,10 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
                 viewModel.left.controller?.delete(key)
             }
 
+            override fun removeCompiler() {
+                viewModel.compiler.controller?.remove()
+            }
+
             override fun makeRepository(name: String, forTeam: Boolean) {
                 page.controller?.makeRepository(name, forTeam)
             }
@@ -130,37 +151,23 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             override fun dismissRepositoryAnswer() {
                 page.controller?.dismissRepositoryAnswer()
             }
-
-            override fun judgeJoin(shown: StorageJoinCandidate, matches: Boolean) {
-                viewModel.join.controller?.model?.judge(shown, matches)
-            }
-
-            override fun dismissJoinRefusal() {
-                viewModel.join.controller?.model?.dismissRefusal()
-            }
-        }
-    }
-    // nothing tells of a join's progress, which waits on another device
-    LaunchedEffect(viewModel) {
-        while (true) {
-            delay(STORAGE_JOIN_READ_MILLIS)
-            viewModel.join.controller?.model?.readJoin()
         }
     }
     StorageFrame(
         page.shown(), host, actions, links, onBack,
-        left = viewModel.left.shown().orEmpty(), takeout = viewModel.takeout.shown(), join = viewModel.join.shown(),
-    ) { row, close ->
-        RepositoryPage(viewModel, row, close)
-    }
+        left = viewModel.left.shown().orEmpty(),
+        takeout = viewModel.takeout.shown(),
+        compiler = viewModel.compiler.shown(),
+        wantsRepository = wantsRepository,
+        onRepositoryOpened = onRepositoryOpened,
+        wantsExport = wantsExport,
+        onExportOpened = onExportOpened,
+    ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
 private const val CAP = "cap"
 private const val EXPORT = "export"
 private const val REPOSITORY = "repository:"
-
-// how often the page reads a join again while it shows
-private const val STORAGE_JOIN_READ_MILLIS = 5_000L
 
 /** The page in its frame, drawn from state alone. */
 @Composable
@@ -174,16 +181,39 @@ internal fun StorageFrame(
     left: List<LeftStorage> = emptyList(),
     // the readable copy, null until it is known: its row is there all the same
     takeout: TakeoutUi? = null,
-    // this phone's join of another store of its network
-    join: StorageJoinUi? = null,
+    compiler: GoCompilerUi? = null,
+    // another page leads to "New repository"
+    wantsRepository: Boolean = false,
+    onRepositoryOpened: () -> Unit = {},
+    // another page leads to the export
+    wantsExport: Boolean = false,
+    onExportOpened: () -> Unit = {},
     // the page of one repository, which the Team's part belongs to
-    repositoryPage: @Composable (row: Repository, onClose: () -> Unit) -> Unit = { row, close ->
+    repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
     },
 ) {
     var open by rememberSaveable { mutableStateOf(opened) }
     // the name that the form for a repository begins with, null while it is closed
     var form by rememberSaveable { mutableStateOf<String?>(null) }
+    // in the place of what is open: how it went is said on the page itself
+    val new = {
+        open = ""
+        form = ""
+    }
+    // a device that may make none stays on the page, which has no button for it either
+    val canMake = ui?.repositories?.canMake == true
+    LaunchedEffect(wantsRepository, canMake) {
+        if (!wantsRepository || !canMake) return@LaunchedEffect
+        onRepositoryOpened()
+        new()
+    }
+    val canExport = ui?.canExport == true
+    LaunchedEffect(wantsExport, canExport) {
+        if (!wantsExport || !canExport) return@LaunchedEffect
+        onExportOpened()
+        open = EXPORT
+    }
     val part = ui?.part
     // one that this list doesn't have any more has no page
     val repository = ui?.repositories?.rows?.firstOrNull { !it.unfinished && open == REPOSITORY + it.key }
@@ -191,11 +221,11 @@ internal fun StorageFrame(
         detail = when {
             open == CAP && part != null -> ({ CapPane(part, ui.actId == Sdk.SidecarStorageActCap, actions) { open = "" } })
             open == EXPORT && ui != null && ui.canExport -> ({ ExportPane(ui, actions) { open = "" } })
-            repository != null -> ({ repositoryPage(repository) { open = "" } })
+            repository != null -> ({ repositoryPage(repository, new) { open = "" } })
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, join = join) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -213,17 +243,16 @@ private fun StorageList(
     formOpen: Boolean,
     onForm: (String) -> Unit,
     takeout: TakeoutUi?,
-    join: StorageJoinUi?,
+    // null where none was downloaded
+    compiler: GoCompilerUi?,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val unread = stringResource(R.string.storage_unread)
     val words = pageWords(read, host, empty = unread, failed = unread)
     val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
-    val joinRefusal = join?.refusal?.let { storageJoinWords(it) }
     val partUnread = stringResource(R.string.storage_part_unread)
     val about = storageAbout(ui)
-    val apart = ui?.let { storageApart(it.apartId) }
     val notOpen = ui?.let { storageNotOpen(it.notOpenId) }
     val thisDevice = stringResource(R.string.manage_devices_this_device)
     val leftWords = leftStorageWords()
@@ -232,16 +261,12 @@ private fun StorageList(
     val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
+            ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
             // it is tried again by itself, so there is nothing to press
             if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }
             if (notice != null) {
                 block("notice") {
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
-                }
-            }
-            if (joinRefusal != null) {
-                block("join-notice") {
-                    KitMessage(joinRefusal, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissJoinRefusal), inCard = true)
                 }
             }
             // over the read, which fails meanwhile
@@ -258,19 +283,25 @@ private fun StorageList(
                 } else {
                     group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
                 }
-                if (apart != null) note(apart, "apart")
-                about.forEach { note(it) }
-                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
-                join?.join?.let { found ->
-                    found.shown.forEach { candidate ->
-                        block("join:" + candidate.holderId) { StorageJoinPart(found, candidate, sending = join.sending, onJudge = actions::judgeJoin) }
+                if (ui.joinStateId.isNotEmpty()) {
+                    group("join") {
+                        KitRow(
+                            title = stringResource(R.string.storage_join_title),
+                            titleLines = KIT_WHOLE,
+                            supporting = storageJoinLine(ui.joinStateId, ui.joinHolderKindId, pageName(ui.joinHolderName)),
+                            end = KitEnd.Go(),
+                            onClick = links.join,
+                        )
                     }
                 }
-                if (ui.part != null || ui.backup != null) {
+                about.forEach { note(it) }
+                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
+                if (ui.part != null || ui.backup != null || compiler != null) {
                     title(thisDevice, key = "part-title")
                     group("part") {
                         ui.part?.let { PartRow(it, busy = ui.actId == Sdk.SidecarStorageActCap, selected = open == CAP) { onOpen(CAP) } }
                         ui.backup?.let { BackupRow(it, busy = ui.actId == Sdk.SidecarStorageActBackup, actions::setBackup) }
+                        compiler?.let { GoCompilerRow(it, actions::removeCompiler) }
                     }
                 }
                 if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
@@ -291,7 +322,22 @@ private fun StorageList(
                             onClick = choose,
                         )
                     }
+                    if (ui.canKeepCopies) {
+                        val copies = ui.copyCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                        KitRow(
+                            title = stringResource(R.string.storage_copy_title),
+                            supporting = if (copies == 0) {
+                                stringResource(R.string.storage_copy_none)
+                            } else {
+                                pluralStringResource(R.plurals.storage_copy_count, copies, copies)
+                            },
+                            end = KitEnd.Go(),
+                            onClick = links.copies,
+                        )
+                    }
                     if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
+                    if (ui.canMoveHome) KitRow(stringResource(R.string.storage_home_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveHome)
+                    if (ui.canMoveToDevice) KitRow(stringResource(R.string.storage_device_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveToDevice)
                     TakeoutRow(takeout, links.takeout)
                     if (ui.canExport) {
                         KitRow(
@@ -302,12 +348,14 @@ private fun StorageList(
                             onClick = { onOpen(EXPORT) },
                         )
                     }
+                    if (ui.canBringBack) KitRow(stringResource(R.string.storage_back_title), end = KitEnd.Go(), onClick = links.bringBack)
                 }
             }
             // these are there also while the rest of the page can't be read
             if (read.shown.body != KitBody.Content && !read.isLoading) {
                 oldVersions(links.oldVersions)
                 group("takeout") { TakeoutRow(takeout, links.takeout) }
+                if (compiler != null) group("compiler") { GoCompilerRow(compiler, actions::removeCompiler) }
             }
             if (repositories != null && repositoryWords != null) {
                 repositories(repositories, repositoryWords, formOpen, actions, onForm, openKey = open.removePrefix(REPOSITORY)) { onOpen(REPOSITORY + it) }
@@ -338,11 +386,17 @@ private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions
     )
 }
 
-/** Why this phone keeps a storage of its own. Nothing is lost by it, and one that this app doesn't know says nothing. */
+/** Where bringing this phone's files in stands, as the page of it says it. */
 @Composable
-internal fun storageApart(apartId: String): String? = when (apartId) {
-    Sdk.SidecarStorageApartKeeps -> stringResource(R.string.storage_apart_keeps_own)
-    Sdk.SidecarStorageApartOutside -> stringResource(R.string.storage_apart_outside)
+private fun storageJoinLine(stateId: String, holderKindId: String, holder: String): String? = when (stateId) {
+    Sdk.SidecarStorageJoinAway -> stringResource(R.string.storage_join_away, holder)
+    Sdk.SidecarStorageJoinCompare, Sdk.SidecarStorageJoinAsk -> storageJoinAbout(holderKindId, holder)
+    Sdk.SidecarStorageJoinLetIn -> stringResource(R.string.storage_join_let_in, holder)
+    Sdk.SidecarStorageJoinLooking -> stringResource(R.string.storage_join_looking)
+    Sdk.SidecarStorageJoinBringing -> stringResource(R.string.storage_join_bringing)
+    Sdk.SidecarStorageJoinDeclined -> stringResource(R.string.storage_join_declined)
+    Sdk.SidecarStorageJoinDone -> stringResource(R.string.storage_join_done)
+    Sdk.SidecarStorageJoinDoneSome -> stringResource(R.string.storage_join_done_some)
     else -> null
 }
 
@@ -361,13 +415,10 @@ internal fun storageNotOpen(notOpenId: String): String? = when (notOpenId) {
 @Composable
 internal fun storageNotice(noticeId: String, text: String): String? = when (noticeId) {
     Sdk.SidecarStorageNoticeNone -> null
-    Sdk.SidecarStorageNoticeRefused -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
+    // NoUnlock is of a computer that has no window to ask in: nothing was done there either
+    Sdk.SidecarStorageNoticeRefused, Sdk.SidecarStorageNoticeNoUnlock -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
     else -> stringResource(R.string.storage_act_check)
 }
-
-@Composable
-private fun storageJoinWords(refusal: StorageJoinRefusal): String =
-    if (refusal.known) refusal.text.ifEmpty { stringResource(R.string.storage_act_refused) } else stringResource(R.string.storage_act_check)
 
 @Composable
 private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: () -> Unit) {
@@ -489,7 +540,7 @@ private fun BackupRow(backup: StorageBackup, busy: Boolean, onChange: (Boolean) 
 private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions, onClose: () -> Unit) {
     // the choice is of the cap it was made over
     var chosen by rememberSaveable(part.id, part.capByteCount) { mutableLongStateOf(part.capByteCount) }
-    val choices = part.capChoices
+    val choices = if (part.hasUsualCap) listOf(Sdk.SidecarStorageCapUsual) + part.capChoices else part.capChoices
     val store = part.id == Sdk.SidecarStoragePartStore
     val used = stringResource(R.string.storage_used_now, storageSize(part.usedByteCount))
     val effect = when (remember(actions, chosen, part) { actions.capEffect(chosen) }) {
@@ -514,7 +565,11 @@ private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions,
             group("sizes") {
                 choices.forEach { byteCount ->
                     KitRow(
-                        title = if (byteCount == 0L) stringResource(R.string.storage_cap_none) else storageSize(byteCount),
+                        title = when (byteCount) {
+                            Sdk.SidecarStorageCapUsual -> stringResource(R.string.storage_cache_default)
+                            0L -> stringResource(R.string.storage_cap_none)
+                            else -> storageSize(byteCount)
+                        },
                         end = KitEnd.Choice(byteCount == chosen),
                         enabled = !saving,
                         onClick = { chosen = byteCount },

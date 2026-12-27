@@ -82,6 +82,8 @@ internal data class RestoreExport(
     // if it is restored now
     val admitsAtMillis: Long,
     val lapsesAtMillis: Long,
+    // an Sdk.SidecarSignOutHint*: what the restore does to the apps of these devices
+    val signOutHintId: String = "",
 )
 
 /** A device the export knows. Its name is sealed until this one is let in. */
@@ -112,6 +114,7 @@ internal fun restoreController(controller: SidecarStorageRestoreViewController) 
                 devices = sdkValues(export.devices.len(), export.devices::get) { RestoreDevice(it.sidecarId, it.admittedMillis) },
                 admitsAtMillis = export.admitsAtMillis,
                 lapsesAtMillis = export.lapsesAtMillis,
+                signOutHintId = export.signOutHintId,
             )
         },
         admitsAtMillis = snapshot.admitsAtMillis,

@@ -307,10 +307,21 @@ internal fun TeamAgentAskContent(ask: TeamAgentAsk, actions: TeamAgentsActions) 
             KitNote(stringResource(R.string.agent_access_replaces_yours, pageDate(ask.replacesUntilMillis, time = true)), tone = KitTone.Caution)
         }
         if (ask.levelId == Sdk.SidecarAgentLevelPrompt) KitNote(agentCant(ask.agent?.personName.orEmpty(), ask.agent?.deviceName.orEmpty()))
+        ask.agent?.let { agentCopied(it) }?.let { KitNote(it) }
     }
 }
 
 private const val REASON_LINES = 5
+
+/** That a session of another maker's harness is worked on in a copy, by our own; null for one of ours. */
+@Composable
+internal fun agentCopied(agent: TeamAgent): String? = if (!agent.isCopied) null else {
+    stringResource(R.string.agent_access_copy_theirs, agentPersonName(agent.personName, agent.deviceName), agentHarnessName(agent.harnessName))
+}
+
+/** The harness in a sentence, "another program" for one that gave no name of its own. */
+@Composable
+internal fun agentHarnessName(name: String): String = if (name.isEmpty()) stringResource(R.string.agent_access_other_harness) else pageName(name)
 
 /** What a teammate's agent never does for them, and that its person reads the answer first. A part of the promise, so it is never cut. */
 @Composable

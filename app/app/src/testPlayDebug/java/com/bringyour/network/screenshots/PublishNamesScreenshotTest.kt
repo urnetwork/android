@@ -49,6 +49,8 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
                 .copy(url = "https://wiki.example.ur.network", untilMillis = ends, canStop = true),
             name("n4", "old", 9000, "Notes", Sdk.SidecarBridgeAudienceLink, Sdk.SidecarPublishNameStateEnded)
                 .copy(endedId = Sdk.SidecarPublishNameEndedChanged, canAgain = true, canForget = true),
+            name("n8", "status", 5000, "Example Status", Sdk.SidecarBridgeAudiencePublic, Sdk.SidecarPublishNameStateWaiting)
+                .copy(waitsId = Sdk.SidecarPublishNameWaitsPortClosed, strangers = true, canStop = true),
             name("n7", "blog", 4000, "Example Blog", Sdk.SidecarBridgeAudiencePublic, Sdk.SidecarPublishNameStateOpen)
                 .copy(url = "https://blog.example.ur.network", untilEnded = true, strangers = true, canStop = true),
         ),

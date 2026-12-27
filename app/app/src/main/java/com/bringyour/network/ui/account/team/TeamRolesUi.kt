@@ -122,6 +122,8 @@ internal data class TeamRoleUi(
     val manages: List<String>,
     // RIGHT_*, of one that the Team made
     val rights: List<String> = emptyList(),
+    // whether groups of the identity provider can give it
+    val canFollow: Boolean = false,
     // why it can't be taken out: ROLE_HAS_RIGHTS
     val errorId: String = "",
     // who may give a tag, as the policy writes them
@@ -211,6 +213,7 @@ internal fun teamRolesController(controller: SidecarTeamRolesViewController) =
                         row = page.row?.let(::teamRoleRow),
                         manages = page.manages.texts(),
                         rights = if (page.row?.kindId == KIND_OWN) page.manages.texts() else emptyList(),
+                        canFollow = page.canFollow,
                         owners = page.owners.texts(),
                         rules = sdkValues(page.rules.len(), page.rules::get, ::teamRuleRow),
                     )

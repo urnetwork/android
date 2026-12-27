@@ -4,7 +4,9 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
-import com.bringyour.sdk.SidecarLeftData
+import com.bringyour.sdk.SidecarLeftDataViewController
+import com.bringyour.sdk.SidecarNoticeSettingsViewController
+import com.bringyour.sdk.SidecarTeamJoinViewController
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -82,22 +84,26 @@ interface SidecarSdkAccess {
     fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = null
 
     /**
-     * What earlier sign-ins left on this phone, for the screen where nobody
-     * is signed in (owner decision 1471): null for nothing, where it can't be
-     * read and on a host that runs no Sidecar. It needs no sign-in.
-     * [networkSpace] is the app's own, which says whether anybody is signed
-     * in. It answers on a thread of its own.
+     * The sdk's page that joins a Team (TM2) and keeps the invitation in this
+     * app's store, until this phone asked the Team to be let in by it. It needs
+     * no open Sidecar. Null on a host that runs none: the page is the Api's then.
      */
-    fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) = answer(null)
+    fun openTeamJoin(api: Api): SidecarTeamJoinViewController? = null
 
     /**
-     * Erases what is left of the networks of [ids], the rows of [leftData] that
-     * the person left chosen, and of no other. Only for the person's yes to the
-     * question that names them and says what is lost: never by itself, for an
-     * agent, or as the end of a sign-out. It is refused while anybody is signed
-     * in, and without an id. As [leftData].
+     * The sdk's page of what this phone tells its person while the app is
+     * closed, for whoever shows it, and closes it. Null on a host that runs no
+     * Sidecar.
      */
-    fun eraseLeftData(networkSpace: NetworkSpace, ids: List<String>, answer: (SidecarAnswer) -> Unit) = answer(SidecarAnswers.ofError(null))
+    fun openNoticeSettings(): SidecarNoticeSettingsViewController? = null
+
+    /**
+     * The sdk's page of what earlier sign-ins left on this phone (owner
+     * decision 1471), for the screen where nobody is signed in, and closes it.
+     * [networkSpace] is the app's own, which says whether anybody is. It needs
+     * no sign-in. Null on a host that runs no Sidecar.
+     */
+    fun openLeftData(networkSpace: NetworkSpace): SidecarLeftDataViewController? = null
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */

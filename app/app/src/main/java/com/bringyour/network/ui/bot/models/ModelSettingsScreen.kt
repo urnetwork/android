@@ -344,6 +344,9 @@ private fun searchEngineNote(row: ModelSearchEngineUi, search: ModelSearchEngine
     return when (row.stateId) {
         "" -> stringResource(R.string.models_search_engine_one_note, name)
         Sdk.SidecarModelSearchEngineTeamOff -> stringResource(R.string.models_search_engine_team_off, name)
+        // the person's own setting, or their team's: it says which one, and where that is
+        Sdk.SidecarModelSearchEngineTierOff -> tierPill(row.tierId)?.let { stringResource(R.string.models_search_engine_tier_off, it.text) }
+            ?: stringResource(R.string.models_search_engine_not_offered, name)
         // any other reason of a later version: it can't be chosen now
         else -> stringResource(R.string.models_search_engine_not_offered, name)
     }

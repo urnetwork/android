@@ -15,6 +15,7 @@ import com.bringyour.network.ui.settings.disclosures.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarSupportAttachments
 import com.bringyour.sdk.SidecarSupportCounts
+import com.bringyour.sdk.SidecarSupportDeviceLogs
 import com.bringyour.sdk.SidecarSupportFileList
 import com.bringyour.sdk.SidecarSupportRow
 import com.bringyour.sdk.SidecarSupportSnapshot
@@ -65,6 +66,8 @@ internal data class SupportUi(
     val selectionErrorId: String = "",
     val fileMaxCount: Int = 0,
     val bundle: SupportBundle? = null,
+    // null where the app keeps none
+    val deviceLogs: SupportDeviceLogs? = null,
     val agents: SupportAgents = SupportAgents(),
     val busyIds: Set<String> = emptySet(),
     // an Sdk.SidecarSupportAct*, and on what
@@ -106,7 +109,14 @@ internal data class SupportRow(
 ) : KitRowValue
 
 @Immutable
-internal data class SupportFile(val key: String, val name: String, val path: String = "", val byteCount: Long = 0)
+internal data class SupportFile(
+    val key: String,
+    val name: String,
+    val path: String = "",
+    val byteCount: Long = 0,
+    // this phone's logs, which have a row of their own
+    val deviceLogs: Boolean = false,
+)
 
 @Immutable
 internal data class SupportStatusCount(val statusId: String, val count: Int)
@@ -121,6 +131,10 @@ internal data class SupportAttachments(
 
 @Immutable
 internal data class SupportBundle(val read: PageRead, val eventCount: Int = 0, val omittedCount: Int = 0, val lines: List<String> = emptyList())
+
+/** This phone's logs beside the message: an Sdk.SidecarSupportDeviceLogs*, and the text that is shown, in parts. */
+@Immutable
+internal data class SupportDeviceLogs(val stateId: String, val partCount: Int = 0, val byteCount: Long = 0, val canAdd: Boolean = false)
 
 @Immutable
 internal data class SupportAgents(
@@ -141,6 +155,10 @@ internal data class SupportErasure(
     // how far it has gone
     val entryCount: Int = 0,
     val erasedCount: Int = 0,
+    // it stopped for now, and this device goes on by itself
+    val waits: Boolean = false,
+    // entries that this device couldn't read, which stay in the person's vault
+    val unreadCount: Int = 0,
 )
 
 /** [closing] has the message being written as the controller ends: what is typed outlives the Sidecar. Main thread. */
@@ -195,13 +213,14 @@ internal fun supportController(controller: SidecarSupportViewController, closing
                 bundle = snapshot.bundle?.let {
                     SupportBundle(it.read.toPage(), it.eventCount.toInt(), it.omittedCount.toInt(), it.text.lines())
                 },
+                deviceLogs = snapshot.deviceLogs?.let(::supportDeviceLogs),
                 agents = snapshot.agents.let {
                     SupportAgents(it.known, it.mayWrite, it.mayAttach, it.networkWriteOff, it.networkAttachOff, it.busy)
                 },
                 busyIds = sdkValues(snapshot.busyIds.len(), snapshot.busyIds::get) { it }.toSet(),
                 failedActId = snapshot.failedActId,
                 failedId = snapshot.failedId,
-                erasure = snapshot.erasure.let { SupportErasure(it.stateId, it.entry, it.teamKeepsRow, it.entryCount.toInt(), it.erasedCount.toInt()) },
+                erasure = snapshot.erasure.let { SupportErasure(it.stateId, it.entry, it.teamKeepsRow, it.entryCount.toInt(), it.erasedCount.toInt(), it.waits, it.unreadCount.toInt()) },
             )
         }
     }
@@ -230,7 +249,10 @@ private fun supportRow(row: SidecarSupportRow) = SupportRow(
 )
 
 private fun supportFiles(files: SidecarSupportFileList): List<SupportFile> =
-    sdkValues(files.len(), files::get) { SupportFile(it.key, it.name, it.path, it.byteCount) }
+    sdkValues(files.len(), files::get) { SupportFile(it.key, it.name, it.path, it.byteCount, it.deviceLogs) }
+
+private fun supportDeviceLogs(logs: SidecarSupportDeviceLogs) =
+    SupportDeviceLogs(logs.stateId, logs.partCount.toInt(), logs.byteCount, logs.canAdd)
 
 private fun supportAttachments(attached: SidecarSupportAttachments) = SupportAttachments(
     files = supportFiles(attached.files),

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.performClick
 import com.bringyour.network.R
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -85,6 +86,27 @@ class SignOutTest : ScreenshotTest() {
         says("3 changes aren’t in your storage. Signing out deletes them.")
         says(words(R.string.sign_out_unsaved_changes_unknown))
         saysNot(words(R.string.sign_out_unsaved_unknown))
+    }
+
+    /** What everyone loses with this phone is named, each with what to do first, and what can't be told is never called nothing. */
+    @Test
+    fun itNamesWhatEveryoneMayLoseWithThisPhone() {
+        show()
+        saysNot(words(R.string.other_device_lose))
+        saysNot(words(R.string.sign_out_lost_unread))
+        set(
+            ask.copy(
+                losses = listOf(
+                    InboxKeysLoss(Sdk.SidecarInboxKindAdmin, Sdk.SidecarInboxKeysUnhanded),
+                    InboxKeysLoss(Sdk.SidecarInboxKindMoved, Sdk.SidecarInboxKeysOthers, "Plans"),
+                ),
+            ),
+        )
+        for (id in listOf(R.string.other_device_lose, R.string.inbox_keys_admin, R.string.inbox_keys_unhanded, R.string.inbox_keys_moved_others)) says(words(id))
+        says("Plans")
+        set(ask.copy(lossesUnread = true))
+        says(words(R.string.sign_out_lost_unread))
+        press(words(R.string.sign_out))
     }
 
     // nobody could let the person in again, so the way to a recovery code is the page's own button

@@ -26,11 +26,12 @@ import com.bringyour.network.ui.account.team.MARK_CHANGED
 import com.bringyour.network.ui.account.team.MARK_CONFLICT
 import com.bringyour.network.ui.account.team.MARK_MOVED
 import com.bringyour.network.ui.account.team.MARK_REMOVED
-import com.bringyour.network.ui.account.team.NO_END_MILLIS
 import com.bringyour.network.ui.account.team.REVIEW_CONFLICT
 import com.bringyour.network.ui.account.team.STEP_BLOCKED
 import com.bringyour.network.ui.account.team.STEP_SAME
 import com.bringyour.network.ui.account.team.TeamAccessChoice
+import com.bringyour.network.ui.account.team.TeamAddressMove
+import com.bringyour.network.ui.account.team.TeamAddressMoves
 import com.bringyour.network.ui.account.team.TeamChangeItem
 import com.bringyour.network.ui.account.team.TeamCheckUi
 import com.bringyour.network.ui.account.team.TeamDraftUi
@@ -61,7 +62,6 @@ import com.bringyour.network.ui.account.team.TeamRulesReviewFrame
 import com.bringyour.network.ui.account.team.TeamRulesUi
 import com.bringyour.network.ui.account.team.TeamSubject
 import com.bringyour.network.ui.account.team.TeamWarning
-import com.bringyour.network.ui.account.team.teamAtMostChoices
 import com.bringyour.network.ui.account.team.teamDayEnd
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.kit.KitBody
@@ -272,15 +272,6 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
     }
 
     @Test
-    fun aRulesOwnTimeStandsAmongTheOffered() {
-        val hour = 60L * 60 * 1000
-        assertEquals(6, teamAtMostChoices(0).size)
-        assertEquals(6, teamAtMostChoices(hour).size)
-        assertEquals(listOf(hour, 4 * hour, 8 * hour), teamAtMostChoices(4 * hour).take(3))
-        assertEquals(NO_END_MILLIS, teamAtMostChoices(4 * hour).last())
-    }
-
-    @Test
     fun aRuleIsInForceOnItsLastDay() {
         val day = LocalDate.of(2100, 1, 1)
         val end = teamDayEnd(day, ZoneOffset.UTC)
@@ -334,6 +325,23 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun expandedReviewPending() = drawReview("team-rules-review-pending-expanded", others)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactReviewAddresses() = drawReview(
+        "team-rules-review-addresses-compact",
+        TeamRulesChangeUi(
+            id = 4, changeId = CHANGE_EDITS, stateId = Sdk.SidecarTeamRulesStepConfirm, canConfirm = true,
+            addresses = TeamAddressMoves(
+                Sdk.SidecarTeamAddressesTurnOn,
+                moves = listOf(
+                    TeamAddressMove(TeamSubject(deviceId = "d1", deviceName = "laptop"), "100.64.0.9", "100.64.8.0/24", roleId = Sdk.SidecarTeamRoleAdmin),
+                    TeamAddressMove(TeamSubject(deviceId = "d2", deviceName = "nas"), "100.64.0.7", "100.64.9.0/24", roleName = "servers", waits = true),
+                ),
+                moveCount = 5,
+            ),
+        ),
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

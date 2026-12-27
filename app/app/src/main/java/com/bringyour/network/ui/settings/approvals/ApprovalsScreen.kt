@@ -25,6 +25,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.agentPersonName
+import com.bringyour.network.ui.account.team.teamPersonName
+import com.bringyour.network.ui.account.team.teamRole
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.bot.balance.PlanRequestList
@@ -62,6 +64,7 @@ import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.text
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.settings.devices.signOutHint
 
 /** What Pending approvals asks for. An item's version goes with what is said of it, so a decision is of what the person read. */
 internal interface ApprovalsActions {
@@ -81,7 +84,8 @@ internal interface ApprovalsActions {
 
 /**
  * Settings > Pending approvals: what waits for this device's decision, and one
- * of them whole. [openRemoval] takes an alarm's id and its device's key.
+ * of them whole. [openRemoval] takes an alarm's id and its device's key,
+ * [openDevice] a waiting device's approval and its id.
  */
 @Composable
 internal fun ApprovalsScreen(
@@ -89,6 +93,7 @@ internal fun ApprovalsScreen(
     onBack: () -> Unit,
     openRemoval: (String, String) -> Unit,
     openSession: (name: String) -> Unit,
+    openDevice: (approvalId: String, sidecarId: String) -> Unit,
     // the approval that a notice named, which opens as it is read; "" for the list alone
     approvalId: String = "",
 ) {
@@ -153,7 +158,7 @@ internal fun ApprovalsScreen(
         onPauseOrDispose {}
     }
     ApprovalToRemoval(ui, openRemoval)
-    ApprovalsFrame(ui, host, actions, onBack, openSession, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
+    ApprovalsFrame(ui, host, actions, onBack, openSession, openDevice, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
         plans?.let { PlanRequestList(it.ui, it::openRequest) }
     }
 }
@@ -183,13 +188,14 @@ internal fun ApprovalsFrame(
     actions: ApprovalsActions,
     onBack: () -> Unit,
     openSession: (name: String) -> Unit = {},
+    openDevice: (approvalId: String, sidecarId: String) -> Unit = { _, _ -> },
     // what members ask to buy, which the network's billing holds and this page's read does not
     memberAsks: Boolean = false,
     planRequests: @Composable () -> Unit = {},
 ) {
     val detail = ui?.detail
     KitPanes(
-        detail = if (detail == null) null else ({ ApprovalDetailPane(ui, detail, actions) }),
+        detail = if (detail == null) null else ({ ApprovalDetailPane(ui, detail, actions, openDevice) }),
         onCloseDetail = actions::closeDetail,
         list = { ApprovalsList(ui, host, actions, onBack, openSession, memberAsks, planRequests) },
     )
@@ -289,14 +295,26 @@ private fun ApprovalWarningsAtFoot(warnings: List<ApprovalNote>) {
 }
 
 @Composable
-private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) = BoxWithConstraints(Modifier.fillMaxSize()) {
+private fun ApprovalDetailPane(
+    ui: ApprovalsUi,
+    detail: ApprovalDetail,
+    actions: ApprovalsActions,
+    openDevice: (approvalId: String, sidecarId: String) -> Unit,
+) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val promises = approvalPromises(detail)
-    ApprovalDetailPage(ui, detail, promises, atFoot = approvalPromisesFit(promises, maxWidth, maxHeight), actions)
+    ApprovalDetailPage(ui, detail, promises, atFoot = approvalPromisesFit(promises, maxWidth, maxHeight), actions, openDevice)
 }
 
 /** One item whole. What it does stands before its decisions, which stay in view under it. */
 @Composable
-private fun ApprovalDetailPage(ui: ApprovalsUi, detail: ApprovalDetail, promises: List<ApprovalPromise>, atFoot: Boolean, actions: ApprovalsActions) {
+private fun ApprovalDetailPage(
+    ui: ApprovalsUi,
+    detail: ApprovalDetail,
+    promises: List<ApprovalPromise>,
+    atFoot: Boolean,
+    actions: ApprovalsActions,
+    openDevice: (approvalId: String, sidecarId: String) -> Unit,
+) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
     val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
     // what the person can do here says that another device decides too
@@ -324,7 +342,15 @@ private fun ApprovalDetailPage(ui: ApprovalsUi, detail: ApprovalDetail, promises
                 if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
                 if (atFoot && promises.isNotEmpty()) ApprovalPromises(promises, Modifier.padding(bottom = KitSpace.s))
                 if (detail.retired) KitNote(stringResource(R.string.approval_retired), Modifier.padding(bottom = KitSpace.s), KitTone.Caution)
-                if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read && files.allShown, actions) { revoking = true }
+                // a yes to this device is a yes to its person too
+                if (detail.offersApprove && detail.letsPersonIn) {
+                    KitNote(
+                        stringResource(R.string.team_waiting_invited_note, teamPersonName(detail.invitedEmail), stringResource(teamRole(detail.givesRoleId))),
+                        Modifier.padding(bottom = KitSpace.s),
+                        KitTone.Caution,
+                    )
+                }
+                if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read && files.allShown, actions, openDevice) { revoking = true }
             }
         },
     ) {
@@ -386,7 +412,10 @@ private fun ApprovalDetailPage(ui: ApprovalsUi, detail: ApprovalDetail, promises
     if (revoking) {
         KitConfirm(
             title = stringResource(R.string.approval_revoke_title),
-            body = stringResource(R.string.other_device_lost_effect),
+            body = listOfNotNull(
+                stringResource(R.string.other_device_lost_effect),
+                signOutHint(detail.signOutHintId),
+            ).joinToString("\n\n"),
             confirm = KitAction(
                 stringResource(R.string.agent_prefs_revoke),
                 danger = true,
@@ -401,10 +430,22 @@ private fun ApprovalDetailPage(ui: ApprovalsUi, detail: ApprovalDetail, promises
 }
 
 @Composable
-private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, read: Boolean, actions: ApprovalsActions, onRevoke: () -> Unit) {
+private fun ApprovalDecisions(
+    ui: ApprovalsUi,
+    detail: ApprovalDetail,
+    read: Boolean,
+    actions: ApprovalsActions,
+    openDevice: (approvalId: String, sidecarId: String) -> Unit,
+    onRevoke: () -> Unit,
+) {
     val idle = ui.decidingId.isEmpty()
     val deny: @Composable () -> Unit = {
-        KitButton(
+        // a no here would close the question on this device alone: the device is refused on the page of its own request
+        if (detail.refusedOnItsPage) KitButton(
+            KitAction(stringResource(R.string.team_wait_refuse), danger = true, enabled = idle) { openDevice(detail.approvalId, detail.deviceId) },
+            KitWeight.Secondary,
+            fill = true,
+        ) else KitButton(
             KitAction(stringResource(R.string.bot_run_deny), enabled = detail.canDeny && idle) {
                 actions.decide(detail, Sdk.SidecarDecisionDeny)
             },

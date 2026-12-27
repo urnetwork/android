@@ -65,6 +65,7 @@ class LastingKindsTest {
             Triple(Sdk.SidecarStandingKindEgress, R.string.approval_act_egress_change, R.string.approvals_lasting_ask_egress),
             Triple(Sdk.SidecarStandingKindGroupAddress, R.string.approval_act_alias_create, R.string.approvals_lasting_ask_address),
             Triple(Sdk.SidecarStandingKindSpendingLimit, R.string.approval_act_compute_budget_raise, R.string.approvals_lasting_ask_limit),
+            Triple(Sdk.SidecarStandingKindMailServer, R.string.approval_act_mail_tls_unauthenticated, R.string.approvals_lasting_ask_mail_server),
         )
         for ((kindId, title, ends) in kinds) {
             val approval = one(kindId)

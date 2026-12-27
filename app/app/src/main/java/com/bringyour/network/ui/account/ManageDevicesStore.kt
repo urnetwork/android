@@ -90,9 +90,26 @@ data class ManageDevicesUi(
     // a hosted proxy of the network tried to send email over SMTP port 25:
     // the warning the list shows, from the same proxies; null for none
     val smtpWarning: HostedSmtpWarningUi? = null,
+    // the controller holds a window of the rows: more of them after and before it
+    val hasMore: Boolean = false,
+    val hasBefore: Boolean = false,
+    val loadingMore: Boolean = false,
+    // a list long enough to be searched, and what it is searched for
+    val showsSearch: Boolean = false,
+    val search: String = "",
+    // a Sdk.ManageDevicesFilter constant
+    val filterId: String = Sdk.ManageDevicesFilterAll,
+    val totalCount: Int = 0,
+    val connectedCount: Int = 0,
+    val matchCount: Int = 0,
+    // the counts are "over n"
+    val countsMore: Boolean = false,
+    // a Sdk.ManageDevicesEmpty constant: why there is no row; empty where there is one
+    val emptyId: String = "",
 ) {
     val signInRequired: Boolean get() = errorId == Sdk.ManageDevicesErrorSignInRequired
     val loadFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadFailed
+    val loadMoreFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadMoreFailed
     val removeFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorRemoveFailed
 }
 
@@ -125,9 +142,6 @@ class ManageDevicesStore private constructor(
     // the removal waiting for the user's answer
     var confirmation by mutableStateOf<ManagedDeviceUi?>(null)
         private set
-    // a removal just added this device again; the sdk clears it after its time
-    val connecting: Boolean
-        get() = ui.connectingThisDevice
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var controller: ManageDevicesViewController? = null
@@ -166,6 +180,29 @@ class ManageDevicesStore private constructor(
     fun refresh() {
         if (closed) return
         controller?.refresh()
+    }
+
+    /** Every edit of the search; the sdk waits until the typing rests. */
+    fun search(text: String) {
+        if (closed) return
+        controller?.setSearch(text)
+    }
+
+    fun filter(filterId: String) {
+        if (closed) return
+        controller?.setFilter(filterId)
+    }
+
+    /** The last rows came into sight, or the person tries again. */
+    fun loadMore() {
+        if (closed) return
+        controller?.loadMore()
+    }
+
+    /** The first rows came into sight. */
+    fun loadBefore() {
+        if (closed) return
+        controller?.loadBefore()
     }
 
     /** A row's Remove: asks first. Never this device, and not while another removal runs. */
@@ -310,5 +347,16 @@ private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevi
                 repeatBanEndMillis = it.repeatBanEndTime,
             )
         },
+        hasMore = snapshot.hasMore,
+        hasBefore = snapshot.hasBefore,
+        loadingMore = snapshot.loadingMore,
+        showsSearch = snapshot.showsSearch,
+        search = snapshot.search.orEmpty(),
+        filterId = snapshot.filterId.orEmpty(),
+        totalCount = snapshot.totalCount.toInt(),
+        connectedCount = snapshot.connectedCount.toInt(),
+        matchCount = snapshot.matchCount.toInt(),
+        countsMore = snapshot.countsMore,
+        emptyId = snapshot.emptyId.orEmpty(),
     )
 }

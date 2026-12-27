@@ -80,6 +80,8 @@ internal data class TeamAgent(
     val canOpen: Boolean = false,
     val canTakeBack: Boolean = false,
     val isTakingBack: Boolean = false,
+    // its session is of another maker's harness: what is asked for is worked on in a copy of it, by our own
+    val isCopied: Boolean = false,
 )
 
 /** The sheet that asks. [id] is this opening's own, which each of its calls names. */
@@ -248,6 +250,7 @@ private fun teamAgent(agent: SidecarTeamAgent) = TeamAgent(
     canOpen = agent.canOpen,
     canTakeBack = agent.canTakeBack,
     isTakingBack = agent.isTakingBack,
+    isCopied = agent.isCopied,
 )
 
 private fun teamAgentAsk(ask: SidecarTeamAgentAsk) = TeamAgentAsk(

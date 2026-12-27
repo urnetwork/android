@@ -2,6 +2,7 @@ package com.bringyour.network.ui.settings.connections
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,6 +14,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -73,6 +75,8 @@ internal fun ConnectionsScreen(
     openDisclosures: () -> Unit,
     // Calendars, with the calendar of that key set up again
     openCalendar: (String) -> Unit,
+    // what an agent asks for, chosen as the page opens
+    asked: Route.ServiceAsked? = null,
 ) {
     val page = viewModel.connections
     val host by viewModel.hostState.collectAsState()
@@ -161,13 +165,29 @@ internal fun ConnectionsScreen(
             }
         }
     }
-    ConnectionsFrame(page.shown(), host, actions, onBack)
+    // once: what the person chose since then stays
+    var isAsked by rememberSaveable { mutableStateOf(false) }
+    val controller = page.controller
+    LaunchedEffect(controller) {
+        if (asked == null || asked.connection.isNotEmpty() || controller == null || isAsked) return@LaunchedEffect
+        isAsked = true
+        controller.chooseAsked(asked.serviceId, asked.featureIds)
+    }
+    ConnectionsFrame(page.shown(), host, actions, onBack, askedLabel = asked?.connection.orEmpty())
 }
 
 /** The page in its frame, drawn from state alone. */
 @Composable
-internal fun ConnectionsFrame(ui: ConnectionsUi?, host: SidecarHostState, actions: ConnectionsActions, onBack: () -> Unit) {
+internal fun ConnectionsFrame(ui: ConnectionsUi?, host: SidecarHostState, actions: ConnectionsActions, onBack: () -> Unit, askedLabel: String = "") {
     var openKey by rememberSaveable { mutableStateOf("") }
+    // the connection of that label opens once it is read, and only the first time
+    var sought by rememberSaveable { mutableStateOf(askedLabel) }
+    val soughtKey = if (sought.isEmpty()) null else ui?.rows?.rows?.firstOrNull { it.label == sought }?.key
+    LaunchedEffect(soughtKey) {
+        if (soughtKey == null) return@LaunchedEffect
+        openKey = soughtKey
+        sought = ""
+    }
     val service = ui?.service
     val open = ui?.rows?.rows?.firstOrNull { it.key == openKey }
     // a connection that is to be replaced is listed twice, by the same key

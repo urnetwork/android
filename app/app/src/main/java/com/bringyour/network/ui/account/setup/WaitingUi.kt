@@ -53,6 +53,8 @@ internal data class WaitingUi(
     val codeUntilMillis: Long = 0,
     // grows when an entry was used up
     val codesUsed: Int = 0,
+    // this device came with an auth key that lets no more devices in, so somebody has to
+    val keyRefused: Boolean = false,
 ) {
     /** The code is what this page is for now, so its field is open without a press. */
     val asksForCode: Boolean
@@ -85,6 +87,7 @@ internal fun waitingController(controller: SidecarWaitingViewController) = objec
         codeAtMillis = snapshot.codeAtMillis,
         codeUntilMillis = snapshot.codeUntilMillis,
         codesUsed = snapshot.codesUsed.toInt(),
+        keyRefused = snapshot.keyRefused,
     )
 }
 

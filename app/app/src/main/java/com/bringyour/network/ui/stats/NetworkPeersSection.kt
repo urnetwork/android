@@ -3,6 +3,7 @@ package com.bringyour.network.ui.stats
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +37,29 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.ConnectLocation
 
+/** What stands in the place of the peers and their count where the network has too many devices for a live list. */
+@Composable
+internal fun NetworkPeersListOff(
+    onManageDevices: () -> Unit,
+    modifier: Modifier = Modifier,
+    horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
+) {
+    FlowRow(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = horizontalArrangement,
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(id = R.string.network_peers_list_off),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextMuted,
+        )
+        TextButton(onClick = onManageDevices) {
+            Text(stringResource(id = R.string.manage_devices))
+        }
+    }
+}
+
 /**
  * Network peers pinned at the top of the available providers list.
  * Shows the connected peers with provide enabled, updating in real time.
@@ -49,7 +74,16 @@ fun LazyListScope.networkPeersSection(
     // a peer row's context menu from whether it is the selected location and
     // its connect, as the location rows below have (LocationsList)
     peerMenu: (Boolean, () -> Unit) -> List<ContextMenuItem> = { _, _ -> listOf() },
+    // the network has too many devices for a live list: this opens Manage devices
+    onListOff: (() -> Unit)? = null,
 ) {
+    if (onListOff != null) {
+        item(key = "peers-off") {
+            NetworkPeersListOff(onListOff, Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+        }
+        return
+    }
+
     if (peers.isEmpty()) {
         return
     }

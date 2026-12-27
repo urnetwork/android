@@ -511,6 +511,7 @@ fun ConnectScreen(
                 locationRowModifier = if (showActions) Modifier else locationRowModifier,
                 selectedLocation = selectedLocation,
                 peerCount = networkPeersViewModel.connectedCount,
+                peerListOff = networkPeersViewModel.listOff,
                 providerDiscoverable = networkPeersViewModel.providerDiscoverable,
                 deviceName = networkPeersViewModel.deviceName,
                 selectedPeerName = selectedPeerName,
@@ -837,6 +838,8 @@ fun ConnectScreen(
                                     Spacer(modifier = Modifier.height(12.dp))
                                     NetworkPeersStatusLine(
                                         peerCount = networkPeersViewModel.connectedCount,
+                                        listOff = networkPeersViewModel.listOff,
+                                        onManageDevices = { navController.navigate(Route.ManageDevices) },
                                         onClick = { presentSelectProvider(true) },
                                         horizontalArrangement = Arrangement.Center,
                                     )
@@ -959,6 +962,14 @@ fun ConnectScreen(
                     lazyListState = dialogListState,
                     refreshLocations = locationsViewModel.refreshLocations,
                     networkPeers = networkPeersViewModel.connectedProvidePeers,
+                    onPeerListOff = if (networkPeersViewModel.listOff) {
+                        {
+                            setLocationPickerOpen(false)
+                            navController.navigate(Route.ManageDevices)
+                        }
+                    } else {
+                        null
+                    },
                     onConnectPeer = { peer ->
                         networkPeersViewModel.connectLocationForPeer(peer)?.let { location ->
                             connectViewModel.connect(location)

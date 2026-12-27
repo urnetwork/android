@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.team.agentHarnessName
 import com.bringyour.network.ui.account.team.agentLevelWord
 import com.bringyour.network.ui.account.team.agentPersonName
 import com.bringyour.network.ui.kit.pageName
@@ -30,6 +31,9 @@ internal data class ApprovalAgent(
     // what they have now, which an approval ends
     val replaces: Boolean = false,
     val replacesUntilMillis: Long = 0,
+    // the harness that the session is in, "" where it isn't known here, and whether that is another maker's: a copy of it is worked on
+    val harnessName: String = "",
+    val isCopied: Boolean = false,
 ) {
     /** It gives the agent work, and doesn't just look. */
     val prompts: Boolean get() = levelId == Sdk.SidecarAgentLevelPrompt
@@ -48,6 +52,8 @@ internal fun approvalAgent(agent: SidecarApprovalAgent) = ApprovalAgent(
     reason = agent.reason,
     replaces = agent.replaces,
     replacesUntilMillis = agent.replacesUntilMillis,
+    harnessName = agent.harnessName,
+    isCopied = agent.isCopied,
 )
 
 // the request's own lines that the words here say
@@ -68,14 +74,13 @@ internal fun approvalAgentWants(agent: ApprovalAgent): String? {
 /** The page's lines, with those of the request in words. No other line of it is left out. */
 @Composable
 internal fun approvalAgentFields(agent: ApprovalAgent, fields: List<ApprovalField>): List<ApprovalField> {
-    val level = agentLevelWord(agent.levelId)?.let { stringResource(it) } ?: return fields
+    val level = agentLevelWord(agent.levelId)?.takeIf { agent.isNamed }?.let { stringResource(it) } ?: return fields
     return buildList {
         if (agent.agentName.isNotEmpty()) add(ApprovalField("", agent.agentName, name = stringResource(R.string.agent_access_agent)))
         if (agent.deviceName.isNotEmpty()) add(ApprovalField("", agent.deviceName, name = stringResource(R.string.approval_field_device)))
         add(ApprovalField("", level, name = stringResource(R.string.approval_field_access)))
         if (agent.prompts) {
-            val note = stringResource(R.string.agent_access_limit_note_yours)
-            add(ApprovalField("", agent.limitText + "\n" + note, name = stringResource(R.string.agent_access_limit)))
+            add(ApprovalField("", agent.limitText + "\n" + stringResource(R.string.agent_access_limit_note_yours), name = stringResource(R.string.agent_access_limit)))
         }
         if (agent.untilMillis != 0L) add(ApprovalField("", approvalTime(agent.untilMillis), name = stringResource(R.string.approval_field_until)))
         if (agent.reason.isNotEmpty()) add(ApprovalField(Sdk.SidecarApprovalFieldReason, agent.reason, outside = true))
@@ -92,5 +97,6 @@ internal fun approvalAgentWarnings(agent: ApprovalAgent): List<ApprovalNote> =
 @Composable
 internal fun approvalAgentPromise(agent: ApprovalAgent): List<ApprovalPromise> = listOfNotNull(
     if (agent.replaces) ApprovalPromise(stringResource(R.string.agent_access_replaces_theirs, approvalTime(agent.replacesUntilMillis))) else null,
+    if (agent.isCopied) ApprovalPromise(stringResource(R.string.agent_access_copy_asked, agentHarnessName(agent.harnessName))) else null,
     if (agent.prompts) ApprovalPromise(stringResource(R.string.agent_access_cant_yours)) else null,
 )

@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.cloud
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -9,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
@@ -22,19 +25,23 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageShortName
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
@@ -46,6 +53,8 @@ internal interface CloudMachinesActions {
     fun open(key: String) = Unit
     fun close() = Unit
     fun signInHere(machine: CloudMachine) = Unit
+    fun cancelSignIn() = Unit
+    fun setConsoleLink(link: String) = Unit
     fun start(machine: CloudMachine) = Unit
     fun cancelStart() = Unit
     fun stop(machine: CloudMachine) = Unit
@@ -54,6 +63,10 @@ internal interface CloudMachinesActions {
     fun delete(machine: CloudMachine, withStore: Boolean) = Unit
     // the person says that they deleted it in the cloud's own console
     fun deleteRemoved(machine: CloudMachine, withStore: Boolean) = Unit
+    // what is left of one that costs nothing any more
+    fun finishDelete(machine: CloudMachine) = Unit
+    // off the list alone: no cloud is touched
+    fun forget(machine: CloudMachine) = Unit
     fun dismissNotice() = Unit
 }
 
@@ -78,6 +91,8 @@ internal fun CloudMachinesScreen(viewModel: CloudMachinesViewModel, openKey: Str
             override fun open(key: String) = ask { open(key) }
             override fun close() = ask { closeMachine() }
             override fun signInHere(machine: CloudMachine) = ask { signInHere(machine.key) }
+            override fun cancelSignIn() = ask { cancelSignIn() }
+            override fun setConsoleLink(link: String) = ask { setConsoleLink(link) }
             override fun start(machine: CloudMachine) = ask { startMachine(machine.key) }
             override fun cancelStart() = ask { cancelStart() }
             override fun stop(machine: CloudMachine) = ask { stopMachine(machine.key) }
@@ -85,6 +100,8 @@ internal fun CloudMachinesScreen(viewModel: CloudMachinesViewModel, openKey: Str
             override fun resize(price: CloudPrice) = ask { resize(price.version) }
             override fun delete(machine: CloudMachine, withStore: Boolean) = ask { delete(machine.key, withStore) }
             override fun deleteRemoved(machine: CloudMachine, withStore: Boolean) = ask { deleteRemoved(machine.key, withStore) }
+            override fun finishDelete(machine: CloudMachine) = ask { finishDelete(machine.key) }
+            override fun forget(machine: CloudMachine) = ask { forget(machine.key) }
             override fun dismissNotice() = ask { dismissNotice() }
         }
     }
@@ -120,7 +137,8 @@ internal fun CloudMachinesFrame(
 private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: CloudMachinesActions, links: CloudMachineLinks, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(read, host, empty = stringResource(R.string.cloud_machines_none), failed = stringResource(R.string.cloud_machines_unread))
-    val notice = ui?.notice?.takeIf { ui.openKey.isEmpty() }?.let { machineNotice(it, "") }
+    val notice = ui?.notice?.takeIf { ui.openKey.isEmpty() }?.let { machineNotice(it, "", ui.leftCloudId) }
+    val left = ui?.left?.takeIf { ui.openKey.isEmpty() }?.let { cloudLeftWords(it) }
     val new = stringResource(R.string.cloud_setup_entry)
     // they stand first, and only a delete can come of them
     val unfinished = ui?.machines.orEmpty().filter { it.isUnfinished }
@@ -132,6 +150,7 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
             }
+            left?.invoke(this)
             unfinished.forEach { machine ->
                 block("unfinished:" + machine.key) {
                     val delete = KitAction(stringResource(R.string.delete), danger = true) { deleting = machine.key }
@@ -145,11 +164,14 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
                         title = cloudKind(machine.kindId),
                         pill = tierPill(machine.tierId),
                         supporting = kitFacts(cloudName(machine.cloudId), machine.regionId, machine.accountName),
-                        end = cloudState(machine.stateId),
+                        supportingExtra = if (machine.isUnchecked) uncheckedLine(machine) else null,
+                        end = if (machine.isUnchecked) KitEnd.Status(KitDot.Caution, stringResource(R.string.cloud_unchecked_title)) else cloudState(machine.stateId),
                         selected = machine.key == ui?.openKey,
                         onClick = {
-                            when (machine.stateId) {
-                                Sdk.SidecarCloudMachineCreating, Sdk.SidecarCloudMachineFailed -> links.setup(machine.key, machine.kindId)
+                            when {
+                                machine.isUnchecked -> actions.open(machine.key)
+                                machine.stateId == Sdk.SidecarCloudMachineCreating || machine.stateId == Sdk.SidecarCloudMachineFailed ->
+                                    links.setup(machine.key, machine.kindId)
                                 else -> actions.open(machine.key)
                             }
                         },
@@ -185,13 +207,21 @@ internal fun UnfinishedEnclave(machine: CloudMachine, actions: List<KitAction>, 
     )
 }
 
+/** Which removed device wrote a machine down, that nobody has looked at since. */
 @Composable
-private fun machineNotice(notice: CloudNotice, cloudId: String): String = when (notice.id) {
+private fun uncheckedLine(machine: CloudMachine): String = stringResource(
+    if (machine.byDeviceRemoved) R.string.cloud_unchecked_removed_line else R.string.cloud_unchecked_line,
+    if (machine.byDeviceName.isBlank()) stringResource(R.string.settings_confirm_no_device) else pageShortName(machine.byDeviceName),
+)
+
+@Composable
+private fun machineNotice(notice: CloudNotice, cloudId: String, leftCloudId: String): String = when (notice.id) {
     Sdk.SidecarCloudMachineNoticeSignedIn -> stringResource(R.string.cloud_notice_signed_in)
     Sdk.SidecarCloudMachineNoticeResized -> stringResource(R.string.cloud_notice_resized)
     Sdk.SidecarCloudMachineNoticeDeleted -> stringResource(R.string.cloud_notice_deleted)
+    Sdk.SidecarCloudMachineNoticeForgotten -> stringResource(R.string.cloud_forget_done)
     Sdk.SidecarCloudMachineNoticeCheck -> stringResource(R.string.storage_act_check)
-    else -> cloudError(notice.errorId, notice.text, cloudId)
+    else -> cloudError(notice.errorId, notice.text, cloudId, leftCloudId)
 }
 
 private const val SIZE = "size"
@@ -200,11 +230,14 @@ private const val STOP = "stop"
 private const val RESIZE = "resize"
 private const val DELETE = "delete"
 private const val REMOVED = "removed"
+private const val FORGET = "forget"
 
 @Composable
 private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: CloudMachinesActions, links: CloudMachineLinks) {
     val machine = ui.machine
     val unfinished = machine?.isUnfinished == true
+    val unchecked = machine?.isUnchecked == true
+    val emptied = machine?.stateId == Sdk.SidecarCloudMachineEmptied
     var asked by rememberSaveable(ui.openKey) { mutableStateOf("") }
     val unread = stringResource(R.string.cloud_machines_unread)
     val words = pageWords(ui.machineRead, host, empty = unread, failed = unread)
@@ -218,7 +251,9 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
     }
     // the card of an unfinished enclave says itself that the sign-in is missing
     val notice = ui.notice?.takeUnless { unfinished && ui.needsSignIn && it.errorId == Sdk.SidecarCloudErrorSignIn }
-        ?.let { machineNotice(it, machine?.cloudId.orEmpty()) }
+        ?.let { machineNotice(it, machine?.cloudId.orEmpty(), ui.leftCloudId) }
+    val left = ui.left?.let { cloudLeftWords(it) }
+    val partsTitle = machine?.let { stringResource(R.string.cloud_parts_title, cloudName(it.cloudId)) }.orEmpty()
     val idle = ui.actId.isEmpty()
     val stopped = machine?.reasonText?.ifEmpty { null }?.let { stringResource(R.string.cloud_stopped_by, cloudName(machine.cloudId), pageName(it)) }
     val label = machine?.let { cloudLabel(it.kindId, it.cloudId, it.confidentialId) }
@@ -227,11 +262,11 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
         title = machine?.let { cloudKind(it.kindId) } ?: stringResource(R.string.cloud_machines_title),
         onBack = actions::close,
         overflow = listOfNotNull(
-            if (machine == null || unfinished || ui.needsSignIn) null else {
+            if (machine == null || unfinished || unchecked || emptied || ui.needsSignIn) null else {
                 KitAction(stringResource(R.string.delete), danger = true, enabled = idle) { asked = DELETE }
             },
         ),
-        foot = machineFoot(ui, actions, onDelete = { asked = DELETE }) { asked = STOP },
+        foot = machineFoot(ui, actions, onDelete = { asked = DELETE }, onForget = { asked = FORGET }) { asked = STOP },
     ) {
         KitColumn {
             if (notice != null) {
@@ -239,7 +274,14 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
             }
+            left?.invoke(this)
             if (unfinished && machine != null) block("unfinished") { UnfinishedEnclave(machine, emptyList(), ui.needsSignIn) }
+            if (unchecked && machine != null) {
+                block("unchecked") { UncheckedMachine(machine) }
+                group("state") { KitFacts(cloudFacts(machine)) }
+                return@KitColumn
+            }
+            if (ui.canPasteLink) block("console") { CloudConsoleWait(canPasteLink = true, ui.linkErrorId, actions::setConsoleLink) }
             if (ui.canDeleteRemoved && machine != null) {
                 group("removed") {
                     KitRow(
@@ -257,6 +299,12 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
             if (ui.needsSignIn && machine == null) return@KitColumn
             read(shown, words, onRetry = actions::refresh) {
                 if (machine == null) return@read
+                if (emptied) {
+                    block("emptied") { KitMessage(stringResource(R.string.cloud_emptied_line, cloudName(machine.cloudId)), inCard = true) }
+                    group("state") { KitFacts(cloudFacts(machine.copy(sizeId = "", monthlyMicros = 0))) }
+                    cloudPartsOf(machine, partsTitle)
+                    return@read
+                }
                 group("state") {
                     KitRow(
                         title = cloudName(machine.cloudId),
@@ -267,9 +315,10 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
                     KitFacts(cloudFacts(machine, kind = false))
                 }
                 label?.let { note(it, key = "label") }
+                cloudPartsOf(machine, partsTitle)
                 bills?.let { note(it, key = "bills") }
             }
-            if (machine != null && !ui.needsSignIn && ui.sizeIds.isNotEmpty()) {
+            if (machine != null && !emptied && !ui.needsSignIn && ui.sizeIds.isNotEmpty()) {
                 block("size") { MachineSize(ui, machine, actions, asked) { asked = it } }
             }
         }
@@ -287,6 +336,15 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
         )
         DELETE -> DeleteMachine(machine, onDelete = { actions.delete(machine, it) }, links) { asked = "" }
         REMOVED -> DeleteMachine(machine, onDelete = { actions.deleteRemoved(machine, it) }, links) { asked = "" }
+        FORGET -> KitConfirm(
+            title = stringResource(R.string.cloud_forget_ask),
+            body = stringResource(R.string.cloud_forget_means),
+            confirm = KitAction(stringResource(R.string.cloud_forget), danger = true) {
+                actions.forget(machine)
+                asked = ""
+            },
+            onDismiss = { asked = "" },
+        )
     }
 }
 
@@ -294,11 +352,33 @@ private fun machineFoot(
     ui: CloudMachinesUi,
     actions: CloudMachinesActions,
     onDelete: () -> Unit,
+    onForget: () -> Unit,
     onStop: () -> Unit,
 ): (@Composable ColumnScope.() -> Unit)? {
     val machine = ui.machine
     val stateId = machine?.stateId
     return when {
+        machine?.isUnchecked == true -> ({
+            KitButton(
+                KitAction(stringResource(R.string.cloud_forget), enabled = ui.actId.isEmpty() || ui.actId == Sdk.SidecarCloudMachineActForget, onClick = onForget),
+                KitWeight.Secondary,
+                fill = true,
+                busy = ui.actId == Sdk.SidecarCloudMachineActForget,
+            )
+        })
+        // the cloud's page is open in the browser, or was closed there
+        ui.actId == Sdk.SidecarCloudMachineActSignIn -> cloudSignInFoot(actions::cancelSignIn)
+        stateId == Sdk.SidecarCloudMachineEmptied && machine != null -> ({
+            if (ui.finishSignsIn) KitNote(stringResource(R.string.cloud_emptied_google_line), Modifier.padding(bottom = KitSpace.s))
+            KitButton(
+                KitAction(stringResource(R.string.cloud_finish_delete), enabled = ui.canFinishDelete || ui.actId == Sdk.SidecarCloudMachineActDelete) {
+                    actions.finishDelete(machine)
+                },
+                KitWeight.Primary,
+                fill = true,
+                busy = ui.actId == Sdk.SidecarCloudMachineActDelete,
+            )
+        })
         ui.needsSignIn -> ({
             // a machine whose first read was refused is known by its key alone
             val here = machine ?: CloudMachine(key = ui.openKey, cloudId = "", stateId = "")
@@ -306,7 +386,6 @@ private fun machineFoot(
                 KitAction(stringResource(R.string.cloud_sign_in_here), enabled = ui.canSignIn) { actions.signInHere(here) },
                 KitWeight.Primary,
                 fill = true,
-                busy = ui.actId == Sdk.SidecarCloudMachineActSignIn,
             )
         })
         machine?.isUnfinished == true -> ({
@@ -335,6 +414,19 @@ private fun machineFoot(
         })
         else -> null
     }
+}
+
+/** One that only a removed device wrote down: it may still run and cost money, and the cloud's own page of it says so. */
+@Composable
+private fun UncheckedMachine(machine: CloudMachine) {
+    val links = LocalUriHandler.current
+    KitAttention(
+        title = stringResource(R.string.cloud_unchecked_title),
+        body = uncheckedLine(machine),
+        actions = if (machine.consoleUrl.isEmpty()) emptyList() else {
+            listOf(KitAction(stringResource(R.string.cloud_unchecked_console)) { runCatching { links.openUri(machine.consoleUrl) } })
+        },
+    )
 }
 
 /** The size and the disk to change to, with the price of that, and the change itself once it differs. */
@@ -429,9 +521,10 @@ internal fun UnfinishedEnclaveCards(unfinished: List<CloudMachine>, open: (key: 
 private fun DeleteMachine(machine: CloudMachine, onDelete: (withStore: Boolean) -> Unit, links: CloudMachineLinks, onDismiss: () -> Unit) {
     // the yes to its store is said anew each time, never brought back with the page
     var withStore by remember(machine.key) { mutableStateOf(false) }
+    val means = stringResource(if (machine.holdsStore) R.string.cloud_error_holds_store else R.string.cloud_delete_means)
     KitConfirm(
         title = stringResource(R.string.cloud_delete_ask),
-        body = stringResource(if (machine.holdsStore) R.string.cloud_error_holds_store else R.string.cloud_delete_means),
+        body = if (machine.endsIndexer) means + "\n\n" + stringResource(R.string.cloud_delete_ends_indexer) else means,
         confirm = KitAction(stringResource(R.string.delete), danger = true, enabled = !machine.holdsStore || withStore) {
             onDelete(withStore)
             onDismiss()

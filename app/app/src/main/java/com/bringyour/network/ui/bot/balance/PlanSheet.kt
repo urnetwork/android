@@ -36,6 +36,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -56,6 +57,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.theme.TextFaint
@@ -73,9 +75,6 @@ import java.util.Locale
  * button is off, and the button, so a price and a refusal are always beside the
  * press that they are about.
  */
-
-/** The web page where a plan and pay as you go are set. */
-internal const val COMPUTE_WEB_PAGE = "https://ur.io/app/account/compute"
 
 /** The sheet that is open. [why] is a string resource, what stood in the way of an enclave in one tap, or 0. */
 @Composable
@@ -101,7 +100,7 @@ internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean
 }
 
 @Composable
-internal fun planSheetTitle(ui: PlansUi): String = when (if (planPaymentOnly(ui)) planPaymentSheet(ui) else ui.sheet) {
+internal fun planSheetTitle(ui: PlansUi): String = when (if (ui.paymentOnly) planPaymentSheet(ui) else ui.sheet) {
     Sdk.SidecarComputeSheetPlans -> stringResource(R.string.compute_plans_title)
     Sdk.SidecarComputeSheetUpgrade -> ui.plan(ui.chosenPlan)?.name
     Sdk.SidecarComputeSheetCredits -> stringResource(R.string.compute_add_credit)
@@ -117,11 +116,13 @@ internal fun planSheetTitle(ui: PlansUi): String = when (if (planPaymentOnly(ui)
 @Composable
 internal fun ColumnScope.PlanSheetBody(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
-        ui.storage?.let { PlanStorageCost(it) }
+        // the page that was left still takes money, and only the person can close it
+        if (ui.pageLeft) KitNote(stringResource(R.string.compute_pay_left_page))
+        if (!ui.paymentOnly) ui.storage?.let { PlanStorageCost(it) }
         val launch = ui.launch
         when {
             launch != null -> EnclaveLaunchBody(ui, launch, actions)
-            planPaymentOnly(ui) -> PlanPayment(ui, actions)
+            ui.paymentOnly -> PlanPayment(ui, actions)
             ui.plans.isEmpty() -> when {
                 ui.read.body == KitBody.Skeleton -> KitSkeleton(3)
                 planReadFails(ui) -> KitMessage(
@@ -140,27 +141,21 @@ internal fun ColumnScope.PlanSheetBody(ui: PlansUi, actions: PlanSheetActions, w
         }
         if (ui.purchase.state == Sdk.SidecarComputePurchaseDone) OtherRenewals(ui, actions::manageRenewal)
         PlanManageFailed(ui)
-        if (ui.raiseCap && ui.mayBuy && webLinks) {
+        if (ui.raiseCap && ui.mayBuy && webLinks && !ui.paymentOnly) {
             KitGroup {
-                KitRow(stringResource(R.string.compute_tier_raise), end = KitEnd.Go(), onClick = { actions.openPage(COMPUTE_WEB_PAGE) })
+                KitRow(stringResource(R.string.compute_paygo_raise), end = KitEnd.Go(), onClick = actions::raiseCap)
             }
         }
     }
 }
 
-/**
- * Whether the sheet tells of a payment alone, with nothing to choose or buy beside it: while it is looked for, when the button only
- * checks for it, and once it went through. The sdk's snapshot says so itself from the next pair on (PaymentOnly).
- */
-internal fun planPaymentOnly(ui: PlansUi): Boolean = ui.launch == null &&
-    (ui.button.act == Sdk.SidecarComputeActCheck || ui.purchase.state == Sdk.SidecarComputePurchaseDone)
-
+// a payment that is told of alone is named by what it is for, whatever sheet it was made on
 private fun planPaymentSheet(ui: PlansUi) =
     if (0 < ui.purchase.credits) Sdk.SidecarComputeSheetCredits else Sdk.SidecarComputeSheetPlans
 
 /**
- * That payment: what it is for, who can help with one that didn't go through, and paying a second time, which only the person asks
- * for. Once credit came it is the balance as it is now, never the amount: another member may have bought it.
+ * That payment: its invoice, what it is for, who can help with one that didn't go through, another choice in the place of one that
+ * waits, and paying a second time, both of which only the person asks for. Once credit came it is the balance as it is now, never the amount: another member may have bought it.
  */
 @Composable
 private fun PlanPayment(ui: PlansUi, actions: PlanSheetActions) {
@@ -169,7 +164,9 @@ private fun PlanPayment(ui: PlansUi, actions: PlanSheetActions) {
     val plan = ui.plan(purchase.plan)
     val helps = purchase.state == Sdk.SidecarComputePurchaseFailed && purchase.moneyMoved == Sdk.SidecarComputeMoneyYes
     val credits = plan == null && 0 < purchase.credits && purchase.state != Sdk.SidecarComputePurchaseDone
-    if (plan == null && !credits && purchase.balanceNanoUsd == null && !helps && !purchase.canPayAgain) return
+    ui.invoice?.let { PlanInvoiceBody(it, actions) }
+    val other = purchase.chooseAnother
+    if (plan == null && !credits && purchase.balanceNanoUsd == null && !helps && !purchase.canPayAgain && other.isEmpty()) return
     KitGroup {
         if (plan != null) {
             KitRow(
@@ -181,6 +178,16 @@ private fun PlanPayment(ui: PlansUi, actions: PlanSheetActions) {
         if (credits) KitRow(stringResource(R.string.compute_add_credit), end = KitEnd.Value(planDollars(purchase.credits, locale)))
         if (purchase.balanceNanoUsd != null) PlanBalance(purchase.balanceNanoUsd)
         if (helps) KitRow(stringResource(R.string.support), end = KitEnd.Go(), onClick = actions::openSupport)
+        if (other.isNotEmpty()) {
+            // it looks first whether the payment is in
+            val looks = other == Sdk.SidecarComputeButtonBusy
+            KitRow(
+                stringResource(if (0 < purchase.credits) R.string.compute_pay_other_credit else R.string.compute_pay_other_plan),
+                titleLines = KIT_WHOLE,
+                end = if (looks) KitEnd.Busy(stringResource(R.string.loading)) else KitEnd.Go(),
+                onClick = if (looks) null else ({ actions.chooseAnother(purchase.purchaseId) }),
+            )
+        }
         if (purchase.canPayAgain) {
             WordsRow(
                 stringResource(R.string.compute_pay_again),
@@ -213,6 +220,7 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions, read: Boolean = tr
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         PlanStatus(ui)
+        if (ui.button.act == Sdk.SidecarComputeActCheck || ui.purchase.chooseAnother.isNotEmpty()) PlanCheckFailed(ui.purchase)
         ui.launch?.let { LaunchRemedy(it, ui.action, actions) }
         val button = ui.button
         val reason = if (button.act.isEmpty() || button.ready || button.busy) 0 else planReasonWords(button.reason)
@@ -247,13 +255,16 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions, read: Boolean = tr
     }
 }
 
+/** Why the last look for the payment didn't answer. */
+@Composable
+private fun PlanCheckFailed(purchase: PlanPurchase) {
+    if (purchase.checkErrorId.isNotEmpty()) KitNote(stringResource(planErrorWords(purchase.checkErrorId, R.string.compute_pay_check_failed)))
+}
+
 /** After a payment that is not confirmed yet: nothing is left to do here, so Done leads, and looking again only reads. */
 @Composable
 private fun PlanCheck(ui: PlansUi, actions: PlanSheetActions) {
     if (ui.purchase.moneyMoved == Sdk.SidecarComputeMoneyYes) KitNote(stringResource(R.string.compute_pay_no_second_charge))
-    if (ui.purchase.checkErrorId.isNotEmpty()) {
-        KitNote(stringResource(planErrorWords(ui.purchase.checkErrorId, R.string.compute_pay_check_failed)))
-    }
     KitButton(KitAction(stringResource(R.string.done), onClick = actions::dismiss), KitWeight.Primary, fill = true)
     KitButton(
         KitAction(stringResource(R.string.compute_pay_check), enabled = ui.button.ready) { actions.next(ui.button.offerId) },
@@ -592,10 +603,13 @@ private fun PlanInForce(ui: PlansUi, manage: (String) -> Unit) {
     KitGroup {
         KitRow(
             title = stringResource(R.string.compute_tier_monthly, kitCount(now.credits)),
-            supporting = if (ui.paidEndMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.paidEndMillis, locale)),
+            supporting = planEndWords(ui.paidEndMillis, ui.paidEnding, locale),
         )
         val market = planMarketWords(ui.paidMarket)
-        if (market != 0) WordsRow(stringResource(market), onClick = manageOf(ui.paidMarket, manage))
+        if (market != 0) {
+            val device = if (ui.paidDeviceName.isEmpty()) null else stringResource(R.string.compute_monthly_device, pageName(ui.paidDeviceName))
+            WordsRow(listOfNotNull(stringResource(market), device).joinToString("\n"), onClick = manageOf(ui.paidMarket, manage))
+        }
     }
 }
 
@@ -631,6 +645,11 @@ private fun PlanStorageCost(storage: PlanStorage) {
 
 @Composable
 internal fun planLocale(): Locale = LocalConfiguration.current.locales[0]
+
+/** When the paid month is over: the plan renews then, or it is [ending]. Null while the date isn't known. */
+@Composable
+internal fun planEndWords(millis: Long, ending: Boolean, locale: Locale): String? =
+    if (millis == 0L) null else stringResource(if (ending) R.string.site_sub_ends_on else R.string.compute_tier_renews, planDate(millis, locale))
 
 internal fun planDate(millis: Long, locale: Locale): String = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(millis))
 

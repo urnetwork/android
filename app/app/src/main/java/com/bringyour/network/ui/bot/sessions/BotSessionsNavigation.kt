@@ -205,6 +205,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
     }
     botProgramsScreens(navController) { page ->
         val run = botRunViewModel(navController)
+        val plans = LocalPlanSheets.current
         BotSessionOpener(navController) { openRun ->
             page(
                 object : ProgramsRoutes {
@@ -224,6 +225,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     override fun memory() = navController.navigate(SettingsMemoryRoute)
                     override fun approvals() = navController.navigate(Route.PendingApprovals)
                     override fun moveStorage() = navController.navigate(Route.StorageMove())
+                    override fun modelRules() = navController.navigate(Route.BotModelSettings)
+                    override fun enclave() { plans?.openEnclave(false) }
                     override fun open(page: BotProgramsPage) = navController.navigate(page)
                 },
             )

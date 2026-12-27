@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.BuildConfig
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.MainApplication
 import com.bringyour.network.PendingAccountOffer
@@ -35,7 +36,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Project, ProjectFolders, Agents, Agent, Waiting, Add, Invites, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, GroupRoles, ProviderGroup, Domains, Domain, DomainMail, Audit, Webhooks }
+
+private val PROJECT_PLACES = setOf(TeamPlace.Projects, TeamPlace.Project, TeamPlace.ProjectFolders)
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -47,13 +50,20 @@ internal class TeamViewModel @Inject constructor(
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
     private val deviceManager: DeviceManager,
-    gate: SidecarAppGate,
+    private val gate: SidecarAppGate,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
     val shellOpen = gate.open
     val hostState = host.state
 
     val overview by lazy { page({ sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController) { it.read } }
+    // how the plan stands, for the row that opens its page
+    val plan by lazy {
+        page(
+            { _, api -> api.openSidecarTeamPlanViewController().also { it.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel) } },
+            ::teamPlanController,
+        ) { it.read }
+    }
     val people by lazy { page({ sidecar, api -> sidecar.openTeamPeopleViewController(api) }, ::teamPeopleController) { it.read } }
     val projects by lazy { page({ sidecar, api -> sidecar.openTeamProjectsViewController(api) }, ::teamProjectsController) { it.read } }
     val agents by lazy { page({ sidecar, api -> sidecar.openTeamAgentsViewController(api) }, ::teamAgentsController) { it.read } }
@@ -65,7 +75,11 @@ internal class TeamViewModel @Inject constructor(
 
     val rules by lazy { page({ sidecar, api -> sidecar.openTeamRulesViewController(api) }, ::teamRulesController) { it.read } }
 
+    val groupRoles by lazy { page({ sidecar, api -> sidecar.openTeamGroupRolesViewController(api) }, ::teamGroupRolesController) { it.read } }
+
     val domains by lazy { page({ sidecar, api -> sidecar.openTeamDomainsViewController(api) }, ::teamDomainsController) { it.read } }
+
+    val invites by lazy { page({ sidecar, api -> sidecar.openTeamInvitesViewController(api) }, ::teamInvitesController) { it.read } }
 
     // these can hold a made key, a client's secret, a sync token or a webhook's: nothing of them is kept over a background.
     // The ways in, the auth keys and the OAuth clients are one controller's
@@ -120,6 +134,21 @@ internal class TeamViewModel @Inject constructor(
     fun roleEditOpened() {
         val edits = places.last() == TeamPlace.OwnRole || places.last() == TeamPlace.Rights
         if (edits && roleEdit.holder != null && roleEdit.holder !== roleEditHolder) places = places.dropLast(1)
+    }
+
+    // the controller that holds the provider's group whose page is open
+    private var providerGroupHolder: KitHolder<*, *>? = null
+
+    fun openProviderGroup(key: String) {
+        groupRoles.controller?.openGroup(key) ?: return
+        providerGroupHolder = groupRoles.holder
+        open(TeamPlace.ProviderGroup)
+    }
+
+    /** Leaves the page of a provider's group that the controller which opened after a background doesn't hold. */
+    fun groupRolesOpened() {
+        val held = groupRoles.holder ?: return
+        if (places.last() == TeamPlace.ProviderGroup && held !== providerGroupHolder) places = places.dropLast(1)
     }
 
     /** The people of the group whose page is open. */
@@ -252,7 +281,21 @@ internal class TeamViewModel @Inject constructor(
 
     /** Leaves the Team's repositories, which the Team doesn't have any more. */
     fun leaveProjects() {
-        if (places.last() == TeamPlace.Projects) back()
+        while (places.last() in PROJECT_PLACES) if (!back()) return
+    }
+
+    /** The repository of the Team whose page is open, as the list had it then. */
+    var project by mutableStateOf<TeamProject?>(null)
+        private set
+
+    fun openProject(of: TeamProject) {
+        project = of
+        open(TeamPlace.Project)
+    }
+
+    /** Leaves the page of a repository that the Team is shown no more. */
+    fun projectGone() {
+        if (places.last() == TeamPlace.Project) back()
     }
 
     /** The teammate's agent that is open, by its key in the list. */
@@ -336,6 +379,9 @@ internal class TeamViewModel @Inject constructor(
             }
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
+            TeamPlace.ProviderGroup -> groupRoles.controller?.closeGroup()
+            // the next time it opens with every group
+            TeamPlace.GroupRoles -> groupRoles.controller?.setQuery("")
             // a new one without a name goes with its page, and what was chosen of the rights
             TeamPlace.OwnRole, TeamPlace.Rights -> roleEdit.controller?.leaveRole()
             TeamPlace.Group -> {

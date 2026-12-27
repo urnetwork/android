@@ -9,6 +9,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.apiPage
@@ -40,8 +41,13 @@ internal data class TeamJoinUi(
     val roleId: String,
     // every seat was taken: the person is in once one is free
     val waitingForSeat: Boolean,
+    // the person was in it before, and this phone couldn't keep the invitation
+    val wasMember: Boolean = false,
+    val notKept: Boolean = false,
     // going to the Team, null until it is asked for
     val opening: TeamSwitchUi?,
+    // what the invitation is for, null without a whole one
+    val invitation: TeamInvitationUi? = null,
 ) {
     val joined: Boolean get() = stateId == Sdk.SidecarTeamStepDone
 }
@@ -64,6 +70,9 @@ internal fun teamJoinController(controller: SidecarTeamJoinViewController) = obj
         error = teamRefusal(snapshot.errorId, snapshot.errorMessage),
         roleId = snapshot.roleId,
         waitingForSeat = snapshot.waitingForSeat,
+        wasMember = snapshot.wasMember,
+        notKept = snapshot.notKept,
+        invitation = snapshot.invitation?.let(::teamInvitation),
         opening = snapshot.opening?.let { TeamSwitchUi("", it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage)) },
     )
 }
@@ -71,9 +80,10 @@ internal fun teamJoinController(controller: SidecarTeamJoinViewController) = obj
 @HiltViewModel
 internal class TeamJoinViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
+    private val access: SidecarSdkAccess,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
-    val page = apiPage(deviceManager, { api -> api.openSidecarTeamJoinViewController() }, ::teamJoinController)
+    val page = apiPage(deviceManager, { api -> access.openTeamJoin(api) ?: api.openSidecarTeamJoinViewController() }, ::teamJoinController)
 
     /** What the person typed, pasted or opened. A secret: this page's memory has it, and no saved state. */
     var invite by mutableStateOf(TextFieldValue())

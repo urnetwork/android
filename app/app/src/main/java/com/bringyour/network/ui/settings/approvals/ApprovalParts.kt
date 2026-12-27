@@ -11,6 +11,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -169,12 +170,17 @@ private val SENTENCE_ASKS = Regex("""%\d[$]s""")
 /** A sentence in the person's language; null for one that this build has no words for, or without what they ask for. */
 @Composable
 internal fun approvalSentence(note: ApprovalNote): String? {
+    approvalCountedNoteWords[note.id]?.let { id ->
+        val count = note.values.firstOrNull { it.id == "count" } ?: return null
+        val days = note.values.firstOrNull { it.id == "days" } ?: return null
+        return pluralStringResource(id, count.number.toInt(), count.number.toInt(), days.number.toInt())
+    }
     val id = approvalNoteWords[note.id] ?: return null
     val words = stringResource(id)
     if ('%' !in words) return words
-    // the name of the line that it is about, or a device and the time when it began what may already have been done
+    // the name of the line that it is about, or a device with the time when it began what may already have been done, or its last day
     val asked = approvalFieldLabel(note.fieldId)?.let { listOf(stringResource(it)) }
-        ?: listOf("device", "time").mapNotNull { said -> note.values.firstOrNull { it.id == said }?.let { approvalValueText(it) } }
+        ?: listOf("device", "time", "day").mapNotNull { said -> note.values.firstOrNull { it.id == said }?.let { approvalValueText(it) } }
     return if (asked.size == SENTENCE_ASKS.findAll(words).distinctBy { it.value }.count()) stringResource(id, *asked.toTypedArray()) else null
 }
 
@@ -187,6 +193,10 @@ internal fun ApprovalFields(fields: List<ApprovalField>, modifier: Modifier = Mo
     }
 }
 
+// the line of the request that lets an outside assistant in
+private const val ASSISTANT_CODE = "assistant_code"
+private val codeToCompare = KitType.command.copy(fontSize = KitType.title.fontSize, lineHeight = KitType.heading.lineHeight)
+
 /** A value as it stands in its line. */
 private class ShownValue(val text: String, val code: Boolean = false)
 
@@ -195,7 +205,13 @@ private fun ApprovalFieldLine(field: ApprovalField) {
     val values = shownValues(field)
     val color = if (field.labelId == Sdk.SidecarApprovalFieldTainted && field.text == "true") KitTone.Caution.text else TextPrimary
     val label = @Composable { KitText(approvalFieldName(field), style = KitType.detail, color = TextMuted) }
-    if (field.outside || values.any { '\n' in it.text }) {
+    if (field.labelId == ASSISTANT_CODE) {
+        // the person compares it with what the assistant shows: large, and never cut
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+            label()
+            values.forEach { SelectionContainer { KitCodeText(it.text, style = codeToCompare, color = color) } }
+        }
+    } else if (field.outside || values.any { '\n' in it.text }) {
         // what someone wrote stands whole under its label, as it was written
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             label()
@@ -244,6 +260,7 @@ private fun shownValues(field: ApprovalField): List<ShownValue> {
 internal fun approvalValueText(value: ApprovalValue): String? = when (value.kindId) {
     Sdk.SidecarApprovalValueCount -> kitCount(value.number)
     Sdk.SidecarApprovalValueTime -> approvalTime(value.number)
+    Sdk.SidecarApprovalValueDay -> approvalDay(value.number)
     Sdk.SidecarApprovalValueAmount ->
         if (value.text == "USD") kitMoney(value.number, KitMoney.Exact, LocalConfiguration.current.locales[0]) else null
     Sdk.SidecarApprovalValueWord -> approvalValueWords[value.id]?.let { stringResource(it) } ?: value.text.ifEmpty { null }
@@ -257,6 +274,14 @@ internal fun approvalTime(atMillis: Long): String = DateUtils.formatDateTime(
     LocalContext.current,
     atMillis,
     DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
+)
+
+/** The day alone, for what is known no closer. */
+@Composable
+private fun approvalDay(atMillis: Long): String = DateUtils.formatDateTime(
+    LocalContext.current,
+    atMillis,
+    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_ABBREV_MONTH,
 )
 
 /** The label of a line, null for one this build doesn't know. */

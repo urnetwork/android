@@ -17,11 +17,13 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.files.BotFileHost
 import com.bringyour.network.ui.bot.files.BotFileScreenModel
 import com.bringyour.network.ui.bot.files.BotFileSdk
+import com.bringyour.network.ui.bot.files.document.elsewhereFolder
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenItem
 import com.bringyour.network.ui.bot.run.BotNamedFile
 import com.bringyour.network.ui.bot.run.BotRunCalls
 import com.bringyour.network.ui.bot.run.BotRunPages
 import com.bringyour.network.ui.bot.run.BotThreadFiles
+import com.bringyour.network.ui.bot.run.botCalendarOffers
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -57,6 +59,7 @@ class BotRunViewModel @Inject constructor(
 
     internal val pages = BotRunPages(viewModelScope, host, access) { botWorkspaceDirectory(context).apply { mkdirs() }.absolutePath }
     internal val calls = BotRunCalls(pages)
+    internal val offers = botCalendarOffers(viewModelScope, host, access)
 
     /** The agent whose session shows, "" for none. */
     internal val sessionAgent: String get() = pages.agentId
@@ -84,7 +87,7 @@ class BotRunViewModel @Inject constructor(
         val enrollment = access.memberEnrollment(sidecar) ?: return
         val bound = runCatching {
             BotFileSdk(
-                device, sidecar, fileHost,
+                device, sidecar, fileHost, elsewhereFolder(context),
                 observation = {
                     deviceManager.device === device && access.sidecar.value === sidecar && signIn.current && enrollment.observationCurrent &&
                         sidecarSurfaceRuns(host.state.value)
@@ -125,6 +128,9 @@ class BotRunViewModel @Inject constructor(
             }
         }
     }
+
+    /** `/open` with words (T46): the files that match them, in [agentId]'s folder first. */
+    internal fun findFile(words: String, agentId: String) = files.show(words, agentId, exact = false)
 
     /** Opens the file that a search in Sessions found (T9), in [agentId]'s folder. */
     internal fun openFile(path: String, agentId: String) = files.show(path, agentId, exact = true)

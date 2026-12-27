@@ -101,7 +101,7 @@ class TeamSwitchFixtureTest {
     fun aListOfProvidersThatWasCutShortSaysSo() {
         val cut = TeamSignInUi(
             content, listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
-            required = null, syncOn = null, syncUrl = "", changeReasonId = Sdk.SidecarTeamNotRole, groupsReasonId = "", form = null, sync = null,
+            required = null, syncOn = null, syncUrl = "", changeReasonId = Sdk.SidecarTeamNotRole, form = null, sync = null,
             accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null, moreProviders = true,
         )
         var ui by mutableStateOf(cut)

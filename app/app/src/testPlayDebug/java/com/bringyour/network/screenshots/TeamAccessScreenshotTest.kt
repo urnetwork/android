@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -82,6 +83,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /**
@@ -846,15 +848,26 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         TeamWaitingChangeFrame(rules().copy(waiting = listOf(change), sign = signing), change.key, host, rulesActions, onBack = {})
     }
 
-    // no role but Member is signed for an address that may be another person's
+    // the sdk says why a change can't be signed, and only one without a reason has a button
     @Test
-    fun anUnconfirmedAddressGetsNoRole() {
-        val move = open.roles.first().copy(addressId = ADDRESS_UNCONFIRMED)
-        assertTrue(open.copy(roles = listOf(move)).unconfirmed)
-        assertFalse(open.copy(roles = listOf(move.copy(beforeRoleId = Sdk.SidecarTeamRoleAdmin, afterRoleId = Sdk.SidecarTeamRoleMember))).unconfirmed)
-        assertFalse(open.unconfirmed)
-        assertTrue(toAdmin.copy(addressId = ADDRESS_UNCONFIRMED).unconfirmed)
-        assertFalse(toAdmin.copy(addressId = ADDRESS_UNCONFIRMED, toRoleId = Sdk.SidecarTeamRoleMember).unconfirmed)
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aChangeWithAReasonHasItsWordsAndNoSign() {
+        val ui = mutableStateOf(open)
+        compose.setContent {
+            Window { TeamWaitingChangeFrame(rules().copy(waiting = listOf(ui.value), sign = signing), open.key, host, rulesActions, onBack = {}) }
+        }
+        compose.onNode(hasText("Sign") and hasClickAction()).assertExists()
+        for ((reason, words) in mapOf(
+            Sdk.SidecarTeamErrorAddressUnconfirmed to R.string.team_address_unconfirmed,
+            Sdk.SidecarTeamChangeNoAnswer to R.string.connections_check,
+            Sdk.SidecarTeamChangeNotShown to R.string.team_change_not_shown,
+            Sdk.SidecarTeamChangeSigned to R.string.team_change_signed,
+        )) {
+            ui.value = open.copy(reasonId = reason)
+            compose.waitForIdle()
+            compose.onNodeWithText(RuntimeEnvironment.getApplication().getString(words)).assertExists()
+            compose.onNode(hasText("Sign") and hasClickAction()).assertDoesNotExist()
+        }
     }
 
     // a change that the page can't say whole has no Sign, though the controller would take one
@@ -868,7 +881,6 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         }
         compose.onNode(hasText("Sign") and hasClickAction()).assertExists()
         for (part in listOf(
-            rightsChange.copy(rights = emptyList()),
             rightsChange.copy(rights = listOf(TeamRightsMove(SAM, "sam@example.test", gains = listOf("later")))),
             rightsChange.copy(changeId = "later"),
         )) {
@@ -882,7 +894,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactRoleChangeOfAnAddressNobodyConfirms() =
-        drawRoleChange("team-role-change-unconfirmed-compact", toAdmin.copy(devices = listOf("Sam’s laptop"), addressId = ADDRESS_UNCONFIRMED))
+        drawRoleChange("team-role-change-unconfirmed-compact", toAdmin.copy(canConfirm = false, devices = listOf("Sam’s laptop"), addressId = ADDRESS_UNCONFIRMED))
 
     // and one that a link brings stands in the field at once
     @Test
@@ -1128,7 +1140,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
                 Sdk.SidecarTeamRoleBillingAdmin, Sdk.SidecarTeamRoleAuditor,
             ),
             fromRoleId = Sdk.SidecarTeamRoleMember, toRoleId = Sdk.SidecarTeamRoleAdmin, signaturesNeeded = 2, neededBefore = 1, neededAfter = 2,
-            replacesWaiting = true, endsInvites = false,
+            replacesWaiting = true, endsInvites = false, canConfirm = true,
         )
         val deviceChange = TeamWaitingChange(
             "c2", Sdk.SidecarTeamChangeDeviceRevoke,

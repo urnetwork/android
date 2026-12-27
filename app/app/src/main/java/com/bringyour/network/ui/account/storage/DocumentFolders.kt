@@ -14,10 +14,11 @@ private const val REFUSED = -1
 private const val DONE = 0
 
 /**
- * The folder a person picked, a document tree, as the sdk's folder of an
- * export: a dir is the tree's address and names are paths in it. A provider
- * finds a document by its id alone, so the ids of a directory are read once
- * and kept, and read again when one of them no longer answers.
+ * What a person picked, as the sdk's folder of an export. A folder is a
+ * document tree: its dir is the tree's address and names are paths in it. A
+ * provider finds a document by its id alone, so the ids of a directory are
+ * read once and kept, and read again when one of them no longer answers.
+ * Single files are a folder of their own ([filesDir]), which is only read.
  *
  * Called on the sdk's threads, one call at a time, and never throws across.
  */
@@ -42,7 +43,7 @@ internal class DocumentFolders(
 
     @Synchronized
     override fun openFile(dir: String, name: String): Int = answer(dir, REFUSED) { tree ->
-        val document = file(tree, name) ?: return@answer REFUSED
+        val document = (if (isFiles(dir)) pickedFiles(dir)[name] else file(tree, name)) ?: return@answer REFUSED
         resolver.openFileDescriptor(document, "r")?.let(handOver) ?: REFUSED
     }
 
@@ -50,6 +51,10 @@ internal class DocumentFolders(
     override fun listFiles(dir: String): StringList = answer(dir, Sdk.newStringList()) { tree ->
         directories.clear()
         val names = Sdk.newStringList()
+        if (isFiles(dir)) {
+            pickedFiles(dir).keys.forEach(names::add)
+            return@answer names
+        }
         fun list(path: String, id: String) {
             for ((name, entry) in entries(tree, path, id)) {
                 val at = if (path.isEmpty()) name else "$path/$name"
@@ -82,6 +87,10 @@ internal class DocumentFolders(
 
     @Synchronized
     override fun removeFile(dir: String, name: String): Int = answer(dir, REFUSED) { tree -> if (remove(tree, name)) DONE else REFUSED }
+
+    // two files of one name can't both be what the name says, so neither is
+    private fun pickedFiles(dir: String): Map<String, Uri> =
+        filesOf(dir).groupBy { checkNotNull(nameOf(it)) }.filterValues { it.size == 1 }.mapValues { it.value.single() }
 
     private fun <T> answer(dir: String, refused: T, call: (Uri) -> T): T = try {
         call(Uri.parse(dir))
@@ -149,3 +158,13 @@ internal class DocumentFolders(
 }
 
 private const val BYTES = "application/octet-stream"
+
+private const val FILES = "files:"
+
+/** Several picked files as one dir: their addresses, which have no space in them. */
+internal fun filesDir(files: List<Uri>): String = FILES + files.joinToString(" ")
+
+private fun isFiles(dir: String) = dir.startsWith(FILES)
+
+/** The addresses that a dir stands on: the folder, or each file. */
+internal fun filesOf(dir: String): List<Uri> = if (isFiles(dir)) dir.removePrefix(FILES).split(' ').map(Uri::parse) else listOf(Uri.parse(dir))

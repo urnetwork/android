@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.programs
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -18,6 +19,7 @@ import com.bringyour.network.ui.bot.host
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
 import com.bringyour.network.ui.settings.memory.MemoryPage
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import kotlinx.serialization.Serializable
@@ -70,6 +72,10 @@ sealed interface BotProgramsPage {
     @Serializable
     data class SkillImport(val name: String) : BotProgramsPage
 
+    // what a run waits for the person to read
+    @Serializable
+    data class Disclosure(val disclosureId: String) : BotProgramsPage
+
     @Serializable
     data object GoApps : BotProgramsPage
 
@@ -107,6 +113,7 @@ internal fun NavGraphBuilder.botProgramsScreens(
     programsPage<BotProgramsPage.Skills> { host { SkillsPage(it) } }
     programsPage<BotProgramsPage.SkillGet> { page -> host { SkillGetPage(page.link, page.copyOf, page.featured, it) } }
     programsPage<BotProgramsPage.SkillImport> { page -> host { SkillImportPage(page.name, it) } }
+    programsPage<BotProgramsPage.Disclosure> { page -> DisclosuresScreen(hiltViewModel(), onBack = { navController.popBackStack() }, opens = page.disclosureId) }
     programsPage<BotProgramsPage.GoApps> { host { GoAppsPage(it) } }
     programsPage<BotProgramsPage.GoApp> { page -> host { GoAppPage(page.key, it, onBack = it::back) } }
     programsPage<BotProgramsPage.GoAppBuild> { page -> host { GoAppBuildPage(page.key, it) } }

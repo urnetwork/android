@@ -88,6 +88,8 @@ internal fun BotAgentPage(
         onPart = { part = it },
         access = access,
         accessActions = viewModel.accessActions,
+        address = viewModel.address.shown(),
+        addressActions = viewModel.addressActions,
     )
     ui?.threadShown?.let { BotThreadSheet(ui.thread, it, now, viewModel.actions::closeThread, viewModel.actions::retry) }
 }
@@ -114,6 +116,9 @@ internal fun BotAgentFrame(
     // who of the Team may use it, null where there is no Team or this isn't known yet
     access: TeamAgentsUi? = null,
     accessActions: BotAgentAccessActions = object : BotAgentAccessActions {},
+    // its email address, null while nothing of it is known
+    address: BotAgentAddressUi? = null,
+    addressActions: BotAgentAddressActions = object : BotAgentAddressActions {},
 ) {
     val unavailable = stringResource(R.string.sidecar_state_unavailable)
     val words = KitReadWords(
@@ -145,6 +150,9 @@ internal fun BotAgentFrame(
         }
         return
     }
+    val ownAddress = address.takeIf { host == null && facts != null }
+    val addressSaid = agentAddressSaid(ownAddress)
+    var addressAsked by rememberSaveable { mutableStateOf("") }
     var asksEnd by remember { mutableStateOf(false) }
     // it ended meanwhile, or can't be ended here any more: nothing is left to confirm, also for a new agent of its name
     LaunchedEffect(ui?.end?.canEnd) { if (ui?.end?.canEnd != true) asksEnd = false }
@@ -195,6 +203,7 @@ internal fun BotAgentFrame(
                     }
                 }
             }
+            agentAddress(ownAddress, addressSaid, ended = facts?.retired == true) { addressAsked = it }
             agentAccess(shared?.page, accessWords, accessActions)
             // apart from the rest, and what came of it stands also once the agent has left the lists
             ui?.let { agentEnd(it.end) { asksEnd = true } }
@@ -202,6 +211,7 @@ internal fun BotAgentFrame(
         }
     }
     access?.end?.takeUnless { it.isOwnAccess }?.let { AgentEndQuestion(it, accessActions) }
+    ownAddress?.let { BotAgentAddressQuestion(addressAsked, it, addressActions) { addressAsked = "" } }
     if (asksEnd && ui?.end?.canEnd == true) {
         KitConfirm(
             title = stringResource(R.string.bot_agent_end_title, pageName(name)),

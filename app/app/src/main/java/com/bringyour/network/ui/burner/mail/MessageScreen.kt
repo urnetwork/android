@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
@@ -115,6 +116,9 @@ internal interface MessageActions {
     fun dropFile() = Unit
     fun undo(number: Long) = Unit
     fun dismiss(number: Long) = Unit
+
+    /** Whether the spam of the notice [number] may be reported to URnetwork. */
+    fun answerReport(number: Long, report: Boolean) = Unit
 }
 
 /** A message (B12). [neighbor] gives the one beside it in the list it was opened from, "" for none. */
@@ -130,6 +134,8 @@ internal fun MessageScreen(
     listed: Any?,
     show: (id: String) -> Unit,
     open: (BurnerRoute) -> Unit,
+    // the approval that a report of spam waits for
+    openApproval: (approvalId: String) -> Unit,
 ) {
     val page = viewModel.message
     val host by viewModel.hostState.collectAsState()
@@ -193,13 +199,17 @@ internal fun MessageScreen(
             override fun dismiss(number: Long) {
                 page.controller?.dismissNotice(number)
             }
+
+            override fun answerReport(number: Long, report: Boolean) {
+                page.controller?.answerSpamReport(number, report)
+            }
         }
     }
     val newer = remember(id, listed) { neighbor(id, false) }
     val older = remember(id, listed) { neighbor(id, true) }
     // what another message left on the page is not this one's
     val ui = page.shown()?.takeIf { it.id == id }
-    MessageFrame(id, ui, host, actions, onBack, newer, older, show, open, noticeHere = !besideList)
+    MessageFrame(id, ui, host, actions, onBack, newer, older, show, open, noticeHere = !besideList, openApproval = openApproval)
 }
 
 /** A message, drawn from state alone. */
@@ -215,6 +225,7 @@ internal fun MessageFrame(
     show: (id: String) -> Unit = {},
     open: (BurnerRoute) -> Unit = {},
     noticeHere: Boolean = true,
+    openApproval: ((approvalId: String) -> Unit)? = null,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
@@ -245,6 +256,7 @@ internal fun MessageFrame(
     // the file the person tapped, by its number: the system's dialog can outlive this screen
     var opened by rememberSaveable(id) { mutableIntStateOf(0) }
     val pictures = remember(id, actions) { MessagePictures { number -> actions.picture(id, number) } }
+    val report = message?.senderNetwork?.ifEmpty { null }?.let { reportNameAction(it, Sdk.SidecarNameReportPlaceMail) }
     val title = kitFacts(message?.categoryName?.ifEmpty { null }) ?: message?.address?.let { pageAddress(it.substringBefore('@') + "@") }
     KitScreen(
         title = title.orEmpty(),
@@ -258,10 +270,11 @@ internal fun MessageFrame(
                 block.takeIf { message.canBlockSender },
             ) + ui.menu.map { item -> KitAction(stringResource(actWord(item.act))) { act(item) } } + listOfNotNull(
                 KitAction(stringResource(R.string.burner_show_as_text), checked = ui.asText) { actions.showAsText(!ui.asText) }.takeIf { ui.canShowAsText },
+                report,
             )
         },
         foot = when {
-            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss) })
+            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport, openApproval) })
             message != null && ui.bar.isNotEmpty() -> ({ MessageBar(ui.bar, act) })
             else -> null
         },
@@ -269,8 +282,11 @@ internal fun MessageFrame(
         val missing = ui?.content?.let { missingWords(it) }
         val replies = when {
             message == null -> null
-            message.replyFrom.isNotEmpty() -> stringResource(R.string.burner_replies_from, pageAddress(message.replyFrom))
             message.replyBlocked == Sdk.SidecarMailReplyNoAddress -> stringResource(R.string.burner_no_reply)
+            // it has an address, which answers nobody now
+            message.replyBlocked == Sdk.SidecarMailReplyCategoryPaused -> stringResource(R.string.burner_reply_category_paused)
+            message.replyBlocked == Sdk.SidecarMailReplyCategoryEnded -> stringResource(R.string.burner_reply_category_ended)
+            message.replyFrom.isNotEmpty() -> stringResource(R.string.burner_replies_from, pageAddress(message.replyFrom))
             else -> null
         }
         KitColumn {
@@ -389,7 +405,13 @@ private fun MessageFrom(message: Message, onCategory: () -> Unit) {
 private fun KitColumnScope.standing(message: Message) {
     if (message.inSpam) {
         group("spam") {
-            KitRow(title = stringResource(R.string.burner_in_spam), supporting = spamWords(message.spamReason, message.spamPercent))
+            KitRow(
+                title = stringResource(R.string.burner_in_spam),
+                supporting = kitFacts(
+                    spamWords(message.spamReason, message.spamPercent, message.spamModelName),
+                    if (message.spamReported) stringResource(R.string.burner_spam_reported) else null,
+                ),
+            )
         }
     }
     if (message.inTrash) group("trash") { KitRow(title = stringResource(R.string.burner_in_trash)) }
@@ -539,6 +561,7 @@ private fun MessageBar(bar: List<MessageAct>, act: (MessageAct) -> Unit) {
 internal fun actWord(act: String): Int = when (act) {
     Sdk.SidecarMailActReply -> R.string.burner_reply
     Sdk.SidecarMailActForward -> R.string.burner_forward
+    Sdk.SidecarMailActReport -> R.string.burner_spam_report_yes
     Sdk.SidecarMailChangeArchive -> R.string.burner_archive
     Sdk.SidecarMailChangeToInbox -> R.string.burner_move_inbox
     Sdk.SidecarMailChangeTrash -> R.string.delete

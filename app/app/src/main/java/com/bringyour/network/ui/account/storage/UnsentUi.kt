@@ -43,13 +43,8 @@ internal data class UnsentRow(
     // null for one that the storage refused, and where it can't be read now
     val theirs: UnsentVersion? = null,
     val theirsOffline: Boolean = false,
-    val keepsNoOldVersions: Boolean = false,
-    // what is offered, and no more
-    val canTakeMine: Boolean = false,
-    val canTakeTheirs: Boolean = false,
-    val canTakeBoth: Boolean = false,
-    val canTakeAgain: Boolean = false,
-    val canDelete: Boolean = false,
+    // what is offered, and no more, in the page's order
+    val choices: List<UnsentChoice> = emptyList(),
     val canSave: Boolean = false,
     // an Sdk.SidecarStorageConflictTake* while it is done
     val takingId: String = "",
@@ -58,6 +53,22 @@ internal data class UnsentRow(
     val errorId: String = "",
     // the files that the last save made, where the app asked for them
     val savedPaths: List<String> = emptyList(),
+)
+
+/** What a row offers: the sdk's SidecarStorageConflictChoice. None is marked or chosen for the person. */
+@Immutable
+internal data class UnsentChoice(
+    // an Sdk.SidecarStorageConflictTake*
+    val takeId: String,
+    // the same, or an Sdk.SidecarStorageConflictLabel* where a version is a deletion
+    val labelId: String = takeId,
+    // an Sdk.SidecarStorageConflictAsks*, "" where nothing is lost and nothing is asked
+    val asksId: String = "",
+    val danger: Boolean = false,
+    val keepsNoOldVersions: Boolean = false,
+    val theirsUnseen: Boolean = false,
+    // it may be in the storage already
+    val mayBeTwice: Boolean = false,
 )
 
 /** One of a file's two versions, or all there is of what was refused. */
@@ -120,12 +131,9 @@ private fun SidecarStorageConflict.toUi() = UnsentRow(
     mine = mine.toUi(),
     theirs = theirs?.toUi(),
     theirsOffline = theirsOffline,
-    keepsNoOldVersions = keepsNoOldVersions,
-    canTakeMine = canTakeMine,
-    canTakeTheirs = canTakeTheirs,
-    canTakeBoth = canTakeBoth,
-    canTakeAgain = canTakeAgain,
-    canDelete = canDelete,
+    choices = sdkValues(choices.len(), choices::get) {
+        UnsentChoice(it.takeId, it.labelId, it.asksId, it.danger, it.keepsNoOldVersions, it.theirsUnseen, it.mayBeTwice)
+    },
     canSave = canSave,
     takingId = takingId,
     saving = saving,

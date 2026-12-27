@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import com.bringyour.network.ui.account.SESSION_SHORT_ID_LENGTH
+import com.bringyour.network.ui.bot.programs.values
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.rows
@@ -20,6 +21,8 @@ import com.bringyour.sdk.SidecarTeamRulesChange
 import com.bringyour.sdk.SidecarTeamRulesDraftState
 import com.bringyour.sdk.SidecarTeamRulesEffectList
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamRulesWarningList
+import com.bringyour.sdk.SidecarTeamAddressMoves
 
 // What a person changes in the Team's policy (the sdk's sidecar_team_rules_draft.go,
 // _editor.go, _change.go and sidecar_team_group_view_controller.go) as the pages draw it.
@@ -41,6 +44,7 @@ internal fun teamRuleEditor(editor: SidecarTeamRuleEditor) = TeamRuleEditorUi(
     approvers = teamParts(editor.approvers),
     approverCount = editor.approverCount,
     maxDurationMillis = editor.maxDurationMillis,
+    maxDurationChoices = editor.maxDurationChoices.values(),
     comment = editor.comment,
     keptKeys = editor.keptKeys.texts(),
     choiceFieldId = editor.choiceFieldId,
@@ -60,6 +64,10 @@ private fun teamRecords(records: SidecarTeamLeftOutList) = sdkValues(records.len
 
 private fun teamRuleProblem(problem: SidecarTeamRuleProblem) = TeamRuleProblem(problem.reasonId, problem.fieldId, problem.value, problem.rowKey)
 
+internal fun teamWarnings(warnings: SidecarTeamRulesWarningList) = sdkValues(warnings.len(), warnings::get) {
+    TeamWarning(it.warningId, teamSubjects(it.subjects), it.subjectCount, teamParts(it.parts))
+}
+
 internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi(
     id = change.id,
     changeId = change.changeId,
@@ -74,19 +82,30 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
     gains = teamEffects(change.gains),
     loses = teamEffects(change.loses),
     moreEffectCount = change.moreEffectCount,
-    warnings = sdkValues(change.warnings.len(), change.warnings::get) {
-        TeamWarning(it.warningId, teamSubjects(it.subjects), it.subjectCount, teamParts(it.parts))
-    },
+    warnings = teamWarnings(change.warnings),
     needsUnderstood = change.needsUnderstood,
     understood = change.understood,
     canConfirm = change.canConfirm,
     people = sdkValues(change.people.len(), change.people::get) { TeamNamedPerson(it.email, it.roleId, it.deviceCount) },
     repoCount = change.repoCount,
+    repos = teamRulesRepos(change.repos),
+    closedEnclaves = teamParts(change.closedEnclaves),
     problems = sdkValues(change.problems.len(), change.problems::get, ::teamRuleProblem),
     failed = sdkValues(change.failed.len(), change.failed::get) {
         TeamFailedCheck(it.key, it.asker?.let(::teamRulePart), it.check, it.wantsAllowed, it.unknown)
     },
     departed = change.departed.texts(),
+    addresses = change.addresses?.let(::teamAddressMoves),
+)
+
+internal fun teamAddressMoves(addresses: SidecarTeamAddressMoves) = TeamAddressMoves(
+    stateId = addresses.stateId,
+    updates = teamSubjects(addresses.updates),
+    moreUpdates = addresses.moreUpdates,
+    moves = sdkValues(addresses.moves.len(), addresses.moves::get) {
+        TeamAddressMove(teamSubject(it.device), it.address, it.range, it.roleId, it.role, it.waits)
+    },
+    moveCount = addresses.moveCount,
 )
 
 private fun teamEffects(effects: SidecarTeamRulesEffectList) = sdkValues(effects.len(), effects::get) {

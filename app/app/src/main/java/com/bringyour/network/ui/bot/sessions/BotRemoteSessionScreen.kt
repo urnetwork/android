@@ -19,18 +19,25 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.run.BotActFailed
+import com.bringyour.network.ui.bot.run.BotCalendarOffers
 import com.bringyour.network.ui.bot.run.BotConversation
+import com.bringyour.network.ui.bot.run.BotQueuedMessages
+import com.bringyour.network.ui.bot.run.BotRunActs
 import com.bringyour.network.ui.bot.run.BotRunRequest
 import com.bringyour.network.ui.bot.run.BotRunRequestActions
 import com.bringyour.network.ui.bot.run.BotRunRequestCard
@@ -41,7 +48,7 @@ import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.bot.run.BotThreadRowContent
 import com.bringyour.network.ui.bot.run.BotThreadUi
 import com.bringyour.network.ui.bot.run.BotToNewest
-import com.bringyour.network.ui.bot.run.BotWaitingToGo
+import com.bringyour.network.ui.bot.run.rememberJobLinks
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -71,7 +78,7 @@ import com.bringyour.sdk.Sdk
 internal fun BotRemoteSessionPage(viewModel: BotRemoteSessionViewModel, onBack: () -> Unit, openBalance: (() -> Unit)? = null) {
     val host by viewModel.host.collectAsStateWithLifecycle()
     val ui = viewModel.sidecar.shown()
-    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance)
+    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance, viewModel.offers)
 }
 
 /**
@@ -88,11 +95,21 @@ internal fun BotRemoteSessionScreen(
     actions: BotRemoteSessionActions,
     onBack: () -> Unit,
     openBalance: (() -> Unit)? = null,
+    calendarOffers: BotCalendarOffers? = null,
 ) {
     val holder = if (session.holder.isEmpty()) stringResource(R.string.bot_sessions_another_device) else pageName(session.holder)
     val state = rememberKitWindowState()
-    // what the thread names is on the other side, and opens nothing here
-    val links = remember(session.holder) { object : BotThreadLinks { override val device = session.holder } }
+    // what the thread names is on the other side, and opens nothing here. An event is the person's on every device
+    val links = rememberJobLinks(
+        remember(session.holder, calendarOffers) {
+            object : BotThreadLinks {
+                override val device = session.holder
+                override val offers = calendarOffers
+            }
+        },
+        ui?.acts ?: BotRunActs(),
+        if (ui?.can?.stopJob == true) actions::stopJob else null,
+    )
     val linkFailed = if (ui == null) "" else remoteLinkWords(ui.linkErrorId, holder)
     val words = if (host != null) {
         pageWords(pageReadOf(host), host, empty = "", failed = linkFailed)
@@ -266,9 +283,22 @@ private fun RemotePrompt(session: BotRemoteSessionRoute, ui: BotThreadUi, action
         if (cleared < ui.told.sentCount && draft.text == sent) draft = TextFieldValue()
         cleared = ui.told.sentCount
     }
+    // a message that came back stands over what was written since
+    val focus = remember { FocusRequester() }
+    var returned by rememberSaveable { mutableLongStateOf(0) }
+    LaunchedEffect(ui.acts.returnedCount) {
+        val came = returned < ui.acts.returnedCount
+        returned = ui.acts.returnedCount
+        if (came) {
+            val text = Sdk.sidecarReturnedDraft(ui.acts.returnedText, draft.text)
+            draft = TextFieldValue(text, TextRange(text.length))
+            if (ui.can.prompt) focus.requestFocus()
+        }
+    }
     val can = ui.can.prompt
     if (ui.follow == Sdk.SidecarThreadReconnecting) KitStaleLine(stringResource(R.string.sidecar_state_offline))
-    BotWaitingToGo(ui)
+    BotQueuedMessages(ui.queued, ui.acts, if (ui.can.takeBack) actions::takeBack else null)
+    BotActFailed(ui.acts)
     if (!can && draft.text.isEmpty() && ui.linkErrorId.isNotEmpty()) return
     if (ui.told.failed == Sdk.SidecarThreadToldSay) {
         val line = if (ui.told.failedId == Sdk.SidecarThreadTellUnsure) R.string.bot_agents_send_unsure else R.string.bot_run_send_failed
@@ -285,6 +315,7 @@ private fun RemotePrompt(session: BotRemoteSessionRoute, ui: BotThreadUi, action
         placeholder = stringResource(R.string.bot_run_reply_to, botSessionName(session.label, session.runId.ifEmpty { session.agentId })),
         canSend = canSend,
         sending = ui.told.sending,
+        modifier = Modifier.focusRequester(focus),
         enabled = can,
         onSend = {
             if (canSend) {

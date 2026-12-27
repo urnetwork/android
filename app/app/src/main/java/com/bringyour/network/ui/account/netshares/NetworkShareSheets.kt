@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -11,9 +12,11 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.ui.burner.SecretField
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.kit.KitAction
@@ -143,6 +146,7 @@ internal fun LookContent(look: NetworkShareLookUi?, code: NetworkShareCode, news
             networkIdLine(look.networkId)?.let { KitNote(it) }
             Targets(look.targets)
             KitNote(stringResource(R.string.netshare_accept_line, networkName(look.networkName)))
+            if (look.networkName.isNotBlank()) reportNameAction(look.networkName, Sdk.SidecarNameReportPlaceShare)?.let { KitButton(it, KitWeight.Text) }
             return@Column
         }
         val reading = look?.stateId == Sdk.SidecarNetworkShareLookReading
@@ -183,18 +187,23 @@ private fun ReviewQuestion(review: NetworkShareReviewUi, actions: NetworkSharesA
     val targets = remember(review.share) { review.share.targets.joinToString("\n") }
     if (review.actId != Sdk.SidecarNetworkShareActTurnOn) {
         val body = stringResource(shareActLine(review.actId))
+        val learn = serversLearn(review.serversLearnId)?.let { stringResource(it) }
+        val targetsShown = review.actId == Sdk.SidecarNetworkShareActUse
         KitConfirm(
             title = label,
             body = body,
             confirm = confirm,
             onDismiss = actions::cancelReview,
             busy = review.share.isActing,
-            request = listOf(label, body, targets).joinToString("\n"),
-            extra = if (review.actId == Sdk.SidecarNetworkShareActUse) ({ Targets(review.share.targets) }) else null,
+            request = listOfNotNull(label, body, targets, learn).joinToString("\n"),
+            extra = if (targetsShown || learn != null) ({
+                if (targetsShown) Targets(review.share.targets)
+                if (learn != null) KitNote(learn, Modifier.padding(top = KitSpace.s))
+            }) else null,
         )
         return
     }
-    val asked = rememberKitAsked(remember(review.share) { listOf(review.share.networkName, review.share.networkId, review.share.checkNumber, targets).joinToString("\n") })
+    val asked = rememberKitAsked(remember(review.share, review.serversLearnId) { listOf(review.share.networkName, review.share.networkId, review.share.checkNumber, targets, review.serversLearnId).joinToString("\n") })
     KitSheet(
         title = label,
         onDismiss = actions::cancelReview,
@@ -211,6 +220,7 @@ internal fun TurnOnContent(review: NetworkShareReviewUi, onLifetime: (String) ->
         KitNote(stringResource(R.string.netshare_turn_on_line, networkName(share.networkName)))
         networkIdLine(share.networkId)?.let { KitNote(it) }
         Targets(share.targets)
+        serversLearn(review.serversLearnId)?.let { KitNote(stringResource(it)) }
         val lifetimes = review.lifetimeIds.mapNotNull { id -> shareLifetime(id)?.let { KitOption(id, stringResource(it)) } }
         if (lifetimes.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {

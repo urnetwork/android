@@ -19,10 +19,16 @@ internal data class StorageUi(
     val where: StoragePlace? = null,
     // the plan isn't known yet, so nothing failed
     val whereNotKnown: Boolean = false,
-    // an Sdk.SidecarStorageApart*: why this phone goes on with a storage of its own beside its network's, "" where it doesn't
     // the changes made here that the storage didn't take, which wait for the person
     val unsentCount: Long = 0,
-    val apartId: String = "",
+    // an Sdk.SidecarStorageJoin*: where bringing in the files that this phone has beside its network's storage stands, "" for none
+    val joinStateId: String = "",
+    // which device holds the network's storage, an Sdk.SidecarStorageHolder* and its name
+    val joinHolderKindId: String = "",
+    val joinHolderName: String = "",
+    val canBringBack: Boolean = false,
+    val canKeepCopies: Boolean = false,
+    val copyCount: Long = 0,
     // an Sdk.SidecarStorageNotOpen*: why the storage that this phone is to hold isn't open, "" for none
     val notOpenId: String = "",
     // this phone started over and goes on in the storage of the device that where names
@@ -40,6 +46,11 @@ internal data class StorageUi(
     val canChooseIndexer: Boolean = false,
     // a person on Pro may move it to URnetwork, and what of the plan's size there it takes, 0 while none is known
     val canMoveToHosted: Boolean = false,
+    // from URnetwork to this phone, and from the device that holds it to another one
+    val canMoveHome: Boolean = false,
+    val canMoveToDevice: Boolean = false,
+    // what becomes of the files at URnetwork since the plan ended, null while there is nothing to say
+    val planEnd: StoragePlanEnd? = null,
     val hostedByteCount: Long = 0,
     val includedByteCount: Long = 0,
     val canExport: Boolean = false,
@@ -81,6 +92,8 @@ internal data class StoragePart(
     val diskFreeByteCount: Long = 0,
     // the caps to choose from, smallest first and none before them (ST4)
     val capChoices: List<Long> = emptyList(),
+    // a cache's own size can be had back, which is Sdk.SidecarStorageCapUsual
+    val hasUsualCap: Boolean = false,
 )
 
 @Immutable
@@ -119,7 +132,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
                 val choices = part.capChoices
                 StoragePart(
                     part.id, part.usedByteCount, part.capByteCount, part.diskByteCount, part.diskFreeByteCount,
-                    sdkValues(choices.len(), choices::get) { it },
+                    sdkValues(choices.len(), choices::get) { it }, part.hasUsualCap,
                 )
             },
             sync = snapshot.sync?.let { StorageSync(it.stateId, it.holderName, it.queuedCount, it.waitsId) },
@@ -131,11 +144,19 @@ internal fun storageController(controller: SidecarStorageViewController) =
             pairedCount = snapshot.pairedCount,
             whereNotKnown = snapshot.whereNotKnown,
             unsentCount = snapshot.conflictCount,
-            apartId = snapshot.apartId,
+            joinStateId = snapshot.joinStateId,
+            joinHolderKindId = snapshot.joinHolderKindId,
+            joinHolderName = snapshot.joinHolderName,
+            canBringBack = snapshot.canBringBack,
+            canKeepCopies = snapshot.canKeepCopies,
+            copyCount = snapshot.copyCount,
             notOpenId = snapshot.notOpenId,
             joinedAfterStartOver = snapshot.joinedAfterStartOver,
             canChooseIndexer = snapshot.canChooseIndexer,
             canMoveToHosted = snapshot.canMoveToHosted,
+            canMoveHome = snapshot.canMoveHome,
+            canMoveToDevice = snapshot.canMoveToDevice,
+            planEnd = storagePlanEnd(snapshot.planEnd),
             hostedByteCount = snapshot.hostedByteCount,
             includedByteCount = snapshot.includedByteCount,
             canExport = snapshot.canExport,

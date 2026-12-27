@@ -5,7 +5,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.core.content.edit
 import com.bringyour.network.DeviceManager
-import com.bringyour.network.ui.account.beta.BetaChannel
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -34,17 +33,12 @@ internal interface SidecarShell {
     /** Exact as a sign-in ends or is replaced, before [read] follows. */
     val isOpen: Boolean
 
-    /** The sign-in held now, for [setBeta]; 0 while signed out. */
-    val signInId: Long
-
     /** False once the app's network space has another Api, whose shell another one is. */
     val isCurrent: Boolean
 
     fun read(): ShellUi
 
     fun setDeveloperShell(on: Boolean)
-
-    fun setBeta(stateId: String, signInId: Long)
 
     /** Whether the app shows. Behind, nothing is asked for the tabs' moving icons, and they are still (DESIGN-ICON.md section 5). */
     fun setForeground(foreground: Boolean)
@@ -74,6 +68,7 @@ internal interface SidecarShell {
 @Singleton
 class SidecarAppGate internal constructor(
     private val developerSwitchAllowed: Boolean,
+    // the store's test build, for the plans' pages
     internal val testChannel: Boolean,
     private val store: SidecarGateStore,
     // the shell over the Api in use, null before there is one; changed is called on any thread
@@ -89,7 +84,7 @@ class SidecarAppGate internal constructor(
         testChannel = BetaChannel.testChannel,
         store = PreferencesSidecarGateStore(context),
         openShell = { changed ->
-            SdkSidecarShell.open({ deviceManager.networkSpace?.api }, BetaChannel.developerShellAllowed, BetaChannel.testChannel, changed)
+            SdkSidecarShell.open({ deviceManager.networkSpace?.api }, BetaChannel.developerShellAllowed, changed)
         },
         post = mainPoster(),
     )
@@ -160,14 +155,6 @@ class SidecarAppGate internal constructor(
     internal fun handShells(take: (SidecarShell?) -> Unit) {
         onShell = take
         take(shell)
-    }
-
-    /** The sign-in held now, to name in [setBeta]. */
-    internal val signInId: Long get() = shell?.signInId ?: 0
-
-    /** The account's place in early access, as it was read for the sign-in [signInId] named when that read began. */
-    internal fun setBeta(stateId: String, signInId: Long) {
-        shell?.setBeta(stateId, signInId)
     }
 
     /**

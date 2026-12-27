@@ -68,6 +68,8 @@ internal data class NetworkShareUi(
     val keyDeviceName: String = "",
     // 0 while that is far off
     val dueAtMillis: Long = 0,
+    // that holds this network's storage, for a share that ended while it was offline; "" where its name isn't known
+    val storageDeviceName: String = "",
     val actIds: List<String> = emptyList(),
     val isActing: Boolean = false,
 )
@@ -128,6 +130,8 @@ internal data class NetworkShareReviewUi(
     // Sdk.SidecarNetworkShareLifetime*, for turning on alone
     val lifetimeIds: List<String> = emptyList(),
     val lifetimeId: String = "",
+    // what URnetwork's servers learn by it, an Sdk.SidecarNetworkShareServersLearn*, "" for nothing new
+    val serversLearnId: String = "",
     val isReading: Boolean = false,
 )
 
@@ -178,6 +182,7 @@ private fun share(share: SidecarNetworkShare) = NetworkShareUi(
     checkNumber = share.checkNumber,
     keyDeviceName = share.keyDeviceName,
     dueAtMillis = share.dueAtMillis,
+    storageDeviceName = share.storageDeviceName,
     actIds = ids(share.actIds),
     isActing = share.isActing,
 )
@@ -224,5 +229,6 @@ private fun review(review: SidecarNetworkShareReview) = NetworkShareReviewUi(
     share = share(review.share),
     lifetimeIds = ids(review.lifetimes),
     lifetimeId = review.lifetimeId,
+    serversLearnId = review.serversLearnId,
     isReading = review.isReading,
 )

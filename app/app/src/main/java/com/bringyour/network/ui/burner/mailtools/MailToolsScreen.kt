@@ -20,7 +20,10 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.forwarding.forwardingStateWord
 import com.bringyour.network.ui.burner.senders.CleanupContacts
+import com.bringyour.network.ui.burner.spam.SpamUi
+import com.bringyour.network.ui.burner.spam.mailSpamController
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
@@ -34,6 +37,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
@@ -54,6 +58,9 @@ internal class MailToolsViewModel @Inject constructor(
         host, access, { sidecar, api -> sidecar.openMailToolsViewController(api) }, ::mailToolsController,
         isLoading = { it.read.isLoading },
     )
+
+    /** What reads new mail for spam, for the row that leads there. */
+    val spam = sidecarPage(host, access, { sidecar, api -> sidecar.openMailSpamViewController(api) }, ::mailSpamController, isLoading = { it.read.isLoading })
 }
 
 /** What the mail tools ask for. */
@@ -99,9 +106,10 @@ internal fun MailToolsScreen(
             }
         }
     }
-    // a rule was turned on or off on its page meanwhile
+    // a rule or forwarding was turned on or off on its page meanwhile
     LifecycleResumeEffect(page.holder) {
         page.controller?.countRules()
+        page.controller?.readForwarding()
         onPauseOrDispose {}
     }
     val actions = remember(viewModel, open, contactsRequest) {
@@ -127,7 +135,7 @@ internal fun MailToolsScreen(
             override fun askContacts() = contactsRequest.launch(CleanupContacts.PERMISSION)
         }
     }
-    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals, offersContacts)
+    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals, spam = viewModel.spam.shown(), offersContacts = offersContacts)
 }
 
 /** The mail tools, drawn from state alone. */
@@ -141,13 +149,14 @@ internal fun MailToolsFrame(
     onBack: () -> Unit,
     open: (BurnerRoute) -> Unit = {},
     openApprovals: () -> Unit = {},
+    spam: SpamUi? = null,
     // the phone's contacts are not read yet, and the person was not asked
     offersContacts: Boolean = false,
 ) {
     val title = stringResource(R.string.burner_mail_tools)
     val name = ui?.name.orEmpty().ifEmpty { ui?.address.orEmpty() }
     KitScreen(title = if (chosen && name.isNotEmpty()) pageAddress(name) else title, onBack = onBack) {
-        if (chosen) Tools(ui, host, actions, open, openApprovals, offersContacts) else Inboxes(ui, host, actions)
+        if (chosen) Tools(ui, host, actions, open, openApprovals, spam, offersContacts) else Inboxes(ui, host, actions)
     }
 }
 
@@ -184,6 +193,7 @@ private fun Tools(
     actions: MailToolsActions,
     open: (BurnerRoute) -> Unit,
     openApprovals: () -> Unit,
+    spam: SpamUi?,
     offersContacts: Boolean,
 ) {
     val calendarTitle = stringResource(R.string.calendar_links_title)
@@ -202,6 +212,25 @@ private fun Tools(
         when (ui?.target) {
             Sdk.SidecarMailToolsAvailable -> {
                 if (ui.canClean) senders(ui, actions, open, offersContacts)
+                if (spam != null && spam.read.shown.body == KitBody.Content) {
+                    group("spam") {
+                        KitRow(
+                            title = stringResource(R.string.burner_spam_title),
+                            supporting = if (spam.chosenName.isEmpty()) stringResource(R.string.burner_spam_model_filter) else pageName(spam.chosenName),
+                            end = KitEnd.Go(),
+                            onClick = { open(BurnerRoute.Spam) },
+                        )
+                    }
+                }
+                if (ui.canForward) {
+                    group("forwarding") {
+                        KitRow(
+                            title = stringResource(R.string.burner_forwarding),
+                            end = KitEnd.Go(forwardingStateWord(ui.forwardingId)?.let { stringResource(it) }),
+                            onClick = { open(BurnerRoute.Forwarding) },
+                        )
+                    }
+                }
                 title(calendarTitle, key = "calendars-title")
                 read(calendarRead.shown, calendarWords, onRetry = actions::refresh, key = "calendars", skeletonRows = 1, inCard = true) {
                     rows(ui.calendars, key = { "calendar:" + it.repoId }) { CalendarLine(it) }

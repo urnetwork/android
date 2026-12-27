@@ -61,10 +61,10 @@ internal class TakeoutViewModel @Inject constructor(
         calls = {
             takeout.controller?.let { controller ->
                 object : TakeoutCalls {
-                    override fun setLogins(include: Boolean) = controller.setLogins(include)
-                    override fun choosePlace(folder: String, name: String) = controller.choosePlace(folder, name)
                     override fun cannotUnlock() = controller.cannotUnlock()
-                    override fun begin(word: String) = controller.begin(word)
+                    override fun choosePlaceAndBegin(folder: String, name: String, logins: Boolean, word: String) =
+                        controller.choosePlaceAndBegin(folder, name, logins, word)
+
                     override fun goOn(folder: String, name: String, word: String) = controller.goOn(folder, name, word)
                 }
             }
@@ -76,10 +76,14 @@ internal class TakeoutViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            snapshotFlow { !start.busy && takeout.current?.let { it.actId.isEmpty() && it.stateId in noCopy } == true }
+            snapshotFlow { !start.busy && takeout.current?.let(::isDoneWithFolder) == true }
                 .collect { if (it) letGo() }
         }
     }
+
+    // no copy is on its way, waits to go on, or can begin in it
+    private fun isDoneWithFolder(ui: TakeoutUi): Boolean =
+        ui.actId.isEmpty() && (ui.stateId == Sdk.SidecarTakeoutStateDone || ui.stateId in BEGINS && ui.place != kept.getString(FOLDER, null))
 
     /** Whether the phone has a screen lock that the app can ask for. */
     fun canUnlock(): Boolean = keyguard?.isDeviceSecure == true
@@ -115,8 +119,5 @@ internal class TakeoutViewModel @Inject constructor(
         const val GRANT = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         const val FOLDER = "folder"
         const val LAST = "last"
-
-        // no copy is on its way or waits to go on
-        val noCopy = setOf(Sdk.SidecarTakeoutStateIdle, Sdk.SidecarTakeoutStateCounting, Sdk.SidecarTakeoutStateReady, Sdk.SidecarTakeoutStateDone)
     }
 }

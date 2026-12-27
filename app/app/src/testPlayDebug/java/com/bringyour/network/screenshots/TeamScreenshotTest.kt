@@ -13,6 +13,10 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.TeamInvite
+import com.bringyour.network.ui.account.team.TeamInvitesActions
+import com.bringyour.network.ui.account.team.TeamInvitesFrame
+import com.bringyour.network.ui.account.team.TeamInvitesUi
 import com.bringyour.network.ui.account.team.TeamPersonFrame
 import com.bringyour.network.ui.account.team.TeamPersonUi
 import com.bringyour.network.ui.account.team.TeamRemovalContent
@@ -28,6 +32,11 @@ import com.bringyour.network.ui.account.team.AccountTeamIdentity
 import com.bringyour.network.ui.account.team.DeviceApprovalFrame
 import com.bringyour.network.ui.account.team.TeamAddActions
 import com.bringyour.network.ui.account.team.TeamAddFrame
+import com.bringyour.network.ui.account.team.TeamAccessChoice
+import com.bringyour.network.ui.account.team.TeamAddContent
+import com.bringyour.network.ui.account.team.TeamAddFoot
+import com.bringyour.network.ui.account.team.TeamAddFormUi
+import com.bringyour.network.ui.account.team.TeamKeyFields
 import com.bringyour.network.ui.account.team.TeamAddUi
 import com.bringyour.network.ui.account.team.TeamAuditActions
 import com.bringyour.network.ui.account.team.TeamAuditDetails
@@ -72,6 +81,8 @@ import com.bringyour.network.ui.account.team.TeamSeats
 import com.bringyour.network.ui.account.team.TeamSection
 import com.bringyour.network.ui.account.team.TeamSignInActions
 import com.bringyour.network.ui.account.team.TeamSignInFrame
+import com.bringyour.network.ui.account.team.TeamSignInKeyUi
+import com.bringyour.network.ui.account.team.TeamSignInKeysUi
 import com.bringyour.network.ui.account.team.TeamSignInUi
 import com.bringyour.network.ui.account.team.TeamUi
 import com.bringyour.network.ui.account.team.TeamWaitingActions
@@ -103,6 +114,13 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.bringyour.network.ui.account.team.TeamPlanSeats
+import com.bringyour.network.ui.account.team.TeamPlanUi
+import com.bringyour.network.ui.account.team.TeamSeatChange
+import com.bringyour.network.ui.bot.balance.PlanButton
+import com.bringyour.network.ui.bot.balance.PlanPurchase
 
 /** Team's pages under the Account tab, each drawn from the state a controller gives, with made-up people. */
 class TeamScreenshotTest : ScreenshotTest() {
@@ -123,6 +141,32 @@ class TeamScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("OAuth clients").assertExists()
         compose.onNodeWithText("Billing").assertDoesNotExist()
         compose.onNodeWithText("made_up_row").assertDoesNotExist()
+    }
+
+    // a payment that failed is not first learned on the plan's own page: the row that opens it says so, once it is read
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aFailedPaymentStandsInTheRowOfThePlan() {
+        val billing = owners().copy(sections = listOf(TeamSection(Sdk.SidecarTeamSectionSettings, listOf(entry(Sdk.SidecarTeamRowBilling)))))
+        val due = TeamPlanUi(
+            read = PageRead(KitShown(KitBody.Content)), team = true, planOn = true, subscriptions = emptyList(),
+            seats = TeamPlanSeats(paid = 3, used = 3, next = 3, waitingCount = 2, neededSeats = 5, addReasonId = "", removeReasonId = "", least = 3, most = 9),
+            terms = emptyList(), notes = emptyList(), buySeats = 0, buySeatsLeast = 0, buySeatsMost = 0, button = PlanButton(),
+            purchase = PlanPurchase(), purchaseMessage = "", change = TeamSeatChange(), manageState = "", handoffs = emptyList(), paymentDue = true,
+        )
+        var plan by mutableStateOf<TeamPlanUi?>(due)
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                TeamOverviewFrame(billing, host, selected = null, overview, onBack = {}, plan = plan)
+            }
+        }
+        compose.onNodeWithText("Billing").assertExists()
+        compose.onNodeWithText("The last payment failed", substring = true).assertExists()
+        compose.onNodeWithText("Waiting for a seat: 2", substring = true).assertExists()
+        for (quiet in listOf(null, due.copy(read = PageRead(KitShown(KitBody.Failed))), due.copy(paymentDue = false))) {
+            compose.runOnIdle { plan = quiet }
+            compose.onNodeWithText("The last payment failed", substring = true).assertDoesNotExist()
+        }
     }
 
     // nor is something that waits for the person, whose id this app doesn't know, somebody's device
@@ -389,7 +433,7 @@ class TeamScreenshotTest : ScreenshotTest() {
     fun compactSuspendQuestion() = capture("team-suspend-rtl") {
         DialogOver(page = { TeamPeopleFrame(people(KitBody.Content, emptyList()), host, object : TeamPeopleActions {}, onBack = {}) }) {
             KitConfirmContent(
-                title = teamSuspendTitle(waitingRemoval),
+                title = teamSuspendTitle(waitingRemoval.email),
                 body = teamSuspendLines(),
                 confirm = KitAction(stringResource(R.string.team_suspend), danger = true) {},
                 onDismiss = {},
@@ -420,11 +464,35 @@ class TeamScreenshotTest : ScreenshotTest() {
     )
 
     private fun request(groups: List<String>) = TeamWaitingRequest(
-        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, canApprove = true, readsId = "", mismatch = false, canRefuse = false,
+        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, canApprove = true, readsId = "", mismatch = false, canRefuse = true,
         sending = false, error = null,
     )
 
     private val number = (1..12).map { it.toString().padStart(5, '0') }
+
+    // an invited person's first device: the yes lets them into the Team too
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactInvitedDevice() = capture("team-waiting-invited-compact") {
+        val invited = waiting(KIM, "sam@example.test").copy(invited = true, invitedEmail = "sam@example.test", givesRoleId = Sdk.SidecarTeamRoleMember)
+        TeamWaitingRequestFrame(request(number).copy(device = invited), object : TeamWaitingActions {}, onBack = {})
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactOpenInvites() = capture("team-invites-compact") {
+        TeamInvitesFrame(
+            TeamInvitesUi(
+                content,
+                listOf(
+                    TeamInvite("i1", "kim@example.test", Sdk.SidecarTeamRoleMember, mine = true, expireMillis = 1_800_000_000_000),
+                    TeamInvite("i2", "lee@example.test", Sdk.SidecarTeamRoleAdmin, inviterEmail = "sam@example.test", expireMillis = 1_800_000_000_000),
+                ),
+                more = true,
+            ),
+            host, object : TeamInvitesActions {}, onBack = {},
+        )
+    }
 
     // the person's own new device, as Other devices opens it
     private fun own(readsId: String) = request(number).copy(device = waiting(KIM, "", mine = true), readsId = readsId)
@@ -519,6 +587,23 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
     fun mediumWaysInLargeTextRtl() = capture("team-admin-add-medium-rtl") { TeamAddFrame(add(), host, object : TeamAddActions {}, onBack = {}) }
 
+    /** A key that lets devices in says what that means under its switch, wherever the switch is on. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aKeyThatLetsDevicesIn() = capture("team-key-lets-in-compact") {
+        val actions = object : TeamAddActions {}
+        val form = TeamAddFormUi(
+            id = 1, wayId = Sdk.SidecarTeamWayAuthKey, stateId = Sdk.SidecarTeamStepEdit, email = "", emailErrorId = "", roleId = "", roles = emptyList(),
+            expireDays = 0, expireDaysChoices = emptyList(), seatsFull = false, uses = 10, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60,
+            expireSecondsChoices = listOf(1L, 30L, 90L).map { it * 24 * 60 * 60 }, ephemeral = false,
+            key = TeamKeyFields(name = "Build servers", role = servers, roles = listOf(servers), preApproved = true),
+            scopes = emptyList(), chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = null,
+        )
+        SheetOver(page = { TeamAuthKeysFrame(add(), host, actions, onBack = {}) }) {
+            KitSheetContent(stringResource(R.string.team_auth_keys), foot = { TeamAddFoot(form, actions) }) { TeamAddContent(form, actions) }
+        }
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun compactHeightAuthKeys() = capture("team-admin-keys-compact-height") {
@@ -609,8 +694,32 @@ class TeamScreenshotTest : ScreenshotTest() {
             TeamSignInUi(
                 content,
                 listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
-                required = true, syncOn = true, syncUrl = "https://scim.example.test/v2", changeReasonId = "", groupsReasonId = "",
+                required = true, syncOn = true, syncUrl = "https://scim.example.test/v2", changeReasonId = "",
+                form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null, groupsWaitingCount = 3,
+            ),
+            host,
+            object : TeamSignInActions {},
+            onBack = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactSignInKey() = capture("team-admin-idp-key-compact") {
+        val made = ZonedDateTime.of(2026, 1, 1, 12, 0, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli()
+        TeamSignInFrame(
+            TeamSignInUi(
+                content,
+                listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
+                required = true, syncOn = null, syncUrl = "", changeReasonId = "",
                 form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null,
+                keys = TeamSignInKeysUi(
+                    shown = true, url = "https://keys.example.test/k/7f3a",
+                    keys = listOf(
+                        TeamSignInKeyUi("1", Sdk.SidecarTeamKeyUsed, made, 0, "-"),
+                        TeamSignInKeyUi("2", Sdk.SidecarTeamKeyNext, made, 0, "-", canUse = true),
+                    ),
+                ),
             ),
             host,
             object : TeamSignInActions {},
@@ -709,7 +818,7 @@ class TeamScreenshotTest : ScreenshotTest() {
             TeamDomain(
                 "example.test", Sdk.SidecarTeamDomainVerified, hour, 0,
                 listOf(TeamDomainRecord(Sdk.SidecarTeamRecordOwnership, "TXT", "_urnetwork.example.test", "ur-verify=0000")),
-                recordsUnread = false,
+                recordsUnread = false, mailWayId = Sdk.SidecarTeamMailZone, mailWayIds = listOf(Sdk.SidecarTeamMailZone, Sdk.SidecarTeamMailNames), zoneSet = true,
             ),
             TeamDomain("new.example.test", Sdk.SidecarTeamDomainMissing, 0, 0, emptyList(), recordsUnread = false),
         ),
@@ -797,6 +906,8 @@ class TeamScreenshotTest : ScreenshotTest() {
         PageRead(KitShown(body)), window(people), showSearch = false, query = "", owedMemberIds = emptyList(), person = null, removal = null,
     )
 
+    private val servers = TeamAccessChoice("tag:servers", Sdk.SidecarTeamAccessTag, name = "servers")
+
     private fun add() = TeamAddUi(
         read = content,
         ways = listOf(
@@ -809,7 +920,10 @@ class TeamScreenshotTest : ScreenshotTest() {
         keysRead = content,
         keys = listOf(
             TeamAuthKey("key-1", mine = true, uses = 1, maxUses = 5, expireMillis = 0, ephemeral = false, revokeReasonId = ""),
-            TeamAuthKey("key-2", mine = false, uses = 0, maxUses = 1, expireMillis = 0, ephemeral = true, revokeReasonId = ""),
+            TeamAuthKey(
+                "key-2", mine = false, uses = 0, maxUses = 10, expireMillis = 0, ephemeral = true, revokeReasonId = "", name = "Build servers", role = servers,
+                preApproved = true, admitsUntilMillis = hour, letInLeft = 10,
+            ),
         ),
         clientsRead = content,
         clients = emptyList(),

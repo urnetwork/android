@@ -156,7 +156,7 @@ internal interface ConnectedAppsActions {
 }
 
 @Composable
-internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -> Unit) {
+internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -> Unit, openApplications: () -> Unit) {
     val page = viewModel.page
     val ui = page.shown()
     val actions = remember(page) {
@@ -209,14 +209,20 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
     KitPanes(
         detail = if (site == null) null else ({ ConnectedSiteFrame(site, busy = ui.change != null, actions) }),
         onCloseDetail = actions::closeSite,
-        list = { ConnectedAppsFrame(ui, viewModel.hostState.now(), actions, onBack) },
+        list = { ConnectedAppsFrame(ui, viewModel.hostState.now(), actions, onBack, openApplications) },
     )
     ui?.change?.let { ConnectedAppsConfirm(it, actions) }
 }
 
 /** A5 in its frame: each site, those that may charge the data balance first. */
 @Composable
-internal fun ConnectedAppsFrame(ui: ConnectedAppsUi?, host: SidecarHostState, actions: ConnectedAppsActions, onBack: () -> Unit) {
+internal fun ConnectedAppsFrame(
+    ui: ConnectedAppsUi?,
+    host: SidecarHostState,
+    actions: ConnectedAppsActions,
+    onBack: () -> Unit,
+    openApplications: () -> Unit = {},
+) {
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
         read = read,
@@ -245,6 +251,15 @@ internal fun ConnectedAppsFrame(ui: ConnectedAppsUi?, host: SidecarHostState, ac
             onFollowing = actions::atStart,
             groupTitle = { groups[it].orEmpty() },
             head = {
+                // it needs no Sidecar, so it is there whatever this page can read
+                group("applications") {
+                    KitRow(
+                        title = stringResource(R.string.applications_title),
+                        supporting = stringResource(R.string.applications_line),
+                        end = KitEnd.Go(),
+                        onClick = openApplications,
+                    )
+                }
                 if (ui?.showSearch == true) {
                     block("search") {
                         KitSearch(

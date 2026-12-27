@@ -211,6 +211,9 @@ internal interface ComposeActions {
     /** Has the person choose files with the system's own dialog. */
     fun attach() = Unit
     fun removeFile(id: String) = Unit
+
+    /** Reads the files of the message that is sent on once more. */
+    fun copyFilesAgain() = Unit
     fun checkAgain() = Unit
     fun setSendWhenApproved(on: Boolean) = Unit
     fun send() = Unit
@@ -320,6 +323,10 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
     override fun attach() = pick()
 
     override fun removeFile(id: String) = viewModel.removeFile(id)
+
+    override fun copyFilesAgain() {
+        controller?.copyFilesAgain()
+    }
 
     override fun checkAgain() {
         controller?.checkAgain()
@@ -492,7 +499,6 @@ private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, picks: ComposePicks,
                 ComposeFields(ui, texts, picks, actions)
             }
             Column(Modifier.padding(top = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                if (ui.leavesFiles) KitNote(stringResource(R.string.burner_files_stay))
                 KitNote(stringResource(keepsDraft(ui.kept)))
             }
         }
@@ -515,7 +521,8 @@ private fun ComposeOther(ui: ComposeUi?, host: SidecarHostState, actions: Compos
         Sdk.SidecarMailComposeStateGone -> gone
         Sdk.SidecarMailComposeStateNoAddress -> stringResource(R.string.burner_no_from)
         // from any other address an answer would say who the person is
-        Sdk.SidecarMailComposeStateFromCategory -> stringResource(R.string.burner_reply_from_category)
+        Sdk.SidecarMailComposeStateCategoryPaused -> stringResource(R.string.burner_reply_category_paused)
+        Sdk.SidecarMailComposeStateCategoryEnded -> stringResource(R.string.burner_reply_category_ended)
         else -> null
     }
     KitColumn {

@@ -92,7 +92,9 @@ internal data class ModelTuningUi(
     val pausesAway: Boolean = false,
     val result: TuningResultUi? = null,
     val canForget: Boolean = false,
-    val canOpenStart: Boolean = false,
+    // the page's one act at its foot, and a quieter one before it, Sdk.SidecarTuningAct* values or ""
+    val firstActId: String = "",
+    val secondActId: String = "",
     val start: TuningStartUi? = null,
     // the model that is tuned now, where that is another one
     val busyName: String = "",
@@ -226,7 +228,8 @@ internal fun modelTuningUi(snapshot: SidecarModelTuningSnapshot) = ModelTuningUi
     pausesAway = snapshot.pausesAway,
     result = snapshot.result?.let(::resultUi),
     canForget = snapshot.canForget,
-    canOpenStart = snapshot.canOpenStart,
+    firstActId = snapshot.firstActId,
+    secondActId = snapshot.secondActId,
     start = snapshot.start?.let(::startUi),
     busyName = snapshot.busyName,
     send = snapshot.send?.let(::sendUi),

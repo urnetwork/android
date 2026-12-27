@@ -32,7 +32,6 @@ import com.bringyour.network.ui.burner.LiveCode
 import com.bringyour.network.ui.burner.MailCount
 import com.bringyour.network.ui.burner.MailReceiver
 import com.bringyour.network.ui.burner.MailTask
-import com.bringyour.network.ui.burner.NetworkMailRules
 import com.bringyour.network.ui.burner.category.CategoryActions
 import com.bringyour.network.ui.burner.category.CategoryAddress
 import com.bringyour.network.ui.burner.category.CategoryFrame
@@ -154,6 +153,10 @@ import com.bringyour.sdk.Sdk
 import org.junit.After
 import org.junit.Test
 import org.robolectric.annotation.Config
+import com.bringyour.network.ui.burner.forwarding.ForwardingActions
+import com.bringyour.network.ui.burner.forwarding.ForwardingFrame
+import com.bringyour.network.ui.burner.forwarding.ForwardingSource
+import com.bringyour.network.ui.burner.forwarding.ForwardingUi
 
 private const val RIGHT_TO_LEFT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 private const val LARGEST_FONT_SCALE = 2.0f
@@ -209,21 +212,11 @@ class BurnerScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun addressWaits() = window("burner-home-address-waits-compact") { FirstRun(Sdk.SidecarAddressResultWaiting) }
 
-    // the network is older than mail's rules: an Owner turns addresses on, and it says what that stops
+    // the network's own policy leaves mail out: there is nothing to press
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun mailRulesTurnOn() = window("burner-home-rules-turn-on-compact") {
-        MailRules(NetworkMailRules(Sdk.SidecarMailRulesTurnOn, canTurnOn = true, pausesDevices = true, errorId = Sdk.SidecarMailRulesErrorFailed))
+    fun policyLeavesMailOut() = window("burner-home-policy-compact") {
+        Home(BurnerHomeUi(read = shown, body = Sdk.SidecarBurnerHomeOff, policyLeavesMailOut = true), outbox = null, records = RecordsNeed(0, canTurnOn = true))
     }
-
-    @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun mailRulesAskAdmin() = window("burner-home-rules-ask-admin-compact") { MailRules(NetworkMailRules(Sdk.SidecarMailRulesAskAdmin)) }
-
-    @Composable
-    private fun MailRules(rules: NetworkMailRules) = Home(
-        BurnerHomeUi(read = shown, body = Sdk.SidecarBurnerHomeOff, mailRules = rules),
-        outbox = null,
-        records = RecordsNeed(0, canTurnOn = true),
-    )
 
     @Composable
     private fun FirstRun(result: String = Sdk.SidecarAddressResultNone) {
@@ -586,10 +579,16 @@ class BurnerScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = RIGHT_TO_LEFT)
     fun composeFilesRightToLeft() = window("burner-compose-files-rtl-compact") { Compose(withFiles) }
 
-    /** On a device that reads its mail through another, which alone sends files. */
+    /** A message that is sent on, one of whose files couldn't be copied. */
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun composeFilesElsewhere() = window("burner-compose-files-elsewhere-compact") {
-        Compose(draft.copy(kept = true, filesOnReceiver = true, receiver = "sam-laptop"))
+    fun composeFilesNotCopied() = window("burner-compose-files-not-copied-compact") {
+        Compose(withFiles.copy(files = listOf(ComposeFile("1", "lease.pdf", "PDF", 482_000), ComposeFile("2", "plan.pdf", missing = true)), canCopyFilesAgain = true))
+    }
+
+    /** An answer from a category: its address stands, and there is no other to choose. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeFromCategory() = window("burner-compose-from-category-compact") {
+        Compose(draft.copy(from = "quiet-otter-71@example.com", froms = listOf("quiet-otter-71@example.com"), fromCategory = true))
     }
 
     private val withFiles get() = draft.copy(
@@ -706,12 +705,44 @@ class BurnerScreenshotTest : ScreenshotTest() {
         MailToolsFrame(
             MailToolsUi(
                 read = shown, target = Sdk.SidecarMailToolsAvailable, address = "sam@net.example", canClean = true, cleanupRead = shown, cleanupCount = 12,
-                eventsModeId = Sdk.SidecarAutoApprovalAsk,
+                eventsModeId = Sdk.SidecarAutoApprovalAsk, canForward = true, forwardingId = Sdk.SidecarMailForwardingOff,
                 calendarRead = shown, calendars = listOf(LinkedCalendar("a", "Work", "work", "calendar.example", writable = true, isDefault = true)),
             ),
             chosen = true, SidecarHostState.Online, object : MailToolsActions {}, onBack = {},
         )
     }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun forwarding() = window("burner-forwarding-compact") { Forwarding(forwardingOn) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun forwardingLargeFont() = window("burner-forwarding-large-font-compact") { Forwarding(forwardingOn) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun forwardingRightToLeft() = window("burner-forwarding-rtl-compact") { Forwarding(forwardingOn) }
+
+    /** The code of the address waits, and the first one typed was wrong. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun forwardingCode() = window("burner-forwarding-code-compact") {
+        Forwarding(
+            forwardingOn.copy(
+                stateId = Sdk.SidecarMailForwardingOff, codeTo = "lee@post.example", triesLeft = 4, canConfirm = true, canSendCode = true, canSave = false, canTurnOff = false,
+                task = MailTask(Sdk.SidecarMailTaskRefused, Sdk.SidecarMailErrorForwardCode), taskKind = Sdk.SidecarMailForwardingTaskConfirm,
+            ),
+        )
+    }
+
+    private val forwardingOn = ForwardingUi(
+        read = shown, stateId = Sdk.SidecarMailForwardingOn, to = "lee@post.example", address = "lee@post.example", todayCount = 12, limitCount = 200, leftCount = 3,
+        sources = listOf(
+            ForwardingSource("address:sam@net.example", "", "sam@net.example", on = true),
+            ForwardingSource("category:shop", "Shopping", "shop-7@net.example", on = false),
+        ),
+        canSave = true, canTurnOff = true,
+    )
+
+    @Composable
+    private fun Forwarding(ui: ForwardingUi) = ForwardingFrame(ui, SidecarHostState.Online, object : ForwardingActions {}, onBack = {})
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun cleanup() = window("burner-cleanup-compact") { Cleanup() }

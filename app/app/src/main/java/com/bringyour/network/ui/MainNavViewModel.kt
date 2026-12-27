@@ -154,8 +154,12 @@ sealed class Route {
     // Calendars, with this one set up again: a removed device could still open it
     @Serializable data class CalendarSetAgain(val key: String) : Route()
     @Serializable object ConnectedServices : Route()
+    // the same with what an agent asks for chosen, or at the connection that it wants more of
+    @Serializable data class ServiceAsked(val serviceId: String, val featureIds: String, val connection: String = "") : Route()
     @Serializable object AutomaticApprovals : Route()
     @Serializable object LastingApprovals : Route()
+
+    @Serializable object Assistants : Route()
     @Serializable object PendingApprovals : Route()
     // what a removed device may have set, until the person says that it is theirs
     @Serializable object SettingsToConfirm : Route()
@@ -164,6 +168,8 @@ sealed class Route {
     @Serializable data class WaitingApproval(val approvalId: String) : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
+    // what a closed phone tells its person
+    @Serializable object NoticeSettings : Route()
     @Serializable object OtherDevices : Route()
     // the same at the removal that answers an alarm, from the approvals: the alarm, and the device it names
     @Serializable data class AlarmedDevice(val alarmId: String, val deviceKey: String) : Route()
@@ -237,6 +243,14 @@ sealed class Route {
     // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
+    // The network's name (N1 to N4), from Profile, a notice and X's answer to a claim, which it takes itself
+    @Serializable object NetworkName : Route()
+    @Serializable data class NameCase(val caseId: String) : Route()
+    @Serializable object NameRights : Route()
+    // Report this name (N6): the name that was shown, "" to type it, and where (Sdk.SidecarNameReportPlace*)
+    @Serializable data class NameReport(val name: String, val placeId: String) : Route()
+    // the logins in the person's own Sidecar that use an address at a host under a name that goes
+    @Serializable data class NameAddresses(val host: String) : Route()
     // Joining a Team with an invitation (TM2), from Team or from the invitation's link. It carries nothing: the invitation is a secret
     @Serializable object TeamJoin : Route()
     // Asking to be let into the Team as its newcomer's first device (TM2), from Team, S8 or by itself after joining. It carries nothing either
@@ -247,17 +261,22 @@ sealed class Route {
     // what is shared with other networks, from Bridge. targetKey: the row of Bridge to share, "" for the list
     @Serializable data class NetworkShares(val targetKey: String = "") : Route()
     @Serializable object ConnectedApps : Route()
+    // the applications that the person let use their account, from Connected apps
+    @Serializable object Applications : Route()
     @Serializable object Plans : Route()
     // T4 opens T61 without carrying an account, machine, offer, code or URL.
-    @Serializable object GooglePlans : Route()
     @Serializable object Storage : Route()
     // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
     @Serializable object StoragePairing : Route()
+    // The files of this phone come into its network's storage, an export comes back into it, and who keeps a copy of it
+    @Serializable object StorageJoin : Route()
+    @Serializable object StorageBringBack : Route()
+    @Serializable object StorageCopies : Route()
     @Serializable object OldVersions : Route()
     @Serializable object UnsentChanges : Route()
     @Serializable object Takeout : Route()
-    // [planId]: the plan, an Sdk.SidecarStorageMovePlan*, that it was opened to move the storage to
-    @Serializable data class StorageMove(val planId: String = "") : Route()
+    // [wanted]: what it was opened for, the plan, an Sdk.SidecarStorageMovePlan*, to move the storage to, MOVE_HOME or MOVE_TO_DEVICE
+    @Serializable data class StorageMove(val wanted: String = "") : Route()
     // The first run of Burner, Bot and Storage on the account's first device, from every page that waits for it
     @Serializable object SetUp : Route()
     // A device that waits to be let into its network: the number to compare, and the person's recovery code
@@ -276,12 +295,6 @@ sealed class Route {
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)
     @Serializable object RateUrnetwork : Route()
-    // the Burner and Bot beta's, in the Play testing build alone
-    // (ui/account/beta): Account › Beta, and the Burner and Bot tabs'
-    // explainer while the account is offered the beta and not in it
-    @Serializable object Beta : Route()
-    @Serializable object BetaBurner : Route()
-    @Serializable object BetaBot : Route()
 }
 
 // Set on the upgrade destination's saved state when a start connect blocked by
@@ -447,24 +460,5 @@ enum class TopLevelScaffoldRoutes(
         route = Route.SupportConversation,
         tabId = "support",
         screenId = "support_conversation",
-    ),
-    // early access's Burner and Bot: the same icons and names, the explainer in place of the tab's screens
-    BETA_BURNER(
-        R.drawable.main_nav_burner,
-        R.drawable.main_nav_burner,
-        R.string.tab_burner,
-        "acceptance.nav.beta_burner",
-        route = Route.BetaBurner,
-        tabId = "burner",
-        screenId = "burner_explainer",
-    ),
-    BETA_BOT(
-        R.drawable.main_nav_bot,
-        R.drawable.main_nav_bot,
-        R.string.tab_bot,
-        "acceptance.nav.beta_bot",
-        route = Route.BetaBot,
-        tabId = "bot",
-        screenId = "bot_explainer",
     ),
 }

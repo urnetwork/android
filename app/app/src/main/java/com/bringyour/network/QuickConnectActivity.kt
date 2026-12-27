@@ -49,7 +49,8 @@ class QuickConnectActivity : Activity() {
 
         /**
          * Open the app on a screen (a widget tap, a reminder's tap): extra
-         * [EXTRA_ROUTE] names it, and a connection reminder adds its own
+         * [EXTRA_ROUTE] names it, for a notice of what waits in the sdk's own
+         * words (SidecarNotices), and a connection reminder adds its own
          * (ReengageReminderNotification.opened).
          */
         const val ACTION_OPEN = "com.bringyour.network.action.OPEN"
@@ -80,12 +81,6 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_PROGRAM = "program:"
         /** The week's notice of open work, tapped: Left open (LeftOpenNotifications). */
         const val ROUTE_LEFT_OPEN = "left_open"
-        /** An approval that waits, tapped: that one, open to read (SidecarNotices). Its id follows. */
-        const val ROUTE_APPROVAL = "approval:"
-        /** New mail, tapped: the message (SidecarNotices). Its id follows. */
-        const val ROUTE_MAIL = "mail:"
-        /** An answer to the person's own request, tapped: the team's repositories (SidecarNotices). Its id follows. */
-        const val ROUTE_ANSWER = "answer:"
         /** A support reply's notification, tapped: the Support tab's conversation (SupportReplyNotification). */
         const val ROUTE_SUPPORT = "support"
         /** A hotspot proxy devices link, a join notification's tap: Settings > Hotspot proxy (HotspotProxyLinks). */

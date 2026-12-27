@@ -2,9 +2,11 @@ package com.bringyour.network.ui.bot.sessions
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.bot.run.SdkBotThreadController
 import com.bringyour.network.ui.bot.run.BotThreadUi
+import com.bringyour.network.ui.bot.run.botCalendarOffers
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -43,6 +45,8 @@ internal interface BotRemoteSessionActions {
     // [how] is an Sdk.SidecarThreadSay* value
     fun say(how: String, text: String) = Unit
     fun stop() = Unit
+    fun stopJob(jobId: String) = Unit
+    fun takeBack(messageId: String) = Unit
     fun choose(requestId: String, option: String) = Unit
     fun confirm(requestId: String, confirmed: Boolean) = Unit
     fun dismiss(requestId: String) = Unit
@@ -65,6 +69,8 @@ class BotRemoteSessionViewModel @Inject constructor(host: SidecarHost, access: S
         open = { sidecar, api -> sidecar.openHarnessThreadViewController(api, route.harnessId, route.agentId, route.runId) },
     )
 
+    internal val offers = botCalendarOffers(viewModelScope, host, access)
+
     internal val actions: BotRemoteSessionActions = object : BotRemoteSessionActions {
         private val controller get() = sidecar.controller
 
@@ -75,6 +81,8 @@ class BotRemoteSessionViewModel @Inject constructor(host: SidecarHost, access: S
         override fun goToNewest() = controller?.goToNewest() ?: Unit
         override fun say(how: String, text: String) = controller?.say(how, text) ?: Unit
         override fun stop() = controller?.stopTurn() ?: Unit
+        override fun stopJob(jobId: String) = controller?.stopJob(jobId) ?: Unit
+        override fun takeBack(messageId: String) = controller?.takeBack(messageId) ?: Unit
         override fun choose(requestId: String, option: String) = answer(requestId, "value", option)
         override fun confirm(requestId: String, confirmed: Boolean) = answer(requestId, "confirmed", confirmed)
         override fun dismiss(requestId: String) = answer(requestId, "cancelled", true)

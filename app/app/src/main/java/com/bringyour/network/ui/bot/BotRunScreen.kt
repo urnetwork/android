@@ -82,6 +82,7 @@ internal fun BotRunScreen(
         object : BotThreadLinks {
             override val files = answerFiles
             override val calendars = destinations.calendars
+            override val offers = viewModel.offers
             override fun link(url: String) = context.openWeb(url)
             override fun output(rowKey: String) = viewModel.calls.readOutput(rowKey, 0)
             override fun leftOpen(itemKey: String) = destinations.leftOpenItem(session?.runId.orEmpty(), session?.agentId.orEmpty(), itemKey)
@@ -103,7 +104,9 @@ internal fun BotRunScreen(
                 if (ready) FirstSuggestion(burner = false, used = session != null) { destinations.routes.models?.invoke() }
                 plan?.invoke(low)
             },
-            onOpen = { destinations.open(it) },
+            onOpen = {
+                if (it.id == Sdk.SidecarBotOpenFile) viewModel.findFile(it.text, session?.agentId.orEmpty()) else destinations.open(it)
+            },
             onFirstPass = { viewModel.tellFirstPass() },
             aside = if (toConfirm == null && secrets == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {

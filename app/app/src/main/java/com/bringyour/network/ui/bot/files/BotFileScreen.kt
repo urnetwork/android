@@ -23,6 +23,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -34,6 +44,12 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.account.filelinks.FileLinkSheets
 import com.bringyour.network.ui.account.filelinks.FileLinksViewModel
 import com.bringyour.network.ui.account.filelinks.FileToShare
+import com.bringyour.network.ui.bot.files.document.DocumentActions
+import com.bringyour.network.ui.bot.files.document.DocumentLines
+import com.bringyour.network.ui.bot.files.document.DocumentModel
+import com.bringyour.network.ui.bot.files.document.DocumentReads
+import com.bringyour.network.ui.bot.files.document.DocumentState
+import com.bringyour.network.ui.bot.files.document.DocumentView
 import com.bringyour.network.ui.bot.programs.DiffText
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.kit.KitAction
@@ -111,10 +127,12 @@ internal fun BotFileScreen(
     val shown by model.shown.collectAsStateWithLifecycle()
     if (shown.ui.closed) return
     val actions = remember(model, host) { BotFileModelActions(model, host::toAnApp) }
+    val document = remember(model) { DocumentModel(model) }
     host.Pickers()
     BotFileFrame(
         shown, actions, onHidden = { model.act { checkpoint() } }, onBuild, onMail,
         onLink = { file -> links.sheets.share(FileToShare(file.path.substringAfterLast('/')) { host.copyToShare(model) }) },
+        document, document,
     )
     FileLinkSheets(links)
 }
@@ -128,6 +146,8 @@ internal fun BotFileFrame(
     onBuild: ((path: String) -> Unit)? = null,
     onMail: ((messageId: String) -> Unit)? = null,
     onLink: ((BotFile) -> Unit)? = null,
+    documentActions: DocumentActions = NoDocument,
+    reads: DocumentReads = NoDocument,
 ) {
     val ui = shown.ui
     val file = ui.file
@@ -135,51 +155,69 @@ internal fun BotFileFrame(
     when {
         file == null -> FilesFrame(ui, actions, onMail)
         conflict != null -> ConflictFrame(ui, file, conflict, actions)
-        shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden, onBuild, onLink)
+        shown.text != null || !ui.showsText -> EditorFrame(shown, ui, file, actions, documentActions, reads, onHidden, onBuild, onLink)
     }
 }
 
-/** T44: the text, with one quiet line for where it stands. */
+private object NoDocument : DocumentActions, DocumentReads
+
+/** T44: the text, or the document, with one quiet line for where it stands. */
 @Composable
 private fun EditorFrame(
+    shown: BotFileShown,
     ui: BotFileUi,
     file: BotFile,
-    text: BotFileText,
     actions: BotFileActions,
+    documentActions: DocumentActions,
+    reads: DocumentReads,
     onHidden: () -> Unit,
     onBuild: ((path: String) -> Unit)?,
     onLink: ((BotFile) -> Unit)?,
 ) {
+    val document = ui.document
+    val text = shown.text
     val typing = remember(file.path) { BotFileTyping(actions::edit) }
-    remember(typing, text) { typing.take(text) }
+    remember(typing, text) { text?.let(typing::take) }
+    val state = remember(file.path, documentActions) { DocumentState(documentActions) }
     var finding by rememberSaveable(file.path) { mutableStateOf(false) }
     // a string resource, what the person is asked before it is done
     var asking by remember(file.path) { mutableStateOf<Int?>(null) }
-    val back = {
+    // what was typed comes first, whatever is done with the file
+    val after = { act: () -> Unit ->
         typing.flush()
-        actions.back(false)
+        state.after(act)
     }
-    BackHandler { if (finding) finding = false else back() }
+    val back = { after { actions.back(false) } }
+    val save = { after { actions.save("") } }
+    val move = { forward: Boolean -> after { actions.history(forward) } }
+    val find = {
+        finding = !finding
+        if (!finding) actions.find("", false)
+    }
+    BackHandler { if (!state.stepBack()) { if (finding) find() else back() } }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(lifecycle, typing) {
+    LaunchedEffect(lifecycle, typing, state) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             try {
                 awaitCancellation()
             } finally {
                 // the app is left: what was typed is kept as a draft
                 typing.flush()
+                state.flush()
                 onHidden()
             }
         }
     }
+    val savesAs = document?.picture?.savesAs.orEmpty()
     KitScreen(
         title = untrusted(file.path.substringAfterLast('/')),
         onBack = back,
-        action = if (file.readOnly.isNotEmpty()) null else {
-            KitAction(stringResource(if (ui.waiter.isEmpty()) R.string.save else R.string.bot_file_save_now), enabled = ui.canSave) {
-                typing.flush()
-                actions.save("")
-            }
+        action = if (file.readOnly.isNotEmpty() || savesAs.isNotEmpty()) null else {
+            KitAction(stringResource(if (ui.waiter.isEmpty()) R.string.save else R.string.bot_file_save_now), enabled = ui.canSave, onClick = save)
+        },
+        // a name needs more room than the bar has
+        primary = if (file.readOnly.isNotEmpty() || savesAs.isEmpty()) null else {
+            KitAction(stringResource(R.string.file_doc_save_as, untrusted(savesAs)), enabled = ui.canSave, onClick = save)
         },
         overflow = listOfNotNull(
             // what is saved is what is built
@@ -195,17 +233,44 @@ private fun EditorFrame(
             // a link is for this network alone, and its sheet asks
             if (ui.canExport && onLink != null) KitAction(stringResource(R.string.filelink_make)) { onLink(file) } else null,
             if (ui.canExport) KitAction(stringResource(R.string.bot_file_export)) { asking = R.string.bot_file_export } else null,
+            // a file that nothing here draws has it as its button
+            if (document != null && document.canOpenElsewhere && document.elsewhereId != Sdk.FileElsewhereOut && document.showsId != Sdk.FileDocumentShowsFacts) {
+                KitAction(stringResource(R.string.file_doc_elsewhere)) { after(documentActions::openElsewhere) }
+            } else {
+                null
+            },
             if (ui.canDiscard) KitAction(stringResource(R.string.burner_discard), danger = true) { asking = R.string.burner_discard } else null,
         ),
     ) {
-        Column(Modifier.fillMaxSize().padding(horizontal = KitSpace.edge), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-            // what was not done says that the changes are kept too
-            KitNote(fileProblem(ui) ?: fileStands(ui, file))
-            BotFileField(typing, ui, Modifier.weight(1f))
-            if (finding) FindRow(ui, actions)
-            EditorTools(ui, typing, actions, finding) {
-                finding = !finding
-                if (!finding) actions.find("", false)
+        // what was not done says that the changes are kept too
+        val stands = fileProblem(ui) ?: fileStands(ui, file)
+        val lines = @Composable {
+            if (document == null) {
+                KitNote(stands)
+            } else {
+                DocumentLines(document, stands, shown.refusal, documentActions) { source -> after { documentActions.showSource(source) } }
+            }
+        }
+        val history = @Composable { HistoryTools(ui, move) }
+        val search = @Composable { FindTool(finding, find) }
+        val keys = { event: KeyEvent -> document != null && fileKey(event, ui, save, move) { if (!finding) finding = true } }
+        if (document != null && !ui.showsText) {
+            DocumentView(
+                document, file, shown.acts, shown.refusal, state, reads, documentActions, ui.editable, keys,
+                if (finding) { { FindRow(ui, actions) } } else null, lines, history, search,
+            )
+        } else {
+            Column(
+                Modifier.fillMaxSize().onPreviewKeyEvent(keys).padding(horizontal = KitSpace.edge),
+                verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+            ) {
+                lines()
+                BotFileField(typing, ui, Modifier.weight(1f))
+                if (finding) FindRow(ui, actions)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                    history()
+                    search()
+                }
             }
         }
     }
@@ -273,24 +338,35 @@ private fun fileProblem(ui: BotFileUi): String? = when (ui.failedId) {
     else -> stringResource(R.string.load_failed)
 }
 
-/** Over the keyboard, under the thumb: undo, redo and find. */
+/** Over the keyboard, under the thumb. */
 @Composable
-private fun EditorTools(ui: BotFileUi, typing: BotFileTyping, actions: BotFileActions, finding: Boolean, onFind: () -> Unit) {
-    val move = { forward: Boolean ->
-        typing.flush()
-        actions.history(forward)
+private fun HistoryTools(ui: BotFileUi, onMove: (forward: Boolean) -> Unit) {
+    IconButton(onClick = { onMove(false) }, enabled = ui.canUndo) {
+        Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.burner_undo), tint = if (ui.canUndo) TextPrimary else TextMuted)
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { move(false) }, enabled = ui.canUndo) {
-            Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.burner_undo), tint = if (ui.canUndo) TextPrimary else TextMuted)
-        }
-        IconButton(onClick = { move(true) }, enabled = ui.canRedo) {
-            Icon(Icons.AutoMirrored.Filled.Redo, stringResource(R.string.bot_file_redo), tint = if (ui.canRedo) TextPrimary else TextMuted)
-        }
-        IconButton(onClick = onFind) {
-            Icon(Icons.Filled.Search, stringResource(if (finding) R.string.done else R.string.bot_sessions_search_action), tint = TextPrimary)
-        }
+    IconButton(onClick = { onMove(true) }, enabled = ui.canRedo) {
+        Icon(Icons.AutoMirrored.Filled.Redo, stringResource(R.string.bot_file_redo), tint = if (ui.canRedo) TextPrimary else TextMuted)
     }
+}
+
+@Composable
+private fun FindTool(finding: Boolean, onFind: () -> Unit) {
+    IconButton(onClick = onFind) {
+        Icon(Icons.Filled.Search, stringResource(if (finding) R.string.done else R.string.bot_sessions_search_action), tint = TextPrimary)
+    }
+}
+
+/** Ctrl or Cmd with S, Z, Shift and Z, and F, in every document. */
+private fun fileKey(event: KeyEvent, ui: BotFileUi, onSave: () -> Unit, onMove: (forward: Boolean) -> Unit, onFind: () -> Unit): Boolean {
+    if (event.type != KeyEventType.KeyDown || !(event.isCtrlPressed || event.isMetaPressed) || event.isAltPressed) return false
+    when {
+        event.key == Key.S && !event.isShiftPressed -> if (ui.canSave) onSave()
+        // what is typed and not told yet is taken back as well, so the sdk says whether there is anything
+        event.key == Key.Z -> onMove(event.isShiftPressed)
+        event.key == Key.F && !event.isShiftPressed -> onFind()
+        else -> return false
+    }
+    return true
 }
 
 @Composable
@@ -320,25 +396,33 @@ private fun ConflictFrame(ui: BotFileUi, file: BotFile, conflict: BotFileConflic
     val theirs = stringResource(R.string.bot_file_theirs)
     val changed = changedBy(conflict.change)
     val sides = "− $yours   + $theirs"
+    val problem = fileProblem(ui)
     BackHandler { actions.back(false) }
     KitScreen(
         title = stringResource(R.string.bot_file_conflict),
         onBack = { actions.back(false) },
-        foot = {
-            fileProblem(ui)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
-            KitButton(
-                KitAction(stringResource(R.string.bot_file_resolve), enabled = !ui.busy) { actions.save("resolve") },
-                KitWeight.Primary,
-                fill = true,
-                busy = ui.busy,
-            )
+        foot = if (problem == null && !conflict.canResolve) null else {
+            {
+                problem?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
+                if (conflict.canResolve) {
+                    KitButton(
+                        KitAction(stringResource(R.string.bot_file_resolve), enabled = !ui.busy) { actions.save("resolve") },
+                        KitWeight.Primary,
+                        fill = true,
+                        busy = ui.busy,
+                    )
+                }
+            }
         },
     ) {
         KitColumn {
             group("file") { KitRow(title = untrusted(file.path.substringAfterLast('/')), supporting = changed) }
-            note(sides, key = "sides")
-            block("changes") {
-                if (conflict.changes.isEmpty()) KitNote(stringResource(R.string.bot_file_unseen)) else DiffText(conflict.changes, added = theirs, removed = yours)
+            // two pictures or two workbooks have no lines to stand beside each other
+            if (conflict.canResolve || conflict.changes.isNotEmpty()) {
+                note(sides, key = "sides")
+                block("changes") {
+                    if (conflict.changes.isEmpty()) KitNote(stringResource(R.string.bot_file_unseen)) else DiffText(conflict.changes, added = theirs, removed = yours)
+                }
             }
             group("choices") {
                 ChoiceRow(R.string.bot_file_copy, R.string.bot_file_copy_line, ui.busy) { actions.save("copy") }

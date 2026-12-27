@@ -1,16 +1,22 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.storage.StorageMoveSamples
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.shell.ShellBar
 import com.bringyour.network.ui.shell.ShellBarLine
@@ -18,13 +24,18 @@ import com.bringyour.network.ui.shell.ShellUpdateLine
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.support.SupportActions
 import com.bringyour.network.ui.support.SupportAgents
+import com.bringyour.network.ui.support.SupportAttachContent
 import com.bringyour.network.ui.support.SupportAttachments
 import com.bringyour.network.ui.support.SupportBundle
+import com.bringyour.network.ui.support.SupportDeviceLogs
+import com.bringyour.network.ui.support.SupportDeviceLogsContent
+import com.bringyour.network.ui.support.SupportDeviceLogsFoot
 import com.bringyour.network.ui.support.SupportErasure
 import com.bringyour.network.ui.support.SupportFile
 import com.bringyour.network.ui.support.SupportFormFrame
 import com.bringyour.network.ui.support.SupportFormUi
 import com.bringyour.network.ui.support.SupportFrame
+import com.bringyour.network.ui.support.SupportPicking
 import com.bringyour.network.ui.support.SupportRow
 import com.bringyour.network.ui.support.SupportStatusCount
 import com.bringyour.network.ui.support.SupportUi
@@ -63,6 +74,11 @@ class SupportScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun migrationBarExpanded() = drawBar("shell-expanded")
+
+    /** The last days before the files of a plan that ended are deleted. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun planEndBar() = drawBar("shell-plan-end-compact", bar = bar.copy(kindId = "plan_end", actionId = "open", screenId = "storage", lines = StorageMoveSamples.barLines))
 
     /** Over it, and over every tab, that the network needs a newer version (decision 1264). */
     @Test
@@ -120,7 +136,41 @@ class SupportScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun attach() = draw("support-attach-compact", conversation.copy(attachOpen = true, fileMaxCount = 3))
+    fun attach() = draw("support-attach-compact", conversation.copy(
+        attachOpen = true, fileMaxCount = 3, deviceLogs = SupportDeviceLogs(Sdk.SidecarSupportDeviceLogsOff, canAdd = true),
+    ))
+
+    /** The logs of this phone, added: their size, a way to see them again, and the switch that takes them away. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun deviceLogsAdded() = drawAttach("support-device-logs-added-compact", added)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun deviceLogsFailedLargeText() = drawAttach(
+        "support-device-logs-failed-large", conversation.copy(deviceLogs = SupportDeviceLogs(Sdk.SidecarSupportDeviceLogsFailed, canAdd = true)),
+    )
+
+    /** The whole text before anything is added. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun deviceLogs() = drawLogs("support-device-logs-compact", shownLogs)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun deviceLogsExpanded() = drawLogs("support-device-logs-expanded", shownLogs)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun deviceLogsLowWindow() = drawLogs("support-device-logs-low", shownLogs)
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
+    fun deviceLogsRightToLeft() = drawLogs("support-device-logs-rtl", shownLogs)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun deviceLogsWithoutRoomLargeText() = drawLogs("support-device-logs-full-large", shownLogs.copy(canAdd = false))
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -182,7 +232,34 @@ class SupportScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private fun drawBar(name: String, updateRequired: Boolean = false) {
+    private val shownLogs = SupportDeviceLogs(Sdk.SidecarSupportDeviceLogsShown, partCount = 12, byteCount = 9_600, canAdd = true)
+
+    private val logActions = object : SupportActions {
+        override fun deviceLogsPart(index: Int) =
+            (0 until 10).joinToString("") { "I 2026-12-27T09:%02d:%02dZ transport: attempt %d ended after 1.2s\n".format(index, it, index * 10 + it) }
+    }
+
+    private fun drawAttach(name: String, ui: SupportUi) = drawSheet(name) {
+        KitSheetContent(stringResource(R.string.support_attach_title)) { SupportAttachContent(ui, SupportPicking(), logActions, onChoose = {}) }
+    }
+
+    private fun drawLogs(name: String, logs: SupportDeviceLogs) = drawSheet(name) {
+        val reading = rememberKitAsked(name)
+        KitSheetContent(stringResource(R.string.support_device_logs_title), { SupportDeviceLogsFoot(logs, reading.read, logActions) }, reading) {
+            SupportDeviceLogsContent(logs, logActions)
+        }
+    }
+
+    private fun drawSheet(name: String, sheet: @Composable ColumnScope.() -> Unit) {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) {
+                SheetOver(page = { Support(conversation, "") }, sheet = sheet)
+            }
+        }
+        compose.captureWindow(name)
+    }
+
+    private fun drawBar(name: String, updateRequired: Boolean = false, bar: ShellBar = this.bar) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) {
                 Column {
@@ -197,7 +274,7 @@ class SupportScreenshotTest : ScreenshotTest() {
 
     private val bar = ShellBar(
         kindId = "waiting", repoCount = 3, byteCount = 1_200_000_000, movedByteCount = 0, holderName = "sam-phone",
-        destinationName = "nas", skippedRepoNames = emptyList(), endsAtMillis = 0, actionId = "move", screenId = "storage_move",
+        destinationName = "nas", skippedRepoNames = emptyList(), daysLeft = 0, actionId = "move", screenId = "storage_move",
     )
 
     @Composable
@@ -248,5 +325,12 @@ class SupportScreenshotTest : ScreenshotTest() {
         notice = notice,
         agents = SupportAgents(known = true, mayWrite = true),
         fileMaxCount = 3,
+    )
+
+    private val added = conversation.copy(
+        selection = SupportAttachments(
+            listOf(SupportFile("2", "device-logs.txt", byteCount = 9_600, deviceLogs = true)), filesChecked = true, checkedCount = 1,
+        ),
+        deviceLogs = SupportDeviceLogs(Sdk.SidecarSupportDeviceLogsAdded, byteCount = 9_600, canAdd = true),
     )
 }

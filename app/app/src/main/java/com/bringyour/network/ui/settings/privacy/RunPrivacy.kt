@@ -94,7 +94,7 @@ internal fun RunPrivacy(
     val decide: (PrivacyEntry, Boolean, Boolean) -> Unit = { entry, keep, all ->
         if (displayed != null) model.decide(displayed, entry.index, keep, all)
     }
-    val says = ui != null && (ui.entries.any { it.canKeep } || ui.unreached || ui.copies.isNotEmpty())
+    val says = ui != null && (ui.entries.any { it.canKeep } || ui.saysRedacted)
     RunSelection(if (displayed == null) null else ({ bytes -> model.preview(displayed, bytes) })) {
         content(if (ui == null || !says) null else ({ RunPrivacyCard(ui, run, runName, decide, openPrivacy) }))
     }
@@ -158,10 +158,13 @@ internal fun List<PriorCopy>.words(): List<String> = map { copy ->
     ).joinToString("\n")
 }
 
-/** What a redaction just made does not reach (T39): what left the history before it, and who was sent the value. */
+/** What a redaction just made does not reach (T39): what left the history before it, the exports that hold it, and who was sent the value. */
 @Composable
-internal fun redactedWords(ui: PrivacyUi): List<String> =
-    listOfNotNull(if (ui.unreached) stringResource(R.string.private_unreached) else null) + ui.copies.words()
+internal fun redactedWords(ui: PrivacyUi): List<String> = listOfNotNull(
+    if (ui.neverLeft) stringResource(R.string.private_never_left) else null,
+    if (ui.unreached) stringResource(R.string.private_unreached) else null,
+    if (0 < ui.exportCount) pluralStringResource(R.plurals.private_exports_hold, ui.exportCount, ui.exportCount) else null,
+) + ui.copies.words()
 
 /** What a redaction of the selected text would reach (T39). */
 @Immutable
@@ -179,6 +182,8 @@ internal data class PrivacyPreview(
     val copies: List<PriorCopy> = emptyList(),
     // what redacting it leaves as it is, an Sdk.SidecarPrivacyNote*
     val noteId: String = "",
+    // nothing on record says that it left the person's devices in the clear, or could have
+    val neverLeft: Boolean = false,
 )
 
 private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
@@ -186,6 +191,7 @@ private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
     val sent = caveats
     return PrivacyPreview(
         placeCount, runCount, exportCount, complete,
+        noteCount = memoryCount, threadCount = threadCount, otherCount = otherCount,
         repositories = if (names == null) emptyList() else sdkValues(names.len(), names::get) { it },
         copies = if (sent == null) emptyList() else {
             sdkValues(sent.len(), sent::get) { copy ->
@@ -193,6 +199,7 @@ private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
             }
         },
         noteId = noteId,
+        neverLeft = neverLeft,
     )
 }
 
@@ -210,6 +217,7 @@ internal fun PrivacyPreviewDialog(ui: PrivacyUi, preview: PrivacyPreview, onDeci
         // a count that is not whole is never said as one that is
         if (preview.complete) null else stringResource(R.string.private_incomplete),
     ) + preview.repositories.map { stringResource(R.string.private_repository, it) } + preview.copies.words() + listOfNotNull(
+        if (preview.neverLeft) stringResource(R.string.private_never_left) else null,
         if (ui.deviceOnly) stringResource(R.string.private_local) else null,
         stringResource(R.string.private_copies),
         privacyNote(preview.noteId),

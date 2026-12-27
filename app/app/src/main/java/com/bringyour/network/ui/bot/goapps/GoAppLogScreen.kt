@@ -28,7 +28,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.pageReadOf
-import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.kit.pageTime
 
 /** What the log's page asks its controller for. */
 internal interface GoAppLogActions {
@@ -62,16 +62,18 @@ internal fun GoAppLogNone(log: GoAppLogUi?, deviceName: String) {
         KitBody.Skeleton -> KitSkeleton(3, lines = 1)
         KitBody.Empty, KitBody.Content -> KitNote(stringResource(R.string.go_app_log_empty))
         KitBody.Failed -> KitNote(stringResource(R.string.go_app_log_failed))
-        else -> KitNote(goAppLogUnavailable(log, deviceName))
+        else -> KitNote(goAppLogUnavailable(deviceName))
     }
 }
 
 @Composable
-private fun goAppLogUnavailable(log: GoAppLogUi?, deviceName: String): String = when {
-    log?.read?.errorId == Sdk.SidecarViewNotBuilt -> stringResource(R.string.not_available_yet)
-    deviceName.isEmpty() -> stringResource(R.string.go_app_log_failed)
-    else -> stringResource(R.string.go_app_log_elsewhere, untrusted(deviceName))
-}
+private fun goAppLogUnavailable(deviceName: String): String =
+    if (deviceName.isEmpty()) stringResource(R.string.go_app_log_failed) else stringResource(R.string.go_app_log_elsewhere, untrusted(deviceName))
+
+/** Over the lines of a device that is off, which left them behind; null for a log that goes on. */
+@Composable
+internal fun goAppLogAsOf(log: GoAppLogUi?, deviceName: String): String? =
+    if (log == null || log.asOfMillis == 0L || log.rows.rows.isEmpty()) null else stringResource(R.string.go_app_log_as_of, untrusted(deviceName), pageTime(log.asOfMillis))
 
 /** The whole log, the newest line last: it follows that line while the person is at it, and stays where they read otherwise. */
 @Composable
@@ -79,7 +81,8 @@ internal fun GoAppLogFrame(ui: GoAppLogUi?, deviceName: String, host: SidecarHos
     val read = ui?.read ?: pageReadOf(host)
     val failed = stringResource(R.string.go_app_log_failed)
     val empty = if (ui == null || ui.search.isEmpty()) stringResource(R.string.go_app_log_empty) else stringResource(R.string.go_app_log_none_found, ui.search)
-    val words = goAppReadWords(read, host, empty = empty, failed = failed, unavailable = goAppLogUnavailable(ui, deviceName))
+    val words = goAppReadWords(read, host, empty = empty, failed = failed, unavailable = goAppLogUnavailable(deviceName))
+    val asOf = goAppLogAsOf(ui, deviceName)
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
     KitSearchAgain(ui?.search?.takeIf { ui.canSearch }, { typed.text }, actions::search)
     KitScreen(title = stringResource(R.string.go_app_log), onBack = onBack) {
@@ -94,7 +97,7 @@ internal fun GoAppLogFrame(ui: GoAppLogUi?, deviceName: String, host: SidecarHos
                 if (ui?.canSearch == true) block("search") {
                     KitSearch(typed, { typed = it; actions.search(it.text) }, stringResource(R.string.go_app_log_search))
                 }
-                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 8, skeletonLines = 1) {}
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 8, skeletonLines = 1) { asOf?.let { note(it, key = "as-of") } }
             },
         ) { line -> SelectionContainer { LogLine(line) } }
     }

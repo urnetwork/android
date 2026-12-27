@@ -104,11 +104,6 @@ import com.bringyour.network.ui.account.ProviderIdentitiesScreen
 import com.bringyour.network.ui.account.SessionsScreen
 import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.UpgradeEntry
-import com.bringyour.network.ui.account.beta.BetaArea
-import com.bringyour.network.ui.account.beta.BetaCardUi
-import com.bringyour.network.ui.account.beta.BetaExplainerScreen
-import com.bringyour.network.ui.account.beta.BetaScreen
-import com.bringyour.network.ui.account.beta.BetaViewModel
 import com.bringyour.network.ui.account.bridge.BridgeScreen
 import com.bringyour.network.ui.account.netshares.NetworkSharesScreen
 import com.bringyour.network.ui.account.cloud.CloudEntry
@@ -116,12 +111,23 @@ import com.bringyour.network.ui.account.cloud.CloudLinks
 import com.bringyour.network.ui.account.cloud.CloudMachineLinks
 import com.bringyour.network.ui.account.cloud.CloudMachinesScreen
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
+import com.bringyour.network.ui.account.connected.ApplicationsScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.lostkeys.LostKeysScreen
 import com.bringyour.network.ui.account.lostkeys.TakeBackScreen
 import com.bringyour.network.ui.account.page
 import com.bringyour.network.ui.account.keys.openProviderKey
 import com.bringyour.network.ui.account.keys.providerKeyToOpen
+import com.bringyour.network.ui.account.name.LocalReportName
+import com.bringyour.network.ui.account.name.NameAddressesScreen
+import com.bringyour.network.ui.account.name.NameCaseScreen
+import com.bringyour.network.ui.account.name.NameNoticeViewModel
+import com.bringyour.network.ui.account.name.NamePageScreen
+import com.bringyour.network.ui.account.name.NamePageViewModel
+import com.bringyour.network.ui.account.name.NamePageWays
+import com.bringyour.network.ui.account.name.NameReportScreen
+import com.bringyour.network.ui.account.name.NameReturns
+import com.bringyour.network.ui.account.name.NameRightsScreen
 import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.setup.RestoreScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
@@ -132,6 +138,10 @@ import com.bringyour.network.ui.account.signout.SignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.account.storage.OldVersionsScreen
+import com.bringyour.network.ui.account.storage.StorageBringBackScreen
+import com.bringyour.network.ui.account.storage.StorageCopiesScreen
+import com.bringyour.network.ui.account.storage.StorageJoinFirstSheet
+import com.bringyour.network.ui.account.storage.StorageJoinScreen
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
@@ -163,6 +173,8 @@ import com.bringyour.network.ui.components.ComputeBarUi
 import com.bringyour.network.ui.components.LocalComputeBar
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.git.GitPages
+import com.bringyour.network.ui.bot.folders.GivenFoldersRoute
+import com.bringyour.network.ui.bot.folders.GivenFoldersScreen
 import com.bringyour.network.ui.bot.git.GitRoute
 import com.bringyour.network.ui.bot.git.GitScreen
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
@@ -176,10 +188,10 @@ import com.bringyour.network.ui.bot.models.ModelSettingsScreen
 import com.bringyour.network.ui.bot.models.PickerRoutes
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
-import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
@@ -250,9 +262,11 @@ import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.limits.LocalSellsBiggerPlan
+import com.bringyour.network.ui.profile.NetworkNameSheet
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
 import com.bringyour.network.ui.referrals.ReferralsScreen
@@ -273,8 +287,10 @@ import com.bringyour.network.ui.settings.calendars.CalendarsScreen
 import com.bringyour.network.ui.settings.connections.ConnectionsScreen
 import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
+import com.bringyour.network.ui.settings.assistants.AssistantsScreen
 import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.network.ui.settings.notifications.NoticeSettingsScreen
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
 import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmPlace
@@ -346,6 +362,8 @@ import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.account.storage.MOVE_HOME
+import com.bringyour.network.ui.account.storage.MOVE_TO_DEVICE
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -467,9 +485,6 @@ private fun MainNavHostContent(
     // open, else the four the app always had
     val shell by mainNavViewModel.shell.collectAsState()
     val sidecarShell = shell.open
-    // the Play testing build's early access while the gate is closed: Burner
-    // and Bot in the bar with the explainer (ui/account/beta)
-    val betaPreview = shell.titled && !shell.open
     // this device's wrong clock, as its Sidecar measures it
     val deviceClock by mainNavViewModel.deviceClock.collectAsState()
 
@@ -765,6 +780,18 @@ private fun MainNavHostContent(
         }
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.TeamJoin) {
+            launchSingleTop = true
+        }
+    }
+
+    // X's answer to a claim of the network's name: its page takes it, once
+    val nameReturn by NameReturns.waiting.collectAsState()
+    LaunchedEffect(nameReturn) {
+        if (nameReturn == null || navController.currentDestination?.hasRoute<Route.NetworkName>() == true) {
+            return@LaunchedEffect
+        }
+        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+        navController.navigate(Route.NetworkName) {
             launchSingleTop = true
         }
     }
@@ -1320,7 +1347,8 @@ private fun MainNavHostContent(
         // what a sheet leads to is behind the introduction, which it ends
         val leading: (() -> Unit) -> Unit = { lead -> if (displayIntroFunnel) mainNavViewModel.setDisplayIntroFunnel(false) else lead() }
         // a sheet's question before the account's own sign-in signs out too
-        CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) { PlanSheetHost(
+        val reportName: (String, String) -> Unit = remember(navController) { { name, placeId -> navController.navigate(Route.NameReport(name, placeId)) } }
+        CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalReportName provides reportName) { PlanSheetHost(
             enabled = sidecarShell,
             balance = subscriptionBalanceViewModel,
             openCloud = { indexer ->
@@ -1328,6 +1356,7 @@ private fun MainNavHostContent(
                 leading { navController.navigate(Route.CloudSetup(entry.name)) }
             },
             openSupport = { leading { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) } },
+            openPaygoPage = { leading { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } } },
             signIn = { added, left ->
                 GuestConversionSheet(
                     settingsViewModel = settingsViewModel,
@@ -1553,8 +1582,8 @@ private fun MainNavHostContent(
                                 // the Top 200 tile's "See the Protocol leaderboard"
                                 openProtocolLeaderboard = {
                                     mainNavViewModel.requestProtocolTab()
-                                    if (sidecarShell || betaPreview) {
-                                        // in the shell and the beta preview, Account › Leaderboard (A2)
+                                    if (sidecarShell) {
+                                        // in the shell, Account › Leaderboard (A2)
                                         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
                                         navController.navigate(Route.AccountLeaderboard) {
                                             launchSingleTop = true
@@ -1567,8 +1596,7 @@ private fun MainNavHostContent(
                                 consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
                                 shell = shell,
                                 openFeedbackSurvey = openFeedbackSurvey,
-                                // Account › Beta's Send feedback: the existing
-                                // support channel, the conversation in the shell
+                                // the support channel: the conversation in the shell
                                 openSupport = {
                                     if (sidecarShell) {
                                         selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)
@@ -1914,7 +1942,7 @@ fun MainNavContent(
     shell: ShellUi = ShellUi.CLOSED,
     // the feedback survey, which reaches support while its conversation is not open
     openFeedbackSurvey: () -> Unit = {},
-    // the support channel, for Account › Beta's Send feedback
+    // the support channel, which a Team's plan leads to
     openSupport: () -> Unit = {},
     // a Team's page on which this device asks to be let in (TM2)
     openTeamAsk: () -> Unit = {},
@@ -1924,13 +1952,8 @@ fun MainNavContent(
     // the shell's Compute balance row's amount (T7); it reads nothing until
     // the row shows, which it does only in the shell
     computeBalanceViewModel: ComputeBalanceViewModel = hiltViewModel<ComputeBalanceViewModel>(),
-    // the Burner and Bot beta's card (ui/account/beta): Account's Beta row
-    // shows while it is not hidden, in the Play testing build alone
-    betaViewModel: BetaViewModel = hiltViewModel<BetaViewModel>(),
 ) {
     val sidecarShell = shell.open
-    val betaPreview = shell.titled && !shell.open
-    val betaCardUi by betaViewModel.card.collectAsState()
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
         accountViewModel.setGuestNetwork(isGuestNetwork)
@@ -1976,8 +1999,10 @@ fun MainNavContent(
     // a resize keeps its scroll and an open redeem sheet
     val accountScrollState = rememberScrollState()
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
-    // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
-    val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
+    // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell alone
+    val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell) hiltViewModel() else null
+    // somebody's claim on the network's name stands above the first row (N4)
+    val nameNotices: NameNoticeViewModel = hiltViewModel()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1999,15 +2024,14 @@ fun MainNavContent(
             setPresentingRedeemTransferBalanceSheet = { accountRedeemSheetOpen = it },
             sidecarRows = if (accountRowsViewModel != null) {
                 AccountSidecarRowsState(
-                    rows = { accountRowsViewModel.shown(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden) },
-                    preview = !sidecarShell,
-                    computeBalance = if (sidecarShell) computeBalanceRowValue(computeBalanceViewModel.model.state) else null,
-                    setComputeBalanceShown = if (sidecarShell) computeBalanceViewModel::setVisible else ({}),
+                    rows = { accountRowsViewModel.shown() },
+                    computeBalance = computeBalanceRowValue(computeBalanceViewModel.model.state),
+                    setComputeBalanceShown = computeBalanceViewModel::setVisible,
                 )
             } else {
                 null
             },
-            betaRow = betaCardUi != BetaCardUi.Hidden,
+            nameNotice = nameNotices.page.shown()?.notice,
         )
     }
 
@@ -2060,6 +2084,7 @@ fun MainNavContent(
         )
 
         if (sidecarShell) HumanInputPrompt()
+        if (sidecarShell) StorageJoinFirstSheet(opens = shell.opensStorageJoin)
 
         NavHost(
             navController = navController,
@@ -2257,10 +2282,9 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    val history = rememberModelTaskHistory()
                     // the task of the page that opened it: the composer's, or the row of Settings > Models
                     val from = rememberSaveable {
-                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read()
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task").orEmpty()
                     }
                     // an open harness' offer is held here alone: never a route, and never a pick
                     var offer by remember { mutableStateOf<String?>(null) }
@@ -2271,7 +2295,6 @@ fun MainNavContent(
                         routes = PickerRoutes(
                             settings = { navController.navigate(Route.BotModelSettings) },
                             plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
-                            google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
                             key = if (sidecarShell) navController::openProviderKey else null,
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
                             computers = if (sidecarShell) ({ navController.navigate(BotHarnessesRoute()) }) else null,
@@ -2324,7 +2347,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                        BalanceScreen(
+                            onBack = { navController.popBackStack() },
+                            openStorage = { navController.navigate(Route.Storage) },
+                            storageLinks = navController.storageLinks(),
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2339,32 +2366,6 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) { entry ->
                 SupportRoute(entry.savedStateHandle, openRate = openFeedbackSurvey)
-            }
-
-            // the beta preview's Burner and Bot tabs (ui/account/beta):
-            // the explainer, with nothing of Burner or Bot behind it (Q1).
-            // Always in the graph, as the shell's tabs are
-            composable<Route.BetaBurner>(
-                enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None }
-            ) {
-                BetaExplainerScreen(
-                    area = BetaArea.BURNER,
-                    viewModel = betaViewModel,
-                    readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
-                    openCreateAccount = { navController.navigate(Route.GuestConversion) },
-                )
-            }
-            composable<Route.BetaBot>(
-                enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None }
-            ) {
-                BetaExplainerScreen(
-                    area = BetaArea.BOT,
-                    viewModel = betaViewModel,
-                    readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
-                    openCreateAccount = { navController.navigate(Route.GuestConversion) },
-                )
             }
 
             composable<Route.GuestConversion> {
@@ -2636,9 +2637,64 @@ fun MainNavContent(
                 ) { ProfileScreen(
                     navController,
                     accountViewModel,
-                    profileViewModel,
                     overlayViewModel
                 ) }
+                composable<Route.NetworkName>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    val names = hiltViewModel<NamePageViewModel>()
+                    NamePageScreen(
+                        viewModel = names,
+                        ways = object : NamePageWays {
+                            override fun edit() = profileViewModel.setIsEditingProfile(true)
+                            override fun rights() = navController.navigate(Route.NameRights)
+                            override fun case(id: String) = navController.navigate(Route.NameCase(id))
+                            override fun addresses(host: String) = navController.navigate(Route.NameAddresses(host))
+                        },
+                        onRenamed = { accountViewModel.refreshNetworkUser() },
+                        onBack = { navController.popBackStack() },
+                    )
+                    NetworkNameSheet(profileViewModel, accountViewModel, onSaved = names::refresh)
+                }
+                composable<Route.NameCase>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameCaseScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.NameRights>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameRightsScreen(
+                        viewModel = hiltViewModel(),
+                        openCase = { id -> navController.navigate(Route.NameCase(id)) },
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+                composable<Route.NameReport>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameReportScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.NameAddresses>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameAddressesScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
                 composable<Route.Sessions>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -2745,7 +2801,16 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
                             openGit = { navController.navigate(GitRoute()) },
+                            openAssistants = { navController.navigate(Route.Assistants) },
+                            openFolders = { navController.navigate(GivenFoldersRoute) },
                         )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                botPage<GivenFoldersRoute> {
+                    if (sidecarShell) {
+                        GivenFoldersScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2788,6 +2853,22 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                composable<Route.Assistants>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        AssistantsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                            openApprovals = { navController.navigate(Route.PendingApprovals) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
                 composable<Route.LastingApprovals>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -2812,6 +2893,7 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
                             openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
+                            openDevice = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) { launchSingleTop = true } },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -2841,6 +2923,7 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
                             openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
+                            openDevice = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) { launchSingleTop = true } },
                             approvalId = entry.toRoute<Route.WaitingApproval>().approvalId,
                         )
                     } else {
@@ -2855,6 +2938,18 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         PrivacyScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.NoticeSettings>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        NoticeSettingsScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2968,6 +3063,28 @@ fun MainNavContent(
                     }
                 }
 
+                composable<Route.ServiceAsked>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        ConnectionsScreen(
+                            viewModel = hiltViewModel(),
+                            asked = entry.toRoute<Route.ServiceAsked>(),
+                            onBack = { navController.popBackStack() },
+                            openDisclosures = { navController.navigate(Route.Disclosures) },
+                            openCalendar = { key -> navController.navigate(Route.CalendarSetAgain(key)) { launchSingleTop = true } },
+                        )
+                    } else {
+                        val currentEntry by navController.currentBackStackEntryAsState()
+                        LaunchedEffect(currentEntry, entry) {
+                            if (currentEntry === entry) navController.popBackStack()
+                        }
+                    }
+                }
+
                 // Account -> Settings -> Rate URnetwork: the survey the Support
                 // tab holds while the gate is closed
                 composable<Route.RateUrnetwork>(
@@ -2980,25 +3097,6 @@ fun MainNavContent(
                         onBack = { navController.popBackStack() },
                         overlayViewModel = overlayViewModel,
                         bundleStore = bundleStore,
-                    )
-                }
-
-                // Account -> Beta, in the Play testing build alone
-                // (ui/account/beta): the card for this account, beside the
-                // list from medium width; it leaves when the card is hidden
-                composable<Route.Beta>(
-                    enterTransition = NavigationAnimations.enterTransition(),
-                    exitTransition = NavigationAnimations.exitTransition(),
-                    popEnterTransition = NavigationAnimations.popEnterTransition(),
-                    popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
-                    BetaScreen(
-                        viewModel = betaViewModel,
-                        networkName = subscriptionBalanceViewModel.planAccountName.collectAsState().value,
-                        readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
-                        openSupport = openSupport,
-                        openCreateAccount = { navController.navigate(Route.GuestConversion) },
-                        onBack = { navController.popBackStack() },
                     )
                 }
 
@@ -3028,7 +3126,7 @@ fun MainNavContent(
                     // a tap while this page leaves opens nothing over the next one
                     val shows = { navController.currentBackStackEntry === entry }
                     AccountPagesScreen(
-                        rows = accountRowsViewModel?.page(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden).orEmpty(),
+                        rows = accountRowsViewModel?.page().orEmpty(),
                         guest = accountViewModel.loginMode != LoginMode.Authenticated,
                         navigate = { if (shows()) navController.navigate(it) },
                         onBack = { if (shows()) navController.popBackStack() },
@@ -3074,7 +3172,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     if (sidecarShell) {
-                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                        BalanceScreen(
+                            onBack = { navController.popBackStack() },
+                            openStorage = { navController.navigate(Route.Storage) },
+                            storageLinks = navController.storageLinks(),
+                        )
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {
@@ -3106,6 +3208,12 @@ fun MainNavContent(
                         wantsProjects = wantsProjects,
                         onProjectsOpened = { entry.savedStateHandle[WANTED_TEAM_PROJECTS] = false },
                         onOpenAgent = { name -> if (shows()) navController.navigate(BotAgentCardRoute(name)) },
+                        onNewRepository = {
+                            if (shows()) {
+                                navController.navigate(Route.Storage)
+                                navController.currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY, true)
+                            }
+                        },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -3192,7 +3300,20 @@ fun MainNavContent(
                         ConnectedAppsScreen(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
+                            openApplications = { navController.navigate(Route.Applications) { launchSingleTop = true } },
                         )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.Applications>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        ApplicationsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -3202,7 +3323,9 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
+                    val wantsRepository by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY, false) }.collectAsState()
+                    val wantsExport by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_EXPORT, false) }.collectAsState()
                     if (sidecarShell) {
                         StorageScreen(
                             viewModel = hiltViewModel(),
@@ -3211,12 +3334,22 @@ fun MainNavContent(
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
+                                moveHome = { navController.navigate(Route.StorageMove(MOVE_HOME)) },
+                                moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
+                                planEnd = navController.storageLinks(),
                                 takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                                 oldVersions = { navController.navigate(Route.OldVersions) },
                                 unsent = { navController.navigate(Route.UnsentChanges) },
                                 takeout = { navController.navigate(Route.Takeout) },
+                                join = { navController.navigate(Route.StorageJoin) },
+                                copies = { navController.navigate(Route.StorageCopies) },
+                                bringBack = { navController.navigate(Route.StorageBringBack) },
                             ),
                             onBack = { navController.popBackStack() },
+                            wantsRepository = wantsRepository,
+                            onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },
+                            wantsExport = wantsExport,
+                            onExportOpened = { entry.savedStateHandle[WANTED_EXPORT] = false },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -3270,6 +3403,42 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                composable<Route.StorageJoin>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageJoinScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StorageBringBack>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageBringBackScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StorageCopies>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageCopiesScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
                 composable<Route.StorageMove>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3279,25 +3448,19 @@ fun MainNavContent(
                     if (sidecarShell) {
                         // a tap while this page leaves opens nothing over the next one
                         val shows = { navController.currentBackStackEntry === entry }
-                        val planId = entry.toRoute<Route.StorageMove>().planId
+                        val wanted = entry.toRoute<Route.StorageMove>().wanted
                         StorageMoveScreen(
                             viewModel = hiltViewModel(),
                             onBack = { if (shows()) navController.popBackStack() },
-                            links = StorageMoveLinks(
-                                pay = { plan ->
-                                    when {
-                                        !shows() -> Unit
-                                        // the purchase is under this page, which it led to
-                                        planId == com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam -> navController.popBackStack()
-                                        plan.ifEmpty { planId } == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
-                                        else -> navController.navigate(Route.Team)
-                                    }
-                                },
-                                balance = { if (shows()) navController.navigate(Route.ComputeBalance) },
-                                support = { text -> if (shows()) navController.openSupport(text) },
-                                devices = { if (shows()) navController.navigate(Route.OtherDevices) },
-                            ),
-                            planId = planId,
+                            links = navController.storageLinks(shows) { plan ->
+                                when {
+                                    // the purchase is under this page, which it led to
+                                    wanted == com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam -> navController.popBackStack()
+                                    plan.ifEmpty { wanted } == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
+                                    else -> navController.navigate(Route.Team)
+                                }
+                            },
+                            wanted = wanted,
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -3355,19 +3518,6 @@ fun MainNavContent(
                 ) { entry ->
                     if (sidecarShell) {
                         PlansScreen(onBack = { navController.popBackStack() }, openKey = entry.savedStateHandle.providerKeyToOpen())
-                    } else {
-                        LaunchedEffect(navController) { navController.popBackStack() }
-                    }
-                }
-
-                composable<Route.GooglePlans>(
-                    enterTransition = NavigationAnimations.enterTransition(),
-                    exitTransition = NavigationAnimations.exitTransition(),
-                    popEnterTransition = NavigationAnimations.popEnterTransition(),
-                    popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
-                    if (sidecarShell) {
-                        PlansScreen(onBack = { navController.popBackStack() }, googleOnly = true)
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -3617,6 +3767,12 @@ private const val WANTED_TEAM_PLAN = "wanted_team_plan"
 // the notice that a teammate answered a request leads to the Team's repositories, also where Team is open already
 internal const val WANTED_TEAM_PROJECTS = "wanted_team_projects"
 
+// that "New repository" was wanted, with the entry of Storage
+private const val WANTED_REPOSITORY = "wanted_repository"
+
+// that the export was wanted, with the same entry
+private const val WANTED_EXPORT = "wanted_export"
+
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
@@ -3627,7 +3783,9 @@ internal fun NavController.openShellScreens(landing: ShellLanding, shellOpen: Bo
         return
     }
     landing.screenIds.forEach { screenId ->
-        openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
+        // an agent that is done on another device: its session there
+        if (screenId == "session") openSession(BotRemoteSessionRoute(landing.harnessId, landing.itemId, landing.runId), landing.once)
+        else openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
     }
 }
 
@@ -3652,6 +3810,12 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
     }
 }
 
+/** Opens [session] over what shows, unless [once] and it shows already, by whatever name it was opened. */
+private fun NavController.openSession(session: BotRemoteSessionRoute, once: Boolean) {
+    val shown = currentBackStackEntry?.takeIf { it.destination.hasRoute<BotRemoteSessionRoute>() }?.toRoute<BotRemoteSessionRoute>()
+    if (!once || shown?.copy(holder = "", label = "") != session) navigate(session)
+}
+
 /** The page behind a SidecarShellScreen id; null for one that is no page of its own or not in this app. */
 private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any? =
     when (screenId) {
@@ -3663,7 +3827,10 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "program" -> BotProgramsPage.Program(itemId)
         // what a notice of a wake names
         "approval" -> Route.WaitingApproval(itemId)
+        // somebody's claim on the network's name
+        "network_name" -> Route.NetworkName
         "mail_message" -> BurnerRoute.Message(itemId)
+        "approvals" -> Route.PendingApprovals
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
@@ -3672,6 +3839,26 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         else -> null
     }
 
+/** The pages that a storage's buttons open, while [shows]. [pay] opens where its plan is paid. */
+private fun NavController.storageLinks(
+    shows: () -> Boolean = { true },
+    pay: (planId: String) -> Unit = { navigate(if (it == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro) Route.Upgrade else Route.Team) },
+) = StorageMoveLinks(
+    plan = { if (shows()) navigate(Route.Upgrade) },
+    pay = { plan -> if (shows()) pay(plan) },
+    balance = { if (shows()) navigate(Route.ComputeBalance) },
+    home = { if (shows()) navigate(Route.StorageMove(MOVE_HOME)) },
+    takeout = { if (shows()) navigate(Route.Takeout) },
+    export = {
+        if (shows()) {
+            navigate(Route.Storage)
+            currentBackStackEntry?.savedStateHandle?.set(WANTED_EXPORT, true)
+        }
+    },
+    support = { text -> if (shows()) openSupport(text) },
+    devices = { if (shows()) navigate(Route.OtherDevices) },
+)
+
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {
     when (setting) {
         SidecarSetting.PendingApprovals -> navigate(Route.PendingApprovals)
@@ -3679,6 +3866,7 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.LastingApprovals -> navigate(Route.LastingApprovals)
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
+        SidecarSetting.Notices -> navigate(Route.NoticeSettings)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)
         // on a device that is set up the same page makes a code
         SidecarSetting.RecoveryCode -> navigate(Route.SetUp)

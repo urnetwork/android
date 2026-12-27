@@ -56,7 +56,11 @@ internal class AndroidConnectHost(
 ) : SidecarConnectHost {
 
     constructor(context: Context, accounts: AccountAuthorizer?) : this(
-        openAndWait = { page, timeout -> SidecarConnectPages.open(context, Uri.parse(page.url), Uri.parse(page.redirect), timeout) },
+        openAndWait = { page, timeout ->
+            val url = Uri.parse(page.url)
+            // what ends the sign-in comes back to this process, which has to run until then
+            SidecarSignInWindow.during(context, url.host.orEmpty()) { SidecarConnectPages.open(context, url, Uri.parse(page.redirect), timeout) }
+        },
         openOnly = { url -> openPage(context, Uri.parse(url), newTask = true) },
         accounts = accounts,
     )

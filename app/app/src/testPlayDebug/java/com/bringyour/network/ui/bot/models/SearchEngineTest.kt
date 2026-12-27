@@ -79,6 +79,20 @@ class SearchEngineTest {
         assertEquals(emptyList<ModelSearchEngineUi>(), search.asked)
     }
 
+    /** Off by the person's own setting, which is named: the company does offer it. */
+    @Test
+    fun aCompanyWhoseTierIsOffNamesTheSetting() {
+        val off = Sdk.SidecarModelSearchEngineTierOff
+        search = search.copy(rows = listOf(auto, brave, parallel.copy(stateId = off, tierId = Sdk.SidecarModelTierNotPrivate)))
+        choice()
+        compose.onNodeWithText(words(R.string.models_search_engine_tier_off, words(R.string.model_tier_not_private))).assertIsNotEnabled()
+        // Automatic then names the one that is left
+        compose.onAllNodesWithText(words(R.string.models_search_engine_one_note, "Brave")).assertCountEquals(2)
+        show(search.copy(rows = listOf(auto, brave.copy(stateId = off, tierId = Sdk.SidecarModelTierLight), parallel)))
+        compose.onNodeWithText(words(R.string.models_search_engine_tier_off, words(R.string.model_tier_light))).assertIsNotEnabled()
+        compose.onAllNodesWithText(words(R.string.models_search_engine_one_note, "Parallel")).assertCountEquals(2)
+    }
+
     /** A choice that a later version made is shown by its name, and stays the choice. */
     @Test
     fun aLaterVersionsChoiceKeepsItsName() {

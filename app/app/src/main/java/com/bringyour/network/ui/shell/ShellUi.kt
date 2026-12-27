@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.shell
 
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.storage.StorageLine
 import com.bringyour.network.ui.limits.LimitUi
 
 /** The sdk's shell snapshot as plain values (SidecarShellSnapshot, whose ids are these strings). */
@@ -19,6 +20,8 @@ data class ShellUi(
     val warningId: String = "",
     // the network uses something that this version doesn't know (decision 1264)
     val updateRequired: Boolean = false,
+    // the page of the files that this device has of its own opens by itself, once
+    val opensStorageJoin: Boolean = false,
     // the network has as many devices connected as its plan allows, so this one isn't
     val deviceLimit: LimitUi? = null,
 ) {
@@ -58,7 +61,7 @@ data class ShellRow(val id: String, val groupId: String, val enabled: Boolean)
 
 /** The migration bar's one line above every tab (ST1, ST17). */
 data class ShellBar(
-    // waiting, moving, skipped or countdown
+    // waiting, outside, moving, skipped, countdown, ends or plan_end
     val kindId: String,
     val repoCount: Long,
     val byteCount: Long,
@@ -66,10 +69,13 @@ data class ShellBar(
     val holderName: String,
     val destinationName: String,
     val skippedRepoNames: List<String>,
-    val endsAtMillis: Long,
+    // of a countdown, 1 at the least
+    val daysLeft: Long,
     // move, open, review, or empty for no button
     val actionId: String,
     val screenId: String,
+    // of plan_end, what it says, a title and one sentence
+    val lines: List<StorageLine> = emptyList(),
 )
 
 /** Where a link lands: a tab, or the selected one, and the screens to put on it in order. */
@@ -82,6 +88,9 @@ data class ShellLanding(
     val once: Boolean,
     // what the last screen shows, "" for a screen that is one
     val itemId: String = "",
+    // of a session on another device: who holds it, and its run
+    val harnessId: String = "",
+    val runId: String = "",
 )
 
 /** What a tap on a tab does (the sdk's SidecarShellTap ids). */

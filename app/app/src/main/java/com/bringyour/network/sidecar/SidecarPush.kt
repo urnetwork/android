@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
@@ -41,8 +42,8 @@ data class SidecarPushSettings(
     // no network, so 15 s
     val wakeOpenTimeoutMillis: Long,
     // how long a wake holds its window at most, from its message to its end,
-    // in milliseconds: the open, then the sdk's Wake, which answers within its
-    // own WakeTimeout (25 s, SidecarSupportSettings), then the settle below
+    // in milliseconds: the open, the sdk's Wake and the settle below. The
+    // sdk's, one number for every phone
     val wakeBudgetMillis: Long,
     // how long after Support's Wake answered a window still waits for the
     // notifications its read raised, in milliseconds: they come on the
@@ -56,7 +57,7 @@ data class SidecarPushSettings(
     companion object {
         fun default() = SidecarPushSettings(
             wakeOpenTimeoutMillis = 15_000,
-            wakeBudgetMillis = 45_000,
+            wakeBudgetMillis = Sdk.SidecarAppWakeWindowMillis,
             wakeNoticeSettleMillis = 2_000,
             wakeRoundCount = 2,
         )

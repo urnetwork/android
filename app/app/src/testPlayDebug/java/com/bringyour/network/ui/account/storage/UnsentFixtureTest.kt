@@ -41,13 +41,21 @@ class UnsentFixtureTest {
     private val content = PageRead(KitShown(KitBody.Content))
     private val here = UnsentVersion(atMillis = 1_798_000_000_000, byteCount = 2_000)
     private val there = UnsentVersion(deviceName = "nas", atMillis = 1_798_000_900_000)
+    private val keep = UnsentChoice(Sdk.SidecarStorageConflictTakeMine, asksId = Sdk.SidecarStorageConflictAsksKeep)
+    private val take = UnsentChoice(Sdk.SidecarStorageConflictTakeTheirs, asksId = Sdk.SidecarStorageConflictAsksTake, danger = true)
+    private val again = UnsentChoice(Sdk.SidecarStorageConflictTakeAgain)
+    private val delete = UnsentChoice(Sdk.SidecarStorageConflictTakeDelete, asksId = Sdk.SidecarStorageConflictAsksDelete, danger = true)
+    private val keepDeleted = UnsentChoice(
+        Sdk.SidecarStorageConflictTakeMine, Sdk.SidecarStorageConflictLabelKeepDeleted, Sdk.SidecarStorageConflictAsksKeepDeleted, danger = true, keepsNoOldVersions = true,
+    )
+    private val keepFile = UnsentChoice(Sdk.SidecarStorageConflictTakeTheirs, Sdk.SidecarStorageConflictLabelKeepFile)
     private val changed = UnsentRow(
         "q1", "changed v4", name = "plan.md", folderPath = "Notes", reasonId = Sdk.SidecarStorageConflictReasonChanged, mine = here, theirs = there,
-        canTakeMine = true, canTakeTheirs = true, canTakeBoth = true, canSave = true,
+        choices = listOf(keep, take, UnsentChoice(Sdk.SidecarStorageConflictTakeBoth)), canSave = true,
     )
     private val refused = UnsentRow(
         "q2", "no_room", kindId = Sdk.SidecarStorageConflictKindMail, reasonId = Sdk.SidecarStorageConflictReasonNoRoom, mine = here,
-        canTakeAgain = true, canDelete = true, canSave = true,
+        choices = listOf(again, delete), canSave = true,
     )
     private var ui by mutableStateOf(UnsentUi(content, listOf(changed)))
     private var saved by mutableStateOf<UnsentSaved?>(null)
@@ -108,7 +116,7 @@ class UnsentFixtureTest {
 
     @Test
     fun keepingMineSaysWhereTheOtherVersionStays() {
-        show(changed.copy(keepsNoOldVersions = true))
+        show(changed.copy(choices = listOf(keep.copy(keepsNoOldVersions = true))))
         press(R.string.bot_file_keep)
         compose.onNodeWithText(words(R.string.unsent_keep_line_none)).assertExists()
         answer(R.string.bot_file_keep).performClick()
@@ -147,7 +155,7 @@ class UnsentFixtureTest {
 
     @Test
     fun sendingAgainWhatMayHaveArrivedSaysSo() {
-        show(refused.copy(reasonId = Sdk.SidecarStorageConflictReasonUncertain))
+        show(refused.copy(reasonId = Sdk.SidecarStorageConflictReasonUncertain, choices = listOf(again.copy(mayBeTwice = true), delete)))
         compose.onNodeWithText(words(R.string.unsent_again_twice)).assertExists()
         compose.runOnIdle { ui = ui.copy(rows = listOf(refused)) }
         compose.onNodeWithText(words(R.string.unsent_again_twice)).assertDoesNotExist()
@@ -155,7 +163,7 @@ class UnsentFixtureTest {
 
     @Test
     fun aDeletionMadeHereHasItsOwnWords() {
-        show(changed.copy(mine = here.copy(removed = true)))
+        show(changed.copy(mine = here.copy(removed = true), choices = listOf(keepDeleted, keepFile)))
         press(R.string.unsent_take_kept)
         assertEquals(listOf("theirs q1 changed v4"), asked)
         press(R.string.unsent_keep_deleted)
@@ -165,10 +173,19 @@ class UnsentFixtureTest {
 
     @Test
     fun theOtherVersionThatCannotBeReadIsSaidBeforeItIsTaken() {
-        show(changed.copy(theirs = null, theirsOffline = true, canTakeMine = false))
+        show(changed.copy(theirs = null, theirsOffline = true, choices = listOf(take.copy(theirsUnseen = true))))
         compose.onNodeWithText(words(R.string.unsent_there_offline)).assertExists()
         press(R.string.bot_file_take)
         compose.onNodeWithText(words(R.string.unsent_take_unseen), substring = true).assertExists()
+    }
+
+    /** A choice without words here has no button, and neither has one whose question nobody could read. */
+    @Test
+    fun aChoiceThatThisAppDoesNotKnowIsNotOffered() {
+        show(changed.copy(choices = listOf(keep.copy(labelId = "later"), take.copy(asksId = "later"), UnsentChoice(Sdk.SidecarStorageConflictTakeBoth))))
+        for (id in listOf(R.string.bot_file_keep, R.string.bot_file_take)) button(id).assertDoesNotExist()
+        press(R.string.bot_file_copy)
+        assertEquals(listOf("both q1 changed v4"), asked)
     }
 
     /** A text is shown as it was written: no link of it can be pressed. */

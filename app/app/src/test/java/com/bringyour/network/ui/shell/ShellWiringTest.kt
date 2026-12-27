@@ -167,23 +167,42 @@ class ShellWiringTest {
         val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
         assertTrue(storage.contains("StorageScreen("))
         assertTrue(storage.contains("pair = { navController.navigate(Route.StoragePairing) },"))
-        for (page in listOf("Storage", "StoragePairing", "StorageMove")) {
+        // "New repository" from the Team's repositories opens the form of Storage, once
+        assertTrue(team.contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY, true)"))
+        assertTrue(storage.contains("wantsRepository = wantsRepository,"))
+        assertTrue(storage.contains("onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },"))
+        for ((link, route) in listOf(
+            "join" to "StorageJoin", "copies" to "StorageCopies", "bringBack" to "StorageBringBack", "moveHome" to "StorageMove(MOVE_HOME)",
+            "moveToDevice" to "StorageMove(MOVE_TO_DEVICE)",
+        )) {
+            assertTrue(link, storage.contains("$link = { navController.navigate(Route.$route) },"))
+        }
+        // the export opens on the page of Storage, once
+        assertTrue(storage.contains("planEnd = navController.storageLinks(),"))
+        assertTrue(storage.contains("wantsExport = wantsExport,"))
+        assertTrue(storage.contains("onExportOpened = { entry.savedStateHandle[WANTED_EXPORT] = false },"))
+        assertTrue(between(host, "private fun NavController.storageLinks(", "\n)\n").contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_EXPORT, true)"))
+        // the question of this phone's own files opens by itself, over whatever page is open
+        assertTrue(host.contains("if (sidecarShell) StorageJoinFirstSheet(opens = shell.opensStorageJoin)"))
+        for (page in listOf("Storage", "StoragePairing", "StorageMove", "StorageJoin", "StorageBringBack", "StorageCopies")) {
             assertTrue(page, between(accountGraph, "composable<Route.$page>(", "\n                }\n").contains("if (sidecarShell) {"))
         }
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
-        assertTrue(
-            openComputeBalance.contains(
-                "BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })"
-            )
-        )
+        for (argument in listOf(
+            "onBack = { navController.popBackStack() },", "openStorage = { navController.navigate(Route.Storage) },", "storageLinks = navController.storageLinks(),",
+        )) assertTrue(argument, openComputeBalance.contains(argument))
         assertTrue(computeBalance.contains("if (currentEntry === entry) navController.popBackStack()"))
-        val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
+        val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Applications>(")
         val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")
         assertTrue(openConnectedApps.contains("ConnectedAppsScreen("))
         assertTrue(openConnectedApps.contains("onBack = { navController.popBackStack() }"))
         assertTrue(connectedApps.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        assertTrue(openConnectedApps.contains("openApplications = { navController.navigate(Route.Applications)"))
+        val applications = between(accountGraph, "composable<Route.Applications>(", "composable<Route.Storage>(")
+        assertTrue(between(applications, "if (sidecarShell) {", "} else {").contains("ApplicationsScreen("))
+        assertTrue(applications.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         // Rate URnetwork: today's survey under Settings (Q-UI-16)
         val rate = between(accountGraph, "composable<Route.RateUrnetwork>(", "composable<Route.AccountLeaderboard>(")
         assertTrue(rate.contains("RateUrnetworkScreen("))
@@ -315,13 +334,13 @@ class ShellWiringTest {
     @Test
     fun accountsListIsTheSdksAndRunsOnlyWhileItShows() {
         val host = source("ui/MainNavHost.kt")
-        // made in the shell and the preview alone: with the gate closed nothing of it is
-        assertTrue(host.contains("val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null"))
+        // made in the shell alone: with the gate closed nothing of it is
+        assertTrue(host.contains("val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell) hiltViewModel() else null"))
         assertTrue(host.contains("sidecarRows = if (accountRowsViewModel != null) {"))
         val viewModel = source("ui/account/AccountRowValues.kt")
         assertTrue(viewModel.contains("return (open.holder.shown() ?: open.rows).list"))
-        // today's rows stand while the sdk has no list, and under the preview's Leaderboard
-        assertTrue(source("ui/account/AccountScreen.kt").contains("if (sidecarRows == null || sidecarRows.preview) {"))
+        // today's rows stand while the sdk has no list
+        assertTrue(source("ui/account/AccountScreen.kt").contains("if (sidecarRows == null) {"))
     }
 
     @Test
@@ -344,7 +363,7 @@ class ShellWiringTest {
         assertTrue(developer.contains("setOn = developerViewModel.setSidecarShell,"))
         val gate = source("sidecar/SidecarAppGate.kt")
         assertTrue(gate.contains("developerSwitchAllowed = BetaChannel.developerShellAllowed,"))
-        val beta = source("ui/account/beta/BetaAccess.kt")
+        val beta = source("sidecar/BetaChannel.kt")
         assertTrue(beta.contains("get() = BuildConfig.DEBUG && !testChannel"))
     }
 

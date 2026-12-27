@@ -56,11 +56,14 @@ private fun shareReason(share: NetworkShareUi): String? = when (share.reasonId) 
     Sdk.SidecarNetworkShareReasonTooLarge -> stringResource(R.string.netshare_reason_too_large)
     Sdk.SidecarNetworkShareReasonOwnPlan -> stringResource(R.string.netshare_reason_own_plan)
     Sdk.SidecarNetworkShareReasonOwnStanding -> stringResource(R.string.netshare_reason_own_standing)
-    Sdk.SidecarNetworkShareReasonOwnStorage -> stringResource(R.string.netshare_reason_own_storage)
     Sdk.SidecarNetworkShareReasonOtherNetwork -> stringResource(R.string.netshare_reason_other_network)
     Sdk.SidecarNetworkShareReasonRenewal -> stringResource(R.string.netshare_reason_renewal, pageName(share.keyDeviceName))
     Sdk.SidecarNetworkShareReasonTime -> stringResource(R.string.netshare_reason_time)
     Sdk.SidecarNetworkShareReasonEndedThere -> stringResource(R.string.netshare_reason_ended_there)
+    // over for everybody; the line leaves the list once the device that holds the storage is online
+    Sdk.SidecarNetworkShareReasonEndedHere ->
+        if (share.storageDeviceName.isEmpty()) stringResource(R.string.netshare_reason_ended_here_unnamed)
+        else stringResource(R.string.netshare_reason_ended_here, pageName(share.storageDeviceName))
     // paused, it goes on by itself once that person is an admin again
     Sdk.SidecarNetworkShareReasonMakerLeft -> stringResource(
         when {
@@ -79,8 +82,6 @@ internal fun shareBlocked(blockedId: String): Int? = when (blockedId) {
     Sdk.SidecarNetworkSharesBlockedNotAdmin -> R.string.netshare_blocked_not_admin
     Sdk.SidecarNetworkSharesBlockedDevice -> R.string.netshare_blocked_device
     Sdk.SidecarNetworkSharesBlockedPlan -> R.string.netshare_blocked_plan
-    Sdk.SidecarNetworkSharesBlockedOwnStorage -> R.string.netshare_blocked_own_storage
-    Sdk.SidecarNetworkSharesBlockedBetaOff -> R.string.coming_soon
     else -> null
 }
 
@@ -97,7 +98,7 @@ internal fun shareOutcome(outcomeId: String): Int = when (outcomeId) {
     Sdk.SidecarNetworkShareOutcomeNotConfirmed -> R.string.netshare_notice_not_confirmed
     Sdk.SidecarNetworkShareOutcomeNotAllowed -> R.string.team_reason_role
     Sdk.SidecarNetworkShareOutcomePlan -> R.string.netshare_blocked_plan
-    Sdk.SidecarNetworkShareOutcomeOwnStorage -> R.string.netshare_blocked_own_storage
+    Sdk.SidecarNetworkShareOutcomeStorageOffline -> R.string.unsent_error_holder_offline
     Sdk.SidecarNetworkShareOutcomeStanding -> R.string.netshare_reason_own_standing
     Sdk.SidecarNetworkShareOutcomeNoRoom -> R.string.netshare_look_no_room
     Sdk.SidecarNetworkShareOutcomeTooLarge -> R.string.netshare_look_too_large
@@ -126,6 +127,13 @@ internal fun shareAct(actId: String): Int? = when (actId) {
     Sdk.SidecarNetworkShareActWithdraw -> R.string.netshare_withdraw
     Sdk.SidecarNetworkShareActRemove -> R.string.remove
     // a newer core's: its question couldn't be drawn
+    else -> null
+}
+
+/** What URnetwork's servers learn by an act, null for nothing new. */
+internal fun serversLearn(serversLearnId: String): Int? = when (serversLearnId) {
+    Sdk.SidecarNetworkShareServersLearnTurnOn -> R.string.netshare_servers_turn_on
+    Sdk.SidecarNetworkShareServersLearnUse -> R.string.netshare_servers_use
     else -> null
 }
 

@@ -219,9 +219,10 @@ internal fun BudgetSheet(ui: GoAppUi, actions: GoAppActions, onDismiss: () -> Un
     }
 }
 
-/** The two cards the controller holds open: what a file may do before it runs (T74), and where else to run it (T77). */
+/** What the controller holds open: what a file may do before it runs (T74), where else to run it (T77), and whether the compiler may be downloaded. */
 @Composable
 internal fun GoAppSheets(ui: GoAppUi, actions: GoAppActions, links: GoAppLinks) {
+    if (ui.build.asksTools) ToolsDialog(ui.build, actions)
     ui.review?.let { ReviewSheet(ui, it, actions) }
     ui.places?.let { PlacesSheet(ui, it, actions, links) }
 }
@@ -318,9 +319,9 @@ private fun ChangeRow(change: GoAppChange, actions: GoAppActions) {
 @Composable
 private fun PlacesSheet(ui: GoAppUi, places: GoAppPlaces, actions: GoAppActions, links: GoAppLinks) {
     val picked = places.places.firstOrNull { it.picked }
-    val asked = rememberKitAsked(remember(places.digest, picked) { places.digest + "\n" + picked?.deviceId.orEmpty() })
+    val asked = rememberKitAsked(remember(places.digest, picked, places.review?.digest) { listOf(places.digest, picked?.deviceId.orEmpty(), places.review?.digest.orEmpty()).joinToString("\n") })
     KitSheet(
-        title = stringResource(R.string.go_app_run_on),
+        title = goAppRunsOn(places.runsHere),
         onDismiss = { actions.openPlaces(false) },
         asked = asked,
         foot = if (places.places.isEmpty()) null else ({ PlacesFoot(ui, places, asked.read, actions) }),
@@ -333,7 +334,7 @@ internal fun PlacesFoot(ui: GoAppUi, places: GoAppPlaces, read: Boolean, actions
     if (ui.failedId == Sdk.SidecarGoAppDoRunOn) SheetProblem(goAppProblem(ui))
     KitButton(
         KitAction(
-            if (picked == null) stringResource(R.string.go_app_run_on) else stringResource(R.string.go_app_run_on_start, untrusted(picked.deviceName)),
+            if (picked == null) goAppRunsOn(places.runsHere) else stringResource(R.string.go_app_run_on_start, untrusted(picked.deviceName)),
             enabled = places.canRunOn && read,
         ) { picked?.let { actions.runOn(it.deviceId, places.digest) } },
         KitWeight.Primary,
@@ -358,9 +359,10 @@ internal fun PlacesWords(ui: GoAppUi, places: GoAppPlaces, actions: GoAppActions
         if (places.places.isNotEmpty() && places.hosts.isNotEmpty()) KitNote(stringResource(R.string.go_app_run_on_hosts, goAppNames(places.hosts)))
         if (places.dataHere && picked != null) {
             KitNote(stringResource(R.string.go_app_data_here, untrusted(picked.deviceName)))
-            // never on a phone, which can't move its storage yet (UI-110)
             if (places.canMoveData) KitButton(KitAction(stringResource(R.string.storage_move_title), onClick = links::moveStorage), KitWeight.Text)
         }
+        // the file has never run: the yes under all of this is the yes to what it may do, too
+        places.review?.let { ReviewWords(ui, it, actions) }
     }
 }
 

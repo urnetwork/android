@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.account.name.NameReturns
 import com.bringyour.network.ui.login.BITTENSOR_BLOCKCHAIN
 import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_ADD
@@ -240,6 +241,12 @@ private fun returnToAddSheet(activity: android.app.Activity, mainActivity: Class
         intent,
         com.bringyour.network.ActivityStart.logRefusal("the add sheet's return"),
     )
+}
+
+/** Hands X's answer to a claim of the network's name (`ur://oauth/x-name`) to the page Name, which it opens where it isn't. */
+fun forwardNameReturn(activity: android.app.Activity, uri: android.net.Uri, mainActivity: Class<*>) {
+    NameReturns.deliver(uri.toString())
+    returnToAddSheet(activity, mainActivity)
 }
 
 /**

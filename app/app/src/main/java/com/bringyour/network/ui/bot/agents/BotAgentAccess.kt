@@ -77,7 +77,6 @@ internal fun botAgentAccessWords(ui: TeamAgentsUi?) = BotAgentAccessWords(
     },
     shownElsewhere = ui?.page?.answeredOnName.orEmpty().ifEmpty { null }?.let { stringResource(R.string.repo_access_error_elsewhere, pageName(it)) },
     cantShow = when (ui?.page?.showReasonId) {
-        Sdk.SidecarAgentShowHarness -> stringResource(R.string.agent_access_for_team_harness, pageName(ui.page.harnessName))
         Sdk.SidecarAgentShowClosed -> stringResource(R.string.agent_access_rules_closed)
         else -> null
     },
@@ -171,7 +170,7 @@ private fun AgentAccessRow(access: TeamAgentAccess, actions: BotAgentAccessActio
         title = repoAccessName(access.personName, access.deviceName),
         supporting = listOfNotNull(
             kitFacts(agentLevelWord(access.levelId)?.let { stringResource(it) }, repoAccessUntil(access.untilMillis, open = null)),
-            if (access.levelId != Sdk.SidecarAgentLevelPrompt) null else stringResource(R.string.agent_access_spent_of, access.spentText, access.limitText),
+            if (access.levelId == Sdk.SidecarAgentLevelPrompt) stringResource(R.string.agent_access_spent_of, access.spentText, access.limitText) else null,
             if (access.isWorking) stringResource(R.string.agent_access_works_for_them) else null,
         ).joinToString("\n"),
         end = if (access.isEnding) KitEnd.Busy(end) else KitEnd.Act(KitAction(end, danger = true) { actions.askEnd(access.key) }),

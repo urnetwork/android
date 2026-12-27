@@ -20,7 +20,6 @@ import com.bringyour.network.ui.bot.kept.KeptRoute
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
-import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.programs.BotProgramsRoute
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
@@ -50,10 +49,9 @@ internal fun NavGraphBuilder.botRunScreens(navController: NavHostController, ope
             }
         }
         // the picker leaves the task it was left on, which the next session is for
-        val history = rememberModelTaskHistory()
-        val task by remember(home) { home.savedStateHandle.getStateFlow(PICKER_TASK, history.read()) }.collectAsStateWithLifecycle()
+        val task by remember(home) { home.savedStateHandle.getStateFlow(PICKER_TASK, "") }.collectAsStateWithLifecycle()
         val holder = run.pages.run.holder
-        LaunchedEffect(holder, task) { if (holder != null) run.calls.setTask(task) }
+        LaunchedEffect(holder, task) { if (holder != null && task.isNotEmpty()) run.calls.setTask(task) }
         val shown by remember(home) { home.savedStateHandle.getStateFlow(SHOWN_AGENT, "") }.collectAsStateWithLifecycle()
         LaunchedEffect(holder, shown) {
             if (holder == null || shown.isEmpty()) return@LaunchedEffect
@@ -94,6 +92,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
         fallback = { navigate(BotRunFallbackRoute) },
         key = { openProviderKey(it) },
         plans = { navigate(Route.Plans) },
+        service = { navigate(Route.ServiceAsked(it.serviceId, it.featureIds, it.connection)) },
     ),
     privacy = openPrivacy,
     sessions = { words -> navigate(BotSessionListRoute(words)) },

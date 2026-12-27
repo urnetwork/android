@@ -39,6 +39,7 @@ import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitTier
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.network.ui.kit.pageAddress
@@ -49,6 +50,7 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
+import androidx.compose.ui.res.pluralStringResource
 
 /** What the page asks for. An act is of the reading it was made for, and of none after it. */
 internal interface PrivacyActions {
@@ -104,13 +106,17 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: Approv
                 keys.key.controller?.add()
             }
 
+            override fun addWithoutRecoveryCode() {
+                keys.key.controller?.addWithoutRecoveryCode()
+            }
+
             override fun remove(key: String) {
                 keys.key.controller?.remove(key)
             }
         }
     }
-    // back from the phone's settings, where the person turned on what the key needs
-    if (approvalKey?.stateId == Sdk.SidecarPresenceKeyNoPasscode) {
+    // back from the phone's settings, where the person turned on what the key needs, or from the page that made their code
+    if (approvalKey?.stateId == Sdk.SidecarPresenceKeyNoPasscode || approvalKey?.asksRecoveryCode == true) {
         LifecycleResumeEffect(keyActions) {
             keyActions.refresh()
             onPauseOrDispose { }
@@ -119,7 +125,7 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: Approv
     val passkeyEnd by model.passkeyEnd.collectAsStateWithLifecycle()
     val offline by keys.phoneOffline.collectAsStateWithLifecycle()
     val passkeys = Passkeys(keys.asksPasskeyFirst, reading?.canRegister, passkeyEnd, offline)
-    PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions)
+    PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions, onMakeCode = LocalSetUp.current ?: {})
 }
 
 /** The page in its frame. A new [token] is a new reading, which no open question outlives. */
@@ -134,6 +140,7 @@ internal fun PrivacyFrame(
     approvalKey: ApprovalKeyUi? = null,
     passkeys: Passkeys = Passkeys(),
     keyActions: ApprovalKeyActions = object : ApprovalKeyActions {},
+    onMakeCode: () -> Unit = {},
 ) {
     var openKey by rememberSaveable { mutableStateOf("") }
     // the long list that is open, an Sdk.SidecarPrivacySection*, "" for none
@@ -151,16 +158,18 @@ internal fun PrivacyFrame(
     BackHandler(enabled = openList.isNotEmpty()) { show("") }
     val entry = ui?.entries?.firstOrNull { it.key == openKey }
     val secret = ui?.saved?.firstOrNull { it.key == openKey }
+    val flag = ui?.teamFlags?.firstOrNull { teamFlagKey(it) == openKey }
     KitPanes(
         detail = when {
             entry != null -> ({ EntryPane(entry, actions) { openKey = "" } })
             secret != null -> ({ SecretPane(secret, token, actions) { openKey = "" } })
+            flag != null -> ({ TeamFlagPane(flag) { openKey = "" } })
             else -> null
         },
         onCloseDetail = { openKey = "" },
         list = {
             if (ui == null || openList.isEmpty()) {
-                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions) { openKey = it }
+                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions, onMakeCode) { openKey = it }
             } else {
                 PrivacyLongList(
                     ui, openList, query, { query = it }, sectionId, { sectionId = it },
@@ -183,11 +192,14 @@ private fun PrivacyList(
     approvalKey: ApprovalKeyUi?,
     passkeys: Passkeys,
     keyActions: ApprovalKeyActions,
+    onMakeCode: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
-    var addingKey by remember(token) { mutableStateOf(false) }
+    // a question that was asked before the recovery code was asked for is no yes to going without one
+    val codeFirst = approvalKey?.asksRecoveryCode == true
+    var addingKey by remember(token, codeFirst) { mutableStateOf(false) }
     // the question that is open over the key's part: "" for this phone's own key
-    var addingOwnKey by remember(approvalKey?.stateId) { mutableStateOf(false) }
+    var addingOwnKey by remember(approvalKey?.stateId, codeFirst) { mutableStateOf(false) }
     var removingKey by remember(approvalKey?.stateId) { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val offer = approvalKey?.let { approvalKeyOffer(it.stateId, passkeys) }
@@ -202,6 +214,7 @@ private fun PrivacyList(
     val saved = stringResource(R.string.private_saved)
     val noEntries = stringResource(R.string.private_none)
     val noSaved = stringResource(R.string.private_saved_none)
+    val flags = teamFlagsSection(ui?.takeUnless { it.busy }?.teamFlags.orEmpty(), ui?.teamFlagMoreCount ?: 0, openKey) { onOpen(teamFlagKey(it)) }
     val questions = ui?.questionCount?.takeIf { 0 < it }?.let { stringResource(R.string.private_questions, it) }
     KitScreen(title = stringResource(R.string.private_title), onBack = onBack) {
         KitColumn {
@@ -246,8 +259,10 @@ private fun PrivacyList(
                     onAdd = { addingOwnKey = true },
                     onRemove = { removingKey = it?.key.orEmpty() },
                     onSetLock = { openLockSettings(context) },
+                    onMakeCode = onMakeCode,
                 )
             }
+            flags()
         }
     }
     if (addingOwnKey && approvalKey?.canAdd == true && offer?.lock == true) {
@@ -256,7 +271,7 @@ private fun PrivacyList(
             body = approvalKeyWarning(),
             confirm = KitAction(stringResource(R.string.add)) {
                 addingOwnKey = false
-                keyActions.add()
+                if (codeFirst) keyActions.addWithoutRecoveryCode() else keyActions.add()
             },
             onDismiss = { addingOwnKey = false },
         )
@@ -371,6 +386,8 @@ internal fun privacyNotices(ui: PrivacyUi?): List<String> = buildList {
     if (ui.rewritePending) add(stringResource(R.string.private_copies))
     if (ui.rescanPending) add(stringResource(R.string.private_rescan))
     if (ui.teamDeliveryPending) add(stringResource(R.string.private_team_pending))
+    if (0 < ui.teamNoticeCount) add(pluralStringResource(R.plurals.private_team_told, ui.teamNoticeCount, ui.teamNoticeCount))
+    if (0 < ui.teamFlagCount) add(pluralStringResource(R.plurals.private_team_flagged, ui.teamFlagCount, ui.teamFlagCount))
 }
 
 /** What a redaction leaves as it is, by its id (T39). */

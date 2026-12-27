@@ -81,6 +81,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.ReportableName
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.SkeletonBar
@@ -91,6 +93,8 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
@@ -977,7 +981,8 @@ private fun ProtocolRowItem(
     }
     Column {
         HorizontalDivider(color = MainBorderBase)
-        Row(
+        // a claimed row opens its detail, which has the way to report its name too
+        ReportableName(if (row.isMe || claimed) "" else row.name, Sdk.SidecarNameReportPlaceLeaderboard) { report -> Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
@@ -987,7 +992,7 @@ private fun ProtocolRowItem(
                         else -> Color.Transparent
                     }
                 )
-                .then(if (claimed) Modifier.clickable(onClick = onOpenDetail) else Modifier)
+                .then(if (claimed) Modifier.clickable(onClick = onOpenDetail) else report)
                 .heightIn(min = ProtocolRowHeight)
                 .padding(start = 16.dp, end = 32.dp)
                 .clearAndSetSemantics { contentDescription = spoken },
@@ -1058,7 +1063,7 @@ private fun ProtocolRowItem(
                     maxLines = 1,
                 )
             }
-        }
+        } }
         if (item.lineAfter) {
             ProtocolLine(score = lineScore, text = text)
         }
@@ -1275,6 +1280,15 @@ private fun ProtocolDetailSheet(
                         color = TextMuted,
                     )
                 }
+            }
+            if (!row.isMe && row.name.isNotBlank()) reportNameAction(row.name, Sdk.SidecarNameReportPlaceLeaderboard)?.let { report ->
+                KitButton(
+                    report.copy(onClick = {
+                        onDismiss()
+                        report.onClick()
+                    }),
+                    KitWeight.Text,
+                )
             }
             URButton(
                 onClick = onDismiss,

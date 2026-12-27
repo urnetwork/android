@@ -213,6 +213,18 @@ internal fun configureVpnTunnel(
             builder.addDnsServer(dnsIpv6)
         }
         addVpnRoutes(builder, apiLevel, routes)
+        // the network's own devices, each inside a local destination that is
+        // left out above: the more specific route is the one Android takes,
+        // and of two for the same prefix the last. A prefix that isn't one is
+        // left out, since it must not cost the whole tunnel
+        for (prefix in configuration.bridgeRoutes) {
+            val route = try {
+                vpnRoute(prefix)
+            } catch (_: IllegalArgumentException) {
+                continue
+            }
+            builder.addRoute(route.inetAddress(), route.prefixLength)
+        }
     }
 }
 

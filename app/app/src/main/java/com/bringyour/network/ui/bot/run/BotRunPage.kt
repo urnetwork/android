@@ -132,9 +132,11 @@ internal class BotRunRoutes(
     val key: ((key: String) -> Unit)? = null,
     // where a plan or a provider key is connected
     val plans: (() -> Unit)? = null,
+    // the connected services, with what an agent asks for chosen
+    val service: ((AskedService) -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans, service)
 }
 
 /** What the person does with the run itself. */
@@ -146,6 +148,9 @@ internal interface BotRunActions {
     // a session that was cut off goes on: [words] are sent as the person's message, and what the composer holds stays
     fun goOn(words: String) = Unit
     fun dismissNotice() = Unit
+    // one job of the run, and a message that the agent hasn't read
+    fun stopJob(jobId: String) = Unit
+    fun takeBack(messageId: String) = Unit
     // an Sdk.SidecarBotCommand* value
     fun command(id: String) = Unit
     fun chooseLocalModel(name: String) = Unit
@@ -380,6 +385,9 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
     val before = listOf(
         BotRunPill(stringResource(R.string.bot_run_this_device), routes.harnesses),
         BotRunPill(model?.shortName ?: stringResource(R.string.models_title), routes.models, spoken = model?.let { kitFacts(it.name, seen) }, isName = true),
+    ) + listOfNotNull(
+        // the person's own plan, which its work counts toward
+        model?.planName?.ifEmpty { null }?.let { BotRunPill(stringResource(R.string.plans_using, it), routes.plans) },
     )
     // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
     val named = if (agents == null) {
@@ -532,12 +540,6 @@ internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
     }
 }
 
-/** What the person sent that the agent has not taken yet. */
-@Composable
-internal fun BotWaitingToGo(thread: BotThreadUi) = (thread.steering + thread.followUp).forEach { text ->
-    Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-}
-
 /** What went wrong, what waits to be taken, the commands that what is typed can become, and the composer. */
 @Composable
 private fun BotRunFoot(
@@ -561,7 +563,8 @@ private fun BotRunFoot(
         KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
     }
     ui?.model?.let { BotRunHold(it, actions) }
-    if (thread != null) BotWaitingToGo(thread)
+    if (thread != null) BotQueuedMessages(thread.queued, ui?.acts ?: BotRunActs(), actions::takeBack)
+    ui?.acts?.let { BotActFailed(it) }
     ui?.commands?.forEach { command ->
         KitRow(title = "/$command", supporting = commandWords(command), onClick = { actions.command(command) })
     }

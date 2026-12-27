@@ -43,7 +43,7 @@ class SidecarNoticeWakesTest {
 
     // what the system shows, with whose each is
     private class Shade : SidecarNoticeShade {
-        var allowed = SidecarNoticesAllowed(approvals = true, mail = true)
+        var allowed = noticesAllowed(approvals = true, mail = true)
         val standing = linkedMapOf<String, String>()
 
         override fun allowed() = allowed
@@ -90,7 +90,7 @@ class SidecarNoticeWakesTest {
         }
     }
 
-    private fun approval(id: String) = SidecarNotice("approval-$id", Sdk.SidecarWakeNoticeApproval, id)
+    private fun approval(id: String) = SidecarNotice("approval-$id", Sdk.SidecarWakeNoticeApproval, "approval:$id")
 
     private fun read(vararg notices: SidecarNotice, ended: List<String> = emptyList()) =
         SidecarWakeAnswer(Sdk.SidecarWakeEndRead, notices.toList(), ended)
@@ -99,13 +99,13 @@ class SidecarNoticeWakesTest {
     fun aClosedAppShowsWhatWaitsAndSaysSo() {
         val app = App()
         app.starts()
-        app.shade.allowed = SidecarNoticesAllowed(approvals = true, mail = false)
+        app.shade.allowed = noticesAllowed(approvals = true, mail = false)
         app.wake()
         val ask = app.core.asks.single()
         assertEquals("evs", ask.classId)
         assertEquals("7", ask.version)
         // the host of an app that no screen started hears from the wake what it may show
-        assertEquals(SidecarNoticesAllowed(approvals = true, mail = false), ask.allowed)
+        assertEquals(noticesAllowed(approvals = true, mail = false), ask.allowed)
         assertEquals(45_000L, ask.budgetMillis)
         // the phone may stop the app once the wake has ended, so that comes after the notices
         assertTrue(app.ends.isEmpty())
@@ -134,7 +134,7 @@ class SidecarNoticeWakesTest {
 
         val off = App()
         off.starts()
-        off.shade.allowed = SidecarNoticesAllowed(approvals = false, mail = false)
+        off.shade.allowed = noticesAllowed(approvals = false, mail = false)
         off.wake()
         off.answers(read(approval("one")))
         assertTrue(off.core.shown.isEmpty())
@@ -251,11 +251,16 @@ class SidecarNoticeWakesTest {
 
     @Test
     fun anAppThatNoPushWakesLooksEachHourWhereItMayShowSomething() {
-        val nothing = SidecarNoticesAllowed(approvals = false, mail = false)
-        val mail = SidecarNoticesAllowed(approvals = false, mail = true)
+        val nothing = noticesAllowed()
+        val mail = noticesAllowed(mail = true)
         val none = SidecarPushStatus.ForegroundOnly(NoSidecarPushTokens.REASON_NO_PUSH_SERVICE)
-        assertEquals(1L, sidecarLookHours(none, mail))
-        assertEquals(24L, sidecarLookHours(none, nothing))
-        assertEquals(24L, sidecarLookHours(SidecarPushStatus.Registered, mail))
+        for (one in listOf(mail, noticesAllowed(approvals = true), nothing.copy(finishes = true), nothing.copy(security = true))) {
+            assertEquals(one.toString(), Sdk.SidecarAppLookUnpushedMillis, sidecarLookMillis(none, one))
+        }
+        assertEquals(Sdk.SidecarAppLookPushedMillis, sidecarLookMillis(none, nothing))
+        assertEquals(Sdk.SidecarAppLookPushedMillis, sidecarLookMillis(SidecarPushStatus.Registered, mail))
     }
 }
+
+private fun noticesAllowed(approvals: Boolean = false, mail: Boolean = false) =
+    SidecarNoticesAllowed(approvals, mail, finishes = false, security = false)

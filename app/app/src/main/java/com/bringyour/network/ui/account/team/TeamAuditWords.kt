@@ -12,6 +12,8 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditNetworkNameReturned -> R.string.team_audit_network_name_returned
     Sdk.SidecarTeamAuditNetworkAliasChanged -> R.string.team_audit_network_alias_changed
     Sdk.SidecarTeamAuditPersonInvited -> R.string.team_audit_person_invited
+    Sdk.SidecarTeamAuditInviteRevoked -> R.string.team_audit_invite_revoked
+    Sdk.SidecarTeamAuditDeviceRefused -> R.string.team_audit_device_refused
     Sdk.SidecarTeamAuditPersonAdded -> R.string.team_audit_person_added
     Sdk.SidecarTeamAuditPersonApproved -> R.string.team_audit_person_approved
     Sdk.SidecarTeamAuditPersonRemoved -> R.string.team_audit_person_removed
@@ -22,6 +24,8 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditPersonWithdrawn -> R.string.team_audit_person_withdrawn
     Sdk.SidecarTeamAuditGroupChanged -> R.string.team_audit_group_changed
     Sdk.SidecarTeamAuditRolesChanged -> R.string.team_audit_roles_changed
+    Sdk.SidecarTeamAuditRoleFollow -> R.string.team_audit_role_follow
+    Sdk.SidecarTeamAuditRoleLeave -> R.string.team_audit_role_leave
     Sdk.SidecarTeamAuditRemovalSigned -> R.string.team_audit_removal_signed
     Sdk.SidecarTeamAuditPersonAccessEnded -> R.string.team_audit_person_access_ended
     Sdk.SidecarTeamAuditDeviceAccessEnded -> R.string.team_audit_device_access_ended
@@ -68,6 +72,8 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditProjectPartlyRestored -> R.string.team_audit_project_partly_restored
     Sdk.SidecarTeamAuditProviderSecretChanged -> R.string.team_audit_provider_secret_changed
     Sdk.SidecarTeamAuditProviderRemoved -> R.string.team_audit_provider_removed
+    Sdk.SidecarTeamAuditProviderKeyMade -> R.string.team_audit_provider_key_made
+    Sdk.SidecarTeamAuditProviderKeyUsed -> R.string.team_audit_provider_key_used
     Sdk.SidecarTeamAuditSignInRequired -> R.string.team_audit_sign_in_required
     Sdk.SidecarTeamAuditSignInNotRequired -> R.string.team_audit_sign_in_not_required
     Sdk.SidecarTeamAuditSignInRepaired -> R.string.team_audit_sign_in_repaired

@@ -18,6 +18,7 @@ import com.bringyour.network.sidecar.PasskeyEnd
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitController
@@ -54,6 +55,8 @@ internal data class ApprovalKeyUi(
     val stateId: String = "",
     val expiresAtMillis: Long = 0,
     val canAdd: Boolean = false,
+    // this is the person's only device, and they have no recovery code: they are asked to make one before the key
+    val asksRecoveryCode: Boolean = false,
     val canRemove: Boolean = false,
     val others: List<OtherApprovalKey> = emptyList(),
     // the change that is out, an Sdk.SidecarPresenceAct*, and the key on another device that it is of
@@ -107,6 +110,9 @@ internal interface ApprovalKeyActions {
     fun refresh() = Unit
     fun add() = Unit
 
+    /** The same, by a person who was told to make a recovery code first and goes on without one. */
+    fun addWithoutRecoveryCode() = Unit
+
     /** "" is this phone's own key. */
     fun remove(key: String) = Unit
 }
@@ -153,6 +159,7 @@ internal fun approvalKeyController(controller: SidecarPresenceKeyViewController)
             stateId = snapshot.stateId,
             expiresAtMillis = snapshot.expiresAtMillis,
             canAdd = snapshot.canAdd,
+            asksRecoveryCode = snapshot.asksRecoveryCode,
             canRemove = snapshot.canRemove,
             others = sdkValues(snapshot.others.len(), snapshot.others::get) {
                 OtherApprovalKey(it.key, it.deviceName, it.expiresAtMillis)
@@ -213,7 +220,8 @@ private fun approvalKeyReason(presenceId: String): Int? =
  * This phone's key and what to do with it, or what is in its way; then the
  * person's keys on their other devices. [offer] is what a phone without one
  * offers. [onPasskey], [onAdd] (the phone's own key) and [onRemove] ask
- * first, [onSetLock] opens the phone's own page for its lock.
+ * first, [onSetLock] opens the phone's own page for its lock and
+ * [onMakeCode] the page that makes a recovery code.
  */
 internal fun KitColumnScope.approvalKeySection(
     ui: ApprovalKeyUi,
@@ -224,11 +232,12 @@ internal fun KitColumnScope.approvalKeySection(
     onAdd: () -> Unit,
     onRemove: (OtherApprovalKey?) -> Unit,
     onSetLock: () -> Unit,
+    onMakeCode: () -> Unit,
 ) {
     title(words.title, key = "own-key-title")
     when (ui.read.shown.body) {
         KitBody.Skeleton -> block("own-key") { KitSkeleton(1) }
-        KitBody.Content, KitBody.Empty -> block("own-key") { ApprovalKeyCard(ui, offer, onRetry, onPasskey, onAdd, { onRemove(null) }, onSetLock) }
+        KitBody.Content, KitBody.Empty -> block("own-key") { ApprovalKeyCard(ui, offer, onRetry, onPasskey, onAdd, { onRemove(null) }, onSetLock, onMakeCode) }
         else -> block("own-key") {
             KitMessage(words.unavailable, action = KitAction(stringResource(R.string.retry), onClick = onRetry), inCard = true)
         }
@@ -254,7 +263,11 @@ internal fun KitColumnScope.approvalKeySection(
 private fun removal(enabled: Boolean, onRemove: () -> Unit) =
     KitAction(stringResource(R.string.approval_event_remove), enabled = enabled, danger = true, onClick = onRemove)
 
-/** The passkey first, then why the phone's lock is offered too, then the card of the phone's own key. */
+/**
+ * The passkey first, then why the phone's lock is offered too, then the card
+ * of the phone's own key. Where a recovery code comes first, that card stands
+ * in place of the first way to a key.
+ */
 @Composable
 private fun ApprovalKeyCard(
     ui: ApprovalKeyUi,
@@ -264,13 +277,20 @@ private fun ApprovalKeyCard(
     onAdd: () -> Unit,
     onRemove: () -> Unit,
     onSetLock: () -> Unit,
+    onMakeCode: () -> Unit,
 ) = Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
     if (offer == null) {
         KitSkeleton(1)
         return@Column
     }
     val busy = ui.changingId.isNotEmpty() && ui.changingKey.isEmpty()
-    if (offer.passkey) {
+    val none = ui.stateId == Sdk.SidecarPresenceKeyNone
+    val codeFirst = ui.asksRecoveryCode && (offer.passkey || offer.lock && none)
+    if (codeFirst) {
+        CodeFirstCard(onMakeCode, KitAction(stringResource(R.string.approval_key_without_code), enabled = !busy && (offer.passkey || ui.canAdd), agrees = true) {
+            if (offer.passkey) onPasskey() else onAdd()
+        })
+    } else if (offer.passkey) {
         KitGroup {
             KitRow(title = stringResource(R.string.private_add_key), end = KitEnd.Act(KitAction(stringResource(R.string.add), enabled = !busy, onClick = onPasskey)))
         }
@@ -278,13 +298,24 @@ private fun ApprovalKeyCard(
     val why = offer.why?.let { stringResource(it) }
     if (why != null && !offer.lock) {
         KitMessage(why, inCard = true)
-    } else if (why != null && ui.stateId == Sdk.SidecarPresenceKeyNone) {
+    } else if (why != null && codeFirst && !offer.passkey) {
+        // the card above leads to the lock
+        KitNote(why)
+    } else if (why != null && none) {
         KitMessage(why, action = KitAction(stringResource(R.string.approval_key_use_lock), enabled = ui.canAdd && !busy, onClick = onAdd), inCard = true)
     } else {
         if (why != null) KitNote(why)
-        if (!offer.passkey || offer.lock) OwnKeyCard(ui, busy, onRetry, onAdd, onRemove, onSetLock)
+        if ((!offer.passkey || offer.lock) && !(codeFirst && none)) OwnKeyCard(ui, busy, onRetry, onAdd, onRemove, onSetLock)
     }
 }
+
+/** No other device can replace the key of a person's only one, so a recovery code comes first. They can go on without. */
+@Composable
+private fun CodeFirstCard(onMakeCode: () -> Unit, without: KitAction) = KitAttention(
+    title = stringResource(R.string.private_add_key),
+    body = stringResource(R.string.approval_key_code_first),
+    actions = listOf(KitAction(stringResource(R.string.approval_key_make_code), onClick = onMakeCode), without),
+)
 
 /** The phone's own key, in its key store, or the passkey that it has. */
 @Composable

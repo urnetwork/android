@@ -5,6 +5,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -13,15 +14,28 @@ import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.sdk.Sdk
 
-/** What the person lets the app notify of. */
-internal data class SidecarNoticesAllowed(val approvals: Boolean, val mail: Boolean)
+/** What the phone lets the app notify of. */
+internal data class SidecarNoticesAllowed(val approvals: Boolean, val mail: Boolean, val finishes: Boolean, val security: Boolean) {
+    val any: Boolean get() = approvals || mail || finishes || security
+}
 
 /**
- * One thing that waits for the person, as the sdk's wake answers it
+ * What waits for the person, as the sdk's wake answers it
  * (SidecarWakeNotice). Nothing in it is for them to read: [key] names the
- * notice to the phone, and [targetId] is what a tap opens.
+ * notice to the phone, and [link] is where a tap leads, in the sdk's own
+ * words (SidecarShellViewController.Land). A [count] above 1 is one notice
+ * for many.
  */
-internal data class SidecarNotice(val key: String, val kindId: String, val targetId: String)
+internal data class SidecarNotice(
+    val key: String,
+    val kindId: String,
+    val link: String,
+    val count: Int = 1,
+    // shown without a sound, and without lighting the screen
+    val quiet: Boolean = false,
+    // how what has finished ended, an Sdk.SidecarWakeReason*
+    val reasonId: String = "",
+)
 
 /** The system's notices of what waits, which the JVM tests stand in for. One thread, never the main one. */
 internal interface SidecarNoticeShade {
@@ -38,64 +52,94 @@ internal interface SidecarNoticeShade {
 }
 
 /**
- * What waits for the person while the app is closed, in two channels, so that
- * the system lets them turn off approvals and mail one by one. What they
- * turned off doesn't wake the phone either ([SdkSidecarHost] tells the sdk).
+ * What waits for the person while the app is closed, in four channels, so
+ * that the system lets them turn each off by itself. What they turned off
+ * doesn't wake the phone either ([SdkSidecarHost] tells the sdk).
  *
  * A notice reads the same on a locked phone and an open one, since it says
  * only that something waits: no name, sender, subject or address. A tap opens
- * the app at the approval or the mail, and decides nothing.
+ * the app at what it is about, or at the list of many, and decides nothing.
  */
 internal class SidecarNotices(private val context: Context) : SidecarNoticeShade {
     private val manager = NotificationManagerCompat.from(context)
 
-    private class Kind(val channelId: String, @StringRes val channelName: Int, @StringRes val text: Int, val route: String, val category: String)
+    private class Channel(val id: String, @StringRes val name: Int, val importance: Int = NotificationManagerCompat.IMPORTANCE_DEFAULT)
 
-    private val approval = Kind(
-        "sidecar_approvals", R.string.settings_group_approvals, R.string.sidecar_notice_approval,
-        QuickConnectActivity.ROUTE_APPROVAL, NotificationCompat.CATEGORY_REMINDER,
-    )
-    // asked and answered as approvals are, so it goes by their channel
-    private val answer = Kind(
-        approval.channelId, approval.channelName, R.string.sidecar_notice_answer,
-        QuickConnectActivity.ROUTE_ANSWER, NotificationCompat.CATEGORY_STATUS,
-    )
-    private val mail = Kind(
-        "sidecar_mail", R.string.sidecar_notice_mail_channel, R.string.sidecar_notice_mail,
-        QuickConnectActivity.ROUTE_MAIL, NotificationCompat.CATEGORY_EMAIL,
+    private val approvals = Channel("sidecar_approvals", R.string.settings_group_approvals)
+    private val mail = Channel("sidecar_mail", R.string.sidecar_notice_mail_channel)
+    private val finishes = Channel("sidecar_finishes", R.string.sidecar_notice_finish_channel)
+    private val security = Channel("sidecar_security", R.string.sidecar_notice_security_channel, NotificationManagerCompat.IMPORTANCE_HIGH)
+
+    /** The words of one notice and of one for many, by what it is about. */
+    private class Kind(
+        val channel: Channel,
+        // null for an end that this build has no words for
+        @StringRes val text: Int?,
+        // null for one that never stands for many
+        @PluralsRes val manyText: Int?,
+        val category: String = NotificationCompat.CATEGORY_STATUS,
     )
 
-    /** Makes both channels, so that each can be turned off before its first notice, or names them again in the app's language. */
+    /** What [notice] says, null for a kind that this build has no words for. */
+    private fun kindOf(notice: SidecarNotice): Kind? = when (notice.kindId) {
+        Sdk.SidecarWakeNoticeApproval ->
+            Kind(approvals, R.string.sidecar_notice_approval, R.plurals.sidecar_notice_approval_many, NotificationCompat.CATEGORY_REMINDER)
+        // it waits among the approvals
+        Sdk.SidecarWakeNoticeHeld ->
+            Kind(approvals, R.string.sidecar_notice_held, R.plurals.sidecar_notice_held_many, NotificationCompat.CATEGORY_REMINDER)
+        // asked and answered as approvals are, so it goes by their channel
+        Sdk.SidecarWakeNoticeAnswer -> Kind(approvals, R.string.sidecar_notice_answer, R.plurals.sidecar_notice_approval_many)
+        Sdk.SidecarWakeNoticeSecurity -> Kind(security, R.string.sidecar_notice_security, R.plurals.sidecar_notice_security_many)
+        // it opens the page Name, which says what the news is
+        Sdk.SidecarWakeNoticeNetworkName -> Kind(security, R.string.name_notify, manyText = null)
+        Sdk.SidecarWakeNoticeFinish -> Kind(finishes, finishText(notice.reasonId), R.plurals.sidecar_notice_finish_many)
+        Sdk.SidecarWakeNoticeMail -> Kind(mail, R.string.sidecar_notice_mail, R.plurals.sidecar_notice_mail_many, NotificationCompat.CATEGORY_EMAIL)
+        else -> null
+    }
+
+    @StringRes
+    private fun finishText(reasonId: String): Int? = when (reasonId) {
+        Sdk.SidecarWakeReasonGoalDone -> R.string.sidecar_notice_finish_done
+        Sdk.SidecarWakeReasonStopped -> R.string.sidecar_notice_finish_stopped
+        Sdk.SidecarWakeReasonFailed -> R.string.sidecar_notice_finish_failed
+        Sdk.SidecarWakeReasonScheduleFailed -> R.string.programs_schedule_notice_failed
+        Sdk.SidecarWakeReasonSchedulePaused -> R.string.programs_schedule_notice_paused
+        Sdk.SidecarWakeReasonAnswered -> R.string.sidecar_notice_finish_answered
+        else -> null
+    }
+
+    /** Makes the channels, so that each can be turned off before its first notice, or names them again in the app's language. */
     fun createChannels() {
         runCatching {
             manager.createNotificationChannelsCompat(
-                listOf(approval, mail).map { kind ->
-                    NotificationChannelCompat.Builder(kind.channelId, NotificationManagerCompat.IMPORTANCE_DEFAULT)
-                        .setName(context.getString(kind.channelName))
+                listOf(approvals, security, finishes, mail).map { channel ->
+                    NotificationChannelCompat.Builder(channel.id, channel.importance)
+                        .setName(context.getString(channel.name))
                         .build()
                 },
             )
         }
     }
 
-    override fun allowed() = SidecarNoticesAllowed(approvals = allowed(approval), mail = allowed(mail))
+    override fun allowed() = SidecarNoticesAllowed(
+        approvals = allowed(approvals), mail = allowed(mail), finishes = allowed(finishes), security = allowed(security),
+    )
 
-    private fun allowed(kind: Kind): Boolean {
+    private fun allowed(channel: Channel): Boolean {
         // no channel yet: nothing turned it off
-        val importance = manager.getNotificationChannelCompat(kind.channelId)?.importance
+        val importance = manager.getNotificationChannelCompat(channel.id)?.importance
         return manager.areNotificationsEnabled() && importance != NotificationManagerCompat.IMPORTANCE_NONE
     }
 
     @SuppressLint("MissingPermission")
     override fun show(notice: SidecarNotice, ownerId: String): Boolean {
-        val kind = when (notice.kindId) {
-            Sdk.SidecarWakeNoticeApproval -> approval
-            Sdk.SidecarWakeNoticeAnswer -> answer
-            Sdk.SidecarWakeNoticeMail -> mail
-            else -> return false
+        val kind = kindOf(notice) ?: return false
+        val words = when {
+            1 < notice.count && kind.manyText != null -> context.resources.getQuantityString(kind.manyText, notice.count, notice.count)
+            else -> context.getString(kind.text ?: return false)
         }
         createChannels()
-        if (!allowed(kind)) return false
+        if (!allowed(kind.channel)) return false
         return runCatching {
             val target = PendingIntent.getActivity(
                 context,
@@ -104,19 +148,20 @@ internal class SidecarNotices(private val context: Context) : SidecarNoticeShade
                     .setAction(QuickConnectActivity.ACTION_OPEN)
                     // one intent for each notice
                     .addCategory(notice.key)
-                    .putExtra(QuickConnectActivity.EXTRA_ROUTE, kind.route + notice.targetId),
+                    .putExtra(QuickConnectActivity.EXTRA_ROUTE, notice.link),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
             manager.notify(
                 notice.key,
                 ID,
-                NotificationCompat.Builder(context, kind.channelId)
+                NotificationCompat.Builder(context, kind.channel.id)
                     .setSmallIcon(R.drawable.ic_status)
                     .setContentTitle(context.getString(R.string.app_name))
-                    .setContentText(context.getString(kind.text))
+                    .setContentText(words)
                     .setCategory(kind.category)
                     .setContentIntent(target)
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                    .setSilent(notice.quiet)
                     .setOnlyAlertOnce(true)
                     .setAutoCancel(true)
                     .addExtras(Bundle().apply { putString(OWNER, ownerId) })

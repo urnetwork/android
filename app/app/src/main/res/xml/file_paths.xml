@@ -2,4 +2,6 @@
     <files-path name="logs" path="." />
     <!-- share payloads written to cacheDir/share (the identity key identicon png) -->
     <cache-path name="share" path="share/" />
+    <!-- the one copy of a file that another app may open and change (the file screen's Open in another app) -->
+    <cache-path name="elsewhere" path="elsewhere/" />
 </paths>

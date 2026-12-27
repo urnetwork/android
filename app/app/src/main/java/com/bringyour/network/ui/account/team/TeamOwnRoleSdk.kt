@@ -57,6 +57,7 @@ internal fun teamRoleEditController(controller: SidecarTeamRoleEditViewControlle
                         signaturesNeeded = it.signaturesNeeded,
                         needsOwner = it.needsOwner,
                         replacesWaiting = it.replacesWaiting,
+                        followsGroup = it.followsGroup,
                         endsMillis = it.endsMillis,
                         signatureId = it.signatureId,
                         errorId = it.errorId,

@@ -17,6 +17,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -61,6 +62,8 @@ internal fun TeamScreen(
     onProjectsOpened: () -> Unit = {},
     // the page of one of the person's own agents, in the Bot area
     onOpenAgent: (name: String) -> Unit = {},
+    // "New repository", which is in Storage
+    onNewRepository: () -> Unit = {},
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -103,15 +106,17 @@ internal fun TeamScreen(
                     )
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
-                    TeamPlace.Projects -> TeamProjectsPage(viewModel, back)
+                    TeamPlace.Projects, TeamPlace.Project, TeamPlace.ProjectFolders -> TeamProjectsPage(viewModel, place, onNewRepository, back)
                     TeamPlace.Agents, TeamPlace.Agent -> TeamAgentsPage(viewModel, place, onOpenAgent, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
+                    TeamPlace.Invites -> TeamInvitesPage(viewModel, back)
                     TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
                     TeamPlace.OwnRole, TeamPlace.Rights -> TeamRoleEditPage(viewModel, place, back)
                     TeamPlace.Group -> TeamGroupPage(viewModel, back)
                     TeamPlace.Rules, TeamPlace.Rule, TeamPlace.WaitingChange, TeamPlace.Check -> TeamRulesPage(viewModel, place, onOpenApprovals, back)
                     TeamPlace.SignIn -> TeamSignInPage(viewModel, back)
+                    TeamPlace.GroupRoles, TeamPlace.ProviderGroup -> TeamGroupRolesPage(viewModel, place, back)
                     TeamPlace.Domains, TeamPlace.Domain, TeamPlace.DomainMail -> TeamDomainsPage(viewModel, place, back)
                     TeamPlace.Audit, TeamPlace.Webhooks -> TeamAuditPage(viewModel, place, back)
                 }
@@ -199,7 +204,8 @@ private fun TeamOverviewPage(
             }
         }
     }
-    TeamOverviewFrame(ui, viewModel.hostState.now(), selected = viewModel.places.getOrNull(1), actions, onBack)
+    val plan = if (ui?.buysPlan == true) viewModel.plan.shown() else null
+    TeamOverviewFrame(ui, viewModel.hostState.now(), selected = viewModel.places.getOrNull(1), actions, onBack, plan)
     viewModel.leaving?.let { page ->
         TeamLeaveSheet(
             leave = page.shown(),
@@ -243,6 +249,8 @@ internal fun TeamOverviewFrame(
     selected: TeamPlace?,
     actions: TeamOverviewActions,
     onBack: () -> Unit,
+    // how the Team's plan stands, null for whoever has no page for it
+    plan: TeamPlanUi? = null,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host)
@@ -280,7 +288,7 @@ internal fun TeamOverviewFrame(
                         KitRow(stringResource(R.string.team_plan_info), end = KitEnd.Go(), selected = selected == TeamPlace.Plan, onClick = actions::plan)
                     }
                     Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
-                    Sdk.SidecarTeamAccountMember -> member(ui, sections, short, selected, actions)
+                    Sdk.SidecarTeamAccountMember -> member(ui, sections, short, selected, actions, plan)
                 }
                 group("more") {
                     KitRow(
@@ -338,6 +346,7 @@ private fun KitColumnScope.member(
     short: String?,
     selected: TeamPlace?,
     actions: TeamOverviewActions,
+    plan: TeamPlanUi?,
 ) {
     if (short != null) block("admins-short") { KitMessage(short, inCard = true) }
     // one that this app has no page for stays out, as a row does
@@ -393,7 +402,7 @@ private fun KitColumnScope.member(
             val title = teamRowTitle(row.id) ?: return@rows
             KitRow(
                 title = stringResource(title),
-                supporting = teamReason(row.reasonId),
+                supporting = teamReason(row.reasonId) ?: if (row.id == Sdk.SidecarTeamRowBilling) plan?.let { teamPlanLine(it) } else null,
                 end = if (row.enabled) KitEnd.Go(row.count?.let { if (row.countOver) "$it+" else "$it" }) else KitEnd.None,
                 selected = selected != null && selected == teamRowPlace(row.id),
                 enabled = row.enabled,
@@ -402,6 +411,14 @@ private fun KitColumnScope.member(
         }
     }
 }
+
+/** How the plan stands, so that a payment that failed is not first learned on the plan's own page. Null while that isn't read. */
+@Composable
+private fun teamPlanLine(plan: TeamPlanUi): String? = if (plan.read.shown.body != KitBody.Content) null else kitFacts(
+    if (plan.planOn) null else stringResource(R.string.team_plan_none),
+    plan.seats?.waitingCount?.takeIf { 0 < it }?.let { stringResource(R.string.team_seats_waiting, it) },
+    if (plan.paymentDue) stringResource(R.string.team_plan_payment_due) else null,
+)
 
 /**
  * Whether the Team pays for its members' data on other people's sites. The

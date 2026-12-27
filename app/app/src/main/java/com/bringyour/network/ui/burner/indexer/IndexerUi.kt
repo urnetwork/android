@@ -28,6 +28,10 @@ internal data class IndexerUi(
     val ask: String = "",
     // an Sdk.SidecarBurnerAsk*: who sets up the always-on computer that a network with its own storage needs for its mail, None for no need
     val computerAsk: String = "",
+    // mail is off for the whole network, and whether somebody had turned it off; [mailOffAsk] is an Sdk.SidecarBurnerAsk*: who can turn it on
+    val mailOff: Boolean = false,
+    val mailOffAsk: String = "",
+    val mailTurnedOff: Boolean = false,
     val optionsRead: PageRead = unread,
     // Sdk.SidecarMailIndexer* ways, in their order
     val options: List<String> = emptyList(),
@@ -143,6 +147,9 @@ internal fun indexerController(controller: SidecarMailIndexerViewController) =
             indexer = snapshot.indexer,
             ask = snapshot.ask,
             computerAsk = snapshot.computerAsk,
+            mailOff = snapshot.mailOff,
+            mailOffAsk = snapshot.mailOffAsk,
+            mailTurnedOff = snapshot.mailTurnedOff,
             optionsRead = snapshot.optionsRead.toPage(),
             options = sdkValues(snapshot.options.len(), snapshot.options::get) { it.id },
             store = snapshot.store?.let { StoreOffer(it.read.toPage(), it.sidecarId, it.name, it.freeBytes, it.task.toUi()) },

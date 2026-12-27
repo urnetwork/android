@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.team
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -60,6 +61,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
     }
     val notice = ui?.notice?.let { agentAccessNotice(it) }
     val whose = use?.agent?.let { kitFacts(agentPlace(it.harnessName, it.deviceName), it.personName.ifEmpty { null }?.let { name -> pageAddress(name) }) }
+    val copied = use?.agent?.let { agentCopied(it) }
     val answer = stringResource(R.string.agent_access_answer)
     val ask = stringResource(R.string.agent_access_ask)
     val answerWords = use?.let { answerLine(it) }
@@ -70,12 +72,15 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                 block("notice") { KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true) }
             }
             if (whose != null) note(whose, key = "whose")
+            if (copied != null) note(copied, key = "copied")
             read(read.shown, words, onRetry = actions::refresh) {
                 if (use == null || use.stateId == Sdk.SidecarAgentUseLoading) {
                     block("loading") { KitSkeleton(1) }
                     return@read
                 }
-                group("state") { UseStateRow(use, actions) }
+                group("state") {
+                    UseStateRow(use, actions)
+                }
                 // for more than was given, or for a new limit: the list opens this page instead of asking
                 if (use.agent.canAsk) {
                     block("ask") { KitButton(KitAction(ask) { actions.startAsk(use.agent.key) }, KitWeight.Secondary) }
@@ -86,7 +91,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                 } else if (answerWords != null) {
                     note(answerWords, key = "answer-line")
                 }
-                if (use.heldId.isNotEmpty()) block("held") { KitNote(agentHeld(use.heldId), tone = KitTone.Caution) }
+                if (use.heldId.isNotEmpty()) block("held") { KitNote(stringResource(agentHeldWords(use.heldId)), tone = KitTone.Caution) }
                 if (use.agent.levelId == Sdk.SidecarAgentLevelPrompt) task(use, draft, { draft = it }, actions)
                 if (use.stateId != Sdk.SidecarAgentUseEnded) {
                     group("give-up") {
@@ -160,16 +165,15 @@ private fun KitColumnScope.task(use: TeamAgentUse, draft: TextFieldValue, onDraf
 }
 
 /** Why the agent did nothing more. One that this build doesn't know is said all the same. */
-@Composable
-internal fun agentHeld(heldId: String): String = stringResource(
+@StringRes
+private fun agentHeldWords(heldId: String): Int =
     when (heldId) {
         Sdk.SidecarAgentHeldLimit -> R.string.agent_access_held_limit
         Sdk.SidecarAgentHeldEnded -> R.string.agent_access_held_ended
         Sdk.SidecarAgentHeldModel -> R.string.agent_access_held_model
         Sdk.SidecarAgentHeldTool -> R.string.agent_access_held_tool
         else -> R.string.agent_access_held
-    },
-)
+    }
 
 @Composable
 private fun AgentGiveUpQuestion(end: TeamAgentEnd, actions: TeamAgentsActions) = KitConfirm(

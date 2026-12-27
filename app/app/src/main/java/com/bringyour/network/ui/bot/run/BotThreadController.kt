@@ -33,9 +33,10 @@ internal data class BotThreadUi(
     val running: Boolean = false,
     val closed: Boolean = false,
     val runNanoUsd: Long = 0,
-    // what the person sent that the agent has not taken yet
-    val steering: List<String> = emptyList(),
-    val followUp: List<String> = emptyList(),
+    // what was sent that the agent has not been given yet
+    val queued: List<BotQueuedMessage> = emptyList(),
+    // of a session elsewhere: the Bot's own run has them in BotRunUi
+    val acts: BotRunActs = BotRunActs(),
     val olderUnavailable: Boolean = false,
     // the record here has not received all of the run yet
     val incomplete: Boolean = false,
@@ -52,7 +53,14 @@ internal data class BotThreadUi(
 
 /** What the person can tell the agent of a thread now. */
 @Immutable
-internal data class BotThreadCan(val prompt: Boolean = false, val steer: Boolean = false, val stop: Boolean = false, val answer: Boolean = false)
+internal data class BotThreadCan(
+    val prompt: Boolean = false,
+    val steer: Boolean = false,
+    val stop: Boolean = false,
+    val answer: Boolean = false,
+    val stopJob: Boolean = false,
+    val takeBack: Boolean = false,
+)
 
 /** What became of what the person told it: [failed] is an Sdk.SidecarThreadTold* value, and [failedId] an Sdk.SidecarThreadTell* one. */
 @Immutable
@@ -114,15 +122,17 @@ internal data class BotThreadTool(
     val needs: String = "",
     val needsOf: String = "",
     val callId: String = "",
+    // of a call that goes on by itself, by which it is stopped
+    val jobId: String = "",
     // the email that the call read
     val mail: BotThreadMail? = null,
     // the events that the call was to add and ur did not
     val notAdded: BotThreadNotAdded? = null,
 ) : BotThreadPart
 
-/** The events that no linked calendar took, by what the agent calls them. Fewer names than [count] where some have none. */
+/** The events that no linked calendar took, by what the agent calls them. Fewer names than [count] where some have none. The [offer] opens their cards, "" for none. */
 @Immutable
-internal data class BotThreadNotAdded(val count: Long, val titles: List<String> = emptyList())
+internal data class BotThreadNotAdded(val count: Long, val titles: List<String> = emptyList(), val offer: String = "")
 
 /** An email that an agent read: the inbox it came to, who sent it and its subject, which are other people's words. */
 @Immutable
@@ -324,8 +334,8 @@ internal class SdkBotThreadController(
             running = snapshot.running,
             closed = snapshot.closed,
             runNanoUsd = snapshot.runNanoUsd,
-            steering = snapshot.steering.values(),
-            followUp = snapshot.followUp.values(),
+            queued = botQueued(snapshot.queued),
+            acts = botRunActs(snapshot.acts),
             olderUnavailable = snapshot.olderUnavailable,
             incomplete = snapshot.incomplete,
             output = snapshot.output?.let {
@@ -333,7 +343,7 @@ internal class SdkBotThreadController(
                     ?: BotThreadOutput(it.key, it.offset, it.state, it.text, it.nextOffset, it.byteCount, it.gone)
             },
             linkErrorId = snapshot.linkErrorId,
-            can = snapshot.can.let { BotThreadCan(it.prompt, it.steer, it.stop, it.answer) },
+            can = snapshot.can.let { BotThreadCan(it.prompt, it.steer, it.stop, it.answer, it.stopJob, it.takeBack) },
             told = snapshot.told.let {
                 BotThreadTold(it.sending, it.sentCount, it.stopping, it.answeringId, it.failed, it.failedId, it.requestId)
             },
@@ -397,8 +407,9 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             needs = tool.needs,
             needsOf = tool.needsOf,
             callId = tool.callId,
+            jobId = tool.jobId,
             mail = tool.mail?.let { BotThreadMail(it.address, it.sender, it.subject) },
-            notAdded = tool.calendarNotAdded?.let { BotThreadNotAdded(it.count, it.titles.values()) },
+            notAdded = tool.calendarNotAdded?.let { BotThreadNotAdded(it.count, it.titles.values(), it.offer) },
         )
     }
     row.status?.let {

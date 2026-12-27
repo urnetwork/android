@@ -91,7 +91,7 @@ internal fun BotRunHere(
             draft = it
             calls.setDraft(it.text)
         },
-        routes = routes.withDetails { details = true }, actions = calls, links = links, disclosures = disclosures, indicator = botLeftOpenIndicator(pages.leftOpen.shown()), work = work,
+        routes = routes.withDetails { details = true }, actions = calls, links = rememberJobLinks(links, ui?.acts ?: BotRunActs(), calls::stopJob), disclosures = disclosures, indicator = botLeftOpenIndicator(pages.leftOpen.shown()), work = work,
         deadline = when {
             hasCard && deadline != null -> ({ folded -> BotRunDeadlineCard(deadline, calls, onOpen = { details = true }, folded) })
             thread?.running == true && card?.intent != null -> ({ folded -> BotRunIntentRow(card.intent, onOpen = { details = true }, folded) })
@@ -105,7 +105,7 @@ internal fun BotRunHere(
                 BotStopAsking(thread?.stopAskingId.orEmpty(), onStop = calls::stopAskingAway)
                 aside?.invoke()
                 // the tiers' page stands over the session itself
-                asked.filter { it.kind != Sdk.SidecarRunRequestModelTiers }.forEach { BotRunRequestCard(it, calls, openKey = routes.key, openBalance = routes.balance) }
+                asked.filter { it.kind != Sdk.SidecarRunRequestModelTiers }.forEach { BotRunRequestCard(it, calls, openKey = routes.key, openBalance = routes.balance, openService = routes.service) }
                 waits.forEach { BotRunQuestionCard(it, calls) }
             }
         },

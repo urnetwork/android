@@ -178,9 +178,19 @@ private fun addressWords(prompt: PrivatePrompt): String? = when (prompt.flag) {
     "" -> null
     Sdk.SidecarHumanInputAddressPlainHttp -> stringResource(R.string.private_address_http)
     Sdk.SidecarHumanInputAddressPunycode -> stringResource(R.string.private_address_letters)
-    Sdk.SidecarHumanInputAddressLookalike -> stringResource(R.string.private_address_lookalike)
+    Sdk.SidecarHumanInputAddressLookalike ->
+        if (prompt.resembles.isEmpty()) stringResource(R.string.private_address_lookalike)
+        else stringResource(R.string.private_address_resembles, pageAddress(prompt.resembles))
     Sdk.SidecarHumanInputAddressIp -> stringResource(R.string.private_address_number)
     else -> stringResource(R.string.private_address_unreadable)
+}
+
+/** Why a value that the person saved under this name isn't used here, or null. */
+@Composable
+private fun savedElsewhereWords(prompt: PrivatePrompt, field: PrivateField): String? = when (field.savedFor) {
+    "" -> null
+    prompt.destination -> stringResource(R.string.private_saved_other_connection, field.label, pageAddress(field.savedFor))
+    else -> stringResource(R.string.private_saved_elsewhere, field.label, pageAddress(field.savedFor))
 }
 
 /** T42. Closing the app leaves unanswered requests parked. */
@@ -263,10 +273,12 @@ internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (Side
                         .semantics { contentDescription = field.label },
                     update = { it.setTextColor(ink) },
                 )
+                savedElsewhereWords(prompt, field)?.let { KitNote(it) }
             }
         }
         PrivateUseChoices(field.canUseForRun, field.canSave, slot.use) { slot.use = it }
     }
+    if (prompt.inEnclave) KitNote(stringResource(R.string.private_in_enclave))
     KitButtonPair(
         secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = onCancel), KitWeight.Secondary, fill = true) },
         primary = {

@@ -70,6 +70,7 @@ internal interface ArchiveActions {
     fun citation(proposalVersion: Long, key: String, included: Boolean) = Unit
     fun history(on: Boolean) = Unit
     fun audience(id: String) = Unit
+    fun description(text: String) = Unit
     fun binary(reviewVersion: Long, key: String, included: Boolean) = Unit
     fun review() = Unit
 
@@ -255,6 +256,17 @@ private fun KitColumnScope.choices(ui: ArchiveUi, sharing: Boolean, text: Archiv
         }
     } else {
         if (sharing) audience(ui, text, actions)
+        if (ui.takesDescription) {
+            block("description") {
+                FormField(
+                    stringResource(R.string.programs_share_description),
+                    ui.description,
+                    actions::description,
+                    note = if (0 < ui.descriptionOverCount) stringResource(R.string.bot_agents_too_long) else null,
+                    maxLines = 6,
+                )
+            }
+        }
         group("history") {
             KitRow(
                 title = stringResource(R.string.programs_include_history),

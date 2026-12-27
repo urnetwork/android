@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.browser.customtabs.CustomTabsIntent
+import com.bringyour.network.MainApplication
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
@@ -54,9 +55,17 @@ object SidecarConnectPages {
         }
     }
 
-    /** Takes [link] for the page that waits for it, whose browser then closes. False for a link no page waits for. */
-    fun cameBack(context: Context, link: Uri): Boolean {
-        val page = waiting?.takeIf { isRedirect(link, it.redirect) } ?: return false
+    /**
+     * Takes [link] for the page that waits for it, whose browser then closes. False for a link no page waits for. A sign-in to a
+     * cloud goes on waiting after its page was closed, so [takeCloudLink] is asked first. Nothing here keeps or logs the link.
+     */
+    fun cameBack(context: Context, link: Uri, takeCloudLink: (String) -> Boolean = { cloudLinkOf(context, it) }): Boolean {
+        val taken = link.scheme == "ur" && link.host == "cloud" && takeCloudLink(link.toString())
+        val page = waiting?.takeIf { isRedirect(link, it.redirect) }
+        if (page == null) {
+            if (taken) context.packageManager.getLaunchIntentForPackage(context.packageName)?.let(context::startActivity)
+            return taken
+        }
         page.answer.complete(link.toString())
         // the browser is above the activity that opened it, which this brings to the front
         context.startActivity(
@@ -65,6 +74,9 @@ object SidecarConnectPages {
         )
         return true
     }
+
+    private fun cloudLinkOf(context: Context, link: String): Boolean =
+        (context.applicationContext as? MainApplication)?.sidecarHost?.takeCloudLink(link) == true
 
     internal fun url(): Uri? = waiting?.url
 

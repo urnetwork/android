@@ -53,6 +53,7 @@ data class NetworkPeerUi(
 private class NetworkPeersReading(
     val peers: List<NetworkPeerUi>,
     val connectedCount: Int,
+    val listOff: Boolean,
     val provideEnabled: Boolean,
     val providerHasNetworkKey: Boolean,
 )
@@ -93,6 +94,11 @@ class NetworkPeersViewModel @Inject constructor(
     // other devices online" count. Connecting to a peer still requires
     // provide, which is what the filtered list above captures.
     var connectedCount by mutableStateOf(0)
+        private set
+
+    // the network has more devices than the live list carries: neither the count
+    // nor the peers are known here, and Manage devices has them
+    var listOff by mutableStateOf(false)
         private set
 
     var provideEnabled by mutableStateOf(false)
@@ -143,6 +149,7 @@ class NetworkPeersViewModel @Inject constructor(
     private fun setupDevice(device: DeviceLocal?) {
         connectedProvidePeers = listOf()
         connectedCount = 0
+        listOff = false
         provideEnabled = false
         providerHasNetworkKey = false
         deviceName = ""
@@ -244,6 +251,7 @@ class NetworkPeersViewModel @Inject constructor(
         return NetworkPeersReading(
             peers = peers,
             connectedCount = vc.connectedCount.toInt(),
+            listOff = vc.listOff,
             provideEnabled = device.provideEnabled,
             providerHasNetworkKey = keysContainNetwork(device.provideSecretKeys),
         )
@@ -253,6 +261,7 @@ class NetworkPeersViewModel @Inject constructor(
     private fun publish(reading: NetworkPeersReading) {
         connectedProvidePeers = reading.peers
         connectedCount = reading.connectedCount
+        listOff = reading.listOff
         provideEnabled = reading.provideEnabled
         providerHasNetworkKey = reading.providerHasNetworkKey
     }

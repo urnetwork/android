@@ -2709,6 +2709,12 @@ class MainApplication : Application(), Configuration.Provider {
         val pressureTracker = DefaultNetworkPressureTracker<Network>()
         val qualityTracker = DefaultNetworkQualityTracker<Network>()
         val cellularQualityTracker = DefaultCellularQualityTracker()
+        val localAddresses = BridgeLocalAddresses { addresses ->
+            val list = Sdk.newStringList()
+            addresses.forEach(list::add)
+            runCatching { callbackDevice?.setBridgeLocalAddresses(list) }
+                .onFailure { Log.e(TAG, "local addresses update failed: ${it.message}", it) }
+        }
         var defaultNetworkIsCellular = false
         defaultNetworkCallback = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
@@ -2737,6 +2743,13 @@ class MainApplication : Application(), Configuration.Provider {
                 val link = physicalLinkSnapshot(
                     linkProperties.interfaceName,
                     linkProperties.linkAddresses.map { it.address },
+                )
+                localAddresses.onPath(
+                    bridgeLocalAddresses(
+                        linkProperties.linkAddresses.map { it.address },
+                        linkProperties.routes.mapNotNull { it.gateway },
+                        linkProperties.dnsServers,
+                    ),
                 )
                 pathRecovery.onDefaultLinkPropertiesChanged(network, link)?.let { reason ->
                     Log.i(TAG, "network default link changed $network")
@@ -3503,7 +3516,6 @@ class MainApplication : Application(), Configuration.Provider {
     internal fun eraseDeletedNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
         if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
         // the network is gone whoever is signed in now
-        com.bringyour.network.ui.bot.balance.PlansKept(this).eraseNetwork(networkId)
         com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetSpot(this, networkId)
     }
 

@@ -1,10 +1,12 @@
 package com.bringyour.network.screenshots
 
 import android.content.Context
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -26,6 +28,8 @@ import com.bringyour.network.ui.account.bridge.BridgeEntryFrame
 import com.bringyour.network.ui.account.bridge.BridgeEntryUi
 import com.bringyour.network.ui.account.bridge.BridgeHarnessUi
 import com.bringyour.network.ui.account.bridge.BridgeHoldUi
+import com.bringyour.network.ui.account.bridge.BridgeInternetChoices
+import com.bringyour.network.ui.account.bridge.BridgeInternetUi
 import com.bringyour.network.ui.account.bridge.BridgeLiveUi
 import com.bringyour.network.ui.account.bridge.BridgeLocalUi
 import com.bringyour.network.ui.account.bridge.BridgeNewEnclaveUi
@@ -40,6 +44,8 @@ import com.bringyour.network.ui.account.bridge.BridgeSignInActions
 import com.bringyour.network.ui.account.bridge.BridgeSignInFrame
 import com.bringyour.network.ui.account.bridge.BridgeSignInUi
 import com.bringyour.network.ui.account.bridge.BridgeUi
+import com.bringyour.network.ui.account.bridge.InternetChoice
+import com.bringyour.network.ui.account.bridge.InternetWay
 import com.bringyour.network.ui.account.connected.ConnectedAppsActions
 import com.bringyour.network.ui.account.connected.ConnectedAppsFrame
 import com.bringyour.network.ui.account.connected.ConnectedAppsUi
@@ -50,6 +56,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
@@ -62,12 +69,20 @@ import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
+import com.bringyour.network.ui.account.bridge.DirectLinksUi
+import com.bringyour.network.ui.account.connected.ApplicationFrame
+import com.bringyour.network.ui.account.connected.ApplicationUi
+import com.bringyour.network.ui.account.connected.ApplicationsActions
+import com.bringyour.network.ui.account.connected.ApplicationsFrame
+import com.bringyour.network.ui.account.connected.ApplicationsUi
 
 /** The Bridge's pages and Connected apps under the Account tab, each drawn from made-up state. */
 class BridgeScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactDevices() = capture("bridge-devices-compact", Route.Bridge) { BridgeDevicesFrame(bridge(), host, actions, onBack = {}) }
+    fun compactDevices() = capture("bridge-devices-compact", Route.Bridge) {
+        BridgeDevicesFrame(bridge(), host, actions, onBack = {}, direct = DirectLinksUi(content, on = true, canChange = true, isFixed = false, errorId = ""))
+    }
 
     // what is on each device, an enclave that starts, and a new one on the terms of the last
     @Test
@@ -87,13 +102,31 @@ class BridgeScreenshotTest : ScreenshotTest() {
                 ),
                 enclave = BridgeEnclaveUi(
                     "e1", stateId = Sdk.SidecarBridgeEnclaveRunning, machine = "4 vCPU, 8 GB", sellerName = "Example Cloud", tierId = Sdk.SidecarModelTierLight,
-                    hourNanoUsd = 120_000_000, canStop = true, canDelete = true, deleteLosesWork = true,
+                    hourNanoUsd = 120_000_000, canStop = true, canDelete = true, deleteLosesWork = true, internet = internet,
                 ),
             ),
             host,
             actions,
             onBack = {},
         )
+    }
+
+    // it changes: what it has now stands at the end, and what was chosen in the line under it
+    private val internet = BridgeInternetUi(
+        now = InternetWay(Sdk.SidecarBridgeInternetAuto), chosen = InternetWay(Sdk.SidecarBridgeInternetNone),
+        reasonId = Sdk.SidecarBridgeInternetChanging, canChange = true,
+        choices = listOf(
+            InternetChoice("a", InternetWay(Sdk.SidecarBridgeInternetAuto)),
+            InternetChoice("x", InternetWay(Sdk.SidecarBridgeInternetExit, "Studio desktop"), available = false, whyNotId = Sdk.SidecarBridgeInternetPolicy),
+            InternetChoice("n", InternetWay(Sdk.SidecarBridgeInternetNone), chosen = true),
+            InternetChoice("d", InternetWay(Sdk.SidecarBridgeInternetDirect), available = false, whyNotId = Sdk.SidecarBridgeInternetAfterInput),
+        ),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactEnclaveInternet() = capture("bridge-enclave-internet-compact", Route.Bridge) {
+        Column { KitSheetContent(stringResource(R.string.approval_field_internet)) { BridgeInternetChoices(internet) {} } }
     }
 
     private val twoSessions = BridgeHarnessUi(
@@ -297,6 +330,26 @@ class BridgeScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactConnectedSite() = capture("connected-apps-site-compact", Route.ConnectedApps) {
         ConnectedSiteFrame(site("shop.example.test", Sdk.SidecarConnectedAppsPaying, paying = true), busy = false, object : ConnectedAppsActions {})
+    }
+
+    private val allowed get() = ApplicationUi(
+        "a", "Notes helper", verified = false, address = "notes.example.test", addressTypeId = Sdk.SidecarApplicationAddressWeb,
+        scopeIds = listOf("openid", "offline_access", "mcp:read", "mcp:enclave"), allowedAtMillis = signedIn, renewedAtMillis = signedIn,
+        own = true, email = "",
+    )
+
+    // what the person let use their account, for a Team's Admin with who allowed each
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactApplications() = capture("applications-compact", Route.Applications) {
+        val rows = listOf(allowed, allowed.copy(key = "b", name = "Office", verified = true, own = false, email = "sam@example.test"))
+        ApplicationsFrame(ApplicationsUi(content, window(rows)), object : ApplicationsActions {}, onBack = {})
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactApplication() = capture("applications-one-compact", Route.Applications) {
+        ApplicationFrame(allowed, busy = false, object : ApplicationsActions {})
     }
 
     // BR5: a save whose second part waits for the person at the publishing device

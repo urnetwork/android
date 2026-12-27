@@ -114,6 +114,8 @@ internal data class MailRow(
     // in Spam alone: an Sdk.SidecarMailSpam*, and a whole percent, -1 where it is not known
     val spamReason: String = "",
     val spamPercent: Int = -1,
+    val spamModelName: String = "",
+    val spamReported: Boolean = false,
     val canNotSpam: Boolean = false,
     // the rule that used this message's link to leave the list, "" for none
     val unsubscribedRuleId: String = "",
@@ -131,6 +133,14 @@ internal data class MailNotice(
     val undoes: Boolean = false,
     val canUndo: Boolean = false,
     val notLearned: Boolean = false,
+    // it can be reported, to an Sdk.SidecarMailReportTo*, and only the person's tap does
+    val asksReport: Boolean = false,
+    val reportTo: String = "",
+    // the person has read what a report sends
+    val reportNoticeSeen: Boolean = false,
+    // what became of the report, an Sdk.SidecarMailReport*, and the approval it waits for
+    val reportState: String = "",
+    val reportApprovalId: String = "",
 )
 
 internal fun mailListController(controller: SidecarMailListViewController) =
@@ -200,8 +210,12 @@ internal fun mailRow(row: SidecarMailRow) = MailRow(
     codeText = row.codeText,
     spamReason = row.spamReason,
     spamPercent = row.spamPercent.toInt(),
+    spamModelName = row.spamModelName,
+    spamReported = row.spamReported,
     canNotSpam = row.canNotSpam,
     unsubscribedRuleId = row.unsubscribedRuleId,
 )
 
-internal fun SidecarMailNotice.toUi() = MailNotice(number, change, state, undoes, canUndo, notLearned)
+internal fun SidecarMailNotice.toUi() = MailNotice(
+    number, change, state, undoes, canUndo, notLearned, asksReport, reportTo, reportNoticeSeen, reportState, reportApprovalId,
+)
