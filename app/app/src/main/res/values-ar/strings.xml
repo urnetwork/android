@@ -5014,6 +5014,8 @@
     <string name="site_compute_paygo_failed">توقف الشحن التلقائي مؤقتًا بسبب فاتورة غير مدفوعة.</string>
     <string name="site_compute_paygo_first">لا يمكن أن يتجاوز حد الفوترة %1$s حتى تُدفع الفاتورة الأولى.</string>
     <string name="site_compute_paygo_owed">يؤدي الإيقاف إلى منع الشحن الجديد. وتبقى المبالغ المضافة سابقًا مستحقة الدفع.</string>
+    <string name="site_compute_paygo_refused_card">لم تُستخدم آخر عملية إعداد لك في Stripe لأنه لا يمكن الخصم من البطاقة. أعد الإعداد ببطاقة أخرى.</string>
+    <string name="site_compute_paygo_refused_changed">لم تُستخدم آخر عملية إعداد لك في Stripe لأن الإعدادات أو خطتك تغيّرت بعد فتح الصفحة. أعد الإعداد.</string>
     <string name="site_compute_paygo_role">يمكن للمالك أو مسؤول الفوترة فقط تغيير هذه الإعدادات.</string>
     <string name="site_compute_paygo_rule">عندما يقل الرصيد عن الحد نضيف %1$s إلى رصيد الحوسبة. تصدر Stripe فاتورة عند بلوغ حد الفوترة أو في نهاية الشهر.</string>
     <string name="site_compute_paygo_setup">إعداد في Stripe</string>

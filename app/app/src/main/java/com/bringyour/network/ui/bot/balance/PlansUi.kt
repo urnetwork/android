@@ -337,6 +337,7 @@ private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(
     canTurnOff = paygo.canTurnOff,
     webId = paygo.webId,
     reasonId = paygo.reasonId,
+    setupRefusedId = paygo.setupRefusedId,
     canOpenBilling = paygo.canOpenBilling,
     pageState = paygo.pageState,
     pageErrorId = paygo.pageErrorId,

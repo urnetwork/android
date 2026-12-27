@@ -61,6 +61,8 @@ class BalanceWordsTest {
             assertEquals(R.string.site_compute_paygo_failed, paygoErrorWords(kind, Sdk.SidecarComputeErrorInvoiceUnpaid))
             assertEquals(R.string.compute_pay_guest, paygoErrorWords(kind, Sdk.SidecarComputeErrorGuest))
             assertEquals(R.string.api_error_sign_in_again, paygoErrorWords(kind, Sdk.SidecarComputeErrorSignInAgain))
+            assertEquals(R.string.site_compute_paygo_refused_card, paygoErrorWords(kind, Sdk.SidecarComputePaygoSetupCard))
+            assertEquals(R.string.site_compute_paygo_refused_changed, paygoErrorWords(kind, Sdk.SidecarComputePaygoSetupChanged))
             assertEquals(R.string.compute_pay_offline, paygoErrorWords(kind, Sdk.SidecarComputeErrorOffline))
             assertEquals(R.string.compute_redeem_rate_limited, paygoErrorWords(kind, Sdk.SidecarComputeErrorBusy))
             assertEquals(R.string.compute_manage_failed, paygoErrorWords(kind, Sdk.SidecarComputeErrorNoBrowser))

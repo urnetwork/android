@@ -5014,6 +5014,8 @@
     <string name="site_compute_paygo_failed">Автопополнение приостановлено из-за неоплаченного счёта.</string>
     <string name="site_compute_paygo_first">До оплаты первого счёта порог оплаты не может превышать %1$s.</string>
     <string name="site_compute_paygo_owed">Новые пополнения прекратятся. Уже начисленные средства останется оплатить.</string>
+    <string name="site_compute_paygo_refused_card">Последняя настройка в Stripe не используется: с этой карты нельзя списать оплату. Настройте ещё раз с другой картой.</string>
+    <string name="site_compute_paygo_refused_changed">Последняя настройка в Stripe не используется: настройки или ваш план изменились после того, как вы открыли страницу. Настройте ещё раз.</string>
     <string name="site_compute_paygo_role">Эти настройки доступны только владельцу или администратору оплаты.</string>
     <string name="site_compute_paygo_rule">Когда баланс падает ниже порога, мы добавляем %1$s на вычисления. Stripe выставляет счёт при достижении порога оплаты или в конце месяца.</string>
     <string name="site_compute_paygo_setup">Настроить в Stripe</string>

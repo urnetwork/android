@@ -436,6 +436,26 @@ class ComputeScreenshotTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("send r1", "send r2", "ask "), said) }
     }
 
+    /** A setup that was finished and isn't used says why, once: on the form that waited for it, else on the page. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoSaysWhyTheLastSetupIsNotUsed() {
+        val card = "Your last setup in Stripe isn’t used, because its card can’t be billed."
+        val shown = mutableStateOf(paygo.copy(state = Sdk.SidecarComputePaygoOff, setupRefusedId = Sdk.SidecarComputePaygoSetupCard))
+        showPaygo(shown, mutableListOf())
+        compose.onAllNodesWithText(card, substring = true).assertCountEquals(1)
+        compose.captureWindow("compute-paygo-refused")
+        val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOn, revision = "r2", state = Sdk.SidecarComputeActionFailed, errorId = Sdk.SidecarComputePaygoSetupCard)
+        compose.runOnIdle { shown.value = shown.value.copy(ask = asked) }
+        compose.onAllNodesWithText(card, substring = true).assertCountEquals(1)
+        for (reason in listOf(Sdk.SidecarComputePaygoSetupChanged, "a later one")) {
+            compose.runOnIdle { shown.value = paygo.copy(setupRefusedId = reason) }
+            compose.onNodeWithText("the settings or your plan changed", substring = true).assertExists()
+        }
+        compose.runOnIdle { shown.value = paygo }
+        compose.onNodeWithText("Your last setup in Stripe", substring = true).assertDoesNotExist()
+    }
+
     /** A controller that is new, as after a while in the browser, is asked to open it; back closes it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

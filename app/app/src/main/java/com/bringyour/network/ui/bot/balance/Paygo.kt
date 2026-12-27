@@ -10,7 +10,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -65,6 +69,8 @@ internal data class PaygoPageUi(
     // where else it is set, "" for nowhere to name
     val webId: String = "",
     val reasonId: String = "",
+    // why the setup finished last on Stripe's page isn't used, a Sdk.SidecarComputePaygoSetup* value, "" for no such setup
+    val setupRefusedId: String = "",
     val canOpenBilling: Boolean = false,
     // of the card company's page, a Sdk.SidecarComputeAction* value
     val pageState: String = "",
@@ -168,6 +174,11 @@ internal fun PaygoPage(ui: PaygoPageUi, actions: PaygoActions, host: SidecarHost
                     block("pay") {
                         KitButton(KitAction(stringResource(R.string.compute_paygo_pay), onClick = actions::openBilling), KitWeight.Primary, fill = true, busy = opening)
                     }
+                }
+                // the form in front says it itself
+                val refused = paygoRefusedWords(ui.setupRefusedId)
+                if (refused != 0 && ui.ask.errorId !in setOf(Sdk.SidecarComputePaygoSetupCard, Sdk.SidecarComputePaygoSetupChanged)) {
+                    block("refused") { KitNote(stringResource(refused), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Danger) }
                 }
                 if (ui.showsTerms) {
                     block("rule") { KitNote(stringResource(R.string.site_compute_paygo_rule, kitMoney(ui.blockNanoUsd, KitMoney.Balance, locale))) }
@@ -335,6 +346,13 @@ internal fun paygoReasonWords(reasonId: String): Int = when (reasonId) {
     else -> 0
 }
 
+/** Why the setup finished last isn't used, 0 for no such setup. A later reason is to set it up again too. */
+internal fun paygoRefusedWords(setupRefusedId: String): Int = when (setupRefusedId) {
+    "" -> 0
+    Sdk.SidecarComputePaygoSetupCard -> R.string.site_compute_paygo_refused_card
+    else -> R.string.site_compute_paygo_refused_changed
+}
+
 /** Why a limit isn't taken. All but the first name an amount. */
 internal fun paygoLimitWords(reasonId: String): Int = when (reasonId) {
     Sdk.SidecarComputePaygoLimitMax -> R.string.compute_paygo_limit_max
@@ -352,6 +370,7 @@ internal fun paygoErrorWords(kind: String, errorId: String): Int = when (errorId
     Sdk.SidecarComputeErrorInvoiceUnpaid -> R.string.site_compute_paygo_failed
     Sdk.SidecarComputeErrorGuest -> R.string.compute_pay_guest
     Sdk.SidecarComputeErrorSignInAgain -> R.string.api_error_sign_in_again
+    Sdk.SidecarComputePaygoSetupCard, Sdk.SidecarComputePaygoSetupChanged -> paygoRefusedWords(errorId)
     Sdk.SidecarComputeErrorOffline -> R.string.compute_pay_offline
     Sdk.SidecarComputeErrorBusy -> R.string.compute_redeem_rate_limited
     Sdk.SidecarComputeErrorNoBrowser -> R.string.compute_manage_failed

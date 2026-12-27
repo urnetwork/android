@@ -5084,6 +5084,8 @@
     <string name="site_compute_paygo_failed">An unpaid invoice has paused automatic credit.</string>
     <string name="site_compute_paygo_first">Until the first invoice is paid, the billing threshold cannot exceed %1$s.</string>
     <string name="site_compute_paygo_owed">Turning this off stops new credits. You still pay for credits already added.</string>
+    <string name="site_compute_paygo_refused_card">Your last setup in Stripe isn’t used, because its card can’t be billed. Set it up again with another card.</string>
+    <string name="site_compute_paygo_refused_changed">Your last setup in Stripe isn’t used, because the settings or your plan changed after you opened its page. Set it up again.</string>
     <string name="site_compute_paygo_role">Only the owner or a billing admin can change these settings.</string>
     <string name="site_compute_paygo_rule">When the balance falls below your limit, we add %1$s in compute credit. Stripe bills for these credits at the billing threshold or at month end.</string>
     <string name="site_compute_paygo_setup">Set up in Stripe</string>

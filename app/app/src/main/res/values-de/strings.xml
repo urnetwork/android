@@ -5014,6 +5014,8 @@
     <string name="site_compute_paygo_failed">Eine offene Rechnung hat die automatische Aufladung gestoppt.</string>
     <string name="site_compute_paygo_first">Bis die erste Rechnung bezahlt ist, beträgt die Abrechnungsschwelle höchstens %1$s.</string>
     <string name="site_compute_paygo_owed">Nach dem Ausschalten wird kein neues Guthaben aufgeladen. Bereits erfolgte Aufladungen werden noch abgerechnet.</string>
+    <string name="site_compute_paygo_refused_card">Deine letzte Einrichtung bei Stripe wird nicht verwendet, weil die Karte nicht belastet werden kann. Richte es mit einer anderen Karte noch einmal ein.</string>
+    <string name="site_compute_paygo_refused_changed">Deine letzte Einrichtung bei Stripe wird nicht verwendet, weil sich die Einstellungen oder dein Plan geändert haben, nachdem du die Seite geöffnet hattest. Richte es noch einmal ein.</string>
     <string name="site_compute_paygo_role">Nur der Inhaber oder ein Abrechnungsadmin kann diese Einstellungen ändern.</string>
     <string name="site_compute_paygo_rule">Sinkt das Guthaben unter deinen Grenzwert, laden wir %1$s für Rechenleistung auf. Stripe rechnet beim Erreichen der Abrechnungsschwelle oder am Monatsende ab.</string>
     <string name="site_compute_paygo_setup">In Stripe einrichten</string>

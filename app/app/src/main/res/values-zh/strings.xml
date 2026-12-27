@@ -5014,6 +5014,8 @@
     <string name="site_compute_paygo_failed">账单尚未支付，自动充值已暂停。</string>
     <string name="site_compute_paygo_first">在首张账单支付前，计费阈值不得超过 %1$s。</string>
     <string name="site_compute_paygo_owed">关闭后将停止新充值，已充值的额度仍须付款。</string>
+    <string name="site_compute_paygo_refused_card">您上次在 Stripe 中的设置未生效，因为无法从该卡扣款。请换一张卡重新设置。</string>
+    <string name="site_compute_paygo_refused_changed">您上次在 Stripe 中的设置未生效，因为打开页面后，相关设置或您的方案发生了变化。请重新设置。</string>
     <string name="site_compute_paygo_role">只有所有者或账单管理员可以更改这些设置。</string>
     <string name="site_compute_paygo_rule">余额低于设定值时，我们将充值 %1$s 的算力额度。Stripe 会在达到计费阈值或月末时收取费用。</string>
     <string name="site_compute_paygo_setup">在 Stripe 中设置</string>
