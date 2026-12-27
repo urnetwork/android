@@ -101,6 +101,10 @@ class TeamGroupRolesFixtureTest {
             asked += "understood $id $on"
         }
 
+        override fun losesKeys(id: Long, loses: Boolean) {
+            asked += "loses $id $loses"
+        }
+
         override fun confirmChange(id: Long) {
             asked += "yes $id"
         }
@@ -254,6 +258,44 @@ class TeamGroupRolesFixtureTest {
         assertEquals(listOf("close 7"), asked)
         button(R.string.save).assertIsEnabled().performClick()
         assertEquals(listOf("close 7", "yes 7"), asked)
+    }
+
+    /** Whoever loses the role as soon as it follows is named before the yes, and until when one keeps it for its keys. */
+    @Test
+    fun whoLosesARoleThatFollowsIsNamed() {
+        ask(follow)
+        text(R.string.team_groups_follow_by_sign_in).assertDoesNotExist()
+        val losing = listOf(
+            TeamGroupRolePerson("p8", "ana@example.test", "", null, keysUntilMillis = 1_766_000_000_000),
+            TeamGroupRolePerson("p9", "bo@example.test", "", null, reasonId = Sdk.SidecarTeamGroupOtherRole),
+        )
+        show(follow.copy(losing = losing, bySignIn = true))
+        text(counted(R.plurals.team_groups_follow_losing, 2)).assertExists()
+        text(R.string.team_groups_follow_by_sign_in).assertExists()
+        val until = words(R.string.team_groups_keys_until, "\u0000").substringBefore("\u0000")
+        compose.onNode(hasText("ana@example.test") and hasText(until, substring = true)).assertExists()
+        compose.onNode(hasText("bo@example.test") and hasText(words(R.string.team_groups_reason_other_role), substring = true)).assertExists()
+        compose.onNode(hasText("bo@example.test") and hasText(until, substring = true)).assertDoesNotExist()
+    }
+
+    /** What may lose its keys with a role takes a yes of its own, and other addresses are said. */
+    @Test
+    fun aRoleTakenSaysWhatGoesWithIt() {
+        ask(give.copy(actId = Sdk.SidecarTeamGroupTake, people = listOf(kim), asksLoseKeys = true, canSend = false))
+        text(R.string.team_addresses_title).assertDoesNotExist()
+        button(R.string.team_groups_take).assertIsNotEnabled()
+        text(R.string.team_role_change_anyway).performClick()
+        assertEquals(listOf("loses 7 true"), asked)
+        show(
+            change.copy(
+                losesKeys = true, canSend = true,
+                addresses = TeamAddressMoves(Sdk.SidecarTeamAddressesStay, updates = listOf(TeamSubject(deviceName = "nas"))),
+            ),
+        )
+        text(R.string.team_addresses_title).assertExists()
+        text(R.string.team_role_moves_update).assertExists()
+        text("nas").assertExists()
+        button(R.string.team_groups_take).assertIsEnabled()
     }
 
     @Test

@@ -42,6 +42,7 @@ class TeamEnclaveChangeFixtureTest {
         enclaveEndsMillis = 1_798_156_800_000, enclaveKeySha256 = key, neededCount = 1, endsMillis = 1_798_000_000_000,
     )
     private var change by mutableStateOf(waits)
+    private var signing by mutableStateOf(TeamSignUi(7, "c1", Sdk.SidecarTeamStepConfirm, completes = true))
     private val asked = mutableListOf<String>()
     private val actions = object : TeamRulesActions {
         override fun openSign(key: String) {
@@ -69,7 +70,7 @@ class TeamEnclaveChangeFixtureTest {
                     read = PageRead(KitShown(KitBody.Content)), hasPolicy = true, ownSessions = "", ownSessionsReasonId = "", change = null,
                     check = TeamCheckUi(protocolId = Sdk.SidecarTeamAccessTcp), query = "", showSearch = false, of = null,
                     rules = KitWindow(emptyList(), KitNewest.First), waiting = listOf(change),
-                    sign = TeamSignUi(7, change.key, Sdk.SidecarTeamStepConfirm, completes = true), neededCount = 1, adminCount = 2,
+                    sign = signing, neededCount = 1, adminCount = 2,
                 ),
                 change.key, SidecarHostState.Online, actions, onBack = {},
             )
@@ -104,6 +105,33 @@ class TeamEnclaveChangeFixtureTest {
         compose.runOnIdle { change = change.copy(roleId = "", roleName = "Support", follows = false, followGroup = "") }
         compose.waitForIdle()
         compose.onNodeWithText(application.getString(R.string.team_change_role_follow_none, "Support")).assertExists()
+    }
+
+    /** Nobody signs before the page names who loses the role, and who does is read from the provider first. */
+    @Test
+    fun whoLosesARoleIsNamedBeforeTheSignature() {
+        change = TeamWaitingChange(
+            "c1", Sdk.SidecarTeamChangeRoleFollow, roleId = Sdk.SidecarTeamRoleAdmin, follows = true, followGroup = "Engineering",
+            neededCount = 2, endsMillis = 1_798_000_000_000,
+        )
+        signing = signing.copy(stateId = Sdk.SidecarTeamStepChecking)
+        page()
+        sign().assertCountEquals(0)
+        compose.runOnIdle {
+            signing = signing.copy(
+                stateId = Sdk.SidecarTeamStepConfirm, losing = listOf(TeamGroupRolePerson("p1", "ana@example.test", "", null)), bySignIn = true,
+            )
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("ana@example.test").assertExists()
+        compose.onNodeWithText(application.resources.getQuantityString(R.plurals.team_groups_follow_losing, 1, 1)).assertExists()
+        compose.onNodeWithText(words(R.string.team_groups_follow_by_sign_in)).assertExists()
+        sign().assertCountEquals(1)
+        // a signature without an answer may be there all the same
+        compose.runOnIdle { change = change.copy(reasonId = Sdk.SidecarTeamChangeNoAnswer) }
+        compose.waitForIdle()
+        sign().assertCountEquals(0)
+        compose.onNodeWithText(words(R.string.team_sign_no_answer)).assertExists()
     }
 
     @Test

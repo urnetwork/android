@@ -153,6 +153,7 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                         neededBefore = it.neededBefore,
                         neededAfter = it.neededAfter,
                         replacesWaiting = it.replacesWaiting,
+                        followsGroup = it.followsGroup,
                         endsInvites = it.endsInvites,
                         endsMillis = it.endsMillis,
                         signatureId = it.signatureId,

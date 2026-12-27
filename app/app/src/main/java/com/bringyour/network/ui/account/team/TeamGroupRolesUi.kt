@@ -14,6 +14,8 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamGroupPerson
 import com.bringyour.sdk.SidecarTeamGroupPersonList
@@ -81,6 +83,8 @@ internal data class TeamGroupRolePerson(
     val reasonId: String = "",
     // whether this person can take the role of somebody who left its group
     val canTake: Boolean = false,
+    // somebody who left keeps the role at the latest until then, while its keys move. 0 for no such wait
+    val keysUntilMillis: Long = 0,
 )
 
 /** What a press on these pages does, while it is asked, sent or done. */
@@ -99,6 +103,9 @@ internal data class TeamGroupRolesChangeUi(
     // people of the group without the role, and people with the role outside the group
     val lackCount: Long = 0,
     val besideCount: Long = 0,
+    // who loses the role as soon as it follows, and whether a sign-in that names no groups takes it too
+    val losing: List<TeamGroupRolePerson> = emptyList(),
+    val bySignIn: Boolean = false,
     val people: List<TeamGroupRolePerson> = emptyList(),
     val neededCount: Long = 0,
     // it is signed here, and others have to sign it too
@@ -109,6 +116,12 @@ internal data class TeamGroupRolesChangeUi(
     val warnings: List<TeamWarning> = emptyList(),
     val needsUnderstood: Boolean = false,
     val understood: Boolean = false,
+    // of a role given or taken: other addresses for devices, null for none
+    val addresses: TeamAddressMoves? = null,
+    // and what may lose its keys with it, with a yes of its own where the sdk asks for one
+    val losses: List<InboxKeysLoss> = emptyList(),
+    val asksLoseKeys: Boolean = false,
+    val losesKeys: Boolean = false,
     val canSend: Boolean = false,
     val error: TeamRefusal? = null,
     // of a refusal for want of the device's unlock: an Sdk.SidecarPresenceKey*
@@ -121,7 +134,7 @@ internal data class TeamGroupRolesChangeUi(
     val asks: Boolean get() = !done && (stateId != Sdk.SidecarTeamStepFailed || canSend)
 
     /** All that the person agrees to, which is asked anew once it is something else. */
-    val request: String get() = copy(stateId = "", understood = false, canSend = false, error = null, presenceId = "").toString()
+    val request: String get() = copy(stateId = "", understood = false, losesKeys = false, canSend = false, error = null, presenceId = "").toString()
 }
 
 internal fun teamGroupRolesController(controller: SidecarTeamGroupRolesViewController) =
@@ -171,9 +184,10 @@ private fun teamGroupRolePerson(person: SidecarTeamGroupPerson) = TeamGroupRoleP
     chosen = person.chosen,
     reasonId = person.reasonId,
     canTake = person.canTake,
+    keysUntilMillis = person.keysUntilMillis,
 )
 
-private fun teamGroupRolePeople(people: SidecarTeamGroupPersonList) = sdkValues(people.len(), people::get, ::teamGroupRolePerson)
+internal fun teamGroupRolePeople(people: SidecarTeamGroupPersonList) = sdkValues(people.len(), people::get, ::teamGroupRolePerson)
 
 private fun teamGroupRolesChange(change: SidecarTeamGroupRolesChange) = TeamGroupRolesChangeUi(
     id = change.id,
@@ -184,6 +198,8 @@ private fun teamGroupRolesChange(change: SidecarTeamGroupRolesChange) = TeamGrou
     manages = change.manages,
     lackCount = change.lackCount,
     besideCount = change.besideCount,
+    losing = change.losing?.let(::teamGroupRolePeople).orEmpty(),
+    bySignIn = change.bySignIn,
     people = change.people?.let(::teamGroupRolePeople).orEmpty(),
     neededCount = change.neededCount,
     waits = change.waits,
@@ -191,6 +207,10 @@ private fun teamGroupRolesChange(change: SidecarTeamGroupRolesChange) = TeamGrou
     warnings = change.warnings?.let(::teamWarnings).orEmpty(),
     needsUnderstood = change.needsUnderstood,
     understood = change.understood,
+    addresses = change.addresses?.let(::teamAddressMoves),
+    losses = change.inboxKeys.toUi(),
+    asksLoseKeys = change.asksLoseKeys,
+    losesKeys = change.losesKeys,
     canSend = change.canSend,
     error = teamRefusal(change.errorId, change.errorMessage),
     presenceId = change.presenceId,

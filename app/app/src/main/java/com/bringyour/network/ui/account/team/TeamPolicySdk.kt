@@ -22,6 +22,7 @@ import com.bringyour.sdk.SidecarTeamRulesDraftState
 import com.bringyour.sdk.SidecarTeamRulesEffectList
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamRulesWarningList
+import com.bringyour.sdk.SidecarTeamAddressMoves
 
 // What a person changes in the Team's policy (the sdk's sidecar_team_rules_draft.go,
 // _editor.go, _change.go and sidecar_team_group_view_controller.go) as the pages draw it.
@@ -92,17 +93,17 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
         TeamFailedCheck(it.key, it.asker?.let(::teamRulePart), it.check, it.wantsAllowed, it.unknown)
     },
     departed = change.departed.texts(),
-    addresses = change.addresses?.let { addresses ->
-        TeamAddressMoves(
-            stateId = addresses.stateId,
-            updates = teamSubjects(addresses.updates),
-            moreUpdates = addresses.moreUpdates,
-            moves = sdkValues(addresses.moves.len(), addresses.moves::get) {
-                TeamAddressMove(teamSubject(it.device), it.address, it.range, it.roleId, it.role, it.waits)
-            },
-            moveCount = addresses.moveCount,
-        )
+    addresses = change.addresses?.let(::teamAddressMoves),
+)
+
+internal fun teamAddressMoves(addresses: SidecarTeamAddressMoves) = TeamAddressMoves(
+    stateId = addresses.stateId,
+    updates = teamSubjects(addresses.updates),
+    moreUpdates = addresses.moreUpdates,
+    moves = sdkValues(addresses.moves.len(), addresses.moves::get) {
+        TeamAddressMove(teamSubject(it.device), it.address, it.range, it.roleId, it.role, it.waits)
     },
+    moveCount = addresses.moveCount,
 )
 
 private fun teamEffects(effects: SidecarTeamRulesEffectList) = sdkValues(effects.len(), effects::get) {

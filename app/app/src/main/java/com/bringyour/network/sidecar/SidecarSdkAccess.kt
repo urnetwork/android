@@ -6,6 +6,7 @@ import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import com.bringyour.sdk.SidecarLeftDataViewController
 import com.bringyour.sdk.SidecarNoticeSettingsViewController
+import com.bringyour.sdk.SidecarTeamJoinViewController
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -81,6 +82,13 @@ interface SidecarSdkAccess {
      * that runs no Sidecar.
      */
     fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = null
+
+    /**
+     * The sdk's page that joins a Team (TM2) and keeps the invitation in this
+     * app's store, until this phone asked the Team to be let in by it. It needs
+     * no open Sidecar. Null on a host that runs none: the page is the Api's then.
+     */
+    fun openTeamJoin(api: Api): SidecarTeamJoinViewController? = null
 
     /**
      * The sdk's page of what this phone tells its person while the app is

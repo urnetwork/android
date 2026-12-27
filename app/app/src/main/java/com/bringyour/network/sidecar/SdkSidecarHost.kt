@@ -32,6 +32,7 @@ import com.bringyour.sdk.SidecarNoticeSettingsViewController
 import com.bringyour.sdk.SidecarNotificationsAllowed
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
+import com.bringyour.sdk.SidecarTeamJoinViewController
 import com.bringyour.sdk.SidecarWakeResult
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -261,6 +262,8 @@ class SdkSidecarHost @Inject constructor(
     internal fun eraseDeletedNetwork(networkId: String) = tell { eraseDeletedNetwork(networkId, null) }
 
     override fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = host?.openDeletedNetworkViewController()
+
+    override fun openTeamJoin(api: Api): SidecarTeamJoinViewController? = host?.openTeamJoinViewController(api)
 
     override fun openNoticeSettings(): SidecarNoticeSettingsViewController? = host?.openNoticeSettingsViewController()
 

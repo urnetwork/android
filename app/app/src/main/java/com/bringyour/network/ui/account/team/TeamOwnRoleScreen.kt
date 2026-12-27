@@ -319,7 +319,7 @@ internal fun TeamRightsFrame(ui: TeamOwnRoleUi?, host: SidecarHostState, actions
             onDismiss = { leaving = false },
         )
     }
-    ui?.rightsChange?.let { TeamRightsChangeSheet(it, actions) }
+    ui?.rightsChange?.let { TeamRightsChangeSheet(it, actions, pageName(ui.name)) }
     ui?.turnOn?.let { TeamTurnOnSheet(it, actions) }
 }
 
@@ -352,14 +352,14 @@ private fun TeamRightHolderRow(holder: TeamRightHolder, actions: TeamOwnRoleActi
 
 /** Who gets and who loses what: the question that the admin signs, and then what became of it. */
 @Composable
-internal fun TeamRightsChangeSheet(change: TeamRightsChangeUi, actions: TeamOwnRoleActions) {
+internal fun TeamRightsChangeSheet(change: TeamRightsChangeUi, actions: TeamOwnRoleActions, role: String) {
     val asked = if (!change.asks) null else rememberKitAsked(remember(change) { change.copy(stateId = "").toString() })
     KitSheet(
         title = stringResource(R.string.team_right_change),
         onDismiss = { actions.closeRights(change.id) },
         foot = { TeamRightsChangeFoot(change, read = asked?.read == true, actions) },
         asked = asked,
-        content = { TeamRightsChangeContent(change) },
+        content = { TeamRightsChangeContent(change, role) },
     )
 }
 
@@ -391,7 +391,7 @@ internal fun TeamRightsChangeFoot(change: TeamRightsChangeUi, read: Boolean, act
 }
 
 @Composable
-internal fun TeamRightsChangeContent(change: TeamRightsChangeUi) {
+internal fun TeamRightsChangeContent(change: TeamRightsChangeUi, role: String = "") {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
         when {
             change.stateId == Sdk.SidecarTeamStepDone ->
@@ -403,6 +403,7 @@ internal fun TeamRightsChangeContent(change: TeamRightsChangeUi) {
                 if (1 < change.signaturesNeeded) KitNote(stringResource(R.string.team_role_change_signatures, kitCount(change.signaturesNeeded)))
                 if (change.needsOwner) KitNote(stringResource(R.string.team_sign_owner_needed))
                 if (change.replacesWaiting) KitNote(stringResource(R.string.team_role_change_replaces))
+                TeamFollowsGroupNote(role, change.followsGroup)
             }
         }
     }

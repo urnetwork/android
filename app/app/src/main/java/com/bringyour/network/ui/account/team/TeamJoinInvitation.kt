@@ -85,5 +85,6 @@ internal fun teamInviteRefusal(errorId: String): Int? = when (errorId) {
     Sdk.SidecarTeamErrorInviteInviterSignIn -> R.string.team_invitation_inviter_sign_in
     Sdk.SidecarTeamErrorInviteAlreadyMember -> R.string.team_invitation_already_member
     Sdk.SidecarTeamErrorInviteKeysUsed -> R.string.team_invitation_keys_used
+    Sdk.SidecarTeamErrorInviteHere -> R.string.team_join_here
     else -> null
 }

@@ -1,7 +1,10 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,11 +29,14 @@ import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
@@ -163,7 +169,6 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
     val pendingWhy = stringResource(R.string.team_rules_pending)
     val leftOut = stringResource(R.string.approval_field_left_out)
     val leftOutWhy = stringResource(R.string.team_rules_left_out)
-    val addresses = change.addresses?.let { teamAddressMoves(it) }
     return {
         when {
             change.working -> block("reading") { KitSkeleton(4) }
@@ -210,7 +215,7 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
                     }
                 }
                 if (0 < change.repoCount) note(repos, key = "repos")
-                addresses?.invoke(this)
+                change.addresses?.takeIf { it.shows }?.let { block("addresses") { TeamAddressMovesPart(it) } }
                 // the save also puts in force what others changed, and drops what its signer may not sign, whatever it is about itself
                 if (change.pending.isNotEmpty()) {
                     title(pending, key = "title:pending")
@@ -231,37 +236,40 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
     }
 }
 
+/** Whether a changed role does anything to the addresses of the Team's devices. */
+internal val TeamAddressMoves.shows: Boolean
+    get() = stateId == Sdk.SidecarTeamAddressesStay || stateId == Sdk.SidecarTeamAddressesTurnOn || moves.isNotEmpty()
+
 /**
  * What a changed role does to the addresses of the Team's devices: nothing
  * before those listed are updated, else each device that takes another. The
  * save that turns this on for good says so.
  */
 @Composable
-private fun teamAddressMoves(addresses: TeamAddressMoves): (KitColumnScope.() -> Unit)? {
-    val stay = addresses.stateId == Sdk.SidecarTeamAddressesStay
-    val turnsOn = addresses.stateId == Sdk.SidecarTeamAddressesTurnOn
-    val heading = stringResource(R.string.team_addresses_title)
-    val update = stringResource(R.string.team_role_moves_update)
-    val moreUpdates = stringResource(R.string.team_role_moves_more)
-    val save = stringResource(R.string.team_role_moves_save)
-    val more = stringResource(R.string.team_rules_effects_more, kitCount(addresses.moveCount - addresses.moves.size))
-    val reconnect = stringResource(R.string.team_addresses_reconnect)
-    if (!stay && !turnsOn && addresses.moves.isEmpty()) return null
-    return {
-        title(heading, key = "title:addresses")
-        if (stay) {
-            note(update, key = "addresses:update")
-            rows(addresses.updates.withIndex().toList(), key = { "update:" + it.index }) { (_, device) ->
-                KitRow(teamSubjectName(device), Modifier.semantics { isSensitiveData = true }, titleLines = KIT_WHOLE)
+internal fun TeamAddressMovesPart(addresses: TeamAddressMoves) {
+    if (!addresses.shows) return
+    val devices = @Composable { rows: List<Pair<TeamSubject, String?>> ->
+        if (rows.isNotEmpty()) {
+            KitGroup {
+                rows.forEach { (device, line) ->
+                    KitRow(teamSubjectName(device), Modifier.semantics { isSensitiveData = true }, titleLines = KIT_WHOLE, supporting = line)
+                }
             }
-            if (addresses.moreUpdates) note(moreUpdates, key = "addresses:more-updates")
+        }
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitSectionTitle(stringResource(R.string.team_addresses_title))
+        if (addresses.stateId == Sdk.SidecarTeamAddressesStay) {
+            KitNote(stringResource(R.string.team_role_moves_update))
+            devices(addresses.updates.map { it to null })
+            if (addresses.moreUpdates) KitNote(stringResource(R.string.team_role_moves_more))
         } else {
-            if (turnsOn) note(save, key = "addresses:save")
-            rows(addresses.moves.withIndex().toList(), key = { "address:" + it.index }) { (_, move) ->
-                KitRow(teamSubjectName(move.device), Modifier.semantics { isSensitiveData = true }, titleLines = KIT_WHOLE, supporting = teamAddressMove(move))
+            if (addresses.stateId == Sdk.SidecarTeamAddressesTurnOn) KitNote(stringResource(R.string.team_role_moves_save))
+            devices(addresses.moves.map { it.device to teamAddressMove(it) })
+            if (addresses.moves.size < addresses.moveCount) {
+                KitNote(stringResource(R.string.team_rules_effects_more, kitCount(addresses.moveCount - addresses.moves.size)))
             }
-            if (addresses.moves.size < addresses.moveCount) note(more, key = "addresses:more")
-            if (addresses.moves.any { !it.waits }) note(reconnect, key = "addresses:reconnect")
+            if (addresses.moves.any { !it.waits }) KitNote(stringResource(R.string.team_addresses_reconnect))
         }
     }
 }
@@ -407,7 +415,7 @@ private const val WARN_OUTSIDE = "outside"
 private const val WARN_EVERYONE = "everyone"
 private const val WARN_APPROVER = "nobody_approves"
 
-private val WARNINGS = setOf(WARN_YOU, WARN_ADMINS, WARN_NOBODY, WARN_OWN, WARN_OUTSIDE, WARN_EVERYONE, WARN_APPROVER)
+private val WARNINGS = setOf(WARN_YOU, WARN_ADMINS, WARN_NOBODY, WARN_OWN, WARN_OUTSIDE, WARN_EVERYONE, WARN_APPROVER, Sdk.SidecarTeamRulesWarnFollows)
 
 @Composable
 private fun teamWarning(warning: TeamWarning): String {
@@ -423,6 +431,9 @@ private fun teamWarning(warning: TeamWarning): String {
         WARN_OUTSIDE -> stringResource(R.string.team_rules_warn_outside, who)
         WARN_EVERYONE -> stringResource(R.string.team_rules_warn_everyone)
         WARN_APPROVER -> stringResource(R.string.team_rules_warn_approver, who)
+        Sdk.SidecarTeamRulesWarnFollows -> stringResource(
+            R.string.team_rules_warn_follows_group, teamSubjectNames(warning.subjects, warning.subjectCount), teamPartNames(warning.parts).orEmpty(),
+        )
         // it stops the save, and still says whom it is about
         else -> listOf(stringResource(R.string.team_change_not_shown), who).filter { it.isNotEmpty() }.joinToString("\n")
     }

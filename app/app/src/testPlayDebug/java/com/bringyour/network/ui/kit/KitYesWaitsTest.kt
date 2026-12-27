@@ -152,6 +152,7 @@ class KitYesWaitsTest : ScreenshotTest() {
     private val values = SkillValues(
         name = "pdf-forms", source = "github.com/example/pdf-skills", ref = "main", commit = "9b1f2c4", harness = "claude", model = "model-a", size = "4 CPU, 8 GB",
         setupHosts = emptyList(), egress = "hosts", runtimeHosts = emptyList(), env = emptyList(), repository = "", onCount = 1, offCount = 0, idleStopMinutes = 15,
+        setupMinutes = 20,
         budgetMonthNanoUsd = 20_000_000_000, licences = emptyList(), featured = false,
     )
     private val preview = SkillPreview(

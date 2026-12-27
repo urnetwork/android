@@ -74,11 +74,11 @@ internal fun TeamAskScreen(viewModel: TeamAskViewModel, onBack: () -> Unit) {
         }
     }
     val joinedWith by TeamInviteLinks.joinedWith.collectAsState()
-    LaunchedEffect(joinedWith) { if (joinedWith != null) viewModel.take(TeamInviteLinks.takeJoinedWith()) }
+    LaunchedEffect(joinedWith) { if (joinedWith != null) viewModel.takeJoined(TeamInviteLinks.takeJoinedWith()) }
     val link by TeamInviteLinks.waiting.collectAsState()
     LaunchedEffect(link) { if (link != null) viewModel.take(TeamInviteLinks.take()) }
     LaunchedEffect(viewModel.page.controller) { viewModel.tell() }
-    val spent = ui?.spent == true
+    val spent = viewModel.spent(ui)
     LaunchedEffect(spent) { if (spent) viewModel.forget() }
     TeamAskFrame(ui, viewModel.hostState.now(), viewModel.invite, actions, onBack)
 }

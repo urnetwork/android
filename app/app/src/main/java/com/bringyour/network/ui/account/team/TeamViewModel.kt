@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.BuildConfig
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.MainApplication
 import com.bringyour.network.PendingAccountOffer
@@ -49,13 +50,20 @@ internal class TeamViewModel @Inject constructor(
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
     private val deviceManager: DeviceManager,
-    gate: SidecarAppGate,
+    private val gate: SidecarAppGate,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
     val shellOpen = gate.open
     val hostState = host.state
 
     val overview by lazy { page({ sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController) { it.read } }
+    // how the plan stands, for the row that opens its page
+    val plan by lazy {
+        page(
+            { _, api -> api.openSidecarTeamPlanViewController().also { it.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel) } },
+            ::teamPlanController,
+        ) { it.read }
+    }
     val people by lazy { page({ sidecar, api -> sidecar.openTeamPeopleViewController(api) }, ::teamPeopleController) { it.read } }
     val projects by lazy { page({ sidecar, api -> sidecar.openTeamProjectsViewController(api) }, ::teamProjectsController) { it.read } }
     val agents by lazy { page({ sidecar, api -> sidecar.openTeamAgentsViewController(api) }, ::teamAgentsController) { it.read } }

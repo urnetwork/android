@@ -80,6 +80,25 @@ class TeamInvitationFixtureTest {
         text(R.string.team_invitation_accepted).assertExists()
     }
 
+    /** What the person is told once they joined: who was in the Team before, and whether this phone has the invitation it needs to be let in. */
+    @Test
+    fun theEndSaysWhatThisPhoneNeeds() {
+        ui = ui.copy(stateId = Sdk.SidecarTeamStepDone, roleId = Sdk.SidecarTeamRoleMember)
+        open()
+        text(R.string.team_join_done).assertExists()
+        text(R.string.team_join_not_kept).assertDoesNotExist()
+        compose.runOnIdle { ui = ui.copy(roleId = "", wasMember = true, notKept = true) }
+        text(R.string.team_invitation_already_member).assertExists()
+        text(R.string.team_join_not_kept).assertExists()
+        button(R.string.team_join_open).assertExists()
+        // on a phone that is signed in to that Team there is nowhere to go
+        compose.runOnIdle {
+            ui = ui.copy(stateId = Sdk.SidecarTeamStepFailed, wasMember = false, notKept = false, error = TeamRefusal(Sdk.SidecarTeamErrorInviteHere, ""))
+        }
+        text(R.string.team_join_here).assertExists()
+        button(R.string.team_join_open).assertDoesNotExist()
+    }
+
     /** It is read before the sign-in is, and what can't be joined with has no button to try again. */
     @Test
     fun itIsSaidWithoutASignIn() {

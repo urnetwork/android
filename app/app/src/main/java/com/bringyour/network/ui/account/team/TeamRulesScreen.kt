@@ -777,7 +777,8 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val sign = ui?.sign?.takeIf { it.key == key }
     val signed = sign?.stateId == Sdk.SidecarTeamStepDone
     val signs = change != null && reasonId.isEmpty() && !signed
-    val asked = if (!signs) null else rememberKitAskedPage(remember(change) { change.toString() })
+    val losing = sign?.losing.orEmpty()
+    val asked = if (!signs) null else rememberKitAskedPage(remember(change, losing, sign?.bySignIn) { "$change\n$losing\n${sign?.bySignIn}" })
     // a row that changed since is asked about anew
     LaunchedEffect(change, signs) { if (signs) actions.openSign(key) }
     val signId = sign?.id
@@ -794,7 +795,7 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
         // whose address it is stands on the page
         Sdk.SidecarTeamErrorAddressUnconfirmed -> stringResource(R.string.team_address_unconfirmed)
         // a signature that got no answer can be there all the same
-        Sdk.SidecarTeamChangeNoAnswer -> stringResource(R.string.connections_check)
+        Sdk.SidecarTeamChangeNoAnswer -> stringResource(R.string.team_sign_no_answer)
         else -> teamReason(reasonId)
     }
     KitScreen(
@@ -802,6 +803,7 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
         onBack = onBack,
         foot = when {
             read.shown.body != KitBody.Content || change == null || signed -> null
+            signs && sign?.checking == true -> null
             signs -> {
                 { TeamSignFoot(change, sign, read = asked?.read == true, actions) }
             }
@@ -830,6 +832,8 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
                 }
                 if (change.changeId == CHANGE_ROLE_RIGHTS && change.sayable) block("rights") { TeamRightsMoves(change.rightsBefore, change.rightsAfter, change.rights) }
                 notes.forEach { note(it) }
+                if (sign?.checking == true) block("checking") { KitSkeleton(2) }
+                if (sign != null && (losing.isNotEmpty() || sign.bySignIn)) block("losing") { TeamGroupLosing(losing, sign.bySignIn) }
                 if (enclave != null) {
                     title(enclaveKey, key = "title:key")
                     block("key") { KitCode(enclave.enclaveKeySha256) }

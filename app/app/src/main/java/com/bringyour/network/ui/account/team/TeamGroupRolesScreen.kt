@@ -58,6 +58,7 @@ internal interface TeamGroupRolesActions {
     fun openGive() = Unit
     fun openTake(key: String) = Unit
     fun understood(id: Long, on: Boolean) = Unit
+    fun losesKeys(id: Long, loses: Boolean) = Unit
     fun confirmChange(id: Long) = Unit
     fun closeChange(id: Long) = Unit
 }
@@ -107,6 +108,10 @@ internal fun TeamGroupRolesPage(viewModel: TeamViewModel, place: TeamPlace, onBa
 
             override fun understood(id: Long, on: Boolean) {
                 page.controller?.setChangeUnderstood(id, on)
+            }
+
+            override fun losesKeys(id: Long, loses: Boolean) {
+                page.controller?.setChangeLosesKeys(id, loses)
             }
 
             override fun confirmChange(id: Long) {
@@ -261,11 +266,14 @@ private fun TeamGroupPersonLine(person: TeamGroupRolePerson, end: KitEnd = KitEn
     KitRow(
         title = teamPersonName(person.email),
         modifier = Modifier.semantics { isSensitiveData = true },
-        supporting = kitFacts(
-            person.role?.let { teamChoiceName(it) },
-            person.group.ifEmpty { null }?.let(::pageName),
-            teamGroupsReasonText(person.reasonId),
-        ),
+        supporting = listOfNotNull(
+            kitFacts(
+                person.role?.let { teamChoiceName(it) },
+                person.group.ifEmpty { null }?.let(::pageName),
+                teamGroupsReasonText(person.reasonId),
+            ),
+            teamGroupKeysUntil(person),
+        ).joinToString("\n").ifEmpty { null },
         end = end,
         titleLines = KIT_WHOLE,
     )
@@ -400,6 +408,7 @@ internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi, actions
             Sdk.SidecarTeamGroupFollow -> {
                 KitNote(stringResource(R.string.team_groups_follow_effect))
                 if (change.manages) KitNote(stringResource(R.string.team_groups_follow_manages))
+                TeamGroupLosing(change.losing, change.bySignIn)
                 if (0 < change.lackCount) {
                     KitNote(pluralStringResource(R.plurals.team_groups_follow_lack, change.lackCount.toInt(), change.lackCount.toInt()))
                 }
@@ -411,6 +420,10 @@ internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi, actions
             else -> {
                 KitGroup { change.people.forEach { TeamGroupPersonLine(it) } }
                 if (change.actId == Sdk.SidecarTeamGroupTake) KitNote(stringResource(R.string.team_groups_take_effect))
+                change.addresses?.let { TeamAddressMovesPart(it) }
+                TeamKeysLoss(change.losses, change.asksLoseKeys, change.losesKeys, stringResource(R.string.team_role_change_anyway), enabled = !change.sending) {
+                    actions.losesKeys(change.id, it)
+                }
             }
         }
         if (change.warnings.isNotEmpty()) {

@@ -274,8 +274,14 @@ internal data class TeamSignUi(
     val signatureId: String = "",
     val errorId: String = "",
     val presenceId: String = "",
+    // of a role that is to follow a group: who loses it as soon as it does, as the page that asks for it says
+    val losing: List<TeamGroupRolePerson> = emptyList(),
+    val bySignIn: Boolean = false,
 ) {
     val sending: Boolean get() = stateId == Sdk.SidecarTeamStepSending
+
+    // the provider's groups are being read: nobody can sign before the page names who loses the role
+    val checking: Boolean get() = stateId == Sdk.SidecarTeamStepChecking
 }
 
 /** One person's role before and after. */
@@ -364,7 +370,11 @@ internal fun teamRulesController(controller: SidecarTeamRulesViewController) =
                 rules = snapshot.list.toWindow(rules, KitNewest.First, snapshot.version),
                 waiting = sdkValues(snapshot.waiting.len(), snapshot.waiting::get, ::teamWaitingChange),
                 sign = snapshot.sign?.let {
-                    TeamSignUi(it.id, it.key, it.stateId, it.completes, it.missingAfter, it.signatureId, it.errorId, it.presenceId)
+                    TeamSignUi(
+                        it.id, it.key, it.stateId, it.completes, it.missingAfter, it.signatureId, it.errorId, it.presenceId,
+                        losing = it.losing?.let(::teamGroupRolePeople).orEmpty(),
+                        bySignIn = it.bySignIn,
+                    )
                 },
                 editReasonId = snapshot.editReasonId,
                 draft = teamDraft(snapshot.draft),

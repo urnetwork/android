@@ -73,6 +73,8 @@ internal data class TeamSignInChangeUi(
     val error: TeamRefusal?,
     // the new key is so new that a provider can still have the old one
     val keyFresh: Boolean = false,
+    // what a provider's removal does to the people's access, and did; null before that is read
+    val effect: TeamProviderEffect? = null,
 )
 
 internal fun teamLatePeople(list: SidecarTeamLatePersonList): List<TeamLatePerson> = sdkValues(list.len(), list::get) {
@@ -91,6 +93,7 @@ internal fun teamSignInChange(change: SidecarTeamSignInChange) = TeamSignInChang
     canSend = change.canSend,
     error = teamRefusal(change.errorId, change.errorMessage),
     keyFresh = change.keyFresh,
+    effect = change.effect?.let(::teamProviderEffect),
 )
 
 /** What an open change can do. */
@@ -159,10 +162,12 @@ internal fun TeamSignInChangeStep(
                     else -> stringResource(words.done)
                 },
             )
+            change.effect?.takeIf { done }?.let { TeamProviderEffectLines(it) }
         }
         return
     }
-    val sending = change.stateId == Sdk.SidecarTeamStepSending
+    // a removal first reads whose access stays open
+    val sending = change.stateId == Sdk.SidecarTeamStepSending || change.stateId == Sdk.SidecarTeamStepChecking
     val refused = change.error?.let { refusal(it) }
     if (change.actId == Sdk.SidecarTeamSignInRenew) {
         KitSheet(
@@ -198,13 +203,14 @@ internal fun TeamSignInChangeStep(
         ),
         onDismiss = close,
         busy = sending,
-        extra = if (change.people.isEmpty() && refused == null && !change.keyFresh) {
+        extra = if (change.people.isEmpty() && refused == null && !change.keyFresh && change.effect == null) {
             null
         } else {
             {
                 if (change.people.isNotEmpty()) {
                     KitGroup { change.people.forEach { KitRow(teamPersonName(it.email), supporting = teamLateLine(it)) } }
                 }
+                change.effect?.let { TeamProviderEffectLines(it) }
                 if (change.keyFresh) KitNote(stringResource(R.string.team_key_use_fresh), tone = KitTone.Caution)
                 TeamFormNote(refused)
             }

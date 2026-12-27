@@ -88,6 +88,7 @@ internal class TeamAskViewModel @Inject constructor(host: SidecarHost, access: S
         private set
 
     fun type(text: TextFieldValue) {
+        joinedWith = false
         invite = text
         page.controller?.setInvite(text.text)
     }
@@ -97,10 +98,22 @@ internal class TeamAskViewModel @Inject constructor(host: SidecarHost, access: S
         if (invite.text.isNotEmpty()) page.controller?.setInvite(invite.text)
     }
 
-    /** Fills the field with an invitation that came from outside the page: the one the person joined with, or a link's. */
+    /** Fills the field with an invitation that a link brought. */
     fun take(given: String?) {
         if (given != null) type(TextFieldValue(given))
     }
+
+    // whether the field holds the invitation the person joined with, by which the sdk asks too where this phone kept it
+    private var joinedWith by mutableStateOf(false)
+
+    /** Fills the field with the invitation the person joined with. */
+    fun takeJoined(given: String?) {
+        take(given)
+        joinedWith = given != null
+    }
+
+    /** Whether the invitation in the field has done its part. */
+    fun spent(ui: TeamAskUi?): Boolean = ui != null && (ui.spent || joinedWith && ui.waits)
 
     fun ask() {
         page.controller?.ask(invite.text)
@@ -108,6 +121,7 @@ internal class TeamAskViewModel @Inject constructor(host: SidecarHost, access: S
 
     /** Lets go of an invitation that was used. The controller let go of its own. */
     fun forget() {
+        joinedWith = false
         invite = TextFieldValue()
     }
 }

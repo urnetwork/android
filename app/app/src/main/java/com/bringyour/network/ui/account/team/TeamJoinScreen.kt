@@ -32,6 +32,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.kit.KitNote
 
 /** What the page that joins a Team asks for. */
 internal interface TeamJoinActions {
@@ -109,8 +110,17 @@ internal fun TeamJoinFrame(
                 if (ui == null) return@read
                 if (ui.joined) {
                     block("joined") {
-                        KitMessage(stringResource(if (ui.waitingForSeat) R.string.team_seat_waiting_self else R.string.team_join_done))
+                        KitMessage(
+                            stringResource(
+                                when {
+                                    ui.waitingForSeat -> R.string.team_seat_waiting_self
+                                    ui.wasMember -> R.string.team_invitation_already_member
+                                    else -> R.string.team_join_done
+                                },
+                            ),
+                        )
                     }
+                    if (ui.notKept) block("not-kept") { KitNote(stringResource(R.string.team_join_not_kept)) }
                     if (ui.roleId.isNotEmpty()) {
                         group("role") { KitFacts(listOf(KitFact(stringResource(R.string.team_join_role), stringResource(teamRole(ui.roleId))))) }
                     }

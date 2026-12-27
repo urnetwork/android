@@ -114,6 +114,13 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.bringyour.network.ui.account.team.TeamPlanSeats
+import com.bringyour.network.ui.account.team.TeamPlanUi
+import com.bringyour.network.ui.account.team.TeamSeatChange
+import com.bringyour.network.ui.bot.balance.PlanButton
+import com.bringyour.network.ui.bot.balance.PlanPurchase
 
 /** Team's pages under the Account tab, each drawn from the state a controller gives, with made-up people. */
 class TeamScreenshotTest : ScreenshotTest() {
@@ -134,6 +141,32 @@ class TeamScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("OAuth clients").assertExists()
         compose.onNodeWithText("Billing").assertDoesNotExist()
         compose.onNodeWithText("made_up_row").assertDoesNotExist()
+    }
+
+    // a payment that failed is not first learned on the plan's own page: the row that opens it says so, once it is read
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aFailedPaymentStandsInTheRowOfThePlan() {
+        val billing = owners().copy(sections = listOf(TeamSection(Sdk.SidecarTeamSectionSettings, listOf(entry(Sdk.SidecarTeamRowBilling)))))
+        val due = TeamPlanUi(
+            read = PageRead(KitShown(KitBody.Content)), team = true, planOn = true, subscriptions = emptyList(),
+            seats = TeamPlanSeats(paid = 3, used = 3, next = 3, waitingCount = 2, neededSeats = 5, addReasonId = "", removeReasonId = "", least = 3, most = 9),
+            terms = emptyList(), notes = emptyList(), buySeats = 0, buySeatsLeast = 0, buySeatsMost = 0, button = PlanButton(),
+            purchase = PlanPurchase(), purchaseMessage = "", change = TeamSeatChange(), manageState = "", handoffs = emptyList(), paymentDue = true,
+        )
+        var plan by mutableStateOf<TeamPlanUi?>(due)
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                TeamOverviewFrame(billing, host, selected = null, overview, onBack = {}, plan = plan)
+            }
+        }
+        compose.onNodeWithText("Billing").assertExists()
+        compose.onNodeWithText("The last payment failed", substring = true).assertExists()
+        compose.onNodeWithText("Waiting for a seat: 2", substring = true).assertExists()
+        for (quiet in listOf(null, due.copy(read = PageRead(KitShown(KitBody.Failed))), due.copy(paymentDue = false))) {
+            compose.runOnIdle { plan = quiet }
+            compose.onNodeWithText("The last payment failed", substring = true).assertDoesNotExist()
+        }
     }
 
     // nor is something that waits for the person, whose id this app doesn't know, somebody's device

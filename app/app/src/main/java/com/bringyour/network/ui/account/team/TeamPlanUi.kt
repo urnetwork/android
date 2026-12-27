@@ -60,6 +60,8 @@ internal data class TeamPlanUi(
     // the storage with URnetwork that is included without credit, for each seat and with buySeats together; 0 for none
     val seatStorageByteCount: Long = 0,
     val storageByteCount: Long = 0,
+    // the last payment failed
+    val paymentDue: Boolean = false,
 )
 
 /** A way to pay: the store's own words for its price, or ur.io's prices. */
@@ -142,6 +144,7 @@ internal fun teamPlanController(controller: SidecarTeamPlanViewController) = obj
         read = snapshot.read.toPage(),
         team = snapshot.team,
         planOn = snapshot.planOn,
+        paymentDue = snapshot.paymentDue,
         subscriptions = sdkValues(snapshot.subscriptions.len(), snapshot.subscriptions::get) {
             TeamSubscription(it.market, it.termId, it.seats, it.nextSeats, it.renews, it.endMillis)
         },

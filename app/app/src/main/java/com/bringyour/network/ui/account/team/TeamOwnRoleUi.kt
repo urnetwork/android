@@ -109,6 +109,8 @@ internal data class TeamRightsChangeUi(
     // no Owner has signed yet, with this person's own signature counted, and one has to
     val needsOwner: Boolean = false,
     val replacesWaiting: Boolean = false,
+    // the group at the provider that the role follows, "" for none and where nobody gets anything
+    val followsGroup: String = "",
     val endsMillis: Long = 0,
     // Sdk.SidecarTeamSignature*
     val signatureId: String = "",

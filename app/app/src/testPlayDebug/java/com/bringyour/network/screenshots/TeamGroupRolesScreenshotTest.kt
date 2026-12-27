@@ -109,6 +109,16 @@ class TeamGroupRolesScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun following() = draw("team-groups-follow-compact") { Ask(follow) }
 
+    // who loses the role as soon as it follows, one of them only once her keys have moved
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun followingTakesTheRole() = draw("team-groups-follow-losing-compact") {
+        val losing = listOf(
+            TeamGroupRolePerson("8", "noor@example.org", "", null, keysUntilMillis = 1_798_000_000_000),
+            TeamGroupRolePerson("9", "kim@example.org", "", null),
+        )
+        Ask(follow.copy(losing = losing, bySignIn = true))
+    }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun unfollowing() = draw("team-groups-unfollow-light-compact", light = true) {
         Ask(TeamGroupRolesChangeUi(1, Sdk.SidecarTeamGroupUnfollow, Sdk.SidecarTeamStepConfirm, "Engineering", admin, canSend = true))
@@ -140,7 +150,7 @@ class TeamGroupRolesScreenshotTest : ScreenshotTest() {
             teamGroupRolesTitle(change).orEmpty(),
             foot = { TeamGroupRolesChangeFoot(change, read = asked?.read == true, object : TeamGroupRolesActions {}) },
             asked = asked,
-        ) { TeamGroupRolesChangeContent(change) }
+        ) { TeamGroupRolesChangeContent(change, object : TeamGroupRolesActions {}) }
     }
 
     private fun draw(name: String, light: Boolean = false, content: @Composable () -> Unit) {

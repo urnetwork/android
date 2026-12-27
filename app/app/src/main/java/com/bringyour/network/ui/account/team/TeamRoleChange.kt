@@ -59,6 +59,8 @@ internal data class TeamRoleChangeUi(
     val neededAfter: Long = 0,
     // another change of the admins waits, whose place it takes
     val replacesWaiting: Boolean = false,
+    // the group at the provider that the new role follows, "" for none
+    val followsGroup: String = "",
     val endsInvites: Boolean = false,
     // of one that waits for others: when it ends by itself
     val endsMillis: Long = 0,
@@ -181,6 +183,7 @@ private fun TeamRoleChangeEffects(change: TeamRoleChangeUi) {
     if (change.needsOwner) KitNote(stringResource(R.string.team_sign_owner_needed))
     if (change.endsInvites) KitNote(stringResource(R.string.team_role_change_invites))
     if (change.replacesWaiting) KitNote(stringResource(R.string.team_role_change_replaces))
+    TeamFollowsGroupNote(stringResource(teamRole(change.toRoleId)), change.followsGroup)
     if (0 < change.neededAfter) {
         KitNote(stringResource(R.string.team_role_change_needed, kitCount(change.neededBefore), kitCount(change.neededAfter)))
     }
