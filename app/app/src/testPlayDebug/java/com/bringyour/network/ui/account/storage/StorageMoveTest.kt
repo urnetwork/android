@@ -211,7 +211,7 @@ class StorageMoveTest : ScreenshotTest() {
             Sdk.SidecarStorageMoveWaitsForServer to "It tries again by itself.",
             Sdk.SidecarStorageMoveWaitsForCredit to "Add $1.21, and the move goes on.",
         )) {
-            set(MOVING.copy(waitsForId = id, needNanoUsd = 1_204_000_000))
+            set(MOVING.copy(waitsForId = id, needNanoUsd = 1_210_000_000))
             says(line)
             saysNot("notes")
             saysNot("Use mobile data")
@@ -459,14 +459,6 @@ class StorageMoveTest : ScreenshotTest() {
         assertEquals("support: The move of my storage to URnetwork stopped on nas. Reason: failed", called())
         tap("Try again")
         assertEquals("resume", called())
-    }
-
-    // whoever adds what is said to be missing has added enough
-    @Test
-    fun whatIsMissingIsRoundedUpToACent() {
-        for ((need, said) in listOf(0L to 0L, 1L to 10_000_000L, 10_000_000L to 10_000_000L, 1_204_000_000L to 1_210_000_000L)) {
-            assertEquals(said, wholeCents(need))
-        }
     }
 
     private companion object {

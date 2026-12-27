@@ -9,33 +9,35 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import com.bringyour.network.MainApplication
+import com.bringyour.sdk.Sdk
 
 /**
  * The time that a mail to an address outside URnetwork goes on in after its
  * sender left the app (owner decision 1345): this phone proves and sends it
  * itself, and the person has sent it already. Everything else in the app
- * pauses as they leave (1097). It ends once nothing is being sent, when the
- * OS ends its job, or when the app is in front again. What is cut starts over
- * the next time the app is open, and nothing goes out twice. Main thread.
+ * pauses as they leave (1097). Whether there is such a mail, how long it may
+ * take and when the window ends are the sdk host's: this holds the OS's time
+ * for it. What is cut starts over the next time the app is open, and nothing
+ * goes out twice. Main thread.
  */
 internal class SidecarSendWindow(
     // asks the OS to keep the process running, and lets go of that
     private val askTime: () -> Unit,
     private val dropTime: () -> Unit,
-    // the sdk's window, for so many milliseconds; 0 ends it
+    // the sdk's window, for so many milliseconds; 0 where the OS took the time back
     private val setWindow: (Long) -> Unit,
 ) {
     private var open = false
     private var finishJob: (() -> Unit)? = null
 
-    /** The person left the app, with a mail being sent or none. */
-    fun left(sending: Boolean) {
-        if (!sending || open) {
+    /** The person left the app, and the sdk asks for time: SidecarAppHost.LeaveForeground's answer. */
+    fun left(asksTime: Boolean) {
+        if (!asksTime || open) {
             return
         }
         open = true
         askTime()
-        setWindow(SIDECAR_SEND_BUDGET_MILLIS)
+        setWindow(Sdk.SidecarAppSendWindowMillis)
     }
 
     /** The OS's job runs, until [finish]; false where there is nothing for it to wait for. */
@@ -54,6 +56,7 @@ internal class SidecarSendWindow(
         }
     }
 
+    /** Lets go of the OS's time: nothing is being sent, or the app is in front again. The sdk has ended its window. */
     fun end() {
         if (!open) {
             return
@@ -61,13 +64,18 @@ internal class SidecarSendWindow(
         open = false
         val finish = finishJob
         finishJob = null
-        setWindow(0)
         if (finish == null) dropTime() else finish()
     }
-}
 
-/** The longest a mail goes on after its sender left the app. */
-internal const val SIDECAR_SEND_BUDGET_MILLIS = 170_000L
+    /** The OS ended the job before the mail was out, which the sdk can't know. */
+    fun stopped() {
+        if (!open) {
+            return
+        }
+        end()
+        setWindow(0)
+    }
+}
 
 /**
  * The job that keeps the process running for [SidecarSendWindow]. On Android
@@ -81,7 +89,7 @@ class SidecarSendJobService : JobService() {
         sendWindow()?.jobStarted { jobFinished(params, false) } == true
 
     override fun onStopJob(params: JobParameters): Boolean {
-        sendWindow()?.end()
+        sendWindow()?.stopped()
         // what was cut starts over in the app, not in another job
         return false
     }

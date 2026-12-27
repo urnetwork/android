@@ -43,28 +43,17 @@ class TakeoutStartTest {
     private val asked = mutableListOf<String>()
     private val kept = mutableListOf<Uri>()
     private val job = Job()
-    private var hasRoom = true
 
     private val calls = object : TakeoutCalls {
-        override fun setLogins(include: Boolean) {
-            asked += "logins $include"
-            ui.update { it?.copy(logins = include && it.canLogins) }
-        }
-
-        override fun choosePlace(folder: String, name: String) {
-            asked += "place"
-            assertEquals("USB stick", name)
-            ui.update { it?.copy(place = folder, freeByteCount = 10, hasRoom = hasRoom, canBegin = hasRoom && it.stateId == Sdk.SidecarTakeoutStateReady, errorId = "") }
-        }
-
         override fun cannotUnlock() {
             asked += "no lock"
             ui.update { it?.copy(asksDeviceUnlock = false, asksWord = "takeout", canLogins = false, logins = false) }
         }
 
-        override fun begin(word: String) {
-            asked += "begin $word".trim()
-            ui.update { it?.copy(stateId = Sdk.SidecarTakeoutStateRunning) }
+        override fun choosePlaceAndBegin(folder: String, name: String, logins: Boolean, word: String) {
+            asked += "begin $logins $word".trim()
+            assertEquals("USB stick", name)
+            ui.update { it?.copy(place = folder, willBegin = true) }
         }
 
         override fun goOn(folder: String, name: String, word: String) {
@@ -85,15 +74,15 @@ class TakeoutStartTest {
         start.picked(folder)
         assertEquals(listOf(folder), kept)
         // nothing begins before the phone was unlocked
-        assertEquals(listOf("place", "logins true"), asked)
+        assertEquals(emptyList<String>(), asked)
         assertTrue(start.busy)
         val number = start.unlock
         assertTrue(0 < number)
         // an answer to an earlier prompt is none to this one
         start.unlocked(number - 1, true)
-        assertFalse("begin" in asked)
+        assertEquals(emptyList<String>(), asked)
         start.unlocked(number, true)
-        assertEquals(listOf("place", "logins true", "begin"), asked)
+        assertEquals(listOf("begin true"), asked)
         assertFalse(start.busy)
         assertEquals(0L, start.unlock)
     }
@@ -103,7 +92,7 @@ class TakeoutStartTest {
         start.pick(goesOn = false, logins = false)
         start.picked(folder)
         start.unlocked(start.unlock, false)
-        assertEquals(listOf("place"), asked)
+        assertEquals(emptyList<String>(), asked)
         assertTrue(start.refused)
         assertFalse(start.busy)
         // the next press starts over, and says nothing of the last one
@@ -123,15 +112,15 @@ class TakeoutStartTest {
 
     /** The app closes its Sidecar behind the prompt: the new controller knows neither the folder nor the logins. */
     @Test
-    fun aNewControllerIsToldAgain() {
+    fun aNewControllerIsToldOnceItHasRead() {
         start.pick(goesOn = false, logins = true)
         start.picked(folder)
         ui.value = null
         start.unlocked(start.unlock, true)
-        assertFalse("begin" in asked)
+        assertEquals(emptyList<String>(), asked)
         assertTrue(start.busy)
         ui.value = ready
-        assertEquals(listOf("place", "logins true", "place", "logins true", "begin"), asked)
+        assertEquals(listOf("begin true"), asked)
         assertFalse(start.busy)
     }
 
@@ -188,21 +177,10 @@ class TakeoutStartTest {
         }
         var held = ready
         val told = object : TakeoutCalls by calls {
-            override fun setLogins(include: Boolean) {
-                asked += "logins $include"
-                held = held.copy(logins = include)
+            override fun choosePlaceAndBegin(folder: String, name: String, logins: Boolean, word: String) {
+                asked += "begin $logins"
+                held = held.copy(place = folder, willBegin = true)
                 opened.last().show(held)
-            }
-
-            override fun choosePlace(folder: String, name: String) {
-                asked += "place"
-                held = held.copy(place = folder, freeByteCount = 10, hasRoom = true, canBegin = true)
-                opened.last().show(held)
-            }
-
-            override fun begin(word: String) {
-                asked += "begin"
-                opened.last().show(held.copy(stateId = Sdk.SidecarTakeoutStateRunning))
             }
         }
         val start = TakeoutStart(scope, takeoutNow(page), { told }, { kept += it }, { "USB stick" }, { true })
@@ -227,28 +205,18 @@ class TakeoutStartTest {
         start.picked(folder)
         settle()
         assertEquals(emptyList<String>(), asked)
+        assertEquals(0L, start.unlock)
         shows(ready)
-        assertEquals(listOf("place", "logins true"), asked)
+        assertEquals(emptyList<String>(), asked)
         assertTrue(0 < start.unlock)
         comesBack(3)
-        assertEquals(true, page.snapshot?.canBegin)
         start.unlocked(start.unlock, true)
         settle()
-        assertFalse("begin" in asked)
+        assertEquals(emptyList<String>(), asked)
         shows(ready)
-        assertEquals(listOf("place", "logins true", "place", "logins true", "begin"), asked)
+        assertEquals(listOf("begin true"), asked)
         assertFalse(start.busy)
         page.close()
-    }
-
-    @Test
-    fun aFolderWithoutRoomAsksForNoUnlock() {
-        hasRoom = false
-        start.pick(goesOn = false, logins = false)
-        start.picked(folder)
-        assertEquals(listOf("place"), asked)
-        assertEquals(0L, start.unlock)
-        assertFalse(start.busy)
     }
 
     @Test
@@ -268,41 +236,27 @@ class TakeoutStartTest {
         assertEquals(listOf(folder), kept)
     }
 
-    /** A phone without a lock asks for the word in its place, and never copies the logins. */
+    /** A phone without a lock asks for the word in its place, and what is copied then is the sdk's to say. */
     @Test
-    fun withoutALockItTakesTheWordAndNoLogins() {
+    fun withoutALockItTakesTheWord() {
         locks = false
-        start.pick(goesOn = false, logins = false, word = "")
-        start.picked(folder)
-        // the page has a field for it now
-        assertEquals(listOf("no lock", "place"), asked)
-        assertEquals("takeout", ui.value?.asksWord)
-        assertFalse(start.busy)
-        asked.clear()
         start.pick(goesOn = false, logins = false, word = " takeout ")
         start.picked(folder)
-        assertEquals(listOf("begin takeout"), asked)
+        assertEquals(listOf("no lock", "begin false takeout"), asked)
+        assertEquals("takeout", ui.value?.asksWord)
         assertEquals(0L, start.unlock)
-        // the logins that were asked for before the lock was taken off go nowhere
-        asked.clear()
-        ui.value = ready
-        start.pick(goesOn = false, logins = true, word = "takeout")
-        start.picked(folder)
-        assertFalse(asked.any { "begin" in it })
         assertFalse(start.busy)
     }
 
-    /** What there is may take long to count, longer than a folder is waited for. */
+    /** The sdk waits until it is counted: nothing here does. */
     @Test
-    fun itWaitsWhileItIsCounted() {
+    fun itIsToldWhileItIsCounted() {
         ui.value = ready.copy(stateId = Sdk.SidecarTakeoutStateCounting)
         start.pick(goesOn = false, logins = false)
         start.picked(folder)
-        assertTrue(start.busy)
-        assertEquals(0L, start.unlock)
-        ui.update { it?.copy(stateId = Sdk.SidecarTakeoutStateReady, canBegin = true) }
         start.unlocked(start.unlock, true)
-        assertEquals(listOf("place", "begin"), asked)
+        assertEquals(listOf("begin false"), asked)
+        assertFalse(start.busy)
     }
 
     @Test
@@ -310,7 +264,7 @@ class TakeoutStartTest {
         ui.value = ready.copy(asksDeviceUnlock = false)
         start.pick(goesOn = false, logins = false)
         start.picked(folder)
-        assertEquals(listOf("place", "begin"), asked)
+        assertEquals(listOf("begin false"), asked)
         assertEquals(0L, start.unlock)
     }
 }

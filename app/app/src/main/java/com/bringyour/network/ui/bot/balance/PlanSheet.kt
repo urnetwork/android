@@ -74,9 +74,6 @@ import java.util.Locale
  * press that they are about.
  */
 
-/** The web page where a plan and pay as you go are set. */
-internal const val COMPUTE_WEB_PAGE = "https://ur.io/app/account/compute"
-
 /** The sheet that is open. [why] is a string resource, what stood in the way of an enclave in one tap, or 0. */
 @Composable
 internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean, why: Int = 0) {
@@ -142,7 +139,7 @@ internal fun ColumnScope.PlanSheetBody(ui: PlansUi, actions: PlanSheetActions, w
         PlanManageFailed(ui)
         if (ui.raiseCap && ui.mayBuy && webLinks) {
             KitGroup {
-                KitRow(stringResource(R.string.compute_tier_raise), end = KitEnd.Go(), onClick = { actions.openPage(COMPUTE_WEB_PAGE) })
+                KitRow(stringResource(R.string.compute_paygo_raise), end = KitEnd.Go(), onClick = actions::raiseCap)
             }
         }
     }

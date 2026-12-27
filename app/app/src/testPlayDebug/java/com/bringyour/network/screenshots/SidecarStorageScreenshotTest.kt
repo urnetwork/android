@@ -9,6 +9,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.cloud.CloudChoice
+import com.bringyour.network.ui.account.cloud.CloudLeft
 import com.bringyour.network.ui.account.cloud.CloudLinks
 import com.bringyour.network.ui.account.cloud.CloudMachine
 import com.bringyour.network.ui.account.cloud.CloudMachineLinks
@@ -17,6 +18,7 @@ import com.bringyour.network.ui.account.cloud.CloudMachinesFrame
 import com.bringyour.network.ui.account.cloud.CloudMachinesUi
 import com.bringyour.network.ui.account.cloud.CloudNotice
 import com.bringyour.network.ui.account.cloud.CloudOffer
+import com.bringyour.network.ui.account.cloud.CloudPart
 import com.bringyour.network.ui.account.cloud.CloudPrice
 import com.bringyour.network.ui.account.cloud.CloudProject
 import com.bringyour.network.ui.account.cloud.CloudRegion
@@ -328,6 +330,33 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Machines(machines.copy(openKey = machine.key, machine = machine, machineRead = content, needsSignIn = true, canSignIn = true))
     }
 
+    /** A machine whose costly parts are gone, and what is left of one once it was deleted. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun emptiedMachine() = draw("cloud-machine-emptied-compact") {
+        val emptied = machine.copy(stateId = Sdk.SidecarCloudMachineEmptied, holdsStore = false, parts = machine.parts.drop(2))
+        Machines(machines.copy(openKey = machine.key, machine = emptied, machineRead = content, canFinishDelete = true, finishSignsIn = true))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun machineLeftParts() = draw("cloud-machines-left-compact") {
+        val parts = listOf(
+            CloudPart(Sdk.SidecarCloudPartDisk, "vol-0a1b", Sdk.SidecarCloudPartMaybe, costs = true, consoleUrl = "https://console.example/vol-0a1b"),
+            CloudPart(Sdk.SidecarCloudPartStack, "ur-9f2c", Sdk.SidecarCloudPartMaybe),
+        )
+        val left = CloudLeft(Sdk.SidecarCloudAmazon, parts, indexerStands = true)
+        Machines(machines.copy(machines = listOf(machine), notice = CloudNotice(Sdk.SidecarCloudMachineNoticeDeleted), left = left, leftCloudId = left.cloudId))
+    }
+
+    /** Only a removed device wrote it down. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun uncheckedMachine() = draw("cloud-machine-unchecked-compact") {
+        val unchecked = unfinished.copy(isUnfinished = false, isUnchecked = true, byDeviceName = "Old phone", consoleUrl = "https://console.example/vm")
+        Machines(machines.copy(openKey = unchecked.key, machine = unchecked, machineRead = content))
+    }
+
     @After
     fun dark() {
         URTheme.colors = DarkURColors
@@ -520,12 +549,17 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
 
     private val placed = setup.copy(
         stepId = Sdk.SidecarCloudSetupPlace, canGoBack = true, choice = chosen, accountName = "sam-home",
-        regions = listOf(CloudRegion("us-central1", 68_000_000, 23_000)), price = CloudPrice(1, 31_000_000, confidentialId = "tdx"),
+        regions = listOf(CloudRegion("us-central1", 68_000_000, 23_000)), price = CloudPrice(1, 31_000_000, 22_000_000, 5_000_000, "tdx", 400_000, 3_600_000, "2026-12-24"),
     )
 
     private val machine = CloudMachine(
         "k", Sdk.SidecarCloudGoogle, "sam-home", "us-central1", Sdk.SidecarCloudKindIndexerEnclave, "cpu-2", 50, "tdx",
         Sdk.SidecarCloudMachineRunning, holdsStore = true, monthlyMicros = 31_000_000,
+        parts = listOf(
+            CloudPart(Sdk.SidecarCloudPartVm, "ur-9f2c", Sdk.SidecarCloudPartThere, costs = true),
+            CloudPart(Sdk.SidecarCloudPartDisk, "ur-9f2c-data", Sdk.SidecarCloudPartThere, costs = true),
+            CloudPart(Sdk.SidecarCloudPartNetwork, "ur-9f2c-net", Sdk.SidecarCloudPartThere),
+        ),
     )
 
     private val unfinished = CloudMachine(

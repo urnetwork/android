@@ -120,15 +120,11 @@ private fun KeyRow(key: ProviderKeyUi, actions: ProviderKeysActions, locale: Loc
         supporting = kitFacts(state, keyMonthWords(key, locale)),
         enabled = free,
         end = if (key.canConnect) KitEnd.Act(KitAction(stringResource(R.string.plans_connect), enabled = free) { actions.connect(key.provider) }) else {
-            KitEnd.Go(dot = KitDot.Caution.takeIf { key.notices.any(needsPerson::contains) })
+            KitEnd.Go(dot = KitDot.Caution.takeIf { 0 < key.asksCount })
         },
         onClick = if (key.canConnect) null else ({ actions.openKey(key.key) }),
     )
 }
-
-private val needsPerson = setOf(
-    Sdk.SidecarProviderKeyNoticeTypeAgain, Sdk.SidecarProviderKeyNoticeRefused, Sdk.SidecarProviderKeyNoticeChoices, Sdk.SidecarProviderKeyNoticeFormer,
-)
 
 /** What removing can't do: the key still works until its provider deletes it. */
 @Composable

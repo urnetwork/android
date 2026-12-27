@@ -44,21 +44,19 @@ private fun storageBringWaits(waitsId: String, holderName: String): String? = wh
     else -> null
 }
 
-/** "12 repositories". The logins and the settings have no count. [kindId] is an Sdk.SidecarStorageBrought*. */
+/** "12 repositories": the only kind with a count. [kindId] is an Sdk.SidecarStorageBrought*. */
 @Composable
-internal fun storageBroughtKind(kindId: String, count: Long): String? {
-    val id = when (kindId) {
-        Sdk.SidecarStorageBroughtRepositories -> R.plurals.storage_brought_repositories
-        Sdk.SidecarStorageBroughtMail -> R.plurals.storage_brought_mail
-        Sdk.SidecarStorageBroughtAddresses -> R.plurals.storage_brought_addresses
-        Sdk.SidecarStorageBroughtAgents -> R.plurals.storage_brought_agents
-        Sdk.SidecarStorageBroughtPrograms -> R.plurals.storage_brought_programs
-        Sdk.SidecarStorageBroughtVault -> return stringResource(R.string.storage_brought_vault)
-        Sdk.SidecarStorageBroughtSettings -> return stringResource(R.string.storage_brought_settings)
-        else -> return null
+internal fun storageBroughtKind(kindId: String, count: Long): String? = when (kindId) {
+    Sdk.SidecarStorageBroughtRepositories -> {
+        val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        pluralStringResource(R.plurals.storage_brought_repositories, shown, shown)
     }
-    val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
-    return pluralStringResource(id, shown, shown)
+    Sdk.SidecarStorageBroughtMail -> stringResource(R.string.storage_brought_mail)
+    Sdk.SidecarStorageBroughtAddresses -> stringResource(R.string.storage_brought_addresses)
+    Sdk.SidecarStorageBroughtAgents -> stringResource(R.string.storage_brought_agents)
+    Sdk.SidecarStorageBroughtVault -> stringResource(R.string.storage_brought_vault)
+    Sdk.SidecarStorageBroughtSettings -> stringResource(R.string.storage_brought_settings)
+    else -> null
 }
 
 /** Why a thing stayed where it was, an Sdk.SidecarStorageStays*. */
@@ -70,5 +68,6 @@ internal fun storageStays(reasonId: String): String? = when (reasonId) {
     Sdk.SidecarStorageStaysRules -> stringResource(R.string.storage_stays_rules)
     Sdk.SidecarStorageStaysDiffers -> stringResource(R.string.storage_stays_differs)
     Sdk.SidecarStorageStaysLeftOut -> stringResource(R.string.storage_stays_left_out)
+    Sdk.SidecarStorageStaysAccess -> stringResource(R.string.storage_stays_access)
     else -> null
 }

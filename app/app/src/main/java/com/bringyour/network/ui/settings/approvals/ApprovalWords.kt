@@ -54,6 +54,7 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "dns_delete" to R.string.approval_act_dns_delete,
     "mail_send" to R.string.approval_act_mail_send,
     "access_request" to R.string.approval_act_access_request,
+    "assistant_use" to R.string.approval_act_assistant_use,
     "agent_request" to R.string.approval_act_agent_request,
     "payment" to R.string.approval_act_payment,
     "restore" to R.string.approval_act_restore,

@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -156,6 +157,15 @@ class TakeoutFixtureTest {
         button(words(R.string.takeout_begin)).assertIsNotEnabled()
         button(words(R.string.try_again)).performClick()
         assertAsked("count")
+    }
+
+    /** It begins by itself once what is needed is known: there is nothing to press again. */
+    @Test
+    fun oneThatWillBeginIsGettingReady() {
+        page()
+        show(ready.copy(willBegin = true))
+        compose.onNode(isToggleable()).assertIsNotEnabled()
+        compose.onAllNodes(hasText(words(R.string.takeout_begin)) and hasClickAction() and isEnabled()).assertCountEquals(0)
     }
 
     /** A phone without a screen lock asks for a typed word, and has no logins to offer. */

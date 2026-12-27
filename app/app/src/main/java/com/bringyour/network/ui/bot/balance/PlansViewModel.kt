@@ -10,7 +10,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.DeviceManager
-import com.bringyour.network.ProWindow
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
@@ -28,7 +27,6 @@ import com.bringyour.sdk.SidecarComputePlansViewController
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.ViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +40,9 @@ import kotlinx.coroutines.launch
 /** What a screen asks of the plan sheets. */
 internal interface PlanSheets : PaygoActions {
     val ui: PlansUi
+
+    /** The balance's page shows pay as you go as it opens, once: a sheet's row asked for it. */
+    var raisesCap: Boolean
 
     /** Opens a sheet (Sdk.SidecarComputeSheet*), or with "" the one [action] needs. */
     fun open(sheet: String, action: String)
@@ -74,7 +75,9 @@ internal interface PlanSheetActions {
     fun choose(plan: String)
     fun setCredits(credits: Long)
     fun setMethod(method: String)
-    fun openPage(url: String)
+
+    /** To pay as you go, whose monthly cap the row at the limit is about. */
+    fun raiseCap()
 
     fun setName(name: String)
     fun setShape(shape: String)
@@ -130,9 +133,7 @@ internal class PlansViewModel @Inject constructor(
     private var handoffApp: PlanHandoffApp? = null
     private var cloud: (Boolean) -> Unit = {}
     private var support: () -> Unit = {}
-    private var guest = Sdk.SidecarComputeGuestUnknown
-    private var proStore = ""
-    private var proRenewals = emptyMap<String, Long>()
+    private var paygoPage: () -> Unit = {}
 
     /** Whose sign-in step ended while no controller was open, and how: a mail app with the code closes the Sidecar. */
     private var signInOutcome: String? = null
@@ -161,8 +162,6 @@ internal class PlansViewModel @Inject constructor(
     private fun open(sidecar: Sidecar, api: Api): Opened? {
         val network = access.teamNetworkId(sidecar) ?: return null
         val enrollment = access.memberEnrollment(sidecar) ?: return null
-        // the language of a disclosure (T67)
-        sidecar.setDisclosureLocale(Locale.getDefault().toLanguageTag())
         return opened("$network/${enrollment.expectedMemberId}", sidecar.openComputePlansViewController(api)) {
             access.teamSignIn(sidecar)?.api()
         }
@@ -184,9 +183,6 @@ internal class PlansViewModel @Inject constructor(
     // what the app knows by now, before the sheets first show
     private fun begin(opened: Opened) {
         val controller = opened.controller
-        controller.setGuest(guest)
-        controller.setProStore(proStore)
-        proRenewals.forEach(controller::setProRenewal)
         if (signInMember.isNotEmpty() && signInMember != opened.memberKey) signingIn = false
         signInOutcome?.takeIf { signInMember == opened.memberKey }?.let { controller.handoffDone(0, Sdk.SidecarComputeHandoffAddSignIn, it) }
         signInOutcome = null
@@ -198,11 +194,12 @@ internal class PlansViewModel @Inject constructor(
     }
 
     /** The shell is on the screen: a handoff has a window to open in from now until [detach]. */
-    internal fun attach(store: PlanStore?, handoffApp: PlanHandoffApp, openCloud: (Boolean) -> Unit, openSupport: () -> Unit) {
+    internal fun attach(store: PlanStore?, handoffApp: PlanHandoffApp, openCloud: (Boolean) -> Unit, openSupport: () -> Unit, openPaygoPage: () -> Unit) {
         this.store = store
         this.handoffApp = handoffApp
         cloud = openCloud
         support = openSupport
+        paygoPage = openPaygoPage
         attachHandoffs()
         runHandoffs()
     }
@@ -213,6 +210,7 @@ internal class PlansViewModel @Inject constructor(
         handoffs = null
         cloud = {}
         support = {}
+        paygoPage = {}
     }
 
     private fun attachHandoffs() {
@@ -230,17 +228,6 @@ internal class PlansViewModel @Inject constructor(
         now.handoffs.forEach { handoff -> viewModelScope.launch { running.run(handoff) } }
     }
 
-    internal fun setGuest(known: Boolean, guest: Boolean) {
-        val value = when {
-            !known -> Sdk.SidecarComputeGuestUnknown
-            guest -> Sdk.SidecarComputeGuestYes
-            else -> Sdk.SidecarComputeGuestNo
-        }
-        if (value == this.guest) return
-        this.guest = value
-        act { setGuest(value) }
-    }
-
     internal fun signIn() {
         signInMember = page.controller?.memberKey ?: return
         signingIn = true
@@ -251,7 +238,11 @@ internal class PlansViewModel @Inject constructor(
         if (!signingIn) return
         signingIn = false
         val outcome = if (added) Sdk.SidecarComputeOutcomeDone else Sdk.SidecarComputeOutcomeCancelled
-        if (page.controller == null) signInOutcome = outcome else act { handoffDone(0, Sdk.SidecarComputeHandoffAddSignIn, outcome) }
+        if (page.controller == null) signInOutcome = outcome else act {
+            handoffDone(0, Sdk.SidecarComputeHandoffAddSignIn, outcome)
+            // the network is no guest's any more, which the controller reads itself
+            if (added) returned()
+        }
     }
 
     /** The question before the account's own sign-in, which the person's press asked for. Null for none. */
@@ -271,24 +262,6 @@ internal class PlansViewModel @Inject constructor(
         if (asksAccount == null) return
         asksAccount = null
         act { handoffDone(0, Sdk.SidecarComputeHandoffAccountSignIn, Sdk.SidecarComputeOutcomeCancelled) }
-    }
-
-    internal fun setProStore(store: String?) {
-        if (store.orEmpty() == proStore) return
-        proStore = store.orEmpty()
-        act { setProStore(proStore) }
-    }
-
-    /** Where UR Pro renews, null while that is not read. */
-    internal fun setProWindows(windows: List<ProWindow>?) {
-        val renewals = windows?.filter { it.renews }?.associate { it.store to it.endTimeMillis } ?: return
-        if (renewals == proRenewals) return
-        val ended = proRenewals.keys - renewals.keys
-        proRenewals = renewals
-        act {
-            ended.forEach { setProRenewal(it, 0) }
-            renewals.forEach(::setProRenewal)
-        }
     }
 
     private inline fun act(action: SidecarComputePlansViewController.() -> Unit) {
@@ -326,6 +299,13 @@ internal class PlansViewModel @Inject constructor(
     override fun manageRenewal(market: String) = act { manageRenewal(market) }
 
     override fun openPaygo() = ask { openPaygo() }
+
+    override var raisesCap by mutableStateOf(false)
+    override fun raiseCap() {
+        dismiss()
+        raisesCap = true
+        paygoPage()
+    }
     override fun closePaygo() = act { closePaygo() }
     override fun askPaygo(kind: String) = act { askPaygo(kind) }
     override fun setPaygoLimit(limitId: String, text: String) = act { setPaygoLimit(limitId, text) }
@@ -344,10 +324,6 @@ internal class PlansViewModel @Inject constructor(
     override fun choose(plan: String) = act { choose(plan) }
     override fun setCredits(credits: Long) = act { setCredits(credits) }
     override fun setMethod(method: String) = act { setMethod(method) }
-    override fun openPage(url: String) {
-        handoffApp?.openPage(url)
-    }
-
     override fun setName(name: String) = act { setEnclaveName(name) }
     override fun setShape(shape: String) = act { setEnclaveShape(shape) }
     override fun chooseSeller(provider: String) = act { chooseSeller(provider) }

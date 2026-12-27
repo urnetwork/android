@@ -249,7 +249,7 @@ private fun KitColumnScope.offer(
                 stringResource(R.string.takeout_logins),
                 titleLines = KIT_WHOLE,
                 end = KitEnd.Switch(ui.logins, actions::setLogins),
-                enabled = !press.busy && ui.actId.isEmpty(),
+                enabled = !press.busy && !ui.willBegin && ui.actId.isEmpty(),
             )
         }
         note(words.warning, "logins:warning")
@@ -302,7 +302,7 @@ private fun WordField(word: TakeoutWord, enabled: Boolean) {
 
 @Composable
 private fun Begin(ui: TakeoutUi, press: TakeoutPress, word: TakeoutWord?, actions: TakeoutActions) {
-    val busy = press.busy || ui.readingPlace || ui.actId.isNotEmpty()
+    val busy = press.busy || ui.willBegin || ui.readingPlace || ui.actId.isNotEmpty()
     val uncounted = ui.stateId == Sdk.SidecarTakeoutStateIdle && ui.errorId.isNotEmpty()
     val placed = ui.place.isNotEmpty() && 0 <= ui.freeByteCount
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {

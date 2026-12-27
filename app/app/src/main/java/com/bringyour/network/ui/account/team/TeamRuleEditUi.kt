@@ -39,9 +39,6 @@ private const val PART_EVERYONE = "autogroup"
 private const val PART_ALL = "all"
 private const val PART_NETWORK = "network"
 
-/** The longest time of a request rule that has no end (Sdk.SidecarTeamRuleNoEnd: 250 years, as the sdk writes it). */
-internal const val NO_END_MILLIS = 250L * 365 * 24 * 60 * 60 * 1000
-
 /** What the person has changed in the Team's policy and not saved. It is one for all its pages. */
 @Immutable
 internal data class TeamDraftUi(
@@ -99,7 +96,9 @@ internal data class TeamRuleEditorUi(
     val expiresMillis: Long = 0,
     val approvers: List<TeamRulePart> = emptyList(),
     val approverCount: Long = 0,
+    // of a request rule: Sdk.SidecarTeamRuleNoEnd for no end, and what is offered, the present one among them
     val maxDurationMillis: Long = 0,
+    val maxDurationChoices: List<Long> = emptyList(),
     // what the policy says of it beside these
     val comment: String = "",
     val keptKeys: List<String> = emptyList(),

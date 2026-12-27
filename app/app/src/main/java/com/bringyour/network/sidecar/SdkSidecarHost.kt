@@ -26,15 +26,20 @@ import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
-import com.bringyour.sdk.SidecarLeftData
+import com.bringyour.sdk.SidecarLeftDataViewController
 import com.bringyour.sdk.SidecarNoticeSettingsViewController
 import com.bringyour.sdk.SidecarNotificationsAllowed
-import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
 import com.bringyour.sdk.SidecarWakeResult
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.File
+import java.util.Base64
+import java.util.TimeZone
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -52,12 +57,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.File
-import java.util.Base64
-import java.util.TimeZone
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
-import javax.inject.Singleton
+import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 
 /**
  * The app's sidecar host on Android: the sdk's SidecarAppHost
@@ -240,15 +240,7 @@ class SdkSidecarHost @Inject constructor(
 
     override fun openNoticeSettings(): SidecarNoticeSettingsViewController? = host?.openNoticeSettingsViewController()
 
-    override fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) {
-        host?.leftData(networkSpace) { left, _ -> answer(left?.takeIf { it.some }) } ?: answer(null)
-    }
-
-    override fun eraseLeftData(networkSpace: NetworkSpace, ids: List<String>, answer: (SidecarAnswer) -> Unit) {
-        val chosen = Sdk.newStringList()
-        ids.forEach(chosen::add)
-        host?.eraseLeftData(networkSpace, chosen) { result, error -> answer(sidecarAnswerOf(result, error)) } ?: answer(SidecarAnswers.ofError(null))
-    }
+    override fun openLeftData(networkSpace: NetworkSpace): SidecarLeftDataViewController? = host?.openLeftDataViewController(networkSpace)
 
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
 
@@ -390,6 +382,9 @@ class SdkSidecarHost @Inject constructor(
 
     internal fun endTeamSignIn(device: DeviceLocal) = teamSignIns.end(device)
 
+    /** Hands a `ur://cloud…` link that opened this app to the sign-in to the person's own cloud that waits for it; false where none does. */
+    internal fun takeCloudLink(link: String): Boolean = sidecar.value?.cloudConsoleLink(link) == true
+
     /** The Sidecar a search window has, or null while none does: SidecarSearchHost's alone, never a screen's. */
     internal val searchSidecar = searchSession.sessionHandles { it.sidecar }
 
@@ -500,11 +495,11 @@ class SdkSidecarHost @Inject constructor(
             }
 
             override fun onStop(owner: LifecycleOwner) {
-                val sending = host?.snapshot?.sendingMail == true
                 gate.setForeground(false)
-                tell { setForeground(false) }
+                var asksTime = false
+                tell { asksTime = leaveForeground() }
                 // right after the pause, so that a mail on its way goes on
-                sendWindow.left(sending)
+                sendWindow.left(asksTime)
             }
         })
 

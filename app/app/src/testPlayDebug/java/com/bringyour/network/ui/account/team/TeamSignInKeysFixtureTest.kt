@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.team
 import android.app.Application
 import android.content.ClipboardManager
 import android.provider.Settings
+import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
@@ -20,7 +21,6 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
-import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
@@ -92,6 +92,10 @@ class TeamSignInKeysFixtureTest {
     }
 
     private fun words(@StringRes id: Int, vararg values: Any) = application.getString(id, *values)
+    // as the page writes a date (pageDate)
+    private fun dateOf(millis: Long) =
+        DateUtils.formatDateTime(application, millis, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH)
+
     private fun button(@StringRes id: Int) = compose.onNode(hasText(words(id)) and hasClickAction())
     private fun copied() = application.getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.text?.toString()
 
@@ -130,7 +134,7 @@ class TeamSignInKeysFixtureTest {
         for (line in listOf(words(R.string.team_key_in_use), words(R.string.team_key_next), words(R.string.team_key_past, pageTime(MADE)))) {
             compose.onNodeWithText(line).assertExists()
         }
-        compose.onAllNodes(hasText(words(R.string.team_key_made, pageDate(MADE)))).assertCountEquals(3)
+        compose.onAllNodes(hasText(words(R.string.team_key_made, dateOf(MADE)))).assertCountEquals(3)
         compose.onAllNodes(hasText(words(R.string.team_key_copy)) and hasClickAction())[1].performClick()
         compose.runOnIdle { assertEquals("PUBLIC-2", copied()) }
         button(R.string.team_key_use).performClick()

@@ -90,7 +90,7 @@ private fun SidecarShellBar.toUi(): ShellBar? {
         holderName = holderName,
         destinationName = destinationName,
         skippedRepoNames = skippedRepoNames.toUi(),
-        endsAtMillis = endsAtMillis,
+        daysLeft = daysLeft,
         actionId = actionId,
         screenId = screenId,
     )

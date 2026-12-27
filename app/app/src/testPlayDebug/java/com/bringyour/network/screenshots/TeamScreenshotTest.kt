@@ -561,8 +561,9 @@ class TeamScreenshotTest : ScreenshotTest() {
         val actions = object : TeamAddActions {}
         val form = TeamAddFormUi(
             id = 1, wayId = Sdk.SidecarTeamWayAuthKey, stateId = Sdk.SidecarTeamStepEdit, email = "", emailErrorId = "", roleId = "", roles = emptyList(),
-            expireDays = 0, maxExpireDays = 0, seatsFull = false, uses = 10, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60, ephemeral = false,
-            key = TeamKeyFields(name = "Build servers", role = servers, roles = listOf(servers), preApproved = true, maxExpireSeconds = 90L * 24 * 60 * 60),
+            expireDays = 0, expireDaysChoices = emptyList(), seatsFull = false, uses = 10, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60,
+            expireSecondsChoices = listOf(1L, 30L, 90L).map { it * 24 * 60 * 60 }, ephemeral = false,
+            key = TeamKeyFields(name = "Build servers", role = servers, roles = listOf(servers), preApproved = true),
             scopes = emptyList(), chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = null,
         )
         SheetOver(page = { TeamAuthKeysFrame(add(), host, actions, onBack = {}) }) {

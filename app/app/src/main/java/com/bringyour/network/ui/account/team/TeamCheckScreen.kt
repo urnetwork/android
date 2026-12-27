@@ -160,7 +160,7 @@ private fun TeamChosenRow(title: String, chosen: TeamAccessChoice?, onChoose: ()
     )
 }
 
-/** A port from 1 to 65535. What stands in the field is the person's: a controller that opened since, with no [port], hears it again. */
+/** A port. What stands in the field is the person's: a controller that opened since, with no [port], hears it again. */
 @Composable
 private fun TeamPortField(port: Long, actions: TeamRulesActions) {
     var text by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(if (port == 0L) "" else port.toString())) }
@@ -185,7 +185,7 @@ private fun TeamPortField(port: Long, actions: TeamRulesActions) {
 private const val PORT_DIGITS = 5
 
 /** The port that [text] names, in any language's digits; 0 for none. */
-internal fun teamPort(text: String): Long = text.toLongOrNull()?.takeIf { it in 1..65535 } ?: 0
+internal fun teamPort(text: String): Long = text.toLongOrNull()?.takeIf { it in Sdk.SidecarPortMin..Sdk.SidecarPortMax } ?: 0
 
 /** The answer, why, and which of the two devices it is about. */
 @Composable

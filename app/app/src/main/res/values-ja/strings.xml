@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">ストレージ %1$s / %2$s</string>
     <string name="bot_deadline_tried">試行後に破棄</string>
     <string name="bot_feed_title">稼働中のセッション</string>
-    <string name="bot_file_cant_edit">ここではまだ編集できません</string>
     <string name="bot_file_changed">%1$s に変更</string>
     <string name="bot_file_changed_by">%1$s に %2$s が変更</string>
     <string name="bot_file_changed_by_on">%1$s に %2$s が %3$s で変更</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">マシンが再起動します。料金は月額 約%1$sになり、%2$sから請求されます。</string>
     <string name="cloud_sees_enclave">機密 VM です。メモリは暗号化され、参加を許可する前にあなたのデバイスがチップの証拠を検証します。ディスクには封印されたデータだけが保存されます。</string>
     <string name="cloud_sees_vm">標準の VM です。レンタルサーバーと同じく、%1$sはメモリを読み取れます。メモリにはメールと検索のキーがあります。ディスクには封印されたデータだけが保存されます。</string>
-    <string name="cloud_setup_empty">このデバイスからはまだクラウドを設定できません。</string>
     <string name="cloud_setup_entry">自分のクラウドで</string>
     <string name="cloud_setup_entry_line">Google Cloud または AWS アカウント内のインデクサーやエンクレーブ。請求はそちらで行われます。</string>
     <string name="cloud_setup_not_here">現在、このデバイスでは自分のクラウドを設定できません。</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">このアプリには Go コンパイラーが含まれていません。お使いの別のデバイスの URnetwork でビルドできます。</string>
     <string name="go_app_changed">変更</string>
     <string name="go_app_changes">ソースの変更点</string>
+    <string name="go_app_compiler">Go コンパイラー</string>
+    <string name="go_app_compiler_busy">Go アプリをビルド中です。終わってからもう一度お試しください。</string>
     <string name="go_app_compiling">コンパイル中</string>
     <string name="go_app_data_here">データはこのデバイスに保存されています。このアプリを閉じている間、保存する内容は待機し、読み取れるのは %1$s に残っているものだけです。</string>
     <string name="go_app_did">行ったこと</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">前回のビルド</string>
     <string name="go_app_last_seen">%1$s 時点</string>
     <string name="go_app_log">ログ</string>
-    <string name="go_app_log_elsewhere">ログは %1$s にあり、このアプリはまだここから読み込めません。</string>
     <string name="go_app_log_empty">まだ何も出力していません。</string>
     <string name="go_app_log_failed">ログを読み込めませんでした。</string>
     <string name="go_app_log_none_found">「%1$s」に一致する行はありません。</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">知らない人もアクセスできるため、送信や支払いはあなたの確認を待ちます。</string>
     <string name="go_app_tools">ビルドツールをダウンロード中</string>
     <string name="go_app_tools_first">最初のビルドでは、ビルドツールを一度だけダウンロードします: %1$s。</string>
+    <string name="go_app_tools_title">ビルドツールをダウンロードしますか？</string>
     <string name="go_app_uncertain">実行された可能性あり</string>
     <string name="go_app_until">%1$s まで</string>
     <string name="go_app_withdraw_body">%1$s は次に必要になると、また確認を求めます。</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">この共有は、あなたのすべての管理者とデバイスに表示されます。%1$s にはあなたのネットワークの名前が表示されます。あなたのものは何も共有されません。</string>
     <string name="netshare_blocked_device">このデバイスでは共有の表示だけができます。別のデバイスを使ってください。</string>
     <string name="netshare_blocked_not_admin">他のネットワークと共有できるのは管理者だけです。</string>
-    <string name="netshare_blocked_own_storage">別のネットワークと共有するには、現在はストレージを当社に置く必要があります。</string>
     <string name="netshare_blocked_plan">ご利用のプランには、他のネットワークとの共有が含まれていません。</string>
     <string name="netshare_check_line">先に相手と番号を照合してください。違う場合はオンにしないでください。</string>
     <string name="netshare_check_number">確認番号</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">相手のネットワークは現在共有できません</string>
     <string name="netshare_reason_own_plan">ご利用のプランには含まれなくなりました</string>
     <string name="netshare_reason_own_standing">あなたのネットワークは現在共有できません</string>
-    <string name="netshare_reason_own_storage">現在はストレージを当社に置く必要があります</string>
     <string name="netshare_reason_renewal">%1$s で Sidecar を開いてください</string>
     <string name="netshare_reason_targets_gone">共有されていたものはもうありません</string>
     <string name="netshare_reason_time">期限が切れました</string>

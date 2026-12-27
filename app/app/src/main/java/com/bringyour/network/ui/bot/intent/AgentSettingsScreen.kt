@@ -67,10 +67,11 @@ internal fun AgentSettingsScreen(
     // T34, null while the app has no page of it
     openInstructions: (() -> Unit)? = null,
     openGit: (() -> Unit)? = null,
+    openAssistants: (() -> Unit)? = null,
     viewModel: AgentSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
-    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host, openGit)
+    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host, openGit, openAssistants)
 }
 
 /** T72 over its values: what a run takes where nothing else says, then what is read for work left open. */
@@ -82,6 +83,7 @@ internal fun AgentSettingsFrame(
     openInstructions: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
     openGit: (() -> Unit)? = null,
+    openAssistants: (() -> Unit)? = null,
 ) {
     val unread = stringResource(R.string.agent_prefs_unavailable)
     val titles = AgentTitles(
@@ -108,6 +110,9 @@ internal fun AgentSettingsFrame(
             // a page of its own, which opens whatever these settings say
             if (openGit != null) group("git") {
                 KitRow(stringResource(R.string.git_title), supporting = stringResource(R.string.git_row), end = KitEnd.Go(), onClick = openGit)
+            }
+            if (openAssistants != null) group("assistants") {
+                KitRow(stringResource(R.string.assistants_title), end = KitEnd.Go(), onClick = openAssistants)
             }
             // nothing below is known yet, or can be: why, and Retry, stand once
             if (ui.read.isLoading || ui.read.shown.body == KitBody.Unavailable) return@KitColumn

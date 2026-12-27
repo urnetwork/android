@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">فضای ذخیره‌سازی %1$s / %2$s</string>
     <string name="bot_deadline_tried">امتحان شد و کنار گذاشته شد</string>
     <string name="bot_feed_title">نشست‌های فعال</string>
-    <string name="bot_file_cant_edit">هنوز امکان ویرایش در اینجا نیست</string>
     <string name="bot_file_changed">%1$s تغییر کرد</string>
     <string name="bot_file_changed_by">%1$s توسط %2$s تغییر کرد</string>
     <string name="bot_file_changed_by_on">%1$s توسط %2$s در %3$s تغییر کرد</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">ماشین دوباره راه‌اندازی می‌شود. هزینه آن حدود %1$s در ماه خواهد بود، صورت‌حساب از %2$s.</string>
     <string name="cloud_sees_enclave">یک ماشین مجازی محرمانه. حافظه آن رمزگذاری شده و دستگاه‌های شما پیش از راه دادن آن، مدرک تراشه‌اش را بررسی می‌کنند. دیسک آن فقط داده مهروموم‌شده دارد.</string>
     <string name="cloud_sees_vm">یک ماشین مجازی معمولی. مانند هر سروری که اجاره می‌کنید، %1$s می‌تواند حافظه آن را بخواند، جایی که کلیدهای ایمیل و جستجوی شما قرار دارد. دیسک آن فقط داده مهروموم‌شده دارد.</string>
-    <string name="cloud_setup_empty">هنوز هیچ ابری را نمی‌توان از این دستگاه راه‌اندازی کرد.</string>
     <string name="cloud_setup_entry">در ابر خودتان</string>
     <string name="cloud_setup_entry_line">یک نمایه‌ساز یا محفظه در حساب Google Cloud یا AWS شما، با صورتحساب همان‌جا.</string>
     <string name="cloud_setup_not_here">راه‌اندازی ابر خودتان در حال حاضر روی این دستگاه در دسترس نیست.</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">این برنامه بدون کامپایلر Go ارائه شده است. می‌توانید این را در URnetwork روی دستگاه دیگری از خودتان بسازید.</string>
     <string name="go_app_changed">تغییر کرد</string>
     <string name="go_app_changes">تغییرات کد منبع</string>
+    <string name="go_app_compiler">کامپایلر Go</string>
+    <string name="go_app_compiler_busy">یک برنامهٔ Go در حال ساخته شدن است. پس از آن دوباره امتحان کنید.</string>
     <string name="go_app_compiling">در حال کامپایل</string>
     <string name="go_app_data_here">داده‌های آن روی این دستگاه ذخیره شده است. تا وقتی این برنامه بسته است، آنچه ذخیره می‌کند منتظر می‌ماند و فقط آنچه را روی %1$s نگهداری شده می‌تواند بخواند.</string>
     <string name="go_app_did">کارهایی که کرد</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">آخرین ساخت</string>
     <string name="go_app_last_seen">وضعیت تا %1$s</string>
     <string name="go_app_log">گزارش</string>
-    <string name="go_app_log_elsewhere">گزارش آن روی %1$s است و این برنامه هنوز نمی‌تواند از اینجا آن را بخواند.</string>
     <string name="go_app_log_empty">هنوز چیزی چاپ نکرده است.</string>
     <string name="go_app_log_failed">گزارش خوانده نشد.</string>
     <string name="go_app_log_none_found">هیچ خطی با «%1$s» مطابقت ندارد.</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">افراد ناشناس به آن دسترسی دارند، پس هرچه بفرستد یا خرج کند منتظر شما می‌ماند.</string>
     <string name="go_app_tools">در حال بارگیری ابزارهای ساخت</string>
     <string name="go_app_tools_first">نخستین ساخت در اینجا ابزارهای ساخت را یک بار بارگیری می‌کند: %1$s.</string>
+    <string name="go_app_tools_title">ابزارهای ساخت بارگیری شود؟</string>
     <string name="go_app_uncertain">شاید انجام شده باشد</string>
     <string name="go_app_until">تا %1$s</string>
     <string name="go_app_withdraw_body">%1$s دفعهٔ بعد که به این نیاز داشته باشد دوباره می‌پرسد.</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">همهٔ مدیران و دستگاه‌های شما این هم‌رسانی را می‌بینند. %1$s نام شبکهٔ شما را می‌بیند. چیزی از شما هم‌رسانی نمی‌شود.</string>
     <string name="netshare_blocked_device">این دستگاه فقط هم‌رسانی‌ها را نشان می‌دهد. از دستگاه دیگری استفاده کنید.</string>
     <string name="netshare_blocked_not_admin">فقط مدیر می‌تواند با شبکه‌های دیگر هم‌رسانی کند.</string>
-    <string name="netshare_blocked_own_storage">برای هم‌رسانی با شبکه‌ای دیگر، فعلاً فضای ذخیره‌سازی شما باید نزد ما باشد.</string>
     <string name="netshare_blocked_plan">طرح شما هم‌رسانی با شبکه‌های دیگر را ندارد.</string>
     <string name="netshare_check_line">نخست آن را با شخص مقابل مقایسه کنید. اگر فرق دارد، آن را روشن نکنید.</string>
     <string name="netshare_check_number">شمارهٔ بررسی</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">شبکهٔ دیگر اکنون نمی‌تواند هم‌رسانی کند</string>
     <string name="netshare_reason_own_plan">طرح شما دیگر آن را ندارد</string>
     <string name="netshare_reason_own_standing">شبکهٔ شما اکنون نمی‌تواند هم‌رسانی کند</string>
-    <string name="netshare_reason_own_storage">فعلاً باید فضای ذخیره‌سازی شما نزد ما باشد</string>
     <string name="netshare_reason_renewal">Sidecar را در %1$s باز کنید</string>
     <string name="netshare_reason_targets_gone">آنچه هم‌رسانی شده بود دیگر نیست</string>
     <string name="netshare_reason_time">زمان آن تمام شد</string>

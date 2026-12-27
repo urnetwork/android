@@ -12,6 +12,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.bringyour.network.MainApplication
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
@@ -48,16 +49,13 @@ class SidecarLookWorker(
 
         internal const val UNIQUE_WORK_NAME = "sidecar_look"
 
-        internal const val PUSHED_HOURS = 24L
-        internal const val UNPUSHED_HOURS = 1L
-
         /** Asks for the periodic look, keeping the next run of one already asked for (UPDATE takes another period). */
-        internal fun schedule(context: Context, hours: Long) {
+        internal fun schedule(context: Context, intervalMillis: Long) {
             runCatching {
                 WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                     UNIQUE_WORK_NAME,
                     ExistingPeriodicWorkPolicy.UPDATE,
-                    PeriodicWorkRequestBuilder<SidecarLookWorker>(hours, TimeUnit.HOURS)
+                    PeriodicWorkRequestBuilder<SidecarLookWorker>(intervalMillis, TimeUnit.MILLISECONDS)
                         .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                         .build(),
                 )
@@ -75,9 +73,9 @@ class SidecarLookWorker(
  * How often the app looks by itself: seldom where a push can wake it, and
  * where nothing may be shown.
  */
-internal fun sidecarLookHours(push: SidecarPushStatus, allowed: SidecarNoticesAllowed): Long =
+internal fun sidecarLookMillis(push: SidecarPushStatus, allowed: SidecarNoticesAllowed): Long =
     if (push is SidecarPushStatus.ForegroundOnly && allowed.any) {
-        SidecarLookWorker.UNPUSHED_HOURS
+        Sdk.SidecarAppLookUnpushedMillis
     } else {
-        SidecarLookWorker.PUSHED_HOURS
+        Sdk.SidecarAppLookPushedMillis
     }

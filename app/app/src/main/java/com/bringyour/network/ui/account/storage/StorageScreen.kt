@@ -373,7 +373,8 @@ private fun storageJoinLine(stateId: String, holderKindId: String, holder: Strin
     Sdk.SidecarStorageJoinLooking -> stringResource(R.string.storage_join_looking)
     Sdk.SidecarStorageJoinBringing -> stringResource(R.string.storage_join_bringing)
     Sdk.SidecarStorageJoinDeclined -> stringResource(R.string.storage_join_declined)
-    // of one that is done, only its page knows whether something stayed here
+    Sdk.SidecarStorageJoinDone -> stringResource(R.string.storage_join_done)
+    Sdk.SidecarStorageJoinDoneSome -> stringResource(R.string.storage_join_done_some)
     else -> null
 }
 

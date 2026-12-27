@@ -20,7 +20,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.account.storage.storageSize
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
@@ -28,9 +27,11 @@ import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitConfirmContent
+import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFrame
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitHolder
 import com.bringyour.network.ui.kit.KitKeepsScreenOn
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
@@ -45,15 +46,14 @@ import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sdk
-import com.bringyour.sdk.SidecarLeftNetwork
+import com.bringyour.sdk.SidecarLeftDataSnapshot
+import com.bringyour.sdk.SidecarLeftDataViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlinx.coroutines.launch
-
-/** How far the person is with the erase of what earlier sign-ins left. */
-internal enum class LeftDataStep { Offered, Asked, Erasing, Failed, Erased }
 
 /** One network that something is left of, a row of the question. */
 @Immutable
@@ -73,152 +73,122 @@ internal data class LeftNetwork(
     override fun toString() = "LeftNetwork"
 }
 
-/** What earlier sign-ins left on this phone (sdk, sidecar_left_data.go), by network. Whose it is, nothing says. */
+/** What earlier sign-ins left on this phone, by network: the sdk's SidecarLeftDataSnapshot. Whose it is, nothing says. */
 @Immutable
 internal data class LeftDataUi(
+    // Sdk.SidecarLeftData*, SidecarLeftDataNone where nothing shows
+    val stateId: String = Sdk.SidecarLeftDataNone,
     val networks: List<LeftNetwork> = emptyList(),
-    val step: LeftDataStep = LeftDataStep.Offered,
+    val canChoose: Boolean = false,
+    val canErase: Boolean = false,
 )
+
+/** The person's taps, each the sdk's own act. Only [erase] erases, which is the red button of the question. */
+internal interface LeftDataActions {
+    fun ask() = Unit
+    fun choose(id: String, chosen: Boolean) = Unit
+    fun erase() = Unit
+    fun dismiss() = Unit
+}
 
 /**
  * The erase of what earlier sign-ins left here, for whoever can't sign in any
- * more (owner decision 1471). [look] asks what is left, null for nothing, and
- * [take] erases the chosen of the networks it is given, "" once they are gone or
- * the sdk's code. Only [erase] calls that, which is the red button of the
- * question. Main thread.
+ * more (owner decision 1471). What is left, and when none of it may go, the
+ * sdk's controller decides. The app itself keeps by network only payout keys
+ * and the keys of their Top 200 spots: they stay, since the question names no
+ * money, and go with a deletion of their account alone.
  */
-internal class LeftData(
-    private val look: (answer: (LeftDataUi?) -> Unit) -> Unit,
-    private val take: (networks: List<LeftNetwork>, answer: (code: String) -> Unit) -> Unit,
-) {
-    var ui by mutableStateOf<LeftDataUi?>(null)
-        private set
-
-    // an answer from before the last act says nothing any more
-    private var asked = 0
-
-    /** What the person was asked, or waits for, stays as it is. */
-    fun refresh() {
-        if (ui.let { it != null && it.step != LeftDataStep.Offered }) return
-        asked += 1
-        val at = asked
-        look { if (at == asked) ui = it }
-    }
-
-    /** The question, with every network chosen as it opens. */
-    fun ask() {
-        val now = ui ?: return
-        if (now.step != LeftDataStep.Offered) return
-        ui = now.copy(networks = now.networks.map { it.copy(chosen = true) })
-        go(LeftDataStep.Asked)
-    }
-
-    /** A network that is left out stays on this phone as it is. */
-    fun choose(id: String, chosen: Boolean) {
-        val now = ui?.takeIf { it.step == LeftDataStep.Asked || it.step == LeftDataStep.Failed } ?: return
-        ui = now.copy(networks = now.networks.map { if (it.id == id) it.copy(chosen = chosen) else it })
-    }
-
-    /** Leaves it, but for an erase that runs. */
-    fun close() {
-        when (ui?.step) {
-            LeftDataStep.Asked -> go(LeftDataStep.Offered)
-            // some of it may be gone
-            LeftDataStep.Failed -> {
-                go(LeftDataStep.Offered)
-                refresh()
-            }
-            // one that was left out is offered again
-            LeftDataStep.Erased -> {
-                ui = null
-                refresh()
-            }
-            else -> Unit
-        }
-    }
-
-    /** The chosen ones alone. The same again goes on with what an erase that failed left. */
-    fun erase() {
-        val networks = ui?.takeIf { it.step == LeftDataStep.Asked || it.step == LeftDataStep.Failed }?.networks.orEmpty()
-        if (networks.none { it.chosen }) return
-        go(LeftDataStep.Erasing)
-        take(networks) { code ->
-            when (code) {
-                "" -> go(LeftDataStep.Erased)
-                // somebody signed in, and it is theirs
-                Sdk.SidecarLeftDataInUse -> {
-                    ui = null
-                    refresh()
-                }
-                else -> go(LeftDataStep.Failed)
-            }
-        }
-    }
-
-    private fun go(step: LeftDataStep) {
-        asked += 1
-        ui = ui?.copy(step = step)
-    }
-}
-
-private fun leftNetwork(network: SidecarLeftNetwork) =
-    LeftNetwork(network.id, network.networkId, network.networkName, network.byteCount, network.lastUsedAtMillis)
-
 @HiltViewModel
 internal class LeftDataViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
     private val networkSpaces: NetworkSpaceManagerProvider,
-) : ViewModel() {
-    val left = LeftData(
-        look = { answer ->
-            networkSpaces.getNetworkSpace()?.let { space ->
-                access.leftData(space) { data ->
-                    val networks = data?.networks?.let { sdkValues(it.len(), it::get, ::leftNetwork) }.orEmpty()
-                    // without a row there is nothing to ask about
-                    viewModelScope.launch { answer(if (networks.isEmpty()) null else LeftDataUi(networks)) }
-                }
-            }
-        },
-        take = { networks, answer ->
-            fun refused(code: String) {
-                viewModelScope.launch { answer(code) }
-            }
-            // without one nothing can say that nobody is signed in
-            networkSpaces.getNetworkSpace()?.let { space ->
-                access.eraseLeftData(space, networks.filter { it.chosen }.map { it.id }) {
-                    refused(if (it is SidecarAnswer.Done) "" else (it as? SidecarAnswer.Refused)?.code.orEmpty().ifEmpty { REFUSED })
-                }
-            } ?: refused(REFUSED)
-        },
-    )
+) : ViewModel(), LeftDataActions {
+    var page by mutableStateOf<KitHolder<*, LeftDataUi>?>(null)
+        private set
+    private var controller: SidecarLeftDataViewController? = null
 
-    private companion object {
-        const val REFUSED = "refused"
+    // the network space the page is of, which says whether anybody is signed in
+    private var space: NetworkSpace? = null
+
+    /** Opens it for the app's own network space, and anew once that is another one. Main thread. */
+    fun open() {
+        val now = networkSpaces.getNetworkSpace()
+        if (page != null && now === space) return
+        close()
+        controller = now?.let(access::openLeftData)
+        page = controller?.let { KitHolder(viewModelScope, leftDataController(it)) }
+        space = now
     }
+
+    override fun ask() {
+        controller?.ask()
+    }
+
+    override fun choose(id: String, chosen: Boolean) {
+        controller?.choose(id, chosen)
+    }
+
+    override fun erase() {
+        controller?.erase()
+    }
+
+    override fun dismiss() {
+        controller?.dismiss()
+    }
+
+    private fun close() {
+        page?.close()
+        page = null
+        controller = null
+    }
+
+    override fun onCleared() = close()
 }
 
-/** The quiet way to it below the sign-in, there only while something is left. It is asked again each time the screen comes up. */
+private fun leftDataController(controller: SidecarLeftDataViewController) = object : KitController<SidecarLeftDataSnapshot, LeftDataUi> {
+    override val viewController = controller
+    override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+    override fun snapshotSince(version: Long): SidecarLeftDataSnapshot? = controller.snapshot?.takeIf { it.version != version }
+    override fun version(snapshot: SidecarLeftDataSnapshot) = snapshot.version
+    override fun close() = controller.close()
+
+    override fun read(snapshot: SidecarLeftDataSnapshot, previous: LeftDataUi?) = LeftDataUi(
+        snapshot.stateId,
+        sdkValues(snapshot.rows.len(), snapshot.rows::get) { row ->
+            LeftNetwork(row.id, row.networkId, row.networkName, row.byteCount, row.lastUsedAtMillis, row.chosen)
+        },
+        snapshot.canChoose,
+        snapshot.canErase,
+    )
+}
+
+/** The quiet way to it below the sign-in, there only while something is left. */
 @Composable
 internal fun LeftDataControl(modifier: Modifier = Modifier, viewModel: LeftDataViewModel = hiltViewModel()) {
     LifecycleResumeEffect(viewModel) {
-        viewModel.left.refresh()
+        viewModel.open()
         onPauseOrDispose {}
     }
-    LeftDataOffer(viewModel.left, modifier)
+    LeftDataOffer(viewModel.page?.shown() ?: return, viewModel, modifier)
 }
 
 @Composable
-internal fun LeftDataOffer(left: LeftData, modifier: Modifier = Modifier) {
-    val ui = left.ui ?: return
-    KitButton(KitAction(stringResource(R.string.left_data_erase), onClick = left::ask), KitWeight.Text, modifier)
-    if (ui.step != LeftDataStep.Offered) FoldSafeBasicAlertDialog(onDismissRequest = left::close) { LeftDataDialog(ui, left::choose, left::erase, left::close) }
-    if (ui.step == LeftDataStep.Erasing) KitKeepsScreenOn()
+internal fun LeftDataOffer(ui: LeftDataUi, actions: LeftDataActions, modifier: Modifier = Modifier) {
+    // one that this app doesn't know shows nothing
+    if (ui.stateId !in SHOWN) return
+    KitButton(KitAction(stringResource(R.string.left_data_erase), onClick = actions::ask), KitWeight.Text, modifier)
+    if (ui.stateId != Sdk.SidecarLeftDataOffer) FoldSafeBasicAlertDialog(onDismissRequest = actions::dismiss) { LeftDataDialog(ui, actions) }
+    if (ui.stateId == Sdk.SidecarLeftDataErasing) KitKeepsScreenOn()
 }
+
+private val SHOWN = setOf(
+    Sdk.SidecarLeftDataOffer, Sdk.SidecarLeftDataAsked, Sdk.SidecarLeftDataFailed, Sdk.SidecarLeftDataErasing, Sdk.SidecarLeftDataErased,
+)
 
 /** The question, and that it is done: apart for a screenshot. */
 @Composable
-internal fun LeftDataDialog(ui: LeftDataUi, onChoose: (id: String, chosen: Boolean) -> Unit, onErase: () -> Unit, onClose: () -> Unit) {
-    if (ui.step == LeftDataStep.Erased) {
+internal fun LeftDataDialog(ui: LeftDataUi, actions: LeftDataActions) {
+    if (ui.stateId == Sdk.SidecarLeftDataErased) {
         KitFrame(KitSurface.Sheet) {
             Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
                 KitText(
@@ -230,7 +200,7 @@ internal fun LeftDataDialog(ui: LeftDataUi, onChoose: (id: String, chosen: Boole
                         liveRegion = LiveRegionMode.Polite
                     },
                 )
-                KitButton(KitAction(stringResource(R.string.done), onClick = onClose), KitWeight.Primary, fill = true)
+                KitButton(KitAction(stringResource(R.string.done), onClick = actions::dismiss), KitWeight.Primary, fill = true)
             }
         }
         return
@@ -238,9 +208,9 @@ internal fun LeftDataDialog(ui: LeftDataUi, onChoose: (id: String, chosen: Boole
     KitConfirmContent(
         title = stringResource(R.string.left_data_title),
         body = stringResource(R.string.left_data_body),
-        confirm = KitAction(stringResource(R.string.deleted_network_erase), enabled = ui.networks.any { it.chosen }, danger = true, onClick = onErase),
-        onDismiss = onClose,
-        busy = ui.step == LeftDataStep.Erasing,
+        confirm = KitAction(stringResource(R.string.deleted_network_erase), enabled = ui.canErase, danger = true, onClick = actions::erase),
+        onDismiss = actions::dismiss,
+        busy = ui.stateId == Sdk.SidecarLeftDataErasing,
     ) {
         val only = ui.networks.singleOrNull()
         if (only != null) {
@@ -253,14 +223,14 @@ internal fun LeftDataDialog(ui: LeftDataUi, onChoose: (id: String, chosen: Boole
                     KitRow(
                         title = leftName(network),
                         supporting = leftFacts(network),
-                        end = KitEnd.Switch(network.chosen) { onChoose(network.id, it) },
-                        enabled = ui.step != LeftDataStep.Erasing,
+                        end = KitEnd.Switch(network.chosen) { actions.choose(network.id, it) },
+                        enabled = ui.canChoose,
                         titleLines = KIT_WHOLE,
                     )
                 }
             }
         }
-        if (ui.step == LeftDataStep.Failed) {
+        if (ui.stateId == Sdk.SidecarLeftDataFailed) {
             KitNote(
                 stringResource(R.string.storage_restore_retry),
                 Modifier.padding(top = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite },

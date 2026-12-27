@@ -48,6 +48,8 @@ internal data class ProviderKeyUi(
     val state: String = "",
     // Sdk.SidecarProviderKeyNotice* values, the most urgent first
     val notices: List<String> = emptyList(),
+    // how many of them ask for the person: with one the key has the mark for attention
+    val asksCount: Int = 0,
     val revision: String = "",
     val noLimit: Boolean = false,
     val limitNanoUsd: Long = 0,
@@ -170,7 +172,7 @@ internal fun providerKeysUi(snapshot: SidecarProviderKeysSnapshot): ProviderKeys
 private fun strings(list: StringList): List<String> = sdkValues(list.len(), list::get) { it }
 
 private fun keyUi(row: SidecarProviderKeyRow) = ProviderKeyUi(
-    key = row.key, provider = row.provider, name = row.name, address = row.address, state = row.state, notices = strings(row.notices),
+    key = row.key, provider = row.provider, name = row.name, address = row.address, state = row.state, notices = strings(row.notices), asksCount = row.asksCount.toInt(),
     revision = row.revision, noLimit = row.noLimit, limitNanoUsd = row.limitNanoUsd, spentNanoUsd = if (row.spentKnown) row.spentNanoUsd else null,
     unsettledNanoUsd = row.unsettledNanoUsd, unconfirmedNoLimit = row.unconfirmedNoLimit, unconfirmedLimitNanoUsd = row.unconfirmedLimitNanoUsd,
     unconfirmedModelCount = row.unconfirmedModelCount, keyPageUrl = row.keyPageUrl, canConnect = row.canConnect, canReplace = row.canReplace,

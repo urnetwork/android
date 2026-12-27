@@ -17,6 +17,7 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.files.BotFileHost
 import com.bringyour.network.ui.bot.files.BotFileScreenModel
 import com.bringyour.network.ui.bot.files.BotFileSdk
+import com.bringyour.network.ui.bot.files.document.elsewhereFolder
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenItem
 import com.bringyour.network.ui.bot.run.BotNamedFile
 import com.bringyour.network.ui.bot.run.BotRunCalls
@@ -86,7 +87,7 @@ class BotRunViewModel @Inject constructor(
         val enrollment = access.memberEnrollment(sidecar) ?: return
         val bound = runCatching {
             BotFileSdk(
-                device, sidecar, fileHost,
+                device, sidecar, fileHost, elsewhereFolder(context),
                 observation = {
                     deviceManager.device === device && access.sidecar.value === sidecar && signIn.current && enrollment.observationCurrent &&
                         sidecarSurfaceRuns(host.state.value)

@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">स्टोरेज %1$s / %2$s</string>
     <string name="bot_deadline_tried">आज़माया, रखा नहीं</string>
     <string name="bot_feed_title">सक्रिय सत्र</string>
-    <string name="bot_file_cant_edit">यहाँ अभी संपादन नहीं कर सकते</string>
     <string name="bot_file_changed">%1$s बदला गया</string>
     <string name="bot_file_changed_by">%1$s %2$s ने बदला</string>
     <string name="bot_file_changed_by_on">%1$s %2$s ने %3$s पर बदला</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">मशीन फिर से शुरू होगी। इसकी लागत लगभग %1$s प्रति माह होगी, बिल %2$s करता है।</string>
     <string name="cloud_sees_enclave">एक गोपनीय VM। इसकी मेमोरी एन्क्रिप्टेड है और आपके डिवाइस इसे अंदर आने देने से पहले इसकी चिप का प्रमाण जाँचते हैं। इसकी डिस्क पर केवल सीलबंद डेटा है।</string>
     <string name="cloud_sees_vm">एक सामान्य VM। किराए के किसी भी सर्वर की तरह, %1$s इसकी मेमोरी पढ़ सकता है, जहाँ आपके मेल और खोज की कुंजियाँ रहती हैं। इसकी डिस्क पर केवल सीलबंद डेटा है।</string>
-    <string name="cloud_setup_empty">इस डिवाइस से अभी कोई क्लाउड सेट अप नहीं किया जा सकता।</string>
     <string name="cloud_setup_entry">अपने क्लाउड में</string>
     <string name="cloud_setup_entry_line">आपके Google Cloud या AWS खाते में एक इंडेक्सर या एन्क्लेव, जिसका बिल वहीं आता है।</string>
     <string name="cloud_setup_not_here">अपना क्लाउड सेट अप करना अभी इस डिवाइस पर उपलब्ध नहीं है।</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">इस ऐप में Go कंपाइलर नहीं है। आप इसे अपने किसी दूसरे डिवाइस पर URnetwork में बिल्ड कर सकते हैं।</string>
     <string name="go_app_changed">बदला गया</string>
     <string name="go_app_changes">सोर्स में क्या बदला</string>
+    <string name="go_app_compiler">Go कंपाइलर</string>
+    <string name="go_app_compiler_busy">एक Go ऐप बिल्ड हो रहा है। उसके बाद फिर कोशिश करें।</string>
     <string name="go_app_compiling">कंपाइल हो रहा है</string>
     <string name="go_app_data_here">इसका डेटा इस डिवाइस पर रखा है। यह ऐप बंद रहने पर, यह जो सहेजता है वह इंतज़ार करता है, और यह केवल वही पढ़ सकता है जो %1$s पर रखा गया है।</string>
     <string name="go_app_did">इसने क्या किया</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">पिछला बिल्ड</string>
     <string name="go_app_last_seen">%1$s तक की स्थिति</string>
     <string name="go_app_log">लॉग</string>
-    <string name="go_app_log_elsewhere">इसका लॉग %1$s पर है, और यह ऐप उसे अभी यहाँ से नहीं पढ़ सकता।</string>
     <string name="go_app_log_empty">इसने अभी कुछ नहीं छापा है।</string>
     <string name="go_app_log_failed">लॉग पढ़ा नहीं जा सका।</string>
     <string name="go_app_log_none_found">“%1$s” से मेल खाने वाली कोई पंक्ति नहीं है।</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">अजनबी इस तक पहुँच सकते हैं, इसलिए यह जो भेजता या खर्च करता है, वह आपका इंतज़ार करता है।</string>
     <string name="go_app_tools">बिल्ड टूल डाउनलोड हो रहे हैं</string>
     <string name="go_app_tools_first">यहाँ पहला बिल्ड, बिल्ड टूल एक बार डाउनलोड करता है: %1$s।</string>
+    <string name="go_app_tools_title">बिल्ड टूल डाउनलोड करें?</string>
     <string name="go_app_uncertain">शायद हो चुका है</string>
     <string name="go_app_until">%1$s तक</string>
     <string name="go_app_withdraw_body">%1$s अगली बार ज़रूरत होने पर फिर पूछता है।</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">यह शेयर आपके सभी व्यवस्थापकों और डिवाइस को दिखता है। %1$s को आपके नेटवर्क का नाम दिखता है। आपका कुछ भी शेयर नहीं होता।</string>
     <string name="netshare_blocked_device">यह डिवाइस शेयर सिर्फ़ दिखाता है। कोई दूसरा डिवाइस इस्तेमाल करें।</string>
     <string name="netshare_blocked_not_admin">सिर्फ़ व्यवस्थापक ही दूसरे नेटवर्क के साथ शेयर कर सकता है।</string>
-    <string name="netshare_blocked_own_storage">किसी दूसरे नेटवर्क के साथ शेयर करने के लिए फ़िलहाल आपका स्टोरेज हमारे पास होना चाहिए।</string>
     <string name="netshare_blocked_plan">आपके प्लान में दूसरे नेटवर्क के साथ शेयर करना शामिल नहीं है।</string>
     <string name="netshare_check_line">पहले दूसरे व्यक्ति के साथ इसका मिलान करें। अगर यह अलग हो, तो इसे चालू न करें।</string>
     <string name="netshare_check_number">जाँच संख्या</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">दूसरा नेटवर्क अभी शेयर नहीं कर सकता</string>
     <string name="netshare_reason_own_plan">यह अब आपके प्लान में शामिल नहीं है</string>
     <string name="netshare_reason_own_standing">आपका नेटवर्क अभी शेयर नहीं कर सकता</string>
-    <string name="netshare_reason_own_storage">फ़िलहाल इसके लिए आपका स्टोरेज हमारे पास होना चाहिए</string>
     <string name="netshare_reason_renewal">%1$s पर Sidecar खोलें</string>
     <string name="netshare_reason_targets_gone">जो शेयर किया गया था वह अब नहीं है</string>
     <string name="netshare_reason_time">इसका समय पूरा हो गया</string>

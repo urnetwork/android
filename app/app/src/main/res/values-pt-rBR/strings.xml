@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Armazenamento %1$s / %2$s</string>
     <string name="bot_deadline_tried">Testado e descartado</string>
     <string name="bot_feed_title">Sessões ativas</string>
-    <string name="bot_file_cant_edit">Ainda não é possível editar aqui</string>
     <string name="bot_file_changed">Alterado %1$s</string>
     <string name="bot_file_changed_by">Alterado %1$s por %2$s</string>
     <string name="bot_file_changed_by_on">Alterado %1$s por %2$s em %3$s</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">A máquina reinicia. Vai custar cerca de %1$s por mês, cobrados por %2$s.</string>
     <string name="cloud_sees_enclave">Uma VM confidencial. A memória dela é criptografada e seus dispositivos verificam a prova do chip antes de deixá-la entrar. O disco guarda apenas dados selados.</string>
     <string name="cloud_sees_vm">Uma VM padrão. Como em qualquer servidor alugado, %1$s pode ler a memória dela, onde ficam as chaves do seu e-mail e da sua busca. O disco guarda apenas dados selados.</string>
-    <string name="cloud_setup_empty">Ainda não é possível configurar nenhuma nuvem neste dispositivo.</string>
     <string name="cloud_setup_entry">Na sua própria nuvem</string>
     <string name="cloud_setup_entry_line">Um indexador ou um enclave na sua conta do Google Cloud ou da AWS, cobrado lá.</string>
     <string name="cloud_setup_not_here">Configurar sua própria nuvem não está disponível neste dispositivo agora.</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">Este app não inclui o compilador Go. Você pode compilar isto no URnetwork em outro dispositivo seu.</string>
     <string name="go_app_changed">Alterado</string>
     <string name="go_app_changes">O que mudou no código-fonte</string>
+    <string name="go_app_compiler">Compilador Go</string>
+    <string name="go_app_compiler_busy">Um app Go está sendo compilado. Tente de novo depois.</string>
     <string name="go_app_compiling">Compilando o código</string>
     <string name="go_app_data_here">Os dados dele ficam neste dispositivo. Enquanto este app estiver fechado, o que ele salva espera, e ele só pode ler o que foi guardado em %1$s.</string>
     <string name="go_app_did">O que ele fez</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">Última compilação</string>
     <string name="go_app_last_seen">Situação: %1$s</string>
     <string name="go_app_log">Log</string>
-    <string name="go_app_log_elsewhere">O log dele está em %1$s, e este app ainda não consegue lê-lo daqui.</string>
     <string name="go_app_log_empty">Ele ainda não escreveu nada.</string>
     <string name="go_app_log_failed">Não foi possível ler o log.</string>
     <string name="go_app_log_none_found">Nenhuma linha corresponde a “%1$s”.</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">Estranhos podem acessá-lo, então o que ele envia ou gasta espera por você.</string>
     <string name="go_app_tools">Baixando as ferramentas de compilação</string>
     <string name="go_app_tools_first">A primeira compilação aqui baixa as ferramentas uma única vez: %1$s.</string>
+    <string name="go_app_tools_title">Baixar as ferramentas de compilação?</string>
     <string name="go_app_uncertain">Talvez feito</string>
     <string name="go_app_until">Até %1$s</string>
     <string name="go_app_withdraw_body">%1$s pergunta de novo na próxima vez que isto for necessário.</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">Todos os seus administradores e dispositivos veem o que é compartilhado. %1$s vê o nome da sua rede. Nada seu é compartilhado.</string>
     <string name="netshare_blocked_device">Este dispositivo só mostra os compartilhamentos. Use outro dispositivo.</string>
     <string name="netshare_blocked_not_admin">Só um administrador pode compartilhar com outras redes.</string>
-    <string name="netshare_blocked_own_storage">Para compartilhar com outra rede, seu armazenamento precisa estar conosco, por enquanto.</string>
     <string name="netshare_blocked_plan">Seu plano não inclui o compartilhamento com outras redes.</string>
     <string name="netshare_check_line">Compare primeiro com a outra pessoa. Se for diferente, não ative o compartilhamento.</string>
     <string name="netshare_check_number">Número de verificação</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">A outra rede não pode compartilhar no momento</string>
     <string name="netshare_reason_own_plan">Seu plano não inclui isto no momento</string>
     <string name="netshare_reason_own_standing">Sua rede não pode compartilhar no momento</string>
-    <string name="netshare_reason_own_storage">Por enquanto, é preciso que seu armazenamento esteja conosco</string>
     <string name="netshare_reason_renewal">Abra o Sidecar em %1$s</string>
     <string name="netshare_reason_targets_gone">O que foi compartilhado não existe mais</string>
     <string name="netshare_reason_time">O tempo acabou</string>

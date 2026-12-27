@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Хранилище %1$s / %2$s</string>
     <string name="bot_deadline_tried">Испробовано, отклонено</string>
     <string name="bot_feed_title">Активные сеансы</string>
-    <string name="bot_file_cant_edit">Здесь пока нельзя редактировать</string>
     <string name="bot_file_changed">Изменено %1$s</string>
     <string name="bot_file_changed_by">Изменено %1$s, автор: %2$s</string>
     <string name="bot_file_changed_by_on">Изменено %1$s, автор: %2$s, устройство: %3$s</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">Машина перезапустится. Она будет стоить около %1$s в месяц, счёт выставляет %2$s.</string>
     <string name="cloud_sees_enclave">Конфиденциальная ВМ. Её память зашифрована, а ваши устройства проверяют свидетельство её чипа, прежде чем впустить её. На диске только запечатанные данные.</string>
     <string name="cloud_sees_vm">Обычная ВМ. Как и у любого арендованного сервера, %1$s может читать её память, где находятся ключи к вашей почте и поиску. На диске только запечатанные данные.</string>
-    <string name="cloud_setup_empty">С этого устройства пока нельзя настроить ни одно облако.</string>
     <string name="cloud_setup_entry">В вашем собственном облаке</string>
     <string name="cloud_setup_entry_line">Индексатор или анклав в вашем аккаунте Google Cloud или AWS, с оплатой там.</string>
     <string name="cloud_setup_not_here">Настройка собственного облака сейчас недоступна на этом устройстве.</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">В этом приложении нет компилятора Go. Собрать это можно в URnetwork на другом вашем устройстве.</string>
     <string name="go_app_changed">Изменён</string>
     <string name="go_app_changes">Что изменилось в исходном коде</string>
+    <string name="go_app_compiler">Компилятор Go</string>
+    <string name="go_app_compiler_busy">Сейчас собирается приложение Go. Попробуйте снова после этого.</string>
     <string name="go_app_compiling">Компиляция</string>
     <string name="go_app_data_here">Его данные хранятся на этом устройстве. Пока это приложение закрыто, сохранённое ждёт, а прочитать можно только то, что осталось на %1$s.</string>
     <string name="go_app_did">Что сделано</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">Последняя сборка</string>
     <string name="go_app_last_seen">Данные: %1$s</string>
     <string name="go_app_log">Логи</string>
-    <string name="go_app_log_elsewhere">Логи находятся на %1$s, и это приложение пока не может читать их отсюда.</string>
     <string name="go_app_log_empty">Пока ничего не выведено.</string>
     <string name="go_app_log_failed">Не удалось прочитать логи.</string>
     <string name="go_app_log_none_found">Нет строк по запросу «%1$s».</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">Адрес доступен посторонним, поэтому всё, что отправляется или тратится, ждёт вас.</string>
     <string name="go_app_tools">Загружаются инструменты сборки</string>
     <string name="go_app_tools_first">Первая сборка здесь один раз загружает инструменты: %1$s.</string>
+    <string name="go_app_tools_title">Загрузить инструменты сборки?</string>
     <string name="go_app_uncertain">Возможно, выполнено</string>
     <string name="go_app_until">До %1$s</string>
     <string name="go_app_withdraw_body">%1$s спросит снова, когда это понадобится.</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">То, чем с вами делятся, увидят все ваши администраторы и устройства. %1$s увидит имя вашей сети. Ничего вашего при этом не открывается.</string>
     <string name="netshare_blocked_device">Это устройство только показывает, что открыто. Используйте другое устройство.</string>
     <string name="netshare_blocked_not_admin">Делиться с другими сетями может только администратор.</string>
-    <string name="netshare_blocked_own_storage">Чтобы делиться с другой сетью, ваше хранилище пока должно находиться у нас.</string>
     <string name="netshare_blocked_plan">Ваш тариф не позволяет делиться с другими сетями.</string>
     <string name="netshare_check_line">Сначала сравните его с другим человеком. Если он отличается, не включайте доступ.</string>
     <string name="netshare_check_number">Проверочное число</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">Другая сеть сейчас не может делиться</string>
     <string name="netshare_reason_own_plan">Ваш тариф сейчас этого не включает</string>
     <string name="netshare_reason_own_standing">Ваша сеть сейчас не может делиться</string>
-    <string name="netshare_reason_own_storage">Пока для этого ваше хранилище должно находиться у нас</string>
     <string name="netshare_reason_renewal">Откройте Sidecar на устройстве %1$s</string>
     <string name="netshare_reason_targets_gone">Того, чем делились, больше нет</string>
     <string name="netshare_reason_time">Срок истёк</string>

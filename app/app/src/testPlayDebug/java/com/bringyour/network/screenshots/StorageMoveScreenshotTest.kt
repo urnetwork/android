@@ -218,7 +218,7 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     @Test
     fun waitsForCredit() = draw(
         "storage-to-hosted-waits-credit-compact",
-        moving.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForCredit, needNanoUsd = 1_204_000_000),
+        moving.copy(waitsForId = Sdk.SidecarStorageMoveWaitsForCredit, needNanoUsd = 1_210_000_000),
     )
 
     @Test

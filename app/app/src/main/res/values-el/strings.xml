@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Αποθηκευτικός χώρος %1$s / %2$s</string>
     <string name="bot_deadline_tried">Δοκιμάστηκε, δεν κρατήθηκε</string>
     <string name="bot_feed_title">Ενεργές συνεδρίες</string>
-    <string name="bot_file_cant_edit">Δεν είναι ακόμη δυνατή η επεξεργασία εδώ</string>
     <string name="bot_file_changed">Άλλαξε %1$s</string>
     <string name="bot_file_changed_by">Άλλαξε %1$s από %2$s</string>
     <string name="bot_file_changed_by_on">Άλλαξε %1$s από %2$s στη συσκευή %3$s</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">Το μηχάνημα επανεκκινείται. Θα κοστίζει περίπου %1$s τον μήνα, με χρέωση από το %2$s.</string>
     <string name="cloud_sees_enclave">Ένα εμπιστευτικό VM. Η μνήμη του είναι κρυπτογραφημένη και οι συσκευές σας ελέγχουν τα αποδεικτικά του τσιπ του πριν το αφήσουν να μπει. Ο δίσκος του έχει μόνο σφραγισμένα δεδομένα.</string>
     <string name="cloud_sees_vm">Ένα τυπικό VM. Όπως σε κάθε διακομιστή που νοικιάζετε, το %1$s μπορεί να διαβάσει τη μνήμη του, όπου βρίσκονται τα κλειδιά για την αλληλογραφία και την αναζήτησή σας. Ο δίσκος του έχει μόνο σφραγισμένα δεδομένα.</string>
-    <string name="cloud_setup_empty">Δεν μπορεί να ρυθμιστεί κανένα cloud από αυτή τη συσκευή ακόμη.</string>
     <string name="cloud_setup_entry">Στο δικό σας cloud</string>
     <string name="cloud_setup_entry_line">Ένας ευρετηριαστής ή ένας θύλακας στον λογαριασμό σας Google Cloud ή AWS, με χρέωση εκεί.</string>
     <string name="cloud_setup_not_here">Η ρύθμιση του δικού σας cloud δεν είναι διαθέσιμη σε αυτή τη συσκευή αυτή τη στιγμή.</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">Αυτή η εφαρμογή δεν περιλαμβάνει τον μεταγλωττιστή Go. Μπορείτε να το δημιουργήσετε στο URnetwork σε άλλη συσκευή σας.</string>
     <string name="go_app_changed">Άλλαξε</string>
     <string name="go_app_changes">Τι άλλαξε στον πηγαίο κώδικα</string>
+    <string name="go_app_compiler">Μεταγλωττιστής Go</string>
+    <string name="go_app_compiler_busy">Δημιουργείται μια εφαρμογή Go. Δοκιμάστε ξανά μετά.</string>
     <string name="go_app_compiling">Μεταγλώττιση</string>
     <string name="go_app_data_here">Τα δεδομένα της είναι αποθηκευμένα σε αυτή τη συσκευή. Όσο αυτή η εφαρμογή είναι κλειστή, ό,τι αποθηκεύει περιμένει και μπορεί να διαβάσει μόνο όσα διατηρήθηκαν σε %1$s.</string>
     <string name="go_app_did">Τι έκανε</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">Τελευταία δημιουργία</string>
     <string name="go_app_last_seen">Κατάσταση: %1$s</string>
     <string name="go_app_log">Αρχείο καταγραφής</string>
-    <string name="go_app_log_elsewhere">Το αρχείο καταγραφής είναι στη συσκευή %1$s και αυτή η εφαρμογή δεν μπορεί ακόμα να το διαβάσει από εδώ.</string>
     <string name="go_app_log_empty">Δεν έχει εμφανίσει τίποτα ακόμα.</string>
     <string name="go_app_log_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου καταγραφής.</string>
     <string name="go_app_log_none_found">Καμία γραμμή δεν ταιριάζει με «%1$s».</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">Άγνωστοι μπορούν να φτάσουν σε αυτήν, οπότε ό,τι στέλνει ή ξοδεύει σας περιμένει.</string>
     <string name="go_app_tools">Λήψη των εργαλείων δημιουργίας</string>
     <string name="go_app_tools_first">Η πρώτη δημιουργία εδώ κατεβάζει τα εργαλεία μία φορά: %1$s.</string>
+    <string name="go_app_tools_title">Λήψη των εργαλείων δημιουργίας;</string>
     <string name="go_app_uncertain">Ίσως έγινε</string>
     <string name="go_app_until">Έως %1$s</string>
     <string name="go_app_withdraw_body">%1$s: θα ρωτήσει ξανά την επόμενη φορά που θα το χρειαστεί.</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">Όλοι οι διαχειριστές και όλες οι συσκευές σας βλέπουν την κοινή χρήση. %1$s: βλέπει το όνομα του δικτύου σας. Τίποτα δικό σας δεν κοινοποιείται.</string>
     <string name="netshare_blocked_device">Αυτή η συσκευή μόνο εμφανίζει τις κοινές χρήσεις. Χρησιμοποιήστε άλλη συσκευή.</string>
     <string name="netshare_blocked_not_admin">Μόνο ένας διαχειριστής μπορεί να κάνει κοινή χρήση με άλλα δίκτυα.</string>
-    <string name="netshare_blocked_own_storage">Για κοινή χρήση με άλλο δίκτυο, ο χώρος αποθήκευσής σας πρέπει προς το παρόν να είναι σε εμάς.</string>
     <string name="netshare_blocked_plan">Το πρόγραμμά σας δεν περιλαμβάνει κοινή χρήση με άλλα δίκτυα.</string>
     <string name="netshare_check_line">Συγκρίνετέ τον πρώτα με το άλλο άτομο. Αν διαφέρει, μην ενεργοποιήσετε την κοινή χρήση.</string>
     <string name="netshare_check_number">Αριθμός ελέγχου</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">Το άλλο δίκτυο δεν μπορεί να κάνει κοινή χρήση αυτή τη στιγμή</string>
     <string name="netshare_reason_own_plan">Το πρόγραμμά σας δεν το περιλαμβάνει πια</string>
     <string name="netshare_reason_own_standing">Το δίκτυό σας δεν μπορεί να κάνει κοινή χρήση αυτή τη στιγμή</string>
-    <string name="netshare_reason_own_storage">Προς το παρόν χρειάζεται ο χώρος αποθήκευσής σας να είναι σε εμάς</string>
     <string name="netshare_reason_renewal">Ανοίξτε το Sidecar στη συσκευή %1$s</string>
     <string name="netshare_reason_targets_gone">Αυτό που μοιραζόταν δεν υπάρχει πια</string>
     <string name="netshare_reason_time">Ο χρόνος της τελείωσε</string>

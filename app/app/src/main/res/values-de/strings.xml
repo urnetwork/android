@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">Speicherplatz %1$s / %2$s</string>
     <string name="bot_deadline_tried">Versucht, nicht übernommen</string>
     <string name="bot_feed_title">Aktive Sitzungen</string>
-    <string name="bot_file_cant_edit">Hier noch nicht bearbeitbar</string>
     <string name="bot_file_changed">%1$s geändert</string>
     <string name="bot_file_changed_by">%1$s von %2$s geändert</string>
     <string name="bot_file_changed_by_on">%1$s von %2$s auf %3$s geändert</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">Die Maschine startet neu. Danach kostet sie etwa %1$s pro Monat, abgerechnet von %2$s.</string>
     <string name="cloud_sees_enclave">Eine vertrauliche VM. Ihr Arbeitsspeicher ist verschlüsselt, und deine Geräte prüfen den Nachweis ihres Chips, bevor sie sie hereinlassen. Auf ihrem Datenträger liegen nur versiegelte Daten.</string>
     <string name="cloud_sees_vm">Eine Standard-VM. Wie bei jedem gemieteten Server kann %1$s ihren Arbeitsspeicher lesen, in dem die Schlüssel für deine E-Mails und deine Suche liegen. Auf ihrem Datenträger liegen nur versiegelte Daten.</string>
-    <string name="cloud_setup_empty">Auf diesem Gerät lässt sich noch keine Cloud einrichten.</string>
     <string name="cloud_setup_entry">In deiner eigenen Cloud</string>
     <string name="cloud_setup_entry_line">Ein Indexer oder eine Enklave in deinem Google-Cloud- oder AWS-Konto, dort abgerechnet.</string>
     <string name="cloud_setup_not_here">Die Einrichtung deiner eigenen Cloud ist auf diesem Gerät gerade nicht verfügbar.</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">Diese App enthält keinen Go-Compiler. Du kannst das in URnetwork auf einem anderen deiner Geräte bauen.</string>
     <string name="go_app_changed">Geändert</string>
     <string name="go_app_changes">Was sich im Quellcode geändert hat</string>
+    <string name="go_app_compiler">Go-Compiler</string>
+    <string name="go_app_compiler_busy">Gerade wird eine Go-App gebaut. Versuche es danach noch einmal.</string>
     <string name="go_app_compiling">Wird kompiliert</string>
     <string name="go_app_data_here">Ihre Daten liegen auf diesem Gerät. Solange diese App geschlossen ist, wartet, was sie speichert, und sie kann nur lesen, was auf %1$s aufbewahrt wurde.</string>
     <string name="go_app_did">Was sie getan hat</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">Letzter Build</string>
     <string name="go_app_last_seen">Stand: %1$s</string>
     <string name="go_app_log">Protokoll</string>
-    <string name="go_app_log_elsewhere">Das Protokoll liegt auf %1$s, und diese App kann es von hier noch nicht lesen.</string>
     <string name="go_app_log_empty">Sie hat noch nichts ausgegeben.</string>
     <string name="go_app_log_failed">Das Protokoll konnte nicht gelesen werden.</string>
     <string name="go_app_log_none_found">Keine Zeile passt zu „%1$s“.</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">Fremde können sie erreichen. Was sie sendet oder ausgibt, wartet deshalb auf dich.</string>
     <string name="go_app_tools">Build-Werkzeuge werden heruntergeladen</string>
     <string name="go_app_tools_first">Der erste Build hier lädt die Build-Werkzeuge einmal herunter: %1$s.</string>
+    <string name="go_app_tools_title">Build-Werkzeuge herunterladen?</string>
     <string name="go_app_uncertain">Vielleicht ausgeführt</string>
     <string name="go_app_until">Bis %1$s</string>
     <string name="go_app_withdraw_body">%1$s fragt wieder, wenn das nächste Mal etwas davon gebraucht wird.</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">Alle deine Admins und Geräte sehen die Freigabe. %1$s sieht den Namen deines Netzwerks. Von dir wird nichts geteilt.</string>
     <string name="netshare_blocked_device">Dieses Gerät zeigt Freigaben nur an. Nimm ein anderes Gerät.</string>
     <string name="netshare_blocked_not_admin">Nur ein Admin kann etwas mit anderen Netzwerken teilen.</string>
-    <string name="netshare_blocked_own_storage">Zum Teilen mit einem anderen Netzwerk muss dein Speicher vorerst bei uns liegen.</string>
     <string name="netshare_blocked_plan">Dein Tarif enthält das Teilen mit anderen Netzwerken nicht.</string>
     <string name="netshare_check_line">Vergleiche sie zuerst mit der anderen Person. Ist sie dort anders, schalte die Freigabe nicht ein.</string>
     <string name="netshare_check_number">Prüfnummer</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">Das andere Netzwerk kann gerade nichts teilen</string>
     <string name="netshare_reason_own_plan">Dein Tarif enthält das nicht mehr</string>
     <string name="netshare_reason_own_standing">Dein Netzwerk kann gerade nichts teilen</string>
-    <string name="netshare_reason_own_storage">Dafür muss dein Speicher vorerst bei uns liegen</string>
     <string name="netshare_reason_renewal">Öffne Sidecar auf %1$s</string>
     <string name="netshare_reason_targets_gone">Was geteilt wurde, gibt es nicht mehr</string>
     <string name="netshare_reason_time">Die Zeit ist abgelaufen</string>

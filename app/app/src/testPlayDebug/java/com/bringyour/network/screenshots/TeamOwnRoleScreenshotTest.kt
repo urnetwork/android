@@ -207,10 +207,13 @@ class TeamOwnRoleScreenshotTest : ScreenshotTest() {
         button("Change").assertIsNotEnabled()
         ui.value = change.copy(people = listOf(TeamRightsMove(SAM, "sam@example.test", addressId = ADDRESS_UNCONFIRMED, loses = listOf(RIGHT_READ))))
         button("Change").assertIsEnabled()
-        assertFalse(TeamRightHolder(SAM, addressId = ADDRESS_UNCONFIRMED).offered)
-        assertTrue(TeamRightHolder(SAM, on = true, addressId = ADDRESS_UNCONFIRMED).offered)
+        val reason = Sdk.SidecarTeamErrorAddressUnconfirmed
+        assertFalse(TeamRightHolder(SAM, addressId = ADDRESS_UNCONFIRMED, reasonId = reason).offered)
+        assertTrue(TeamRightHolder(SAM, on = true, addressId = ADDRESS_UNCONFIRMED, reasonId = reason).offered)
         // switched off on the page, they can still be put back to what was signed
-        assertTrue(TeamRightHolder(SAM, on = true, chosen = false, addressId = ADDRESS_UNCONFIRMED).offered)
+        assertTrue(TeamRightHolder(SAM, on = true, chosen = false, addressId = ADDRESS_UNCONFIRMED, reasonId = reason).offered)
+        // what keeps the whole role as it is keeps each switch
+        assertFalse(TeamRightHolder(SAM, on = true, reasonId = "not_yours").offered)
     }
 
     @Test

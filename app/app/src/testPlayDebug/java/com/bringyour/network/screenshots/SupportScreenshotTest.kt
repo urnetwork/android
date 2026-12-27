@@ -268,7 +268,7 @@ class SupportScreenshotTest : ScreenshotTest() {
 
     private val bar = ShellBar(
         kindId = "waiting", repoCount = 3, byteCount = 1_200_000_000, movedByteCount = 0, holderName = "sam-phone",
-        destinationName = "nas", skippedRepoNames = emptyList(), endsAtMillis = 0, actionId = "move", screenId = "storage_move",
+        destinationName = "nas", skippedRepoNames = emptyList(), daysLeft = 0, actionId = "move", screenId = "storage_move",
     )
 
     @Composable

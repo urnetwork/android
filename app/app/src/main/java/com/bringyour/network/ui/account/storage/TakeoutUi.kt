@@ -49,6 +49,8 @@ internal data class TakeoutUi(
     // more than 0 where the copy is ZIP files of up to that
     val partByteCount: Long = 0,
     val canBegin: Boolean = false,
+    // it begins by itself in the folder that was picked, once that is looked at and what there is is counted
+    val willBegin: Boolean = false,
     val canGoOn: Boolean = false,
     val canCancel: Boolean = false,
     // begin, go_on or cancel while it is sent
@@ -131,6 +133,7 @@ internal fun takeoutController(controller: SidecarTakeoutViewController) = objec
             asksWord = snapshot.asksWord,
             partByteCount = snapshot.partByteCount,
             canBegin = snapshot.canBegin,
+            willBegin = snapshot.willBegin,
             canGoOn = snapshot.canGoOn,
             canCancel = snapshot.canCancel,
             actId = snapshot.actId,

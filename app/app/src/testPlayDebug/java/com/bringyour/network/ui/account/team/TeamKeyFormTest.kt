@@ -56,8 +56,9 @@ class TeamKeyFormTest {
     }
 
     private fun form(key: TeamKeyFields, wayId: String = Sdk.SidecarTeamWayAuthKey, stateId: String = Sdk.SidecarTeamStepEdit) = TeamAddFormUi(
-        id = 1, wayId = wayId, stateId = stateId, email = "", emailErrorId = "", roleId = "", roles = emptyList(), expireDays = 0, maxExpireDays = 0,
-        seatsFull = false, uses = 5, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60, ephemeral = false, key = key, scopes = emptyList(),
+        id = 1, wayId = wayId, stateId = stateId, email = "", emailErrorId = "", roleId = "", roles = emptyList(), expireDays = 0, expireDaysChoices = emptyList(),
+        seatsFull = false, uses = 5, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60,
+        expireSecondsChoices = listOf(1L, 30L, 90L).map { it * 24 * 60 * 60 }, ephemeral = false, key = key, scopes = emptyList(),
         chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = null,
     )
 

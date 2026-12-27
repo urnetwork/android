@@ -214,29 +214,20 @@ internal data class TeamWaitingChange(
     // why the person can't sign it here
     val reasonId: String = "",
 ) {
-    /** Whether somebody would get something by an address that may be another person's. The sdk refuses it, and so does the page. */
-    val unconfirmed: Boolean
-        get() = rights.any { it.unconfirmed } || roles.any { it.addressId.isNotEmpty() && it.afterRoleId != Sdk.SidecarTeamRoleMember }
-
-    /** Whether the page can say all that a signature would do. */
+    /** Whether this app has words for all that a signature would do: no words, no button. Everything else that keeps it unsigned is the [reasonId]'s. */
     val sayable: Boolean
-        get() = when (changeId) {
-            Sdk.SidecarTeamChangeRoles -> roles.isNotEmpty()
-            CHANGE_ROLE_RIGHTS -> teamRightsSayable(rightsBefore, rightsAfter, rights)
-            Sdk.SidecarTeamChangeMemberAdmit, Sdk.SidecarTeamChangeMemberRemove, Sdk.SidecarTeamChangeDeviceAdmit,
-            Sdk.SidecarTeamChangeDeviceRevoke, Sdk.SidecarTeamChangeSuspend, Sdk.SidecarTeamChangeUnsuspend,
-            -> true
-            // whose code it is has to stand there
-            Sdk.SidecarTeamChangeRecoveryCode -> subject != null
-            // and whose agents work on it, until when and by which key
-            Sdk.SidecarTeamChangeEnclaveAdmit -> subject != null && 0 < enclaveEndsMillis && enclaveKeySha256.isNotEmpty()
-            // no words, no signature
-            else -> false
-        }
+        get() = changeId in CHANGES && (rightsBefore + rightsAfter + rights.flatMap { it.gains + it.loses }).all { teamRight(it) != null }
 }
 
 /** The rights that a role of the Team's own gives (plan/TEAM-ROLE-PAGES.md, section 3). */
 internal const val CHANGE_ROLE_RIGHTS = "role_rights"
+
+// those that the page has words for
+private val CHANGES = setOf(
+    Sdk.SidecarTeamChangeRoles, CHANGE_ROLE_RIGHTS, Sdk.SidecarTeamChangeMemberAdmit, Sdk.SidecarTeamChangeMemberRemove, Sdk.SidecarTeamChangeDeviceAdmit,
+    Sdk.SidecarTeamChangeDeviceRevoke, Sdk.SidecarTeamChangeSuspend, Sdk.SidecarTeamChangeUnsuspend, Sdk.SidecarTeamChangeRecoveryCode,
+    Sdk.SidecarTeamChangeEnclaveAdmit,
+)
 
 /** This person's signature of the waiting change whose page is open. */
 @Immutable
@@ -248,6 +239,8 @@ internal data class TeamSignUi(
     val stateId: String,
     // it takes effect with this signature
     val completes: Boolean = false,
+    // how many signatures it still takes after this one
+    val missingAfter: Long = 0,
     // Sdk.SidecarTeamSignature*
     val signatureId: String = "",
     val errorId: String = "",
@@ -342,7 +335,7 @@ internal fun teamRulesController(controller: SidecarTeamRulesViewController) =
                 rules = snapshot.list.toWindow(rules, KitNewest.First, snapshot.version),
                 waiting = sdkValues(snapshot.waiting.len(), snapshot.waiting::get, ::teamWaitingChange),
                 sign = snapshot.sign?.let {
-                    TeamSignUi(it.id, it.key, it.stateId, it.completes, it.signatureId, it.errorId, it.presenceId)
+                    TeamSignUi(it.id, it.key, it.stateId, it.completes, it.missingAfter, it.signatureId, it.errorId, it.presenceId)
                 },
                 editReasonId = snapshot.editReasonId,
                 draft = teamDraft(snapshot.draft),

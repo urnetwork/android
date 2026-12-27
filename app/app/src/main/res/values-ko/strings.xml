@@ -1139,7 +1139,6 @@
     <string name="bot_deadline_storage">저장 공간 %1$s / %2$s</string>
     <string name="bot_deadline_tried">시도 후 폐기</string>
     <string name="bot_feed_title">활성 세션</string>
-    <string name="bot_file_cant_edit">아직 여기에서 편집할 수 없음</string>
     <string name="bot_file_changed">%1$s 변경됨</string>
     <string name="bot_file_changed_by">%1$s %2$s이(가) 변경함</string>
     <string name="bot_file_changed_by_on">%1$s %2$s이(가) %3$s에서 변경함</string>
@@ -2408,7 +2407,6 @@
     <string name="cloud_resize_means">머신이 다시 시작됩니다. 비용은 월 약 %1$s이며 %2$s에서 청구합니다.</string>
     <string name="cloud_sees_enclave">기밀 VM입니다. 메모리가 암호화되며, 내 기기가 칩의 증거를 확인한 뒤에야 참여를 허용합니다. 디스크에는 봉인된 데이터만 있습니다.</string>
     <string name="cloud_sees_vm">표준 VM입니다. 임대한 서버와 마찬가지로 %1$s가 메모리를 읽을 수 있으며, 그 메모리에 메일과 검색용 키가 있습니다. 디스크에는 봉인된 데이터만 있습니다.</string>
-    <string name="cloud_setup_empty">아직 이 기기에서 설정할 수 있는 클라우드가 없습니다.</string>
     <string name="cloud_setup_entry">내 클라우드에서</string>
     <string name="cloud_setup_entry_line">Google Cloud 또는 AWS 계정의 인덱서나 엔클레이브로, 요금은 해당 계정에 청구됩니다.</string>
     <string name="cloud_setup_not_here">지금은 이 기기에서 내 클라우드를 설정할 수 없습니다.</string>
@@ -3558,6 +3556,8 @@
     <string name="go_app_cannot_build_tools">이 앱에는 Go 컴파일러가 포함되어 있지 않습니다. 내 다른 기기의 URnetwork에서 빌드할 수 있습니다.</string>
     <string name="go_app_changed">변경됨</string>
     <string name="go_app_changes">소스에서 변경된 내용</string>
+    <string name="go_app_compiler">Go 컴파일러</string>
+    <string name="go_app_compiler_busy">Go 앱을 빌드하는 중입니다. 끝난 뒤 다시 시도하세요.</string>
     <string name="go_app_compiling">컴파일 중</string>
     <string name="go_app_data_here">데이터는 이 기기에 저장되어 있습니다. 이 앱이 닫혀 있는 동안 저장하는 내용은 대기하고 %1$s에 보관된 것만 읽을 수 있습니다.</string>
     <string name="go_app_did">한 일</string>
@@ -3584,7 +3584,6 @@
     <string name="go_app_last_build">마지막 빌드</string>
     <string name="go_app_last_seen">%1$s 기준</string>
     <string name="go_app_log">로그</string>
-    <string name="go_app_log_elsewhere">로그는 %1$s에 있으며 이 앱은 아직 여기서 읽을 수 없습니다.</string>
     <string name="go_app_log_empty">아직 출력한 내용이 없습니다.</string>
     <string name="go_app_log_failed">로그를 읽을 수 없습니다.</string>
     <string name="go_app_log_none_found">“%1$s”와(과) 일치하는 줄이 없습니다.</string>
@@ -3638,6 +3637,7 @@
     <string name="go_app_strangers">모르는 사람도 접근할 수 있으므로 보내거나 지출하는 것은 확인을 기다립니다.</string>
     <string name="go_app_tools">빌드 도구 다운로드 중</string>
     <string name="go_app_tools_first">여기서 처음 빌드할 때 빌드 도구를 한 번 다운로드합니다: %1$s.</string>
+    <string name="go_app_tools_title">빌드 도구를 다운로드할까요?</string>
     <string name="go_app_uncertain">실행되었을 수 있음</string>
     <string name="go_app_until">%1$s까지</string>
     <string name="go_app_withdraw_body">%1$s이(가) 다음에 필요할 때 다시 묻습니다.</string>
@@ -4101,7 +4101,6 @@
     <string name="netshare_accept_line">내 모든 관리자와 기기가 이 공유를 볼 수 있습니다. %1$s에는 내 네트워크의 이름이 표시됩니다. 내 것은 아무것도 공유되지 않습니다.</string>
     <string name="netshare_blocked_device">이 기기는 공유를 표시만 합니다. 다른 기기를 사용하세요.</string>
     <string name="netshare_blocked_not_admin">관리자만 다른 네트워크와 공유할 수 있습니다.</string>
-    <string name="netshare_blocked_own_storage">다른 네트워크와 공유하려면 지금은 저장 공간이 URnetwork에 있어야 합니다.</string>
     <string name="netshare_blocked_plan">현재 요금제에는 다른 네트워크와의 공유가 포함되어 있지 않습니다.</string>
     <string name="netshare_check_line">먼저 상대방과 번호를 비교하세요. 다르면 켜지 마세요.</string>
     <string name="netshare_check_number">확인 번호</string>
@@ -4149,7 +4148,6 @@
     <string name="netshare_reason_other_network">상대 네트워크가 지금은 공유할 수 없습니다</string>
     <string name="netshare_reason_own_plan">이제 요금제에 포함되어 있지 않습니다</string>
     <string name="netshare_reason_own_standing">내 네트워크가 지금은 공유할 수 없습니다</string>
-    <string name="netshare_reason_own_storage">지금은 저장 공간이 URnetwork에 있어야 합니다</string>
     <string name="netshare_reason_renewal">%1$s에서 Sidecar를 여세요</string>
     <string name="netshare_reason_targets_gone">공유되던 항목이 더 이상 없습니다</string>
     <string name="netshare_reason_time">기간이 끝났습니다</string>

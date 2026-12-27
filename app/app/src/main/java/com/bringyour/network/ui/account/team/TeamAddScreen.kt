@@ -408,7 +408,7 @@ private fun InviteFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAdd
         }
     }
     KitChoice(
-        options = teamDays(inviteDays.filter { it <= form.maxExpireDays }, enabled),
+        options = teamDays(form.expireDaysChoices, enabled),
         selected = form.expireDays,
         onSelect = { actions.days(form.id, it) },
     )
@@ -438,7 +438,7 @@ private fun KeyFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
         )
     }
     KitChoice(
-        options = teamDays(keyDays.filter { form.key.maxExpireSeconds <= 0 || it * DAY_SECONDS <= form.key.maxExpireSeconds }, enabled),
+        options = teamDays(form.expireSecondsChoices.map { it / DAY_SECONDS }, enabled),
         selected = form.expireSeconds / DAY_SECONDS,
         onSelect = { actions.seconds(form.id, it * DAY_SECONDS) },
     )
@@ -614,8 +614,6 @@ internal fun teamDays(days: List<Long>, enabled: Boolean): List<KitOption<Long>>
     }
 }
 
-private val inviteDays = listOf(1L, 7L, 30L)
-private val keyDays = listOf(1L, 30L, 90L)
 private const val DAY_SECONDS = 24L * 60 * 60
 private const val MAX_USES_DIGITS = 7
 private val CODE_SIZE = 240.dp

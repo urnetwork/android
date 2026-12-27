@@ -187,6 +187,10 @@ internal fun ApprovalFields(fields: List<ApprovalField>, modifier: Modifier = Mo
     }
 }
 
+// the line of the request that lets an outside assistant in
+private const val ASSISTANT_CODE = "assistant_code"
+private val codeToCompare = KitType.command.copy(fontSize = KitType.title.fontSize, lineHeight = KitType.heading.lineHeight)
+
 /** A value as it stands in its line. */
 private class ShownValue(val text: String, val code: Boolean = false)
 
@@ -195,7 +199,13 @@ private fun ApprovalFieldLine(field: ApprovalField) {
     val values = shownValues(field)
     val color = if (field.labelId == Sdk.SidecarApprovalFieldTainted && field.text == "true") KitTone.Caution.text else TextPrimary
     val label = @Composable { KitText(approvalFieldName(field), style = KitType.detail, color = TextMuted) }
-    if (field.outside || values.any { '\n' in it.text }) {
+    if (field.labelId == ASSISTANT_CODE) {
+        // the person compares it with what the assistant shows: large, and never cut
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+            label()
+            values.forEach { SelectionContainer { KitCodeText(it.text, style = codeToCompare, color = color) } }
+        }
+    } else if (field.outside || values.any { '\n' in it.text }) {
         // what someone wrote stands whole under its label, as it was written
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             label()
