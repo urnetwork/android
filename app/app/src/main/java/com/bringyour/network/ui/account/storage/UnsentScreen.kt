@@ -231,7 +231,7 @@ private fun Choices(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
             choicesOf(row).forEach { Choice(it) }
             // what it says can be read before anything is chosen
-            if (row.canSave && versions.all { it == null || it.textStateId.isEmpty() }) {
+            if (row.canSave && versions.all { it == null || it.textStateId.isEmpty() || it.textStateId == Sdk.SidecarStorageConflictTextFailed }) {
                 KitButton(KitAction(stringResource(R.string.unsent_compare), enabled = free) { actions.compare(row.key) }, KitWeight.Text)
             }
             if (row.canSave) {
@@ -262,7 +262,7 @@ private fun theirsLine(row: UnsentRow): String {
     val device = if (theirs.deviceName.isBlank()) stringResource(R.string.bot_sessions_another_device) else pageName(theirs.deviceName)
     val date = pageDate(theirs.atMillis, time = true)
     return when {
-        theirs.atMillis == 0L -> device
+        theirs.atMillis == 0L -> kitFacts(device, if (theirs.removed) stringResource(R.string.old_versions_removed) else null).orEmpty()
         !theirs.removed -> stringResource(R.string.unsent_there, device, date)
         theirs.deviceName.isBlank() -> stringResource(R.string.unsent_there_deleted_unnamed, date)
         else -> stringResource(R.string.unsent_there_deleted, device, date)
