@@ -76,6 +76,8 @@ internal data class TeamPersonUi(
     val roleReasonId: String = Sdk.SidecarTeamNotRole,
     // their access was ended and may be given back here
     val canRestore: Boolean = false,
+    // their access can be ended here, also without a removal
+    val canSuspend: Boolean = false,
 )
 
 @Immutable
@@ -117,7 +119,7 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                 showSearch = snapshot.showSearch,
                 query = snapshot.query,
                 owedMemberIds = sdkValues(snapshot.owedMemberIds.len(), snapshot.owedMemberIds::get) { it },
-                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId, it.canRestore) },
+                person = snapshot.person?.let { TeamPersonUi(teamPerson(it.row), it.removeReasonId, it.roleReasonId, it.canRestore, it.canSuspend) },
                 removal = snapshot.removal?.let(::teamRemoval),
                 oneOwner = snapshot.oneOwner,
                 adminsStandingId = snapshot.adminsStandingId,

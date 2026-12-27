@@ -470,7 +470,8 @@ private fun KeyName(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddActio
         isValid = form.key.nameErrorId.isEmpty(),
         enabled = enabled,
     )
-    teamOwnRoleError(form.key.nameErrorId)?.let { KitNote(it) }
+    // two keys may have one name, so no error says that it is taken
+    if (form.key.nameErrorId.isNotEmpty()) KitNote(stringResource(R.string.team_key_name_bad))
 }
 
 /** Whose the key's devices are: the person's own, or a role's. */

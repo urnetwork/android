@@ -38,6 +38,9 @@ internal interface TeamJoinActions {
     fun refresh() = Unit
     fun type(invite: TextFieldValue) = Unit
     fun join() = Unit
+
+    /** Reads an invitation again that couldn't be read. */
+    fun readInvitation() = Unit
     fun openTeam() = Unit
 }
 
@@ -54,6 +57,8 @@ internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
             override fun type(invite: TextFieldValue) = viewModel.type(invite)
 
             override fun join() = viewModel.join()
+
+            override fun readInvitation() = viewModel.tell()
 
             override fun openTeam() {
                 viewModel.page.controller?.openTeam()
@@ -85,11 +90,14 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
     KitScreen(
         title = stringResource(R.string.team_join),
         onBack = onBack,
-        // the name that the invitation showed is typed there where the server said none
-        overflow = listOfNotNull(reportNameAction(ui?.networkName.orEmpty(), Sdk.SidecarNameReportPlaceInvite)),
+        // the name that the invitation shows, which is typed there where it says none
+        overflow = listOfNotNull(reportNameAction(ui?.invitation?.teamName.orEmpty(), Sdk.SidecarNameReportPlaceInvite)),
         foot = if (ui == null || ui.read.isLoading) null else ({ TeamJoinFoot(ui, actions) }),
     ) {
         KitColumn {
+            // it is read before the sign-in is, and without one
+            val invitation = ui?.invitation?.takeIf { !ui.joined }
+            if (invitation != null) teamInvitation(invitation, ui.addresses, onRetry = actions::readInvitation)
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
                 if (ui.joined) {
@@ -113,7 +121,7 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
                         modifier = Modifier.semantics { isSensitiveData = true },
                     )
                 }
-                if (ui.addresses.isNotEmpty()) {
+                if (ui.addresses.isNotEmpty() && ui.invitation?.stateId != Sdk.SidecarTeamInvitationReady) {
                     group("as") {
                         KitRow(
                             title = stringResource(R.string.team_join_as),
@@ -142,7 +150,7 @@ private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions) {
         return
     }
     val reason = if (ui.signInReasonId == Sdk.SidecarTeamJoinNoAddress) stringResource(R.string.team_join_no_address) else null
-    TeamFootNote(reason ?: ui.error?.let { teamRefusalText(it) })
+    TeamFootNote(reason ?: ui.error?.let { error -> teamInviteRefusal(error.id)?.let { stringResource(it) } ?: teamRefusalText(error) })
     KitButton(
         KitAction(stringResource(R.string.bot_sessions_join), enabled = ui.canJoin, onClick = actions::join),
         KitWeight.Primary,

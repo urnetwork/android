@@ -400,7 +400,7 @@ class TeamScreenshotTest : ScreenshotTest() {
     fun compactSuspendQuestion() = capture("team-suspend-rtl") {
         DialogOver(page = { TeamPeopleFrame(people(KitBody.Content, emptyList()), host, object : TeamPeopleActions {}, onBack = {}) }) {
             KitConfirmContent(
-                title = teamSuspendTitle(waitingRemoval),
+                title = teamSuspendTitle(waitingRemoval.email),
                 body = teamSuspendLines(),
                 confirm = KitAction(stringResource(R.string.team_suspend), danger = true) {},
                 onDismiss = {},

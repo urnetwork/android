@@ -40,6 +40,8 @@ internal data class TeamJoinUi(
     val waitingForSeat: Boolean,
     // going to the Team, null until it is asked for
     val opening: TeamSwitchUi?,
+    // what the invitation is for, null without a whole one
+    val invitation: TeamInvitationUi? = null,
 ) {
     val joined: Boolean get() = stateId == Sdk.SidecarTeamStepDone
 }
@@ -62,6 +64,7 @@ internal fun teamJoinController(controller: SidecarTeamJoinViewController) = obj
         error = teamRefusal(snapshot.errorId, snapshot.errorMessage),
         roleId = snapshot.roleId,
         waitingForSeat = snapshot.waitingForSeat,
+        invitation = snapshot.invitation?.let(::teamInvitation),
         opening = snapshot.opening?.let { TeamSwitchUi("", it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage)) },
     )
 }

@@ -64,7 +64,7 @@ internal interface TeamPeopleActions {
     fun confirmRemoval(id: Long) = Unit
     fun closeRemoval(id: Long) = Unit
 
-    /** Ends the access of the person whose removal waits, after the question. */
+    /** Ends a person's access, after the question. */
     fun suspend(memberId: String) = Unit
     fun restore(memberId: String) = Unit
     fun closeSuspension() = Unit
@@ -292,6 +292,14 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
         unavailable = teamSignInWords(read),
     )
     val removalWaits = stringResource(R.string.team_suspended_removal_waits)
+    var suspending by remember { mutableStateOf("") }
+    // the person whom the question names, and nobody who opened since
+    open?.takeIf { it.canSuspend && it.person.key == suspending }?.let {
+        TeamSuspendConfirm(it.person.email, onDismiss = { suspending = "" }) {
+            suspending = ""
+            actions.suspend(it.person.key)
+        }
+    }
     KitScreen(title = open?.person?.let { teamPersonName(it.email) } ?: stringResource(R.string.team_people), onBack = onBack) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh) {
@@ -320,6 +328,15 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
                             title = stringResource(R.string.team_restore),
                             enabled = ui.suspension?.stateId != Sdk.SidecarTeamStepSending,
                             onClick = { actions.restore(person.key) },
+                        )
+                    }
+                }
+                if (open.canSuspend) {
+                    group("suspend") {
+                        KitRow(
+                            title = stringResource(R.string.team_suspend),
+                            enabled = ui.suspension?.stateId != Sdk.SidecarTeamStepSending,
+                            onClick = { suspending = person.key },
                         )
                     }
                 }
@@ -370,21 +387,24 @@ internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions
         content = { TeamRemovalContent(removal, first, actions) },
     )
     if (suspending && removal.canSuspend) {
-        KitConfirm(
-            title = teamSuspendTitle(removal),
-            body = teamSuspendLines(),
-            confirm = KitAction(stringResource(R.string.team_suspend), danger = true) {
-                suspending = false
-                actions.suspend(removal.memberId)
-            },
-            onDismiss = { suspending = false },
-        )
+        TeamSuspendConfirm(removal.email, onDismiss = { suspending = false }) {
+            suspending = false
+            actions.suspend(removal.memberId)
+        }
     }
 }
 
+/** Whether to end somebody's access, from their page and from their removal. */
 @Composable
-internal fun teamSuspendTitle(removal: TeamRemovalUi): String =
-    kitFacts(stringResource(R.string.team_suspend), teamPersonName(removal.email)).orEmpty()
+private fun TeamSuspendConfirm(email: String, onDismiss: () -> Unit, onSuspend: () -> Unit) = KitConfirm(
+    title = teamSuspendTitle(email),
+    body = teamSuspendLines(),
+    confirm = KitAction(stringResource(R.string.team_suspend), danger = true, onClick = onSuspend),
+    onDismiss = onDismiss,
+)
+
+@Composable
+internal fun teamSuspendTitle(email: String): String = kitFacts(stringResource(R.string.team_suspend), teamPersonName(email)).orEmpty()
 
 /** What ending the access does and what it doesn't: nobody takes it for a removal. */
 @Composable
