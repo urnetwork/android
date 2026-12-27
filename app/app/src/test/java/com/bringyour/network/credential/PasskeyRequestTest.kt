@@ -8,6 +8,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -69,6 +70,17 @@ class PasskeyRequestTest {
         assertTrue(runCatching { read(request = assertion.replace("YWJj", "YWJj=")) }.isFailure)
         assertTrue(runCatching { read(create = true, request = creation.replace("-7", "-257")) }.isFailure)
         assertTrue(runCatching { read(request = "{}") }.isFailure)
+    }
+
+    @Test
+    fun theSiteIsReadBeforeBurnerIsOfferedAndAnUnreadableRequestNamesNone() {
+        assertEquals("shop.example", PasskeyRequest.siteOf(true, creation, settings))
+        assertEquals("shop.example", PasskeyRequest.siteOf(false, assertion, settings))
+        for (json in listOf("", "{}", "[]", "{", """{"rpId":""}""", """{"rpId":7}""", """{"rp":"ur.io"}""")) {
+            assertNull(PasskeyRequest.siteOf(true, json, settings))
+            assertNull(PasskeyRequest.siteOf(false, json, settings))
+        }
+        assertNull(PasskeyRequest.siteOf(false, assertion, settings.copy(maxPasskeyRequestChars = 10)))
     }
 
     @Test
