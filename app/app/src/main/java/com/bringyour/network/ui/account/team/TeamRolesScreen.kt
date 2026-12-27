@@ -61,6 +61,8 @@ internal interface TeamRolesActions : TeamDraftActions {
     fun restoreRole(key: String) = Unit
     fun openRights(key: String) = Unit
     fun openGroup(key: String) = Unit
+    // the roles that follow the provider's groups
+    fun openGroups() = Unit
 }
 
 /** The roles (TM5) and one of them (TM6). */
@@ -95,6 +97,8 @@ internal fun TeamRolesPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun openRules(key: String) = viewModel.openRules(key)
 
             override fun openGroup(key: String) = viewModel.openGroup(key)
+
+            override fun openGroups() = viewModel.open(TeamPlace.GroupRoles)
 
             override fun newRole() = viewModel.newRole()
 
@@ -411,6 +415,10 @@ private fun KitColumnScope.role(
         group("holders:edit") {
             KitRow(stringResource(R.string.team_group_edit), end = KitEnd.Go(), onClick = { actions.openGroup(row.key) })
         }
+    }
+    // an Owner is never made by a group, and a policy's group or tag is no role
+    if (row.own || row.kindId == Sdk.SidecarTeamAccessBuiltIn && row.roleId != Sdk.SidecarTeamRoleOwner) {
+        group("holders:groups") { KitRow(stringResource(R.string.team_groups_follow), end = KitEnd.Go(), onClick = actions::openGroups) }
     }
     if (ui.showHolderSearch) {
         block("holders:search") { KitListSearch(ui.holderQuery, stringResource(R.string.team_people_search), actions::searchHolders) }

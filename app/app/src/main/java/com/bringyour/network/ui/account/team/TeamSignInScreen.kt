@@ -40,6 +40,7 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
@@ -65,10 +66,11 @@ internal data class TeamSignInUi(
     val syncOn: Boolean?,
     val syncUrl: String,
     val changeReasonId: String,
-    val groupsReasonId: String,
     val form: TeamProviderFormUi?,
     val sync: TeamSyncUi?,
     val change: TeamSignInChangeUi?,
+    // how many people wait for the role of their group
+    val groupsWaitingCount: Long = 0,
 )
 
 /** [used] is the one that the Team's sign-ins go to; [canRenew] says that it has a secret, which can be replaced. */
@@ -132,7 +134,6 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
             syncOn = if (snapshot.syncKnown) snapshot.syncOn else null,
             syncUrl = snapshot.syncUrl,
             changeReasonId = snapshot.changeReasonId,
-            groupsReasonId = snapshot.groupsReasonId,
             form = snapshot.form?.let {
                 TeamProviderFormUi(
                     id = it.id,
@@ -153,6 +154,7 @@ internal fun teamSignInController(controller: SidecarTeamSignInViewController) =
                 TeamSyncUi(it.id, it.actId, it.stateId, it.endsToken, it.secret, it.url, teamRefusal(it.errorId, it.errorMessage))
             },
             change = snapshot.change?.let(::teamSignInChange),
+            groupsWaitingCount = snapshot.groupsWaitingCount,
         )
     }
 
@@ -176,6 +178,8 @@ internal interface TeamSignInActions : TeamSignInChangeActions {
     fun chooseLate(memberId: String, chosen: Boolean) = Unit
     fun openReadmitChosen() = Unit
     fun openReadmitAll() = Unit
+    // the roles that follow the provider's groups
+    fun openGroups() = Unit
 }
 
 @Composable
@@ -259,6 +263,8 @@ internal fun TeamSignInPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun openReadmitAll() {
                 page.controller?.openReadmitAll()
             }
+
+            override fun openGroups() = viewModel.open(TeamPlace.GroupRoles)
 
             override fun newSecret(id: Long, clientSecret: String) {
                 page.controller?.setNewSecret(id, clientSecret)
@@ -344,6 +350,13 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
                             if (on) KitRow(stringResource(R.string.team_sync_turn_off), end = KitEnd.Go(), onClick = actions::openTurnOff)
                         }
                     }
+                }
+                group("groups") {
+                    KitRow(
+                        title = stringResource(R.string.team_groups_row),
+                        end = KitEnd.Go(if (ui.groupsWaitingCount == 0L) null else kitCount(ui.groupsWaitingCount)),
+                        onClick = actions::openGroups,
+                    )
                 }
             }
         }
