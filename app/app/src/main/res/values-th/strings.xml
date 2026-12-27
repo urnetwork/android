@@ -1024,7 +1024,7 @@
     <string name="blocks">บล็อก</string>
     <string name="bonus_referral_code_label">รหัสแนะนำโบนัส</string>
     <string name="bot_agent_addresses">ที่อยู่</string>
-    <string name="bot_agent_end">ยุติเอเจนต์</string>
+    <string name="bot_agent_end">ยุติ</string>
     <string name="bot_agent_end_body">การดำเนินการนี้เลิกทำไม่ได้ งานของเอเจนต์บนอุปกรณ์นี้จะหยุด และเอเจนต์จะหายไปจากรายการของคุณ สิ่งที่เขียนไว้จะยังอยู่ เซสชันในโปรแกรมอื่น เช่น Claude Code จะดำเนินต่อโดยไม่มีเอเจนต์นี้</string>
     <string name="bot_agent_end_done">ยุติ %1$s แล้ว</string>
     <string name="bot_agent_end_failed">ยุติ %1$s ไม่ได้ ลองอีกครั้ง</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s ไม่ได้ทำงานบนอุปกรณ์นี้ ให้ยุติบนอุปกรณ์ที่เอเจนต์ทำงานอยู่</string>
     <string name="bot_agent_end_title">ยุติ %1$s ไหม</string>
     <string name="bot_agent_end_unsure">ไม่มีคำตอบกลับมา %1$s อาจถูกยุติแล้ว</string>
-    <string name="bot_agent_gone">เอเจนต์นี้ไม่พร้อมใช้งานแล้ว</string>
+    <string name="bot_agent_gone">รายการนี้ไม่พร้อมใช้งานแล้ว</string>
     <string name="bot_agent_harness">สภาพแวดล้อมการทำงาน</string>
     <string name="bot_agent_host">โฮสต์</string>
     <string name="bot_agent_message">ส่งข้อความถึง %1$s</string>
     <string name="bot_agent_model">โมเดล</string>
-    <string name="bot_agent_no_runs">ยังไม่มีการรัน</string>
+    <string name="bot_agent_no_runs">ยังไม่มีเซสชัน</string>
     <string name="bot_agent_no_summaries">ไม่มีสรุปที่พร้อมใช้งาน</string>
     <string name="bot_agent_no_threads">ยังไม่มีบทสนทนา</string>
     <string name="bot_agent_program">โปรแกรม</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">หยุดเดี๋ยวนี้</string>
     <string name="bot_deadline_storage">พื้นที่เก็บข้อมูล %1$s / %2$s</string>
     <string name="bot_deadline_tried">ลองแล้วแต่ไม่เก็บไว้</string>
+    <string name="bot_feed_title">เซสชันที่ทำงานอยู่</string>
     <string name="bot_file_cant_edit">ยังแก้ไขที่นี่ไม่ได้</string>
     <string name="bot_file_changed">เปลี่ยนเมื่อ %1$s</string>
     <string name="bot_file_changed_by">%2$s เปลี่ยนเมื่อ %1$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">เวอร์ชันของคุณ</string>
     <string name="bot_harness_strength_explanation">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>
     <string name="bot_harness_strong">สภาพแวดล้อมการทำงานแบบเข้ม</string>
+    <string name="bot_harness_title">สภาพแวดล้อมการทำงาน</string>
     <string name="bot_harness_weak">สภาพแวดล้อมการทำงานแบบอ่อน</string>
     <string name="bot_harnesses_create">สร้าง harness ระยะไกล</string>
     <string name="bot_harnesses_denied_feature">เครือข่ายของคุณปิดส่วนนี้ไว้ เจ้าของหรือผู้ดูแลระบบเปลี่ยนได้</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">ตรวจสอบคีย์ SSH</string>
     <string name="bot_harnesses_key_scope">สำหรับการเชื่อมต่อขาออกไปยังสภาพแวดล้อมระยะไกล การลงทะเบียนไม่ให้สิทธิ์เข้าถึงอุปกรณ์อื่น</string>
     <string name="bot_harnesses_no_match">ไม่มี harness ที่ตรงกัน</string>
+    <string name="bot_harnesses_no_sessions">ไม่มีเซสชัน</string>
     <string name="bot_harnesses_not_ready">ยังไม่พร้อม</string>
     <string name="bot_harnesses_ready">พร้อม</string>
     <string name="bot_harnesses_search">ค้นหา harness และเอเจนต์</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">ทุกโปรแกรมที่เอเจนต์ของคุณเรียกใช้ พร้อมที่มา กำหนดการ ความคืบหน้า และค่าใช้จ่าย</string>
     <string name="bot_programs_title">โปรแกรม</string>
     <string name="bot_question_answer_by">ตอบภายใน %1$s</string>
-    <string name="bot_run_agents_active">เอเจนต์ที่ทำงานอยู่: %1$d</string>
-    <string name="bot_run_agents_waiting">เอเจนต์ที่ทำงานอยู่: %1$d มีหนึ่งตัวรอคุณอยู่</string>
+    <string name="bot_run_agents_active">เซสชันที่ทำงานอยู่: %1$d</string>
+    <string name="bot_run_agents_waiting">เซสชันที่ทำงานอยู่: %1$d มีหนึ่งเซสชันรอคุณอยู่</string>
     <string name="bot_run_another_model">โมเดลอื่น</string>
     <string name="bot_run_another_provider">ผู้ให้บริการรายอื่น</string>
     <string name="bot_run_answer_failed">ไม่ได้รับคำตอบของคุณ</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">ขั้นตอน</string>
     <string name="programs_profile_tools">จากโปรไฟล์ของเอเจนต์</string>
-    <string name="programs_prompt">จากพรอมต์</string>
+    <string name="programs_prompt">จากเซสชัน</string>
     <string name="programs_propose">เสนอการเปลี่ยนแปลง</string>
     <string name="programs_pull_request">อัปเดตคำขอดึง</string>
     <string name="programs_reach_unread">อ่านไม่ได้ว่าตอนนี้กำหนดเวลานี้ใช้สิ่งใดและใช้จ่ายได้เท่าใด สิ่งที่คุณไม่ป้อนอีกครั้งจะไม่ได้รับอนุญาตอีกต่อไป</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">ไม่พบระเบียน DNS จะนำออก: %1$s</string>
     <string name="team_domain_missing">ยังไม่พบระเบียน DNS</string>
     <string name="team_domain_records_unread">อ่านระเบียน DNS ของโดเมนนี้ไม่ได้</string>
-    <string name="team_domain_remove_effect">ทีมจะเลิกใช้โดเมนนี้ และเว็บไซต์กับอีเมลของโดเมนจะหยุดทำงาน</string>
+    <string name="team_domain_remove_effect">เว็บไซต์และอีเมลของโดเมนนี้จะหยุดทำงาน</string>
     <string name="team_domains_verified_only">ที่นี่แสดงเฉพาะโดเมนที่ยืนยันแล้ว</string>
     <string name="team_error_changed">มีบางอย่างเปลี่ยนไป จึงไม่ได้ทำอะไร โปรดตรวจสอบอีกครั้ง</string>
     <string name="team_failed">อ่านข้อมูลทีมไม่ได้</string>
@@ -6755,6 +6758,9 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">เอเจนต์ %1$d ตัว</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="other">%1$d เซสชัน</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="other">รอตรวจดู %1$d รายการ</item>

@@ -1024,7 +1024,7 @@
     <string name="blocks">Khối</string>
     <string name="bonus_referral_code_label">Mã giới thiệu thưởng</string>
     <string name="bot_agent_addresses">Địa chỉ</string>
-    <string name="bot_agent_end">Kết thúc tác nhân</string>
+    <string name="bot_agent_end">Kết thúc</string>
     <string name="bot_agent_end_body">Không thể hoàn tác việc này. Công việc của tác nhân trên thiết bị này sẽ dừng và tác nhân sẽ rời khỏi danh sách của bạn. Những gì đã viết vẫn còn. Phiên trong chương trình khác, như Claude Code, vẫn tiếp tục mà không có tác nhân này.</string>
     <string name="bot_agent_end_done">%1$s đã kết thúc.</string>
     <string name="bot_agent_end_failed">Không thể kết thúc %1$s. Hãy thử lại.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s không làm việc trên thiết bị này. Hãy kết thúc trên thiết bị nơi tác nhân làm việc.</string>
     <string name="bot_agent_end_title">Kết thúc %1$s?</string>
     <string name="bot_agent_end_unsure">Không có phản hồi. Có thể %1$s đã kết thúc.</string>
-    <string name="bot_agent_gone">Tác nhân này không còn khả dụng</string>
+    <string name="bot_agent_gone">Mục này không còn khả dụng</string>
     <string name="bot_agent_harness">Môi trường thực thi</string>
     <string name="bot_agent_host">Máy chủ</string>
     <string name="bot_agent_message">Nhắn cho %1$s</string>
     <string name="bot_agent_model">Mô hình</string>
-    <string name="bot_agent_no_runs">Chưa có lần chạy nào</string>
+    <string name="bot_agent_no_runs">Chưa có phiên nào</string>
     <string name="bot_agent_no_summaries">Không có bản tóm tắt nào</string>
     <string name="bot_agent_no_threads">Chưa có cuộc trò chuyện nào</string>
     <string name="bot_agent_program">Chương trình</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Dừng ngay</string>
     <string name="bot_deadline_storage">Bộ nhớ lưu trữ %1$s / %2$s</string>
     <string name="bot_deadline_tried">Đã thử, không giữ</string>
+    <string name="bot_feed_title">Phiên đang hoạt động</string>
     <string name="bot_file_cant_edit">Chưa thể chỉnh sửa tại đây</string>
     <string name="bot_file_changed">Thay đổi %1$s</string>
     <string name="bot_file_changed_by">%2$s thay đổi %1$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">Bản của bạn</string>
     <string name="bot_harness_strength_explanation">Thêm cấu trúc cho mô hình nhỏ, giảm cấu trúc cho mô hình mạnh.</string>
     <string name="bot_harness_strong">Môi trường thực thi mạnh</string>
+    <string name="bot_harness_title">Môi trường thực thi</string>
     <string name="bot_harness_weak">Môi trường thực thi yếu</string>
     <string name="bot_harnesses_create">Tạo harness từ xa</string>
     <string name="bot_harnesses_denied_feature">Mạng của bạn đã tắt tính năng này. Chủ sở hữu hoặc quản trị viên có thể thay đổi.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">Xem lại khóa SSH</string>
     <string name="bot_harnesses_key_scope">Dùng cho kết nối đi tới môi trường từ xa. Việc đăng ký không cấp quyền truy cập các thiết bị khác.</string>
     <string name="bot_harnesses_no_match">Không có harness nào khớp.</string>
+    <string name="bot_harnesses_no_sessions">Không có phiên nào</string>
     <string name="bot_harnesses_not_ready">Chưa sẵn sàng</string>
     <string name="bot_harnesses_ready">Sẵn sàng</string>
     <string name="bot_harnesses_search">Tìm harness và tác nhân</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Mọi chương trình tác nhân của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
     <string name="bot_programs_title">Chương trình</string>
     <string name="bot_question_answer_by">Trả lời trước %1$s</string>
-    <string name="bot_run_agents_active">Tác nhân đang hoạt động: %1$d</string>
-    <string name="bot_run_agents_waiting">Tác nhân đang hoạt động: %1$d. Một tác nhân đang chờ bạn.</string>
+    <string name="bot_run_agents_active">Phiên đang hoạt động: %1$d</string>
+    <string name="bot_run_agents_waiting">Phiên đang hoạt động: %1$d. Một phiên đang chờ bạn.</string>
     <string name="bot_run_another_model">Mô hình khác</string>
     <string name="bot_run_another_provider">Nhà cung cấp khác</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Các bước</string>
     <string name="programs_profile_tools">Từ hồ sơ của tác nhân</string>
-    <string name="programs_prompt">Từ lời nhắc</string>
+    <string name="programs_prompt">Từ phiên</string>
     <string name="programs_propose">Đề xuất thay đổi</string>
     <string name="programs_pull_request">Cập nhật yêu cầu kéo</string>
     <string name="programs_reach_unread">Không đọc được những gì lịch này hiện được phép dùng và chi tiêu. Những gì bạn không nhập lại sẽ không còn được phép.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">Thiếu bản ghi DNS. Sẽ bị gỡ: %1$s.</string>
     <string name="team_domain_missing">Chưa tìm thấy bản ghi DNS</string>
     <string name="team_domain_records_unread">Không đọc được bản ghi DNS của tên miền này.</string>
-    <string name="team_domain_remove_effect">Nhóm ngừng dùng tên miền này; trang web và thư của nó ngừng hoạt động.</string>
+    <string name="team_domain_remove_effect">Trang web và thư của tên miền này sẽ ngừng hoạt động.</string>
     <string name="team_domains_verified_only">Ở đây chỉ hiện các tên miền đã xác minh.</string>
     <string name="team_error_changed">Có thay đổi nên chưa thực hiện gì. Hãy kiểm tra lại.</string>
     <string name="team_failed">Không đọc được thông tin nhóm.</string>
@@ -6755,6 +6758,9 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d tác nhân</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="other">%1$d phiên</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="other">%1$d mục cần xem</item>

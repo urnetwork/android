@@ -1024,7 +1024,7 @@
     <string name="blocks">ब्लॉक</string>
     <string name="bonus_referral_code_label">बोनस रेफ़रल कोड</string>
     <string name="bot_agent_addresses">पते</string>
-    <string name="bot_agent_end">एजेंट समाप्त करें</string>
+    <string name="bot_agent_end">समाप्त करें</string>
     <string name="bot_agent_end_body">इसे पहले जैसा नहीं किया जा सकता। इस डिवाइस पर इसका काम रुक जाता है और यह आपकी सूचियों से हट जाता है। इसने जो लिखा, वह बना रहता है। Claude Code जैसे किसी दूसरे प्रोग्राम का सेशन इसके बिना चलता रहता है।</string>
     <string name="bot_agent_end_done">%1$s समाप्त हो गया।</string>
     <string name="bot_agent_end_failed">%1$s को समाप्त नहीं किया जा सका। फिर से कोशिश करें।</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s इस डिवाइस पर काम नहीं करता। इसे उसी डिवाइस पर समाप्त करें जिस पर यह काम करता है।</string>
     <string name="bot_agent_end_title">%1$s को समाप्त करें?</string>
     <string name="bot_agent_end_unsure">कोई जवाब नहीं आया। हो सकता है %1$s समाप्त हो गया हो।</string>
-    <string name="bot_agent_gone">यह एजेंट अब उपलब्ध नहीं है</string>
+    <string name="bot_agent_gone">यह अब उपलब्ध नहीं है</string>
     <string name="bot_agent_harness">रनटाइम परिवेश</string>
     <string name="bot_agent_host">होस्ट</string>
     <string name="bot_agent_message">%1$s को संदेश भेजें</string>
     <string name="bot_agent_model">मॉडल</string>
-    <string name="bot_agent_no_runs">अभी कोई रन नहीं</string>
+    <string name="bot_agent_no_runs">अभी कोई सत्र नहीं</string>
     <string name="bot_agent_no_summaries">कोई सारांश उपलब्ध नहीं है</string>
     <string name="bot_agent_no_threads">अभी कोई बातचीत नहीं</string>
     <string name="bot_agent_program">प्रोग्राम</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">अभी रोकें</string>
     <string name="bot_deadline_storage">स्टोरेज %1$s / %2$s</string>
     <string name="bot_deadline_tried">आज़माया, रखा नहीं</string>
+    <string name="bot_feed_title">सक्रिय सत्र</string>
     <string name="bot_file_cant_edit">यहाँ अभी संपादन नहीं कर सकते</string>
     <string name="bot_file_changed">%1$s बदला गया</string>
     <string name="bot_file_changed_by">%1$s %2$s ने बदला</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">आपका संस्करण</string>
     <string name="bot_harness_strength_explanation">छोटे मॉडल के लिए ज़्यादा संरचना और शक्तिशाली मॉडल के लिए कम।</string>
     <string name="bot_harness_strong">मज़बूत रनटाइम परिवेश</string>
+    <string name="bot_harness_title">रनटाइम परिवेश</string>
     <string name="bot_harness_weak">कमज़ोर रनटाइम परिवेश</string>
     <string name="bot_harnesses_create">रिमोट हार्नेस बनाएं</string>
     <string name="bot_harnesses_denied_feature">आपके नेटवर्क ने इसे बंद कर रखा है। मालिक या व्यवस्थापक इसे बदल सकते हैं।</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">SSH कुंजी की जाँच करें</string>
     <string name="bot_harnesses_key_scope">दूरस्थ परिवेशों से आउटगोइंग कनेक्शन के लिए। पंजीकरण से दूसरे डिवाइस का एक्सेस नहीं मिलता।</string>
     <string name="bot_harnesses_no_match">कोई मिलता-जुलता हार्नेस नहीं।</string>
+    <string name="bot_harnesses_no_sessions">कोई सत्र नहीं</string>
     <string name="bot_harnesses_not_ready">तैयार नहीं</string>
     <string name="bot_harnesses_ready">तैयार</string>
     <string name="bot_harnesses_search">हार्नेस और एजेंट खोजें</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">आपके एजेंट जो भी प्रोग्राम चलाते हैं, उसका स्रोत, शेड्यूल, प्रगति और खर्च।</string>
     <string name="bot_programs_title">प्रोग्राम</string>
     <string name="bot_question_answer_by">%1$s तक जवाब दें</string>
-    <string name="bot_run_agents_active">सक्रिय एजेंट: %1$d</string>
-    <string name="bot_run_agents_waiting">सक्रिय एजेंट: %1$d. एक आपका इंतज़ार कर रहा है।</string>
+    <string name="bot_run_agents_active">सक्रिय सत्र: %1$d</string>
+    <string name="bot_run_agents_waiting">सक्रिय सत्र: %1$d. एक आपका इंतज़ार कर रहा है।</string>
     <string name="bot_run_another_model">कोई और मॉडल</string>
     <string name="bot_run_another_provider">कोई और प्रदाता</string>
     <string name="bot_run_answer_failed">आपका जवाब दर्ज नहीं हुआ</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">चरण</string>
     <string name="programs_profile_tools">एजेंट की प्रोफ़ाइल से</string>
-    <string name="programs_prompt">प्रॉम्प्ट से</string>
+    <string name="programs_prompt">सत्र से</string>
     <string name="programs_propose">बदलाव सुझाएँ</string>
     <string name="programs_pull_request">पुल अनुरोध अपडेट करें</string>
     <string name="programs_reach_unread">यह शेड्यूल अभी क्या इस्तेमाल कर सकता है और कितना खर्च कर सकता है, यह पढ़ा नहीं जा सका। आप जो फिर से दर्ज नहीं करेंगे, उसकी अनुमति अब नहीं रहेगी।</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">DNS रिकॉर्ड नहीं मिले। हटाने का समय: %1$s।</string>
     <string name="team_domain_missing">DNS रिकॉर्ड अभी नहीं मिले</string>
     <string name="team_domain_records_unread">इसके DNS रिकॉर्ड नहीं पढ़े जा सके।</string>
-    <string name="team_domain_remove_effect">टीम इस डोमेन का इस्तेमाल बंद कर देगी, और इसकी साइटें और मेल काम नहीं करेंगे।</string>
+    <string name="team_domain_remove_effect">इस डोमेन की साइटें और मेल काम करना बंद कर देंगे।</string>
     <string name="team_domains_verified_only">यहाँ सिर्फ़ सत्यापित डोमेन दिखते हैं।</string>
     <string name="team_error_changed">कुछ बदल गया, इसलिए कुछ नहीं किया गया। फिर से जाँचें।</string>
     <string name="team_failed">टीम की जानकारी नहीं पढ़ी जा सकी।</string>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d एजेंट</item>
         <item quantity="other">%1$d एजेंट</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d सत्र</item>
+        <item quantity="other">%1$d सत्र</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">जाँचने के लिए %1$d</item>

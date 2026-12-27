@@ -1024,7 +1024,7 @@
     <string name="blocks">بلوک‌ها</string>
     <string name="bonus_referral_code_label">کد دعوت پاداش</string>
     <string name="bot_agent_addresses">نشانی‌ها</string>
-    <string name="bot_agent_end">پایان دادن به عامل</string>
+    <string name="bot_agent_end">پایان دادن</string>
     <string name="bot_agent_end_body">این کار برگشت‌پذیر نیست. کار آن در این دستگاه متوقف می‌شود و از فهرست‌های شما حذف می‌شود. آنچه نوشته است می‌ماند. نشست در برنامه‌ای دیگر، مانند Claude Code، بدون آن ادامه می‌یابد.</string>
     <string name="bot_agent_end_done">به %1$s پایان داده شد.</string>
     <string name="bot_agent_end_failed">پایان دادن به %1$s انجام نشد. دوباره امتحان کنید.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s در این دستگاه کار نمی‌کند. در دستگاهی که در آن کار می‌کند به آن پایان دهید.</string>
     <string name="bot_agent_end_title">به %1$s پایان داده شود؟</string>
     <string name="bot_agent_end_unsure">پاسخی نرسید. شاید به %1$s پایان داده شده باشد.</string>
-    <string name="bot_agent_gone">این عامل دیگر در دسترس نیست</string>
+    <string name="bot_agent_gone">این دیگر در دسترس نیست</string>
     <string name="bot_agent_harness">محیط اجرا</string>
     <string name="bot_agent_host">میزبان</string>
     <string name="bot_agent_message">پیام به %1$s</string>
     <string name="bot_agent_model">مدل</string>
-    <string name="bot_agent_no_runs">هنوز اجرایی نیست</string>
+    <string name="bot_agent_no_runs">هنوز نشستی نیست</string>
     <string name="bot_agent_no_summaries">هیچ خلاصه‌ای در دسترس نیست</string>
     <string name="bot_agent_no_threads">هنوز گفتگویی نیست</string>
     <string name="bot_agent_program">برنامه</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">توقف فوری</string>
     <string name="bot_deadline_storage">فضای ذخیره‌سازی %1$s / %2$s</string>
     <string name="bot_deadline_tried">امتحان شد و کنار گذاشته شد</string>
+    <string name="bot_feed_title">نشست‌های فعال</string>
     <string name="bot_file_cant_edit">هنوز امکان ویرایش در اینجا نیست</string>
     <string name="bot_file_changed">%1$s تغییر کرد</string>
     <string name="bot_file_changed_by">%1$s توسط %2$s تغییر کرد</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">نسخهٔ شما</string>
     <string name="bot_harness_strength_explanation">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
     <string name="bot_harness_strong">محیط اجرای قوی</string>
+    <string name="bot_harness_title">محیط اجرا</string>
     <string name="bot_harness_weak">محیط اجرای ضعیف</string>
     <string name="bot_harnesses_create">ساخت هارنس راه‌دور</string>
     <string name="bot_harnesses_denied_feature">شبکه شما این را خاموش کرده است. مالک یا مدیر می‌تواند آن را تغییر دهد.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">بررسی کلید SSH</string>
     <string name="bot_harnesses_key_scope">برای اتصال خروجی به محیط‌های اجرای راه دور. ثبت کلید اجازهٔ دسترسی به دستگاه‌های دیگر را نمی‌دهد.</string>
     <string name="bot_harnesses_no_match">هارنس منطبقی نیست.</string>
+    <string name="bot_harnesses_no_sessions">بدون نشست</string>
     <string name="bot_harnesses_not_ready">آماده نیست</string>
     <string name="bot_harnesses_ready">آماده</string>
     <string name="bot_harnesses_search">جستجوی هارنس‌ها و عامل‌ها</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">هر برنامه‌ای که عامل‌های شما اجرا می‌کنند، با منشأ، زمان‌بندی، پیشرفت و هزینه‌اش.</string>
     <string name="bot_programs_title">برنامه‌ها</string>
     <string name="bot_question_answer_by">پاسخ تا %1$s</string>
-    <string name="bot_run_agents_active">عامل‌های فعال: %1$d</string>
-    <string name="bot_run_agents_waiting">عامل‌های فعال: %1$d. یکی منتظر شماست.</string>
+    <string name="bot_run_agents_active">نشست‌های فعال: %1$d</string>
+    <string name="bot_run_agents_waiting">نشست‌های فعال: %1$d. یکی منتظر شماست.</string>
     <string name="bot_run_another_model">مدل دیگر</string>
     <string name="bot_run_another_provider">ارائه‌دهندهٔ دیگر</string>
     <string name="bot_run_answer_failed">پاسخ شما ثبت نشد</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">گام‌ها</string>
     <string name="programs_profile_tools">از پروفایل عامل</string>
-    <string name="programs_prompt">از درخواست</string>
+    <string name="programs_prompt">از نشست</string>
     <string name="programs_propose">پیشنهاد تغییرات</string>
     <string name="programs_pull_request">به‌روزرسانی درخواست ادغام</string>
     <string name="programs_reach_unread">خوانده نشد که این زمان‌بندی اکنون از چه چیزهایی می‌تواند استفاده کند و چقدر می‌تواند خرج کند. آنچه دوباره وارد نکنید دیگر مجاز نیست.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">رکوردهای DNS نیستند. زمان حذف: %1$s.</string>
     <string name="team_domain_missing">رکوردهای DNS هنوز پیدا نشده‌اند</string>
     <string name="team_domain_records_unread">رکوردهای DNS آن خوانده نشد.</string>
-    <string name="team_domain_remove_effect">تیم دیگر از این دامنه استفاده نمی‌کند و سایت‌ها و ایمیل آن از کار می‌افتند.</string>
+    <string name="team_domain_remove_effect">سایت‌ها و ایمیل این دامنه از کار می‌افتند.</string>
     <string name="team_domains_verified_only">اینجا فقط دامنه‌های تأییدشده نشان داده می‌شوند.</string>
     <string name="team_error_changed">چیزی تغییر کرد و کاری انجام نشد. دوباره بررسی کنید.</string>
     <string name="team_failed">اطلاعات تیم خوانده نشد.</string>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d عامل</item>
         <item quantity="other">%1$d عامل</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d نشست</item>
+        <item quantity="other">%1$d نشست</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">%1$d مورد برای بررسی</item>

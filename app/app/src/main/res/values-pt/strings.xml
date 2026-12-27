@@ -1024,7 +1024,7 @@
     <string name="blocks">Blocos</string>
     <string name="bonus_referral_code_label">Código de referência bónus</string>
     <string name="bot_agent_addresses">Endereços</string>
-    <string name="bot_agent_end">Terminar agente</string>
+    <string name="bot_agent_end">Terminar</string>
     <string name="bot_agent_end_body">Isto não pode ser anulado. O trabalho dele neste dispositivo para e ele sai das suas listas. O que escreveu mantém-se. Uma sessão noutro programa, como o Claude Code, continua sem ele.</string>
     <string name="bot_agent_end_done">O agente %1$s terminou.</string>
     <string name="bot_agent_end_failed">Não foi possível terminar %1$s. Tente novamente.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s não trabalha neste dispositivo. Termine-o no dispositivo em que trabalha.</string>
     <string name="bot_agent_end_title">Terminar %1$s?</string>
     <string name="bot_agent_end_unsure">Não chegou resposta. %1$s pode ter terminado.</string>
-    <string name="bot_agent_gone">Este agente já não está disponível</string>
+    <string name="bot_agent_gone">Isto já não está disponível</string>
     <string name="bot_agent_harness">Ambiente de execução</string>
     <string name="bot_agent_host">Anfitrião</string>
     <string name="bot_agent_message">Escrever a %1$s</string>
     <string name="bot_agent_model">Modelo</string>
-    <string name="bot_agent_no_runs">Ainda sem execuções</string>
+    <string name="bot_agent_no_runs">Ainda sem sessões</string>
     <string name="bot_agent_no_summaries">Sem resumos disponíveis</string>
     <string name="bot_agent_no_threads">Ainda sem conversas</string>
     <string name="bot_agent_program">Programa</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Parar agora</string>
     <string name="bot_deadline_storage">Armazenamento %1$s / %2$s</string>
     <string name="bot_deadline_tried">Testado e descartado</string>
+    <string name="bot_feed_title">Sessões ativas</string>
     <string name="bot_file_cant_edit">Ainda não é possível editar aqui</string>
     <string name="bot_file_changed">Alterado %1$s</string>
     <string name="bot_file_changed_by">Alterado %1$s por %2$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">A sua versão</string>
     <string name="bot_harness_strength_explanation">Mais estrutura para modelos mais pequenos, menos para os mais potentes.</string>
     <string name="bot_harness_strong">Ambiente de execução forte</string>
+    <string name="bot_harness_title">Ambiente de execução</string>
     <string name="bot_harness_weak">Ambiente de execução fraco</string>
     <string name="bot_harnesses_create">Criar harness remoto</string>
     <string name="bot_harnesses_denied_feature">A sua rede tem isto desativado. Um proprietário ou administrador pode alterá-lo.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">Rever chave SSH</string>
     <string name="bot_harnesses_key_scope">Para ligações de saída a ambientes remotos. O registo não concede acesso a outros dispositivos.</string>
     <string name="bot_harnesses_no_match">Nenhum harness correspondente.</string>
+    <string name="bot_harnesses_no_sessions">Sem sessões</string>
     <string name="bot_harnesses_not_ready">Não está pronto</string>
     <string name="bot_harnesses_ready">Pronto</string>
     <string name="bot_harnesses_search">Procurar harnesses e agentes</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Cada programa que os seus agentes executam, com a origem, o agendamento, o progresso e o gasto.</string>
     <string name="bot_programs_title">Programas</string>
     <string name="bot_question_answer_by">Responda até: %1$s</string>
-    <string name="bot_run_agents_active">Agentes ativos: %1$d</string>
-    <string name="bot_run_agents_waiting">Agentes ativos: %1$d. Um está à sua espera.</string>
+    <string name="bot_run_agents_active">Sessões ativas: %1$d</string>
+    <string name="bot_run_agents_waiting">Sessões ativas: %1$d. Uma está à sua espera.</string>
     <string name="bot_run_another_model">Outro modelo</string>
     <string name="bot_run_another_provider">Outro fornecedor</string>
     <string name="bot_run_answer_failed">A sua resposta não foi registada</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Etapas</string>
     <string name="programs_profile_tools">Do seu perfil</string>
-    <string name="programs_prompt">De uma instrução</string>
+    <string name="programs_prompt">De uma sessão</string>
     <string name="programs_propose">Sugerir alterações</string>
     <string name="programs_pull_request">Atualizar o pedido de integração</string>
     <string name="programs_reach_unread">Não foi possível ler o que este agendamento pode usar e gastar agora. O que não indicar novamente deixará de ser permitido.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">Faltam registos DNS. Remoção: %1$s.</string>
     <string name="team_domain_missing">Registos DNS ainda não encontrados</string>
     <string name="team_domain_records_unread">Não foi possível ler os registos DNS.</string>
-    <string name="team_domain_remove_effect">A equipa deixa de usar este domínio, e os seus sites e correio deixam de funcionar.</string>
+    <string name="team_domain_remove_effect">Os sites e o correio deste domínio deixam de funcionar.</string>
     <string name="team_domains_verified_only">Aqui só aparecem domínios verificados.</string>
     <string name="team_error_changed">Algo mudou, por isso nada foi feito. Verifique novamente.</string>
     <string name="team_failed">Não foi possível ler a equipa.</string>
@@ -6751,8 +6754,8 @@
         <item quantity="other">%1$d mensagens</item>
     </plurals>
     <plurals name="bot_agents_active">
-        <item quantity="one">%1$d ativo</item>
-        <item quantity="other">%1$d ativos</item>
+        <item quantity="one">%1$d ativa</item>
+        <item quantity="other">%1$d ativas</item>
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d resposta</item>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agente</item>
         <item quantity="other">%1$d agentes</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d sessão</item>
+        <item quantity="other">%1$d sessões</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">%1$d por verificar</item>

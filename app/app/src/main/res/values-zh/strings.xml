@@ -1024,7 +1024,7 @@
     <string name="blocks">区块</string>
     <string name="bonus_referral_code_label">奖励推荐码</string>
     <string name="bot_agent_addresses">地址</string>
-    <string name="bot_agent_end">结束智能体</string>
+    <string name="bot_agent_end">结束</string>
     <string name="bot_agent_end_body">此操作无法撤销。它在此设备上的工作会停止，并会从你的列表中消失。它写下的内容会保留。其他程序（如 Claude Code）中的会话会在没有它的情况下继续。</string>
     <string name="bot_agent_end_done">%1$s 已结束。</string>
     <string name="bot_agent_end_failed">无法结束 %1$s。请重试。</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s 不在此设备上工作。请在它工作的设备上结束它。</string>
     <string name="bot_agent_end_title">要结束 %1$s 吗？</string>
     <string name="bot_agent_end_unsure">没有收到答复。%1$s 可能已结束。</string>
-    <string name="bot_agent_gone">此智能体已不可用</string>
+    <string name="bot_agent_gone">此内容已不可用</string>
     <string name="bot_agent_harness">运行环境</string>
     <string name="bot_agent_host">主机</string>
     <string name="bot_agent_message">给 %1$s 发消息</string>
     <string name="bot_agent_model">模型</string>
-    <string name="bot_agent_no_runs">暂无运行</string>
+    <string name="bot_agent_no_runs">暂无会话</string>
     <string name="bot_agent_no_summaries">没有可用的摘要</string>
     <string name="bot_agent_no_threads">暂无会话</string>
     <string name="bot_agent_program">程序</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">立即停止</string>
     <string name="bot_deadline_storage">存储空间 %1$s / %2$s</string>
     <string name="bot_deadline_tried">已尝试，未保留</string>
+    <string name="bot_feed_title">活跃的会话</string>
     <string name="bot_file_cant_edit">暂时无法在此编辑</string>
     <string name="bot_file_changed">%1$s更改</string>
     <string name="bot_file_changed_by">%2$s 更改于 %1$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">你的版本</string>
     <string name="bot_harness_strength_explanation">为较小的模型提供更多结构，为强大的模型提供更少结构。</string>
     <string name="bot_harness_strong">强运行框架</string>
+    <string name="bot_harness_title">运行环境</string>
     <string name="bot_harness_weak">弱运行框架</string>
     <string name="bot_harnesses_create">创建远程 harness</string>
     <string name="bot_harnesses_denied_feature">你的网络已关闭此功能。所有者或管理员可以更改。</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">检查 SSH 密钥</string>
     <string name="bot_harnesses_key_scope">用于向远程运行环境发起连接。注册不会授予对其他设备的访问权限。</string>
     <string name="bot_harnesses_no_match">没有匹配的 harness。</string>
+    <string name="bot_harnesses_no_sessions">没有会话</string>
     <string name="bot_harnesses_not_ready">未就绪</string>
     <string name="bot_harnesses_ready">就绪</string>
     <string name="bot_harnesses_search">搜索 harness 和智能体</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">你的智能体运行的每个程序，以及它的来源、日程、进度和花费。</string>
     <string name="bot_programs_title">程序</string>
     <string name="bot_question_answer_by">请在 %1$s 前回答</string>
-    <string name="bot_run_agents_active">活跃的智能体：%1$d</string>
-    <string name="bot_run_agents_waiting">活跃的智能体：%1$d。有一个在等你。</string>
+    <string name="bot_run_agents_active">活跃的会话：%1$d</string>
+    <string name="bot_run_agents_waiting">活跃的会话：%1$d。有一个在等你。</string>
     <string name="bot_run_another_model">其他模型</string>
     <string name="bot_run_another_provider">其他提供商</string>
     <string name="bot_run_answer_failed">你的回答未被采纳</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s。%2$s</string>
     <string name="programs_plan_steps">步骤</string>
     <string name="programs_profile_tools">来自智能体的配置</string>
-    <string name="programs_prompt">来自提示词</string>
+    <string name="programs_prompt">来自会话</string>
     <string name="programs_propose">提议更改</string>
     <string name="programs_pull_request">更新拉取请求</string>
     <string name="programs_reach_unread">无法读取此定时运行目前可以使用和花费的范围。你没有重新输入的内容将不再获得允许。</string>
@@ -5822,7 +5825,7 @@
     <string name="team_domain_failing">缺少 DNS 记录。移除时间：%1$s。</string>
     <string name="team_domain_missing">尚未找到 DNS 记录</string>
     <string name="team_domain_records_unread">无法读取其 DNS 记录。</string>
-    <string name="team_domain_remove_effect">团队将停止使用此域名，其网站和邮件也将停止工作。</string>
+    <string name="team_domain_remove_effect">此域名的网站和邮件将停止工作。</string>
     <string name="team_domains_verified_only">此处仅显示已验证的域名。</string>
     <string name="team_error_changed">内容已变化，因此未执行任何操作。请重新检查。</string>
     <string name="team_failed">无法读取团队信息。</string>
@@ -6767,6 +6770,9 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d 个智能体</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="other">%1$d 个会话</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="other">%1$d 项待查看</item>

@@ -1024,7 +1024,7 @@
     <string name="blocks">Bloky</string>
     <string name="bonus_referral_code_label">Bonusový doporučovací kód</string>
     <string name="bot_agent_addresses">Adresy</string>
-    <string name="bot_agent_end">Ukončit agenta</string>
+    <string name="bot_agent_end">Ukončit</string>
     <string name="bot_agent_end_body">Tuto akci nelze vrátit. Jeho práce na tomto zařízení se zastaví a zmizí z vašich seznamů. Co napsal, zůstane. Relace v jiném programu, například Claude Code, poběží dál bez něj.</string>
     <string name="bot_agent_end_done">Agent %1$s byl ukončen.</string>
     <string name="bot_agent_end_failed">Agenta %1$s se nepodařilo ukončit. Zkuste to znovu.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">Agent %1$s na tomto zařízení nepracuje. Ukončete ho na zařízení, na kterém pracuje.</string>
     <string name="bot_agent_end_title">Ukončit agenta %1$s?</string>
     <string name="bot_agent_end_unsure">Nepřišla žádná odpověď. Agent %1$s už možná byl ukončen.</string>
-    <string name="bot_agent_gone">Tento agent už není k dispozici</string>
+    <string name="bot_agent_gone">Toto už není k dispozici</string>
     <string name="bot_agent_harness">Běhové prostředí</string>
     <string name="bot_agent_host">Hostitel</string>
     <string name="bot_agent_message">Napsat agentovi %1$s</string>
     <string name="bot_agent_model">Model</string>
-    <string name="bot_agent_no_runs">Zatím žádné běhy</string>
+    <string name="bot_agent_no_runs">Zatím žádné relace</string>
     <string name="bot_agent_no_summaries">Žádné dostupné souhrny</string>
     <string name="bot_agent_no_threads">Zatím žádné konverzace</string>
     <string name="bot_agent_program">Program</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Zastavit nyní</string>
     <string name="bot_deadline_storage">Úložiště %1$s / %2$s</string>
     <string name="bot_deadline_tried">Vyzkoušeno, neponecháno</string>
+    <string name="bot_feed_title">Aktivní relace</string>
     <string name="bot_file_cant_edit">Zatím nelze upravit zde</string>
     <string name="bot_file_changed">Změněno %1$s</string>
     <string name="bot_file_changed_by">Změněno %1$s, autor: %2$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">Vaše verze</string>
     <string name="bot_harness_strength_explanation">Více struktury pro menší modely, méně pro ty silné.</string>
     <string name="bot_harness_strong">Silné běhové prostředí</string>
+    <string name="bot_harness_title">Běhové prostředí</string>
     <string name="bot_harness_weak">Slabé běhové prostředí</string>
     <string name="bot_harnesses_create">Vytvořit vzdálený harness</string>
     <string name="bot_harnesses_denied_feature">Vaše síť to má vypnuté. Změnit to může vlastník nebo správce.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">Zkontrolovat klíč SSH</string>
     <string name="bot_harnesses_key_scope">Pro odchozí připojení ke vzdáleným prostředím. Registrace neuděluje přístup k jiným zařízením.</string>
     <string name="bot_harnesses_no_match">Žádné odpovídající harnessy.</string>
+    <string name="bot_harnesses_no_sessions">Žádné relace</string>
     <string name="bot_harnesses_not_ready">Nepřipraveno</string>
     <string name="bot_harnesses_ready">Připraveno</string>
     <string name="bot_harnesses_search">Hledat harnessy a agenty</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Každý program, který vaši agenti spouštějí, s jeho původem, plánem, postupem a útratou.</string>
     <string name="bot_programs_title">Programy</string>
     <string name="bot_question_answer_by">Odpovězte do %1$s</string>
-    <string name="bot_run_agents_active">Aktivní agenti: %1$d</string>
-    <string name="bot_run_agents_waiting">Aktivní agenti: %1$d. Jeden čeká na vás.</string>
+    <string name="bot_run_agents_active">Aktivní relace: %1$d</string>
+    <string name="bot_run_agents_waiting">Aktivní relace: %1$d. Jedna čeká na vás.</string>
     <string name="bot_run_another_model">Jiný model</string>
     <string name="bot_run_another_provider">Jiný poskytovatel</string>
     <string name="bot_run_answer_failed">Vaše odpověď nebyla přijata</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Kroky</string>
     <string name="programs_profile_tools">Z jeho profilu</string>
-    <string name="programs_prompt">Ze zadání</string>
+    <string name="programs_prompt">Z relace</string>
     <string name="programs_propose">Navrhnout změny</string>
     <string name="programs_pull_request">Aktualizovat žádost o začlenění</string>
     <string name="programs_reach_unread">Nepodařilo se načíst, co smí tento plán teď používat a utrácet. Co znovu nezadáte, už nebude povoleno.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">Chybí záznamy DNS. Doména bude odebrána %1$s.</string>
     <string name="team_domain_missing">Záznamy DNS zatím nenalezeny</string>
     <string name="team_domain_records_unread">Její záznamy DNS se nepodařilo načíst.</string>
-    <string name="team_domain_remove_effect">Tým přestane tuto doménu používat a její weby a pošta přestanou fungovat.</string>
+    <string name="team_domain_remove_effect">Weby a pošta této domény přestanou fungovat.</string>
     <string name="team_domains_verified_only">Zobrazují se jen ověřené domény.</string>
     <string name="team_error_changed">Něco se změnilo, takže se nic nestalo. Zkontrolujte to znovu.</string>
     <string name="team_failed">Tým se nepodařilo načíst.</string>
@@ -6765,7 +6768,7 @@
     <plurals name="bot_agents_active">
         <item quantity="one">%1$d aktivní</item>
         <item quantity="few">%1$d aktivní</item>
-        <item quantity="many">%1$d aktivního</item>
+        <item quantity="many">%1$d aktivní</item>
         <item quantity="other">%1$d aktivních</item>
     </plurals>
     <plurals name="bot_agents_more_replies">
@@ -6785,6 +6788,12 @@
         <item quantity="few">%1$d agenti</item>
         <item quantity="many">%1$d agenta</item>
         <item quantity="other">%1$d agentů</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d relace</item>
+        <item quantity="few">%1$d relace</item>
+        <item quantity="many">%1$d relace</item>
+        <item quantity="other">%1$d relací</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">Ke kontrole: %1$d</item>

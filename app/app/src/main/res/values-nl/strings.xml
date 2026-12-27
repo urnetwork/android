@@ -1024,7 +1024,7 @@
     <string name="blocks">Blokken</string>
     <string name="bonus_referral_code_label">Bonus-verwijzingscode</string>
     <string name="bot_agent_addresses">Adressen</string>
-    <string name="bot_agent_end">Agent beëindigen</string>
+    <string name="bot_agent_end">Beëindigen</string>
     <string name="bot_agent_end_body">Dit kan niet ongedaan worden gemaakt. Het werk op dit apparaat stopt en de agent verdwijnt uit je lijsten. Wat hij heeft geschreven blijft. Een sessie in een ander programma, zoals Claude Code, gaat zonder hem door.</string>
     <string name="bot_agent_end_done">%1$s is beëindigd.</string>
     <string name="bot_agent_end_failed">%1$s kon niet worden beëindigd. Probeer het opnieuw.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s werkt niet op dit apparaat. Beëindig hem op het apparaat waarop hij werkt.</string>
     <string name="bot_agent_end_title">%1$s beëindigen?</string>
     <string name="bot_agent_end_unsure">Er kwam geen antwoord. %1$s is mogelijk beëindigd.</string>
-    <string name="bot_agent_gone">Deze agent is niet meer beschikbaar</string>
+    <string name="bot_agent_gone">Dit is niet meer beschikbaar</string>
     <string name="bot_agent_harness">Uitvoeringsomgeving</string>
     <string name="bot_agent_host">Host</string>
     <string name="bot_agent_message">Bericht aan %1$s</string>
     <string name="bot_agent_model">Model</string>
-    <string name="bot_agent_no_runs">Nog geen uitvoeringen</string>
+    <string name="bot_agent_no_runs">Nog geen sessies</string>
     <string name="bot_agent_no_summaries">Geen samenvattingen beschikbaar</string>
     <string name="bot_agent_no_threads">Nog geen gesprekken</string>
     <string name="bot_agent_program">Programma</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Nu stoppen</string>
     <string name="bot_deadline_storage">Opslag %1$s / %2$s</string>
     <string name="bot_deadline_tried">Geprobeerd, niet behouden</string>
+    <string name="bot_feed_title">Actieve sessies</string>
     <string name="bot_file_cant_edit">Hier nog niet te bewerken</string>
     <string name="bot_file_changed">%1$s gewijzigd</string>
     <string name="bot_file_changed_by">%1$s gewijzigd door %2$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">Van jou</string>
     <string name="bot_harness_strength_explanation">Meer structuur voor kleinere modellen, minder voor sterke.</string>
     <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
+    <string name="bot_harness_title">Uitvoeringsomgeving</string>
     <string name="bot_harness_weak">Zwakke uitvoeringsomgeving</string>
     <string name="bot_harnesses_create">Externe harness maken</string>
     <string name="bot_harnesses_denied_feature">Je netwerk heeft dit uitgeschakeld. Een eigenaar of beheerder kan dit wijzigen.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">SSH-sleutel controleren</string>
     <string name="bot_harnesses_key_scope">Voor uitgaande verbindingen met externe omgevingen. Registratie geeft geen toegang tot andere apparaten.</string>
     <string name="bot_harnesses_no_match">Geen overeenkomende harnesses.</string>
+    <string name="bot_harnesses_no_sessions">Geen sessies</string>
     <string name="bot_harnesses_not_ready">Niet gereed</string>
     <string name="bot_harnesses_ready">Gereed</string>
     <string name="bot_harnesses_search">Harnesses en agents zoeken</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Elk programma dat je agents uitvoeren, met waar het vandaan komt, de planning, de voortgang en de uitgaven.</string>
     <string name="bot_programs_title">Programma’s</string>
     <string name="bot_question_answer_by">Antwoord uiterlijk %1$s</string>
-    <string name="bot_run_agents_active">Actieve agents: %1$d</string>
-    <string name="bot_run_agents_waiting">Actieve agents: %1$d. Eén wacht op jou.</string>
+    <string name="bot_run_agents_active">Actieve sessies: %1$d</string>
+    <string name="bot_run_agents_waiting">Actieve sessies: %1$d. Eén wacht op jou.</string>
     <string name="bot_run_another_model">Een ander model</string>
     <string name="bot_run_another_provider">Een andere provider</string>
     <string name="bot_run_answer_failed">Je antwoord is niet verwerkt</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Stappen</string>
     <string name="programs_profile_tools">Uit zijn profiel</string>
-    <string name="programs_prompt">Uit een opdracht</string>
+    <string name="programs_prompt">Uit een sessie</string>
     <string name="programs_propose">Wijzigingen voorstellen</string>
     <string name="programs_pull_request">Pull request bijwerken</string>
     <string name="programs_reach_unread">Wat dit schema nu mag gebruiken en uitgeven kon niet worden gelezen. Wat je niet opnieuw invoert, is niet meer toegestaan.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">DNS-records ontbreken. Wordt verwijderd: %1$s.</string>
     <string name="team_domain_missing">DNS-records nog niet gevonden</string>
     <string name="team_domain_records_unread">De DNS-records konden niet worden gelezen.</string>
-    <string name="team_domain_remove_effect">Het team gebruikt dit domein niet meer; de sites en e-mail ervan werken niet meer.</string>
+    <string name="team_domain_remove_effect">De sites en e-mail van dit domein werken dan niet meer.</string>
     <string name="team_domains_verified_only">Hier staan alleen geverifieerde domeinen.</string>
     <string name="team_error_changed">Er is iets veranderd, dus er is niets gedaan. Controleer het opnieuw.</string>
     <string name="team_failed">Het team kon niet worden gelezen.</string>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
         <item quantity="other">%1$d agents</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d sessie</item>
+        <item quantity="other">%1$d sessies</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">%1$d te bekijken</item>

@@ -1024,7 +1024,7 @@
     <string name="blocks">Μπλοκ</string>
     <string name="bonus_referral_code_label">Μπόνους κωδικός παραπομπής</string>
     <string name="bot_agent_addresses">Διευθύνσεις</string>
-    <string name="bot_agent_end">Τερματισμός πράκτορα</string>
+    <string name="bot_agent_end">Τερματισμός</string>
     <string name="bot_agent_end_body">Αυτό δεν αναιρείται. Η εργασία του σε αυτήν τη συσκευή σταματά και αφαιρείται από τις λίστες σας. Ό,τι έγραψε παραμένει. Μια συνεδρία σε άλλο πρόγραμμα, όπως το Claude Code, συνεχίζει χωρίς αυτόν.</string>
     <string name="bot_agent_end_done">Ο πράκτορας %1$s τερματίστηκε.</string>
     <string name="bot_agent_end_failed">Δεν ήταν δυνατός ο τερματισμός του πράκτορα %1$s. Δοκιμάστε ξανά.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">Ο πράκτορας %1$s δεν εργάζεται σε αυτήν τη συσκευή. Τερματίστε τον στη συσκευή όπου εργάζεται.</string>
     <string name="bot_agent_end_title">Τερματισμός του πράκτορα %1$s;</string>
     <string name="bot_agent_end_unsure">Δεν ήρθε απάντηση. Ο πράκτορας %1$s μπορεί να έχει τερματιστεί.</string>
-    <string name="bot_agent_gone">Αυτός ο πράκτορας δεν είναι πλέον διαθέσιμος</string>
+    <string name="bot_agent_gone">Αυτό δεν είναι πλέον διαθέσιμο</string>
     <string name="bot_agent_harness">Περιβάλλον εκτέλεσης</string>
     <string name="bot_agent_host">Κεντρικός υπολογιστής</string>
     <string name="bot_agent_message">Μήνυμα σε %1$s</string>
     <string name="bot_agent_model">Μοντέλο</string>
-    <string name="bot_agent_no_runs">Καμία εκτέλεση ακόμη</string>
+    <string name="bot_agent_no_runs">Καμία συνεδρία ακόμη</string>
     <string name="bot_agent_no_summaries">Δεν υπάρχουν διαθέσιμες συνόψεις</string>
     <string name="bot_agent_no_threads">Καμία συζήτηση ακόμη</string>
     <string name="bot_agent_program">Πρόγραμμα</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Διακοπή τώρα</string>
     <string name="bot_deadline_storage">Αποθηκευτικός χώρος %1$s / %2$s</string>
     <string name="bot_deadline_tried">Δοκιμάστηκε, δεν κρατήθηκε</string>
+    <string name="bot_feed_title">Ενεργές συνεδρίες</string>
     <string name="bot_file_cant_edit">Δεν είναι ακόμη δυνατή η επεξεργασία εδώ</string>
     <string name="bot_file_changed">Άλλαξε %1$s</string>
     <string name="bot_file_changed_by">Άλλαξε %1$s από %2$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">Η έκδοσή σας</string>
     <string name="bot_harness_strength_explanation">Περισσότερη δομή για μικρότερα μοντέλα, λιγότερη για ισχυρά.</string>
     <string name="bot_harness_strong">Ισχυρό περιβάλλον εκτέλεσης</string>
+    <string name="bot_harness_title">Περιβάλλον εκτέλεσης</string>
     <string name="bot_harness_weak">Αδύναμο περιβάλλον εκτέλεσης</string>
     <string name="bot_harnesses_create">Δημιουργία απομακρυσμένου harness</string>
     <string name="bot_harnesses_denied_feature">Το δίκτυό σας το έχει απενεργοποιήσει. Μπορεί να το αλλάξει ένας ιδιοκτήτης ή διαχειριστής.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">Έλεγχος κλειδιού SSH</string>
     <string name="bot_harnesses_key_scope">Για εξερχόμενες συνδέσεις σε απομακρυσμένα περιβάλλοντα. Η καταχώριση δεν παραχωρεί πρόσβαση σε άλλες συσκευές.</string>
     <string name="bot_harnesses_no_match">Δεν βρέθηκαν harness.</string>
+    <string name="bot_harnesses_no_sessions">Καμία συνεδρία</string>
     <string name="bot_harnesses_not_ready">Δεν είναι έτοιμο</string>
     <string name="bot_harnesses_ready">Έτοιμο</string>
     <string name="bot_harnesses_search">Αναζήτηση harness και πρακτόρων</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Κάθε πρόγραμμα που εκτελούν οι πράκτορές σας, με την προέλευσή του, το χρονοδιάγραμμά του, την πρόοδό του και τα έξοδά του.</string>
     <string name="bot_programs_title">Προγράμματα</string>
     <string name="bot_question_answer_by">Απάντηση έως %1$s</string>
-    <string name="bot_run_agents_active">Ενεργοί πράκτορες: %1$d</string>
-    <string name="bot_run_agents_waiting">Ενεργοί πράκτορες: %1$d. Ένας σας περιμένει.</string>
+    <string name="bot_run_agents_active">Ενεργές συνεδρίες: %1$d</string>
+    <string name="bot_run_agents_waiting">Ενεργές συνεδρίες: %1$d. Μία σας περιμένει.</string>
     <string name="bot_run_another_model">Άλλο μοντέλο</string>
     <string name="bot_run_another_provider">Άλλος πάροχος</string>
     <string name="bot_run_answer_failed">Η απάντησή σας δεν καταχωρίστηκε</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Βήματα</string>
     <string name="programs_profile_tools">Από το προφίλ του</string>
-    <string name="programs_prompt">Από προτροπή</string>
+    <string name="programs_prompt">Από συνεδρία</string>
     <string name="programs_propose">Πρόταση αλλαγών</string>
     <string name="programs_pull_request">Ενημέρωση αιτήματος έλξης</string>
     <string name="programs_reach_unread">Δεν ήταν δυνατή η ανάγνωση όσων μπορεί να χρησιμοποιεί και να ξοδεύει τώρα αυτό το χρονοδιάγραμμα. Ό,τι δεν καταχωρίσετε ξανά δεν θα επιτρέπεται πλέον.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">Λείπουν εγγραφές DNS. Αφαιρείται: %1$s.</string>
     <string name="team_domain_missing">Οι εγγραφές DNS δεν βρέθηκαν ακόμη</string>
     <string name="team_domain_records_unread">Δεν ήταν δυνατή η ανάγνωση των εγγραφών DNS.</string>
-    <string name="team_domain_remove_effect">Η ομάδα παύει να χρησιμοποιεί αυτόν τον τομέα και οι ιστότοποι και η αλληλογραφία του σταματούν.</string>
+    <string name="team_domain_remove_effect">Οι ιστότοποι και η αλληλογραφία αυτού του τομέα σταματούν να λειτουργούν.</string>
     <string name="team_domains_verified_only">Εδώ εμφανίζονται μόνο επαληθευμένοι τομείς.</string>
     <string name="team_error_changed">Κάτι άλλαξε, γι’ αυτό δεν έγινε τίποτα. Ελέγξτε το ξανά.</string>
     <string name="team_failed">Δεν ήταν δυνατή η ανάγνωση της ομάδας.</string>
@@ -6751,8 +6754,8 @@
         <item quantity="other">%1$d μηνύματα</item>
     </plurals>
     <plurals name="bot_agents_active">
-        <item quantity="one">%1$d ενεργός</item>
-        <item quantity="other">%1$d ενεργοί</item>
+        <item quantity="one">%1$d ενεργή</item>
+        <item quantity="other">%1$d ενεργές</item>
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+%1$d ακόμη απάντηση</item>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d πράκτορας</item>
         <item quantity="other">%1$d πράκτορες</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d συνεδρία</item>
+        <item quantity="other">%1$d συνεδρίες</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">Για έλεγχο: %1$d</item>

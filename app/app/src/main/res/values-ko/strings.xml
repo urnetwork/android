@@ -1024,7 +1024,7 @@
     <string name="blocks">블록</string>
     <string name="bonus_referral_code_label">보너스 추천 코드</string>
     <string name="bot_agent_addresses">주소</string>
-    <string name="bot_agent_end">에이전트 종료</string>
+    <string name="bot_agent_end">종료</string>
     <string name="bot_agent_end_body">이 작업은 되돌릴 수 없습니다. 이 기기에서 하던 작업이 중지되고 목록에서 사라집니다. 작성한 내용은 남습니다. Claude Code 같은 다른 프로그램의 세션은 이 에이전트 없이 계속됩니다.</string>
     <string name="bot_agent_end_done">%1$s 에이전트가 종료되었습니다.</string>
     <string name="bot_agent_end_failed">%1$s 에이전트를 종료하지 못했습니다. 다시 시도하세요.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s 에이전트는 이 기기에서 작업하지 않습니다. 작업 중인 기기에서 종료하세요.</string>
     <string name="bot_agent_end_title">%1$s 에이전트를 종료할까요?</string>
     <string name="bot_agent_end_unsure">응답이 없습니다. %1$s 에이전트가 종료되었을 수 있습니다.</string>
-    <string name="bot_agent_gone">이 에이전트는 더 이상 사용할 수 없습니다</string>
+    <string name="bot_agent_gone">더 이상 사용할 수 없습니다</string>
     <string name="bot_agent_harness">실행 환경</string>
     <string name="bot_agent_host">호스트</string>
     <string name="bot_agent_message">%1$s에게 메시지</string>
     <string name="bot_agent_model">모델</string>
-    <string name="bot_agent_no_runs">아직 실행이 없습니다</string>
+    <string name="bot_agent_no_runs">아직 세션이 없습니다</string>
     <string name="bot_agent_no_summaries">사용할 수 있는 요약 없음</string>
     <string name="bot_agent_no_threads">아직 대화가 없습니다</string>
     <string name="bot_agent_program">프로그램</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">지금 중지</string>
     <string name="bot_deadline_storage">저장 공간 %1$s / %2$s</string>
     <string name="bot_deadline_tried">시도 후 폐기</string>
+    <string name="bot_feed_title">활성 세션</string>
     <string name="bot_file_cant_edit">아직 여기에서 편집할 수 없음</string>
     <string name="bot_file_changed">%1$s 변경됨</string>
     <string name="bot_file_changed_by">%1$s %2$s이(가) 변경함</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">내 버전</string>
     <string name="bot_harness_strength_explanation">작은 모델에는 더 많은 구조를, 강력한 모델에는 더 적은 구조를 적용합니다.</string>
     <string name="bot_harness_strong">강한 하네스</string>
+    <string name="bot_harness_title">실행 환경</string>
     <string name="bot_harness_weak">약한 하네스</string>
     <string name="bot_harnesses_create">원격 하네스 만들기</string>
     <string name="bot_harnesses_denied_feature">네트워크에서 이 기능을 껐습니다. 소유자 또는 관리자가 변경할 수 있습니다.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">SSH 키 검토</string>
     <string name="bot_harnesses_key_scope">원격 실행 환경으로의 발신 연결에 사용합니다. 등록해도 다른 기기에 대한 액세스 권한이 부여되지 않습니다.</string>
     <string name="bot_harnesses_no_match">일치하는 하네스가 없습니다.</string>
+    <string name="bot_harnesses_no_sessions">세션 없음</string>
     <string name="bot_harnesses_not_ready">준비되지 않음</string>
     <string name="bot_harnesses_ready">준비됨</string>
     <string name="bot_harnesses_search">하네스와 에이전트 검색</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">에이전트가 실행하는 모든 프로그램과 그 출처, 일정, 진행 상황, 지출.</string>
     <string name="bot_programs_title">프로그램</string>
     <string name="bot_question_answer_by">%1$s까지 답변</string>
-    <string name="bot_run_agents_active">활성 에이전트: %1$d</string>
-    <string name="bot_run_agents_waiting">활성 에이전트: %1$d. 하나가 응답을 기다리고 있습니다.</string>
+    <string name="bot_run_agents_active">활성 세션: %1$d</string>
+    <string name="bot_run_agents_waiting">활성 세션: %1$d. 하나가 응답을 기다리고 있습니다.</string>
     <string name="bot_run_another_model">다른 모델</string>
     <string name="bot_run_another_provider">다른 제공업체</string>
     <string name="bot_run_answer_failed">답변이 반영되지 않았습니다</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">단계</string>
     <string name="programs_profile_tools">에이전트 프로필에서 가져옴</string>
-    <string name="programs_prompt">프롬프트에서</string>
+    <string name="programs_prompt">세션에서</string>
     <string name="programs_propose">변경 제안</string>
     <string name="programs_pull_request">풀 리퀘스트 업데이트</string>
     <string name="programs_reach_unread">이 일정이 지금 사용하고 지출할 수 있는 범위를 읽을 수 없었습니다. 다시 입력하지 않은 항목은 더 이상 허용되지 않습니다.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">DNS 레코드가 없습니다. 삭제 예정: %1$s</string>
     <string name="team_domain_missing">DNS 레코드를 아직 찾지 못함</string>
     <string name="team_domain_records_unread">DNS 레코드를 읽을 수 없습니다.</string>
-    <string name="team_domain_remove_effect">팀에서 이 도메인을 더 이상 사용하지 않으며 사이트와 메일도 작동하지 않습니다.</string>
+    <string name="team_domain_remove_effect">이 도메인의 사이트와 메일이 작동하지 않게 됩니다.</string>
     <string name="team_domains_verified_only">확인된 도메인만 표시됩니다.</string>
     <string name="team_error_changed">내용이 바뀌어 아무 작업도 하지 않았습니다. 다시 확인하세요.</string>
     <string name="team_failed">팀을 읽을 수 없습니다.</string>
@@ -6755,6 +6758,9 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">에이전트 %1$d개</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="other">세션 %1$d개</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="other">확인할 항목 %1$d개</item>

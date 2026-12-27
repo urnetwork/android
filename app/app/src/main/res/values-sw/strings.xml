@@ -1024,7 +1024,7 @@
     <string name="blocks">Vitalu</string>
     <string name="bonus_referral_code_label">Nambari ya rufaa ya ziada</string>
     <string name="bot_agent_addresses">Anwani</string>
-    <string name="bot_agent_end">Maliza wakala</string>
+    <string name="bot_agent_end">Maliza</string>
     <string name="bot_agent_end_body">Hatua hii haiwezi kutenduliwa. Kazi yake kwenye kifaa hiki inasimama, na anaondoka kwenye orodha zako. Alichoandika kinabaki. Kipindi katika programu nyingine, kama Claude Code, kinaendelea bila yeye.</string>
     <string name="bot_agent_end_done">%1$s amemalizwa.</string>
     <string name="bot_agent_end_failed">%1$s hakuweza kumalizwa. Jaribu tena.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s hafanyi kazi kwenye kifaa hiki. Mmalize kwenye kifaa anachofanyia kazi.</string>
     <string name="bot_agent_end_title">Ungependa kumaliza %1$s?</string>
     <string name="bot_agent_end_unsure">Hakuna jibu lililokuja. Huenda %1$s amemalizwa.</string>
-    <string name="bot_agent_gone">Wakala huyu hapatikani tena</string>
+    <string name="bot_agent_gone">Hii haipatikani tena</string>
     <string name="bot_agent_harness">Mazingira ya utekelezaji</string>
     <string name="bot_agent_host">Mwenyeji</string>
     <string name="bot_agent_message">Mtumie %1$s ujumbe</string>
     <string name="bot_agent_model">Muundo</string>
-    <string name="bot_agent_no_runs">Bado hakuna mizunguko ya utekelezaji</string>
+    <string name="bot_agent_no_runs">Bado hakuna vipindi</string>
     <string name="bot_agent_no_summaries">Hakuna mihtasari inayopatikana</string>
     <string name="bot_agent_no_threads">Bado hakuna mazungumzo</string>
     <string name="bot_agent_program">Programu</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Simamisha sasa</string>
     <string name="bot_deadline_storage">Hifadhi %1$s / %2$s</string>
     <string name="bot_deadline_tried">Imejaribiwa, haikuhifadhiwa</string>
+    <string name="bot_feed_title">Vipindi vilivyo hai</string>
     <string name="bot_file_cant_edit">Bado haiwezi kuhaririwa hapa</string>
     <string name="bot_file_changed">Ilibadilishwa %1$s</string>
     <string name="bot_file_changed_by">Ilibadilishwa %1$s na %2$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">Toleo lako</string>
     <string name="bot_harness_strength_explanation">Muundo zaidi kwa miundo midogo, na kidogo kwa yenye nguvu.</string>
     <string name="bot_harness_strong">Mazingira thabiti ya utekelezaji</string>
+    <string name="bot_harness_title">Mazingira ya utekelezaji</string>
     <string name="bot_harness_weak">Mazingira dhaifu ya utekelezaji</string>
     <string name="bot_harnesses_create">Unda harness ya mbali</string>
     <string name="bot_harnesses_denied_feature">Mtandao wako umezima hii. Mmiliki au msimamizi anaweza kubadilisha.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">Kagua ufunguo wa SSH</string>
     <string name="bot_harnesses_key_scope">Kwa miunganisho ya kutoka kwenda kwenye mazingira ya mbali. Usajili hautoi ruhusa ya kufikia vifaa vingine.</string>
     <string name="bot_harnesses_no_match">Hakuna harness zinazolingana.</string>
+    <string name="bot_harnesses_no_sessions">Hakuna vipindi</string>
     <string name="bot_harnesses_not_ready">Haiko tayari</string>
     <string name="bot_harnesses_ready">Tayari</string>
     <string name="bot_harnesses_search">Tafuta harness na mawakala</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Kila programu ambayo mawakala wako wanaendesha, pamoja na chanzo chake, ratiba yake, maendeleo yake na matumizi yake.</string>
     <string name="bot_programs_title">Programu</string>
     <string name="bot_question_answer_by">Jibu kabla ya %1$s</string>
-    <string name="bot_run_agents_active">Mawakala walio hai: %1$d</string>
-    <string name="bot_run_agents_waiting">Mawakala walio hai: %1$d. Mmoja anakusubiri.</string>
+    <string name="bot_run_agents_active">Vipindi vilivyo hai: %1$d</string>
+    <string name="bot_run_agents_waiting">Vipindi vilivyo hai: %1$d. Kimoja kinakusubiri.</string>
     <string name="bot_run_another_model">Modeli nyingine</string>
     <string name="bot_run_another_provider">Mtoa huduma mwingine</string>
     <string name="bot_run_answer_failed">Jibu lako halikupokelewa</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Hatua</string>
     <string name="programs_profile_tools">Kutoka kwenye wasifu wa wakala</string>
-    <string name="programs_prompt">Kutoka kwenye agizo</string>
+    <string name="programs_prompt">Kutoka kwenye kipindi</string>
     <string name="programs_propose">Pendekeza mabadiliko</string>
     <string name="programs_pull_request">Sasisha ombi la kuvuta</string>
     <string name="programs_reach_unread">Haikuwezekana kusoma ratiba hii inaruhusiwa kutumia nini na kulipia kiasi gani kwa sasa. Usichoweka tena hakitaruhusiwa tena.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">Rekodi za DNS hazipo. Kitaondolewa: %1$s.</string>
     <string name="team_domain_missing">Rekodi za DNS bado hazijapatikana</string>
     <string name="team_domain_records_unread">Rekodi zake za DNS hazikuweza kusomwa.</string>
-    <string name="team_domain_remove_effect">Timu itaacha kutumia kikoa hiki, na tovuti na barua pepe zake zitaacha kufanya kazi.</string>
+    <string name="team_domain_remove_effect">Tovuti na barua pepe za kikoa hiki zitaacha kufanya kazi.</string>
     <string name="team_domains_verified_only">Hapa vinaonyeshwa vikoa vilivyothibitishwa tu.</string>
     <string name="team_error_changed">Kuna kitu kilibadilika, kwa hiyo hakuna kilichofanyika. Kagua tena.</string>
     <string name="team_failed">Timu haikuweza kusomwa.</string>
@@ -6751,8 +6754,8 @@
         <item quantity="other">jumbe %1$d</item>
     </plurals>
     <plurals name="bot_agents_active">
-        <item quantity="one">%1$d aliye hai</item>
-        <item quantity="other">%1$d walio hai</item>
+        <item quantity="one">%1$d kilicho hai</item>
+        <item quantity="other">%1$d vilivyo hai</item>
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="one">+jibu %1$d zaidi</item>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">wakala %1$d</item>
         <item quantity="other">mawakala %1$d</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">kipindi %1$d</item>
+        <item quantity="other">vipindi %1$d</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">%1$d za kukagua</item>

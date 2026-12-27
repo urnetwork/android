@@ -1024,7 +1024,7 @@
     <string name="blocks">الكتل</string>
     <string name="bonus_referral_code_label">رمز إحالة إضافي</string>
     <string name="bot_agent_addresses">العناوين</string>
-    <string name="bot_agent_end">إنهاء الوكيل</string>
+    <string name="bot_agent_end">إنهاء</string>
     <string name="bot_agent_end_body">لا يمكن التراجع عن ذلك. يتوقف عمله على هذا الجهاز ويُزال من قوائمك. يبقى ما كتبه. أما الجلسة في برنامج آخر، مثل Claude Code، فتستمر من دونه.</string>
     <string name="bot_agent_end_done">انتهى عمل الوكيل %1$s.</string>
     <string name="bot_agent_end_failed">تعذّر إنهاء %1$s. حاول مرة أخرى.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">لا يعمل %1$s على هذا الجهاز. أنهِه على الجهاز الذي يعمل عليه.</string>
     <string name="bot_agent_end_title">هل تريد إنهاء %1$s؟</string>
     <string name="bot_agent_end_unsure">لم يصل أي رد. ربما انتهى عمل الوكيل %1$s.</string>
-    <string name="bot_agent_gone">لم يعد هذا الوكيل متاحًا</string>
+    <string name="bot_agent_gone">لم يعد هذا متاحًا</string>
     <string name="bot_agent_harness">بيئة التشغيل</string>
     <string name="bot_agent_host">المضيف</string>
     <string name="bot_agent_message">راسل %1$s</string>
     <string name="bot_agent_model">النموذج</string>
-    <string name="bot_agent_no_runs">لا عمليات تشغيل بعد</string>
+    <string name="bot_agent_no_runs">لا جلسات بعد</string>
     <string name="bot_agent_no_summaries">لا تتوفر ملخصات</string>
     <string name="bot_agent_no_threads">لا محادثات بعد</string>
     <string name="bot_agent_program">البرنامج</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">إيقاف الآن</string>
     <string name="bot_deadline_storage">التخزين %1$s / %2$s</string>
     <string name="bot_deadline_tried">جُرّب ولم يُعتمد</string>
+    <string name="bot_feed_title">الجلسات النشطة</string>
     <string name="bot_file_cant_edit">لا يمكن تعديله هنا بعد</string>
     <string name="bot_file_changed">تغيّر %1$s</string>
     <string name="bot_file_changed_by">تغيّر %1$s بواسطة %2$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">نسختك</string>
     <string name="bot_harness_strength_explanation">تنظيم أكثر للنماذج الصغيرة وأقل للنماذج القوية.</string>
     <string name="bot_harness_strong">بيئة تشغيل قوية</string>
+    <string name="bot_harness_title">بيئة التشغيل</string>
     <string name="bot_harness_weak">بيئة تشغيل خفيفة</string>
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
     <string name="bot_harnesses_denied_feature">أوقفت شبكتك هذه الميزة. يمكن للمالك أو المشرف تغيير ذلك.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">مراجعة مفتاح SSH</string>
     <string name="bot_harnesses_key_scope">للاتصال من هذا الجهاز ببيئات تشغيل بعيدة. لا يمنح التسجيل صلاحية الوصول إلى أجهزة أخرى.</string>
     <string name="bot_harnesses_no_match">لا توجد أدوات تشغيل مطابقة.</string>
+    <string name="bot_harnesses_no_sessions">لا توجد جلسات</string>
     <string name="bot_harnesses_not_ready">غير جاهز</string>
     <string name="bot_harnesses_ready">جاهز</string>
     <string name="bot_harnesses_search">البحث في أدوات التشغيل والوكلاء</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">كل برنامج يشغّله وكلاؤك، مع مصدره وجدوله وتقدّمه وإنفاقه.</string>
     <string name="bot_programs_title">البرامج</string>
     <string name="bot_question_answer_by">أجب قبل %1$s</string>
-    <string name="bot_run_agents_active">الوكلاء النشطون: %1$d</string>
-    <string name="bot_run_agents_waiting">الوكلاء النشطون: %1$d. أحدهم ينتظرك.</string>
+    <string name="bot_run_agents_active">الجلسات النشطة: %1$d</string>
+    <string name="bot_run_agents_waiting">الجلسات النشطة: %1$d. إحداها تنتظرك.</string>
     <string name="bot_run_another_model">نموذج آخر</string>
     <string name="bot_run_another_provider">مزوّد آخر</string>
     <string name="bot_run_answer_failed">لم تُعتمد إجابتك</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">الخطوات</string>
     <string name="programs_profile_tools">من ملف تعريف الوكيل</string>
-    <string name="programs_prompt">من طلب</string>
+    <string name="programs_prompt">من جلسة</string>
     <string name="programs_propose">اقتراح تغييرات</string>
     <string name="programs_pull_request">تحديث طلب السحب</string>
     <string name="programs_reach_unread">تعذّرت قراءة ما يمكن لهذا الجدول استخدامه وإنفاقه حاليًا. ما لا تُدخله مجددًا لن يبقى مسموحًا به.</string>
@@ -5822,7 +5825,7 @@
     <string name="team_domain_failing">سجلات DNS مفقودة. يُزال النطاق %1$s.</string>
     <string name="team_domain_missing">لم يُعثر على سجلات DNS بعد</string>
     <string name="team_domain_records_unread">تعذّرت قراءة سجلات DNS الخاصة به.</string>
-    <string name="team_domain_remove_effect">يتوقف الفريق عن استخدام هذا النطاق، وتتوقف مواقعه وبريده عن العمل.</string>
+    <string name="team_domain_remove_effect">ستتوقف مواقع هذا النطاق وبريده عن العمل.</string>
     <string name="team_domains_verified_only">تظهر هنا النطاقات التي تم التحقق منها فقط.</string>
     <string name="team_error_changed">تغيّر شيء ما، لذلك لم يُنفَّذ أي إجراء. تحقّق منه مجددًا.</string>
     <string name="team_failed">تعذّرت قراءة بيانات الفريق.</string>
@@ -6787,12 +6790,12 @@
         <item quantity="other">%1$d رسالة</item>
     </plurals>
     <plurals name="bot_agents_active">
-        <item quantity="zero">لا وكلاء نشطون</item>
-        <item quantity="one">وكيل واحد نشط</item>
-        <item quantity="two">وكيلان نشطان</item>
-        <item quantity="few">%1$d وكلاء نشطون</item>
-        <item quantity="many">%1$d وكيلًا نشطًا</item>
-        <item quantity="other">%1$d وكيل نشط</item>
+        <item quantity="zero">لا جلسات نشطة</item>
+        <item quantity="one">جلسة واحدة نشطة</item>
+        <item quantity="two">جلستان نشطتان</item>
+        <item quantity="few">%1$d جلسات نشطة</item>
+        <item quantity="many">%1$d جلسة نشطة</item>
+        <item quantity="other">%1$d جلسة نشطة</item>
     </plurals>
     <plurals name="bot_agents_more_replies">
         <item quantity="zero">+%1$d رد آخر</item>
@@ -6817,6 +6820,14 @@
         <item quantity="few">%1$d وكلاء</item>
         <item quantity="many">%1$d وكيلًا</item>
         <item quantity="other">%1$d وكيل</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="zero">لا جلسات</item>
+        <item quantity="one">جلسة واحدة</item>
+        <item quantity="two">جلستان</item>
+        <item quantity="few">%1$d جلسات</item>
+        <item quantity="many">%1$d جلسة</item>
+        <item quantity="other">%1$d جلسة</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="zero">للمراجعة: %1$d</item>
