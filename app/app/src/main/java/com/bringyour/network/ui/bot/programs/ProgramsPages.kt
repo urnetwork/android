@@ -371,6 +371,7 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
             override fun discardProposal(proposalVersion: Long) { controller?.discardProposal(proposalVersion) }
             override fun citation(proposalVersion: Long, key: String, included: Boolean) { controller?.setCitation(proposalVersion, key, included) }
             override fun history(on: Boolean) { controller?.setHistory(on) }
+            override fun description(text: String) { controller?.setDescription(text) }
             override fun audience(id: String) { controller?.setAudience(id) }
             override fun binary(reviewVersion: Long, key: String, included: Boolean) { controller?.setBinary(reviewVersion, key, included) }
             override fun review() { controller?.review() }

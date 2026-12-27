@@ -34,6 +34,10 @@ internal data class ArchiveUi(
     // where the review names someone that this version has no word for
     val audienceId: String = "",
     val audienceIds: List<String> = emptyList(),
+    // of an import that is shared: what the person says it does, by how many characters that is too long, and whether it is asked
+    val takesDescription: Boolean = false,
+    val description: String = "",
+    val descriptionOverCount: Long = 0,
     // the review of what leaves, and what does
     val review: ReviewUi = ReviewUi(),
     val contents: ArchiveContents? = null,
@@ -179,6 +183,9 @@ internal fun archiveController(controller: SidecarProgramArchiveViewController) 
             history = snapshot.history,
             audienceId = snapshot.audience,
             audienceIds = snapshot.audiences.strings(),
+            takesDescription = snapshot.takesDescription,
+            description = snapshot.description,
+            descriptionOverCount = snapshot.descriptionOverCount,
             review = snapshot.review.toUi(),
             contents = snapshot.contents?.toUi(),
             writtenByteCount = snapshot.writtenByteCount,

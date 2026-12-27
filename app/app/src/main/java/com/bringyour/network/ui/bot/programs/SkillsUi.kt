@@ -89,6 +89,8 @@ internal data class SkillValues(
     val onCount: Int,
     val offCount: Int,
     val idleStopMinutes: Int,
+    // the most that its setup may take
+    val setupMinutes: Int,
     val budgetMonthNanoUsd: Long,
     val licences: List<SkillLicence>,
     val featured: Boolean,
@@ -406,6 +408,7 @@ private fun SidecarSkillValues.toUi() = SkillValues(
     onCount = onCount.toInt(),
     offCount = offCount.toInt(),
     idleStopMinutes = idleStopMinutes.toInt(),
+    setupMinutes = setupMinutes.toInt(),
     budgetMonthNanoUsd = budgetMonthNanoUsd,
     licences = licences.licences(),
     featured = isFeatured,
