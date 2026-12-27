@@ -21,6 +21,7 @@ import com.bringyour.sdk.SidecarTeamRulesChange
 import com.bringyour.sdk.SidecarTeamRulesDraftState
 import com.bringyour.sdk.SidecarTeamRulesEffectList
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamRulesWarningList
 
 // What a person changes in the Team's policy (the sdk's sidecar_team_rules_draft.go,
 // _editor.go, _change.go and sidecar_team_group_view_controller.go) as the pages draw it.
@@ -62,6 +63,10 @@ private fun teamRecords(records: SidecarTeamLeftOutList) = sdkValues(records.len
 
 private fun teamRuleProblem(problem: SidecarTeamRuleProblem) = TeamRuleProblem(problem.reasonId, problem.fieldId, problem.value, problem.rowKey)
 
+internal fun teamWarnings(warnings: SidecarTeamRulesWarningList) = sdkValues(warnings.len(), warnings::get) {
+    TeamWarning(it.warningId, teamSubjects(it.subjects), it.subjectCount, teamParts(it.parts))
+}
+
 internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi(
     id = change.id,
     changeId = change.changeId,
@@ -76,9 +81,7 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
     gains = teamEffects(change.gains),
     loses = teamEffects(change.loses),
     moreEffectCount = change.moreEffectCount,
-    warnings = sdkValues(change.warnings.len(), change.warnings::get) {
-        TeamWarning(it.warningId, teamSubjects(it.subjects), it.subjectCount, teamParts(it.parts))
-    },
+    warnings = teamWarnings(change.warnings),
     needsUnderstood = change.needsUnderstood,
     understood = change.understood,
     canConfirm = change.canConfirm,

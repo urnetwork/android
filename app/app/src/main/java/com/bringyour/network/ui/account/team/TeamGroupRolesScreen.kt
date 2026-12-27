@@ -57,6 +57,7 @@ internal interface TeamGroupRolesActions {
     fun chooseAll() = Unit
     fun openGive() = Unit
     fun openTake(key: String) = Unit
+    fun understood(id: Long, on: Boolean) = Unit
     fun confirmChange(id: Long) = Unit
     fun closeChange(id: Long) = Unit
 }
@@ -102,6 +103,10 @@ internal fun TeamGroupRolesPage(viewModel: TeamViewModel, place: TeamPlace, onBa
 
             override fun openTake(key: String) {
                 page.controller?.openTake(key)
+            }
+
+            override fun understood(id: Long, on: Boolean) {
+                page.controller?.setChangeUnderstood(id, on)
             }
 
             override fun confirmChange(id: Long) {
@@ -323,7 +328,7 @@ internal fun TeamProviderGroupFrame(ui: TeamGroupRolesUi?, host: SidecarHostStat
 internal fun TeamGroupRolesChangeSheet(change: TeamGroupRolesChangeUi, actions: TeamGroupRolesActions) {
     // nobody agrees to what this app has no words for
     val title = teamGroupRolesTitle(change) ?: return
-    if (change.done && !change.waits) {
+    if (change.done && !change.waits && !change.pending) {
         // the page under it says so
         LaunchedEffect(change.id) { actions.closeChange(change.id) }
         return
@@ -334,7 +339,7 @@ internal fun TeamGroupRolesChangeSheet(change: TeamGroupRolesChangeUi, actions: 
         onDismiss = { actions.closeChange(change.id) },
         foot = { TeamGroupRolesChangeFoot(change, read = asked?.read == true, actions) },
         asked = asked,
-        content = { TeamGroupRolesChangeContent(change) },
+        content = { TeamGroupRolesChangeContent(change, actions) },
     )
 }
 
@@ -370,7 +375,7 @@ internal fun TeamGroupRolesChangeFoot(change: TeamGroupRolesChangeUi, read: Bool
                         else -> stringResource(R.string.save)
                     },
                     danger = change.actId == Sdk.SidecarTeamGroupTake,
-                    enabled = change.canSend && !change.sending && read,
+                    enabled = change.canSend && !change.sending && read && teamWarningsSayable(change.warnings),
                     onClick = { actions.confirmChange(change.id) },
                 ),
                 KitWeight.Primary,
@@ -383,13 +388,14 @@ internal fun TeamGroupRolesChangeFoot(change: TeamGroupRolesChangeUi, read: Bool
 
 /** What the person agrees to, each line only where it holds, or what came of it. */
 @Composable
-internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi) {
+internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi, actions: TeamGroupRolesActions) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
         if (change.done) {
-            KitMessage(stringResource(R.string.team_groups_waits))
+            if (change.pending) KitMessage(stringResource(R.string.team_sign_pending))
+            if (change.waits) KitMessage(stringResource(R.string.team_groups_waits))
             return@Column
         }
-        change.error?.let { KitMessage(teamGroupRolesError(it)) }
+        change.error?.let { KitMessage(teamGroupRolesError(it, change.presenceId)) }
         when (change.actId) {
             Sdk.SidecarTeamGroupFollow -> {
                 KitNote(stringResource(R.string.team_groups_follow_effect))
@@ -407,11 +413,19 @@ internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi) {
                 if (change.actId == Sdk.SidecarTeamGroupTake) KitNote(stringResource(R.string.team_groups_take_effect))
             }
         }
+        if (change.warnings.isNotEmpty()) {
+            KitGroup {
+                TeamWarningRows(change.warnings, change.needsUnderstood, change.understood, enabled = !change.sending) { actions.understood(change.id, it) }
+            }
+        }
         if (1 < change.neededCount) KitNote(pluralStringResource(R.plurals.team_groups_signatures, change.neededCount.toInt(), change.neededCount.toInt()))
     }
 }
 
 /** Why it wasn't done: what the server says, else the words that every signature of an admin has. */
 @Composable
-private fun teamGroupRolesError(error: TeamRefusal): String =
-    if (error.message.isEmpty()) teamSignRefusal(error.id, presenceId = "") else teamRefusalText(error)
+private fun teamGroupRolesError(error: TeamRefusal, presenceId: String): String = when {
+    error.id == Sdk.SidecarTeamGroupErrorPolicy -> stringResource(R.string.team_groups_error_policy)
+    error.message.isEmpty() -> teamSignRefusal(error.id, presenceId)
+    else -> teamRefusalText(error)
+}

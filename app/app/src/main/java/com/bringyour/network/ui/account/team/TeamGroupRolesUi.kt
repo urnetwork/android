@@ -103,8 +103,16 @@ internal data class TeamGroupRolesChangeUi(
     val neededCount: Long = 0,
     // it is signed here, and others have to sign it too
     val waits: Boolean = false,
+    // done: signed on this device, and whether it arrived isn't known
+    val pending: Boolean = false,
+    // what to think of twice, as the rules' review has it, and the person's yes to it
+    val warnings: List<TeamWarning> = emptyList(),
+    val needsUnderstood: Boolean = false,
+    val understood: Boolean = false,
     val canSend: Boolean = false,
     val error: TeamRefusal? = null,
+    // of a refusal for want of the device's unlock: an Sdk.SidecarPresenceKey*
+    val presenceId: String = "",
 ) {
     val sending: Boolean get() = stateId == Sdk.SidecarTeamStepSending
     val done: Boolean get() = stateId == Sdk.SidecarTeamStepDone
@@ -113,7 +121,7 @@ internal data class TeamGroupRolesChangeUi(
     val asks: Boolean get() = !done && (stateId != Sdk.SidecarTeamStepFailed || canSend)
 
     /** All that the person agrees to, which is asked anew once it is something else. */
-    val request: String get() = copy(stateId = "", canSend = false, error = null).toString()
+    val request: String get() = copy(stateId = "", understood = false, canSend = false, error = null, presenceId = "").toString()
 }
 
 internal fun teamGroupRolesController(controller: SidecarTeamGroupRolesViewController) =
@@ -179,8 +187,13 @@ private fun teamGroupRolesChange(change: SidecarTeamGroupRolesChange) = TeamGrou
     people = change.people?.let(::teamGroupRolePeople).orEmpty(),
     neededCount = change.neededCount,
     waits = change.waits,
+    pending = change.pending,
+    warnings = change.warnings?.let(::teamWarnings).orEmpty(),
+    needsUnderstood = change.needsUnderstood,
+    understood = change.understood,
     canSend = change.canSend,
     error = teamRefusal(change.errorId, change.errorMessage),
+    presenceId = change.presenceId,
 )
 
 /** What a person's group and role stand in the way of; null for a reason that is every Team page's. */

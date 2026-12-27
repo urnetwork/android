@@ -30,7 +30,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** A member's enclave that waits for an admin's signature, and that nobody signs a change that this app has no words for. */
+/** A member's enclave and a role's group that wait for an admin's signature, and that nobody signs a change that this app has no words for. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h1600dp")
 class TeamEnclaveChangeFixtureTest {
@@ -90,9 +90,27 @@ class TeamEnclaveChangeFixtureTest {
     }
 
     @Test
+    fun aRoleAndTheGroupThatItFollowsAreSaidBeforeTheSignature() {
+        change = TeamWaitingChange(
+            "c1", Sdk.SidecarTeamChangeRoleFollow, roleId = Sdk.SidecarTeamRoleAdmin, follows = true, followGroup = "Engineering",
+            neededCount = 2, endsMillis = 1_798_000_000_000,
+        )
+        page()
+        compose.onNodeWithText(words(R.string.team_change_role_follow)).assertExists()
+        val admin = words(R.string.team_people_role_admin)
+        compose.onNodeWithText(application.getString(R.string.team_change_role_follow_to, admin, "Engineering")).assertExists()
+        sign().assertCountEquals(1)
+        // one of the Team's own roles, which follows none any more
+        compose.runOnIdle { change = change.copy(roleId = "", roleName = "Support", follows = false, followGroup = "") }
+        compose.waitForIdle()
+        compose.onNodeWithText(application.getString(R.string.team_change_role_follow_none, "Support")).assertExists()
+    }
+
+    @Test
     fun whatThisAppCannotSayIsNobodysToSign() {
         page()
-        for (unsaid in listOf(waits.copy(changeId = "later"), waits.copy(enclaveKeySha256 = ""), waits.copy(enclaveEndsMillis = 0), waits.copy(subject = null))) {
+        // an enclave without its key, its end or its owner is one that the sdk says isn't shown whole
+        for (unsaid in listOf(waits.copy(changeId = "later"), waits.copy(enclaveKeySha256 = "", reasonId = Sdk.SidecarTeamChangeNotShown))) {
             compose.runOnIdle { change = unsaid }
             compose.waitForIdle()
             sign().assertCountEquals(0)

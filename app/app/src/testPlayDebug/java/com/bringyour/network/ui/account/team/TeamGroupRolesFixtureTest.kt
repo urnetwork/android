@@ -97,6 +97,10 @@ class TeamGroupRolesFixtureTest {
             asked += "take $key"
         }
 
+        override fun understood(id: Long, on: Boolean) {
+            asked += "understood $id $on"
+        }
+
         override fun confirmChange(id: Long) {
             asked += "yes $id"
         }
@@ -307,6 +311,30 @@ class TeamGroupRolesFixtureTest {
         show(change.copy(waits = false))
         text(R.string.team_groups_waits).assertDoesNotExist()
         assertEquals(listOf("close 7"), asked)
+    }
+
+    @Test
+    fun aWarningIsSaidAndTakesItsOwnYes() {
+        ask(follow.copy(warnings = listOf(TeamWarning("you_lose")), needsUnderstood = true, canSend = false))
+        text(R.string.team_rules_warn_you).assertExists()
+        button(R.string.save).assertIsNotEnabled()
+        text(R.string.bot_run_understand).performClick()
+        assertEquals(listOf("understood 7 true"), asked)
+        show(change.copy(understood = true, canSend = true))
+        button(R.string.save).assertIsEnabled()
+        // nobody agrees to a warning that this app has no words for
+        show(change.copy(warnings = listOf(TeamWarning("made_up"))))
+        button(R.string.save).assertIsNotEnabled()
+    }
+
+    @Test
+    fun whatStoppedAChangeOrMayNotHaveArrivedIsSaid() {
+        ask(follow.copy(stateId = Sdk.SidecarTeamStepFailed, error = TeamRefusal(Sdk.SidecarTeamGroupErrorPolicy, "")))
+        text(R.string.team_groups_error_policy).assertExists()
+        show(follow.copy(stateId = Sdk.SidecarTeamStepDone, pending = true))
+        text(R.string.team_sign_pending).assertExists()
+        text(R.string.team_groups_waits).assertDoesNotExist()
+        assertEquals("what isn't known to have arrived stays until it is read", emptyList<String>(), asked)
     }
 
     @Test

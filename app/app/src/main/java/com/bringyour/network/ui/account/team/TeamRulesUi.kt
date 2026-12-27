@@ -208,6 +208,9 @@ internal data class TeamWaitingChange(
     val rightsBefore: List<String> = emptyList(),
     val rightsAfter: List<String> = emptyList(),
     val rights: List<TeamRightsMove> = emptyList(),
+    // of a role that follows a group at the provider from then on, or stops following one: the role is roleName or roleId
+    val follows: Boolean = false,
+    val followGroup: String = "",
     // of an enclave: until when it is let in, and its key's hash in hex
     val enclaveEndsMillis: Long = 0,
     val enclaveKeySha256: String = "",
@@ -226,7 +229,7 @@ internal const val CHANGE_ROLE_RIGHTS = "role_rights"
 private val CHANGES = setOf(
     Sdk.SidecarTeamChangeRoles, CHANGE_ROLE_RIGHTS, Sdk.SidecarTeamChangeMemberAdmit, Sdk.SidecarTeamChangeMemberRemove, Sdk.SidecarTeamChangeDeviceAdmit,
     Sdk.SidecarTeamChangeDeviceRevoke, Sdk.SidecarTeamChangeSuspend, Sdk.SidecarTeamChangeUnsuspend, Sdk.SidecarTeamChangeRecoveryCode,
-    Sdk.SidecarTeamChangeEnclaveAdmit,
+    Sdk.SidecarTeamChangeEnclaveAdmit, Sdk.SidecarTeamChangeRoleFollow,
 )
 
 /** This person's signature of the waiting change whose page is open. */
@@ -406,6 +409,8 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     rightsBefore = change.rightsBefore.texts(),
     rightsAfter = change.rightsAfter.texts(),
     rights = sdkValues(change.people.len(), change.people::get, ::teamRightsMove),
+    follows = change.follows,
+    followGroup = change.followGroup,
     enclaveEndsMillis = change.enclaveEndsMillis,
     enclaveKeySha256 = change.enclaveKeySha256,
     reasonId = change.reasonId,

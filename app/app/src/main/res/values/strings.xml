@@ -501,6 +501,7 @@
     <string name="approval_field_setup_sites">Sites it needs for setup</string>
     <string name="approval_field_severity">How serious it is</string>
     <string name="approval_field_shares">What is shared</string>
+    <string name="approval_field_signs_out">Also signs out</string>
     <string name="approval_field_size">Machine size</string>
     <string name="approval_field_socket_name">Answers as</string>
     <string name="approval_field_strangers">Strangers can reach it</string>
@@ -708,6 +709,8 @@
     <string name="approval_note_request_sealed">This device couldn’t open part of this request.</string>
     <string name="approval_note_request_unread">This device couldn’t read everything this request is about.</string>
     <string name="approval_note_runs_unwatched">Nobody watches these runs. Your plan’s terms apply, and following them is up to you.</string>
+    <string name="approval_note_signs_out_browser">This also signs out %1$s, last used on %2$s.</string>
+    <string name="approval_note_signs_out_their_browser">This also signs out their browser %1$s, last used on %2$s.</string>
     <string name="approval_note_support_files">The files in this message can’t be shown here.</string>
     <string name="approval_note_support_readers">URnetwork’s support, and the companies its disclosure names, will read this message.</string>
     <string name="approval_note_support_readers_own">A person on URnetwork’s support team and an AI agent on our own machines will read this message.</string>
@@ -1718,6 +1721,15 @@
     <string name="burner_address_bounces">Mail to this address will bounce from now on. You can’t undo this.</string>
     <string name="burner_address_label">Address</string>
     <string name="burner_address_receives_until">Receives until %1$s</string>
+    <string name="burner_agent_address">Email address</string>
+    <string name="burner_agent_address_create">Create %1$s</string>
+    <string name="burner_agent_address_create_ask">Create %1$s?</string>
+    <string name="burner_agent_address_delete">Delete address</string>
+    <string name="burner_agent_address_delete_ask">Delete %1$s?</string>
+    <string name="burner_agent_address_delete_line">Mail to it is refused from then on. Mail that’s already here stays.</string>
+    <string name="burner_agent_address_line">Mail to it comes to your Burner, in an inbox of its own. The agent treats every message as a stranger’s words.</string>
+    <string name="burner_agent_address_none">This agent has no email address of its own.</string>
+    <string name="burner_agent_address_taken">%1$s is already in use in your network.</string>
     <string name="burner_all">All</string>
     <string name="burner_all_inboxes">All inboxes</string>
     <string name="burner_allow_domain">Allow sending to %1$s</string>
@@ -1893,6 +1905,7 @@
     <string name="burner_file_runs">This file can run code. Save it only if you trust who sent it.</string>
     <string name="burner_file_save_failed">The file wasn’t saved. Try again.</string>
     <string name="burner_file_saved">Saved</string>
+    <string name="burner_files_not_copied">Some files that came with it couldn’t be copied.</string>
     <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
     <string name="burner_fill_passwords_turn_on">Turn on</string>
@@ -1907,6 +1920,28 @@
     <string name="burner_folder_trash">Trash</string>
     <string name="burner_forward">Forward</string>
     <string name="burner_forwarded_line">Forwarded message</string>
+    <string name="burner_forwarding">Forwarding</string>
+    <string name="burner_forwarding_address">Forward to</string>
+    <string name="burner_forwarding_ask">Forward mail to %1$s?</string>
+    <string name="burner_forwarding_ask_line">Whoever reads that mailbox can read these copies. They leave your network and its protection.</string>
+    <string name="burner_forwarding_code_sent">A code was sent to %1$s. Enter it on this device.</string>
+    <string name="burner_forwarding_drop_code">Don’t use this code</string>
+    <string name="burner_forwarding_error_address">Enter one address outside your network.</string>
+    <string name="burner_forwarding_error_code">That isn’t the code.</string>
+    <string name="burner_forwarding_error_no_code">That code doesn’t work anymore. Send a new one.</string>
+    <string name="burner_forwarding_error_not_sent">The code wasn’t sent. Your network can’t send mail to other networks right now.</string>
+    <string name="burner_forwarding_error_source">An address you chose isn’t yours anymore. Look at the list again.</string>
+    <string name="burner_forwarding_left">Not forwarded today, because the limit is reached: %1$d</string>
+    <string name="burner_forwarding_line">Copies of new mail go to one address outside your network. The originals stay here.</string>
+    <string name="burner_forwarding_paused_refused">Paused, because the mail server of %1$s refused the last messages. To start again, send a new code.</string>
+    <string name="burner_forwarding_paused_stopped">Paused, because %1$s asked to stop. To start again, send a new code.</string>
+    <string name="burner_forwarding_send_code">Send code</string>
+    <string name="burner_forwarding_sources">Mail that came to</string>
+    <string name="burner_forwarding_spam">Mail marked as spam isn’t forwarded.</string>
+    <string name="burner_forwarding_to">New mail goes to %1$s.</string>
+    <string name="burner_forwarding_today">Today: %1$d of %2$d</string>
+    <string name="burner_forwarding_tries">Tries left: %1$d</string>
+    <string name="burner_forwarding_turn_off">Turn off forwarding</string>
     <string name="burner_from">From</string>
     <string name="burner_from_link">A link filled this in. Check it before you send it.</string>
     <string name="burner_gone">This message isn’t here any more.</string>
@@ -2209,6 +2244,9 @@
     <string name="burner_remove_outbox">Remove from the Outbox</string>
     <string name="burner_replies_from">Replies go out from %1$s</string>
     <string name="burner_reply">Reply</string>
+    <string name="burner_reply_as_category">Sent from %1$s. Your own address isn’t shown.</string>
+    <string name="burner_reply_category_ended">This category’s address has ended, so you can’t reply from it.</string>
+    <string name="burner_reply_category_paused">This category is paused. Resume it to reply.</string>
     <string name="burner_reply_from_category">You can’t reply from a category’s address yet. A reply from another address would show it to the sender.</string>
     <string name="burner_rotate_address_line">The old address keeps receiving for 30 days. Mail already here stays.</string>
     <string name="burner_rotate_another">Another password</string>
@@ -2300,7 +2338,7 @@
     <string name="burner_spam_model_device_line">Nothing leaves the device.</string>
     <string name="burner_spam_model_filter">Your filter alone</string>
     <string name="burner_spam_model_key_line">%1$s can read the mail it gets. Paid with your own key.</string>
-    <string name="burner_spam_model_line">Your filter always runs. A model also reads new mail that your filter lets through. It never reads mail with sign-in codes, from your contacts, or from people you wrote to lately.</string>
+    <string name="burner_spam_model_line">Your filter always runs. A model also reads new mail that your filter lets through. It never reads mail with a sign-in code or link. It reads mail from people you wrote to lately only if the sender check failed.</string>
     <string name="burner_spam_model_provider_line">%1$s can read the mail it gets.</string>
     <string name="burner_spam_model_sealed_line">Runs in a sealed machine. Nobody else can read your mail.</string>
     <string name="burner_spam_model_use">Use it</string>
@@ -8673,6 +8711,14 @@
     <plurals name="advanced_chip_excluded_locations">
         <item quantity="one">%1$d region excluded</item>
         <item quantity="other">%1$d regions excluded</item>
+    </plurals>
+    <plurals name="approval_note_signs_out_browsers">
+        <item quantity="one">This also signs out %1$d browser you haven\'t used for %2$d days.</item>
+        <item quantity="other">This also signs out %1$d browsers you haven\'t used for %2$d days.</item>
+    </plurals>
+    <plurals name="approval_note_signs_out_their_browsers">
+        <item quantity="one">This also signs out %1$d browser they haven\'t used for %2$d days.</item>
+        <item quantity="other">This also signs out %1$d browsers they haven\'t used for %2$d days.</item>
     </plurals>
     <plurals name="apps_excluded_count">
         <item quantity="one">%1$d app excluded</item>

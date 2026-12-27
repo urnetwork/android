@@ -663,6 +663,7 @@ internal fun teamChangeTitle(change: TeamWaitingChange): String = stringResource
         Sdk.SidecarTeamChangeUnsuspend -> R.string.team_change_unsuspend
         Sdk.SidecarTeamChangeRecoveryCode -> R.string.team_change_recovery_code
         CHANGE_ROLE_RIGHTS -> R.string.team_change_role_rights
+        Sdk.SidecarTeamChangeRoleFollow -> R.string.team_change_role_follow
         else -> R.string.team_change_other
     },
 )
@@ -754,6 +755,7 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val enclave = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeEnclaveAdmit && it.reasonId != Sdk.SidecarTeamChangeNotShown }
     val enclaveKey = stringResource(R.string.team_change_enclave_key)
     val notes = listOfNotNull(
+        change?.takeIf { it.changeId == Sdk.SidecarTeamChangeRoleFollow }?.let { teamFollowText(it) },
         if (enclave == null) null else stringResource(R.string.team_change_enclave_admit_body),
         enclave?.let { stringResource(R.string.team_change_enclave_until, pageDate(it.enclaveEndsMillis, time = true)) },
         if (code == null && change?.compromised == true) stringResource(R.string.team_change_compromised) else null,
@@ -840,6 +842,17 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
             }
         }
         if (asked == null) KitColumn(content = content) else KitAskedPage(asked, content = content)
+    }
+}
+
+/** Which group a role follows from then on, or that it stops following one. */
+@Composable
+private fun teamFollowText(change: TeamWaitingChange): String {
+    val role = if (change.roleName.isNotEmpty()) pageName(change.roleName) else stringResource(teamRole(change.roleId))
+    return if (change.follows) {
+        stringResource(R.string.team_change_role_follow_to, role, pageName(change.followGroup))
+    } else {
+        stringResource(R.string.team_change_role_follow_none, role)
     }
 }
 

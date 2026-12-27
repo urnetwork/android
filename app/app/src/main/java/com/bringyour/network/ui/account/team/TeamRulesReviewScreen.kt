@@ -189,21 +189,7 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
                 }
                 if (change.warnings.isNotEmpty()) {
                     group("warnings") {
-                        change.warnings.forEach { warning ->
-                            KitRow(
-                                title = teamWarning(warning),
-                                modifier = Modifier.semantics { isSensitiveData = true },
-                                titleLines = KIT_WHOLE,
-                                leading = { KitDotMark(KitDot.Caution) },
-                            )
-                        }
-                        if (change.needsUnderstood) {
-                            KitRow(
-                                title = stringResource(R.string.bot_run_understand),
-                                end = KitEnd.Switch(change.understood) { actions.understood(change.id, it) },
-                                enabled = !change.saving,
-                            )
-                        }
+                        TeamWarningRows(change.warnings, change.needsUnderstood, change.understood, enabled = !change.saving) { actions.understood(change.id, it) }
                     }
                 }
                 effects("gains", gains, change.gains)
@@ -241,6 +227,20 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
             }
         }
     }
+}
+
+/** What to think of twice, and the yes to it where a change takes one. */
+@Composable
+internal fun TeamWarningRows(warnings: List<TeamWarning>, needsUnderstood: Boolean, understood: Boolean, enabled: Boolean, onUnderstood: (Boolean) -> Unit) {
+    warnings.forEach { warning ->
+        KitRow(
+            title = teamWarning(warning),
+            modifier = Modifier.semantics { isSensitiveData = true },
+            titleLines = KIT_WHOLE,
+            leading = { KitDotMark(KitDot.Caution) },
+        )
+    }
+    if (needsUnderstood) KitRow(stringResource(R.string.bot_run_understand), end = KitEnd.Switch(understood, onUnderstood), enabled = enabled)
 }
 
 private fun KitColumnScope.effects(key: String, heading: String, effects: List<TeamEffect>) {
@@ -381,6 +381,9 @@ private fun teamWarning(warning: TeamWarning): String {
     }
 }
 
+/** Whether this app has words for each of them: a change with another is nobody's to agree to here. */
+internal fun teamWarningsSayable(warnings: List<TeamWarning>): Boolean = warnings.all { it.id in WARNINGS }
+
 /** Whether this app has words for all that the change does. */
 internal val TeamRulesChangeUi.sayable: Boolean
-    get() = changeId in REVIEWS && warnings.all { it.id in WARNINGS } && (gains + loses).all { it.kindId in EFFECTS } && items.all { teamMark(it.markId) != null }
+    get() = changeId in REVIEWS && teamWarningsSayable(warnings) && (gains + loses).all { it.kindId in EFFECTS } && items.all { teamMark(it.markId) != null }
