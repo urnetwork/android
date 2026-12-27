@@ -99,11 +99,9 @@ class SsoSignInStackWiringTest {
         }
     }
 
-    // ethos_dapp draws the stack without this: there the server's refusal is
-    // what a person reads
     @Test
     fun aTapOnAProviderThatIsOffStartsNoSignIn() {
-        for (flavor in FLAVORS - "ethos_dapp") {
+        for (flavor in FLAVORS) {
             val initial = moduleFile("src/$flavor/java/com/bringyour/network/ui/login/LoginInitial.kt").readText()
             assertTrue(flavor, initial.contains("ssoOff = ssoStack.off,"))
             assertTrue(flavor, initial.contains("onSsoOff = onSsoOff"))
