@@ -3618,6 +3618,7 @@
     <string name="left_data_body">이전 로그인이 여기에 남긴 메일, 저장된 로그인 정보, 세션, 파일과 그 키를 지웁니다. 이 기기에만 있는 것은 영구히 사라지며, 이를 사용하는 다른 기기에서도 마찬가지입니다. 다른 기기에서 제거할 때까지 계정에는 이 기기가 계속 표시됩니다.</string>
     <string name="left_data_erase">이 기기의 데이터 지우기</string>
     <string name="left_data_title">이 기기의 데이터를 지울까요?</string>
+    <string name="left_data_unknown">읽을 수 없는 데이터</string>
     <string name="licenses">라이선스</string>
     <string name="licenses_data_header">데이터 출처</string>
     <string name="licenses_intro">URnetwork는 아래의 오픈 소스 소프트웨어와 데이터로 만들어졌습니다. 각 항목에는 해당 라이선스와 필요한 고지가 표시됩니다.</string>

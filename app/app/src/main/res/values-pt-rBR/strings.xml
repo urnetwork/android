@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Isso apaga os e-mails, os logins salvos, as sessões e os arquivos que logins anteriores deixaram aqui, e as chaves deles. O que só está neste dispositivo se perde para sempre, também para outros dispositivos que o usam. A conta continua mostrando este dispositivo até você removê-lo em outro.</string>
     <string name="left_data_erase">Apagar os dados deste dispositivo</string>
     <string name="left_data_title">Apagar os dados deste dispositivo?</string>
+    <string name="left_data_unknown">Dados que não podem ser lidos</string>
     <string name="licenses">Licenças</string>
     <string name="licenses_data_header">Atribuições de dados</string>
     <string name="licenses_intro">O URnetwork é feito com o software de código aberto e os dados abaixo. Cada item mostra sua licença e qualquer aviso exigido.</string>

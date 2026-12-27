@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Cela efface les e-mails, les identifiants enregistrés, les sessions et les fichiers laissés ici par des connexions précédentes, ainsi que leurs clés. Ce qui n’existe que sur cet appareil est définitivement perdu, y compris pour les autres appareils qui l’utilisent. Le compte continue d’afficher cet appareil jusqu’à ce que vous le retiriez sur un autre.</string>
     <string name="left_data_erase">Effacer les données de cet appareil</string>
     <string name="left_data_title">Effacer les données de cet appareil ?</string>
+    <string name="left_data_unknown">Données illisibles</string>
     <string name="licenses">Licences</string>
     <string name="licenses_data_header">Attributions des données</string>
     <string name="licenses_intro">URnetwork est conçu avec les logiciels open source et les données ci-dessous. Chaque entrée indique sa licence et toute mention qu\'elle exige.</string>

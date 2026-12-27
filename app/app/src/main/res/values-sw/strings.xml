@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Hii inafuta barua, taarifa za kuingia zilizohifadhiwa, vipindi na faili zilizoachwa hapa na walioingia awali, pamoja na funguo zao. Kilicho kwenye kifaa hiki pekee kinapotea kabisa, hata kwa vifaa vingine vinavyokitumia. Akaunti itaendelea kuonyesha kifaa hiki hadi ukiondoe kwenye kifaa kingine.</string>
     <string name="left_data_erase">Futa data ya kifaa hiki</string>
     <string name="left_data_title">Ufute data ya kifaa hiki?</string>
+    <string name="left_data_unknown">Data isiyoweza kusomwa</string>
     <string name="licenses">Leseni</string>
     <string name="licenses_data_header">Vyanzo vya data</string>
     <string name="licenses_intro">URnetwork imejengwa kwa programu huria na data zilizo hapa chini. Kila kipengee kinaonyesha leseni yake na ilani yoyote inayohitajika.</string>

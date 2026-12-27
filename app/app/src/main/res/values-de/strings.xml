@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Das löscht die E-Mails, gespeicherten Zugangsdaten, Sitzungen und Dateien, die frühere Anmeldungen hier gelassen haben, und ihre Schlüssel. Was nur auf diesem Gerät ist, geht endgültig verloren, auch für andere Geräte, die es nutzen. Das Konto führt dieses Gerät weiter auf, bis du es auf einem anderen entfernst.</string>
     <string name="left_data_erase">Daten dieses Geräts löschen</string>
     <string name="left_data_title">Daten dieses Geräts löschen?</string>
+    <string name="left_data_unknown">Daten, die nicht lesbar sind</string>
     <string name="licenses">Lizenzen</string>
     <string name="licenses_data_header">Datenquellen</string>
     <string name="licenses_intro">URnetwork basiert auf der unten aufgeführten Open-Source-Software und den unten aufgeführten Daten. Jeder Eintrag zeigt seine Lizenz und alle erforderlichen Hinweise.</string>

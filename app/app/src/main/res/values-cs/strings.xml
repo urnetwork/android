@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Vymaže poštu, uložená přihlášení, relace a soubory, které tu zůstaly po dřívějších přihlášeních, i jejich klíče. Co je jen na tomto zařízení, je navždy ztraceno, i pro jiná zařízení, která to používají. Účet bude toto zařízení uvádět, dokud ho neodeberete na jiném.</string>
     <string name="left_data_erase">Vymazat data tohoto zařízení</string>
     <string name="left_data_title">Vymazat data tohoto zařízení?</string>
+    <string name="left_data_unknown">Data, která nelze přečíst</string>
     <string name="licenses">Licence</string>
     <string name="licenses_data_header">Zdroje dat</string>
     <string name="licenses_intro">URnetwork je postaven na níže uvedeném open source softwaru a datech. U každé položky je uvedena její licence a případná povinná upozornění.</string>

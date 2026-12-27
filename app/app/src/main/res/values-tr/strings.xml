@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Bu işlem, önceki oturumların burada bıraktığı e-postaları, kayıtlı giriş bilgilerini, oturumları, dosyaları ve bunların anahtarlarını siler. Yalnızca bu cihazda olanlar, onları kullanan diğer cihazlar için de kalıcı olarak kaybolur. Hesap, başka bir cihazda kaldırana kadar bu cihazı listelemeye devam eder.</string>
     <string name="left_data_erase">Bu cihazın verilerini sil</string>
     <string name="left_data_title">Bu cihazın verileri silinsin mi?</string>
+    <string name="left_data_unknown">Okunamayan veriler</string>
     <string name="licenses">Lisanslar</string>
     <string name="licenses_data_header">Veri kaynakları</string>
     <string name="licenses_intro">URnetwork, aşağıdaki açık kaynak yazılımlar ve verilerle geliştirilmiştir. Her öğe, lisansını ve varsa gerektirdiği bildirimleri gösterir.</string>
