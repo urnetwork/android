@@ -91,11 +91,13 @@ interface SidecarSdkAccess {
     fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) = answer(null)
 
     /**
-     * Erases all of it. Only for the person's yes to the question that says
-     * what is lost: never by itself, for an agent, or as the end of a
-     * sign-out. It is refused while anybody is signed in. As [leftData].
+     * Erases what is left of the networks of [ids], the rows of [leftData] that
+     * the person left chosen, and of no other. Only for the person's yes to the
+     * question that names them and says what is lost: never by itself, for an
+     * agent, or as the end of a sign-out. It is refused while anybody is signed
+     * in, and without an id. As [leftData].
      */
-    fun eraseLeftData(networkSpace: NetworkSpace, answer: (SidecarAnswer) -> Unit) = answer(SidecarAnswers.ofError(null))
+    fun eraseLeftData(networkSpace: NetworkSpace, ids: List<String>, answer: (SidecarAnswer) -> Unit) = answer(SidecarAnswers.ofError(null))
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */

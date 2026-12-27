@@ -9,6 +9,7 @@ import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.login.LeftDataDialog
 import com.bringyour.network.ui.login.LeftDataStep
 import com.bringyour.network.ui.login.LeftDataUi
+import com.bringyour.network.ui.login.LeftNetwork
 import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -21,6 +22,10 @@ class LeftDataScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun severalNetworks() = dialog("left-data-several-compact", several)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun failed() = dialog("left-data-failed-compact", asked.copy(step = LeftDataStep.Failed))
 
     @Test
@@ -29,20 +34,24 @@ class LeftDataScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
-    fun largestTextFromTheRight() = dialog("left-data-large-rtl", asked)
+    fun largestTextFromTheRight() = dialog("left-data-large-rtl", several)
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun wide() = dialog("left-data-expanded", asked.copy(step = LeftDataStep.Erasing))
 
     // in an earlier year, so that it is drawn as a whole date
-    private val asked = LeftDataUi(byteCount = 2_100_000_000, lastUsedAtMillis = 1_735_819_200_000, step = LeftDataStep.Asked)
+    private val home = LeftNetwork("1/a", "0a1b2c3d-0000-4000-8000-000000000001", "home", 2_100_000_000, 1_735_819_200_000)
+    private val asked = LeftDataUi(listOf(home), LeftDataStep.Asked)
+    private val several = asked.copy(
+        networks = listOf(home, LeftNetwork("2/b", "9f8e7d6c-0000-4000-8000-000000000002", "work", 48_000_000, 1_734_000_000_000, chosen = false), LeftNetwork("3/")),
+    )
 
     private fun dialog(name: String, ui: LeftDataUi) {
         compose.setContent {
             URNetworkTheme {
                 CompositionLocalProvider(LocalWindowLayout provides rememberWindowLayout()) {
-                    DialogOver(page = { Box(Modifier.fillMaxSize()) }) { LeftDataDialog(ui, onErase = {}, onClose = {}) }
+                    DialogOver(page = { Box(Modifier.fillMaxSize()) }) { LeftDataDialog(ui, onChoose = { _, _ -> }, onErase = {}, onClose = {}) }
                 }
             }
         }
