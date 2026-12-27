@@ -3,9 +3,15 @@ package com.bringyour.network.ui.account.storage
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.folders.FoldersPage
+import com.bringyour.network.ui.account.folders.FoldersRow
 import com.bringyour.network.ui.account.team.TeamProjectAccess
 import com.bringyour.network.ui.account.team.TeamProjectEnd
 import com.bringyour.network.ui.account.team.TeamProjectPage
@@ -43,12 +49,17 @@ internal interface RepositoryActions {
     fun cancelEnd() = Unit
     fun confirmEnd(id: Long) = Unit
     fun dismissNotice() = Unit
+
+    /** Who can change files in which of its folders. */
+    fun openFolders() = Unit
 }
 
-/** Account > Storage > a repository: its address, whether the Team sees it, and who may open it. */
+/** Account > Storage > a repository: its address, whether the Team sees it, and who may open it. [onNew] is "New repository". */
 @Composable
-internal fun RepositoryPage(viewModel: StorageViewModel, row: Repository, onClose: () -> Unit) {
+internal fun RepositoryPage(viewModel: StorageViewModel, row: Repository, onNew: () -> Unit, onClose: () -> Unit) {
     val page = viewModel.projects
+    // over the page, which it goes back to
+    var folders by rememberSaveable(row.key) { mutableStateOf(false) }
     val actions = remember(viewModel, row.key) {
         object : RepositoryActions {
             override fun keepOffline(keep: Boolean) {
@@ -74,6 +85,10 @@ internal fun RepositoryPage(viewModel: StorageViewModel, row: Repository, onClos
             override fun dismissNotice() {
                 page.controller?.dismissNotice()
             }
+
+            override fun openFolders() {
+                folders = true
+            }
         }
     }
     // the controller that opens after a background holds no page
@@ -84,6 +99,10 @@ internal fun RepositoryPage(viewModel: StorageViewModel, row: Repository, onClos
     val done = ui?.notice?.takeIf { it.errorId.isEmpty() }?.actId
     LaunchedEffect(done) {
         if (done == Sdk.SidecarTeamProjectActShow || done == Sdk.SidecarTeamProjectActHide) viewModel.storage.controller?.refresh()
+    }
+    if (folders && row.canOpenFolders) {
+        FoldersPage(row.key, row.name, onNewRepository = onNew, onBack = { folders = false })
+        return
     }
     RepositoryFrame(row, ui, actions, onClose, storageActId = viewModel.storage.snapshot?.actId.orEmpty())
 }
@@ -108,6 +127,7 @@ internal fun RepositoryFrame(row: Repository, ui: TeamProjectsUi?, actions: Repo
             }
             group("repository") { RepositoryRow(row) }
             if (row.canKeepOffline) group("offline") { KeepOfflineRow(row.keepsOffline, storageActId, actions::keepOffline) }
+            if (row.canOpenFolders) group("folders") { FoldersRow(actions::openFolders) }
             when {
                 access == null -> Unit
                 access.readId == Sdk.SidecarReadLoading -> block("access-loading") { KitSkeleton(1) }

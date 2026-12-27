@@ -9,6 +9,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -90,7 +91,14 @@ internal class StorageLinks(
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
 @Composable
-internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onBack: () -> Unit) {
+internal fun StorageScreen(
+    viewModel: StorageViewModel,
+    links: StorageLinks,
+    onBack: () -> Unit,
+    // whether another page leads to "New repository", until its form is open
+    wantsRepository: Boolean = false,
+    onRepositoryOpened: () -> Unit = {},
+) {
     val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) {
@@ -132,9 +140,13 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             }
         }
     }
-    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty(), takeout = viewModel.takeout.shown()) { row, close ->
-        RepositoryPage(viewModel, row, close)
-    }
+    StorageFrame(
+        page.shown(), host, actions, links, onBack,
+        left = viewModel.left.shown().orEmpty(),
+        takeout = viewModel.takeout.shown(),
+        wantsRepository = wantsRepository,
+        onRepositoryOpened = onRepositoryOpened,
+    ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
 private const val CAP = "cap"
@@ -153,14 +165,29 @@ internal fun StorageFrame(
     left: List<LeftStorage> = emptyList(),
     // the readable copy, null until it is known: its row is there all the same
     takeout: TakeoutUi? = null,
+    // another page leads to "New repository"
+    wantsRepository: Boolean = false,
+    onRepositoryOpened: () -> Unit = {},
     // the page of one repository, which the Team's part belongs to
-    repositoryPage: @Composable (row: Repository, onClose: () -> Unit) -> Unit = { row, close ->
+    repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
     },
 ) {
     var open by rememberSaveable { mutableStateOf(opened) }
     // the name that the form for a repository begins with, null while it is closed
     var form by rememberSaveable { mutableStateOf<String?>(null) }
+    // in the place of what is open: how it went is said on the page itself
+    val new = {
+        open = ""
+        form = ""
+    }
+    // a device that may make none stays on the page, which has no button for it either
+    val canMake = ui?.repositories?.canMake == true
+    LaunchedEffect(wantsRepository, canMake) {
+        if (!wantsRepository || !canMake) return@LaunchedEffect
+        onRepositoryOpened()
+        new()
+    }
     val part = ui?.part
     // one that this list doesn't have any more has no page
     val repository = ui?.repositories?.rows?.firstOrNull { !it.unfinished && open == REPOSITORY + it.key }
@@ -168,7 +195,7 @@ internal fun StorageFrame(
         detail = when {
             open == CAP && part != null -> ({ CapPane(part, ui.actId == Sdk.SidecarStorageActCap, actions) { open = "" } })
             open == EXPORT && ui != null && ui.canExport -> ({ ExportPane(ui, actions) { open = "" } })
-            repository != null -> ({ repositoryPage(repository) { open = "" } })
+            repository != null -> ({ repositoryPage(repository, new) { open = "" } })
             else -> null
         },
         onCloseDetail = { open = "" },

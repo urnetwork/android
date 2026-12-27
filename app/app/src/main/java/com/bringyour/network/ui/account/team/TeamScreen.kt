@@ -61,6 +61,8 @@ internal fun TeamScreen(
     onProjectsOpened: () -> Unit = {},
     // the page of one of the person's own agents, in the Bot area
     onOpenAgent: (name: String) -> Unit = {},
+    // "New repository", which is in Storage
+    onNewRepository: () -> Unit = {},
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -103,7 +105,7 @@ internal fun TeamScreen(
                     )
                     TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
-                    TeamPlace.Projects -> TeamProjectsPage(viewModel, back)
+                    TeamPlace.Projects, TeamPlace.Project, TeamPlace.ProjectFolders -> TeamProjectsPage(viewModel, place, onNewRepository, back)
                     TeamPlace.Agents, TeamPlace.Agent -> TeamAgentsPage(viewModel, place, onOpenAgent, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)

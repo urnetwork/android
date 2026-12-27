@@ -3142,6 +3142,12 @@ fun MainNavContent(
                         wantsProjects = wantsProjects,
                         onProjectsOpened = { entry.savedStateHandle[WANTED_TEAM_PROJECTS] = false },
                         onOpenAgent = { name -> if (shows()) navController.navigate(BotAgentCardRoute(name)) },
+                        onNewRepository = {
+                            if (shows()) {
+                                navController.navigate(Route.Storage)
+                                navController.currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY, true)
+                            }
+                        },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
@@ -3238,7 +3244,8 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
+                    val wantsRepository by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY, false) }.collectAsState()
                     if (sidecarShell) {
                         StorageScreen(
                             viewModel = hiltViewModel(),
@@ -3256,6 +3263,8 @@ fun MainNavContent(
                                 bringBack = { navController.navigate(Route.StorageBringBack) },
                             ),
                             onBack = { navController.popBackStack() },
+                            wantsRepository = wantsRepository,
+                            onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -3678,6 +3687,9 @@ private const val WANTED_TEAM_PLAN = "wanted_team_plan"
 
 // the notice that a teammate answered a request leads to the Team's repositories, also where Team is open already
 internal const val WANTED_TEAM_PROJECTS = "wanted_team_projects"
+
+// that "New repository" was wanted, with the entry of Storage
+private const val WANTED_REPOSITORY = "wanted_repository"
 
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)

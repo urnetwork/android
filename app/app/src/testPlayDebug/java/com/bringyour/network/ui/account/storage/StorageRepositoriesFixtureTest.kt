@@ -22,8 +22,11 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
@@ -182,6 +185,38 @@ class StorageRepositoriesFixtureTest {
         // one button alone, on the row of this device's own
         button("Finish").performClick()
         assertMade("notes" to false)
+    }
+
+    private fun leading(wants: () -> Boolean, onOpened: () -> Unit) = compose.setContent {
+        URNetworkTheme {
+            StorageFrame(
+                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui), SidecarHostState.Online, actions, StorageLinks(), onBack = {},
+                wantsRepository = wants(), onRepositoryOpened = onOpened,
+            ) { row, new, _ -> KitButton(KitAction("New beside ${row.name}", onClick = new), KitWeight.Text) }
+        }
+    }
+
+    @Test
+    fun anotherPageLeadsToTheFormOnceOneCanBeMade() {
+        var wants by mutableStateOf(true)
+        var opened = 0
+        ui = RepositoriesUi(content, listOf(notes))
+        leading({ wants }) {
+            opened += 1
+            wants = false
+        }
+        compose.runOnIdle { assertEquals(0, opened) }
+        show(ui.copy(canMake = true))
+        compose.runOnIdle { assertEquals(1, opened) }
+    }
+
+    @Test
+    fun theFormTakesThePlaceOfTheRepositorysPageThatLedToIt() {
+        ui = RepositoriesUi(content, listOf(notes), canMake = true)
+        leading({ false }) {}
+        button("notes").performClick()
+        button("New beside notes").performClick()
+        button("New beside notes").assertDoesNotExist()
     }
 
     @Test

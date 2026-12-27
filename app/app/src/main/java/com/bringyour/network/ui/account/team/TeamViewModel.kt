@@ -31,7 +31,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, Invites, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, GroupRoles, ProviderGroup, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Project, ProjectFolders, Agents, Agent, Waiting, Add, Invites, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, GroupRoles, ProviderGroup, Domains, Domain, DomainMail, Audit, Webhooks }
+
+private val PROJECT_PLACES = setOf(TeamPlace.Projects, TeamPlace.Project, TeamPlace.ProjectFolders)
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -267,7 +269,21 @@ internal class TeamViewModel @Inject constructor(
 
     /** Leaves the Team's repositories, which the Team doesn't have any more. */
     fun leaveProjects() {
-        if (places.last() == TeamPlace.Projects) back()
+        while (places.last() in PROJECT_PLACES) if (!back()) return
+    }
+
+    /** The repository of the Team whose page is open, as the list had it then. */
+    var project by mutableStateOf<TeamProject?>(null)
+        private set
+
+    fun openProject(of: TeamProject) {
+        project = of
+        open(TeamPlace.Project)
+    }
+
+    /** Leaves the page of a repository that the Team is shown no more. */
+    fun projectGone() {
+        if (places.last() == TeamPlace.Project) back()
     }
 
     /** The teammate's agent that is open, by its key in the list. */
