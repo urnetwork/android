@@ -56,6 +56,7 @@ internal interface StorageJoinActions {
     fun askAgain() = Unit
     fun allowReaders(key: String) = Unit
     fun leaveOut(key: String) = Unit
+    fun bringStayed(key: String) = Unit
     fun done() = Unit
     fun dismissNotice() = Unit
 }
@@ -79,6 +80,10 @@ internal fun storageJoinActions(controller: () -> SidecarStorageJoinViewControll
 
     override fun leaveOut(key: String) {
         controller()?.leaveOut(key)
+    }
+
+    override fun bringStayed(key: String) {
+        controller()?.bringStayed(key)
     }
 
     override fun done() {
@@ -192,16 +197,30 @@ internal fun JoinContent(ui: StorageJoinUi, actions: StorageJoinActions) {
             val line = if (named) R.string.storage_join_name_is else R.string.storage_join_name_will
             KitGroup { for (name in ui.names) KitRow(stringResource(line, pageName(name.name), pageName(name.asName)), titleLines = JOIN_LINES) }
         }
-        StorageStays(ui.stays)
+        StorageStays(ui, actions)
     }
 }
 
-/** What stayed where it was, and why. */
+/** What stayed where it was, and why. A thing that can come after all has its button. */
 @Composable
-internal fun StorageStays(stays: List<StorageStayed>) {
-    if (stays.isEmpty()) return
+private fun StorageStays(ui: StorageJoinUi, actions: StorageJoinActions) {
+    if (ui.stays.isEmpty()) return
     KitSectionTitle(stringResource(R.string.storage_join_stays))
-    KitGroup { for (stay in stays) KitRow(stay.name, supporting = storageStays(stay.reasonId)) }
+    KitGroup {
+        for (stay in ui.stays) {
+            val bring = stringResource(R.string.storage_join_bring_stayed)
+            val brings = ui.actId == Sdk.SidecarStorageJoinActBring && ui.actKey == stay.key
+            KitRow(
+                storageBroughtName(stay.name, stay.kindId),
+                supporting = storageStays(stay.reasonId),
+                end = when {
+                    !stay.canBring -> KitEnd.None
+                    brings -> KitEnd.Busy(bring)
+                    else -> KitEnd.Act(KitAction(bring, enabled = ui.actId.isEmpty()) { actions.bringStayed(stay.key) })
+                },
+            )
+        }
+    }
 }
 
 // a sentence as a row's title is read whole
@@ -242,7 +261,7 @@ private fun Line(text: String) = KitText(text, KitType.body, TextPrimary, Modifi
 @Composable
 private fun Readers(readers: StorageReaders, ui: StorageJoinUi, actions: StorageJoinActions) {
     val people = ListFormatter.getInstance(LocalConfiguration.current.locales[0]).format(readers.people.map(::pageName))
-    val name = pageName(readers.name)
+    val name = pageName(storageBroughtName(readers.name, readers.kindId))
     val more = readers.moreCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
     val waits = ui.actId.isNotEmpty()
     KitAttention(

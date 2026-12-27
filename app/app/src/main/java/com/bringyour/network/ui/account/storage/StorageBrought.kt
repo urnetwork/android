@@ -59,6 +59,10 @@ internal fun storageBroughtKind(kindId: String, count: Long): String? = when (ki
     else -> null
 }
 
+/** What a row is called: its name, or what it is where it has none, as mail addresses and settings. */
+@Composable
+internal fun storageBroughtName(name: String, kindId: String): String = name.ifEmpty { storageBroughtKind(kindId, 1).orEmpty() }
+
 /** Why a thing stayed where it was, an Sdk.SidecarStorageStays*. */
 @Composable
 internal fun storageStays(reasonId: String): String? = when (reasonId) {
@@ -69,5 +73,6 @@ internal fun storageStays(reasonId: String): String? = when (reasonId) {
     Sdk.SidecarStorageStaysDiffers -> stringResource(R.string.storage_stays_differs)
     Sdk.SidecarStorageStaysLeftOut -> stringResource(R.string.storage_stays_left_out)
     Sdk.SidecarStorageStaysAccess -> stringResource(R.string.storage_stays_access)
+    Sdk.SidecarStorageStaysUnfinished -> stringResource(R.string.storage_stays_unfinished)
     else -> null
 }

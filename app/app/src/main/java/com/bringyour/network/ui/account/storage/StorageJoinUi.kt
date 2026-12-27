@@ -5,6 +5,7 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarStorageJoinSnapshot
 import com.bringyour.sdk.SidecarStorageJoinViewController
 
@@ -26,7 +27,7 @@ internal data class StorageJoinUi(
     val readers: List<StorageReaders> = emptyList(),
     val stays: List<StorageStayed> = emptyList(),
     val bringing: StorageBringing = StorageBringing(),
-    // an Sdk.SidecarStorageJoinAct*, and the readers' row it is for
+    // an Sdk.SidecarStorageJoinAct*, and the row it is for
     val actId: String = "",
     val actKey: String = "",
     // an Sdk.SidecarStorageNotice*, with the core's words
@@ -42,13 +43,26 @@ internal data class StorageBroughtPart(val kindId: String, val count: Long, val 
 @Immutable
 internal data class StorageBroughtName(val name: String, val asName: String)
 
-/** The people who could read the repository [name] there: the person says yes to them first. */
+/** The people who could read [name] there: the person says yes to them first. What has no name is an Sdk.SidecarStorageBrought*, [kindId]. */
 @Immutable
-internal data class StorageReaders(val key: String, val name: String, val people: List<String>, val moreCount: Long = 0)
+internal data class StorageReaders(
+    val key: String,
+    val name: String,
+    val people: List<String>,
+    val moreCount: Long = 0,
+    val kindId: String = Sdk.SidecarStorageBroughtRepositories,
+)
 
-/** [reasonId] is an Sdk.SidecarStorageStays*. */
+/** [reasonId] is an Sdk.SidecarStorageStays*, and [kindId] as for [StorageReaders]. */
 @Immutable
-internal data class StorageStayed(val name: String, val reasonId: String)
+internal data class StorageStayed(
+    val name: String,
+    val reasonId: String,
+    val key: String = "",
+    val kindId: String = Sdk.SidecarStorageBroughtRepositories,
+    // it can come after all, by its key
+    val canBring: Boolean = false,
+)
 
 internal fun storageJoinController(controller: SidecarStorageJoinViewController) =
     object : KitController<SidecarStorageJoinSnapshot, StorageJoinUi> {
@@ -69,9 +83,11 @@ internal fun storageJoinController(controller: SidecarStorageJoinViewController)
             parts = sdkValues(snapshot.parts.len(), snapshot.parts::get) { StorageBroughtPart(it.kindId, it.count, it.byteCount) },
             names = sdkValues(snapshot.names.len(), snapshot.names::get) { StorageBroughtName(it.name, it.asName) },
             readers = sdkValues(snapshot.readers.len(), snapshot.readers::get) { readers ->
-                StorageReaders(readers.key, readers.name, sdkValues(readers.peopleNames.len(), readers.peopleNames::get) { it }, readers.moreCount)
+                StorageReaders(
+                    readers.key, readers.name, sdkValues(readers.peopleNames.len(), readers.peopleNames::get) { it }, readers.moreCount, readers.kindId,
+                )
             },
-            stays = sdkValues(snapshot.stays.len(), snapshot.stays::get) { StorageStayed(it.name, it.reasonId) },
+            stays = sdkValues(snapshot.stays.len(), snapshot.stays::get) { StorageStayed(it.name, it.reasonId, it.key, it.kindId, it.canBring) },
             bringing = StorageBringing(snapshot.doneByteCount, snapshot.totalByteCount, snapshot.waitsId),
             actId = snapshot.actId,
             actKey = snapshot.actKey,
