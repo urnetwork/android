@@ -391,12 +391,12 @@
     <string name="bot_agents_feed_empty">아직 에이전트 소식이 없습니다</string>
     <string name="bot_agents_goes_to">받는 대상: %1$s</string>
     <string name="bot_agents_live_unavailable">실시간 업데이트가 중지되었습니다</string>
-    <string name="bot_agents_requests_unread">에이전트의 요청을 아직 읽는 중입니다. 여기에 일부가 빠져 있을 수 있습니다.</string>
     <string name="bot_agents_message_withheld">숨김: 보낸 사람이 확인되지 않았습니다</string>
     <string name="bot_agents_needs_approval">승인이 필요합니다</string>
     <string name="bot_agents_none_active">활성 에이전트가 없습니다</string>
     <string name="bot_agents_not_sent">메시지를 보내지 못했습니다</string>
     <string name="bot_agents_not_sent_to">%1$s에게 보내지 못했습니다</string>
+    <string name="bot_agents_requests_unread">에이전트의 요청을 아직 읽는 중입니다. 여기에 일부가 빠져 있을 수 있습니다.</string>
     <string name="bot_agents_show_all">모두 보기</string>
     <string name="bot_agents_started_by">%1$s이(가) 시작함</string>
     <string name="bot_agents_summary_tag">요약</string>

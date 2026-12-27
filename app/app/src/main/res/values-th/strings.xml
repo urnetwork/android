@@ -391,12 +391,12 @@
     <string name="bot_agents_feed_empty">ยังไม่มีอะไรจากเอเจนต์ของคุณ</string>
     <string name="bot_agents_goes_to">ถึง: %1$s</string>
     <string name="bot_agents_live_unavailable">การอัปเดตสดหยุดแล้ว</string>
-    <string name="bot_agents_requests_unread">ยังอ่านคำขอจากเอเจนต์ของคุณไม่เสร็จ บางรายการอาจยังไม่แสดงที่นี่</string>
     <string name="bot_agents_message_withheld">ซ่อนไว้: ผู้ส่งยังไม่ได้รับการยืนยัน</string>
     <string name="bot_agents_needs_approval">ต้องได้รับการอนุมัติจากคุณ</string>
     <string name="bot_agents_none_active">ไม่มีเอเจนต์ที่ทำงานอยู่</string>
     <string name="bot_agents_not_sent">ไม่ได้ส่งข้อความของคุณ</string>
     <string name="bot_agents_not_sent_to">ไม่ได้ส่งถึง %1$s</string>
+    <string name="bot_agents_requests_unread">ยังอ่านคำขอจากเอเจนต์ของคุณไม่เสร็จ บางรายการอาจยังไม่แสดงที่นี่</string>
     <string name="bot_agents_show_all">แสดงทั้งหมด</string>
     <string name="bot_agents_started_by">เริ่มโดย %1$s</string>
     <string name="bot_agents_summary_tag">สรุป</string>

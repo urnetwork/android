@@ -391,12 +391,12 @@
     <string name="bot_agents_feed_empty">Τίποτα ακόμη από τους πράκτορές σας</string>
     <string name="bot_agents_goes_to">Προς: %1$s</string>
     <string name="bot_agents_live_unavailable">Οι ζωντανές ενημερώσεις σταμάτησαν</string>
-    <string name="bot_agents_requests_unread">Τα αιτήματα των πρακτόρων σας διαβάζονται ακόμη. Κάποια μπορεί να λείπουν εδώ.</string>
     <string name="bot_agents_message_withheld">Αποκρύφτηκε: ο αποστολέας δεν είναι επαληθευμένος</string>
     <string name="bot_agents_needs_approval">Χρειάζεται την έγκρισή σας</string>
     <string name="bot_agents_none_active">Κανένας πράκτορας δεν είναι ενεργός</string>
     <string name="bot_agents_not_sent">Το μήνυμά σας δεν στάλθηκε</string>
     <string name="bot_agents_not_sent_to">Δεν στάλθηκε σε %1$s</string>
+    <string name="bot_agents_requests_unread">Τα αιτήματα των πρακτόρων σας διαβάζονται ακόμη. Κάποια μπορεί να λείπουν εδώ.</string>
     <string name="bot_agents_show_all">Εμφάνιση όλων</string>
     <string name="bot_agents_started_by">Εκκινήθηκε από %1$s</string>
     <string name="bot_agents_summary_tag">Σύνοψη</string>

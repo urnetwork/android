@@ -391,12 +391,12 @@
     <string name="bot_agents_feed_empty">Chưa có gì từ các tác tử của bạn</string>
     <string name="bot_agents_goes_to">Gửi tới: %1$s</string>
     <string name="bot_agents_live_unavailable">Cập nhật trực tiếp đã dừng</string>
-    <string name="bot_agents_requests_unread">Vẫn đang đọc các yêu cầu từ tác tử của bạn. Ở đây có thể còn thiếu một số yêu cầu.</string>
     <string name="bot_agents_message_withheld">Đã ẩn: người gửi chưa được xác minh</string>
     <string name="bot_agents_needs_approval">Cần bạn phê duyệt</string>
     <string name="bot_agents_none_active">Không có tác tử nào đang hoạt động</string>
     <string name="bot_agents_not_sent">Tin nhắn của bạn chưa được gửi</string>
     <string name="bot_agents_not_sent_to">Chưa gửi tới %1$s</string>
+    <string name="bot_agents_requests_unread">Vẫn đang đọc các yêu cầu từ tác tử của bạn. Ở đây có thể còn thiếu một số yêu cầu.</string>
     <string name="bot_agents_show_all">Hiện tất cả</string>
     <string name="bot_agents_started_by">Được khởi chạy bởi %1$s</string>
     <string name="bot_agents_summary_tag">Tóm tắt</string>
