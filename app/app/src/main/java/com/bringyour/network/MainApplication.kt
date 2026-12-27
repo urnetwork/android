@@ -3498,7 +3498,6 @@ class MainApplication : Application(), Configuration.Provider {
     internal fun eraseDeletedNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
         if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
         // the network is gone whoever is signed in now
-        com.bringyour.network.ui.bot.balance.PlansKept(this).eraseNetwork(networkId)
         com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetSpot(this, networkId)
     }
 

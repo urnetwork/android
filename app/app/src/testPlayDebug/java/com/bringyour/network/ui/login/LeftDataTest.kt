@@ -15,7 +15,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
-import com.bringyour.network.ui.bot.balance.PlansKept
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -153,28 +152,6 @@ class LeftDataTest {
         button(R.string.cancel).performClick()
         offer().performClick()
         row("work").assertIsOn()
-    }
-
-    /** What the phone keeps beside the sdk goes with the chosen networks, and stays with one that was left out. */
-    @Test
-    fun theAppsOwnPartGoesWithTheChosenNetworks() {
-        val kept = PlansKept(application)
-        val rows = listOf(home, work).map { PlansKept.rowOf(it.networkId, "ana") }
-        fun keep() = rows.forEach { kept.keepState(it, "a payment") }
-        fun states() = rows.map(kept::state)
-        keep()
-        forgetErased(kept, listOf(home, work.copy(chosen = false)))
-        assertEquals(listOf("", "a payment"), states())
-        // another person's part of the same network was left out
-        keep()
-        forgetErased(kept, listOf(home, home.copy(id = "2/a", chosen = false), work))
-        assertEquals(listOf("a payment", ""), states())
-        // nothing says whose data can't be read
-        keep()
-        forgetErased(kept, listOf(LeftNetwork("3/"), work.copy(chosen = false)))
-        assertEquals(listOf("a payment", "a payment"), states())
-        forgetErased(kept, listOf(home, work))
-        assertEquals(listOf("", ""), states())
     }
 
     @Test

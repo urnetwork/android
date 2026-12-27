@@ -18,7 +18,7 @@ class PlanWordsTest {
         Sdk.SidecarComputeErrorStoreMissing, Sdk.SidecarComputeErrorStorePending, Sdk.SidecarComputeErrorStoreOtherNetwork,
         Sdk.SidecarComputeErrorStoreOtherAccount, Sdk.SidecarComputeErrorStoreTwoPlans, Sdk.SidecarComputeErrorTermsChanged,
         Sdk.SidecarComputeErrorOwnStorage, Sdk.SidecarComputeErrorTierOff, Sdk.SidecarComputeErrorHold,
-        Sdk.SidecarComputeErrorPlansClosed,
+        Sdk.SidecarComputeErrorPlansClosed, Sdk.SidecarComputeErrorNotKept,
     )
 
     @Test

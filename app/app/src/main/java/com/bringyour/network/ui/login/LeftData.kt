@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.login
 
-import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,7 +23,6 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.account.storage.storageSize
-import com.bringyour.network.ui.bot.balance.PlansKept
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
@@ -51,7 +49,6 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarLeftNetwork
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
@@ -164,21 +161,11 @@ internal class LeftData(
     }
 }
 
-/**
- * What this phone keeps of the erased networks beside the sdk. A network that was left out keeps its own, also where
- * what another person left of the same one was erased: a payment may wait there.
- */
-internal fun forgetErased(kept: PlansKept, networks: List<LeftNetwork>) {
-    val stay = networks.filterNot { it.chosen }.map { it.networkId }
-    if (stay.isEmpty()) kept.eraseAll() else networks.map { it.networkId }.filterNot { it in stay }.forEach(kept::eraseNetwork)
-}
-
 private fun leftNetwork(network: SidecarLeftNetwork) =
     LeftNetwork(network.id, network.networkId, network.networkName, network.byteCount, network.lastUsedAtMillis)
 
 @HiltViewModel
 internal class LeftDataViewModel @Inject constructor(
-    @ApplicationContext context: Context,
     private val access: SidecarSdkAccess,
     private val networkSpaces: NetworkSpaceManagerProvider,
 ) : ViewModel() {
@@ -199,8 +186,6 @@ internal class LeftDataViewModel @Inject constructor(
             // without one nothing can say that nobody is signed in
             networkSpaces.getNetworkSpace()?.let { space ->
                 access.eraseLeftData(space, networks.filter { it.chosen }.map { it.id }) {
-                    // the app's own part, once the sdk says that nobody is signed in and the chosen ones are gone
-                    if (it is SidecarAnswer.Done) forgetErased(PlansKept(context), networks)
                     refused(if (it is SidecarAnswer.Done) "" else (it as? SidecarAnswer.Refused)?.code.orEmpty().ifEmpty { REFUSED })
                 }
             } ?: refused(REFUSED)
