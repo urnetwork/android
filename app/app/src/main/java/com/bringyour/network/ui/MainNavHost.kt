@@ -185,7 +185,6 @@ import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
 import com.bringyour.network.ui.bot.tiers.TiersScreen
 import com.bringyour.network.ui.bot.tuning.TuningScreen
-import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.burnerStoreAction
