@@ -43,14 +43,15 @@ internal class SupportImageFiles(
         }
     }.getOrNull()
 
-    /** Deletes every copy but the [named] ones and those no message has had the time to name. */
+    /** Deletes every copy but the [named] ones, by their path or their name here, and those no message has had the time to name. */
     fun sweep(named: Set<String>) {
+        val kept = named.map { directory.resolve(it).absolutePath }.toSet()
         directory.listFiles().orEmpty().forEach { file ->
             val path = file.absolutePath
-            val keeps = path in named || synchronized(copied) { path in copied }
+            val keeps = path in kept || synchronized(copied) { path in copied }
             if (!keeps) runCatching { file.delete() }
         }
-        synchronized(copied) { copied -= named }
+        synchronized(copied) { copied -= kept }
     }
 
     private fun decode(uri: Uri): Bitmap? {

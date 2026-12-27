@@ -73,6 +73,19 @@ class SupportWiringTest {
         for (part in listOf("text.summary", "text.exposed", "text.privateLines", "words.edition")) assertTrue(part, whole.contains(part))
     }
 
+    // nothing of the phone's logs goes before the person was shown them whole and pressed Add there
+    @Test
+    fun thisPhonesLogsAreShownWholeBeforeTheirOneAdd() {
+        assertEquals(1, supportFiles.sumOf { Regex("""actions\.addDeviceLogs\(|actions::addDeviceLogs""").findAll(it.readText()).count() })
+        val sheets = source("ui/support/SupportSheets.kt")
+        assertTrue(between(sheets, "internal fun ColumnScope.SupportDeviceLogsFoot(", "\n}\n").contains("enabled = logs.canAdd && read, onClick = actions::addDeviceLogs"))
+        val shown = between(sheets, "internal fun ColumnScope.SupportDeviceLogsContent(", "\n}\n")
+        assertTrue(shown.indexOf("R.string.support_device_logs_warning") in 0 until shown.indexOf("items(logs.partCount)"))
+        // before the page can open the sheet, since the row is the host's
+        val model = source("ui/support/SupportViewModel.kt")
+        assertTrue(model.contains("opened.setDeviceLogsHost { \"\" }"))
+    }
+
     @Test
     fun theNoticesLineStandsAboveTheOneFieldAndIsNeverCut() {
         val composer = source("ui/support/SupportComposer.kt")
