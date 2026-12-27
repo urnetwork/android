@@ -16,6 +16,8 @@ import com.bringyour.sdk.SidecarApprovalRow
 import com.bringyour.sdk.SidecarApprovalsSnapshot
 import com.bringyour.sdk.SidecarApprovalsViewController
 import com.bringyour.sdk.SidecarThreadApprovalView
+import com.bringyour.network.ui.bot.review.ApprovalFiles
+import com.bringyour.network.ui.bot.review.approvalFiles
 
 /** Settings > Pending approvals (sdk, sidecar_approvals_view_controller.go). */
 @Immutable
@@ -105,6 +107,8 @@ internal data class ApprovalDetail(
     // a device is let in only once the person says they compared its number
     val asksCompare: Boolean = false,
     val compared: Boolean = false,
+    // a message to support's files, each of which is seen before a yes
+    val files: ApprovalFiles? = null,
     // this device takes an approval of it, and whether it does as it stands
     val offersApprove: Boolean = false,
     val canApprove: Boolean = false,
@@ -210,6 +214,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     retired = detail.retired,
     elsewhereId = detail.elsewhereId,
     page = approvalPage(detail),
+    files = approvalFiles(detail.files),
     events = sdkValues(detail.events.len(), detail.events::get) { event ->
         ApprovalEvent(
             index = event.index,

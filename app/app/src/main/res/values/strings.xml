@@ -3841,6 +3841,7 @@
     <string name="filelink_week">7 days</string>
     <string name="filelink_while_app">It works only while this app is open on your screen. To share for longer, make the link on a computer that stays on.</string>
     <string name="filelink_who">For people and devices in your network</string>
+    <string name="fill_passkey_approval">This is your approval key for %1$s. It stays with this device’s own unlock, so Burner doesn’t save or use it. Go back and choose another option.</string>
     <string name="finish_signing_in">Finish signing in</string>
     <string name="finish_signing_in_notice">This device hasn\'t finished signing in to your account.</string>
     <string name="fixed_ip">Fixed IP</string>
@@ -8159,7 +8160,6 @@
     <string name="team_rules_removed">Rules removed</string>
     <string name="team_rules_repo_gains">Devices that can read it from then on: %1$s</string>
     <string name="team_rules_repo_loses">Devices that can’t read it any more: %1$s</string>
-    <string name="team_rules_repo_unseated">Devices that may read it and get no key, because all its places are taken: %1$s</string>
     <string name="team_rules_repos">Repositories that other devices can read after this: %1$s</string>
     <string name="team_rules_repos_moved">Repositories this changes</string>
     <string name="team_rules_review">Review your changes</string>
