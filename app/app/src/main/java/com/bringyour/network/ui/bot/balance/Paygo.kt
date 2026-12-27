@@ -116,10 +116,17 @@ internal interface PaygoActions {
     fun refresh()
 }
 
-/** The words of its state, null for none. The amounts are of this month. */
+/**
+ * The words of its state, null for none. The amounts are of this month. The sdk names no price of a block
+ * (0) in a store's build, which says how it stands without one.
+ */
 @Composable
 internal fun paygoStateWords(state: String, blockNanoUsd: Long, addedNanoUsd: Long, capNanoUsd: Long, locale: Locale): String? = when (state) {
-    Sdk.SidecarComputePaygoOn -> stringResource(
+    Sdk.SidecarComputePaygoOn -> if (blockNanoUsd == 0L) stringResource(
+        R.string.site_compute_paygo_usage,
+        kitMoney(addedNanoUsd, KitMoney.Balance, locale),
+        kitMoney(capNanoUsd, KitMoney.Balance, locale),
+    ) else stringResource(
         R.string.compute_paygo_state,
         kitMoney(blockNanoUsd, KitMoney.Balance, locale),
         kitMoney(addedNanoUsd, KitMoney.Balance, locale),

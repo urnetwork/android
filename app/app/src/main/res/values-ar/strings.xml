@@ -5021,6 +5021,7 @@
     <string name="site_compute_paygo_setup">إعداد في Stripe</string>
     <string name="site_compute_paygo_stop">إيقاف الشحن التلقائي</string>
     <string name="site_compute_paygo_threshold">اشحن عندما يقل الرصيد عن (دولار أمريكي)</string>
+    <string name="site_compute_paygo_usage">أُضيف هذا الشهر %1$s من %2$s.</string>
     <string name="site_manage">إدارة</string>
     <string name="site_payment_error_already_subscribed">لديك Pro بالفعل، لذا لم يتم تحصيل أي مبلغ. يمكنك إدارة اشتراكك من حسابك.</string>
     <string name="site_payment_error_network">تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>

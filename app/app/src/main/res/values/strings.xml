@@ -5093,6 +5093,7 @@
     <string name="site_compute_paygo_setup">Set up in Stripe</string>
     <string name="site_compute_paygo_stop">Turn off automatic credit</string>
     <string name="site_compute_paygo_threshold">Add credit below (USD)</string>
+    <string name="site_compute_paygo_usage">Added this month: %1$s of %2$s.</string>
     <string name="site_manage">Manage</string>
     <string name="site_payment_error_already_subscribed">You already have Pro, so nothing was charged. Manage your subscription from your account.</string>
     <string name="site_payment_error_network">Could not connect. Check your internet connection and try again.</string>

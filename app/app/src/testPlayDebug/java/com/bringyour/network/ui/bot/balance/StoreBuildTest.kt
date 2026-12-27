@@ -58,7 +58,7 @@ class StoreBuildTest {
     private var page by mutableStateOf<@Composable () -> Unit>({})
     private var step by mutableStateOf(0)
 
-    private fun words(id: Int) = application.getString(id)
+    private fun words(id: Int, vararg with: Any) = application.getString(id, *with)
 
     /** Actions that only note their names. */
     private inline fun <reified T : Any> noted(): T = T::class.java.cast(
@@ -105,7 +105,7 @@ class StoreBuildTest {
     fun payAsYouGoSaysHowItStandsAndNoMore() {
         start()
         val store = PaygoPageUi(
-            open = true, read = content, blockNanoUsd = 5_000_000_000, addedNanoUsd = 5_000_000_000, thresholdNanoUsd = 5_000_000_000,
+            open = true, read = content, blockNanoUsd = 0, addedNanoUsd = 7_000_000_000, thresholdNanoUsd = 5_000_000_000,
             billAtNanoUsd = 20_000_000_000, capNanoUsd = 50_000_000_000,
         )
         val states = listOf(Sdk.SidecarComputePaygoOn, Sdk.SidecarComputePaygoOff, Sdk.SidecarComputePaygoSuspended, "")
@@ -115,6 +115,9 @@ class StoreBuildTest {
             for (id in listOf(R.string.site_compute_paygo_threshold, R.string.site_compute_paygo_bill, R.string.site_compute_paygo_cap)) {
                 compose.onNodeWithText(words(id)).assertDoesNotExist()
             }
+            // what was added this month and the limit, without a price
+            val stands = if (state == Sdk.SidecarComputePaygoOn) 1 else 0
+            compose.onAllNodesWithText(words(R.string.site_compute_paygo_usage, "$7.00", "$50.00")).assertCountEquals(stands)
         }
     }
 
@@ -124,10 +127,11 @@ class StoreBuildTest {
         for (paygo in listOf(Sdk.SidecarComputePaygoOn, Sdk.SidecarComputePaygoOff, Sdk.SidecarComputePaygoSuspended, "")) {
             val ui = BalanceUi(
                 read = content, state = "active", planRead = content, planName = "Compute Mini", planCredits = 5, planMarket = elsewhere,
-                planRenewMillis = 1_799_928_000_000, paygo = PaygoUi(paygo, 5_000_000_000, 0, 50_000_000_000),
+                planRenewMillis = 1_799_928_000_000, paygo = PaygoUi(paygo, 0, 7_000_000_000, 50_000_000_000),
             )
             draw { BalanceFrame(ui, noted(), onBack = {}, openPlans = {}, manage = { called += "manage $it" }) }
             saysElsewhereAlone()
+            compose.onAllNodesWithText(words(R.string.site_compute_paygo_usage, "$7.00", "$50.00")).assertCountEquals(if (paygo == Sdk.SidecarComputePaygoOn) 1 else 0)
         }
         assertEquals(emptyList<String>(), called.filter { it.startsWith("manage") })
     }

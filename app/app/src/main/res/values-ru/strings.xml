@@ -5021,6 +5021,7 @@
     <string name="site_compute_paygo_setup">Настроить в Stripe</string>
     <string name="site_compute_paygo_stop">Отключить автопополнение</string>
     <string name="site_compute_paygo_threshold">Пополнять при балансе ниже (USD)</string>
+    <string name="site_compute_paygo_usage">За месяц пополнено на %1$s из %2$s.</string>
     <string name="site_manage">Управление</string>
     <string name="site_payment_error_already_subscribed">У вас уже есть Pro, поэтому оплата не списана. Управляйте подпиской в своём аккаунте.</string>
     <string name="site_payment_error_network">Не удалось подключиться. Проверьте подключение к интернету и попробуйте снова.</string>

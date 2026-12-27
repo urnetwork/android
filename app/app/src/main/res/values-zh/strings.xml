@@ -5021,6 +5021,7 @@
     <string name="site_compute_paygo_setup">在 Stripe 中设置</string>
     <string name="site_compute_paygo_stop">关闭自动充值</string>
     <string name="site_compute_paygo_threshold">低于此余额时充值（美元）</string>
+    <string name="site_compute_paygo_usage">本月已充值 %1$s，上限为 %2$s。</string>
     <string name="site_manage">管理</string>
     <string name="site_payment_error_already_subscribed">您已拥有 Pro，因此未扣款。请在您的账户中管理订阅。</string>
     <string name="site_payment_error_network">无法连接。请检查您的网络连接后重试。</string>

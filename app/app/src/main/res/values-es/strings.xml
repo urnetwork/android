@@ -5021,6 +5021,7 @@
     <string name="site_compute_paygo_setup">Configurar en Stripe</string>
     <string name="site_compute_paygo_stop">Desactivar el crédito automático</string>
     <string name="site_compute_paygo_threshold">Añadir crédito por debajo de (USD)</string>
+    <string name="site_compute_paygo_usage">Añadido este mes: %1$s de %2$s.</string>
     <string name="site_manage">Gestionar</string>
     <string name="site_payment_error_already_subscribed">Ya tienes Pro, así que no se te cobró nada. Gestiona tu suscripción desde tu cuenta.</string>
     <string name="site_payment_error_network">No se pudo conectar. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
