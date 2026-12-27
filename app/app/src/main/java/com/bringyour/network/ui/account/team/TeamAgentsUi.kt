@@ -343,12 +343,13 @@ internal fun agentPlace(harnessName: String, deviceName: String): String? = when
     else -> stringResource(R.string.agent_access_on_device, pageName(harnessName), pageName(deviceName))
 }
 
-/** Why an act did nothing, or that nobody knows yet whether it did. The rest are the repositories'. */
+/** Why an act did nothing, or that nobody knows yet whether it did. The rest are the repositories', but for one that names a repository. */
 @Composable
 internal fun agentAccessError(errorId: String, answeredOnName: String): String = when (errorId) {
     Sdk.SidecarTeamAgentErrorRules -> stringResource(R.string.agent_access_rules_closed)
     Sdk.SidecarTeamAgentErrorBusy -> stringResource(R.string.agent_access_error_busy)
     Sdk.SidecarTeamAgentErrorLevel -> stringResource(R.string.agent_access_error_level)
+    Sdk.SidecarTeamProjectErrorClosed -> stringResource(R.string.repo_access_error_gone)
     else -> repoAccessError(errorId, answeredOnName)
 }
 

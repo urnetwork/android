@@ -30,6 +30,7 @@ import com.bringyour.network.ui.bot.agents.BotAgentUi
 import com.bringyour.network.ui.bot.agents.agentAccess
 import com.bringyour.network.ui.bot.agents.agentAnswers
 import com.bringyour.network.ui.bot.agents.botAgentAccessWords
+import com.bringyour.network.ui.bot.agents.isOnBotCard
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitNewest
@@ -239,6 +240,10 @@ class TeamAgentsFixtureTest {
         button(words(R.string.send)).assertIsNotEnabled()
         show(prompt.copy(stateId = Sdk.SidecarTeamStepFailed, errorId = Sdk.SidecarTeamAgentErrorBusy))
         has(words(R.string.agent_access_error_busy))
+        // never the words that are about a repository
+        show(prompt.copy(stateId = Sdk.SidecarTeamStepFailed, errorId = Sdk.SidecarTeamProjectErrorClosed))
+        has(words(R.string.repo_access_error_gone))
+        hasNot(words(R.string.repo_access_error_closed))
     }
 
     private val used = TeamAgentUse(
@@ -487,6 +492,14 @@ class TeamAgentsFixtureTest {
         compose.waitForIdle()
         has(words(R.string.agent_access_agent_unknown))
         hasNot("asks to use your session")
+    }
+
+    /** The Bot area's card would offer Approve without what a yes gives: a teammate's request is decided in Pending approvals alone. */
+    @Test
+    fun aTeammatesRequestIsNoCardOfASession() {
+        assertEquals(false, isOnBotCard(reviewRunId = "", Sdk.SidecarApprovalKindAgentRequest))
+        assertEquals(false, isOnBotCard(reviewRunId = "r1", actionId = ""))
+        assertEquals(true, isOnBotCard(reviewRunId = "", actionId = "mail_send"))
     }
 
     /** An answer that waits is a row of its own over the requests, without a word of it, and leads to its session. */
