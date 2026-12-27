@@ -50,11 +50,38 @@ internal data class PublishedNameUi(
     val canAgain: Boolean = false,
     val canForget: Boolean = false,
     val working: Boolean = false,
-    // an Sdk.SidecarPublishNameError*: stopping it, or taking it off the list, didn't come through
+    // an Sdk.SidecarPublishNameError*: what was last asked of it didn't come through
     val errorId: String = "",
+    // until when a new network can't have one more address, with that error
+    val untilErrorMillis: Long = 0,
+    // [host] is on a domain of the network's own, and [alsoHost] is the name of ours that opens it too
+    val own: Boolean = false,
+    val alsoHost: String = "",
+    // while that opens, an Sdk.SidecarPublishNameOwn*, and an Sdk.SidecarPublishNameOwnProblem* for why it waits longer
+    val ownStateId: String = "",
+    val ownProblemId: String = "",
+    // an Sdk.SidecarPublishNameWay*
+    val recordWayId: String = "",
+    // to set where the domain's DNS is, and when they were last looked for
+    val records: List<PublishNameRecordUi> = emptyList(),
+    val checkedMillis: Long = 0,
+    val canAllow: Boolean = false,
+    val canCheck: Boolean = false,
 ) {
     override fun toString() = "PublishedNameUi"
 }
+
+/** One DNS record to set, each part exactly as it is. No secret. */
+@Immutable
+internal data class PublishNameRecordUi(
+    // an Sdk.SidecarPublishNameRecord*
+    val useId: String,
+    val type: String,
+    val name: String,
+    val value: String,
+    // it was there at the last look
+    val found: Boolean = false,
+)
 
 /** What the person is about to publish. [digest] stands for all of it as it was read. */
 @Immutable
@@ -65,6 +92,19 @@ internal data class PublishNameFormUi(
     // an Sdk.SidecarPublishNameError*, "" for none
     val portErrorId: String = "",
     val service: String = "",
+    // the network's own domains that the address can be on, and the one chosen, "" for a name of ours. For none, an
+    // Sdk.SidecarPublishNameDomains* says why
+    val domains: List<String> = emptyList(),
+    val domainsReasonId: String = "",
+    val domain: String = "",
+    // with a domain: how its records lead here, Sdk.SidecarPublishNameWay*, and the name of ours that opens the page too
+    val recordWayIds: List<String> = emptyList(),
+    val recordWayId: String = "",
+    val alsoHost: String = "",
+    // the certificate authority's terms, which the person agrees to by publishing, and what it calls this version of them
+    val termsUrl: String = "",
+    val termsVersion: String = "",
+    // with a domain it is what stands before that, "" for the domain itself
     val name: String = "",
     // the whole name as it will be
     val host: String = "",
@@ -94,11 +134,20 @@ internal interface PublishNamesActions {
     fun openAgain(key: String) = Unit
     fun setPort(text: String) = Unit
     fun setName(text: String) = Unit
+
+    /** One of the network's own domains, "" for a name of ours. */
+    fun setDomain(domain: String) = Unit
+    fun setRecordWay(recordWayId: String) = Unit
     fun setChoice(audienceId: String, durationMillis: Long) = Unit
 
     /** Asks that computer for what [digest] stands for. An approval comes before anything opens. */
     fun publish(digest: String) = Unit
     fun closeForm() = Unit
+
+    /** Adds the own address to the network. Of one that is led here by alias it accepts what stands above the button. */
+    fun allowHost(key: String) = Unit
+    fun checkRecords(key: String) = Unit
+
     /** Ends the link there is, for everybody who has it. */
     fun newLink(key: String) = Unit
     fun stop(key: String) = Unit
@@ -140,6 +189,16 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     canForget = name.canForget,
     working = name.working,
     errorId = name.errorId,
+    untilErrorMillis = name.untilErrorMillis,
+    own = name.own,
+    alsoHost = name.alsoHost,
+    ownStateId = name.ownStateId,
+    ownProblemId = name.ownProblemId,
+    recordWayId = name.recordWayId,
+    records = sdkValues(name.records.len(), name.records::get) { PublishNameRecordUi(it.useId, it.type, it.name, it.value, it.found) },
+    checkedMillis = name.checkedMillis,
+    canAllow = name.canAllow,
+    canCheck = name.canCheck,
 )
 
 private fun publishNameForm(form: SidecarPublishNameForm) = PublishNameFormUi(
@@ -147,6 +206,14 @@ private fun publishNameForm(form: SidecarPublishNameForm) = PublishNameFormUi(
     portFixed = form.portFixed,
     portErrorId = form.portErrorId,
     service = form.service,
+    domains = sdkValues(form.domains.len(), form.domains::get) { it },
+    domainsReasonId = form.domainsReasonId,
+    domain = form.domain,
+    recordWayIds = sdkValues(form.recordWayIds.len(), form.recordWayIds::get) { it },
+    recordWayId = form.recordWayId,
+    alsoHost = form.alsoHost,
+    termsUrl = form.termsUrl,
+    termsVersion = form.termsVersion,
     name = form.name,
     host = form.host,
     nameErrorId = form.nameErrorId,

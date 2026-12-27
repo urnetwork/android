@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.bridge
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -7,6 +8,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.goapps.goAppAudience
@@ -65,6 +68,8 @@ internal fun PublishNamesScreen(
     port: Long?,
     host: SidecarHostState,
     openApprovals: () -> Unit,
+    // the network's own domains (TM9)
+    openDomains: () -> Unit,
     onBack: () -> Unit,
 ) {
     val actions = remember(page) { publishNamesActions(page) }
@@ -77,7 +82,26 @@ internal fun PublishNamesScreen(
             actions.openForm(port)
         }
     }
-    PublishNamesFrame(page.shown(), host, actions, openApprovals, onBack)
+    // the open sheet offers a domain that was added there
+    var toDomains by rememberSaveable { mutableStateOf(false) }
+    LifecycleResumeEffect(holder) {
+        if (toDomains && holder != null) {
+            toDomains = false
+            actions.refresh()
+        }
+        onPauseOrDispose {}
+    }
+    PublishNamesFrame(
+        page.shown(),
+        host,
+        actions,
+        openApprovals,
+        openDomains = {
+            toDomains = true
+            openDomains()
+        },
+        onBack = onBack,
+    )
 }
 
 private fun publishNamesActions(page: SidecarPage<*, SidecarPublishNameViewController, PublishNamesUi>) = object : PublishNamesActions {
@@ -87,7 +111,11 @@ private fun publishNamesActions(page: SidecarPage<*, SidecarPublishNameViewContr
     override fun setPort(text: String) = act { setPort(text) }
     override fun setName(text: String) = act { setName(text) }
     override fun setChoice(audienceId: String, durationMillis: Long) = act { setChoice(audienceId, durationMillis) }
+    override fun setDomain(domain: String) = act { setDomain(domain) }
+    override fun setRecordWay(recordWayId: String) = act { setRecordWay(recordWayId) }
     override fun publish(digest: String) = act { publish(digest) }
+    override fun allowHost(key: String) = act { allowHost(key) }
+    override fun checkRecords(key: String) = act { checkRecords(key) }
     override fun closeForm() = act { closeForm() }
     override fun newLink(key: String) = act { newLink(key) }
     override fun stop(key: String) = act { stopName(key) }
@@ -100,7 +128,15 @@ private fun publishNamesActions(page: SidecarPage<*, SidecarPublishNameViewContr
 
 /** The page in its frame, drawn from state alone. */
 @Composable
-internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, actions: PublishNamesActions, openApprovals: () -> Unit, onBack: () -> Unit) {
+internal fun PublishNamesFrame(
+    ui: PublishNamesUi?,
+    host: SidecarHostState,
+    actions: PublishNamesActions,
+    openApprovals: () -> Unit,
+    openDomains: () -> Unit,
+    onBack: () -> Unit,
+) {
+    var opened by rememberSaveable { mutableStateOf("") }
     var stopping by rememberSaveable { mutableStateOf("") }
     var renewing by rememberSaveable { mutableStateOf("") }
     val read = ui?.read ?: pageReadOf(host)
@@ -108,7 +144,18 @@ internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, acti
     val failed = if (read.errorId.isEmpty()) stringResource(R.string.load_failed) else remoteLinkWords(read.errorId, holder)
     val words = pageWords(read, host, empty = stringResource(R.string.publish_name_empty), failed = failed, unavailable = if (read.errorId.isEmpty()) null else failed)
     val unavailable = ui?.unavailableId?.let(::publishNameUnavailable)?.let { stringResource(it) }
-    KitScreen(
+    // one with an address of the network's own, in the list's place
+    val open = ui?.names?.firstOrNull { it.key == opened && it.hasPage }?.takeIf { unavailable == null }
+    LaunchedEffect(ui, open) { if (ui != null && open == null) opened = "" }
+    if (open != null) {
+        BackHandler { opened = "" }
+        OwnNameFrame(
+            open,
+            actions,
+            overflow = nameActions(open, actions, onNewLink = { renewing = open.key }) { stopping = open.key },
+            onBack = { opened = "" },
+        )
+    } else KitScreen(
         title = stringResource(R.string.publish_name_title),
         onBack = onBack,
         primary = if (ui == null || unavailable != null || read.isLoading) null else {
@@ -125,7 +172,9 @@ internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, acti
                 ui.names.filter { it.asks }.forEach { name ->
                     block("asking:" + name.key) { AskingName(name, openApprovals) { stopping = name.key } }
                 }
-                rows(ui.names.filterNot { it.asks }, { "name:" + it.key }) { name -> NameRow(name, actions, onNewLink = { renewing = name.key }) { stopping = name.key } }
+                rows(ui.names.filterNot { it.asks }, { "name:" + it.key }) { name ->
+                    NameRow(name, actions, onOpen = { opened = name.key }, onNewLink = { renewing = name.key }) { stopping = name.key }
+                }
             }
         }
     }
@@ -147,7 +196,7 @@ internal fun PublishNamesFrame(ui: PublishNamesUi?, host: SidecarHostState, acti
             actions.newLink(name.key)
         }
     }
-    ui?.form?.let { PublishNameSheet(it, actions) }
+    ui?.form?.let { PublishNameSheet(it, actions, openDomains) }
 }
 
 /** Before the link that others have stops working. */
@@ -162,6 +211,10 @@ private fun NewLinkQuestion(name: PublishedNameUi, onDismiss: () -> Unit, onYes:
 // its approval waits for the person
 private val PublishedNameUi.asks: Boolean get() = stateId == Sdk.SidecarPublishNameStateAsking && approvalId.isNotEmpty()
 
+// its records and what is left to do for its address need a page of their own
+private val PublishedNameUi.hasPage: Boolean
+    get() = own && (stateId == Sdk.SidecarPublishNameStateOpening || stateId == Sdk.SidecarPublishNameStateOpen)
+
 /** One whose approval waits. The person reads that where every approval is answered, and never here. */
 @Composable
 private fun AskingName(name: PublishedNameUi, openApprovals: () -> Unit, onStop: () -> Unit) = KitAttention(
@@ -173,15 +226,15 @@ private fun AskingName(name: PublishedNameUi, openApprovals: () -> Unit, onStop:
     body = publishNameLines(name),
 )
 
+/** What can be done with a name that is no request any more. */
 @Composable
-private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onNewLink: () -> Unit, onStop: () -> Unit) {
+private fun nameActions(name: PublishedNameUi, actions: PublishNamesActions, onNewLink: () -> Unit, onStop: () -> Unit): List<KitAction> {
     val copy = rememberKitCopy()
     val links = LocalUriHandler.current
     val label = stringResource(R.string.publish_name_title)
-    val host = pageAddress(name.host)
     // the address comes from that computer: a page of the web, and nothing else that a link can start
     val isOpen = name.stateId == Sdk.SidecarPublishNameStateOpen && name.url.startsWith("https://")
-    val menu = listOfNotNull(
+    return listOfNotNull(
         if (isOpen) KitAction(stringResource(R.string.widget_open)) { runCatching { links.openUri(name.url) } } else null,
         if (isOpen) KitAction(stringResource(if (name.urlSecret) R.string.vless_copy_link else R.string.copy)) { copy(label, name.url, true) } else null,
         if (name.canNewLink) KitAction(stringResource(R.string.publish_name_new_link), onClick = onNewLink) else null,
@@ -189,15 +242,23 @@ private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onNewLi
         if (name.canStop) KitAction(stringResource(R.string.publish_name_stop), danger = true, onClick = onStop) else null,
         if (name.canForget) KitAction(stringResource(R.string.publish_name_forget)) { actions.forget(name.key) } else null,
     )
+}
+
+@Composable
+private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onOpen: () -> Unit, onNewLink: () -> Unit, onStop: () -> Unit) {
+    val host = pageAddress(name.host)
+    val menu = if (name.hasPage) emptyList() else nameActions(name, actions, onNewLink, onStop)
     KitRow(
         title = host,
         titleLines = KIT_WHOLE,
         supporting = publishNameLines(name),
         end = when {
             name.working -> KitEnd.Busy(host)
+            name.hasPage -> KitEnd.Go()
             menu.isEmpty() -> KitEnd.None
             else -> KitEnd.Menu(menu, host)
         },
+        onClick = if (name.hasPage) onOpen else null,
     )
 }
 
@@ -205,7 +266,7 @@ private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onNewLi
 @Composable
 internal fun publishNameState(name: PublishedNameUi): String? = when (name.stateId) {
     Sdk.SidecarPublishNameStateAsking -> stringResource(R.string.publish_name_asking)
-    Sdk.SidecarPublishNameStateOpening -> stringResource(R.string.publish_name_opening)
+    Sdk.SidecarPublishNameStateOpening -> stringResource(publishNameOpening(name))
     Sdk.SidecarPublishNameStateOpen -> if (name.untilMillis <= 0) null else stringResource(R.string.bot_thr_until, pageDate(name.untilMillis, time = true))
     Sdk.SidecarPublishNameStateEnded -> stringResource(publishNameEnded(name.endedId))
     else -> null
@@ -216,18 +277,31 @@ internal fun publishNameState(name: PublishedNameUi): String? = when (name.state
 private fun publishNameLines(name: PublishedNameUi): String =
     listOfNotNull(
         publishNameState(name),
-        publishNameError(name.errorId)?.let { stringResource(it) },
+        publishNameOwnProblem(name.ownProblemId)?.let { stringResource(it) },
+        publishNameFailed(name),
         publishNameFacts(name),
-        when {
-            name.urlSecret -> stringResource(R.string.publish_name_link_secret)
-            name.canNewLink && name.url.isEmpty() -> stringResource(R.string.publish_name_no_link)
-            else -> null
-        },
+        publishNameLink(name),
     ).joinToString("\n")
+
+/** That what was last asked of it didn't come through, null for nothing. */
+@Composable
+internal fun publishNameFailed(name: PublishedNameUi): String? = when {
+    name.errorId == Sdk.SidecarPublishNameErrorFirstDays && 0 < name.untilErrorMillis ->
+        stringResource(R.string.publish_name_error_first_days, pageDate(name.untilErrorMillis, time = true))
+    else -> publishNameError(name.errorId)?.let { stringResource(it) }
+}
+
+/** What the link of one for whoever has it does, or that there is none. */
+@Composable
+internal fun publishNameLink(name: PublishedNameUi): String? = when {
+    name.urlSecret -> stringResource(R.string.publish_name_link_secret)
+    name.canNewLink && name.url.isEmpty() -> stringResource(R.string.publish_name_no_link)
+    else -> null
+}
 
 /** What it leads to, and who may open it. */
 @Composable
-private fun publishNameFacts(name: PublishedNameUi): String? = kitFacts(
+internal fun publishNameFacts(name: PublishedNameUi): String? = kitFacts(
     kitFacts(stringResource(R.string.publish_name_port), pageAddress(name.port.toString())),
     publishNameService(name.service),
     goAppAudience(name.audienceId),
@@ -271,15 +345,26 @@ internal fun publishNameError(id: String): Int? = when (id) {
     Sdk.SidecarPublishNameErrorRules -> R.string.publish_name_error_rules
     Sdk.SidecarPublishNameErrorLimit -> R.string.publish_name_error_limit
     Sdk.SidecarPublishNameErrorNotReached -> R.string.publish_name_error_not_reached
+    Sdk.SidecarPublishNameErrorOwnTaken -> R.string.publish_name_error_own_taken
+    Sdk.SidecarPublishNameErrorOwnNone -> R.string.publish_name_error_own_none
+    Sdk.SidecarPublishNameErrorRole -> R.string.publish_name_error_role
+    Sdk.SidecarPublishNameErrorSignIn -> R.string.publish_name_error_sign_in
+    Sdk.SidecarPublishNameErrorEntries -> R.string.publish_name_error_entries
+    Sdk.SidecarPublishNameErrorRestricted -> R.string.publish_name_error_restricted
+    Sdk.SidecarPublishNameErrorMapped -> R.string.publish_name_error_mapped
+    Sdk.SidecarPublishNameErrorRefused -> R.string.publish_name_error_address_refused
     else -> R.string.publish_name_error_failed
 }
 
 @Composable
-private fun PublishNameSheet(form: PublishNameFormUi, actions: PublishNamesActions) {
+private fun PublishNameSheet(form: PublishNameFormUi, actions: PublishNamesActions, openDomains: () -> Unit) {
     // everything that the yes is for: where it moved, its end has to be seen again
     val asked = rememberKitAsked(
         remember(form) {
-            listOf(form.portText, form.service, form.host, form.audienceId, form.durationMillis, form.strangers, form.networkHost, form.showsNetwork).joinToString("\n")
+            listOf(
+                form.portText, form.service, form.host, form.audienceId, form.durationMillis, form.strangers, form.networkHost, form.showsNetwork,
+                form.domain, form.recordWayId, form.alsoHost, form.termsUrl, form.termsVersion,
+            ).joinToString("\n")
         },
     )
     KitSheet(
@@ -287,12 +372,12 @@ private fun PublishNameSheet(form: PublishNameFormUi, actions: PublishNamesActio
         onDismiss = actions::closeForm,
         asked = asked,
         foot = { PublishNameFoot(form, asked.read, actions) },
-    ) { PublishNameContent(form, actions) }
+    ) { PublishNameContent(form, actions, openDomains) }
 }
 
 /** The port, the name, who may open it and for how long, and then what follows from all of it. */
 @Composable
-internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesActions) {
+internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesActions, openDomains: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val enabled = form.stepId != Sdk.SidecarPublishNameStepWorking
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
@@ -318,17 +403,23 @@ internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesAc
                 onType = actions::setPort,
             )
         }
-        Typed(
-            shown = form.name,
-            label = stringResource(R.string.publish_name_field),
-            error = publishNameError(form.nameErrorId),
-            note = null,
-            keyboard = KeyboardType.Ascii,
-            enabled = enabled,
-            onType = actions::setName,
-        )
+        PublishNameDomain(form, enabled, actions, openDomains)
+        // each domain starts the name anew
+        key(form.domain) {
+            Typed(
+                shown = form.name,
+                label = stringResource(R.string.publish_name_field),
+                error = publishNameError(form.nameErrorId),
+                note = null,
+                keyboard = KeyboardType.Ascii,
+                enabled = enabled,
+                onType = actions::setName,
+            )
+        }
         // whole, on as many lines as it needs
         if (form.host.isNotEmpty()) KitNote(pageAddress(form.host))
+        if (form.alsoHost.isNotEmpty()) KitNote(stringResource(R.string.publish_name_also, pageAddress(form.alsoHost)))
+        if (form.domain.isNotEmpty()) PublishNameWay(form, enabled, actions)
         KitSectionTitle(stringResource(R.string.go_app_publish_who))
         KitChoice(
             form.audienceIds.map { KitOption(it, goAppAudience(it), enabled = enabled) },
@@ -343,7 +434,7 @@ internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesAc
         )
         if (form.strangers) KitNote(stringResource(R.string.publish_name_strangers), tone = KitTone.Caution)
         if (form.showsNetwork) KitNote(stringResource(R.string.publish_name_network_shown, pageAddress(form.networkHost)))
-        KitNote(stringResource(R.string.publish_name_next))
+        if (form.domain.isEmpty()) KitNote(stringResource(R.string.publish_name_next)) else PublishNameOwnEnd(form)
     }
 }
 

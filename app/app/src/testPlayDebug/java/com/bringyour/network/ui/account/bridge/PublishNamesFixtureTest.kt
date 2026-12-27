@@ -64,6 +64,20 @@ class PublishNamesFixtureTest {
         audienceIds = listOf(Sdk.SidecarBridgeAudienceMembers, Sdk.SidecarBridgeAudiencePublic), audienceId = Sdk.SidecarBridgeAudienceMembers,
         durationsMillis = listOf(3_600_000, 86_400_000), durationMillis = 86_400_000, canPublish = true, digest = "d1",
     )
+    // on a domain of the network's own, as its computer waits for the records
+    private val caa = PublishNameRecordUi(
+        Sdk.SidecarPublishNameRecordCaa, "CAA", "www.example.com", "0 issue \"letsencrypt.org; accounturi=https://acme.example/acct/1\"",
+    )
+    private val address = PublishNameRecordUi(Sdk.SidecarPublishNameRecordAddress, "A", "www.example.com", "192.0.2.10")
+    private val own = up.copy(
+        key = "n4", host = "www.example.com", url = "", stateId = Sdk.SidecarPublishNameStateOpening, own = true, alsoHost = "www-example.example.ur.network",
+        ownStateId = Sdk.SidecarPublishNameOwnRecords, recordWayId = Sdk.SidecarPublishNameWayAddress, records = listOf(caa, address), canCheck = true,
+    )
+    private val ownForm = form.copy(
+        domains = listOf("example.com"), domain = "example.com", networkHost = "example.ur.network", name = "www", host = "www.example.com",
+        recordWayIds = listOf(Sdk.SidecarPublishNameWayAddress, Sdk.SidecarPublishNameWayAlias), recordWayId = Sdk.SidecarPublishNameWayAddress,
+        alsoHost = "www-example.example.ur.network", termsUrl = "https://acme.example/terms.pdf", termsVersion = "v1.5",
+    )
     private var ui by mutableStateOf<PublishNamesUi?>(PublishNamesUi(content, deviceName = "Build server", names = listOf(asking, up, ended)))
     private val asked = mutableListOf<String>()
 
@@ -73,6 +87,11 @@ class PublishNamesFixtureTest {
         override fun setPort(text: String) = say("port $text")
         override fun setName(text: String) = say("name $text")
         override fun setChoice(audienceId: String, durationMillis: Long) = say("choice $audienceId $durationMillis")
+        override fun refresh() = say("refresh")
+        override fun setDomain(domain: String) = say("domain $domain")
+        override fun setRecordWay(recordWayId: String) = say("way $recordWayId")
+        override fun allowHost(key: String) = say("allow $key")
+        override fun checkRecords(key: String) = say("check $key")
         override fun publish(digest: String) = say("publish $digest")
         override fun closeForm() = say("close")
         override fun newLink(key: String) = say("new link $key")
@@ -92,7 +111,9 @@ class PublishNamesFixtureTest {
     private fun words(@StringRes id: Int, vararg values: String) = application.getString(id, *values)
 
     private fun open() = compose.setContent {
-        URNetworkTheme { PublishNamesFrame(ui, SidecarHostState.Online, actions, openApprovals = { say("approvals") }, onBack = { say("leave") }) }
+        URNetworkTheme {
+            PublishNamesFrame(ui, SidecarHostState.Online, actions, openApprovals = { say("approvals") }, openDomains = { say("domains") }, onBack = { say("leave") })
+        }
     }
 
     // a sheet's inside, without the window it stands in
@@ -101,7 +122,7 @@ class PublishNamesFixtureTest {
         compose.setContent {
             URNetworkTheme {
                 Column {
-                    PublishNameContent(shown, actions)
+                    PublishNameContent(shown, actions, openDomains = { say("domains") })
                     PublishNameFoot(shown, read, actions)
                 }
             }
@@ -282,5 +303,96 @@ class PublishNamesFixtureTest {
         compose.onNodeWithText(words(R.string.publish_name_error_port_number), substring = true).assertExists()
         show(form.copy(portText = "22", portFixed = false, stepId = Sdk.SidecarPublishNameStepFailed, errorId = Sdk.SidecarPublishNameErrorNotReached))
         compose.onNodeWithText(words(R.string.publish_name_error_not_reached)).assertExists()
+    }
+
+    @Test
+    fun aDomainOfTheNetworkIsChosenAndSaysWhatFollows() {
+        val show = openSheet(ownForm.copy(domain = "", recordWayIds = emptyList(), recordWayId = "", alsoHost = "", termsUrl = "", termsVersion = "", name = "wiki"))
+        compose.onNodeWithText(words(R.string.publish_name_next)).assertExists()
+        compose.onNodeWithText(words(R.string.publish_name_own_next)).assertDoesNotExist()
+        compose.onNode(hasText("example.com", substring = true) and hasClickAction()).performClick()
+        show(ownForm)
+        compose.onNodeWithText("www-example.example.ur.network", substring = true).assertExists()
+        compose.onNodeWithText(words(R.string.publish_name_way_address_note, "www.example.com").take(40), substring = true).assertExists()
+        for (said in listOf(R.string.publish_name_own_terms, R.string.publish_name_own_next)) compose.onNodeWithText(words(said)).assertExists()
+        compose.onNodeWithText("v1.5", substring = true).assertExists()
+        compose.onNodeWithText("https://acme.example/terms.pdf", substring = true).assertExists()
+        compose.onNodeWithText(words(R.string.publish_name_next)).assertDoesNotExist()
+        button(words(R.string.publish_name_way_alias)).performClick()
+        show(ownForm.copy(recordWayId = Sdk.SidecarPublishNameWayAlias))
+        compose.onNodeWithText(words(R.string.publish_name_way_alias_note, "").trimEnd(' ', '.'), substring = true).assertExists()
+        assertAsked("domain example.com", "way ${Sdk.SidecarPublishNameWayAlias}")
+    }
+
+    @Test
+    fun withoutADomainTheSheetSaysWhyOrLeadsToThem() {
+        val show = openSheet(form.copy(domainsReasonId = Sdk.SidecarPublishNameDomainsNone))
+        button(words(R.string.publish_name_domain_add)).performClick()
+        show(form.copy(domainsReasonId = Sdk.SidecarPublishNameDomainsRole))
+        compose.onNodeWithText(words(R.string.publish_name_domain_role)).assertExists()
+        compose.onNodeWithText(words(R.string.publish_name_domain_add)).assertDoesNotExist()
+        show(form.copy(domainsReasonId = Sdk.SidecarPublishNameDomainsUnread))
+        compose.onNodeWithText(words(R.string.publish_name_domain_unread)).assertExists()
+        button(words(R.string.retry)).performClick()
+        show(form.copy(domainsReasonId = Sdk.SidecarPublishNameDomainsReading))
+        compose.onNodeWithText(words(R.string.publish_name_domain_unread)).assertDoesNotExist()
+        assertAsked("domains", "refresh")
+    }
+
+    @Test
+    fun anOwnAddressShowsItsRecordsToSet() {
+        open()
+        ui = ui!!.copy(names = listOf(own))
+        // before its CAA record is there, the address isn't added
+        compose.onNodeWithText(words(R.string.publish_name_own_records_first), substring = true).assertExists()
+        button(own.host).performClick()
+        for (record in own.records) compose.onNodeWithText(record.value).assertExists()
+        compose.onNodeWithText(words(R.string.publish_name_own_record_caa)).assertExists()
+        compose.onNodeWithText(words(R.string.publish_name_own_allow)).assertDoesNotExist()
+        button(words(R.string.burner_records_check)).performClick()
+        compose.onAllNodes(hasText(words(R.string.copy)) and hasClickAction())[1].performClick()
+        compose.runOnIdle {
+            val clip = application.getSystemService(ClipboardManager::class.java).primaryClip
+            assertEquals(caa.value, clip?.getItemAt(0)?.text?.toString())
+        }
+        ui = ui!!.copy(names = listOf(own.copy(records = listOf(caa.copy(found = true), address))))
+        compose.waitForIdle()
+        compose.onNodeWithText(words(R.string.publish_name_own_records)).assertExists()
+        compose.onNodeWithContentDescription(words(R.string.private_found_at)).assertExists()
+        assertAsked("check n4")
+    }
+
+    @Test
+    fun anOwnAddressIsAddedByThePressAlone() {
+        open()
+        val ready = own.copy(ownStateId = Sdk.SidecarPublishNameOwnUnallowed, canAllow = true, canCheck = false)
+        ui = ui!!.copy(names = listOf(ready))
+        button(own.host).performClick()
+        assertAsked()
+        compose.onNodeWithText(words(R.string.publish_name_own_unallowed)).assertExists()
+        // led here by alias, URnetwork can get certificates too: that stands above the button
+        val alias = words(R.string.publish_name_way_alias_note, "").trimEnd(' ', '.')
+        compose.onNodeWithText(alias, substring = true).assertDoesNotExist()
+        ui = ui!!.copy(names = listOf(ready.copy(recordWayId = Sdk.SidecarPublishNameWayAlias)))
+        compose.waitForIdle()
+        compose.onNodeWithText(alias, substring = true).assertExists()
+        button(words(R.string.publish_name_own_allow)).performClick()
+        assertAsked("allow n4")
+        // whoever may not add it reads who can
+        ui = ui!!.copy(names = listOf(ready.copy(canAllow = false)))
+        compose.waitForIdle()
+        compose.onNodeWithText(words(R.string.publish_name_own_allow)).assertDoesNotExist()
+        compose.onNodeWithText(words(R.string.publish_name_error_role)).assertExists()
+    }
+
+    @Test
+    fun aNameOfOursHasNoPageOfRecords() {
+        open()
+        ui = ui!!.copy(names = listOf(up.copy(stateId = Sdk.SidecarPublishNameStateOpening)))
+        compose.onNodeWithText(words(R.string.publish_name_opening), substring = true).assertExists()
+        menuOf(up.host).performClick()
+        button(words(R.string.publish_name_stop)).assertIsEnabled()
+        assertEquals(null, publishNameOwnProblem(""))
+        assertEquals(R.string.publish_name_opening, publishNameOpening(own.copy(ownStateId = "a state of next year")))
     }
 }

@@ -5,9 +5,11 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.bridge.OwnNameFrame
 import com.bringyour.network.ui.account.bridge.PublishNameContent
 import com.bringyour.network.ui.account.bridge.PublishNameFoot
 import com.bringyour.network.ui.account.bridge.PublishNameFormUi
+import com.bringyour.network.ui.account.bridge.PublishNameRecordUi
 import com.bringyour.network.ui.account.bridge.PublishNamesActions
 import com.bringyour.network.ui.account.bridge.PublishNamesFrame
 import com.bringyour.network.ui.account.bridge.PublishNamesUi
@@ -56,6 +58,24 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
         strangers = true, networkHost = "example.ur.network", showsNetwork = true, canPublish = true, digest = "d",
     )
 
+    private val own = PublishedNameUi(
+        "n6", "www.example.com", "", 8080, "Example Wiki", Sdk.SidecarBridgeAudiencePublic, stateId = Sdk.SidecarPublishNameStateOpening, canStop = true,
+        own = true, alsoHost = "www-example.example.ur.network", ownStateId = Sdk.SidecarPublishNameOwnRecords,
+        recordWayId = Sdk.SidecarPublishNameWayAddress, canCheck = true,
+        records = listOf(
+            PublishNameRecordUi(
+                Sdk.SidecarPublishNameRecordCaa, "CAA", "www.example.com", "0 issue \"letsencrypt.org; accounturi=https://acme.example/acct/1\"", found = true,
+            ),
+            PublishNameRecordUi(Sdk.SidecarPublishNameRecordAddress, "A", "www.example.com", "192.0.2.10"),
+            PublishNameRecordUi(Sdk.SidecarPublishNameRecordAddress, "AAAA", "www.example.com", "2001:db8::10"),
+        ),
+    )
+    private val ownForm = form.copy(
+        domains = listOf("example.com", "example.org"), domain = "example.com", name = "www", host = "www.example.com", alsoHost = "www-example.example.ur.network",
+        recordWayIds = listOf(Sdk.SidecarPublishNameWayAddress, Sdk.SidecarPublishNameWayAlias), recordWayId = Sdk.SidecarPublishNameWayAddress,
+        termsUrl = "https://acme.example/terms.pdf", termsVersion = "v1.5", showsNetwork = false,
+    )
+
     @After
     fun dark() {
         URTheme.colors = DarkURColors
@@ -100,6 +120,30 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun givingOnAnOwnDomain() = draw("publish-name-own-domain-compact") { Giving(ownForm) }
+
+    @Test @Config(qualifiers = WindowSizes.EXPANDED)
+    fun givingOnAnOwnDomainByAlias() = draw("publish-name-own-domain-alias-expanded") {
+        Giving(ownForm.copy(recordWayId = Sdk.SidecarPublishNameWayAlias))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun ownRecords() = draw("publish-name-own-records-compact") { Own(own) }
+
+    @Test @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun ownRecordsLargeRightToLeft() = draw("publish-name-own-records-large-rtl") { Own(own) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun ownToAdd() = draw("publish-name-own-add-light-compact", light = true) {
+        Own(
+            own.copy(
+                ownStateId = Sdk.SidecarPublishNameOwnUnallowed, recordWayId = Sdk.SidecarPublishNameWayAlias, canAllow = true, canCheck = false,
+                records = listOf(PublishNameRecordUi(Sdk.SidecarPublishNameRecordAddress, "CNAME", "www.example.com", "www-example.example.ur.network", found = true)),
+            ),
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun stopping() = draw("publish-name-stop-compact") {
         DialogOver(page = { Page(names) }) {
             KitConfirmContent(
@@ -112,11 +156,15 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Page(ui: PublishNamesUi) = PublishNamesFrame(ui, SidecarHostState.Online, actions, openApprovals = {}, onBack = {})
+    private fun Page(ui: PublishNamesUi) = PublishNamesFrame(ui, SidecarHostState.Online, actions, openApprovals = {}, openDomains = {}, onBack = {})
+
+    @Composable
+    private fun Own(name: PublishedNameUi) =
+        OwnNameFrame(name, actions, overflow = listOf(KitAction(stringResource(R.string.publish_name_stop), danger = true) {}), onBack = {})
 
     @Composable
     private fun Giving(form: PublishNameFormUi) = SheetOver(page = { Page(names) }) {
-        KitSheetContent(stringResource(R.string.publish_name_give), foot = { PublishNameFoot(form, read = true, actions) }) { PublishNameContent(form, actions) }
+        KitSheetContent(stringResource(R.string.publish_name_give), foot = { PublishNameFoot(form, read = true, actions) }) { PublishNameContent(form, actions, openDomains = {}) }
     }
 
     private fun draw(name: String, light: Boolean = false, content: @Composable () -> Unit) {

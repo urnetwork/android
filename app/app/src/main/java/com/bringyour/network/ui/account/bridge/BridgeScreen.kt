@@ -123,6 +123,7 @@ internal fun BridgeScreen(
     // T3, with a string resource that says why one tap wasn't enough, or 0
     onNewEnclave: (why: Int) -> Unit,
     openApprovals: () -> Unit,
+    openDomains: () -> Unit,
     openSupport: () -> Unit,
     files: FileLinksViewModel = hiltViewModel(),
 ) {
@@ -145,7 +146,7 @@ internal fun BridgeScreen(
                     BridgePlace.Entry -> BridgeEntryFrame(ui, host, actions, back)
                     BridgePlace.SignIn -> viewModel.signIn?.let { BridgeSignInScreen(it, host, back) }
                     BridgePlace.Files -> FileLinksPage(files, back)
-                    BridgePlace.Names -> viewModel.names?.let { PublishNamesScreen(it, viewModel.namesPort, host, openApprovals, back) }
+                    BridgePlace.Names -> viewModel.names?.let { PublishNamesScreen(it, viewModel.namesPort, host, openApprovals, openDomains, back) }
                 }
             }
         },
