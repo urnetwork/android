@@ -750,6 +750,9 @@ private fun MainNavHostContent(
     // region picker; it never changes the region by itself
     CantReachRegionPrompt()
 
+    // after a crash, whether to send its report
+    CrashReportDialog()
+
     VpnBlockedByAndroidPrompt()
 
     BackgroundRestrictedPrompt(

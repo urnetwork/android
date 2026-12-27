@@ -55,9 +55,11 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -287,6 +289,7 @@ fun AdvancedSettingsSheet(
                     isPro = isPro,
                     setResidentialOnly = viewModel::setResidentialOnly,
                     setUniqueIp = viewModel::setUniqueIp,
+                    requestNewAddress = viewModel::requestNewAddress,
                     upgrade = { feature ->
                         close()
                         navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, feature)
@@ -446,6 +449,8 @@ private fun AdvancedExitTypeSection(
     isPro: Boolean,
     setResidentialOnly: (Boolean) -> Unit,
     setUniqueIp: (Boolean) -> Unit,
+    // another unique exit in the same location
+    requestNewAddress: () -> Unit,
     // the upgrade screen, for a Pro feature (Sdk.PaywallFeature*, or "")
     upgrade: (String) -> Unit,
 ) {
@@ -478,6 +483,9 @@ private fun AdvancedExitTypeSection(
                 }
             },
         )
+        if (snapshot.uniqueIp) {
+            AdvancedNewAddress(snapshot, requestNewAddress)
+        }
         // why the exit type cannot be met (the snapshot's exit filter status)
         when (snapshot.exitFilterStatus) {
             Sdk.ExitFilterStatusUpgradeRequired -> {
@@ -497,6 +505,82 @@ private fun AdvancedExitTypeSection(
             Sdk.ExitFilterStatusUniqueRateLimited ->
                 AdvancedStatus(stringResource(id = R.string.advanced_unique_rate_limited))
         }
+    }
+}
+
+/** The words of a New address note (Sdk.AdvancedNewAddressNote*), or null for none. */
+@Composable
+private fun advancedNewAddressText(note: String): String? = when (note) {
+    Sdk.AdvancedNewAddressNoteNotConnected -> stringResource(id = R.string.advanced_new_address_not_connected)
+    Sdk.AdvancedNewAddressNoteChanging -> stringResource(id = R.string.advanced_new_address_changing)
+    Sdk.AdvancedNewAddressNoteChanged -> stringResource(id = R.string.advanced_new_address_changed)
+    Sdk.AdvancedNewAddressNoteRateLimited -> stringResource(id = R.string.advanced_new_address_rate_limited)
+    Sdk.AdvancedNewAddressNoteNoSupply -> stringResource(id = R.string.advanced_new_address_no_supply)
+    Sdk.AdvancedNewAddressNoteUnconfirmed -> stringResource(id = R.string.advanced_new_address_unconfirmed)
+    Sdk.AdvancedNewAddressNoteFailed -> stringResource(id = R.string.advanced_new_address_failed)
+    else -> null
+}
+
+/** Whether a New address note says that the address could not be changed. */
+internal fun isAdvancedNewAddressRefusal(note: String): Boolean =
+    note == Sdk.AdvancedNewAddressNoteRateLimited ||
+        note == Sdk.AdvancedNewAddressNoteNoSupply ||
+        note == Sdk.AdvancedNewAddressNoteFailed
+
+// every note, for the room the note's line keeps
+private val AdvancedNewAddressNotes = listOf(
+    Sdk.AdvancedNewAddressNoteNotConnected,
+    Sdk.AdvancedNewAddressNoteChanging,
+    Sdk.AdvancedNewAddressNoteChanged,
+    Sdk.AdvancedNewAddressNoteRateLimited,
+    Sdk.AdvancedNewAddressNoteNoSupply,
+    Sdk.AdvancedNewAddressNoteUnconfirmed,
+    Sdk.AdvancedNewAddressNoteFailed,
+)
+
+/**
+ * Unique IP's New address, while Unique IP is on: another exit that no other
+ * device of the network uses, in the same location, as ur.io has it for a
+ * hosted proxy. The panel says when it can be pressed and what its note is.
+ * The note's place is as tall as the longest note in the language, so a note
+ * that comes, changes or goes moves nothing under it.
+ */
+@Composable
+private fun AdvancedNewAddress(
+    snapshot: AdvancedSettingsReading,
+    requestNewAddress: () -> Unit,
+) {
+    // URButton is at least 48 dp tall
+    URButton(
+        onClick = requestNewAddress,
+        style = ButtonStyle.OUTLINE,
+        enabled = snapshot.newAddressEnabled,
+        borderColor = BlueMedium,
+        modifier = Modifier.fillMaxWidth(),
+    ) { _ ->
+        Text(
+            stringResource(id = R.string.advanced_new_address),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (snapshot.newAddressEnabled) TextPrimary else TextMuted
+        )
+    }
+    Box(modifier = Modifier.fillMaxWidth()) {
+        AdvancedNewAddressNotes.forEach { note ->
+            Text(
+                advancedNewAddressText(note).orEmpty(),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier
+                    .alpha(0f)
+                    .clearAndSetSemantics {},
+            )
+        }
+        Text(
+            advancedNewAddressText(snapshot.newAddressNote).orEmpty(),
+            style = MaterialTheme.typography.bodySmall,
+            color = if (isAdvancedNewAddressRefusal(snapshot.newAddressNote)) Amber else TextMuted,
+            // TalkBack says a note that comes after the press
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
     }
 }
 

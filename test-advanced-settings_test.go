@@ -479,6 +479,7 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 		"fun stepMaxProviders(step: Int)":                              "controller?.stepMaxProviders(step.toLong())",
 		"fun setResidentialOnly(residentialOnly: Boolean)":             "controller?.setResidentialOnly(residentialOnly)",
 		"fun setUniqueIp(uniqueIp: Boolean)":                           "controller?.setUniqueIp(uniqueIp)",
+		"fun requestNewAddress()":                                      "controller?.requestNewAddress()",
 		"fun setCarrier(carrierId: String, carrierName: String)":       "controller?.setCarrier(carrierId, carrierName)",
 		"fun setFixedIpBackup(location: ConnectLocation?)":             "controller?.setFixedIpBackup(location)",
 		"fun setPostQuantumEncryption(postQuantumEncryption: Boolean)": "controller?.setPostQuantumEncryption(postQuantumEncryption)",
@@ -701,6 +702,63 @@ func TestAdvancedUniqueIp(t *testing.T) {
 	}
 	if !strings.Contains(ui, "private const val ADVANCED_DISABLED_ALPHA = 0.38f") {
 		t.Error("the greyed rows are not at Material's disabled alpha")
+	}
+}
+
+// Unique IP's New address (owner, 2026-12-25: "Yes, in all four apps"), as
+// ur.io has it for a hosted proxy: under the switch and only while it is on.
+// The panel says when it can be pressed and which note it has; the app has a
+// line for every note, amber for the three that refuse, and keeps the longest
+// note's room, so nothing under it moves. TalkBack says a note as it comes.
+func TestAdvancedNewAddress(t *testing.T) {
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	advancedContainsInOrder(t, "the exit type's New address", advancedFunction(t, ui, "private fun AdvancedExitTypeSection("),
+		"upgrade(Sdk.PaywallFeatureUniqueExit)",
+		"if (snapshot.uniqueIp) {",
+		"AdvancedNewAddress(snapshot, requestNewAddress)",
+		"when (snapshot.exitFilterStatus) {",
+	)
+	if !strings.Contains(ui, "requestNewAddress = viewModel::requestNewAddress,") {
+		t.Error("the editor does not wire New address")
+	}
+	button := advancedFunction(t, ui, "private fun AdvancedNewAddress(")
+	advancedContainsInOrder(t, "New address", button,
+		"URButton(",
+		"onClick = requestNewAddress,",
+		"style = ButtonStyle.OUTLINE,",
+		"enabled = snapshot.newAddressEnabled,",
+		"R.string.advanced_new_address)",
+		"AdvancedNewAddressNotes.forEach { note ->",
+		".alpha(0f)",
+		".clearAndSetSemantics {},",
+		"advancedNewAddressText(snapshot.newAddressNote).orEmpty(),",
+		"color = if (isAdvancedNewAddressRefusal(snapshot.newAddressNote)) Amber else TextMuted,",
+		"liveRegion = LiveRegionMode.Polite",
+	)
+	text := advancedFunction(t, ui, "private fun advancedNewAddressText(")
+	room := ui[strings.Index(ui, "private val AdvancedNewAddressNotes = listOf("):]
+	room = room[:strings.Index(room, "\n)")]
+	for note, key := range map[string]string{
+		"NotConnected": "not_connected",
+		"Changing":     "changing",
+		"Changed":      "changed",
+		"RateLimited":  "rate_limited",
+		"NoSupply":     "no_supply",
+		"Unconfirmed":  "unconfirmed",
+		"Failed":       "failed",
+	} {
+		if !strings.Contains(text, "Sdk.AdvancedNewAddressNote"+note+" -> stringResource(id = R.string.advanced_new_address_"+key+")") {
+			t.Errorf("New address has no line for %s", note)
+		}
+		if !strings.Contains(room, "Sdk.AdvancedNewAddressNote"+note+",") {
+			t.Errorf("New address keeps no room for %s", note)
+		}
+	}
+	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
+	for _, line := range []string{"newAddressEnabled = snapshot.newAddressEnabled,", "newAddressNote = snapshot.newAddressNote,"} {
+		if !strings.Contains(reading, line) {
+			t.Errorf("the reading lost %q", line)
+		}
 	}
 }
 
@@ -1106,7 +1164,7 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	allowed := map[string]bool{
 		"snapshot": true, "setCarriersWanted": true,
-		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true,
+		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true, "requestNewAddress": true,
 		"setCarrier": true, "setFixedIpBackup": true, "setPostQuantumEncryption": true,
 		"resetToDefaults": true, "reloadCarriers": true,
 		"testConnectedProviders": true, "stopTest": true, "removeSlowProviders": true, "removeProvider": true,

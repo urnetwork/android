@@ -57,7 +57,7 @@ import com.bringyour.network.ui.login.finishBrowserSignIn
 import com.bringyour.network.ui.login.launchAppleOAuth
 import com.bringyour.network.ui.login.launchBittensorBridge
 import com.bringyour.network.ui.login.launchBrowserSignIn
-import com.bringyour.network.ui.login.rememberSsoSignInStack
+import com.bringyour.network.ui.login.rememberSsoDefaultStack
 import com.bringyour.network.ui.login.requestAndSignSolanaChallenge
 import com.bringyour.network.ui.login.signInRefusalLine
 import com.bringyour.network.ui.login.signedInErrorMessage
@@ -222,9 +222,9 @@ fun AddAuthMethodSheet(
     @Suppress("UNUSED_VARIABLE") val observedFlowVersion = flowVersion
     val verifying = flow.step == AddSignInStep.ENTER_CODE || flow.step == AddSignInStep.VERIFYING
 
-    // the sign-in screen's single sign-on stack, in the stack's order, without
-    // an api call
-    val ssoStack = rememberSsoSignInStack(showSsoOptions)
+    // the sign-in screen's providers, in the stack's order, without an api
+    // call: one the server switched off is refused with the server's words
+    val ssoStack = rememberSsoDefaultStack(showSsoOptions)
     val methods = remember(ssoStack) { addAuthMethods(ssoStack) }
     var chosenMethod by remember { mutableStateOf<AddAuthMethod?>(null) }
     // the first method until one is chosen, and again when the stack leaves
