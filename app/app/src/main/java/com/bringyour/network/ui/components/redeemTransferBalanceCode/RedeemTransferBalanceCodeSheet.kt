@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
-import com.bringyour.network.ui.theme.TextMuted
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,6 +23,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.upgrade.WhereDataCodesAreSold
 import com.bringyour.network.ui.theme.ppNeueBitBold
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -86,13 +86,7 @@ fun RedeemTransferBalanceCodeSheet(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Someone opening this sheet with no code needs to know where to get one.
-            // Plain text, no link -- see the string comment.
-            Text(
-                stringResource(id = R.string.balance_code_where_to_buy),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextMuted
-            )
+            WhereDataCodesAreSold()
 
             URButton(
                 onClick = {

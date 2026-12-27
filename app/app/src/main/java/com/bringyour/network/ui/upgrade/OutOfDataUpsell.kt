@@ -68,8 +68,8 @@ import com.bringyour.network.ui.theme.TextMuted
  *   and the api are never exempted from the tunnel. The app's own calls (the redeem, the offer
  *   issue) are not held: the app's package is outside its own VPN.
  * - D1: a build sold through Google Play never links out to buy. It shows
- *   Redeem a data code and "Don't have a code? Data codes can be purchased at
- *   ur.io..." with no link. Every other build (the GitHub APK and F-Droid, the
+ *   Redeem a data code, and not where codes are sold (owner, 2026-12-27;
+ *   WhereDataCodesAreSold). Every other build (the GitHub APK and F-Droid, the
  *   Solana dApp Store, the Ethos dApp store) gets Buy data.
  */
 
@@ -104,6 +104,23 @@ fun buyDataLinkAllowed(distribution: String?): Boolean =
 
 /** This build shows Buy data. */
 val BUY_DATA_LINK_ALLOWED: Boolean = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION)
+
+/**
+ * Where data codes are sold, for someone who opens the redeem sheet with no
+ * code: plain words, no link. Nothing at all in a build sold through Google
+ * Play, which names no place to pay outside of it.
+ */
+@Composable
+fun WhereDataCodesAreSold() {
+    if (!BUY_DATA_LINK_ALLOWED) {
+        return
+    }
+    Text(
+        stringResource(id = R.string.balance_code_where_to_buy),
+        style = MaterialTheme.typography.bodySmall,
+        color = TextMuted
+    )
+}
 
 /** The Buy data page on [linkHostName], the active network space's link host; blank is ur.io. */
 fun buyDataUrl(linkHostName: String?): String =
@@ -239,10 +256,9 @@ private fun proUpsellShown(context: Context) {
 
 /**
  * A Pro plan refused at its data (D3), under the data limit notice: what a
- * data pack does, Buy data where this build may link out (D1), Redeem a data
- * code, and on a store build where codes are sold, without a link. The redeem
- * sheet is the Balance codes screen's; [refreshBalance] reads the balance
- * once a code is credited, which lifts the refusal.
+ * data pack does, Buy data where this build may link out (D1), and Redeem a
+ * data code. The redeem sheet is the Balance codes screen's; [refreshBalance]
+ * reads the balance once a code is credited, which lifts the refusal.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -358,19 +374,6 @@ fun ProOutOfDataActions(
                     .fillMaxWidth()
                     .padding(horizontal = 4.dp)
                     .testTag("acceptance.out_of_data_buy_data_kill_switch_note")
-            )
-        }
-        if (!BUY_DATA_LINK_ALLOWED) {
-            // a store build: where codes are sold, and no link to it (D1)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                stringResource(id = R.string.balance_code_where_to_buy),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextMuted,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
-                    .testTag("acceptance.out_of_data_where_to_buy")
             )
         }
     }

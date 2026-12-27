@@ -8,6 +8,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -31,6 +32,8 @@ import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.upgrade.ProOutOfDataActions
+import com.bringyour.network.ui.upgrade.WhereDataCodesAreSold
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import com.bringyour.sdk.Sdk
 import java.lang.reflect.Proxy
@@ -99,6 +102,20 @@ class StoreBuildTest {
         assertEquals(listOf("google_play"), called)
         val card = OtherPlan("Compute Mini", elsewhere, Sdk.SidecarComputeRenewalStopping, 25)
         assertEquals(R.string.compute_takes_over_ended, takesOverWords(card))
+    }
+
+    /** Owner decision 1538: a data code is redeemed here, and nothing says where one is sold. */
+    @Test
+    fun dataCodesAreRedeemedAndNotSold() {
+        start()
+        for (requested in listOf(false, true)) {
+            draw { ProOutOfDataActions(refreshBalance = {}, connectionRequested = requested) }
+            compose.onNodeWithText(words(R.string.redeem_balance_code)).assertHasClickAction()
+            compose.onNodeWithText(words(R.string.out_of_data_buy_data)).assertDoesNotExist()
+            compose.onNodeWithText(words(R.string.balance_code_where_to_buy)).assertDoesNotExist()
+        }
+        draw { WhereDataCodesAreSold() }
+        compose.onNodeWithText(words(R.string.balance_code_where_to_buy)).assertDoesNotExist()
     }
 
     @Test
