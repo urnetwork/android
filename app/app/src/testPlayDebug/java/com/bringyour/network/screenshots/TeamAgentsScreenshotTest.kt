@@ -59,6 +59,7 @@ import org.robolectric.annotation.Config
 
 private const val AT = 1_735_819_200_000L
 private const val DAY = 86_400_000L
+private const val SMALL = "w360dp-h640dp-port-xhdpi"
 private const val RIGHT_TO_LEFT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 
 /** A teammate's session, drawn from invented people: the Team's list, the sheet that asks, using one, an own session's page and the approval. */
@@ -270,6 +271,16 @@ class TeamAgentsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
     fun approvalLargeFont() = draw("settings-approval-session-large-font-compact") { Approval(wanted) }
+
+    // a small phone, upright and on its side: what a yes gives is the request's end there, and the answers stay in view
+    @Test @Config(qualifiers = SMALL, fontScale = 2f)
+    fun approvalLargeFontSmall() = draw("settings-approval-session-large-font-small") { Approval(wanted) }
+
+    @Test @Config(qualifiers = "de-rDE-$SMALL", fontScale = 2f)
+    fun approvalLargeFontSmallGerman() = draw("settings-approval-session-large-font-small-de") { Approval(wanted) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun approvalLargeFontCompactHeight() = draw("settings-approval-session-large-font-compact-height") { Approval(wanted) }
 
     @Test @Config(qualifiers = RIGHT_TO_LEFT)
     fun approvalRightToLeft() = draw("settings-approval-session-rtl") { Approval(wanted) }

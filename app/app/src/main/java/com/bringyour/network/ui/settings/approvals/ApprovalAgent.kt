@@ -1,21 +1,12 @@
 package com.bringyour.network.ui.settings.approvals
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.team.agentLevelWord
 import com.bringyour.network.ui.account.team.agentPersonName
-import com.bringyour.network.ui.kit.KitSpace
-import com.bringyour.network.ui.kit.KitText
-import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.pageName
-import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarApprovalAgent
 
@@ -97,14 +88,9 @@ internal fun approvalAgentFields(agent: ApprovalAgent, fields: List<ApprovalFiel
 internal fun approvalAgentWarnings(agent: ApprovalAgent): List<ApprovalNote> =
     if (agent.agentName.isEmpty()) listOf(ApprovalNote(stringResource(R.string.agent_access_agent_unknown))) else emptyList()
 
-/** What an approval ends and what it lets them do, directly over Approve, whole. */
+/** What an approval ends and what it lets them do. */
 @Composable
-internal fun ApprovalAgentPromise(agent: ApprovalAgent) {
-    if (!agent.replaces && !agent.prompts) return
-    Column(Modifier.fillMaxWidth().padding(bottom = KitSpace.s), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-        if (agent.replaces) {
-            KitText(stringResource(R.string.agent_access_replaces_theirs, approvalTime(agent.replacesUntilMillis)), style = KitType.detail, color = TextPrimary)
-        }
-        if (agent.prompts) KitText(stringResource(R.string.agent_access_cant_yours), style = KitType.detail, color = TextPrimary)
-    }
-}
+internal fun approvalAgentPromise(agent: ApprovalAgent): List<ApprovalPromise> = listOfNotNull(
+    if (agent.replaces) ApprovalPromise(stringResource(R.string.agent_access_replaces_theirs, approvalTime(agent.replacesUntilMillis))) else null,
+    if (agent.prompts) ApprovalPromise(stringResource(R.string.agent_access_cant_yours)) else null,
+)

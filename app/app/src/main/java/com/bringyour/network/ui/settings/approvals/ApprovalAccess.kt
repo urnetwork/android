@@ -1,12 +1,7 @@
 package com.bringyour.network.ui.settings.approvals
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.team.repoAccessHours
@@ -15,15 +10,9 @@ import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitRow
-import com.bringyour.network.ui.kit.KitSpace
-import com.bringyour.network.ui.kit.KitText
-import com.bringyour.network.ui.kit.KitTone
-import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
-import com.bringyour.network.ui.kit.text
-import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarApprovalAccess
 
@@ -141,19 +130,17 @@ internal fun approvalAccessAsked(access: ApprovalAccess): String =
     if (access.askedUntilMillis == 0L) stringResource(R.string.approvals_lasting_no_end)
     else stringResource(R.string.repo_access_as_asked, approvalTime(access.askedUntilMillis))
 
-/** What an approval ends, and that they would have less then. It stands over Approve, whole. */
+/** What an approval ends, and that they would have less then. */
 @Composable
-internal fun ApprovalAccessReplaces(access: ApprovalAccess) {
-    if (!access.replaces) return
+internal fun approvalAccessReplaces(access: ApprovalAccess): List<ApprovalPromise> {
+    if (!access.replaces) return emptyList()
     // one that this build has no words for is named all the same: what ends is never left out
     val now = repoAccessWord(access.replacesAccessId)?.let { stringResource(it) } ?: pageName(access.replacesAccessId)
-    Column(Modifier.fillMaxWidth().padding(bottom = KitSpace.s), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-        KitText(
+    return listOfNotNull(
+        ApprovalPromise(
             if (access.replacesUntilMillis == 0L) stringResource(R.string.repo_access_replaces_theirs_open, now)
             else stringResource(R.string.repo_access_replaces_theirs, now, approvalTime(access.replacesUntilMillis)),
-            style = KitType.detail,
-            color = TextPrimary,
-        )
-        if (access.replacesMore) KitText(stringResource(R.string.repo_access_replaces_less), style = KitType.detail, color = KitTone.Caution.text)
-    }
+        ),
+        if (access.replacesMore) ApprovalPromise(stringResource(R.string.repo_access_replaces_less), caution = true) else null,
+    )
 }
