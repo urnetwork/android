@@ -64,6 +64,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.SettingsToConfirm, Route.SettingsToConfirm.serializer()),
     named(Route.Privacy, Route.Privacy.serializer()),
     named(Route.Disclosures, Route.Disclosures.serializer()),
+    named(Route.NoticeSettings, Route.NoticeSettings.serializer()),
     named(Route.OtherDevices, Route.OtherDevices.serializer()),
     named(Route.ManageDevices, Route.ManageDevices.serializer()),
     named(Route.Earnings, Route.Earnings.serializer()),
@@ -123,9 +124,6 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.Waiting, Route.Waiting.serializer()),
     named(Route.RestoreExport, Route.RestoreExport.serializer()),
     named(Route.LostKeys, Route.LostKeys.serializer()),
-    named(Route.Beta, Route.Beta.serializer()),
-    named(Route.BetaBurner, Route.BetaBurner.serializer()),
-    named(Route.BetaBot, Route.BetaBot.serializer()),
     named(Route.RateUrnetwork, Route.RateUrnetwork.serializer()),
 )
 

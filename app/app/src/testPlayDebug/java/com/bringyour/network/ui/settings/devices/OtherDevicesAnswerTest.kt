@@ -1,11 +1,14 @@
 package com.bringyour.network.ui.settings.devices
 
 import android.app.Application
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -101,6 +104,18 @@ class OtherDevicesAnswerTest {
         compose.onNodeWithText(SINCE_WHEN).assertDoesNotExist()
         compose.onNodeWithText(CONTINUE).assertIsEnabled().performClick()
         assertEquals(listOf("preview"), asked)
+    }
+
+    @Test
+    fun aDeviceWithAnAppSaysThatItIsSignedOutTooWithTheQuestionAndWithThePlan() {
+        show(question)
+        compose.onNode(hasText(SIGNED_OUT, substring = true)).assertDoesNotExist()
+        for (reason in listOf("", Sdk.SidecarRevokeLost, Sdk.SidecarRevokeCompromise)) {
+            revocation.value = question.copy(reasonId = reason, signsOut = true)
+            compose.onNode(hasText(SIGNED_OUT, substring = true)).assertExists()
+        }
+        revocation.value = question.copy(stepId = Sdk.SidecarRevokeStepPlan, reasonId = Sdk.SidecarRevokeLost, signsOut = true)
+        compose.onNode(hasText(SIGNED_OUT, substring = true)).assertExists()
     }
 
     @Test
@@ -206,6 +221,36 @@ class OtherDevicesAnswerTest {
         compose.onNode(hasText("another removal of it came first", substring = true)).assertExists()
     }
 
+    /** A browser that wasn't open for long comes a moment after the others, with a state that this app has no word of its own for. */
+    @Test
+    fun aBrowserThatIsNoLongerOpenedJoinsTheListAndCanBeRemoved() {
+        val laptop = OtherDevice("one", "Laptop", Sdk.SidecarDeviceLive, 0, canRevoke = true)
+        val browser = OtherDevice("two", "Browser at work", "stale", 0, canRevoke = true)
+        var devices by mutableStateOf(listOf(laptop))
+        val chosen = mutableListOf<String>()
+        compose.setContent {
+            URNetworkTheme {
+                OtherDevicesFrame(
+                    OtherDevicesUi(PageRead(KitShown(KitBody.Content)), KitWindow(devices, KitNewest.First)), SidecarHostState.Online,
+                    object : OtherDevicesActions {
+                        override fun choose(device: OtherDevice) {
+                            chosen += device.key
+                        }
+                    },
+                    onBack = {},
+                )
+            }
+        }
+        // the list waits for no other
+        compose.onNodeWithText("Laptop").assertExists()
+        compose.onNodeWithText("Inactive").assertDoesNotExist()
+
+        devices = listOf(laptop, browser)
+        compose.onNodeWithText("Laptop").assertExists()
+        compose.onNode(hasText("Browser at work") and hasText("Inactive") and hasClickAction()).performClick()
+        assertEquals(listOf("two"), chosen)
+    }
+
     @Test
     fun aTimeThatNobodyChoseLosesNoFiles() {
         val day = Calendar.getInstance().apply {
@@ -225,6 +270,7 @@ class OtherDevicesAnswerTest {
         const val REVOKE = "Revoke"
         const val GONE = "Lost or stolen"
         const val HAVE = "I still have it"
+        const val SIGNED_OUT = "signed out of URnetwork"
         const val SINCE_WHEN = "When did you last have this device?"
         const val CONTINUE = "Continue"
     }

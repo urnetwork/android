@@ -84,6 +84,9 @@ data class ShellLanding(
     val once: Boolean,
     // what the last screen shows, "" for a screen that is one
     val itemId: String = "",
+    // of a session on another device: who holds it, and its run
+    val harnessId: String = "",
+    val runId: String = "",
 )
 
 /** What a tap on a tab does (the sdk's SidecarShellTap ids). */

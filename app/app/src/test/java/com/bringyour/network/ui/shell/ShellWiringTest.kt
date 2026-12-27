@@ -313,13 +313,13 @@ class ShellWiringTest {
     @Test
     fun accountsListIsTheSdksAndRunsOnlyWhileItShows() {
         val host = source("ui/MainNavHost.kt")
-        // made in the shell and the preview alone: with the gate closed nothing of it is
-        assertTrue(host.contains("val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null"))
+        // made in the shell alone: with the gate closed nothing of it is
+        assertTrue(host.contains("val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell) hiltViewModel() else null"))
         assertTrue(host.contains("sidecarRows = if (accountRowsViewModel != null) {"))
         val viewModel = source("ui/account/AccountRowValues.kt")
         assertTrue(viewModel.contains("return (open.holder.shown() ?: open.rows).list"))
-        // today's rows stand while the sdk has no list, and under the preview's Leaderboard
-        assertTrue(source("ui/account/AccountScreen.kt").contains("if (sidecarRows == null || sidecarRows.preview) {"))
+        // today's rows stand while the sdk has no list
+        assertTrue(source("ui/account/AccountScreen.kt").contains("if (sidecarRows == null) {"))
     }
 
     @Test
@@ -342,7 +342,7 @@ class ShellWiringTest {
         assertTrue(developer.contains("setOn = developerViewModel.setSidecarShell,"))
         val gate = source("sidecar/SidecarAppGate.kt")
         assertTrue(gate.contains("developerSwitchAllowed = BetaChannel.developerShellAllowed,"))
-        val beta = source("ui/account/beta/BetaAccess.kt")
+        val beta = source("sidecar/BetaChannel.kt")
         assertTrue(beta.contains("get() = BuildConfig.DEBUG && !testChannel"))
     }
 

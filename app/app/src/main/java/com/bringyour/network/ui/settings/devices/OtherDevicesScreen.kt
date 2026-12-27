@@ -415,6 +415,7 @@ private fun RevokeReasonStep(revocation: RevocationUi, actions: OtherDevicesActi
     val question = stringResource(if (revocation.removed) R.string.other_device_was_gone else R.string.other_device_question)
     val gone = stringResource(R.string.other_device_compromise_effect)
     val notSure = stringResource(R.string.other_device_not_sure)
+    val signsOut = if (revocation.signsOut) stringResource(R.string.other_device_signs_out) else null
     val options = listOf(
         KitOption(Sdk.SidecarRevokeCompromise, stringResource(R.string.other_device_gone), detail = gone),
         KitOption(
@@ -441,6 +442,7 @@ private fun RevokeReasonStep(revocation: RevocationUi, actions: OtherDevicesActi
             } else {
                 block("answer") { KitChoice(options, revocation.reasonId, actions::answer) }
             }
+            signsOut?.let { note(it, key = "signs-out") }
             if (revocation.reasonId == Sdk.SidecarRevokeCompromise) {
                 group("held") {
                     KitRow(
@@ -472,6 +474,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
     val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
     val lost = stringResource(R.string.other_device_lost_effect)
     val plans = stringResource(R.string.plans_lost_device)
+    val signsOut = if (revocation.signsOut) stringResource(R.string.other_device_signs_out) else null
     val loses = revocation.lossId.isNotEmpty()
     val remove = stringResource(if (loses) R.string.other_device_files_confirm else R.string.agent_prefs_revoke)
     val files = if (loses) lostFiles(revocation) else null
@@ -500,6 +503,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
                 keep?.let { keepQuestion(it, revocation, revoking, actions) }
                 presence?.let { note(it, key = "presence") }
                 group("facts") { KitFacts(facts) }
+                signsOut?.let { note(it, key = "signs-out") }
                 cosign?.let { note(it, key = "cosign") }
                 if (revocation.reasonId == Sdk.SidecarRevokeLost) {
                     note(lost, key = "lost")

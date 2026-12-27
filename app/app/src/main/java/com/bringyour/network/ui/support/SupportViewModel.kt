@@ -59,6 +59,8 @@ internal class SupportViewModel @Inject constructor(
     val support = sidecarPage(host, access, { sidecar, api ->
         sidecar.openSupportViewController(api).also { opened ->
             opened.setFileRoot(images.directory.absolutePath)
+            // the sdk reads the app's logs itself, and there is nothing to add
+            opened.setDeviceLogsHost { "" }
             // before it shows anything, since [sweep] deletes the pictures that no message names
             if (kept.isNotEmpty()) opened.restore(kept)
             kept = ""

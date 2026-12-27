@@ -39,7 +39,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
-import com.bringyour.network.ui.account.beta.AccountBetaRow
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URNavListItem
@@ -59,8 +58,6 @@ import com.bringyour.sdk.Sdk
 class AccountSidecarRowsState(
     // read while the list shows (AccountRowsViewModel)
     val rows: @Composable () -> List<AccountRow>,
-    // the beta preview: Leaderboard alone, above today's list
-    val preview: Boolean = false,
     // the Compute balance row's amount (ComputeBalanceViewModel), none while
     // it is not read
     val computeBalance: (@Composable () -> Unit)? = null,
@@ -113,7 +110,7 @@ private fun page(@StringRes titleId: Int, @DrawableRes icon: Int, route: Route, 
     AccountRowPage(titleId, AccountRowIcon.Drawable(icon), route, signedIn)
 
 /** The page a row opens, null for a row this app doesn't know. */
-internal fun accountRowRoute(id: String): Route? = if (id == Sdk.SidecarAccountRowBeta) Route.Beta else accountRowPages[id]?.route
+internal fun accountRowRoute(id: String): Route? = accountRowPages[id]?.route
 
 /** The page behind Account, the list's first row: the person's own pages (UI-87). [rows] is the sdk's too. */
 @Composable
@@ -156,11 +153,6 @@ internal fun AccountSidecarRows(
     }
     var groupId: String? = null
     rows.rows().forEach { row ->
-        if (row.id == Sdk.SidecarAccountRowBeta) {
-            // the beta's own row (ui/account/beta), with its words
-            key(row.id) { AccountBetaRow(navigate = navigate, selected = chosenRoute == Route.Beta) }
-            return@forEach
-        }
         val page = accountRowPages[row.id] ?: return@forEach
         // a space parts the groups, which have no titles
         if (groupId != null && groupId != row.groupId) Spacer(Modifier.height(24.dp))

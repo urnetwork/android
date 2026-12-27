@@ -158,6 +158,8 @@ sealed class Route {
     @Serializable data class WaitingApproval(val approvalId: String) : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
+    // what a closed phone tells its person
+    @Serializable object NoticeSettings : Route()
     @Serializable object OtherDevices : Route()
     // the same at the removal that answers an alarm, from the approvals: the alarm, and the device it names
     @Serializable data class AlarmedDevice(val alarmId: String, val deviceKey: String) : Route()
@@ -281,12 +283,6 @@ sealed class Route {
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)
     @Serializable object RateUrnetwork : Route()
-    // the Burner and Bot beta's, in the Play testing build alone
-    // (ui/account/beta): Account › Beta, and the Burner and Bot tabs'
-    // explainer while the account is offered the beta and not in it
-    @Serializable object Beta : Route()
-    @Serializable object BetaBurner : Route()
-    @Serializable object BetaBot : Route()
 }
 
 // Set on the upgrade destination's saved state when a start connect blocked by
@@ -452,24 +448,5 @@ enum class TopLevelScaffoldRoutes(
         route = Route.SupportConversation,
         tabId = "support",
         screenId = "support_conversation",
-    ),
-    // early access's Burner and Bot: the same icons and names, the explainer in place of the tab's screens
-    BETA_BURNER(
-        R.drawable.main_nav_burner,
-        R.drawable.main_nav_burner,
-        R.string.tab_burner,
-        "acceptance.nav.beta_burner",
-        route = Route.BetaBurner,
-        tabId = "burner",
-        screenId = "burner_explainer",
-    ),
-    BETA_BOT(
-        R.drawable.main_nav_bot,
-        R.drawable.main_nav_bot,
-        R.string.tab_bot,
-        "acceptance.nav.beta_bot",
-        route = Route.BetaBot,
-        tabId = "bot",
-        screenId = "bot_explainer",
     ),
 }

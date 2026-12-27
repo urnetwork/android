@@ -65,6 +65,8 @@ internal data class RevocationUi(
     val stepId: String,
     // it already went the ordinary way: this reports it as lost or stolen
     val removed: Boolean = false,
+    // its app is signed out of URnetwork too, whatever the answer
+    val signsOut: Boolean = false,
     // the person's answer, "" until they gave one
     val reasonId: String = "",
     val heldAtMillis: Long = 0,
@@ -152,6 +154,7 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
         deviceName = revocation.deviceName,
         stepId = revocation.stepId,
         removed = revocation.removed,
+        signsOut = revocation.signsOut,
         reasonId = revocation.reasonId,
         heldAtMillis = revocation.heldAtMillis,
         keepsFromMillis = revocation.keepsFromMillis,

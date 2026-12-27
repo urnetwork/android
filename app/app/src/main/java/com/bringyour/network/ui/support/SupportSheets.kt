@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.support
 
+import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -36,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,6 +59,7 @@ import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
@@ -142,8 +146,8 @@ private fun SupportSheetLine(text: String) {
 
 /**
  * What to add to the message (S2): pictures from the system's picker, which
- * gives the app those alone, and the support bundle. Each can be seen first,
- * and nothing goes unless it is switched on.
+ * gives the app those alone, the support bundle and this phone's logs. Each
+ * can be seen first, and nothing goes unless it is switched on.
  */
 @Composable
 internal fun SupportAttachSheet(ui: SupportUi, picking: SupportPicking, actions: SupportActions) {
@@ -175,7 +179,7 @@ internal fun SupportAttachSheet(ui: SupportUi, picking: SupportPicking, actions:
 
 @Composable
 internal fun ColumnScope.SupportAttachContent(ui: SupportUi, picking: SupportPicking, actions: SupportActions, onChoose: () -> Unit) {
-    val files = ui.selection.files
+    val files = remember(ui.selection.files) { ui.selection.files.filterNot { it.deviceLogs } }
     val busy = picking.busy || ui.selectionBusy
     val choose = KitAction(stringResource(R.string.choose_photo), onClick = onChoose)
     // the picture shown whole
@@ -199,7 +203,8 @@ internal fun ColumnScope.SupportAttachContent(ui: SupportUi, picking: SupportPic
                 files.forEach { file ->
                     SupportThumbnail(file, picking.settings, onOpen = { viewed = file }, onRemove = { actions.removeFile(file.key) })
                 }
-                if (files.size < ui.fileMaxCount && !busy) KitButton(choose, KitWeight.Text, Modifier.weight(1f, fill = false))
+                // the logs are one of the message's files too
+                if (ui.selection.files.size < ui.fileMaxCount && !busy) KitButton(choose, KitWeight.Text, Modifier.weight(1f, fill = false))
             }
         }
     }
@@ -217,15 +222,76 @@ internal fun ColumnScope.SupportAttachContent(ui: SupportUi, picking: SupportPic
         )
         KitRow(title = stringResource(R.string.support_preview), end = KitEnd.Go(), onClick = actions::readBundle)
     }
+    ui.deviceLogs?.let { SupportDeviceLogsRow(it, actions) }
+    KitNote(stringResource(R.string.support_attach_note), Modifier.padding(top = KitSpace.s))
+    viewed?.let { file -> SupportPictureSheet(file, picking.settings) { viewed = null } }
+}
+
+/** This phone's logs: the switch shows them first, and it is on once they were added. */
+@Composable
+private fun SupportDeviceLogsRow(logs: SupportDeviceLogs, actions: SupportActions) {
+    val added = logs.stateId == Sdk.SidecarSupportDeviceLogsAdded
     KitGroup(Modifier.padding(top = KitSpace.l)) {
         KitRow(
             title = stringResource(R.string.support_attach_device_logs),
-            supporting = stringResource(R.string.coming_soon),
-            enabled = false,
+            supporting = if (added) Formatter.formatShortFileSize(LocalContext.current, logs.byteCount) else stringResource(R.string.support_device_logs_hint),
+            end = when (logs.stateId) {
+                Sdk.SidecarSupportDeviceLogsReading -> KitEnd.Busy(stringResource(R.string.loading))
+                else -> KitEnd.Switch(added) { on -> if (on) actions.readDeviceLogs() else actions.removeDeviceLogs() }
+            },
         )
+        if (added) KitRow(title = stringResource(R.string.support_preview), end = KitEnd.Go(), onClick = actions::readDeviceLogs)
     }
-    KitNote(stringResource(R.string.support_attach_note), Modifier.padding(top = KitSpace.s))
-    viewed?.let { file -> SupportPictureSheet(file, picking.settings) { viewed = null } }
+    if (logs.stateId == Sdk.SidecarSupportDeviceLogsFailed) {
+        KitStaleLine(stringResource(R.string.support_device_logs_failed), Modifier.padding(top = KitSpace.s), onRetry = actions::readDeviceLogs)
+    }
+}
+
+/** This phone's logs whole, as they go: nothing is added before the person was shown them and said so here. */
+@Composable
+internal fun SupportDeviceLogsSheet(logs: SupportDeviceLogs, actions: SupportActions) {
+    val reading = rememberKitAsked("${logs.partCount}:${logs.byteCount}")
+    KitSheet(
+        title = stringResource(R.string.support_device_logs_title),
+        onDismiss = actions::closeDeviceLogs,
+        foot = { SupportDeviceLogsFoot(logs, reading.read, actions) },
+        asked = reading,
+    ) { SupportDeviceLogsContent(logs, actions) }
+}
+
+@Composable
+internal fun ColumnScope.SupportDeviceLogsFoot(logs: SupportDeviceLogs, read: Boolean, actions: SupportActions) {
+    if (!logs.canAdd) KitNote(stringResource(R.string.support_device_logs_files_full), Modifier.padding(bottom = KitSpace.s))
+    KitButtonPair(
+        secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::closeDeviceLogs), KitWeight.Secondary, fill = true) },
+        primary = {
+            KitButton(
+                KitAction(stringResource(R.string.support_device_logs_add), enabled = logs.canAdd && read, onClick = actions::addDeviceLogs),
+                KitWeight.Primary, fill = true,
+            )
+        },
+    )
+}
+
+@Composable
+internal fun ColumnScope.SupportDeviceLogsContent(logs: SupportDeviceLogs, actions: SupportActions) {
+    Text(stringResource(R.string.support_device_logs_warning), style = KitType.body, color = TextPrimary)
+    // its own list: the text is up to 1 MB, and a part is asked for as it comes into view
+    LazyColumn(
+        Modifier
+            .padding(top = KitSpace.m)
+            .fillMaxWidth()
+            .heightIn(max = 480.dp)
+            .clip(KitShape.small)
+            .background(MediumOverlay)
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
+    ) {
+        items(logs.partCount) { index ->
+            // the next part starts a line of its own
+            val text = remember(logs, index) { actions.deviceLogsPart(index).removeSuffix("\n") }
+            SelectionContainer { Text(text, style = KitType.code, color = TextPrimary) }
+        }
+    }
 }
 
 /** A picture as it will be sent, small: a tap shows it whole. */

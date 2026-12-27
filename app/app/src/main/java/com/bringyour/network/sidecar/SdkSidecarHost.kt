@@ -27,6 +27,8 @@ import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import com.bringyour.sdk.SidecarLeftData
+import com.bringyour.sdk.SidecarNoticeSettingsViewController
+import com.bringyour.sdk.SidecarNotificationsAllowed
 import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
@@ -52,15 +54,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Base64
+import java.util.TimeZone
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
-
-/** A network signed in on this device: one device client's, which each sign-in makes anew. */
-internal class SidecarAccount(val networkId: String, val deviceClientId: String, val device: DeviceLocal) {
-    fun isSameSignIn(other: SidecarAccount?): Boolean =
-        other != null && networkId == other.networkId && deviceClientId == other.deviceClientId
-}
 
 /**
  * The app's sidecar host on Android: the sdk's SidecarAppHost
@@ -109,10 +106,6 @@ class SdkSidecarHost @Inject constructor(
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val frontSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
-    private val betaSignInState = MutableStateFlow<BetaSignIn?>(null)
-    internal val betaSignIn = betaSignInState.asStateFlow()
-
-    internal class BetaSignIn(val networkId: String, val binding: SidecarSignInBinding<Api>)
 
     private var fill: SidecarFillWindow? = null
 
@@ -244,6 +237,8 @@ class SdkSidecarHost @Inject constructor(
     internal fun eraseDeletedNetwork(networkId: String) = tell { eraseDeletedNetwork(networkId, null) }
 
     override fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = host?.openDeletedNetworkViewController()
+
+    override fun openNoticeSettings(): SidecarNoticeSettingsViewController? = host?.openNoticeSettingsViewController()
 
     override fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) {
         host?.leftData(networkSpace) { left, _ -> answer(left?.takeIf { it.some }) } ?: answer(null)
@@ -470,6 +465,7 @@ class SdkSidecarHost @Inject constructor(
             sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             sidecarSafetyChecker(context)?.let(it::setSafetyClassifierHost)
             it.setLocale(languageTagOf(context.resources.configuration))
+            it.setPhoneTimeZone()
         }
         gate.handShells { shell -> tell { setShell((shell as? SdkSidecarShell)?.controller) } }
         followUserUnlock()
@@ -534,7 +530,7 @@ class SdkSidecarHost @Inject constructor(
     private fun tellNotificationsAllowed() {
         scope.launch(Dispatchers.IO) {
             val allowed = SidecarNotices(context).allowed()
-            mainHandler.post { tell { setNotificationsAllowed(allowed.approvals, allowed.mail) } }
+            mainHandler.post { tell { setNotificationsAllowed(allowed.toSdk()) } }
         }
     }
 
@@ -547,7 +543,8 @@ class SdkSidecarHost @Inject constructor(
                 ended(SidecarWakeAnswer(Sdk.SidecarWakeEndNobody))
                 return SidecarTimer {}
             }
-            opener.setNotificationsAllowed(allowed.approvals, allowed.mail)
+            opener.setNotificationsAllowed(allowed.toSdk())
+            opener.setPhoneTimeZone()
             val sub = opener.wake(classId, version, budgetMillis) { result -> ended(sidecarWakeAnswerOf(result)) }
             follow()
             return SidecarTimer { sub.close() }
@@ -569,39 +566,10 @@ class SdkSidecarHost @Inject constructor(
     // A network can be signed in again on another device, client, or
     // generation of the same device. Fence the old gate before the handover.
     private fun updateAccount() {
-        val account = currentAccount()
         gate.follow()
-        if (gate.testChannel && betaSignInState.value?.binding?.current != true) {
-            betaSignInState.value = account?.let { signedIn ->
-                bindAccount(signedIn)?.let { BetaSignIn(signedIn.networkId, it) }
-            }
-        }
         // the host reads the sign-in itself, from the device's own auth state
         tell { setDevice(device?.takeIf { deviceManager.device === it }) }
     }
-
-    private fun bindAccount(account: SidecarAccount): SidecarSignInBinding<Api>? {
-        val generation = deviceManager.deviceGeneration
-        return teamSignIns.bind(
-            device = account.device,
-            stillOpen = {
-                val current = currentAccount()
-                generation == deviceManager.deviceGeneration &&
-                    current?.device === account.device && account.isSameSignIn(current)
-            },
-            api = { it.api },
-        )
-    }
-
-    private fun currentAccount(): SidecarAccount? = runCatching {
-        val signedIn = device?.takeIf { deviceManager.device === it } ?: return null
-        val auth = signedIn.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
-        if (auth.accountSignInRequired) return null
-        val networkId = auth.parseByJwt()?.networkId?.idStr ?: return null
-        val deviceClientId = signedIn.clientId?.idStr ?: return null
-        if (networkId.isEmpty() || deviceClientId.isEmpty()) return null
-        SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
-    }.getOrNull()
 
     // the application state, and so this start, comes after the user's unlock,
     // but a start before it waits for ACTION_USER_UNLOCKED
@@ -641,7 +609,8 @@ class SdkSidecarHost @Inject constructor(
      * The clock was set, or the phone woke: the sdk's timers stood still as
      * it slept, and what ended meanwhile ends now, an expired forward of the
      * VPN component's among it (the sdk's sidecar_clock_check.go names these
-     * three). For as long as the process, since the VPN runs with no screen.
+     * three). A new zone moves the quiet hours alone. For as long as the
+     * process, since the VPN runs with no screen.
      */
     private fun followClock() {
         val receiver = object : BroadcastReceiver() {
@@ -649,9 +618,12 @@ class SdkSidecarHost @Inject constructor(
                 val intoIdle = intent?.action == PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED &&
                     context.getSystemService(PowerManager::class.java)?.isDeviceIdleMode == true
                 if (!intoIdle) tell { checkClock() }
+                // a journey's end, or summer time that began meanwhile
+                tell { setPhoneTimeZone() }
             }
         }
         val changes = IntentFilter(Intent.ACTION_TIME_CHANGED).apply {
+            addAction(Intent.ACTION_TIMEZONE_CHANGED)
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
         }
@@ -742,11 +714,27 @@ internal class SdkSidecarSession(
     }
 }
 
+/** The quiet hours are in the phone's own time, which the sdk can't read here. */
+private fun SidecarAppHost.setPhoneTimeZone() {
+    val zone = TimeZone.getDefault()
+    setTimeZone(zone.id, zone.getOffset(System.currentTimeMillis()) / 1000L)
+}
+
+private fun SidecarNoticesAllowed.toSdk() = SidecarNotificationsAllowed().also {
+    it.approvals = approvals
+    it.mail = mail
+    it.finishes = finishes
+    it.security = security
+}
+
 private fun sidecarWakeAnswerOf(result: SidecarWakeResult): SidecarWakeAnswer = SidecarWakeAnswer(
     endId = result.endId,
     notices = (0 until result.notices.len()).map { index ->
         val notice = result.notices.get(index)
-        SidecarNotice(key = notice.key, kindId = notice.kindId, targetId = notice.targetId)
+        SidecarNotice(
+            key = notice.key, kindId = notice.kindId, link = notice.link, count = notice.count.toInt(), quiet = notice.quiet,
+            reasonId = notice.reasonId,
+        )
     },
     endedKeys = (0 until result.endedKeys.len()).map(result.endedKeys::get),
 )

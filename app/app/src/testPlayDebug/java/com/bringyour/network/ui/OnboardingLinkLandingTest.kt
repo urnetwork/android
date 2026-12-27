@@ -29,8 +29,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.bringyour.network.analytics.OnboardingLink
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
 import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -244,6 +247,52 @@ class OnboardingLinkLandingTest {
             compose.onNodeWithText("said on $page").assertIsDisplayed()
             compose.onNodeWithText("sheet over $page").assertIsDisplayed()
             assertEquals(pages, compose.runOnIdle { nav.currentBackStack.value.size })
+        }
+    }
+
+    /** A notice of many approvals leads to all of them. */
+    @Test
+    fun aNoticeOfManyOpensTheApprovals() {
+        compose.setContent {
+            nav = rememberNavController()
+            NavHost(nav, startDestination = Route.Account) {
+                composable<Route.Account> { Page("account") }
+                composable<Route.PendingApprovals> { Page("approvals") }
+            }
+        }
+        compose.waitForIdle()
+        val many = ShellLanding("account", tap = false, screenIds = listOf(Sdk.SidecarShellScreenApprovals), once = true)
+        compose.runOnIdle { nav.openShellScreens(many, shellOpen = true) }
+        shows("approvals")
+    }
+
+    /** The notice of an agent that is done on another device: its session there, which stays where it shows already. */
+    @Test
+    fun anAgentThatIsDoneOpensItsSession() {
+        compose.setContent {
+            nav = rememberNavController()
+            NavHost(nav, startDestination = Route.BotHome) {
+                composable<Route.BotHome> { Page("bot") }
+                composable<BotRemoteSessionRoute> { entry -> entry.toRoute<BotRemoteSessionRoute>().let { Page("${it.harnessId} ${it.agentId} ${it.runId}") } }
+            }
+        }
+        compose.waitForIdle()
+        fun pages() = compose.runOnIdle { nav.currentBackStack.value.size }
+        // one that a list opened, with its names
+        compose.runOnIdle { nav.navigate(BotRemoteSessionRoute("device:1", "agent-1", "run-1", holder = "Studio", label = "Fix the build")) }
+        shows("device:1 agent-1 run-1")
+        val before = pages()
+        val done = ShellLanding(
+            "bot", tap = false, screenIds = listOf(Sdk.SidecarShellScreenSession), once = true, itemId = "agent-1", harnessId = "device:1", runId = "run-1",
+        )
+        compose.runOnIdle { nav.openShellScreens(done, shellOpen = true) }
+        assertEquals(before, pages())
+
+        // the same agent's next run, and another device's: each is a page of its own
+        for ((more, landing) in listOf(done.copy(runId = "run-2"), done.copy(harnessId = "device:2")).withIndex()) {
+            compose.runOnIdle { nav.openShellScreens(landing, shellOpen = true) }
+            shows("${landing.harnessId} agent-1 ${landing.runId}")
+            assertEquals(before + more + 1, pages())
         }
     }
 

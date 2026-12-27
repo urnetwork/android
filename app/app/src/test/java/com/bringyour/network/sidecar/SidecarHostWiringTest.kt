@@ -106,10 +106,6 @@ class SidecarHostWiringTest {
     fun theHostReadsTheCurrentNetworksAvailabilityBeforeHandingOverTheDevice() {
         val host = source("sidecar/SdkSidecarHost.kt")
         val update = between(host, "    private fun updateAccount() {", "\n    }\n")
-        val binding = between(host, "    private fun bindAccount(", "\n    }\n")
-        assertTrue(binding.contains("teamSignIns.bind("))
-        assertTrue(binding.contains("generation == deviceManager.deviceGeneration"))
-        assertTrue(binding.contains("current?.device === account.device && account.isSameSignIn(current)"))
         assertFalse(update.contains("enroll", ignoreCase = true))
         val read = update.indexOf("gate.follow()")
         val handover = update.indexOf("tell { setDevice(device?.takeIf { deviceManager.device === it }) }")
@@ -121,11 +117,13 @@ class SidecarHostWiringTest {
         val host = source("sidecar/SdkSidecarHost.kt")
         val clock = between(host, "    private fun followClock() {", "\n    }\n")
         for (change in listOf(
-            "Intent.ACTION_TIME_CHANGED", "Intent.ACTION_SCREEN_ON", "PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED",
+            "Intent.ACTION_TIME_CHANGED", "Intent.ACTION_TIMEZONE_CHANGED", "Intent.ACTION_SCREEN_ON",
+            "PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED",
         )) {
             assertTrue(change, clock.contains(change))
         }
         assertTrue(clock.contains("if (!intoIdle) tell { checkClock() }"))
+        assertTrue(clock.contains("tell { setPhoneTimeZone() }"))
         assertFalse(host.contains("unregisterReceiver(clock"))
     }
 
@@ -171,12 +169,15 @@ class SidecarHostWiringTest {
         val wake = between(source("sidecar/SdkSidecarHost.kt"), "        override fun wake(", "\n        }\n")
         val told = wake.indexOf("opener.setNotificationsAllowed(")
         assertTrue(0 <= told && told < wake.indexOf("opener.wake("))
+        // and the hour, for the quiet hours
+        val zone = wake.indexOf("opener.setPhoneTimeZone()")
+        assertTrue(0 <= zone && zone < wake.indexOf("opener.wake("))
     }
 
     @Test
     fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        val channel = source("ui/account/beta/BetaAccess.kt")
+        val channel = source("sidecar/BetaChannel.kt")
         assertTrue(channel.contains("get() = BuildConfig.DEBUG && !testChannel"))
         val debug = between(developer, "if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting(", "\n    }\n")
         assertTrue(debug.contains("SidecarHostLine("))

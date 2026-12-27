@@ -36,10 +36,6 @@ import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
-import com.bringyour.network.sidecar.SdkSidecarHost
-import com.bringyour.network.sidecar.SidecarAppGate
-import com.bringyour.network.ui.account.beta.BetaAccess
-import com.bringyour.network.ui.account.beta.SdkBetaSdk
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.stats.BlockActionsViewModel
 import com.bringyour.network.ui.stats.BlockerViewModel
@@ -208,8 +204,6 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     private val jwtManager = JwtManager()
     private val networkSpaceManagerProvider = NetworkSpaceManagerProvider()
     private val deviceManager = DeviceManager(jwtManager, networkSpaceManagerProvider)
-    private val sidecarGate = SidecarAppGate(context, deviceManager)
-    private val sidecarHost = SdkSidecarHost(context.applicationContext, deviceManager, sidecarGate)
 
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
@@ -217,7 +211,6 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     val subscriptionBalance = keep(
         SubscriptionBalanceViewModel(
             deviceManager, jwtManager, context, TrialReminders(context), DataPlanAlerts(context),
-            BetaAccess(SdkBetaSdk(sidecarHost), sidecarGate),
         )
     )
     val plan = keep(flavorPlanViewModel(context, networkSpaceManagerProvider))

@@ -406,7 +406,10 @@ private fun ApprovalDetailPage(
     if (revoking) {
         KitConfirm(
             title = stringResource(R.string.approval_revoke_title),
-            body = stringResource(R.string.other_device_lost_effect),
+            body = listOfNotNull(
+                stringResource(R.string.other_device_lost_effect),
+                if (detail.signsOut) stringResource(R.string.other_device_signs_out) else null,
+            ).joinToString("\n\n"),
             confirm = KitAction(
                 stringResource(R.string.agent_prefs_revoke),
                 danger = true,

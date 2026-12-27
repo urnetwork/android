@@ -110,6 +110,8 @@ internal data class ApprovalDetail(
     val canApprove: Boolean = false,
     val canDeny: Boolean = false,
     val canRevoke: Boolean = false,
+    // revoking it signs the device's app out of URnetwork too
+    val signsOut: Boolean = false,
 ) {
     /** A device that waits to be let in, whose request has a page of its own. */
     val refusedOnItsPage: Boolean get() = kindId == Sdk.SidecarApprovalKindAdmission && approvalId.isNotEmpty() && deviceId.isNotEmpty()
@@ -232,6 +234,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     canApprove = detail.canApprove && detail.reasons.len() == 0L,
     canDeny = detail.canDeny,
     canRevoke = detail.canRevoke,
+    signsOut = detail.signsOut,
 )
 
 /** What an item says beside its text, in the ids that this build has words for (ApprovalParts). */
