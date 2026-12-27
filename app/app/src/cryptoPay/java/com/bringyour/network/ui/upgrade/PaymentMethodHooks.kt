@@ -38,6 +38,7 @@ import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
 import com.bringyour.network.ui.settings.PortalPage
@@ -510,6 +511,17 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
                 stringResource(id = R.string.crypto_term_renew),
                 color = BlueMedium
             )
+        }
+        LocalTakeout.current?.let { open ->
+            TextButton(
+                onClick = open,
+                contentPadding = PaddingValues(0.dp)
+            ) {
+                Text(
+                    stringResource(id = R.string.takeout_title),
+                    color = BlueMedium
+                )
+            }
         }
     }
 }

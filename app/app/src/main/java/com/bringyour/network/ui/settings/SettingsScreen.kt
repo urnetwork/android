@@ -2371,7 +2371,7 @@ private fun SettingsScreen(
                         )
                     }
 
-                    DeleteAccountStorage(deleteAccountWarning)
+                    DeleteAccountStorage(deleteAccountWarning, enabled = !isDeletingAccount) { setShowDeleteAccountDialog(false) }
 
                     DeleteAccountTeams(
                         warning = deleteAccountWarning,

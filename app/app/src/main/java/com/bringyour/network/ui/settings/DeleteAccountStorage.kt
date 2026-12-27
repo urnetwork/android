@@ -9,17 +9,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.storage.TakeoutBeforeDelete
 
 /**
  * What the deletion takes for good, under the delete dialog's question and
  * before its button (owner decision 1167), and that an exported copy doesn't
- * outlive the account (1172). Nothing for a network with no sidecar.
+ * outlive the account (1172), with the way to a copy that anyone can read
+ * (1497). Nothing for a network with no sidecar.
  */
 @Composable
-internal fun DeleteAccountStorage(warning: DeleteAccountWarning) {
+internal fun DeleteAccountStorage(warning: DeleteAccountWarning, enabled: Boolean, onTakeOut: () -> Unit) {
     val lost = warning.storageRes ?: return
     Spacer(modifier = Modifier.height(8.dp))
     Text(stringResource(id = lost), style = MaterialTheme.typography.bodyLarge)
     Spacer(modifier = Modifier.height(8.dp))
-    Text(stringResource(id = R.string.delete_account_save_first), style = MaterialTheme.typography.bodyLarge)
+    Text(stringResource(id = R.string.delete_account_take_out_first), style = MaterialTheme.typography.bodyLarge)
+    TakeoutBeforeDelete(enabled, onTakeOut)
 }
