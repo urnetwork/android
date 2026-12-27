@@ -23,6 +23,7 @@ import com.bringyour.sdk.SidecarTeamAgentUse
 import com.bringyour.sdk.SidecarTeamAgentsSnapshot
 import com.bringyour.sdk.SidecarTeamAgentsViewController
 import com.bringyour.sdk.SidecarTeamAgentWaitingAnswer
+import com.bringyour.sdk.SidecarTeamAgentWay
 
 /**
  * The sessions that the Team's people show each other, using one of a
@@ -80,6 +81,8 @@ internal data class TeamAgent(
     val canOpen: Boolean = false,
     val canTakeBack: Boolean = false,
     val isTakingBack: Boolean = false,
+    // its session is of another maker's harness
+    val otherHarness: Boolean = false,
 )
 
 /** The sheet that asks. [id] is this opening's own, which each of its calls names. */
@@ -126,7 +129,23 @@ internal data class TeamAgentUse(
     val heldId: String = "",
     // of the newest task, null before the first
     val answer: TeamAgentAnswer? = null,
+    // how its device works on the tasks, null until it said so
+    val way: TeamAgentWay? = null,
 )
+
+/** How a teammate's tasks are worked on in a session, and what bounds them. */
+@Immutable
+internal data class TeamAgentWay(
+    // an Sdk.SidecarAgentWay*, "" for a session of our own harness
+    val id: String,
+    // an Sdk.SidecarAgentBound*
+    val boundId: String = "",
+    val taskCount: Long = 0,
+    val taskMinutes: Long = 0,
+    val harnessName: String = "",
+)
+
+internal fun teamAgentWay(way: SidecarTeamAgentWay) = TeamAgentWay(way.id, way.boundId, way.taskCount, way.taskMinutes, way.harnessName)
 
 /** What became of the newest task's answer. [text] is a teammate's agent's: text alone, never a link or a command. */
 @Immutable
@@ -164,6 +183,10 @@ internal data class TeamAgentAccess(
     val untilMillis: Long = 0,
     val spentText: String = "",
     val limitText: String = "",
+    // an Sdk.SidecarAgentBound*, and the tasks that count toward it
+    val boundId: String = "",
+    val taskUsedCount: Long = 0,
+    val taskCount: Long = 0,
     // the agent works for them now
     val isWorking: Boolean = false,
     val isEnding: Boolean = false,
@@ -248,6 +271,7 @@ private fun teamAgent(agent: SidecarTeamAgent) = TeamAgent(
     canOpen = agent.canOpen,
     canTakeBack = agent.canTakeBack,
     isTakingBack = agent.isTakingBack,
+    otherHarness = agent.otherHarness,
 )
 
 private fun teamAgentAsk(ask: SidecarTeamAgentAsk) = TeamAgentAsk(
@@ -279,6 +303,7 @@ private fun teamAgentUse(use: SidecarTeamAgentUse) = TeamAgentUse(
     sentCount = use.sentCount,
     heldId = use.heldId,
     answer = use.answer?.let(::teamAgentAnswer),
+    way = use.way?.let(::teamAgentWay),
 )
 
 private fun teamAgentAnswer(answer: SidecarTeamAgentAnswer) = TeamAgentAnswer(answer.stateId, answer.text)
@@ -305,6 +330,9 @@ private fun teamAgentAccess(access: SidecarTeamAgentAccess) = TeamAgentAccess(
     untilMillis = access.untilMillis,
     spentText = access.spentText,
     limitText = access.limitText,
+    boundId = access.boundId,
+    taskUsedCount = access.taskUsedCount,
+    taskCount = access.taskCount,
     isWorking = access.isWorking,
     isEnding = access.isEnding,
 )

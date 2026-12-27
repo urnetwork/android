@@ -79,6 +79,7 @@ private fun SidecarShellSnapshot.toUi(settled: Boolean) = ShellUi(
     settled = settled,
     warningId = warningId,
     updateRequired = updateRequired,
+    opensStorageJoin = opensStorageJoin,
     deviceLimit = deviceLimit?.toUi(),
 )
 

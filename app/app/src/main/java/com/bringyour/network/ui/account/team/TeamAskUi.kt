@@ -35,6 +35,8 @@ internal data class TeamAskUi(
     // Sdk.SidecarTeamStep*
     val stateId: String = "",
     val error: TeamRefusal? = null,
+    // this device came with an auth key that lets no more devices in, so somebody has to
+    val keyRefused: Boolean = false,
 ) {
     val letIn: Boolean get() = deviceId == Sdk.SidecarTeamAskIn
 
@@ -62,6 +64,7 @@ internal fun teamAskController(controller: SidecarTeamAskViewController) = objec
         canAsk = snapshot.canAsk,
         stateId = snapshot.stateId,
         error = teamRefusal(snapshot.errorId, snapshot.errorMessage),
+        keyRefused = snapshot.keyRefused,
     )
 }
 

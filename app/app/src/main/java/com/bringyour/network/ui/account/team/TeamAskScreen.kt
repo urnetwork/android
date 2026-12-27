@@ -137,6 +137,7 @@ internal fun TeamAskFrame(
                     block("in") { KitMessage(stringResource(R.string.team_ask_in)) }
                     return@read
                 }
+                if (ui.keyRefused) block("key") { KitNote(stringResource(R.string.device_key_refused)) }
                 if (ui.waits) {
                     block("waits") {
                         Text(

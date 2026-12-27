@@ -148,7 +148,7 @@ class NetworkSharesScreenshotTest : ScreenshotTest() {
         val review = NetworkShareReviewUi(
             1, Sdk.SidecarNetworkShareActTurnOn, accepted,
             listOf(Sdk.SidecarNetworkShareLifetimeHour, Sdk.SidecarNetworkShareLifetimeDay, Sdk.SidecarNetworkShareLifetimeWeek, Sdk.SidecarNetworkShareLifetimeMonth),
-            Sdk.SidecarNetworkShareLifetimeWeek,
+            Sdk.SidecarNetworkShareLifetimeWeek, serversLearnId = Sdk.SidecarNetworkShareServersLearnTurnOn,
         )
         SheetOver(page = { Page(shares.copy(selected = accepted)) }) {
             KitSheetContent(

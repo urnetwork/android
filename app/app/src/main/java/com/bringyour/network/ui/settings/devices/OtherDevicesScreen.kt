@@ -243,6 +243,8 @@ private fun OtherDeviceList(
     val waitingTitle = stringResource(R.string.waiting_for_approval)
     val waitingError = waitingError(waiting)
     val devicesTitle = stringResource(R.string.other_device_title)
+    val thisDevice = stringResource(R.string.manage_devices_this_device)
+    val thisLetIn = ui?.thisLetIn?.let { deviceLetInLines(it) }.orEmpty()
     val replaces = ui?.replaces
     val replacesTitle = stringResource(R.string.removed_access_title)
     val replacesLine = stringResource(R.string.removed_access_intro)
@@ -278,9 +280,10 @@ private fun OtherDeviceList(
                     title(waitingTitle, key = "waiting-title")
                     rows(waiting.rows, key = { "waiting:" + it.key }) { device -> WaitingRow(device, waiting, actions) }
                     waitingError?.let { note(it, key = "waiting-error") }
-                    // the others have a name of their own only beside these
-                    title(devicesTitle, key = "devices-title")
                 }
+                if (thisLetIn.isNotEmpty()) group("this") { KitRow(thisDevice, supporting = thisLetIn.joinToString("\n")) }
+                // the others have a name of their own only beside these
+                if (waiting.isShown || thisLetIn.isNotEmpty()) title(devicesTitle, key = "devices-title")
                 read(read.shown, words, onRetry = actions::refresh) {}
             },
         ) { device ->
@@ -288,6 +291,7 @@ private fun OtherDeviceList(
                 title = deviceTitle(device.name),
                 supporting = listOfNotNull(
                     if (device.addedAtMillis == 0L) null else stringResource(R.string.approval_device_added, day(device.addedAtMillis)),
+                    device.letIn?.let { deviceLetInLines(it) }?.ifEmpty { null }?.joinToString("\n"),
                     if (device.keepSaving) stringResource(R.string.other_device_keep_saving) else null,
                     if (device.notKept) stringResource(R.string.other_device_keep_not, pageName(deviceTitle(device.name))) else null,
                 ).joinToString("\n").ifEmpty { null },
@@ -467,6 +471,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
     val cosign = if (1 < revocation.signatureCount) stringResource(R.string.other_device_admin_approval) else null
     val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
     val lost = stringResource(R.string.other_device_lost_effect)
+    val plans = stringResource(R.string.plans_lost_device)
     val loses = revocation.lossId.isNotEmpty()
     val remove = stringResource(if (loses) R.string.other_device_files_confirm else R.string.agent_prefs_revoke)
     val files = if (loses) lostFiles(revocation) else null
@@ -496,7 +501,11 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
                 presence?.let { note(it, key = "presence") }
                 group("facts") { KitFacts(facts) }
                 cosign?.let { note(it, key = "cosign") }
-                if (revocation.reasonId == Sdk.SidecarRevokeLost) note(lost, key = "lost")
+                if (revocation.reasonId == Sdk.SidecarRevokeLost) {
+                    note(lost, key = "lost")
+                    // a plan's sign-in was on that device alone: its company ends it
+                    note(plans, key = "plans")
+                }
             },
         ) { line ->
             KitRow(

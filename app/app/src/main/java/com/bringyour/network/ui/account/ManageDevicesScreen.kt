@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Close
@@ -33,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -44,8 +46,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -65,6 +70,9 @@ import com.bringyour.network.ui.connect.clientLimitMessage
 import com.bringyour.network.ui.connect.ProFeaturesPromptUi
 import com.bringyour.network.ui.connect.proFeaturesMessage
 import com.bringyour.network.ui.connect.proFeaturesTitleId
+import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitListSearch
+import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -75,6 +83,9 @@ import kotlinx.coroutines.delay
 
 // how often "Last seen" moves on while the list shows
 private const val MANAGE_DEVICES_CLOCK_MILLIS = 30_000L
+
+// how close to an end of the read rows the next ones are asked for
+private const val MANAGE_DEVICES_NEAR = 5
 
 /**
  * Settings -> Manage devices, and the Manage devices of the client limit and
@@ -123,7 +134,8 @@ fun ManageDevicesScreen(navController: NavController) {
             )
         } else {
             ManageDevicesList(
-                store = store,
+                ui = store.ui,
+                actions = remember(store) { store.actions() },
                 message = null,
                 // the upgrade screen every Get Pro opens. The list's only Get Pro
                 // is its Pro features notice (SOCKS, WireGuard and OpenVPN), so
@@ -131,6 +143,7 @@ fun ManageDevicesScreen(navController: NavController) {
                 onUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol) },
                 modifier = modifier,
             )
+            ManageDevicesConfirmation(store)
         }
     }
 }
@@ -174,7 +187,14 @@ fun SignInManageDevicesDialog(
             },
         ) { modifier ->
             // no Get Pro: the purchase needs a signed-in device (SignInClientLimitDialog)
-            ManageDevicesList(store = store, message = message, onUpgrade = null, modifier = modifier)
+            ManageDevicesList(
+                ui = store.ui,
+                actions = remember(store) { store.actions() },
+                message = message,
+                onUpgrade = null,
+                modifier = modifier,
+            )
+            ManageDevicesConfirmation(store)
         }
     }
 }
@@ -310,15 +330,82 @@ private fun ManageDevicesScaffold(
     }
 }
 
+/** What the list asks of its store. */
+internal interface ManageDevicesActions {
+    fun refresh() = Unit
+    fun search(text: String) = Unit
+    fun filter(filterId: String) = Unit
+    fun loadMore() = Unit
+    fun loadBefore() = Unit
+    fun requestRemove(device: ManagedDeviceUi) = Unit
+}
+
+private fun ManageDevicesStore.actions(): ManageDevicesActions {
+    val store = this
+    return object : ManageDevicesActions {
+        override fun refresh() = store.refresh()
+        override fun search(text: String) = store.search(text)
+        override fun filter(filterId: String) = store.filter(filterId)
+        override fun loadMore() = store.loadMore()
+        override fun loadBefore() = store.loadBefore()
+        override fun requestRemove(device: ManagedDeviceUi) = store.requestRemove(device)
+    }
+}
+
+/** The list, under its search where there is one: the field stays in sight while the rows go by. */
 @Composable
-private fun ManageDevicesList(
-    store: ManageDevicesStore,
+internal fun ManageDevicesList(
+    ui: ManageDevicesUi,
+    actions: ManageDevicesActions,
     message: String?,
     // the Pro features notice's Get Pro; null offers none
     onUpgrade: (() -> Unit)?,
     modifier: Modifier,
 ) {
-    val ui = store.ui
+    Column(modifier) {
+        if (ui.showsSearch) ManageDevicesSearch(ui, actions)
+        ManageDevicesRows(ui, actions, message, onUpgrade, Modifier.weight(1f))
+    }
+}
+
+/** "All (over 20000)" and "Connected (312)", as the sdk counts them. */
+@Composable
+private fun ManageDevicesSearch(ui: ManageDevicesUi, actions: ManageDevicesActions) {
+    Column(
+        Modifier
+            .tabletReadableColumn()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        KitListSearch(ui.search, stringResource(id = R.string.manage_devices_search), actions::search)
+        KitChoice(
+            options = listOf(
+                KitOption(
+                    Sdk.ManageDevicesFilterAll,
+                    stringResource(id = if (ui.countsMore) R.string.manage_devices_filter_all_more else R.string.manage_devices_filter_all, ui.totalCount),
+                ),
+                KitOption(
+                    Sdk.ManageDevicesFilterConnected,
+                    stringResource(
+                        id = if (ui.countsMore) R.string.manage_devices_filter_connected_more else R.string.manage_devices_filter_connected,
+                        ui.connectedCount,
+                    ),
+                ),
+            ),
+            selected = ui.filterId,
+            onSelect = actions::filter,
+        )
+    }
+}
+
+@Composable
+private fun ManageDevicesRows(
+    ui: ManageDevicesUi,
+    actions: ManageDevicesActions,
+    message: String?,
+    onUpgrade: (() -> Unit)?,
+    modifier: Modifier,
+) {
     // "Last seen" moves on while the list shows
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) {
@@ -328,8 +415,27 @@ private fun ManageDevicesList(
         }
     }
 
+    val listState = rememberLazyListState()
+    // whether a row near an end of the window is in sight
+    val nearEnd by remember(listState, ui.devices) {
+        val last = ui.devices.takeLast(MANAGE_DEVICES_NEAR).mapTo(HashSet<Any>()) { it.clientId }
+        derivedStateOf { listState.layoutInfo.visibleItemsInfo.any { it.key in last } }
+    }
+    val nearStart by remember(listState, ui.devices) {
+        val first = ui.devices.take(MANAGE_DEVICES_NEAR).mapTo(HashSet<Any>()) { it.clientId }
+        derivedStateOf { listState.layoutInfo.visibleItemsInfo.any { it.key in first } }
+    }
+    // once for each end that comes into sight; one that failed waits for Try again
+    LaunchedEffect(nearEnd, ui.hasMore, ui.loadingMore, ui.devices.lastOrNull()?.clientId) {
+        if (nearEnd && ui.hasMore && !ui.loadingMore && !ui.loadMoreFailed) actions.loadMore()
+    }
+    LaunchedEffect(nearStart, ui.hasBefore, ui.devices.firstOrNull()?.clientId) {
+        if (nearStart && ui.hasBefore) actions.loadBefore()
+    }
+
     LazyColumn(
         modifier = modifier.tabletReadableColumn(),
+        state = listState,
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
         item(key = "help") {
@@ -367,7 +473,7 @@ private fun ManageDevicesList(
             }
         }
 
-        if (store.connecting) {
+        if (ui.connectingThisDevice) {
             item(key = "connecting") {
                 Row(
                     modifier = Modifier
@@ -399,7 +505,7 @@ private fun ManageDevicesList(
 
             !ui.loaded && ui.loadFailed && !ui.loading -> item(key = "load-failed") {
                 ManageDevicesMessage(stringResource(id = R.string.manage_devices_load_failed)) {
-                    TextButton(onClick = store::refresh) {
+                    TextButton(onClick = actions::refresh) {
                         Text(stringResource(id = R.string.try_again))
                     }
                 }
@@ -424,22 +530,7 @@ private fun ManageDevicesList(
             else -> {
                 if (ui.loadFailed && !ui.loading) {
                     item(key = "refresh-failed") {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                stringResource(id = R.string.manage_devices_load_failed),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Red,
-                                modifier = Modifier.weight(1f)
-                            )
-                            TextButton(onClick = store::refresh) {
-                                Text(stringResource(id = R.string.try_again))
-                            }
-                        }
+                        ManageDevicesFailed(stringResource(id = R.string.manage_devices_load_failed), actions::refresh)
                     }
                 }
                 if (ui.removeFailed) {
@@ -454,27 +545,105 @@ private fun ManageDevicesList(
                         )
                     }
                 }
+                if (ui.search.isNotEmpty() && ui.emptyId.isEmpty()) {
+                    item(key = "match-count") {
+                        Text(
+                            pluralStringResource(
+                                id = if (ui.countsMore) R.plurals.manage_devices_match_count_more else R.plurals.manage_devices_match_count,
+                                count = ui.matchCount,
+                                ui.matchCount,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    }
+                }
+                if (ui.emptyId.isNotEmpty()) {
+                    item(key = "empty") { manageDevicesEmptyText(ui)?.let { ManageDevicesMessage(it) } }
+                }
                 items(ui.devices, key = { it.clientId }) { device ->
                     Column {
                         ManagedDeviceRow(
                             device = device,
                             nowMillis = nowMillis,
                             removing = ui.removingClientId,
-                            onRemove = { store.requestRemove(device) },
+                            onRemove = { actions.requestRemove(device) },
                         )
                         HorizontalDivider()
+                    }
+                }
+                if (ui.loadingMore) {
+                    item(key = "loading-more") {
+                        val loadingLabel = stringResource(id = R.string.loading)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 16.dp)
+                                .semantics { contentDescription = loadingLabel },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(
+                                color = TextMuted,
+                                trackColor = FaintMark,
+                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                } else if (ui.loadMoreFailed) {
+                    item(key = "load-more-failed") {
+                        ManageDevicesFailed(stringResource(id = R.string.manage_devices_load_more_failed), actions::loadMore)
                     }
                 }
             }
         }
     }
 
+}
+
+/** The removal that waits for the person's answer. */
+@Composable
+private fun ManageDevicesConfirmation(store: ManageDevicesStore) {
     store.confirmation?.let { device ->
         ManageDevicesConfirmDialog(
             body = stringResource(id = R.string.sessions_confirm_body_no_place, managedDeviceTitle(device)),
             onDismiss = store::cancelRemove,
             onConfirm = { store.confirmRemove(device) },
         )
+    }
+}
+
+/** What stands where the rows would. */
+@Composable
+private fun manageDevicesEmptyText(ui: ManageDevicesUi): String? = when (ui.emptyId) {
+    Sdk.ManageDevicesEmptyNoMatch -> stringResource(id = R.string.manage_devices_no_match, ui.search)
+    Sdk.ManageDevicesEmptyNoneConnected -> stringResource(id = R.string.manage_devices_none_connected)
+    Sdk.ManageDevicesEmptyNoDevices -> stringResource(id = R.string.manage_devices_none)
+    else -> null
+}
+
+/** Reading failed, with Try again. */
+@Composable
+private fun ManageDevicesFailed(message: String, onRetry: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            message,
+            style = MaterialTheme.typography.bodySmall,
+            color = Red,
+            modifier = Modifier.weight(1f)
+        )
+        TextButton(onClick = onRetry) {
+            Text(stringResource(id = R.string.try_again))
+        }
     }
 }
 

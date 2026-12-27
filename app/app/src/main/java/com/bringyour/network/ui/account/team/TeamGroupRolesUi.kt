@@ -77,8 +77,10 @@ internal data class TeamGroupRolePerson(
     val group: String,
     val role: TeamAccessChoice?,
     val chosen: Boolean = false,
-    // an Sdk.SidecarTeamGroup* reason or an Sdk.SidecarTeamNot*, "" for none
+    // an Sdk.SidecarTeamGroup* reason, "" for none
     val reasonId: String = "",
+    // whether this person can take the role of somebody who left its group
+    val canTake: Boolean = false,
 )
 
 /** What a press on these pages does, while it is asked, sent or done. */
@@ -160,6 +162,7 @@ private fun teamGroupRolePerson(person: SidecarTeamGroupPerson) = TeamGroupRoleP
     role = person.role?.let(::teamAccessChoice),
     chosen = person.chosen,
     reasonId = person.reasonId,
+    canTake = person.canTake,
 )
 
 private fun teamGroupRolePeople(people: SidecarTeamGroupPersonList) = sdkValues(people.len(), people::get, ::teamGroupRolePerson)

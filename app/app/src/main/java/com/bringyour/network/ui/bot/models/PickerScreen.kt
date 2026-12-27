@@ -56,9 +56,8 @@ import java.util.Locale
 internal class PickerRoutes(
     // T49, only for the person's own picks
     val settings: (() -> Unit)? = null,
-    // A6 and T61, to connect a plan
+    // A6, to connect a plan
     val plans: (() -> Unit)? = null,
-    val google: (() -> Unit)? = null,
     // the page of one of the person's own provider keys, of "" where one is added
     val key: ((key: String) -> Unit)? = null,
     // T60
@@ -169,13 +168,8 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
             if (ui.localNoneId.isNotEmpty() && ui.query.isEmpty()) note(localNone, "no local model")
             more(ui.more, failed, onMore = actions::loadOlder)
             tiersOff(ui.tiersOffCount, routes.tiers)
-            if (ui.canConnectGoogle && routes.google != null) {
-                group("google") {
-                    KitRow(
-                        stringResource(R.string.google_plan_title),
-                        end = KitEnd.Act(KitAction(stringResource(R.string.plans_connect), onClick = routes.google)),
-                    )
-                }
+            if (ui.canConnectPlan && routes.plans != null) {
+                group("plans") { KitRow(stringResource(R.string.plans_connect_yours), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = routes.plans) }
             }
             if (routes.key != null) {
                 group("add key") { KitRow(addKey, end = KitEnd.Go(), onClick = { routes.key.invoke("") }) }
@@ -333,7 +327,6 @@ private fun modelFix(row: ModelRowUi, routes: PickerRoutes): KitAction? {
     val (words, open) = when (row.fix) {
         Sdk.SidecarModelFixProviders -> R.string.overrun_title to routes.providers
         Sdk.SidecarModelFixPlans -> R.string.plans_connect to routes.plans
-        Sdk.SidecarModelFixGoogle -> R.string.plans_connect to routes.google
         // its page says what the key needs
         Sdk.SidecarModelFixKey -> R.string.migration_bar_open to routes.key?.let { open -> { open(row.provider) } }
         else -> return null

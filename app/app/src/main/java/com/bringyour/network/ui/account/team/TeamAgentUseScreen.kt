@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.team
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -75,7 +76,10 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                     block("loading") { KitSkeleton(1) }
                     return@read
                 }
-                group("state") { UseStateRow(use, actions) }
+                group("state") {
+                    UseStateRow(use, actions)
+                    UseBoundRows(use)
+                }
                 // for more than was given, or for a new limit: the list opens this page instead of asking
                 if (use.agent.canAsk) {
                     block("ask") { KitButton(KitAction(ask) { actions.startAsk(use.agent.key) }, KitWeight.Secondary) }
@@ -86,7 +90,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                 } else if (answerWords != null) {
                     note(answerWords, key = "answer-line")
                 }
-                if (use.heldId.isNotEmpty()) block("held") { KitNote(agentHeld(use.heldId), tone = KitTone.Caution) }
+                if (use.heldId.isNotEmpty()) block("held") { KitNote(agentHeld(use.heldId, use.way?.harnessName.orEmpty()), tone = KitTone.Caution) }
                 if (use.agent.levelId == Sdk.SidecarAgentLevelPrompt) task(use, draft, { draft = it }, actions)
                 if (use.stateId != Sdk.SidecarAgentUseEnded) {
                     group("give-up") {
@@ -161,15 +165,36 @@ private fun KitColumnScope.task(use: TeamAgentUse, draft: TextFieldValue, onDraf
 
 /** Why the agent did nothing more. One that this build doesn't know is said all the same. */
 @Composable
-internal fun agentHeld(heldId: String): String = stringResource(
+internal fun agentHeld(heldId: String, harnessName: String): String = if (heldId == Sdk.SidecarAgentHeldProgram) {
+    stringResource(R.string.agent_access_held_program, pageName(harnessName))
+} else {
+    stringResource(agentHeldWords(heldId))
+}
+
+@StringRes
+private fun agentHeldWords(heldId: String): Int =
     when (heldId) {
         Sdk.SidecarAgentHeldLimit -> R.string.agent_access_held_limit
         Sdk.SidecarAgentHeldEnded -> R.string.agent_access_held_ended
         Sdk.SidecarAgentHeldModel -> R.string.agent_access_held_model
         Sdk.SidecarAgentHeldTool -> R.string.agent_access_held_tool
+        Sdk.SidecarAgentHeldTasks -> R.string.agent_access_held_tasks
+        Sdk.SidecarAgentHeldTime -> R.string.agent_access_held_time
+        Sdk.SidecarAgentHeldTerms -> R.string.agent_access_held_terms
         else -> R.string.agent_access_held
-    },
-)
+    }
+
+/** What bounds the person's tasks where another maker's harness works on them. How many are left only the one it belongs to sees. */
+@Composable
+private fun UseBoundRows(use: TeamAgentUse) {
+    val way = use.way ?: return
+    if (way.boundId == Sdk.SidecarAgentBoundProgram) {
+        KitRow(stringResource(R.string.agent_access_limit), end = KitEnd.Value(use.agent.limitText))
+    }
+    if (way.boundId == Sdk.SidecarAgentBoundProgram || way.boundId == Sdk.SidecarAgentBoundTime) {
+        KitRow(stringResource(R.string.agent_access_tasks_yours, way.taskCount, way.taskMinutes), titleLines = KIT_WHOLE)
+    }
+}
 
 @Composable
 private fun AgentGiveUpQuestion(end: TeamAgentEnd, actions: TeamAgentsActions) = KitConfirm(

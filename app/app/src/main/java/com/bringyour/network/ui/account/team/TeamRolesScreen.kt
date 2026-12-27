@@ -416,8 +416,7 @@ private fun KitColumnScope.role(
             KitRow(stringResource(R.string.team_group_edit), end = KitEnd.Go(), onClick = { actions.openGroup(row.key) })
         }
     }
-    // an Owner is never made by a group, and a policy's group or tag is no role
-    if (row.own || row.kindId == Sdk.SidecarTeamAccessBuiltIn && row.roleId != Sdk.SidecarTeamRoleOwner) {
+    if (role.canFollow) {
         group("holders:groups") { KitRow(stringResource(R.string.team_groups_follow), end = KitEnd.Go(), onClick = actions::openGroups) }
     }
     if (ui.showHolderSearch) {

@@ -96,6 +96,8 @@ internal data class BotRunModel(
     val localModel: String = "",
     // after Stop it may still finish its answer, which the person pays for
     val stopCharged: Boolean = false,
+    // the person's own plan that it runs on, "" for none
+    val planName: String = "",
 )
 
 /** [fallback] is another model that goes on where the first one fails, "" for none. */
@@ -163,7 +165,7 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
                 it.agentId, it.runId, it.name, it.state, it.running, it.cutOff, it.tainted, it.taskId, it.strengthId, it.contextTokens, it.contextWindow, it.contextPercent, it.contextNearFull,
             )
         },
-        model = snapshot.model?.let { BotRunModel(it.name, it.shortName, it.seen, it.holdReason, it.localModel, it.stopCharged) },
+        model = snapshot.model?.let { BotRunModel(it.name, it.shortName, it.seen, it.holdReason, it.localModel, it.stopCharged, it.planName) },
         noModel = noModelUi(snapshot.noModel),
         next = snapshot.next?.let { BotRunNext(it.fallback, it.singleAttempt) } ?: BotRunNext(),
         agentCount = if (snapshot.hasAgentCount) snapshot.agentCount else null,
@@ -432,6 +434,10 @@ internal data class BotRunRequest(
     // the plan at its limit, and when that ends, 0 where the company did not say
     val plan: String = "",
     val resetMillis: Long = 0,
+    // whose plan it is, when it is asked again by itself, and its page of what is left; 0 and "" for none
+    val planCompany: String = "",
+    val retryMillis: Long = 0,
+    val usageUrl: String = "",
     // of a provider key that can't be used: which one, what stopped it, and what its provider said
     val providerKey: String = "",
     val providerKeyName: String = "",
@@ -534,6 +540,9 @@ internal class SdkBotRunRequestsController(
                         buyer = request.buyer,
                         plan = request.plan,
                         resetMillis = request.resetMillis,
+                        planCompany = request.planCompany,
+                        retryMillis = request.retryMillis,
+                        usageUrl = request.usageUrl,
                         providerKey = request.providerKey,
                         providerKeyName = request.providerKeyName,
                         providerKeyStop = request.providerKeyStop,

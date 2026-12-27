@@ -270,6 +270,7 @@ internal val approvalNoteWords: Map<String, Int> = mapOf(
     "does_delete_record" to R.string.approval_note_does_delete_record,
     "does_delete_ref" to R.string.approval_note_does_delete_ref,
     "does_finish_work" to R.string.approval_note_does_finish_work,
+    "does_git_away" to R.string.approval_note_does_git_away,
     "does_git_cloud" to R.string.approval_note_does_git_cloud,
     "does_git_list" to R.string.approval_note_does_git_list,
     "does_git_run" to R.string.approval_note_does_git_run,

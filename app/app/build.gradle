@@ -160,6 +160,8 @@ ext.envSecret = { envName ->
 // and puts the library among the native ones. An F-Droid build has no program built by others, so no engine.
 ext.localEngineLibrary = ''
 /*build:google*/apply from: 'local-engine.gradle'
+// The engine that Automatic approvals check with on the phone. F-Droid takes packages from Maven Central, so every build has it
+apply from: 'check-engine.gradle'
 
 android {
     ext.appVersion = { ->

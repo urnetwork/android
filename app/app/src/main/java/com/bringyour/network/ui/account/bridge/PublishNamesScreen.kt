@@ -172,6 +172,7 @@ internal fun PublishNamesFrame(
             }
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
+                if (ui.cloudComputer) block("cloud") { KitNote(stringResource(R.string.publish_name_cloud_note)) }
                 ui.names.filter { it.asks }.forEach { name ->
                     block("asking:" + name.key) { AskingName(name, openApprovals) { stopping = name.key } }
                 }
@@ -199,7 +200,7 @@ internal fun PublishNamesFrame(
             actions.newLink(name.key)
         }
     }
-    ui?.form?.let { PublishNameSheet(it, actions, openDomains) }
+    ui?.form?.let { PublishNameSheet(it, ui.cloudComputer, actions, openDomains) }
 }
 
 /** Before the link that others have stops working. */
@@ -322,7 +323,7 @@ private fun publishNameService(service: String): String = if (service.isEmpty())
 internal fun publishNameUnavailable(id: String): Int? = when (id) {
     "" -> null
     Sdk.SidecarPublishNameUnavailableOldDevice -> R.string.publish_name_old_device
-    Sdk.SidecarPublishNameUnavailableEnclave -> R.string.publish_name_no_enclave
+    Sdk.SidecarPublishNameUnavailableEnclave -> R.string.publish_name_enclave_stopped
     else -> R.string.publish_name_none
 }
 
@@ -349,6 +350,7 @@ internal fun publishNameEnded(id: String): Int = when (id) {
     Sdk.SidecarPublishNameEndedRules -> R.string.publish_name_ended_rules
     Sdk.SidecarPublishNameEndedTaken -> R.string.publish_name_ended_taken
     Sdk.SidecarPublishNameEndedCertificate -> R.string.publish_name_ended_certificate
+    Sdk.SidecarPublishNameEndedNoInternet -> R.string.publish_name_ended_no_internet
     else -> R.string.publish_name_ended_failed
 }
 
@@ -373,11 +375,12 @@ internal fun publishNameError(id: String): Int? = when (id) {
     Sdk.SidecarPublishNameErrorRestricted -> R.string.publish_name_error_restricted
     Sdk.SidecarPublishNameErrorMapped -> R.string.publish_name_error_mapped
     Sdk.SidecarPublishNameErrorRefused -> R.string.publish_name_error_address_refused
+    Sdk.SidecarPublishNameErrorNoInternet -> R.string.publish_name_error_no_internet
     else -> R.string.publish_name_error_failed
 }
 
 @Composable
-private fun PublishNameSheet(form: PublishNameFormUi, actions: PublishNamesActions, openDomains: () -> Unit) {
+private fun PublishNameSheet(form: PublishNameFormUi, cloudComputer: Boolean, actions: PublishNamesActions, openDomains: () -> Unit) {
     // everything that the yes is for: where it moved, its end has to be seen again
     val asked = rememberKitAsked(
         remember(form) {
@@ -392,12 +395,12 @@ private fun PublishNameSheet(form: PublishNameFormUi, actions: PublishNamesActio
         onDismiss = actions::closeForm,
         asked = asked,
         foot = { PublishNameFoot(form, asked.read, actions) },
-    ) { PublishNameContent(form, actions, openDomains) }
+    ) { PublishNameContent(form, actions, openDomains, cloudComputer) }
 }
 
 /** The port, the name, who may open it and for how long, and then what follows from all of it. */
 @Composable
-internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesActions, openDomains: () -> Unit) {
+internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesActions, openDomains: () -> Unit, cloudComputer: Boolean = false) {
     val locale = LocalConfiguration.current.locales[0]
     val untilEnded = stringResource(R.string.publish_name_until_ended)
     val enabled = form.stepId != Sdk.SidecarPublishNameStepWorking
@@ -441,6 +444,7 @@ internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesAc
         if (form.host.isNotEmpty()) KitNote(pageAddress(form.host))
         if (form.alsoHost.isNotEmpty()) KitNote(stringResource(R.string.publish_name_also, pageAddress(form.alsoHost)))
         if (form.domain.isNotEmpty()) PublishNameWay(form, enabled, actions)
+        if (cloudComputer) KitNote(stringResource(R.string.publish_name_cloud_note))
         KitSectionTitle(stringResource(R.string.go_app_publish_who))
         KitChoice(
             form.audienceIds.map { KitOption(it, goAppAudience(it), enabled = enabled) },

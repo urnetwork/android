@@ -378,7 +378,7 @@ private fun teamCheck(check: SidecarTeamAccessCheck) = TeamCheckUi(
     moreHosts = check.moreHosts,
 )
 
-private fun teamAccessChoices(choices: SidecarTeamAccessChoiceList) = sdkValues(choices.len(), choices::get, ::teamAccessChoice)
+internal fun teamAccessChoices(choices: SidecarTeamAccessChoiceList) = sdkValues(choices.len(), choices::get, ::teamAccessChoice)
 
 internal fun teamAccessChoice(choice: SidecarTeamAccessChoice) = TeamAccessChoice(
     key = choice.key,

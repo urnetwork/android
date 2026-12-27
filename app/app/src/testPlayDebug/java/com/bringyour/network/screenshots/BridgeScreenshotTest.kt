@@ -1,10 +1,12 @@
 package com.bringyour.network.screenshots
 
 import android.content.Context
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -26,6 +28,8 @@ import com.bringyour.network.ui.account.bridge.BridgeEntryFrame
 import com.bringyour.network.ui.account.bridge.BridgeEntryUi
 import com.bringyour.network.ui.account.bridge.BridgeHarnessUi
 import com.bringyour.network.ui.account.bridge.BridgeHoldUi
+import com.bringyour.network.ui.account.bridge.BridgeInternetChoices
+import com.bringyour.network.ui.account.bridge.BridgeInternetUi
 import com.bringyour.network.ui.account.bridge.BridgeLiveUi
 import com.bringyour.network.ui.account.bridge.BridgeLocalUi
 import com.bringyour.network.ui.account.bridge.BridgeNewEnclaveUi
@@ -40,6 +44,8 @@ import com.bringyour.network.ui.account.bridge.BridgeSignInActions
 import com.bringyour.network.ui.account.bridge.BridgeSignInFrame
 import com.bringyour.network.ui.account.bridge.BridgeSignInUi
 import com.bringyour.network.ui.account.bridge.BridgeUi
+import com.bringyour.network.ui.account.bridge.InternetChoice
+import com.bringyour.network.ui.account.bridge.InternetWay
 import com.bringyour.network.ui.account.connected.ConnectedAppsActions
 import com.bringyour.network.ui.account.connected.ConnectedAppsFrame
 import com.bringyour.network.ui.account.connected.ConnectedAppsUi
@@ -50,6 +56,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
@@ -87,13 +94,31 @@ class BridgeScreenshotTest : ScreenshotTest() {
                 ),
                 enclave = BridgeEnclaveUi(
                     "e1", stateId = Sdk.SidecarBridgeEnclaveRunning, machine = "4 vCPU, 8 GB", sellerName = "Example Cloud", tierId = Sdk.SidecarModelTierLight,
-                    hourNanoUsd = 120_000_000, canStop = true, canDelete = true, deleteLosesWork = true,
+                    hourNanoUsd = 120_000_000, canStop = true, canDelete = true, deleteLosesWork = true, internet = internet,
                 ),
             ),
             host,
             actions,
             onBack = {},
         )
+    }
+
+    // it changes: what it has now stands at the end, and what was chosen in the line under it
+    private val internet = BridgeInternetUi(
+        now = InternetWay(Sdk.SidecarBridgeInternetAuto), chosen = InternetWay(Sdk.SidecarBridgeInternetNone),
+        reasonId = Sdk.SidecarBridgeInternetChanging, canChange = true,
+        choices = listOf(
+            InternetChoice("a", InternetWay(Sdk.SidecarBridgeInternetAuto)),
+            InternetChoice("x", InternetWay(Sdk.SidecarBridgeInternetExit, "Studio desktop"), available = false, whyNotId = Sdk.SidecarBridgeInternetPolicy),
+            InternetChoice("n", InternetWay(Sdk.SidecarBridgeInternetNone), chosen = true),
+            InternetChoice("d", InternetWay(Sdk.SidecarBridgeInternetDirect), available = false, whyNotId = Sdk.SidecarBridgeInternetAfterInput),
+        ),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactEnclaveInternet() = capture("bridge-enclave-internet-compact", Route.Bridge) {
+        Column { KitSheetContent(stringResource(R.string.approval_field_internet)) { BridgeInternetChoices(internet) {} } }
     }
 
     private val twoSessions = BridgeHarnessUi(

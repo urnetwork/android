@@ -33,6 +33,8 @@ internal data class OtherDevicesUi(
     val outcomeSetAgain: List<String> = emptyList(),
     // what removed devices could still sign in to; null from an sdk that doesn't tell
     val replaces: ReplacesUi? = null,
+    // what let this phone itself in, null where that isn't known
+    val thisLetIn: DeviceLetIn? = null,
 )
 
 @Immutable
@@ -48,6 +50,8 @@ internal data class OtherDevice(
     // of a removed one whose notes and settings the person kept: they are still being saved, or weren't kept
     val keepSaving: Boolean = false,
     val notKept: Boolean = false,
+    // null where this phone can't tell
+    val letIn: DeviceLetIn? = null,
 ) : KitRowValue
 
 /** Taking one device away, as far as it is. */
@@ -124,6 +128,7 @@ internal fun otherDevicesController(controller: SidecarOtherDevicesViewControlle
                 outcomeKeptId = snapshot.outcomeKeptId,
                 outcomeSetAgain = snapshot.outcomeSetAgain.values(),
                 replaces = snapshot.replacesRead?.let { replacesUi(it, snapshot.replaces) },
+                thisLetIn = snapshot.thisLetIn?.toUi(),
             )
         }
     }
@@ -136,6 +141,7 @@ private fun otherDevice(row: SidecarOtherDeviceRow) = OtherDevice(
     canRevoke = row.canRevoke,
     keepSaving = row.keepSaving,
     notKept = row.notKept,
+    letIn = row.letIn?.toUi(),
 )
 
 private fun revocation(revocation: SidecarDeviceRevocation, previous: RevocationUi?, version: Long): RevocationUi {

@@ -57,8 +57,6 @@ internal data class PlansUi(
     val suggestion: String = "",
     val paygo: PaygoPageUi = PaygoPageUi(),
     val handoffs: List<PlanHandoff> = emptyList(),
-    // what the app keeps for the next start, not to be read by it
-    val saved: String = "",
 ) {
     fun plan(id: String): PlanRow? = plans.firstOrNull { it.plan == id }
 
@@ -266,7 +264,7 @@ internal data class PlanHandoff(
 )
 
 /** The [snapshot] as plain values, in the reading thread. */
-internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): PlansUi = PlansUi(
+internal fun plansUi(snapshot: SidecarComputePlansSnapshot): PlansUi = PlansUi(
     read = shown(snapshot.read),
     sheet = snapshot.sheet,
     action = snapshot.action,
@@ -325,7 +323,6 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
             PlanHandoff(it.handoffId, it.kind, it.productId, it.accountId, it.replaceProductId, it.replaceMode, it.url, it.proofId)
         }
     },
-    saved = saved,
 )
 
 private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(

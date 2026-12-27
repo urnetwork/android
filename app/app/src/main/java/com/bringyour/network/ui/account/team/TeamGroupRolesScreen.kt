@@ -243,11 +243,9 @@ private fun KitColumnScope.leaving(ui: TeamGroupRolesUi, words: TeamGroupRolesWo
     title(words.leaving, key = "title:leaving")
     note(words.leavingText, key = "leaving:text")
     rows(ui.leaving, key = { "leaving:" + it.key }) { person ->
-        // a group's own reason says why it takes a person's word; any other, why this person can't give it
-        val takes = person.reasonId.isEmpty() || teamGroupsReason(person.reasonId) != null
         TeamGroupPersonLine(
             person,
-            end = if (takes) KitEnd.Act(KitAction(words.take, danger = true, onClick = { actions.openTake(person.key) })) else KitEnd.None,
+            end = if (person.canTake) KitEnd.Act(KitAction(words.take, danger = true, onClick = { actions.openTake(person.key) })) else KitEnd.None,
         )
     }
 }
@@ -409,7 +407,7 @@ internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi) {
                 if (change.actId == Sdk.SidecarTeamGroupTake) KitNote(stringResource(R.string.team_groups_take_effect))
             }
         }
-        if (1 < change.neededCount) KitNote(stringResource(R.string.team_groups_signatures, change.neededCount.toInt()))
+        if (1 < change.neededCount) KitNote(pluralStringResource(R.plurals.team_groups_signatures, change.neededCount.toInt(), change.neededCount.toInt()))
     }
 }
 

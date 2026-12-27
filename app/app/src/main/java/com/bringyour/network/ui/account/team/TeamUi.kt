@@ -236,6 +236,8 @@ internal fun teamSignInRefusal(id: String): Int? = when (id) {
     Sdk.SidecarTeamErrorOwnSignInFirst -> R.string.team_provider_error_own_sign_in
     Sdk.SidecarTeamErrorProviderGone, Sdk.SidecarTeamErrorNoProvider -> R.string.team_provider_error_gone
     Sdk.SidecarTeamErrorOwnProvider -> R.string.team_sso_open
+    Sdk.SidecarTeamErrorKeyGone -> R.string.team_key_error_gone
+    Sdk.SidecarTeamErrorKeyWaits -> R.string.team_key_error_waits
     else -> null
 }
 

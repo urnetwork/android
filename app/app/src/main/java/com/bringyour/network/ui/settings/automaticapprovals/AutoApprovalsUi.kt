@@ -9,11 +9,14 @@ import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.notes
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.toUi
 import com.bringyour.sdk.SidecarAutoApprovalRow
 import com.bringyour.sdk.SidecarAutoApprovalsSnapshot
 import com.bringyour.sdk.SidecarAutoApprovalsViewController
+import com.bringyour.sdk.SidecarSafetyCheckState
 
 /** Settings > Automatic approvals (sdk, sidecar_auto_approvals_view_controller.go). */
 @Immutable
@@ -23,8 +26,10 @@ internal data class AutoApprovalsUi(
     val modeId: String = "",
     val autoOffered: Boolean = false,
     val networkRefuses: Boolean = false,
-    // -1 when not known
+    // what the check approved today, and what it left to the person; -1 when not known
     val todayCount: Long = -1,
+    val todayAskedCount: Long = -1,
+    val check: SafetyCheckUi = SafetyCheckUi(),
     val canChange: Boolean = false,
     val review: AutoApprovalReview? = null,
     val changingToId: String = "",
@@ -39,18 +44,42 @@ internal data class AutoApprovalsUi(
 @Immutable
 internal data class AutoApprovalReview(val version: Long, val disclosure: DisclosureUi, val canSave: Boolean)
 
-/** One act the check approved. */
+/** The check on this device, said before a mode is chosen. [stateId] and [reasonId] are Sdk.SidecarSafetyCheck* values. */
+@Immutable
+internal data class SafetyCheckUi(
+    // "" while the page is loading
+    val stateId: String = "",
+    val reasonId: String = "",
+    // the whole download, and how much of it is here
+    val byteCount: Long = 0,
+    val doneByteCount: Long = 0,
+    val modelName: String = "",
+    val publisherName: String = "",
+    val licenseName: String = "",
+    val canGet: Boolean = false,
+    val canCancel: Boolean = false,
+)
+
+/** One request the check decided: what it approved, or left to the person. */
 @Immutable
 internal data class AutoApproved(
     override val key: String,
+    // an Sdk.SidecarAutoApprovalApproved or Asked
+    val outcomeId: String,
+    // an Sdk.SidecarAutoApprovalKind*, and where the request went; "" where the record doesn't say
+    val kindId: String,
+    val place: String,
     val actionId: String,
     val atMillis: Long,
     val deviceName: String = "",
     val modelText: String = "",
     val reviewText: String = "",
-    // in hundredths of a percent
-    val score: Long = 0,
-    val threshold: Long = 0,
+    // why it asked
+    val reasons: List<ApprovalNote> = emptyList(),
+    // the person can say that this one should have been asked
+    val canMark: Boolean = false,
+    // when they did, 0 for not
+    val markedAtMillis: Long = 0,
 ) : KitRowValue
 
 internal fun autoApprovalsController(controller: SidecarAutoApprovalsViewController) =
@@ -69,6 +98,8 @@ internal fun autoApprovalsController(controller: SidecarAutoApprovalsViewControl
                 autoOffered = snapshot.autoOffered,
                 networkRefuses = snapshot.networkRefuses,
                 todayCount = snapshot.todayCount,
+                todayAskedCount = snapshot.todayAskedCount,
+                check = safetyCheck(snapshot.check),
                 canChange = snapshot.canChange,
                 review = snapshot.review?.let { review ->
                     previous?.review?.takeIf { it.version == review.version && it.canSave == review.canSave }
@@ -84,13 +115,29 @@ internal fun autoApprovalsController(controller: SidecarAutoApprovalsViewControl
         }
     }
 
+private fun safetyCheck(check: SidecarSafetyCheckState) = SafetyCheckUi(
+    stateId = check.stateId,
+    reasonId = check.reasonId,
+    byteCount = check.byteCount,
+    doneByteCount = check.doneByteCount,
+    modelName = check.modelName,
+    publisherName = check.publisherName,
+    licenseName = check.licenseName,
+    canGet = check.canGet,
+    canCancel = check.canCancel,
+)
+
 private fun autoApproved(row: SidecarAutoApprovalRow) = AutoApproved(
     key = row.key,
+    outcomeId = row.outcomeId,
+    kindId = row.kindId,
+    place = row.placeText,
     actionId = row.actionId,
     atMillis = row.atMillis,
+    reasons = row.reasons?.notes().orEmpty(),
+    canMark = row.canMark,
+    markedAtMillis = row.markedAtMillis,
     deviceName = row.deviceName,
     modelText = row.modelText,
     reviewText = row.reviewText,
-    score = row.scoreBasisPoints,
-    threshold = row.thresholdBasisPoints,
 )

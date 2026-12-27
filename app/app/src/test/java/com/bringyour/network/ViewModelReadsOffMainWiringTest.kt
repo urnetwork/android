@@ -109,6 +109,7 @@ class ViewModelReadsOffMainWiringTest {
         val read = body(viewModel, "private fun readPeers(")
         assertOnlyIn("vc.peers", viewModel, read)
         assertOnlyIn("vc.connectedCount", viewModel, read)
+        assertOnlyIn("vc.listOff", viewModel, read)
         assertOnlyIn("device.provideSecretKeys", viewModel, read)
         assertOnlyIn("device.provideEnabled", viewModel, read)
     }

@@ -277,7 +277,7 @@ class PublishNamesFixtureTest {
         for ((id, reason) in listOf(
             Sdk.SidecarPublishNameUnavailableOldDevice to R.string.publish_name_old_device,
             Sdk.SidecarPublishNameUnavailableNone to R.string.publish_name_none,
-            Sdk.SidecarPublishNameUnavailableEnclave to R.string.publish_name_no_enclave,
+            Sdk.SidecarPublishNameUnavailableEnclave to R.string.publish_name_enclave_stopped,
         )) {
             ui = PublishNamesUi(content, unavailableId = id, names = listOf(up))
             compose.waitForIdle()
@@ -286,6 +286,16 @@ class PublishNamesFixtureTest {
             compose.onNodeWithText(words(R.string.publish_name_new)).assertDoesNotExist()
         }
         assertNull(publishNameUnavailable(""))
+    }
+
+    @Test
+    fun ofAnEnclaveItSaysThatItsAgentsCanChangeWhatANameReaches() {
+        open()
+        val note = words(R.string.publish_name_cloud_note)
+        compose.onNodeWithText(note).assertDoesNotExist()
+        ui = ui.copy(cloudComputer = true)
+        compose.waitForIdle()
+        compose.onNodeWithText(note).assertExists()
     }
 
     @Test

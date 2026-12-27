@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.bot.balance
 
-import android.content.Context
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,7 +28,6 @@ import com.bringyour.sdk.SidecarComputePlansViewController
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.ViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -91,26 +89,20 @@ internal interface PlanSheetActions {
 
 /**
  * The page of the plan sheets over the signed-in shell. A phone closes the
- * Sidecar while a browser, a wallet or a mail app is in front, so what the
- * controller keeps over that is written at each change and given back at the
- * next opening. Main thread.
+ * Sidecar while a browser, a wallet or a mail app is in front: the sdk keeps a
+ * payment over that and finds it again at the next opening, and this app keeps
+ * nothing of it. Main thread.
  */
 @HiltViewModel
 internal class PlansViewModel @Inject constructor(
-    @ApplicationContext private val app: Context,
     private val gate: SidecarAppGate,
     host: SidecarHost,
     private val access: SidecarSdkAccess,
     private val devices: DeviceManager,
 ) : ViewModel(), PlanSheets, PlanSheetActions {
 
-    /** What a controller was opened with, and for whom what it keeps is written. */
-    internal class Opened(val memberKey: String, val controller: SidecarComputePlansViewController, val api: () -> Api?) {
-        var savedState = ""
-        var savedSuggestion = ""
-    }
-
-    private val kept = PlansKept(app)
+    /** What a controller was opened with, and for whom. */
+    internal class Opened(val memberKey: String, val controller: SidecarComputePlansViewController, val api: () -> Api?)
 
     private val onSidecar = sidecarPage(host, access, ::open, { PlansController(it.controller) })
 
@@ -157,7 +149,7 @@ internal class PlansViewModel @Inject constructor(
                 handoffs = null
                 opened ?: return@collectLatest
                 begin(opened)
-                snapshotFlow { page.holder?.snapshot }.filterNotNull().collect { keep(opened, it) }
+                snapshotFlow { page.holder?.snapshot }.filterNotNull().collect { runHandoffs() }
             }
         }
     }
@@ -171,7 +163,7 @@ internal class PlansViewModel @Inject constructor(
         val enrollment = access.memberEnrollment(sidecar) ?: return null
         // the language of a disclosure (T67)
         sidecar.setDisclosureLocale(Locale.getDefault().toLanguageTag())
-        return opened(PlansKept.rowOf(network, enrollment.expectedMemberId), sidecar.openComputePlansViewController(api)) {
+        return opened("$network/${enrollment.expectedMemberId}", sidecar.openComputePlansViewController(api)) {
             access.teamSignIn(sidecar)?.api()
         }
     }
@@ -181,17 +173,12 @@ internal class PlansViewModel @Inject constructor(
         val signIn = runCatching { devices.asyncLocalState?.localState?.parseByJwt() }.getOrNull() ?: return null
         val network = signIn.networkId?.idStr ?: return null
         val user = signIn.userId?.idStr ?: return null
-        return opened(PlansKept.rowOf(network, user), api.openSidecarComputePlansViewController()) { api }
+        return opened("$network/$user", api.openSidecarComputePlansViewController()) { api }
     }
 
     private fun opened(memberKey: String, controller: SidecarComputePlansViewController, api: () -> Api?): Opened {
-        val opened = Opened(memberKey, controller, api)
-        opened.savedState = kept.state(memberKey)
-        opened.savedSuggestion = SUGGESTIONS.getOrNull(kept.suggestion(memberKey)).orEmpty()
-        opened.controller.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel)
-        opened.controller.setSuggestion(opened.savedSuggestion)
-        if (opened.savedState.isNotEmpty()) opened.controller.restoreState(opened.savedState)
-        return opened
+        controller.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel)
+        return Opened(memberKey, controller, api)
     }
 
     // what the app knows by now, before the sheets first show
@@ -208,18 +195,6 @@ internal class PlansViewModel @Inject constructor(
         if (accountMember != opened.memberKey) asksAccount = null
         attachHandoffs()
         asked.take()?.invoke(controller)
-    }
-
-    private fun keep(opened: Opened, values: PlansUi) {
-        if (values.saved != opened.savedState) {
-            opened.savedState = values.saved
-            kept.keepState(opened.memberKey, values.saved)
-        }
-        if (values.suggestion != opened.savedSuggestion && values.suggestion in SUGGESTIONS) {
-            opened.savedSuggestion = values.suggestion
-            kept.keepSuggestion(opened.memberKey, SUGGESTIONS.indexOf(values.suggestion))
-        }
-        runHandoffs()
     }
 
     /** The shell is on the screen: a handoff has a window to open in from now until [detach]. */
@@ -384,14 +359,6 @@ internal class PlansViewModel @Inject constructor(
         dismiss()
         cloud(indexer)
     }
-
-    private companion object {
-        // in the order that PlansKept counts them
-        val SUGGESTIONS = listOf(
-            Sdk.SidecarComputeSuggestionBurner, Sdk.SidecarComputeSuggestionBot,
-            Sdk.SidecarComputeSuggestionCompute, Sdk.SidecarComputeSuggestionDone,
-        )
-    }
 }
 
 /** The sheet a person asked for before there was a controller to open it: the last one, and for a moment only, since later they are elsewhere. */
@@ -427,7 +394,7 @@ private class PlansController(private val controller: SidecarComputePlansViewCon
 
     override fun version(snapshot: SidecarComputePlansSnapshot): Long = snapshot.version
 
-    override fun read(snapshot: SidecarComputePlansSnapshot, previous: PlansUi?): PlansUi = plansUi(snapshot, controller.savedState())
+    override fun read(snapshot: SidecarComputePlansSnapshot, previous: PlansUi?): PlansUi = plansUi(snapshot)
 
     override fun close() = controller.close()
 }

@@ -17,6 +17,7 @@ import com.bringyour.network.ui.account.team.TeamAgentPage
 import com.bringyour.network.ui.account.team.TeamAgentUse
 import com.bringyour.network.ui.account.team.TeamAgentUseFrame
 import com.bringyour.network.ui.account.team.TeamAgentWaitingAnswer
+import com.bringyour.network.ui.account.team.TeamAgentWay
 import com.bringyour.network.ui.account.team.TeamAgentsActions
 import com.bringyour.network.ui.account.team.TeamAgentsFrame
 import com.bringyour.network.ui.account.team.TeamAgentsUi
@@ -206,7 +207,8 @@ class TeamAgentsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun anotherMakers() = draw("bot-session-access-harness-compact") {
-        Own(page.copy(shown = false, canShow = false, showReasonId = Sdk.SidecarAgentShowHarness, access = emptyList()))
+        val counted = people[0].copy(boundId = Sdk.SidecarAgentBoundProgram, taskUsedCount = 3, taskCount = 12)
+        Own(page.copy(access = listOf(counted, counted.copy(key = "3", personName = "sam@example.org", boundId = Sdk.SidecarAgentBoundTime, isWorking = false))))
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -265,6 +267,11 @@ class TeamAgentsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.EXPANDED)
     fun approvalReplacesLight() = draw("settings-approval-session-replaces-light-expanded", light = true) { Approval(wanted.copy(replaces = true, replacesUntilMillis = AT + DAY)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalAnotherMakers() = draw("settings-approval-session-harness-compact") {
+        Approval(wanted.copy(way = TeamAgentWay(Sdk.SidecarAgentWayProgram, Sdk.SidecarAgentBoundProgram, 12, 30, "Codex")))
+    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun approvalUnknown() = draw("settings-approval-session-unknown-compact") { Approval(wanted.copy(agentName = "")) }

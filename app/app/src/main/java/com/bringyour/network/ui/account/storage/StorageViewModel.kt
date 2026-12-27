@@ -4,14 +4,27 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.account.setup.TypedCode
 import com.bringyour.network.ui.account.team.teamProjectsController
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarStorageJoinViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
 
 @HiltViewModel
 internal class StorageViewModel @Inject constructor(
@@ -67,4 +80,158 @@ internal class StorageMoveViewModel @Inject constructor(host: SidecarHost, acces
     val moves = sidecarPage(
         host, access, { sidecar, api -> sidecar.openStorageMoveViewController(api) }, ::storageMoveController, isLoading = { it.read.isLoading },
     )
+}
+
+@HiltViewModel
+internal class StorageJoinViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val join = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openStorageJoinViewController(api) }, ::storageJoinController, isLoading = { it.read.isLoading },
+    )
+}
+
+/**
+ * The page of this phone's own files opens by itself once, over whatever shows,
+ * when the sdk's shell says so. That it did is the sdk's to remember: it holds
+ * from when the page's controller starts.
+ */
+@HiltViewModel
+internal class StorageJoinFirstViewModel @Inject constructor(private val host: SidecarHost, private val access: SidecarSdkAccess) : ViewModel() {
+    /** The open page, null while nothing is asked. */
+    var join: SidecarPage<*, SidecarStorageJoinViewController, StorageJoinUi>? by mutableStateOf(null)
+        private set
+
+    fun open() {
+        if (join != null) return
+        join = sidecarPage(
+            viewModelScope, host, access, { sidecar, api -> sidecar.openStorageJoinViewController(api) }, ::storageJoinController,
+            isLoading = { it.read.isLoading },
+        )
+    }
+
+    fun close() {
+        join?.close()
+        join = null
+    }
+
+    override fun onCleared() = close()
+}
+
+@HiltViewModel
+internal class StorageCopiesViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val copies = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openStorageCopiesViewController(api) }, ::storageCopiesController, isLoading = { it.read.isLoading },
+    )
+}
+
+@HiltViewModel
+internal class StorageBringBackViewModel @Inject constructor(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    @ApplicationContext context: Context,
+) : ViewModel(), StorageBringBackActions {
+    val hostState = host.state
+    val code = TypedCode()
+
+    /** What was typed isn't a recovery code. Which word is wrong isn't said. */
+    var wordsWrong by mutableStateOf(false)
+        private set
+
+    val back = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openStorageBringBackViewController(api) }, ::storageBringBackController, isLoading = { it.read.isLoading },
+    )
+    private val picked = PickedFiles(context)
+
+    // what the person picked on this page. It is gone with the app: after a restart nothing opens a folder by itself
+    private var pickedDir: String? = null
+
+    // what the open controller still has to check. A picker is a background, which closes the Sidecar and what it had
+    // checked with it, so the next one checks the same again
+    private var unchecked: String? by mutableStateOf(null)
+
+    init {
+        viewModelScope.launch {
+            snapshotFlow { back.controller }.distinctUntilChanged().collect { if (it != null) unchecked = pickedDir }
+        }
+        viewModelScope.launch {
+            snapshotFlow { Triple(back.controller, back.current, unchecked) }.collect { (controller, ui, dir) ->
+                if (controller != null && ui != null && dir != null && ui.read.shown.body == KitBody.Content && ui.actId.isEmpty()) {
+                    unchecked = null
+                    // one that it still has open goes on by itself
+                    if (ui.stateId == Sdk.SidecarStorageBringBackPick && ui.canPick) controller.check(dir)
+                }
+            }
+        }
+        viewModelScope.launch {
+            // the words did their part, or are asked for anew
+            snapshotFlow { back.snapshot?.stateId }.distinctUntilChanged().drop(1).collect { if (it != Sdk.SidecarStorageBringBackWords) code.clear() }
+        }
+        viewModelScope.launch {
+            // what is still to be checked again keeps its access, though nothing holds it now
+            snapshotFlow { back.current?.takeIf { it.read.shown.body == KitBody.Content }?.holdsFolder }.collect { letGoOf(it) }
+        }
+        viewModelScope.launch { snapshotFlow { code.text }.drop(1).collect { wordsWrong = false } }
+    }
+
+    override fun pickFolder(folder: Uri) = pick(folder.toString())
+
+    override fun pickFiles(files: List<Uri>) = pick(filesDir(files))
+
+    private fun letGoOf(held: Boolean?) {
+        if (held == false && pickedDir == null) picked.letGo()
+    }
+
+    /** The person is done with what they picked. One that is still read is let go of once it isn't. */
+    private fun forget() {
+        pickedDir = null
+        letGoOf(back.current?.holdsFolder)
+    }
+
+    private fun pick(dir: String) {
+        picked.take(dir)
+        pickedDir = dir
+        unchecked = dir
+    }
+
+    override fun open() {
+        back.controller?.let { wordsWrong = !it.open(code.text) }
+    }
+
+    override fun choose(key: String, on: Boolean) {
+        back.controller?.choose(key, on)
+    }
+
+    override fun chooseAll(on: Boolean) {
+        back.controller?.chooseAll(on)
+    }
+
+    override fun bring() {
+        back.controller?.bring()
+    }
+
+    override fun cancel() {
+        forget()
+        back.controller?.cancel()
+    }
+
+    override fun giveUp() {
+        forget()
+        back.controller?.giveUp()
+    }
+
+    override fun done() {
+        forget()
+        back.controller?.done()
+    }
+
+    override fun refresh() {
+        back.controller?.refresh()
+    }
+
+    override fun dismissNotice() {
+        back.controller?.dismissNotice()
+    }
+
+    override fun onCleared() = code.clear()
 }
