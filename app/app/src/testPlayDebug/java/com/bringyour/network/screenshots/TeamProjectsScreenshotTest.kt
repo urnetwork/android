@@ -195,6 +195,9 @@ class TeamProjectsScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
     fun approvalLargeFont() = draw("settings-approval-access-replaces-large-font-compact") { Approval(less) }
 
+    @Test @Config(qualifiers = "w360dp-h640dp-port-xhdpi", fontScale = 2f)
+    fun approvalLargeFontSmall() = draw("settings-approval-access-replaces-large-font-small") { Approval(less) }
+
     @Test @Config(qualifiers = RIGHT_TO_LEFT)
     fun approvalRightToLeft() = draw("settings-approval-access-rtl") { Approval(less) }
 

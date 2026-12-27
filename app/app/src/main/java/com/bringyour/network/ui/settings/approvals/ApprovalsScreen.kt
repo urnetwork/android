@@ -2,7 +2,9 @@ package com.bringyour.network.ui.settings.approvals
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -274,9 +276,15 @@ private fun ApprovalWarningsAtFoot(warnings: List<ApprovalNote>) {
     )
 }
 
+@Composable
+private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val promises = approvalPromises(detail)
+    ApprovalDetailPage(ui, detail, promises, atFoot = approvalPromisesFit(promises, maxWidth, maxHeight), actions)
+}
+
 /** One item whole. What it does stands before its decisions, which stay in view under it. */
 @Composable
-private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
+private fun ApprovalDetailPage(ui: ApprovalsUi, detail: ApprovalDetail, promises: List<ApprovalPromise>, atFoot: Boolean, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
     val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
     // what the person can do here says that another device decides too
@@ -301,8 +309,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                     ) { ApprovalNotes(detail.page.reasons, KitTone.Caution) }
                 }
                 if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
-                if (detail.offersApprove) detail.access?.let { ApprovalAccessReplaces(it) }
-                if (detail.offersApprove) detail.agent?.let { ApprovalAgentPromise(it) }
+                if (atFoot && promises.isNotEmpty()) ApprovalPromises(promises, Modifier.padding(bottom = KitSpace.s))
                 if (detail.retired) KitNote(stringResource(R.string.approval_retired), Modifier.padding(bottom = KitSpace.s), KitTone.Caution)
                 if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions) { revoking = true }
             }
@@ -353,6 +360,8 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                 title(devices, key = "devices-title")
                 rows(detail.devices, key = { "device:" + it.deviceId }) { ApprovalOldDeviceRow(it) }
             }
+            // the request's last words, which Approve waits for
+            if (!atFoot) block("promises") { ApprovalPromises(promises) }
             if (ids.isNotEmpty()) {
                 title(support, key = "ids-title")
                 group("ids") { ApprovalFieldsCard(ids) }

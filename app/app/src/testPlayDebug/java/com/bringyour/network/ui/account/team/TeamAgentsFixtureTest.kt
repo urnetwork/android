@@ -8,8 +8,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -55,6 +57,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -493,6 +496,32 @@ class TeamAgentsFixtureTest {
         has(words(R.string.agent_access_agent_unknown))
         hasNot("asks to use your session")
     }
+
+    private fun answersStayInView(how: String) {
+        compose.setContent {
+            URNetworkTheme {
+                ApprovalsFrame(ApprovalsUi(content, KitWindow(emptyList(), KitNewest.First), request), SidecarHostState.Online, object : ApprovalsActions {}, onBack = {})
+            }
+        }
+        val approve = button(words(R.string.bot_run_approve))
+        val deny = button(words(R.string.bot_run_deny))
+        deny.assertIsDisplayed().assertIsEnabled()
+        approve.assertIsDisplayed().assertIsNotEnabled()
+        compose.onNodeWithText(words(R.string.approval_more_below)).assertIsDisplayed().performClick()
+        approve.assertIsDisplayed().assertIsEnabled()
+        // the end of what a yes gives was what Approve waited for
+        val given = compose.onNodeWithText(words(R.string.agent_access_cant_yours)).getUnclippedBoundsInRoot()
+        assertTrue("$how: ${given.bottom}", given.bottom <= deny.getUnclippedBoundsInRoot().top)
+    }
+
+    /** What a yes gives is long: where it would push the answers out of a small screen, it stands at the request's end instead. */
+    @Test
+    @Config(qualifiers = "en-rUS-w360dp-h640dp", fontScale = 2f)
+    fun theLargestTextOnASmallPhoneLeavesTheAnswersInView() = answersStayInView("upright")
+
+    @Test
+    @Config(qualifiers = "en-rUS-w780dp-h360dp-land", fontScale = 2f)
+    fun theLargestTextOnAPhoneOnItsSideLeavesTheAnswersInView() = answersStayInView("on its side")
 
     /** The Bot area's card would offer Approve without what a yes gives: a teammate's request is decided in Pending approvals alone. */
     @Test
