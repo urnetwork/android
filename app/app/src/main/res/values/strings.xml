@@ -146,7 +146,7 @@
     <string name="agent_access_works">Working</string>
     <string name="agent_access_works_for_them">Working for them now</string>
     <string name="agent_prefs_add">Add folder</string>
-    <string name="agent_prefs_busy">When a harness session is busy</string>
+    <string name="agent_prefs_busy">When a session is busy</string>
     <string name="agent_prefs_busy_help">Auto starts a new session only for separate work in another folder, or work that only reads, and queues everything else. At most 2 extra sessions run on a device.</string>
     <string name="agent_prefs_byte_count">%1$d / %2$d B</string>
     <string name="agent_prefs_changed">Last changed</string>
@@ -193,7 +193,7 @@
     <string name="amp_default">Default mentor for cheaper models</string>
     <string name="amp_erase">Erase</string>
     <string name="amp_erase_all">Erase all</string>
-    <string name="amp_erase_all_body">Your agents start without it. This can’t be undone.</string>
+    <string name="amp_erase_all_body">Your sessions start without it. This can’t be undone.</string>
     <string name="amp_erase_all_title">Erase everything remembered?</string>
     <string name="amp_failed">Check failed</string>
     <string name="amp_fallback">Fallback model</string>
@@ -520,7 +520,7 @@
     <string name="approval_field_visitor_pays">Visitors pay for data</string>
     <string name="approval_field_was">Until now</string>
     <string name="approval_field_weight">Share of connections (weight)</string>
-    <string name="approval_field_when_busy">If the agent is busy</string>
+    <string name="approval_field_when_busy">If the session is busy</string>
     <string name="approval_field_why">Why it asks</string>
     <string name="approval_field_widens">New in this approval</string>
     <string name="approval_for_support">For support</string>
@@ -569,7 +569,7 @@
     <string name="approval_note_check_always">Requests like this always come to you.</string>
     <string name="approval_note_check_asked_before">You were asked about something else in this run already.</string>
     <string name="approval_note_check_asks">This wasn’t approved automatically.</string>
-    <string name="approval_note_check_attached">It gives work to an agent app on one of your devices.</string>
+    <string name="approval_note_check_attached">It gives work to a session of another harness on one of your devices.</string>
     <string name="approval_note_check_budget">Its budget is above what can be approved automatically.</string>
     <string name="approval_note_check_calendar_shared">Other people may see this calendar.</string>
     <string name="approval_note_check_continues">It continues an earlier run.</string>
@@ -619,11 +619,12 @@
     <string name="approval_note_does_internet_open">This device can reach the internet through URnetwork again.</string>
     <string name="approval_note_does_mail_again">After this, agents can send email from this address to these addresses outside your network without asking you again, unless they have read text from outside. Approving with a computer’s unlock allows this email only.</string>
     <string name="approval_note_does_mail_unverified">Mail to this domain is sent even though its server can’t prove who it is. Someone in between could read it.</string>
-    <string name="approval_note_does_manage_agents">This device can give tasks to the agents there, steer them and stop them. They spend their sponsor’s budget. It can’t start new agents or open a shell.</string>
+    <string name="approval_note_does_manage_agents">This device can give tasks to the sessions there, steer them and stop them. They spend their sponsor’s budget. It can’t start new sessions or open a shell.</string>
     <string name="approval_note_does_move_tag">This push moves a tag that the git host has now.</string>
     <string name="approval_note_does_open_address">The agent put this address together itself. The site gets the whole address, with anything the agent wrote into it.</string>
     <string name="approval_note_does_own_cloud">Your own cloud account is billed for it.</string>
     <string name="approval_note_does_price_unknown">Its price isn’t known here.</string>
+    <string name="approval_note_does_prompt_agent">This device can give that one session tasks and stop them. The session reads and changes the files it can use now, for this person too. What their tasks cost stops at the limit here, and none of them uses a plan of yours. For them it opens no web page, mail, calendar, connected service or shell, starts no other agent, and writes nothing where others in your team can read it. This person gets an answer only after you read it and send it. The files it changes stay, and you or your agents may run them later. What this person writes stays in the session too, and its agents read it at your next task there.</string>
     <string name="approval_note_does_push">Approving sends this push to the git host, once.</string>
     <string name="approval_note_does_push_again">This session has asked for this same push before.</string>
     <string name="approval_note_does_raise_budget">Up to the new budget can be spent after this.</string>
@@ -637,6 +638,7 @@
     <string name="approval_note_does_replace_commits">This push replaces commits that the git host has now.</string>
     <string name="approval_note_does_schedule">The program runs at these times without asking you, within the limits named here, until it changes.</string>
     <string name="approval_note_does_scheduled">The program’s schedule asks for your approval here.</string>
+    <string name="approval_note_does_see_agent">This device can see whether that one session works or waits, and nothing of what it works on.</string>
     <string name="approval_note_does_send_device">This goes to the device named here.</string>
     <string name="approval_note_does_send_enclave">This goes into the enclave named here.</string>
     <string name="approval_note_does_send_mail">Approving sends this email.</string>
@@ -814,6 +816,7 @@
     <string name="approvals_lasting_ask_egress">Internet access goes back to automatic. You’re asked to approve that.</string>
     <string name="approvals_lasting_ask_expose">Your other devices can’t reach this any more.</string>
     <string name="approvals_lasting_ask_limit">The earlier limit counts again. What was already spent stays spent.</string>
+    <string name="approvals_lasting_ask_mail_server">Mail to this domain is sent only when its mail server can be authenticated.</string>
     <string name="approvals_lasting_ask_network">The other network and yours can’t reach each other this way any more.</string>
     <string name="approvals_lasting_asks">Taking this back needs your approval too. The request waits under Approvals.</string>
     <string name="approvals_lasting_cloud">Agents on your cloud computers can use it too</string>
@@ -930,7 +933,6 @@
     <string name="beta_in_apple_name">iPhone, iPad and Mac</string>
     <string name="beta_in_apple_open">Open in TestFlight</string>
     <string name="beta_in_body">Burner and Bot are on for %1$s. Install the beta build on each device where you want them.</string>
-    <string name="beta_in_pro_testflight">Pro you already have stays with your account. Purchases in a TestFlight build are only tests, so buy or renew Pro in the App Store app or on ur.io.</string>
     <string name="beta_in_title">You’re in the beta</string>
     <string name="beta_in_web_how">Burner and Bot are in the sidebar. Nothing to install.</string>
     <string name="beta_in_web_mode">Beta mode is on</string>
@@ -1150,7 +1152,7 @@
     <string name="bot_agents_message_withheld">Withheld: the sender isn’t verified</string>
     <string name="bot_agents_needs_approval">Needs your approval</string>
     <string name="bot_agents_no_match">Nothing here matches.</string>
-    <string name="bot_agents_none_active">No agents are active</string>
+    <string name="bot_agents_none_active">No sessions are active</string>
     <string name="bot_agents_not_sent">Your message wasn’t sent</string>
     <string name="bot_agents_not_sent_to">Not sent to %1$s</string>
     <string name="bot_agents_search">Search agents and messages</string>
@@ -1245,7 +1247,7 @@
     <string name="bot_harnesses_no_sessions">No sessions</string>
     <string name="bot_harnesses_not_ready">Not ready</string>
     <string name="bot_harnesses_ready">Ready</string>
-    <string name="bot_harnesses_search">Search harnesses and agents</string>
+    <string name="bot_harnesses_search">Search harnesses and sessions</string>
     <string name="bot_harnesses_title">Harnesses</string>
     <string name="bot_harnesses_working">Working</string>
     <string name="bot_programs_line">Every program your agents run, with where it came from, its schedule, its progress and its spend.</string>
@@ -1332,7 +1334,7 @@
     <string name="bot_run_notes_unavailable">Some notes from this run weren’t saved. Memory couldn’t be reached.</string>
     <string name="bot_run_notice_asks">The run needs you to read a notice before it goes on</string>
     <string name="bot_run_notice_unread">This notice couldn’t be read here</string>
-    <string name="bot_run_open_failed">This device couldn’t get ready to run agents</string>
+    <string name="bot_run_open_failed">This device couldn’t get ready to run sessions</string>
     <string name="bot_run_output">Output</string>
     <string name="bot_run_output_start">From the start</string>
     <string name="bot_run_pick_model">Pick a model to start.</string>
@@ -1376,7 +1378,7 @@
     <string name="bot_session_cut_off">This stopped when the app closed.</string>
     <string name="bot_session_files_elsewhere">The files of this session are on %1$s. Open them there.</string>
     <string name="bot_session_go_on">Go on</string>
-    <string name="bot_session_stop_unsure">The agent may not have stopped. If it’s still working, stop it again.</string>
+    <string name="bot_session_stop_unsure">The session may not have stopped. If it’s still working, stop it again.</string>
     <string name="bot_sessions_another_device">Another device</string>
     <string name="bot_sessions_context_used">%1$s of its context used</string>
     <string name="bot_sessions_current">Current</string>
@@ -1388,10 +1390,10 @@
     <string name="bot_sessions_in_use_here">In use on this device</string>
     <string name="bot_sessions_join">Join</string>
     <string name="bot_sessions_join_holder">In use on %1$s</string>
-    <string name="bot_sessions_join_scope">Watch messages and send prompts. If the agent is busy, your prompt waits.</string>
+    <string name="bot_sessions_join_scope">Watch messages and send prompts. If the session is busy, your prompt waits.</string>
     <string name="bot_sessions_leave">Leave</string>
     <string name="bot_sessions_list_failed">Sessions couldn’t be read.</string>
-    <string name="bot_sessions_no_harness">Sessions show here once this device is ready to run agents.</string>
+    <string name="bot_sessions_no_harness">Sessions show here once this device is ready to run them.</string>
     <string name="bot_sessions_no_matches">No matching sessions on this device.</string>
     <string name="bot_sessions_partial">Some session history could not be searched.</string>
     <string name="bot_sessions_refused">Session history access was refused.</string>
@@ -1407,9 +1409,9 @@
     <string name="bot_sessions_switch_held">Another device is using this session now.</string>
     <string name="bot_sessions_switch_limited">It holds data under limited use, so it goes on marked limited use.</string>
     <string name="bot_sessions_switch_line">This device picks it up from its last message, and its history stays as it was.</string>
-    <string name="bot_sessions_switch_live">Its agent is still at work, so it can’t be switched into until it stops.</string>
+    <string name="bot_sessions_switch_live">This session is still at work, so it can’t be switched into until it stops.</string>
     <string name="bot_sessions_switch_live_on">Working on %1$s. You can switch once it’s idle.</string>
-    <string name="bot_sessions_switch_live_unknown">Whether its agent is still at work couldn’t be read, so it can’t be switched into now.</string>
+    <string name="bot_sessions_switch_live_unknown">Whether this session is still at work couldn’t be read, so it can’t be switched into now.</string>
     <string name="bot_sessions_switch_model_elsewhere">It used %1$s, which this device can’t run. Choose a model this device may use.</string>
     <string name="bot_sessions_switch_not_found">This session isn’t on this device.</string>
     <string name="bot_sessions_switch_not_held">The end of this session isn’t on this device, so it can’t go on here.</string>
@@ -2051,7 +2053,7 @@
     <string name="burner_provider_no_passkey">No saved passkey matches this request.</string>
     <string name="burner_provider_other_device">another device</string>
     <string name="burner_provider_pair">Pair with the receiver</string>
-    <string name="burner_provider_pair_or_store">Pair with the receiver while it’s online or set up a store indexer.</string>
+    <string name="burner_provider_pair_or_store">Pair with the receiver while it’s online.</string>
     <string name="burner_provider_signup">Choose an address for %1$s. Burner will generate and save a strong password.</string>
     <string name="burner_provider_store">Set up a store indexer</string>
     <string name="burner_provider_store_choice">Use %1$s as the store indexer</string>
@@ -2398,6 +2400,7 @@
     <string name="cloud_error_access_removed">This device’s access was removed in %1$s. Sign in here to manage it again.</string>
     <string name="cloud_error_console">The device that joined isn’t the machine you made, so it wasn’t approved.</string>
     <string name="cloud_error_denied">You denied this machine.</string>
+    <string name="cloud_error_device_limit">This computer counts as a device, and your plan has no room for one more right now. Disconnect one, or change your plan.</string>
     <string name="cloud_error_enroll">The machine didn’t join your network in time.</string>
     <string name="cloud_error_evidence">The machine didn’t pass this device’s check of what it runs. It won’t be approved.</string>
     <string name="cloud_error_holds_store">Your network’s storage is on it. Move the storage first.</string>
@@ -2719,7 +2722,7 @@
     <string name="compute_tier_local">Self-service cloud or credits for mail · Local models and storage islands · Pay per web search</string>
     <string name="compute_tier_monthly">%1$s compute credits each month</string>
     <string name="compute_tier_more">%1$s a month more than the cheapest</string>
-    <string name="compute_tier_paused">New uploads are paused until you add compute. Everything stored stays readable.</string>
+    <string name="compute_tier_paused">New uploads are paused until you add compute. After a plan ends, you can still read what you’ve stored for 90 days, or for 30 if you ended the plan yourself. Then we delete it.</string>
     <string name="compute_tier_paygo">Pay as you go</string>
     <string name="compute_tier_per_gigabyte">%1$s/GB</string>
     <string name="compute_tier_per_hour">%1$s/h</string>
@@ -4085,7 +4088,6 @@
     <string name="model_tiers_new">New</string>
     <string name="model_tiers_page">Model privacy</string>
     <string name="model_tiers_run_stopped">This model’s privacy tier is off. Pick another model.</string>
-    <string name="model_tiers_search_off">Web search is off, because Not private is off.</string>
     <string name="model_tiers_see">See who can read it</string>
     <string name="model_tiers_switch">Allow %1$s</string>
     <string name="model_tiers_title">Who can read your work</string>
@@ -4156,6 +4158,7 @@
     <string name="models_search_engine_one_note">Searches go to %1$s alone. If it can\'t take one, there is no search.</string>
     <string name="models_search_engine_price">%1$s a search</string>
     <string name="models_search_engine_team_off">Your team doesn\'t allow searches with %1$s.</string>
+    <string name="models_search_engine_tier_off">%1$s gets no searches while its privacy tier is off.</string>
     <string name="models_team_rule">Your team\'s rule</string>
     <string name="models_team_tee_floor">Your team allows models in a TEE or on your device</string>
     <string name="models_team_unsupported_harness">Your team doesn’t allow %1$s</string>
@@ -5996,7 +5999,7 @@
     <string name="storage_clash_skip_means_here">It stays only on this device until you move or delete it here</string>
     <string name="storage_cloud_vm_memory_aws">AWS can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
-    <string name="storage_devices_own">Each of your devices keeps its own. Pair them to reach one from another, or set up a store indexer to keep one storage for them all.</string>
+    <string name="storage_devices_own">Each of your devices keeps its own. Pair them to reach one from another.</string>
     <string name="storage_enclave_cloud_aws">Your data lives on your confidential VM in AWS account %1$s. It’s sealed: Amazon sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_cloud_gcp">Your data lives on your confidential VM in Google Cloud project %1$s. It’s sealed: Google sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_provider">Your data lives on your indexer enclave, on its disk at %1$s. It’s sealed: %1$s sees its sizes and timing, never what’s in it.</string>
@@ -6014,6 +6017,7 @@
     <string name="storage_full_on_holder">Storage full on %1$s</string>
     <string name="storage_hosted">Hosted storage</string>
     <string name="storage_hosted_line">Compute plans and Team keep a hosted copy of your storage, encrypted so only your devices can read it.</string>
+    <string name="storage_import_erased">What was erased since the export was made comes back.</string>
     <string name="storage_included">%1$s of %2$s included</string>
     <string name="storage_indexer">Store indexer</string>
     <string name="storage_keep_offline">Keep offline</string>
@@ -6104,7 +6108,7 @@
     <string name="storage_move_offer_no_way_back">The apps can’t move it back to your own devices yet.</string>
     <string name="storage_move_offer_nothing_yet">Nothing goes to URnetwork until you choose “%1$s”.</string>
     <string name="storage_move_offer_paired">Paired on %1$s</string>
-    <string name="storage_move_offer_plan_end">When your plan ends, what you’ve stored stays readable, but new mail and files need credit.</string>
+    <string name="storage_move_offer_plan_end">When your plan ends, new mail and files need credit. Without credit, you can still read what you’ve stored for 90 days, or for 30 if you ended the plan yourself. Then we delete it. We’ll email you first.</string>
     <string name="storage_move_offer_second">Another admin has to approve it too.</string>
     <string name="storage_move_offer_settings">Your settings and your list of devices move now. It usually takes about a minute. URnetwork can read the list, but not your settings’ names or texts.</string>
     <string name="storage_move_offer_there">A Team’s settings, mail, sessions and files are kept with URnetwork. Your mail, sessions and files are encrypted so that only your devices can read them. They’re on %1$s now.</string>
@@ -6134,7 +6138,7 @@
     <string name="storage_move_title">Move storage</string>
     <string name="storage_move_to_here">%1$s to this device</string>
     <string name="storage_move_to_urnetwork">Move to URnetwork</string>
-    <string name="storage_move_together">Bringing your sessions, agents and mail together</string>
+    <string name="storage_move_together">Bringing your sessions and mail together</string>
     <string name="storage_move_trash">These are still in the trash on this device and can’t be restored once it has changed over: %1$s. Restore now what you want to keep.</string>
     <string name="storage_move_turn_on_first">Turn these on first, for a few minutes, or remove those that won’t come back.</string>
     <string name="storage_move_turn_on_phone">Open URnetwork on it</string>
@@ -6178,7 +6182,7 @@
     <string name="storage_pair_choose">Choose a store indexer</string>
     <string name="storage_pair_compare">Compare</string>
     <string name="storage_pair_ended">Pairing ended</string>
-    <string name="storage_pair_intro">Paired devices can reach each other’s services and agents and read mail from the receiving device. Each keeps its own storage. Keep the app open on both devices.</string>
+    <string name="storage_pair_intro">Paired devices can reach each other’s services and bot sessions and read mail from the receiving device. Each keeps its own storage. Keep the app open on both devices.</string>
     <string name="storage_pair_mail">Receives your mail</string>
     <string name="storage_pair_match">Numbers match</string>
     <string name="storage_pair_mismatch">Doesn’t match</string>
@@ -6190,7 +6194,7 @@
     <string name="storage_pair_start">Pair a device</string>
     <string name="storage_pair_title">Paired devices</string>
     <string name="storage_pair_unpair">Unpair</string>
-    <string name="storage_pair_unpair_body">After that, neither device reaches the other’s services, agents or mail. Each keeps its own storage.</string>
+    <string name="storage_pair_unpair_body">After that, neither device reaches the other’s services, bot sessions or mail. Each keeps its own storage.</string>
     <string name="storage_pair_unpair_title">Unpair %1$s?</string>
     <string name="storage_pair_wait">Waiting for the other device</string>
     <string name="storage_part_cache">Copies on this device</string>
@@ -6279,41 +6283,6 @@
     <string name="storage_start_own">This device was the only one with your network’s storage, so it started a new one. The old storage stays here until you open it again or delete it.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Your storage couldn’t be read.</string>
-    <string name="storage_unsent_ask_mine_lost">The version on this device exists only here. You can’t get it back.</string>
-    <string name="storage_unsent_ask_put_back">The file was deleted on another device. It comes back for everyone who uses this repository.</string>
-    <string name="storage_unsent_ask_theirs_kept">The other version stays among the file’s old versions.</string>
-    <string name="storage_unsent_ask_theirs_lost">This replaces the other version, and you may not get it back.</string>
-    <string name="storage_unsent_done_copy">Your version is now %1$s.</string>
-    <string name="storage_unsent_done_waits">It’s sent once the device that holds your storage is online.</string>
-    <string name="storage_unsent_error_moved">The file has changed again. Look at both versions once more.</string>
-    <string name="storage_unsent_error_offline">The device that holds your storage is offline. Nothing was changed.</string>
-    <string name="storage_unsent_error_refused">That didn’t work. What you wrote is still here.</string>
-    <string name="storage_unsent_error_unsure">No answer came. The list shows how it is now.</string>
-    <string name="storage_unsent_error_waits">A newer change to this file hasn’t been sent yet. Decide after that.</string>
-    <string name="storage_unsent_forget">Forget this deletion</string>
-    <string name="storage_unsent_keep_file">Keep the file</string>
-    <string name="storage_unsent_leave_deleted">Leave it deleted</string>
-    <string name="storage_unsent_mine">Your version, on this device</string>
-    <string name="storage_unsent_mine_agent">%1$s’s version, on this device</string>
-    <string name="storage_unsent_mine_some_agent">An agent’s version, on this device</string>
-    <string name="storage_unsent_no_preview">This file can’t be shown here. Save it as a file to open it.</string>
-    <string name="storage_unsent_none">Nothing here waits for your decision.</string>
-    <string name="storage_unsent_note">You or an agent made these changes on this device, and they aren’t in your storage. They stay only here until you decide.</string>
-    <string name="storage_unsent_open">Open</string>
-    <string name="storage_unsent_put_back">Put the file back</string>
-    <string name="storage_unsent_reason_changed">The file was changed on another device too.</string>
-    <string name="storage_unsent_reason_failed">It couldn’t be sent to the storage.</string>
-    <string name="storage_unsent_reason_no_room">The storage had no room for it.</string>
-    <string name="storage_unsent_reason_not_allowed">You can’t write there any more.</string>
-    <string name="storage_unsent_reason_not_storable">The storage can’t hold a file with this name.</string>
-    <string name="storage_unsent_reason_repository_gone">The repository was deleted, or isn’t shared with you any more.</string>
-    <string name="storage_unsent_save">Save as a file</string>
-    <string name="storage_unsent_saved">Saved. The change still waits for your decision.</string>
-    <string name="storage_unsent_theirs">The version from %1$s</string>
-    <string name="storage_unsent_theirs_offline">The other version is on a device that’s offline, so you can’t see it now.</string>
-    <string name="storage_unsent_theirs_other">The version from another device</string>
-    <string name="storage_unsent_theirs_unread">The other version can’t be read right now.</string>
-    <string name="storage_unsent_title">Changes that weren’t sent</string>
     <string name="storage_use">Use this storage</string>
     <string name="storage_used_now">%1$s used now</string>
     <string name="storage_where_devices">Your data lives on your devices, and in your phone’s encrypted backup with Apple or Google if backup is on.</string>
@@ -6426,7 +6395,7 @@
     <string name="take_back_wrong_pass">That isn’t the passphrase the old device had.</string>
     <string name="takeout_about">Copies your files, repositories, mail, sessions and programs into files that open with ordinary programs. Nothing here is changed or deleted.</string>
     <string name="takeout_before_delete">Take everything out first</string>
-    <string name="takeout_before_delete_personal">You’re signed in to a Team. Switch to your personal network first and take everything out there: a copy made here has nothing from it.</string>
+    <string name="takeout_before_delete_personal">If you have a personal network, switch to it first and take everything out there: a copy made here has nothing from it.</string>
     <string name="takeout_begin">Take everything out</string>
     <string name="takeout_done">Your copy is ready</string>
     <string name="takeout_done_line">%1$s. Start with the file README.txt.</string>
@@ -6627,7 +6596,7 @@
     <string name="team_domain_failing">DNS records missing. Dropped %1$s.</string>
     <string name="team_domain_missing">DNS records not found yet</string>
     <string name="team_domain_records_unread">Its DNS records couldn’t be read.</string>
-    <string name="team_domain_remove_effect">This domain’s sites and mail stop working.</string>
+    <string name="team_domain_remove_effect">Everything that uses this domain stops working, such as sites, mail and sign-in through it.</string>
     <string name="team_domains_verified_only">Only verified domains are shown here.</string>
     <string name="team_error_changed">Something changed, so nothing was done. Check it again.</string>
     <string name="team_failed">The team couldn’t be read.</string>
@@ -6637,8 +6606,16 @@
     <string name="team_group_none">Everyone in the team is in it already, or nobody matches.</string>
     <string name="team_group_search">Search people</string>
     <string name="team_identity_provider">Identity provider</string>
+    <string name="team_invite_by">Invited by %1$s</string>
     <string name="team_invite_email">Invite a person</string>
     <string name="team_invite_send">You send the invitation yourself. Their first device waits for approval.</string>
+    <string name="team_invite_take_back_accepted">This person has joined already. To end their access, remove them from the team.</string>
+    <string name="team_invite_take_back_effect">The link for %1$s stops working. You can invite this person again.</string>
+    <string name="team_invite_take_back_ended">This invitation has already ended.</string>
+    <string name="team_invite_take_back_title">Take back the invitation?</string>
+    <string name="team_invites_empty">No open invitations</string>
+    <string name="team_invites_more">There are more open invitations than are shown here.</string>
+    <string name="team_invites_open">Open invitations</string>
     <string name="team_join">Join a Team</string>
     <string name="team_join_as">You join as</string>
     <string name="team_join_done">You’re in the team. This device gets access once someone there approves it.</string>
@@ -6682,9 +6659,9 @@
     <string name="team_oauth_clients">OAuth clients</string>
     <string name="team_one_owner_advice">This team has only one Owner. If they lose their devices and have no recovery key, nobody can name a new Owner. Make a second person an Owner too.</string>
     <string name="team_own_keys">Members’ own provider keys</string>
-    <string name="team_own_keys_about">Members can run agents on a key from their own account at a provider. The provider then bills them, not the team.</string>
+    <string name="team_own_keys_about">Members can run sessions on a key from their own account at a provider. The provider then bills them, not the team.</string>
     <string name="team_own_keys_elsewhere">An admin can change this on another device.</string>
-    <string name="team_own_keys_off_effect">An agent that runs on a member’s own key stops before its next request to a model. Members keep their keys, and can use them again once you turn this on.</string>
+    <string name="team_own_keys_off_effect">A session that runs on a member’s own key stops before its next request to a model. Members keep their keys, and can use them again once you turn this on.</string>
     <string name="team_own_keys_off_title">Stop members from using their own keys?</string>
     <string name="team_own_keys_some">Your team’s rules allow keys of some providers only.</string>
     <string name="team_own_keys_who">An Owner, Admin or Network admin can change this.</string>
@@ -7119,6 +7096,12 @@
     <string name="team_wait_question">Does the new device show this number?</string>
     <string name="team_wait_reads_all">Whoever has that device can then read your mail, passwords and bot sessions.</string>
     <string name="team_wait_reads_mail">Whoever has that device can then read your mail and passwords.</string>
+    <string name="team_wait_refuse">Refuse</string>
+    <string name="team_wait_refuse_effect">It leaves the list and gets no access. The same person can ask again.</string>
+    <string name="team_wait_refuse_other">An Owner, Admin or IT admin has to refuse this device.</string>
+    <string name="team_wait_refuse_title">Refuse this device?</string>
+    <string name="team_wait_refused">The device is refused. The same person can ask again.</string>
+    <string name="team_waiting_invited_note">Approving this device also lets %1$s into the Team as %2$s.</string>
     <string name="team_webhook_add">Add a webhook</string>
     <string name="team_webhook_failing">Failing since %1$s</string>
     <string name="team_webhook_remove_effect">The audit log is no longer sent there.</string>
@@ -8121,10 +8104,6 @@
     <plurals name="storage_sync_waiting_for_holder">
         <item quantity="one">%1$d change waiting for %2$s</item>
         <item quantity="other">%1$d changes waiting for %2$s</item>
-    </plurals>
-    <plurals name="storage_unsent_row">
-        <item quantity="one">%1$d change isn’t in your storage</item>
-        <item quantity="other">%1$d changes aren’t in your storage</item>
     </plurals>
     <plurals name="support_attach_add">
         <item quantity="one">Add %1$d item</item>
