@@ -104,11 +104,6 @@ import com.bringyour.network.ui.account.ProviderIdentitiesScreen
 import com.bringyour.network.ui.account.SessionsScreen
 import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.UpgradeEntry
-import com.bringyour.network.ui.account.beta.BetaArea
-import com.bringyour.network.ui.account.beta.BetaCardUi
-import com.bringyour.network.ui.account.beta.BetaExplainerScreen
-import com.bringyour.network.ui.account.beta.BetaScreen
-import com.bringyour.network.ui.account.beta.BetaViewModel
 import com.bringyour.network.ui.account.bridge.BridgeScreen
 import com.bringyour.network.ui.account.netshares.NetworkSharesScreen
 import com.bringyour.network.ui.account.cloud.CloudEntry
@@ -471,9 +466,6 @@ private fun MainNavHostContent(
     // open, else the four the app always had
     val shell by mainNavViewModel.shell.collectAsState()
     val sidecarShell = shell.open
-    // the Play testing build's early access while the gate is closed: Burner
-    // and Bot in the bar with the explainer (ui/account/beta)
-    val betaPreview = shell.titled && !shell.open
 
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
@@ -1553,8 +1545,8 @@ private fun MainNavHostContent(
                                 // the Top 200 tile's "See the Protocol leaderboard"
                                 openProtocolLeaderboard = {
                                     mainNavViewModel.requestProtocolTab()
-                                    if (sidecarShell || betaPreview) {
-                                        // in the shell and the beta preview, Account › Leaderboard (A2)
+                                    if (sidecarShell) {
+                                        // in the shell, Account › Leaderboard (A2)
                                         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
                                         navController.navigate(Route.AccountLeaderboard) {
                                             launchSingleTop = true
@@ -1567,8 +1559,7 @@ private fun MainNavHostContent(
                                 consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
                                 shell = shell,
                                 openFeedbackSurvey = openFeedbackSurvey,
-                                // Account › Beta's Send feedback: the existing
-                                // support channel, the conversation in the shell
+                                // the support channel: the conversation in the shell
                                 openSupport = {
                                     if (sidecarShell) {
                                         selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)
@@ -1914,7 +1905,7 @@ fun MainNavContent(
     shell: ShellUi = ShellUi.CLOSED,
     // the feedback survey, which reaches support while its conversation is not open
     openFeedbackSurvey: () -> Unit = {},
-    // the support channel, for Account › Beta's Send feedback
+    // the support channel, which a Team's plan leads to
     openSupport: () -> Unit = {},
     // a Team's page on which this device asks to be let in (TM2)
     openTeamAsk: () -> Unit = {},
@@ -1924,13 +1915,8 @@ fun MainNavContent(
     // the shell's Compute balance row's amount (T7); it reads nothing until
     // the row shows, which it does only in the shell
     computeBalanceViewModel: ComputeBalanceViewModel = hiltViewModel<ComputeBalanceViewModel>(),
-    // the Burner and Bot beta's card (ui/account/beta): Account's Beta row
-    // shows while it is not hidden, in the Play testing build alone
-    betaViewModel: BetaViewModel = hiltViewModel<BetaViewModel>(),
 ) {
     val sidecarShell = shell.open
-    val betaPreview = shell.titled && !shell.open
-    val betaCardUi by betaViewModel.card.collectAsState()
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
         accountViewModel.setGuestNetwork(isGuestNetwork)
@@ -1976,8 +1962,8 @@ fun MainNavContent(
     // a resize keeps its scroll and an open redeem sheet
     val accountScrollState = rememberScrollState()
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
-    // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
-    val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
+    // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell alone
+    val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell) hiltViewModel() else null
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1999,15 +1985,13 @@ fun MainNavContent(
             setPresentingRedeemTransferBalanceSheet = { accountRedeemSheetOpen = it },
             sidecarRows = if (accountRowsViewModel != null) {
                 AccountSidecarRowsState(
-                    rows = { accountRowsViewModel.shown(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden) },
-                    preview = !sidecarShell,
-                    computeBalance = if (sidecarShell) computeBalanceRowValue(computeBalanceViewModel.model.state) else null,
-                    setComputeBalanceShown = if (sidecarShell) computeBalanceViewModel::setVisible else ({}),
+                    rows = { accountRowsViewModel.shown() },
+                    computeBalance = computeBalanceRowValue(computeBalanceViewModel.model.state),
+                    setComputeBalanceShown = computeBalanceViewModel::setVisible,
                 )
             } else {
                 null
             },
-            betaRow = betaCardUi != BetaCardUi.Hidden,
         )
     }
 
@@ -2339,32 +2323,6 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) { entry ->
                 SupportRoute(entry.savedStateHandle, openRate = openFeedbackSurvey)
-            }
-
-            // the beta preview's Burner and Bot tabs (ui/account/beta):
-            // the explainer, with nothing of Burner or Bot behind it (Q1).
-            // Always in the graph, as the shell's tabs are
-            composable<Route.BetaBurner>(
-                enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None }
-            ) {
-                BetaExplainerScreen(
-                    area = BetaArea.BURNER,
-                    viewModel = betaViewModel,
-                    readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
-                    openCreateAccount = { navController.navigate(Route.GuestConversion) },
-                )
-            }
-            composable<Route.BetaBot>(
-                enterTransition = { EnterTransition.None },
-                exitTransition = { ExitTransition.None }
-            ) {
-                BetaExplainerScreen(
-                    area = BetaArea.BOT,
-                    viewModel = betaViewModel,
-                    readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
-                    openCreateAccount = { navController.navigate(Route.GuestConversion) },
-                )
             }
 
             composable<Route.GuestConversion> {
@@ -2997,25 +2955,6 @@ fun MainNavContent(
                     )
                 }
 
-                // Account -> Beta, in the Play testing build alone
-                // (ui/account/beta): the card for this account, beside the
-                // list from medium width; it leaves when the card is hidden
-                composable<Route.Beta>(
-                    enterTransition = NavigationAnimations.enterTransition(),
-                    exitTransition = NavigationAnimations.exitTransition(),
-                    popEnterTransition = NavigationAnimations.popEnterTransition(),
-                    popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
-                    BetaScreen(
-                        viewModel = betaViewModel,
-                        networkName = subscriptionBalanceViewModel.planAccountName.collectAsState().value,
-                        readPlan = subscriptionBalanceViewModel.refreshAfterBetaChange,
-                        openSupport = openSupport,
-                        openCreateAccount = { navController.navigate(Route.GuestConversion) },
-                        onBack = { navController.popBackStack() },
-                    )
-                }
-
                 // Account -> Network (A1): the location and provider chooser
                 composable<Route.AccountNetwork>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -3042,7 +2981,7 @@ fun MainNavContent(
                     // a tap while this page leaves opens nothing over the next one
                     val shows = { navController.currentBackStackEntry === entry }
                     AccountPagesScreen(
-                        rows = accountRowsViewModel?.page(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden).orEmpty(),
+                        rows = accountRowsViewModel?.page().orEmpty(),
                         guest = accountViewModel.loginMode != LoginMode.Authenticated,
                         navigate = { if (shows()) navController.navigate(it) },
                         onBack = { if (shows()) navController.popBackStack() },

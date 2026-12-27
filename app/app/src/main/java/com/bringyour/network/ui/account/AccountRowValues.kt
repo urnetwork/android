@@ -28,7 +28,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
@@ -71,8 +70,8 @@ private fun accountRow(row: SidecarAccountRow) = AccountRow(row.id, row.groupId,
 /**
  * Account's list for the person signed in, whatever state their Sidecar is
  * in: the sdk's controller over the device's Api, and the Sidecar while one
- * is open. Another sign-in gets another. Made once the shell or the beta
- * preview shows it, so the app reads nothing new before.
+ * is open. Another sign-in gets another. Made once the shell shows it, so
+ * the app reads nothing new before.
  */
 @HiltViewModel
 internal class AccountRowsViewModel @Inject constructor(
@@ -85,10 +84,8 @@ internal class AccountRowsViewModel @Inject constructor(
     var opened by mutableStateOf<Opened?>(null)
         private set
 
-    private class EarlyAccess(val preview: Boolean, val beta: Boolean)
-
-    // null until the list first shows, which opens it as it is to be
-    private val earlyAccess = MutableStateFlow<EarlyAccess?>(null)
+    // the list was shown, which opens it
+    private val wanted = MutableStateFlow(false)
 
     private val devices = callbackFlow {
         val remove = deviceManager.addDeviceChangeListener { trySend(it?.api) }
@@ -97,7 +94,7 @@ internal class AccountRowsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            earlyAccess.filterNotNull().first()
+            wanted.first { it }
             combine(devices, access.teamSignInChanges.onStart { emit(Unit) }, access.sidecar) { api, _, sidecar -> api to sidecar }
                 .conflate()
                 .collect { (api, sidecar) ->
@@ -118,30 +115,18 @@ internal class AccountRowsViewModel @Inject constructor(
         val rows = try {
             withContext(Dispatchers.Default) {
                 val made = api.openSidecarAccountRowsViewController(Sdk.SidecarAccountAppAndroid).also { controller = it }
-                earlyAccess.value?.let { made.show(it) }
                 made.snapshot.toRows()
             }
         } catch (e: CancellationException) {
             controller?.close()
             throw e
         }
-        controller?.let {
-            // it may have changed since
-            earlyAccess.value?.let { access -> it.show(access) }
-            opened = Opened(it, rows, KitHolder(viewModelScope, accountRowsController(it)))
-        }
+        controller?.let { opened = Opened(it, rows, KitHolder(viewModelScope, accountRowsController(it))) }
     }
 
-    /** What the app knows of early access: whether the [preview]'s bar shows, and whether Beta does. */
-    fun setEarlyAccess(preview: Boolean, beta: Boolean) {
-        val access = EarlyAccess(preview, beta)
-        earlyAccess.value = access
-        opened?.controller?.show(access)
-    }
-
-    private fun SidecarAccountRowsViewController.show(access: EarlyAccess) {
-        setPreview(access.preview)
-        setBeta(access.beta)
+    /** The list shows. */
+    fun open() {
+        wanted.value = true
     }
 
     override fun onCleared() {
@@ -151,18 +136,17 @@ internal class AccountRowsViewModel @Inject constructor(
 
 /** The list now, with the controller running while it shows on a started screen. */
 @Composable
-internal fun AccountRowsViewModel.shown(preview: Boolean, beta: Boolean): List<AccountRow> {
-    val open = opened(preview, beta) ?: return emptyList()
+internal fun AccountRowsViewModel.shown(): List<AccountRow> {
+    val open = openedNow() ?: return emptyList()
     return (open.holder.shown() ?: open.rows).list
 }
 
 /** The rows of the page behind Account, which hold no values: nothing runs for them. */
 @Composable
-internal fun AccountRowsViewModel.page(preview: Boolean, beta: Boolean): List<AccountRow> =
-    opened(preview, beta)?.rows?.page.orEmpty()
+internal fun AccountRowsViewModel.page(): List<AccountRow> = openedNow()?.rows?.page.orEmpty()
 
 @Composable
-private fun AccountRowsViewModel.opened(preview: Boolean, beta: Boolean): AccountRowsViewModel.Opened? {
-    LaunchedEffect(this, preview, beta) { setEarlyAccess(preview, beta) }
+private fun AccountRowsViewModel.openedNow(): AccountRowsViewModel.Opened? {
+    LaunchedEffect(this) { open() }
     return opened
 }

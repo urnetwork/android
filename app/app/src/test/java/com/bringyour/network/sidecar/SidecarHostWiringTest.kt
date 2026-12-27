@@ -106,10 +106,6 @@ class SidecarHostWiringTest {
     fun theHostReadsTheCurrentNetworksAvailabilityBeforeHandingOverTheDevice() {
         val host = source("sidecar/SdkSidecarHost.kt")
         val update = between(host, "    private fun updateAccount() {", "\n    }\n")
-        val binding = between(host, "    private fun bindAccount(", "\n    }\n")
-        assertTrue(binding.contains("teamSignIns.bind("))
-        assertTrue(binding.contains("generation == deviceManager.deviceGeneration"))
-        assertTrue(binding.contains("current?.device === account.device && account.isSameSignIn(current)"))
         assertFalse(update.contains("enroll", ignoreCase = true))
         val read = update.indexOf("gate.follow()")
         val handover = update.indexOf("tell { setDevice(device?.takeIf { deviceManager.device === it }) }")
@@ -181,7 +177,7 @@ class SidecarHostWiringTest {
     @Test
     fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        val channel = source("ui/account/beta/BetaAccess.kt")
+        val channel = source("sidecar/BetaChannel.kt")
         assertTrue(channel.contains("get() = BuildConfig.DEBUG && !testChannel"))
         val debug = between(developer, "if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting(", "\n    }\n")
         assertTrue(debug.contains("SidecarHostLine("))

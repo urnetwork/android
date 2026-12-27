@@ -47,13 +47,9 @@ import com.bringyour.network.JwtManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.SdkSidecarHost
-import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.AccountViewModel
-import com.bringyour.network.ui.account.beta.BetaAccess
-import com.bringyour.network.ui.account.beta.SdkBetaSdk
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.rememberWindowLayout
@@ -109,8 +105,6 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     private val jwtManager = JwtManager()
     private val networkSpaceManagerProvider = NetworkSpaceManagerProvider()
     private val deviceManager = DeviceManager(jwtManager, networkSpaceManagerProvider)
-    private val sidecarGate = SidecarAppGate(context, deviceManager)
-    private val sidecarHost = SdkSidecarHost(context.applicationContext, deviceManager, sidecarGate)
 
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
@@ -118,7 +112,6 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val subscriptionBalance = keep(
         SubscriptionBalanceViewModel(
             deviceManager, jwtManager, context, TrialReminders(context), DataPlanAlerts(context),
-            BetaAccess(SdkBetaSdk(sidecarHost), sidecarGate),
         )
     )
     val plan = keep(PlanViewModel(context))

@@ -44,8 +44,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.BuildConfig
-import com.bringyour.network.ui.account.beta.BetaChannel
 import com.bringyour.network.ui.wallet.EarningsDebugFlags
+import com.bringyour.network.sidecar.BetaChannel
 import com.bringyour.network.sidecar.SidecarHostDetail
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
@@ -181,7 +181,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
     }
 
     // Only ordinary debug builds offer the local switch and diagnostics.
-    // Play testing requires active server admission even in a debug build.
+    // The store's test build has neither, even as a debug build.
     if (BetaChannel.developerShellAllowed) {
         SidecarShellSetting(
             on = developerViewModel.sidecarShell.collectAsState().value,

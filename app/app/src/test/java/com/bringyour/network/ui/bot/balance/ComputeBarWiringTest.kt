@@ -78,7 +78,7 @@ class ComputeBarWiringTest {
     }
 
     /**
-     * Only while the beta is on (owner decision 1429), which is while the shell is open: no bar and nothing read, no page,
+     * Only while the shell is open (owner decision 1429): no bar and nothing read, no page,
      * and a tap from outside waits until that is known, then goes where a link to a closed page goes.
      */
     @Test

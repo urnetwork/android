@@ -12,7 +12,6 @@ import org.junit.Test
 internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarShell {
     override var isOpen = false
     override var isCurrent = true
-    override var signInId = 1L
     var working = false
     val calls = mutableListOf<String>()
     var closed = false
@@ -26,10 +25,6 @@ internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarS
 
     override fun setDeveloperShell(on: Boolean) {
         calls += "developer $on"
-    }
-
-    override fun setBeta(stateId: String, signInId: Long) {
-        calls += "beta $stateId $signInId"
     }
 
     override fun setForeground(foreground: Boolean) {

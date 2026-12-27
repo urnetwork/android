@@ -59,12 +59,6 @@ import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** A network signed in on this device: one device client's, which each sign-in makes anew. */
-internal class SidecarAccount(val networkId: String, val deviceClientId: String, val device: DeviceLocal) {
-    fun isSameSignIn(other: SidecarAccount?): Boolean =
-        other != null && networkId == other.networkId && deviceClientId == other.deviceClientId
-}
-
 /**
  * The app's sidecar host on Android: the sdk's SidecarAppHost
  * (sidecar_app_host.go), which decides when the Sidecar opens, pauses and
@@ -112,10 +106,6 @@ class SdkSidecarHost @Inject constructor(
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val frontSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
-    private val betaSignInState = MutableStateFlow<BetaSignIn?>(null)
-    internal val betaSignIn = betaSignInState.asStateFlow()
-
-    internal class BetaSignIn(val networkId: String, val binding: SidecarSignInBinding<Api>)
 
     private var fill: SidecarFillWindow? = null
 
@@ -576,39 +566,10 @@ class SdkSidecarHost @Inject constructor(
     // A network can be signed in again on another device, client, or
     // generation of the same device. Fence the old gate before the handover.
     private fun updateAccount() {
-        val account = currentAccount()
         gate.follow()
-        if (gate.testChannel && betaSignInState.value?.binding?.current != true) {
-            betaSignInState.value = account?.let { signedIn ->
-                bindAccount(signedIn)?.let { BetaSignIn(signedIn.networkId, it) }
-            }
-        }
         // the host reads the sign-in itself, from the device's own auth state
         tell { setDevice(device?.takeIf { deviceManager.device === it }) }
     }
-
-    private fun bindAccount(account: SidecarAccount): SidecarSignInBinding<Api>? {
-        val generation = deviceManager.deviceGeneration
-        return teamSignIns.bind(
-            device = account.device,
-            stillOpen = {
-                val current = currentAccount()
-                generation == deviceManager.deviceGeneration &&
-                    current?.device === account.device && account.isSameSignIn(current)
-            },
-            api = { it.api },
-        )
-    }
-
-    private fun currentAccount(): SidecarAccount? = runCatching {
-        val signedIn = device?.takeIf { deviceManager.device === it } ?: return null
-        val auth = signedIn.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
-        if (auth.accountSignInRequired) return null
-        val networkId = auth.parseByJwt()?.networkId?.idStr ?: return null
-        val deviceClientId = signedIn.clientId?.idStr ?: return null
-        if (networkId.isEmpty() || deviceClientId.isEmpty()) return null
-        SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
-    }.getOrNull()
 
     // the application state, and so this start, comes after the user's unlock,
     // but a start before it waits for ACTION_USER_UNLOCKED

@@ -82,7 +82,6 @@ internal fun shareBlocked(blockedId: String): Int? = when (blockedId) {
     Sdk.SidecarNetworkSharesBlockedNotAdmin -> R.string.netshare_blocked_not_admin
     Sdk.SidecarNetworkSharesBlockedDevice -> R.string.netshare_blocked_device
     Sdk.SidecarNetworkSharesBlockedPlan -> R.string.netshare_blocked_plan
-    Sdk.SidecarNetworkSharesBlockedBetaOff -> R.string.coming_soon
     else -> null
 }
 
