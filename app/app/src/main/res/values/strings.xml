@@ -928,7 +928,7 @@
     <string name="assistants_cloud_turn_on_ask">Let assistants use %1$s?</string>
     <string name="assistants_cloud_turn_on_body">Assistants such as Claude or ChatGPT can then ask to read your files, mail, sessions or devices through this cloud computer, as far as it can read them itself. You approve each one by itself, and choose what it reads and until when. What it reads goes to the company that runs it. To turn this on, you approve one more request under Approvals.</string>
     <string name="assistants_clouds">Cloud computers</string>
-    <string name="assistants_clouds_note">A cloud computer answers assistants while it runs, and running it costs the same as before. When it stops, its assistants are removed.</string>
+    <string name="assistants_clouds_note">A cloud computer answers assistants while it runs. While they use it, it doesn’t stop as idle, and each hour costs the same as before. When it stops, its assistants are removed.</string>
     <string name="assistants_clouds_unread">Your cloud computers can’t be read now.</string>
     <string name="assistants_computers">Your other computers</string>
     <string name="assistants_computers_unread">Your other computers can’t be read now.</string>
