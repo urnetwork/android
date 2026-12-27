@@ -340,7 +340,7 @@ class StorageMoveTest : ScreenshotTest() {
         says("This device is changing over")
         saysNot("draft.md")
         set(second.copy(phaseId = Sdk.SidecarStorageMovePhaseTogether))
-        says("Bringing your sessions, agents and mail together")
+        says("Bringing your sessions and mail together")
         set(second.copy(stepId = Sdk.SidecarStorageMoveStepDone, keptByteCount = 3_000_000, canPause = false))
         says("couldn’t be read or compared and stays on this device")
         says("Connect these again afterwards: Hermes")
