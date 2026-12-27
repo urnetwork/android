@@ -767,6 +767,8 @@ private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions, com
             TextButton(enabled = ui.ready && !ui.sending && ui.attachedHold == null && draft.isNotBlank(), onClick = actions::queue) {
                 Text(stringResource(id = R.string.bot_run_queue), color = TextMuted)
             }
+        }
+        if (running || ui.terminal.compacting && ui.session != null) {
             IconButton(onClick = actions::abort) {
                 Icon(Icons.Filled.Stop, contentDescription = stringResource(id = R.string.bot_run_stop), tint = Red)
             }
@@ -870,12 +872,19 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
         color = TextFaint,
     )
     sheet.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Red) }
+    if (sheet.compacting) {
+        // the summary takes as long as its model works, and Stop ends it
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = TextMuted)
+            Text(stringResource(id = R.string.bot_run_compacting), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(enabled = !sheet.compacting, onClick = actions::compact) {
             Text(stringResource(id = R.string.bot_run_compact))
         }
-        TextButton(enabled = !sheet.compacting, onClick = actions::dismissSheet) {
-            Text(stringResource(id = R.string.cancel), color = TextMuted)
+        TextButton(onClick = if (sheet.compacting) actions::abort else actions::dismissSheet) {
+            Text(stringResource(id = if (sheet.compacting) R.string.bot_run_stop else R.string.cancel), color = TextMuted)
         }
     }
 }

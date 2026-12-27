@@ -446,6 +446,46 @@ class BotRunScreenModelTest {
         assertEquals("newAgent chat local-gemma-4-e2b-off", controller.calls.last())
     }
 
+    // The summary takes as long as its model works. Stop ends it, on the sheet and, once the sheet is away, in the composer,
+    // and the end the person asked for is no error.
+    @Test
+    fun stopEndsTheSummaryBeingMade() {
+        openRun()
+        startSession()
+        controller.emit("""{"type":"agent_settled","agent":"a1"}""")
+        run()
+        model.command(BotSlash.Compact(""))
+        model.compact()
+        assertTrue((model.ui.sheet as BotRunSheet.Compact).compacting)
+        model.abort()
+        assertEquals("abort a1", controller.calls.last())
+        controller.sends.removeFirst()(BotRead.Failed("the summary was stopped"))
+        run()
+        val stopped = model.ui.sheet as BotRunSheet.Compact
+        assertFalse(stopped.compacting)
+        assertNull(stopped.error)
+
+        // one that fails by itself says why
+        model.compact()
+        controller.sends.removeFirst()(BotRead.Failed("nothing to compact"))
+        run()
+        assertEquals("nothing to compact", (model.ui.sheet as BotRunSheet.Compact).error)
+
+        model.compact()
+        controller.emit("""{"type":"compaction_start","agent":"a1","reason":"manual"}""")
+        run()
+        model.dismissSheet()
+        val asked = controller.calls.count { it == "abort a1" }
+        model.abort()
+        assertEquals(asked + 1, controller.calls.count { it == "abort a1" })
+        controller.emit("""{"type":"compaction_end","agent":"a1","reason":"manual","aborted":true}""")
+        controller.sends.removeFirst()(BotRead.Failed("the summary was stopped"))
+        run()
+        // idle again, there is nothing to stop
+        model.abort()
+        assertEquals(asked + 1, controller.calls.count { it == "abort a1" })
+    }
+
     @Test
     fun anApprovalIsDecidedHereOnlyWhereThisDeviceMayDecideIt() {
         openRun()
