@@ -267,7 +267,11 @@ private fun NameRow(name: PublishedNameUi, actions: PublishNamesActions, onOpen:
 internal fun publishNameState(name: PublishedNameUi): String? = when (name.stateId) {
     Sdk.SidecarPublishNameStateAsking -> stringResource(R.string.publish_name_asking)
     Sdk.SidecarPublishNameStateOpening -> stringResource(publishNameOpening(name))
-    Sdk.SidecarPublishNameStateOpen -> if (name.untilMillis <= 0) null else stringResource(R.string.bot_thr_until, pageDate(name.untilMillis, time = true))
+    Sdk.SidecarPublishNameStateOpen -> when {
+        name.untilEnded -> stringResource(R.string.publish_name_open_until_ended)
+        name.untilMillis <= 0 -> null
+        else -> stringResource(R.string.bot_thr_until, pageDate(name.untilMillis, time = true))
+    }
     Sdk.SidecarPublishNameStateEnded -> stringResource(publishNameEnded(name.endedId))
     else -> null
 }
@@ -379,6 +383,7 @@ private fun PublishNameSheet(form: PublishNameFormUi, actions: PublishNamesActio
 @Composable
 internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesActions, openDomains: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
+    val untilEnded = stringResource(R.string.publish_name_until_ended)
     val enabled = form.stepId != Sdk.SidecarPublishNameStepWorking
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
         if (form.portFixed) {
@@ -428,7 +433,9 @@ internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesAc
         )
         KitSectionTitle(stringResource(R.string.go_app_publish_long))
         KitChoice(
-            form.durationsMillis.map { KitOption(it, workDuration(it / 1000, locale), enabled = enabled) },
+            form.durationsMillis.map {
+                KitOption(it, if (it == Sdk.SidecarPublishNameUntilEndedMillis) untilEnded else workDuration(it / 1000, locale), enabled = enabled)
+            },
             form.durationMillis,
             onSelect = { actions.setChoice(form.audienceId, it) },
         )
