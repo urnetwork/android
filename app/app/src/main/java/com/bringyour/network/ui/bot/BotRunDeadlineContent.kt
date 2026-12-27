@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotDeadlineAction.Choice
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Red
@@ -115,7 +115,7 @@ internal fun BotRunDeadline(
                 style = MaterialTheme.typography.labelMedium,
             )
             if (show) {
-                AlertDialog(
+                FoldSafeAlertDialog(
                     onDismissRequest = { show = false },
                     title = { Text(title, style = MaterialTheme.typography.titleMedium) },
                     text = {

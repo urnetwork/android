@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +31,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotDeadlineCard
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.bot.botUsd
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 
 @Composable
 internal fun Heading(value: String) = Text(value, style = MaterialTheme.typography.titleMedium)
@@ -69,7 +69,7 @@ internal fun MemoryContent(memory: MemoryPage, change: (MemoryChange) -> Unit) {
     }
     editing?.let { note ->
         var draft by remember(note) { mutableStateOf(note.text) }
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = { editing = null },
             title = { Heading(stringResource(R.string.amp_preference)) },
             text = { OutlinedTextField(value = draft, onValueChange = { draft = it }) },
@@ -84,7 +84,7 @@ internal fun MemoryContent(memory: MemoryPage, change: (MemoryChange) -> Unit) {
     }
     erasing?.let { operation ->
         val label = stringResource(if (operation is MemoryChange.Entry) R.string.amp_erase else R.string.amp_erase_all)
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = { erasing = null },
             title = { Heading(label) },
             text = { Text((operation as? MemoryChange.Entry)?.note?.text ?: stringResource(R.string.amp_memory)) },
@@ -199,7 +199,7 @@ internal fun ProgramAttemptSwitch(setting: ProgramAttempts, confirm: () -> Unit)
         if (next == setting.requestedParallel) reviewing = true
     }
     if (reviewing) {
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = { reviewing = false },
             title = { Heading(stringResource(R.string.amp_parallel)) },
             text = {

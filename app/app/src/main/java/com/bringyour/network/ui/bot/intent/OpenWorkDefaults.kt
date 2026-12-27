@@ -18,6 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.LocalTime
@@ -121,7 +123,13 @@ private fun DigestDefaults(current: Digest, review: (OpenWorkChange) -> Unit) {
             TextButton(onClick = { menu = true }) {
                 Text(day?.let(::dayName) ?: stringResource(R.string.agent_prefs_day))
             }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenu(
+                expanded = menu,
+                onDismissRequest = { menu = false },
+                containerColor = MainTintedBackgroundBase,
+                // the light theme's floating hairline
+                border = FloatingEdgeBorder,
+            ) {
                 for (number in 0..6) {
                     DropdownMenuItem(
                         text = { Text(dayName(number)) },
