@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">ขณะนี้การอนุมัติอัตโนมัติใช้งานไม่ได้บนอุปกรณ์นี้</string>
     <string name="approval_note_check_unclassified">ไม่ทราบว่าการเรียกบริการนี้ทำอะไร</string>
     <string name="approval_note_disclosure_missing">อุปกรณ์นี้แสดงคำชี้แจงที่มากับคำขอนี้ไม่ได้</string>
+    <string name="approval_note_does_admit_browser">นี่คือเบราว์เซอร์ ขณะที่เปิด ur.io อยู่ในเบราว์เซอร์นี้ โค้ดที่เว็บไซต์ส่งมาสามารถทำสิ่งต่าง ๆ แทนผู้ที่ใช้งาน และรับอุปกรณ์อื่นที่จะยังเข้าถึงได้ต่อไปเข้ามาได้</string>
     <string name="approval_note_does_admit_device">อุปกรณ์ใหม่จะเข้าถึงเครือข่ายของคุณได้ อนุมัติเฉพาะเมื่อแสดงหมายเลขความปลอดภัยเดียวกัน</string>
     <string name="approval_note_does_attached_task">งานทั้งหมดจะส่งไปยังเซสชันบนอุปกรณ์นั้น ทำงานด้วยแพ็กเกจของคุณและสิทธิ์ของอุปกรณ์นั้น</string>
     <string name="approval_note_does_call_service">สิ่งนี้จะส่งไปยังบริการที่คุณเชื่อมต่อ ในนามบัญชีของคุณ</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">ทรานสปอร์ตของผู้ให้บริการ</string>
     <string name="providing">กำลังให้บริการ</string>
     <string name="providing_disabled">การให้บริการถูกปิดอยู่</string>
+    <string name="publish_name_open_until_ended">เปิดอยู่จนกว่าคุณจะยุติ</string>
+    <string name="publish_name_until_ended">จนกว่าฉันจะยุติ</string>
     <string name="purchase_could_not_be_verified">ไม่สามารถยืนยันการซื้อนี้กับ Google Play ได้ จึงนำไปใช้กับบัญชีของคุณไม่ได้ หากคุณถูกเรียกเก็บเงินและแพ็กเกจไม่อัปเดต โปรดติดต่อฝ่ายสนับสนุน</string>
     <string name="purchase_found_confirming_your_plan">พบการซื้อแล้ว กำลังยืนยันแพ็กเกจของคุณ — แพ็กเกจจะอัปเดตโดยอัตโนมัติ</string>
     <string name="purchase_pending_body">การซื้อของคุณกำลังรอการอนุมัติ UR Pro จะเปิดใช้งานเองเมื่อการซื้อเสร็จสมบูรณ์ — ไม่ต้องซื้อซ้ำ</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">ผู้ดูแลระบบหรือเจ้าของคนอื่นต้องลงนามก่อน อุปกรณ์นี้จึงจะเข้าถึงได้ ขอให้คนใดคนหนึ่งลงนาม</string>
     <string name="waiting_code_stopped">อุปกรณ์อื่นหยุดการดำเนินการนี้ อุปกรณ์นี้ยังรออยู่</string>
     <string name="waiting_code_unanswered">เครือข่ายของคุณไม่แสดงคำตอบสำหรับคำขอนี้ และครบเจ็ดวันแล้ว ตรวจดูอีกครั้ง หรือป้อนคำ 12 คำของคุณเพื่อขอใหม่ ระยะเวลาสามวันจะเริ่มนับใหม่</string>
+    <string name="waiting_device_browser">เบราว์เซอร์</string>
     <string name="waiting_device_not_provable">อนุมัติอุปกรณ์นี้ไม่ได้ ออกจากระบบบนอุปกรณ์นั้น แล้วลงชื่อเข้าใช้อีกครั้ง</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">รอการอนุมัติ</string>

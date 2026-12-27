@@ -312,7 +312,10 @@ private val answered = setOf(KitBody.Content, KitBody.Empty)
 @Composable
 private fun WaitingRow(device: WaitingDevice, waiting: WaitingDevicesUi, actions: OtherDevicesActions) = KitRow(
     title = deviceTitle(device.name),
-    supporting = if (device.addedMillis == 0L) null else stringResource(R.string.approval_device_added, pageTime(device.addedMillis)),
+    supporting = kitFacts(
+        if (device.browser) stringResource(R.string.waiting_device_browser) else null,
+        if (device.addedMillis == 0L) null else stringResource(R.string.approval_device_added, pageTime(device.addedMillis)),
+    ),
     end = KitEnd.Go(if (device.key == waiting.openingKey) stringResource(R.string.loading) else null),
     onClick = if (waiting.openingKey.isEmpty()) ({ actions.openWaiting(device) }) else null,
 )

@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">لا تعمل الموافقات التلقائية على هذا الجهاز حاليًا.</string>
     <string name="approval_note_check_unclassified">من غير المعروف ما الذي يفعله هذا الطلب إلى الخدمة.</string>
     <string name="approval_note_disclosure_missing">تعذّر على هذا الجهاز عرض إفصاح يخص هذا الطلب.</string>
+    <string name="approval_note_does_admit_browser">هذا متصفح. ما دام ur.io مفتوحًا فيه، يمكن للشيفرة التي يرسلها الموقع أن تتصرف نيابةً عن الشخص الذي يستخدمه، وأن تُدخل أجهزة أخرى تحتفظ بوصولها.</string>
     <string name="approval_note_does_admit_device">يحصل الجهاز الجديد على وصول إلى شبكتك. وافق فقط إذا كان يعرض رقم الأمان نفسه.</string>
     <string name="approval_note_does_attached_task">تذهب المهمة كاملة إلى جلسة على ذلك الجهاز. تعمل ضمن خطتك وبأذونات ذلك الجهاز.</string>
     <string name="approval_note_does_call_service">يذهب هذا إلى خدمة ربطتها، باسم حسابك.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">بروتوكولات النقل للمزود</string>
     <string name="providing">جاري التوفير</string>
     <string name="providing_disabled">التوفير معطّل</string>
+    <string name="publish_name_open_until_ended">مفتوح إلى أن تنهيه</string>
+    <string name="publish_name_until_ended">إلى أن أنهيه</string>
     <string name="purchase_could_not_be_verified">تعذّر التحقق من عملية الشراء هذه عبر Google Play، لذا لا يمكن تطبيقها على حسابك. إذا تم تحصيل رسوم منك ولم تُحدَّث خطتك، يرجى التواصل مع الدعم.</string>
     <string name="purchase_found_confirming_your_plan">تم العثور على عملية الشراء. جارٍ تأكيد خطتك — سيتم تحديثها تلقائيًا.</string>
     <string name="purchase_pending_body">عملية الشراء بانتظار الموافقة. سيتم تفعيل UR Pro تلقائيًا بمجرد إتمامها — لا حاجة للشراء مرة أخرى.</string>
@@ -6665,6 +6668,7 @@
     <string name="waiting_code_signature">يجب أن يوقّع مشرف أو مالك آخر قبل أن يحصل هذا الجهاز على الوصول. اطلب ذلك من أحدهم.</string>
     <string name="waiting_code_stopped">أوقف جهاز آخر ذلك. ما زال هذا الجهاز في الانتظار.</string>
     <string name="waiting_code_unanswered">لا تُظهر شبكتك أي رد على هذا الطلب، وقد انقضت أيامه السبعة. تحقق مرة أخرى، أو أدخل كلماتك الـ 12 لتقديم طلب جديد. وتبدأ الأيام الثلاثة من جديد.</string>
+    <string name="waiting_device_browser">متصفح</string>
     <string name="waiting_device_not_provable">لا يمكن الموافقة على هذا الجهاز. سجّل الخروج عليه، ثم سجّل الدخول من جديد.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">في انتظار الموافقة</string>

@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">تأییدهای خودکار فعلاً روی این دستگاه کار نمی‌کنند.</string>
     <string name="approval_note_check_unclassified">معلوم نیست این فراخوانی سرویس چه می‌کند.</string>
     <string name="approval_note_disclosure_missing">این دستگاه نتوانست اطلاعیه‌ای را که به این درخواست تعلق دارد نشان دهد.</string>
+    <string name="approval_note_does_admit_browser">این یک مرورگر است. تا وقتی ur.io در آن باز است، کدی که سایت می‌فرستد می‌تواند به جای شخصی که از آن استفاده می‌کند عمل کند و دستگاه‌های دیگری را راه بدهد که دسترسی‌شان می‌ماند.</string>
     <string name="approval_note_does_admit_device">دستگاه جدید به شبکهٔ شما دسترسی پیدا می‌کند. فقط اگر همان شمارهٔ امنیتی را نشان می‌دهد تأیید کنید.</string>
     <string name="approval_note_does_attached_task">کل کار به نشستی روی آن دستگاه می‌رود. با طرح شما و مجوزهای آن دستگاه اجرا می‌شود.</string>
     <string name="approval_note_does_call_service">این با حساب شما به سرویسی می‌رود که وصل کرده‌اید.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">پروتکل‌های انتقال ارائه‌دهنده</string>
     <string name="providing">ارائه</string>
     <string name="providing_disabled">ارائه غیرفعال است</string>
+    <string name="publish_name_open_until_ended">باز است تا وقتی پایانش دهید</string>
+    <string name="publish_name_until_ended">تا وقتی پایانش دهم</string>
     <string name="purchase_could_not_be_verified">این خرید در Google Play تأیید نشد، بنابراین نمی‌توان آن را روی حساب شما اعمال کرد. اگر مبلغی از شما کسر شده و طرحتان به‌روزرسانی نمی‌شود، لطفاً با پشتیبانی تماس بگیرید.</string>
     <string name="purchase_found_confirming_your_plan">خرید پیدا شد. در حال تأیید طرح شما؛ طرح به‌طور خودکار به‌روزرسانی می‌شود.</string>
     <string name="purchase_pending_body">خرید شما در انتظار تأیید است. UR Pro پس از نهایی شدن خرید، خودبه‌خود فعال می‌شود؛ نیازی به خرید دوباره نیست.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">پیش از آنکه این دستگاه دسترسی پیدا کند، یک مدیر یا مالک دیگری باید امضا کند. از یکی از آن‌ها بخواهید.</string>
     <string name="waiting_code_stopped">دستگاه دیگری جلوی این کار را گرفت. این دستگاه هنوز در انتظار است.</string>
     <string name="waiting_code_unanswered">شبکهٔ شما پاسخی به این درخواست نشان نمی‌دهد و هفت روز آن گذشته است. دوباره بررسی کنید یا برای درخواست تازه 12 واژهٔ خود را وارد کنید. سه روز از نو شروع می‌شود.</string>
+    <string name="waiting_device_browser">مرورگر</string>
     <string name="waiting_device_not_provable">این دستگاه را نمی‌توان تأیید کرد. در آن از حساب خارج شوید و دوباره وارد شوید.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">در انتظار تأیید</string>

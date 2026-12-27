@@ -436,6 +436,17 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactOwnDevice() = ownDevice("team-waiting-own-compact", open(own(Sdk.SidecarTeamDeviceReadsAll)))
 
+    // what the site's code can do stands whole before the yes
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactOwnBrowser() {
+        val browser = own(Sdk.SidecarTeamDeviceReadsAll)
+        ownDevice(
+            "team-waiting-own-browser-compact",
+            open(browser.copy(device = browser.device.copy(browser = true), browserNoteId = "does_admit_browser", browserNoteText = "This is a browser.")),
+        )
+    }
+
     // "It doesn't match" warns, and says that nothing was refused
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -458,7 +469,7 @@ class TeamScreenshotTest : ScreenshotTest() {
                 window(
                     listOf(
                         waiting(SAM, "sam@example.test"),
-                        waiting(ALEX, "alex@example.test", mine = true),
+                        waiting(ALEX, "alex@example.test", mine = true).copy(browser = true),
                         waiting(KIM, "kim@example.test", Sdk.SidecarTeamWaitingNoNumber),
                     ),
                 ),

@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Las aprobaciones automáticas no funcionan ahora en este dispositivo.</string>
     <string name="approval_note_check_unclassified">No se sabe qué hace esta llamada al servicio.</string>
     <string name="approval_note_disclosure_missing">Este dispositivo no pudo mostrar un aviso que acompaña a esta solicitud.</string>
+    <string name="approval_note_does_admit_browser">Esto es un navegador. Mientras ur.io esté abierto en él, el código que envía el sitio puede actuar en nombre de la persona que lo usa y dejar entrar otros dispositivos que conservan su acceso.</string>
     <string name="approval_note_does_admit_device">El dispositivo nuevo tendrá acceso a tu red. Aprueba solo si muestra el mismo número de seguridad.</string>
     <string name="approval_note_does_attached_task">Toda la tarea va a una sesión en ese dispositivo. Se ejecuta con tu plan y con los permisos de ese dispositivo.</string>
     <string name="approval_note_does_call_service">Esto va a un servicio que conectaste, con tu cuenta.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Transportes del proveedor</string>
     <string name="providing">Proporcionando</string>
     <string name="providing_disabled">La provisión está desactivada</string>
+    <string name="publish_name_open_until_ended">Abierto hasta que lo termines</string>
+    <string name="publish_name_until_ended">Hasta que lo termine</string>
     <string name="purchase_could_not_be_verified">No se pudo verificar esta compra con Google Play, así que no se puede aplicar a tu cuenta. Si se te cobró y tu plan no se actualiza, contacta con el soporte.</string>
     <string name="purchase_found_confirming_your_plan">Compra encontrada. Confirmando tu plan — se actualizará automáticamente.</string>
     <string name="purchase_pending_body">Tu compra está pendiente de aprobación. UR Pro se activará solo en cuanto se complete; no hace falta volver a comprar.</string>
@@ -6665,6 +6668,7 @@
     <string name="waiting_code_signature">Un administrador u otro propietario tiene que firmar antes de que este dispositivo obtenga acceso. Pídeselo a uno de ellos.</string>
     <string name="waiting_code_stopped">Otro dispositivo lo ha detenido. Este dispositivo sigue esperando.</string>
     <string name="waiting_code_unanswered">Tu red no muestra ninguna respuesta a esta solicitud y sus siete días han pasado. Vuelve a mirar o introduce tus 12 palabras para pedirlo de nuevo. Los tres días empiezan de nuevo.</string>
+    <string name="waiting_device_browser">Navegador</string>
     <string name="waiting_device_not_provable">Este dispositivo no se puede aprobar. Cierra la sesión en él e iníciala otra vez.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Esperando aprobación</string>

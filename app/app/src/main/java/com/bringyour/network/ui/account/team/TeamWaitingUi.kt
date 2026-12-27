@@ -40,6 +40,7 @@ internal data class TeamWaitingDevice(
     val signaturesNeeded: Long,
     // "" where the person may approve it
     val reasonId: String,
+    val browser: Boolean = false,
 ) : KitRowValue
 
 /** The open request of one device. */
@@ -59,6 +60,10 @@ internal data class TeamWaitingRequest(
     val canRefuse: Boolean,
     val sending: Boolean,
     val error: TeamRefusal?,
+    // what the code served to a browser can do, an approval's note and its English; "" for any other device.
+    // Nothing can be approved until the page says that it shows it
+    val browserNoteId: String = "",
+    val browserNoteText: String = "",
 )
 
 internal fun teamWaitingController(controller: SidecarTeamWaitingViewController) =
@@ -85,6 +90,8 @@ internal fun teamWaitingController(controller: SidecarTeamWaitingViewController)
                         canRefuse = snapshot.refuseReasonId.isEmpty(),
                         sending = it.stateId == Sdk.SidecarTeamStepSending,
                         error = teamRefusal(it.errorId, it.errorMessage),
+                        browserNoteId = it.browserNoteId,
+                        browserNoteText = it.browserNoteText,
                     )
                 },
                 opening = snapshot.opening?.toPage(),
@@ -102,4 +109,5 @@ private fun teamWaitingDevice(row: SidecarTeamWaitingRow) = TeamWaitingDevice(
     signatures = row.signatureCount,
     signaturesNeeded = row.signaturesNeeded,
     reasonId = row.reasonId,
+    browser = row.browser,
 )

@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Automatyczne zatwierdzanie nie działa teraz na tym urządzeniu.</string>
     <string name="approval_note_check_unclassified">Nie wiadomo, co robi to wywołanie usługi.</string>
     <string name="approval_note_disclosure_missing">To urządzenie nie mogło pokazać informacji dołączonej do tej prośby.</string>
+    <string name="approval_note_does_admit_browser">To jest przeglądarka. Dopóki ur.io jest w niej otwarte, kod wysyłany przez stronę może działać w imieniu osoby, która jej używa, i może wpuścić inne urządzenia, które zachowają dostęp.</string>
     <string name="approval_note_does_admit_device">Nowe urządzenie dostanie dostęp do Twojej sieci. Zatwierdź tylko wtedy, gdy pokazuje ten sam numer bezpieczeństwa.</string>
     <string name="approval_note_does_attached_task">Całe zadanie trafi do sesji na tamtym urządzeniu. Działa w ramach Twojego planu i z uprawnieniami tamtego urządzenia.</string>
     <string name="approval_note_does_call_service">Trafi to do usługi, którą podłączyłeś, z Twojego konta.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Transporty dostawcy</string>
     <string name="providing">Udostępnianie</string>
     <string name="providing_disabled">Udostępnianie jest wyłączone</string>
+    <string name="publish_name_open_until_ended">Otwarte, dopóki tego nie zakończysz</string>
+    <string name="publish_name_until_ended">Dopóki tego nie zakończę</string>
     <string name="purchase_could_not_be_verified">Nie udało się zweryfikować tego zakupu w Google Play, więc nie można go zastosować do twojego konta. Jeśli pobrano opłatę, a twój plan się nie aktualizuje, skontaktuj się z pomocą techniczną.</string>
     <string name="purchase_found_confirming_your_plan">Znaleziono zakup. Potwierdzamy twój plan — zaktualizuje się automatycznie.</string>
     <string name="purchase_pending_body">Twój zakup czeka na zatwierdzenie. UR Pro włączy się samo, gdy zakup zostanie zatwierdzony — nie musisz kupować ponownie.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Zanim to urządzenie dostanie dostęp, musi podpisać administrator lub inny właściciel. Poproś o to jedną z tych osób.</string>
     <string name="waiting_code_stopped">Inne urządzenie to zatrzymało. To urządzenie nadal czeka.</string>
     <string name="waiting_code_unanswered">Twoja sieć nie pokazuje odpowiedzi na tę prośbę, a jej siedem dni minęło. Sprawdź ponownie albo wpisz swoje 12 słów, aby poprosić od nowa. Trzy dni zaczynają się od nowa.</string>
+    <string name="waiting_device_browser">Przeglądarka</string>
     <string name="waiting_device_not_provable">Tego urządzenia nie można zatwierdzić. Wyloguj się na nim i zaloguj ponownie.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Oczekiwanie na zatwierdzenie</string>

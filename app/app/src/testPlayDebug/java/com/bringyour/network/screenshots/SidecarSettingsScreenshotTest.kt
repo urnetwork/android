@@ -680,7 +680,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     )
 
     private val waiting = WaitingDevicesUi(
-        rows = listOf(WaitingDevice("4", "Pixel 8", AT), WaitingDevice("5", "", AT)),
+        rows = listOf(WaitingDevice("4", "Pixel 8", AT), WaitingDevice("5", "", AT, browser = true)),
         errorId = Sdk.SidecarWaitingDeviceUnproven, errorName = "Mara’s laptop",
     )
 

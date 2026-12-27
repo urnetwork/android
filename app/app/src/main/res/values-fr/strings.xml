@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Les approbations automatiques ne fonctionnent pas sur cet appareil pour le moment.</string>
     <string name="approval_note_check_unclassified">On ne sait pas ce que fait cet appel au service.</string>
     <string name="approval_note_disclosure_missing">Cet appareil n’a pas pu afficher une notice liée à cette demande.</string>
+    <string name="approval_note_does_admit_browser">C’est un navigateur. Tant que ur.io y est ouvert, le code que le site envoie peut agir pour la personne qui l’utilise et faire entrer d’autres appareils qui gardent leur accès.</string>
     <string name="approval_note_does_admit_device">Le nouvel appareil aura accès à votre réseau. N’approuvez que s’il affiche le même numéro de sécurité.</string>
     <string name="approval_note_does_attached_task">Toute la tâche part vers une session sur cet appareil. Elle s’exécute avec votre forfait et les autorisations de cet appareil.</string>
     <string name="approval_note_does_call_service">Cela part vers un service que vous avez connecté, avec votre compte.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Transports du fournisseur</string>
     <string name="providing">Fourniture</string>
     <string name="providing_disabled">La fourniture est désactivée</string>
+    <string name="publish_name_open_until_ended">Ouvert jusqu’à ce que vous y mettiez fin</string>
+    <string name="publish_name_until_ended">Jusqu’à ce que j’y mette fin</string>
     <string name="purchase_could_not_be_verified">Cet achat n’a pas pu être vérifié auprès de Google Play, il ne peut donc pas être appliqué à votre compte. Si vous avez été débité et que votre forfait ne se met pas à jour, contactez l’assistance.</string>
     <string name="purchase_found_confirming_your_plan">Achat trouvé. Confirmation de votre forfait — il se mettra à jour automatiquement.</string>
     <string name="purchase_pending_body">Votre achat est en attente d’approbation. UR Pro s’activera tout seul dès qu’il sera validé — inutile d’acheter à nouveau.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Un administrateur ou un autre propriétaire doit signer avant que cet appareil obtienne l’accès. Demandez-le à l’un d’eux.</string>
     <string name="waiting_code_stopped">Un autre appareil a arrêté cela. Cet appareil est toujours en attente.</string>
     <string name="waiting_code_unanswered">Votre réseau n’affiche aucune réponse à cette demande, et ses sept jours sont écoulés. Vérifiez à nouveau, ou saisissez vos 12 mots pour refaire une demande. Les trois jours recommencent.</string>
+    <string name="waiting_device_browser">Navigateur</string>
     <string name="waiting_device_not_provable">Cet appareil ne peut pas être approuvé. Déconnectez-vous sur cet appareil, puis reconnectez-vous.</string>
     <string name="waiting_device_says">%1$s : %2$s</string>
     <string name="waiting_for_approval">En attente d\'approbation</string>

@@ -23,7 +23,7 @@ internal data class WaitingDevicesUi(
 }
 
 @Immutable
-internal data class WaitingDevice(val key: String, val name: String, val addedMillis: Long)
+internal data class WaitingDevice(val key: String, val name: String, val addedMillis: Long, val browser: Boolean = false)
 
 internal fun waitingDevicesController(controller: SidecarWaitingDevicesViewController) =
     object : KitController<SidecarWaitingDevicesSnapshot, WaitingDevicesUi> {
@@ -34,7 +34,7 @@ internal fun waitingDevicesController(controller: SidecarWaitingDevicesViewContr
         override fun close() = controller.close()
 
         override fun read(snapshot: SidecarWaitingDevicesSnapshot, previous: WaitingDevicesUi?) = WaitingDevicesUi(
-            rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { WaitingDevice(it.key, it.name, it.createdAtMillis) },
+            rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { WaitingDevice(it.key, it.name, it.createdAtMillis, it.browser) },
             openingKey = snapshot.openingKey,
             approvalId = snapshot.approvalId,
             approvalKey = snapshot.approvalKey,
