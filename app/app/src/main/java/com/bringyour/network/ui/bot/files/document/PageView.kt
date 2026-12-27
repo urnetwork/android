@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -42,8 +42,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -52,6 +54,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -149,9 +152,9 @@ internal fun PageView(
                 }
                 item("end") {
                     KeptRow(document.keptIds.filter { it != KEPT_CHANGES })
-                    // under the last row a tap goes on in it
+                    // under the last row a tap goes on in it. A screen reader has that row itself
                     Box(
-                        Modifier.fillMaxWidth().height(KitSpace.target * 2).clickable(
+                        Modifier.fillMaxWidth().height(KitSpace.target * 2).clearAndSetSemantics { }.clickable(
                             remember { MutableInteractionSource() }, indication = null, enabled = canEdit,
                         ) { state.rows.at(page.rowCount - 1)?.takeIf { it.isText && it.canEdit }?.let { state.begin(it, it.text.length) } },
                     )
@@ -187,7 +190,12 @@ private fun PageRowView(
     onLink: (String) -> Unit,
 ) {
     val quoteLine = MainBorderBase
-    val space = if (row.kindId == Sdk.FileRowHeading) Modifier.padding(top = KitSpace.m, bottom = KitSpace.xs) else Modifier.padding(vertical = KitSpace.xs)
+    val space = when (row.kindId) {
+        Sdk.FileRowHeading -> Modifier.padding(top = KitSpace.m, bottom = KitSpace.xs)
+        // as high as its box, which a finger has to find
+        Sdk.FileRowCheck -> Modifier.heightIn(min = KitSpace.target)
+        else -> Modifier.padding(vertical = KitSpace.xs)
+    }
     Row(
         Modifier
             .fillMaxWidth()
@@ -212,6 +220,11 @@ private fun PageRowView(
                 KitNote(keptWords(row.keptId), Modifier.fillMaxWidth().clip(KitShape.small).background(SubtleOverlay).padding(KitSpace.s))
             }
             Sdk.FileRowTable -> PageTable(row, state, actions, pictures, canEdit, found, inside, onLink, Modifier.weight(1f))
+            Sdk.FileRowCheck -> {
+                // its first line stands beside the middle of the box
+                val above = with(LocalDensity.current) { (KitSpace.target - KitType.body.lineHeight.toDp()) / 2 }.coerceAtLeast(0.dp)
+                RowText(row, state, pictures, canEdit, found, inside, onLink, Modifier.weight(1f).padding(top = above))
+            }
             else -> RowText(row, state, pictures, canEdit, found, inside, onLink, Modifier.weight(1f))
         }
     }
@@ -227,7 +240,15 @@ private fun RowMark(row: PageRow, actions: DocumentActions, canEdit: Boolean) {
             checked = row.isChecked,
             onCheckedChange = { actions.checkRow(row.id, it) },
             enabled = canEdit,
-            modifier = Modifier.padding(end = KitSpace.xs).size(INDENT).semantics { contentDescription = row.text },
+            modifier = Modifier
+                .layout { box, _ ->
+                    val side = KitSpace.target.roundToPx()
+                    val reach = KitSpace.edge.roundToPx()
+                    val placed = box.measure(Constraints.fixed(side, side))
+                    // all that a finger needs, a part of it in the page's own side: the text stands close to the box
+                    layout(side - reach, side) { placed.placeRelative(-reach, 0) }
+                }
+                .semantics { contentDescription = row.text },
         )
     }
 }
@@ -242,7 +263,9 @@ private fun Chosen(row: PageRow, state: PageState, canEdit: Boolean, content: @C
             .clip(KitShape.small)
             .then(if (chosen) Modifier.border(KitSpace.segment, BlueMedium, KitShape.small) else Modifier)
             .clickable(enabled = canEdit) { state.begin(row, 0) }
+            .heightIn(min = KitSpace.target)
             .padding(KitSpace.xs),
+        contentAlignment = Alignment.CenterStart,
     ) { content() }
 }
 

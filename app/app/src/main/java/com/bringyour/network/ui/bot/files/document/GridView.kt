@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -89,9 +90,11 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.ScrollAxisRange
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.horizontalScrollAxisRange
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -134,7 +137,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 private val CELL_NAME = 56.dp
-private val CELL_HEIGHT = 40.dp
+private val CELL_HEIGHT = KitSpace.target
 private val ROW_NAME = 48.dp
 private val COLUMN_LEAST = 48.dp
 private const val COLUMN_MOST = 0.6f
@@ -327,6 +330,7 @@ private fun GridBody(
                     .onPreviewKeyEvent { gridKey(it, state, grid, canEdit, clip, actions) }
                     .focusable()
                     .scrollable(across.scroll, Orientation.Horizontal, enabled = !selecting)
+                    .semantics { horizontalScrollAxisRange = ScrollAxisRange({ across.offset }, { across.most }) }
                     .pointerInput(Unit) {
                         gridTouches({ touch }) { on ->
                             selecting = on
@@ -843,7 +847,7 @@ internal fun SheetLine(grid: GridUi, state: GridState, actions: DocumentActions,
             Box {
                 Box(
                     Modifier
-                        .heightIn(min = KitSpace.target)
+                        .sizeIn(minWidth = KitSpace.target, minHeight = KitSpace.target)
                         .padding(vertical = KitSpace.xs)
                         .clip(KitShape.small)
                         .background(if (chosen) ConnectShapeHover else Color.Transparent)

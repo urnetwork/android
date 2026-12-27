@@ -1,8 +1,8 @@
 package com.bringyour.network.ui.bot.files.document
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,6 +22,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.components.URTextInput
@@ -109,7 +111,7 @@ private fun PdfEntryView(entry: PdfEntry, state: PdfState, actions: DocumentActi
 internal val PdfField.isOn: Boolean get() = onValue.isNotEmpty() && value == onValue
 
 @Composable
-private fun PdfText(field: PdfField, state: PdfState, enabled: Boolean, goes: Boolean, onGone: () -> Unit, modifier: Modifier = Modifier) {
+private fun PdfText(field: PdfField, state: PdfState, enabled: Boolean, goes: Boolean, onGone: () -> Unit) {
     val typing = remember(state, field.name) { state.text(field) }
     val requester = remember { FocusRequester() }
     LaunchedEffect(field.value) { typing.hear(field.value) }
@@ -122,13 +124,15 @@ private fun PdfText(field: PdfField, state: PdfState, enabled: Boolean, goes: Bo
         if (enabled) requester.requestFocus()
         onGone()
     }
+    val title = field.title()
     URTextInput(
         value = typing.field,
         onValueChange = { typing.type(it, field.maxLength) },
-        label = field.title(),
+        label = title,
         isPassword = field.isSecret,
         enabled = enabled,
-        modifier = modifier.focusRequester(requester).onFocusChanged { if (!it.isFocused) typing.flush() },
+        // a form has many fields: each says its own name
+        modifier = Modifier.semantics { contentDescription = title }.focusRequester(requester).onFocusChanged { if (!it.isFocused) typing.flush() },
         maxLines = if (field.isLong) LONG_LINES else 1,
     )
 }

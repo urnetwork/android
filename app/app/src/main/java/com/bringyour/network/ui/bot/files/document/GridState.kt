@@ -241,7 +241,8 @@ internal class GridMeasure(columns: List<ColumnUi>, widthOf: (ColumnUi) -> Int, 
 internal class GridAcross {
     var offset by mutableFloatStateOf(0f)
         private set
-    private var most = 0f
+    var most by mutableFloatStateOf(0f)
+        private set
     val scroll = ScrollableState { delta ->
         val before = offset
         to(before - delta)

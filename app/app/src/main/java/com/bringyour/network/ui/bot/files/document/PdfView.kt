@@ -64,6 +64,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -235,6 +236,8 @@ private fun PdfPageView(
     val name = "${index + 1} / ${pdf.pages.size}"
     val pdfNow by rememberUpdatedState(pdf)
     val pointNow by rememberUpdatedState(point)
+    // a tap means something here: a note's place, or where a drawing goes
+    val waits = canEdit && (state.notes || state.placed != null)
     Box(
         Modifier
             .width(width)
@@ -244,7 +247,14 @@ private fun PdfPageView(
             .pointerInput(index, canEdit) {
                 if (canEdit) detectTapGestures { at -> state.tap(pdfNow, index, (at.x / this.density / pointNow).toDouble(), (at.y / this.density / pointNow).toDouble()) }
             }
-            .semantics { contentDescription = name },
+            .semantics {
+                contentDescription = name
+                // a screen reader has no finger's place: the middle, and a drawing is moved from there
+                if (waits) onClick {
+                    state.tap(pdfNow, index, page.width / 2, page.height / 2)
+                    true
+                }
+            },
     ) {
         picture?.let { Image(it, contentDescription = null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds) }
         if (!pdfDrawsNotesAndFields) {
@@ -312,6 +322,7 @@ private fun Placed(placed: PdfPlaced, page: PdfPage, point: Float, state: PdfSta
     val wide = ((placed.area.right - placed.area.left) * point).dp
     val high = ((placed.area.bottom - placed.area.top) * point).dp
     val name = stringResource(R.string.file_doc_sign)
+    val corner = stringResource(R.string.file_doc_sign_size)
     Box(
         Modifier
             .offset { IntOffset((placed.area.left * point * density).roundToInt(), (placed.area.top * point * density).roundToInt()) }
@@ -334,6 +345,7 @@ private fun Placed(placed: PdfPlaced, page: PdfPage, point: Float, state: PdfSta
                 .align(Alignment.BottomEnd)
                 .offset(KitSpace.target / 2, KitSpace.target / 2)
                 .size(KitSpace.target)
+                .semantics { contentDescription = corner }
                 .pointerInput(Unit) {
                     detectDragGestures { change, by ->
                         change.consume()
