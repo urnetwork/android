@@ -171,6 +171,9 @@ class ShellWiringTest {
         assertTrue(team.contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY, true)"))
         assertTrue(storage.contains("wantsRepository = wantsRepository,"))
         assertTrue(storage.contains("onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },"))
+        // a template's repository leads to its page there, once
+        assertTrue(storage.contains("wantedPage = wantedPage,"))
+        assertTrue(storage.contains("onPageOpened = { entry.savedStateHandle[WANTED_REPOSITORY_PAGE] = \"\" },"))
         for ((link, route) in listOf(
             "join" to "StorageJoin", "copies" to "StorageCopies", "bringBack" to "StorageBringBack", "moveHome" to "StorageMove(MOVE_HOME)",
             "moveToDevice" to "StorageMove(MOVE_TO_DEVICE)",
