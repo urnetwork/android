@@ -1105,7 +1105,7 @@
     <string name="blocks">Blocks</string>
     <string name="bonus_referral_code_label">Bonus referral code</string>
     <string name="bot_agent_addresses">Addresses</string>
-    <string name="bot_agent_end">End agent</string>
+    <string name="bot_agent_end">End</string>
     <string name="bot_agent_end_body">This can’t be undone. Its work on this device stops, and it leaves your lists. What it wrote stays. A session in another program, such as Claude Code, goes on without it.</string>
     <string name="bot_agent_end_done">%1$s has ended.</string>
     <string name="bot_agent_end_failed">%1$s couldn’t be ended. Try again.</string>
@@ -1113,12 +1113,12 @@
     <string name="bot_agent_end_not_here">%1$s doesn’t work on this device. End it on the device it works on.</string>
     <string name="bot_agent_end_title">End %1$s?</string>
     <string name="bot_agent_end_unsure">No answer came. %1$s may have ended.</string>
-    <string name="bot_agent_gone">This agent is no longer available</string>
+    <string name="bot_agent_gone">This is no longer available</string>
     <string name="bot_agent_harness">Harness</string>
     <string name="bot_agent_host">Host</string>
     <string name="bot_agent_message">Message %1$s</string>
     <string name="bot_agent_model">Model</string>
-    <string name="bot_agent_no_runs">No runs yet</string>
+    <string name="bot_agent_no_runs">No sessions yet</string>
     <string name="bot_agent_no_summaries">No summaries available</string>
     <string name="bot_agent_no_threads">No threads yet</string>
     <string name="bot_agent_program">Program</string>
@@ -1185,6 +1185,7 @@
     <string name="bot_deadline_stop">Stop now</string>
     <string name="bot_deadline_storage">Storage %1$s / %2$s</string>
     <string name="bot_deadline_tried">Tried, not kept</string>
+    <string name="bot_feed_title">Active sessions</string>
     <string name="bot_file_cant_edit">Can’t be edited here yet</string>
     <string name="bot_file_changed">Changed %1$s</string>
     <string name="bot_file_changed_by">Changed %1$s by %2$s</string>
@@ -1227,6 +1228,7 @@
     <string name="bot_file_yours">Yours</string>
     <string name="bot_harness_strength_explanation">More structure for smaller models, less for strong ones.</string>
     <string name="bot_harness_strong">Strong harness</string>
+    <string name="bot_harness_title">Harness</string>
     <string name="bot_harness_weak">Weak harness</string>
     <string name="bot_harnesses_create">Create remote harness</string>
     <string name="bot_harnesses_denied_feature">Your network has this turned off. An Owner or Admin can change it.</string>
@@ -1238,6 +1240,7 @@
     <string name="bot_harnesses_key_review">Review SSH key</string>
     <string name="bot_harnesses_key_scope">For outgoing connections to remote harnesses. Registration grants no access to other devices.</string>
     <string name="bot_harnesses_no_match">No matching harnesses.</string>
+    <string name="bot_harnesses_no_sessions">No sessions</string>
     <string name="bot_harnesses_not_ready">Not ready</string>
     <string name="bot_harnesses_ready">Ready</string>
     <string name="bot_harnesses_search">Search harnesses and agents</string>
@@ -1246,8 +1249,8 @@
     <string name="bot_programs_line">Every program your agents run, with where it came from, its schedule, its progress and its spend.</string>
     <string name="bot_programs_title">Programs</string>
     <string name="bot_question_answer_by">Answer by %1$s</string>
-    <string name="bot_run_agents_active">Active agents: %1$d</string>
-    <string name="bot_run_agents_waiting">Active agents: %1$d. One is waiting for you.</string>
+    <string name="bot_run_agents_active">Active sessions: %1$d</string>
+    <string name="bot_run_agents_waiting">Active sessions: %1$d. One is waiting for you.</string>
     <string name="bot_run_another_model">Another model</string>
     <string name="bot_run_another_provider">Another provider</string>
     <string name="bot_run_answer_failed">Your answer wasn’t taken</string>
@@ -4789,7 +4792,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Steps</string>
     <string name="programs_profile_tools">From its profile</string>
-    <string name="programs_prompt">From a prompt</string>
+    <string name="programs_prompt">From a session</string>
     <string name="programs_propose">Propose changes</string>
     <string name="programs_pull_request">Update the pull request</string>
     <string name="programs_reach_unread">What this schedule may use and spend now couldn’t be read. What you don’t enter again is no longer allowed.</string>
@@ -6444,7 +6447,7 @@
     <string name="team_domain_failing">DNS records missing. Dropped %1$s.</string>
     <string name="team_domain_missing">DNS records not found yet</string>
     <string name="team_domain_records_unread">Its DNS records couldn’t be read.</string>
-    <string name="team_domain_remove_effect">The team stops using this domain, and its sites and mail stop working.</string>
+    <string name="team_domain_remove_effect">This domain’s sites and mail stop working.</string>
     <string name="team_domains_verified_only">Only verified domains are shown here.</string>
     <string name="team_error_changed">Something changed, so nothing was done. Check it again.</string>
     <string name="team_failed">The team couldn’t be read.</string>
@@ -7543,6 +7546,10 @@
         <item quantity="one">%1$d agent</item>
         <item quantity="other">%1$d agents</item>
     </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d session</item>
+        <item quantity="other">%1$d sessions</item>
+    </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">%1$d to check</item>
         <item quantity="other">%1$d to check</item>
@@ -7959,9 +7966,17 @@
         <item quantity="one">%1$d unread reply from support</item>
         <item quantity="other">%1$d unread replies from support</item>
     </plurals>
+    <plurals name="takeout_left_drafts">
+        <item quantity="one">%1$d branch that only one device keeps</item>
+        <item quantity="other">%1$d branches that only one device keeps</item>
+    </plurals>
     <plurals name="takeout_left_elsewhere">
         <item quantity="one">%1$d folder that this device can’t open</item>
         <item quantity="other">%1$d folders that this device can’t open</item>
+    </plurals>
+    <plurals name="takeout_left_members">
+        <item quantity="one">%1$d folder or repository that another member keeps to themselves</item>
+        <item quantity="other">%1$d folders and repositories that other members keep to themselves</item>
     </plurals>
     <plurals name="takeout_left_old_versions">
         <item quantity="one">%1$d older version of a file</item>

@@ -1024,7 +1024,7 @@
     <string name="blocks">ブロック</string>
     <string name="bonus_referral_code_label">ボーナス紹介コード</string>
     <string name="bot_agent_addresses">アドレス</string>
-    <string name="bot_agent_end">エージェントを終了</string>
+    <string name="bot_agent_end">終了</string>
     <string name="bot_agent_end_body">この操作は取り消せません。このデバイスでの作業は停止し、リストから消えます。書いた内容は残ります。Claude Code など別のプログラムのセッションは、このエージェントなしで続きます。</string>
     <string name="bot_agent_end_done">%1$s は終了しました。</string>
     <string name="bot_agent_end_failed">%1$s を終了できませんでした。もう一度お試しください。</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s はこのデバイスでは動作していません。動作しているデバイスで終了してください。</string>
     <string name="bot_agent_end_title">%1$s を終了しますか？</string>
     <string name="bot_agent_end_unsure">応答がありませんでした。%1$s は終了した可能性があります。</string>
-    <string name="bot_agent_gone">このエージェントは利用できなくなりました</string>
+    <string name="bot_agent_gone">これは利用できなくなりました</string>
     <string name="bot_agent_harness">実行環境</string>
     <string name="bot_agent_host">ホスト</string>
     <string name="bot_agent_message">%1$s にメッセージ</string>
     <string name="bot_agent_model">モデル</string>
-    <string name="bot_agent_no_runs">実行はまだありません</string>
+    <string name="bot_agent_no_runs">セッションはまだありません</string>
     <string name="bot_agent_no_summaries">利用できる要約はありません</string>
     <string name="bot_agent_no_threads">スレッドはまだありません</string>
     <string name="bot_agent_program">プログラム</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">今すぐ停止</string>
     <string name="bot_deadline_storage">ストレージ %1$s / %2$s</string>
     <string name="bot_deadline_tried">試行後に破棄</string>
+    <string name="bot_feed_title">稼働中のセッション</string>
     <string name="bot_file_cant_edit">ここではまだ編集できません</string>
     <string name="bot_file_changed">%1$s に変更</string>
     <string name="bot_file_changed_by">%1$s に %2$s が変更</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">自分の版</string>
     <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
     <string name="bot_harness_strong">強いハーネス</string>
+    <string name="bot_harness_title">実行環境</string>
     <string name="bot_harness_weak">弱いハーネス</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
     <string name="bot_harnesses_denied_feature">あなたのネットワークではオフになっています。オーナーまたは管理者が変更できます。</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">SSH 鍵を確認</string>
     <string name="bot_harnesses_key_scope">リモートの実行環境への発信接続用です。登録しても他のデバイスへのアクセス権は付与されません。</string>
     <string name="bot_harnesses_no_match">一致するハーネスはありません。</string>
+    <string name="bot_harnesses_no_sessions">セッションなし</string>
     <string name="bot_harnesses_not_ready">準備ができていません</string>
     <string name="bot_harnesses_ready">準備完了</string>
     <string name="bot_harnesses_search">ハーネスとエージェントを検索</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">エージェントが実行するすべてのプログラムと、その出どころ、スケジュール、進捗、支出。</string>
     <string name="bot_programs_title">プログラム</string>
     <string name="bot_question_answer_by">回答期限: %1$s</string>
-    <string name="bot_run_agents_active">稼働中のエージェント: %1$d</string>
-    <string name="bot_run_agents_waiting">稼働中のエージェント: %1$d。1 つがあなたを待っています。</string>
+    <string name="bot_run_agents_active">稼働中のセッション: %1$d</string>
+    <string name="bot_run_agents_waiting">稼働中のセッション: %1$d。1 つがあなたを待っています。</string>
     <string name="bot_run_another_model">別のモデル</string>
     <string name="bot_run_another_provider">別のプロバイダー</string>
     <string name="bot_run_answer_failed">回答は反映されませんでした</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s。%2$s</string>
     <string name="programs_plan_steps">ステップ</string>
     <string name="programs_profile_tools">エージェントのプロファイルから</string>
-    <string name="programs_prompt">プロンプトから</string>
+    <string name="programs_prompt">セッションから</string>
     <string name="programs_propose">変更を提案</string>
     <string name="programs_pull_request">プルリクエストを更新</string>
     <string name="programs_reach_unread">このスケジュールが現在使用できるものと支出できる額を読み取れませんでした。もう一度入力しないものは、許可されなくなります。</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">DNS レコードがありません。削除予定: %1$s</string>
     <string name="team_domain_missing">DNS レコードがまだ見つかりません</string>
     <string name="team_domain_records_unread">DNS レコードを読み込めませんでした。</string>
-    <string name="team_domain_remove_effect">チームはこのドメインを使わなくなり、サイトとメールも動かなくなります。</string>
+    <string name="team_domain_remove_effect">このドメインのサイトとメールは動かなくなります。</string>
     <string name="team_domains_verified_only">確認済みのドメインだけが表示されます。</string>
     <string name="team_error_changed">内容が変わったため、何も実行していません。もう一度確認してください。</string>
     <string name="team_failed">チームを読み込めませんでした。</string>
@@ -6755,6 +6758,9 @@
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">エージェント %1$d 個</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="other">セッション %1$d 件</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="other">要確認 %1$d 件</item>

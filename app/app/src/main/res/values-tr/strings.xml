@@ -1024,7 +1024,7 @@
     <string name="blocks">Bloklar</string>
     <string name="bonus_referral_code_label">Bonus davet kodu</string>
     <string name="bot_agent_addresses">Adresler</string>
-    <string name="bot_agent_end">Ajanı sonlandır</string>
+    <string name="bot_agent_end">Sonlandır</string>
     <string name="bot_agent_end_body">Bu işlem geri alınamaz. Bu cihazdaki işi durur ve listelerinizden kaldırılır. Yazdıkları kalır. Claude Code gibi başka bir programdaki oturum onsuz devam eder.</string>
     <string name="bot_agent_end_done">%1$s sonlandırıldı.</string>
     <string name="bot_agent_end_failed">%1$s sonlandırılamadı. Yeniden deneyin.</string>
@@ -1032,12 +1032,12 @@
     <string name="bot_agent_end_not_here">%1$s bu cihazda çalışmıyor. Çalıştığı cihazda sonlandırın.</string>
     <string name="bot_agent_end_title">%1$s sonlandırılsın mı?</string>
     <string name="bot_agent_end_unsure">Yanıt gelmedi. %1$s sonlandırılmış olabilir.</string>
-    <string name="bot_agent_gone">Bu ajan artık kullanılamıyor</string>
+    <string name="bot_agent_gone">Bu artık kullanılamıyor</string>
     <string name="bot_agent_harness">Çalıştırma ortamı</string>
     <string name="bot_agent_host">Ana makine</string>
     <string name="bot_agent_message">Mesaj gönder: %1$s</string>
     <string name="bot_agent_model">Model</string>
-    <string name="bot_agent_no_runs">Henüz çalıştırma yok</string>
+    <string name="bot_agent_no_runs">Henüz oturum yok</string>
     <string name="bot_agent_no_summaries">Kullanılabilir özet yok</string>
     <string name="bot_agent_no_threads">Henüz konuşma yok</string>
     <string name="bot_agent_program">Program</string>
@@ -1104,6 +1104,7 @@
     <string name="bot_deadline_stop">Şimdi durdur</string>
     <string name="bot_deadline_storage">Depolama %1$s / %2$s</string>
     <string name="bot_deadline_tried">Denendi, saklanmadı</string>
+    <string name="bot_feed_title">Etkin oturumlar</string>
     <string name="bot_file_cant_edit">Henüz burada düzenlenemez</string>
     <string name="bot_file_changed">Değiştirildi: %1$s</string>
     <string name="bot_file_changed_by">%2$s tarafından değiştirildi: %1$s</string>
@@ -1146,6 +1147,7 @@
     <string name="bot_file_yours">Sizin sürümünüz</string>
     <string name="bot_harness_strength_explanation">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>
     <string name="bot_harness_strong">Güçlü çalıştırma ortamı</string>
+    <string name="bot_harness_title">Çalıştırma ortamı</string>
     <string name="bot_harness_weak">Zayıf çalıştırma ortamı</string>
     <string name="bot_harnesses_create">Uzak harness oluştur</string>
     <string name="bot_harnesses_denied_feature">Ağınızda bu kapalı. Bir sahip veya yönetici bunu değiştirebilir.</string>
@@ -1157,6 +1159,7 @@
     <string name="bot_harnesses_key_review">SSH anahtarını incele</string>
     <string name="bot_harnesses_key_scope">Uzak ortamlara giden bağlantılar için kullanılır. Kayıt, diğer cihazlara erişim izni vermez.</string>
     <string name="bot_harnesses_no_match">Eşleşen harness yok.</string>
+    <string name="bot_harnesses_no_sessions">Oturum yok</string>
     <string name="bot_harnesses_not_ready">Hazır değil</string>
     <string name="bot_harnesses_ready">Hazır</string>
     <string name="bot_harnesses_search">Harness ve ajan ara</string>
@@ -1165,8 +1168,8 @@
     <string name="bot_programs_line">Ajanlarınızın çalıştırdığı her program; nereden geldiği, zamanlaması, ilerlemesi ve harcamasıyla.</string>
     <string name="bot_programs_title">Programlar</string>
     <string name="bot_question_answer_by">Son yanıt: %1$s</string>
-    <string name="bot_run_agents_active">Etkin ajanlar: %1$d</string>
-    <string name="bot_run_agents_waiting">Etkin ajanlar: %1$d. Biri sizi bekliyor.</string>
+    <string name="bot_run_agents_active">Etkin oturumlar: %1$d</string>
+    <string name="bot_run_agents_waiting">Etkin oturumlar: %1$d. Biri sizi bekliyor.</string>
     <string name="bot_run_another_model">Başka bir model</string>
     <string name="bot_run_another_provider">Başka bir sağlayıcı</string>
     <string name="bot_run_answer_failed">Yanıtınız alınmadı</string>
@@ -4396,7 +4399,7 @@
     <string name="programs_plan_step">%1$s. %2$s</string>
     <string name="programs_plan_steps">Adımlar</string>
     <string name="programs_profile_tools">Profilinden</string>
-    <string name="programs_prompt">İstemden</string>
+    <string name="programs_prompt">Oturumdan</string>
     <string name="programs_propose">Değişiklik öner</string>
     <string name="programs_pull_request">Çekme isteğini güncelle</string>
     <string name="programs_reach_unread">Bu zamanlamanın şu anda neleri kullanabileceği ve ne kadar harcayabileceği okunamadı. Yeniden girmediğiniz şeylere artık izin verilmez.</string>
@@ -5810,7 +5813,7 @@
     <string name="team_domain_failing">DNS kayıtları eksik. Kaldırılma: %1$s.</string>
     <string name="team_domain_missing">DNS kayıtları henüz bulunamadı</string>
     <string name="team_domain_records_unread">DNS kayıtları okunamadı.</string>
-    <string name="team_domain_remove_effect">Ekip bu alan adını kullanmayı bırakır; siteleri ve e-postası çalışmaz.</string>
+    <string name="team_domain_remove_effect">Bu alan adının siteleri ve e-postası çalışmaz olur.</string>
     <string name="team_domains_verified_only">Burada yalnızca doğrulanmış alan adları gösterilir.</string>
     <string name="team_error_changed">Bir şey değişti, bu yüzden hiçbir şey yapılmadı. Yeniden kontrol edin.</string>
     <string name="team_failed">Ekip okunamadı.</string>
@@ -6765,6 +6768,10 @@
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d ajan</item>
         <item quantity="other">%1$d ajan</item>
+    </plurals>
+    <plurals name="bot_harnesses_sessions">
+        <item quantity="one">%1$d oturum</item>
+        <item quantity="other">%1$d oturum</item>
     </plurals>
     <plurals name="bot_thr_open">
         <item quantity="one">Bakılacak: %1$d</item>
