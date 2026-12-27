@@ -1,5 +1,6 @@
 package com.bringyour.network
 
+import com.bringyour.network.ui.account.name.NameReturns
 import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.BrowserSignInStore
 import com.bringyour.network.ui.login.PendingBrowserSignIn
@@ -144,6 +145,7 @@ class SignedOutNetworkStateTest {
         BrowserAddSignInReturns.deliver(
             BrowserAddReturn(BrowserSignInProvider.X, "ur://oauth/x?state=synthetic&id_token=synthetic")
         )
+        NameReturns.deliver("ur://oauth/x-name?state=synthetic")
         val bridgeReturns = BittensorBridgeReturns()
         bridgeReturns.begin(WaitingBridgeSession(BittensorWallets.PURPOSE_CONNECT))
         assertTrue(bridgeReturns.waiting)
@@ -153,6 +155,7 @@ class SignedOutNetworkStateTest {
         assertNull(SsoAddSignInReturns.take())
         assertNull(BrowserAddSignInReturns.take())
         assertNull(BittensorAddSignInReturns.take())
+        assertNull(NameReturns.take())
         assertFalse(bridgeReturns.waiting)
         assertEquals(
             BittensorBridgeReturn.Ignored,

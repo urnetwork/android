@@ -86,7 +86,7 @@ class SidecarSignInService : Service() {
  * for a crash. Main thread.
  */
 internal object SidecarSignInWindow {
-    private val mainHandler = Handler(Looper.getMainLooper())
+    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
     private var held = 0
     private var starting = false
     private var end: (() -> Unit)? = null

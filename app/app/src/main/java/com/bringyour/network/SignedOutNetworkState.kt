@@ -1,5 +1,6 @@
 package com.bringyour.network
 
+import com.bringyour.network.ui.account.name.NameReturns
 import com.bringyour.network.ui.login.BrowserSignInStore
 import com.bringyour.network.ui.login.SsoOAuthAttempts
 import com.bringyour.network.ui.settings.BittensorAddSignInReturns
@@ -22,7 +23,8 @@ import com.bringyour.network.ui.wallet.Top200WalletReturns
  *   preferences, and its late return would add the sign-in method to the next
  *   network signed in.
  * - The add sheet's returns waiting to be taken (sso, Microsoft or X, and
- *   Bittensor), for the same reason.
+ *   Bittensor), for the same reason, and X's answer to a claim of the name of
+ *   the network that left.
  * - The payout consent's Bittensor return waiting for the Earnings screen: a
  *   consent the network that left signed. The Top 200 spot's return waiting
  *   for its screen, likewise.
@@ -42,6 +44,7 @@ internal fun clearSignedOutNetworkState(
     SsoAddSignInReturns.take()
     BrowserAddSignInReturns.take()
     BittensorAddSignInReturns.take()
+    NameReturns.take()
     SnConsentReturns.take()
     Top200WalletReturns.take()
     bittensorBridgeReturns.cancel()

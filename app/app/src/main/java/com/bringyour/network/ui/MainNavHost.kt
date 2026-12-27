@@ -122,6 +122,16 @@ import com.bringyour.network.ui.account.lostkeys.TakeBackScreen
 import com.bringyour.network.ui.account.page
 import com.bringyour.network.ui.account.keys.openProviderKey
 import com.bringyour.network.ui.account.keys.providerKeyToOpen
+import com.bringyour.network.ui.account.name.LocalReportName
+import com.bringyour.network.ui.account.name.NameAddressesScreen
+import com.bringyour.network.ui.account.name.NameCaseScreen
+import com.bringyour.network.ui.account.name.NameNoticeViewModel
+import com.bringyour.network.ui.account.name.NamePageScreen
+import com.bringyour.network.ui.account.name.NamePageViewModel
+import com.bringyour.network.ui.account.name.NamePageWays
+import com.bringyour.network.ui.account.name.NameReportScreen
+import com.bringyour.network.ui.account.name.NameReturns
+import com.bringyour.network.ui.account.name.NameRightsScreen
 import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.setup.RestoreScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
@@ -254,9 +264,11 @@ import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.limits.LocalSellsBiggerPlan
+import com.bringyour.network.ui.profile.NetworkNameSheet
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
 import com.bringyour.network.ui.referrals.ReferralsScreen
@@ -765,6 +777,18 @@ private fun MainNavHostContent(
         }
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.TeamJoin) {
+            launchSingleTop = true
+        }
+    }
+
+    // X's answer to a claim of the network's name: its page takes it, once
+    val nameReturn by NameReturns.waiting.collectAsState()
+    LaunchedEffect(nameReturn) {
+        if (nameReturn == null || navController.currentDestination?.hasRoute<Route.NetworkName>() == true) {
+            return@LaunchedEffect
+        }
+        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+        navController.navigate(Route.NetworkName) {
             launchSingleTop = true
         }
     }
@@ -1320,7 +1344,8 @@ private fun MainNavHostContent(
         // what a sheet leads to is behind the introduction, which it ends
         val leading: (() -> Unit) -> Unit = { lead -> if (displayIntroFunnel) mainNavViewModel.setDisplayIntroFunnel(false) else lead() }
         // a sheet's question before the account's own sign-in signs out too
-        CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) { PlanSheetHost(
+        val reportName: (String, String) -> Unit = remember(navController) { { name, placeId -> navController.navigate(Route.NameReport(name, placeId)) } }
+        CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalReportName provides reportName) { PlanSheetHost(
             enabled = sidecarShell,
             balance = subscriptionBalanceViewModel,
             openCloud = { indexer ->
@@ -1976,6 +2001,8 @@ fun MainNavContent(
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
     // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
     val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
+    // somebody's claim on the network's name stands above the first row (N4)
+    val nameNotices: NameNoticeViewModel = hiltViewModel()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -2006,6 +2033,7 @@ fun MainNavContent(
                 null
             },
             betaRow = betaCardUi != BetaCardUi.Hidden,
+            nameNotice = nameNotices.page.shown()?.notice,
         )
     }
 
@@ -2634,9 +2662,64 @@ fun MainNavContent(
                 ) { ProfileScreen(
                     navController,
                     accountViewModel,
-                    profileViewModel,
                     overlayViewModel
                 ) }
+                composable<Route.NetworkName>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    val names = hiltViewModel<NamePageViewModel>()
+                    NamePageScreen(
+                        viewModel = names,
+                        ways = object : NamePageWays {
+                            override fun edit() = profileViewModel.setIsEditingProfile(true)
+                            override fun rights() = navController.navigate(Route.NameRights)
+                            override fun case(id: String) = navController.navigate(Route.NameCase(id))
+                            override fun addresses(host: String) = navController.navigate(Route.NameAddresses(host))
+                        },
+                        onRenamed = { accountViewModel.refreshNetworkUser() },
+                        onBack = { navController.popBackStack() },
+                    )
+                    NetworkNameSheet(profileViewModel, accountViewModel, onSaved = names::refresh)
+                }
+                composable<Route.NameCase>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameCaseScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.NameRights>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameRightsScreen(
+                        viewModel = hiltViewModel(),
+                        openCase = { id -> navController.navigate(Route.NameCase(id)) },
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+                composable<Route.NameReport>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameReportScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.NameAddresses>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    NameAddressesScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
                 composable<Route.Sessions>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3689,6 +3772,8 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "program" -> BotProgramsPage.Program(itemId)
         // what a notice of a wake names
         "approval" -> Route.WaitingApproval(itemId)
+        // somebody's claim on the network's name
+        "network_name" -> Route.NetworkName
         "mail_message" -> BurnerRoute.Message(itemId)
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)

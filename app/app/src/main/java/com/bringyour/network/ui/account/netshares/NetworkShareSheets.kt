@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.ui.burner.SecretField
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.kit.KitAction
@@ -145,6 +146,7 @@ internal fun LookContent(look: NetworkShareLookUi?, code: NetworkShareCode, news
             networkIdLine(look.networkId)?.let { KitNote(it) }
             Targets(look.targets)
             KitNote(stringResource(R.string.netshare_accept_line, networkName(look.networkName)))
+            if (look.networkName.isNotBlank()) reportNameAction(look.networkName, Sdk.SidecarNameReportPlaceShare)?.let { KitButton(it, KitWeight.Text) }
             return@Column
         }
         val reading = look?.stateId == Sdk.SidecarNetworkShareLookReading

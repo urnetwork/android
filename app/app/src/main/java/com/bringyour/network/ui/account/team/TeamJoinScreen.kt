@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
@@ -84,6 +85,8 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
     KitScreen(
         title = stringResource(R.string.team_join),
         onBack = onBack,
+        // the name that the invitation showed is typed there where the server said none
+        overflow = listOfNotNull(reportNameAction(ui?.networkName.orEmpty(), Sdk.SidecarNameReportPlaceInvite)),
         foot = if (ui == null || ui.read.isLoading) null else ({ TeamJoinFoot(ui, actions) }),
     ) {
         KitColumn {

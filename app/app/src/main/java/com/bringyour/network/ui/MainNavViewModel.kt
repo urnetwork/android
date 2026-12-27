@@ -231,6 +231,14 @@ sealed class Route {
     // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
+    // The network's name (N1 to N4), from Profile, a notice and X's answer to a claim, which it takes itself
+    @Serializable object NetworkName : Route()
+    @Serializable data class NameCase(val caseId: String) : Route()
+    @Serializable object NameRights : Route()
+    // Report this name (N6): the name that was shown, "" to type it, and where (Sdk.SidecarNameReportPlace*)
+    @Serializable data class NameReport(val name: String, val placeId: String) : Route()
+    // the logins in the person's own Sidecar that use an address at a host under a name that goes
+    @Serializable data class NameAddresses(val host: String) : Route()
     // Joining a Team with an invitation (TM2), from Team or from the invitation's link. It carries nothing: the invitation is a secret
     @Serializable object TeamJoin : Route()
     // Asking to be let into the Team as its newcomer's first device (TM2), from Team, S8 or by itself after joining. It carries nothing either

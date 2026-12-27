@@ -89,6 +89,8 @@ import com.bringyour.network.ui.upgrade.GiftPlanNotice
 import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.account.beta.AccountBetaRow
+import com.bringyour.network.ui.account.name.NameNoticeBanner
+import com.bringyour.network.ui.account.name.NameNoticeUi
 import com.bringyour.network.ui.account.team.AccountTeamCard
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.utils.formatDecimalString
@@ -128,6 +130,8 @@ fun AccountScreen(
     // Account › Beta's row: the Play testing build while the Burner and Bot
     // beta is offered (ui/account/beta); never in a production build (Q15)
     betaRow: Boolean = false,
+    // somebody's claim on the network's name, null for none
+    nameNotice: NameNoticeUi? = null,
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
     teamIdentity: @Composable (String) -> Unit = { AccountTeamCard(planAccountName = it) },
 ) {
@@ -240,6 +244,7 @@ fun AccountScreen(
                         },
                         sidecarRows = sidecarRows,
                         betaRow = betaRow,
+                        nameNotice = nameNotice,
                         postQuantumIdentityViewModel = postQuantumIdentityViewModel,
                         // a payment that did not go through, another plan beside a crypto
                         // payment and the free trial's status (every flavor), then a
@@ -331,6 +336,8 @@ fun AccountScreenContent(
     sidecarRows: AccountSidecarRowsState? = null,
     // Account › Beta's row (AccountScreen)
     betaRow: Boolean = false,
+    // the notice above the first row (AccountScreen)
+    nameNotice: NameNoticeUi? = null,
     // null in previews, rendering the panel's empty (no key) state
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel? = null,
     // the flavor's lines under the plan (AccountPaymentNotices)
@@ -556,6 +563,11 @@ fun AccountScreenContent(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (nameNotice != null) {
+            NameNoticeBanner(nameNotice, Modifier.padding(horizontal = 16.dp)) { navigate(Route.NetworkName) }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
 
         if (sidecarRows != null) {
             AccountSidecarRows(

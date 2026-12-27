@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.name.reportNameAction
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
@@ -245,6 +246,7 @@ internal fun MessageFrame(
     // the file the person tapped, by its number: the system's dialog can outlive this screen
     var opened by rememberSaveable(id) { mutableIntStateOf(0) }
     val pictures = remember(id, actions) { MessagePictures { number -> actions.picture(id, number) } }
+    val report = message?.senderNetwork?.ifEmpty { null }?.let { reportNameAction(it, Sdk.SidecarNameReportPlaceMail) }
     val title = kitFacts(message?.categoryName?.ifEmpty { null }) ?: message?.address?.let { pageAddress(it.substringBefore('@') + "@") }
     KitScreen(
         title = title.orEmpty(),
@@ -258,6 +260,7 @@ internal fun MessageFrame(
                 block.takeIf { message.canBlockSender },
             ) + ui.menu.map { item -> KitAction(stringResource(actWord(item.act))) { act(item) } } + listOfNotNull(
                 KitAction(stringResource(R.string.burner_show_as_text), checked = ui.asText) { actions.showAsText(!ui.asText) }.takeIf { ui.canShowAsText },
+                report,
             )
         },
         foot = when {
