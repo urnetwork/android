@@ -621,6 +621,7 @@
     <string name="approval_note_does_delete_record">This deletes every record that has this name and type.</string>
     <string name="approval_note_does_delete_ref">This push deletes a branch or a tag on the git host.</string>
     <string name="approval_note_does_finish_work">Approving merges and pushes this work as the plan here says.</string>
+    <string name="approval_note_does_git_away">A cloud computer needs this repository now. Your SSH key stays on your devices, and none of them answered. Keep the app open after you approve.</string>
     <string name="approval_note_does_git_cloud">Agents on your cloud computers can read this repository from now on. What they read there can reach the internet.</string>
     <string name="approval_note_does_git_list">Your agents can read this repository from now on, until you remove it from your list. Each push still asks you.</string>
     <string name="approval_note_does_git_run">This repository is on your list, but you didn’t choose it for this scheduled program. Approving allows it for this run. To allow it for every run, change the program’s schedule.</string>
@@ -3634,6 +3635,8 @@
     <string name="git_repositories_none">No repository yet. An agent asks you before it uses one.</string>
     <string name="git_repositories_note">Your agents can read a repository on this list without asking. Each push still asks you.</string>
     <string name="git_repository_add">Add a repository</string>
+    <string name="git_repository_cloud">Agents on your cloud computers too</string>
+    <string name="git_repository_cloud_note">Your SSH key never leaves your devices: one of them signs, so one has to be online. What agents read in the cloud can reach the internet. Each push still asks you.</string>
     <string name="git_repository_remove_ask">Remove this repository?</string>
     <string name="git_repository_remove_copies">A copy in an open session stays there until you close or delete the session.</string>
     <string name="git_repository_remove_note">It stays at its host. An agent asks you again before it uses it.</string>
@@ -5278,15 +5281,18 @@
     <string name="publish_name_again">Publish again</string>
     <string name="publish_name_also">It also opens at %1$s.</string>
     <string name="publish_name_asking">Waiting for your approval</string>
+    <string name="publish_name_cloud_note">Whoever may open an address of this enclave reaches the program on it, which its agents can change.</string>
     <string name="publish_name_domain">Domain</string>
     <string name="publish_name_domain_add">Use your own domain</string>
     <string name="publish_name_domain_role">Only an Owner or Admin can use the network’s own domains.</string>
     <string name="publish_name_domain_sign_in">To use your own domain, sign in to your account again.</string>
     <string name="publish_name_domain_unread">Your own domains couldn’t be read.</string>
     <string name="publish_name_empty">No port of this computer has a public name.</string>
+    <string name="publish_name_enclave_stopped">This enclave isn’t running, so its ports have no public names.</string>
     <string name="publish_name_ended_certificate">No certificate came, so nothing was opened.</string>
     <string name="publish_name_ended_changed">Another program is on the port, or the network’s rules changed. Nobody can reach it now.</string>
     <string name="publish_name_ended_failed">It couldn’t be opened. Nobody can reach it.</string>
+    <string name="publish_name_ended_no_internet">Ended. This enclave’s internet access was turned off.</string>
     <string name="publish_name_ended_port_closed">No program was on the port, so nothing was opened.</string>
     <string name="publish_name_ended_refused">The approval was declined, so nothing was opened.</string>
     <string name="publish_name_ended_restarted">Ended because ur or the app restarted on the computer. Nobody can reach it now.</string>
@@ -5302,6 +5308,7 @@
     <string name="publish_name_error_invalid">Use a to z, 0 to 9 and hyphens, with a letter or digit at both ends.</string>
     <string name="publish_name_error_limit">Too many names are open or waiting on this computer. Stop one first.</string>
     <string name="publish_name_error_mapped">This address leads to another page of your network already.</string>
+    <string name="publish_name_error_no_internet">This enclave has no internet access. Choose another way under “Internet access” first.</string>
     <string name="publish_name_error_not_reached">The computer didn’t answer. Check the list before you try again.</string>
     <string name="publish_name_error_own_none">This computer can’t get certificates for your own domains.</string>
     <string name="publish_name_error_own_taken">Another page of this computer has this address already.</string>
@@ -5323,7 +5330,6 @@
     <string name="publish_name_new_link_line">The link you have now stops working at once, also for everyone who is using it.</string>
     <string name="publish_name_new_link_title">Make a new link for %1$s?</string>
     <string name="publish_name_next">Next, you approve it under Pending approvals. Nothing is open before that. The name works while the computer is awake, and comes back by itself whenever ur or the app runs there again.</string>
-    <string name="publish_name_no_enclave">An enclave’s ports can’t have public names.</string>
     <string name="publish_name_no_link">There is no link yet, so nobody can open it.</string>
     <string name="publish_name_none">This device can’t give its ports public names. A computer with this app or with ur can.</string>
     <string name="publish_name_old_device">Update URnetwork on this computer to give its ports public names.</string>

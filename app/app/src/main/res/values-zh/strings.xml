@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">你现在的链接会立即失效，对所有正在使用它的人也是如此。</string>
     <string name="publish_name_new_link_title">为 %1$s 创建新链接？</string>
     <string name="publish_name_next">接下来，请在“待审批请求”中批准。在此之前，不会开放任何内容。该名称在电脑处于唤醒状态时有效，每当 ur 或应用在那里重新运行时会自动恢复。</string>
-    <string name="publish_name_no_enclave">飞地的端口不能有公开名称。</string>
     <string name="publish_name_no_link">还没有链接，因此没有人可以打开它。</string>
     <string name="publish_name_none">此设备无法为其端口设置公开名称。装有此应用或 ur 的电脑可以。</string>
     <string name="publish_name_old_device">请更新此电脑上的 URnetwork，以便为其端口设置公开名称。</string>

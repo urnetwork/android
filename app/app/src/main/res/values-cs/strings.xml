@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">Současný odkaz přestane hned fungovat, i všem, kdo ho používají.</string>
     <string name="publish_name_new_link_title">Vytvořit nový odkaz pro %1$s?</string>
     <string name="publish_name_next">Potom to schválíte v části Čekající schválení. Předtím se nic neotevře. Název funguje, dokud je počítač vzhůru, a vrátí se sám, kdykoli na něm ur nebo aplikace znovu běží.</string>
-    <string name="publish_name_no_enclave">Porty enklávy nemohou mít veřejné názvy.</string>
     <string name="publish_name_no_link">Zatím neexistuje žádný odkaz, takže to nikdo nemůže otevřít.</string>
     <string name="publish_name_none">Toto zařízení nemůže dát svým portům veřejné názvy. Počítač s touto aplikací nebo s ur může.</string>
     <string name="publish_name_old_device">Aktualizujte URnetwork na tomto počítači, aby jeho porty mohly mít veřejné názvy.</string>

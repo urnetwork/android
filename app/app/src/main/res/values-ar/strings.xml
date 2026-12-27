@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">يتوقف الرابط الحالي عن العمل فورًا، حتى لدى كل من يستخدمه.</string>
     <string name="publish_name_new_link_title">هل تريد إنشاء رابط جديد لـ %1$s؟</string>
     <string name="publish_name_next">بعد ذلك توافق عليه ضمن «الموافقات المعلقة». لا يُفتح شيء قبل ذلك. يعمل الاسم ما دام الكمبيوتر نشطًا، ويعود تلقائيًا كلما عمل ur أو التطبيق عليه من جديد.</string>
-    <string name="publish_name_no_enclave">لا يمكن أن تكون لمنافذ البيئة المعزولة أسماء عامة.</string>
     <string name="publish_name_no_link">لا يوجد رابط بعد، لذا لا يمكن لأحد فتحه.</string>
     <string name="publish_name_none">لا يمكن لهذا الجهاز منح منافذه أسماء عامة. يمكن ذلك لكمبيوتر عليه هذا التطبيق أو ur.</string>
     <string name="publish_name_old_device">حدّث URnetwork على هذا الكمبيوتر لإعطاء منافذه أسماء عامة.</string>

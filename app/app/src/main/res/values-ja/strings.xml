@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">今のリンクはすぐに使えなくなります。使用中の人も全員使えなくなります。</string>
     <string name="publish_name_new_link_title">%1$s の新しいリンクを作成しますか?</string>
     <string name="publish_name_next">次に「承認待ち」で承認します。それまでは何も公開されません。この名前はコンピューターが起動している間だけ使え、そこで ur またはアプリが再び動くと自動的に元に戻ります。</string>
-    <string name="publish_name_no_enclave">エンクレーブのポートには公開名を付けられません。</string>
     <string name="publish_name_no_link">まだリンクがないため、だれも開けません。</string>
     <string name="publish_name_none">このデバイスでは、ポートに公開名を付けられません。このアプリまたは ur があるコンピューターなら付けられます。</string>
     <string name="publish_name_old_device">このコンピューターのポートに公開名を付けるには、URnetwork を更新してください。</string>

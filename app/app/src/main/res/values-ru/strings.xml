@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">Нынешняя ссылка сразу перестанет работать, в том числе у всех, кто ей пользуется.</string>
     <string name="publish_name_new_link_title">Создать новую ссылку для %1$s?</string>
     <string name="publish_name_next">Теперь одобрите это в разделе «Ожидающие одобрения». До этого ничего не открыто. Имя работает, пока компьютер не спит, и возвращается само каждый раз, когда ur или приложение снова запускаются на нём.</string>
-    <string name="publish_name_no_enclave">У портов анклава не может быть публичных имён.</string>
     <string name="publish_name_no_link">Ссылки ещё нет, поэтому никто не может это открыть.</string>
     <string name="publish_name_none">Это устройство не может давать своим портам публичные имена. Это может компьютер с этим приложением или с ur.</string>
     <string name="publish_name_old_device">Обновите URnetwork на этом компьютере, чтобы давать его портам публичные имена.</string>

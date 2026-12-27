@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">Liên kết hiện tại của bạn sẽ ngừng hoạt động ngay, kể cả với mọi người đang dùng.</string>
     <string name="publish_name_new_link_title">Tạo liên kết mới cho %1$s?</string>
     <string name="publish_name_next">Tiếp theo, hãy phê duyệt trong mục Phê duyệt đang chờ. Trước đó chưa mở gì. Tên hoạt động khi máy tính đang thức và tự trở lại mỗi khi ur hoặc ứng dụng chạy lại trên máy đó.</string>
-    <string name="publish_name_no_enclave">Cổng của vùng bảo mật không thể có tên công khai.</string>
     <string name="publish_name_no_link">Chưa có liên kết nên không ai mở được.</string>
     <string name="publish_name_none">Thiết bị này không thể đặt tên công khai cho cổng của mình. Máy tính có ứng dụng này hoặc có ur thì có thể.</string>
     <string name="publish_name_old_device">Hãy cập nhật URnetwork trên máy tính này để đặt tên công khai cho các cổng của máy.</string>

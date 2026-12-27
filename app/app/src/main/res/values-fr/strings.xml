@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">Le lien actuel cesse aussitôt de fonctionner, aussi pour toutes les personnes qui l’utilisent.</string>
     <string name="publish_name_new_link_title">Créer un nouveau lien pour %1$s ?</string>
     <string name="publish_name_next">Ensuite, vous l’approuvez dans « Approbations en attente ». Rien n’est ouvert avant. Le nom fonctionne tant que l’ordinateur est actif, et revient tout seul chaque fois que ur ou l’application y fonctionne à nouveau.</string>
-    <string name="publish_name_no_enclave">Les ports d’une enclave ne peuvent pas avoir de noms publics.</string>
     <string name="publish_name_no_link">Il n’y a pas encore de lien, personne ne peut donc l’ouvrir.</string>
     <string name="publish_name_none">Cet appareil ne peut pas donner de noms publics à ses ports. Un ordinateur avec cette application ou avec ur le peut.</string>
     <string name="publish_name_old_device">Mettez à jour URnetwork sur cet ordinateur pour donner des noms publics à ses ports.</string>

@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">지금 링크는 사용 중인 모든 사람에게도 바로 작동하지 않게 됩니다.</string>
     <string name="publish_name_new_link_title">%1$s의 새 링크를 만들까요?</string>
     <string name="publish_name_next">다음으로 ‘대기 중인 승인’에서 승인합니다. 그 전에는 아무것도 열리지 않습니다. 이 이름은 컴퓨터가 켜져 있는 동안 작동하며, 그곳에서 ur 또는 앱이 다시 실행될 때마다 자동으로 돌아옵니다.</string>
-    <string name="publish_name_no_enclave">엔클레이브의 포트에는 공개 이름을 지정할 수 없습니다.</string>
     <string name="publish_name_no_link">아직 링크가 없어 아무도 열 수 없습니다.</string>
     <string name="publish_name_none">이 기기는 포트에 공개 이름을 지정할 수 없습니다. 이 앱이나 ur이 있는 컴퓨터에서는 할 수 있습니다.</string>
     <string name="publish_name_old_device">이 컴퓨터의 포트에 공개 이름을 지정하려면 URnetwork를 업데이트하세요.</string>

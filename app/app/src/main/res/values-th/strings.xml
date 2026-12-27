@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">ลิงก์ที่คุณมีอยู่ตอนนี้จะใช้ไม่ได้ทันที รวมถึงสำหรับทุกคนที่กำลังใช้อยู่</string>
     <string name="publish_name_new_link_title">สร้างลิงก์ใหม่สำหรับ %1$s หรือไม่</string>
     <string name="publish_name_next">ขั้นต่อไป ให้คุณอนุมัติในคำขอที่รอการอนุมัติ ก่อนหน้านั้นจะยังไม่มีอะไรเปิด ชื่อใช้ได้ขณะที่คอมพิวเตอร์ตื่นอยู่ และกลับมาเองทุกครั้งที่ ur หรือแอปทำงานที่นั่นอีก</string>
-    <string name="publish_name_no_enclave">พอร์ตของเอนเคลฟมีชื่อสาธารณะไม่ได้</string>
     <string name="publish_name_no_link">ยังไม่มีลิงก์ จึงไม่มีใครเปิดได้</string>
     <string name="publish_name_none">อุปกรณ์นี้ตั้งชื่อสาธารณะให้พอร์ตของตัวเองไม่ได้ แต่คอมพิวเตอร์ที่มีแอปนี้หรือมี ur ทำได้</string>
     <string name="publish_name_old_device">อัปเดต URnetwork บนคอมพิวเตอร์เครื่องนี้เพื่อตั้งชื่อสาธารณะให้พอร์ตของเครื่อง</string>

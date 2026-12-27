@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">Kiungo ulicho nacho sasa kinaacha kufanya kazi mara moja, pia kwa kila anayekitumia.</string>
     <string name="publish_name_new_link_title">Ungependa kutengeneza kiungo kipya cha %1$s?</string>
     <string name="publish_name_next">Kisha uidhinishe chini ya Maombi yanayosubiri idhini. Hakuna kilicho wazi kabla ya hapo. Jina linafanya kazi kompyuta ikiwa macho, na linarudi lenyewe kila ur au programu inapofanya kazi tena huko.</string>
-    <string name="publish_name_no_enclave">Milango ya enclave haiwezi kuwa na majina ya umma.</string>
     <string name="publish_name_no_link">Bado hakuna kiungo, kwa hivyo hakuna anayeweza kuifungua.</string>
     <string name="publish_name_none">Kifaa hiki hakiwezi kuipa milango yake majina ya umma. Kompyuta yenye programu hii au yenye ur inaweza.</string>
     <string name="publish_name_old_device">Sasisha URnetwork kwenye kompyuta hii ili kuipa milango yake majina ya umma.</string>

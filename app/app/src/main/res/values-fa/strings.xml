@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">پیوند کنونی فوراً از کار می‌افتد، برای همهٔ کسانی که از آن استفاده می‌کنند هم.</string>
     <string name="publish_name_new_link_title">پیوند تازه‌ای برای %1$s ساخته شود؟</string>
     <string name="publish_name_next">سپس آن را در «تأییدهای در انتظار» تأیید می‌کنید. پیش از آن چیزی باز نیست. نام تا وقتی رایانه بیدار است کار می‌کند و هر بار که ur یا برنامه دوباره در آنجا اجرا شود، خودش بازمی‌گردد.</string>
-    <string name="publish_name_no_enclave">درگاه‌های محفظه امن نمی‌توانند نام عمومی داشته باشند.</string>
     <string name="publish_name_no_link">هنوز پیوندی نیست، پس کسی نمی‌تواند بازش کند.</string>
     <string name="publish_name_none">این دستگاه نمی‌تواند به درگاه‌هایش نام عمومی بدهد. رایانه‌ای با این برنامه یا با ur می‌تواند.</string>
     <string name="publish_name_old_device">برای دادن نام عمومی به درگاه‌های این رایانه، URnetwork را در آن به‌روزرسانی کنید.</string>

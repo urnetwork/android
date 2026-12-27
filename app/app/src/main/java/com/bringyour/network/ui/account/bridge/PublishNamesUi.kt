@@ -20,6 +20,8 @@ internal data class PublishNamesUi(
     val unavailableId: String = "",
     // as the computer calls itself
     val deviceName: String = "",
+    // an enclave of the person's, whose agents can change what a name reaches
+    val cloudComputer: Boolean = false,
     // the newest first
     val names: List<PublishedNameUi> = emptyList(),
     // null for no sheet
@@ -175,6 +177,7 @@ internal fun publishNamesController(controller: SidecarPublishNameViewController
         read = snapshot.read.toPage(),
         unavailableId = snapshot.unavailableId,
         deviceName = snapshot.deviceName,
+        cloudComputer = snapshot.cloudComputer,
         names = sdkValues(snapshot.names.len(), snapshot.names::get, ::publishedName),
         form = snapshot.form?.let(::publishNameForm),
     )

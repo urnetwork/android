@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">A ligação que tem agora deixa de funcionar de imediato, também para todos os que a estão a usar.</string>
     <string name="publish_name_new_link_title">Criar uma nova ligação para %1$s?</string>
     <string name="publish_name_next">A seguir, aprove-o em Aprovações pendentes. Antes disso, nada está aberto. O nome funciona enquanto o computador estiver ativo e volta sozinho sempre que o ur ou a app voltar a funcionar nesse computador.</string>
-    <string name="publish_name_no_enclave">As portas de um enclave não podem ter nomes públicos.</string>
     <string name="publish_name_no_link">Ainda não há ligação, por isso ninguém o pode abrir.</string>
     <string name="publish_name_none">Este dispositivo não pode dar nomes públicos às suas portas. Um computador com esta app ou com o ur pode.</string>
     <string name="publish_name_old_device">Atualize a URnetwork neste computador para dar nomes públicos às suas portas.</string>

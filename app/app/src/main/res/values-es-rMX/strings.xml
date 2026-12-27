@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">El enlace que tienes ahora deja de funcionar al momento, también para quienes lo están usando.</string>
     <string name="publish_name_new_link_title">¿Crear un enlace nuevo para %1$s?</string>
     <string name="publish_name_next">Después lo apruebas en «Aprobaciones pendientes». Antes no se abre nada. El nombre funciona mientras la computadora está activa y vuelve solo cada vez que ur o la app se ejecuta allí de nuevo.</string>
-    <string name="publish_name_no_enclave">Los puertos de un enclave no pueden tener nombres públicos.</string>
     <string name="publish_name_no_link">Todavía no hay enlace, así que nadie puede abrirlo.</string>
     <string name="publish_name_none">Este dispositivo no puede dar nombres públicos a sus puertos. Una computadora con esta app o con ur sí puede.</string>
     <string name="publish_name_old_device">Actualiza URnetwork en esta computadora para dar nombres públicos a sus puertos.</string>

@@ -519,7 +519,7 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val enclave = stringResource(R.string.bridge_enclave)
     val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
     val names = stringResource(R.string.publish_name_title)
-    val noNames = stringResource(R.string.publish_name_no_enclave)
+    val noNames = stringResource(R.string.publish_name_enclave_stopped)
     val updated = device?.updatedMillis?.takeIf { 0 < it }?.let { stringResource(R.string.widget_updated_ago, pageTime(it)) }
     val share = device?.let { shown -> KitAction(stringResource(R.string.netshare_share_this)) { actions.openNetworkShares(shown.key) } }
     KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack, overflow = listOfNotNull(share)) {
@@ -598,7 +598,7 @@ private fun BridgeFilters(ui: BridgeUi, sections: Map<String, String>, actions: 
     )
 }
 
-// The public names of its ports: an enclave gives none, and of a device that isn't the person's own computer there is no word.
+// The public names of its ports: an enclave has none while it isn't running, and of a device that isn't the person's own computer there is no word.
 private fun KitColumnScope.names(device: BridgeDeviceUi, title: String, none: String, actions: BridgeActions) {
     when (device.publishNameId) {
         Sdk.SidecarBridgePublishNameCan -> group("names") { KitRow(title, end = KitEnd.Go(), onClick = { actions.openNames(device.key) }) }

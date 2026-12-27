@@ -5191,7 +5191,6 @@
     <string name="publish_name_new_link_line">आपका मौजूदा लिंक तुरंत काम करना बंद कर देता है, उन सबके लिए भी जो इसे इस्तेमाल कर रहे हैं।</string>
     <string name="publish_name_new_link_title">%1$s के लिए नया लिंक बनाएँ?</string>
     <string name="publish_name_next">इसके बाद आप इसे “लंबित स्वीकृतियाँ” में मंज़ूरी देते हैं। उससे पहले कुछ नहीं खुलता। नाम तब तक काम करता है जब तक कंप्यूटर चालू है, और वहाँ ur या ऐप के फिर से चलने पर हर बार अपने आप लौट आता है।</string>
-    <string name="publish_name_no_enclave">एन्क्लेव के पोर्ट के सार्वजनिक नाम नहीं हो सकते।</string>
     <string name="publish_name_no_link">अभी कोई लिंक नहीं है, इसलिए इसे कोई नहीं खोल सकता।</string>
     <string name="publish_name_none">यह डिवाइस अपने पोर्ट को सार्वजनिक नाम नहीं दे सकता। इस ऐप या ur वाला कंप्यूटर दे सकता है।</string>
     <string name="publish_name_old_device">इस कंप्यूटर के पोर्ट को सार्वजनिक नाम देने के लिए इस पर URnetwork अपडेट करें।</string>

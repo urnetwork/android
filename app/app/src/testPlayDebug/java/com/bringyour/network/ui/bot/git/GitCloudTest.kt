@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.isToggleable
@@ -84,10 +85,13 @@ class GitCloudTest {
     fun whereNothingCanBeChangedItOnlySaysSo() {
         ui = ui.copy(canChange = false, repositories = listOf(repository.copy(cloudComputers = true)))
         show()
-        compose.onNodeWithText(words(R.string.approvals_lasting_cloud)).assertExists()
-        compose.onNode(isToggleable()).assertDoesNotExist()
+        compose.onNodeWithText(words(R.string.git_repository_cloud)).assertExists()
+        // what it is about is said here too
+        compose.onNodeWithText(words(R.string.git_repository_cloud_note)).assertExists()
+        compose.onNode(isToggleable()).assertIsOn().assertIsNotEnabled().performClick()
+        assertEquals(emptyList<String>(), asked)
         compose.runOnIdle { ui = ui.copy(repositories = listOf(repository)) }
-        compose.onNodeWithText(words(R.string.approvals_lasting_cloud)).assertDoesNotExist()
+        compose.onNode(isToggleable()).assertIsOff().assertIsNotEnabled()
     }
 
     @Test
