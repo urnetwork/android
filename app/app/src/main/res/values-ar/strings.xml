@@ -882,9 +882,9 @@
     <string name="help_provide_body">التوفير يشارك جزءًا من اتصالك بالإنترنت مع أعضاء URnetwork الآخرين: يمكن أن تخرج حركة مرورهم عبر اتصالك. يمكن للموفّرين كسب مكافآت مقابل البيانات التي يشاركونها. يحدد وضع التوفير متى يوفّر هذا الجهاز، ويمكنك التوقف في أي وقت.</string>
     <string name="help_provide_title">ما هو التوفير؟</string>
     <string name="hosted_proxies">الوكلاء المستضافون</string>
-    <string name="hosted_proxies_grace">ينتقل الوكلاء المستضافون إلى Pro. يعمل وكيلك حتى %1$s.</string>
-    <string name="hosted_proxies_pro_required">الوكلاء المستضافون جزء من Pro.</string>
-    <string name="hosted_proxies_pro_required_message">الوكلاء المستضافون جزء من Pro. قم بالترقية لاستخدامها من جديد.</string>
+    <string name="hosted_proxies_grace">يعمل وكلاؤك المستضافون حتى %1$s. احتفظ بهم مع UR Pro.</string>
+    <string name="hosted_proxies_pro_required">احصل على الوكلاء المستضافين مع UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">استخدم الوكلاء المستضافين من جديد مع UR Pro: HTTPS وSOCKS وWireGuard وOpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">يحظر الوكلاء المستضافون منفذ SMTP رقم 25، وهو المنفذ الذي تستخدمه خوادم البريد لتسليم الرسائل فيما بينها. في %1$s، أوقف هذا الحظر اتصالًا من وكيل مستضاف على هذه الشبكة. هذا تحذير، ولم يتم تعليق شبكتك. يتحقق الحظر من رقم المنفذ فقط، ولا نحتفظ إلا بوقت هذا التحذير. لإرسال البريد الإلكتروني عبر وكيل مستضاف، استخدم منفذ الإرسال لدى مزوّد بريدك الإلكتروني (587 أو 465) أو خدمة بريد إلكتروني. يُرجى إجراء هذا التغيير قبل %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">إذا أوقف الحظر اتصالًا من وكيل مستضاف على هذه الشبكة مرة أخرى بين %1$s و%2$s، فسيتم تعليق الشبكة. وابتداءً من %2$s، تحصل المرة التالية على تحذير جديد بدلًا من ذلك.</string>
     <string name="hosted_proxy_smtp_warning_title">المنفذ 25 محظور على الوكلاء المستضافين</string>

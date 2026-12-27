@@ -882,9 +882,9 @@
     <string name="help_provide_body">La fourniture partage une partie de votre connexion internet avec d’autres membres d’URnetwork : leur trafic peut sortir par votre connexion. Les fournisseurs peuvent gagner des récompenses pour les données qu’ils partagent. Le mode de fourniture définit quand cet appareil fournit, et vous pouvez arrêter à tout moment.</string>
     <string name="help_provide_title">Qu’est-ce que la fourniture ?</string>
     <string name="hosted_proxies">Proxys hébergés</string>
-    <string name="hosted_proxies_grace">Les proxys hébergés passent dans Pro. Le vôtre fonctionne jusqu’au %1$s.</string>
-    <string name="hosted_proxies_pro_required">Les proxys hébergés font partie de Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Les proxys hébergés font partie de Pro. Passez à Pro pour les utiliser à nouveau.</string>
+    <string name="hosted_proxies_grace">Vos proxys hébergés fonctionnent jusqu’au %1$s. Gardez-les avec UR Pro.</string>
+    <string name="hosted_proxies_pro_required">Obtenez des proxys hébergés avec UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">Utilisez à nouveau des proxys hébergés avec UR Pro : HTTPS, SOCKS, WireGuard et OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Les proxys hébergés bloquent le port SMTP 25, celui que les serveurs de messagerie utilisent pour se transmettre le courrier entre eux. Le %1$s, un proxy hébergé sur ce réseau s’est heurté à ce blocage. Il s’agit d’un avertissement, et votre réseau n’est pas suspendu. Le blocage ne vérifie que le numéro de port, et nous ne conservons que l’heure de cet avertissement. Pour envoyer des e-mails via un proxy hébergé, utilisez le port de soumission de votre fournisseur de messagerie (587 ou 465) ou un service d’e-mail. Merci de faire ce changement avant le %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Si un proxy hébergé sur ce réseau se heurte de nouveau au blocage entre le %1$s et le %2$s, le réseau sera suspendu. À partir du %2$s, la fois suivante donnera plutôt lieu à un nouvel avertissement.</string>
     <string name="hosted_proxy_smtp_warning_title">Le port 25 est bloqué sur les proxys hébergés</string>

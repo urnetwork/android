@@ -882,9 +882,9 @@
     <string name="help_provide_body">Cung cấp là chia sẻ một phần internet của bạn với các thành viên URnetwork khác: lưu lượng của họ có thể đi ra qua kết nối của bạn. Nhà cung cấp có thể nhận phần thưởng cho dữ liệu họ chia sẻ. Chế độ cung cấp quyết định khi nào thiết bị này cung cấp, và bạn có thể dừng bất cứ lúc nào.</string>
     <string name="help_provide_title">Cung cấp là gì?</string>
     <string name="hosted_proxies">Proxy được lưu trữ</string>
-    <string name="hosted_proxies_grace">Proxy được lưu trữ sẽ chuyển sang gói Pro. Proxy của bạn hoạt động đến %1$s.</string>
-    <string name="hosted_proxies_pro_required">Proxy được lưu trữ thuộc gói Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Proxy được lưu trữ thuộc gói Pro. Hãy nâng cấp để dùng lại.</string>
+    <string name="hosted_proxies_grace">Proxy được lưu trữ của bạn hoạt động đến %1$s. Tiếp tục dùng với UR Pro.</string>
+    <string name="hosted_proxies_pro_required">Nhận proxy được lưu trữ với UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">Dùng lại proxy được lưu trữ với UR Pro: HTTPS, SOCKS, WireGuard và OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Proxy được lưu trữ chặn cổng SMTP 25, cổng mà các máy chủ thư dùng để chuyển thư cho nhau. Vào %1$s, một proxy được lưu trữ trong mạng này đã gặp phải lệnh chặn này. Đây là cảnh báo: mạng của bạn không bị tạm ngưng. Lệnh chặn chỉ kiểm tra số cổng, và chúng tôi chỉ lưu thời điểm của cảnh báo này. Để gửi email qua proxy được lưu trữ, hãy dùng cổng gửi thư của nhà cung cấp email của bạn (587 hoặc 465) hoặc một dịch vụ email. Hãy thực hiện thay đổi đó trước %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Nếu một proxy được lưu trữ trong mạng này lại gặp phải lệnh chặn trong khoảng từ %1$s đến %2$s, mạng sẽ bị tạm ngưng. Từ %2$s, lần tiếp theo sẽ nhận cảnh báo mới thay vào đó.</string>
     <string name="hosted_proxy_smtp_warning_title">Cổng 25 bị chặn trên proxy được lưu trữ</string>

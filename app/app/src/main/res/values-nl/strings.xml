@@ -882,9 +882,9 @@
     <string name="help_provide_body">Bij leveren deel je een deel van je internet met andere URnetwork-leden: hun verkeer kan via jouw verbinding naar buiten gaan. Leveranciers kunnen beloningen verdienen voor de data die ze delen. De leveringsmodus bepaalt wanneer dit apparaat levert, en je kunt op elk moment stoppen.</string>
     <string name="help_provide_title">Wat is leveren?</string>
     <string name="hosted_proxies">Gehoste proxy\'s</string>
-    <string name="hosted_proxies_grace">Gehoste proxy\'s gaan bij Pro horen. Die van jou werkt tot %1$s.</string>
-    <string name="hosted_proxies_pro_required">Gehoste proxy\'s horen bij Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Gehoste proxy\'s horen bij Pro. Upgrade om ze weer te gebruiken.</string>
+    <string name="hosted_proxies_grace">Je gehoste proxy\'s werken tot %1$s. Met UR Pro blijf je ze gebruiken.</string>
+    <string name="hosted_proxies_pro_required">Met UR Pro krijg je gehoste proxy\'s.</string>
+    <string name="hosted_proxies_pro_required_message">Gebruik gehoste proxy\'s weer met UR Pro: HTTPS, SOCKS, WireGuard en OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Gehoste proxy\'s blokkeren SMTP-poort 25, de poort die mailservers gebruiken om elkaar mail te bezorgen. Op %1$s liep een gehoste proxy in dit netwerk tegen deze blokkade aan. Dit is een waarschuwing: je netwerk is niet opgeschort. De blokkade kijkt alleen naar het poortnummer, en we bewaren alleen het tijdstip van deze waarschuwing. Wil je e-mail versturen via een gehoste proxy, gebruik dan de verzendpoort van je e-mailprovider (587 of 465) of een e-maildienst. Breng die wijziging aan vóór %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Als een gehoste proxy in dit netwerk tussen %1$s en %2$s opnieuw tegen de blokkade aanloopt, wordt het netwerk opgeschort. Vanaf %2$s volgt in plaats daarvan een nieuwe waarschuwing.</string>
     <string name="hosted_proxy_smtp_warning_title">Poort 25 is geblokkeerd op gehoste proxy\'s</string>

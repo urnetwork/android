@@ -882,9 +882,9 @@
     <string name="help_provide_body">La provisión comparte parte de tu internet con otros miembros de URnetwork: su tráfico puede salir a través de tu conexión. Los proveedores pueden ganar recompensas por los datos que comparten. El modo de provisión define cuándo provee este dispositivo, y puedes dejar de hacerlo en cualquier momento.</string>
     <string name="help_provide_title">¿Qué es la provisión?</string>
     <string name="hosted_proxies">Proxies alojados</string>
-    <string name="hosted_proxies_grace">Los proxies alojados pasan a Pro. El tuyo funciona hasta el %1$s.</string>
-    <string name="hosted_proxies_pro_required">Los proxies alojados son parte de Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Los proxies alojados son parte de Pro. Mejora a Pro para volver a usarlos.</string>
+    <string name="hosted_proxies_grace">Tus proxies alojados funcionan hasta el %1$s. Consérvalos con UR Pro.</string>
+    <string name="hosted_proxies_pro_required">Obtén proxies alojados con UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">Vuelve a usar proxies alojados con UR Pro: HTTPS, SOCKS, WireGuard y OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Los proxies alojados bloquean el puerto SMTP 25, el que usan los servidores de correo para entregarse mensajes entre sí. El %1$s, un proxy alojado de esta red se topó con este bloqueo. Es un aviso: tu red no está suspendida. El bloqueo solo comprueba el número de puerto, y solo guardamos la hora de este aviso. Para enviar correo a través de un proxy alojado, usa el puerto de envío de tu proveedor de correo (587 o 465) o un servicio de correo. Haz ese cambio antes del %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Si un proxy alojado de esta red vuelve a toparse con el bloqueo entre el %1$s y el %2$s, la red será suspendida. A partir del %2$s, la próxima vez recibirá un nuevo aviso en su lugar.</string>
     <string name="hosted_proxy_smtp_warning_title">El puerto 25 está bloqueado en los proxies alojados</string>
