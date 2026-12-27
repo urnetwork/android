@@ -644,6 +644,7 @@
     <string name="approval_note_does_admit_browser">This is a browser. While ur.io is open in it, the code that the site sends can act for the person who uses it, and can let in other devices that keep their access.</string>
     <string name="approval_note_does_admit_device">The new device gets access to your network. Approve only if it shows the same safety number.</string>
     <string name="approval_note_does_assistant_change">It can also change files, sessions and settings there without asking. What reaches other people still asks you.</string>
+    <string name="approval_note_does_assistant_code">Approve only if your browser shows this code now. Somebody else who has the address can ask too.</string>
     <string name="approval_note_does_assistant_read">This assistant can read these parts of your network from now on, and its company gets what it reads.</string>
     <string name="approval_note_does_attached_task">The whole task goes to a session on that device. It runs on your plan, with that device’s permissions.</string>
     <string name="approval_note_does_call_service">This goes to a service you connected, as your account.</string>
