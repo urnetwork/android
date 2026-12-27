@@ -146,6 +146,9 @@ internal interface BotRunActions {
     // a session that was cut off goes on: [words] are sent as the person's message, and what the composer holds stays
     fun goOn(words: String) = Unit
     fun dismissNotice() = Unit
+    // one job of the run, and a message that the agent hasn't read
+    fun stopJob(jobId: String) = Unit
+    fun takeBack(messageId: String) = Unit
     // an Sdk.SidecarBotCommand* value
     fun command(id: String) = Unit
     fun chooseLocalModel(name: String) = Unit
@@ -535,12 +538,6 @@ internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
     }
 }
 
-/** What the person sent that the agent has not taken yet. */
-@Composable
-internal fun BotWaitingToGo(thread: BotThreadUi) = (thread.steering + thread.followUp).forEach { text ->
-    Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-}
-
 /** What went wrong, what waits to be taken, the commands that what is typed can become, and the composer. */
 @Composable
 private fun BotRunFoot(
@@ -564,7 +561,8 @@ private fun BotRunFoot(
         KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
     }
     ui?.model?.let { BotRunHold(it, actions) }
-    if (thread != null) BotWaitingToGo(thread)
+    if (thread != null) BotQueuedMessages(thread.queued, ui?.acts ?: BotRunActs(), actions::takeBack)
+    ui?.acts?.let { BotActFailed(it) }
     ui?.commands?.forEach { command ->
         KitRow(title = "/$command", supporting = commandWords(command), onClick = { actions.command(command) })
     }

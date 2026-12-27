@@ -92,6 +92,8 @@ internal interface BotThreadLinks {
     fun plan() = Unit
     // to the card of a call of this thread, null where that isn't there any more
     fun call(callId: String): (() -> Unit)? = null
+    // to stop one job of this thread, null where none can be
+    fun job(jobId: String): BotJobStop? = null
     // the model's sheet, for another try with a stronger one
     fun model() = Unit
     // the calendars' page, null where this device can't open it
@@ -266,6 +268,7 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
                 RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.command)
             }
         }
+        BotJobStopRow(tool, links)
         tool.notAdded?.let { NotAdded(it, links.calendars) }
         // a search shows what it found only with who saw it: its provider and tier, or from an older core the words the person accepted
         if (tool.search != null && (tool.search.providerName.isNotEmpty() || disclosure != null)) SearchResults(tool.search, disclosure, links)

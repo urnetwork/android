@@ -60,6 +60,8 @@ internal data class BotRunUi(
     val compact: BotRunCompact? = null,
     val open: BotRunOpen? = null,
     val firstPass: BotRunFirstPass? = null,
+    // what became of a job that was stopped and of a message that was taken back
+    val acts: BotRunActs = BotRunActs(),
 )
 
 @Immutable
@@ -190,6 +192,7 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
         compact = snapshot.compact?.let { BotRunCompact(it.state, it.contextTokens, it.contextWindow, it.focus, it.failed, it.offline, it.failedId) },
         open = snapshot.open?.let { BotRunOpen(it.id, it.text) },
         firstPass = snapshot.firstPass?.let { BotRunFirstPass(it.agentId, it.runId) },
+        acts = botRunActs(snapshot.acts),
     )
 }
 

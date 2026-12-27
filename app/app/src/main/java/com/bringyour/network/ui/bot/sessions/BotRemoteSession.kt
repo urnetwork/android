@@ -43,6 +43,8 @@ internal interface BotRemoteSessionActions {
     // [how] is an Sdk.SidecarThreadSay* value
     fun say(how: String, text: String) = Unit
     fun stop() = Unit
+    fun stopJob(jobId: String) = Unit
+    fun takeBack(messageId: String) = Unit
     fun choose(requestId: String, option: String) = Unit
     fun confirm(requestId: String, confirmed: Boolean) = Unit
     fun dismiss(requestId: String) = Unit
@@ -75,6 +77,8 @@ class BotRemoteSessionViewModel @Inject constructor(host: SidecarHost, access: S
         override fun goToNewest() = controller?.goToNewest() ?: Unit
         override fun say(how: String, text: String) = controller?.say(how, text) ?: Unit
         override fun stop() = controller?.stopTurn() ?: Unit
+        override fun stopJob(jobId: String) = controller?.stopJob(jobId) ?: Unit
+        override fun takeBack(messageId: String) = controller?.takeBack(messageId) ?: Unit
         override fun choose(requestId: String, option: String) = answer(requestId, "value", option)
         override fun confirm(requestId: String, confirmed: Boolean) = answer(requestId, "confirmed", confirmed)
         override fun dismiss(requestId: String) = answer(requestId, "cancelled", true)

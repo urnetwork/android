@@ -155,6 +155,8 @@ internal class BotRunCalls(private val pages: BotRunPages) : BotRunActions, BotR
     override fun stopTurn() = run?.stopTurn() ?: Unit
     override fun goOn(words: String) = run?.goOn(words) ?: Unit
     override fun dismissNotice() = run?.dismissNotice() ?: Unit
+    override fun stopJob(jobId: String) = run?.stopJob(jobId) ?: Unit
+    override fun takeBack(messageId: String) = run?.takeBack(messageId) ?: Unit
     override fun command(id: String) = run?.runCommand(id) ?: Unit
     override fun chooseLocalModel(name: String) = run?.chooseLocalModel(name) ?: Unit
     override fun loadOlder() = thread?.loadOlder() ?: Unit

@@ -91,7 +91,7 @@ internal fun BotRunHere(
             draft = it
             calls.setDraft(it.text)
         },
-        routes = routes.withDetails { details = true }, actions = calls, links = links, disclosures = disclosures, indicator = botLeftOpenIndicator(pages.leftOpen.shown()), work = work,
+        routes = routes.withDetails { details = true }, actions = calls, links = rememberJobLinks(links, ui?.acts ?: BotRunActs(), calls::stopJob), disclosures = disclosures, indicator = botLeftOpenIndicator(pages.leftOpen.shown()), work = work,
         deadline = when {
             hasCard && deadline != null -> ({ folded -> BotRunDeadlineCard(deadline, calls, onOpen = { details = true }, folded) })
             thread?.running == true && card?.intent != null -> ({ folded -> BotRunIntentRow(card.intent, onOpen = { details = true }, folded) })
