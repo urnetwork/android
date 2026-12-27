@@ -153,7 +153,7 @@ private fun SidecarCalendarOfferEvent.toUi() = CalendarOfferEventUi(
     ),
     stateId = stateId,
     people = sdkValues(people.len(), people::get) { it },
-    zone = zone,
+    zone = timeZone,
     repeatRule = repeatRule,
     fitsSheet = fitsSheet,
     reminds = remindMinutes.len() != 0L,
