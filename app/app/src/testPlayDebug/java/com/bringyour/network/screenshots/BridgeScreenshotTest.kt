@@ -31,6 +31,7 @@ import com.bringyour.network.ui.account.bridge.BridgeLocalUi
 import com.bringyour.network.ui.account.bridge.BridgeNewEnclaveUi
 import com.bringyour.network.ui.account.bridge.BridgePortUi
 import com.bringyour.network.ui.account.bridge.BridgeRouteUi
+import com.bringyour.network.ui.account.bridge.BridgeSessions
 import com.bringyour.network.ui.account.bridge.BridgeRuleUi
 import com.bringyour.network.ui.account.bridge.BridgeSaveContent
 import com.bringyour.network.ui.account.bridge.BridgeSavePart
@@ -80,8 +81,9 @@ class BridgeScreenshotTest : ScreenshotTest() {
             enclaves().copy(
                 device = enclaves().devices.rows.last(),
                 harnesses = listOf(
-                    BridgeHarnessUi("own", statusId = "working", agentCount = 3, tierId = Sdk.SidecarModelTierEnterprise, openId = Sdk.SidecarBridgeOpenAgents),
+                    BridgeHarnessUi("own", statusId = "working", sessionCount = 3, tierId = Sdk.SidecarModelTierEnterprise, openId = Sdk.SidecarBridgeOpenAgents),
                     BridgeHarnessUi("codex", "Codex", "Review release notes", Sdk.SidecarBridgeHarnessWaiting, tierId = Sdk.SidecarModelTierNotPrivate, openId = Sdk.SidecarBridgeOpenAttached),
+                    twoSessions,
                 ),
                 enclave = BridgeEnclaveUi(
                     "e1", stateId = Sdk.SidecarBridgeEnclaveRunning, machine = "4 vCPU, 8 GB", sellerName = "Example Cloud", tierId = Sdk.SidecarModelTierLight,
@@ -93,6 +95,19 @@ class BridgeScreenshotTest : ScreenshotTest() {
             onBack = {},
         )
     }
+
+    private val twoSessions = BridgeHarnessUi(
+        "claude", "Claude Code", statusId = "working", sessionCount = 2, openId = Sdk.SidecarBridgeOpenSessions,
+        sessions = listOf(
+            BridgeHarnessUi("claude:1", "Claude Code", "website", "working", openId = Sdk.SidecarBridgeOpenAttached),
+            BridgeHarnessUi("claude:2", "Claude Code", "release-notes", Sdk.SidecarBridgeHarnessWaiting, openId = Sdk.SidecarBridgeOpenAttached),
+        ),
+    )
+
+    // a connected harness with more than one session has them over the page
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactSessions() = capture("bridge-harness-sessions-compact", Route.Bridge) { BridgeSessions("claude", listOf(twoSessions), onOpen = {}, onClose = {}) }
 
     // the disclosure waits: it is asked for over the devices, never in their place
     @Test

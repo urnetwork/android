@@ -174,7 +174,7 @@ internal fun BotAgentFrame(
                     if (0 < ui.childCount) PartRow(stringResource(R.string.bot_agents_started_by, name), ui.childCount, "") { onPart(BotAgentPart.Children) }
                     if (ui.runsShown.body == KitBody.Failed) {
                         val retry = KitAction(stringResource(R.string.retry), onClick = actions::retry)
-                        KitRow(title = stringResource(R.string.bot_runs), supporting = stringResource(R.string.something_went_wrong), end = KitEnd.Act(retry))
+                        KitRow(title = stringResource(R.string.bot_sessions_title), supporting = stringResource(R.string.something_went_wrong), end = KitEnd.Act(retry))
                     } else {
                         val none = when (ui.runsShown.body) {
                             KitBody.Skeleton -> stringResource(R.string.loading)
@@ -182,7 +182,7 @@ internal fun BotAgentFrame(
                             // no harness runs on this device, so there is nothing its runs could be read through
                             else -> unavailable
                         }
-                        PartRow(stringResource(R.string.bot_runs), ui.runCount, none) { onPart(BotAgentPart.Runs) }
+                        PartRow(stringResource(R.string.bot_sessions_title), ui.runCount, none) { onPart(BotAgentPart.Runs) }
                     }
                     if (!facts.retired) {
                         onReviewer?.let { KitRow(title = stringResource(R.string.delivery_review_title), end = KitEnd.Go(), onClick = it) }
@@ -251,7 +251,7 @@ private fun partTitle(part: BotAgentPart, name: String, ui: BotAgentUi): String 
     BotAgentPart.Summaries -> stringResource(R.string.bot_agent_summary)
     BotAgentPart.Threads -> counted(stringResource(R.string.bot_agent_threads), ui.threadCount, ui.threads.size)
     BotAgentPart.Children -> counted(stringResource(R.string.bot_agents_started_by, name), ui.childCount, ui.children.size)
-    BotAgentPart.Runs -> counted(stringResource(R.string.bot_runs), ui.runCount, ui.runs.size)
+    BotAgentPart.Runs -> counted(stringResource(R.string.bot_sessions_title), ui.runCount, ui.runs.size)
 }
 
 @Composable

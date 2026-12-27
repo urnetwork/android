@@ -473,6 +473,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val words = bridgeWords(ui, host)
     val device = ui?.device
     val sections = bridgeSections()
+    // the connected harness whose sessions are over the page
+    var opened by rememberSaveable(device?.key) { mutableStateOf("") }
     val none = stringResource(if (ui?.filterId.orEmpty().isEmpty() && ui?.query.orEmpty().isEmpty()) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
     val truncated = stringResource(R.string.bridge_list_truncated)
     val harnesses = stringResource(R.string.bot_harnesses_title)
@@ -499,7 +501,7 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     if (device != null) group("device") { KitFacts(device.details()) }
                     if (updated != null) note(updated, key = "updated")
                     ui.enclave?.let { shown -> enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }, actions::openSupport) }
-                    harnesses(harnesses, ui.harnesses, actions::openHarness)
+                    harnesses(harnesses, ui.harnesses) { row -> if (row.openId == Sdk.SidecarBridgeOpenSessions) opened = row.key else actions.openHarness(row) }
                     ui.local?.let { local(it, actions) }
                     device?.let { names(it, names, noNames, actions) }
                     if (device?.truncated == true) note(truncated, key = "truncated")
@@ -523,6 +525,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
             )
         }
     }
+    // while the page is read there is nothing yet that a harness could be missing from
+    if (ui != null && read.shown.body == KitBody.Content) BridgeSessions(opened, ui.harnesses, actions::openHarness) { opened = "" }
 }
 
 @Composable

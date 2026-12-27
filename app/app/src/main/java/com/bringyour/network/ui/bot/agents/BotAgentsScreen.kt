@@ -210,7 +210,7 @@ internal fun BotAgentsFrame(
         }
     }
     KitScreen(
-        title = stringResource(R.string.bot_agents_title),
+        title = stringResource(R.string.bot_feed_title),
         onBack = onBack,
         foot = if (content == null || !takesMessage(shown.body) && draft.text.isEmpty()) null else {
             { BotAgentsComposer(content.composer, takesMessage(shown.body), draft, onDraft, actions) }

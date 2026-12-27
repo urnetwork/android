@@ -194,9 +194,7 @@ private const val SMALL_COUNT = 12
 private fun BotHarnessHereRow(here: BotHarnessHere?) {
     KitRow(
         title = stringResource(R.string.bot_run_this_device),
-        supporting = here?.takeIf { it.status != "not_open" }?.let {
-            pluralStringResource(R.plurals.bot_harnesses_agents, it.agentCount, it.agentCount)
-        },
+        supporting = here?.takeIf { it.status != "not_open" }?.let { harnessSessions(it.sessionCount, it.status) },
         end = when (here?.status) {
             null -> KitEnd.None
             "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
@@ -207,7 +205,7 @@ private fun BotHarnessHereRow(here: BotHarnessHere?) {
     )
 }
 
-/** One harness: its name, how many agents are there and how it stands. A tap opens the agents. */
+/** One harness: its name, how many sessions are there and how it stands. A tap opens the sessions. */
 @Composable
 private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
     val count = row.agents.size
@@ -217,8 +215,7 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
         supporting = when {
             row.deniedBy.isNotEmpty() -> harnessDeniedWords(row.deniedBy)
             row.tierOff -> stringResource(R.string.model_tiers_enclave_off)
-            count == 0 -> null
-            else -> pluralStringResource(R.plurals.bot_harnesses_agents, count, count)
+            else -> harnessSessions(count, row.status)
         },
         end = when (row.status) {
             "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
@@ -233,6 +230,14 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
             Icon(if (row.enclave) Icons.Outlined.Memory else Icons.Outlined.Computer, contentDescription = null, tint = TextMuted)
         },
     )
+}
+
+/** How many sessions are in a harness. That there are none is said only of one that answers, for any other it isn't known. */
+@Composable
+internal fun harnessSessions(count: Int, statusId: String): String? = when {
+    0 < count -> pluralStringResource(R.plurals.bot_harnesses_sessions, count, count)
+    statusId == "ready" || statusId == "working" -> stringResource(R.string.bot_harnesses_no_sessions)
+    else -> null
 }
 
 /**
@@ -256,7 +261,10 @@ internal fun ColumnScope.BotHarnessAgents(row: BotHarnessItem, onOpen: (BotHarne
         row.agents.forEach { agent ->
             KitRow(
                 title = agent.name.ifEmpty { agent.id },
-                supporting = kitFacts(agent.model),
+                supporting = kitFacts(
+                    agent.model,
+                    if (agent.agentCount < 2) null else pluralStringResource(R.plurals.bot_harnesses_agents, agent.agentCount, agent.agentCount),
+                ),
                 end = when (agent.status) {
                     "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_agent_status_working))
                     "waiting" -> KitEnd.Status(KitDot.Waiting, stringResource(R.string.bot_agent_status_waiting))

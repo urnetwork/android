@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.harnesses.harnessSessions
 import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -22,18 +24,21 @@ import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPillLine
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarBridgeEnclave
 import com.bringyour.sdk.SidecarBridgeHarness
@@ -54,11 +59,11 @@ internal data class BridgeHarnessUi(
     override val key: String,
     // "" for the device's own harness
     val name: String = "",
-    // its session's name or its project
+    // its session's name or its project, "" where it has more than one session
     val text: String = "",
     // an Sdk.SidecarHarness*, or Sdk.SidecarBridgeHarnessWaiting
     val statusId: String = "",
-    val agentCount: Int = 0,
+    val sessionCount: Int = 0,
     val tierId: String = "",
     // what a tap opens: an Sdk.SidecarBridgeOpen*, "" for nothing
     val openId: String = "",
@@ -66,6 +71,8 @@ internal data class BridgeHarnessUi(
     val agentId: String = "",
     val runId: String = "",
     val attachedRunId: String = "",
+    // those of a connected harness that has more than one, each as a row of its own
+    val sessions: List<BridgeHarnessUi> = emptyList(),
 ) : KitRowValue
 
 /** The enclave that the open device is. */
@@ -118,8 +125,9 @@ internal data class BridgeNewEnclaveUi(
     val madeKey: String = "",
 )
 
-internal fun bridgeHarness(row: SidecarBridgeHarness) = BridgeHarnessUi(
+internal fun bridgeHarness(row: SidecarBridgeHarness): BridgeHarnessUi = BridgeHarnessUi(
     row.key, row.name, row.text, row.statusId, row.agentCount.toInt(), row.tierId, row.openId, row.harnessKey, row.agentId, row.runId, row.attachedRunId,
+    row.sessions?.let { rows -> sdkValues(rows.len(), rows::get, ::bridgeHarness) }.orEmpty(),
 )
 
 internal fun bridgeEnclave(enclave: SidecarBridgeEnclave) = BridgeEnclaveUi(
@@ -253,22 +261,50 @@ internal fun BridgeDeleteEnclave(enclave: BridgeEnclaveUi?, onConfirm: () -> Uni
 internal fun KitColumnScope.harnesses(title: String, rows: List<BridgeHarnessUi>, onOpen: (BridgeHarnessUi) -> Unit) {
     if (rows.isEmpty()) return
     title(title, key = "harnesses-title")
-    rows(rows, key = { "harness:" + it.key }) { row ->
-        val state = harnessState(row.statusId)
-        KitRow(
-            title = if (row.name.isEmpty()) stringResource(R.string.bridge_harness) else pageName(row.name),
-            pill = tierPill(row.tierId),
-            supporting = kitFacts(
-                row.text.ifEmpty { null }?.let { pageName(it) },
-                if (row.name.isEmpty() && 0 < row.agentCount) pluralStringResource(R.plurals.bot_harnesses_agents, row.agentCount, row.agentCount) else null,
-            ),
-            end = when {
-                state == null -> if (row.openId.isEmpty()) KitEnd.None else KitEnd.Go()
-                row.openId.isEmpty() -> KitEnd.Status(state.second, stringResource(state.first))
-                else -> KitEnd.Go(stringResource(state.first), state.second)
-            },
-            onClick = if (row.openId.isEmpty()) null else ({ onOpen(row) }),
-        )
+    rows(rows, key = { "harness:" + it.key }) { HarnessRow(it, if (it.name.isEmpty()) stringResource(R.string.bridge_harness) else pageName(it.name), it.text, onOpen) }
+}
+
+@Composable
+private fun HarnessRow(row: BridgeHarnessUi, title: String, text: String, onOpen: (BridgeHarnessUi) -> Unit) {
+    val state = harnessState(row.statusId)
+    KitRow(
+        title = title,
+        pill = tierPill(row.tierId),
+        supporting = kitFacts(
+            text.ifEmpty { null }?.let { pageName(it) },
+            // one session of a connected harness is named by its text
+            if (row.name.isEmpty() || 1 < row.sessionCount) harnessSessions(row.sessionCount, row.statusId) else null,
+        ),
+        end = when {
+            state == null -> if (row.openId.isEmpty()) KitEnd.None else KitEnd.Go()
+            row.openId.isEmpty() -> KitEnd.Status(state.second, stringResource(state.first))
+            else -> KitEnd.Go(stringResource(state.first), state.second)
+        },
+        onClick = if (row.openId.isEmpty()) null else ({ onOpen(row) }),
+    )
+}
+
+/**
+ * The sessions of the connected harness that the person opened, by its [key] in the [rows] that are there now. It
+ * closes with the harness, and once one session or none is left.
+ */
+@Composable
+internal fun BridgeSessions(key: String, rows: List<BridgeHarnessUi>, onOpen: (BridgeHarnessUi) -> Unit, onClose: () -> Unit) {
+    if (key.isEmpty()) return
+    val harness = rows.firstOrNull { it.key == key }?.takeIf { 1 < it.sessions.size }
+    // a harness that comes back later doesn't open it again
+    LaunchedEffect(harness == null) { if (harness == null) onClose() }
+    if (harness == null) return
+    val name = pageName(harness.name)
+    KitSheet(title = name, onDismiss = onClose) {
+        KitGroup {
+            harness.sessions.forEach { session ->
+                HarnessRow(session, if (session.text.isEmpty()) name else pageName(session.text), "") {
+                    onClose()
+                    onOpen(it)
+                }
+            }
+        }
     }
 }
 

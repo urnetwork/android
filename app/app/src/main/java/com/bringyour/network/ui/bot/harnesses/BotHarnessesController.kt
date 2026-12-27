@@ -37,9 +37,9 @@ internal data class BotHarnessesUi(
     val devicesDeniedBy: String = "",
 )
 
-/** This device's harness: a SidecarHarness* status, and its agents. */
+/** This device's harness: a SidecarHarness* status, and how many sessions are open in it. */
 @Immutable
-internal data class BotHarnessHere(val status: String, val agentCount: Int)
+internal data class BotHarnessHere(val status: String, val sessionCount: Int)
 
 /** One of the member's other devices, or an enclave this device admitted. Its name is a person's text. */
 @Immutable
@@ -51,6 +51,7 @@ internal data class BotHarnessItem(
     val status: String,
     // why this one is denied, where a setting of the network is the reason
     val deniedBy: String = "",
+    // its sessions, each by the agent that leads it
     val agents: List<BotHarnessAgent> = emptyList(),
     // a Sdk.SidecarModelTier* value
     val tierId: String = "",
@@ -66,6 +67,8 @@ internal data class BotHarnessAgent(
     val status: String,
     // the session it has open, "" for none
     val runId: String = "",
+    // how many agents the session has there, with the one that leads it
+    val agentCount: Int = 1,
 )
 
 /** The review of this device's SSH key for outgoing connections (SidecarHarnessKey). */
@@ -119,7 +122,7 @@ internal class SdkBotHarnessesController(
             name = row.name,
             status = row.status,
             deniedBy = row.deniedBy,
-            agents = sdkValues(agents.len(), agents::get) { BotHarnessAgent(it.agentId, it.name, it.modelName.ifEmpty { it.model }, it.status, it.runId) },
+            agents = sdkValues(agents.len(), agents::get) { BotHarnessAgent(it.agentId, it.name, it.modelName.ifEmpty { it.model }, it.status, it.runId, it.agentCount.toInt()) },
             tierId = row.tierId,
             tierOff = row.tierOff,
         )
