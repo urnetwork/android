@@ -38,11 +38,17 @@ internal data class NetworkSharesUi(
     val invite: NetworkShareInviteUi? = null,
     val look: NetworkShareLookUi? = null,
     val review: NetworkShareReviewUi? = null,
-    // an act waits for an approval
+    // an act waits for an approval, and the share that it is about
     val waiting: Boolean = false,
-    // an Sdk.SidecarNetworkShareOutcome*, "" for none
+    val waitingKey: String = "",
+    // an Sdk.SidecarNetworkShareOutcome*, "" for none, and the share that it is about, "" for a new one's or a code's
     val outcomeId: String = "",
-)
+    val outcomeKey: String = "",
+) {
+    /** Whether the open share's page tells what is about [key]. One that is gone has no key here, so that is for one that the lists have no more. */
+    fun isOpen(key: String): Boolean =
+        if (selected != null) key == selected.key else selectedGone && key.isNotEmpty() && (given + taken).none { it.key == key }
+}
 
 /** One share. [stateId], [reasonId] and [actIds] are Sdk.SidecarNetworkShare* values. */
 @Immutable
@@ -148,7 +154,9 @@ private fun networkSharesUi(snapshot: SidecarNetworkSharesSnapshot) = NetworkSha
     look = snapshot.look?.let(::look),
     review = snapshot.review?.let(::review),
     waiting = snapshot.waiting != null,
+    waitingKey = snapshot.waiting?.key.orEmpty(),
     outcomeId = snapshot.notice?.outcomeId.orEmpty(),
+    outcomeKey = snapshot.notice?.share?.key.orEmpty(),
 )
 
 private fun shares(rows: SidecarNetworkShareList?): List<NetworkShareUi> = rows?.let { sdkValues(it.len(), it::get, ::share) }.orEmpty()

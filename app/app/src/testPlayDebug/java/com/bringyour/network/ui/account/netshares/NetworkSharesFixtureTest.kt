@@ -224,7 +224,7 @@ class NetworkSharesFixtureTest {
         val list = ui!!
         val news = list.copy(waiting = true, outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure)
         for (shown in listOf(
-            news.copy(selected = accepted), news.copy(selectedGone = true), news.copy(draft = NetworkShareDraftUi(7, listOf(printer))),
+            news.copy(selected = accepted, outcomeKey = "s1", waitingKey = "s1"), news.copy(selectedGone = true, outcomeKey = "s9", waitingKey = "s9"), news.copy(draft = NetworkShareDraftUi(7, listOf(printer))),
             news.copy(look = NetworkShareLookUi(3, Sdk.SidecarNetworkShareLookReady, "Example Labs", "a1b2-c3d4", listOf(printer))),
         )) {
             asked.clear()
@@ -237,14 +237,37 @@ class NetworkSharesFixtureTest {
         }
     }
 
-    /** Beside the list on a wide window it is told once, on the share. */
+    /** The sdk keeps the notice while another share is opened, whose page would say that it ended. */
+    @Test
+    @Config(qualifiers = "en-rUS-w411dp-h891dp")
+    fun whatIsAboutOneShareIsNotSaidOfAnother() {
+        open()
+        val ended = ui!!.copy(outcomeId = Sdk.SidecarNetworkShareOutcomeEnded, outcomeKey = "s1", waiting = true, waitingKey = "s1")
+        for (other in listOf(
+            ended.copy(selected = ready), ended.copy(selectedGone = true), ended.copy(draft = NetworkShareDraftUi(7, listOf(printer))),
+        )) {
+            show(other)
+            button("Got it").assertDoesNotExist()
+            button("Review").assertDoesNotExist()
+        }
+        // the list has it still
+        show(ended)
+        button("Got it").assertIsDisplayed()
+        button("Review").assertIsDisplayed()
+    }
+
+    /** Beside the list on a wide window it is told once: on its share, else in the list. */
     @Test
     fun aWideWindowTellsItOnce() {
         open()
-        show(ui!!.copy(selected = accepted, waiting = true, outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure))
-        button("Got it").performClick()
-        button("Review").performClick()
-        assertAsked("dismiss", "approvals")
+        val news = ui!!.copy(outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure, outcomeKey = "s1", waiting = true, waitingKey = "s1")
+        for (open in listOf(accepted, ready)) {
+            asked.clear()
+            show(news.copy(selected = open))
+            button("Got it").performClick()
+            button("Review").performClick()
+            assertAsked("dismiss", "approvals")
+        }
     }
 
     @Test

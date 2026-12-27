@@ -69,18 +69,19 @@ internal fun NetworkSharesFrame(ui: NetworkSharesUi?, host: SidecarHostState, ac
     KitPanes(
         detail = if (!opened) null else ({ NetworkSharePage(ui, actions, openApprovals, leave) }),
         onCloseDetail = leave,
-    ) { NetworkSharesList(ui, host, actions, tells = !opened, onEnter = { entering = true }, openApprovals, onBack) }
+    ) { NetworkSharesList(ui, host, actions, onEnter = { entering = true }, openApprovals, onBack) }
     NetworkShareSheets(ui, entering, actions, openApprovals, onEntered = { entering = false })
 }
 
 /**
- * What came of the last act, and that one waits for an approval. It stands on
- * whatever the person has open, which may cover the list: an act that failed
- * leaves its page as it is.
+ * What came of the last act, and that one waits for an approval, each where it
+ * is [about] this place's share. It stands on what the person has open, which
+ * may cover the list: an act that failed leaves its page as it is.
  */
-internal fun KitColumnScope.shareNews(ui: NetworkSharesUi?, actions: NetworkSharesActions, openApprovals: () -> Unit) {
-    if (ui != null && ui.outcomeId.isNotEmpty()) block("notice") { ShareOutcome(ui.outcomeId, actions) }
-    if (ui?.waiting == true) block("approval") { ShareWaits(openApprovals) }
+private fun KitColumnScope.shareNews(ui: NetworkSharesUi?, actions: NetworkSharesActions, openApprovals: () -> Unit, about: (key: String) -> Boolean) {
+    if (ui == null) return
+    if (ui.outcomeId.isNotEmpty() && about(ui.outcomeKey)) block("notice") { ShareOutcome(ui.outcomeId, actions) }
+    if (ui.waiting && about(ui.waitingKey)) block("approval") { ShareWaits(openApprovals) }
 }
 
 @Composable
@@ -100,8 +101,6 @@ private fun NetworkSharesList(
     ui: NetworkSharesUi?,
     host: SidecarHostState,
     actions: NetworkSharesActions,
-    // no share is open, whose page says what came of an act
-    tells: Boolean,
     onEnter: () -> Unit,
     openApprovals: () -> Unit,
     onBack: () -> Unit,
@@ -114,7 +113,8 @@ private fun NetworkSharesList(
     val blocked = ui?.blockedId?.let(::shareBlocked)?.let { stringResource(it) }
     KitScreen(title = stringResource(R.string.netshare_title), onBack = onBack) {
         KitColumn {
-            if (tells) shareNews(ui, actions, openApprovals)
+            // all but what the open share's page says
+            shareNews(ui, actions, openApprovals) { ui?.isOpen(it) != true }
             if (blocked != null) note(blocked, key = "blocked")
             if (ui?.mayShare == true) {
                 group("begin") {
@@ -162,7 +162,7 @@ private fun NetworkSharePage(ui: NetworkSharesUi?, actions: NetworkSharesActions
         val gone = stringResource(R.string.netshare_selected_gone)
         KitScreen(title = network, onBack = onBack) {
             KitColumn {
-                shareNews(ui, actions, openApprovals)
+                shareNews(ui, actions, openApprovals) { ui?.isOpen(it) == true }
                 block("gone") { KitMessage(gone, inCard = true) }
             }
         }
@@ -182,7 +182,7 @@ private fun NetworkSharePage(ui: NetworkSharesUi?, actions: NetworkSharesActions
         foot = if (acts.isEmpty()) null else ({ NetworkShareFoot(share, acts, actions) }),
     ) {
         KitColumn {
-            shareNews(ui, actions, openApprovals)
+            shareNews(ui, actions, openApprovals, ui::isOpen)
             note(state, key = "state")
             if (due != null) note(due, key = "due", tone = KitTone.Danger)
             if (id != null || share.checkNumber.isNotEmpty()) {
@@ -255,7 +255,7 @@ private fun NetworkShareDraftPage(ui: NetworkSharesUi, draft: NetworkShareDraftU
         },
     ) {
         KitColumn {
-            shareNews(ui, actions, openApprovals)
+            shareNews(ui, actions, openApprovals, String::isEmpty)
             if (draft.large) block("search") { TargetSearch(draft.query, actions::setTargetQuery) }
             title(pick)
             if (draft.isReading) note(loading, key = "reading")

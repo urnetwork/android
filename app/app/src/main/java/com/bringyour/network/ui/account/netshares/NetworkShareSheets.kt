@@ -80,8 +80,9 @@ internal fun NetworkShareSheets(ui: NetworkSharesUi?, entering: Boolean, actions
                 foot = { LookFoot(look, code, actions, close) },
             ) {
                 LookContent(look, code) {
-                    if (ui != null && ui.outcomeId.isNotEmpty()) ShareOutcome(ui.outcomeId, actions)
-                    if (ui?.waiting == true) ShareWaits(openApprovals)
+                    // a share's stays on its page and in the list
+                    if (ui != null && ui.outcomeId.isNotEmpty() && ui.outcomeKey.isEmpty()) ShareOutcome(ui.outcomeId, actions)
+                    if (ui != null && ui.waiting && ui.waitingKey.isEmpty()) ShareWaits(openApprovals)
                 }
             }
         }
