@@ -91,6 +91,7 @@ internal class DocumentState(actions: DocumentActions) {
     /** Ends what is begun and nothing else: a drawing that isn't put down, the form over the pages. False when nothing is. */
     fun stepBack(): Boolean {
         when {
+            page.chosen != null -> page.unchoose()
             pdf.placed != null -> pdf.drop()
             pdf.notes -> pdf.notes = false
             pdf.fills -> {
@@ -251,7 +252,7 @@ internal fun DocumentView(
 
 /** The keys of a page's tools. */
 private fun styleKey(event: KeyEvent, page: PageUi, state: PageState, actions: DocumentActions, onLink: () -> Unit): Boolean {
-    if (event.type != KeyEventType.KeyDown || !(event.isCtrlPressed || event.isMetaPressed) || state.typing == null) return false
+    if (event.type != KeyEventType.KeyDown || !(event.isCtrlPressed || event.isMetaPressed) || !state.writes) return false
     if (event.key == Key.K && !event.isShiftPressed) {
         state.flush()
         onLink()

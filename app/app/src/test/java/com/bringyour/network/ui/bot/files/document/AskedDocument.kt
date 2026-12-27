@@ -27,6 +27,7 @@ internal class AskedDocument : DocumentActions {
     override fun editRow(rowId: Long, edit: BotFileEdit) = say("edit", rowId, said(edit))
     override fun editTableCell(rowId: Long, row: Int, column: Int, edit: BotFileEdit) = say("edit", rowId, "$row,$column", said(edit))
     override fun joinRow(rowId: Long) = say("join", rowId)
+    override fun editRows(from: PageSpot, to: PageSpot, text: String) = say("edit rows", "${from.rowId},${from.at}..${to.rowId},${to.at}", text)
     override fun selectRow(rowId: Long, row: Int, column: Int, start: Int, end: Int) =
         if (row < 0) say("select", rowId, "$start..$end") else say("select", rowId, "$row,$column", "$start..$end")
     override fun styleSelection(kindId: String, on: Boolean) = say("style", kindId, on)

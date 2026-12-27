@@ -7,7 +7,10 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.DisableSelection
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,11 +24,13 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -37,8 +42,12 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -56,10 +65,12 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.bot.files.botFileEdit
 import com.bringyour.network.ui.theme.BlueMedium
@@ -86,6 +97,10 @@ private const val ROOM = '\u2007'
 
 // a line is as high as the letters' font asks for, which is more than their size
 private const val LINE_OF_SIZE = 1.2f
+
+// how wide a selected row's end is drawn, and the cursor where something can be put
+private val BREAK_WIDTH = 6.dp
+private val CURSOR = 2.dp
 
 /**
  * A text with its marks, letter for letter, so a place in it is the sdk's
@@ -155,8 +170,8 @@ internal fun pictureRoom(size: IntSize, style: TextStyle, measurer: TextMeasurer
 
 /**
  * One text of a page: words, until the person taps them; then a field, with
- * the cursor where they tapped. Words of several rows can be selected
- * together and copied; a tap on a link asks before it opens.
+ * the cursor where they tapped. What is selected over rows is the page's; a
+ * tap on a link asks before it opens.
  */
 @Composable
 internal fun PageText(
@@ -183,27 +198,36 @@ internal fun PageText(
         }
     }
     val roomOf = { mark: MarkUi -> rooms[mark.target] ?: SpanStyle() }
-    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val drawn = modifier.drawWithContent {
-        drawContent()
-        layout?.let { drawPictures(it, marks, pictures) }
+    val shown = remember(state) { ShownText() }
+    val isRow = place.row < 0
+    if (isRow) DisposableEffect(shown, place) {
+        state.shown.put(place.rowId, shown)
+        onDispose { state.shown.drop(place.rowId, shown) }
     }
+    val chosenColor = LocalTextSelectionColors.current.backgroundColor
+    val drawn = modifier
+        .drawWithContent {
+            val drawnLayout = shown.layout
+            // code is selected whole, with its ground
+            if (drawnLayout != null && isRow && !isCode) drawChosen(drawnLayout, state.chosen, state.rows.indexOf(place.rowId), chosenColor)
+            drawContent()
+            drawnLayout?.let { drawPictures(it, marks, pictures) }
+        }
+        .onPlaced { shown.place = it }
     val own = state.typing?.takeIf { it.place == place && canEdit }
     // the field that is left stays until the next one has the keyboard, which so never closes between two rows
     var kept by remember { mutableStateOf<DocumentTyping?>(null) }
     val typing = own ?: kept
     if (typing == null) {
-        val shown = remember(text, marks, ink, found, rooms) { pageMarked(text, text, marks, ink, found, roomOf, onLink) }
+        val words = remember(text, marks, ink, found, rooms) { pageMarked(text, text, marks, ink, found, roomOf, onLink) }
         val begin by rememberUpdatedState(onBegin)
         val isLink by rememberUpdatedState { at: Offset ->
-            layout?.getOffsetForPosition(at)?.let { place -> marks.any { it.kindId == Sdk.FileMarkLink && place in it.start until it.end } } == true
+            shown.layout?.getOffsetForPosition(at)?.let { place -> marks.any { it.kindId == Sdk.FileMarkLink && place in it.start until it.end } } == true
         }
-        BasicText(
-            shown,
-            style = shownStyle,
-            softWrap = !isCode,
-            onTextLayout = { layout = it },
-            modifier = if (!canEdit) drawn else drawn
+        val taps = if (!canEdit) {
+            Modifier
+        } else {
+            Modifier
                 .pointerInput(Unit) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
@@ -213,7 +237,7 @@ internal fun PageText(
                         // a long press selects words
                         if (down.type != PointerType.Mouse && viewConfiguration.longPressTimeoutMillis <= up.uptimeMillis - down.uptimeMillis) return@awaitEachGesture
                         up.consume()
-                        begin(layout?.getOffsetForPosition(up.position) ?: 0)
+                        begin(shown.layout?.getOffsetForPosition(up.position) ?: 0)
                     }
                 }
                 .semantics {
@@ -221,8 +245,11 @@ internal fun PageText(
                         begin(text.length)
                         true
                     }
-                },
-        )
+                }
+        }
+        // the page sees a finger that stays; this is for a screen reader
+        val holds = if (isRow) Modifier.semantics { onLongClick { state.chooseRow(place.rowId) } } else Modifier
+        BasicText(words, drawn.then(taps).then(holds), shownStyle, onTextLayout = { shown.layout = it }, softWrap = !isCode)
         return
     }
     val requester = remember { FocusRequester() }
@@ -240,36 +267,41 @@ internal fun PageText(
             TransformedText(pageMarked(whole.text.substring(typing.lead), text, marks, ink, found, roomOf), LeadMapping(typing.lead))
         }
     }
+    val touches = LocalViewConfiguration.current
+    // in a row a long press is the page's: it goes on into the next one
+    val patience = if (isRow && !isCode) remember(touches) { NoLongPress(touches) } else touches
     DisableSelection {
-        BasicTextField(
-            value = typing.value,
-            onValueChange = typing::type,
-            modifier = drawn
-                .focusRequester(requester)
-                .onFocusChanged {
-                    if (focused && !it.isFocused) {
-                        typing.flush()
-                        if (own == null) kept = null
+        CompositionLocalProvider(LocalViewConfiguration provides patience) {
+            BasicTextField(
+                value = typing.value,
+                onValueChange = typing::type,
+                modifier = drawn
+                    .focusRequester(requester)
+                    .onFocusChanged {
+                        if (focused && !it.isFocused) {
+                            typing.flush()
+                            if (own == null) kept = null
+                        }
+                        focused = it.isFocused
                     }
-                    focused = it.isFocused
-                }
-                .onPreviewKeyEvent { event -> pageKey(event, state, typing, layout) },
-            onTextLayout = { result ->
-                layout = result
-                typing.comesFrom?.let { step ->
-                    typing.comesFrom = null
-                    typing.select(result.getOffsetForPosition(Offset(step.across, if (step.fromAbove) 0f else result.size.height.toFloat())))
-                }
-            },
-            visualTransformation = transformation,
-            textStyle = shownStyle,
-            cursorBrush = SolidColor(CursorColor),
-            keyboardOptions = if (isCode) {
-                KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false)
-            } else {
-                KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
-            },
-        )
+                    .onPreviewKeyEvent { event -> pageKey(event, state, typing, shown.layout) },
+                onTextLayout = { result ->
+                    shown.layout = result
+                    typing.comesFrom?.let { step ->
+                        typing.comesFrom = null
+                        typing.select(result.getOffsetForPosition(Offset(step.across, if (step.fromAbove) 0f else result.size.height.toFloat())))
+                    }
+                },
+                visualTransformation = transformation,
+                textStyle = shownStyle,
+                cursorBrush = SolidColor(CursorColor),
+                keyboardOptions = if (isCode) {
+                    KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false)
+                } else {
+                    KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+                },
+            )
+        }
     }
 }
 
@@ -280,6 +312,26 @@ private val pictureLines = LineHeightStyle(LineHeightStyle.Alignment.Proportiona
 private class LeadMapping(private val lead: Int) : OffsetMapping {
     override fun originalToTransformed(offset: Int) = (offset - lead).coerceAtLeast(0)
     override fun transformedToOriginal(offset: Int) = offset + lead
+}
+
+/** Leaves a long press to who is around. */
+private class NoLongPress(held: ViewConfiguration) : ViewConfiguration by held {
+    // a day: no finger stays so long
+    override val longPressTimeoutMillis: Long get() = 86_400_000
+}
+
+/** What of the row at [index] is selected, and the break after it as a little more. A place where nothing is selected is a cursor. */
+private fun DrawScope.drawChosen(layout: TextLayoutResult, chosen: PageRange?, index: Int, color: Color) {
+    val length = layout.layoutInput.text.length
+    val part = chosen?.within(index, length) ?: return
+    if (chosen.isEmpty) return drawRect(CursorColor, layout.getCursorRect(part.first).topLeft, Size(CURSOR.toPx(), layout.getCursorRect(part.first).height))
+    drawPath(layout.getPathForRange(part.first, part.last), color)
+    if (index < chosen.end.index) {
+        val end = layout.getCursorRect(length)
+        val wide = BREAK_WIDTH.toPx()
+        val left = if (layout.getParagraphDirection(length) == ResolvedTextDirection.Rtl) end.left - wide else end.left
+        drawRect(color, Offset(left, end.top), Size(wide, end.height))
+    }
 }
 
 /** The keys that a row has beside its field's own: between rows, deeper and less deep, and a new line in the row. */

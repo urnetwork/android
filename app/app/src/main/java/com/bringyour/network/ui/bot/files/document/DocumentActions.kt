@@ -17,6 +17,9 @@ internal interface DocumentActions {
     fun editTableCell(rowId: Long, row: Int, column: Int, edit: BotFileEdit) = Unit
     fun joinRow(rowId: Long) = Unit
 
+    /** Puts [text] in place of all from [from] to [to], over rows: the last one's rest joins the first. "" takes it out. */
+    fun editRows(from: PageSpot, to: PageSpot, text: String) = Unit
+
     /** Where the person writes, [row] and [column] -1 outside of a table. */
     fun selectRow(rowId: Long, row: Int, column: Int, start: Int, end: Int) = Unit
     fun styleSelection(kindId: String, on: Boolean) = Unit
@@ -82,6 +85,9 @@ internal interface DocumentReads {
     /** The whole file, with the person's changes where it is a PDF file. */
     suspend fun file(): ByteArray? = null
     suspend fun copyCells(place: GridPlace): String? = null
+
+    /** What is selected in a page as a text, rows out of sight among it. */
+    suspend fun copyRows(from: PageSpot, to: PageSpot): String? = null
 }
 
 /** The sdk's editor for the document's parts. */
@@ -93,6 +99,7 @@ internal class DocumentModel(private val model: BotFileScreenModel) : DocumentAc
     override fun editTableCell(rowId: Long, row: Int, column: Int, edit: BotFileEdit) =
         model.act { editTableCell(rowId, row.toLong(), column.toLong(), edit.start.toLong(), edit.end.toLong(), edit.text) }
     override fun joinRow(rowId: Long) = model.act { joinRow(rowId) }
+    override fun editRows(from: PageSpot, to: PageSpot, text: String) = model.act { editRows(from.rowId, from.at.toLong(), to.rowId, to.at.toLong(), text) }
     override fun selectRow(rowId: Long, row: Int, column: Int, start: Int, end: Int) =
         model.act { selectRow(rowId, row.toLong(), column.toLong(), start.toLong(), end.toLong()) }
     override fun styleSelection(kindId: String, on: Boolean) = model.act { styleSelection(kindId, on) }
@@ -153,4 +160,6 @@ internal class DocumentModel(private val model: BotFileScreenModel) : DocumentAc
     override suspend fun copyCells(place: GridPlace): String? = model.ask<String?> {
         copyCells(place.row.toLong(), place.column.toLong(), place.rowCount.toLong(), place.columnCount.toLong())
     }?.value
+
+    override suspend fun copyRows(from: PageSpot, to: PageSpot): String? = model.ask<String?> { copyRows(from.rowId, from.at.toLong(), to.rowId, to.at.toLong()) }?.value
 }

@@ -144,7 +144,7 @@ internal fun ToolMenu(label: String, actions: List<KitAction>, icon: ImageVector
 internal fun RowScope.PageTools(document: DocumentUi, page: PageUi, state: PageState, actions: DocumentActions, onLink: () -> Unit) {
     val place = state.place
     val row = place?.let { state.rows.byId[it.rowId] }
-    val writes = state.typing != null
+    val writes = state.writes
     val isMarkdown = document.kindId == Sdk.FileDocumentMarkdown
     val act = { rowId: Long?, change: (Long) -> Unit ->
         if (rowId != null) {

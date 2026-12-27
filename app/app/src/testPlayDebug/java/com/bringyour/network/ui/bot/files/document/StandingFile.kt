@@ -66,6 +66,13 @@ internal class StandingReads(private val acts: () -> Long) : DocumentReads {
         copied += place
         return "copied"
     }
+
+    val copiedRows = mutableListOf<Pair<PageSpot, PageSpot>>()
+
+    override suspend fun copyRows(from: PageSpot, to: PageSpot): String {
+        copiedRows += from to to
+        return "copied rows"
+    }
 }
 
 /** The whole file screen over a document that stands as the test puts it: nothing but [show] changes it. */

@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
@@ -32,22 +33,30 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
@@ -73,6 +82,7 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 // how many rows around those in sight are held, and in which steps that moves on
 private const val ROWS_AROUND = 50
@@ -134,33 +144,55 @@ internal fun PageView(
         }
     }
     val pictures = remember(reads) { PagePictures(reads) }
-    BoxWithConstraints(modifier) {
+    val ground = remember(state, list) { PageGround(state, list) }
+    ground.before = before
+    val clip = rememberPageClip(state, reads, canEdit)
+    val canEditNow by rememberUpdatedState(canEdit)
+    val scope = rememberCoroutineScope()
+    val touch = LocalHapticFeedback.current
+    val all = {
+        state.flush()
+        scope.launch {
+            val first = reads.rows(0, 1)?.value?.firstOrNull() ?: return@launch
+            val last = reads.rows(count - 1, 1)?.value?.lastOrNull() ?: return@launch
+            state.choose(PageSpot(first.id, 0, 0, first.isWhole), PageSpot(last.id, count - 1, last.lastSpot, last.isWhole))
+            state.settle()
+        }
+        Unit
+    }
+    BoxWithConstraints(modifier.onPreviewKeyEvent { event -> pageRangeKey(event, state, clip, all) { scope.launch { list.bring(it.index + before) } } }) {
         val side = maxOf(KitSpace.edge, (maxWidth - PAGE_WIDTH) / 2)
         val width = maxWidth - side * 2
-        SelectionContainer {
-            LazyColumn(state = list, contentPadding = PaddingValues(start = side, end = side, top = KitSpace.s, bottom = KitSpace.xl)) {
-                if (hasChanges) {
-                    item("changes") { KitNote(stringResource(R.string.file_doc_kept, keptWords(KEPT_CHANGES)), Modifier.padding(bottom = KitSpace.s)) }
-                }
-                items(page.rowCount, key = { state.rows.at(it)?.id ?: "wait$it" }, contentType = { state.rows.at(it)?.kindId }) { index ->
-                    val row = state.rows.at(index)
-                    if (row == null) {
-                        KitSkeleton(1, lines = 1)
-                    } else {
-                        PageRowView(row, state, actions, pictures, canEdit && row.canEdit, found?.takeIf { it.rowId == row.id }, width, onLink)
-                    }
-                }
-                item("end") {
-                    KeptRow(document.keptIds.filter { it != KEPT_CHANGES })
-                    // under the last row a tap goes on in it. A screen reader has that row itself
-                    Box(
-                        Modifier.fillMaxWidth().height(KitSpace.target * 2).clearAndSetSemantics { }.clickable(
-                            remember { MutableInteractionSource() }, indication = null, enabled = canEdit,
-                        ) { state.rows.at(page.rowCount - 1)?.takeIf { it.isText && it.canEdit }?.let { state.begin(it, it.text.length) } },
-                    )
+        ground.side = with(LocalDensity.current) { side.toPx() }
+        LazyColumn(
+            Modifier
+                .onPlaced { ground.box = it }
+                .pointerInput(ground) { pageTouches(ground, { canEditNow }) { touch.performHapticFeedback(HapticFeedbackType.LongPress) } },
+            state = list,
+            contentPadding = PaddingValues(start = side, end = side, top = KitSpace.s, bottom = KitSpace.xl),
+        ) {
+            if (hasChanges) {
+                item("changes") { KitNote(stringResource(R.string.file_doc_kept, keptWords(KEPT_CHANGES)), Modifier.padding(bottom = KitSpace.s)) }
+            }
+            items(page.rowCount, key = { state.rows.at(it)?.id ?: "wait$it" }, contentType = { state.rows.at(it)?.kindId }) { index ->
+                val row = state.rows.at(index)
+                if (row == null) {
+                    KitSkeleton(1, lines = 1)
+                } else {
+                    PageRowView(row, state, actions, pictures, canEdit && row.canEdit, found?.takeIf { it.rowId == row.id }, width, onLink)
                 }
             }
+            item("end") {
+                KeptRow(document.keptIds.filter { it != KEPT_CHANGES })
+                // under the last row a tap goes on in it. A screen reader has that row itself
+                Box(
+                    Modifier.fillMaxWidth().height(KitSpace.target * 2).clearAndSetSemantics { }.clickable(
+                        remember { MutableInteractionSource() }, indication = null, enabled = canEdit,
+                    ) { state.rows.at(page.rowCount - 1)?.takeIf { it.isText && it.canEdit }?.let { state.begin(it, it.text.length) } },
+                )
+            }
         }
+        PageChosen(ground, list, clip)
     }
 }
 
@@ -190,6 +222,7 @@ private fun PageRowView(
     onLink: (String) -> Unit,
 ) {
     val quoteLine = MainBorderBase
+    val chosenColor = LocalTextSelectionColors.current.backgroundColor
     val space = when (row.kindId) {
         Sdk.FileRowHeading -> Modifier.padding(top = KitSpace.m, bottom = KitSpace.xs)
         // as high as its box, which a finger has to find
@@ -207,7 +240,11 @@ private fun PageRowView(
                 }
             }
             .padding(start = QUOTE * row.quote + INDENT * row.indent)
-            .then(space),
+            .then(space)
+            .drawWithContent {
+                drawContent()
+                if (row.isWhole && state.chosen?.within(state.rows.indexOf(row.id), 1) == 0..1) drawRect(chosenColor)
+            },
     ) {
         RowMark(row, actions, canEdit)
         val inside = width - QUOTE * row.quote - INDENT * row.indent
@@ -219,7 +256,8 @@ private fun PageRowView(
             Sdk.FileRowKept -> Chosen(row, state, canEdit) {
                 KitNote(keptWords(row.keptId), Modifier.fillMaxWidth().clip(KitShape.small).background(SubtleOverlay).padding(KitSpace.s))
             }
-            Sdk.FileRowTable -> PageTable(row, state, actions, pictures, canEdit, found, inside, onLink, Modifier.weight(1f))
+            // its words are selected in it, a cell at a time
+            Sdk.FileRowTable -> SelectionContainer(Modifier.weight(1f)) { PageTable(row, state, actions, pictures, canEdit, found, inside, onLink) }
             Sdk.FileRowCheck -> {
                 // its first line stands beside the middle of the box
                 val above = with(LocalDensity.current) { (KitSpace.target - KitType.body.lineHeight.toDp()) / 2 }.coerceAtLeast(0.dp)
@@ -263,6 +301,7 @@ private fun Chosen(row: PageRow, state: PageState, canEdit: Boolean, content: @C
             .clip(KitShape.small)
             .then(if (chosen) Modifier.border(KitSpace.segment, BlueMedium, KitShape.small) else Modifier)
             .clickable(enabled = canEdit) { state.begin(row, 0) }
+            .semantics { onLongClick { state.chooseRow(row.id) } }
             .heightIn(min = KitSpace.target)
             .padding(KitSpace.xs),
         contentAlignment = Alignment.CenterStart,
@@ -340,7 +379,9 @@ private fun RowText(
                 Text(row.language, Modifier.align(Alignment.End).padding(top = KitSpace.xs, end = KitSpace.s), style = KitType.caption, color = TextMuted, maxLines = 1)
             }
             // as wide as its longest line: it scrolls by itself, and no line is wrapped
-            Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) { text(Modifier.defaultMinSize(minWidth = width).padding(KitSpace.s)) }
+            Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                SelectionContainer { text(Modifier.defaultMinSize(minWidth = width).padding(KitSpace.s)) }
+            }
         }
     }
 }
