@@ -6283,6 +6283,8 @@
     <string name="support_read_more">Leer más</string>
     <string name="support_record_count">%1$d de %2$d</string>
     <string name="support_record_team">Un equipo conserva su propia fila: la hora, el tamaño y quién lo envió. Solo un administrador puede borrarla.</string>
+    <string name="support_record_unread">Este dispositivo no pudo leer algunas entradas, así que siguen en tu bóveda.</string>
+    <string name="support_record_waiting">En espera. Tu dispositivo lo intentará de nuevo solo.</string>
     <string name="support_refused">Tu mensaje no se envió</string>
     <string name="support_refused_hidden">Tu mensaje contiene caracteres ocultos. Escríbelo de nuevo sin ellos.</string>
     <string name="support_refused_long">Tu mensaje es demasiado largo. Acórtalo.</string>

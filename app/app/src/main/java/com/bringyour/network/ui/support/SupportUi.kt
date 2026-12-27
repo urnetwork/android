@@ -155,6 +155,10 @@ internal data class SupportErasure(
     // how far it has gone
     val entryCount: Int = 0,
     val erasedCount: Int = 0,
+    // it stopped for now, and this device goes on by itself
+    val waits: Boolean = false,
+    // entries that this device couldn't read, which stay in the person's vault
+    val unreadCount: Int = 0,
 )
 
 /** [closing] has the message being written as the controller ends: what is typed outlives the Sidecar. Main thread. */
@@ -216,7 +220,7 @@ internal fun supportController(controller: SidecarSupportViewController, closing
                 busyIds = sdkValues(snapshot.busyIds.len(), snapshot.busyIds::get) { it }.toSet(),
                 failedActId = snapshot.failedActId,
                 failedId = snapshot.failedId,
-                erasure = snapshot.erasure.let { SupportErasure(it.stateId, it.entry, it.teamKeepsRow, it.entryCount.toInt(), it.erasedCount.toInt()) },
+                erasure = snapshot.erasure.let { SupportErasure(it.stateId, it.entry, it.teamKeepsRow, it.entryCount.toInt(), it.erasedCount.toInt(), it.waits, it.unreadCount.toInt()) },
             )
         }
     }

@@ -31,6 +31,8 @@ internal data class PlansUi(
     // the device whose store account pays for it, "" where none can be named
     val paidDeviceName: String = "",
     val paidEndMillis: Long = 0,
+    // its renewal is off: it ends then
+    val paidEnding: Boolean = false,
     val proRenewals: List<ProRenewal> = emptyList(),
     // the plan another store bills: the one a plan bought here takes over from, and, once that is paid, the one left there
     val takesOver: OtherPlan? = null,
@@ -283,6 +285,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot): PlansUi = PlansUi(
     paidMarket = snapshot.paidMarket,
     paidDeviceName = snapshot.paidDeviceName,
     paidEndMillis = snapshot.paidEndMillis,
+    paidEnding = snapshot.paidEnding,
     proRenewals = List(snapshot.proRenewals.len().toInt()) { i ->
         snapshot.proRenewals.get(i.toLong()).let { ProRenewal(it.market, it.renewMillis) }
     },

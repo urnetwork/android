@@ -26,6 +26,8 @@ internal data class StorageBringBackUi(
     val freeByteCount: Long = -1,
     val hasRoom: Boolean = true,
     val canPick: Boolean = false,
+    // this device keeps a copy with more than the storage in use
+    val canPickCopy: Boolean = false,
     val canOpen: Boolean = false,
     val canBring: Boolean = false,
     val canCancel: Boolean = false,
@@ -84,6 +86,7 @@ internal fun storageBringBackController(controller: SidecarStorageBringBackViewC
             freeByteCount = snapshot.freeByteCount,
             hasRoom = snapshot.hasRoom,
             canPick = snapshot.canPick,
+            canPickCopy = snapshot.canPickCopy,
             canOpen = snapshot.canOpen,
             canBring = snapshot.canBring,
             canCancel = snapshot.canCancel,

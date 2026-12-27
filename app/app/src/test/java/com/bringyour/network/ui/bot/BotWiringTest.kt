@@ -49,6 +49,13 @@ class BotWiringTest {
         assertTrue(source("bot/BotRunViewModel.kt").contains("pages.run.controller?.setForeground(foreground)"))
     }
 
+    /** `/open` alone is the sessions, and with words it is the files that match them. */
+    @Test
+    fun aFileThatIsAskedForByWordsOpensInTheEditor() {
+        assertTrue(source("bot/BotRunScreen.kt").contains("if (it.id == Sdk.SidecarBotOpenFile) viewModel.findFile(it.text, session?.agentId.orEmpty()) else destinations.open(it)"))
+        assertTrue(source("bot/BotRunViewModel.kt").contains("fun findFile(words: String, agentId: String) = files.show(words, agentId, exact = false)"))
+    }
+
     @Test
     fun anAgentsRunOpensItsSessionInTheRun() {
         val routes = source("bot/agents/BotAgentsNavigation.kt")

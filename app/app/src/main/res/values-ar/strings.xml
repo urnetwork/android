@@ -6283,6 +6283,8 @@
     <string name="support_read_more">قراءة المزيد</string>
     <string name="support_record_count">%1$d من %2$d</string>
     <string name="support_record_team">يحتفظ الفريق بسطره الخاص: الوقت والحجم والمرسِل. يمكن للمشرف وحده مسحه.</string>
+    <string name="support_record_unread">تعذّر على هذا الجهاز قراءة بعض المدخلات، فبقيت في خزنتك.</string>
+    <string name="support_record_waiting">في الانتظار. سيحاول جهازك مرة أخرى من تلقاء نفسه.</string>
     <string name="support_refused">لم تُرسل رسالتك</string>
     <string name="support_refused_hidden">تحتوي رسالتك على أحرف مخفية. اكتبها من جديد بدونها.</string>
     <string name="support_refused_long">رسالتك طويلة جدًا. اختصرها.</string>

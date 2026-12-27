@@ -9,6 +9,8 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.devices.InboxKeysLoss
+import com.bringyour.network.ui.settings.devices.toUi
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamAccessChange
 import com.bringyour.sdk.SidecarTeamAccessCheck
@@ -90,6 +92,10 @@ internal data class TeamRulesChangeUi(
     // whom the policy names for the first time
     val people: List<TeamNamedPerson> = emptyList(),
     val repoCount: Long = 0,
+    // the first of those, then the ones that can't seat a device
+    val repos: List<TeamRulesRepo> = emptyList(),
+    // enclaves that an SSH rule names and lets nobody into
+    val closedEnclaves: List<TeamRulePart> = emptyList(),
     // why it can't be saved as it is
     val problems: List<TeamRuleProblem> = emptyList(),
     val failed: List<TeamFailedCheck> = emptyList(),
@@ -240,6 +246,8 @@ internal data class TeamWaitingChange(
     // of an enclave: until when it is let in, and its key's hash in hex
     val enclaveEndsMillis: Long = 0,
     val enclaveKeySha256: String = "",
+    // what may be lost for everyone with a removal or a change of a role, as this device sees it
+    val losses: List<InboxKeysLoss> = emptyList(),
     // why the person can't sign it here
     val reasonId: String = "",
 ) {
@@ -449,6 +457,7 @@ private fun teamWaitingChange(change: SidecarTeamAccessChange) = TeamWaitingChan
     followGroup = change.followGroup,
     enclaveEndsMillis = change.enclaveEndsMillis,
     enclaveKeySha256 = change.enclaveKeySha256,
+    losses = change.inboxKeys.toUi(),
     reasonId = change.reasonId,
 )
 

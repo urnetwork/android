@@ -6272,6 +6272,8 @@
     <string name="support_read_more">Διαβάστε περισσότερα</string>
     <string name="support_record_count">%1$d από %2$d</string>
     <string name="support_record_team">Μια ομάδα κρατά τη δική της γραμμή: ώρα, μέγεθος και αποστολέα. Μόνο ένας διαχειριστής μπορεί να τη διαγράψει.</string>
+    <string name="support_record_unread">Ορισμένες καταχωρίσεις δεν μπόρεσε να τις διαβάσει αυτή η συσκευή και παραμένουν στο θησαυροφυλάκιό σας.</string>
+    <string name="support_record_waiting">Σε αναμονή. Η συσκευή σας θα ξαναδοκιμάσει μόνη της.</string>
     <string name="support_refused">Το μήνυμά σας δεν στάλθηκε</string>
     <string name="support_refused_hidden">Το μήνυμά σας περιέχει κρυφούς χαρακτήρες. Γράψτε το ξανά χωρίς αυτούς.</string>
     <string name="support_refused_long">Το μήνυμά σας είναι πολύ μεγάλο. Συντομεύστε το.</string>

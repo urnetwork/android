@@ -6272,6 +6272,8 @@
     <string name="support_read_more">Lire la suite</string>
     <string name="support_record_count">%1$d sur %2$d</string>
     <string name="support_record_team">Une équipe garde sa propre ligne : l’heure, la taille et l’expéditeur. Seul un administrateur peut l’effacer.</string>
+    <string name="support_record_unread">Cet appareil n’a pas pu lire certaines entrées : elles sont toujours dans votre coffre.</string>
+    <string name="support_record_waiting">En attente. Votre appareil réessaiera tout seul.</string>
     <string name="support_refused">Votre message n’a pas été envoyé</string>
     <string name="support_refused_hidden">Votre message contient des caractères invisibles. Réécrivez-le sans eux.</string>
     <string name="support_refused_long">Votre message est trop long. Raccourcissez-le.</string>

@@ -53,6 +53,9 @@ import com.bringyour.sdk.Sdk
 internal interface StorageBringBackActions {
     fun pickFolder(folder: Uri) = Unit
     fun pickFiles(files: List<Uri>) = Unit
+
+    /** Looks through the full copy that this device keeps, which stays. */
+    fun checkCopy() = Unit
     fun open() = Unit
     fun choose(key: String, on: Boolean) = Unit
     fun chooseAll(on: Boolean) = Unit
@@ -130,6 +133,7 @@ private fun KitColumnScope.back(
                     val busy = ui.actId == Sdk.SidecarStorageBringBackActCheck
                     KitButton(KitAction(stringResource(R.string.storage_export_choose), enabled = ui.canPick, onClick = onFolder), KitWeight.Primary, fill = true, busy = busy)
                     KitButton(KitAction(stringResource(R.string.filelink_choose), enabled = ui.canPick && !busy, onClick = onFiles), KitWeight.Secondary, fill = true)
+                    if (ui.canPickCopy) KitButton(KitAction(stringResource(R.string.storage_back_copy), enabled = !busy, onClick = actions::checkCopy), KitWeight.Secondary, fill = true)
                     BackError(ui.errorId)
                 }
             }

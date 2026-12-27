@@ -415,7 +415,7 @@ private fun PlanRows(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String
         title = ui.planName,
         supporting = kitFacts(
             if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, kitCount(ui.planCredits)),
-            if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
+            planEndWords(ui.planRenewMillis, ui.planEnding, locale),
         ),
         end = KitEnd.Go(),
         onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },

@@ -434,6 +434,8 @@ internal fun ColumnScope.SupportErasureContent(erasure: SupportErasure) {
     if (erasure.stateId == Sdk.SidecarSupportErasureRuns && 0 < erasure.entryCount) {
         KitNote(stringResource(R.string.support_record_count, erasure.erasedCount, erasure.entryCount), Modifier.padding(top = KitSpace.s))
     }
+    if (erasure.waits) KitNote(stringResource(R.string.support_record_waiting), Modifier.padding(top = KitSpace.s))
+    if (0 < erasure.unreadCount) KitNote(stringResource(R.string.support_record_unread), Modifier.padding(top = KitSpace.s))
     when {
         // only the answer tells whether the person is in a Team, so it is said before the act too
         erasure.stateId == Sdk.SidecarSupportErasureOffered -> KitNote(stringResource(R.string.support_record_team), Modifier.padding(top = KitSpace.s))

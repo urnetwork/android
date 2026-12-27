@@ -104,7 +104,9 @@ internal fun BotRunScreen(
                 if (ready) FirstSuggestion(burner = false, used = session != null) { destinations.routes.models?.invoke() }
                 plan?.invoke(low)
             },
-            onOpen = { destinations.open(it) },
+            onOpen = {
+                if (it.id == Sdk.SidecarBotOpenFile) viewModel.findFile(it.text, session?.agentId.orEmpty()) else destinations.open(it)
+            },
             onFirstPass = { viewModel.tellFirstPass() },
             aside = if (toConfirm == null && secrets == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {

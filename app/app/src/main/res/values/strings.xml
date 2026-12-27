@@ -479,6 +479,7 @@
     <string name="approval_field_ports">Ports</string>
     <string name="approval_field_practice">How it finishes</string>
     <string name="approval_field_preview">Preview</string>
+    <string name="approval_field_price">Price</string>
     <string name="approval_field_price_per_hour">Price per hour</string>
     <string name="approval_field_program">Program</string>
     <string name="approval_field_program_changed">Program changed</string>
@@ -721,6 +722,8 @@
     <string name="approval_note_host_international">This host name has special letters. It’s shown here in its encoded form.</string>
     <string name="approval_note_import_offline">It runs in its own enclave, with no internet.</string>
     <string name="approval_note_import_online">It runs in its own enclave and uses your network’s internet, like your other enclaves.</string>
+    <string name="approval_note_import_price">It runs on a model with this price.</string>
+    <string name="approval_note_import_price_unread">This device can’t read its model’s price.</string>
     <string name="approval_note_import_reads_all">It can read your files, mail, calendar and history. It asks before it writes or sends.</string>
     <string name="approval_note_import_reads_repos">It can read your repos and history. It asks before it reads your mail, calendar, services or private files, and before it writes or sends.</string>
     <string name="approval_note_indexer_reads_mail">It will read every member’s incoming mail, and each mailbox that a member gives it access to.</string>
@@ -6879,6 +6882,7 @@
     <string name="storage_back_checking">Checking the files</string>
     <string name="storage_back_closed">You can’t open it</string>
     <string name="storage_back_comparing">Comparing with your storage</string>
+    <string name="storage_back_copy">Use the copy on this device</string>
     <string name="storage_back_done">The files are back.</string>
     <string name="storage_back_erased">Deleted for good since then</string>
     <string name="storage_back_error_files">This isn’t an export or a takeout, or files are missing.</string>
@@ -6940,7 +6944,7 @@
     <string name="storage_cloud_vm_memory_gcp">Google Cloud can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_copy_about">A full copy on another device keeps your files if %1$s is lost.</string>
     <string name="storage_copy_add">Keep a copy</string>
-    <string name="storage_copy_ahead">Has changes that your network’s storage doesn’t have, so it stays as it is</string>
+    <string name="storage_copy_ahead">Has changes that your network’s storage doesn’t have, so it stays as it is. “Bring files back” on that device can add them</string>
     <string name="storage_copy_asked">Starts when %1$s is online</string>
     <string name="storage_copy_away">%1$s hasn’t been online since %2$s.</string>
     <string name="storage_copy_behind">Catching up. Copied until %1$s</string>
@@ -7399,6 +7403,8 @@
     <string name="support_read_more">Read more</string>
     <string name="support_record_count">%1$d of %2$d</string>
     <string name="support_record_team">A Team keeps its own row of it: the time, the size and who sent it. Only an admin can erase that row.</string>
+    <string name="support_record_unread">This device couldn\'t read some entries, so they are still in your vault.</string>
+    <string name="support_record_waiting">Waiting. Your device tries again by itself.</string>
     <string name="support_refused">Your message wasn’t sent</string>
     <string name="support_refused_hidden">Your message holds hidden characters. Type it again without them.</string>
     <string name="support_refused_long">Your message is too long. Make it shorter.</string>
@@ -8101,6 +8107,8 @@
     <string name="team_rules_check_same">Choose two different devices.</string>
     <string name="team_rules_check_search">Search roles, groups, tags and devices</string>
     <string name="team_rules_check_who">Who</string>
+    <string name="team_rules_closed_enclaves">An SSH rule lets nobody into these cloud computers</string>
+    <string name="team_rules_closed_enclaves_why">The rule asks for a sign-in check, and cloud computers can’t make one. Take the check out of the rule to let people in.</string>
     <string name="team_rules_conflicts">Changed by someone else too: %1$s</string>
     <string name="team_rules_denied">No, this isn’t allowed</string>
     <string name="team_rules_departed">The rules name people who left the team</string>
@@ -8148,7 +8156,11 @@
     <string name="team_rules_ports">Ports %1$s</string>
     <string name="team_rules_protocol">Protocol</string>
     <string name="team_rules_removed">Rules removed</string>
+    <string name="team_rules_repo_gains">Devices that can read it from then on: %1$s</string>
+    <string name="team_rules_repo_loses">Devices that can’t read it any more: %1$s</string>
+    <string name="team_rules_repo_unseated">Devices that may read it and get no key, because all its places are taken: %1$s</string>
     <string name="team_rules_repos">Repositories that other devices can read after this: %1$s</string>
+    <string name="team_rules_repos_moved">Repositories this changes</string>
     <string name="team_rules_review">Review your changes</string>
     <string name="team_rules_rules">Rules</string>
     <string name="team_rules_same">The rules already say this. There was nothing to save.</string>

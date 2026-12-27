@@ -6272,6 +6272,8 @@
     <string name="support_read_more">続きを読む</string>
     <string name="support_record_count">%1$d/%2$d 件</string>
     <string name="support_record_team">チームは独自の行（時刻、サイズ、送信者）を保持します。その行を消去できるのは管理者だけです。</string>
+    <string name="support_record_unread">この端末で読み取れなかった項目は、まだ保管庫に残っています。</string>
+    <string name="support_record_waiting">待機中です。端末が自動的に再試行します。</string>
     <string name="support_refused">メッセージは送信されませんでした</string>
     <string name="support_refused_hidden">メッセージに見えない文字が含まれています。取り除いて入力し直してください。</string>
     <string name="support_refused_long">メッセージが長すぎます。短くしてください。</string>

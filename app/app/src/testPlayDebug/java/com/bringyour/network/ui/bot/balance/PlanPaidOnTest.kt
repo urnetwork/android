@@ -47,4 +47,16 @@ class PlanPaidOnTest {
         count(R.string.compute_monthly_app_store, 1)
         count(R.string.compute_monthly_device, 1, "Dana’s phone")
     }
+
+    /** A plan whose renewal is off doesn't say that it renews. */
+    @Test
+    fun aCancelledPlanSaysWhenItEnds() {
+        compose.setContent { URNetworkTheme { Column { PlanSheetBody(ui, actions, webLinks = false) } } }
+        fun date(id: Int) = application.getString(id, "\u0000").substringBefore("\u0000")
+        compose.runOnIdle { ui = plan.copy(paidEndMillis = 1_800_000_000_000) }
+        compose.onAllNodesWithText(date(R.string.compute_tier_renews), substring = true).assertCountEquals(1)
+        compose.runOnIdle { ui = plan.copy(paidEndMillis = 1_800_000_000_000, paidEnding = true) }
+        compose.onAllNodesWithText(date(R.string.compute_tier_renews), substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText(date(R.string.site_sub_ends_on), substring = true).assertCountEquals(1)
+    }
 }

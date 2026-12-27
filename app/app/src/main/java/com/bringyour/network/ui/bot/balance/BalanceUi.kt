@@ -45,6 +45,8 @@ internal data class BalanceUi(
     val planCredits: Long = 0,
     val planMarket: String = "",
     val planRenewMillis: Long = 0,
+    // its renewal is off: it ends then
+    val planEnding: Boolean = false,
     val paygo: PaygoUi? = null,
     // a Sdk.SidecarComputePay* value
     val payAct: String = "",
@@ -220,6 +222,7 @@ internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi
     planCredits = snapshot.planCredits,
     planMarket = snapshot.planMarket,
     planRenewMillis = snapshot.planRenewMillis,
+    planEnding = snapshot.planEnding,
     paygo = snapshot.paygoState.takeIf { it.isNotEmpty() }?.let {
         PaygoUi(it, snapshot.paygoBlockNanoUsd, snapshot.paygoAddedNanoUsd, snapshot.paygoCapNanoUsd)
     },

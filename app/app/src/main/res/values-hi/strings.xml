@@ -6272,6 +6272,8 @@
     <string name="support_read_more">और पढ़ें</string>
     <string name="support_record_count">%2$d में से %1$d</string>
     <string name="support_record_team">टीम अपनी अलग पंक्ति रखती है: समय, आकार और भेजने वाला। उसे सिर्फ़ एडमिन मिटा सकता है।</string>
+    <string name="support_record_unread">यह डिवाइस कुछ एंट्री पढ़ नहीं सका, इसलिए वे अब भी आपकी तिजोरी में हैं।</string>
+    <string name="support_record_waiting">प्रतीक्षा हो रही है। आपका डिवाइस अपने आप फिर कोशिश करेगा।</string>
     <string name="support_refused">आपका संदेश नहीं भेजा गया</string>
     <string name="support_refused_hidden">आपके संदेश में छिपे हुए अक्षर हैं। उनके बिना दोबारा लिखें।</string>
     <string name="support_refused_long">आपका संदेश बहुत लंबा है। इसे छोटा करें।</string>

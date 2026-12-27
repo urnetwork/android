@@ -62,6 +62,7 @@ import com.bringyour.network.ui.kit.pageWritten
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.settings.devices.InboxKeysLosses
 import com.bringyour.sdk.Sdk
 
 /** What the pages of the access rules ask for. Only [confirm] and [confirmSign] change anything in the Team. */
@@ -777,6 +778,7 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val sign = ui?.sign?.takeIf { it.key == key }
     val signed = sign?.stateId == Sdk.SidecarTeamStepDone
     val signs = change != null && reasonId.isEmpty() && !signed
+    val loses = stringResource(R.string.team_loses_title)
     val losing = sign?.losing.orEmpty()
     val asked = if (!signs) null else rememberKitAskedPage(remember(change, losing, sign?.bySignIn) { "$change\n$losing\n${sign?.bySignIn}" })
     // a row that changed since is asked about anew
@@ -834,6 +836,10 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
                 notes.forEach { note(it) }
                 if (sign?.checking == true) block("checking") { KitSkeleton(2) }
                 if (sign != null && (losing.isNotEmpty() || sign.bySignIn)) block("losing") { TeamGroupLosing(losing, sign.bySignIn) }
+                if (change.losses.isNotEmpty()) {
+                    title(loses, key = "title:losses")
+                    block("losses") { InboxKeysLosses(change.losses) }
+                }
                 if (enclave != null) {
                     title(enclaveKey, key = "title:key")
                     block("key") { KitCode(enclave.enclaveKeySha256) }

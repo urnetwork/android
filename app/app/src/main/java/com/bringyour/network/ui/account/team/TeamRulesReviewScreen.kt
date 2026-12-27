@@ -164,6 +164,9 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
     val more = stringResource(R.string.team_rules_effects_more, kitCount(change.moreEffectCount))
     val people = stringResource(R.string.team_rules_people)
     val repos = stringResource(R.string.team_rules_repos, kitCount(change.repoCount))
+    val moved = stringResource(R.string.team_rules_repos_moved)
+    val closed = stringResource(R.string.team_rules_closed_enclaves)
+    val closedWhy = stringResource(R.string.team_rules_closed_enclaves_why)
     val rules = stringResource(R.string.team_rules_rules)
     val pending = stringResource(R.string.team_rules_pending_title)
     val pendingWhy = stringResource(R.string.team_rules_pending)
@@ -215,6 +218,15 @@ private fun teamReviewContent(change: TeamRulesChangeUi, actions: TeamDraftActio
                     }
                 }
                 if (0 < change.repoCount) note(repos, key = "repos")
+                if (change.repos.isNotEmpty()) {
+                    title(moved, key = "title:repos")
+                    rows(change.repos, key = { "repo:" + it.repoId }) { TeamRulesRepoRow(it) }
+                }
+                if (change.closedEnclaves.isNotEmpty()) {
+                    title(closed, key = "title:closed")
+                    rows(change.closedEnclaves.withIndex().toList(), key = { "closed:" + it.index }) { (_, enclave) -> TeamPartRow(enclave, KitEnd.None) }
+                    note(closedWhy, key = "closed:why")
+                }
                 change.addresses?.takeIf { it.shows }?.let { block("addresses") { TeamAddressMovesPart(it) } }
                 // the save also puts in force what others changed, and drops what its signer may not sign, whatever it is about itself
                 if (change.pending.isNotEmpty()) {

@@ -6272,6 +6272,8 @@
     <string name="support_read_more">Meer lezen</string>
     <string name="support_record_count">%1$d van %2$d</string>
     <string name="support_record_team">Een team houdt zijn eigen regel: de tijd, de grootte en de afzender. Alleen een beheerder kan die wissen.</string>
+    <string name="support_record_unread">Sommige items kon dit apparaat niet lezen. Die staan nog in je kluis.</string>
+    <string name="support_record_waiting">Wachten. Je apparaat probeert het vanzelf opnieuw.</string>
     <string name="support_refused">Je bericht is niet verzonden</string>
     <string name="support_refused_hidden">Je bericht bevat verborgen tekens. Typ het opnieuw zonder die tekens.</string>
     <string name="support_refused_long">Je bericht is te lang. Maak het korter.</string>

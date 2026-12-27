@@ -6272,6 +6272,8 @@
     <string name="support_read_more">더 읽기</string>
     <string name="support_record_count">%2$d개 중 %1$d개</string>
     <string name="support_record_team">팀은 시간, 크기, 보낸 사람이 담긴 자체 행을 보관합니다. 그 행은 관리자만 지울 수 있습니다.</string>
+    <string name="support_record_unread">이 기기에서 읽지 못한 일부 항목은 아직 내 보관함에 있습니다.</string>
+    <string name="support_record_waiting">대기 중입니다. 기기가 자동으로 다시 시도합니다.</string>
     <string name="support_refused">메시지를 보내지 못했습니다</string>
     <string name="support_refused_hidden">메시지에 숨은 문자가 있습니다. 숨은 문자 없이 다시 입력하세요.</string>
     <string name="support_refused_long">메시지가 너무 깁니다. 줄여 주세요.</string>

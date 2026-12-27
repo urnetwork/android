@@ -6283,6 +6283,8 @@
     <string name="support_read_more">Mehr lesen</string>
     <string name="support_record_count">%1$d von %2$d</string>
     <string name="support_record_team">Ein Team behält seine eigene Zeile: Zeit, Größe und Absender. Nur ein Admin kann sie löschen.</string>
+    <string name="support_record_unread">Einige Einträge konnte dieses Gerät nicht lesen, sie sind noch in deinem Tresor.</string>
+    <string name="support_record_waiting">Wartet. Dein Gerät versucht es von selbst noch einmal.</string>
     <string name="support_refused">Deine Nachricht wurde nicht gesendet</string>
     <string name="support_refused_hidden">Deine Nachricht enthält unsichtbare Zeichen. Schreib sie noch einmal ohne sie.</string>
     <string name="support_refused_long">Deine Nachricht ist zu lang. Kürze sie.</string>

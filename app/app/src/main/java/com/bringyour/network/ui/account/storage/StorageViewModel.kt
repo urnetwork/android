@@ -202,6 +202,10 @@ internal class StorageBringBackViewModel @Inject constructor(
         unchecked = dir
     }
 
+    override fun checkCopy() {
+        back.controller?.checkCopy()
+    }
+
     override fun open() {
         back.controller?.let { wordsWrong = !it.open(code.text) }
     }

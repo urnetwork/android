@@ -88,6 +88,8 @@ internal fun teamRulesChange(change: SidecarTeamRulesChange) = TeamRulesChangeUi
     canConfirm = change.canConfirm,
     people = sdkValues(change.people.len(), change.people::get) { TeamNamedPerson(it.email, it.roleId, it.deviceCount) },
     repoCount = change.repoCount,
+    repos = teamRulesRepos(change.repos),
+    closedEnclaves = teamParts(change.closedEnclaves),
     problems = sdkValues(change.problems.len(), change.problems::get, ::teamRuleProblem),
     failed = sdkValues(change.failed.len(), change.failed::get) {
         TeamFailedCheck(it.key, it.asker?.let(::teamRulePart), it.check, it.wantsAllowed, it.unknown)

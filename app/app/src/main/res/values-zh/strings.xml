@@ -6283,6 +6283,8 @@
     <string name="support_read_more">阅读全文</string>
     <string name="support_record_count">%1$d/%2$d</string>
     <string name="support_record_team">团队会保留自己的一行记录：时间、大小和发送者。只有管理员可以清除该行。</string>
+    <string name="support_record_unread">此设备无法读取部分条目，因此它们仍在您的保险库中。</string>
+    <string name="support_record_waiting">正在等待。您的设备会自动重试。</string>
     <string name="support_refused">你的消息未发送</string>
     <string name="support_refused_hidden">消息包含隐藏字符，请重新输入。</string>
     <string name="support_refused_long">消息过长，请缩短。</string>

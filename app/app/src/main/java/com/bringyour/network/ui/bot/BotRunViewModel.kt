@@ -129,6 +129,9 @@ class BotRunViewModel @Inject constructor(
         }
     }
 
+    /** `/open` with words (T46): the files that match them, in [agentId]'s folder first. */
+    internal fun findFile(words: String, agentId: String) = files.show(words, agentId, exact = false)
+
     /** Opens the file that a search in Sessions found (T9), in [agentId]'s folder. */
     internal fun openFile(path: String, agentId: String) = files.show(path, agentId, exact = true)
 

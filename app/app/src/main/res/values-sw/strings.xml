@@ -6272,6 +6272,8 @@
     <string name="support_read_more">Soma zaidi</string>
     <string name="support_record_count">%1$d kati ya %2$d</string>
     <string name="support_record_team">Timu huhifadhi safu yake: muda, ukubwa na aliyetuma. Msimamizi pekee ndiye anayeweza kuifuta.</string>
+    <string name="support_record_unread">Kifaa hiki hakikuweza kusoma baadhi ya maingizo, kwa hivyo bado yako kwenye hazina yako.</string>
+    <string name="support_record_waiting">Inasubiri. Kifaa chako kitajaribu tena chenyewe.</string>
     <string name="support_refused">Ujumbe wako haukutumwa</string>
     <string name="support_refused_hidden">Ujumbe wako una herufi zilizofichwa. Uandike tena bila hizo.</string>
     <string name="support_refused_long">Ujumbe wako ni mrefu mno. Ufupishe.</string>

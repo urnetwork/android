@@ -196,6 +196,7 @@ class StoragePagesFixtureTest {
 
     private val backActions = object : StorageBringBackActions {
         override fun pickFolder(folder: Uri) = say("folder")
+        override fun checkCopy() = say("copy")
         override fun open() = say("open")
         override fun choose(key: String, on: Boolean) = say("$key $on")
         override fun chooseAll(on: Boolean) = say("all $on")
@@ -233,6 +234,19 @@ class StoragePagesFixtureTest {
         change { ui = choose.copy(canBring = false, hasRoom = false, errorId = Sdk.SidecarStorageBringBackErrorRoomThere) }
         has(words(R.string.storage_back_error_room_there))
         compose.onNode(hasText("Bring back", substring = true) and hasClickAction()).assertIsNotEnabled()
+    }
+
+    /** A copy with more than the storage in use is brought back from beside the picker, and only where this device has one. */
+    @Test
+    fun whatAFullCopyHasComesBackWithoutAPicker() {
+        var ui by mutableStateOf(StorageBringBackUi(content, Sdk.SidecarStorageBringBackPick, canPick = true))
+        draw { StorageBringBackFrame(ui, SidecarHostState.Online, TypedCode(), wordsWrong = false, backActions) {} }
+        hasNot(words(R.string.storage_back_copy))
+        change { ui = ui.copy(canPickCopy = true) }
+        button(R.string.storage_back_copy).performClick()
+        assertAsked("copy")
+        change { ui = ui.copy(actId = Sdk.SidecarStorageBringBackActCheck) }
+        button(R.string.storage_back_copy).assertIsNotEnabled()
     }
 
     @Test

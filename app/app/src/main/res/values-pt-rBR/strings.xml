@@ -6272,6 +6272,8 @@
     <string name="support_read_more">Ler mais</string>
     <string name="support_record_count">%1$d de %2$d</string>
     <string name="support_record_team">Uma equipe mantém a própria linha: a hora, o tamanho e quem enviou. Só um administrador pode apagá-la.</string>
+    <string name="support_record_unread">Este dispositivo não conseguiu ler algumas entradas, então elas continuam no seu cofre.</string>
+    <string name="support_record_waiting">Aguardando. O seu dispositivo tenta de novo sozinho.</string>
     <string name="support_refused">Sua mensagem não foi enviada</string>
     <string name="support_refused_hidden">Sua mensagem contém caracteres ocultos. Digite de novo sem eles.</string>
     <string name="support_refused_long">Sua mensagem é longa demais. Encurte-a.</string>

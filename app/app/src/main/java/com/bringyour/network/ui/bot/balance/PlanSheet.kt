@@ -603,7 +603,7 @@ private fun PlanInForce(ui: PlansUi, manage: (String) -> Unit) {
     KitGroup {
         KitRow(
             title = stringResource(R.string.compute_tier_monthly, kitCount(now.credits)),
-            supporting = if (ui.paidEndMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.paidEndMillis, locale)),
+            supporting = planEndWords(ui.paidEndMillis, ui.paidEnding, locale),
         )
         val market = planMarketWords(ui.paidMarket)
         if (market != 0) {
@@ -645,6 +645,11 @@ private fun PlanStorageCost(storage: PlanStorage) {
 
 @Composable
 internal fun planLocale(): Locale = LocalConfiguration.current.locales[0]
+
+/** When the paid month is over: the plan renews then, or it is [ending]. Null while the date isn't known. */
+@Composable
+internal fun planEndWords(millis: Long, ending: Boolean, locale: Locale): String? =
+    if (millis == 0L) null else stringResource(if (ending) R.string.site_sub_ends_on else R.string.compute_tier_renews, planDate(millis, locale))
 
 internal fun planDate(millis: Long, locale: Locale): String = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(millis))
 

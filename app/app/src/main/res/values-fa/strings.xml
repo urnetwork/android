@@ -6272,6 +6272,8 @@
     <string name="support_read_more">بیشتر بخوانید</string>
     <string name="support_record_count">%1$d از %2$d</string>
     <string name="support_record_team">تیم سطر خودش را نگه می‌دارد: زمان، اندازه و فرستنده. فقط مدیر می‌تواند آن را پاک کند.</string>
+    <string name="support_record_unread">این دستگاه نتوانست بعضی موارد را بخواند، پس هنوز در گاوصندوق شما هستند.</string>
+    <string name="support_record_waiting">در انتظار. دستگاه شما خودش دوباره تلاش می‌کند.</string>
     <string name="support_refused">پیام شما ارسال نشد</string>
     <string name="support_refused_hidden">پیام شما نویسه‌های پنهان دارد. بدون آن‌ها دوباره بنویسید.</string>
     <string name="support_refused_long">پیام شما بیش از حد بلند است. کوتاهش کنید.</string>
