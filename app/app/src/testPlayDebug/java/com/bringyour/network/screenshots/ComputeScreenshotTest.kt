@@ -60,6 +60,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.robolectric.annotation.Config
+import com.bringyour.network.ui.bot.balance.ChangePlan
+import com.bringyour.network.ui.bot.balance.PlanChangeActions
+import com.bringyour.network.ui.bot.balance.PlanChangeAsk
+import com.bringyour.network.ui.bot.balance.PlanChangePage
+import com.bringyour.network.ui.bot.balance.PlanChangeRow
+import com.bringyour.network.ui.bot.balance.PlanChangeUi
 
 /**
  * The compute balance (DESIGN-UI T7) from fixed values in UTC, at every
@@ -513,6 +519,48 @@ class ComputeScreenshotTest : ScreenshotTest() {
         AccountPageWindow(viewModels, Route.ComputeBalance) {
             PaygoPage(ui.value, Paygo(said), SidecarHostState.Online, onBack = {})
         }
+    }
+
+    /** The plan is changed at its renewal, and one that waits is taken back. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anotherPlanAtTheRenewal() {
+        val mini = ChangePlan("mini", "Compute Mini", 1_000 * CENT, credits = 10)
+        val pro = ChangePlan("pro", "Compute Pro", 3_000 * CENT, credits = 32)
+        val ultra = ChangePlan("ultra", "Compute Ultra", 10_000 * CENT, credits = 110)
+        val end = 1_798_800_000_000L
+        val shown = mutableStateOf(
+            PlanChangeUi(
+                shows = true, open = true, read = kitShown("content", "", false), state = Sdk.SidecarComputeChangeWaits, plan = pro, endMillis = end, next = mini, nextMillis = end,
+                rows = listOf(
+                    PlanChangeRow(mini, next = true),
+                    PlanChangeRow(pro, current = true, atRenewalId = Sdk.SidecarComputeChangeKeep),
+                    PlanChangeRow(ultra, canNow = true, nowNanoUsd = 4_100 * CENT, atRenewalId = Sdk.SidecarComputeChangeToOther),
+                ),
+            ),
+        )
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) { PlanChangePage(shown.value, PlanChanges, SidecarHostState.Online, onBack = {}) }
+        }
+        compose.captureWindow("compute-plan-change")
+        compose.runOnIdle {
+            shown.value = shown.value.copy(
+                ask = PlanChangeAsk(
+                    Sdk.SidecarComputeChangeKeep, "r1", Sdk.SidecarComputeChangeLineKeep, from = pro, to = pro, leaves = mini, startMillis = end,
+                ),
+            )
+        }
+        compose.captureWindow("compute-plan-change-ask")
+    }
+
+    private object PlanChanges : PlanChangeActions {
+        override fun openChange() = Unit
+        override fun closeChange() = Unit
+        override fun askChange(plan: String) = Unit
+        override fun sendChange(revision: String) = Unit
+        override fun openPlan(plan: String) = Unit
+        override fun manageRenewal(market: String) = Unit
+        override fun refresh() = Unit
     }
 
     private class Paygo(private val said: MutableList<String>) : PaygoActions {

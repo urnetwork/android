@@ -56,6 +56,7 @@ internal data class PlansUi(
     val storage: PlanStorage? = null,
     val suggestion: String = "",
     val paygo: PaygoPageUi = PaygoPageUi(),
+    val change: PlanChangeUi = PlanChangeUi(),
     val handoffs: List<PlanHandoff> = emptyList(),
 ) {
     fun plan(id: String): PlanRow? = plans.firstOrNull { it.plan == id }
@@ -318,6 +319,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot): PlansUi = PlansUi(
     },
     suggestion = snapshot.suggestion,
     paygo = paygoPage(snapshot.paygo),
+    change = planChange(snapshot.change, shown(snapshot.read), snapshot.manageState),
     handoffs = List(snapshot.handoffs.len().toInt()) { i ->
         snapshot.handoffs.get(i.toLong()).let {
             PlanHandoff(it.handoffId, it.kind, it.productId, it.accountId, it.replaceProductId, it.replaceMode, it.url, it.proofId)

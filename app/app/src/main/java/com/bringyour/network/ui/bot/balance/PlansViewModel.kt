@@ -38,7 +38,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** What a screen asks of the plan sheets. */
-internal interface PlanSheets : PaygoActions {
+internal interface PlanSheets : PaygoActions, PlanChangeActions {
     val ui: PlansUi
 
     /** The balance's page shows pay as you go as it opens, once: a sheet's row asked for it. */
@@ -49,9 +49,6 @@ internal interface PlanSheets : PaygoActions {
     fun openEnclave(indexer: Boolean, why: Int = 0)
     fun openRequest(key: String)
     fun advanceSuggestion(suggestion: String, used: Boolean)
-
-    /** Opens the page where a renewal is ended ([ProRenewal.market]). It ends nothing by itself. */
-    fun manageRenewal(market: String)
 
     /** A page that says something of the plans shows: they are read also where this phone runs no Sidecar. */
     fun need()
@@ -297,6 +294,12 @@ internal class PlansViewModel @Inject constructor(
     override fun advanceSuggestion(suggestion: String, used: Boolean) = act { advanceSuggestion(suggestion, used) }
 
     override fun manageRenewal(market: String) = act { manageRenewal(market) }
+
+    override fun openChange() = ask { openChange() }
+    override fun closeChange() = act { closeChange() }
+    override fun askChange(plan: String) = act { askChange(plan) }
+    override fun sendChange(revision: String) = act { sendChange(revision) }
+    override fun openPlan(plan: String) = act { openPlan(plan) }
 
     override fun openPaygo() = ask { openPaygo() }
 

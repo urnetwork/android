@@ -71,9 +71,11 @@ private class PlanPlayStore(private val activity: Activity, private val api: () 
 
     override suspend fun buy(handoff: PlanHandoff): PlanStoreAnswer {
         val answer = CompletableDeferred<PlanStoreAnswer>()
+        // of the purchase that this one takes the place of, once it is known
+        var oldToken = ""
         // nothing opened when this is null
         val sheet = connected(
-            listener = { response, purchases -> answer.complete(answered(handoff, response, purchases)) },
+            listener = { response, purchases -> answer.complete(answered(handoff, response, purchases?.filter { it.purchaseToken != oldToken })) },
             // Play went away with its sheet, so no one knows
             lost = { answer.complete(PlanStoreAnswer(Sdk.SidecarComputeOutcomeUnknown)) },
         ) { client ->
@@ -84,13 +86,18 @@ private class PlanPlayStore(private val activity: Activity, private val api: () 
             if (handoff.replaceProductId.isNotEmpty()) {
                 // the one the controller chose, and no other: never a plan of another network
                 val old = owned(client)?.singleOrNull {
-                    it.products == listOf(handoff.replaceProductId) && it.accountIdentifiers?.obfuscatedAccountId == handoff.accountId
+                    handoff.replaceProductId in it.products && it.accountIdentifiers?.obfuscatedAccountId == handoff.accountId
                 } ?: return@connected null
                 val mode = when (handoff.replaceMode) {
                     Sdk.SidecarComputeReplaceFullPrice -> SubscriptionProductReplacementParams.ReplacementMode.CHARGE_FULL_PRICE
                     Sdk.SidecarComputeReplaceProrated -> SubscriptionProductReplacementParams.ReplacementMode.CHARGE_PRORATED_PRICE
+                    // the plan in force stays to its renewal, and nothing is charged before
+                    Sdk.SidecarComputeReplaceAtRenewal -> SubscriptionProductReplacementParams.ReplacementMode.DEFERRED
+                    // the plan in force itself, which takes such a change back and keeps its date
+                    Sdk.SidecarComputeReplaceKeepDate -> SubscriptionProductReplacementParams.ReplacementMode.WITHOUT_PRORATION
                     else -> return@connected null
                 }
+                oldToken = old.purchaseToken
                 item.setSubscriptionProductReplacementParams(
                     SubscriptionProductReplacementParams.newBuilder()
                         .setOldProductId(handoff.replaceProductId).setReplacementMode(mode).build(),
@@ -111,14 +118,14 @@ private class PlanPlayStore(private val activity: Activity, private val api: () 
 
     /** What Play's answer to the sheet says, on Play's own thread. */
     private fun answered(handoff: PlanHandoff, response: BillingResult, purchases: List<Purchase>?): PlanStoreAnswer {
-        val purchase = purchases.orEmpty().firstOrNull { it.products == listOf(handoff.productId) }
+        val purchase = purchases.orEmpty().firstOrNull { planBoughtFor(handoff, it.products) }
         return when (response.responseCode) {
             BillingResponseCode.USER_CANCELED -> PlanStoreAnswer(Sdk.SidecarComputeOutcomeCancelled)
             BillingResponseCode.OK -> when (purchase?.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
                     PurchaseReporter.persist(app, purchase)
                     PendingPurchaseReconcileWorker.markPendingSeen(app)
-                    PlanStoreAnswer(Sdk.SidecarComputeOutcomeDone, proof(handoff.productId, purchase.purchaseToken))
+                    PlanStoreAnswer(Sdk.SidecarComputeOutcomeDone, proof(purchase.products.first(), purchase.purchaseToken))
                 }
                 Purchase.PurchaseState.PENDING -> {
                     PendingPurchaseReconcileWorker.markPendingSeen(app)

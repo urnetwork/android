@@ -129,6 +129,8 @@ internal fun BalanceScreen(
         planEnd = if (planEnd == null || storageLinks == null) null else ({ StoragePlanEndCard(planEnd, storageLinks) }),
         paygo = plans?.ui?.paygo ?: PaygoPageUi(),
         paygoActions = plans,
+        change = plans?.ui?.change ?: PlanChangeUi(),
+        changeActions = plans,
         raisesCap = plans?.raisesCap == true,
         onRaisesCap = { plans?.raisesCap = false },
     )
@@ -157,6 +159,8 @@ internal fun BalanceFrame(
     paygo: PaygoPageUi = PaygoPageUi(),
     // null where no plans are read
     paygoActions: PaygoActions? = null,
+    change: PlanChangeUi = PlanChangeUi(),
+    changeActions: PlanChangeActions? = null,
     // pay as you go is to be shown at once, which is then told
     raisesCap: Boolean = false,
     onRaisesCap: () -> Unit = {},
@@ -165,10 +169,12 @@ internal fun BalanceFrame(
     var credits by rememberSaveable { mutableStateOf(false) }
     var redeeming by rememberSaveable { mutableStateOf(false) }
     var paygoShown by rememberSaveable { mutableStateOf(false) }
+    var changeShown by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(raisesCap) {
         if (!raisesCap) return@LaunchedEffect
         activity = false
         credits = false
+        changeShown = false
         paygoShown = true
         onRaisesCap()
     }
@@ -182,6 +188,16 @@ internal fun BalanceFrame(
     if (credits) {
         BackHandler { credits = false }
         BalanceCredits(ui, actions, host) { credits = false }
+        return
+    }
+    if (changeShown && changeActions != null) {
+        val back = {
+            changeShown = false
+            // what was sent goes on
+            changeActions.closeChange()
+        }
+        BackHandler(onBack = back)
+        PlanChangePage(change, changeActions, host, back)
         return
     }
     if (paygoShown && paygoActions != null) {
@@ -241,7 +257,11 @@ internal fun BalanceFrame(
                     redeeming = true
                 }
             }
-            plan(ui, openPlans, manage, paygo.showsOff, openPaygo = if (paygoActions == null) null else ({ paygoShown = true }))
+            plan(
+                ui, openPlans, manage, paygo.showsOff,
+                openPaygo = if (paygoActions == null) null else ({ paygoShown = true }),
+                openChange = if (changeActions == null || !change.shows) null else ({ changeShown = true }),
+            )
             renewals?.let { block("renewals") { it() } }
             reserves(ui, actions, openPlans, titles)
             spend(ui, actions, titles)
@@ -376,11 +396,14 @@ private fun KitColumnScope.plan(
     manage: (String) -> Unit,
     paygoShowsOff: Boolean,
     openPaygo: (() -> Unit)?,
+    // null where no plan is paid for
+    openChange: (() -> Unit)?,
 ) {
     val paygo = ui.paygo?.takeIf { paygoRowShows(it.state, paygoShowsOff) }
     if (ui.planName.isEmpty() && paygo == null) return
     group("plan") {
         if (ui.planName.isNotEmpty()) PlanRows(ui, openPlans, manage)
+        if (openChange != null && ui.planName.isNotEmpty()) KitRow(stringResource(R.string.compute_change_title), end = KitEnd.Go(), onClick = openChange)
         paygo?.let { PaygoRow(it, openPaygo) }
     }
 }

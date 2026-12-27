@@ -7,6 +7,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The controller's handoffs, against a store and a browser that are not there: no test pays. */
@@ -79,6 +81,19 @@ class PlanHandoffsTest {
     private fun buy(id: Long = 1) = PlanHandoff(
         id, Sdk.SidecarComputeHandoffBuyInStore, productId = "compute.mini.monthly", accountId = "account-a", replaceProductId = "ur.pro",
     )
+
+    /** Google Play gives a change at the renewal as a new purchase with the plan in force: it counts, and no purchase of anything else does. */
+    @Test
+    fun aPurchaseIsKnownByWhatItsSheetWasFor() {
+        val today = PlanHandoff(1, Sdk.SidecarComputeHandoffBuyInStore, "compute.pro.monthly", "account-a", "compute.mini.monthly", Sdk.SidecarComputeReplaceProrated)
+        assertTrue(planBoughtFor(today, listOf("compute.pro.monthly")))
+        assertFalse(planBoughtFor(today, listOf("compute.mini.monthly")))
+        val later = today.copy(replaceMode = Sdk.SidecarComputeReplaceAtRenewal)
+        assertTrue(planBoughtFor(later, listOf("compute.mini.monthly")))
+        assertTrue(planBoughtFor(later, listOf("compute.mini.monthly", "compute.pro.monthly")))
+        assertFalse(planBoughtFor(later, listOf("ur.pro")))
+        assertFalse(planBoughtFor(later, emptyList()))
+    }
 
     @Test
     fun aHandoffRunsOnce() = runTest {
