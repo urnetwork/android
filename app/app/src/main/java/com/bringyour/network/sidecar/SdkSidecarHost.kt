@@ -121,6 +121,28 @@ class SdkSidecarHost @Inject constructor(
         dropTime = { SidecarSendJobService.drop(context) },
         setWindow = { budgetMillis -> tell { setWindow(Sdk.SidecarAppWindowSend, budgetMillis) } },
     )
+
+    private val workNotices = SidecarWorkNotices(context)
+
+    /** What the person's sessions on this phone go on in once they left the app. */
+    internal val workWindow = SidecarWorkWindow(
+        start = { SidecarWorkService.start(context, it) },
+        stop = { SidecarWorkService.stop(context) },
+        showRunning = workNotices::showRunning,
+        showEnd = workNotices::showEnd,
+        takeEndAway = workNotices::takeEndAway,
+        begin = { tell { beginWork(SIDECAR_WORK_LIMIT_MILLIS, true) } },
+        refused = { endWork(Sdk.SidecarAppWorkOs) },
+    )
+
+    /** The person's word on the notice: the sessions go on when the app is in front again. Main thread. */
+    internal fun pauseWork() = tell { stopWork() }
+
+    /** Android took the time back, an Sdk.SidecarAppWork* reason. Main thread. */
+    internal fun endWork(reasonId: String) = tell { endWork(reasonId) }
+
+    internal fun tellPower(power: SidecarPowerState) = tell { setPower(power.toSdk()) }
+
     private val searchSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeSession = MutableStateFlow<SdkSidecarSession?>(null)
 
@@ -214,6 +236,7 @@ class SdkSidecarHost @Inject constructor(
             sidecarId = snapshot.sidecarId, message = snapshot.message,
         )
         sendWindow.follow(sending = snapshot.sendingMail)
+        workWindow.follow(sidecarWorkOf(snapshot.work))
     }
 
     // one the host has closed since the snapshot is none
@@ -488,6 +511,7 @@ class SdkSidecarHost @Inject constructor(
                 gate.setForeground(true)
                 tell { setForeground(true) }
                 sendWindow.end()
+                workWindow.returned()
                 opened()
             },
         )
@@ -500,9 +524,12 @@ class SdkSidecarHost @Inject constructor(
             override fun onStop(owner: LifecycleOwner) {
                 val sending = host?.snapshot?.sendingMail == true
                 gate.setForeground(false)
+                // before the pause, since a phone that is low lets nothing go on
+                tellPower(sidecarPowerNow(context))
                 tell { setForeground(false) }
                 // right after the pause, so that a mail on its way goes on
                 sendWindow.left(sending)
+                workWindow.left(sidecarWorkOf(host?.snapshot?.work))
             }
         })
 
