@@ -78,6 +78,8 @@ internal class StorageLinks(
     val oldVersions: () -> Unit = {},
     // T45, the changes made here that the storage didn't take
     val unsent: () -> Unit = {},
+    // a whole copy of what the person has, readable without the app
+    val takeout: () -> Unit = {},
 )
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
@@ -124,7 +126,9 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             }
         }
     }
-    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty()) { row, close -> RepositoryPage(viewModel, row, close) }
+    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty(), takeout = viewModel.takeout.shown()) { row, close ->
+        RepositoryPage(viewModel, row, close)
+    }
 }
 
 private const val CAP = "cap"
@@ -141,6 +145,8 @@ internal fun StorageFrame(
     onBack: () -> Unit,
     opened: String = "",
     left: List<LeftStorage> = emptyList(),
+    // the readable copy, null until it is known: its row is there all the same
+    takeout: TakeoutUi? = null,
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onClose: () -> Unit) -> Unit = { row, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -160,7 +166,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -177,6 +183,7 @@ private fun StorageList(
     onBack: () -> Unit,
     formOpen: Boolean,
     onForm: (String) -> Unit,
+    takeout: TakeoutUi?,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -228,37 +235,39 @@ private fun StorageList(
                 if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
                 oldVersions(links.oldVersions)
                 val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
-                if (ui.canPair || choose != null || ui.canMoveToHosted || ui.canExport) {
-                    group("more") {
-                        if (ui.canPair) {
-                            KitRow(
-                                title = stringResource(R.string.storage_pair_title),
-                                end = KitEnd.Go(ui.pairedCount.takeIf { it != 0L }?.toString()),
-                                onClick = links.pair,
-                            )
-                        }
-                        if (choose != null) {
-                            KitRow(
-                                title = stringResource(R.string.storage_indexer),
-                                end = KitEnd.Go(ui.where?.holderName?.ifEmpty { null } ?: stringResource(R.string.none)),
-                                onClick = choose,
-                            )
-                        }
-                        if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
-                        if (ui.canExport) {
-                            KitRow(
-                                title = stringResource(R.string.programs_export),
-                                supporting = exportLine(ui),
-                                end = KitEnd.Go(),
-                                selected = open == EXPORT,
-                                onClick = { onOpen(EXPORT) },
-                            )
-                        }
+                group("more") {
+                    if (ui.canPair) {
+                        KitRow(
+                            title = stringResource(R.string.storage_pair_title),
+                            end = KitEnd.Go(ui.pairedCount.takeIf { it != 0L }?.toString()),
+                            onClick = links.pair,
+                        )
+                    }
+                    if (choose != null) {
+                        KitRow(
+                            title = stringResource(R.string.storage_indexer),
+                            end = KitEnd.Go(ui.where?.holderName?.ifEmpty { null } ?: stringResource(R.string.none)),
+                            onClick = choose,
+                        )
+                    }
+                    if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
+                    TakeoutRow(takeout, links.takeout)
+                    if (ui.canExport) {
+                        KitRow(
+                            title = stringResource(R.string.programs_export),
+                            supporting = exportLine(ui),
+                            end = KitEnd.Go(),
+                            selected = open == EXPORT,
+                            onClick = { onOpen(EXPORT) },
+                        )
                     }
                 }
             }
-            // it is there also while the rest of the page can't be read
-            if (read.shown.body != KitBody.Content && !read.isLoading) oldVersions(links.oldVersions)
+            // these are there also while the rest of the page can't be read
+            if (read.shown.body != KitBody.Content && !read.isLoading) {
+                oldVersions(links.oldVersions)
+                group("takeout") { TakeoutRow(takeout, links.takeout) }
+            }
             if (repositories != null && repositoryWords != null) {
                 repositories(repositories, repositoryWords, formOpen, actions, onForm, openKey = open.removePrefix(REPOSITORY)) { onOpen(REPOSITORY + it) }
             }
@@ -267,6 +276,11 @@ private fun StorageList(
         }
     }
 }
+
+/** The whole copy that is readable without the app, on every plan: once one has ended too. */
+@Composable
+private fun TakeoutRow(takeout: TakeoutUi?, onOpen: () -> Unit) =
+    KitRow(stringResource(R.string.takeout_title), titleLines = KIT_WHOLE, supporting = takeoutLine(takeout), end = KitEnd.Go(), onClick = onOpen)
 
 private fun KitColumnScope.unsent(count: Long, onOpen: () -> Unit) = group("unsent") {
     val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()

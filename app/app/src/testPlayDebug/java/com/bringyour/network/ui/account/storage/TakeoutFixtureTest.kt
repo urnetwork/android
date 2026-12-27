@@ -1,0 +1,236 @@
+package com.bringyour.network.ui.account.storage
+
+import android.app.Application
+import android.provider.Settings
+import androidx.annotation.StringRes
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+private const val GB = 1_000_000_000L
+
+/** Taking everything out, over what the page asked for. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h1600dp")
+class TakeoutFixtureTest {
+    @get:Rule val compose = createComposeRule()
+    private val application = ApplicationProvider.getApplicationContext<Application>()
+    private val ready = TakeoutUi(
+        PageRead(KitShown(KitBody.Content)),
+        stateId = Sdk.SidecarTakeoutStateReady,
+        parts = listOf(TakeoutPart(Sdk.SidecarTakeoutPartFiles, count = 12, byteCount = 3 * GB), TakeoutPart("made_up", count = 4)),
+        byteCount = 3 * GB,
+        canLogins = true,
+        left = listOf(
+            TakeoutLeft(Sdk.SidecarTakeoutLeftPasskeys), TakeoutLeft(Sdk.SidecarTakeoutLeftLogins), TakeoutLeft(Sdk.SidecarTakeoutLeftCalendars),
+            TakeoutLeft(Sdk.SidecarTakeoutLeftMailElsewhere), TakeoutLeft("made_up"),
+        ),
+    )
+    private var ui by mutableStateOf<TakeoutUi?>(ready)
+    private var press by mutableStateOf(TakeoutPress())
+    private val asked = mutableListOf<String>()
+
+    private val actions = object : TakeoutActions {
+        override fun setLogins(include: Boolean) = say("logins $include")
+        override fun measure() = say("count")
+        override fun pick(word: String) = say("pick $word".trim())
+        override fun pickAgain(word: String) = say("pick again $word".trim())
+        override fun goOn(word: String) = say("go on $word".trim())
+        override fun startOver() = say("start over")
+        override fun cancel() = say("cancel")
+        override fun closeDone() = say("close")
+    }
+
+    private fun say(what: String) {
+        asked += what
+    }
+
+    @Before
+    fun still() {
+        Settings.Global.putFloat(application.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+    }
+
+    private fun words(@StringRes id: Int, vararg values: Any) = application.getString(id, *values)
+
+    private fun page() = compose.setContent { URNetworkTheme { TakeoutFrame(ui, SidecarHostState.Online, press, actions, onBack = {}) } }
+
+    private fun show(next: TakeoutUi, pressed: TakeoutPress = TakeoutPress()) {
+        compose.runOnIdle {
+            ui = next
+            press = pressed
+        }
+        compose.waitForIdle()
+    }
+
+    private fun button(name: String) = compose.onNode(hasText(name) and hasClickAction())
+
+    private fun noButton(name: String) = button(name).assertDoesNotExist()
+
+    private fun has(name: String) = assertNotEquals(name, 0, compose.onAllNodesWithText(name, substring = true).fetchSemanticsNodes().size)
+
+    private fun hasNot(name: String) = compose.onAllNodesWithText(name, substring = true).assertCountEquals(0)
+
+    private fun assertAsked(vararg expected: String) = compose.runOnIdle { assertEquals(expected.toList(), asked) }
+
+    /** The logins are never chosen ahead, and that anybody can read the copy is said whether they are in it or not. */
+    @Test
+    fun whatIsInItAndWhatIsNotStandBeforeTheButton() {
+        page()
+        has(words(R.string.takeout_part_files))
+        hasNot("made_up")
+        compose.onNode(isToggleable()).assertIsOff().performClick()
+        has(words(R.string.takeout_plain))
+        has(words(R.string.takeout_logins_warning))
+        hasNot(words(R.string.takeout_left_mail_elsewhere))
+        button(words(R.string.bot_run_show_more)).performClick()
+        has(words(R.string.takeout_left_mail_elsewhere))
+        button(words(R.string.takeout_begin)).assertIsEnabled().performClick()
+        assertAsked("logins true", "pick")
+    }
+
+    @Test
+    fun nothingBeginsWhileItIsCountedOrWhileTheLastPressRuns() {
+        page()
+        show(ready.copy(stateId = Sdk.SidecarTakeoutStateCounting))
+        has(words(R.string.takeout_measuring))
+        button(words(R.string.takeout_begin)).assertIsNotEnabled()
+        show(ready, TakeoutPress(busy = true))
+        compose.onNode(isToggleable()).assertIsNotEnabled()
+        assertAsked()
+    }
+
+    @Test
+    fun aRefusalSaysWhyAndLeavesTheButton() {
+        page()
+        show(ready, TakeoutPress(refused = true))
+        has(words(R.string.takeout_error_unlock))
+        show(ready.copy(place = "content://x", freeByteCount = GB, hasRoom = false, needByteCount = 3 * GB))
+        hasNot(words(R.string.takeout_error_unlock))
+        button(words(R.string.takeout_begin)).assertIsEnabled()
+        show(ready.copy(errorId = "made_up"))
+        has(words(R.string.takeout_error_failed))
+    }
+
+    /** What couldn't be counted is counted again, and no copy begins of what the page doesn't say. */
+    @Test
+    fun whatWasNotCountedIsCountedAgain() {
+        page()
+        show(ready.copy(stateId = Sdk.SidecarTakeoutStateIdle, parts = emptyList(), errorId = Sdk.SidecarTakeoutErrorNetwork))
+        has(words(R.string.takeout_error_network))
+        button(words(R.string.takeout_begin)).assertIsNotEnabled()
+        button(words(R.string.try_again)).performClick()
+        assertAsked("count")
+    }
+
+    /** A phone without a screen lock asks for a typed word, and has no logins to offer. */
+    @Test
+    fun withoutALockTheWordIsTypedFirst() {
+        page()
+        show(ready.copy(canLogins = false, asksWord = "takeout"))
+        compose.onNode(isToggleable()).assertDoesNotExist()
+        has(words(R.string.takeout_type_word_phone, "takeout"))
+        val begin = button(words(R.string.takeout_begin))
+        begin.assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextInput("takeout")
+        begin.assertIsEnabled().performClick()
+        show(ready.copy(stateId = Sdk.SidecarTakeoutStateStopped, canGoOn = true, asksWord = "takeout"))
+        button(words(R.string.takeout_go_on)).performClick()
+        assertAsked("pick takeout", "go on takeout")
+    }
+
+    @Test
+    fun aCopyThatRunsCanBeStopped() {
+        page()
+        show(
+            ready.copy(
+                stateId = Sdk.SidecarTakeoutStateRunning, runningPartId = Sdk.SidecarTakeoutPartFiles, doneByteCount = GB, totalByteCount = 3 * GB, canCancel = true,
+            ),
+        )
+        has(words(R.string.takeout_running, words(R.string.takeout_part_files)))
+        noButton(words(R.string.takeout_begin))
+        button(words(R.string.cancel)).performClick()
+        assertAsked("cancel")
+    }
+
+    /** The folder is asked for again only where the copy can't go on without. */
+    @Test
+    fun aStoppedCopyGoesOn() {
+        page()
+        val stopped = ready.copy(stateId = Sdk.SidecarTakeoutStateStopped, canGoOn = true)
+        val choose = words(R.string.storage_export_choose)
+        show(stopped)
+        noButton(choose)
+        button(words(R.string.takeout_go_on)).performClick()
+        button(words(R.string.takeout_start_over)).performClick()
+        show(stopped, TakeoutPress(placeGone = true))
+        has(words(R.string.takeout_error_folder_gone))
+        button(choose).performClick()
+        show(stopped.copy(errorId = Sdk.SidecarTakeoutErrorFolderOther))
+        button(choose).assertIsEnabled()
+        // one that can't go on can only be begun anew
+        show(stopped.copy(canGoOn = false))
+        noButton(words(R.string.takeout_go_on))
+        button(words(R.string.takeout_start_over)).performClick()
+        assertAsked("go on", "start over", "pick again", "start over")
+    }
+
+    @Test
+    fun aCopyThatIsDoneSaysWhatItCouldNotRead() {
+        page()
+        val done = ready.copy(stateId = Sdk.SidecarTakeoutStateDone, done = TakeoutDone("USB drive", 3 * GB, unreadCount = 2))
+        show(done)
+        noButton(words(R.string.takeout_open_folder))
+        show(done, TakeoutPress(place = "content://x"))
+        button(words(R.string.takeout_open_folder)).assertIsEnabled()
+        has(words(R.string.takeout_done))
+        has("USB drive")
+        has(application.resources.getQuantityString(R.plurals.takeout_left_unread, 2, 2))
+        button(words(R.string.done)).performClick()
+        assertAsked("close")
+    }
+
+    /** Before a deletion it opens the page, and the question is gone. Without a Sidecar there is nothing to take out. */
+    @Test
+    fun beforeADeletionItLeadsToThePage() {
+        var hasSidecar by mutableStateOf(true)
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalTakeout provides if (hasSidecar) ({ say("open") }) else null) { TakeoutBeforeDelete(enabled = true) { say("closed") } }
+            }
+        }
+        button(words(R.string.takeout_before_delete)).performClick()
+        assertAsked("closed", "open")
+        compose.runOnIdle { hasSidecar = false }
+        compose.waitForIdle()
+        noButton(words(R.string.takeout_before_delete))
+    }
+}

@@ -129,12 +129,14 @@ import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.signout.LocalSignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutQuestionHost
+import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.account.storage.OldVersionsScreen
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.storage.TakeoutScreen
 import com.bringyour.network.ui.account.storage.UnsentScreen
 import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
@@ -144,9 +146,9 @@ import com.bringyour.network.ui.account.team.TeamScreen
 import com.bringyour.network.ui.account.team.teamPlanWay
 import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
 import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
+import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
-import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
@@ -694,6 +696,9 @@ private fun MainNavHostContent(
             unsavedWork = { navController.navigate(KeptRoute) { launchSingleTop = true } },
         )
     }
+
+    // the readable copy of everything, from where a plan, an account or a Team ends
+    val openTakeout: (() -> Unit)? = if (sidecarShell) ({ navController.navigate(Route.Takeout) { launchSingleTop = true } }) else null
 
     // the feedback survey: its own tab, or a page of Settings once the
     // conversation took the tab (Q-UI-16)
@@ -1492,7 +1497,7 @@ private fun MainNavHostContent(
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -2772,12 +2777,12 @@ fun MainNavContent(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
                             openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
+                            openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
-                            openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
                 composable<Route.SettingsToConfirm>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3034,12 +3039,12 @@ fun MainNavContent(
                         takeWantedPlan = { entry.savedStateHandle.remove<Boolean>(WANTED_TEAM_PLAN) == true },
                         wantsProjects = wantsProjects,
                         onProjectsOpened = { entry.savedStateHandle[WANTED_TEAM_PROJECTS] = false },
+                        onOpenAgent = { name -> if (shows()) navController.navigate(BotAgentCardRoute(name)) },
                     )
                 }
                 // whoever was sent an invitation, whatever their own network has
                 composable<Route.TeamJoin>(
                     enterTransition = NavigationAnimations.enterTransition(),
-                        onOpenAgent = { name -> if (shows()) navController.navigate(BotAgentCardRoute(name)) },
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
@@ -3124,6 +3129,7 @@ fun MainNavContent(
                                 takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                                 oldVersions = { navController.navigate(Route.OldVersions) },
                                 unsent = { navController.navigate(Route.UnsentChanges) },
+                                takeout = { navController.navigate(Route.Takeout) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -3151,6 +3157,18 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         UnsentScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.Takeout>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        TakeoutScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

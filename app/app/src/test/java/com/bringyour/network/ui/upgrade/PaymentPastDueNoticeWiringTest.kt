@@ -163,7 +163,7 @@ class PaymentPastDueNoticeWiringTest {
 
     @Test
     fun playShowsTheNoticeWithoutTheUpdatePaymentAction() {
-        // Play's Manage subscription opens nothing, so its notice is the text alone
+        // Play's Manage subscription opens nothing, so its notice has no action that pays
         val playHooks = code(src("google/$upgrade/PaymentMethodHooks.kt"))
         assertTrue(
             Regex("""fun rememberUpdatePaymentAction\([^)]*\): \(\(\) -> Unit\)\? = null""").containsMatchIn(playHooks)

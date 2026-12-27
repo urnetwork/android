@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.storage.TakeoutBeforeDelete
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -75,7 +76,7 @@ internal fun TeamDeletionQuestion(
         ),
         onDismiss = onCancel,
         busy = sending,
-        extra = { DeletionName(deletion, needsBackup, onBackUp, onName) },
+        extra = { DeletionName(deletion, needsBackup, onBackUp, onCancel, onName) },
     )
 }
 
@@ -84,11 +85,16 @@ private fun ColumnScope.DeletionName(
     deletion: TeamDeletionUi,
     needsBackup: Boolean,
     onBackUp: () -> Unit,
+    onCancel: () -> Unit,
     onName: (String) -> Unit,
 ) {
     // typed again after each opening, and kept in no saved state
     var typed by remember(deletion.id) { mutableStateOf(TextFieldValue()) }
-    if (deletion.stateId != Sdk.SidecarTeamStepFailed) KitNote(stringResource(R.string.team_delete_storage))
+    if (deletion.stateId != Sdk.SidecarTeamStepFailed) {
+        KitNote(stringResource(R.string.team_delete_storage))
+        // the question is left for it, and asked anew after it
+        TakeoutBeforeDelete(enabled = deletion.stateId == Sdk.SidecarTeamStepConfirm, onOpen = onCancel)
+    }
     if (needsBackup) {
         KitNote(stringResource(R.string.team_delete_key_warning))
         KitButton(

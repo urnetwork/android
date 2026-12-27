@@ -33,6 +33,9 @@ internal class StorageViewModel @Inject constructor(
     val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
     private val resolver: ContentResolver = context.contentResolver
 
+    // the readable copy, for the row's line: this counts nothing
+    val takeout = takeoutPage(host, access, resolver)
+
     /** Exports into the folder the person picked, which the app may write until they take it back. */
     fun export(folder: Uri) {
         val grant = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
