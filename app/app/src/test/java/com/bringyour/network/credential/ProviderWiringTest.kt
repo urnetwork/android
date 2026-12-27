@@ -41,6 +41,19 @@ class ProviderWiringTest {
         assertFalse(provider.contains("Log."))
     }
 
+    /** Which site has approval keys is the sdk's to say (SidecarPasskeyApproves). */
+    @Test
+    fun anApprovalKeyIsNeitherOfferedNorAskedFor() {
+        val service = source("credential/BurnerCredentialService")
+        assertTrue(service.contains("!approves(false, option.requestJson)"))
+        assertTrue(service.contains("!approves(true, request.requestJson)"))
+        assertTrue(service.contains("Sdk::sidecarPasskeyApproves"))
+        val window = source("credential/ProviderWindow")
+        val refusal = window.indexOf("Sdk.sidecarPasskeyApproves(passkey.rp)")
+        assertTrue(refusal in 0 until window.indexOf("host.beginFill("))
+        assertTrue(window.contains("R.string.fill_passkey_approval"))
+    }
+
     @Test
     fun aColdSessionIsMailOnlyBoundedByTheGrantAndSeparateFromSetup() {
         val host = source("sidecar/SdkSidecarHost")

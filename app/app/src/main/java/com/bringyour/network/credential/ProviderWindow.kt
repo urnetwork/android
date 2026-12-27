@@ -52,6 +52,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarComponentsListener
 import com.bringyour.sdk.SidecarMailBook
@@ -110,6 +111,9 @@ private sealed interface ProviderPage {
         val choose: (ProviderChoice) -> Unit,
     ) : ProviderPage
     class Elsewhere(val receiver: String) : ProviderPage
+
+    /** An approval key of ur.io's, which the service doesn't offer Burner for. */
+    class ApprovalKey(val site: String) : ProviderPage
     data object Failed : ProviderPage
 }
 
@@ -151,6 +155,10 @@ internal fun ComponentActivity.showProvider(
             )
         }
         LaunchedEffect(Unit) {
+            if (passkey != null && Sdk.sidecarPasskeyApproves(passkey.rp)) {
+                page = ProviderPage.ApprovalKey(passkey.rp)
+                return@LaunchedEffect
+            }
             val grant = host.beginFill(settings.fillWindowMillis, generation) ?: run {
                 page = ProviderPage.Failed
                 return@LaunchedEffect
@@ -265,6 +273,7 @@ private fun ProviderSheet(page: ProviderPage, onCancel: () -> Unit, onSetup: (Bo
     when (page) {
         ProviderPage.Opening -> ProviderNotice(onCancel) { AutofillWait(stringResource(R.string.burner_autofill_opening)) }
         ProviderPage.Failed -> ProviderNotice(onCancel) { KitMessage(stringResource(R.string.burner_provider_failed)) }
+        is ProviderPage.ApprovalKey -> ProviderNotice(onCancel) { KitMessage(stringResource(R.string.fill_passkey_approval, page.site)) }
         is ProviderPage.NativeSite -> {
             var site by rememberSaveable { mutableStateOf("") }
             val host = autofillHostOf(site)
