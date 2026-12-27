@@ -36,7 +36,7 @@ enum class SidecarSetting(val id: String, @StringRes val nameId: Int) {
     RecoveryCode("recovery_code", R.string.recovery_code),
     ConnectedServices("connected_services", R.string.settings_connected_services),
     Calendars("calendars", R.string.calendar_links_title),
-    Agents("agents", R.string.bot_agents_title),
+    Agents("agents", R.string.bot_harness_title),
     Models("models", R.string.models_title),
     Memory("memory", R.string.amp_memory),
     DefaultMentor("default_mentor", R.string.amp_default),

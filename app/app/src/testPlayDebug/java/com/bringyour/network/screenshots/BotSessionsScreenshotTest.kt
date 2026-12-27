@@ -442,7 +442,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
             listOf(
                 BotHarnessItem(
                     "d2", name = "workshop", status = "working",
-                    agents = listOf(BotHarnessAgent("a7", "release-notes", "qwen3.8-27b", "working"), BotHarnessAgent("a8", "triage", "gemma-4-12b", "waiting")),
+                    agents = listOf(BotHarnessAgent("a7", "release-notes", "qwen3.8-27b", "working", agentCount = 3), BotHarnessAgent("a8", "triage", "gemma-4-12b", "waiting")),
                 ),
                 BotHarnessItem("d3", name = "nas", status = "ready"),
                 BotHarnessItem("d4", status = "not_answering"),

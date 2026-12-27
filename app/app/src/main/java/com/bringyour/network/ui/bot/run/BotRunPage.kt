@@ -386,7 +386,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
         BotRunPill(stringResource(R.string.support_agents), routes.agents)
     } else {
         BotRunPill(
-            pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else null,
+            pluralStringResource(R.plurals.bot_harnesses_sessions, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else null,
             spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
         )
     }

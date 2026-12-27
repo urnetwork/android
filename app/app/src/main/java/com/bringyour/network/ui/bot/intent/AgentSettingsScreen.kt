@@ -98,7 +98,7 @@ internal fun AgentSettingsFrame(
     )
     val words = listOf(ui.read, ui.digestRead, ui.foldersRead, ui.approvalsRead).map { pageWords(it, host, empty = unread, failed = unread) }
     var sheet by rememberSaveable { mutableStateOf(AgentSheet.None) }
-    KitScreen(title = stringResource(R.string.bot_agents_title), onBack = onBack) {
+    KitScreen(title = stringResource(R.string.bot_harness_title), onBack = onBack) {
         KitColumn {
             notice(ui, actions)
             read(ui.read.shown, words[0], actions::refresh, skeletonRows = 5) {
