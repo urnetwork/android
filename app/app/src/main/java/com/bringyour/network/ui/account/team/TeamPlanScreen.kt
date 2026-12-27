@@ -365,7 +365,7 @@ private fun KitColumnScope.offer(ui: TeamPlanUi, actions: TeamPlanActions) {
         ui.terms.forEach { term ->
             KitRow(
                 title = teamTerm(term.id).orEmpty(),
-                supporting = teamTermPrices(term, further = ui.planOn).joinToString("\n"),
+                supporting = teamTermPrices(term).joinToString("\n"),
                 end = if (only) KitEnd.None else KitEnd.Choice(term.chosen),
                 enabled = !ui.button.busy,
                 onClick = if (only) null else ({ actions.chooseTerm(term.id) }),
@@ -393,14 +393,14 @@ private fun KitColumnScope.offer(ui: TeamPlanUi, actions: TeamPlanActions) {
 private fun teamStorage(byteCount: Long): String? =
     if (byteCount <= 0) null else stringResource(R.string.team_storage_included, storageSize(byteCount))
 
-/** A term's prices, each beside what it is for. With [further] the first seats are billed already, elsewhere. */
+/** A term's prices, each beside what it is for. It has no first seats where they are billed already, elsewhere. */
 @Composable
-private fun teamTermPrices(term: TeamPlanTerm, further: Boolean): List<String> {
+private fun teamTermPrices(term: TeamPlanTerm): List<String> {
     val first = stringResource(R.string.team_plan_first_seats, term.firstSeats)
     if (term.storePrice.isNotEmpty()) return listOfNotNull(kitFacts(first, term.storePrice))
     val locale = planLocale()
     return listOfNotNull(
-        if (further) null else kitFacts(first, kitMoney(term.firstSeatsNanoUsd, KitMoney.Exact, locale)),
+        if (term.firstSeats == 0L) null else kitFacts(first, kitMoney(term.firstSeatsNanoUsd, KitMoney.Exact, locale)),
         kitFacts(stringResource(R.string.team_plan_further_seat), kitMoney(term.seatNanoUsd, KitMoney.Exact, locale)),
     )
 }
