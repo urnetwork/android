@@ -3618,6 +3618,7 @@
     <string name="left_data_body">يمسح هذا البريد وبيانات الدخول المحفوظة والجلسات والملفات التي تركتها عمليات دخول سابقة هنا، مع مفاتيحها. ما لا يوجد إلا على هذا الجهاز يضيع نهائيًا، حتى للأجهزة الأخرى التي تستخدمه. ويبقى هذا الجهاز في قائمة أجهزة الحساب إلى أن تزيله من جهاز آخر.</string>
     <string name="left_data_erase">امسح بيانات هذا الجهاز</string>
     <string name="left_data_title">هل تريد مسح بيانات هذا الجهاز؟</string>
+    <string name="left_data_unknown">بيانات لا يمكن قراءتها</string>
     <string name="licenses">التراخيص</string>
     <string name="licenses_data_header">إسناد البيانات</string>
     <string name="licenses_intro">تم بناء URnetwork باستخدام البرمجيات مفتوحة المصدر والبيانات أدناه. يعرض كل إدخال ترخيصه وأي إشعار يتطلبه.</string>

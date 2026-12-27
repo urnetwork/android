@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Esto borra el correo, los accesos guardados, las sesiones y los archivos que dejaron aquí inicios de sesión anteriores, y sus claves. Lo que solo está en este dispositivo se pierde para siempre, también para otros dispositivos que lo usan. La cuenta sigue mostrando este dispositivo hasta que lo quites en otro.</string>
     <string name="left_data_erase">Borrar los datos de este dispositivo</string>
     <string name="left_data_title">¿Borrar los datos de este dispositivo?</string>
+    <string name="left_data_unknown">Datos que no se pueden leer</string>
     <string name="licenses">Licencias</string>
     <string name="licenses_data_header">Atribuciones de datos</string>
     <string name="licenses_intro">URnetwork está hecho con el software de código abierto y los datos que se indican a continuación. Cada entrada muestra su licencia y cualquier aviso que requiera.</string>

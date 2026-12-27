@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Usuwa pocztę, zapisane dane logowania, sesje i pliki pozostawione tu przez wcześniejsze logowania oraz ich klucze. To, co jest tylko na tym urządzeniu, przepada na zawsze, także dla innych urządzeń, które z tego korzystają. Konto nadal pokazuje to urządzenie, dopóki nie usuniesz go na innym.</string>
     <string name="left_data_erase">Usuń dane z tego urządzenia</string>
     <string name="left_data_title">Usunąć dane z tego urządzenia?</string>
+    <string name="left_data_unknown">Dane, których nie można odczytać</string>
     <string name="licenses">Licencje</string>
     <string name="licenses_data_header">Źródła danych</string>
     <string name="licenses_intro">URnetwork korzysta z poniższego oprogramowania open source i danych. Przy każdej pozycji podano jej licencję oraz wymagane informacje.</string>

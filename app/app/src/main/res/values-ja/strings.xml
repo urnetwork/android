@@ -3618,6 +3618,7 @@
     <string name="left_data_body">以前のサインインがここに残したメール、保存済みのログイン情報、セッション、ファイルとその鍵を消去します。このデバイスにしかないものは完全に失われ、それを使っているほかのデバイスからも使えなくなります。別のデバイスで削除するまで、アカウントにはこのデバイスが表示されたままです。</string>
     <string name="left_data_erase">このデバイスのデータを消去</string>
     <string name="left_data_title">このデバイスのデータを消去しますか？</string>
+    <string name="left_data_unknown">読み取れないデータ</string>
     <string name="licenses">ライセンス</string>
     <string name="licenses_data_header">データの出典</string>
     <string name="licenses_intro">URnetwork は以下のオープンソースソフトウェアとデータを使用しています。各項目にはそのライセンスと必要な告知が表示されます。</string>

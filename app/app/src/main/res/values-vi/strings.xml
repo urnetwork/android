@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Thao tác này xóa thư, thông tin đăng nhập đã lưu, phiên và tệp mà các lần đăng nhập trước để lại ở đây, cùng khóa của chúng. Những gì chỉ có trên thiết bị này sẽ mất vĩnh viễn, kể cả với các thiết bị khác đang dùng chúng. Tài khoản vẫn liệt kê thiết bị này cho đến khi bạn gỡ nó trên thiết bị khác.</string>
     <string name="left_data_erase">Xóa dữ liệu của thiết bị này</string>
     <string name="left_data_title">Xóa dữ liệu của thiết bị này?</string>
+    <string name="left_data_unknown">Dữ liệu không đọc được</string>
     <string name="licenses">Giấy phép</string>
     <string name="licenses_data_header">Nguồn dữ liệu</string>
     <string name="licenses_intro">URnetwork được xây dựng bằng phần mềm nguồn mở và dữ liệu dưới đây. Mỗi mục hiển thị giấy phép và mọi thông báo bắt buộc.</string>

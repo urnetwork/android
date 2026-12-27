@@ -3618,6 +3618,7 @@
     <string name="left_data_body">Dit wist de e-mail, opgeslagen logins, sessies en bestanden die eerdere aanmeldingen hier hebben achtergelaten, en hun sleutels. Wat alleen op dit apparaat staat, is voorgoed weg, ook voor andere apparaten die het gebruiken. Het account blijft dit apparaat tonen tot je het op een ander verwijdert.</string>
     <string name="left_data_erase">Gegevens van dit apparaat wissen</string>
     <string name="left_data_title">Gegevens van dit apparaat wissen?</string>
+    <string name="left_data_unknown">Gegevens die niet te lezen zijn</string>
     <string name="licenses">Licenties</string>
     <string name="licenses_data_header">Gegevensbronnen</string>
     <string name="licenses_intro">URnetwork is gebouwd met de onderstaande opensourcesoftware en gegevens. Bij elk item staan de licentie en eventuele verplichte vermeldingen.</string>

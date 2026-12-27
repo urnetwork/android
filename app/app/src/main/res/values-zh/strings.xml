@@ -3618,6 +3618,7 @@
     <string name="left_data_body">这会清除之前的登录留在此处的邮件、已保存的登录信息、会话和文件，以及它们的密钥。仅存于此设备上的内容将永久丢失，正在使用这些内容的其他设备也无法再使用。在您从其他设备上移除此设备之前，账户仍会列出它。</string>
     <string name="left_data_erase">清除此设备的数据</string>
     <string name="left_data_title">清除此设备的数据？</string>
+    <string name="left_data_unknown">无法读取的数据</string>
     <string name="licenses">许可</string>
     <string name="licenses_data_header">数据来源</string>
     <string name="licenses_intro">URnetwork 使用了以下开源软件和数据。每一项都列出了其许可及所需的声明。</string>

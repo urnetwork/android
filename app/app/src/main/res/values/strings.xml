@@ -3909,6 +3909,7 @@
     <string name="left_data_body">This erases the mail, saved logins, sessions and files that earlier sign-ins left here, and their keys. What is only on this device is lost for good, also for other devices that use it. The account still lists this device until you remove it on another one.</string>
     <string name="left_data_erase">Erase this device’s data</string>
     <string name="left_data_title">Erase this device’s data?</string>
+    <string name="left_data_unknown">Data that can’t be read</string>
     <string name="licenses">Licenses</string>
     <string name="licenses_data_header">Data attributions</string>
     <string name="licenses_intro">URnetwork is built with the open source software and data below. Each entry shows its license and any notice it requires.</string>
