@@ -404,6 +404,13 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- keeps the process running while the person signs in in their browser, for the few
+             minutes that a short service has (sidecar/SidecarSignInService) -->
+        <service
+            android:name=".sidecar.SidecarSignInService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
         <!-- builds and runs the person's Go apps in a hidden web view, in a process of its
              own: its storage is apart from the app's, and the VPN service's process never
              loads it (goapp/GoAppEngineService) -->

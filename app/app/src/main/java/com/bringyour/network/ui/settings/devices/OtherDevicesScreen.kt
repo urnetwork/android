@@ -471,6 +471,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
     val cosign = if (1 < revocation.signatureCount) stringResource(R.string.other_device_admin_approval) else null
     val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
     val lost = stringResource(R.string.other_device_lost_effect)
+    val plans = stringResource(R.string.plans_lost_device)
     val loses = revocation.lossId.isNotEmpty()
     val remove = stringResource(if (loses) R.string.other_device_files_confirm else R.string.agent_prefs_revoke)
     val files = if (loses) lostFiles(revocation) else null
@@ -500,7 +501,11 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
                 presence?.let { note(it, key = "presence") }
                 group("facts") { KitFacts(facts) }
                 cosign?.let { note(it, key = "cosign") }
-                if (revocation.reasonId == Sdk.SidecarRevokeLost) note(lost, key = "lost")
+                if (revocation.reasonId == Sdk.SidecarRevokeLost) {
+                    note(lost, key = "lost")
+                    // a plan's sign-in was on that device alone: its company ends it
+                    note(plans, key = "plans")
+                }
             },
         ) { line ->
             KitRow(

@@ -8,7 +8,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
@@ -131,7 +130,6 @@ internal class StorageBringBackViewModel @Inject constructor(
     host: SidecarHost,
     access: SidecarSdkAccess,
     @ApplicationContext context: Context,
-    private val saved: SavedStateHandle,
 ) : ViewModel(), StorageBringBackActions {
     val hostState = host.state
     val code = TypedCode()
@@ -145,13 +143,16 @@ internal class StorageBringBackViewModel @Inject constructor(
     )
     private val picked = PickedFiles(context)
 
+    // what the person picked on this page. It is gone with the app: after a restart nothing opens a folder by itself
+    private var pickedDir: String? = null
+
     // what the open controller still has to check. A picker is a background, which closes the Sidecar and what it had
     // checked with it, so the next one checks the same again
     private var unchecked: String? by mutableStateOf(null)
 
     init {
         viewModelScope.launch {
-            snapshotFlow { back.controller }.distinctUntilChanged().collect { if (it != null) unchecked = saved[PICKED] }
+            snapshotFlow { back.controller }.distinctUntilChanged().collect { if (it != null) unchecked = pickedDir }
         }
         viewModelScope.launch {
             snapshotFlow { Triple(back.controller, back.current, unchecked) }.collect { (controller, ui, dir) ->
@@ -178,18 +179,18 @@ internal class StorageBringBackViewModel @Inject constructor(
     override fun pickFiles(files: List<Uri>) = pick(filesDir(files))
 
     private fun letGoOf(held: Boolean?) {
-        if (held == false && saved.get<String>(PICKED) == null) picked.letGo()
+        if (held == false && pickedDir == null) picked.letGo()
     }
 
     /** The person is done with what they picked. One that is still read is let go of once it isn't. */
     private fun forget() {
-        saved.remove<String>(PICKED)
+        pickedDir = null
         letGoOf(back.current?.holdsFolder)
     }
 
     private fun pick(dir: String) {
         picked.take(dir)
-        saved[PICKED] = dir
+        pickedDir = dir
         unchecked = dir
     }
 
@@ -233,8 +234,4 @@ internal class StorageBringBackViewModel @Inject constructor(
     }
 
     override fun onCleared() = code.clear()
-
-    private companion object {
-        const val PICKED = "picked"
-    }
 }

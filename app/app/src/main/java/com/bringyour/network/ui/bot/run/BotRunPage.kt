@@ -380,6 +380,9 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
     val before = listOf(
         BotRunPill(stringResource(R.string.bot_run_this_device), routes.harnesses),
         BotRunPill(model?.shortName ?: stringResource(R.string.models_title), routes.models, spoken = model?.let { kitFacts(it.name, seen) }, isName = true),
+    ) + listOfNotNull(
+        // the person's own plan, which its work counts toward
+        model?.planName?.ifEmpty { null }?.let { BotRunPill(stringResource(R.string.plans_using, it), routes.plans) },
     )
     // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
     val named = if (agents == null) {

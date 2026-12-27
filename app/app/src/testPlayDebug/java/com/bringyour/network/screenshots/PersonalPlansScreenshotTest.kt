@@ -4,9 +4,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.account.plans.PersonalPlanUi
 import com.bringyour.network.ui.account.plans.PersonalPlansActions
 import com.bringyour.network.ui.account.plans.PersonalPlansUi
-import com.bringyour.network.ui.account.plans.PlanAppUi
-import com.bringyour.network.ui.account.plans.PlanLimitUi
-import com.bringyour.network.ui.account.plans.PlanMachineUi
+import com.bringyour.network.ui.account.plans.PlanStepUi
 import com.bringyour.network.ui.account.plans.PlansFrame
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitShown
@@ -14,12 +12,12 @@ import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-/** Account > Plans (DESIGN-UI A6) and the machines of Google AI (T61) over sample values. */
+/** Account > Plans (DESIGN-UI A6) over sample values. */
 class PersonalPlansScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun none() = capture("plans-none", sample.copy(plans = sample.plans.map { PersonalPlanUi(it.key, it.name, it.company, NOT_CONNECTED, canConnect = true) }))
+    fun none() = capture("plans-none", sample.copy(plans = listOf(chatGpt, grok)))
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -31,7 +29,15 @@ class PersonalPlansScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun machines() = capture("plans-google", sample.copy(machinesOpen = true))
+    fun code() = capture(
+        "plans-code",
+        sample.copy(
+            step = PlanStepUi(
+                "r1", Sdk.SidecarPersonalPlanStepCode, Sdk.SidecarPersonalPlanConnect, Sdk.SidecarPersonalPlanGrok, "Grok", "xAI",
+                code = "WXYZ-1234", address = "https://accounts.example.com/device", expireMillis = RESET_MILLIS,
+            ),
+        ),
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -43,53 +49,26 @@ class PersonalPlansScreenshotTest : ScreenshotTest() {
     }
 
     private companion object {
-        val NOT_CONNECTED: String = Sdk.SidecarPersonalPlanNotConnected
-
         // Monday the 4th of January 2027, noon in UTC
         const val RESET_MILLIS = 1_799_064_000_000
 
-        val machines = listOf(
-            PlanMachineUi(
-                "m1", "Dana's Mac", state = Sdk.SidecarPlanMachineSignedIn, version = "2.4", account = "dana@example.com", plan = "AI Pro",
-                canDisconnect = true, models = listOf("Gemini 4 Pro", "Gemini 4 Flash"),
-                limits = listOf(PlanLimitUi("Gemini 4 Pro", "5 hr", 6200, RESET_MILLIS)),
-            ),
-            PlanMachineUi("m2", "Build enclave", enclave = true, state = Sdk.SidecarPlanMachineSignedOut, version = "2.4", canSignIn = true),
-            PlanMachineUi("m3", "Lab PC", state = Sdk.SidecarPlanMachineNotFound),
-        )
+        val chatGpt = PersonalPlanUi(Sdk.SidecarPersonalPlanChatGpt, "ChatGPT", "OpenAI", Sdk.SidecarPersonalPlanNotConnected, canConnect = true)
+        val grok = PersonalPlanUi(Sdk.SidecarPersonalPlanGrok, "Grok", "xAI", Sdk.SidecarPersonalPlanNotConnected, canConnect = true)
         val sample = PersonalPlansUi(
             read = PageRead(kitShown("content", "", false)),
             plans = listOf(
-                PersonalPlanUi(
-                    Sdk.SidecarPersonalPlanChatGpt, "ChatGPT", "OpenAI", Sdk.SidecarPersonalPlanLimited, "dana@example.com", RESET_MILLIS,
-                    waitAtLimit = true, canReplace = true, canDisconnect = true,
-                    apps = listOf(PlanAppUi("a", "Dana's Mac", here = false, harness = "opencode", name = "OpenCode", allowed = true)), appsWarn = true,
+                chatGpt.copy(
+                    state = Sdk.SidecarPersonalPlanActive, account = "dana@example.com", waitAtLimit = true, canConnect = false, canUseAnother = true,
+                    canDisconnect = true, canSetLimitWait = true, canSetBackground = true,
                 ),
-                PersonalPlanUi(
-                    Sdk.SidecarPersonalPlanGrok, "Grok", "xAI", NOT_CONNECTED, canConnect = true, connectError = Sdk.SidecarPersonalPlanErrorNoReturn,
+                grok.copy(
+                    state = Sdk.SidecarPersonalPlanLimited, account = "dana@example.com", retryMillis = RESET_MILLIS, usageUrl = "https://grok.example.com/usage",
+                    canConnect = false, canTryAgain = true, canUseAnother = true, canDisconnect = true, canSetLimitWait = true,
                 ),
-                PersonalPlanUi(Sdk.SidecarPersonalPlanGoogle, "Google AI", "Google", Sdk.SidecarPersonalPlanActive, canConnect = true, machines = machines.take(1)),
             ),
-            machinesRead = PageRead(kitShown("content", "", false)),
-            machines = machines,
-            machineCount = 3,
         )
     }
 }
 
-internal object NoPlanActions : PersonalPlansActions {
-    override fun refresh() = Unit
-    override fun clearError() = Unit
-    override fun connect(plan: String) = Unit
-    override fun replace(plan: String) = Unit
-    override fun disconnect(plan: String) = Unit
-    override fun setLimitWait(plan: String, wait: Boolean) = Unit
-    override fun setAllowed(plan: String, harness: String, allowed: Boolean) = Unit
-    override fun proceed(revision: String) = Unit
-    override fun cancel() = Unit
-    override fun closeMachines() = Unit
-    override fun setMachineQuery(query: String) = Unit
-    override fun loadMoreMachines() = Unit
-    override fun askMachine(key: String, act: String) = Unit
-    override fun sendCode(code: String) = Unit
-}
+/** A page's acts that do nothing. */
+internal object NoPlanActions : PersonalPlansActions

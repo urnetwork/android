@@ -2270,7 +2270,6 @@ fun MainNavContent(
                         routes = PickerRoutes(
                             settings = { navController.navigate(Route.BotModelSettings) },
                             plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
-                            google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
                             key = if (sidecarShell) navController::openProviderKey else null,
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
                             computers = if (sidecarShell) ({ navController.navigate(BotHarnessesRoute()) }) else null,
@@ -3395,19 +3394,6 @@ fun MainNavContent(
                 ) { entry ->
                     if (sidecarShell) {
                         PlansScreen(onBack = { navController.popBackStack() }, openKey = entry.savedStateHandle.providerKeyToOpen())
-                    } else {
-                        LaunchedEffect(navController) { navController.popBackStack() }
-                    }
-                }
-
-                composable<Route.GooglePlans>(
-                    enterTransition = NavigationAnimations.enterTransition(),
-                    exitTransition = NavigationAnimations.exitTransition(),
-                    popEnterTransition = NavigationAnimations.popEnterTransition(),
-                    popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
-                    if (sidecarShell) {
-                        PlansScreen(onBack = { navController.popBackStack() }, googleOnly = true)
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

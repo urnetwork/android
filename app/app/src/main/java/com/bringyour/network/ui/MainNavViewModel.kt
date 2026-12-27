@@ -243,7 +243,6 @@ sealed class Route {
     @Serializable object ConnectedApps : Route()
     @Serializable object Plans : Route()
     // T4 opens T61 without carrying an account, machine, offer, code or URL.
-    @Serializable object GooglePlans : Route()
     @Serializable object Storage : Route()
     // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
     @Serializable object StoragePairing : Route()

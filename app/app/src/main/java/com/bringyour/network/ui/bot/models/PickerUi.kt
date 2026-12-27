@@ -41,7 +41,7 @@ internal data class PickerUi(
     val hiddenCount: Int = 0,
     val searches: List<ModelSearchUi> = emptyList(),
     val sources: List<ModelSourceUi> = emptyList(),
-    val canConnectGoogle: Boolean = false,
+    val canConnectPlan: Boolean = false,
     // how many tiers are off, whose models are not in the list
     val tiersOffCount: Int = 0,
     val rulesUnreadable: Boolean = false,
@@ -226,7 +226,7 @@ internal fun pickerUi(snapshot: SidecarModelPickerSnapshot, previous: PickerUi?)
             ModelSearchUi(it.key, it.providerName, it.label, it.usdPerSearch, it.disclosure, it.tierId)
         },
         sources = sdkValues(snapshot.sources.len(), snapshot.sources::get) { ModelSourceUi(it.source, it.priceDate, it.opens) },
-        canConnectGoogle = snapshot.canConnectGoogle, tiersOffCount = snapshot.tiersOffCount.toInt(),
+        canConnectPlan = snapshot.canConnectPlan, tiersOffCount = snapshot.tiersOffCount.toInt(),
         rulesUnreadable = snapshot.settingsUnreadable,
         confirm = snapshot.confirm?.let {
             ModelReviewUi(it.revision, it.changed, it.name, it.price, it.privacy, modelMembers(it.members), it.tierId)
