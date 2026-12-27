@@ -1857,6 +1857,8 @@
     <string name="top200_sign_paste">貼り付け</string>
     <string name="top200_sign_review">署名する前に、フリートID、ホットキー、エポックがトップ 200 ページと一致していることを確認してください。</string>
     <string name="top200_sign_this_device">このデバイス</string>
+    <string name="top200_starts_epoch">あなたの枠はエポック %1$d から始まります（%2$s 頃）。</string>
+    <string name="top200_starts_epoch_undated">あなたの枠はエポック %1$d から始まります。</string>
     <string name="top200_you_qualify">資格があります</string>
     <string name="top_matches">トップマッチ</string>
     <string name="total_account_points">アカウントの合計ポイント</string>

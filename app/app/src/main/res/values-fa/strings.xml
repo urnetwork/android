@@ -1857,6 +1857,8 @@
     <string name="top200_sign_paste">جای‌گذاری</string>
     <string name="top200_sign_review">پیش از امضا، بررسی کنید که شناسهٔ ناوگان، hotkey و دوره‌ها با صفحهٔ Top 200 مطابقت داشته باشند.</string>
     <string name="top200_sign_this_device">این دستگاه</string>
+    <string name="top200_starts_epoch">جایگاه شما با دورهٔ %1$d آغاز می‌شود، حدود %2$s.</string>
+    <string name="top200_starts_epoch_undated">جایگاه شما با دورهٔ %1$d آغاز می‌شود.</string>
     <string name="top200_you_qualify">واجد شرایط هستید</string>
     <string name="top_matches">بهترین تطابق‌ها</string>
     <string name="total_account_points">مجموع امتیاز حساب</string>

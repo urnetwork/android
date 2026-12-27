@@ -1876,6 +1876,8 @@
     <string name="top200_sign_paste">Paste</string>
     <string name="top200_sign_review">Check that the fleet ID, hotkey and epochs match the Top 200 page before you sign.</string>
     <string name="top200_sign_this_device">This device</string>
+    <string name="top200_starts_epoch">Your spot starts with epoch %1$d, around %2$s.</string>
+    <string name="top200_starts_epoch_undated">Your spot starts with epoch %1$d.</string>
     <string name="top200_you_qualify">You qualify</string>
     <string name="top_matches">Top Matches</string>
     <string name="total_account_points">Total account points</string>
