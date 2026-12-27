@@ -18,6 +18,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.goapp.SdkGoAppEngineHost
 import com.bringyour.network.isCredentialStorageUnlocked
 import com.bringyour.network.ui.account.storage.DocumentFolders
+import com.bringyour.network.ui.bot.folders.GivenFolderFiles
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.NetworkSpace
@@ -115,6 +116,28 @@ class SdkSidecarHost @Inject constructor(
         dropTime = { SidecarSendJobService.drop(context) },
         setWindow = { budgetMillis -> tell { setWindow(Sdk.SidecarAppWindowSend, budgetMillis) } },
     )
+
+    private val workNotices = SidecarWorkNotices(context)
+
+    /** What the person's sessions on this phone go on in once they left the app. */
+    internal val workWindow = SidecarWorkWindow(
+        start = { SidecarWorkService.start(context, it) },
+        stop = { SidecarWorkService.stop(context) },
+        showRunning = workNotices::showRunning,
+        showEnd = workNotices::showEnd,
+        takeEndAway = workNotices::takeEndAway,
+        begin = { tell { beginWork(SIDECAR_WORK_LIMIT_MILLIS, true) } },
+        refused = { endWork(Sdk.SidecarAppWorkOs) },
+    )
+
+    /** The person's word on the notice: the sessions go on when the app is in front again. Main thread. */
+    internal fun pauseWork() = tell { stopWork() }
+
+    /** Android took the time back, an Sdk.SidecarAppWork* reason. Main thread. */
+    internal fun endWork(reasonId: String) = tell { endWork(reasonId) }
+
+    internal fun tellPower(power: SidecarPowerState) = tell { setPower(power.toSdk()) }
+
     private val searchSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeSession = MutableStateFlow<SdkSidecarSession?>(null)
 
@@ -208,6 +231,7 @@ class SdkSidecarHost @Inject constructor(
             sidecarId = snapshot.sidecarId, message = snapshot.message,
         )
         sendWindow.follow(sending = snapshot.sendingMail)
+        workWindow.follow(sidecarWorkOf(snapshot.work))
     }
 
     // one the host has closed since the snapshot is none
@@ -459,6 +483,7 @@ class SdkSidecarHost @Inject constructor(
             val goAppEngines = SdkGoAppEngineHost(context) { it.goToolchainPackPath() }
             // an app without the Go compiler offers its download before the first build
             if (goAppEngines.hasGoToolchain()) it.setGoAppEngineHost(goAppEngines) else it.setGoAppEngineHostWithDownload(goAppEngines)
+            it.setGivenFolderHost(GivenFolderFiles(context.contentResolver))
             sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             sidecarSafetyChecker(context)?.let(it::setSafetyClassifierHost)
             it.setLocale(languageTagOf(context.resources.configuration))
@@ -485,6 +510,7 @@ class SdkSidecarHost @Inject constructor(
                 gate.setForeground(true)
                 tell { setForeground(true) }
                 sendWindow.end()
+                workWindow.returned()
                 opened()
             },
         )
@@ -497,9 +523,12 @@ class SdkSidecarHost @Inject constructor(
             override fun onStop(owner: LifecycleOwner) {
                 gate.setForeground(false)
                 var asksTime = false
+                // before the pause, since a phone that is low lets nothing go on
+                tellPower(sidecarPowerNow(context))
                 tell { asksTime = leaveForeground() }
                 // right after the pause, so that a mail on its way goes on
                 sendWindow.left(asksTime)
+                workWindow.left(sidecarWorkOf(host?.snapshot?.work))
             }
         })
 

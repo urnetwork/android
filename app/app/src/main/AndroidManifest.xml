@@ -10,6 +10,10 @@
 <!--    <uses-permission android:name="android.permission.TURN_SCREEN_ON" />-->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <!-- a session of the person's goes on with the screen off (sidecar/SidecarWorkService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 <!--    <uses-permission android:name="android.permission.USE_FINGERPRINT" />-->
 <!--    <uses-permission android:name="android.permission.USE_BIOMETRIC" />-->
@@ -410,6 +414,18 @@
             android:name=".sidecar.SidecarSignInService"
             android:exported="false"
             android:foregroundServiceType="shortService" />
+
+        <!-- keeps the person's sessions at work after they left the app, with a notice that has
+             a button to pause them: dataSync where the model is elsewhere, specialUse where it
+             runs on the phone, which no type fits -->
+        <service
+            android:name=".sidecar.SidecarWorkService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="An AI model that runs on the phone finishes the answer that the person asked for in the app, after they turn off the screen or open another app. A notification stays up while it works and has a button that pauses it. It ends with the answer, and pauses when the battery is low or the phone is hot." />
+        </service>
 
         <!-- builds and runs the person's Go apps in a hidden web view, in a process of its
              own: its storage is apart from the app's, and the VPN service's process never

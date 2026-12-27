@@ -68,10 +68,11 @@ internal fun AgentSettingsScreen(
     openInstructions: (() -> Unit)? = null,
     openGit: (() -> Unit)? = null,
     openAssistants: (() -> Unit)? = null,
+    openFolders: (() -> Unit)? = null,
     viewModel: AgentSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
-    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host, openGit, openAssistants)
+    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host, openGit, openAssistants, openFolders)
 }
 
 /** T72 over its values: what a run takes where nothing else says, then what is read for work left open. */
@@ -84,6 +85,7 @@ internal fun AgentSettingsFrame(
     host: SidecarHostState = SidecarHostState.Online,
     openGit: (() -> Unit)? = null,
     openAssistants: (() -> Unit)? = null,
+    openFolders: (() -> Unit)? = null,
 ) {
     val unread = stringResource(R.string.agent_prefs_unavailable)
     val titles = AgentTitles(
@@ -113,6 +115,9 @@ internal fun AgentSettingsFrame(
             }
             if (openAssistants != null) group("assistants") {
                 KitRow(stringResource(R.string.assistants_title), end = KitEnd.Go(), onClick = openAssistants)
+            }
+            if (openFolders != null) group("given folders") {
+                KitRow(stringResource(R.string.given_folders_title), end = KitEnd.Go(), onClick = openFolders)
             }
             // nothing below is known yet, or can be: why, and Retry, stand once
             if (ui.read.isLoading || ui.read.shown.body == KitBody.Unavailable) return@KitColumn

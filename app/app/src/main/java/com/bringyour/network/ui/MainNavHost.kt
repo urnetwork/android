@@ -172,6 +172,8 @@ import com.bringyour.network.ui.components.ComputeBarUi
 import com.bringyour.network.ui.components.LocalComputeBar
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.git.GitPages
+import com.bringyour.network.ui.bot.folders.GivenFoldersRoute
+import com.bringyour.network.ui.bot.folders.GivenFoldersScreen
 import com.bringyour.network.ui.bot.git.GitRoute
 import com.bringyour.network.ui.bot.git.GitScreen
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
@@ -2793,7 +2795,15 @@ fun MainNavContent(
                             openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
                             openGit = { navController.navigate(GitRoute()) },
                             openAssistants = { navController.navigate(Route.Assistants) },
+                            openFolders = { navController.navigate(GivenFoldersRoute) },
                         )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                botPage<GivenFoldersRoute> {
+                    if (sidecarShell) {
+                        GivenFoldersScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
