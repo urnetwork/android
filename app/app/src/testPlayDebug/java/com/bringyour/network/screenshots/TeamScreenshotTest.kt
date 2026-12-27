@@ -56,6 +56,7 @@ import com.bringyour.network.ui.account.team.TeamEntry
 import com.bringyour.network.ui.account.team.TeamJoinActions
 import com.bringyour.network.ui.account.team.TeamJoinFrame
 import com.bringyour.network.ui.account.team.TeamJoinUi
+import com.bringyour.network.ui.account.team.TeamLate
 import com.bringyour.network.ui.account.team.TeamNetwork
 import com.bringyour.network.ui.account.team.TeamNetworksActions
 import com.bringyour.network.ui.account.team.TeamNetworksFrame
@@ -607,9 +608,9 @@ class TeamScreenshotTest : ScreenshotTest() {
         TeamSignInFrame(
             TeamSignInUi(
                 content,
-                listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt)),
+                listOf(TeamProvider("1", "https://id.example.test", "urnetwork", Sdk.SidecarTeamAuthPrivateKeyJwt, used = true, canRenew = false)),
                 required = true, syncOn = true, syncUrl = "https://scim.example.test/v2", changeReasonId = "", groupsReasonId = "",
-                form = null, sync = null,
+                form = null, sync = null, accessDays = null, late = TeamLate(emptyList(), more = false, reasonId = ""), change = null,
             ),
             host,
             object : TeamSignInActions {},
@@ -765,6 +766,7 @@ class TeamScreenshotTest : ScreenshotTest() {
         networksRead = null,
         networks = emptyList(),
         networksMore = false,
+        networksClosed = emptyList(),
         switch = null,
     )
 

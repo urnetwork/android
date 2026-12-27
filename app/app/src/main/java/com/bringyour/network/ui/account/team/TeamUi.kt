@@ -48,6 +48,7 @@ internal data class TeamUi(
     val networksRead: PageRead?,
     val networks: List<TeamNetwork>,
     val networksMore: Boolean,
+    val networksClosed: List<TeamClosedNetwork>,
     val switch: TeamSwitchUi?,
     // how the Team's admins stand, an Sdk.SidecarTeamAdmins*; "" where the Team can lose one
     val adminsStandingId: String = "",
@@ -81,9 +82,13 @@ internal data class TeamOwnKeysUi(val allowed: Boolean, val some: Boolean, val r
 @Immutable
 internal data class TeamNetwork(val id: String, val name: String, val roleId: String, val tierId: String, val current: Boolean)
 
+/** A Team of the person's that they can't go to now: [reasonId] is Sdk.SidecarTeamClosed*. An Owner may repair its sign-in. */
+@Immutable
+internal data class TeamClosedNetwork(val id: String, val name: String, val reasonId: String, val canRepair: Boolean)
+
 /** The sign-in for another network is a secret: it is in no toString. */
 @Immutable
-internal class TeamSwitchUi(val networkId: String, val stateId: String, val byJwt: String, val error: TeamRefusal?)
+internal class TeamSwitchUi(val networkId: String, val stateId: String, val byJwt: String, val error: TeamRefusal?, val canRepair: Boolean = false)
 
 @Immutable
 internal data class TeamDeletionUi(
@@ -156,7 +161,12 @@ internal fun teamController(controller: SidecarTeamViewController) = object : Ki
             TeamNetwork(it.networkId, it.name, it.roleId, it.tierId, it.current)
         },
         networksMore = snapshot.networksMore,
-        switch = snapshot.switching?.let { TeamSwitchUi(it.networkId, it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage)) },
+        networksClosed = sdkValues(snapshot.networksClosed.len(), snapshot.networksClosed::get) {
+            TeamClosedNetwork(it.networkId, it.name, it.reasonId, it.canRepair)
+        },
+        switch = snapshot.switching?.let {
+            TeamSwitchUi(it.networkId, it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage), it.canRepair)
+        },
     )
 }
 
@@ -220,9 +230,18 @@ internal fun teamReason(id: String): String? = when (id) {
     else -> stringResource(R.string.sidecar_state_unavailable)
 }
 
-/** What a refusal says: the server's words where it gave some, else the app's own. */
+/** What the app says itself of a refusal of the Team's sign-in, whatever the server's words; null for any other. */
+@StringRes
+internal fun teamSignInRefusal(id: String): Int? = when (id) {
+    Sdk.SidecarTeamErrorOwnSignInFirst -> R.string.team_provider_error_own_sign_in
+    Sdk.SidecarTeamErrorProviderGone, Sdk.SidecarTeamErrorNoProvider -> R.string.team_provider_error_gone
+    Sdk.SidecarTeamErrorOwnProvider -> R.string.team_sso_open
+    else -> null
+}
+
+/** What a refusal says: the app's own words of a Team's sign-in, else the server's where it gave some, else the app's. */
 @Composable
-internal fun teamRefusalText(refusal: TeamRefusal): String = refusal.message.ifEmpty {
+internal fun teamRefusalText(refusal: TeamRefusal): String = teamSignInRefusal(refusal.id)?.let { stringResource(it) } ?: refusal.message.ifEmpty {
     stringResource(
         when (refusal.id) {
             Sdk.SidecarTeamErrorUnknown -> R.string.product_updates_email_outcome_unknown

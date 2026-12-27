@@ -194,6 +194,8 @@ fun LoginPassword(
 
                 Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
 
+                TeamLinkNotice()
+
                 LoginPasswordForm(
                     user = user,
                     password = password,
@@ -290,6 +292,8 @@ fun LoginPasswordForm(
 
         Spacer(modifier = Modifier.height(8.dp))
         URInlineErrorText(loginError)
+
+        TeamSignInSection()
 
         Spacer(modifier = Modifier.height(16.dp))
 

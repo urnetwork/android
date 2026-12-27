@@ -49,6 +49,7 @@ import com.bringyour.network.location.MockLocationFeeder
 import com.bringyour.network.ui.login.SignInNotices
 import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SsoProvider
+import com.bringyour.network.ui.login.TeamSignIn
 import com.bringyour.network.ui.login.browserSignInStore
 import com.bringyour.network.ui.login.ssoOAuthAttempts
 import com.bringyour.network.ui.login.toVerifySendError
@@ -537,13 +538,13 @@ class MainApplication : Application(), Configuration.Provider {
                 if (request == null) {
                     completion(LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
                 } else {
-                    authenticateNetworkSession(request, byJwt, newNetwork) { clientCompletion ->
+                    authenticateOwnSignIn(request, byJwt, newNetwork) { clientCompletion ->
                         // the network's client limit refused the client: the
                         // password screen shows the message, and the device
                         // list is offered with this sign-in's network token,
                         // which only this path holds
                         if (clientCompletion is LoginClientCompletion.Failed && ownsLoginRequest(request)) {
-                            offerSignInClientLimit(request, byJwt, newNetwork, clientCompletion.failure)
+                            offerSignInClientLimit(request, request.byJwt ?: byJwt, newNetwork, clientCompletion.failure)
                         }
                         completion(clientCompletion)
                     }
@@ -1180,6 +1181,11 @@ class MainApplication : Application(), Configuration.Provider {
      * sign-out and a new sign-in drop it.
      */
     val signInNotices = SignInNotices()
+
+    /** Signing in through a Team's own provider, held here since its return comes to a sign-in screen of its own (TeamSignIn.kt). */
+    internal val teamSignIn: TeamSignIn by lazy {
+        TeamSignIn.of(this, { networkSpaceManagerProvider.getNetworkSpace() }, { mainHandler.post(it) })
+    }
 
     /**
      * New accounts whose sign-in isn't finished, saved in the Keystore-sealed
@@ -3278,6 +3284,26 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * [authenticateNetworkSession] for a sign-in that the person made on the
+     * sign-in screens themselves. Where a Team's provider waits for their account,
+     * it is linked to it first, and the app signs in to the Team where that lets
+     * them in at once, else as they did here (TeamSignIn.linkFirst). Never for one
+     * that came from outside: a link, an auth code or a switch of accounts.
+     */
+    internal fun authenticateOwnSignIn(
+        request: LoginRequest,
+        byJwt: String,
+        newNetwork: Boolean,
+        completion: (LoginClientCompletion) -> Unit,
+    ) {
+        dispatchLoginAction {
+            teamSignIn.linkFirst(request.networkSpace, byJwt) { teamByJwt ->
+                authenticateNetworkSession(request, teamByJwt ?: byJwt, newNetwork && teamByJwt == null, completion)
+            }
+        }
+    }
+
     internal fun persistNetworkSession(
         request: LoginRequest,
         byJwt: String,
@@ -3574,6 +3600,8 @@ class MainApplication : Application(), Configuration.Provider {
         }
         // the user signed out: the sign-in screen has nothing to explain
         signInNotices.clear()
+        // nor a Team's sign-in still under way
+        teamSignIn.close()
         // nor a new account's sign-in left to finish
         pendingAccounts.signedOut()
         // nor the signed-out account's recovery phrase, or one still on its way,
@@ -3908,6 +3936,9 @@ class MainApplication : Application(), Configuration.Provider {
         // earlier account sign-in's
         signInNotices.clear()
         accountSignInNotices.clear()
+        // nor is a Team's sign-in still under way, or an Owner's repair open over the sign-in screens
+        teamSignIn.close()
+        teamSignIn.closeRepair()
 
         // A callback queued for a former DeviceLocal must never reset the new
         // device's transports or judge its initial provider window unhealthy.
