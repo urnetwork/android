@@ -2562,7 +2562,7 @@
     <string name="private_submit">Отправить</string>
     <string name="private_team_pending">Уведомления для команды ожидают отправки. Ни одно ещё не отправлено.</string>
     <string name="private_title">Конфиденциальность</string>
-    <string name="private_unreached">Текст может остаться в прежнем выводе и журналах терминала, буферах вставки, уведомлениях, снимках экрана и вставленных копиях.</string>
+    <string name="private_unreached">Текст может остаться в прежнем выводе и логах терминала, буферах вставки, уведомлениях, снимках экрана и вставленных копиях.</string>
     <string name="private_unverified">Не подтверждено. Ничего не отправлено. Попробуйте ещё раз.</string>
     <string name="private_use_run">Использовать при этом запуске</string>
     <string name="private_used_at">Последнее использование %1$s</string>
@@ -3414,7 +3414,7 @@
     <string name="team_idp_more">У команды больше поставщиков удостоверений, чем показано здесь.</string>
     <string name="team_idp_none">Поставщик удостоверений не подключён.</string>
     <string name="team_idp_open">Люди, чей доступ останется открытым без него: %1$s. Удалите тех, кому он уже закрыл доступ.</string>
-    <string name="team_idp_open_more">Доступ сохранят больше людей, чем названо здесь. В журнале команды указаны все.</string>
+    <string name="team_idp_open_more">Доступ сохранят больше людей, чем названо здесь. В логах команды указаны все.</string>
     <string name="team_idp_options">Вход через OIDC, токены SCIM, изменения каталога и роли групп</string>
     <string name="team_idp_over">Люди, чей срок истёк и кто остаётся без доступа: %1$s</string>
     <string name="team_idp_owner_only">Удалить поставщика удостоверений может только Владелец.</string>
@@ -3422,7 +3422,7 @@
     <string name="team_idp_removed">Поставщик удостоверений удалён.</string>
     <string name="team_idp_required">Все должны входить через поставщика удостоверений.</string>
     <string name="team_idp_sync_ends">Вместе с ним прекращается синхронизация каталога.</string>
-    <string name="team_idp_unknown">Ответ не пришёл, поэтому поставщик удостоверений, возможно, уже удалён. Проверьте список, а в журнале команды — чей доступ остаётся открытым.</string>
+    <string name="team_idp_unknown">Ответ не пришёл, поэтому поставщик удостоверений, возможно, уже удалён. Проверьте список, а в логах команды — чей доступ остаётся открытым.</string>
     <string name="team_idp_unread">Сейчас не удаётся прочитать поставщиков удостоверений.</string>
     <string name="team_invite_email">Пригласить по электронной почте</string>
     <string name="team_join">Вступить в команду</string>
