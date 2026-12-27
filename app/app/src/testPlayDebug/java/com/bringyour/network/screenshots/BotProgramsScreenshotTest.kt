@@ -188,7 +188,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun runWithPlaces() = page("bot-program-run-compact") { RunSheet(asksToRun) }
 
-    // it asked for more than the person allows an agent, and what was typed stays
+    // the person's rules leave its model out, and what was typed stays
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun runThatDidNotStart() = page("bot-program-run-refused-compact") { RunSheet(refused) }
 
@@ -472,7 +472,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     )
     private val refused = asksToRun.copy(
         failedId = Sdk.SidecarProgramActRun,
-        refusal = ProgramRunRefusal(Sdk.SidecarProgramRunRefusedBudget, Sdk.SidecarProgramRunWayBudget, agent = "writer"),
+        refusal = ProgramRunRefusal(Sdk.SidecarProgramRunRefusedModel, Sdk.SidecarProgramRunWayModels, agent = "writer", model = "qwen3.8-27b"),
     )
 
     private fun step(number: Int, title: String, group: String, state: String, count: PlanStepCount? = null) =

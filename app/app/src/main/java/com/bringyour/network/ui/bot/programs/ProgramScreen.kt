@@ -101,10 +101,9 @@ internal interface ProgramLinks {
     // picks the model that refines each run; the change is reviewed after
     fun refineModel() = Unit
 
-    // what helps after a run that didn't start: the person's own rules for models, a disclosure to read, their budgets, a first enclave
+    // what helps after a run that didn't start: the person's own rules for models, a disclosure to read, a first enclave
     fun modelRules() = Unit
     fun disclosure(id: String) = Unit
-    fun budgets() = Unit
     fun enclave() = Unit
 
     // a skill's import, on the page where it is talked to

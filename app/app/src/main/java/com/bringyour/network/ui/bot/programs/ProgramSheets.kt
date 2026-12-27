@@ -147,7 +147,6 @@ internal fun runRefused(refusal: ProgramRunRefusal): String {
         Sdk.SidecarProgramRunRefusedModel -> stringResource(R.string.programs_run_refused_model, agent, model)
         Sdk.SidecarProgramRunRefusedDisclosure -> stringResource(R.string.programs_run_refused_disclosure)
         Sdk.SidecarProgramRunRefusedTools -> stringResource(R.string.programs_run_refused_tools, agent, model)
-        Sdk.SidecarProgramRunRefusedBudget -> stringResource(R.string.programs_run_refused_budget, agent)
         Sdk.SidecarProgramRunRefusedImport -> stringResource(R.string.programs_run_refused_import)
         Sdk.SidecarProgramRunRefusedDue -> stringResource(R.string.programs_run_refused_due)
         Sdk.SidecarProgramRunRefusedPlace -> stringResource(R.string.programs_run_refused_place, place)
@@ -165,7 +164,6 @@ private fun runWay(refusal: ProgramRunRefusal, importName: String, links: Progra
     Sdk.SidecarProgramRunWayModel -> KitAction(stringResource(R.string.programs_run_way_model), onClick = links::model)
     Sdk.SidecarProgramRunWayModels -> KitAction(stringResource(R.string.programs_run_way_models), onClick = links::modelRules)
     Sdk.SidecarProgramRunWayDisclosure -> KitAction(stringResource(R.string.programs_run_way_disclosure)) { links.disclosure(refusal.disclosureId) }
-    Sdk.SidecarProgramRunWayBudget -> KitAction(stringResource(R.string.programs_run_way_budget), onClick = links::budgets)
     Sdk.SidecarProgramRunWayEnclave -> KitAction(stringResource(R.string.programs_run_way_enclave), onClick = links::enclave)
     Sdk.SidecarProgramRunWayImport -> KitAction(stringResource(R.string.programs_run_way_import)) { links.import(importName) }
     else -> null

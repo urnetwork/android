@@ -226,7 +226,6 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     override fun approvals() = navController.navigate(Route.PendingApprovals)
                     override fun moveStorage() = navController.navigate(Route.StorageMove())
                     override fun modelRules() = navController.navigate(Route.BotModelSettings)
-                    override fun budgets() = navController.navigate(Route.BotBalance)
                     override fun enclave() { plans?.openEnclave(false) }
                     override fun open(page: BotProgramsPage) = navController.navigate(page)
                 },

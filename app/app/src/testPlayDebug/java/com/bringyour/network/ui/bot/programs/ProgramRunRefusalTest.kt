@@ -53,7 +53,6 @@ class ProgramRunRefusalTest {
         override fun model() { asked += "model" }
         override fun modelRules() { asked += "rules" }
         override fun disclosure(id: String) { asked += "disclosure $id" }
-        override fun budgets() { asked += "budgets" }
         override fun enclave() { asked += "enclave" }
         override fun import(name: String) { asked += "import $name" }
     }
@@ -96,7 +95,6 @@ class ProgramRunRefusalTest {
             Sdk.SidecarProgramRunRefusedModel to words(R.string.programs_run_refused_model, "writer", "gemma-4-31b"),
             Sdk.SidecarProgramRunRefusedDisclosure to words(R.string.programs_run_refused_disclosure),
             Sdk.SidecarProgramRunRefusedTools to words(R.string.programs_run_refused_tools, "writer", "gemma-4-31b"),
-            Sdk.SidecarProgramRunRefusedBudget to words(R.string.programs_run_refused_budget, "writer"),
             Sdk.SidecarProgramRunRefusedImport to words(R.string.programs_run_refused_import),
             Sdk.SidecarProgramRunRefusedDue to words(R.string.programs_run_refused_due),
             Sdk.SidecarProgramRunRefusedPlace to words(R.string.programs_run_refused_place, "builder"),
@@ -124,7 +122,6 @@ class ProgramRunRefusalTest {
             Triple(Sdk.SidecarProgramRunWayModel, R.string.programs_run_way_model, "model"),
             Triple(Sdk.SidecarProgramRunWayModels, R.string.programs_run_way_models, "rules"),
             Triple(Sdk.SidecarProgramRunWayDisclosure, R.string.programs_run_way_disclosure, "disclosure search:web"),
-            Triple(Sdk.SidecarProgramRunWayBudget, R.string.programs_run_way_budget, "budgets"),
             Triple(Sdk.SidecarProgramRunWayEnclave, R.string.programs_run_way_enclave, "enclave"),
             Triple(Sdk.SidecarProgramRunWayImport, R.string.programs_run_way_import, "import pdf"),
         )

@@ -64,9 +64,8 @@ internal interface ProgramsRoutes {
     fun approvals() = Unit
     fun moveStorage() = Unit
 
-    // where a person sets which models their agents may use, and what they may spend, and starts a first enclave
+    // where a person sets which models their agents may use, and starts a first enclave
     fun modelRules() = Unit
-    fun budgets() = Unit
     fun enclave() = Unit
 
     // where a file of a Go app's source opens, null where this device reads none
@@ -197,7 +196,6 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun refineModel() { refining = true }
             override fun modelRules() = routes.modelRules()
             override fun disclosure(id: String) = routes.open(BotProgramsPage.Disclosure(id))
-            override fun budgets() = routes.budgets()
             override fun enclave() = routes.enclave()
             override fun import(name: String) = routes.open(BotProgramsPage.SkillImport(name))
         }
