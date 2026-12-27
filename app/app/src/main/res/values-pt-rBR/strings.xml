@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">Abrindo. O certificado pode levar alguns minutos. Você pode fechar o app.</string>
     <string name="publish_name_own_allow">Adicionar endereço</string>
     <string name="publish_name_own_checking">Verificando quem pode obter certificados para ele. Isso leva cerca de dez minutos. Você pode fechar o app.</string>
-    <string name="publish_name_own_next">Em seguida, aprove em Aprovações pendentes e configure os registros DNS. Antes disso, nada fica aberto. A página funciona enquanto o computador está ativo e termina quando o ur ou o app reinicia nele.</string>
+    <string name="publish_name_own_next">Em seguida, aprove em Aprovações pendentes e configure os registros DNS. Antes disso, nada fica aberto. A página funciona enquanto o computador está ativo e volta sozinha sempre que o ur ou o app roda nele de novo.</string>
     <string name="publish_name_own_problem_account">A chave dos certificados deste domínio está no computador de outra pessoa. Ela pode compartilhar a chave ou publicar a página de lá.</string>
     <string name="publish_name_own_problem_admin">A primeira página em um domínio precisa ser publicada de um computador de um proprietário ou administrador.</string>
     <string name="publish_name_own_problem_caa">Os registros CAA do domínio não permitem que a Let’s Encrypt dê um certificado a este endereço. Adicione a eles o registro abaixo.</string>

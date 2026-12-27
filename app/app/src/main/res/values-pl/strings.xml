@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">Otwieranie. Uzyskanie certyfikatu może potrwać kilka minut. Możesz zamknąć aplikację.</string>
     <string name="publish_name_own_allow">Dodaj adres</string>
     <string name="publish_name_own_checking">Sprawdzanie, kto może uzyskać dla niego certyfikaty. Potrwa to około dziesięciu minut. Możesz zamknąć aplikację.</string>
-    <string name="publish_name_own_next">Teraz zatwierdź to w sekcji Oczekujące zatwierdzenia i ustaw rekordy DNS. Wcześniej nic nie jest otwarte. Strona działa, dopóki komputer nie jest uśpiony, i kończy się, gdy ur lub aplikacja uruchomią się tam ponownie.</string>
+    <string name="publish_name_own_next">Teraz zatwierdź to w sekcji Oczekujące zatwierdzenia i ustaw rekordy DNS. Wcześniej nic nie jest otwarte. Strona działa, dopóki komputer nie jest uśpiony, i wraca sama za każdym razem, gdy ur lub aplikacja znów tam działa.</string>
     <string name="publish_name_own_problem_account">Klucz do certyfikatów tej domeny jest na komputerze innej osoby. Może ona udostępnić klucz albo opublikować stronę stamtąd.</string>
     <string name="publish_name_own_problem_admin">Pierwszą stronę w domenie trzeba opublikować z komputera właściciela lub administratora.</string>
     <string name="publish_name_own_problem_caa">Rekordy CAA domeny nie pozwalają Let’s Encrypt wystawić certyfikatu dla tego adresu. Dodaj do nich poniższy rekord.</string>

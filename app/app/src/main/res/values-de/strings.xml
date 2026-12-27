@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">Wird geöffnet. Das Zertifikat kann ein paar Minuten dauern. Du kannst die App schließen.</string>
     <string name="publish_name_own_allow">Adresse hinzufügen</string>
     <string name="publish_name_own_checking">Es wird geprüft, wer Zertifikate dafür bekommen kann. Das dauert etwa zehn Minuten. Du kannst die App schließen.</string>
-    <string name="publish_name_own_next">Danach genehmigst du es unter „Ausstehende Genehmigungen“ und richtest die DNS-Einträge ein. Vorher ist nichts offen. Die Seite funktioniert, solange der Computer wach ist, und endet, wenn ur oder die App dort neu startet.</string>
+    <string name="publish_name_own_next">Danach genehmigst du es unter „Ausstehende Genehmigungen“ und richtest die DNS-Einträge ein. Vorher ist nichts offen. Die Seite funktioniert, solange der Computer wach ist, und kommt von selbst zurück, sobald ur oder die App dort wieder läuft.</string>
     <string name="publish_name_own_problem_account">Der Schlüssel für die Zertifikate dieser Domain liegt auf dem Computer einer anderen Person. Sie kann ihn teilen oder die Seite von dort veröffentlichen.</string>
     <string name="publish_name_own_problem_admin">Die erste Seite auf einer Domain muss vom Computer eines Inhabers oder Admins aus veröffentlicht werden.</string>
     <string name="publish_name_own_problem_caa">Die CAA-Einträge der Domain erlauben Let’s Encrypt nicht, dieser Adresse ein Zertifikat zu geben. Füge den Eintrag unten hinzu.</string>

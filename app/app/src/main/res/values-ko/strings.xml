@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">여는 중입니다. 인증서를 받는 데 몇 분 걸릴 수 있습니다. 앱을 닫아도 됩니다.</string>
     <string name="publish_name_own_allow">주소 추가</string>
     <string name="publish_name_own_checking">누가 이 주소의 인증서를 받을 수 있는지 확인하는 중입니다. 약 10분 걸립니다. 앱을 닫아도 됩니다.</string>
-    <string name="publish_name_own_next">다음으로 ‘대기 중인 승인’에서 승인하고 DNS 레코드를 설정합니다. 그 전에는 아무것도 열리지 않습니다. 이 페이지는 컴퓨터가 켜져 있는 동안 작동하며, 그곳에서 ur 또는 앱이 다시 시작되면 끝납니다.</string>
+    <string name="publish_name_own_next">다음으로 ‘대기 중인 승인’에서 승인하고 DNS 레코드를 설정합니다. 그 전에는 아무것도 열리지 않습니다. 이 페이지는 컴퓨터가 켜져 있는 동안 작동하며, 그곳에서 ur 또는 앱이 다시 실행될 때마다 자동으로 돌아옵니다.</string>
     <string name="publish_name_own_problem_account">이 도메인의 인증서 키가 다른 사람의 컴퓨터에 있습니다. 그 사람이 키를 공유하거나 그곳에서 페이지를 게시할 수 있습니다.</string>
     <string name="publish_name_own_problem_admin">도메인의 첫 페이지는 소유자 또는 관리자의 컴퓨터에서 게시해야 합니다.</string>
     <string name="publish_name_own_problem_caa">도메인의 CAA 레코드가 Let’s Encrypt에서 이 주소에 인증서를 발급하도록 허용하지 않습니다. 아래 레코드를 추가하세요.</string>

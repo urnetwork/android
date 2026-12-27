@@ -5249,7 +5249,7 @@
     <string name="publish_name_opening">Opening. The certificate can take a few minutes. You can close the app.</string>
     <string name="publish_name_own_allow">Add address</string>
     <string name="publish_name_own_checking">Checking who can get certificates for it. This takes about ten minutes. You can close the app.</string>
-    <string name="publish_name_own_next">Next, you approve it under Pending approvals and set its DNS records. Nothing is open before that. The page works while the computer is awake, and ends when ur or the app restarts there.</string>
+    <string name="publish_name_own_next">Next, you approve it under Pending approvals and set its DNS records. Nothing is open before that. The page works while the computer is awake, and comes back by itself whenever ur or the app runs there again.</string>
     <string name="publish_name_own_problem_account">The key for this domain’s certificates is on someone else’s computer. They can share it, or publish the page from there.</string>
     <string name="publish_name_own_problem_admin">The first page on a domain has to be published from a computer of an Owner or Admin.</string>
     <string name="publish_name_own_problem_caa">The domain’s CAA records don’t let Let’s Encrypt give this address a certificate. Add the record below to them.</string>

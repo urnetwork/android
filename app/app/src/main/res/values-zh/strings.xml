@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">正在开放。获取证书可能需要几分钟。你可以关闭应用。</string>
     <string name="publish_name_own_allow">添加地址</string>
     <string name="publish_name_own_checking">正在检查谁可以为它获取证书。这大约需要十分钟。你可以关闭应用。</string>
-    <string name="publish_name_own_next">接下来，请在“待审批请求”中批准，并设置其 DNS 记录。在此之前，不会开放任何内容。该页面在电脑处于唤醒状态时有效，并在 ur 或应用在那里重新启动时终止。</string>
+    <string name="publish_name_own_next">接下来，请在“待审批请求”中批准，并设置其 DNS 记录。在此之前，不会开放任何内容。该页面在电脑处于唤醒状态时有效，每当 ur 或应用在那里重新运行时会自动恢复。</string>
     <string name="publish_name_own_problem_account">此域名证书的密钥在其他人的电脑上。对方可以共享密钥，或从那里发布页面。</string>
     <string name="publish_name_own_problem_admin">域名上的第一个页面必须从所有者或管理员的电脑发布。</string>
     <string name="publish_name_own_problem_caa">该域名的 CAA 记录不允许 Let’s Encrypt 为此地址颁发证书。请将以下记录添加到其中。</string>

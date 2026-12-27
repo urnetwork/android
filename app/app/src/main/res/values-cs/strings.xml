@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">Otevírání. Certifikát může trvat několik minut. Aplikaci můžete zavřít.</string>
     <string name="publish_name_own_allow">Přidat adresu</string>
     <string name="publish_name_own_checking">Zjišťuje se, kdo pro ni může získat certifikáty. Trvá to asi deset minut. Aplikaci můžete zavřít.</string>
-    <string name="publish_name_own_next">Potom to schválíte v části Čekající schválení a nastavíte záznamy DNS. Předtím se nic neotevře. Stránka funguje, dokud je počítač vzhůru, a skončí, když se na něm ur nebo aplikace restartuje.</string>
+    <string name="publish_name_own_next">Potom to schválíte v části Čekající schválení a nastavíte záznamy DNS. Předtím se nic neotevře. Stránka funguje, dokud je počítač vzhůru, a vrátí se sama, kdykoli na něm ur nebo aplikace znovu běží.</string>
     <string name="publish_name_own_problem_account">Klíč k certifikátům této domény je na počítači někoho jiného. Může ho sdílet, nebo stránku zveřejnit odtamtud.</string>
     <string name="publish_name_own_problem_admin">První stránku na doméně je potřeba zveřejnit z počítače vlastníka nebo správce.</string>
     <string name="publish_name_own_problem_caa">Záznamy CAA této domény nedovolují, aby Let’s Encrypt dal této adrese certifikát. Přidejte k nim záznam níže.</string>

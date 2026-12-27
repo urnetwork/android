@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">公開しています。証明書の取得に数分かかることがあります。アプリを閉じてもかまいません。</string>
     <string name="publish_name_own_allow">アドレスを追加</string>
     <string name="publish_name_own_checking">このアドレスの証明書を取得できる相手を確認しています。約 10 分かかります。アプリは閉じてもかまいません。</string>
-    <string name="publish_name_own_next">次に「承認待ち」で承認し、DNS レコードを設定します。それまでは何も公開されません。このページはコンピューターが起動している間だけ使え、そこで ur またはアプリが再起動すると終了します。</string>
+    <string name="publish_name_own_next">次に「承認待ち」で承認し、DNS レコードを設定します。それまでは何も公開されません。このページはコンピューターが起動している間だけ使え、そこで ur またはアプリが再び動くと自動的に元に戻ります。</string>
     <string name="publish_name_own_problem_account">このドメインの証明書の鍵は、ほかの人のコンピューターにあります。その人が鍵を共有するか、そこからページを公開できます。</string>
     <string name="publish_name_own_problem_admin">ドメインの最初のページは、オーナーまたは管理者のコンピューターから公開する必要があります。</string>
     <string name="publish_name_own_problem_caa">ドメインの CAA レコードでは、Let’s Encrypt がこのアドレスに証明書を発行できません。下のレコードを追加してください。</string>

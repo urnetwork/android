@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">Açılıyor. Sertifika birkaç dakika sürebilir. Uygulamayı kapatabilirsiniz.</string>
     <string name="publish_name_own_allow">Adres ekle</string>
     <string name="publish_name_own_checking">Bu adres için kimlerin sertifika alabileceği kontrol ediliyor. Bu yaklaşık on dakika sürer. Uygulamayı kapatabilirsiniz.</string>
-    <string name="publish_name_own_next">Sırada Bekleyen onaylar bölümünde onaylamanız ve DNS kayıtlarını ayarlamanız var. Ondan önce hiçbir şey açık değildir. Sayfa, bilgisayar uyanık olduğu sürece çalışır ve ur veya uygulama orada yeniden başladığında sona erer.</string>
+    <string name="publish_name_own_next">Sırada Bekleyen onaylar bölümünde onaylamanız ve DNS kayıtlarını ayarlamanız var. Ondan önce hiçbir şey açık değildir. Sayfa, bilgisayar uyanık olduğu sürece çalışır ve ur veya uygulama orada her yeniden çalıştığında kendiliğinden geri gelir.</string>
     <string name="publish_name_own_problem_account">Bu alan adının sertifikalarına ait anahtar başka birinin bilgisayarında. O kişi anahtarı paylaşabilir veya sayfayı oradan yayınlayabilir.</string>
     <string name="publish_name_own_problem_admin">Bir alan adındaki ilk sayfa, bir sahibin veya yöneticinin bilgisayarından yayınlanmalıdır.</string>
     <string name="publish_name_own_problem_caa">Alan adının CAA kayıtları Let’s Encrypt’in bu adrese sertifika vermesine izin vermiyor. Aşağıdaki kaydı onlara ekleyin.</string>

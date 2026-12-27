@@ -5228,7 +5228,7 @@
     <string name="publish_name_opening">Đang mở. Chứng chỉ có thể mất vài phút. Bạn có thể đóng ứng dụng.</string>
     <string name="publish_name_own_allow">Thêm địa chỉ</string>
     <string name="publish_name_own_checking">Đang kiểm tra ai có thể nhận chứng chỉ cho địa chỉ này. Việc này mất khoảng mười phút. Bạn có thể đóng ứng dụng.</string>
-    <string name="publish_name_own_next">Tiếp theo, hãy phê duyệt trong mục Phê duyệt đang chờ và đặt các bản ghi DNS. Trước đó chưa mở gì. Trang hoạt động khi máy tính đang thức và kết thúc khi ur hoặc ứng dụng khởi động lại trên máy đó.</string>
+    <string name="publish_name_own_next">Tiếp theo, hãy phê duyệt trong mục Phê duyệt đang chờ và đặt các bản ghi DNS. Trước đó chưa mở gì. Trang hoạt động khi máy tính đang thức và tự trở lại mỗi khi ur hoặc ứng dụng chạy lại trên máy đó.</string>
     <string name="publish_name_own_problem_account">Khóa cho chứng chỉ của tên miền này nằm trên máy tính của người khác. Họ có thể chia sẻ khóa hoặc xuất bản trang từ đó.</string>
     <string name="publish_name_own_problem_admin">Trang đầu tiên trên một tên miền phải được xuất bản từ máy tính của chủ sở hữu hoặc quản trị viên.</string>
     <string name="publish_name_own_problem_caa">Các bản ghi CAA của tên miền không cho phép Let’s Encrypt cấp chứng chỉ cho địa chỉ này. Hãy thêm bản ghi dưới đây vào đó.</string>
