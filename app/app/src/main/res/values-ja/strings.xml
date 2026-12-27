@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">このデバイスでは現在、自動承認が動作していません。</string>
     <string name="approval_note_check_unclassified">サービスへのこの呼び出しが何をするかは不明です。</string>
     <string name="approval_note_disclosure_missing">このデバイスでは、このリクエストに関する開示事項を表示できませんでした。</string>
+    <string name="approval_note_does_admit_browser">これはブラウザです。ur.io を開いている間、サイトから送られるコードは、使っている人に代わって操作でき、アクセスを持ち続ける別のデバイスを追加することもできます。</string>
     <string name="approval_note_does_admit_device">新しいデバイスがあなたのネットワークにアクセスできるようになります。同じ安全番号が表示されている場合だけ承認してください。</string>
     <string name="approval_note_does_attached_task">タスク全体がそのデバイスのセッションに送られます。あなたのプランで、そのデバイスの権限を使って実行されます。</string>
     <string name="approval_note_does_call_service">接続済みのサービスに、あなたのアカウントとして送られます。</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">プロバイダーのトランスポート</string>
     <string name="providing">提供中</string>
     <string name="providing_disabled">提供は無効です</string>
+    <string name="publish_name_open_until_ended">終了するまで公開</string>
+    <string name="publish_name_until_ended">自分で終了するまで</string>
     <string name="purchase_could_not_be_verified">この購入を Google Play で確認できなかったため、アカウントに適用できません。請求されたのにプランが更新されない場合は、サポートにお問い合わせください。</string>
     <string name="purchase_found_confirming_your_plan">購入が見つかりました。プランを確認しています。自動的に更新されます。</string>
     <string name="purchase_pending_body">購入は承認待ちです。承認されると UR Pro が自動的に有効になります。再度購入する必要はありません。</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">このデバイスがアクセスを得るには、管理者または別のオーナーの署名が必要です。いずれかの人に依頼してください。</string>
     <string name="waiting_code_stopped">別のデバイスがこれを止めました。このデバイスはまだ承認待ちです。</string>
     <string name="waiting_code_unanswered">ネットワークにはこのリクエストへの回答がなく、7 日間が過ぎました。もう一度確認するか、12 個の単語を入力して新しくリクエストしてください。3 日間が最初から始まります。</string>
+    <string name="waiting_device_browser">ブラウザ</string>
     <string name="waiting_device_not_provable">このデバイスは承認できません。そのデバイスでサインアウトしてから、もう一度サインインしてください。</string>
     <string name="waiting_device_says">%1$s：%2$s</string>
     <string name="waiting_for_approval">承認待ち</string>

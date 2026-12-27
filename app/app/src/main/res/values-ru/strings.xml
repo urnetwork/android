@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Автоматические одобрения сейчас не работают на этом устройстве.</string>
     <string name="approval_note_check_unclassified">Неизвестно, что делает этот вызов сервиса.</string>
     <string name="approval_note_disclosure_missing">Этому устройству не удалось показать уведомление, которое относится к этому запросу.</string>
+    <string name="approval_note_does_admit_browser">Это браузер. Пока в нём открыт ur.io, код, который присылает сайт, может действовать за человека, который им пользуется, и может впустить другие устройства, у которых доступ останется.</string>
     <string name="approval_note_does_admit_device">Новое устройство получит доступ к вашей сети. Одобряйте, только если на нём тот же номер безопасности.</string>
     <string name="approval_note_does_attached_task">Вся задача попадёт в сеанс на том устройстве. Она выполняется по вашему тарифу и с разрешениями того устройства.</string>
     <string name="approval_note_does_call_service">Это попадёт в подключённый вами сервис от имени вашего аккаунта.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Транспорты провайдера</string>
     <string name="providing">Предоставление</string>
     <string name="providing_disabled">Предоставление отключено</string>
+    <string name="publish_name_open_until_ended">Открыто, пока вы не завершите</string>
+    <string name="publish_name_until_ended">Пока я не завершу</string>
     <string name="purchase_could_not_be_verified">Эту покупку не удалось подтвердить в Google Play, поэтому её нельзя применить к вашему аккаунту. Если с вас списали оплату, а тариф не обновился, обратитесь в поддержку.</string>
     <string name="purchase_found_confirming_your_plan">Покупка найдена. Подтверждаем ваш тариф — он обновится автоматически.</string>
     <string name="purchase_pending_body">Ваша покупка ожидает подтверждения. UR Pro включится сам, как только она пройдёт, — покупать повторно не нужно.</string>
@@ -6665,6 +6668,7 @@
     <string name="waiting_code_signature">Прежде чем это устройство получит доступ, администратор или другой владелец должен поставить подпись. Попросите одного из них.</string>
     <string name="waiting_code_stopped">Другое устройство остановило это. Это устройство всё ещё ждёт.</string>
     <string name="waiting_code_unanswered">Ваша сеть не показывает ответа на этот запрос, а его семь дней прошли. Проверьте ещё раз или введите свои 12 слов, чтобы отправить новый запрос. Три дня начнутся заново.</string>
+    <string name="waiting_device_browser">Браузер</string>
     <string name="waiting_device_not_provable">Это устройство нельзя одобрить. Выйдите на нём из аккаунта и войдите снова.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Ожидание подтверждения</string>

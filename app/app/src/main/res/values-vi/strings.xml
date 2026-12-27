@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Phê duyệt tự động hiện không hoạt động trên thiết bị này.</string>
     <string name="approval_note_check_unclassified">Không rõ lệnh gọi dịch vụ này làm gì.</string>
     <string name="approval_note_disclosure_missing">Thiết bị này không hiển thị được một thông báo đi kèm yêu cầu này.</string>
+    <string name="approval_note_does_admit_browser">Đây là một trình duyệt. Khi ur.io đang mở trong đó, mã mà trang web gửi đến có thể hành động thay cho người dùng nó và có thể cho các thiết bị khác vào, những thiết bị này vẫn giữ quyền truy cập.</string>
     <string name="approval_note_does_admit_device">Thiết bị mới có quyền truy cập mạng của bạn. Chỉ duyệt nếu nó hiện cùng số an toàn.</string>
     <string name="approval_note_does_attached_task">Toàn bộ tác vụ đến một phiên trên thiết bị đó. Nó chạy bằng gói của bạn, với các quyền của thiết bị đó.</string>
     <string name="approval_note_does_call_service">Nội dung này đến dịch vụ bạn đã kết nối, dưới tài khoản của bạn.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Phương thức truyền tải của nhà cung cấp</string>
     <string name="providing">Đang cung cấp</string>
     <string name="providing_disabled">Cung cấp đang tắt</string>
+    <string name="publish_name_open_until_ended">Mở cho đến khi bạn kết thúc</string>
+    <string name="publish_name_until_ended">Cho đến khi tôi kết thúc</string>
     <string name="purchase_could_not_be_verified">Không thể xác minh giao dịch mua này với Google Play nên không thể áp dụng cho tài khoản của bạn. Nếu bạn đã bị tính phí và gói không cập nhật, vui lòng liên hệ hỗ trợ.</string>
     <string name="purchase_found_confirming_your_plan">Đã tìm thấy giao dịch mua. Đang xác nhận gói của bạn — gói sẽ tự động cập nhật.</string>
     <string name="purchase_pending_body">Giao dịch mua của bạn đang chờ phê duyệt. UR Pro sẽ tự bật khi giao dịch hoàn tất — bạn không cần mua lại.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Một quản trị viên hoặc Chủ sở hữu khác phải ký thì thiết bị này mới có quyền truy cập. Hãy nhờ một trong số họ.</string>
     <string name="waiting_code_stopped">Một thiết bị khác đã chặn việc này. Thiết bị này vẫn đang chờ.</string>
     <string name="waiting_code_unanswered">Mạng của bạn không cho thấy câu trả lời nào cho yêu cầu này, và bảy ngày của nó đã qua. Kiểm tra lại, hoặc nhập 12 từ của bạn để gửi yêu cầu mới. Ba ngày sẽ được tính lại từ đầu.</string>
+    <string name="waiting_device_browser">Trình duyệt</string>
     <string name="waiting_device_not_provable">Không thể phê duyệt thiết bị này. Hãy đăng xuất trên thiết bị đó rồi đăng nhập lại.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Đang chờ phê duyệt</string>

@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">自动批准目前在此设备上无法使用。</string>
     <string name="approval_note_check_unclassified">不清楚对该服务的这次调用会做什么。</string>
     <string name="approval_note_disclosure_missing">此设备无法显示此请求附带的披露说明。</string>
+    <string name="approval_note_does_admit_browser">这是一个浏览器。只要其中打开着 ur.io，网站发送的代码就可以代表使用它的人行事，还可以让其他设备加入，而这些设备会一直保有访问权限。</string>
     <string name="approval_note_does_admit_device">新设备将可以访问你的网络。仅当它显示相同的安全号码时才批准。</string>
     <string name="approval_note_does_attached_task">整个任务会发往该设备上的一个会话。它使用你的套餐，并以该设备的权限运行。</string>
     <string name="approval_note_does_call_service">这会以你的账号发往你已连接的服务。</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">提供商传输方式</string>
     <string name="providing">提供中</string>
     <string name="providing_disabled">提供功能已关闭</string>
+    <string name="publish_name_open_until_ended">开放，直到你结束为止</string>
+    <string name="publish_name_until_ended">直到我结束为止</string>
     <string name="purchase_could_not_be_verified">无法通过 Google Play 验证此次购买，因此无法将其应用到您的账户。如果您已被扣款但方案未更新，请联系支持团队。</string>
     <string name="purchase_found_confirming_your_plan">已找到购买记录。正在确认您的方案，方案将自动更新。</string>
     <string name="purchase_pending_body">你的购买正在等待批准。购买完成后，UR Pro 会自动开启，无需再次购买。</string>
@@ -6665,6 +6668,7 @@
     <string name="waiting_code_signature">需要一位管理员或另一位所有者签名，此设备才能获得访问权限。请联系其中一位。</string>
     <string name="waiting_code_stopped">另一台设备阻止了此操作。此设备仍在等待。</string>
     <string name="waiting_code_unanswered">你的网络没有显示对此请求的答复，七天时间也已过去。请再次查看，或输入你的 12 个单词重新请求。三天会重新开始计算。</string>
+    <string name="waiting_device_browser">浏览器</string>
     <string name="waiting_device_not_provable">无法批准此设备。请在该设备上退出登录，然后重新登录。</string>
     <string name="waiting_device_says">%1$s：%2$s</string>
     <string name="waiting_for_approval">等待批准</string>

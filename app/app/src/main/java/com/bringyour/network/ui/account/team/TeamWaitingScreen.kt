@@ -41,6 +41,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitText
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
@@ -53,6 +54,8 @@ import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.approvalSentence
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -68,6 +71,9 @@ internal interface TeamWaitingActions {
     fun close(id: Long) = Unit
     fun approve(id: Long) = Unit
     fun noMatch(id: Long) = Unit
+
+    /** The page shows what a browser can do ([TeamWaitingRequest.browserNoteId]), which its yes waits for. */
+    fun browserNoteShown(id: Long) = Unit
 }
 
 /** The waiting devices (TM3), and the request of the one that is open in their place. */
@@ -121,6 +127,10 @@ private fun teamWaitingActions(page: SidecarPage<*, SidecarTeamWaitingViewContro
 
     override fun noMatch(id: Long) {
         page.controller?.sayMismatch(id)
+    }
+
+    override fun browserNoteShown(id: Long) {
+        page.controller?.sayBrowserNoteShown(id)
     }
 }
 
@@ -237,6 +247,7 @@ private fun TeamWaitingDevice.name(): String =
 private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
     if (mine && memberEmail.isNotEmpty()) stringResource(R.string.team_people_you) else null,
     if (mine) null else teamPersonId(memberEmail, memberId),
+    if (browser) stringResource(R.string.waiting_device_browser) else null,
     if (1 < signaturesNeeded) stringResource(R.string.other_device_signatures) + " " + signatures + "/" + signaturesNeeded else null,
     reason,
 )
@@ -255,7 +266,9 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
     val offered = device.reasonId.isEmpty() && !request.mismatch
     // the whole number is compared, and what the device could read is known, before it is let in
     val asked = if (!offered) null else rememberKitAsked(
-        remember(device, request.safetyNumber, request.readsId) { "$device\n${request.safetyNumber}\n${request.readsId}" },
+        remember(device, request.safetyNumber, request.readsId, request.browserNoteId) {
+            "$device\n${request.safetyNumber}\n${request.readsId}\n${request.browserNoteId}"
+        },
     )
     KitScreen(
         title = stringResource(R.string.waiting_for_approval),
@@ -315,6 +328,7 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                 // the number of a colleague's device is on a screen this person can't see
                 if (!device.mine) TeamWaitingNote(stringResource(R.string.team_wait_compare_person))
                 teamDeviceReads(request.readsId)?.let { TeamWaitingNote(it) }
+                if (request.browserNoteId.isNotEmpty()) TeamBrowserNote(request, actions)
             }
             if ((offered || request.mismatch) && !request.canRefuse) TeamWaitingNote(stringResource(R.string.team_wait_leave))
         }
@@ -325,6 +339,18 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
             KitAskedWords(asked, PageBackground, Modifier.fillMaxSize(), whole, gap = 0.dp, words = words)
         }
     }
+}
+
+/** What the code served to a browser can do, in full. Only now can it be let in, and the yes waits for the words' end besides. */
+@Composable
+private fun TeamBrowserNote(request: TeamWaitingRequest, actions: TeamWaitingActions) {
+    KitNote(
+        approvalSentence(ApprovalNote(request.browserNoteText, request.browserNoteId)) ?: request.browserNoteText,
+        Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+        KitTone.Caution,
+    )
+    // said again where another controller has the request, which knows nothing of it yet
+    LaunchedEffect(request.id, request.canApprove) { if (!request.canApprove) actions.browserNoteShown(request.id) }
 }
 
 /** What the person's own device can read once it is approved; null for a colleague's. */

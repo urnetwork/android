@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Automatische Genehmigungen funktionieren auf diesem Gerät gerade nicht.</string>
     <string name="approval_note_check_unclassified">Es ist nicht bekannt, was dieser Aufruf des Dienstes bewirkt.</string>
     <string name="approval_note_disclosure_missing">Dieses Gerät konnte einen Hinweis nicht anzeigen, der zu dieser Anfrage gehört.</string>
+    <string name="approval_note_does_admit_browser">Das ist ein Browser. Solange ur.io darin offen ist, kann der Code, den die Seite schickt, für die Person handeln, die ihn benutzt, und weitere Geräte hereinlassen, die ihren Zugang behalten.</string>
     <string name="approval_note_does_admit_device">Das neue Gerät bekommt Zugang zu deinem Netzwerk. Stimme nur zu, wenn es dieselbe Sicherheitsnummer zeigt.</string>
     <string name="approval_note_does_attached_task">Die ganze Aufgabe geht an eine Sitzung auf diesem Gerät. Sie läuft über dein Abo und mit den Berechtigungen des Geräts.</string>
     <string name="approval_note_does_call_service">Das geht an einen Dienst, den du verbunden hast, unter deinem Konto.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Anbieter-Transporte</string>
     <string name="providing">Bereitstellung</string>
     <string name="providing_disabled">Bereitstellung ist deaktiviert</string>
+    <string name="publish_name_open_until_ended">Offen, bis du es beendest</string>
+    <string name="publish_name_until_ended">Bis ich es beende</string>
     <string name="purchase_could_not_be_verified">Dieser Kauf konnte bei Google Play nicht verifiziert werden und kann deshalb nicht auf dein Konto angewendet werden. Falls dir etwas berechnet wurde und dein Plan nicht aktualisiert wird, wende dich bitte an den Support.</string>
     <string name="purchase_found_confirming_your_plan">Kauf gefunden. Dein Plan wird bestätigt — er wird automatisch aktualisiert.</string>
     <string name="purchase_pending_body">Dein Kauf wartet auf Genehmigung. UR Pro schaltet sich von selbst ein, sobald er durchgeht – du musst nicht noch einmal kaufen.</string>
@@ -6665,6 +6668,7 @@
     <string name="waiting_code_signature">Bevor dieses Gerät Zugang bekommt, muss ein Admin oder ein anderer Inhaber signieren. Bitte einen von ihnen darum.</string>
     <string name="waiting_code_stopped">Ein anderes Gerät hat das gestoppt. Dieses Gerät wartet weiter.</string>
     <string name="waiting_code_unanswered">Dein Netzwerk zeigt keine Antwort auf diese Anfrage, und ihre sieben Tage sind vorbei. Sieh noch einmal nach oder gib deine 12 Wörter ein, um neu anzufragen. Die drei Tage beginnen von vorn.</string>
+    <string name="waiting_device_browser">Browser</string>
     <string name="waiting_device_not_provable">Dieses Gerät kann nicht genehmigt werden. Melde dich dort ab und wieder an.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Warten auf Genehmigung</string>

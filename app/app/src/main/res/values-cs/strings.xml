@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Automatická schválení na tomto zařízení teď nefungují.</string>
     <string name="approval_note_check_unclassified">Není známo, co toto volání služby udělá.</string>
     <string name="approval_note_disclosure_missing">Toto zařízení nemohlo zobrazit oznámení, které k této žádosti patří.</string>
+    <string name="approval_note_does_admit_browser">Tohle je prohlížeč. Dokud je v něm otevřené ur.io, může kód, který stránka posílá, jednat za osobu, která ho používá, a může pustit do sítě další zařízení, kterým přístup zůstane.</string>
     <string name="approval_note_does_admit_device">Nové zařízení získá přístup k vaší síti. Schvalte jen tehdy, když ukazuje stejné bezpečnostní číslo.</string>
     <string name="approval_note_does_attached_task">Celý úkol půjde do relace na tom zařízení. Poběží na váš tarif a s oprávněními toho zařízení.</string>
     <string name="approval_note_does_call_service">Půjde to do služby, kterou jste připojili, pod vaším účtem.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Transporty poskytovatele</string>
     <string name="providing">Poskytování</string>
     <string name="providing_disabled">Poskytování je vypnuté</string>
+    <string name="publish_name_open_until_ended">Otevřeno, dokud to neukončíte</string>
+    <string name="publish_name_until_ended">Dokud to neukončím</string>
     <string name="purchase_could_not_be_verified">Tento nákup se nepodařilo ověřit přes Google Play, takže ho nelze použít na váš účet. Pokud vám byla stržena platba a váš tarif se neaktualizuje, kontaktujte podporu.</string>
     <string name="purchase_found_confirming_your_plan">Nákup nalezen. Potvrzujeme váš tarif — aktualizuje se automaticky.</string>
     <string name="purchase_pending_body">Váš nákup čeká na schválení. Jakmile projde, UR Pro se zapne samo — není třeba kupovat znovu.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Než toto zařízení získá přístup, musí podepsat správce nebo jiný vlastník. Požádejte někoho z nich.</string>
     <string name="waiting_code_stopped">Jiné zařízení to zastavilo. Toto zařízení stále čeká.</string>
     <string name="waiting_code_unanswered">Vaše síť neukazuje na tuto žádost žádnou odpověď a jejích sedm dní uplynulo. Podívejte se znovu, nebo zadejte svých 12 slov a požádejte znovu. Tři dny začnou běžet od začátku.</string>
+    <string name="waiting_device_browser">Prohlížeč</string>
     <string name="waiting_device_not_provable">Toto zařízení nelze schválit. Odhlaste se na něm a znovu se přihlaste.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Čeká se na schválení</string>

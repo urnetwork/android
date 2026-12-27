@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Automatische goedkeuringen werken op dit moment niet op dit apparaat.</string>
     <string name="approval_note_check_unclassified">Het is niet bekend wat deze aanroep van de dienst doet.</string>
     <string name="approval_note_disclosure_missing">Dit apparaat kon een kennisgeving bij dit verzoek niet tonen.</string>
+    <string name="approval_note_does_admit_browser">Dit is een browser. Zolang ur.io erin openstaat, kan de code die de site stuurt handelen namens de persoon die hem gebruikt, en andere apparaten toelaten die hun toegang houden.</string>
     <string name="approval_note_does_admit_device">Het nieuwe apparaat krijgt toegang tot je netwerk. Keur alleen goed als het hetzelfde veiligheidsnummer toont.</string>
     <string name="approval_note_does_attached_task">De hele taak gaat naar een sessie op dat apparaat. Die draait op je abonnement, met de rechten van dat apparaat.</string>
     <string name="approval_note_does_call_service">Dit gaat naar een dienst die je hebt gekoppeld, met jouw account.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Providertransports</string>
     <string name="providing">Verstrekken</string>
     <string name="providing_disabled">Leveren is uitgeschakeld</string>
+    <string name="publish_name_open_until_ended">Open tot jij het beëindigt</string>
+    <string name="publish_name_until_ended">Tot ik het beëindig</string>
     <string name="purchase_could_not_be_verified">Deze aankoop kon niet worden geverifieerd bij Google Play, dus kan hij niet op je account worden toegepast. Als er geld is afgeschreven en je abonnement niet wordt bijgewerkt, neem dan contact op met support.</string>
     <string name="purchase_found_confirming_your_plan">Aankoop gevonden. Je abonnement wordt bevestigd — het wordt automatisch bijgewerkt.</string>
     <string name="purchase_pending_body">Je aankoop wacht op goedkeuring. UR Pro gaat vanzelf aan zodra die rond is — je hoeft niet opnieuw te kopen.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Een beheerder of een andere eigenaar moet ondertekenen voordat dit apparaat toegang krijgt. Vraag het een van hen.</string>
     <string name="waiting_code_stopped">Een ander apparaat heeft dit gestopt. Dit apparaat wacht nog steeds.</string>
     <string name="waiting_code_unanswered">Je netwerk toont geen antwoord op dit verzoek en de zeven dagen zijn voorbij. Kijk opnieuw, of voer je 12 woorden in om een nieuw verzoek te doen. De drie dagen beginnen opnieuw.</string>
+    <string name="waiting_device_browser">Browser</string>
     <string name="waiting_device_not_provable">Dit apparaat kan niet worden goedgekeurd. Meld je daar af en weer aan.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Wachten op goedkeuring</string>

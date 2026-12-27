@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Οι αυτόματες εγκρίσεις δεν λειτουργούν αυτή τη στιγμή σε αυτή τη συσκευή.</string>
     <string name="approval_note_check_unclassified">Δεν είναι γνωστό τι κάνει αυτή η κλήση στην υπηρεσία.</string>
     <string name="approval_note_disclosure_missing">Αυτή η συσκευή δεν μπόρεσε να εμφανίσει μια ενημέρωση που ανήκει σε αυτό το αίτημα.</string>
+    <string name="approval_note_does_admit_browser">Αυτό είναι πρόγραμμα περιήγησης. Όσο το ur.io είναι ανοιχτό σε αυτό, ο κώδικας που στέλνει ο ιστότοπος μπορεί να ενεργεί για το άτομο που το χρησιμοποιεί και να βάλει στο δίκτυο άλλες συσκευές που διατηρούν την πρόσβασή τους.</string>
     <string name="approval_note_does_admit_device">Η νέα συσκευή αποκτά πρόσβαση στο δίκτυό σας. Εγκρίνετε μόνο αν δείχνει τον ίδιο αριθμό ασφαλείας.</string>
     <string name="approval_note_does_attached_task">Ολόκληρη η εργασία πηγαίνει σε μια συνεδρία σε εκείνη τη συσκευή. Εκτελείται με το πρόγραμμά σας και τα δικαιώματα εκείνης της συσκευής.</string>
     <string name="approval_note_does_call_service">Πηγαίνει σε υπηρεσία που συνδέσατε, με τον λογαριασμό σας.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Μεταφορές παρόχου</string>
     <string name="providing">Παροχή</string>
     <string name="providing_disabled">Η παροχή είναι απενεργοποιημένη</string>
+    <string name="publish_name_open_until_ended">Ανοιχτό μέχρι να το τερματίσετε</string>
+    <string name="publish_name_until_ended">Μέχρι να το τερματίσω</string>
     <string name="purchase_could_not_be_verified">Δεν ήταν δυνατή η επαλήθευση αυτής της αγοράς με το Google Play, οπότε δεν μπορεί να εφαρμοστεί στον λογαριασμό σας. Αν χρεωθήκατε και το πρόγραμμά σας δεν ενημερωθεί, επικοινωνήστε με την υποστήριξη.</string>
     <string name="purchase_found_confirming_your_plan">Η αγορά βρέθηκε. Επιβεβαιώνουμε το πρόγραμμά σας — θα ενημερωθεί αυτόματα.</string>
     <string name="purchase_pending_body">Η αγορά σας αναμένει έγκριση. Το UR Pro θα ενεργοποιηθεί αυτόματα μόλις ολοκληρωθεί — δεν χρειάζεται να αγοράσετε ξανά.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Πριν αποκτήσει πρόσβαση αυτή η συσκευή, πρέπει να υπογράψει ένας διαχειριστής ή άλλος ιδιοκτήτης. Ζητήστε το από έναν από αυτούς.</string>
     <string name="waiting_code_stopped">Άλλη συσκευή το σταμάτησε. Αυτή η συσκευή περιμένει ακόμη.</string>
     <string name="waiting_code_unanswered">Το δίκτυό σας δεν δείχνει καμία απάντηση σε αυτό το αίτημα και οι επτά ημέρες του πέρασαν. Κάντε νέο έλεγχο ή εισαγάγετε τις 12 λέξεις σας για νέο αίτημα. Οι τρεις ημέρες ξεκινούν από την αρχή.</string>
+    <string name="waiting_device_browser">Πρόγραμμα περιήγησης</string>
     <string name="waiting_device_not_provable">Αυτή η συσκευή δεν μπορεί να εγκριθεί. Αποσυνδεθείτε σε αυτήν και συνδεθείτε ξανά.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Αναμονή έγκρισης</string>

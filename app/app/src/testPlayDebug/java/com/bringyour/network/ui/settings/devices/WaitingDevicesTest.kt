@@ -54,6 +54,13 @@ class WaitingDevicesTest : ScreenshotTest() {
         assertEquals(1, count("Studio desktop"))
     }
 
+    @Test
+    fun aBrowserIsCalledOne() {
+        waiting = WaitingDevicesUi(listOf(PIXEL, LAPTOP.copy(browser = true)))
+        show()
+        assertEquals(1, count("Browser"))
+    }
+
     // one at a time: the next press counts once the first has its answer
     @Test
     fun aPressOpensOneRequest() {

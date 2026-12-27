@@ -323,6 +323,45 @@ class KitYesWaitsTest : ScreenshotTest() {
         more.assertDoesNotExist()
     }
 
+    /** A browser: the page says that it shows what the site's code can do, and only then, with all of it read, can it be let in. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aBrowserIsLetInOnlyAfterWhatItsCodeCanDo() {
+        val device = TeamWaitingDevice("d1", "m1", "", mine = true, raisedMillis = 0, signatures = 0, signaturesNeeded = 1, reasonId = "", browser = true)
+        val number = (1..12).map { it.toString().padStart(5, '0') }
+        val said = mutableListOf<Long>()
+        var request by mutableStateOf(
+            TeamWaitingRequest(
+                id = 1, device = device, safetyNumber = number, canApprove = false, readsId = Sdk.SidecarTeamDeviceReadsAll,
+                mismatch = false, canRefuse = false, sending = false, error = null, browserNoteId = "does_admit_browser", browserNoteText = "This is a browser.",
+            ),
+        )
+        show {
+            TeamWaitingRequestFrame(request, object : TeamWaitingActions {
+                override fun approve(id: Long) {
+                    decided += "approve $id"
+                }
+
+                override fun browserNoteShown(id: Long) {
+                    said += id
+                    request = request.copy(canApprove = true)
+                }
+            }, onBack = {})
+        }
+        compose.onNodeWithText("This is a browser. While ur.io is open in it", substring = true).assertExists()
+        compose.runOnIdle { assertEquals(listOf(1L), said) }
+        waits("It matches. Approve")
+        readsAndDecides("It matches. Approve", "approve 1")
+        // the next request is said of anew, and a note that this build has no words for stands in English
+        compose.runOnIdle { request = request.copy(id = 2, canApprove = false, browserNoteId = "made_up") }
+        compose.onNodeWithText("This is a browser.").assertExists()
+        compose.runOnIdle { assertEquals(listOf(1L, 2L), said) }
+        // no other device has a word of it
+        compose.runOnIdle { request = request.copy(id = 3, canApprove = false, browserNoteId = "", browserNoteText = "") }
+        compose.onNodeWithText("This is a browser", substring = true).assertDoesNotExist()
+        compose.runOnIdle { assertEquals(listOf(1L, 2L), said) }
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
     fun aSessionIsSwitchedOnceAllThatComesWithItWasShown() {

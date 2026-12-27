@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">इस डिवाइस पर स्वचालित स्वीकृतियाँ फ़िलहाल काम नहीं कर रही हैं।</string>
     <string name="approval_note_check_unclassified">यह पता नहीं है कि सेवा को यह कॉल क्या करती है।</string>
     <string name="approval_note_disclosure_missing">यह डिवाइस इस अनुरोध से जुड़ी एक सूचना नहीं दिखा सका।</string>
+    <string name="approval_note_does_admit_browser">यह एक ब्राउज़र है। जब तक इसमें ur.io खुला है, साइट का भेजा कोड इसे इस्तेमाल करने वाले व्यक्ति की ओर से काम कर सकता है और ऐसे दूसरे डिवाइस जोड़ सकता है जिनका एक्सेस बना रहता है।</string>
     <string name="approval_note_does_admit_device">नए डिवाइस को आपके नेटवर्क का एक्सेस मिलता है। तभी मंज़ूरी दें जब उस पर वही सुरक्षा नंबर दिखे।</string>
     <string name="approval_note_does_attached_task">पूरा काम उस डिवाइस के एक सत्र को जाता है। यह आपके प्लान पर, उस डिवाइस की अनुमतियों के साथ चलता है।</string>
     <string name="approval_note_does_call_service">यह आपके जोड़े हुए एक सेवा को, आपके खाते से जाता है।</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">प्रदाता ट्रांसपोर्ट</string>
     <string name="providing">प्रदान कर रहा है</string>
     <string name="providing_disabled">प्रदान करना बंद है</string>
+    <string name="publish_name_open_until_ended">जब तक आप बंद न करें, खुला है</string>
+    <string name="publish_name_until_ended">जब तक मैं इसे बंद न करूँ</string>
     <string name="purchase_could_not_be_verified">इस खरीदारी को Google Play से सत्यापित नहीं किया जा सका, इसलिए इसे आपके खाते पर लागू नहीं किया जा सकता। अगर आपसे शुल्क लिया गया है और आपका प्लान अपडेट नहीं होता, तो कृपया सपोर्ट से संपर्क करें।</string>
     <string name="purchase_found_confirming_your_plan">खरीदारी मिल गई। आपके प्लान की पुष्टि हो रही है — यह अपने-आप अपडेट हो जाएगा।</string>
     <string name="purchase_pending_body">आपकी खरीदारी अनुमोदन की प्रतीक्षा में है। पूरी होते ही UR Pro अपने आप चालू हो जाएगा — दोबारा खरीदने की ज़रूरत नहीं है।</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">इस डिवाइस को एक्सेस मिलने से पहले किसी व्यवस्थापक या दूसरे मालिक को हस्ताक्षर करने होंगे। उनमें से किसी से कहें।</string>
     <string name="waiting_code_stopped">किसी दूसरे डिवाइस ने इसे रोक दिया। यह डिवाइस अब भी इंतज़ार कर रहा है।</string>
     <string name="waiting_code_unanswered">आपका नेटवर्क इस अनुरोध का कोई जवाब नहीं दिखाता और इसके सात दिन पूरे हो गए हैं। फिर से देखें या नया अनुरोध करने के लिए अपने 12 शब्द डालें। तीन दिन फिर से शुरू होते हैं।</string>
+    <string name="waiting_device_browser">ब्राउज़र</string>
     <string name="waiting_device_not_provable">इस डिवाइस को मंज़ूरी नहीं दी जा सकती। उस पर साइन आउट करें और फिर से साइन इन करें।</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">अनुमोदन की प्रतीक्षा है</string>

@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Idhini za kiotomatiki hazifanyi kazi kwenye kifaa hiki kwa sasa.</string>
     <string name="approval_note_check_unclassified">Haijulikani ombi hili kwa huduma linafanya nini.</string>
     <string name="approval_note_disclosure_missing">Kifaa hiki hakikuweza kuonyesha taarifa inayohusiana na ombi hili.</string>
+    <string name="approval_note_does_admit_browser">Hiki ni kivinjari. Wakati ur.io imefunguliwa ndani yake, msimbo unaotumwa na tovuti unaweza kutenda kwa niaba ya mtu anayekitumia, na unaweza kuruhusu vifaa vingine vinavyobaki na ufikiaji wao.</string>
     <string name="approval_note_does_admit_device">Kifaa kipya kinapata ufikiaji wa mtandao wako. Idhinisha tu ikiwa kinaonyesha namba ileile ya usalama.</string>
     <string name="approval_note_does_attached_task">Kazi yote inaenda kwenye kipindi kwenye kifaa hicho. Inaendeshwa kwa mpango wako, kwa ruhusa za kifaa hicho.</string>
     <string name="approval_note_does_call_service">Hii inaenda kwa huduma uliyounganisha, kama akaunti yako.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Usafirishaji wa mtoa huduma</string>
     <string name="providing">Inatoa</string>
     <string name="providing_disabled">Utoaji umezimwa</string>
+    <string name="publish_name_open_until_ended">Wazi hadi utakapokomesha</string>
+    <string name="publish_name_until_ended">Hadi nitakapokomesha</string>
     <string name="purchase_could_not_be_verified">Ununuzi huu haukuweza kuthibitishwa na Google Play, kwa hiyo hauwezi kutumika kwenye akaunti yako. Ikiwa umetozwa na mpango wako hausasishwi, tafadhali wasiliana na usaidizi.</string>
     <string name="purchase_found_confirming_your_plan">Ununuzi umepatikana. Tunathibitisha mpango wako — utasasishwa kiotomatiki.</string>
     <string name="purchase_pending_body">Ununuzi wako unasubiri idhini. UR Pro itawashwa yenyewe mara utakapokamilika — hakuna haja ya kununua tena.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Msimamizi au mmiliki mwingine lazima asaini kabla kifaa hiki hakijapata ufikiaji. Mwombe mmoja wao.</string>
     <string name="waiting_code_stopped">Kifaa kingine kimesimamisha hili. Kifaa hiki bado kinasubiri.</string>
     <string name="waiting_code_unanswered">Mtandao wako hauonyeshi jibu la ombi hili, na siku zake saba zimepita. Angalia tena, au weka maneno yako 12 ili kuomba upya. Siku tatu zinaanza upya.</string>
+    <string name="waiting_device_browser">Kivinjari</string>
     <string name="waiting_device_not_provable">Kifaa hiki hakiwezi kuidhinishwa. Ondoka kwenye akaunti huko, kisha uingie tena.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Inasubiri idhini</string>

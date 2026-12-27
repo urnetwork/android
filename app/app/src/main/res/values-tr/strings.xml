@@ -518,6 +518,7 @@
     <string name="approval_note_check_unavailable">Otomatik onaylar şu anda bu cihazda çalışmıyor.</string>
     <string name="approval_note_check_unclassified">Hizmete yapılan bu çağrının ne yaptığı bilinmiyor.</string>
     <string name="approval_note_disclosure_missing">Bu cihaz, bu isteğe ait bir bildirimi gösteremedi.</string>
+    <string name="approval_note_does_admit_browser">Bu bir tarayıcı. İçinde ur.io açıkken sitenin gönderdiği kod, onu kullanan kişi adına işlem yapabilir ve erişimi kalıcı olan başka cihazları içeri alabilir.</string>
     <string name="approval_note_does_admit_device">Yeni cihaz ağınıza erişir. Yalnızca aynı güvenlik numarasını gösteriyorsa onaylayın.</string>
     <string name="approval_note_does_attached_task">Görevin tamamı o cihazdaki bir oturuma gider. Sizin planınızla ve o cihazın izinleriyle çalışır.</string>
     <string name="approval_note_does_call_service">Bu, bağladığınız bir hizmete sizin hesabınızla gider.</string>
@@ -4663,6 +4664,8 @@
     <string name="provider_transports">Sağlayıcı aktarımları</string>
     <string name="providing">Sağlama</string>
     <string name="providing_disabled">Sağlama devre dışı</string>
+    <string name="publish_name_open_until_ended">Siz bitirene kadar açık</string>
+    <string name="publish_name_until_ended">Ben bitirene kadar</string>
     <string name="purchase_could_not_be_verified">Bu satın alma işlemi Google Play ile doğrulanamadı, bu nedenle hesabınıza uygulanamıyor. Sizden ücret alındıysa ve planınız güncellenmezse lütfen destekle iletişime geçin.</string>
     <string name="purchase_found_confirming_your_plan">Satın alma bulundu. Planınız doğrulanıyor — otomatik olarak güncellenecek.</string>
     <string name="purchase_pending_body">Satın alma işleminiz onay bekliyor. İşlem tamamlandığında UR Pro kendiliğinden etkinleşecek — tekrar satın almanıza gerek yok.</string>
@@ -6653,6 +6656,7 @@
     <string name="waiting_code_signature">Bu cihaz erişim kazanmadan önce bir yöneticinin veya başka bir sahibin imzalaması gerekir. Bunu onlardan birinden isteyin.</string>
     <string name="waiting_code_stopped">Başka bir cihaz bunu durdurdu. Bu cihaz hâlâ bekliyor.</string>
     <string name="waiting_code_unanswered">Ağınız bu isteğe bir yanıt göstermiyor ve yedi günü geçti. Yeniden bakın ya da yeni bir istek göndermek için 12 kelimenizi girin. Üç gün baştan başlar.</string>
+    <string name="waiting_device_browser">Tarayıcı</string>
     <string name="waiting_device_not_provable">Bu cihaz onaylanamıyor. O cihazda oturumu kapatın ve yeniden oturum açın.</string>
     <string name="waiting_device_says">%1$s: %2$s</string>
     <string name="waiting_for_approval">Onay bekleniyor</string>
