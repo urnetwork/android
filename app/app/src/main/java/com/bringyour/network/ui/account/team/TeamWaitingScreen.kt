@@ -56,6 +56,7 @@ import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.settings.approvals.ApprovalFields
 import com.bringyour.network.ui.settings.approvals.ApprovalNote
 import com.bringyour.network.ui.settings.approvals.approvalSentence
 import com.bringyour.network.ui.theme.PageBackground
@@ -79,7 +80,7 @@ internal interface TeamWaitingActions {
     fun cancelRefusal(id: Long) = Unit
     fun refuse(id: Long) = Unit
 
-    /** The page shows what a browser can do ([TeamWaitingRequest.browserNoteId]), which its yes waits for. */
+    /** The page shows what a browser can do and which ones it signs out ([TeamWaitingRequest.browserNoteId], [TeamWaitingRequest.signsOut]), which its yes waits for. */
     fun browserNoteShown(id: Long) = Unit
 }
 
@@ -317,8 +318,8 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
     }
     // the whole number is compared, and what the device could read is known, before it is let in
     val asked = if (!offered) null else rememberKitAsked(
-        remember(device, request.safetyNumber, request.readsId, request.browserNoteId) {
-            "$device\n${request.safetyNumber}\n${request.readsId}\n${request.browserNoteId}"
+        remember(device, request.safetyNumber, request.readsId, request.browserNoteId, request.signsOut) {
+            "$device\n${request.safetyNumber}\n${request.readsId}\n${request.browserNoteId}\n${request.signsOut}"
         },
     )
     KitScreen(
@@ -405,7 +406,7 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                 // the number of a colleague's device is on a screen this person can't see
                 if (!device.mine) TeamWaitingNote(stringResource(R.string.team_wait_compare_person))
                 teamDeviceReads(request.readsId)?.let { TeamWaitingNote(it) }
-                if (request.browserNoteId.isNotEmpty()) TeamBrowserNote(request, actions)
+                if (request.browserNoteId.isNotEmpty() || request.signsOut != null) TeamBrowserNotes(request, actions)
             }
             if (request.refuseReasonId == Sdk.SidecarTeamWaitingOther) TeamWaitingNote(stringResource(R.string.team_wait_refuse_other))
         }
@@ -418,14 +419,17 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
     }
 }
 
-/** What the code served to a browser can do, in full. Only now can it be let in, and the yes waits for the words' end besides. */
+/** What the code served to a browser can do and which browsers it signs out, in full. Only now can it be let in, and the yes waits for the words' end besides. */
 @Composable
-private fun TeamBrowserNote(request: TeamWaitingRequest, actions: TeamWaitingActions) {
-    KitNote(
-        approvalSentence(ApprovalNote(request.browserNoteText, request.browserNoteId)) ?: request.browserNoteText,
-        Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
-        KitTone.Caution,
-    )
+private fun TeamBrowserNotes(request: TeamWaitingRequest, actions: TeamWaitingActions) {
+    val within = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s)
+    if (request.browserNoteId.isNotEmpty()) {
+        KitNote(approvalSentence(ApprovalNote(request.browserNoteText, request.browserNoteId)) ?: request.browserNoteText, within, KitTone.Caution)
+    }
+    request.signsOut?.let {
+        KitNote(approvalSentence(it.note) ?: it.note.text, within, KitTone.Caution)
+        ApprovalFields(it.browsers, within)
+    }
     // said again where another controller has the request, which knows nothing of it yet
     LaunchedEffect(request.id, request.canApprove) { if (!request.canApprove) actions.browserNoteShown(request.id) }
 }

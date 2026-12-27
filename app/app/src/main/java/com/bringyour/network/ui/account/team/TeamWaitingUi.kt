@@ -10,7 +10,11 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamWaitingRequest
 import com.bringyour.sdk.SidecarTeamWaitingRow
 import com.bringyour.sdk.SidecarTeamWaitingSnapshot
 import com.bringyour.sdk.SidecarTeamWaitingViewController
@@ -74,12 +78,19 @@ internal data class TeamWaitingRequest(
     // Nothing can be approved until the page says that it shows it
     val browserNoteId: String = "",
     val browserNoteText: String = "",
+    // which browsers letting this one in signs out, a sentence and a line for each of several; null for none.
+    // Nothing can be approved before it is shown either
+    val signsOut: TeamSignsOut? = null,
     val refusing: Boolean = false,
     // whether to refuse it is asked
     val asksRefusal: Boolean = false,
     // why it can't be refused here, an Sdk.SidecarTeamWaiting* or SidecarTeamNot*, "" where it can
     val refuseReasonId: String = "",
 )
+
+/** What a yes signs out besides: [note] is an approval's, and [browsers] are its lines where there are several. */
+@Immutable
+internal data class TeamSignsOut(val note: ApprovalNote, val browsers: List<ApprovalField>)
 
 internal fun teamWaitingController(controller: SidecarTeamWaitingViewController) =
     object : KitController<SidecarTeamWaitingSnapshot, TeamWaitingUi> {
@@ -110,6 +121,7 @@ internal fun teamWaitingController(controller: SidecarTeamWaitingViewController)
                         error = teamRefusal(it.errorId, it.errorMessage),
                         browserNoteId = it.browserNoteId,
                         browserNoteText = it.browserNoteText,
+                        signsOut = teamSignsOut(it),
                         refusing = it.refusing,
                         asksRefusal = asksRefusal,
                         refuseReasonId = snapshot.refuseReasonId,
@@ -121,6 +133,27 @@ internal fun teamWaitingController(controller: SidecarTeamWaitingViewController)
             )
         }
     }
+
+private fun teamSignsOut(request: SidecarTeamWaitingRequest): TeamSignsOut? {
+    if (request.signsOutNoteId.isEmpty()) return null
+    val browsers = request.signsOutBrowsers.let { list ->
+        sdkValues(list.len(), list::get) {
+            listOf(
+                ApprovalValue("device", Sdk.SidecarApprovalValueDevice, it.name),
+                ApprovalValue("day", Sdk.SidecarApprovalValueDay, number = it.lastUseMillis),
+            )
+        }
+    }
+    val one = browsers.singleOrNull()
+    val values = one ?: listOf(
+        ApprovalValue("count", Sdk.SidecarApprovalValueCount, number = browsers.size.toLong()),
+        ApprovalValue("days", Sdk.SidecarApprovalValueCount, number = request.signsOutDays),
+    )
+    return TeamSignsOut(
+        ApprovalNote(request.signsOutNoteText, request.signsOutNoteId, values = values),
+        if (one != null) emptyList() else browsers.map { ApprovalField(Sdk.SidecarApprovalFieldSignsOut, "", values = it) },
+    )
+}
 
 private fun teamWaitingDevice(row: SidecarTeamWaitingRow) = TeamWaitingDevice(
     key = row.key,

@@ -64,6 +64,8 @@ class ApprovalPartsTest {
         val pages = setOf("act", "confirm", "raised", "device_id", "details")
         assertEquals(strings("approval_field_") - pages, approvalFieldLabels)
         assertEquals(strings("approval_note_"), approvalNoteWords)
+        val counted = R.plurals::class.java.fields.filter { it.name.startsWith("approval_note_") }
+        assertEquals(counted.associate { it.name.removePrefix("approval_note_") to it.getInt(null) }, approvalCountedNoteWords)
         assertEquals(strings("approval_word_"), approvalValueWords)
     }
 
@@ -75,6 +77,7 @@ class ApprovalPartsTest {
             val asks = when {
                 '%' !in words -> emptyList()
                 note.startsWith("act_") && note != Sdk.SidecarApprovalNoteActOffline -> listOf("%1\$s", "%2\$s")
+                note.startsWith("signs_out_") -> listOf("%1\$s", "%2\$s")
                 else -> listOf("%1\$s")
             }
             assertEquals(words, asks, Regex("%[0-9$]*[a-z%]").findAll(words).map { it.value }.sorted().toList())
@@ -102,6 +105,36 @@ class ApprovalPartsTest {
         assertEquals(1, count("sam-laptop was offline when you went on here. It may have done this already."))
         assertEquals(1, count("it was tried"))
         for (own in listOf("it was done", "it was away")) assertEquals(own, 0, count(own))
+    }
+
+    // which browsers letting one in signs out: the only one in the sentence, several each on a line, and the day without a time
+    @Test
+    fun whatAYesSignsOutIsSaid() {
+        fun browser(name: String) = listOf(
+            ApprovalValue("device", Sdk.SidecarApprovalValueDevice, name),
+            ApprovalValue("day", Sdk.SidecarApprovalValueDay, number = 1_766_059_200_000),
+        )
+        val many = listOf(
+            ApprovalValue("count", Sdk.SidecarApprovalValueCount, number = 2),
+            ApprovalValue("days", Sdk.SidecarApprovalValueCount, number = 90),
+        )
+        show {
+            ApprovalNotes(
+                listOf(
+                    ApprovalNote("one goes", Sdk.SidecarApprovalNoteSignsOutBrowser, values = browser("Firefox on sam-laptop")),
+                    ApprovalNote("two go", Sdk.SidecarApprovalNoteSignsOutTheirBrowsers, values = many),
+                    // without how many days, the core's own sentence stands
+                    ApprovalNote("some go", Sdk.SidecarApprovalNoteSignsOutBrowsers, values = many.take(1)),
+                ),
+            )
+            ApprovalFields(listOf(ApprovalField(Sdk.SidecarApprovalFieldSignsOut, "Chrome, long ago", values = browser("Chrome on sam-desk"))))
+        }
+        assertEquals(1, count("This also signs out Firefox on sam-laptop, last used on Dec 18, 2025."))
+        assertEquals(1, count("This also signs out 2 browsers they haven't used for 90 days."))
+        assertEquals(1, count("some go"))
+        assertEquals(1, count("Also signs out"))
+        assertEquals(1, count("Chrome on sam-desk"))
+        for (words in listOf("one goes", "two go", "long ago")) assertEquals(words, 0, count(words))
     }
 
     @Test
