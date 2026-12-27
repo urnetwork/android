@@ -1473,7 +1473,7 @@ private fun MainNavHostContent(
 
                             val warns = warnsOnTop(navController, shell.warningId)
                             // a Team and a plan that is paid have no bigger one here
-                            val sellsBiggerPlan = !isPro && subscriptionBalanceViewModel.canBuyPro() == true && planViewModel.storePaywall == Sdk.StorePaywallSell
+                            val sellsBiggerPlan = !isPro && subscriptionBalanceViewModel.canBuyPro() == true && planViewModel.storePaywall == com.bringyour.sdk.Sdk.StorePaywallSell
                             Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.deviceLimit != null || shell.bar != null || warns)) {
                             // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
                             ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
