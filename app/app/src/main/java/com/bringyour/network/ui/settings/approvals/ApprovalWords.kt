@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.PresenceAsk
-import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.storageWords
 import com.bringyour.sdk.Sdk
 
 /** What an item is, in a few words: a request's act, or the kind of another. An act this build has no words for keeps its name. */
@@ -158,10 +158,11 @@ internal fun presenceText(presenceId: String, sdkInt: Int = Build.VERSION.SDK_IN
 /**
  * What came of the last decision, or why the item that was open is no longer
  * shown; null for nothing to say. [presenceId] says why the person's check
- * did not pass, "" where the phone doesn't.
+ * did not pass, "" where the phone doesn't, and [reasonId] what of the vault or
+ * the storage a refused one waits for.
  */
 @Composable
-internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: String, presenceId: String): String? = when (outcomeId) {
+internal fun approvalOutcome(outcomeId: String, reasonId: String, closedId: String, presenceId: String): String? = when (outcomeId) {
     Sdk.SidecarApprovalsOutcomeNone ->
         if (closedId == Sdk.SidecarApprovalsClosedChanged) stringResource(R.string.settings_approvals_changed) else null
     Sdk.SidecarApprovalsOutcomeDone -> stringResource(R.string.settings_approvals_recorded)
@@ -177,5 +178,5 @@ internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: S
     Sdk.SidecarApprovalsOutcomeFiles -> stringResource(R.string.approval_files_first)
     // the removal's own page says it
     Sdk.SidecarApprovalsOutcomeLosesFiles -> null
-    else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }
+    else -> storageWords(reasonId) ?: stringResource(R.string.approval_outcome_refused)
 }

@@ -20,6 +20,7 @@ import com.bringyour.network.ui.bot.programs.FormField
 import com.bringyour.network.ui.bot.programs.ReviewText
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitController
@@ -64,13 +65,18 @@ internal data class MemoryUi(
     // all of it as shown, for erasing all of it
     val revision: String = "",
     val canAct: Boolean = false,
+    // no device of the person's has anything yet that could keep a memory
+    val noVault: Boolean = false,
     val actId: String = "",
     val actKey: String = "",
     // the last act that was not done: its row, and why
     val failedKey: String = "",
     val failedId: String = "",
     val window: KitWindow<MemoryRow> = KitWindow(emptyList(), KitNewest.First),
-)
+) {
+    /** The switch is left out until a record made a place for memories, and while it isn't known whether it is on. */
+    val hasSwitch: Boolean get() = !noVault && (read.shown.body == KitBody.Content || read.shown.body == KitBody.Empty)
+}
 
 /** One remembered thing. A model, a tool or a message wrote its words, so they are untrusted. */
 @Immutable
@@ -109,6 +115,7 @@ internal fun memoryController(controller: SidecarMemoryViewController) = object 
             noMatch = snapshot.noMatch,
             revision = snapshot.revision,
             canAct = snapshot.canAct,
+            noVault = snapshot.noVault,
             actId = snapshot.act,
             actKey = snapshot.actKey,
             failedKey = snapshot.failedKey,
@@ -161,7 +168,7 @@ internal interface MemoryActions {
 @Composable
 internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
-    val failed = stringResource(R.string.load_failed)
+    val failed = stringResource(if (read.errorId == Sdk.SidecarMemoryWaitingForDevice) R.string.plans_waiting_for_copy else R.string.load_failed)
     val words = pageWords(read = read, host = host, empty = stringResource(R.string.amp_nothing_remembered), failed = failed)
     val none = stringResource(R.string.amp_none_found, ui?.query.orEmpty().trim())
     val problem = ui?.failedId?.let { memoryProblem(it) }
@@ -188,7 +195,7 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
             onNewer = actions::newer,
             onFollowing = actions::atNewest,
             head = {
-                if (ui != null) {
+                if (ui?.hasSwitch == true) {
                     group("enabled") {
                         KitRow(
                             title = stringResource(R.string.amp_memory),

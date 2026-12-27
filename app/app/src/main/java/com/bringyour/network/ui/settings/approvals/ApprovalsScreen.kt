@@ -217,7 +217,7 @@ private fun ApprovalsList(
         empty = stringResource(R.string.settings_approvals_empty),
         failed = stringResource(R.string.approvals_failed),
     )
-    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId, it.outcomePresenceId) }
+    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeReasonId, it.closedId, it.outcomePresenceId) }
     KitScreen(title = stringResource(R.string.settings_pending_approvals), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noApprovals,
@@ -315,7 +315,7 @@ private fun ApprovalDetailPage(
     openDevice: (approvalId: String, sidecarId: String) -> Unit,
 ) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
-    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
+    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeReasonId, closedId = "", ui.outcomePresenceId)
     // what the person can do here says that another device decides too
     val elsewhere = detail.page.instead?.let { approvalSentence(it) ?: it.text } ?: if (detail.elsewhereId.isEmpty()) null else {
         stringResource(presenceText(detail.elsewhereId) ?: R.string.other_device_no_key_here)

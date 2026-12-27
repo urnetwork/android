@@ -379,9 +379,9 @@ internal data class BotApproval(
     // nobody waits for it any more, as after its run ended
     val retired: Boolean = false,
     val deciding: Boolean = false,
-    // a SidecarApprovalsOutcome* value, and the core's own line for one it refused
+    // a SidecarApprovalsOutcome* value, and for one that was refused the SidecarVault* or SidecarStorage* that it waits for
     val outcome: String = "",
-    val outcomeText: String = "",
+    val outcomeReasonId: String = "",
     // the names of the person's other devices that can answer it, and whether there are more than these
     val devices: List<String> = emptyList(),
     val moreDevices: Boolean = false,
@@ -438,7 +438,7 @@ internal class SdkBotApprovalsController(
             retired = detail.retired,
             deciding = approval.decidingId.isNotEmpty(),
             outcome = approval.outcomeId,
-            outcomeText = approval.outcomeText,
+            outcomeReasonId = approval.outcomeReasonId,
         )
     }
 

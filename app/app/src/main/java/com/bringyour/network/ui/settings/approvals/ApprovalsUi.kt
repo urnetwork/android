@@ -31,7 +31,8 @@ internal data class ApprovalsUi(
     val decidingId: String = "",
     // what came of the last one, an Sdk.SidecarApprovalsOutcome*
     val outcomeId: String = "",
-    val outcomeText: String = "",
+    // an Sdk.SidecarVault* or Sdk.SidecarStorage* that a refused one waits for, "" for none
+    val outcomeReasonId: String = "",
     // why the person's check did not pass, an Sdk.SidecarPresenceKey*
     val outcomePresenceId: String = "",
     // where the answer to an alarm would lose files: nothing was signed, and the removal of this device shows them and asks
@@ -169,7 +170,7 @@ internal fun approvalsController(controller: SidecarApprovalsViewController) =
                 closedId = snapshot.closedId,
                 decidingId = snapshot.decidingId,
                 outcomeId = snapshot.outcomeId,
-                outcomeText = snapshot.outcomeText,
+                outcomeReasonId = snapshot.outcomeReasonId,
                 outcomePresenceId = snapshot.outcomePresenceId,
                 outcomeAlarmId = snapshot.outcomeAlarmId,
                 outcomeDeviceKey = snapshot.outcomeDeviceKey,

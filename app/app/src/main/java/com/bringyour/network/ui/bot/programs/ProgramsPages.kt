@@ -39,7 +39,6 @@ import com.bringyour.network.ui.bot.review.ReviewerActions
 import com.bringyour.network.ui.bot.review.ReviewerFrame
 import com.bringyour.network.ui.bot.review.ReviewerUi
 import com.bringyour.network.ui.bot.review.reviewerController
-import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.shown
@@ -598,9 +597,8 @@ private fun ReviewerBody(
 private fun rememberMemorySwitch(pages: BotPageViewModel, routes: ProgramsRoutes): MemorySwitch? {
     val memory = pages.controller("memory", { sidecar, api -> sidecar.openMemoryViewController(api) }, ::memoryController, isLoading = { it.read.isLoading })
     val ui = memory.shown()?.takeUnless { it.read.isLoading } ?: return null
-    val body = ui.read.shown.body
     return MemorySwitch(
-        enabled = ui.enabled.takeIf { body == KitBody.Content || body == KitBody.Empty },
+        enabled = ui.enabled.takeIf { ui.hasSwitch },
         canAct = ui.canAct,
         onEnabled = { on -> memory.controller?.setEnabled(on) },
         onOpen = routes::memory,

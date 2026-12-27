@@ -40,6 +40,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNote
@@ -97,7 +98,9 @@ internal interface RecordsActions {
     /** Mail goes to [domain] only where its server can be authenticated, from now on. */
     fun endAllowed(domain: String) = Unit
     fun show(domain: String) = Unit
+    fun searchDomains(query: String) = Unit
     fun moreDomains() = Unit
+    fun searchRecords(query: String) = Unit
     fun moreRecords() = Unit
     fun openFix() = Unit
     fun closeFix() = Unit
@@ -173,6 +176,14 @@ internal fun RecordsScreen(
 
             override fun show(domain: String) {
                 page.controller?.showDomain(domain)
+            }
+
+            override fun searchDomains(query: String) {
+                page.controller?.searchDomains(query)
+            }
+
+            override fun searchRecords(query: String) {
+                page.controller?.searchRecords(query)
             }
 
             override fun moreDomains() {
@@ -379,6 +390,7 @@ private fun DomainList(
             }
             title(recordsTitle, key = "records-title")
             read(read.shown, words, onRetry = actions::refresh) {
+                search("domains-search", ui?.canSearch == true, ui?.query.orEmpty(), ui?.domains?.isEmpty() == true, actions::searchDomains)
                 rows(ui?.domains.orEmpty(), key = { it.key }) { row ->
                     KitRow(
                         title = pageAddress(row.key),
@@ -642,6 +654,7 @@ private fun DomainPane(ui: RecordsUi?, page: DomainPage?, host: SidecarHostState
                 setUp(page, actions, busy)
                 policy(page, ui, actions, busy)
                 title(title, key = "records-title")
+                search("records-search:" + page.domain.key, page.canSearch, page.query, page.records.isEmpty(), actions::searchRecords)
                 rows(page.records, key = { "record:" + it.key }) { record -> RecordRow(record) { openKey = record.key } }
                 more(page.moreRecords, "", key = "more-records", onMore = actions::moreRecords)
                 if (page.events.isNotEmpty()) {
@@ -661,6 +674,16 @@ private fun DomainPane(ui: RecordsUi?, page: DomainPage?, host: SidecarHostState
 }
 
 /** The mail host of the person's domain, to allow only after what that gives is read whole. */
+private fun KitColumnScope.search(key: String, canSearch: Boolean, query: String, isEmpty: Boolean, onSearch: (String) -> Unit) {
+    if (!canSearch) return
+    block(key) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            KitListSearch(query, stringResource(R.string.burner_search_title), onSearch)
+            if (query.isNotEmpty() && isEmpty) KitNote(stringResource(R.string.bot_agents_no_match))
+        }
+    }
+}
+
 private fun KitColumnScope.hostReview(page: DomainPage, actions: RecordsActions, busy: Boolean) {
     val host = page.host ?: return
     when (host.state) {

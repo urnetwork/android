@@ -31,6 +31,9 @@ import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 
 /** Mail off for the whole network, and on again (B21, B1; D-UI-140): asked once, by who may, and told to everybody. */
 @Config(qualifiers = WindowSizes.COMPACT)
@@ -56,6 +59,14 @@ class MailSwitchTest : ScreenshotTest() {
         override fun receiveHere() {
             asked += "receive here"
         }
+
+        override fun searchDomains(query: String) {
+            asked += "domains $query"
+        }
+
+        override fun searchRecords(query: String) {
+            asked += "records $query"
+        }
     }
 
     private fun text(id: Int): String = ApplicationProvider.getApplicationContext<Context>().getString(id)
@@ -64,6 +75,28 @@ class MailSwitchTest : ScreenshotTest() {
 
     private fun records(ui: () -> RecordsUi) =
         compose.setContent { URNetworkTheme { RecordsFrame(ui(), SidecarHostState.Online, actions, onBack = {}) } }
+
+    /** Many domains, and many records of one, are searched by the shared code. A search without a match can be cleared. */
+    @Test
+    fun manyDomainsAndRecordsCanBeSearched() {
+        var ui by mutableStateOf(on)
+        records { ui }
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.runOnIdle { ui = on.copy(canSearch = true) }
+        compose.onNode(hasSetTextAction()).performTextInput("shop")
+        compose.runOnIdle {
+            assertEquals("domains shop", asked.last())
+            ui = on.copy(canSearch = true, query = "shop", domains = emptyList())
+        }
+        shows(R.string.bot_agents_no_match, 1)
+        compose.onNode(hasSetTextAction()).performTextClearance()
+        compose.runOnIdle {
+            assertEquals("domains ", asked.last())
+            ui = on.copy(page = DomainPage(on.domains[0], canSearch = true))
+        }
+        compose.onNode(hasSetTextAction()).performTextInput("mx")
+        compose.runOnIdle { assertEquals("records mx", asked.last()) }
+    }
 
     @Test
     fun turningItOffIsAskedOnceAndSaysWhatItDoes() {

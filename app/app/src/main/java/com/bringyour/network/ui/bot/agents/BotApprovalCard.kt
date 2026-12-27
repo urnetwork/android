@@ -10,7 +10,7 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitTone
-import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.storageWords
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.sdk.Sdk
 
@@ -66,5 +66,5 @@ private fun approvalLine(approval: BotApproval): String? = when (approval.outcom
     Sdk.SidecarApprovalsOutcomeFiles -> stringResource(R.string.approval_files_first)
     "done", "cosign" -> stringResource(R.string.settings_approvals_recorded)
     // one that this build doesn't know is never told as a decision that counts
-    else -> kitFacts(approval.outcomeText) ?: stringResource(R.string.something_went_wrong)
+    else -> storageWords(approval.outcomeReasonId) ?: stringResource(R.string.something_went_wrong)
 }
