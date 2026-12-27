@@ -62,6 +62,18 @@ class SidecarHostWiringTest {
         assertTrue(moduleFile("local-engine.gradle").readText().contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
     }
 
+    // SidecarSafetyCheck.kt: without it no request is approved by the check here, and the page says so
+    @Test
+    fun theHostIsGivenTheCheckThatTheAppCarries() {
+        val start = between(source("sidecar/SdkSidecarHost.kt"), "    fun start() {", "\n    }\n")
+        assertTrue(start.contains("sidecarSafetyChecker(context)?.let(it::setSafetyClassifierHost)"))
+        assertTrue(moduleFile("build.gradle").readText().contains("\napply from: 'check-engine.gradle'"))
+        val engine = moduleFile("check-engine.gradle").readText()
+        // the library alone: its publisher's classes and manifest stay out of the app
+        assertTrue(engine.contains("    checkEngine 'com.microsoft.onnxruntime:onnxruntime-android:"))
+        assertTrue(engine.contains("include \"jni/${'$'}{abi}/${'$'}{checkEngineLibrary}\""))
+    }
+
     // the snapshot's own version moves with every request that waits behind: it would empty a password half typed
     @Test
     fun whatIsTypedForAQuestionStaysWhenAnotherOneComes() {

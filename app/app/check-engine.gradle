@@ -1,0 +1,77 @@
+// The engine behind Automatic approvals (sidecar's DESIGN-COMPUTE §27.5): ONNX Runtime's C library, MIT, as its publisher
+// builds it for Android. The app carries it, and the sdk loads it by its name (sidecar/SidecarSafetyCheck.kt) when the
+// first request needs the check; the model that checks comes later, from the network's servers.
+//
+// Only the library is taken out of the publisher's package: none of its classes, and nothing of its manifest, so nothing
+// of it runs before the check does. The package of 1.32.0 reports to its publisher how it is used, from a provider that
+// starts with the app; 1.23.2 holds no address to report to. Look for one before moving to another version.
+//
+// Each library's SHA-256 is checked each time it is put among the native libraries. Change the pins together with the
+// version, which has to be the one that sidecar's infer_manifest.json names.
+
+import java.security.MessageDigest
+
+ext.checkEngineLibrary = 'libonnxruntime.so'
+
+def checkEnginePins = [
+        'arm64-v8a'  : 'e40f09d07dc53726b8bfbf48a7907673b8f86718a057655a62790a39874a7302',
+        'armeabi-v7a': '57048b8d54896d16355ee367bfc129c5925468ae503b681b8d0cd49ceefa468e',
+        'x86_64'     : '972c17c056eaae946a415d9efdd8018b729639974df075e495f0092441478fb7',
+]
+
+configurations {
+    // on no class path: it is read by the task below alone
+    checkEngine {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+
+dependencies {
+    checkEngine 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2@aar'
+}
+
+def checkEngineOutput = layout.buildDirectory.dir('check-engine/jniLibs')
+
+def unpackCheckEngine = tasks.register('unpackCheckEngine') {
+    description = 'Puts the pinned engine of the approval check among the native libraries.'
+    inputs.files(configurations.checkEngine)
+    inputs.property('pins', checkEnginePins.toString())
+    outputs.dir(checkEngineOutput)
+    doLast {
+        def archive = zipTree(configurations.checkEngine.singleFile)
+        checkEnginePins.each { abi, pin ->
+            def library = archive.matching { include "jni/${abi}/${checkEngineLibrary}" }.singleFile
+            def digest = MessageDigest.getInstance('SHA-256')
+            library.eachByte(1 << 16) { buffer, count -> digest.update(buffer, 0, count) }
+            def sha256 = digest.digest().encodeHex().toString()
+            if (sha256 != pin) {
+                throw new GradleException("the check's library for ${abi} is ${sha256}, not its pin")
+            }
+            copy {
+                from library
+                into checkEngineOutput.get().dir(abi)
+            }
+        }
+    }
+}
+
+android {
+    sourceSets {
+        main.jniLibs.srcDir checkEngineOutput
+    }
+    packaging {
+        jniLibs {
+            // the publisher's own bytes, so a built app can be checked against the pins
+            keepDebugSymbols += '**/libonnxruntime.so'
+        }
+    }
+}
+
+// compiling and the JVM tests need no engine, so only what packs native libraries waits for it
+tasks.configureEach { task ->
+    if (task.name ==~ /merge.*JniLibFolders/) {
+        task.dependsOn unpackCheckEngine
+    }
+}

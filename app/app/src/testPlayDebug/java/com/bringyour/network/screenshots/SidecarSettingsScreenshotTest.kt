@@ -43,6 +43,7 @@ import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsActions
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsFrame
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsUi
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApproved
+import com.bringyour.network.ui.settings.automaticapprovals.SafetyCheckUi
 import com.bringyour.network.ui.settings.connections.ConnectService
 import com.bringyour.network.ui.settings.connections.Connection
 import com.bringyour.network.ui.settings.connections.ConnectionEnding
@@ -215,6 +216,18 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun automaticApprovals() = draw("settings-auto-approvals-compact") { AutoApprovals(automatic) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theApprovalCheckDownloads() = draw("settings-auto-approvals-download-compact") {
+        AutoApprovals(automatic.copy(check = SafetyCheckUi(Sdk.SidecarSafetyCheckGetting, byteCount = 300_000_000, doneByteCount = 90_000_000, canCancel = true)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noApprovalCheckOnThisPhone() = draw("settings-auto-approvals-none-compact") {
+        AutoApprovals(automatic.copy(check = SafetyCheckUi(Sdk.SidecarSafetyCheckNone, Sdk.SidecarSafetyCheckReasonMemory)))
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -607,12 +620,16 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     )
 
     private val automatic = AutoApprovalsUi(
-        read = content, modeId = Sdk.SidecarAutoApprovalAuto, autoOffered = true, todayCount = 2, canChange = true,
+        read = content, modeId = Sdk.SidecarAutoApprovalAuto, autoOffered = true, todayCount = 1, todayAskedCount = 1, canChange = true,
+        check = SafetyCheckUi(Sdk.SidecarSafetyCheckReady, modelName = "Example check", publisherName = "Example Labs", licenseName = "MIT"),
         historyRead = content, historyComplete = false,
         history = window(
             listOf(
-                AutoApproved("1", "fetch_unlisted_url", AT, "Studio desktop", reviewText = "Routine"),
-                AutoApproved("2", "calendar_write", AT, "Studio desktop", reviewText = "Routine"),
+                AutoApproved("1", Sdk.SidecarAutoApprovalApproved, Sdk.SidecarAutoApprovalKindAddress, "example.com", "fetch_unlisted_url", AT, "Studio desktop", canMark = true),
+                AutoApproved(
+                    "2", Sdk.SidecarAutoApprovalAsked, Sdk.SidecarAutoApprovalKindCalendar, "Work", "calendar_write", AT, "Studio desktop",
+                    reasons = listOf(ApprovalNote("", "check_people")),
+                ),
             ),
         ),
     )
