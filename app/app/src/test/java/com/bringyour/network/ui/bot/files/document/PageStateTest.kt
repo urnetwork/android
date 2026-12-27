@@ -68,6 +68,14 @@ class PageStateTest {
     }
 
     @Test
+    fun rowsThatCameBeforeThePageAreEnough() {
+        state.turn(PageUi(rowCount = 1), 0)
+        hold(0, text(1, "a"), text(2, "b"))
+        assertTrue(state.turn(PageUi(rowCount = 2, focusRowId = 2, focusRow = 1, focusAt = 1, focusRevision = 1), 0))
+        assertEquals(PagePlace(2), state.place)
+    }
+
+    @Test
     fun anUndoPutsTheRowsTextBack() {
         val row = text(1, "abc")
         hold(0, row)

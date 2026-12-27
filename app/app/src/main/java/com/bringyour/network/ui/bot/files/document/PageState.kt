@@ -45,8 +45,12 @@ internal class PageState(private val actions: DocumentActions) {
     private var goalActs = 0L
     private var focusRevision: Long? = null
 
+    // how new the held rows are
+    private var heldActs = -1L
+
     fun hold(from: Int, read: DocumentRead<List<PageRow>>) {
         rows = PageRows(from, read.value)
+        heldActs = read.acts
         typing?.let { writing -> textAt(writing.place)?.let { writing.take(it, read.acts) } }
         reach(read.acts)
     }
@@ -60,6 +64,8 @@ internal class PageState(private val actions: DocumentActions) {
         if (before == null || page.focusRevision <= before) return false
         goal = page
         goalActs = acts
+        // the rows may have come before the page did
+        reach(heldActs)
         return true
     }
 
