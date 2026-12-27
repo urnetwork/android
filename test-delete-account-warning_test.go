@@ -149,11 +149,18 @@ func TestDeleteAccountWarningIsTheControllers(t *testing.T) {
 	show := deleteWarningBetween(t, "SettingsViewModel.kt", model, "val setShowDeleteAccountDialog: (Boolean) -> Unit = { show ->", "\n    }\n")
 	deleteWarningBefore(t, "setShowDeleteAccountDialog", show, "openAccountDeletion()", "closeAccountDeletion()")
 
-	// no api: the general caution, never a dialog that checks for good
+	// no sign-in to delete (the dialog is bound to the current one, DESIGN 7.5):
+	// no dialog, so never one that checks for good, and the tap is answered
 	open := deleteWarningBetween(t, "SettingsViewModel.kt", model, "private fun openAccountDeletion() {", "\n    }\n")
-	if !strings.Contains(open, "DeleteAccountWarning(checking = false, checkFailed = true)") {
-		t.Error("without an api the dialog would wait for a check that never runs")
+	refused := deleteWarningBetween(t, "openAccountDeletion", open,
+		"if (device == null || signIn == null || api == null || !api.hasNetworkCredential()) {", "\n        }\n")
+	if !strings.Contains(refused, "_showDeleteAccountDialog.value = false\n") || !strings.HasSuffix(refused, "            return\n        }\n") {
+		t.Error("without a sign-in the dialog would wait for a check that never runs")
 	}
+	if !strings.Contains(refused, "Toast.makeText(context, R.string.api_error_sign_in_again, Toast.LENGTH_LONG).show()") {
+		t.Error("without a sign-in Delete account does nothing and does not say why")
+	}
+	deleteWarningBefore(t, "openAccountDeletion", open, refused, "api.openAccountDeletionViewController()")
 
 	// back from a store's page: checked again; the view model's end closes it
 	start := deleteWarningBetween(t, "SettingsViewModel.kt", model, "override fun onStart(owner: LifecycleOwner) {", "\n    }\n")
