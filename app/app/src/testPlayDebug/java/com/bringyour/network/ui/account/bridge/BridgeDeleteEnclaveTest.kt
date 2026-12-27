@@ -48,6 +48,7 @@ class BridgeDeleteEnclaveTest {
                 enclave(
                     "Enclave", enclave, onStop = { asked += "stop" }, onDelete = { asked += "delete ${enclave.id} ${enclave.version}" },
                     onSupport = { asked += "support" },
+                    onInternet = { asked += "internet" },
                 )
             }
             Column {

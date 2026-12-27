@@ -1580,6 +1580,14 @@
     <string name="bridge_forward">Forward</string>
     <string name="bridge_go_apps">Go apps: %1$s</string>
     <string name="bridge_harness">Harness</string>
+    <string name="bridge_internet_after_input">Choose another way first: it read content from outside while it had no internet.</string>
+    <string name="bridge_internet_ask_later">Once this enclave answers</string>
+    <string name="bridge_internet_changing">Changing to: %1$s. This takes up to a minute.</string>
+    <string name="bridge_internet_not_applied">No internet for now: this enclave couldn’t switch to your choice.</string>
+    <string name="bridge_internet_note">Your own devices stay reachable with every choice.</string>
+    <string name="bridge_internet_unasked">This enclave isn’t answering. Your choice: %1$s.</string>
+    <string name="bridge_internet_unread">No internet for now: this enclave can’t read your choice.</string>
+    <string name="bridge_internet_waits">It changes once you approve the request.</string>
     <string name="bridge_label_scope">This replaces the port label and DNS-SD type. Leave both empty to clear the label and restore the default type.</string>
     <string name="bridge_list_truncated">Some endpoints aren’t shown</string>
     <string name="bridge_list_unavailable">Device list unavailable</string>
