@@ -61,6 +61,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
     val notice = ui?.notice?.let { agentAccessNotice(it) }
     val whose = use?.agent?.let { kitFacts(agentPlace(it.harnessName, it.deviceName), it.personName.ifEmpty { null }?.let { name -> pageAddress(name) }) }
     val answer = stringResource(R.string.agent_access_answer)
+    val ask = stringResource(R.string.agent_access_ask)
     val answerWords = use?.let { answerLine(it) }
     val answerText = use?.answer?.takeIf { it.stateId == Sdk.SidecarAgentAnswerSent }?.text
     KitScreen(title = if (use == null) stringResource(R.string.agent_access_title) else pageName(use.agent.name), onBack = onBack) {
@@ -75,6 +76,10 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                     return@read
                 }
                 group("state") { UseStateRow(use, actions) }
+                // for more than was given, or for a new limit: the list opens this page instead of asking
+                if (use.agent.canAsk) {
+                    block("ask") { KitButton(KitAction(ask) { actions.startAsk(use.agent.key) }, KitWeight.Secondary) }
+                }
                 if (answerText != null) {
                     title(answer, key = "answer-title")
                     block("answer") { AnswerText(answerText) }
@@ -98,7 +103,6 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
 @Composable
 private fun UseStateRow(use: TeamAgentUse, actions: TeamAgentsActions) {
     val stop = stringResource(R.string.bot_run_stop)
-    val ask = stringResource(R.string.agent_access_ask)
     KitRow(
         title = when (use.stateId) {
             Sdk.SidecarAgentUseWorks -> stringResource(R.string.agent_access_works)
@@ -111,7 +115,6 @@ private fun UseStateRow(use: TeamAgentUse, actions: TeamAgentsActions) {
         end = when {
             use.isStopping -> KitEnd.Busy(stop)
             use.stateId == Sdk.SidecarAgentUseWorks && use.canStop -> KitEnd.Act(KitAction(stop) { actions.stopTask(use.id) })
-            use.stateId == Sdk.SidecarAgentUseEnded && use.agent.canAsk -> KitEnd.Act(KitAction(ask) { actions.startAsk(use.agent.key) })
             else -> KitEnd.None
         },
     )

@@ -43,6 +43,12 @@ import com.bringyour.network.ui.settings.approvals.ApprovalsFrame
 import com.bringyour.network.ui.settings.approvals.ApprovalsUi
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Before
@@ -55,6 +61,7 @@ import org.robolectric.annotation.Config
 private const val UNTIL = 1_735_819_200_000L
 
 /** A teammate's session, over what the pages asked their controllers for. Who may ask, answer, use and end is the sdk's and the core's. */
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h1600dp")
 class TeamAgentsFixtureTest {
@@ -267,6 +274,55 @@ class TeamAgentsFixtureTest {
         assertAsked("stop 3", "give up s1", "start s1")
     }
 
+    /** The list opens the session of who has access, so more is asked for on its page, in every state. */
+    @Test
+    fun moreIsAskedForWhileItIsUsed() {
+        val look = used.copy(agent = used.agent.copy(levelId = Sdk.SidecarAgentLevelLook, canAsk = true), canSend = false)
+        use(look)
+        for (state in listOf(Sdk.SidecarAgentUseWaits, Sdk.SidecarAgentUseWorks, Sdk.SidecarAgentUseAway, Sdk.SidecarAgentUseEnded)) {
+            show(TeamAgentsUi(content, use = look.copy(stateId = state, canStop = state == Sdk.SidecarAgentUseWorks)))
+            button(words(R.string.agent_access_ask)).performClick()
+        }
+        assertAsked("start s1", "start s1", "start s1", "start s1")
+        show(TeamAgentsUi(content, use = used))
+        noButton(words(R.string.agent_access_ask))
+    }
+
+    /** The sdk opens a session of a list that it has read, and says nothing of one that isn't there any more. */
+    @Test
+    fun aSessionOpensOnceTheListWasReadOrItsPageIsLeft() = runTest {
+        val seen = MutableStateFlow<TeamAgentsUi?>(null)
+        val done = mutableListOf<String>()
+        suspend fun opens(answers: Boolean) = openUse(seen, {
+            done += "open"
+            if (answers) seen.value = TeamAgentsUi(content, listOf(site), use = used)
+        }, { done += "gone" })
+        val opening = launch { opens(answers = true) }
+        for (body in listOf(KitBody.Skeleton, KitBody.Failed)) {
+            seen.value = TeamAgentsUi(PageRead(KitShown(body)))
+            advanceUntilIdle()
+            assertEquals(emptyList<String>(), done)
+        }
+        seen.value = TeamAgentsUi(content, listOf(site))
+        opening.join()
+        assertEquals(listOf("open"), done)
+        // the access ended meanwhile, and with it the last session of the list
+        for (list in listOf(TeamAgentsUi(content, listOf(site)), TeamAgentsUi(PageRead(KitShown(KitBody.Empty))))) {
+            done.clear()
+            seen.value = list
+            opens(answers = false)
+            assertEquals(listOf("open", "gone"), done)
+        }
+        // a background in between leaves the page where it is
+        done.clear()
+        seen.value = TeamAgentsUi(content, listOf(site))
+        val left = launch { opens(answers = false) }
+        runCurrent()
+        seen.value = null
+        left.join()
+        assertEquals(listOf("open"), done)
+    }
+
     /** The answer is shown only once its person sent it, whole and as text alone. */
     @Test
     fun theAnswerInEachOfItsStates() {
@@ -299,6 +355,13 @@ class TeamAgentsFixtureTest {
         send.performClick()
         button(keep).performClick()
         assertAsked("send answer w1", "keep answer w1")
+        // neither is pressed twice, nor one after the other
+        for (sent in listOf(answer.copy(canSend = false, isSending = true), answer.copy(canSend = false, isKeeping = true))) {
+            compose.runOnIdle { shown = sent }
+            compose.waitForIdle()
+            send.assertIsNotEnabled()
+            button(keep).assertIsNotEnabled()
+        }
         for ((blocked, line) in listOf(Sdk.SidecarAgentBlockedLong to R.string.agent_access_answer_long, Sdk.SidecarAgentBlockedEnded to R.string.agent_access_answer_ended)) {
             compose.runOnIdle { shown = answer.copy(canSend = false, blockedId = blocked) }
             compose.waitForIdle()

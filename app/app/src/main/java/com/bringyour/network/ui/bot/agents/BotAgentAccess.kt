@@ -102,9 +102,10 @@ internal fun AgentAnswerCard(answer: TeamAgentWaitingAnswer, canManage: Boolean,
         }
         val keep: @Composable () -> Unit = {
             KitButton(
-                KitAction(stringResource(R.string.agent_access_answer_keep), enabled = !answer.isSending) { actions.keepAnswer(answer.id) },
+                KitAction(stringResource(R.string.agent_access_answer_keep), enabled = !answer.isSending && !answer.isKeeping) { actions.keepAnswer(answer.id) },
                 KitWeight.Secondary,
                 fill = true,
+                busy = answer.isKeeping,
             )
         }
         // only Don't send is left
@@ -112,7 +113,7 @@ internal fun AgentAnswerCard(answer: TeamAgentWaitingAnswer, canManage: Boolean,
             secondary = keep,
             primary = {
                 KitButton(
-                    KitAction(stringResource(R.string.agent_access_answer_send, person), enabled = answer.canSend && !answer.isSending) { actions.sendAnswer(answer.id) },
+                    KitAction(stringResource(R.string.agent_access_answer_send, person), enabled = answer.canSend && !answer.isSending && !answer.isKeeping) { actions.sendAnswer(answer.id) },
                     KitWeight.Secondary,
                     fill = true,
                     busy = answer.isSending,

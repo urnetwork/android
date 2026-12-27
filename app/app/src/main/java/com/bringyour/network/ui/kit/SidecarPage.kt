@@ -212,6 +212,12 @@ internal class SidecarPage<T, C : Any, S : Any>(
             return if (now == null || isLoading?.invoke(now) == true) kept ?: now else now
         }
 
+    /**
+     * What the present [controller] itself has read, null until then: for an act of several steps. The [snapshot]
+     * may be the last controller's still, and what that one was told this one doesn't know.
+     */
+    val current: S? get() = holder?.snapshot?.takeUnless { isLoading?.invoke(it) == true }
+
     internal var holder: KitHolder<*, S>? by mutableStateOf(null)
         private set
     private var kept: S? by mutableStateOf(null)

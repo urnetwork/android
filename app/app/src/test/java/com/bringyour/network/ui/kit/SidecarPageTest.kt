@@ -139,8 +139,11 @@ class SidecarPageTest {
         signIn("b")
         shows()
         assertEquals("sessions", page.snapshot)
+        // an act waits for what the new one has read itself
+        assertNull(page.current)
         opened[1].show("newer sessions")
         assertEquals("newer sessions", page.snapshot)
+        assertEquals("newer sessions", page.current)
     }
 
     @Test
