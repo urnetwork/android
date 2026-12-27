@@ -7,6 +7,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.bringyour.network.R
@@ -45,6 +46,9 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import java.util.Currency
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * What the Team's agents ask for, each a person's own tap. An id names the
@@ -114,13 +118,27 @@ internal fun TeamAgentsPage(viewModel: TeamViewModel, place: TeamPlace, onOpenAg
     if (place == TeamPlace.Agent) {
         val key = viewModel.agentKey
         // the controller that opens after a background has none open
-        LaunchedEffect(page.holder, key) { page.controller?.openUse(key) }
+        LaunchedEffect(page.holder, key) { openUse(snapshotFlow { page.current }, { page.controller?.openUse(key) }, viewModel::agentGone) }
         TeamAgentUseFrame(ui, host, actions, onBack)
     } else {
         TeamAgentsFrame(ui, host, actions, onBack)
     }
     ui?.ask?.let { TeamAgentAskSheet(it, actions) }
 }
+
+/**
+ * Opens a teammate's session once the list was read: before that the sdk knows of none, and does nothing.
+ * It does nothing either for one that this person can't use any more, which is [gone] then.
+ */
+internal suspend fun openUse(ui: Flow<TeamAgentsUi?>, open: () -> Unit, gone: () -> Unit) {
+    // a list that didn't load says so, and may load yet
+    ui.first { it?.read?.shown?.body == KitBody.Content || it?.read?.shown?.body == KitBody.Empty }
+    open()
+    // the sdk opens it before it asks the session's device. No controller is a background, after which this starts over
+    withTimeoutOrNull(OPENS_MILLIS) { ui.first { it == null || it.use != null }.let { true } } ?: gone()
+}
+
+private const val OPENS_MILLIS = 5_000L
 
 /** The list in its frame, drawn from state alone. */
 @Composable

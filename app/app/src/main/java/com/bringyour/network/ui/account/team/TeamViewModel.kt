@@ -236,6 +236,11 @@ internal class TeamViewModel @Inject constructor(
         open(TeamPlace.Agent)
     }
 
+    /** Leaves a teammate's session that this person can't use any more. */
+    fun agentGone() {
+        if (places.last() == TeamPlace.Agent) back()
+    }
+
     /** Leaves the Team's agents, which the Team doesn't have any more. */
     fun leaveAgents() {
         while (places.last() == TeamPlace.Agent || places.last() == TeamPlace.Agents) if (!back()) return

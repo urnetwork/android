@@ -180,6 +180,8 @@ internal data class TeamAgentWaitingAnswer(
     val untilMillis: Long = 0,
     val canSend: Boolean = false,
     val isSending: Boolean = false,
+    // Don't send is on its way
+    val isKeeping: Boolean = false,
     // an Sdk.SidecarAgentBlocked*, "" for none
     val blockedId: String = "",
 )
@@ -316,6 +318,7 @@ private fun teamAgentWaitingAnswer(answer: SidecarTeamAgentWaitingAnswer) = Team
     untilMillis = answer.untilMillis,
     canSend = answer.canSend,
     isSending = answer.isSending,
+    isKeeping = answer.isKeeping,
     blockedId = answer.blockedId,
 )
 

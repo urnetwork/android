@@ -18,6 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -37,6 +38,9 @@ internal fun ViewModel.takeoutPage(
     isLoading = { it.read.isLoading },
 )
 
+/** What a press goes by: never what an earlier controller showed, which had the folder and the logins that this one has yet to be told. */
+internal fun takeoutNow(page: SidecarPage<*, *, TakeoutUi>): Flow<TakeoutUi?> = snapshotFlow { page.current }
+
 @HiltViewModel
 internal class TakeoutViewModel @Inject constructor(
     host: SidecarHost,
@@ -53,7 +57,7 @@ internal class TakeoutViewModel @Inject constructor(
 
     val start = TakeoutStart(
         viewModelScope,
-        ui = snapshotFlow { if (takeout.controller == null) null else takeout.snapshot },
+        ui = takeoutNow(takeout),
         calls = {
             takeout.controller?.let { controller ->
                 object : TakeoutCalls {
@@ -72,7 +76,7 @@ internal class TakeoutViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            snapshotFlow { !start.busy && takeout.controller != null && takeout.snapshot?.let { it.actId.isEmpty() && it.stateId in noCopy } == true }
+            snapshotFlow { !start.busy && takeout.current?.let { it.actId.isEmpty() && it.stateId in noCopy } == true }
                 .collect { if (it) letGo() }
         }
     }
