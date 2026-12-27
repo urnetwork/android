@@ -131,9 +131,17 @@ class SubscriptionStateTest {
 
     @Test
     fun theNoticeIsTheFirstChargesOrARenewals() {
-        assertEquals(R.string.payment_failed_trial_notice, SubscriptionStateText.paymentFailedMessage(Sdk.PaymentFailedMessageFirstCharge))
-        assertEquals(R.string.payment_past_due_notice, SubscriptionStateText.paymentFailedMessage(Sdk.PaymentFailedMessageRenewal))
-        assertEquals(R.string.payment_past_due_notice, SubscriptionStateText.paymentFailedMessage(""))
+        fun words(key: String) = SubscriptionStateText.paymentFailedMessage(key, leadsToOtherBilling = true)
+        assertEquals(R.string.payment_failed_trial_notice, words(Sdk.PaymentFailedMessageFirstCharge))
+        assertEquals(R.string.payment_past_due_notice, words(Sdk.PaymentFailedMessageRenewal))
+        assertEquals(R.string.payment_past_due_notice, words(""))
+    }
+
+    @Test
+    fun aStoresBuildSaysOnlyThatThePaymentFailed() {
+        for (key in listOf(Sdk.PaymentFailedMessageFirstCharge, Sdk.PaymentFailedMessageRenewal, "")) {
+            assertEquals(R.string.site_sub_past_due_title, SubscriptionStateText.paymentFailedMessage(key, leadsToOtherBilling = false))
+        }
     }
 
     @Test

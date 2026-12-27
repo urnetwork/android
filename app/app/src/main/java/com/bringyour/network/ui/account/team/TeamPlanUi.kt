@@ -207,6 +207,9 @@ internal fun teamPlanController(controller: SidecarTeamPlanViewController) = obj
 /** What only the app's own screens can do for this page: what a payment needs, and the move of the network's storage before it. */
 internal interface TeamPlanApp : PlanHandoffApp {
     fun moveStorage()
+
+    // a Team's plan is bought by the sign-in that this page runs with
+    override fun signInAgain() = Unit
 }
 
 /** The controller, and the Api of the network that it buys for: a purchase is reported with that one, whoever is signed in by then. */

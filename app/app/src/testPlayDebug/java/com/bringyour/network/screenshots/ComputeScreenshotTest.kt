@@ -1,27 +1,44 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
 import com.bringyour.network.ui.Route
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.bot.balance.AccountAsk
+import com.bringyour.network.ui.bot.balance.AskAccount
 import com.bringyour.network.ui.bot.balance.BalanceActions
 import com.bringyour.network.ui.bot.balance.BalanceFrame
 import com.bringyour.network.ui.bot.balance.BalanceUi
 import com.bringyour.network.ui.bot.balance.CreditUi
 import com.bringyour.network.ui.bot.balance.OtherRenewals
+import com.bringyour.network.ui.bot.balance.PaygoActions
+import com.bringyour.network.ui.bot.balance.PaygoAskUi
+import com.bringyour.network.ui.bot.balance.PaygoPage
+import com.bringyour.network.ui.bot.balance.PaygoPageUi
 import com.bringyour.network.ui.bot.balance.PaygoUi
 import com.bringyour.network.ui.bot.balance.PlanRow
 import com.bringyour.network.ui.bot.balance.PlansUi
 import com.bringyour.network.ui.bot.balance.ProRenewal
+import com.bringyour.network.ui.bot.balance.RefundUi
 import com.bringyour.network.ui.bot.balance.ReserveUi
 import com.bringyour.network.ui.bot.balance.SearchTermsUi
 import com.bringyour.network.ui.bot.balance.ServiceUi
@@ -168,6 +185,69 @@ class ComputeScreenshotTest : ScreenshotTest() {
         }
     }
 
+    /** A credit bought by card opens the controller's question, one from a store its store's page, and any other nothing. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aCreditThatCanBeRefunded() {
+        val said = mutableListOf<String>()
+        val opened = mutableListOf<String>()
+        val rows = listOf(
+            CreditUi(
+                "card", "2026-12-14", Sdk.SidecarComputeCreditBought, Sdk.SidecarComputeCreditOpen, 2_000 * CENT, leftNanoUsd = 1_240 * CENT,
+                refundBy = Sdk.SidecarComputeRefundByCard, refundUntilMillis = 1_799_928_000_000,
+            ),
+            CreditUi("play", "2026-12-12", Sdk.SidecarComputeCreditPlan, Sdk.SidecarComputeCreditOpen, 1_500 * CENT, leftNanoUsd = 700 * CENT, refundBy = Sdk.SidecarComputeRefundByGooglePlay),
+            CreditUi("gift", "2026-12-10", Sdk.SidecarComputeCreditPromotion, Sdk.SidecarComputeCreditOpen, 200 * CENT, leftNanoUsd = 200 * CENT),
+        )
+        val links = object : UriHandler {
+            override fun openUri(uri: String) { opened += uri }
+        }
+        showCredits(sample.copy(creditRead = content, credits = KitWindow(rows, KitNewest.First)), RefundActions(said), links)
+        compose.captureWindow("compute-credits-refundable")
+        compose.onNodeWithText("Can be refunded until", substring = true).performClick()
+        compose.onNodeWithText("+$2.00").assertHasNoClickAction()
+        compose.onNodeWithText("+$15.00", substring = true).performClick()
+        compose.onNodeWithText("Google decides about the refund and pays it.", substring = true).assertExists()
+        compose.onNodeWithText("Ask Google").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf("open card"), said)
+            assertEquals(listOf(Sdk.SidecarComputeRefundGooglePlayUrl), opened)
+        }
+    }
+
+    /** The question names what goes back, what stays and what is left, and each outcome says only what is known. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theRefundAndWhatCameOfIt() {
+        val said = mutableListOf<String>()
+        val asked = RefundUi(open = true, revision = "r1", nanoUsd = 1_200 * CENT, staysNanoUsd = 40 * CENT, afterNanoUsd = 300 * CENT)
+        val shown = mutableStateOf(sample.copy(creditRead = content, credits = KitWindow(credits, KitNewest.First), refund = asked))
+        showCredits(shown, RefundActions(said))
+        compose.captureWindow("compute-refund-asked")
+        for (words in listOf("$12.00 goes back to the card", "$0.40 stays in the balance", "$3.00 of compute is left")) {
+            compose.onNodeWithText(words, substring = true).assertExists()
+        }
+        compose.onNodeWithText("Refund $12.00").performClick()
+
+        fun show(refund: RefundUi) = compose.runOnIdle { shown.value = shown.value.copy(refund = refund) }
+        // not known yet: neither done nor failed, and the same can be sent again
+        show(asked.copy(state = Sdk.SidecarComputeActionUnknown, errorId = Sdk.SidecarComputeErrorUnanswered, revision = "r2"))
+        compose.captureWindow("compute-refund-unknown")
+        compose.onNodeWithText("We don’t know yet", substring = true).assertExists()
+        compose.onNodeWithText("$12.00 refunded", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("didn’t go through", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Try again").performClick()
+        // refused, with nothing left to send
+        show(RefundUi(open = true, state = Sdk.SidecarComputeActionFailed, errorId = Sdk.SidecarComputeErrorNotRefundable))
+        compose.onNodeWithText("Nothing of this credit can be refunded now.").assertExists()
+        compose.onNodeWithText("goes back to the card", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Cancel").assertDoesNotExist()
+        show(RefundUi(open = true, nanoUsd = 1_200 * CENT, state = Sdk.SidecarComputeActionDone))
+        compose.onNodeWithText("$12.00 refunded", substring = true).assertExists()
+        compose.onNodeWithText("Done").performClick()
+        compose.runOnIdle { assertEquals(listOf("send r1", "send r2", "close"), said) }
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun noCredits() = captureCredits("compute-credits-empty", sample.copy(creditRead = kitShown("empty", "", false)))
@@ -186,12 +266,264 @@ class ComputeScreenshotTest : ScreenshotTest() {
     }
 
     private fun captureCredits(name: String, ui: BalanceUi) {
+        showCredits(ui, Actions)
+        compose.captureWindow(name)
+    }
+
+    private fun showCredits(ui: BalanceUi, actions: BalanceActions, links: UriHandler? = null) = showCredits(mutableStateOf(ui), actions, links)
+
+    private fun showCredits(ui: State<BalanceUi>, actions: BalanceActions, links: UriHandler? = null) {
         compose.setContent {
-            AccountPageWindow(viewModels, Route.ComputeBalance) { BalanceFrame(ui, Actions, onBack = {}, openPlans = {}) }
+            AccountPageWindow(viewModels, Route.ComputeBalance) {
+                CompositionLocalProvider(LocalUriHandler provides (links ?: LocalUriHandler.current)) {
+                    BalanceFrame(ui.value, actions, onBack = {}, openPlans = {})
+                }
+            }
         }
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Credits"))
         compose.onNodeWithText("Credits").performClick()
-        compose.captureWindow(name)
+    }
+
+    /** Every row and button is there by its own field, and does the one thing. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGo() {
+        val said = mutableListOf<String>()
+        val shown = mutableStateOf(paygo)
+        showPaygo(shown, said)
+        compose.captureWindow("compute-paygo")
+        compose.onNodeWithText("Adding $5.00 as you use it", substring = true).assertExists()
+        compose.onNodeWithText("Set up in Stripe").performClick()
+        compose.onNodeWithText("Turn off automatic credit").performClick()
+        compose.onNodeWithText("Invoices, card and plans").performClick()
+        compose.onNodeWithText("Change this on ur.io").assertDoesNotExist()
+        compose.runOnIdle { shown.value = paygo.copy(canTurnOn = false, canTurnOff = false, webId = Sdk.SidecarComputeWebCompute) }
+        compose.onNodeWithText("Set up in Stripe").assertDoesNotExist()
+        compose.onNodeWithText("Turn off automatic credit").assertDoesNotExist()
+        compose.onNodeWithText("Change this on ur.io").performClick()
+        // an unpaid invoice: the state says so, with the way to pay
+        compose.runOnIdle { shown.value = paygo.copy(state = Sdk.SidecarComputePaygoSuspended) }
+        compose.captureWindow("compute-paygo-suspended")
+        compose.onNodeWithText("An unpaid invoice has paused automatic credit.").assertExists()
+        compose.onNodeWithText("Pay the invoice").performClick()
+        compose.runOnIdle { assertEquals(listOf("ask on", "ask off", "billing", "web", "billing"), said) }
+    }
+
+    /** A store's build: the state alone, with no limit, no button, link or word of who bills it or where it is turned on (StoreBuildTest). */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoInAStoresBuild() {
+        val store = paygo.copy(showsTerms = false, canTurnOn = false, canTurnOff = false, canOpenBilling = false)
+        val shown = mutableStateOf(store)
+        showPaygo(shown, mutableListOf())
+        compose.captureWindow("compute-paygo-store")
+        compose.onNodeWithText("Monthly cap (USD)").assertDoesNotExist()
+        fun nothingToBuy() {
+            for (words in listOf("Set up in Stripe", "Turn off automatic credit", "Invoices, card and plans", "Pay the invoice", "Change this on ur.io")) {
+                compose.onNodeWithText(words).assertDoesNotExist()
+            }
+            for (words in listOf("ur.io", "Stripe")) compose.onNodeWithText(words, substring = true).assertDoesNotExist()
+        }
+        nothingToBuy()
+        compose.runOnIdle { shown.value = store.copy(state = Sdk.SidecarComputePaygoSuspended) }
+        nothingToBuy()
+        // off alone, once the service takes it from an app
+        compose.runOnIdle { shown.value = store.copy(canTurnOff = true) }
+        compose.onNodeWithText("Turn off automatic credit").assertExists()
+        compose.onNodeWithText("Set up in Stripe").assertDoesNotExist()
+    }
+
+    /** T7 has no row for one that is off where nothing can be said of it, and one without a plan too. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoThatIsOff() {
+        val off = sample.copy(planName = "", paygo = PaygoUi(Sdk.SidecarComputePaygoOff, 500 * CENT, 0, 5_000 * CENT))
+        val showsOff = mutableStateOf(false)
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) {
+                BalanceFrame(
+                    off, Actions, onBack = {}, openPlans = {},
+                    paygo = paygo.copy(showsOff = showsOff.value, state = Sdk.SidecarComputePaygoOff), paygoActions = Paygo(mutableListOf()),
+                )
+            }
+        }
+        compose.onNodeWithText("Pay as you go").assertDoesNotExist()
+        compose.runOnIdle { showsOff.value = true }
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Pay as you go"))
+        compose.onNodeWithText("Pay as you go").performClick()
+        compose.onNodeWithText("Set up in Stripe").assertExists()
+    }
+
+    /** The fields are the person's once the form is open, and Stripe's page is never told as "on". */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoIsTurnedOnInStripe() {
+        val said = mutableListOf<String>()
+        val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOn, revision = "r1", thresholdText = "5", billAtText = "20", capText = "50")
+        val shown = mutableStateOf(paygo.copy(ask = asked))
+        showPaygo(shown, said)
+        fun show(ask: PaygoAskUi) = compose.runOnIdle { shown.value = shown.value.copy(ask = ask) }
+        compose.captureWindow("compute-paygo-form")
+        compose.onNodeWithText("20").performTextReplacement("22")
+        show(
+            asked.copy(
+                revision = "", limitId = Sdk.SidecarComputePaygoBillAt, limitReasonId = Sdk.SidecarComputePaygoLimitStep, limitNanoUsd = 500 * CENT,
+                billAtText = "a text of the sdk's",
+            ),
+        )
+        compose.onNodeWithText("22").assertExists()
+        compose.onNodeWithText("a text of the sdk's").assertDoesNotExist()
+        compose.onAllNodesWithText("in multiples of $5.00", substring = true).assertCountEquals(2)
+        compose.captureWindow("compute-paygo-limit")
+        val button = hasText("Set up in Stripe") and hasAnyAncestor(isDialog())
+        compose.onNode(button).assertIsNotEnabled()
+        show(asked.copy(revision = "r2"))
+        compose.onNode(button).performClick()
+        show(asked.copy(revision = "r2", state = Sdk.SidecarComputeActionOpened))
+        compose.onNodeWithText("Finish on Stripe’s page.", substring = true).assertExists()
+        compose.onNode(button).performClick()
+        compose.runOnIdle { assertEquals(listOf("bill_at 22", "send r2", "send r2"), said) }
+        show(asked.copy(revision = "r2", state = Sdk.SidecarComputeActionDone))
+        compose.runOnIdle { assertEquals("ask ", said.last()) }
+    }
+
+    /** Android ended the app behind Stripe's page: the new form has the controller's amounts, which are what is sent. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoShowsWhatIsSent() {
+        val said = mutableListOf<String>()
+        val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOn, revision = "r1", thresholdText = "5", billAtText = "50", capText = "100")
+        val shown = mutableStateOf(paygo.copy(ask = asked))
+        val restoring = StateRestorationTester(compose)
+        restoring.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) {
+                PaygoPage(shown.value, Paygo(said), SidecarHostState.Online, onBack = {})
+            }
+        }
+        compose.onNodeWithText("100").performTextReplacement("20")
+        compose.onNodeWithText("20").assertExists()
+        restoring.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("100").assertExists()
+        compose.onNodeWithText("20").assertDoesNotExist()
+        // the same controller, whose form was made anew, has what was typed
+        compose.runOnIdle { shown.value = paygo.copy(ask = asked.copy(revision = "r2", capText = "20")) }
+        compose.onNodeWithText("20").assertExists()
+        compose.onNodeWithText("100").assertDoesNotExist()
+        // typed after the button was pressed: the controller takes nothing more
+        compose.onNodeWithText("20").performTextReplacement("150")
+        compose.runOnIdle { shown.value = paygo.copy(ask = asked.copy(state = Sdk.SidecarComputeActionSending, capText = "20")) }
+        compose.onNodeWithText("20").assertExists()
+        compose.onNodeWithText("150").assertDoesNotExist()
+    }
+
+    /** Off holds with the answer. Without one it is told neither as off nor as failed, and the same can be sent again. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoIsTurnedOff() {
+        val said = mutableListOf<String>()
+        val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOff, revision = "r1")
+        val shown = mutableStateOf(paygo.copy(ask = asked))
+        showPaygo(shown, said)
+        fun show(ask: PaygoAskUi) = compose.runOnIdle { shown.value = shown.value.copy(ask = ask) }
+        compose.captureWindow("compute-paygo-off")
+        compose.onNodeWithText("You still pay for credits already added.", substring = true).assertExists()
+        compose.onNodeWithText("Turn off").performClick()
+        show(asked.copy(state = Sdk.SidecarComputeActionSending))
+        compose.onNodeWithText("Cancel").assertIsNotEnabled()
+        show(asked.copy(revision = "r2", state = Sdk.SidecarComputeActionUnknown, errorId = Sdk.SidecarComputeErrorUnanswered))
+        compose.onNodeWithText("We don’t know yet if it was turned off.", substring = true).assertExists()
+        compose.onNodeWithText("It wasn’t turned off", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Try again").performClick()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.runOnIdle { assertEquals(listOf("send r1", "send r2", "ask "), said) }
+    }
+
+    /** What changes it asks for the account's own sign-in first, which the page says over the buttons that still can be pressed. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoAsksForTheAccountsSignIn() {
+        val why = "To change this, sign in to your account again."
+        val said = mutableListOf<String>()
+        val shown = mutableStateOf(paygo)
+        showPaygo(shown, said)
+        compose.onNodeWithText(why, substring = true).assertDoesNotExist()
+        compose.runOnIdle { shown.value = paygo.copy(accountSignInFirst = true) }
+        compose.onNodeWithText(why, substring = true).assertExists()
+        compose.captureWindow("compute-paygo-sign-in")
+        compose.onNodeWithText("Turn off automatic credit").performClick()
+        compose.runOnIdle { assertEquals(listOf("ask off"), said) }
+        // with nothing to press there is nothing to sign in for
+        compose.runOnIdle { shown.value = paygo.copy(accountSignInFirst = true, canTurnOn = false, canTurnOff = false, canOpenBilling = false) }
+        compose.onNodeWithText(why, substring = true).assertDoesNotExist()
+    }
+
+    /** The question before the sign-in says that this phone signs out, and Cancel buys nothing. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theAccountsSignInIsAskedForFirst() {
+        val said = mutableListOf<String>()
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) { AskAccount(AccountAsk.Buy, onSignOut = { said += "sign out" }, onDismiss = { said += "leave" }) }
+        }
+        compose.onNodeWithText("To buy, sign in to your account again.", substring = true).assertExists()
+        compose.onNodeWithText("This signs you out on this device", substring = true).assertExists()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.runOnIdle { assertEquals(listOf("leave"), said) }
+    }
+
+    /** A setup that was finished and isn't used says why, once: on the form that waited for it, else on the page. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoSaysWhyTheLastSetupIsNotUsed() {
+        val card = "Your last setup in Stripe isn’t used, because its card can’t be billed."
+        val shown = mutableStateOf(paygo.copy(state = Sdk.SidecarComputePaygoOff, setupRefusedId = Sdk.SidecarComputePaygoSetupCard))
+        showPaygo(shown, mutableListOf())
+        compose.onAllNodesWithText(card, substring = true).assertCountEquals(1)
+        compose.captureWindow("compute-paygo-refused")
+        val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOn, revision = "r2", state = Sdk.SidecarComputeActionFailed, errorId = Sdk.SidecarComputePaygoSetupCard)
+        compose.runOnIdle { shown.value = shown.value.copy(ask = asked) }
+        compose.onAllNodesWithText(card, substring = true).assertCountEquals(1)
+        for (reason in listOf(Sdk.SidecarComputePaygoSetupChanged, "a later one")) {
+            compose.runOnIdle { shown.value = paygo.copy(setupRefusedId = reason) }
+            compose.onNodeWithText("the settings or your plan changed", substring = true).assertExists()
+        }
+        compose.runOnIdle { shown.value = paygo }
+        compose.onNodeWithText("Your last setup in Stripe", substring = true).assertDoesNotExist()
+    }
+
+    /** A controller that is new, as after a while in the browser, is asked to open it; back closes it. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun payAsYouGoOpensAgainAfterTheBrowser() {
+        val said = mutableListOf<String>()
+        val shown = mutableStateOf(paygo.copy(open = false))
+        showPaygo(shown, said)
+        compose.runOnIdle { assertEquals(listOf("open"), said) }
+        compose.runOnIdle { shown.value = paygo }
+        compose.runOnIdle { shown.value = paygo.copy(open = false) }
+        compose.runOnIdle { assertEquals(listOf("open", "open"), said) }
+    }
+
+    private val paygo = PaygoPageUi(
+        showsOff = true, showsTerms = true, open = true, read = kitShown("content", "", false), state = Sdk.SidecarComputePaygoOn, blockNanoUsd = 500 * CENT, addedNanoUsd = 500 * CENT,
+        thresholdNanoUsd = 500 * CENT, billAtNanoUsd = 2_000 * CENT, capNanoUsd = 5_000 * CENT, canTurnOn = true, canTurnOff = true, canOpenBilling = true,
+    )
+
+    private fun showPaygo(ui: State<PaygoPageUi>, said: MutableList<String>) = compose.setContent {
+        AccountPageWindow(viewModels, Route.ComputeBalance) {
+            PaygoPage(ui.value, Paygo(said), SidecarHostState.Online, onBack = {})
+        }
+    }
+
+    private class Paygo(private val said: MutableList<String>) : PaygoActions {
+        override fun openPaygo() { said += "open" }
+        override fun closePaygo() { said += "close" }
+        override fun askPaygo(kind: String) { said += "ask $kind" }
+        override fun setPaygoLimit(limitId: String, text: String) { said += "$limitId $text" }
+        override fun sendPaygo(revision: String) { said += "send $revision" }
+        override fun openPaygoWeb() { said += "web" }
+        override fun openBilling() { said += "billing" }
+        override fun refresh() { said += "refresh" }
     }
 
     // the terms' date shows in local time: the samples are drawn in UTC on every machine
@@ -208,7 +540,16 @@ class ComputeScreenshotTest : ScreenshotTest() {
         zone?.let(TimeZone::setDefault)
     }
 
+    private class RefundActions(private val said: MutableList<String>) : BalanceActions by Actions {
+        override fun openRefund(key: String) { said += "open $key" }
+        override fun sendRefund(revision: String) { said += "send $revision" }
+        override fun closeRefund() { said += "close" }
+    }
+
     private object Actions : BalanceActions {
+        override fun openRefund(key: String) = Unit
+        override fun sendRefund(revision: String) = Unit
+        override fun closeRefund() = Unit
         override fun refresh() = Unit
         override fun setWindow(window: String) = Unit
         override fun setActivityShown(shown: Boolean) = Unit

@@ -222,7 +222,7 @@ class PaymentPastDueNoticeWiringTest {
         val missing = mutableListOf<String>()
         for (locale in locales) {
             val values = strings(locale)
-            for (key in listOf("payment_past_due_notice", "payment_past_due_update_payment")) {
+            for (key in listOf("payment_past_due_notice", "payment_past_due_update_payment", "site_sub_past_due_title")) {
                 val value = values[key]
                 if (value == null || value.textContent.isBlank() || value.getAttribute("translatable") == "false") {
                     missing.add("${locale.name}/$key")

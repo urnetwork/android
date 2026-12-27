@@ -5089,6 +5089,7 @@
     <string name="site_save_your_seedphrase">Αποθηκεύστε τη seedphrase σας</string>
     <string name="site_sub_cancel">Ακύρωση συνδρομής</string>
     <string name="site_sub_ends_on">Λήγει στις %1$s</string>
+    <string name="site_sub_past_due_title">Η πληρωμή σας δεν ολοκληρώθηκε</string>
     <string name="site_sub_renews_on">Ανανεώνεται στις %1$s</string>
     <string name="skills_an_hour">%1$s ανά ώρα</string>
     <string name="skills_before">ήταν %1$s</string>
@@ -5899,7 +5900,6 @@
     <string name="team_plan_info">Σχετικά με το πρόγραμμα Team</string>
     <string name="team_plan_least">Δεν μπορούν να αφαιρεθούν άλλες θέσεις. Οι υπόλοιπες χρησιμοποιούνται ή ανήκουν στο πρόγραμμα.</string>
     <string name="team_plan_none">Αυτή η ομάδα δεν έχει πρόγραμμα. Ισχύουν τα όρια του Community.</string>
-    <string name="team_plan_on_web">Περισσότερες θέσεις πωλούνται στο ur.io.</string>
     <string name="team_plan_other_team">Έχετε ήδη κάνει ομάδα ένα άλλο δίκτυο. Κάθε άτομο μπορεί να το κάνει μία φορά.</string>
     <string name="team_plan_payment_due">Η τελευταία πληρωμή απέτυχε. Ενημερώστε τον τρόπο πληρωμής για να αλλάξετε τις θέσεις.</string>
     <string name="team_plan_pro_beside">Το UR Pro σας συνεχίζεται και δεν πιστώνεται. Τερματίστε το μόλις ενεργοποιηθεί το πρόγραμμα Team, αλλιώς πληρώνετε και τα δύο.</string>

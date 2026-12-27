@@ -22,7 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -118,6 +120,8 @@ internal fun BalanceScreen(
         manage = { plans?.manageRenewal(it) },
         bar = LocalComputeBar.current?.ui?.takeIf { it.shown && it.hasAmounts },
         openStorage = openStorage,
+        paygo = plans?.ui?.paygo ?: PaygoPageUi(),
+        paygoActions = plans,
     )
 }
 
@@ -139,10 +143,14 @@ internal fun BalanceFrame(
     // the compute balance bar, null before it was read and where there is none
     bar: ComputeBarUi? = null,
     openStorage: (() -> Unit)? = null,
+    paygo: PaygoPageUi = PaygoPageUi(),
+    // null where no plans are read
+    paygoActions: PaygoActions? = null,
 ) {
     var activity by rememberSaveable { mutableStateOf(false) }
     var credits by rememberSaveable { mutableStateOf(false) }
     var redeeming by rememberSaveable { mutableStateOf(false) }
+    var paygoShown by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(activity) { actions.setActivityShown(activity) }
     LaunchedEffect(credits) { actions.setCreditsShown(credits) }
     if (activity) {
@@ -153,6 +161,16 @@ internal fun BalanceFrame(
     if (credits) {
         BackHandler { credits = false }
         BalanceCredits(ui, actions, host) { credits = false }
+        return
+    }
+    if (paygoShown && paygoActions != null) {
+        val back = {
+            paygoShown = false
+            // what was sent goes on
+            paygoActions.closePaygo()
+        }
+        BackHandler(onBack = back)
+        PaygoPage(paygo, paygoActions, host, back)
         return
     }
     val locale = planLocale()
@@ -201,7 +219,7 @@ internal fun BalanceFrame(
                     redeeming = true
                 }
             }
-            plan(ui, openPlans, manage)
+            plan(ui, openPlans, manage, paygo.showsOff, openPaygo = if (paygoActions == null) null else ({ paygoShown = true }))
             renewals?.let { block("renewals") { it() } }
             reserves(ui, actions, openPlans, titles)
             spend(ui, actions, titles)
@@ -217,7 +235,7 @@ internal fun BalanceFrame(
 
 /** The words of T7's readings: where the sidecar can't run, the app's line says why, and tries again where that can help. */
 @Composable
-private fun balanceWords(read: KitShown, host: SidecarHostState, empty: String, failed: String, stale: String? = null): KitReadWords =
+internal fun balanceWords(read: KitShown, host: SidecarHostState, empty: String, failed: String, stale: String? = null): KitReadWords =
     pageWords(PageRead(read), host, empty = empty, failed = failed, unavailable = failed.takeIf { host == SidecarHostState.Online }).copy(stale = stale)
 
 /** The names over the page's cards. */
@@ -333,33 +351,36 @@ private fun BalanceButtons(payAct: String, openPlans: (String) -> Unit, redeem: 
     )
 }
 
-private fun KitColumnScope.plan(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String) -> Unit) {
-    if (ui.planName.isEmpty()) return
+/** The plan, and pay as you go, which needs none. */
+private fun KitColumnScope.plan(
+    ui: BalanceUi,
+    openPlans: (String) -> Unit,
+    manage: (String) -> Unit,
+    paygoShowsOff: Boolean,
+    openPaygo: (() -> Unit)?,
+) {
+    val paygo = ui.paygo?.takeIf { paygoRowShows(it.state, paygoShowsOff) }
+    if (ui.planName.isEmpty() && paygo == null) return
     group("plan") {
-        val locale = planLocale()
-        KitRow(
-            title = ui.planName,
-            supporting = kitFacts(
-                if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, kitCount(ui.planCredits)),
-                if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
-            ),
-            end = KitEnd.Go(),
-            onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },
-        )
-        val market = planMarketWords(ui.planMarket)
-        if (market != 0) WordsRow(stringResource(market), onClick = { manage(ui.planMarket) })
-        ui.paygo?.takeIf { it.state == PAYGO_ON }?.let { paygo ->
-            KitRow(
-                stringResource(R.string.compute_tier_paygo),
-                supporting = stringResource(
-                    R.string.compute_paygo_state,
-                    kitMoney(paygo.blockNanoUsd, KitMoney.Balance, locale),
-                    kitMoney(paygo.addedNanoUsd, KitMoney.Balance, locale),
-                    kitMoney(paygo.capNanoUsd, KitMoney.Balance, locale),
-                ),
-            )
-        }
+        if (ui.planName.isNotEmpty()) PlanRows(ui, openPlans, manage)
+        paygo?.let { PaygoRow(it, openPaygo) }
     }
+}
+
+@Composable
+private fun PlanRows(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String) -> Unit) {
+    val locale = planLocale()
+    KitRow(
+        title = ui.planName,
+        supporting = kitFacts(
+            if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, kitCount(ui.planCredits)),
+            if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
+        ),
+        end = KitEnd.Go(),
+        onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },
+    )
+    val market = planMarketWords(ui.planMarket)
+    if (market != 0) WordsRow(stringResource(market), onClick = manageOf(ui.planMarket, manage))
 }
 
 /** What is set aside, apart from what can be spent. */
@@ -648,6 +669,8 @@ private fun BalanceCredits(ui: BalanceUi, actions: BalanceActions, host: Sidecar
         notAllowed = stringResource(R.string.compute_credits_not_allowed),
         unavailable = failed.takeIf { host == SidecarHostState.Online },
     ).copy(stale = null)
+    // the credit whose store is asked, a Sdk.SidecarComputeRefundBy* value, empty for no question
+    var askedStore by rememberSaveable { mutableStateOf("") }
     KitScreen(title = stringResource(R.string.compute_credits), onBack = onBack) {
         KitWindowList(
             ui.credits,
@@ -657,12 +680,93 @@ private fun BalanceCredits(ui: BalanceUi, actions: BalanceActions, host: Sidecar
             onFollowing = actions::setCreditsAtNewest,
             groupTitle = { balanceDay(it, locale) },
             head = { read(ui.creditRead, words, actions::refresh, skeletonRows = 8) {} },
-        ) { credit -> CreditLine(credit, locale) }
+        ) { credit ->
+            CreditLine(
+                credit,
+                locale,
+                onRefund = when (credit.refundBy) {
+                    "" -> null
+                    Sdk.SidecarComputeRefundByCard -> ({ actions.openRefund(credit.key) })
+                    else -> ({ askedStore = credit.refundBy })
+                },
+            )
+        }
+    }
+    if (ui.refund.open) RefundSheet(ui.refund, actions)
+    if (askedStore.isNotEmpty()) StoreRefundSheet(askedStore) { askedStore = "" }
+}
+
+/** Whether to give a credit back to its card, and what came of it. Its yes names the amount that goes back. */
+@Composable
+private fun RefundSheet(refund: RefundUi, actions: BalanceActions) {
+    val locale = planLocale()
+    val amount = kitMoney(refund.nanoUsd, KitMoney.Balance, locale)
+    val sends = refund.revision.isNotEmpty()
+    KitSheet(
+        title = stringResource(R.string.compute_refund_title),
+        onDismiss = actions::closeRefund,
+        foot = {
+            if (sends) {
+                KitButtonPair(
+                    secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::closeRefund), KitWeight.Secondary, fill = true) },
+                    primary = {
+                        val label = if (refund.state == Sdk.SidecarComputeActionUnknown) stringResource(R.string.try_again) else stringResource(R.string.compute_refund_act, amount)
+                        KitButton(
+                            KitAction(label) { actions.sendRefund(refund.revision) },
+                            KitWeight.Primary,
+                            fill = true,
+                            busy = refund.state == Sdk.SidecarComputeActionSending,
+                        )
+                    },
+                )
+            } else {
+                KitButton(KitAction(stringResource(R.string.done), onClick = actions::closeRefund), KitWeight.Primary, fill = true)
+            }
+        },
+    ) {
+        when (refund.state) {
+            Sdk.SidecarComputeActionDone -> SheetText(stringResource(R.string.compute_refund_done, amount))
+            Sdk.SidecarComputeActionUnknown -> SheetText(stringResource(R.string.compute_refund_unknown))
+            Sdk.SidecarComputeActionFailed -> SheetText(stringResource(refundWords(refund.errorId)), TextDanger)
+        }
+        if (sends) {
+            SheetText(stringResource(R.string.compute_refund_card, amount))
+            if (0 < refund.staysNanoUsd) SheetText(stringResource(R.string.compute_refund_stays, kitMoney(refund.staysNanoUsd, KitMoney.Balance, locale)))
+            refund.afterNanoUsd?.let { SheetText(stringResource(R.string.compute_refund_after, kitMoney(it, KitMoney.Balance, locale))) }
+        }
+    }
+}
+
+/** Where the refund of a credit bought in a store is asked for: its own page, since the store decides and pays. */
+@Composable
+private fun StoreRefundSheet(store: String, onDismiss: () -> Unit) {
+    val links = LocalUriHandler.current
+    val google = store == Sdk.SidecarComputeRefundByGooglePlay
+    val page = if (google) Sdk.SidecarComputeRefundGooglePlayUrl else Sdk.SidecarComputeRefundAppStoreUrl
+    KitSheet(
+        title = stringResource(R.string.compute_refund),
+        onDismiss = onDismiss,
+        foot = {
+            KitButton(
+                KitAction(stringResource(if (google) R.string.compute_refund_google_play_open else R.string.compute_refund_app_store_open)) {
+                    runCatching { links.openUri(page) }
+                },
+                KitWeight.Primary,
+                fill = true,
+            )
+        },
+    ) {
+        SheetText(stringResource(if (google) R.string.compute_refund_google_play else R.string.compute_refund_app_store))
     }
 }
 
 @Composable
-private fun CreditLine(credit: CreditUi, locale: Locale) {
+internal fun SheetText(text: String, color: Color = TextPrimary) {
+    Text(text, style = KitType.body, color = color)
+}
+
+@Composable
+private fun CreditLine(credit: CreditUi, locale: Locale, onRefund: (() -> Unit)? = null) {
     if (credit.kind == Sdk.SidecarComputeCreditExtended) {
         // no money was added, so none is named
         KitRow(title = pluralStringResource(R.plurals.compute_credit_extended, credit.extendedDays, credit.extendedDays), titleLines = KIT_WHOLE)
@@ -670,6 +774,7 @@ private fun CreditLine(credit: CreditUi, locale: Locale) {
     }
     val kind = creditKindWords(credit.kind)
     if (kind == 0) return
+    val amount = "+" + kitMoney(credit.nanoUsd, KitMoney.Balance, locale)
     val left = if (credit.leftNanoUsd == 0L) null else {
         stringResource(R.string.compute_credit_left, kitMoney(credit.leftNanoUsd, KitMoney.Balance, locale))
     }
@@ -690,8 +795,12 @@ private fun CreditLine(credit: CreditUi, locale: Locale) {
             if (left == null || credit.expireMillis == 0L) null else {
                 kitFacts(stringResource(R.string.expires), planDate(credit.expireMillis, locale))
             },
+            if (credit.refundBy != Sdk.SidecarComputeRefundByCard) null else {
+                stringResource(R.string.compute_refund_until, planDate(credit.refundUntilMillis, locale))
+            },
         ),
-        end = KitEnd.Value("+" + kitMoney(credit.nanoUsd, KitMoney.Balance, locale)),
+        end = if (onRefund == null) KitEnd.Value(amount) else KitEnd.Go(amount),
+        onClick = onRefund,
     )
 }
 
@@ -722,6 +831,14 @@ internal fun balanceServiceWords(service: String): Int = when (service) {
     else -> R.string.compute_service_other
 }
 
+/** Why nothing was refunded. */
+internal fun refundWords(errorId: String): Int = when (errorId) {
+    Sdk.SidecarComputeErrorOfferChanged -> R.string.compute_refund_changed
+    Sdk.SidecarComputeErrorNotRefundable -> R.string.compute_refund_none
+    Sdk.SidecarComputeErrorMayNotRefund -> R.string.compute_refund_not_allowed
+    else -> R.string.compute_refund_failed
+}
+
 /** Why a code wasn't redeemed. */
 internal fun redeemWords(errorId: String): Int = when (errorId) {
     Sdk.SidecarComputeRedeemUnknown, Sdk.SidecarComputeRedeemEmpty -> R.string.compute_redeem_code_unknown
@@ -744,5 +861,4 @@ internal fun balanceDay(day: String, locale: Locale): String = runCatching {
 }.getOrDefault(day)
 
 private const val MIGRATE_COMMAND = "ur storage migrate"
-private const val PAYGO_ON = "on"
 private const val WEEK = 7

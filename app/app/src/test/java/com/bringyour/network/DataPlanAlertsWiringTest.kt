@@ -1,6 +1,7 @@
 package com.bringyour.network
 
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -130,6 +131,19 @@ class DataPlanAlertsWiringTest {
         // both layouts hand the notices the screen's Disconnect
         assertTrue(actions.contains("refreshBalance = refreshBalance,\n                    disconnect = disconnect,"))
         assertTrue(source("ui/connect/ConnectScreen.kt").contains("disconnect = connectViewModel.disconnect,\n            )"))
+    }
+
+    @Test
+    fun `where data codes are sold is said in one place, which a store's build leaves out`() {
+        val upsell = source("ui/upgrade/OutOfDataUpsell.kt")
+        val said = "R.string.balance_code_where_to_buy"
+        assertEquals(2, upsell.split(said).size)
+        val place = upsell.substring(upsell.indexOf("fun WhereDataCodesAreSold() {"))
+        assertTrue(place, place.indexOf("if (!BUY_DATA_LINK_ALLOWED) {\n        return") in 0 until place.indexOf(said))
+        val root = listOf("", "app/", "app/app/").map { File(it + "src") }.first { File(it, "main/java").exists() }
+        val others = root.walkTopDown().filter { it.extension == "kt" && !it.path.contains("/test") && it.readText().contains(said) }
+        assertEquals(listOf("OutOfDataUpsell.kt"), others.map { it.name }.toList())
+        assertTrue(source("ui/components/redeemTransferBalanceCode/RedeemTransferBalanceCodeSheet.kt").contains("WhereDataCodesAreSold()"))
     }
 
     @Test

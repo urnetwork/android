@@ -5088,11 +5088,14 @@
     <string name="site_compute_paygo_failed">账单尚未支付，自动充值已暂停。</string>
     <string name="site_compute_paygo_first">在首张账单支付前，计费阈值不得超过 %1$s。</string>
     <string name="site_compute_paygo_owed">关闭后将停止新充值，已充值的额度仍须付款。</string>
+    <string name="site_compute_paygo_refused_card">您上次在 Stripe 中的设置未生效，因为无法从该卡扣款。请换一张卡重新设置。</string>
+    <string name="site_compute_paygo_refused_changed">您上次在 Stripe 中的设置未生效，因为打开页面后，相关设置或您的方案发生了变化。请重新设置。</string>
     <string name="site_compute_paygo_role">只有所有者或账单管理员可以更改这些设置。</string>
     <string name="site_compute_paygo_rule">余额低于设定值时，我们将充值 %1$s 的算力额度。Stripe 会在达到计费阈值或月末时收取费用。</string>
     <string name="site_compute_paygo_setup">在 Stripe 中设置</string>
     <string name="site_compute_paygo_stop">关闭自动充值</string>
     <string name="site_compute_paygo_threshold">低于此余额时充值（美元）</string>
+    <string name="site_compute_paygo_usage">本月已充值 %1$s，上限为 %2$s。</string>
     <string name="site_manage">管理</string>
     <string name="site_payment_error_already_subscribed">您已拥有 Pro，因此未扣款。请在您的账户中管理订阅。</string>
     <string name="site_payment_error_network">无法连接。请检查您的网络连接后重试。</string>
@@ -5101,6 +5104,7 @@
     <string name="site_save_your_seedphrase">保存你的助记词</string>
     <string name="site_sub_cancel">取消订阅</string>
     <string name="site_sub_ends_on">将于 %1$s 结束</string>
+    <string name="site_sub_past_due_title">您的付款未成功</string>
     <string name="site_sub_renews_on">将于 %1$s 续订</string>
     <string name="skills_an_hour">每小时 %1$s</string>
     <string name="skills_before">原为 %1$s</string>
@@ -5911,7 +5915,6 @@
     <string name="team_plan_info">关于 Team 套餐</string>
     <string name="team_plan_least">无法再减少席位。其余席位正在使用或属于套餐。</string>
     <string name="team_plan_none">此团队没有套餐，适用 Community 的限额。</string>
-    <string name="team_plan_on_web">更多席位在 ur.io 上出售。</string>
     <string name="team_plan_other_team">你已将另一个网络转为团队。每人只能这样做一次。</string>
     <string name="team_plan_payment_due">上次付款失败。请更新付款方式后再更改席位。</string>
     <string name="team_plan_pro_beside">你的 UR Pro 会继续，且不会抵扣。Team 套餐生效后请结束它，否则两者都要付费。</string>

@@ -5088,11 +5088,14 @@
     <string name="site_compute_paygo_failed">Автопополнение приостановлено из-за неоплаченного счёта.</string>
     <string name="site_compute_paygo_first">До оплаты первого счёта порог оплаты не может превышать %1$s.</string>
     <string name="site_compute_paygo_owed">Новые пополнения прекратятся. Уже начисленные средства останется оплатить.</string>
+    <string name="site_compute_paygo_refused_card">Последняя настройка в Stripe не используется: с этой карты нельзя списать оплату. Настройте ещё раз с другой картой.</string>
+    <string name="site_compute_paygo_refused_changed">Последняя настройка в Stripe не используется: настройки или ваш план изменились после того, как вы открыли страницу. Настройте ещё раз.</string>
     <string name="site_compute_paygo_role">Эти настройки доступны только владельцу или администратору оплаты.</string>
     <string name="site_compute_paygo_rule">Когда баланс падает ниже порога, мы добавляем %1$s на вычисления. Stripe выставляет счёт при достижении порога оплаты или в конце месяца.</string>
     <string name="site_compute_paygo_setup">Настроить в Stripe</string>
     <string name="site_compute_paygo_stop">Отключить автопополнение</string>
     <string name="site_compute_paygo_threshold">Пополнять при балансе ниже (USD)</string>
+    <string name="site_compute_paygo_usage">За месяц пополнено на %1$s из %2$s.</string>
     <string name="site_manage">Управление</string>
     <string name="site_payment_error_already_subscribed">У вас уже есть Pro, поэтому оплата не списана. Управляйте подпиской в своём аккаунте.</string>
     <string name="site_payment_error_network">Не удалось подключиться. Проверьте подключение к интернету и попробуйте снова.</string>
@@ -5101,6 +5104,7 @@
     <string name="site_save_your_seedphrase">Сохраните сид-фразу</string>
     <string name="site_sub_cancel">Отменить подписку</string>
     <string name="site_sub_ends_on">Заканчивается %1$s</string>
+    <string name="site_sub_past_due_title">Платёж не прошёл</string>
     <string name="site_sub_renews_on">Продление %1$s</string>
     <string name="skills_an_hour">%1$s в час</string>
     <string name="skills_before">было %1$s</string>
@@ -5911,7 +5915,6 @@
     <string name="team_plan_info">О тарифе Team</string>
     <string name="team_plan_least">Больше мест убрать нельзя. Остальные заняты или входят в тариф.</string>
     <string name="team_plan_none">У этой команды нет тарифа. Действуют лимиты Community.</string>
-    <string name="team_plan_on_web">Дополнительные места продаются на ur.io.</string>
     <string name="team_plan_other_team">Вы уже сделали командой другую сеть. Один человек может сделать это один раз.</string>
     <string name="team_plan_payment_due">Последний платёж не прошёл. Обновите способ оплаты, чтобы изменить число мест.</string>
     <string name="team_plan_pro_beside">Ваш UR Pro продолжится, и его время не зачтут. Отмените его, когда тариф Team заработает, иначе будете платить за оба.</string>

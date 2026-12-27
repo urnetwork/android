@@ -115,10 +115,15 @@ data class ResourceText(@StringRes val resId: Int, val args: List<String> = empt
  */
 object SubscriptionStateText {
 
-    /** The payment failed notice's words: a free trial's first charge, else a renewal. */
+    /**
+     * The payment failed notice's words: a free trial's first charge, else a
+     * renewal. A build sold through Google Play ([leadsToOtherBilling] false)
+     * says what happened alone, and asks for no payment outside of it.
+     */
     @StringRes
-    fun paymentFailedMessage(messageKey: String): Int = when (messageKey) {
-        Sdk.PaymentFailedMessageFirstCharge -> R.string.payment_failed_trial_notice
+    fun paymentFailedMessage(messageKey: String, leadsToOtherBilling: Boolean = BUY_DATA_LINK_ALLOWED): Int = when {
+        !leadsToOtherBilling -> R.string.site_sub_past_due_title
+        messageKey == Sdk.PaymentFailedMessageFirstCharge -> R.string.payment_failed_trial_notice
         // Sdk.PaymentFailedMessageRenewal: the past-due notice as it was
         else -> R.string.payment_past_due_notice
     }

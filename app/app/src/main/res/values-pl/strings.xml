@@ -5089,6 +5089,7 @@
     <string name="site_save_your_seedphrase">Zapisz swoją seedphrase</string>
     <string name="site_sub_cancel">Anuluj subskrypcję</string>
     <string name="site_sub_ends_on">Kończy się %1$s</string>
+    <string name="site_sub_past_due_title">Płatność nie powiodła się</string>
     <string name="site_sub_renews_on">Odnowi się %1$s</string>
     <string name="skills_an_hour">%1$s za godzinę</string>
     <string name="skills_before">wcześniej %1$s</string>
@@ -5899,7 +5900,6 @@
     <string name="team_plan_info">O planie Team</string>
     <string name="team_plan_least">Nie można usunąć więcej miejsc. Pozostałe są używane lub należą do planu.</string>
     <string name="team_plan_none">Ten zespół nie ma planu. Obowiązują go limity Community.</string>
-    <string name="team_plan_on_web">Kolejne miejsca można kupić na ur.io.</string>
     <string name="team_plan_other_team">Inna Twoja sieć jest już zespołem. Każda osoba może to zrobić raz.</string>
     <string name="team_plan_payment_due">Ostatnia płatność się nie powiodła. Zaktualizuj metodę płatności, aby zmienić miejsca.</string>
     <string name="team_plan_pro_beside">Twój UR Pro trwa dalej i nie jest zaliczany. Zakończ go, gdy plan Team będzie aktywny, bo inaczej zapłacisz za oba.</string>

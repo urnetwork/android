@@ -69,6 +69,14 @@ class PlanWordsTest {
         assertEquals(R.string.compute_service_enclaves, enclaveOfferWords("mini", indexer = false))
     }
 
+    /** No money moved: what is said is why the sign-in is asked for, and once more where the last one is no longer taken. */
+    @Test
+    fun theAccountsSignInIsAskedForInItsOwnWords() {
+        val asks = PlanPurchase(Sdk.SidecarComputePurchaseAccountSignIn, Sdk.SidecarComputeMoneyNo)
+        assertEquals(PlanSays(R.string.compute_buy_sign_in), planSays(asks))
+        assertEquals(PlanSays(R.string.compute_buy_sign_in, R.string.api_error_sign_in_again), planSays(asks.copy(errorId = Sdk.SidecarComputeErrorSignInAgain)))
+    }
+
     /** After a charge nothing says that it failed to be read, or that nothing was charged. */
     @Test
     fun aChargeIsSaidFirst() {
@@ -137,6 +145,18 @@ class PlanWordsTest {
             Triple("app_store", Sdk.SidecarComputeRenewalOn, R.string.compute_takes_over_app_store),
             Triple("app_store", Sdk.SidecarComputeRenewalOff, R.string.compute_takes_over_ended),
         )) assertEquals(market + renewal, words, takesOverWords(OtherPlan("Compute Mini", market, renewal, 25)))
+    }
+
+    /** A store's build names no place for a plan that a card pays, and opens none (owner decision 1478). */
+    @Test
+    fun aPlanThatIsPaidElsewhereOpensNothing() {
+        val opened = mutableListOf<String>()
+        val elsewhere = Sdk.SidecarComputeMarketElsewhere
+        assertEquals(R.string.compute_plan_change_there, planMarketWords(elsewhere))
+        assertEquals(null, manageOf(elsewhere) { opened += it })
+        assertEquals(R.string.compute_takes_over_ended, takesOverWords(OtherPlan("Pro", elsewhere, Sdk.SidecarComputeRenewalOn, 25)))
+        manageOf("google_play") { opened += it }?.invoke()
+        assertEquals(listOf("google_play"), opened)
     }
 
     /** A button that is off says why, unless the sheet says it already. */

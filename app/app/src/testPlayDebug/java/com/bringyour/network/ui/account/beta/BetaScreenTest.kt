@@ -212,7 +212,8 @@ class BetaScreenTest {
         shows("Burner and Bot are on for Harbor. Install the beta build on each device where you want them.")
         shows("iPhone, iPad and Mac")
         shows("Open in TestFlight")
-        shows("Pro you already have stays with your account. Purchases in a TestFlight build are only tests, so buy or renew Pro in the App Store app or on ur.io.")
+        // the build from Google Play names no other place to buy Pro
+        absent("buy or renew Pro", substring = true)
         shows("Google Play testing")
         shows("Open Play testing")
         shows("Beta mode is on")

@@ -105,7 +105,7 @@ internal fun BotRunHere(
                 BotStopAsking(thread?.stopAskingId.orEmpty(), onStop = calls::stopAskingAway)
                 aside?.invoke()
                 // the tiers' page stands over the session itself
-                asked.filter { it.kind != Sdk.SidecarRunRequestModelTiers }.forEach { BotRunRequestCard(it, calls, openKey = routes.key) }
+                asked.filter { it.kind != Sdk.SidecarRunRequestModelTiers }.forEach { BotRunRequestCard(it, calls, openKey = routes.key, openBalance = routes.balance) }
                 waits.forEach { BotRunQuestionCard(it, calls) }
             }
         },

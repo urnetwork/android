@@ -5089,6 +5089,7 @@
     <string name="site_save_your_seedphrase">Uložte si seedphrase</string>
     <string name="site_sub_cancel">Zrušit předplatné</string>
     <string name="site_sub_ends_on">Končí %1$s</string>
+    <string name="site_sub_past_due_title">Vaše platba neproběhla</string>
     <string name="site_sub_renews_on">Obnoví se %1$s</string>
     <string name="skills_an_hour">%1$s za hodinu</string>
     <string name="skills_before">dříve %1$s</string>
@@ -5899,7 +5900,6 @@
     <string name="team_plan_info">O tarifu Team</string>
     <string name="team_plan_least">Další místa odebrat nejde. Zbývající se používají nebo patří k tarifu.</string>
     <string name="team_plan_none">Tento tým nemá tarif. Platí pro něj limity Community.</string>
-    <string name="team_plan_on_web">Další místa se prodávají na ur.io.</string>
     <string name="team_plan_other_team">Už jste na tým změnili jinou síť. Jeden člověk to může udělat jen jednou.</string>
     <string name="team_plan_payment_due">Poslední platba selhala. Chcete-li změnit místa, aktualizujte platební metodu.</string>
     <string name="team_plan_pro_beside">Vaše UR Pro běží dál a nezapočítává se. Ukončete ho, jakmile bude tarif Team aktivní, jinak budete platit obojí.</string>

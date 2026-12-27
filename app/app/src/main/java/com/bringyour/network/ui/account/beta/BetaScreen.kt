@@ -417,10 +417,6 @@ private fun LinkRow(link: BetaLink, onOpenLink: (BetaLink) -> Unit) {
     ) {
         Text(name, style = MaterialTheme.typography.titleMedium)
         Muted(how)
-        if (link.platform == BetaLinkPlatform.APPLE) {
-            // a TestFlight purchase is a sandbox test, and Pro stays the account's
-            Muted(stringResource(R.string.beta_in_pro_testflight))
-        }
         URButton(
             onClick = { onOpenLink(link) },
             style = ButtonStyle.OUTLINE,

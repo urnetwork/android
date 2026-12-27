@@ -6,6 +6,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarComputeLaunch
 import com.bringyour.sdk.SidecarComputeOtherPlan
+import com.bringyour.sdk.SidecarComputePaygo
 import com.bringyour.sdk.SidecarComputePlanRowList
 import com.bringyour.sdk.SidecarComputePlansSnapshot
 import com.bringyour.sdk.SidecarReadState
@@ -54,6 +55,7 @@ internal data class PlansUi(
     val launch: EnclaveLaunch? = null,
     val storage: PlanStorage? = null,
     val suggestion: String = "",
+    val paygo: PaygoPageUi = PaygoPageUi(),
     val handoffs: List<PlanHandoff> = emptyList(),
     // what the app keeps for the next start, not to be read by it
     val saved: String = "",
@@ -103,6 +105,8 @@ internal data class PlanButton(
     val storePrice: String = "",
     val chargesNow: Boolean = false,
     val signInFirst: Boolean = false,
+    // a press asks for the account's own sign-in: no device's token buys for this network
+    val accountSignInFirst: Boolean = false,
 ) {
     val ready: Boolean get() = state == Sdk.SidecarComputeButtonReady
     val busy: Boolean get() = state == Sdk.SidecarComputeButtonBusy
@@ -285,7 +289,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     storageGbMonthNanoUsd = snapshot.storageGbMonthNanoUsd,
     searchNanoUsd = snapshot.searchNanoUsd,
     button = snapshot.button.let {
-        PlanButton(it.act, it.state, it.reason, it.offerId, it.nanoUsd, it.storePrice, it.chargesNow, it.signInFirst)
+        PlanButton(it.act, it.state, it.reason, it.offerId, it.nanoUsd, it.storePrice, it.chargesNow, it.signInFirst, it.accountSignInFirst)
     },
     purchase = snapshot.purchase.let {
         PlanPurchase(
@@ -315,12 +319,41 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
         PlanStorage(snapshot.storageByteCount, snapshot.storageRetentionNanoUsd, snapshot.storageMonthNanoUsd)
     },
     suggestion = snapshot.suggestion,
+    paygo = paygoPage(snapshot.paygo),
     handoffs = List(snapshot.handoffs.len().toInt()) { i ->
         snapshot.handoffs.get(i.toLong()).let {
             PlanHandoff(it.handoffId, it.kind, it.productId, it.accountId, it.replaceProductId, it.replaceMode, it.url, it.proofId)
         }
     },
     saved = saved,
+)
+
+private fun paygoPage(paygo: SidecarComputePaygo) = PaygoPageUi(
+    showsOff = paygo.showsOff,
+    showsTerms = paygo.showsTerms,
+    open = paygo.open,
+    read = shown(paygo.read),
+    state = paygo.state,
+    blockNanoUsd = paygo.blockNanoUsd,
+    addedNanoUsd = paygo.addedNanoUsd,
+    thresholdNanoUsd = paygo.thresholdNanoUsd,
+    billAtNanoUsd = paygo.billAtNanoUsd,
+    capNanoUsd = paygo.capNanoUsd,
+    canTurnOn = paygo.canTurnOn,
+    canTurnOff = paygo.canTurnOff,
+    webId = paygo.webId,
+    reasonId = paygo.reasonId,
+    setupRefusedId = paygo.setupRefusedId,
+    accountSignInFirst = paygo.accountSignInFirst,
+    canOpenBilling = paygo.canOpenBilling,
+    pageState = paygo.pageState,
+    pageErrorId = paygo.pageErrorId,
+    ask = paygo.ask.let {
+        PaygoAskUi(
+            kind = it.kind, revision = it.revision, thresholdText = it.thresholdText, billAtText = it.billAtText, capText = it.capText,
+            limitId = it.limitId, limitReasonId = it.limitReasonId, limitNanoUsd = it.limitNanoUsd, state = it.state, errorId = it.errorId,
+        )
+    },
 )
 
 private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarComputeLaunch) = EnclaveLaunch(

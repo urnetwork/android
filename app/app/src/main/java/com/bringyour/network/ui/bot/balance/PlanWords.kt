@@ -13,6 +13,9 @@ internal data class PlanSays(@param:StringRes val money: Int = 0, @param:StringR
  */
 internal fun planSays(purchase: PlanPurchase): PlanSays = when (purchase.state) {
     Sdk.SidecarComputePurchaseSignIn -> PlanSays(why = R.string.compute_pay_guest)
+    // no money moved: the sign-in comes first, and once more where the last one is no longer taken
+    Sdk.SidecarComputePurchaseAccountSignIn ->
+        PlanSays(R.string.compute_buy_sign_in, if (purchase.errorId == Sdk.SidecarComputeErrorSignInAgain) R.string.api_error_sign_in_again else 0)
     Sdk.SidecarComputePurchaseBrowser -> PlanSays(why = planErrorWords(purchase.errorId, R.string.compute_pay_in_browser))
     Sdk.SidecarComputePurchaseStorePending -> PlanSays(why = R.string.compute_pay_waiting_store)
     // PlanStatus names what was paid for
@@ -101,8 +104,14 @@ internal fun planMarketWords(market: String): Int = when (market) {
     "app_store" -> R.string.compute_monthly_app_store
     "google_play" -> R.string.compute_monthly_google_play
     "stripe" -> R.string.compute_monthly_stripe
+    // paid by card, which a store's build names no place for
+    Sdk.SidecarComputeMarketElsewhere -> R.string.compute_plan_change_there
     else -> 0
 }
+
+/** What opens where a plan of [market] is changed or ended, null for one that this build has no way to. */
+internal fun manageOf(market: String, manage: (String) -> Unit): (() -> Unit)? =
+    if (market == Sdk.SidecarComputeMarketElsewhere) null else ({ manage(market) })
 
 @StringRes
 internal fun proRenewalWords(market: String): Int = when (market) {

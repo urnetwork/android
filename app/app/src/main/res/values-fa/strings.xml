@@ -5089,6 +5089,7 @@
     <string name="site_save_your_seedphrase">عبارت بازیابی خود را ذخیره کنید</string>
     <string name="site_sub_cancel">لغو اشتراک</string>
     <string name="site_sub_ends_on">در %1$s به پایان می‌رسد</string>
+    <string name="site_sub_past_due_title">پرداخت شما انجام نشد</string>
     <string name="site_sub_renews_on">در %1$s تمدید می‌شود</string>
     <string name="skills_an_hour">%1$s در ساعت</string>
     <string name="skills_before">قبلاً %1$s</string>
@@ -5899,7 +5900,6 @@
     <string name="team_plan_info">دربارهٔ طرح Team</string>
     <string name="team_plan_least">جایگاه بیشتری را نمی‌توان حذف کرد. بقیه در حال استفاده‌اند یا بخشی از طرح هستند.</string>
     <string name="team_plan_none">این تیم طرحی ندارد. محدودیت‌های Community برای آن برقرار است.</string>
-    <string name="team_plan_on_web">جایگاه‌های بیشتر در ur.io فروخته می‌شوند.</string>
     <string name="team_plan_other_team">شما پیش‌تر شبکهٔ دیگری را تیم کرده‌اید. هر فرد یک بار می‌تواند این کار را بکند.</string>
     <string name="team_plan_payment_due">آخرین پرداخت ناموفق بود. برای تغییر جایگاه‌ها روش پرداخت را به‌روز کنید.</string>
     <string name="team_plan_pro_beside">UR Pro شما ادامه می‌یابد و به حساب گذاشته نمی‌شود. پس از فعال شدن طرح Team آن را پایان دهید، وگرنه هزینهٔ هر دو را می‌پردازید.</string>

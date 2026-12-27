@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ProWindow
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
@@ -41,14 +42,13 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** What a screen asks of the plan sheets. */
-internal interface PlanSheets {
+internal interface PlanSheets : PaygoActions {
     val ui: PlansUi
 
     /** Opens a sheet (Sdk.SidecarComputeSheet*), or with "" the one [action] needs. */
     fun open(sheet: String, action: String)
     fun openEnclave(indexer: Boolean, why: Int = 0)
     fun openRequest(key: String)
-    fun refresh()
     fun advanceSuggestion(suggestion: String, used: Boolean)
 
     /** Opens the page where a renewal is ended ([ProRenewal.market]). It ends nothing by itself. */
@@ -57,6 +57,9 @@ internal interface PlanSheets {
     /** A page that says something of the plans shows: they are read also where this phone runs no Sidecar. */
     fun need()
 }
+
+/** What the account's own sign-in is for. */
+internal enum class AccountAsk(val words: Int) { Buy(R.string.compute_buy_sign_in), Paygo(R.string.compute_paygo_sign_in) }
 
 /** What a person does on a plan sheet. Each is the controller's own action. */
 internal interface PlanSheetActions {
@@ -271,6 +274,24 @@ internal class PlansViewModel @Inject constructor(
         if (page.controller == null) signInOutcome = outcome else act { handoffDone(0, Sdk.SidecarComputeHandoffAddSignIn, outcome) }
     }
 
+    /** The question before the account's own sign-in, which the person's press asked for. Null for none. */
+    internal var asksAccount by mutableStateOf<AccountAsk?>(null)
+        private set
+
+    internal fun signInAgain() {
+        asksAccount = if (ui.purchase.state == Sdk.SidecarComputePurchaseAccountSignIn) AccountAsk.Buy else AccountAsk.Paygo
+    }
+
+    /**
+     * The question was answered. This app signs in anew only once it is signed out, which ends the payment here
+     * either way: nothing was bought, and nothing goes on by itself in the next sign-in.
+     */
+    internal fun accountAnswered() {
+        if (asksAccount == null) return
+        asksAccount = null
+        act { handoffDone(0, Sdk.SidecarComputeHandoffAccountSignIn, Sdk.SidecarComputeOutcomeCancelled) }
+    }
+
     internal fun setProStore(store: String?) {
         if (store.orEmpty() == proStore) return
         proStore = store.orEmpty()
@@ -322,6 +343,14 @@ internal class PlansViewModel @Inject constructor(
     override fun advanceSuggestion(suggestion: String, used: Boolean) = act { advanceSuggestion(suggestion, used) }
 
     override fun manageRenewal(market: String) = act { manageRenewal(market) }
+
+    override fun openPaygo() = ask { openPaygo() }
+    override fun closePaygo() = act { closePaygo() }
+    override fun askPaygo(kind: String) = act { askPaygo(kind) }
+    override fun setPaygoLimit(limitId: String, text: String) = act { setPaygoLimit(limitId, text) }
+    override fun sendPaygo(revision: String) = act { sendPaygo(revision) }
+    override fun openPaygoWeb() = act { openPaygoWeb() }
+    override fun openBilling() = act { openBilling() }
 
     override fun next(offerId: String) = act { proceed(offerId) }
     override fun payAgain(purchaseId: Long) = act { payAgain(purchaseId) }

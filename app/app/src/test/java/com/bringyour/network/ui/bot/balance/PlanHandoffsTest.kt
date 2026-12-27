@@ -46,6 +46,10 @@ class PlanHandoffsTest {
         override fun checkGuest() {
             calls += "check guest"
         }
+
+        override fun signInAgain() {
+            calls += "sign in again"
+        }
     }
 
     private class FakeStore(
@@ -156,5 +160,13 @@ class PlanHandoffsTest {
             listOf("report proof-a compute.mini.monthly", "report proof-b compute.mini.monthly", "sign in", "check guest", "forget proof-a"),
             calls,
         )
+    }
+
+    /** The account's own sign-in is opened once, and answered by the person alone. */
+    @Test
+    fun theAccountsSignInIsAskedForOnce() = runTest {
+        val handoffs = PlanHandoffs(target, FakeStore(calls), app)
+        repeat(2) { handoffs.run(PlanHandoff(9, Sdk.SidecarComputeHandoffAccountSignIn)) }
+        assertEquals(listOf("sign in again"), calls)
     }
 }

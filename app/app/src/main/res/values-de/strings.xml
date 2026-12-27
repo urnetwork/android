@@ -5088,11 +5088,14 @@
     <string name="site_compute_paygo_failed">Eine offene Rechnung hat die automatische Aufladung gestoppt.</string>
     <string name="site_compute_paygo_first">Bis die erste Rechnung bezahlt ist, beträgt die Abrechnungsschwelle höchstens %1$s.</string>
     <string name="site_compute_paygo_owed">Nach dem Ausschalten wird kein neues Guthaben aufgeladen. Bereits erfolgte Aufladungen werden noch abgerechnet.</string>
+    <string name="site_compute_paygo_refused_card">Deine letzte Einrichtung bei Stripe wird nicht verwendet, weil die Karte nicht belastet werden kann. Richte es mit einer anderen Karte noch einmal ein.</string>
+    <string name="site_compute_paygo_refused_changed">Deine letzte Einrichtung bei Stripe wird nicht verwendet, weil sich die Einstellungen oder dein Plan geändert haben, nachdem du die Seite geöffnet hattest. Richte es noch einmal ein.</string>
     <string name="site_compute_paygo_role">Nur der Inhaber oder ein Abrechnungsadmin kann diese Einstellungen ändern.</string>
     <string name="site_compute_paygo_rule">Sinkt das Guthaben unter deinen Grenzwert, laden wir %1$s für Rechenleistung auf. Stripe rechnet beim Erreichen der Abrechnungsschwelle oder am Monatsende ab.</string>
     <string name="site_compute_paygo_setup">In Stripe einrichten</string>
     <string name="site_compute_paygo_stop">Automatische Aufladung ausschalten</string>
     <string name="site_compute_paygo_threshold">Aufladen unter (USD)</string>
+    <string name="site_compute_paygo_usage">Diesen Monat aufgeladen: %1$s von %2$s.</string>
     <string name="site_manage">Verwalten</string>
     <string name="site_payment_error_already_subscribed">Du hast bereits Pro, es wurde nichts berechnet. Verwalte dein Abo in deinem Konto.</string>
     <string name="site_payment_error_network">Keine Verbindung möglich. Prüfe deine Internetverbindung und versuche es erneut.</string>
@@ -5101,6 +5104,7 @@
     <string name="site_save_your_seedphrase">Sichere deine Seedphrase</string>
     <string name="site_sub_cancel">Abo kündigen</string>
     <string name="site_sub_ends_on">Endet am %1$s</string>
+    <string name="site_sub_past_due_title">Deine Zahlung ist fehlgeschlagen</string>
     <string name="site_sub_renews_on">Verlängert sich am %1$s</string>
     <string name="skills_an_hour">%1$s pro Stunde</string>
     <string name="skills_before">vorher %1$s</string>
@@ -5911,7 +5915,6 @@
     <string name="team_plan_info">Über den Team-Tarif</string>
     <string name="team_plan_least">Mehr Plätze lassen sich nicht entfernen. Die übrigen sind belegt oder gehören zum Tarif.</string>
     <string name="team_plan_none">Dieses Team hat keinen Tarif. Für es gelten die Limits von Community.</string>
-    <string name="team_plan_on_web">Weitere Plätze gibt es auf ur.io.</string>
     <string name="team_plan_other_team">Du hast schon ein anderes Netzwerk zu einem Team gemacht. Das geht pro Person nur einmal.</string>
     <string name="team_plan_payment_due">Die letzte Zahlung ist fehlgeschlagen. Aktualisiere die Zahlungsmethode, um die Plätze zu ändern.</string>
     <string name="team_plan_pro_beside">Dein UR Pro läuft weiter und wird nicht angerechnet. Beende es, sobald der Team-Tarif aktiv ist, sonst zahlst du beides.</string>

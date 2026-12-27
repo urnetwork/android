@@ -2505,6 +2505,7 @@
     <string name="compute_billing_none">No card has paid for anything yet, so there are no invoices.</string>
     <string name="compute_billing_open">Invoices, card and plans</string>
     <string name="compute_breakdown_empty">Nothing to show.</string>
+    <string name="compute_buy_sign_in">To buy, sign in to your account again. No agent on this device can buy for you.</string>
     <string name="compute_by_agent">By agent</string>
     <string name="compute_by_agent_month">Agents show their last 30 days only.</string>
     <string name="compute_by_agent_week">Agents show their last 7 days only.</string>
@@ -2615,6 +2616,7 @@
     <string name="compute_paygo_opened">Finish on Stripe’s page. This updates when you come back.</string>
     <string name="compute_paygo_page_failed">Stripe’s page didn’t open. Nothing was changed.</string>
     <string name="compute_paygo_pay">Pay the invoice</string>
+    <string name="compute_paygo_sign_in">To change this, sign in to your account again. No agent on this device can change it for you.</string>
     <string name="compute_paygo_state">Adding %1$s as you use it · %2$s of %3$s this month</string>
     <string name="compute_per_month">%1$s a month</string>
     <string name="compute_plan_change_there">Your plan is billed somewhere else, so change it there.</string>
@@ -5721,11 +5723,14 @@
     <string name="site_compute_paygo_failed">An unpaid invoice has paused automatic credit.</string>
     <string name="site_compute_paygo_first">Until the first invoice is paid, the billing threshold cannot exceed %1$s.</string>
     <string name="site_compute_paygo_owed">Turning this off stops new credits. You still pay for credits already added.</string>
+    <string name="site_compute_paygo_refused_card">Your last setup in Stripe isn’t used, because its card can’t be billed. Set it up again with another card.</string>
+    <string name="site_compute_paygo_refused_changed">Your last setup in Stripe isn’t used, because the settings or your plan changed after you opened its page. Set it up again.</string>
     <string name="site_compute_paygo_role">Only the owner or a billing admin can change these settings.</string>
     <string name="site_compute_paygo_rule">When the balance falls below your limit, we add %1$s in compute credit. Stripe bills for these credits at the billing threshold or at month end.</string>
     <string name="site_compute_paygo_setup">Set up in Stripe</string>
     <string name="site_compute_paygo_stop">Turn off automatic credit</string>
     <string name="site_compute_paygo_threshold">Add credit below (USD)</string>
+    <string name="site_compute_paygo_usage">Added this month: %1$s of %2$s.</string>
     <string name="site_manage">Manage</string>
     <string name="site_payment_error_already_subscribed">You already have Pro, so nothing was charged. Manage your subscription from your account.</string>
     <string name="site_payment_error_network">Could not connect. Check your internet connection and try again.</string>
@@ -5734,6 +5739,7 @@
     <string name="site_save_your_seedphrase">Save Your Seedphrase</string>
     <string name="site_sub_cancel">Cancel subscription</string>
     <string name="site_sub_ends_on">Ends on %1$s</string>
+    <string name="site_sub_past_due_title">Your payment didn\'t go through</string>
     <string name="site_sub_renews_on">Renews on %1$s</string>
     <string name="skills_an_hour">%1$s an hour</string>
     <string name="skills_before">was %1$s</string>
@@ -6683,7 +6689,6 @@
     <string name="team_plan_info">About the Team plan</string>
     <string name="team_plan_least">No more seats can be removed. The rest are in use or part of the plan.</string>
     <string name="team_plan_none">This team has no plan. It has the limits of Community.</string>
-    <string name="team_plan_on_web">More seats are sold on ur.io.</string>
     <string name="team_plan_other_team">You already made another network a team. A person can do this once.</string>
     <string name="team_plan_payment_due">The last payment failed. Update the payment method to change the seats.</string>
     <string name="team_plan_pro_beside">Your UR Pro goes on and isn’t credited. End it once the Team plan is on, or you pay for both.</string>

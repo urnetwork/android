@@ -5089,6 +5089,7 @@
     <string name="site_save_your_seedphrase">บันทึกซีดเฟรสของคุณ</string>
     <string name="site_sub_cancel">ยกเลิกการสมัคร</string>
     <string name="site_sub_ends_on">สิ้นสุดในวันที่ %1$s</string>
+    <string name="site_sub_past_due_title">การชำระเงินของคุณไม่สำเร็จ</string>
     <string name="site_sub_renews_on">ต่ออายุในวันที่ %1$s</string>
     <string name="skills_an_hour">%1$s ต่อชั่วโมง</string>
     <string name="skills_before">เดิม %1$s</string>
@@ -5899,7 +5900,6 @@
     <string name="team_plan_info">เกี่ยวกับแพ็กเกจ Team</string>
     <string name="team_plan_least">ลบที่นั่งเพิ่มไม่ได้แล้ว ที่เหลือมีคนใช้อยู่หรือเป็นส่วนหนึ่งของแพ็กเกจ</string>
     <string name="team_plan_none">ทีมนี้ไม่มีแพ็กเกจ จึงใช้ขีดจำกัดของ Community</string>
-    <string name="team_plan_on_web">ซื้อที่นั่งเพิ่มได้ที่ ur.io</string>
     <string name="team_plan_other_team">คุณเปลี่ยนเครือข่ายอื่นเป็นทีมไปแล้ว แต่ละคนทำได้ครั้งเดียว</string>
     <string name="team_plan_payment_due">การชำระเงินครั้งล่าสุดไม่สำเร็จ อัปเดตวิธีชำระเงินเพื่อเปลี่ยนจำนวนที่นั่ง</string>
     <string name="team_plan_pro_beside">UR Pro ของคุณจะใช้งานต่อและจะไม่นำมูลค่ามาหักให้ ยกเลิกเมื่อแพ็กเกจ Team เปิดใช้แล้ว ไม่เช่นนั้นคุณจะจ่ายทั้งสองอย่าง</string>

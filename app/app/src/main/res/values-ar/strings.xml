@@ -5088,11 +5088,14 @@
     <string name="site_compute_paygo_failed">توقف الشحن التلقائي مؤقتًا بسبب فاتورة غير مدفوعة.</string>
     <string name="site_compute_paygo_first">لا يمكن أن يتجاوز حد الفوترة %1$s حتى تُدفع الفاتورة الأولى.</string>
     <string name="site_compute_paygo_owed">يؤدي الإيقاف إلى منع الشحن الجديد. وتبقى المبالغ المضافة سابقًا مستحقة الدفع.</string>
+    <string name="site_compute_paygo_refused_card">لم تُستخدم آخر عملية إعداد لك في Stripe لأنه لا يمكن الخصم من البطاقة. أعد الإعداد ببطاقة أخرى.</string>
+    <string name="site_compute_paygo_refused_changed">لم تُستخدم آخر عملية إعداد لك في Stripe لأن الإعدادات أو خطتك تغيّرت بعد فتح الصفحة. أعد الإعداد.</string>
     <string name="site_compute_paygo_role">يمكن للمالك أو مسؤول الفوترة فقط تغيير هذه الإعدادات.</string>
     <string name="site_compute_paygo_rule">عندما يقل الرصيد عن الحد نضيف %1$s إلى رصيد الحوسبة. تصدر Stripe فاتورة عند بلوغ حد الفوترة أو في نهاية الشهر.</string>
     <string name="site_compute_paygo_setup">إعداد في Stripe</string>
     <string name="site_compute_paygo_stop">إيقاف الشحن التلقائي</string>
     <string name="site_compute_paygo_threshold">اشحن عندما يقل الرصيد عن (دولار أمريكي)</string>
+    <string name="site_compute_paygo_usage">أُضيف هذا الشهر %1$s من %2$s.</string>
     <string name="site_manage">إدارة</string>
     <string name="site_payment_error_already_subscribed">لديك Pro بالفعل، لذا لم يتم تحصيل أي مبلغ. يمكنك إدارة اشتراكك من حسابك.</string>
     <string name="site_payment_error_network">تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
@@ -5101,6 +5104,7 @@
     <string name="site_save_your_seedphrase">احفظ عبارة الاسترداد</string>
     <string name="site_sub_cancel">إلغاء الاشتراك</string>
     <string name="site_sub_ends_on">ينتهي في %1$s</string>
+    <string name="site_sub_past_due_title">لم تنجح عملية الدفع</string>
     <string name="site_sub_renews_on">يتجدد في %1$s</string>
     <string name="skills_an_hour">%1$s في الساعة</string>
     <string name="skills_before">كان %1$s</string>
@@ -5911,7 +5915,6 @@
     <string name="team_plan_info">حول خطة Team</string>
     <string name="team_plan_least">لا يمكن إزالة المزيد من المقاعد. الباقي مستخدم أو جزء من الخطة.</string>
     <string name="team_plan_none">ليس لهذا الفريق خطة. تنطبق عليه حدود Community.</string>
-    <string name="team_plan_on_web">تُباع المقاعد الإضافية على ur.io.</string>
     <string name="team_plan_other_team">سبق أن حوّلت شبكة أخرى إلى فريق. يمكن للشخص فعل ذلك مرة واحدة.</string>
     <string name="team_plan_payment_due">فشلت آخر دفعة. حدّث طريقة الدفع لتغيير المقاعد.</string>
     <string name="team_plan_pro_beside">يستمر اشتراك UR Pro لديك ولا تُحتسب قيمته. أنهِه بعد تفعيل خطة Team، وإلا ستدفع مقابل الاثنين.</string>

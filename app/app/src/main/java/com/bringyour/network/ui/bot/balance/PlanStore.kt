@@ -56,6 +56,9 @@ internal interface PlanHandoffApp {
     /** Opens the sign-in step, which tells how it ended by itself (PlansViewModel.signInEnded). */
     fun addSignIn()
     fun checkGuest()
+
+    /** Opens the account's own sign-in, which tells how it ended by itself (PlansViewModel.accountAnswered). */
+    fun signInAgain()
 }
 
 /**
@@ -78,9 +81,10 @@ internal class PlanHandoffs(private val target: PlanHandoffTarget, private val s
                 handoff.id, handoff.kind,
                 if (app.openPage(handoff.url)) Sdk.SidecarComputeOutcomeDone else Sdk.SidecarComputeOutcomeFailed,
             )
-            // both are answered later, by the step's end or the guest state
+            // these are answered later, by the step's end or the guest state
             Sdk.SidecarComputeHandoffAddSignIn -> app.addSignIn()
             Sdk.SidecarComputeHandoffCheckGuest -> app.checkGuest()
+            Sdk.SidecarComputeHandoffAccountSignIn -> app.signInAgain()
             Sdk.SidecarComputeHandoffAcknowledge -> store?.acknowledge(handoff.proofId)
             Sdk.SidecarComputeHandoffFinish, Sdk.SidecarComputeHandoffForget -> store?.forget(handoff.proofId)
         }
