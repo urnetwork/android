@@ -24,10 +24,13 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalCursorBlinkEnabled
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onLast
@@ -89,8 +92,11 @@ import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.github.takahirom.roborazzi.checkRoboAccessibility
+import com.google.android.apps.common.testing.accessibility.framework.AccessibilityViewCheckResult
 import com.google.android.apps.common.testing.accessibility.framework.checks.TouchTargetSizeCheck
 import kotlin.math.roundToInt
+import org.hamcrest.Description
+import org.hamcrest.TypeSafeMatcher
 import org.junit.Assert.assertEquals
 
 /**
@@ -265,7 +271,7 @@ private const val BASELINE_DIRECTORY = "src/testPlayDebug/screenshots"
  * window of its own over the screen: the picture has both.
  */
 @OptIn(ExperimentalRoborazziApi::class)
-internal fun ComposeContentTestRule.captureWindow(name: String) {
+internal fun ComposeContentTestRule.captureWindow(name: String, lines: SemanticsMatcher? = null) {
     waitForIdle()
     val roots = onAllNodes(isRoot())
     val root = roots[0]
@@ -275,7 +281,7 @@ internal fun ComposeContentTestRule.captureWindow(name: String) {
     assertEquals("window height in dp", configuration.screenHeightDp, (size.height / density.density).roundToInt())
     val path = "$BASELINE_DIRECTORY/$name.png"
     if (roots.fetchSemanticsNodes().size == 1) root.captureRoboImage(filePath = path) else captureScreenRoboImage(filePath = path)
-    checkTouchTargets()
+    checkTouchTargets(lines)
 }
 
 /**
@@ -287,16 +293,34 @@ internal fun ComposeContentTestRule.captureWindow(name: String) {
  * whatever a neighbor already covers. Only this check runs; contrast and
  * labels are not part of it. With a sheet open, its window is checked: what is
  * under it can't be touched.
+ *
+ * [lines] are the lines of a text that a person writes in, one under the other:
+ * they and the links in them are as high as their letters, as in every text.
+ * Everything else on the page is checked, a box to tick beside a line with it.
  */
 @OptIn(ExperimentalRoborazziApi::class)
-internal fun ComposeContentTestRule.checkTouchTargets() {
+internal fun ComposeContentTestRule.checkTouchTargets(lines: SemanticsMatcher? = null) {
     waitForIdle()
+    val text = lines?.let { onAllNodes(it).fetchSemanticsNodes().map { line -> line.boundsInRoot } }.orEmpty()
     onAllNodes(isRoot()).onLast().checkRoboAccessibility(
         roborazziATFAccessibilityCheckOptions = RoborazziATFAccessibilityCheckOptions(
-            checker = RoborazziATFAccessibilityChecker(checks = setOf(TouchTargetSizeCheck())),
+            checker = RoborazziATFAccessibilityChecker(checks = setOf(TouchTargetSizeCheck()), suppressions = InText(text)),
             failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Error,
         ),
     )
+}
+
+/** A result about something whose middle lies in one of the lines of [text]. */
+private class InText(private val text: List<Rect>) : TypeSafeMatcher<AccessibilityViewCheckResult>() {
+    override fun matchesSafely(result: AccessibilityViewCheckResult): Boolean {
+        val place = result.element?.boundsInScreen ?: return false
+        val middle = Offset((place.left + place.right) / 2f, (place.top + place.bottom) / 2f)
+        return text.any { middle in it }
+    }
+
+    override fun describeTo(description: Description) {
+        description.appendText("in a line of text")
+    }
 }
 
 /**
