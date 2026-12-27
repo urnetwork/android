@@ -15,6 +15,8 @@ internal data class StorageCopiesUi(
     // false where URnetwork keeps the storage: there is nothing to add then
     val offered: Boolean = false,
     val holderName: String = "",
+    // an Sdk.SidecarStorageHolder*
+    val holderKindId: String = "",
     // 0 while the holder is online
     val awaySinceMillis: Long = 0,
     val holderRemoved: Boolean = false,
@@ -24,6 +26,8 @@ internal data class StorageCopiesUi(
     val takeOverName: String = "",
     // the lost device, while the storage is at takeOverName already and it is still in the network
     val takeOverOldName: String = "",
+    // an Sdk.SidecarSignOutHint*: what the lost device's removal does to its app
+    val signOutHintId: String = "",
     val takingOver: StorageBringing = StorageBringing(),
     // the question whether a copy takes the holder's place, null while none is asked
     val question: StorageTakeOverQuestion? = null,
@@ -49,6 +53,8 @@ internal data class StorageTakeOverQuestion(
     val missingNames: List<String> = emptyList(),
     val moreCount: Long = 0,
     val canConfirm: Boolean = false,
+    // as the page's own
+    val signOutHintId: String = "",
 )
 
 /** One device and its copy. [groupId] is an Sdk.SidecarStorageCopyGroup*, [stateId] an Sdk.SidecarStorageCopy*. */
@@ -83,6 +89,7 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             read = snapshot.read.toPage(),
             offered = snapshot.offered,
             holderName = snapshot.holderName,
+            holderKindId = snapshot.holderKindId,
             awaySinceMillis = snapshot.awaySinceMillis,
             holderRemoved = snapshot.holderRemoved,
             rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { row ->
@@ -94,11 +101,12 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             takeOverId = snapshot.takeOverId,
             takeOverName = snapshot.takeOverName,
             takeOverOldName = snapshot.takeOverOldName,
+            signOutHintId = snapshot.signOutHintId,
             takingOver = StorageBringing(snapshot.doneByteCount, snapshot.totalByteCount, snapshot.waitsId),
             question = snapshot.takeOverQuestion?.let { asks ->
                 StorageTakeOverQuestion(
                     asks.questionVersion, asks.deviceName, asks.oldName, asks.currentAtMillis, asks.missingKnown, asks.missingCount,
-                    sdkValues(asks.missingNames.len(), asks.missingNames::get) { it }, asks.moreCount, asks.canConfirm,
+                    sdkValues(asks.missingNames.len(), asks.missingNames::get) { it }, asks.moreCount, asks.canConfirm, snapshot.signOutHintId,
                 )
             },
             actId = snapshot.actId,

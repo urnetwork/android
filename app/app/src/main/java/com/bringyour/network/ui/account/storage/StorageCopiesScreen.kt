@@ -45,6 +45,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.settings.devices.signOutHint
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
@@ -139,6 +140,7 @@ internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, ac
                     block("lost") {
                         val old = pageName(ui.takeOverOldName)
                         KitNote(stringResource(R.string.storage_copy_lost_stays, old))
+                        signOutHint(ui.signOutHintId)?.let { KitNote(it, Modifier.padding(top = KitSpace.s)) }
                         KitButton(
                             KitAction(stringResource(R.string.storage_copy_lost_remove, old), danger = true, enabled = ui.actId.isEmpty(), onClick = actions::removeLost),
                             KitWeight.Primary,
@@ -193,8 +195,9 @@ private fun TakeOverSheet(question: StorageTakeOverQuestion, busy: Boolean, acti
 @Composable
 private fun takeOverWords(question: StorageTakeOverQuestion): List<String> {
     val old = pageName(question.oldName)
-    return listOf(
+    return listOfNotNull(
         stringResource(R.string.storage_copy_take_over_body, pageName(question.deviceName), old),
+        signOutHint(question.signOutHintId),
         if (0 < question.currentAtMillis) {
             stringResource(R.string.storage_copy_take_over_time, copyMoment(question.currentAtMillis), old)
         } else {
@@ -242,7 +245,8 @@ private fun copyCount(words: Int, count: Long): String {
 private fun copiesHead(ui: StorageCopiesUi): List<String> {
     val holder = pageName(ui.holderName)
     return listOfNotNull(
-        stringResource(R.string.storage_copy_about, holder),
+        // a copy that stayed after the storage went to URnetwork is of no device there
+        if (ui.holderKindId == Sdk.SidecarStorageHolderHosted) null else stringResource(R.string.storage_copy_about, holder),
         when {
             ui.holderRemoved -> stringResource(R.string.storage_copy_removed, holder)
             0 < ui.awaySinceMillis -> stringResource(R.string.storage_copy_away, holder, copyMoment(ui.awaySinceMillis))
@@ -294,6 +298,8 @@ private fun copyState(row: StorageCopyRow): String? = when (row.stateId) {
     Sdk.SidecarStorageCopyCurrent -> stringResource(R.string.storage_copy_current, copyMoment(row.currentAtMillis))
     Sdk.SidecarStorageCopyBehind -> stringResource(R.string.storage_copy_behind, copyMoment(row.currentAtMillis))
     Sdk.SidecarStorageCopyFull -> stringResource(R.string.storage_copy_full, pageName(row.deviceName))
+    // no time and no bar: it is neither changed nor deleted
+    Sdk.SidecarStorageCopyAhead -> stringResource(R.string.storage_copy_ahead)
     Sdk.SidecarStorageCopyDamaged -> stringResource(R.string.storage_copy_damaged)
     Sdk.SidecarStorageCopyLeaving -> stringResource(R.string.storage_copy_leaving)
     else -> null

@@ -330,6 +330,11 @@ class StoragePagesFixtureTest {
             asks = asks.copy(version = 5, currentAtMillis = AT, missingKnown = true, missingCount = 4, missingNames = listOf("ledger", "notes"), moreCount = 2, canConfirm = true)
         }
         has("can’t be used for storage again")
+        hasNot(words(R.string.other_device_signs_out))
+        change { asks = asks.copy(signOutHintId = Sdk.SidecarSignOutHintEnds) }
+        has(words(R.string.other_device_signs_out))
+        change { asks = asks.copy(signOutHintId = Sdk.SidecarSignOutHintUnless) }
+        has(words(R.string.other_device_signs_out_unless))
         has(application.resources.getQuantityString(R.plurals.storage_copy_take_over_missing, 4, 4))
         has("ledger")
         has("notes")
@@ -347,11 +352,29 @@ class StoragePagesFixtureTest {
         draw { StorageCopiesFrame(ui, SidecarHostState.Online, copiesActions) {} }
         has(words(R.string.storage_copy_took_over, "desk"))
         has(words(R.string.storage_copy_lost_stays, "nas"))
+        hasNot(words(R.string.other_device_signs_out))
+        compose.runOnIdle { ui = ui.copy(signOutHintId = Sdk.SidecarSignOutHintEnds) }
+        has(words(R.string.other_device_signs_out))
         compose.onNode(hasText(words(R.string.storage_copy_lost_remove, "nas")) and hasClickAction()).performClick()
         assertAsked("remove lost")
         compose.runOnIdle { ui = ui.copy(takeOverId = Sdk.SidecarStorageTakeOverDone, takeOverOldName = "") }
         has(words(R.string.storage_copy_took_over, "desk"))
         hasNot(words(R.string.storage_copy_lost_stays, "nas"))
+    }
+
+    /** What this device's copy has more than the storage in use is said without a time, and of no device that holds the storage. */
+    @Test
+    fun aCopyThatIsAheadStays() {
+        val ahead = StorageCopyRow(
+            "c", Sdk.SidecarStorageCopyGroupCopies, "Pixel 9", thisDevice = true, stateId = Sdk.SidecarStorageCopyAhead, doneByteCount = 5, totalByteCount = 9, currentAtMillis = AT,
+        )
+        var ui by mutableStateOf(StorageCopiesUi(content, offered = true, holderName = "nas", rows = listOf(ahead)))
+        draw { StorageCopiesFrame(ui, SidecarHostState.Online, copiesActions) {} }
+        has(words(R.string.storage_copy_ahead))
+        has(words(R.string.storage_copy_about, "nas"))
+        change { ui = ui.copy(holderName = "URnetwork", holderKindId = Sdk.SidecarStorageHolderHosted) }
+        has(words(R.string.storage_copy_ahead))
+        hasNot(words(R.string.storage_copy_about, "URnetwork"))
     }
 
     /** Of when a copy is, is all that is said of it. */

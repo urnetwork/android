@@ -128,7 +128,7 @@ internal fun storageButtons(list: SidecarStorageButtonList?): List<StorageButton
 internal fun storagePlanEnd(end: SidecarStoragePlanEnd?): StoragePlanEnd? = end?.let { StoragePlanEnd(storageLines(it.lines), storageButtons(it.buttons)) }
 
 /** What fills a place of a sentence. */
-internal enum class LinePlace { Size, Total, Count, Name, Names, Duration, Date, When, Amount, Button, Place }
+internal enum class LinePlace { Size, Total, Count, Name, Names, Duration, Date, When, Amount, Button, From, Place }
 
 /** A sentence's text, and what fills its places in the order of their numbers. */
 internal class LineWord(val id: Int, vararg val places: LinePlace, val plural: Boolean = false)
@@ -137,6 +137,8 @@ internal val storageLineWords = mapOf(
     "account_compute_balance" to LineWord(R.string.account_compute_balance),
     "done" to LineWord(R.string.done),
     "not_now" to LineWord(R.string.not_now),
+    "other_device_signs_out" to LineWord(R.string.other_device_signs_out),
+    "other_device_signs_out_unless" to LineWord(R.string.other_device_signs_out_unless),
     "retry" to LineWord(R.string.retry),
     "storage_device_blocked_away" to LineWord(R.string.storage_device_blocked_away, LinePlace.Name),
     "storage_device_blocked_none" to LineWord(R.string.storage_device_blocked_none),
@@ -199,6 +201,8 @@ internal val storageLineWords = mapOf(
     "storage_move_done" to LineWord(R.string.storage_move_done, LinePlace.Size, LinePlace.Place),
     "storage_move_done_by" to LineWord(R.string.storage_move_done_by, LinePlace.Name),
     "storage_move_done_by_phone" to LineWord(R.string.storage_move_done_by_phone, LinePlace.Name),
+    "storage_move_freeing" to LineWord(R.string.storage_move_freeing, LinePlace.Name, LinePlace.From),
+    "storage_move_freeing_here" to LineWord(R.string.storage_move_freeing_here, LinePlace.Name),
     "storage_move_heard" to LineWord(R.string.storage_move_heard, LinePlace.When),
     "storage_move_kept" to LineWord(R.string.storage_move_kept, LinePlace.Size),
     "storage_move_kept_until" to LineWord(R.string.storage_move_kept_until),
@@ -283,19 +287,19 @@ internal val storageLineWords = mapOf(
 /** The text of a button or of a title without places, 0 for one that this app doesn't know. */
 internal fun storageWord(wordId: String): Int = storageLineWords[wordId]?.takeIf { it.places.isEmpty() }?.id ?: 0
 
-/** The sentence of [line], null for one that this app doesn't know. [to] is where the storage moves. */
+/** The sentence of [line], null for one that this app doesn't know. The storage moves from [from] to [to]. */
 @Composable
-internal fun storageLineText(line: StorageLine, to: MovePlace? = null): String? {
+internal fun storageLineText(line: StorageLine, from: MovePlace? = null, to: MovePlace? = null): String? {
     val word = storageLineWords[line.wordId] ?: return null
     if (line.wordId == "storage_move_done" && to?.isHere == true) return stringResource(R.string.storage_move_done_here, storageSize(line.byteCount))
     val values = ArrayList<Any>(word.places.size)
-    for (place in word.places) values += lineValue(place, line, to) ?: return null
+    for (place in word.places) values += lineValue(place, line, from, to) ?: return null
     val filled = values.toTypedArray()
     return if (word.plural) pluralStringResource(word.id, line.count.coerceIn(0, Int.MAX_VALUE.toLong()).toInt(), *filled) else stringResource(word.id, *filled)
 }
 
 @Composable
-private fun lineValue(place: LinePlace, line: StorageLine, to: MovePlace?): Any? {
+private fun lineValue(place: LinePlace, line: StorageLine, from: MovePlace?, to: MovePlace?): Any? {
     val locale = LocalConfiguration.current.locales[0]
     return when (place) {
         LinePlace.Size -> storageSize(line.byteCount)
@@ -308,6 +312,7 @@ private fun lineValue(place: LinePlace, line: StorageLine, to: MovePlace?): Any?
         LinePlace.When -> waitingTime(line.atMillis)
         LinePlace.Amount -> kitMoney(line.nanoUsd, KitMoney.Balance, locale)
         LinePlace.Button -> storageWord(line.buttonWordId).let { if (it == 0) null else stringResource(it) }
+        LinePlace.From -> from?.let { placeName(it) }
         LinePlace.Place -> to?.let { placeName(it) } ?: stringResource(R.string.storage_hosted)
     }
 }
@@ -338,17 +343,17 @@ private fun lineRuns(lines: List<StorageLine>): List<List<StorageLine>> = buildL
 }
 
 /** A page's sentences, in the order they came. A first title that the page's bar says already, [barWordId], isn't said twice. */
-internal fun KitColumnScope.storageLines(lines: List<StorageLine>, to: MovePlace? = null, barWordId: String = "") {
+internal fun KitColumnScope.storageLines(lines: List<StorageLine>, from: MovePlace? = null, to: MovePlace? = null, barWordId: String = "") {
     val shown = if (lines.firstOrNull()?.wordId == barWordId) lines.drop(1) else lines
     lineRuns(shown).forEachIndexed { index, run ->
         block("lines-$index") {
             when {
-                run.first().toneId == Sdk.SidecarStorageLineToneCard -> storageLineText(run.first(), to)?.let { KitMessage(it, inCard = true) }
+                run.first().toneId == Sdk.SidecarStorageLineToneCard -> storageLineText(run.first(), from, to)?.let { KitMessage(it, inCard = true) }
                 run.first().toneId in barePageTones || run.all { it.toneId == Sdk.SidecarStorageLineToneQuiet } -> LineColumn {
-                    run.forEach { StorageLineView(it, to, first = index == 0) }
+                    run.forEach { StorageLineView(it, from, to, first = index == 0) }
                 }
                 else -> KitGroup {
-                    LineColumn(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) { run.forEach { StorageLineView(it, to) } }
+                    LineColumn(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) { run.forEach { StorageLineView(it, from, to) } }
                 }
             }
         }
@@ -361,8 +366,8 @@ private fun LineColumn(modifier: Modifier = Modifier, content: @Composable () ->
 
 /** One sentence by its tone; one that this app doesn't know draws nothing, and an unknown tone is text. */
 @Composable
-private fun StorageLineView(line: StorageLine, to: MovePlace?, first: Boolean = false) {
-    val text = storageLineText(line, to) ?: return
+private fun StorageLineView(line: StorageLine, from: MovePlace? = null, to: MovePlace? = null, first: Boolean = false) {
+    val text = storageLineText(line, from, to) ?: return
     when (line.toneId) {
         Sdk.SidecarStorageLineToneTitle -> if (first) TitleLine(text) else KitSectionTitle(text)
         Sdk.SidecarStorageLineToneGood -> TitleLine(text, KitDot.Good)
@@ -511,7 +516,7 @@ internal fun StorageQuestion(shown: ShownButton, onYes: () -> Unit, onDismiss: (
         request = lines.joinToString("\n") { it.second },
         cancel = stringResource(if (stay == 0) R.string.cancel else stay),
         extra = if (more.isEmpty()) null else ({
-            LineColumn(Modifier.padding(bottom = KitSpace.s)) { more.forEach { (line, _) -> StorageLineView(line, null) } }
+            LineColumn(Modifier.padding(bottom = KitSpace.s)) { more.forEach { (line, _) -> StorageLineView(line) } }
         }),
     )
 }
@@ -522,7 +527,7 @@ internal fun StoragePlanEndCard(end: StoragePlanEnd, links: StorageMoveLinks) {
     val buttons = shownButtons(end.buttons, links)
     KitGroup {
         LineColumn(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) {
-            end.lines.forEachIndexed { index, line -> StorageLineView(line, null, first = index == 0) }
+            end.lines.forEachIndexed { index, line -> StorageLineView(line, first = index == 0) }
             buttons.forEach { shown ->
                 StorageActButton(
                     shown, idle = true, busy = false, version = end.lines, fill = shown.button.primary,

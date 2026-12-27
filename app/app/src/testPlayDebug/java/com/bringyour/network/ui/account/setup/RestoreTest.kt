@@ -95,6 +95,16 @@ class RestoreTest : ScreenshotTest() {
         says("These aren’t 12 valid words.")
     }
 
+    /** Said before the switch that no other device is left, and only where one of them has a person's app on it. */
+    @Test
+    fun theAppsThatAreSignedOutTooAreSaid() {
+        show()
+        set(READY.copy(export = EXPORT))
+        saysNot("Their apps are also signed out of URnetwork.")
+        set(READY.copy(export = EXPORT.copy(signOutHintId = Sdk.SidecarSignOutHintEnds)))
+        says("Their apps are also signed out of URnetwork.")
+    }
+
     @Test
     fun anExportThatCantBeRestoredHereAsksForNoWords() {
         show()

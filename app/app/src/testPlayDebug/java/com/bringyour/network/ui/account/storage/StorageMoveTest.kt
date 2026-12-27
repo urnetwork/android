@@ -296,6 +296,14 @@ class StorageMoveTest : ScreenshotTest() {
         compose.onNodeWithText("Continue without these folders too?").assertExists()
     }
 
+    @Test
+    fun aFolderThatIsFreedNamesWhere() {
+        show(StorageMoveSamples.freeingHere)
+        says("Freeing photos on this device")
+        set(StorageMoveSamples.freeingThere)
+        says("Freeing photos on Mara’s laptop")
+    }
+
     // each text takes exactly the values that its line has for it
     @Test
     fun everySentenceTakesItsValues() {

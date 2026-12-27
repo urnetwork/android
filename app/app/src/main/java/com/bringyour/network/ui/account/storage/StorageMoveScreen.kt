@@ -279,7 +279,7 @@ internal fun StorageMoveFrame(
                         }
                         return@read
                     }
-                    storageLines(move.lines, move.to, barWordId = "storage_move_title")
+                    storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
                     buttons.filter { !it.atFoot }.forEach { shown ->
                         block("button-${shown.button.actionId}") { StorageActButton(shown, idle, busy(shown.button), version = move.planVersion) }
                     }

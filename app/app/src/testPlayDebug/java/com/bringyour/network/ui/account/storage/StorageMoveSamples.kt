@@ -219,6 +219,11 @@ internal object StorageMoveSamples {
         ),
         buttons = listOf(start("storage_move_title").copy(asksPresence = false), leave),
     )
+    // the folder that is freed after it moved: on this device, and on the one that it came from
+    val freeingHere = toLaptop.copy(
+        key = "m", stepId = Sdk.SidecarStorageMoveStepMoving, lines = listOf(StorageLine("storage_move_freeing_here", TITLE, name = "photos"), progress(6 * GB)), buttons = emptyList(),
+    )
+    val freeingThere = freeingHere.copy(from = laptop, to = phone, lines = listOf(StorageLine("storage_move_freeing", TITLE, name = "photos"), progress(6 * GB)))
 
     private fun homeUnderWay(vararg first: StorageLine, buttons: List<StorageButton> = listOf(pause, cancel), step: String = Sdk.SidecarStorageMoveStepMoving) =
         home.copy(key = "m", stepId = step, lines = first.toList() + openApp, buttons = buttons)
