@@ -41,6 +41,11 @@ internal data class VpnPacketFlowConfiguration(
     // again has the same name and a new uid, which that interface doesn't
     // know, so it is another configuration.
     val appUids: Map<String, Int> = emptyMap(),
+    // the network's own devices and services, as "address/length" prefixes of
+    // both families from the sdk (DeviceLocal.getBridgeRoutes). They have
+    // private and shared addresses, which the tunnel otherwise leaves on the
+    // native network. Empty in a network without Sidecar
+    val bridgeRoutes: List<String> = emptyList(),
 )
 
 /**

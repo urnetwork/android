@@ -42,6 +42,8 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
 import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.sdk.BridgeRouteList
 
     // see https://developer.android.com/develop/connectivity/vpn
     @SuppressLint("VpnServicePolicy")
@@ -146,6 +148,10 @@ import com.bringyour.network.ui.theme.DarkURColors
     private var tunnelChangeSub: Sub? = null
     /** Says in the notification when the connection is slow (apple/DELAY.md §7.2). */
     private var transportDelaySub: Sub? = null
+
+    // the routes to the network's own devices, as the bound device last told them
+    private var bridgeRoutes: List<String> = emptyList()
+    private var bridgeRoutesSub: Sub? = null
     /**
      * Refreshes the notification when the sdk's notice that the selected
      * location has no post-quantum exits comes, goes or names another
@@ -595,6 +601,17 @@ import com.bringyour.network.ui.theme.DarkURColors
             if (boundDevice === currentDevice) updateSlowInternetNotice()
         }
         transportDelaySub = currentDevice.addTransportDelayChangeListener { transportDelayUpdate.request() }
+        // told only when the list is another one, so a network without
+        // Sidecar never rebuilds for it
+        bridgeRoutes = bridgeRoutePrefixes(currentDevice.bridgeRoutes)
+        bridgeRoutesSub = currentDevice.addBridgeRoutesChangeListener { routes ->
+            val prefixes = bridgeRoutePrefixes(routes)
+            mainHandler.post {
+                if (boundDevice !== currentDevice || bridgeRoutes == prefixes) return@post
+                bridgeRoutes = prefixes
+                reconcilePfd()
+            }
+        }
         // the tunnel first, as above
         reconcilePfd()
         updateSlowInternetNotice(notify = false)
@@ -679,6 +696,7 @@ import com.bringyour.network.ui.theme.DarkURColors
             clientIpv4 = clientIpv4,
             dnsIpv6s = vpnDnsServersIpv6ForClient(boundIpv6, deviceDnsIpv6s, dnsIpv6s),
             clientIpv6 = clientIpv6,
+            bridgeRoutes = bridgeRoutes,
         )
         // the user's connect is captured from the tap: while the start gate
         // reads a stale balance and while the connect is queued, the tunnel
@@ -1223,6 +1241,9 @@ import com.bringyour.network.ui.theme.DarkURColors
         tunnelChangeSub = null
         transportDelaySub?.close()
         transportDelaySub = null
+        bridgeRoutesSub?.close()
+        bridgeRoutesSub = null
+        bridgeRoutes = emptyList()
         postQuantumUnavailableSub?.close()
         postQuantumUnavailableSub = null
         mainHandler.removeCallbacks(slowInternetCheck)
@@ -1400,6 +1421,9 @@ import com.bringyour.network.ui.theme.DarkURColors
         val device = app.device ?: return dnsIpv4s
         return sdkStringListToList(device.tunnelDnsAddressesIpv4()).ifEmpty { dnsIpv4s }
     }
+
+    private fun bridgeRoutePrefixes(routes: BridgeRouteList?): List<String> =
+        if (routes == null) emptyList() else sdkValues(routes.len(), routes::get) { it.prefix }
 
     /** The IPv6 DNS servers for the tunnel builder, from the SDK device. */
     private fun tunnelDnsServersIpv6(): List<String> {

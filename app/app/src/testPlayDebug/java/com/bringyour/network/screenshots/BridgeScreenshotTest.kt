@@ -69,12 +69,15 @@ import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
+import com.bringyour.network.ui.account.bridge.DirectLinksUi
 
 /** The Bridge's pages and Connected apps under the Account tab, each drawn from made-up state. */
 class BridgeScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactDevices() = capture("bridge-devices-compact", Route.Bridge) { BridgeDevicesFrame(bridge(), host, actions, onBack = {}) }
+    fun compactDevices() = capture("bridge-devices-compact", Route.Bridge) {
+        BridgeDevicesFrame(bridge(), host, actions, onBack = {}, direct = DirectLinksUi(content, on = true, canChange = true, isFixed = false, errorId = ""))
+    }
 
     // what is on each device, an enclave that starts, and a new one on the terms of the last
     @Test

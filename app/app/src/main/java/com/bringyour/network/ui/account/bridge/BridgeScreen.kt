@@ -164,7 +164,7 @@ internal fun BridgeScreen(
         },
         onCloseDetail = { viewModel.back() },
     ) {
-        BridgeDevicesFrame(ui, host, actions, onBack)
+        BridgeDevicesFrame(ui, host, actions, onBack, viewModel.directLinks.shown(), onDirectLinks = viewModel::setDirectLinks)
     }
     val new = ui?.newEnclave
     LaunchedEffect(new?.openForm) { if (new != null && viewModel.takesForm(new.openForm)) onNewEnclave(enclaveFormWhy(new.whyFormId)) }
@@ -339,7 +339,14 @@ private val noEntries = KitWindow<BridgeEntryUi>(emptyList(), KitNewest.First)
 
 /** BR1 in its frame: the network, each of its devices with what is on it, and a new enclave under them. */
 @Composable
-internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: BridgeActions, onBack: () -> Unit) {
+internal fun BridgeDevicesFrame(
+    ui: BridgeUi?,
+    host: SidecarHostState,
+    actions: BridgeActions,
+    onBack: () -> Unit,
+    direct: DirectLinksUi? = null,
+    onDirectLinks: (Boolean) -> Unit = {},
+) {
     val read = ui?.read ?: pageReadOf(host)
     val words = bridgeWords(ui, host)
     val everyone = stringResource(R.string.bridge_endpoints)
@@ -359,6 +366,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
         madeShown = made
         list.show(made)
     }
+    val links = directLinksShown(direct, onDirectLinks)
     KitScreen(
         title = stringResource(R.string.account_bridge),
         onBack = onBack,
@@ -394,6 +402,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
                     }
                 }
             },
+            tail = { directLinks(links) },
         ) { device ->
             val enclave = bridgeEnclaveState(device.enclaveStateId)
             KitRow(

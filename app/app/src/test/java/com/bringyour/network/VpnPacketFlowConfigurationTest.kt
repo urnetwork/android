@@ -88,6 +88,15 @@ class VpnPacketFlowConfigurationTest {
     }
 
     @Test
+    fun activePacketFlowRebuildsWhenTheNetworksOwnRoutesChange() {
+        val applied = configuration().copy(bridgeRoutes = listOf("100.96.7.0/24"))
+
+        assertFalse(vpnPacketFlowNeedsRebuild(true, applied, applied.copy(bridgeRoutes = listOf("100.96.7.0/24"))))
+        assertTrue(vpnPacketFlowNeedsRebuild(true, applied, applied.copy(bridgeRoutes = emptyList())))
+        assertTrue(vpnPacketFlowNeedsRebuild(true, applied, applied.copy(bridgeRoutes = listOf("100.96.7.0/25", "100.96.7.128/25"))))
+    }
+
+    @Test
     fun assignedTunnelAddressIsNeverUsedAsDns() {
         val servers = vpnDnsServersForClient(
             clientIpv4 = "10.0.0.128",
