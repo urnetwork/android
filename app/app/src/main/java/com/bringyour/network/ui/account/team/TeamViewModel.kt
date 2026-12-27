@@ -317,10 +317,12 @@ internal class TeamViewModel @Inject constructor(
 
     private fun leave(place: TeamPlace) {
         when (place) {
-            TeamPlace.Networks -> closeRepair()
+            TeamPlace.Networks -> {
+                closeRepair()
+                wantedNetwork = ""
+            }
             TeamPlace.Person -> people.controller?.closePerson()
             TeamPlace.Role -> roles.controller?.closeRole()
-            TeamPlace.Networks -> wantedNetwork = ""
             // a new one without a name goes with its page, and what was chosen of the rights
             TeamPlace.OwnRole, TeamPlace.Rights -> roleEdit.controller?.leaveRole()
             TeamPlace.Group -> {

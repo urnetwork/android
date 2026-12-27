@@ -60,6 +60,9 @@ internal fun PublishNameDomain(form: PublishNameFormUi, enabled: Boolean, action
             KitRow(title = stringResource(R.string.publish_name_domain_add), enabled = enabled, end = KitEnd.Go(), onClick = openDomains)
         }
         Sdk.SidecarPublishNameDomainsRole -> KitNote(stringResource(R.string.publish_name_domain_role))
+        // another read can't help without the account
+        Sdk.SidecarPublishNameDomainsSignIn ->
+            KitMessage(stringResource(R.string.publish_name_domain_sign_in), action = signInAgain(), inCard = true)
         Sdk.SidecarPublishNameDomainsUnread ->
             KitMessage(stringResource(R.string.publish_name_domain_unread), action = KitAction(stringResource(R.string.retry), onClick = actions::refresh), inCard = true)
     }

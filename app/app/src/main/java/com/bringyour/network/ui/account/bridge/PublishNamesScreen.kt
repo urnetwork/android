@@ -39,6 +39,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
@@ -58,6 +59,7 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.signInAgain
 import com.bringyour.network.ui.limits.limitText
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarPublishNameViewController
@@ -479,7 +481,11 @@ internal fun PublishNameFoot(form: PublishNameFormUi, read: Boolean, actions: Pu
         Sdk.SidecarPublishNameStepChanged -> R.string.team_error_changed
         else -> null
     }
-    if (said != null) KitNote(stringResource(said), Modifier.padding(bottom = KitSpace.s), KitTone.Danger)
+    if (form.stepId == Sdk.SidecarPublishNameStepFailed && form.errorId == Sdk.SidecarPublishNameErrorSignIn) {
+        KitMessage(stringResource(R.string.publish_name_error_sign_in), Modifier.padding(bottom = KitSpace.s), signInAgain(), inCard = true)
+    } else if (said != null) {
+        KitNote(stringResource(said), Modifier.padding(bottom = KitSpace.s), KitTone.Danger)
+    }
     KitButtonPair(
         secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::closeForm), KitWeight.Secondary, fill = true) },
         primary = {

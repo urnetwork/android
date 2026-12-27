@@ -5199,6 +5199,7 @@
     <string name="publish_name_domain">Domain</string>
     <string name="publish_name_domain_add">Use your own domain</string>
     <string name="publish_name_domain_role">Only an Owner or Admin can use the network’s own domains.</string>
+    <string name="publish_name_domain_sign_in">To use your own domain, sign in to your account again.</string>
     <string name="publish_name_domain_unread">Your own domains couldn’t be read.</string>
     <string name="publish_name_empty">No port of this computer has a public name.</string>
     <string name="publish_name_ended_certificate">No certificate came, so nothing was opened.</string>
