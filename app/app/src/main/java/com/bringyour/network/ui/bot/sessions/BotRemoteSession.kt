@@ -2,9 +2,11 @@ package com.bringyour.network.ui.bot.sessions
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.bot.run.SdkBotThreadController
 import com.bringyour.network.ui.bot.run.BotThreadUi
+import com.bringyour.network.ui.bot.run.botCalendarOffers
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -66,6 +68,8 @@ class BotRemoteSessionViewModel @Inject constructor(host: SidecarHost, access: S
         adapt = ::SdkBotThreadController,
         open = { sidecar, api -> sidecar.openHarnessThreadViewController(api, route.harnessId, route.agentId, route.runId) },
     )
+
+    internal val offers = botCalendarOffers(viewModelScope, host, access)
 
     internal val actions: BotRemoteSessionActions = object : BotRemoteSessionActions {
         private val controller get() = sidecar.controller

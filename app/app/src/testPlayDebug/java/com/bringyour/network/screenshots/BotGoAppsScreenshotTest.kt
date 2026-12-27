@@ -29,6 +29,7 @@ import com.bringyour.network.ui.bot.goapps.PublishFoot
 import com.bringyour.network.ui.bot.goapps.PublishWords
 import com.bringyour.network.ui.bot.goapps.ReviewFoot
 import com.bringyour.network.ui.bot.goapps.ReviewWords
+import com.bringyour.network.ui.bot.goapps.ToolsQuestion
 import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shell.TopLevelTabs
@@ -128,6 +129,33 @@ class BotGoAppsScreenshotTest : ScreenshotTest() {
             PlacesWords(sample.running, sample.places, actions, links)
             Column(Modifier.padding(top = KitSpace.l)) { PlacesFoot(sample.running, sample.places, read = true, actions) }
         }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun placesOfOneThatHasNeverRun() = page("bot-go-app-run-elsewhere-compact") {
+        Sheet(stringResource(R.string.go_app_run_on_other)) {
+            PlacesWords(sample.notHere, sample.placesElsewhere, actions, links)
+            Column(Modifier.padding(top = KitSpace.l)) { PlacesFoot(sample.notHere, sample.placesElsewhere, read = true, actions) }
+        }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun logOfADeviceThatIsOff() = page("bot-go-app-log-as-of-compact") {
+        GoAppLogFrame(sample.oldLog, "nas", SidecarHostState.Online, object : GoAppLogActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun downloadsTheCompiler() = page("bot-go-app-tools-compact") { Build(sample.gettingTools) }
+
+    // the dialog's inside in place, for the same reason
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun asksForTheCompiler() = page("bot-go-app-tools-question-compact") {
+        Column(Modifier.fillMaxSize().padding(KitSpace.l)) { ToolsQuestion(sample.asksTools.build, actions) }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun asksForTheCompilerLargestFont() = page("bot-go-app-tools-question-large-font-compact") {
+        Column(Modifier.fillMaxSize().padding(KitSpace.l)) { ToolsQuestion(sample.asksTools.build, actions) }
     }
 
     @Composable

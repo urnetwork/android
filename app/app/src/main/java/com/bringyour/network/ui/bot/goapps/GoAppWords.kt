@@ -5,10 +5,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.bringyour.network.BuildConfig
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.bridge.bridgeAudience
+import com.bringyour.network.ui.bot.programs.bytes
 import com.bringyour.network.ui.bot.programs.programTime
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.kit.KitDot
@@ -20,18 +20,14 @@ import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.sdk.Sdk
 
-/** What a page about Go apps says of its [read]; what no core has yet, it says is not available yet. */
+/** What a page about Go apps says of its [read]. */
 @Composable
 internal fun goAppReadWords(read: PageRead, host: SidecarHostState, empty: String, failed: String, unavailable: String): KitReadWords = pageWords(
     read = read,
     host = host,
     empty = empty,
     failed = failed,
-    unavailable = when {
-        host != SidecarHostState.Online -> null
-        read.errorId == Sdk.SidecarViewNotBuilt -> stringResource(R.string.not_available_yet)
-        else -> unavailable
-    },
+    unavailable = if (host == SidecarHostState.Online) unavailable else null,
 )
 
 /** What a Go app does now, in words: an Sdk.SidecarGoAppState* value. */
@@ -66,6 +62,10 @@ internal fun goAppDot(stateId: String, away: Boolean = false): KitDot = when {
 @Composable
 internal fun goAppDevice(name: String, thisDevice: Boolean): String =
     if (thisDevice || name.isEmpty()) stringResource(R.string.manage_devices_this_device) else untrusted(name)
+
+/** The row and the title of T77: here it goes on, or it doesn't run on this phone. */
+@Composable
+internal fun goAppRunsOn(runsHere: Boolean): String = stringResource(if (runsHere) R.string.go_app_run_on else R.string.go_app_run_on_other)
 
 /** Names one after the other, as the person's language joins them. */
 @Composable
@@ -155,23 +155,31 @@ internal fun goAppAudience(audienceId: String): String = bridgeAudience(audience
 @Composable
 internal fun goAppPhase(build: GoAppBuild): String? = when (build.phaseId) {
     "" -> null
-    Sdk.SidecarGoAppPhaseTools -> stringResource(R.string.go_app_tools)
+    Sdk.SidecarGoAppPhaseTools -> kitFacts(
+        stringResource(R.string.go_app_tools),
+        if (build.totalCount == 0L) null else stringResource(R.string.storage_brought_progress, bytes(build.doneCount), bytes(build.totalCount)),
+    )
     Sdk.SidecarGoAppPhaseModules -> build.totalCount.toInt().let { count ->
         if (count == 0) stringResource(R.string.go_app_fetching_some) else pluralStringResource(R.plurals.go_app_fetching, count, count)
     }
     else -> stringResource(R.string.go_app_compiling)
 }
 
-/**
- * Why this phone can't build one, which stands where Build would; null while it can.
- * The app that F-Droid builds, whose APK is on the release page too, has no compiler,
- * and the one from Google Play has it.
- */
+/** Why this phone can't build one, which stands where Build would; null while it can. */
 @Composable
-internal fun goAppCannotBuild(build: GoAppBuild, flavor: String = BuildConfig.FLAVOR): String? = when (build.cannotBuildId) {
+internal fun goAppCannotBuild(build: GoAppBuild): String? = when (build.cannotBuildId) {
     "" -> null
     Sdk.SidecarGoAppCannotBuildEngine -> stringResource(R.string.go_app_cannot_build_engine)
-    else -> stringResource(if (flavor == "github") R.string.go_app_cannot_build_play else R.string.go_app_cannot_build_tools)
+    else -> stringResource(R.string.go_app_cannot_build_tools)
+}
+
+/** Why the compiler's download came to nothing; null where the last build ended for another reason. */
+@Composable
+internal fun goAppToolsProblem(build: GoAppBuild): String? = when (build.toolsErrorId) {
+    "" -> null
+    Sdk.SidecarGoAppToolsErrorNoSpace -> stringResource(R.string.go_app_tools_no_space, bytes(build.toolsByteCount))
+    Sdk.SidecarGoAppToolsErrorWrong -> stringResource(R.string.go_app_tools_wrong)
+    else -> stringResource(R.string.go_app_tools_offline)
 }
 
 /** Why the last thing asked for was not done, with the core's own words where it has any; null for nothing. */
@@ -188,8 +196,6 @@ internal fun goAppProblem(ui: GoAppUi): String? {
         Sdk.SidecarGoAppErrorNotAllowed -> stringResource(R.string.go_app_error_rules)
         Sdk.SidecarGoAppErrorNewerApp -> stringResource(R.string.go_app_error_newer)
         Sdk.SidecarStaleOffline -> stringResource(R.string.connected_apps_unconfirmed)
-        // this device can't build or run one
-        Sdk.SidecarViewNotBuilt -> stringResource(R.string.not_available_yet)
         else -> kitFacts(stringResource(R.string.go_app_error_failed), untrusted(ui.errorText))
     }
 }

@@ -23,6 +23,7 @@ import com.bringyour.network.ui.bot.run.BotNamedFile
 import com.bringyour.network.ui.bot.run.BotRunCalls
 import com.bringyour.network.ui.bot.run.BotRunPages
 import com.bringyour.network.ui.bot.run.BotThreadFiles
+import com.bringyour.network.ui.bot.run.botCalendarOffers
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -58,6 +59,7 @@ class BotRunViewModel @Inject constructor(
 
     internal val pages = BotRunPages(viewModelScope, host, access) { botWorkspaceDirectory(context).apply { mkdirs() }.absolutePath }
     internal val calls = BotRunCalls(pages)
+    internal val offers = botCalendarOffers(viewModelScope, host, access)
 
     /** The agent whose session shows, "" for none. */
     internal val sessionAgent: String get() = pages.agentId

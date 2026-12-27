@@ -456,7 +456,9 @@ class SdkSidecarHost @Inject constructor(
             it.addListener { mainHandler.post { follow() } }
             it.setConnectHost(AndroidConnectHost(context, sidecarAccountAuthorizer(context)))
             it.setCloudKeyHost(AndroidCloudKeyHost(context))
-            it.setGoAppEngineHost(SdkGoAppEngineHost(context))
+            val goAppEngines = SdkGoAppEngineHost(context) { it.goToolchainPackPath() }
+            // an app without the Go compiler offers its download before the first build
+            if (goAppEngines.hasGoToolchain()) it.setGoAppEngineHost(goAppEngines) else it.setGoAppEngineHostWithDownload(goAppEngines)
             sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             sidecarSafetyChecker(context)?.let(it::setSafetyClassifierHost)
             it.setLocale(languageTagOf(context.resources.configuration))

@@ -4667,6 +4667,7 @@
     <string name="name_notice_title">Someone claimed %1$s</string>
     <string name="name_notice_waiting">Your network’s name changes on %1$s unless you object.</string>
     <string name="name_notice_x">They showed that they have this handle on X.</string>
+    <string name="name_notify">There\'s news about your network name</string>
     <string name="name_object_line">Say how you use the name. Leave out documents and personal details.</string>
     <string name="name_object_send">Object</string>
     <string name="name_object_text">Your reasons (optional)</string>

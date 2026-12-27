@@ -34,6 +34,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
 import com.bringyour.network.ui.bot.run.BotActFailed
+import com.bringyour.network.ui.bot.run.BotCalendarOffers
 import com.bringyour.network.ui.bot.run.BotConversation
 import com.bringyour.network.ui.bot.run.BotQueuedMessages
 import com.bringyour.network.ui.bot.run.BotRunActs
@@ -77,7 +78,7 @@ import com.bringyour.sdk.Sdk
 internal fun BotRemoteSessionPage(viewModel: BotRemoteSessionViewModel, onBack: () -> Unit, openBalance: (() -> Unit)? = null) {
     val host by viewModel.host.collectAsStateWithLifecycle()
     val ui = viewModel.sidecar.shown()
-    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance)
+    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance, viewModel.offers)
 }
 
 /**
@@ -94,12 +95,18 @@ internal fun BotRemoteSessionScreen(
     actions: BotRemoteSessionActions,
     onBack: () -> Unit,
     openBalance: (() -> Unit)? = null,
+    calendarOffers: BotCalendarOffers? = null,
 ) {
     val holder = if (session.holder.isEmpty()) stringResource(R.string.bot_sessions_another_device) else pageName(session.holder)
     val state = rememberKitWindowState()
-    // what the thread names is on the other side, and opens nothing here
+    // what the thread names is on the other side, and opens nothing here. An event is the person's on every device
     val links = rememberJobLinks(
-        remember(session.holder) { object : BotThreadLinks { override val device = session.holder } },
+        remember(session.holder, calendarOffers) {
+            object : BotThreadLinks {
+                override val device = session.holder
+                override val offers = calendarOffers
+            }
+        },
         ui?.acts ?: BotRunActs(),
         if (ui?.can?.stopJob == true) actions::stopJob else null,
     )

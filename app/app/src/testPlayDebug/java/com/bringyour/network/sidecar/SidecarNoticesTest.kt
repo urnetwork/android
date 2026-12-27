@@ -140,6 +140,16 @@ class SidecarNoticesTest {
         for (notice in listOf(held, alarm)) assertEquals(0, notice.actions.orEmpty().size)
     }
 
+    // it is on the lock screen too, so neither the name nor who claims it is in it
+    @Test
+    fun newsAboutTheNetworksNameSaysOnlyThatThereIsSome() {
+        val news = shown(SidecarNotice("name-1", Sdk.SidecarWakeNoticeNetworkName, "network_name"))
+        assertEquals(app.getString(R.string.name_notify), text(news))
+        assertEquals("network_name", link(news))
+        assertEquals("sidecar_security", news.channelId)
+        assertEquals(0, news.actions.orEmpty().size)
+    }
+
     @Test
     fun aQuietNoticeMakesNoSound() {
         val loud = shown(approval)

@@ -38,6 +38,19 @@ class GoAppProcessWiringTest {
         assertEquals(listOf("MainApplication.kt", "SdkSidecarHost.kt"), users.map { it.name }.sorted().toList())
     }
 
+    // the sdk is told once whether this app brought the compiler: only one without it asks for the download
+    @Test
+    fun anAppWithoutTheCompilerSaysSoAsItStarts() {
+        val start = source("sidecar/SdkSidecarHost").lines().filter { it.contains("GoAppEngineHost") && !it.startsWith("import") }.map { it.trim() }
+        assertEquals(
+            listOf(
+                "val goAppEngines = SdkGoAppEngineHost(context) { it.goToolchainPackPath() }",
+                "if (goAppEngines.hasGoToolchain()) it.setGoAppEngineHost(goAppEngines) else it.setGoAppEngineHostWithDownload(goAppEngines)",
+            ),
+            start,
+        )
+    }
+
     // two pipes in memory and the web view's messages are all that joins a Go app to its app
     @Test
     fun noSocketJoinsItToTheApp() {

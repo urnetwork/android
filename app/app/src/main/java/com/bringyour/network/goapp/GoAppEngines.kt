@@ -28,15 +28,16 @@ class GoAppEngines(context: Context) {
     private val pipes = AppProcessPipes(context, GoAppEngineService::class.java, "goapp")
 
     /**
-     * Opens an engine that loads [page], the sdk's. Only one that is opened to build gets the [toolchain]'s files.
+     * Opens an engine that loads [page], the sdk's. Only one that is opened to build gets the [toolchain]'s files: the
+     * app's own, or with a [pack] those of that download.
      */
-    fun open(page: ByteArray, toolchain: Boolean, listener: Listener): Engine {
-        val engine = OpenEngine(toolchain, listener)
+    fun open(page: ByteArray, toolchain: Boolean, pack: String, listener: Listener): Engine {
+        val engine = OpenEngine(toolchain, pack, listener)
         engine.pipe.send(GoAppFrame.PAGE, page)
         return engine
     }
 
-    private inner class OpenEngine(toolchain: Boolean, private val listener: Listener) : Engine {
+    private inner class OpenEngine(toolchain: Boolean, pack: String, private val listener: Listener) : Engine {
         @Volatile
         private var closing = false
 
@@ -44,7 +45,10 @@ class GoAppEngines(context: Context) {
         private var reason = GoAppEngineEnd.LOST
 
         val pipe = pipes.open(
-            Bundle().apply { putBoolean(GoAppEngineService.TOOLCHAIN, toolchain) },
+            Bundle().apply {
+                putBoolean(GoAppEngineService.TOOLCHAIN, toolchain)
+                putString(GoAppEngineService.PACK, pack)
+            },
             received = { kind, bytes ->
                 if (kind == GoAppFrame.MESSAGE && !closing) {
                     listener.received(bytes)

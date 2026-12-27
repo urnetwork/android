@@ -98,6 +98,8 @@ internal interface BotThreadLinks {
     fun model() = Unit
     // the calendars' page, null where this device can't open it
     val calendars: (() -> Unit)? get() = null
+    // the cards of events that an agent proposed, null where none can be opened
+    val offers: BotCalendarOffers? get() = null
     // the other device that a joined session runs on, "" for one that runs here
     val device: String get() = ""
     // the files that an answer names, null where no file can be read here
@@ -269,7 +271,7 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
             }
         }
         BotJobStopRow(tool, links)
-        tool.notAdded?.let { NotAdded(it, links.calendars) }
+        tool.notAdded?.let { NotAdded(it, links) }
         // a search shows what it found only with who saw it: its provider and tier, or from an older core the words the person accepted
         if (tool.search != null && (tool.search.providerName.isNotEmpty() || disclosure != null)) SearchResults(tool.search, disclosure, links)
         if (open && tool.canReadOutput && 0 < tool.omittedLineCount) {
@@ -285,23 +287,28 @@ private fun MailRead(mail: BotThreadMail) {
     kitFacts(pageName(mail.sender), pageName(mail.subject))?.let { Text(it, style = KitType.command, color = TextPrimary) }
 }
 
-/** What a call to add events came to where no linked calendar took them. Whether the person added them since isn't known, so nothing says so. */
+/** What a call to add events came to where no linked calendar took them: each event with Add and No, or their names where there are no cards. */
 @Composable
-private fun NotAdded(events: BotThreadNotAdded, onCalendars: (() -> Unit)?) {
-    val titles = events.titles.take(PROPOSED_EVENTS)
+private fun NotAdded(events: BotThreadNotAdded, links: BotThreadLinks) {
+    val offers = links.offers
     Column(
         Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
         verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
     ) {
         Text(stringResource(R.string.calendar_not_added), style = KitType.detail, color = TextPrimary)
-        if (titles.isNotEmpty()) {
-            Text(stringResource(R.string.calendar_not_added_proposed), style = KitType.caption, color = TextMuted)
-            titles.forEach { Text(it, style = KitType.detail.merge(writtenText), color = TextPrimary) }
-            val more = (events.count - titles.size).toInt()
-            if (0 < more) Text(pluralStringResource(R.plurals.bridge_holds_more, more, more), style = KitType.detail, color = TextMuted)
-        }
+        if (events.offer.isNotEmpty() || events.titles.isNotEmpty()) Text(stringResource(R.string.calendar_not_added_proposed), style = KitType.caption, color = TextMuted)
+        if (events.offer.isEmpty() || offers == null) ProposedTitles(events) else CalendarOffer(offers, events.offer) { ProposedTitles(events) }
     }
+    val onCalendars = links.calendars
     if (onCalendars != null) KitRow(title = stringResource(R.string.calendar_links_title), end = KitEnd.Go(), onClick = onCalendars)
+}
+
+@Composable
+private fun ProposedTitles(events: BotThreadNotAdded) {
+    val titles = events.titles.take(PROPOSED_EVENTS)
+    titles.forEach { Text(it, style = KitType.detail.merge(writtenText), color = TextPrimary) }
+    val more = (events.count - titles.size).toInt()
+    if (titles.isNotEmpty() && 0 < more) Text(pluralStringResource(R.plurals.bridge_holds_more, more, more), style = KitType.detail, color = TextMuted)
 }
 
 @Composable
@@ -706,7 +713,7 @@ private fun goneWords(gone: String): String = stringResource(
 
 // the whole row is the button, and says which way it goes
 @Composable
-private fun Modifier.expands(can: Boolean, open: Boolean, toggle: () -> Unit): Modifier {
+internal fun Modifier.expands(can: Boolean, open: Boolean, toggle: () -> Unit): Modifier {
     if (!can) return this
     val label = stringResource(if (open) R.string.bot_run_show_less else R.string.bot_run_show_more)
     return clickable(role = Role.Button, onClickLabel = label, onClick = toggle).heightIn(min = KitSpace.target)

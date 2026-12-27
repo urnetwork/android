@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.goapps
 
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -15,6 +16,8 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -29,6 +32,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
+import androidx.compose.ui.unit.width
+import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.screenshots.BotGoAppsSample
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.sidecar.SidecarHostState
@@ -59,6 +65,10 @@ class GoAppPagesTest : ScreenshotTest() {
         override fun answer(question: GoAppQuestion, accessId: String) { asked += "answer ${question.digest} $accessId" }
         override fun publish(question: GoAppQuestion) { asked += "publish ${question.digest} ${question.audienceId}" }
         override fun run() { asked += "run" }
+        override fun runOn(deviceId: String, digest: String) { asked += "run on $deviceId $digest" }
+        override fun openPlaces(open: Boolean) { asked += "places $open" }
+        override fun allowTools(byteCount: Long) { asked += "allow $byteCount" }
+        override fun dismissTools() { asked += "no tools" }
         override fun stop(deviceId: String) { asked += "stop $deviceId" }
         override fun withdraw(key: String) { asked += "withdraw $key" }
     }
@@ -97,6 +107,8 @@ class GoAppPagesTest : ScreenshotTest() {
     private fun inDialog(text: String) = compose.onNode(hasText(text) and hasClickAction() and hasAnyAncestor(isDialog()))
 
     private fun tap(text: String) = compose.onNodeWithText(text).performClick()
+
+    private fun size(count: Long) = Formatter.formatShortFileSize(ApplicationProvider.getApplicationContext(), count)
 
     private val noPrograms = ProgramsUi(
         read = PageRead(KitShown(KitBody.Empty)), count = 0, large = false, groups = emptyList(), canSearch = false, search = "", activityId = "",
@@ -228,12 +240,53 @@ class GoAppPagesTest : ScreenshotTest() {
         assertEquals(listOf("run"), asked)
     }
 
-    // the app that F-Droid builds has no compiler, and says where there is one
+    // F-Droid asks for both: that its reader is told, and that a no is as easy as a yes
     @Test
-    fun anAppFromFDroidSaysWhichOneCanBuild() {
-        val build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildTools)
-        sheet { Text(goAppCannotBuild(build, flavor = "github").orEmpty()) }
-        compose.onNodeWithText("This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.").assertIsDisplayed()
+    fun theCompilersDownloadIsAskedForWithTwoButtonsThatWeighTheSame() {
+        sheet { ToolsQuestion(sample.asksTools.build, actions) }
+        val size = size(BotGoAppsSample.TOOLS_BYTES)
+        compose.onNodeWithText("Download the build tools?").assertIsDisplayed()
+        compose.onNodeWithText("This gets the Go compiler from URnetwork: $size. F-Droid doesn’t check this download.").assertIsDisplayed()
+        val no = compose.onNodeWithText("Not now").assertIsEnabled().assertIsNotFocused().getUnclippedBoundsInRoot()
+        val yes = compose.onNodeWithText("Download").assertIsEnabled().assertIsNotFocused().getUnclippedBoundsInRoot()
+        assertEquals(no.width, yes.width)
+        assertEquals(no.height, yes.height)
+        tap("Not now")
+        tap("Download")
+        // the yes is to the size that was read
+        assertEquals(listOf("no tools", "allow ${BotGoAppsSample.TOOLS_BYTES}"), asked)
+    }
+
+    @Test
+    fun anAppFromTheStoreNamesNoStore() {
+        sheet { ToolsQuestion(sample.asksTools.build.copy(toolsOutsideStore = false), actions) }
+        compose.onNodeWithText("The first build here downloads the build tools once: ${size(BotGoAppsSample.TOOLS_BYTES)}.").assertIsDisplayed()
+        compose.onAllNodesWithText("F-Droid", substring = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun theDownloadSaysHowFarItIs() {
+        build(sample.gettingTools)
+        compose.onNodeWithText("Downloading the build tools", substring = true).assertExists()
+        compose.onNodeWithText("${size(12_000_000)} of ${size(BotGoAppsSample.TOOLS_BYTES)}", substring = true).assertExists()
+    }
+
+    @Test
+    fun whyTheDownloadCameToNothingStandsWhereItsBuildEnded() {
+        var ui by mutableStateOf(sample.asksTools.copy(build = GoAppBuild(toolsErrorId = Sdk.SidecarGoAppToolsErrorOffline, toolsByteCount = 12_000_000, errorText = "get: EOF")))
+        show { GoAppBuildFrame(ui, SidecarHostState.Online, actions, links, onBack = {}) }
+        val sentences = listOf(
+            Sdk.SidecarGoAppToolsErrorOffline to "The Go compiler couldn’t be downloaded. Check the connection and build again: the download goes on where it stopped.",
+            Sdk.SidecarGoAppToolsErrorNoSpace to "The Go compiler needs ${size(12_000_000)} of free space on this device.",
+            Sdk.SidecarGoAppToolsErrorWrong to "What was downloaded isn’t the Go compiler that this app expects, so it was deleted. Build again to download it once more.",
+        )
+        for ((id, sentence) in sentences) {
+            ui = ui.copy(build = ui.build.copy(toolsErrorId = id))
+            scrollTo(sentence)
+            compose.onNodeWithText(sentence).assertIsDisplayed()
+        }
+        // the core's own words are not for a download
+        compose.onAllNodesWithText("get: EOF", substring = true).assertCountEquals(0)
     }
 
     // what it may do is a sentence of its own on the card, and has no full stop in the middle of a line
@@ -321,10 +374,48 @@ class GoAppPagesTest : ScreenshotTest() {
         assertEquals(listOf("withdraw p1"), asked)
     }
 
+    // where it doesn't run on this phone it can only start there, and doesn't "keep" running
     @Test
-    fun whatNoCoreHasYetSaysSo() {
-        page(GoAppUi(PageRead(KitShown(KitBody.Unavailable), errorId = Sdk.SidecarViewNotBuilt)))
-        compose.onNodeWithText("This isn’t available yet.").assertIsDisplayed()
+    fun theRowSaysWhetherItAlsoRunsHere() {
+        var ui by mutableStateOf(sample.running)
+        show { GoAppFrame(ui, sample.log, SidecarHostState.Online, actions, links, onBack = {}) }
+        scrollTo("Keep running on")
+        compose.onAllNodesWithText("Run on another device").assertCountEquals(0)
+        ui = sample.notHere
+        scrollTo("Run on another device")
+        compose.onAllNodesWithText("Keep running on").assertCountEquals(0)
+        tap("Run on another device")
+        assertEquals(listOf("places true"), asked)
+    }
+
+    // one yes for the device and for what the file may do there, so both stand over it
+    @Test
+    fun aFileThatHasNeverRunSaysWhatItMayDoOverTheYesToRunItElsewhere() {
+        var read by mutableStateOf(false)
+        sheet {
+            PlacesWords(sample.notHere, sample.placesElsewhere, actions, links)
+            PlacesFoot(sample.notHere, sample.placesElsewhere, read, actions)
+        }
+        compose.onNodeWithText("dana-laptop").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Publishes web addresses", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Run on nas").assertIsNotEnabled()
+        read = true
+        compose.onNodeWithText("Run on nas").performScrollTo().performClick()
+        assertEquals(listOf("run on nas l1"), asked)
+    }
+
+    @Test
+    fun theLogOfADeviceThatIsOffSaysOfWhenItIs() {
+        show { GoAppLogFrame(sample.oldLog, "nas", SidecarHostState.Online, object : GoAppLogActions {}, onBack = {}) }
+        compose.onNodeWithText("nas is off. This is its log as of", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("notes-api listening").assertIsDisplayed()
+    }
+
+    @Test
+    fun aDeviceThatIsOffAndLeftNoLogSaysSo() {
+        val none = GoAppLogUi(read = PageRead(KitShown(KitBody.Unavailable)), rows = KitWindow(emptyList(), KitNewest.Last))
+        show { GoAppLogFrame(none, "nas", SidecarHostState.Online, object : GoAppLogActions {}, onBack = {}) }
+        compose.onNodeWithText("nas is off, and none of this log was kept.").assertIsDisplayed()
     }
 
     @Test

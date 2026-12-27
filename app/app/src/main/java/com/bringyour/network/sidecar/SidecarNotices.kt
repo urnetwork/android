@@ -75,7 +75,8 @@ internal class SidecarNotices(private val context: Context) : SidecarNoticeShade
         val channel: Channel,
         // null for an end that this build has no words for
         @StringRes val text: Int?,
-        @PluralsRes val manyText: Int,
+        // null for one that never stands for many
+        @PluralsRes val manyText: Int?,
         val category: String = NotificationCompat.CATEGORY_STATUS,
     )
 
@@ -89,6 +90,8 @@ internal class SidecarNotices(private val context: Context) : SidecarNoticeShade
         // asked and answered as approvals are, so it goes by their channel
         Sdk.SidecarWakeNoticeAnswer -> Kind(approvals, R.string.sidecar_notice_answer, R.plurals.sidecar_notice_approval_many)
         Sdk.SidecarWakeNoticeSecurity -> Kind(security, R.string.sidecar_notice_security, R.plurals.sidecar_notice_security_many)
+        // it opens the page Name, which says what the news is
+        Sdk.SidecarWakeNoticeNetworkName -> Kind(security, R.string.name_notify, manyText = null)
         Sdk.SidecarWakeNoticeFinish -> Kind(finishes, finishText(notice.reasonId), R.plurals.sidecar_notice_finish_many)
         Sdk.SidecarWakeNoticeMail -> Kind(mail, R.string.sidecar_notice_mail, R.plurals.sidecar_notice_mail_many, NotificationCompat.CATEGORY_EMAIL)
         else -> null
@@ -132,7 +135,7 @@ internal class SidecarNotices(private val context: Context) : SidecarNoticeShade
     override fun show(notice: SidecarNotice, ownerId: String): Boolean {
         val kind = kindOf(notice) ?: return false
         val words = when {
-            1 < notice.count -> context.resources.getQuantityString(kind.manyText, notice.count, notice.count)
+            1 < notice.count && kind.manyText != null -> context.resources.getQuantityString(kind.manyText, notice.count, notice.count)
             else -> context.getString(kind.text ?: return false)
         }
         createChannels()

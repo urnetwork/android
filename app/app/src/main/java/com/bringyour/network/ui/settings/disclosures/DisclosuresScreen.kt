@@ -2,10 +2,13 @@ package com.bringyour.network.ui.settings.disclosures
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
@@ -50,10 +53,23 @@ internal interface DisclosuresActions {
  * and, for who may give them, the network's.
  */
 @Composable
-internal fun DisclosuresScreen(viewModel: DisclosuresViewModel, onBack: () -> Unit) {
+internal fun DisclosuresScreen(
+    viewModel: DisclosuresViewModel,
+    onBack: () -> Unit,
+    // the one that another page leads to, by its id, and goes back from
+    opens: String = "",
+) {
     val page = viewModel.disclosures
+    var opened by rememberSaveable(opens) { mutableStateOf(false) }
+    val controller = page.controller
+    LaunchedEffect(controller) {
+        if (controller == null || opens.isEmpty() || opened) return@LaunchedEffect
+        opened = true
+        controller.openDisclosure(opens)
+    }
     val host by viewModel.hostState.collectAsState()
-    val actions = remember(viewModel) {
+    val leave by rememberUpdatedState(onBack)
+    val actions = remember(viewModel, opens) {
         object : DisclosuresActions {
             override fun refresh() {
                 page.controller?.refresh()
@@ -72,7 +88,7 @@ internal fun DisclosuresScreen(viewModel: DisclosuresViewModel, onBack: () -> Un
             }
 
             override fun closeDetail() {
-                page.controller?.closeDetail()
+                if (opens.isEmpty()) page.controller?.closeDetail() else leave()
             }
 
             override fun acknowledge(detail: DisclosureDetail) {

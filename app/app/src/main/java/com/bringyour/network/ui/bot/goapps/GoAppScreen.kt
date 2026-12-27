@@ -50,6 +50,10 @@ internal interface GoAppActions {
     fun refresh() = Unit
     fun build() = Unit
     fun addModules() = Unit
+
+    // the answer to the compiler's download names the size that was shown
+    fun allowTools(byteCount: Long) = Unit
+    fun dismissTools() = Unit
     fun cancelBuild() = Unit
     fun run() = Unit
     fun keepPermission(key: String, kept: Boolean) = Unit
@@ -105,6 +109,7 @@ internal fun GoAppFrame(
     val text = goAppText()
     val problem = ui?.let { goAppProblem(it) }
     val cannotBuild = ui?.let { goAppCannotBuild(it.build) }
+    val logAsOf = goAppLogAsOf(log, ui?.logDeviceName.orEmpty())
     var withdrawing by remember { mutableStateOf<GoAppPermission?>(null) }
     var budgeting by rememberSaveable { mutableStateOf(false) }
     // the question, by its key, whose sheet is open
@@ -129,7 +134,7 @@ internal fun GoAppFrame(
                 if (cannotBuild != null) note(cannotBuild, key = "cannot-build")
                 addresses(ui, links)
                 if (ui.file?.hasHole == true) block("hole") { GoAppHoleCard(ui, actions) }
-                log(ui, log, text, links)
+                log(ui, log, logAsOf, text, links)
                 may(ui, text, onWithdraw = { withdrawing = it }, onBudget = { budgeting = true })
                 source(ui, links)
                 did(ui, text)
@@ -257,7 +262,7 @@ private fun KitColumnScope.now(ui: GoAppUi, actions: GoAppActions) {
         if (ui.runs.isEmpty()) KitRow(title = goAppState(ui.stateId), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         ui.runs.forEach { run -> GoAppRunRow(run, several, ui.canStop, actions) }
         if (ui.build.phaseId.isNotEmpty()) GoAppBuildLine(ui.build)
-        if (ui.canRunOn) KitRow(title = stringResource(R.string.go_app_run_on), end = KitEnd.Go(), onClick = { actions.openPlaces(true) })
+        if (ui.canRunOn) KitRow(title = goAppRunsOn(ui.runsHere), end = KitEnd.Go(), onClick = { actions.openPlaces(true) })
     }
     ui.runs.filter { it.slow }.forEach { run ->
         block("slow:" + run.deviceId) {
@@ -329,12 +334,13 @@ private fun KitColumnScope.addresses(ui: GoAppUi, links: GoAppLinks) {
 }
 
 // its last lines, and all of them on a page of their own
-private fun KitColumnScope.log(ui: GoAppUi, log: GoAppLogUi?, text: GoAppText, links: GoAppLinks) {
+private fun KitColumnScope.log(ui: GoAppUi, log: GoAppLogUi?, asOf: String?, text: GoAppText, links: GoAppLinks) {
     val lines = log?.rows?.rows.orEmpty().takeLast(log?.tailCount ?: 0)
     title(text.log, key = "log", action = if (log?.hasMore == true) KitAction(text.all, onClick = links::log) else null)
     if (lines.isEmpty()) {
         block("log-none") { GoAppLogNone(log, ui.logDeviceName) }
     } else {
+        if (asOf != null) note(asOf, key = "log-as-of")
         group("log-lines") { GoAppLogTail(lines) }
     }
 }
@@ -378,7 +384,7 @@ private fun KitColumnScope.source(ui: GoAppUi, links: GoAppLinks) {
                 // it says what it does now, above
                 ui.build.phaseId.isNotEmpty() -> null
                 ui.faults.count != 0L -> stringResource(R.string.bot_sessions_group_count, stringResource(R.string.go_app_errors), ui.faults.count.toInt())
-                ui.build.missingModules.isNotEmpty() || ui.build.errorText.isNotEmpty() -> stringResource(R.string.go_app_build_failed)
+                ui.build.missingModules.isNotEmpty() || ui.build.toolsErrorId.isNotEmpty() || ui.build.errorText.isNotEmpty() -> stringResource(R.string.go_app_build_failed)
                 ui.file?.sourceMoved == true -> stringResource(R.string.go_app_source_moved)
                 else -> null
             },
