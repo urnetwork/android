@@ -64,7 +64,7 @@ internal fun cloudSize(sizeId: String): String =
     sizeId.removePrefix("cpu-").toIntOrNull()?.takeIf { sizeId.startsWith("cpu-") }?.let { stringResource(R.string.cloud_size_cpus, it) } ?: sizeId
 
 @Composable
-internal fun cloudDisk(diskGib: Long): String = storageSize(diskGib * GB)
+internal fun cloudDisk(diskGib: Long): String = storageSize(diskGib * 1_000_000_000)
 
 @Composable
 internal fun cloudMoney(micros: Long): String =
