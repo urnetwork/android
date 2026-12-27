@@ -25,8 +25,6 @@ import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
-import com.bringyour.network.ui.kit.KitFact
-import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitMessage
@@ -39,7 +37,6 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindowList
-import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
@@ -271,7 +268,7 @@ private fun TeamGroupPersonLine(person: TeamGroupRolePerson, end: KitEnd = KitEn
 
 @Composable
 private fun teamGroupPeople(group: TeamProviderGroup): String =
-    pluralStringResource(R.plurals.burner_group_people, group.personCount.toInt(), group.personCount.toInt())
+    pluralStringResource(R.plurals.team_groups_people, group.personCount.toInt(), group.personCount.toInt())
 
 /** One group: how many people it has, and the role that follows it. A choice is asked about before it is made. */
 @Composable
@@ -343,7 +340,8 @@ internal fun TeamGroupRolesChangeSheet(change: TeamGroupRolesChangeUi, actions: 
 internal fun teamGroupRolesTitle(change: TeamGroupRolesChangeUi): String? = when (change.actId) {
     Sdk.SidecarTeamGroupFollow ->
         stringResource(R.string.team_groups_follow_title, change.role?.let { teamChoiceName(it) }.orEmpty(), pageName(change.group))
-    Sdk.SidecarTeamGroupUnfollow -> stringResource(R.string.team_groups_unfollow_title)
+    Sdk.SidecarTeamGroupUnfollow ->
+        stringResource(R.string.team_groups_unfollow_title, change.role?.let { teamChoiceName(it) }.orEmpty(), pageName(change.group))
     Sdk.SidecarTeamGroupGive -> stringResource(R.string.team_groups_give_title)
     Sdk.SidecarTeamGroupTake -> stringResource(R.string.team_groups_take_title)
     else -> null
@@ -401,23 +399,13 @@ internal fun TeamGroupRolesChangeContent(change: TeamGroupRolesChangeUi) {
                     KitNote(pluralStringResource(R.plurals.team_groups_follow_beside, change.besideCount.toInt(), change.besideCount.toInt()))
                 }
             }
-            Sdk.SidecarTeamGroupUnfollow -> {
-                KitGroup {
-                    KitFacts(
-                        listOf(
-                            KitFact(stringResource(R.string.team_change_role), change.role?.let { teamChoiceName(it) }.orEmpty()),
-                            KitFact(stringResource(R.string.approval_field_group), pageName(change.group)),
-                        ),
-                    )
-                }
-                KitNote(stringResource(R.string.team_groups_unfollow_effect))
-            }
+            Sdk.SidecarTeamGroupUnfollow -> KitNote(stringResource(R.string.team_groups_unfollow_effect))
             else -> {
                 KitGroup { change.people.forEach { TeamGroupPersonLine(it) } }
                 if (change.actId == Sdk.SidecarTeamGroupTake) KitNote(stringResource(R.string.team_groups_take_effect))
             }
         }
-        if (1 < change.neededCount) KitNote(stringResource(R.string.team_groups_signatures, kitCount(change.neededCount)))
+        if (1 < change.neededCount) KitNote(stringResource(R.string.team_groups_signatures, change.neededCount.toInt()))
     }
 }
 

@@ -135,7 +135,7 @@ class TeamGroupRolesFixtureTest {
         text(R.string.team_groups_waiting).assertDoesNotExist()
         text(R.string.team_groups_leaving).assertDoesNotExist()
         compose.onNode(hasText("Engineering") and hasText(words(R.string.team_people_role_admin), substring = true)).assertExists()
-        text(counted(R.plurals.burner_group_people, 12)).assertExists()
+        text(counted(R.plurals.team_groups_people, 12)).assertExists()
         compose.onNode(hasText("Sales") and hasText(words(R.string.team_groups_no_role), substring = true)).performClick()
         assertEquals(listOf("open g2"), asked)
         compose.runOnIdle { ui = some.copy(signInsOnly = true, groups = KitWindow(listOf(engineering.copy(gone = true)), KitNewest.First)) }
@@ -233,12 +233,12 @@ class TeamGroupRolesFixtureTest {
         text(words(R.string.team_groups_follow_title, words(R.string.team_people_role_admin), "Engineering")).assertExists()
         text(R.string.team_groups_follow_effect).assertExists()
         text(R.string.team_groups_follow_manages).assertDoesNotExist()
-        text(words(R.string.team_groups_signatures, "2")).assertDoesNotExist()
+        text(words(R.string.team_groups_signatures, 2)).assertDoesNotExist()
         show(follow.copy(manages = true, lackCount = 4, besideCount = 1, neededCount = 2))
         text(R.string.team_groups_follow_manages).assertExists()
         text(counted(R.plurals.team_groups_follow_lack, 4)).assertExists()
         text(counted(R.plurals.team_groups_follow_beside, 1)).assertExists()
-        text(words(R.string.team_groups_signatures, "2")).assertExists()
+        text(words(R.string.team_groups_signatures, 2)).assertExists()
         button(R.string.cancel).performClick()
         assertEquals(listOf("close 7"), asked)
         button(R.string.save).assertIsEnabled().performClick()
@@ -248,10 +248,8 @@ class TeamGroupRolesFixtureTest {
     @Test
     fun unfollowingSaysWhichRoleAndWhichGroup() {
         ask(follow.copy(actId = Sdk.SidecarTeamGroupUnfollow))
-        text(R.string.team_groups_unfollow_title).assertExists()
+        text(words(R.string.team_groups_unfollow_title, words(R.string.team_people_role_admin), "Engineering")).assertExists()
         text(R.string.team_groups_unfollow_effect).assertExists()
-        text("Engineering").assertExists()
-        text(R.string.team_people_role_admin).assertExists()
         assertEquals(emptyList<String>(), asked)
     }
 
