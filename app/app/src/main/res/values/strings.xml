@@ -923,7 +923,7 @@
     <string name="asset_statements" translatable="false">[{ \"include\": \"https://ur.io/.well-known/assetlinks.json\" }]</string>
     <string name="assistants_address">Address</string>
     <string name="assistants_awake">Assistants reach a computer only while it’s awake and online.</string>
-    <string name="assistants_cloud_asked">Waiting for your approval. You find the request under Approvals.</string>
+    <string name="assistants_cloud_asked">Waiting for approval. You find the request under Approvals. In a Team, an admin may have to approve it too.</string>
     <string name="assistants_cloud_cathedral">On Cathedral, URnetwork’s account key and Cathedral’s staff can run commands on this computer, so they could read what an assistant reads there.</string>
     <string name="assistants_cloud_turn_on_ask">Let assistants use %1$s?</string>
     <string name="assistants_cloud_turn_on_body">Assistants such as Claude or ChatGPT can then ask to read your files, mail, sessions or devices through this cloud computer, as far as it can read them itself. You approve each one by itself, and choose what it reads and until when. What it reads goes to the company that runs it. To turn this on, you approve one more request under Approvals.</string>
@@ -8429,6 +8429,20 @@
     <string name="templates_removes_rule">Removes the rule</string>
     <string name="templates_removes_skill">Removes the skill</string>
     <string name="templates_repo_draft">Draft: what this repository needs</string>
+    <string name="templates_repository_access">Change who can write</string>
+    <string name="templates_repository_browser">A repository on a git host needs the app or ur. Here you can pick one in your storage.</string>
+    <string name="templates_repository_connect">None of your connections reads this repository. Connect its git host, then try again.</string>
+    <string name="templates_repository_connections">Open Connections</string>
+    <string name="templates_repository_empty">This repository has no files on its main branch. Add some first.</string>
+    <string name="templates_repository_enclave">%1$s can’t write to this repository. Give it access as a writer first.</string>
+    <string name="templates_repository_host">A template opens draft pull requests, and this repository’s host can’t take one from here.</string>
+    <string name="templates_repository_large">This repository is larger than a template can read.</string>
+    <string name="templates_repository_models">%1$s lets only some models read what it answers, so a template can’t work on its repositories.</string>
+    <string name="templates_repository_name">Pick a repository of yours, or type the owner and name of one on your git host, as in acme/api.</string>
+    <string name="templates_repository_read">%1$s can’t read this repository’s files.</string>
+    <string name="templates_repository_renamed">Its host calls this repository %1$s now.</string>
+    <string name="templates_repository_two_connections">%1$s and %2$s both read this repository. Turn one of them off for service calls first.</string>
+    <string name="templates_repository_write">%1$s can’t write to this repository. Allow it to write first.</string>
     <string name="templates_resume">Resume</string>
     <string name="templates_runner_reviewer">Reviewer %1$s</string>
     <string name="templates_runs">Runs measured</string>
