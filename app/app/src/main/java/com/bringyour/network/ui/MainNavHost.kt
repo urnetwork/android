@@ -357,6 +357,8 @@ import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.account.storage.MOVE_HOME
+import com.bringyour.network.ui.account.storage.MOVE_TO_DEVICE
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -2336,7 +2338,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                        BalanceScreen(
+                            onBack = { navController.popBackStack() },
+                            openStorage = { navController.navigate(Route.Storage) },
+                            storageLinks = navController.storageLinks(),
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -3127,7 +3133,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     if (sidecarShell) {
-                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                        BalanceScreen(
+                            onBack = { navController.popBackStack() },
+                            openStorage = { navController.navigate(Route.Storage) },
+                            storageLinks = navController.storageLinks(),
+                        )
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {
@@ -3263,6 +3273,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     val wantsRepository by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY, false) }.collectAsState()
+                    val wantsExport by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_EXPORT, false) }.collectAsState()
                     if (sidecarShell) {
                         StorageScreen(
                             viewModel = hiltViewModel(),
@@ -3271,6 +3282,9 @@ fun MainNavContent(
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
+                                moveHome = { navController.navigate(Route.StorageMove(MOVE_HOME)) },
+                                moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
+                                planEnd = navController.storageLinks(),
                                 takeBack = { navController.navigate(Route.TakeBack(it)) { launchSingleTop = true } },
                                 oldVersions = { navController.navigate(Route.OldVersions) },
                                 unsent = { navController.navigate(Route.UnsentChanges) },
@@ -3282,6 +3296,8 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             wantsRepository = wantsRepository,
                             onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },
+                            wantsExport = wantsExport,
+                            onExportOpened = { entry.savedStateHandle[WANTED_EXPORT] = false },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -3380,25 +3396,19 @@ fun MainNavContent(
                     if (sidecarShell) {
                         // a tap while this page leaves opens nothing over the next one
                         val shows = { navController.currentBackStackEntry === entry }
-                        val planId = entry.toRoute<Route.StorageMove>().planId
+                        val wanted = entry.toRoute<Route.StorageMove>().wanted
                         StorageMoveScreen(
                             viewModel = hiltViewModel(),
                             onBack = { if (shows()) navController.popBackStack() },
-                            links = StorageMoveLinks(
-                                pay = { plan ->
-                                    when {
-                                        !shows() -> Unit
-                                        // the purchase is under this page, which it led to
-                                        planId == com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam -> navController.popBackStack()
-                                        plan.ifEmpty { planId } == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
-                                        else -> navController.navigate(Route.Team)
-                                    }
-                                },
-                                balance = { if (shows()) navController.navigate(Route.ComputeBalance) },
-                                support = { text -> if (shows()) navController.openSupport(text) },
-                                devices = { if (shows()) navController.navigate(Route.OtherDevices) },
-                            ),
-                            planId = planId,
+                            links = navController.storageLinks(shows) { plan ->
+                                when {
+                                    // the purchase is under this page, which it led to
+                                    wanted == com.bringyour.sdk.Sdk.SidecarStorageMovePlanTeam -> navController.popBackStack()
+                                    plan.ifEmpty { wanted } == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro -> navController.navigate(Route.Upgrade)
+                                    else -> navController.navigate(Route.Team)
+                                }
+                            },
+                            wanted = wanted,
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -3708,6 +3718,9 @@ internal const val WANTED_TEAM_PROJECTS = "wanted_team_projects"
 // that "New repository" was wanted, with the entry of Storage
 private const val WANTED_REPOSITORY = "wanted_repository"
 
+// that the export was wanted, with the same entry
+private const val WANTED_EXPORT = "wanted_export"
+
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
@@ -3773,6 +3786,26 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "upgrade_for_balance", "upgrade_for_email" -> Route.Upgrade
         else -> null
     }
+
+/** The pages that a storage's buttons open, while [shows]. [pay] opens where its plan is paid. */
+private fun NavController.storageLinks(
+    shows: () -> Boolean = { true },
+    pay: (planId: String) -> Unit = { navigate(if (it == com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro) Route.Upgrade else Route.Team) },
+) = StorageMoveLinks(
+    plan = { if (shows()) navigate(Route.Upgrade) },
+    pay = { plan -> if (shows()) pay(plan) },
+    balance = { if (shows()) navigate(Route.ComputeBalance) },
+    home = { if (shows()) navigate(Route.StorageMove(MOVE_HOME)) },
+    takeout = { if (shows()) navigate(Route.Takeout) },
+    export = {
+        if (shows()) {
+            navigate(Route.Storage)
+            currentBackStackEntry?.savedStateHandle?.set(WANTED_EXPORT, true)
+        }
+    },
+    support = { text -> if (shows()) openSupport(text) },
+    devices = { if (shows()) navigate(Route.OtherDevices) },
+)
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {
     when (setting) {

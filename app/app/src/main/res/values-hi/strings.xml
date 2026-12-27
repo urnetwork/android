@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">यह नहीं हो सका। दोबारा कोशिश करें।</string>
     <string name="calendar_add_error_gone">यह कैलेंडर अब वहाँ नहीं है।</string>
     <string name="calendar_add_error_not_allowed">यह डिवाइस आपके कैलेंडर नहीं बदल सकता। अपना कोई दूसरा डिवाइस इस्तेमाल करें।</string>
-    <string name="calendar_add_error_private_name">यह पता आपके अपने नेटवर्क में है। फ़िलहाल यह Windows या Linux के डेस्कटॉप ऐप में और ur में काम करता है।</string>
     <string name="calendar_add_error_rejected">सर्वर ने यूज़रनेम या पासवर्ड स्वीकार नहीं किया।</string>
     <string name="calendar_add_error_rejected_address">सर्वर ने यह पता स्वीकार नहीं किया।</string>
     <string name="calendar_add_error_too_large">यह कैलेंडर पढ़ने के लिए बहुत बड़ा है।</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">साइन इन पूरा होने से पहले %1$s का पेज बंद हो गया।</string>
     <string name="plans_error_denied">%1$s पर साइन इन अस्वीकार किया गया।</string>
     <string name="plans_error_expired">साइन इन का समय खत्म हो गया। फिर से कनेक्ट करें।</string>
-    <string name="plans_error_not_ended">%1$s के पास यह लॉगिन अब भी है। फिर से डिस्कनेक्ट करें।</string>
     <string name="plans_failed">आपके प्लान पढ़े नहीं जा सके।</string>
     <string name="plans_gateway_recorded">URnetwork इन कॉल की पूरी, एन्क्रिप्ट की हुई कॉपी आपकी अपनी तिजोरी में रखता है।</string>
     <string name="plans_gateway_row">%2$s पर %1$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">मंज़ूरी की प्रतीक्षा</string>
     <string name="programs_place_device">दूसरा डिवाइस</string>
     <string name="programs_place_enclave">एन्क्लेव</string>
+    <string name="programs_place_this_device">यह डिवाइस</string>
     <string name="programs_plan">योजना</string>
     <string name="programs_plan_elsewhere">इसे कोई दूसरा डिवाइस चला रहा है और आइटम के नाम उसी के पास हैं।</string>
     <string name="programs_plan_next">अगला</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Team की सेटिंग, मेल, सत्र और फ़ाइलें URnetwork के पास रखी जाती हैं। आपके मेल, सत्र और फ़ाइलें इस तरह एन्क्रिप्ट की जाती हैं कि उन्हें केवल आपके डिवाइस पढ़ सकें। अभी वे इस डिवाइस पर हैं (%1$s)।</string>
     <string name="storage_move_offer_here_pro">Pro में URnetwork के पास %1$s शामिल है। आपके मेल, सत्र और फ़ाइलें इस तरह एन्क्रिप्ट की जाती हैं कि उन्हें केवल आपके डिवाइस पढ़ सकें। अभी वे इस डिवाइस पर हैं (%2$s)।</string>
     <string name="storage_move_offer_included">आपके प्लान में URnetwork के पास %1$s स्टोरेज शामिल है।</string>
+    <string name="storage_move_offer_keep_on">पूरा होने तक इस डिवाइस को चालू और ऑनलाइन रखें।</string>
     <string name="storage_move_offer_keep_open">पूरा होने तक इस डिवाइस पर URnetwork खुला रखें। अगर यह बंद हो जाए, तो दोबारा खोलने पर काम आगे बढ़ेगा।</string>
     <string name="storage_move_offer_let_in">%1$s को पूरी पहुँच मिलती है: वह आपके सभी मेल, सत्र और फ़ाइलें पढ़ सकेगा। इसे वापस लेने के लिए आपको वह डिवाइस हटाना होगा।</string>
     <string name="storage_move_offer_no_charge">जब तक आप “%1$s” नहीं चुनते, URnetwork को कुछ नहीं भेजा जाता, और आपकी सेटिंग पहुँचने से पहले आपको कुछ नहीं चुकाना होता। अगर आप वहीं रुक जाते हैं, तो सेटिंग URnetwork के पास रहेंगी, और आपके मेल, सत्र और फ़ाइलें इस डिवाइस पर रहेंगी।</string>

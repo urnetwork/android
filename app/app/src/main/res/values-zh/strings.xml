@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">操作未成功。请重试。</string>
     <string name="calendar_add_error_gone">此日历已不存在。</string>
     <string name="calendar_add_error_not_allowed">此设备无法更改你的日历。请使用你的其他设备。</string>
-    <string name="calendar_add_error_private_name">此地址位于你自己的网络中。目前它可在 Windows 或 Linux 的桌面应用以及 ur 中使用。</string>
     <string name="calendar_add_error_rejected">服务器未接受用户名或密码。</string>
     <string name="calendar_add_error_rejected_address">服务器未接受此地址。</string>
     <string name="calendar_add_error_too_large">此日历太大，无法读取。</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">登录完成前，%1$s 的页面已关闭。</string>
     <string name="plans_error_denied">%1$s 拒绝了登录。</string>
     <string name="plans_error_expired">登录已过期。请重新连接。</string>
-    <string name="plans_error_not_ended">%1$s 仍保留此登录。请再次断开。</string>
     <string name="plans_failed">无法读取你的套餐。</string>
     <string name="plans_gateway_recorded">URnetwork 会在你自己的保险库中保存这些调用的完整加密副本。</string>
     <string name="plans_gateway_row">%2$s 上的 %1$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">等待批准</string>
     <string name="programs_place_device">其他设备</string>
     <string name="programs_place_enclave">飞地</string>
+    <string name="programs_place_this_device">此设备</string>
     <string name="programs_plan">计划</string>
     <string name="programs_plan_elsewhere">此程序由另一台设备运行，各项的名称保存在该设备上。</string>
     <string name="programs_plan_next">接下来</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Team 的设置、邮件、会话和文件保存在 URnetwork。你的邮件、会话和文件经过加密，只有你的设备能读取。它们现在在此设备上（%1$s）。</string>
     <string name="storage_move_offer_here_pro">Pro 包含 URnetwork 上的 %1$s 存储。你的邮件、会话和文件经过加密，只有你的设备能读取。它们现在在此设备上（%2$s）。</string>
     <string name="storage_move_offer_included">你的套餐包含 URnetwork 上的 %1$s 存储。</string>
+    <string name="storage_move_offer_keep_on">完成之前，请让此设备保持开机并在线。</string>
     <string name="storage_move_offer_keep_open">完成之前，请让 URnetwork 在此设备上保持打开。如果它关闭了，你再次打开时会继续。</string>
     <string name="storage_move_offer_let_in">%1$s 将获得完全访问权限：之后它可以读取你的所有邮件、会话和文件。要收回，你需要移除该设备。</string>
     <string name="storage_move_offer_no_charge">在你选择“%1$s”之前，不会有任何内容发送到 URnetwork；在你的设置到达之前，你也不需要付款。如果你就此停下，设置会留在 URnetwork，邮件、会话和文件会留在此设备上。</string>

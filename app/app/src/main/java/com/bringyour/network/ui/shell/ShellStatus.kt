@@ -66,6 +66,7 @@ import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.account.storage.storageLineText
 
 /**
  * The migration bar (ST1): one line above every tab's content while something
@@ -175,6 +176,7 @@ internal fun shellBarWords(bar: ShellBar): String? {
             R.string.migration_bar_countdown,
             pageName(bar.holderName), inDays(bar.daysLeft),
         )
+        "plan_end" -> bar.lines.mapNotNull { storageLineText(it) }.joinToString("\n").ifEmpty { null }
         "ends" -> stringResource(R.string.migration_bar_ends, inDays(bar.daysLeft))
         "outside" -> stringResource(R.string.migration_bar_outside, size(bar.byteCount))
         "waiting" -> pluralStringResource(

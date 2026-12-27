@@ -41,7 +41,9 @@ import com.bringyour.network.ui.account.storage.RepositoryForm
 import com.bringyour.network.ui.account.storage.RepositoryFormContent
 import com.bringyour.network.ui.account.storage.RepositoryFormFoot
 import com.bringyour.network.ui.account.storage.StorageActions
+import com.bringyour.network.ui.account.storage.StorageButton
 import com.bringyour.network.ui.account.storage.StorageFrame
+import com.bringyour.network.ui.account.storage.StorageLine
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveActions
 import com.bringyour.network.ui.account.storage.StorageMoveFrame
@@ -187,7 +189,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     fun moveClash() = draw("storage-move-clash-compact") {
         Moving(
             move.copy(
-                move = review.copy(stepId = Sdk.SidecarStorageMoveStepClash, openClashCount = 2),
+                move = review.copy(stepId = Sdk.SidecarStorageMoveStepClash, lines = emptyList(), buttons = emptyList()),
                 repos = waiting,
                 clash = MoveClash(1, 1, 2, "notes", byteCount = 4 * GIB, choiceIds = listOf(Sdk.SidecarMigrationKeepBoth, Sdk.SidecarMigrationSkip), keepBothName = "notes-2"),
             ),
@@ -513,15 +515,26 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     private val nas = MovePlace("n", "s2", "nas")
 
     private val review = Move(
-        "m", Sdk.SidecarStorageMoveStepReview, phone, nas, listOf(nas), planVersion = 1, repoCount = 14, byteCount = 6 * GIB,
-        roomByteCount = 90 * GIB, canStart = true,
+        "m", Sdk.SidecarStorageMoveStepReview, phone, nas, listOf(nas), planVersion = 1, byteCount = 6 * GIB, roomByteCount = 90 * GIB,
+        lines = listOf(
+            StorageLine("storage_move_title", Sdk.SidecarStorageLineToneTitle),
+            StorageLine("storage_move_whole_arrival", Sdk.SidecarStorageLineToneCard, names = listOf("notes")),
+            StorageLine("storage_move_kept_until", Sdk.SidecarStorageLineToneQuiet),
+        ),
+        buttons = listOf(StorageButton(Sdk.SidecarStorageActionStart, "storage_move_title", primary = true)),
     )
 
     private val move = StorageMoveUi(
         read = content,
         move = Move(
-            "m", Sdk.SidecarStorageMoveStepMoving, phone, nas, repoCount = 14, byteCount = 6 * GIB, remainingMillis = 240_000,
-            movedRepoCount = 5, movedByteCount = 2 * GIB, nowRepoName = "notes", canPause = true,
+            "m", Sdk.SidecarStorageMoveStepMoving, phone, nas, byteCount = 6 * GIB, remainingMillis = 240_000,
+            lines = listOf(
+                StorageLine("storage_move_now", Sdk.SidecarStorageLineToneTitle, name = "notes"),
+                StorageLine("storage_move_device_progress", Sdk.SidecarStorageLineToneProgress, byteCount = 2 * GIB, totalByteCount = 6 * GIB),
+                StorageLine("storage_move_time_left", Sdk.SidecarStorageLineToneQuiet, millis = 240_000),
+                StorageLine("storage_move_kept_until", Sdk.SidecarStorageLineToneQuiet),
+            ),
+            buttons = listOf(StorageButton(Sdk.SidecarStorageActionPause, "storage_move_pause")),
         ),
         repos = window(
             listOf(

@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">ไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="calendar_add_error_gone">ไม่มีปฏิทินนี้แล้ว</string>
     <string name="calendar_add_error_not_allowed">อุปกรณ์นี้เปลี่ยนปฏิทินของคุณไม่ได้ ใช้อุปกรณ์เครื่องอื่นของคุณ</string>
-    <string name="calendar_add_error_private_name">ที่อยู่นี้อยู่ในเครือข่ายของคุณเอง ขณะนี้ใช้ได้ในแอปเดสก์ท็อปสำหรับ Windows หรือ Linux และใน ur</string>
     <string name="calendar_add_error_rejected">เซิร์ฟเวอร์ไม่ยอมรับชื่อผู้ใช้หรือรหัสผ่าน</string>
     <string name="calendar_add_error_rejected_address">เซิร์ฟเวอร์ไม่ยอมรับที่อยู่นี้</string>
     <string name="calendar_add_error_too_large">ปฏิทินนี้ใหญ่เกินกว่าจะอ่านได้</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">หน้าของ %1$s ถูกปิดก่อนลงชื่อเข้าใช้เสร็จ</string>
     <string name="plans_error_denied">การลงชื่อเข้าใช้ถูกปฏิเสธที่ %1$s</string>
     <string name="plans_error_expired">การลงชื่อเข้าใช้หมดอายุ เชื่อมต่ออีกครั้ง</string>
-    <string name="plans_error_not_ended">%1$s ยังมีการเข้าสู่ระบบนี้อยู่ ยกเลิกการเชื่อมต่ออีกครั้ง</string>
     <string name="plans_failed">อ่านแพ็กเกจของคุณไม่ได้</string>
     <string name="plans_gateway_recorded">URnetwork เก็บสำเนาการเรียกเหล่านี้แบบเต็มและเข้ารหัสไว้ในห้องนิรภัยของคุณเอง</string>
     <string name="plans_gateway_row">%1$s บน %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">รอการอนุมัติ</string>
     <string name="programs_place_device">อุปกรณ์อื่น</string>
     <string name="programs_place_enclave">เอนเคลฟ</string>
+    <string name="programs_place_this_device">อุปกรณ์นี้</string>
     <string name="programs_plan">แผน</string>
     <string name="programs_plan_elsewhere">อุปกรณ์อื่นเรียกใช้สิ่งนี้อยู่และเป็นผู้เก็บชื่อของรายการ</string>
     <string name="programs_plan_next">ถัดไป</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">การตั้งค่า อีเมล เซสชัน และไฟล์ของ Team จัดเก็บไว้กับ URnetwork อีเมล เซสชัน และไฟล์ของคุณเข้ารหัสไว้เพื่อให้อ่านได้เฉพาะบนอุปกรณ์ของคุณ ตอนนี้ข้อมูลอยู่ในอุปกรณ์นี้ (%1$s)</string>
     <string name="storage_move_offer_here_pro">Pro รวมพื้นที่กับ URnetwork %1$s อีเมล เซสชัน และไฟล์ของคุณเข้ารหัสไว้เพื่อให้อ่านได้เฉพาะบนอุปกรณ์ของคุณ ตอนนี้ข้อมูลอยู่ในอุปกรณ์นี้ (%2$s)</string>
     <string name="storage_move_offer_included">แพ็กเกจของคุณรวมพื้นที่จัดเก็บกับ URnetwork %1$s</string>
+    <string name="storage_move_offer_keep_on">เปิดอุปกรณ์นี้และให้ออนไลน์ไว้จนกว่าจะเสร็จ</string>
     <string name="storage_move_offer_keep_open">เปิด URnetwork ในอุปกรณ์นี้ไว้จนกว่าจะเสร็จ หากแอปปิดไป การย้ายจะดำเนินต่อเมื่อคุณเปิดอีกครั้ง</string>
     <string name="storage_move_offer_let_in">%1$s จะได้รับสิทธิ์เข้าถึงเต็มรูปแบบ อุปกรณ์นั้นจะอ่านอีเมล เซสชัน และไฟล์ทั้งหมดของคุณได้ หากต้องการยกเลิก คุณต้องนำอุปกรณ์นั้นออก</string>
     <string name="storage_move_offer_no_charge">ไม่มีสิ่งใดส่งไปที่ URnetwork จนกว่าคุณจะเลือก “%1$s” และคุณไม่ต้องจ่ายอะไรก่อนที่การตั้งค่าของคุณจะไปถึง หากคุณหยุดแค่นั้น การตั้งค่าจะยังอยู่กับ URnetwork ส่วนอีเมล เซสชัน และไฟล์ของคุณจะยังอยู่ในอุปกรณ์นี้</string>

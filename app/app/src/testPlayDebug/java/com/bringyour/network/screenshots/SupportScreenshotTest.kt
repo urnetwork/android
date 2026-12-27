@@ -8,6 +8,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.storage.StorageMoveSamples
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitSheetContent
@@ -73,6 +74,11 @@ class SupportScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun migrationBarExpanded() = drawBar("shell-expanded")
+
+    /** The last days before the files of a plan that ended are deleted. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun planEndBar() = drawBar("shell-plan-end-compact", bar = bar.copy(kindId = "plan_end", actionId = "open", screenId = "storage", lines = StorageMoveSamples.barLines))
 
     /** Over it, and over every tab, that the network needs a newer version (decision 1264). */
     @Test
@@ -253,7 +259,7 @@ class SupportScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private fun drawBar(name: String, updateRequired: Boolean = false) {
+    private fun drawBar(name: String, updateRequired: Boolean = false, bar: ShellBar = this.bar) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) {
                 Column {

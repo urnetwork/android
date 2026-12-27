@@ -74,6 +74,11 @@ internal class StorageLinks(
     val cloudMachines: () -> Unit = {},
     // moves this network's storage to URnetwork, as Pro includes it
     val moveToHosted: () -> Unit = {},
+    // moves it to this phone, or to another of the person's devices
+    val moveHome: () -> Unit = {},
+    val moveToDevice: () -> Unit = {},
+    // the pages that the card about a plan's end opens; the export is this page's own
+    val planEnd: StorageMoveLinks = StorageMoveLinks(),
     // to a storage of this device's own that isn't in use, by the id the device had with it
     val takeBack: (String) -> Unit = {},
     // ST19, the versions that each change of a file left
@@ -99,6 +104,9 @@ internal fun StorageScreen(
     // whether another page leads to "New repository", until its form is open
     wantsRepository: Boolean = false,
     onRepositoryOpened: () -> Unit = {},
+    // the same for the export
+    wantsExport: Boolean = false,
+    onExportOpened: () -> Unit = {},
 ) {
     val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
@@ -152,6 +160,8 @@ internal fun StorageScreen(
         compiler = viewModel.compiler.shown(),
         wantsRepository = wantsRepository,
         onRepositoryOpened = onRepositoryOpened,
+        wantsExport = wantsExport,
+        onExportOpened = onExportOpened,
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
@@ -175,6 +185,9 @@ internal fun StorageFrame(
     // another page leads to "New repository"
     wantsRepository: Boolean = false,
     onRepositoryOpened: () -> Unit = {},
+    // another page leads to the export
+    wantsExport: Boolean = false,
+    onExportOpened: () -> Unit = {},
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -194,6 +207,12 @@ internal fun StorageFrame(
         if (!wantsRepository || !canMake) return@LaunchedEffect
         onRepositoryOpened()
         new()
+    }
+    val canExport = ui?.canExport == true
+    LaunchedEffect(wantsExport, canExport) {
+        if (!wantsExport || !canExport) return@LaunchedEffect
+        onExportOpened()
+        open = EXPORT
     }
     val part = ui?.part
     // one that this list doesn't have any more has no page
@@ -242,6 +261,7 @@ private fun StorageList(
     val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
+            ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
             // it is tried again by itself, so there is nothing to press
             if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }
             if (notice != null) {
@@ -316,6 +336,8 @@ private fun StorageList(
                         )
                     }
                     if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
+                    if (ui.canMoveHome) KitRow(stringResource(R.string.storage_home_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveHome)
+                    if (ui.canMoveToDevice) KitRow(stringResource(R.string.storage_device_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveToDevice)
                     TakeoutRow(takeout, links.takeout)
                     if (ui.canExport) {
                         KitRow(

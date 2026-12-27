@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Nie udało się. Spróbuj ponownie.</string>
     <string name="calendar_add_error_gone">Tego kalendarza już tam nie ma.</string>
     <string name="calendar_add_error_not_allowed">To urządzenie nie może zmieniać Twoich kalendarzy. Użyj innego swojego urządzenia.</string>
-    <string name="calendar_add_error_private_name">Ten adres jest w Twojej własnej sieci. Na razie działa on w aplikacji na komputer z Windows lub Linux oraz w ur.</string>
     <string name="calendar_add_error_rejected">Serwer nie przyjął nazwy użytkownika lub hasła.</string>
     <string name="calendar_add_error_rejected_address">Serwer nie przyjął tego adresu.</string>
     <string name="calendar_add_error_too_large">Ten kalendarz jest zbyt duży, aby go odczytać.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">Strona %1$s została zamknięta przed końcem logowania.</string>
     <string name="plans_error_denied">Logowanie zostało odrzucone w %1$s.</string>
     <string name="plans_error_expired">Logowanie wygasło. Połącz ponownie.</string>
-    <string name="plans_error_not_ended">%1$s nadal ma to logowanie. Rozłącz ponownie.</string>
     <string name="plans_failed">Nie udało się odczytać Twoich planów.</string>
     <string name="plans_gateway_recorded">URnetwork przechowuje pełną, zaszyfrowaną kopię tych wywołań w Twoim własnym sejfie.</string>
     <string name="plans_gateway_row">%1$s na %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Czekaj na zgodę</string>
     <string name="programs_place_device">Inne urządzenie</string>
     <string name="programs_place_enclave">Enklawa</string>
+    <string name="programs_place_this_device">To urządzenie</string>
     <string name="programs_plan">Plan</string>
     <string name="programs_plan_elsewhere">Działa to na innym urządzeniu i to ono ma nazwy pozycji.</string>
     <string name="programs_plan_next">Następne</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Ustawienia, poczta, sesje i pliki planu Team są przechowywane w URnetwork. Twoja poczta, sesje i pliki są zaszyfrowane tak, że mogą je odczytać tylko Twoje urządzenia. Teraz są na tym urządzeniu (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro obejmuje %1$s w URnetwork. Twoja poczta, sesje i pliki są zaszyfrowane tak, że mogą je odczytać tylko Twoje urządzenia. Teraz są na tym urządzeniu (%2$s).</string>
     <string name="storage_move_offer_included">Twój plan obejmuje %1$s pamięci w URnetwork.</string>
+    <string name="storage_move_offer_keep_on">To urządzenie musi być włączone i online do zakończenia.</string>
     <string name="storage_move_offer_keep_open">Nie zamykaj URnetwork na tym urządzeniu do zakończenia. Jeśli się zamknie, przenoszenie ruszy dalej, gdy otworzysz aplikację ponownie.</string>
     <string name="storage_move_offer_let_in">Urządzenie %1$s dostanie pełny dostęp: będzie mogło odczytać całą Twoją pocztę, sesje i pliki. Aby to cofnąć, trzeba usunąć urządzenie.</string>
     <string name="storage_move_offer_no_charge">Nic nie trafi do URnetwork, dopóki nie wybierzesz „%1$s”, i nic nie płacisz, zanim dotrą Twoje ustawienia. Jeśli wtedy przerwiesz, ustawienia zostaną w URnetwork, a poczta, sesje i pliki na tym urządzeniu.</string>

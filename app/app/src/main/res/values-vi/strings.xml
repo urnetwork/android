@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Không thành công. Hãy thử lại.</string>
     <string name="calendar_add_error_gone">Lịch này không còn nữa.</string>
     <string name="calendar_add_error_not_allowed">Thiết bị này không thể thay đổi lịch của bạn. Hãy dùng một thiết bị khác của bạn.</string>
-    <string name="calendar_add_error_private_name">Địa chỉ này nằm trong mạng riêng của bạn. Hiện tại, địa chỉ hoạt động trong ứng dụng máy tính cho Windows hoặc Linux và trong ur.</string>
     <string name="calendar_add_error_rejected">Máy chủ không chấp nhận tên người dùng hoặc mật khẩu.</string>
     <string name="calendar_add_error_rejected_address">Máy chủ không chấp nhận địa chỉ này.</string>
     <string name="calendar_add_error_too_large">Lịch này quá lớn nên không đọc được.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">Trang của %1$s đã đóng trước khi đăng nhập xong.</string>
     <string name="plans_error_denied">Đăng nhập bị từ chối tại %1$s.</string>
     <string name="plans_error_expired">Phiên đăng nhập đã hết hạn. Hãy kết nối lại.</string>
-    <string name="plans_error_not_ended">%1$s vẫn còn phiên đăng nhập này. Hãy ngắt kết nối lại.</string>
     <string name="plans_failed">Không đọc được các gói của bạn.</string>
     <string name="plans_gateway_recorded">URnetwork lưu một bản sao đầy đủ, được mã hóa của các lệnh gọi này trong két của riêng bạn.</string>
     <string name="plans_gateway_row">%1$s trên %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Chờ phê duyệt</string>
     <string name="programs_place_device">Thiết bị khác</string>
     <string name="programs_place_enclave">Vùng bảo mật</string>
+    <string name="programs_place_this_device">Thiết bị này</string>
     <string name="programs_plan">Kế hoạch</string>
     <string name="programs_plan_elsewhere">Một thiết bị khác đang chạy chương trình này và giữ tên của các mục.</string>
     <string name="programs_plan_next">Tiếp theo</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Cài đặt, thư, phiên và tệp của một Team được lưu tại URnetwork. Thư, phiên và tệp của bạn được mã hóa để chỉ các thiết bị của bạn đọc được. Hiện chúng nằm trên thiết bị này (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro bao gồm %1$s tại URnetwork. Thư, phiên và tệp của bạn được mã hóa để chỉ các thiết bị của bạn đọc được. Hiện chúng nằm trên thiết bị này (%2$s).</string>
     <string name="storage_move_offer_included">Gói của bạn bao gồm %1$s bộ nhớ tại URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Hãy để thiết bị này bật và trực tuyến cho đến khi xong.</string>
     <string name="storage_move_offer_keep_open">Hãy để URnetwork mở trên thiết bị này cho đến khi xong. Nếu ứng dụng bị đóng, việc chuyển sẽ tiếp tục khi bạn mở lại.</string>
     <string name="storage_move_offer_let_in">%1$s được toàn quyền truy cập: thiết bị đó sẽ đọc được mọi thư, phiên và tệp của bạn. Để rút lại, bạn phải gỡ thiết bị đó.</string>
     <string name="storage_move_offer_no_charge">Không có gì được gửi đến URnetwork cho đến khi bạn chọn “%1$s”, và bạn không trả gì trước khi các cài đặt đến nơi. Nếu bạn dừng ở đó, các cài đặt sẽ ở lại URnetwork, còn thư, phiên và tệp của bạn ở lại thiết bị này.</string>

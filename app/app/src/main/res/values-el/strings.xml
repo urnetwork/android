@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Δεν πέτυχε. Δοκιμάστε ξανά.</string>
     <string name="calendar_add_error_gone">Αυτό το ημερολόγιο δεν υπάρχει πια.</string>
     <string name="calendar_add_error_not_allowed">Αυτή η συσκευή δεν μπορεί να αλλάξει τα ημερολόγιά σας. Χρησιμοποιήστε μια άλλη συσκευή σας.</string>
-    <string name="calendar_add_error_private_name">Αυτή η διεύθυνση είναι στο δικό σας δίκτυο. Προς το παρόν λειτουργεί στην εφαρμογή υπολογιστή για Windows ή Linux και στο ur.</string>
     <string name="calendar_add_error_rejected">Ο διακομιστής δεν δέχτηκε το όνομα χρήστη ή τον κωδικό πρόσβασης.</string>
     <string name="calendar_add_error_rejected_address">Ο διακομιστής δεν δέχτηκε αυτή τη διεύθυνση.</string>
     <string name="calendar_add_error_too_large">Αυτό το ημερολόγιο είναι πολύ μεγάλο για να διαβαστεί.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">Η σελίδα της %1$s έκλεισε πριν ολοκληρωθεί η σύνδεση.</string>
     <string name="plans_error_denied">Η σύνδεση απορρίφθηκε στην %1$s.</string>
     <string name="plans_error_expired">Η σύνδεση έληξε. Συνδέστε ξανά.</string>
-    <string name="plans_error_not_ended">Η %1$s έχει ακόμη αυτή τη σύνδεση. Αποσυνδέστε ξανά.</string>
     <string name="plans_failed">Δεν ήταν δυνατή η ανάγνωση των προγραμμάτων σας.</string>
     <string name="plans_gateway_recorded">Το URnetwork κρατά πλήρες, κρυπτογραφημένο αντίγραφο αυτών των κλήσεων στο δικό σας θησαυροφυλάκιο.</string>
     <string name="plans_gateway_row">%1$s στη συσκευή %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Αναμονή έγκρισης</string>
     <string name="programs_place_device">Άλλη συσκευή</string>
     <string name="programs_place_enclave">Θύλακας</string>
+    <string name="programs_place_this_device">Αυτή η συσκευή</string>
     <string name="programs_plan">Πλάνο</string>
     <string name="programs_plan_elsewhere">Το εκτελεί άλλη συσκευή, που έχει τα ονόματα των στοιχείων.</string>
     <string name="programs_plan_next">Επόμενα</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Οι ρυθμίσεις, η αλληλογραφία, οι συνεδρίες και τα αρχεία ενός Team φυλάσσονται στο URnetwork. Η αλληλογραφία, οι συνεδρίες και τα αρχεία σας είναι κρυπτογραφημένα, ώστε να μπορούν να τα διαβάσουν μόνο οι συσκευές σας. Τώρα βρίσκονται σε αυτήν τη συσκευή (%1$s).</string>
     <string name="storage_move_offer_here_pro">Το Pro περιλαμβάνει %1$s στο URnetwork. Η αλληλογραφία, οι συνεδρίες και τα αρχεία σας είναι κρυπτογραφημένα, ώστε να μπορούν να τα διαβάσουν μόνο οι συσκευές σας. Τώρα βρίσκονται σε αυτήν τη συσκευή (%2$s).</string>
     <string name="storage_move_offer_included">Το πρόγραμμά σας περιλαμβάνει %1$s χώρου αποθήκευσης στο URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Κρατήστε αυτήν τη συσκευή αναμμένη και συνδεδεμένη μέχρι να ολοκληρωθεί.</string>
     <string name="storage_move_offer_keep_open">Κρατήστε το URnetwork ανοιχτό σε αυτήν τη συσκευή μέχρι να ολοκληρωθεί. Αν κλείσει, η μετακίνηση συνεχίζεται όταν το ανοίξετε ξανά.</string>
     <string name="storage_move_offer_let_in">Η συσκευή %1$s αποκτά πλήρη πρόσβαση: θα μπορεί να διαβάσει όλη την αλληλογραφία, τις συνεδρίες και τα αρχεία σας. Για να το αναιρέσετε, πρέπει να καταργήσετε τη συσκευή.</string>
     <string name="storage_move_offer_no_charge">Τίποτα δεν πηγαίνει στο URnetwork μέχρι να επιλέξετε «%1$s», και δεν πληρώνετε τίποτα πριν φτάσουν οι ρυθμίσεις σας. Αν σταματήσετε εκεί, οι ρυθμίσεις μένουν στο URnetwork και η αλληλογραφία, οι συνεδρίες και τα αρχεία σας μένουν σε αυτήν τη συσκευή.</string>

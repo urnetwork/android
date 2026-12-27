@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Dat is niet gelukt. Probeer het opnieuw.</string>
     <string name="calendar_add_error_gone">Deze agenda is er niet meer.</string>
     <string name="calendar_add_error_not_allowed">Dit apparaat kan je agenda’s niet wijzigen. Gebruik een ander apparaat van je.</string>
-    <string name="calendar_add_error_private_name">Dit adres ligt in je eigen netwerk. Voorlopig werkt het in de desktop-app voor Windows of Linux, en in ur.</string>
     <string name="calendar_add_error_rejected">De server accepteerde de gebruikersnaam of het wachtwoord niet.</string>
     <string name="calendar_add_error_rejected_address">De server accepteerde dit adres niet.</string>
     <string name="calendar_add_error_too_large">Deze agenda is te groot om te lezen.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">De pagina van %1$s is gesloten voordat de aanmelding klaar was.</string>
     <string name="plans_error_denied">De aanmelding is geweigerd bij %1$s.</string>
     <string name="plans_error_expired">De aanmelding is verlopen. Verbind opnieuw.</string>
-    <string name="plans_error_not_ended">%1$s heeft deze aanmelding nog. Verbreek de verbinding opnieuw.</string>
     <string name="plans_failed">Je abonnementen konden niet worden gelezen.</string>
     <string name="plans_gateway_recorded">URnetwork bewaart een volledige, versleutelde kopie van deze aanroepen in je eigen kluis.</string>
     <string name="plans_gateway_row">%1$s op %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Wachten op goedkeuring</string>
     <string name="programs_place_device">Ander apparaat</string>
     <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Dit apparaat</string>
     <string name="programs_plan">Plan</string>
     <string name="programs_plan_elsewhere">Een ander apparaat voert dit uit en heeft de namen van de items.</string>
     <string name="programs_plan_next">Hierna</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">De instellingen, mail, sessies en bestanden van een Team staan bij URnetwork. Je mail, sessies en bestanden zijn zo versleuteld dat alleen jouw apparaten ze kunnen lezen. Ze staan nu op dit apparaat (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro bevat %1$s bij URnetwork. Je mail, sessies en bestanden zijn zo versleuteld dat alleen jouw apparaten ze kunnen lezen. Ze staan nu op dit apparaat (%2$s).</string>
     <string name="storage_move_offer_included">%1$s opslag bij URnetwork is inbegrepen in je abonnement.</string>
+    <string name="storage_move_offer_keep_on">Houd dit apparaat aan en online tot het klaar is.</string>
     <string name="storage_move_offer_keep_open">Houd URnetwork open op dit apparaat tot het klaar is. Als het sluit, gaat het verder zodra je het weer opent.</string>
     <string name="storage_move_offer_let_in">%1$s krijgt volledige toegang: het kan dan al je mail, sessies en bestanden lezen. Om dat terug te draaien verwijder je het apparaat.</string>
     <string name="storage_move_offer_no_charge">Er gaat niets naar URnetwork totdat je ‘%1$s’ kiest, en je betaalt niets voordat je instellingen zijn aangekomen. Als je daar stopt, blijven die bij URnetwork en blijven je mail, sessies en bestanden op dit apparaat.</string>

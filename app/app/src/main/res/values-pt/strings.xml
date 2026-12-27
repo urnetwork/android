@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Não funcionou. Tente novamente.</string>
     <string name="calendar_add_error_gone">Este calendário já não existe.</string>
     <string name="calendar_add_error_not_allowed">Este dispositivo não pode alterar os seus calendários. Use outro dos seus dispositivos.</string>
-    <string name="calendar_add_error_private_name">Este endereço está na sua própria rede. Por agora, funciona na app de computador para Windows ou Linux e no ur.</string>
     <string name="calendar_add_error_rejected">O servidor não aceitou o nome de utilizador ou a palavra-passe.</string>
     <string name="calendar_add_error_rejected_address">O servidor não aceitou este endereço.</string>
     <string name="calendar_add_error_too_large">Este calendário é demasiado grande para ser lido.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">A página da %1$s foi fechada antes de terminar o início de sessão.</string>
     <string name="plans_error_denied">O início de sessão foi recusado em %1$s.</string>
     <string name="plans_error_expired">O início de sessão expirou. Ligue novamente.</string>
-    <string name="plans_error_not_ended">A %1$s ainda tem este início de sessão. Desligue novamente.</string>
     <string name="plans_failed">Não foi possível ler os seus planos.</string>
     <string name="plans_gateway_recorded">O URnetwork guarda uma cópia completa e encriptada destas chamadas no seu próprio cofre.</string>
     <string name="plans_gateway_row">%1$s em %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Esperar aprovação</string>
     <string name="programs_place_device">Outro dispositivo</string>
     <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Este dispositivo</string>
     <string name="programs_plan">Plano</string>
     <string name="programs_plan_elsewhere">Outro dispositivo executa isto e tem os nomes dos itens.</string>
     <string name="programs_plan_next">A seguir</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">As definições, o correio, as sessões e os ficheiros de um Team ficam guardados na URnetwork. O seu correio, as suas sessões e os seus ficheiros estão encriptados para que só os seus dispositivos os possam ler. Estão agora neste dispositivo (%1$s).</string>
     <string name="storage_move_offer_here_pro">O Pro inclui %1$s na URnetwork. O seu correio, as suas sessões e os seus ficheiros estão encriptados para que só os seus dispositivos os possam ler. Estão agora neste dispositivo (%2$s).</string>
     <string name="storage_move_offer_included">O seu plano inclui %1$s de armazenamento na URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Mantenha este dispositivo ligado e online até terminar.</string>
     <string name="storage_move_offer_keep_open">Mantenha a URnetwork aberta neste dispositivo até terminar. Se fechar, a mudança continua quando a abrir de novo.</string>
     <string name="storage_move_offer_let_in">%1$s recebe acesso total: poderá ler todo o seu correio, as suas sessões e os seus ficheiros. Para voltar atrás, tem de remover o dispositivo.</string>
     <string name="storage_move_offer_no_charge">Nada vai para a URnetwork até escolher “%1$s”, e não paga nada antes de as suas definições terem chegado. Se parar aí, elas ficam na URnetwork, e o seu correio, as sessões e os ficheiros ficam neste dispositivo.</string>

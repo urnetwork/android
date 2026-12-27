@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.shell
 
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.storage.StorageLine
 import com.bringyour.network.ui.limits.LimitUi
 
 /** The sdk's shell snapshot as plain values (SidecarShellSnapshot, whose ids are these strings). */
@@ -60,7 +61,7 @@ data class ShellRow(val id: String, val groupId: String, val enabled: Boolean)
 
 /** The migration bar's one line above every tab (ST1, ST17). */
 data class ShellBar(
-    // waiting, outside, moving, skipped, countdown or ends
+    // waiting, outside, moving, skipped, countdown, ends or plan_end
     val kindId: String,
     val repoCount: Long,
     val byteCount: Long,
@@ -73,6 +74,8 @@ data class ShellBar(
     // move, open, review, or empty for no button
     val actionId: String,
     val screenId: String,
+    // of plan_end, what it says, a title and one sentence
+    val lines: List<StorageLine> = emptyList(),
 )
 
 /** Where a link lands: a tab, or the selected one, and the screens to put on it in order. */

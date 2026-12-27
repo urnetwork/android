@@ -168,9 +168,17 @@ class ShellWiringTest {
         assertTrue(team.contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY, true)"))
         assertTrue(storage.contains("wantsRepository = wantsRepository,"))
         assertTrue(storage.contains("onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },"))
-        for ((link, route) in listOf("join" to "StorageJoin", "copies" to "StorageCopies", "bringBack" to "StorageBringBack")) {
+        for ((link, route) in listOf(
+            "join" to "StorageJoin", "copies" to "StorageCopies", "bringBack" to "StorageBringBack", "moveHome" to "StorageMove(MOVE_HOME)",
+            "moveToDevice" to "StorageMove(MOVE_TO_DEVICE)",
+        )) {
             assertTrue(link, storage.contains("$link = { navController.navigate(Route.$route) },"))
         }
+        // the export opens on the page of Storage, once
+        assertTrue(storage.contains("planEnd = navController.storageLinks(),"))
+        assertTrue(storage.contains("wantsExport = wantsExport,"))
+        assertTrue(storage.contains("onExportOpened = { entry.savedStateHandle[WANTED_EXPORT] = false },"))
+        assertTrue(between(host, "private fun NavController.storageLinks(", "\n)\n").contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_EXPORT, true)"))
         // the question of this phone's own files opens by itself, over whatever page is open
         assertTrue(host.contains("if (sidecarShell) StorageJoinFirstSheet(opens = shell.opensStorageJoin)"))
         for (page in listOf("Storage", "StoragePairing", "StorageMove", "StorageJoin", "StorageBringBack", "StorageCopies")) {
@@ -179,11 +187,9 @@ class ShellWiringTest {
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
-        assertTrue(
-            openComputeBalance.contains(
-                "BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })"
-            )
-        )
+        for (argument in listOf(
+            "onBack = { navController.popBackStack() },", "openStorage = { navController.navigate(Route.Storage) },", "storageLinks = navController.storageLinks(),",
+        )) assertTrue(argument, openComputeBalance.contains(argument))
         assertTrue(computeBalance.contains("if (currentEntry === entry) navController.popBackStack()"))
         val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
         val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")

@@ -224,6 +224,40 @@ class VpnTunnelBuilderTest {
         }
     }
 
+    /**
+     * The network's own devices have private and shared addresses, which the
+     * tunnel leaves out. Their routes take them back in on every API, also
+     * where the older one left out nothing by name, and only them. The
+     * exclusions stay as they were.
+     */
+    @Test
+    fun everyCapturingModeTakesTheNetworksOwnDevicesOnEveryApi() {
+        val own = listOf("100.96.7.0/24", "10.20.30.40/32", "fd00:7:1::/48")
+        for (mode in capturingModes) {
+            for (apiLevel in apiLevels) {
+                val name = "${mode.name}, API $apiLevel"
+                val before = build(mode.configuration, apiLevel)
+                val builder = build(mode.configuration.copy(bridgeRoutes = own), apiLevel)
+                assertEquals(name, before.calls + canonicalTexts(own).map { "addRoute $it" }, builder.calls)
+                for (address in listOf("100.96.7.9", "10.20.30.40", "fd00:7:1::9")) assertTrue("$name: $address", builder.captures(address))
+                for (address in listOf("100.96.8.9", "10.20.30.41", "192.168.1.1", "fd00:8::1")) assertFalse("$name: $address", builder.captures(address))
+            }
+        }
+    }
+
+    @Test
+    fun aRouteThatIsNoneCostsNoTunnelAndAnEscapeTakesNone() {
+        val odd = listOf("", "printer.example", "10.20.30.0/33", "10.20.30.40/32")
+        for (apiLevel in apiLevels) {
+            assertEquals(
+                build(connected(), apiLevel).calls + "addRoute 10.20.30.40/32",
+                build(connected().copy(bridgeRoutes = odd), apiLevel).calls,
+            )
+            val offline = configuration(offline = true, connected = false, killSwitch = false, connectRequested = true)
+            assertEquals(build(offline, apiLevel).calls, build(offline.copy(bridgeRoutes = odd), apiLevel).calls)
+        }
+    }
+
     /** The default route is still captured: every public destination of both families. */
     @Test
     fun everyCapturingModeCapturesEveryPublicDestinationOnEveryApi() {

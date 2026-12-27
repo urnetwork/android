@@ -80,6 +80,7 @@ class StoragePagesFixtureTest {
         override fun askAgain() = say("ask again")
         override fun allowReaders(key: String) = say("allow $key")
         override fun leaveOut(key: String) = say("leave $key")
+        override fun bringStayed(key: String) = say("bring $key")
         override fun done() = say("done")
     }
 
@@ -140,6 +141,26 @@ class StoragePagesFixtureTest {
         assertEquals(0, left)
         change { ui = StorageJoinUi(content) }
         assertEquals("with nothing left to say the page closes", 1, left)
+    }
+
+    /** What stayed can come after all, one thing at a time, and what has no name says what it is. */
+    @Test
+    fun whatStayedIsBroughtByItsOwnButton() {
+        val stays = listOf(
+            StorageStayed("payroll", Sdk.SidecarStorageStaysUnfinished, "k1", canBring = true),
+            StorageStayed("", Sdk.SidecarStorageStaysNotAdmin, "k2", Sdk.SidecarStorageBroughtSettings),
+        )
+        var ui by mutableStateOf(compare.copy(stateId = Sdk.SidecarStorageJoinDoneSome, parts = emptyList(), stays = stays))
+        draw { StorageJoinFrame(ui, SidecarHostState.Online, joinActions) {} }
+        has(words(R.string.storage_stays_unfinished))
+        has(words(R.string.storage_brought_settings))
+        compose.onAllNodesWithText(words(R.string.storage_join_bring_stayed)).assertCountEquals(1)
+        button(R.string.storage_join_bring_stayed).performClick()
+        assertAsked("bring k1")
+        change { ui = ui.copy(actId = Sdk.SidecarStorageJoinActBring, actKey = "k1") }
+        noButton(R.string.storage_join_bring_stayed)
+        change { ui = ui.copy(actId = Sdk.SidecarStorageJoinActDone, actKey = "") }
+        button(R.string.storage_join_bring_stayed).assertIsNotEnabled()
     }
 
     /** People who could read what comes in stand by name, and each repository waits for its own answer. */

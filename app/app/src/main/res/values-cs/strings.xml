@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Nepovedlo se to. Zkuste to znovu.</string>
     <string name="calendar_add_error_gone">Tento kalendář už neexistuje.</string>
     <string name="calendar_add_error_not_allowed">Toto zařízení nemůže měnit vaše kalendáře. Použijte jiné své zařízení.</string>
-    <string name="calendar_add_error_private_name">Tato adresa je ve vaší vlastní síti. Zatím funguje v počítačové aplikaci pro Windows nebo Linux a v ur.</string>
     <string name="calendar_add_error_rejected">Server nepřijal uživatelské jméno nebo heslo.</string>
     <string name="calendar_add_error_rejected_address">Server nepřijal tuto adresu.</string>
     <string name="calendar_add_error_too_large">Tento kalendář je na načtení příliš velký.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">Stránka %1$s se zavřela dřív, než přihlášení skončilo.</string>
     <string name="plans_error_denied">Přihlášení bylo u %1$s odmítnuto.</string>
     <string name="plans_error_expired">Přihlášení vypršelo. Připojte se znovu.</string>
-    <string name="plans_error_not_ended">%1$s toto přihlášení stále má. Odpojte ho znovu.</string>
     <string name="plans_failed">Vaše tarify se nepodařilo načíst.</string>
     <string name="plans_gateway_recorded">URnetwork uchovává úplnou šifrovanou kopii těchto volání ve vašem vlastním trezoru.</string>
     <string name="plans_gateway_row">%1$s na zařízení %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Čekat na schválení</string>
     <string name="programs_place_device">Jiné zařízení</string>
     <string name="programs_place_enclave">Enkláva</string>
+    <string name="programs_place_this_device">Toto zařízení</string>
     <string name="programs_plan">Plán</string>
     <string name="programs_plan_elsewhere">Běží to na jiném zařízení, které má názvy položek.</string>
     <string name="programs_plan_next">Další</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Nastavení, pošta, relace a soubory v Team se ukládají u URnetwork. Vaše pošta, relace a soubory jsou zašifrované tak, že je mohou číst jen vaše zařízení. Teď jsou na tomto zařízení (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro zahrnuje %1$s u URnetwork. Vaše pošta, relace a soubory jsou zašifrované tak, že je mohou číst jen vaše zařízení. Teď jsou na tomto zařízení (%2$s).</string>
     <string name="storage_move_offer_included">Váš tarif zahrnuje %1$s úložiště u URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Nechte toto zařízení zapnuté a online, dokud to nebude hotové.</string>
     <string name="storage_move_offer_keep_open">Nechte URnetwork na tomto zařízení otevřené, dokud to nebude hotové. Pokud se zavře, přesun bude pokračovat, až ho znovu otevřete.</string>
     <string name="storage_move_offer_let_in">Zařízení %1$s dostane plný přístup: bude moci číst všechnu vaši poštu, relace a soubory. Chcete-li to vzít zpět, zařízení odeberete.</string>
     <string name="storage_move_offer_no_charge">Do URnetwork nic neodejde, dokud nezvolíte „%1$s“, a nic neplatíte, dokud vaše nastavení nedorazí. Pokud v tu chvíli přestanete, nastavení zůstanou u URnetwork a vaše pošta, relace a soubory zůstanou na tomto zařízení.</string>
