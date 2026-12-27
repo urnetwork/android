@@ -366,7 +366,6 @@ internal fun ColumnScope.SupportBundleContent(bundle: SupportBundle, actions: Su
 /** What the person's agents may do here (§28.6): their own act in the app, which the notice says they can take. */
 @Composable
 internal fun SupportAgentsSheet(ui: SupportUi, actions: SupportActions, automatic: SupportAutomatic? = null, onClose: () -> Unit) {
-    LaunchedEffect(actions) { actions.readAutomatic() }
     KitSheet(title = stringResource(R.string.support_agents), onDismiss = onClose) { SupportAgentsContent(ui, actions, automatic) }
 }
 
@@ -389,7 +388,7 @@ internal fun ColumnScope.SupportAgentsContent(ui: SupportUi, actions: SupportAct
             end = KitEnd.Switch(agents.mayAttach) { actions.setAgents(agents.mayWrite, it) },
         )
     }
-    if (automatic != null) SupportAutomaticContent(automatic, actions::setAutomatic)
+    if (automatic?.shown == true) SupportAutomaticContent(automatic, actions::setAutomatic)
 }
 
 /** After a delete, the person's own record of the item: another question, how it goes, and what a team keeps. */

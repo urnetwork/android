@@ -126,7 +126,6 @@ import com.bringyour.network.ui.shared.models.ProvidePowerMode
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
-import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.PageBackground
@@ -2471,7 +2470,7 @@ private fun SettingsScreen(
 
                     // waits while the sdk checks the subscriptions and this device its sign-ins
                     val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking &&
-                        deleteAccountConnections != DeleteAccountConnections.Checking
+                        deleteAccountConnections.canDelete
                     val askForDeletion: (Boolean) -> Unit = { anyway ->
                         deleteAccount(
                             { signedOutDevice, committedNetworkId ->
@@ -2511,9 +2510,7 @@ private fun SettingsScreen(
                         )
                     }
 
-                    if (deleteAccountConnections is DeleteAccountConnections.NotEnded ||
-                        deleteAccountConnections == DeleteAccountConnections.CheckFailed
-                    ) {
+                    if (deleteAccountConnections.canDeleteAnyway) {
                         URButton(
                             onClick = { askForDeletion(true) },
                             style = ButtonStyle.OUTLINE,
@@ -2593,41 +2590,36 @@ private fun DeleteAccountTeams(warning: DeleteAccountWarning, openTeam: ((networ
  * removes URnetwork themselves where the company ends no single sign-in.
  */
 @Composable
-private fun DeleteAccountConnectionsList(connections: DeleteAccountConnections) {
+internal fun DeleteAccountConnectionsList(connections: DeleteAccountConnections) {
     val uriHandler = LocalUriHandler.current
-    val signIns = when (connections) {
-        DeleteAccountConnections.None -> return
-        DeleteAccountConnections.Checking, DeleteAccountConnections.CheckFailed -> emptyList()
-        is DeleteAccountConnections.Listed -> connections.signIns
-        is DeleteAccountConnections.NotEnded -> connections.signIns
-    }
-    val line = when (connections) {
-        DeleteAccountConnections.Checking -> R.string.delete_account_connections_checking
-        DeleteAccountConnections.CheckFailed -> R.string.delete_account_connections_check_failed
-        is DeleteAccountConnections.NotEnded -> R.string.delete_account_connections_not_ended
+    val line = when (connections.stateId) {
+        Sdk.SidecarAccountSignInsNone -> return
+        Sdk.SidecarAccountSignInsReading -> R.string.delete_account_connections_checking
+        Sdk.SidecarAccountSignInsUnread -> R.string.delete_account_connections_check_failed
+        Sdk.SidecarAccountSignInsNotEnded -> R.string.delete_account_connections_not_ended
         else -> R.string.delete_account_connections
     }
-    val failed = connections is DeleteAccountConnections.NotEnded || connections == DeleteAccountConnections.CheckFailed
+    val reading = connections.stateId == Sdk.SidecarAccountSignInsReading
     Spacer(modifier = Modifier.height(12.dp))
     Text(
         stringResource(id = line),
-        style = if (connections is DeleteAccountConnections.Listed) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+        style = if (reading || connections.canDeleteAnyway) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
         color = when {
-            failed -> TextDanger
-            connections == DeleteAccountConnections.Checking -> TextMuted
+            connections.canDeleteAnyway -> TextDanger
+            reading -> TextMuted
             else -> Color.Unspecified
         }
     )
-    signIns.forEach { signIn ->
+    connections.signIns.forEach { signIn ->
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             if (signIn.account.isEmpty()) signIn.name
             else stringResource(id = R.string.delete_account_connections_row, signIn.name, signIn.account),
             style = MaterialTheme.typography.bodyMedium
         )
-        signIn.page?.let { page ->
+        if (signIn.page.isNotEmpty()) {
             TextButton(
-                onClick = { runCatching { uriHandler.openUri(page) } },
+                onClick = { runCatching { uriHandler.openUri(signIn.page) } },
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
             ) {
                 Text(stringResource(id = R.string.delete_account_connections_page, signIn.name))
