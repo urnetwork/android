@@ -190,6 +190,8 @@ internal data class EnclaveLaunch(
     val shapes: List<String> = emptyList(),
     val sellers: List<SellerRow> = emptyList(),
     val terms: EnclaveTerms? = null,
+    // how many devices the plan allows at once, with that refusal; 0 where it isn't known
+    val deviceLimit: Long = 0,
     // the page of who can read the work comes first
     val needsTiers: Boolean = false,
 )
@@ -241,6 +243,8 @@ internal data class EnclaveTerms(
     val reserveNanoUsd: Long,
     val restart: Boolean,
     val tierId: String = "",
+    // an Sdk.SidecarMailReaders*: who beside the network can read the mail that it receives
+    val mailReaders: String = "",
 )
 
 /** What the controller asks the app to do. */
@@ -355,8 +359,10 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
             name = it.name, indexer = it.role == INDEXER, shape = it.shape, provider = it.provider, providerName = it.providerName,
             label = it.label, regionClaim = it.regionClaim, egress = it.egress, hourNanoUsd = it.hourNanoUsd, reserve = it.reserve,
             reserveNanoUsd = it.reserveNanoUsd, restart = it.restart, tierId = it.tierId,
+            mailReaders = it.mailReaders,
         )
     },
+    deviceLimit = launch.deviceLimit,
     needsTiers = launch.needsTiers,
 )
 

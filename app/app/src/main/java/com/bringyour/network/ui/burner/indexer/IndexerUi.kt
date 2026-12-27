@@ -9,6 +9,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarMailIndexerMachine
 import com.bringyour.sdk.SidecarMailIndexerReview
 import com.bringyour.sdk.SidecarMailIndexerSearch
@@ -25,6 +26,8 @@ internal data class IndexerUi(
     val indexer: String = "",
     // an Sdk.SidecarBurnerAsk*
     val ask: String = "",
+    // an Sdk.SidecarBurnerAsk*: who sets up the always-on computer that a network with its own storage needs for its mail, None for no need
+    val computerAsk: String = "",
     val optionsRead: PageRead = unread,
     // Sdk.SidecarMailIndexer* ways, in their order
     val options: List<String> = emptyList(),
@@ -38,6 +41,11 @@ internal data class IndexerUi(
     val inboxCount: Int = 0,
     val machineRead: PageRead = unread,
     val machines: List<IndexerMachine> = emptyList(),
+    // what every member is told of a cloud computer that receives the network's mail, null for none
+    val notice: IndexerNotice? = null,
+    // whether the person lets it search their saved mail, null while that isn't known, and that they can change it now
+    val savedMail: Boolean? = null,
+    val canShareMail: Boolean = false,
     val canChange: Boolean = false,
     val mailboxTask: MailTask = MailTask(),
     val searchRead: PageRead = unread,
@@ -132,6 +140,7 @@ internal fun indexerController(controller: SidecarMailIndexerViewController) =
             read = snapshot.read.toPage(),
             indexer = snapshot.indexer,
             ask = snapshot.ask,
+            computerAsk = snapshot.computerAsk,
             optionsRead = snapshot.optionsRead.toPage(),
             options = sdkValues(snapshot.options.len(), snapshot.options::get) { it.id },
             store = snapshot.store?.let { StoreOffer(it.read.toPage(), it.sidecarId, it.name, it.freeBytes, it.task.toUi()) },
@@ -144,6 +153,9 @@ internal fun indexerController(controller: SidecarMailIndexerViewController) =
             inboxCount = snapshot.inboxCount.toInt(),
             machineRead = snapshot.machineRead.toPage(),
             machines = sdkValues(snapshot.machines.len(), snapshot.machines::get, ::indexerMachine),
+            notice = snapshot.notice?.let(::indexerNotice),
+            savedMail = savedMail(snapshot.savedMail),
+            canShareMail = snapshot.canShareMail,
             canChange = snapshot.canChange,
             mailboxTask = snapshot.mailboxTask.toUi(),
             searchRead = snapshot.searchRead.toPage(),
@@ -151,6 +163,13 @@ internal fun indexerController(controller: SidecarMailIndexerViewController) =
             review = snapshot.review?.let(::indexerReview),
         )
     }
+
+/** An answer that this build does not know is no answer. */
+internal fun savedMail(state: String): Boolean? = when (state) {
+    Sdk.SidecarMailSavedShared -> true
+    Sdk.SidecarMailSavedNotShared -> false
+    else -> null
+}
 
 private fun indexerMachine(machine: SidecarMailIndexerMachine) = IndexerMachine(
     enclaveId = machine.enclaveId,

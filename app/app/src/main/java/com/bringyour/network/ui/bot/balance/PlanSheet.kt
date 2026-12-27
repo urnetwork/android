@@ -213,6 +213,7 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions, read: Boolean = tr
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         PlanStatus(ui)
+        ui.launch?.let { LaunchRemedy(it, ui.action, actions) }
         val button = ui.button
         val reason = if (button.act.isEmpty() || button.ready || button.busy) 0 else planReasonWords(button.reason)
         if (reason != 0) KitNote(stringResource(reason))
@@ -266,6 +267,27 @@ internal fun planSettled(ui: PlansUi): Boolean = when (ui.purchase.state) {
         ui.launch?.state == Sdk.SidecarComputeLaunchStarted
 }
 
+/** Why the cloud computer wasn't started, null for nothing. A limit whose number isn't known is not told as a number. */
+@Composable
+private fun launchErrorWords(launch: EnclaveLaunch): String? = when {
+    launch.errorId.isEmpty() -> null
+    launch.errorId == Sdk.SidecarComputeErrorCreditFirst -> stringResource(R.string.compute_launch_credit_first)
+    launch.errorId == Sdk.SidecarComputeErrorDeviceLimit && 0 < launch.deviceLimit ->
+        stringResource(R.string.compute_launch_device_limit, kitCount(launch.deviceLimit))
+    else -> stringResource(planErrorWords(launch.errorId, R.string.compute_launch_failed))
+}
+
+/** What lifts that refusal, on its own sheet: credit, or a plan with more devices. The form stays as it is until the press. */
+@Composable
+private fun LaunchRemedy(launch: EnclaveLaunch, action: String, actions: PlanSheetActions) {
+    val (words, sheet) = when (launch.errorId) {
+        Sdk.SidecarComputeErrorCreditFirst -> R.string.compute_add_credit to Sdk.SidecarComputeSheetCredits
+        Sdk.SidecarComputeErrorDeviceLimit -> R.string.compute_tier_plans to Sdk.SidecarComputeSheetPlans
+        else -> return
+    }
+    KitButton(KitAction(stringResource(words)) { actions.open(sheet, action) }, KitWeight.Secondary, fill = true)
+}
+
 @Composable
 private fun PlanStatus(ui: PlansUi) {
     val locale = planLocale()
@@ -275,7 +297,7 @@ private fun PlanStatus(ui: PlansUi) {
     when {
         launch != null -> {
             money = if (launch.state == Sdk.SidecarComputeLaunchStarted) stringResource(R.string.compute_launch_started, launch.name) else null
-            why = if (launch.errorId.isEmpty()) null else stringResource(planErrorWords(launch.errorId, R.string.compute_launch_failed))
+            why = launchErrorWords(launch)
         }
         ui.requestState == Sdk.SidecarComputeRequestSent -> {
             money = stringResource(R.string.compute_request_sent)

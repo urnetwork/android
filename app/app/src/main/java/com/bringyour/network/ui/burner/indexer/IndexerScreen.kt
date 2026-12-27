@@ -22,6 +22,7 @@ import com.bringyour.network.ui.burner.MailTask
 import com.bringyour.network.ui.burner.ReadPart
 import com.bringyour.network.ui.burner.category.dateText
 import com.bringyour.network.ui.burner.taskWords
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -40,6 +41,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageShortName
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
@@ -177,10 +179,15 @@ private fun KitColumnScope.setup(
     onStore: () -> Unit,
 ) {
     block("why") { KitNote(stringResource(R.string.burner_indexer_why)) }
+    if (ui.computerAsk.isNotEmpty()) block("own-computer") { KitNote(stringResource(R.string.burner_indexer_own_computer)) }
     if (ui.receiver.isNotEmpty()) {
         block("receiver") { KitNote(stringResource(R.string.burner_provider_elsewhere, ui.receiver)) }
     }
-    if (ui.ask == Sdk.SidecarBurnerAskAdmin) block("ask") { KitMessage(stringResource(R.string.burner_indexer_ask)) }
+    when {
+        // an Admin can't set this one up
+        ui.computerAsk == Sdk.SidecarBurnerAskOwner -> block("ask") { KitMessage(stringResource(R.string.burner_indexer_own_computer_owner)) }
+        ui.computerAsk.isEmpty() && ui.ask == Sdk.SidecarBurnerAskAdmin -> block("ask") { KitMessage(stringResource(R.string.burner_indexer_ask)) }
+    }
     block("options-read") { ReadPart(ui.optionsRead, host, "", actions::refresh) {} }
     rows(ui.options.filter { it != Sdk.SidecarMailIndexerSellers }, key = { "way:$it" }) { way -> WayRow(way, ui, places, onStore) }
     if (Sdk.SidecarMailIndexerSellers in ui.options) block("sellers") { places.sellers() }
@@ -226,6 +233,8 @@ private fun KitColumnScope.standing(
     places: IndexerPlaces,
     onKeeper: (enclaveId: String) -> Unit,
 ) {
+    // whoever set it up, and for as long as it stands
+    ui.notice?.let { notice -> block("notice") { IndexerNoticeCard(notice, shared = ui.savedMail == true, standing = true) } }
     group("status") {
         KitRow(
             title = stringResource(R.string.burner_indexer_standing),
@@ -238,9 +247,27 @@ private fun KitColumnScope.standing(
     ui.machines.forEach { machine ->
         group("machine:" + machine.enclaveId) { MachineRows(machine, ui, actions, places, onKeeper) }
     }
+    if (ui.savedMail != null) group("saved-mail") { SavedMailRows(ui.savedMail, ui, actions) }
     title(searchTitle, key = "search-title")
     rows(ui.search, key = { "search:" + it.sidecarId }) { device -> SearchRow(device, ui, actions) }
     if (ui.search.isEmpty()) block("search-read") { ReadPart(ui.searchRead, host, "", actions::refresh) {} }
+}
+
+/**
+ * Whether it may search what this person has saved: every member's own choice,
+ * also of one who sees no machine. The mail that comes in is not part of it.
+ */
+@Composable
+private fun SavedMailRows(shared: Boolean, ui: IndexerUi, actions: IndexerActions) {
+    val title = stringResource(R.string.burner_indexer_mail_allow)
+    KitRow(
+        title = title,
+        supporting = stringResource(if (shared) R.string.burner_indexer_mail_shared else R.string.burner_indexer_mail_allow_line),
+        supportingLines = KIT_WHOLE,
+        enabled = ui.canShareMail && !ui.mailboxTask.running,
+        end = if (ui.mailboxTask.running) KitEnd.Busy(title) else KitEnd.Switch(shared, actions::reviewMailbox),
+    )
+    indexerTaskWords(ui.mailboxTask)?.let { KitRow(title = it) }
 }
 
 @Composable
@@ -271,7 +298,6 @@ private fun MachineRows(
             KitRow(title = said)
         }
     }
-    indexerTaskWords(ui.mailboxTask)?.let { KitRow(title = it) }
     if (0 < machine.monthNanoUsd) {
         KitRow(title = stringResource(R.string.compute_per_month, kitMoney(machine.monthNanoUsd, KitMoney.Price, locale)))
     }
@@ -305,11 +331,8 @@ private fun MachineRows(
 
 @Composable
 private fun machineActions(machine: IndexerMachine, ui: IndexerUi, actions: IndexerActions): List<KitAction> {
-    val mailbox = ui.canChange && !ui.mailboxTask.running
     val stopped = machine.state in setOf("stopped", "stopping", "failed")
     return listOfNotNull(
-        KitAction(stringResource(R.string.burner_indexer_mail_allow), enabled = mailbox) { actions.reviewMailbox(true) },
-        KitAction(stringResource(R.string.burner_indexer_mail_stop), enabled = mailbox) { actions.reviewMailbox(false) },
         if (stopped) {
             null
         } else {
@@ -438,7 +461,7 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
             Triple(R.string.burner_indexer_delete, stringResource(R.string.burner_indexer_delete_line), R.string.burner_indexer_delete)
         Sdk.SidecarMailIndexerKeeper -> Triple(
             R.string.burner_indexer_keeper,
-            kitFacts(keeper ?: stringResource(R.string.none), review.terms).orEmpty(),
+            keeperTerms(review, keeper),
             R.string.change,
         )
         else -> if (review.on) {
@@ -447,6 +470,7 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
             Triple(R.string.burner_indexer_mail_stop, stringResource(R.string.burner_indexer_mail_stop_line), R.string.burner_indexer_mail_stop)
         }
     }
+    val readers = if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on) ui.notice?.readers.orEmpty() else ""
     val danger = review.kind == Sdk.SidecarMailIndexerStop || review.kind == Sdk.SidecarMailIndexerDelete
     KitConfirm(
         title = stringResource(title),
@@ -454,8 +478,9 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
         confirm = KitAction(stringResource(confirm), danger = danger, enabled = review.canConfirm) { actions.confirm(review.number) },
         onDismiss = actions::closeReview,
         busy = review.task.running || review.number == 0L && review.errorId.isEmpty(),
-        request = listOf(stringResource(title), body, review.name).joinToString("\n"),
+        request = listOf(stringResource(title), body, review.name, readers).joinToString("\n"),
     ) {
+        MailReadersWarning(readers)
         kitFacts(review.name, review.shape, review.provider, review.label)?.let { KitNote(it) }
         if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on && tier != null) KitPillLine(null, tier)
         if (0 < review.commitmentNanoUsd) {
@@ -465,6 +490,11 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
         indexerTaskWords(review.task)?.let { KitNote(it) }
     }
 }
+
+/** What a keeper does by itself, in the app's language: the core's own terms are English alone. */
+@Composable
+private fun keeperTerms(review: IndexerReview, keeper: String?): String =
+    if (review.on) stringResource(R.string.burner_indexer_keeper_terms, pageShortName(keeper ?: review.keeperId)) else stringResource(R.string.none)
 
 @Composable
 private fun indexerTaskWords(task: MailTask): String? = when {

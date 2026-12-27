@@ -369,7 +369,10 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         ),
     )
 
-    /** We rent no enclave to a network whose storage is on its own devices: it says so once, over the way to its own cloud. */
+    /**
+     * We rent no enclave to a network whose storage is on its own devices: it says so once. Its mail
+     * doesn't reach a computer in its own cloud either, so there is no way to one.
+     */
     @Test
     fun enclaveNoRoom() {
         sheet(
@@ -382,6 +385,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         )
         compose.onAllNodesWithText("So you can’t rent an enclave here", substring = true).assertCountEquals(1)
         compose.onAllNodesWithText("No seller offers this machine right now.").assertCountEquals(0)
+        compose.onAllNodesWithText("In your own cloud").assertCountEquals(0)
     }
 
     /** The text was read and accepted: the last press starts it and sets the month aside. */
@@ -396,6 +400,34 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
                 terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
             ),
         ),
+    )
+
+    /** Who can read the network's mail stands over the last press. */
+    @Test
+    fun enclaveStartWarns() = sheet(
+        "enclave-start-readers",
+        choosing.copy(
+            sheet = Sdk.SidecarComputeSheetIndexer,
+            button = PlanButton(Sdk.SidecarComputeActStart, Sdk.SidecarComputeButtonReady, offerId = "terms", nanoUsd = 4_320_000_000),
+            launch = launch.copy(
+                state = Sdk.SidecarComputeLaunchReview, provider = "cathedral",
+                terms = EnclaveTerms(
+                    "mail-indexer", true, "cpu-1", "cathedral", "Cathedral", "", "us-east", "auto", 6_000_000, true, 4_320_000_000, false,
+                    mailReaders = Sdk.SidecarMailReadersCathedral,
+                ),
+            ),
+        ),
+    )
+
+    @Test
+    fun enclaveCreditFirst() = sheet(
+        "enclave-credit-first", choosing.copy(sheet = Sdk.SidecarComputeSheetIndexer, launch = launch.copy(errorId = Sdk.SidecarComputeErrorCreditFirst)),
+    )
+
+    @Test
+    fun enclaveDeviceLimit() = sheet(
+        "enclave-device-limit",
+        choosing.copy(sheet = Sdk.SidecarComputeSheetIndexer, launch = launch.copy(errorId = Sdk.SidecarComputeErrorDeviceLimit, deviceLimit = 8)),
     )
 
     /** The sellers' lines wrap where the words are long and the window is narrow. */
