@@ -49,6 +49,10 @@ internal data class PlansUi(
     val purchase: PlanPurchase = PlanPurchase(),
     val credits: PlanCredits = PlanCredits(),
     val invoice: PlanInvoice? = null,
+    // the sheet tells of the payment alone: nothing to choose, to compare or to go on to until it closes
+    val paymentOnly: Boolean = false,
+    // a payment page that was left for another choice can still be paid
+    val pageLeft: Boolean = false,
     val requestState: String = "",
     val requestErrorId: String = "",
     // the enclave a request is for, as the person named it, "" where the action says it all
@@ -134,6 +138,8 @@ internal data class PlanPurchase(
     val balanceNanoUsd: Long? = null,
     // it is done, and another payment's page may still be open, where paying is a charge of its own
     val pageOpen: Boolean = false,
+    // whether its page or its invoice can be left for another choice: a Sdk.SidecarComputeButton* value, "" for no
+    val chooseAnother: String = "",
 )
 
 @Immutable
@@ -296,7 +302,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot): PlansUi = PlansUi(
     purchase = snapshot.purchase.let {
         PlanPurchase(
             it.state, it.moneyMoved, it.errorId, it.plan, it.credits, it.url, it.limitCredits, it.limitMillis, it.checkErrorId,
-            it.againMillis, it.canPayAgain, it.purchaseId, it.balanceNanoUsd.takeIf { _ -> it.hasBalance }, it.pageOpen,
+            it.againMillis, it.canPayAgain, it.purchaseId, it.balanceNanoUsd.takeIf { _ -> it.hasBalance }, it.pageOpen, it.chooseAnother,
         )
     },
     credits = PlanCredits(
@@ -310,6 +316,8 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot): PlansUi = PlansUi(
             expired = it.expired,
         )
     },
+    paymentOnly = snapshot.paymentOnly,
+    pageLeft = snapshot.pageLeft,
     requestState = snapshot.requestState,
     requestErrorId = snapshot.requestErrorId,
     requestName = snapshot.requestName,

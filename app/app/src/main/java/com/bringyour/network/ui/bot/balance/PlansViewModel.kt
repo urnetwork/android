@@ -64,6 +64,9 @@ internal interface PlanSheetActions {
 
     /** The person says to pay a second time: the sheet then sells again, and nothing is bought by this. */
     fun payAgain(purchaseId: Long)
+
+    /** Back to the choices from a page or an invoice that waits: the sdk looks first whether it was paid, and nothing is bought by this. */
+    fun chooseAnother(purchaseId: Long)
     fun openSupport()
     fun dismiss()
     fun cancelStart()
@@ -318,6 +321,7 @@ internal class PlansViewModel @Inject constructor(
 
     override fun next(offerId: String) = act { proceed(offerId) }
     override fun payAgain(purchaseId: Long) = act { payAgain(purchaseId) }
+    override fun chooseAnother(purchaseId: Long) = act { chooseAnother(purchaseId) }
     override fun openSupport() {
         dismiss()
         support()

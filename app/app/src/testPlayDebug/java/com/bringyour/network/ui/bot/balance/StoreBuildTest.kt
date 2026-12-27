@@ -174,9 +174,9 @@ class StoreBuildTest {
             val other = OtherPlan("Compute Max", elsewhere, renewal, 1_799_928_000_000)
             val shown = ui.copy(
                 sheet = sheet, takesOver = other, otherPlan = other, proRenewals = listOf(ProRenewal(elsewhere, 1_799_928_000_000)),
-                purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone),
+                purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone), paymentOnly = true,
             )
-            for (each in listOf(shown, shown.copy(purchase = PlanPurchase()))) draw {
+            for (each in listOf(shown, shown.copy(purchase = PlanPurchase(), paymentOnly = false))) draw {
                 Column {
                     KitSheetContent(planSheetTitle(each)) {
                         PlanSheetBody(each, noted(), webLinks = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION))
