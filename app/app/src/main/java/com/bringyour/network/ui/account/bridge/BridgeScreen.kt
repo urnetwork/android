@@ -110,6 +110,11 @@ internal interface BridgeActions {
     fun deleteEnclave(enclave: BridgeEnclaveUi) = Unit
     fun confirmDelete(id: String) = Unit
     fun cancelDelete(id: String) = Unit
+
+    /** Asks for the way of [key]: the enclave is asked what it means, and then the person. */
+    fun chooseInternet(enclave: BridgeEnclaveUi, key: String) = Unit
+    fun confirmInternet(id: String) = Unit
+    fun cancelInternet(id: String) = Unit
     fun openHarness(row: BridgeHarnessUi) = Unit
 
     /** A message to support, which the person writes and sends. */
@@ -167,6 +172,7 @@ internal fun BridgeScreen(
     ui?.enclave?.let {
         BridgeStopEnclave(it, onConfirm = { actions.confirmStop(it.id) }, onCancel = { actions.cancelStop(it.id) })
         BridgeDeleteEnclave(it, onConfirm = { actions.confirmDelete(it.id) }, onCancel = { actions.cancelDelete(it.id) })
+        BridgeInternetConfirm(it.internet, onConfirm = { actions.confirmInternet(it.id) }, onCancel = { actions.cancelInternet(it.id) })
     }
     if (ui != null) BridgeUse(ui.use, actions)
     if (ui != null) BridgeChange(ui, actions)
@@ -303,6 +309,18 @@ private fun bridgeActions(
 
     override fun cancelDelete(id: String) {
         controller?.cancelDeleteEnclave(id)
+    }
+
+    override fun chooseInternet(enclave: BridgeEnclaveUi, key: String) {
+        controller?.chooseEnclaveInternet(enclave.id, enclave.version, key)
+    }
+
+    override fun confirmInternet(id: String) {
+        controller?.confirmEnclaveInternet(id)
+    }
+
+    override fun cancelInternet(id: String) {
+        controller?.cancelEnclaveInternet(id)
     }
 
     override fun openHarness(row: BridgeHarnessUi) = onHarness(row)
@@ -493,6 +511,8 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val sections = bridgeSections()
     // the connected harness whose sessions are over the page
     var opened by rememberSaveable(device?.key) { mutableStateOf("") }
+    // the ways to the internet of its enclave are over the page
+    var ways by rememberSaveable(device?.key) { mutableStateOf(false) }
     val none = stringResource(if (ui?.filterId.orEmpty().isEmpty() && ui?.query.orEmpty().isEmpty()) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
     val truncated = stringResource(R.string.bridge_list_truncated)
     val harnesses = stringResource(R.string.bot_harnesses_title)
@@ -519,7 +539,9 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     if (ui == null) return@read
                     if (device != null) group("device") { KitFacts(device.details()) }
                     if (updated != null) note(updated, key = "updated")
-                    ui.enclave?.let { shown -> enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }, actions::openSupport) }
+                    ui.enclave?.let { shown ->
+                        enclave(enclave, shown, { actions.stopEnclave(shown) }, { actions.deleteEnclave(shown) }, actions::openSupport, onInternet = { ways = true })
+                    }
                     harnesses(harnesses, ui.harnesses) { row -> if (row.openId == Sdk.SidecarBridgeOpenSessions) opened = row.key else actions.openHarness(row) }
                     ui.local?.let { local(it, actions) }
                     device?.let { names(it, names, noNames, actions) }
@@ -541,6 +563,21 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
                     KitEnd.Act(KitAction(stringResource(R.string.copy), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseCopy) }))
                 },
                 onClick = { actions.openEntry(entry.key) },
+            )
+        }
+    }
+    ui?.enclave?.let { shown ->
+        val internet = shown.internet?.takeIf { it.canChange }
+        // one that can be changed again later doesn't open it by itself
+        LaunchedEffect(internet == null) { if (internet == null) ways = false }
+        if (ways && internet != null) {
+            BridgeInternetSheet(
+                internet,
+                onChoose = {
+                    ways = false
+                    actions.chooseInternet(shown, it)
+                },
+                onClose = { ways = false },
             )
         }
     }
