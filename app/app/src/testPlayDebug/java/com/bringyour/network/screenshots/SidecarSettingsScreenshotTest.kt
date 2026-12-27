@@ -333,6 +333,19 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun noApprovalKeyYet() = draw("settings-privacy-key-none-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNone)) }
 
+    // the person's only device, and no recovery code: that comes first
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theRecoveryCodeBeforeAKey() = draw("settings-privacy-key-code-first-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone).copy(asksRecoveryCode = true))
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun theRecoveryCodeBeforeAPasskey() = draw("settings-privacy-key-code-first-large-rtl") {
+        OwnKey(key(Sdk.SidecarPresenceKeyNone).copy(asksRecoveryCode = true), Passkeys(asked = true, possible = true, end = PasskeyEnd.Cancelled))
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun approvalKeys() = draw("settings-privacy-key-compact") {
