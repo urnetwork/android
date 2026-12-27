@@ -39,6 +39,10 @@ internal data class TakeoutUi(
     val logins: Boolean = false,
     // what isn't in the copy
     val left: List<TakeoutLeft> = emptyList(),
+    // what belongs in it and can't be read: a copy made now goes without it, or the one that ended does. The first ones,
+    // and how many there are of all. A copy is whole only where that is 0
+    val missing: List<TakeoutMissing> = emptyList(),
+    val missingCount: Long = 0,
     val asksDeviceUnlock: Boolean = false,
     // what the person types where there is no unlock to ask for, "" for nothing
     val asksWord: String = "",
@@ -58,7 +62,11 @@ internal data class TakeoutUi(
 )
 
 @Immutable
-internal data class TakeoutPart(val id: String, val count: Long = 0, val byteCount: Long = 0, val about: Boolean = false)
+internal data class TakeoutPart(val id: String, val count: Long = 0, val byteCount: Long = 0, val about: Boolean = false, val unread: Boolean = false)
+
+/** A part that isn't whole, or a folder or a repository in one: [name] "" for the part itself. Each number is 0 where it isn't known. */
+@Immutable
+internal data class TakeoutMissing(val partId: String, val name: String = "", val count: Long = 0, val byteCount: Long = 0)
 
 @Immutable
 internal data class TakeoutLeft(val id: String, val count: Long = 0)
@@ -100,11 +108,12 @@ internal fun takeoutController(controller: SidecarTakeoutViewController) = objec
     override fun read(snapshot: SidecarTakeoutSnapshot, previous: TakeoutUi?): TakeoutUi {
         val parts = snapshot.parts
         val left = snapshot.left
+        val missing = snapshot.missing
         return TakeoutUi(
             read = snapshot.read.toPage(),
             stateId = snapshot.stateId,
             readOnly = snapshot.readOnly,
-            parts = sdkValues(parts.len(), parts::get) { TakeoutPart(it.partId, it.count, it.byteCount, it.about) },
+            parts = sdkValues(parts.len(), parts::get) { TakeoutPart(it.partId, it.count, it.byteCount, it.about, it.unread) },
             byteCount = snapshot.byteCount,
             about = snapshot.about,
             needByteCount = snapshot.needByteCount,
@@ -116,6 +125,8 @@ internal fun takeoutController(controller: SidecarTakeoutViewController) = objec
             canLogins = snapshot.canLogins,
             logins = snapshot.logins,
             left = sdkValues(left.len(), left::get) { TakeoutLeft(it.leftId, it.count) },
+            missing = sdkValues(missing.len(), missing::get) { TakeoutMissing(it.partId, it.name, it.count, it.byteCount) },
+            missingCount = snapshot.missingCount,
             asksDeviceUnlock = snapshot.asksDeviceUnlock,
             asksWord = snapshot.asksWord,
             partByteCount = snapshot.partByteCount,

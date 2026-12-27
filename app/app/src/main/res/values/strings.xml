@@ -6251,6 +6251,7 @@
     <string name="take_back_wrong_pass">That isn’t the passphrase the old device had.</string>
     <string name="takeout_about">Copies your files, repositories, mail, sessions and programs into files that open with ordinary programs. Nothing here is changed or deleted.</string>
     <string name="takeout_before_delete">Take everything out first</string>
+    <string name="takeout_before_delete_personal">You’re signed in to a Team. Switch to your personal network first and take everything out there: a copy made here has nothing from it.</string>
     <string name="takeout_begin">Take everything out</string>
     <string name="takeout_done">Your copy is ready</string>
     <string name="takeout_done_line">%1$s. Start with the file README.txt.</string>
@@ -6276,6 +6277,9 @@
     <string name="takeout_logins">Include saved logins</string>
     <string name="takeout_logins_warning">Your passwords are written as plain text. Anyone who has the file can sign in as you. Delete it once you’ve moved them.</string>
     <string name="takeout_measuring">Counting what you have</string>
+    <string name="takeout_missing_done">This copy isn’t complete. Try again later, or on another device of yours. It goes without some or all of:</string>
+    <string name="takeout_missing_named">%1$s: %2$s</string>
+    <string name="takeout_missing_now">Some things can’t be read right now. A copy you make now goes without some or all of:</string>
     <string name="takeout_needs">Needs %1$s. %2$s is free there.</string>
     <string name="takeout_no_room">There isn’t enough room there. The copy needs %1$s, and %2$s is free.</string>
     <string name="takeout_open_folder">Open the folder</string>
@@ -6286,7 +6290,7 @@
     <string name="takeout_part_repositories">Repositories</string>
     <string name="takeout_part_sessions">Sessions</string>
     <string name="takeout_part_settings">Notes and settings</string>
-    <string name="takeout_parts">It’s saved as ZIP files of up to %1$s. Unpack them all into the same folder.</string>
+    <string name="takeout_parts">It’s saved as ZIP files of about %1$s each. Unpack them all into the same folder.</string>
     <string name="takeout_plain">The copy isn’t encrypted. Anyone who has it can read all of it.</string>
     <string name="takeout_plan_ended">Your plan has ended. You can still read and take out everything here.</string>
     <string name="takeout_progress">%1$s of %2$s</string>
@@ -7975,6 +7979,10 @@
         <item quantity="one">%1$d folder that this device can’t open</item>
         <item quantity="other">%1$d folders that this device can’t open</item>
     </plurals>
+    <plurals name="takeout_left_groups">
+        <item quantity="one">Mail of %1$d group in your Team that you aren’t in. It goes into its members’ copies.</item>
+        <item quantity="other">Mail of %1$d groups in your Team that you aren’t in. It goes into their members’ copies.</item>
+    </plurals>
     <plurals name="takeout_left_members">
         <item quantity="one">%1$d folder or repository that another member keeps to themselves</item>
         <item quantity="other">%1$d folders and repositories that other members keep to themselves</item>
@@ -7987,9 +7995,21 @@
         <item quantity="one">%1$d folder of your Team. Its Owner can take it out.</item>
         <item quantity="other">%1$d folders of your Team. Its Owner can take them out.</item>
     </plurals>
+    <plurals name="takeout_left_team_closed">
+        <item quantity="one">%1$d folder or repository of your Team that its Owner can’t open. Whoever made it has it in their copy.</item>
+        <item quantity="other">%1$d folders and repositories of your Team that its Owner can’t open. Whoever made them has them in their copy.</item>
+    </plurals>
     <plurals name="takeout_left_unread">
         <item quantity="one">%1$d thing that couldn’t be read</item>
         <item quantity="other">%1$d things that couldn’t be read</item>
+    </plurals>
+    <plurals name="takeout_missing_count">
+        <item quantity="one">About %1$d missing</item>
+        <item quantity="other">About %1$d missing</item>
+    </plurals>
+    <plurals name="takeout_missing_more">
+        <item quantity="one">And %1$d more. The file index.csv in the copy names it.</item>
+        <item quantity="other">And %1$d more. The file index.csv in the copy names them all.</item>
     </plurals>
     <plurals name="team_late_done">
         <item quantity="one">%1$d person can use the Team again.</item>

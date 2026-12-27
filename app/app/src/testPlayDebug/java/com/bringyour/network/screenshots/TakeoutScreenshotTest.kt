@@ -7,6 +7,7 @@ import com.bringyour.network.ui.account.storage.TakeoutActions
 import com.bringyour.network.ui.account.storage.TakeoutDone
 import com.bringyour.network.ui.account.storage.TakeoutFrame
 import com.bringyour.network.ui.account.storage.TakeoutLeft
+import com.bringyour.network.ui.account.storage.TakeoutMissing
 import com.bringyour.network.ui.account.storage.TakeoutPart
 import com.bringyour.network.ui.account.storage.TakeoutPress
 import com.bringyour.network.ui.account.storage.TakeoutUi
@@ -107,6 +108,20 @@ class TakeoutScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = RIGHT_TO_LEFT)
     fun doneWithUnread() = draw("takeout-done-unread-rtl") { Page(finished.copy(done = finished.done?.copy(unreadCount = 3))) }
+
+    private val lacking = listOf(
+        TakeoutMissing(Sdk.SidecarTakeoutPartMail, count = 310),
+        TakeoutMissing(Sdk.SidecarTakeoutPartFiles, "Photos 2025", count = 1_020, byteCount = 6 * GB),
+        TakeoutMissing(Sdk.SidecarTakeoutPartRepositories, "website"),
+    )
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun readyNotWhole() = draw("takeout-ready-missing-compact") { Page(offered.copy(missing = lacking, missingCount = 3)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun doneNotWhole() = draw("takeout-done-missing-compact") {
+        Page(finished.copy(missing = lacking, missingCount = 24), TakeoutPress(place = "content://folder"))
+    }
 
     @Composable
     private fun Page(ui: TakeoutUi, press: TakeoutPress = TakeoutPress()) =

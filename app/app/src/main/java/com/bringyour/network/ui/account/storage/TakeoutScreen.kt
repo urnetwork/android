@@ -7,6 +7,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -72,10 +73,17 @@ internal data class TakeoutPress(
 /** Opens the page below, from where something of the person's ends: a plan, an account or a Team. Null where the app has no Sidecar. */
 internal val LocalTakeout = compositionLocalOf<(() -> Unit)?> { null }
 
-/** "Take everything out first", before a deletion. It closes the question, which waits for no copy. */
+/**
+ * "Take everything out first", before a deletion. It closes the question, which waits for no copy. Where the deletion
+ * takes an [otherNetwork] than the one that is open here, a copy would have nothing of it: then it says where to make one.
+ */
 @Composable
-internal fun TakeoutBeforeDelete(enabled: Boolean, onOpen: () -> Unit) {
+internal fun TakeoutBeforeDelete(enabled: Boolean, otherNetwork: Boolean = false, onOpen: () -> Unit) {
     val open = LocalTakeout.current ?: return
+    if (otherNetwork) {
+        KitNote(stringResource(R.string.takeout_before_delete_personal), Modifier.padding(vertical = KitSpace.s), KitTone.Caution)
+        return
+    }
     KitButton(
         KitAction(stringResource(R.string.takeout_before_delete), enabled = enabled) {
             onOpen()
@@ -135,6 +143,7 @@ internal fun TakeoutScreen(viewModel: TakeoutViewModel, onBack: () -> Unit) {
 internal fun TakeoutFrame(ui: TakeoutUi?, host: SidecarHostState, press: TakeoutPress, actions: TakeoutActions, onBack: () -> Unit) {
     if (press.unlock != 0L) AskToUnlock(press.unlock, actions)
     var allLeft by rememberSaveable { mutableStateOf(false) }
+    var allMissing by rememberSaveable { mutableStateOf(false) }
     // what was typed for the word, for the press that is next
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     val word = ui?.asksWord.orEmpty().takeIf { it.isNotEmpty() }?.let { asked -> TakeoutWord(asked, typed) { typed = it } }
@@ -148,9 +157,14 @@ internal fun TakeoutFrame(ui: TakeoutUi?, host: SidecarHostState, press: Takeout
                     null, "" -> Unit
                     Sdk.SidecarTakeoutStateRunning, Sdk.SidecarTakeoutStateWaiting -> running(ui, sections, actions)
                     Sdk.SidecarTakeoutStateStopped -> block("stopped") { Stopped(ui, press, word, actions) }
-                    Sdk.SidecarTakeoutStateDone -> block("done") { Done(ui, press, actions) }
+                    Sdk.SidecarTakeoutStateDone -> {
+                        // never that a copy is ready which isn't whole
+                        block("ended") { Ended(ui) }
+                        missing(ui, sections, allMissing) { allMissing = true }
+                        block("done") { Done(ui, press, actions) }
+                    }
                     else -> {
-                        offer(ui, sections, allLeft, press, actions) { allLeft = !allLeft }
+                        offer(ui, sections, allLeft, allMissing, press, actions, onAllLeft = { allLeft = !allLeft }, onAllMissing = { allMissing = true })
                         block("begin") { Begin(ui, press, word, actions) }
                     }
                 }
@@ -162,7 +176,7 @@ internal fun TakeoutFrame(ui: TakeoutUi?, host: SidecarHostState, press: Takeout
 /** The words of the page that stand outside its rows. */
 private class TakeoutWords(
     val about: String, val measuring: String, val whole: String?, val left: String, val more: String, val warning: String, val plain: String,
-    val parts: String?, val open: String,
+    val parts: String?, val open: String, val missingNow: String,
 ) {
     companion object {
         @Composable
@@ -176,21 +190,25 @@ private class TakeoutWords(
             plain = stringResource(R.string.takeout_plain),
             parts = if (ui == null || ui.partByteCount <= 0) null else stringResource(R.string.takeout_parts, storageSize(ui.partByteCount)),
             open = stringResource(R.string.storage_export_open_app),
+            missingNow = stringResource(R.string.takeout_missing_now),
         )
     }
 }
 
 // what isn't in the copy is folded away after these
 private const val LEFT_SHOWN = 3
+private const val MISSING_SHOWN = 5
 
 /** What goes into the copy, what doesn't, and that anyone can read it: all before the button. */
 private fun KitColumnScope.offer(
     ui: TakeoutUi,
     words: TakeoutWords,
     allLeft: Boolean,
+    allMissing: Boolean,
     press: TakeoutPress,
     actions: TakeoutActions,
     onAllLeft: () -> Unit,
+    onAllMissing: () -> Unit,
 ) {
     note(words.about, "about")
     if (ui.stateId == Sdk.SidecarTakeoutStateCounting) note(words.measuring, "measuring")
@@ -201,13 +219,22 @@ private fun KitColumnScope.offer(
             parts.forEach { part ->
                 KitRow(
                     stringResource(checkNotNull(partWords[part.id])),
-                    end = KitEnd.Value(if (part.byteCount <= 0) kitCount(part.count) else sizeOf(part.byteCount, part.about)),
+                    end = when {
+                        0 < part.byteCount -> KitEnd.Value(sizeOf(part.byteCount, part.about))
+                        // it couldn't be read, which is no 0
+                        part.unread && part.count <= 0 -> KitEnd.None
+                        else -> KitEnd.Value(kitCount(part.count))
+                    },
                 )
             }
         }
     }
     if (words.whole != null && parts.isNotEmpty()) note(words.whole, "whole")
     if (words.parts != null) note(words.parts, "zip")
+    if (0 < ui.missingCount) {
+        note(words.missingNow, "missing", KitTone.Caution)
+        missing(ui, words, allMissing, onAllMissing)
+    }
     val left = ui.left.filter { it.id in leftIds }
     if (left.isNotEmpty()) {
         title(words.left, "left")
@@ -228,6 +255,40 @@ private fun KitColumnScope.offer(
         note(words.warning, "logins:warning")
     }
     note(words.plain, "plain", KitTone.Caution)
+}
+
+/**
+ * What the copy goes without, under the line that says so. The first few, and the rest on a tap. Once there is a copy it
+ * names those that aren't shown here.
+ */
+private fun KitColumnScope.missing(ui: TakeoutUi, words: TakeoutWords, all: Boolean, onAll: () -> Unit) {
+    // a part that this app doesn't know has no words
+    val known = ui.missing.filter { it.partId in partWords || it.name.isNotEmpty() }
+    val shown = if (all) known else known.take(MISSING_SHOWN)
+    if (shown.isNotEmpty()) group("missing:lines") { shown.forEach { MissingRow(it) } }
+    if (shown.size < known.size) block("missing:more") { KitButton(KitAction(words.more, onClick = onAll), KitWeight.Text) }
+    val more = ui.missingCount - shown.size
+    if (ui.stateId == Sdk.SidecarTakeoutStateDone && 0 < more) {
+        block("missing:rest") { KitNote(countOf(R.plurals.takeout_missing_more, more)) }
+    }
+}
+
+@Composable
+private fun MissingRow(missing: TakeoutMissing) {
+    val part = partWords[missing.partId]?.let { stringResource(it) }
+    val name = missing.name.ifEmpty { null }?.let(::pageName)
+    KitRow(
+        title = if (part != null && name != null) stringResource(R.string.takeout_missing_named, part, name) else name ?: part.orEmpty(),
+        titleLines = KIT_WHOLE,
+        supporting = if (missing.count <= 0) null else countOf(R.plurals.takeout_missing_count, missing.count),
+        end = if (missing.byteCount <= 0) KitEnd.None else KitEnd.Value(storageSize(missing.byteCount)),
+    )
+}
+
+@Composable
+private fun countOf(@PluralsRes words: Int, count: Long): String {
+    val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    return pluralStringResource(words, shown, shown)
 }
 
 /** The word that a phone without a lock asks for, and what was typed for it. */
@@ -323,6 +384,17 @@ private fun Stopped(ui: TakeoutUi, press: TakeoutPress, word: TakeoutWord?, acti
     }
 }
 
+/** That the copy is there, or that it is there and not whole. */
+@Composable
+private fun Ended(ui: TakeoutUi) {
+    val whole = ui.missingCount <= 0
+    KitNote(
+        stringResource(if (whole) R.string.takeout_done else R.string.takeout_missing_done),
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        if (whole) KitTone.Good else KitTone.Caution,
+    )
+}
+
 @Composable
 private fun Done(ui: TakeoutUi, press: TakeoutPress, actions: TakeoutActions) {
     val context = LocalContext.current
@@ -330,7 +402,6 @@ private fun Done(ui: TakeoutUi, press: TakeoutPress, actions: TakeoutActions) {
     // a phone may have no app that shows a folder
     var opens by remember { mutableStateOf(true) }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        KitNote(stringResource(R.string.takeout_done), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Good)
         if (done != null) {
             KitNote(stringResource(R.string.takeout_done_line, storageSize(done.byteCount)))
             if (done.placeName.isNotEmpty()) KitNote(pageName(done.placeName))
@@ -386,7 +457,8 @@ private fun progressLine(ui: TakeoutUi): String = stringResource(R.string.takeou
 internal fun takeoutLine(ui: TakeoutUi?): String = when {
     ui?.stateId == Sdk.SidecarTakeoutStateRunning || ui?.stateId == Sdk.SidecarTakeoutStateWaiting -> progressLine(ui)
     ui?.stateId == Sdk.SidecarTakeoutStateStopped -> stringResource(R.string.takeout_stopped)
-    ui?.stateId == Sdk.SidecarTakeoutStateDone -> stringResource(R.string.takeout_done)
+    // of one that isn't whole the page says so, with what it goes without
+    ui?.stateId == Sdk.SidecarTakeoutStateDone -> stringResource(if (0 < ui.missingCount) R.string.takeout_row_line else R.string.takeout_done)
     ui?.readOnly == true -> stringResource(R.string.takeout_plan_ended)
     else -> stringResource(R.string.takeout_row_line)
 }
@@ -413,7 +485,8 @@ private val partWords = mapOf(
 private val leftIds = setOf(
     Sdk.SidecarTakeoutLeftOldVersions, Sdk.SidecarTakeoutLeftElsewhere, Sdk.SidecarTakeoutLeftMailElsewhere, Sdk.SidecarTakeoutLeftCalendars,
     Sdk.SidecarTakeoutLeftPasskeys, Sdk.SidecarTakeoutLeftLogins, Sdk.SidecarTakeoutLeftLoginsHere, Sdk.SidecarTakeoutLeftTeam,
-    Sdk.SidecarTakeoutLeftMembers, Sdk.SidecarTakeoutLeftDrafts, Sdk.SidecarTakeoutLeftUnread,
+    Sdk.SidecarTakeoutLeftTeamClosed, Sdk.SidecarTakeoutLeftGroups, Sdk.SidecarTakeoutLeftMembers, Sdk.SidecarTakeoutLeftDrafts,
+    Sdk.SidecarTakeoutLeftUnread,
 )
 
 @Composable
@@ -428,6 +501,8 @@ private fun leftLine(left: TakeoutLeft): String {
         Sdk.SidecarTakeoutLeftLogins -> stringResource(R.string.takeout_left_logins)
         Sdk.SidecarTakeoutLeftLoginsHere -> stringResource(R.string.takeout_left_logins_here)
         Sdk.SidecarTakeoutLeftTeam -> pluralStringResource(R.plurals.takeout_left_team, count, count)
+        Sdk.SidecarTakeoutLeftTeamClosed -> pluralStringResource(R.plurals.takeout_left_team_closed, count, count)
+        Sdk.SidecarTakeoutLeftGroups -> pluralStringResource(R.plurals.takeout_left_groups, count, count)
         Sdk.SidecarTakeoutLeftMembers -> pluralStringResource(R.plurals.takeout_left_members, count, count)
         Sdk.SidecarTakeoutLeftDrafts -> pluralStringResource(R.plurals.takeout_left_drafts, count, count)
         else -> pluralStringResource(R.plurals.takeout_left_unread, count, count)
