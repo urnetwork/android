@@ -2,6 +2,8 @@ package com.bringyour.network.ui.account.team
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -25,14 +27,19 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStatus
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.pageAddress
@@ -70,6 +77,11 @@ internal data class TeamDomain(
     val dropMillis: Long,
     val records: List<TeamDomainRecord>,
     val recordsUnread: Boolean,
+    // how the names that sign its mail are set, an Sdk.SidecarTeamMail*, and the ways there are; none where there is no choice
+    val mailWayId: String = "",
+    val mailWayIds: List<String> = emptyList(),
+    // the zone is ours at the domain's own name servers, as last looked
+    val zoneSet: Boolean = false,
 )
 
 @Immutable
@@ -107,6 +119,9 @@ internal fun teamDomainsController(controller: SidecarTeamDomainsViewController)
                     dropMillis = row.dropMillis,
                     records = sdkValues(row.records.len(), row.records::get) { TeamDomainRecord(it.useId, it.type, it.name, it.value) },
                     recordsUnread = row.recordsUnread,
+                    mailWayId = row.mailWayId,
+                    mailWayIds = row.mailWayIds?.texts().orEmpty(),
+                    zoneSet = row.zoneSet,
                 )
             },
             whole = snapshot.whole,
@@ -133,6 +148,7 @@ internal interface TeamDomainsActions {
     fun add(id: Long) = Unit
     fun closeAdd(id: Long) = Unit
     fun check(domain: String) = Unit
+    fun mailWay(domain: String, wayId: String) = Unit
     fun openRemoval(domain: String) = Unit
     fun confirmRemoval(id: Long) = Unit
     fun closeRemoval(id: Long) = Unit
@@ -186,6 +202,10 @@ internal fun TeamDomainsPage(viewModel: TeamViewModel, place: TeamPlace, onBack:
 
             override fun check(domain: String) {
                 page.controller?.checkNow(domain)
+            }
+
+            override fun mailWay(domain: String, wayId: String) {
+                page.controller?.setMailWay(domain, wayId)
             }
 
             override fun openRemoval(domain: String) {
@@ -279,6 +299,7 @@ internal fun TeamDomainFrame(ui: TeamDomainsUi?, domain: TeamDomain?, host: Side
                 group("ownership") {
                     TeamDomainOwnership(domain, ui?.check?.takeIf { it.domain == domain.domain }, mayChange, actions)
                 }
+                if (domain.mailWayIds.isNotEmpty()) block("mail-way") { TeamMailWay(domain, actions) }
                 rows(domain.records, key = { it.type + " " + it.name + " " + it.value }) { record ->
                     val use = stringResource(teamRecordUse(record.useId))
                     KitRow(
@@ -318,6 +339,27 @@ private fun TeamDomainOwnership(domain: TeamDomain, check: TeamDomainActUi?, may
             else -> KitEnd.None
         },
     )
+}
+
+/** One record for all of the names that sign the Team's mail, or each by itself. It changes which records are shown. */
+@Composable
+private fun TeamMailWay(domain: TeamDomain, actions: TeamDomainsActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitNote(stringResource(R.string.team_mail_way))
+        KitChoice(
+            domain.mailWayIds.mapNotNull { id -> teamMailWay(id)?.let { KitOption(id, stringResource(it.first), detail = stringResource(it.second)) } },
+            domain.mailWayId,
+            onSelect = { actions.mailWay(domain.domain, it) },
+        )
+        if (domain.zoneSet) KitStatus(KitDot.Good, stringResource(R.string.team_mail_zone_set))
+    }
+}
+
+/** A way's name and what it means; null for one of a newer sdk. */
+private fun teamMailWay(id: String): Pair<Int, Int>? = when (id) {
+    Sdk.SidecarTeamMailZone -> R.string.team_mail_way_zone to R.string.team_mail_way_zone_note
+    Sdk.SidecarTeamMailNames -> R.string.team_mail_way_names to R.string.team_mail_way_names_note
+    else -> null
 }
 
 @StringRes

@@ -288,6 +288,7 @@ private fun OtherDeviceList(
                 title = deviceTitle(device.name),
                 supporting = listOfNotNull(
                     if (device.addedAtMillis == 0L) null else stringResource(R.string.approval_device_added, day(device.addedAtMillis)),
+                    device.letIn?.let { deviceLetInLines(it) }?.ifEmpty { null }?.joinToString("\n"),
                     if (device.keepSaving) stringResource(R.string.other_device_keep_saving) else null,
                     if (device.notKept) stringResource(R.string.other_device_keep_not, pageName(deviceTitle(device.name))) else null,
                 ).joinToString("\n").ifEmpty { null },

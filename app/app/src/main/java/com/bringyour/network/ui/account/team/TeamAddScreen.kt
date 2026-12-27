@@ -47,10 +47,12 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
@@ -74,6 +76,10 @@ internal interface TeamAddActions {
     fun uses(id: Long, uses: Long) = Unit
     fun seconds(id: Long, seconds: Long) = Unit
     fun ephemeral(id: Long, ephemeral: Boolean) = Unit
+    fun keyName(id: Long, name: String) = Unit
+    // "" for the person's own devices
+    fun keyRole(id: Long, key: String) = Unit
+    fun preApproved(id: Long, on: Boolean) = Unit
     fun scope(id: Long, scope: String, chosen: Boolean) = Unit
     fun send(id: Long) = Unit
     fun closeForm(id: Long) = Unit
@@ -129,6 +135,18 @@ internal fun TeamAddPage(viewModel: TeamViewModel, place: TeamPlace, onBack: () 
 
             override fun ephemeral(id: Long, ephemeral: Boolean) {
                 page.controller?.setEphemeral(id, ephemeral)
+            }
+
+            override fun keyName(id: Long, name: String) {
+                page.controller?.setKeyName(id, name)
+            }
+
+            override fun keyRole(id: Long, key: String) {
+                page.controller?.setKeyRole(id, key)
+            }
+
+            override fun preApproved(id: Long, on: Boolean) {
+                page.controller?.setPreApproved(id, on)
             }
 
             override fun scope(id: Long, scope: String, chosen: Boolean) {
@@ -228,14 +246,21 @@ internal fun TeamAuthKeysFrame(ui: TeamAddUi?, host: SidecarHostState, actions: 
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh) {
                 rows(ui?.keys.orEmpty(), key = { it.id }) { key ->
+                    val named = key.name.isNotEmpty()
                     KitRow(
-                        title = pageAddress(key.id),
+                        title = if (named) pageName(key.name) else stringResource(R.string.team_key_unnamed),
                         supporting = kitFacts(
+                            if (key.onlyAdmits) stringResource(R.string.team_key_only_admits) else null,
+                            teamKeyLetsIn(key),
+                            key.role?.let { teamChoiceName(it) },
                             if (key.mine) stringResource(R.string.team_people_you) else null,
                             stringResource(R.string.team_key_used, key.uses, key.maxUses),
                             if (0 < key.expireMillis) stringResource(R.string.expires) + " " + pageTime(key.expireMillis) else null,
                             if (key.ephemeral) stringResource(R.string.team_key_ephemeral) else null,
+                            // what tells two without a name apart
+                            if (named) null else pageAddress(key.id),
                         ),
+                        supportingTone = if (key.onlyAdmits) KitTone.Caution else KitTone.Neutral,
                         end = teamRevoke(key.revokeReasonId) { actions.openEnd(Sdk.SidecarTeamWayAuthKey, key.id) },
                     )
                 }
@@ -266,6 +291,14 @@ internal fun TeamOauthClientsFrame(ui: TeamAddUi?, host: SidecarHostState, actio
             }
         }
     }
+}
+
+/** That a key lets devices in without a question, and how many more until when. */
+@Composable
+private fun teamKeyLetsIn(key: TeamAuthKey): String? = when {
+    !key.preApproved -> null
+    0 < key.admitsUntilMillis -> stringResource(R.string.team_key_lets_in_left, key.letInLeft, pageTime(key.admitsUntilMillis))
+    else -> stringResource(R.string.team_key_lets_in_short)
 }
 
 @Composable
@@ -385,7 +418,9 @@ private fun InviteFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAdd
 @Composable
 private fun KeyFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddActions) {
     // a code is for the one device that reads it
-    if (form.wayId != Sdk.SidecarTeamWayQrCode) {
+    val many = form.wayId != Sdk.SidecarTeamWayQrCode
+    if (many) {
+        KeyName(form, enabled, actions)
         var uses by remember(form.id) { mutableStateOf(TextFieldValue(form.uses.toString())) }
         URTextInput(
             value = uses,
@@ -402,7 +437,7 @@ private fun KeyFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
         )
     }
     KitChoice(
-        options = teamDays(keyDays, enabled),
+        options = teamDays(keyDays.filter { form.key.maxExpireSeconds <= 0 || it * DAY_SECONDS <= form.key.maxExpireSeconds }, enabled),
         selected = form.expireSeconds / DAY_SECONDS,
         onSelect = { actions.seconds(form.id, it * DAY_SECONDS) },
     )
@@ -414,7 +449,78 @@ private fun KeyFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
             enabled = enabled,
         )
     }
-    KitNote(stringResource(R.string.team_key_still_waits))
+    if (many) KeyRole(form, enabled, actions)
+    if (many) KeyLetsIn(form, enabled, actions)
+    if (!form.key.preApproved) KitNote(stringResource(R.string.team_key_still_waits))
+}
+
+/** What the Team calls the key; no field where it can't have a name here. */
+@Composable
+private fun KeyName(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddActions) {
+    if (form.key.nameReasonId.isNotEmpty()) return
+    var name by remember(form.id) { mutableStateOf(TextFieldValue(form.key.name)) }
+    URTextInput(
+        value = name,
+        onValueChange = {
+            name = it
+            actions.keyName(form.id, it.text)
+        },
+        label = stringResource(R.string.team_key_name),
+        isValid = form.key.nameErrorId.isEmpty(),
+        enabled = enabled,
+    )
+    teamOwnRoleError(form.key.nameErrorId)?.let { KitNote(it) }
+}
+
+/** Whose the key's devices are: the person's own, or a role's. */
+@Composable
+private fun KeyRole(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddActions) {
+    KitNote(stringResource(R.string.team_key_role))
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.team_key_role_own),
+            end = KitEnd.Choice(form.key.role == null),
+            enabled = enabled,
+            onClick = { actions.keyRole(form.id, "") },
+        )
+        form.key.roles.forEach { role ->
+            KitRow(
+                title = teamChoiceName(role),
+                end = KitEnd.Choice(role.key == form.key.role?.key),
+                enabled = enabled,
+                onClick = { actions.keyRole(form.id, role.key) },
+            )
+        }
+    }
+    TeamFormNote(teamKeyReason(form.key.roleReasonId))
+}
+
+/** Whether the key lets devices in by itself, and what that means wherever it is on: never behind a tap. */
+@Composable
+private fun KeyLetsIn(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddActions) {
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.team_key_lets_in),
+            supporting = teamKeyReason(form.key.preApprovedReasonId),
+            end = KitEnd.Switch(form.key.preApproved) { actions.preApproved(form.id, it) },
+            enabled = enabled && form.key.preApprovedReasonId.isEmpty(),
+        )
+    }
+    if (form.key.preApproved) {
+        val end = teamDays(listOf(form.expireSeconds / DAY_SECONDS), enabled = true).first().label
+        KitNote(stringResource(R.string.team_key_lets_in_note, form.uses, end), tone = KitTone.Caution)
+    }
+}
+
+/** Why a key can't have a role, or let devices in by itself; null where nothing is in the way. */
+@Composable
+private fun teamKeyReason(id: String): String? = when (id) {
+    Sdk.SidecarTeamKeyNeedsRole -> stringResource(R.string.team_key_lets_in_needs_role)
+    Sdk.SidecarTeamKeyNoStorage -> stringResource(R.string.team_key_lets_in_no_storage)
+    Sdk.SidecarTeamAccessNotHeld -> stringResource(R.string.team_roles_not_held)
+    Sdk.SidecarTeamAccessUpgrade -> stringResource(R.string.team_roles_upgrade)
+    Sdk.SidecarTeamAccessForked -> stringResource(R.string.team_roles_forked)
+    else -> teamReason(id)
 }
 
 /** What was made, given once: a code to read, or a thing to copy. The text itself is not drawn. */
@@ -422,6 +528,7 @@ private fun KeyFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
 private fun ColumnScope.TeamMade(form: TeamAddFormUi) {
     val copy = rememberKitCopy()
     val name = stringResource(teamWayTitle(form.wayId))
+    if (form.key.preApproved) KitNote(stringResource(R.string.team_key_lets_in_done), tone = KitTone.Caution)
     if (form.wayId == Sdk.SidecarTeamWayQrCode) TeamQrCode(form.secret, name)
     KitNote(stringResource(R.string.team_secret_once))
     if (form.clientId.isNotEmpty()) {
@@ -438,6 +545,7 @@ private fun ColumnScope.TeamMade(form: TeamAddFormUi) {
         KitWeight.Secondary,
         fill = true,
     )
+    if (form.key.nameUnsaved) KitNote(stringResource(R.string.team_key_name_unsaved))
 }
 
 // drawn off the main thread: a code this size is hundreds of thousands of pixels. One too long for a code draws none, and is copied
@@ -473,7 +581,13 @@ internal fun TeamKeyEndConfirm(end: TeamKeyEndUi, actions: TeamAddActions) {
     }
     KitConfirm(
         title = title,
-        body = stringResource(if (key) R.string.team_auth_key_end_effect else R.string.team_oauth_client_end_effect),
+        body = stringResource(
+            when {
+                end.letsIn -> R.string.team_key_end_lets_in
+                key -> R.string.team_auth_key_end_effect
+                else -> R.string.team_oauth_client_end_effect
+            },
+        ),
         confirm = KitAction(stringResource(R.string.agent_prefs_revoke), danger = true, onClick = { actions.confirmEnd(end.id) }),
         onDismiss = { actions.closeEnd(end.id) },
         busy = end.stateId == Sdk.SidecarTeamStepSending,

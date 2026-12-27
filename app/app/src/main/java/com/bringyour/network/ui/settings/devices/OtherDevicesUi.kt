@@ -48,6 +48,8 @@ internal data class OtherDevice(
     // of a removed one whose notes and settings the person kept: they are still being saved, or weren't kept
     val keepSaving: Boolean = false,
     val notKept: Boolean = false,
+    // null where this phone can't tell
+    val letIn: DeviceLetIn? = null,
 ) : KitRowValue
 
 /** Taking one device away, as far as it is. */
@@ -136,6 +138,7 @@ private fun otherDevice(row: SidecarOtherDeviceRow) = OtherDevice(
     canRevoke = row.canRevoke,
     keepSaving = row.keepSaving,
     notKept = row.notKept,
+    letIn = row.letIn?.toUi(),
 )
 
 private fun revocation(revocation: SidecarDeviceRevocation, previous: RevocationUi?, version: Long): RevocationUi {

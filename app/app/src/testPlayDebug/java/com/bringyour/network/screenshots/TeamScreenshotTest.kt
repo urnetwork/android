@@ -32,6 +32,11 @@ import com.bringyour.network.ui.account.team.AccountTeamIdentity
 import com.bringyour.network.ui.account.team.DeviceApprovalFrame
 import com.bringyour.network.ui.account.team.TeamAddActions
 import com.bringyour.network.ui.account.team.TeamAddFrame
+import com.bringyour.network.ui.account.team.TeamAccessChoice
+import com.bringyour.network.ui.account.team.TeamAddContent
+import com.bringyour.network.ui.account.team.TeamAddFoot
+import com.bringyour.network.ui.account.team.TeamAddFormUi
+import com.bringyour.network.ui.account.team.TeamKeyFields
 import com.bringyour.network.ui.account.team.TeamAddUi
 import com.bringyour.network.ui.account.team.TeamAuditActions
 import com.bringyour.network.ui.account.team.TeamAuditDetails
@@ -547,6 +552,22 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
     fun mediumWaysInLargeTextRtl() = capture("team-admin-add-medium-rtl") { TeamAddFrame(add(), host, object : TeamAddActions {}, onBack = {}) }
 
+    /** A key that lets devices in says what that means under its switch, wherever the switch is on. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aKeyThatLetsDevicesIn() = capture("team-key-lets-in-compact") {
+        val actions = object : TeamAddActions {}
+        val form = TeamAddFormUi(
+            id = 1, wayId = Sdk.SidecarTeamWayAuthKey, stateId = Sdk.SidecarTeamStepEdit, email = "", emailErrorId = "", roleId = "", roles = emptyList(),
+            expireDays = 0, maxExpireDays = 0, seatsFull = false, uses = 10, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60, ephemeral = false,
+            key = TeamKeyFields(name = "Build servers", role = servers, roles = listOf(servers), preApproved = true, maxExpireSeconds = 90L * 24 * 60 * 60),
+            scopes = emptyList(), chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = null,
+        )
+        SheetOver(page = { TeamAuthKeysFrame(add(), host, actions, onBack = {}) }) {
+            KitSheetContent(stringResource(R.string.team_auth_keys), foot = { TeamAddFoot(form, actions) }) { TeamAddContent(form, actions) }
+        }
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun compactHeightAuthKeys() = capture("team-admin-keys-compact-height") {
@@ -737,7 +758,7 @@ class TeamScreenshotTest : ScreenshotTest() {
             TeamDomain(
                 "example.test", Sdk.SidecarTeamDomainVerified, hour, 0,
                 listOf(TeamDomainRecord(Sdk.SidecarTeamRecordOwnership, "TXT", "_urnetwork.example.test", "ur-verify=0000")),
-                recordsUnread = false,
+                recordsUnread = false, mailWayId = Sdk.SidecarTeamMailZone, mailWayIds = listOf(Sdk.SidecarTeamMailZone, Sdk.SidecarTeamMailNames), zoneSet = true,
             ),
             TeamDomain("new.example.test", Sdk.SidecarTeamDomainMissing, 0, 0, emptyList(), recordsUnread = false),
         ),
@@ -825,6 +846,8 @@ class TeamScreenshotTest : ScreenshotTest() {
         PageRead(KitShown(body)), window(people), showSearch = false, query = "", owedMemberIds = emptyList(), person = null, removal = null,
     )
 
+    private val servers = TeamAccessChoice("tag:servers", Sdk.SidecarTeamAccessTag, name = "servers")
+
     private fun add() = TeamAddUi(
         read = content,
         ways = listOf(
@@ -837,7 +860,10 @@ class TeamScreenshotTest : ScreenshotTest() {
         keysRead = content,
         keys = listOf(
             TeamAuthKey("key-1", mine = true, uses = 1, maxUses = 5, expireMillis = 0, ephemeral = false, revokeReasonId = ""),
-            TeamAuthKey("key-2", mine = false, uses = 0, maxUses = 1, expireMillis = 0, ephemeral = true, revokeReasonId = ""),
+            TeamAuthKey(
+                "key-2", mine = false, uses = 0, maxUses = 10, expireMillis = 0, ephemeral = true, revokeReasonId = "", name = "Build servers", role = servers,
+                preApproved = true, admitsUntilMillis = hour, letInLeft = 10,
+            ),
         ),
         clientsRead = content,
         clients = emptyList(),
