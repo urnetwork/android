@@ -58,6 +58,9 @@ internal interface StorageCopiesActions {
     fun confirmTakeOver(questionVersion: Long) = Unit
     fun cancelTakeOver() = Unit
 
+    /** After the page's question: this device's own copy goes, with the changes that the storage in use doesn't have. */
+    fun delete(key: String) = Unit
+
     /** Takes the lost device out of the network. The device's unlock comes, and no question of the page's. */
     fun removeLost() = Unit
     fun dismissNotice() = Unit
@@ -94,6 +97,10 @@ internal fun StorageCopiesScreen(onBack: () -> Unit, viewModel: StorageCopiesVie
                 page.controller?.cancelTakeOver()
             }
 
+            override fun delete(key: String) {
+                page.controller?.delete(key)
+            }
+
             override fun removeLost() {
                 page.controller?.removeLost()
             }
@@ -114,6 +121,7 @@ internal fun StorageCopiesScreen(onBack: () -> Unit, viewModel: StorageCopiesVie
 internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, actions: StorageCopiesActions, onBack: () -> Unit) {
     // the row whose copy is to be removed, once the person was asked
     var removing by remember { mutableStateOf<String?>(null) }
+    var deleting by remember { mutableStateOf<String?>(null) }
     // the storage went to URnetwork meanwhile
     if (ui != null && !ui.offered && ui.read.shown.body == KitBody.Content) LaunchedEffect(Unit) { onBack() }
     val read = ui?.read ?: pageReadOf(host)
@@ -158,12 +166,26 @@ internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, ac
                 // the rows come in their groups' order
                 for ((groupId, rows) in ui.rows.groupBy { it.groupId }) {
                     groups[groupId]?.let { title(it, key = "group:$groupId") }
-                    rows(rows, key = { it.key }) { row -> CopyRow(row, ui, actions) { removing = row.key } }
+                    rows(rows, key = { it.key }) { row -> CopyRow(row, ui, actions, onDelete = { deleting = row.key }) { removing = row.key } }
                 }
             }
         }
     }
     ui?.question?.let { TakeOverSheet(it, busy = ui.actId == Sdk.SidecarStorageCopyActionTakeOver, actions) }
+    val ahead = ui?.rows?.firstOrNull { it.key == deleting && it.actionId == Sdk.SidecarStorageCopyActionDelete }
+    // a question whose copy is no longer ahead goes for good: it doesn't come back with the next one
+    LaunchedEffect(ahead == null) { if (ahead == null) deleting = null }
+    ahead?.let { own ->
+        KitConfirm(
+            title = stringResource(R.string.storage_copy_delete_title, pageName(own.deviceName)),
+            body = stringResource(R.string.storage_copy_delete_body),
+            confirm = KitAction(stringResource(R.string.storage_copy_delete), danger = true) {
+                deleting = null
+                actions.delete(own.key)
+            },
+            onDismiss = { deleting = null },
+        )
+    }
     // a copy that ended by itself meanwhile takes its question with it
     val asked = ui?.rows?.firstOrNull { it.key == removing && (it.canRemove || it.actionId == Sdk.SidecarStorageCopyActionRemove) } ?: return
     KitConfirm(
@@ -261,7 +283,7 @@ private fun copiesHead(ui: StorageCopiesUi): List<String> {
 }
 
 @Composable
-private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCopiesActions, onRemove: () -> Unit) {
+private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCopiesActions, onDelete: () -> Unit, onRemove: () -> Unit) {
     val waits = ui.actId.isNotEmpty()
     val busy = waits && ui.actKey == row.key
     val remove = KitAction(stringResource(R.string.storage_copy_remove), danger = true, enabled = !waits, onClick = onRemove)
@@ -281,14 +303,13 @@ private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCo
             else -> KitEnd.None
         },
     )
-    if (row.actionId == Sdk.SidecarStorageCopyActionTakeOver) {
-        Box(Modifier.fillMaxWidth().padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m)) {
-            KitButton(
-                KitAction(stringResource(R.string.storage_copy_take_over), danger = true, enabled = !waits) { actions.askTakeOver(row.key) },
-                KitWeight.Secondary,
-            )
-        }
+    // what stands under the row, before removing, which is in its menu then
+    val act = when (row.actionId) {
+        Sdk.SidecarStorageCopyActionTakeOver -> KitAction(stringResource(R.string.storage_copy_take_over), danger = true, enabled = !waits) { actions.askTakeOver(row.key) }
+        Sdk.SidecarStorageCopyActionDelete -> KitAction(stringResource(R.string.storage_copy_delete), danger = true, enabled = !waits, onClick = onDelete)
+        else -> return
     }
+    Box(Modifier.fillMaxWidth().padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m)) { KitButton(act, KitWeight.Secondary) }
 }
 
 @Composable

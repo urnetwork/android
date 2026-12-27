@@ -42,6 +42,7 @@ internal fun nameError(id: String): Int = when (id) {
     Sdk.SidecarNameErrorMissing -> R.string.name_error_missing
     Sdk.SidecarNameErrorLong -> R.string.name_error_long
     Sdk.SidecarNameErrorTooSoon -> R.string.name_error_too_soon
+    Sdk.SidecarNameErrorClaimOpen -> R.string.name_error_claim_open
     Sdk.SidecarNameErrorUnavailable -> R.string.name_error_unavailable
     else -> R.string.name_error_failed
 }

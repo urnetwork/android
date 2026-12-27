@@ -274,6 +274,7 @@ class StoragePagesFixtureTest {
         override fun askTakeOver(key: String) = say("ask take over $key")
         override fun confirmTakeOver(questionVersion: Long) = say("take over $questionVersion")
         override fun cancelTakeOver() = say("cancel take over")
+        override fun delete(key: String) = say("delete $key")
         override fun removeLost() = say("remove lost")
     }
 
@@ -375,6 +376,26 @@ class StoragePagesFixtureTest {
         change { ui = ui.copy(holderName = "URnetwork", holderKindId = Sdk.SidecarStorageHolderHosted) }
         has(words(R.string.storage_copy_ahead))
         hasNot(words(R.string.storage_copy_about, "URnetwork"))
+    }
+
+    /** Nobody can bring back what an own copy has more, so it goes only after the question that says so. */
+    @Test
+    fun anOwnCopyThatIsAheadIsDeletedAfterItsQuestion() {
+        val ahead = StorageCopyRow(
+            "c", Sdk.SidecarStorageCopyGroupCopies, "Pixel 9", thisDevice = true, stateId = Sdk.SidecarStorageCopyAhead, actionId = Sdk.SidecarStorageCopyActionDelete,
+        )
+        var ui by mutableStateOf(copies.copy(rows = listOf(ahead)))
+        draw { StorageCopiesFrame(ui, SidecarHostState.Online, copiesActions) {} }
+        button(R.string.storage_copy_delete).performClick()
+        has(words(R.string.storage_copy_delete_title, "Pixel 9"))
+        has(words(R.string.storage_copy_delete_body))
+        assertAsked()
+        compose.onAllNodes(hasText(words(R.string.storage_copy_delete)) and hasClickAction()).let { it[it.fetchSemanticsNodes().lastIndex] }.performClick()
+        assertAsked("delete c")
+        // the storage has the changes by now: the copy is an ordinary one, and there is no question left to answer
+        button(R.string.storage_copy_delete).performClick()
+        change { ui = copies.copy(rows = listOf(ahead.copy(stateId = Sdk.SidecarStorageCopyCurrent, currentAtMillis = AT, actionId = ""))) }
+        hasNot(words(R.string.storage_copy_delete_title, "Pixel 9"))
     }
 
     /** Of when a copy is, is all that is said of it. */
