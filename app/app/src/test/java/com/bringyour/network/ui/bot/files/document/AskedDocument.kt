@@ -11,6 +11,11 @@ internal class AskedDocument : DocumentActions {
     /** All acts since the last look. */
     fun take(): List<String> = asked.toList().also { asked.clear() }
 
+    /** Something asked of the file itself meanwhile, in the same order: Save, Undo. */
+    fun also(what: String) {
+        asked += what
+    }
+
     private fun say(vararg words: Any) {
         sent += 1
         asked += words.joinToString(" ").replace("\n", "\\n").replace(LINE_BREAK.toString(), "\\l")
