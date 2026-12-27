@@ -20,6 +20,7 @@ import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
 import com.bringyour.network.ui.burner.compose.ComposePlace
 import com.bringyour.network.ui.burner.compose.ComposeScreen
 import com.bringyour.network.ui.burner.deletions.RemovedDeletionsScreen
+import com.bringyour.network.ui.burner.forwarding.ForwardingScreen
 import com.bringyour.network.ui.burner.group.GroupScreen
 import com.bringyour.network.ui.burner.group.NewGroupScreen
 import com.bringyour.network.ui.burner.indexer.IndexerPlaces
@@ -123,6 +124,9 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
     burnerScreen<BurnerRoute.Spam> {
         SpamScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Spam>(), openModels = { navController.navigate(Route.BotModels) })
     }
+    burnerScreen<BurnerRoute.Forwarding> {
+        ForwardingScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Forwarding>())
+    }
     burnerScreen<BurnerRoute.Records> {
         RecordsScreen(
             hiltViewModel(), navController.backFrom<BurnerRoute.Records>(),
@@ -191,9 +195,13 @@ private fun MailPlaceScreen(navController: NavController, place: MailPlace) {
             onBack = { navController.closeBurnerList() },
             besideHome = BurnerPane.HOME in start,
             open = { route -> navController.openFromBurnerList(route) },
+            openApproval = navController::openApproval,
         )
     }
 }
+
+/** One approval, over the page that waits for it. */
+internal fun NavController.openApproval(approvalId: String) = navigate(Route.WaitingApproval(approvalId)) { launchSingleTop = true }
 
 /** A message (B12), with what stands beside it in the list it was opened from. */
 @Composable
@@ -211,6 +219,7 @@ private fun MessagePlace(navController: NavController, id: String, open: (Burner
         listed = list?.mail?.shown()?.window,
         show = { next -> navController.openFromBurnerList(BurnerRoute.Message(next)) },
         open = open,
+        openApproval = navController::openApproval,
     )
 }
 

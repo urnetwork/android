@@ -133,8 +133,14 @@ internal data class MailNotice(
     val undoes: Boolean = false,
     val canUndo: Boolean = false,
     val notLearned: Boolean = false,
-    // whether it may be reported to URnetwork is asked once, with the first that would be
+    // it can be reported, to an Sdk.SidecarMailReportTo*, and only the person's tap does
     val asksReport: Boolean = false,
+    val reportTo: String = "",
+    // the person has read what a report sends
+    val reportNoticeSeen: Boolean = false,
+    // what became of the report, an Sdk.SidecarMailReport*, and the approval it waits for
+    val reportState: String = "",
+    val reportApprovalId: String = "",
 )
 
 internal fun mailListController(controller: SidecarMailListViewController) =
@@ -210,4 +216,6 @@ internal fun mailRow(row: SidecarMailRow) = MailRow(
     unsubscribedRuleId = row.unsubscribedRuleId,
 )
 
-internal fun SidecarMailNotice.toUi() = MailNotice(number, change, state, undoes, canUndo, notLearned, asksReport)
+internal fun SidecarMailNotice.toUi() = MailNotice(
+    number, change, state, undoes, canUndo, notLearned, asksReport, reportTo, reportNoticeSeen, reportState, reportApprovalId,
+)

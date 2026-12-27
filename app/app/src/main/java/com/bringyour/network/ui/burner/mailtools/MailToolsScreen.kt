@@ -20,6 +20,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.burner.forwarding.forwardingStateWord
 import com.bringyour.network.ui.burner.senders.CleanupContacts
 import com.bringyour.network.ui.burner.spam.SpamUi
 import com.bringyour.network.ui.burner.spam.mailSpamController
@@ -105,9 +106,10 @@ internal fun MailToolsScreen(
             }
         }
     }
-    // a rule was turned on or off on its page meanwhile
+    // a rule or forwarding was turned on or off on its page meanwhile
     LifecycleResumeEffect(page.holder) {
         page.controller?.countRules()
+        page.controller?.readForwarding()
         onPauseOrDispose {}
     }
     val actions = remember(viewModel, open, contactsRequest) {
@@ -217,6 +219,15 @@ private fun Tools(
                             supporting = if (spam.chosenName.isEmpty()) stringResource(R.string.burner_spam_model_filter) else pageName(spam.chosenName),
                             end = KitEnd.Go(),
                             onClick = { open(BurnerRoute.Spam) },
+                        )
+                    }
+                }
+                if (ui.canForward) {
+                    group("forwarding") {
+                        KitRow(
+                            title = stringResource(R.string.burner_forwarding),
+                            end = KitEnd.Go(forwardingStateWord(ui.forwardingId)?.let { stringResource(it) }),
+                            onClick = { open(BurnerRoute.Forwarding) },
                         )
                     }
                 }

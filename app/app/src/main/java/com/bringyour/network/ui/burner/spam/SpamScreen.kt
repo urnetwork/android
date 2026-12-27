@@ -137,7 +137,7 @@ internal fun SpamFrame(
                     group("choices") {
                         for (choice in ui.choices) SpamChoiceRow(choice, ui, onChoose = { if (choice.asks) asking = choice.id else actions.choose(choice.id) }, openModels)
                     }
-                    reports(ui, actions)
+                    if (ui.hasReports) reports(ui, actions)
                 }
             }
         }
@@ -214,6 +214,7 @@ private fun KitColumnScope.reports(ui: SpamUi, actions: SpamActions) {
             enabled = ui.canSetReports,
         )
     }
+    block("reports-tap", KitBlock.Note) { KitNote(stringResource(R.string.burner_spam_report_tap)) }
 }
 
 /** What the person accepts first, whole. The model is asked for again once they did, and only then. */

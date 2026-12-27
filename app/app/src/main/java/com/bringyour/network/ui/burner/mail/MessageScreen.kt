@@ -134,6 +134,8 @@ internal fun MessageScreen(
     listed: Any?,
     show: (id: String) -> Unit,
     open: (BurnerRoute) -> Unit,
+    // the approval that a report of spam waits for
+    openApproval: (approvalId: String) -> Unit,
 ) {
     val page = viewModel.message
     val host by viewModel.hostState.collectAsState()
@@ -207,7 +209,7 @@ internal fun MessageScreen(
     val older = remember(id, listed) { neighbor(id, true) }
     // what another message left on the page is not this one's
     val ui = page.shown()?.takeIf { it.id == id }
-    MessageFrame(id, ui, host, actions, onBack, newer, older, show, open, noticeHere = !besideList)
+    MessageFrame(id, ui, host, actions, onBack, newer, older, show, open, noticeHere = !besideList, openApproval = openApproval)
 }
 
 /** A message, drawn from state alone. */
@@ -223,6 +225,7 @@ internal fun MessageFrame(
     show: (id: String) -> Unit = {},
     open: (BurnerRoute) -> Unit = {},
     noticeHere: Boolean = true,
+    openApproval: ((approvalId: String) -> Unit)? = null,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
@@ -271,7 +274,7 @@ internal fun MessageFrame(
             )
         },
         foot = when {
-            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport) })
+            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport, openApproval) })
             message != null && ui.bar.isNotEmpty() -> ({ MessageBar(ui.bar, act) })
             else -> null
         },
@@ -279,8 +282,11 @@ internal fun MessageFrame(
         val missing = ui?.content?.let { missingWords(it) }
         val replies = when {
             message == null -> null
-            message.replyFrom.isNotEmpty() -> stringResource(R.string.burner_replies_from, pageAddress(message.replyFrom))
             message.replyBlocked == Sdk.SidecarMailReplyNoAddress -> stringResource(R.string.burner_no_reply)
+            // it has an address, which answers nobody now
+            message.replyBlocked == Sdk.SidecarMailReplyCategoryPaused -> stringResource(R.string.burner_reply_category_paused)
+            message.replyBlocked == Sdk.SidecarMailReplyCategoryEnded -> stringResource(R.string.burner_reply_category_ended)
+            message.replyFrom.isNotEmpty() -> stringResource(R.string.burner_replies_from, pageAddress(message.replyFrom))
             else -> null
         }
         KitColumn {
@@ -555,6 +561,7 @@ private fun MessageBar(bar: List<MessageAct>, act: (MessageAct) -> Unit) {
 internal fun actWord(act: String): Int = when (act) {
     Sdk.SidecarMailActReply -> R.string.burner_reply
     Sdk.SidecarMailActForward -> R.string.burner_forward
+    Sdk.SidecarMailActReport -> R.string.burner_spam_report_yes
     Sdk.SidecarMailChangeArchive -> R.string.burner_archive
     Sdk.SidecarMailChangeToInbox -> R.string.burner_move_inbox
     Sdk.SidecarMailChangeTrash -> R.string.delete

@@ -31,6 +31,9 @@ internal data class MailToolsUi(
     // what a model on the device may do by itself, and how many of its rules are on
     val canRule: Boolean = false,
     val rulesOnCount: Int = 0,
+    // the mail of the network can go on to an address outside it, and an Sdk.SidecarMailForwarding* state
+    val canForward: Boolean = false,
+    val forwardingId: String = "",
     val calendarRead: PageRead,
     val calendars: List<LinkedCalendar> = emptyList(),
     // an Sdk.SidecarAutoApproval*, "" while it is not known
@@ -80,6 +83,8 @@ internal fun mailToolsController(controller: SidecarMailToolsViewController) =
             cleanupCount = snapshot.cleanupCount.toInt(),
             canRule = snapshot.canRule,
             rulesOnCount = snapshot.rulesOnCount.toInt(),
+            canForward = snapshot.canForward,
+            forwardingId = snapshot.forwardingId,
             calendarRead = snapshot.calendarRead.toPage(),
             calendars = sdkValues(snapshot.calendars.len(), snapshot.calendars::get) {
                 LinkedCalendar(it.repoId, it.label, it.calendar, it.host, it.writable, it.isDefault)

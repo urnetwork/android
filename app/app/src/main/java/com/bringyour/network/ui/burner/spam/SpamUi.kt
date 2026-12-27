@@ -23,6 +23,8 @@ internal data class SpamUi(
     val refusedId: String = "",
     // what to accept first, for Sdk.SidecarMailSpamDisclosure
     val disclosureId: String = "",
+    // false on a device that reads its mail through its network's receiver, where the switches are
+    val hasReports: Boolean = false,
     val reports: Boolean = false,
     // nothing goes out before the person has read what a report sends
     val reportsWait: Boolean = false,
@@ -63,6 +65,7 @@ internal fun mailSpamController(controller: SidecarMailSpamViewController) = obj
         refusedModelId = snapshot.refusedModelId,
         refusedId = snapshot.refusedId,
         disclosureId = snapshot.disclosureId,
+        hasReports = snapshot.hasReports,
         reports = snapshot.reports,
         reportsWait = snapshot.reportsWait,
         providerReports = snapshot.providerReports,

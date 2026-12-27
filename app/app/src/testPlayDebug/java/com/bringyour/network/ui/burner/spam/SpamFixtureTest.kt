@@ -53,7 +53,7 @@ class SpamFixtureTest {
                 SpamChoice("sealed-1", Sdk.SidecarMailSpamKindSealed, "Tern Large", canChoose = true),
                 SpamChoice("open-1", Sdk.SidecarMailSpamKindProvider, "Heron", "Example AI", canChoose = false),
             ),
-            reports = true, reportsWait = true, canSetReports = true,
+            hasReports = true, reports = true, reportsWait = true, canSetReports = true,
         ),
     )
 
@@ -111,17 +111,34 @@ class SpamFixtureTest {
         text(R.string.burner_spam_report_notice).assertExists()
         row(words(R.string.burner_spam_report)).assertIsNotEnabled()
         row(words(R.string.burner_spam_report_provider)).assertIsNotEnabled()
+        text(R.string.burner_spam_report_tap).assertExists()
+        // the switches are where the network's mail comes in
+        show(ui.copy(hasReports = false))
+        text(R.string.burner_spam_report_notice).assertDoesNotExist()
+        text(R.string.burner_spam_report_tap).assertDoesNotExist()
+        row(words(R.string.burner_spam_report)).assertDoesNotExist()
     }
 
-    /** The first spam that would be reported asks. Closing the question answers nothing, and the notice with its undo stays till then. */
+    private var notice by mutableStateOf(MailNotice(7, Sdk.SidecarMailChangeSpam, "", canUndo = true, asksReport = true, reportTo = Sdk.SidecarMailReportToUrnetwork))
+
+    private fun openNotice() = compose.setContent {
+        URNetworkTheme {
+            MailNoticeBar(
+                notice, onUndo = { said += "undo $it" }, onDismiss = { said += "gone $it" },
+                onReport = { number, yes -> said += "report $number $yes" }, onApproval = { said += "approval $it" },
+            )
+        }
+    }
+
+    private fun show(next: MailNotice) {
+        compose.runOnIdle { notice = next }
+        compose.waitForIdle()
+    }
+
+    /** Before the first report the person reads what one sends. Closing the question answers nothing, and the notice with its undo stays till then. */
     @Test
     fun theFirstReportIsAskedFor() {
-        var notice by mutableStateOf(MailNotice(7, Sdk.SidecarMailChangeSpam, "", canUndo = true, asksReport = true))
-        compose.setContent {
-            URNetworkTheme {
-                MailNoticeBar(notice, onUndo = { said += "undo $it" }, onDismiss = { said += "gone $it" }, onReport = { number, yes -> said += "report $number $yes" })
-            }
-        }
+        openNotice()
         compose.mainClock.advanceTimeBy(60_000)
         assertEquals(emptyList<String>(), said)
         text(R.string.burner_spam_report_notice).assertExists()
@@ -131,5 +148,44 @@ class SpamFixtureTest {
         compose.runOnIdle { notice = notice.copy(asksReport = false) }
         compose.mainClock.advanceTimeBy(60_000)
         compose.runOnIdle { assertEquals(listOf("report 7 false", "gone 7"), said) }
+    }
+
+    /** After that a report is one tap beside the undo, and the notice says what became of it. */
+    @Test
+    fun aReportIsATapAndSaysWhatBecameOfIt() {
+        notice = notice.copy(reportNoticeSeen = true)
+        openNotice()
+        text(R.string.burner_spam_report_notice).assertDoesNotExist()
+        row(words(R.string.burner_spam_report_yes)).performClick()
+        assertEquals(listOf("report 7 true"), said)
+        show(notice.copy(asksReport = false, canUndo = false, reportState = Sdk.SidecarMailReportSending))
+        text(R.string.burner_spam_report_sending).assertExists()
+        // it stays while the report goes out
+        compose.mainClock.advanceTimeBy(60_000)
+        assertEquals(1, said.size)
+        show(notice.copy(asksReport = true, canUndo = true, reportState = Sdk.SidecarMailReportFailed))
+        text(R.string.burner_spam_report_failed).assertExists()
+        row(words(R.string.burner_spam_report_yes)).assertExists()
+        show(notice.copy(asksReport = false, reportState = Sdk.SidecarMailReportWaiting, reportApprovalId = "a1"))
+        text(R.string.burner_spam_report_waiting).assertExists()
+        row(words(R.string.bot_thr_review)).performClick()
+        assertEquals("approval a1", said.last())
+        show(notice.copy(reportState = Sdk.SidecarMailReportSent, canUndo = false))
+        text(R.string.burner_spam_reported).assertExists()
+        compose.mainClock.advanceTimeBy(60_000)
+        compose.runOnIdle { assertEquals("gone 7", said.last()) }
+    }
+
+    /** Report on a message in Spam waits for who it would tell, and says nothing of a change. */
+    @Test
+    fun aReportFromTheMenuWaitsForItsAnswer() {
+        notice = MailNotice(8, Sdk.SidecarMailActReport, Sdk.SidecarMailNoticeDone)
+        openNotice()
+        compose.mainClock.advanceTimeBy(60_000)
+        compose.runOnIdle { assertEquals(emptyList<String>(), said) }
+        show(notice.copy(asksReport = true, reportTo = Sdk.SidecarMailReportToProvider))
+        text(R.string.burner_spam_report_ask_provider).assertExists()
+        show(notice.copy(asksReport = false, reportState = Sdk.SidecarMailReportNobody))
+        text(R.string.burner_spam_report_nobody).assertExists()
     }
 }

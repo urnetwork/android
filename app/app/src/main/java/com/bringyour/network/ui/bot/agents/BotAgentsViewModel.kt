@@ -146,6 +146,22 @@ class BotAgentViewModel @Inject constructor(host: SidecarHost, access: SidecarSd
         override fun end() = controller?.end() ?: Unit
     }
 
+    /** Its email address in the network, where the network has mail. */
+    internal val address = sidecarPage(
+        host = host,
+        access = access,
+        isLoading = { ui: BotAgentAddressUi -> ui.read.isLoading },
+        adapt = ::botAgentAddressController,
+        open = { sidecar, api -> sidecar.openAgentMailAddressViewController(api, name) },
+    )
+
+    internal val addressActions: BotAgentAddressActions = object : BotAgentAddressActions {
+        private val controller get() = address.controller
+
+        override fun create() = controller?.create() ?: Unit
+        override fun delete() = controller?.delete() ?: Unit
+    }
+
     /** Who of the Team may use it, and the answers that wait to go out. */
     internal val access = sidecarPage(
         host = host,

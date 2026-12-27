@@ -122,6 +122,8 @@ internal fun MailListScreen(
     // the home, with its New message, stands beside the list
     besideHome: Boolean,
     open: (BurnerRoute) -> Unit,
+    // the approval that a report of spam waits for
+    openApproval: (approvalId: String) -> Unit,
 ) {
     val page = viewModel.mail
     val host by viewModel.hostState.collectAsState()
@@ -185,6 +187,7 @@ internal fun MailListScreen(
         page.shown(), place, host, actions, onBack, open, chosen, viewModel.scroll,
         besideHome = besideHome,
         onEditInbox = { editing = true },
+        openApproval = openApproval,
     )
     if (editing && place is MailPlace.Inbox) {
         EditInboxSheet(place.address, viewModel.edit, host) { deleted ->
@@ -207,6 +210,7 @@ internal fun MailListFrame(
     scroll: KitWindowState = rememberKitWindowState(),
     besideHome: Boolean = false,
     onEditInbox: () -> Unit = {},
+    openApproval: ((approvalId: String) -> Unit)? = null,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val group = read.errorId == Sdk.SidecarMailErrorGroup
@@ -270,7 +274,7 @@ internal fun MailListFrame(
             )
         },
         foot = when {
-            ui?.notice != null -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport) })
+            ui?.notice != null -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss, actions::answerReport, openApproval) })
             // several pages held none of this list's mail: the person says whether to look on
             ui?.paused == true -> ({
                 KitButton(KitAction(stringResource(R.string.burner_look_further), onClick = actions::lookFurther), KitWeight.Secondary, fill = true)

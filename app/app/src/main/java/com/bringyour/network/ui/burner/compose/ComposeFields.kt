@@ -113,10 +113,11 @@ internal fun ComposeFields(ui: ComposeUi, texts: ComposeTexts, picks: ComposePic
 @Composable
 private fun FromRow(ui: ComposeUi, actions: ComposeActions) {
     var choosing by remember { mutableStateOf(false) }
-    val chooses = !ui.locked && (1 < ui.froms.size || ui.from.isEmpty() && ui.froms.isNotEmpty())
+    val chooses = !ui.locked && !ui.fromCategory && (1 < ui.froms.size || ui.from.isEmpty() && ui.froms.isNotEmpty())
     val address = if (ui.from.isEmpty()) stringResource(R.string.burner_choose_from) else pageAddress(ui.from)
     KitRow(
         title = stringResource(R.string.burner_from),
+        supporting = if (ui.fromCategory) stringResource(R.string.burner_reply_as_category, address) else null,
         end = if (chooses) KitEnd.Go(address) else KitEnd.Value(address),
         onClick = if (chooses) ({ choosing = true }) else null,
     )
