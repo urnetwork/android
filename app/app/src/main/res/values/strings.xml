@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Fewest providers</string>
     <string name="advanced_mobile_carrier">Mobile carrier</string>
     <string name="advanced_more">More</string>
+    <string name="advanced_new_address">New address</string>
+    <string name="advanced_new_address_changed">Address changed.</string>
+    <string name="advanced_new_address_changing">Changing address…</string>
+    <string name="advanced_new_address_failed">Couldn\'t change the address. Try again in a minute.</string>
+    <string name="advanced_new_address_no_supply">No other unique IP is available in this location right now. This device keeps its current one.</string>
+    <string name="advanced_new_address_not_connected">Works while you\'re connected to a location.</string>
+    <string name="advanced_new_address_rate_limited">You can get a new address once a minute and up to 60 times a day. Try again later.</string>
+    <string name="advanced_new_address_unconfirmed">We couldn\'t confirm that the address changed.</string>
     <string name="advanced_no_residential_supply">No residential exits are available here right now.</string>
     <string name="advanced_no_unique_supply">No unique exit is available here right now.</string>
     <string name="advanced_providers_note">Web and Streaming use both. Auto uses only the most.</string>
@@ -443,6 +451,7 @@
     <string name="countries">Countries</string>
     <string name="country">Country</string>
     <string name="country_multipliers">Country multipliers</string>
+    <string name="crash_report_prompt">The app closed unexpectedly. Send the crash report to help us fix it?</string>
     <string name="create">Create</string>
     <string name="create_account">Create account</string>
     <string name="create_account_2">Create Account</string>
@@ -732,6 +741,7 @@
     <string name="dns_verify_unconfirmed">Saved, but we can\'t confirm this profile. If the ID is wrong, %1$s answers without filtering.</string>
     <string name="done">Done</string>
     <string name="dont_see_it">Don\'t see it?</string>
+    <string name="dont_send">Don\'t send</string>
     <string name="earn_more_bullet_stay_connected">Stay connected daily = Earn up to %1$s GiB/Day</string>
     <string name="earning_multipliers">Earning multipliers</string>
     <string name="earnings">Earnings</string>
@@ -1607,6 +1617,7 @@
     <string name="sign_in_link_title">Sign in to %1$s?</string>
     <string name="sign_in_method_add_failed">We couldn\'t add the sign-in method. Try again.</string>
     <string name="sign_in_method_added_successfully">Sign-in method added successfully</string>
+    <string name="sign_in_method_off">Sign-in with %1$s is off right now. Use another sign-in of your account, or write to support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">We couldn\'t confirm the change to your sign-in methods. Check the list before trying again.</string>
     <string name="sign_in_method_remove_failed">We couldn\'t remove the sign-in method. Try again.</string>
     <string name="sign_in_methods">Sign-In Methods</string>

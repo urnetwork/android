@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">最少提供商数</string>
     <string name="advanced_mobile_carrier">移动运营商</string>
     <string name="advanced_more">增加</string>
+    <string name="advanced_new_address">新地址</string>
+    <string name="advanced_new_address_changed">地址已更换。</string>
+    <string name="advanced_new_address_changing">正在更换地址…</string>
+    <string name="advanced_new_address_failed">无法更换地址。请在一分钟后重试。</string>
+    <string name="advanced_new_address_no_supply">此位置目前没有其他可用的独立 IP。此设备将保留当前的 IP。</string>
+    <string name="advanced_new_address_not_connected">连接到某个位置时可用。</string>
+    <string name="advanced_new_address_rate_limited">每分钟可更换一次地址，每天最多 60 次。请稍后再试。</string>
+    <string name="advanced_new_address_unconfirmed">我们无法确认地址是否已更换。</string>
     <string name="advanced_no_residential_supply">此位置目前没有可用的住宅出口。</string>
     <string name="advanced_no_unique_supply">此位置目前没有可用的独立出口。</string>
     <string name="advanced_providers_note">网页和流媒体模式会同时使用这两项设置，自动模式只使用最多提供商数。</string>
@@ -440,6 +448,7 @@
     <string name="countries">国家</string>
     <string name="country">国家</string>
     <string name="country_multipliers">国家倍增器</string>
+    <string name="crash_report_prompt">应用意外关闭。要发送崩溃报告，帮助我们修复问题吗？</string>
     <string name="create">创建</string>
     <string name="create_account">创建账户</string>
     <string name="create_account_2">创建账户</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">已保存，但我们无法确认此配置文件。如果 ID 有误，%1$s 会在不过滤的情况下应答。</string>
     <string name="done">完成</string>
     <string name="dont_see_it">没有看到？</string>
+    <string name="dont_send">不发送</string>
     <string name="earn_more_bullet_stay_connected">每天保持连接 = 每日最多可赚 %1$s GiB</string>
     <string name="earning_multipliers">收益倍增器</string>
     <string name="earnings">收益</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">登录到 %1$s？</string>
     <string name="sign_in_method_add_failed">无法添加登录方式。请重试。</string>
     <string name="sign_in_method_added_successfully">登录方式添加成功</string>
+    <string name="sign_in_method_off">目前已关闭使用 %1$s 登录。请使用你账户的其他登录方式，或写信至 support@ur.io。</string>
     <string name="sign_in_method_outcome_unknown">无法确认登录方式的更改。请先查看列表，再重试。</string>
     <string name="sign_in_method_remove_failed">无法移除登录方式。请重试。</string>
     <string name="sign_in_methods">登录方式</string>

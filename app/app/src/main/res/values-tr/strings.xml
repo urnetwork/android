@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Minimum sağlayıcı</string>
     <string name="advanced_mobile_carrier">Mobil operatör</string>
     <string name="advanced_more">Daha fazla</string>
+    <string name="advanced_new_address">Yeni adres</string>
+    <string name="advanced_new_address_changed">Adres değiştirildi.</string>
+    <string name="advanced_new_address_changing">Adres değiştiriliyor…</string>
+    <string name="advanced_new_address_failed">Adres değiştirilemedi. Bir dakika sonra tekrar deneyin.</string>
+    <string name="advanced_new_address_no_supply">Şu anda bu konumda kullanılabilir başka benzersiz IP yok. Bu cihaz mevcut IP’sini korur.</string>
+    <string name="advanced_new_address_not_connected">Bir konuma bağlıyken çalışır.</string>
+    <string name="advanced_new_address_rate_limited">Dakikada bir kez ve günde en fazla 60 kez yeni adres alabilirsiniz. Daha sonra tekrar deneyin.</string>
+    <string name="advanced_new_address_unconfirmed">Adresin değiştiğini doğrulayamadık.</string>
     <string name="advanced_no_residential_supply">Şu anda burada kullanılabilir ev bağlantısı çıkışı yok.</string>
     <string name="advanced_no_unique_supply">Şu anda burada kullanılabilir benzersiz çıkış yok.</string>
     <string name="advanced_providers_note">Web ve Akış ikisini de kullanır. Otomatik yalnızca maksimumu kullanır.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Ülkeler</string>
     <string name="country">Ülke</string>
     <string name="country_multipliers">Ülke çarpanları</string>
+    <string name="crash_report_prompt">Uygulama beklenmedik şekilde kapandı. Sorunu düzeltmemize yardımcı olmak için çökme raporu gönderilsin mi?</string>
     <string name="create">Oluştur</string>
     <string name="create_account">Hesap oluştur</string>
     <string name="create_account_2">Hesap oluştur</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Kaydedildi, ancak bu profili doğrulayamıyoruz. ID yanlışsa %1$s filtreleme yapmadan yanıt verir.</string>
     <string name="done">Bitti</string>
     <string name="dont_see_it">Göremiyor musunuz?</string>
+    <string name="dont_send">Gönderme</string>
     <string name="earn_more_bullet_stay_connected">Her gün bağlı kalın = En fazla %1$s GiB/gün kazanın</string>
     <string name="earning_multipliers">Kazanç çarpanları</string>
     <string name="earnings">Kazançlar</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">%1$s ağında oturum açılsın mı?</string>
     <string name="sign_in_method_add_failed">Giriş yöntemini ekleyemedik. Tekrar deneyin.</string>
     <string name="sign_in_method_added_successfully">Giriş yöntemi başarıyla eklendi</string>
+    <string name="sign_in_method_off">%1$s ile oturum açma şu anda kapalı. Hesabınızın başka bir oturum açma yöntemini kullanın veya support@ur.io adresine yazın.</string>
     <string name="sign_in_method_outcome_unknown">Giriş yöntemlerinizdeki değişikliği doğrulayamadık. Tekrar denemeden önce listeyi kontrol edin.</string>
     <string name="sign_in_method_remove_failed">Giriş yöntemini kaldıramadık. Tekrar deneyin.</string>
     <string name="sign_in_methods">Giriş yöntemleri</string>

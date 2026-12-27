@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">न्यूनतम प्रदाता</string>
     <string name="advanced_mobile_carrier">मोबाइल ऑपरेटर</string>
     <string name="advanced_more">अधिक</string>
+    <string name="advanced_new_address">नया पता</string>
+    <string name="advanced_new_address_changed">पता बदल गया।</string>
+    <string name="advanced_new_address_changing">पता बदला जा रहा है…</string>
+    <string name="advanced_new_address_failed">पता नहीं बदला जा सका। एक मिनट बाद फिर कोशिश करें।</string>
+    <string name="advanced_new_address_no_supply">इस लोकेशन में अभी कोई दूसरा अद्वितीय IP उपलब्ध नहीं है। यह डिवाइस अपना मौजूदा IP रखेगा।</string>
+    <string name="advanced_new_address_not_connected">यह तब काम करता है जब आप किसी लोकेशन से कनेक्ट हों।</string>
+    <string name="advanced_new_address_rate_limited">आप हर मिनट में एक बार और दिन में 60 बार तक नया पता ले सकते हैं। बाद में फिर कोशिश करें।</string>
+    <string name="advanced_new_address_unconfirmed">हम पुष्टि नहीं कर सके कि पता बदला है।</string>
     <string name="advanced_no_residential_supply">यहाँ अभी कोई आवासीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_no_unique_supply">यहाँ अभी कोई अद्वितीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_providers_note">वेब और स्ट्रीमिंग दोनों का इस्तेमाल करते हैं। स्वचालित केवल अधिकतम का इस्तेमाल करता है।</string>
@@ -440,6 +448,7 @@
     <string name="countries">देश</string>
     <string name="country">देश</string>
     <string name="country_multipliers">देश गुणक</string>
+    <string name="crash_report_prompt">ऐप अचानक बंद हो गया। समस्या ठीक करने में हमारी मदद के लिए क्रैश रिपोर्ट भेजें?</string>
     <string name="create">बनाएँ</string>
     <string name="create_account">खाता बनाएँ</string>
     <string name="create_account_2">खाता बनाएं</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">सहेजा गया, लेकिन हम इस प्रोफ़ाइल की पुष्टि नहीं कर सकते। अगर ID गलत है, तो %1$s बिना फ़िल्टरिंग के जवाब देता है।</string>
     <string name="done">हो गया</string>
     <string name="dont_see_it">आपको यह दिखाई नहीं दे रहा है?</string>
+    <string name="dont_send">न भेजें</string>
     <string name="earn_more_bullet_stay_connected">रोज़ाना जुड़े रहें = प्रतिदिन %1$s GiB तक कमाएँ</string>
     <string name="earning_multipliers">कमाई गुणक</string>
     <string name="earnings">आय</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">%1$s में साइन इन करें?</string>
     <string name="sign_in_method_add_failed">हम साइन-इन विधि नहीं जोड़ सके। फिर से कोशिश करें।</string>
     <string name="sign_in_method_added_successfully">साइन-इन विधि सफलतापूर्वक जोड़ी गई</string>
+    <string name="sign_in_method_off">%1$s से साइन-इन अभी बंद है। अपने खाते का कोई दूसरा साइन-इन इस्तेमाल करें या support@ur.io पर लिखें।</string>
     <string name="sign_in_method_outcome_unknown">हम आपकी साइन-इन विधियों में बदलाव की पुष्टि नहीं कर सके। फिर से कोशिश करने से पहले सूची देखें।</string>
     <string name="sign_in_method_remove_failed">हम साइन-इन विधि नहीं हटा सके। फिर से कोशिश करें।</string>
     <string name="sign_in_methods">साइन-इन विधियाँ</string>

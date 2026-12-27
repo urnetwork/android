@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Idadi ya chini ya watoa huduma</string>
     <string name="advanced_mobile_carrier">Kampuni ya simu za mkononi</string>
     <string name="advanced_more">Ongeza</string>
+    <string name="advanced_new_address">Anwani mpya</string>
+    <string name="advanced_new_address_changed">Anwani imebadilishwa.</string>
+    <string name="advanced_new_address_changing">Inabadilisha anwani…</string>
+    <string name="advanced_new_address_failed">Imeshindwa kubadilisha anwani. Jaribu tena baada ya dakika moja.</string>
+    <string name="advanced_new_address_no_supply">Hakuna IP nyingine ya kipekee inayopatikana katika eneo hili kwa sasa. Kifaa hiki kinabaki na ya sasa.</string>
+    <string name="advanced_new_address_not_connected">Hufanya kazi ukiwa umeunganishwa kwenye eneo.</string>
+    <string name="advanced_new_address_rate_limited">Unaweza kupata anwani mpya mara moja kwa dakika na hadi mara 60 kwa siku. Jaribu tena baadaye.</string>
+    <string name="advanced_new_address_unconfirmed">Hatukuweza kuthibitisha kwamba anwani ilibadilika.</string>
     <string name="advanced_no_residential_supply">Hakuna njia za kutoka za makazi zinazopatikana hapa kwa sasa.</string>
     <string name="advanced_no_unique_supply">Hakuna njia ya kipekee ya kutoka inayopatikana hapa kwa sasa.</string>
     <string name="advanced_providers_note">\"Wavuti\" na \"Utiririshaji\" hutumia zote mbili. \"Moja kwa moja\" hutumia idadi ya juu pekee.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Nchi</string>
     <string name="country">Nchi</string>
     <string name="country_multipliers">Vizidishi vya nchi</string>
+    <string name="crash_report_prompt">Programu ilifungwa bila kutarajiwa. Ungependa kutuma ripoti ya hitilafu ili kutusaidia kurekebisha tatizo?</string>
     <string name="create">Tengeneza</string>
     <string name="create_account">Unda akaunti</string>
     <string name="create_account_2">Fungua akaunti</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Imehifadhiwa, lakini hatuwezi kuthibitisha wasifu huu. Ikiwa kitambulisho si sahihi, %1$s hujibu bila kuchuja.</string>
     <string name="done">Nimemaliza</string>
     <string name="dont_see_it">Hauoni?</string>
+    <string name="dont_send">Usitume</string>
     <string name="earn_more_bullet_stay_connected">Unganishwa kila siku = Pata hadi %1$s GiB/siku</string>
     <string name="earning_multipliers">Vizidishi vya mapato</string>
     <string name="earnings">Mapato</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Ungependa kuingia kwenye %1$s?</string>
     <string name="sign_in_method_add_failed">Hatukuweza kuongeza njia ya kuingia. Jaribu tena.</string>
     <string name="sign_in_method_added_successfully">Njia ya kuingia imeongezwa kwa mafanikio</string>
+    <string name="sign_in_method_off">Kuingia kwa %1$s kumezimwa kwa sasa. Tumia njia nyingine ya kuingia ya akaunti yako, au andika kwa support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Hatukuweza kuthibitisha mabadiliko ya njia zako za kuingia. Angalia orodha kabla ya kujaribu tena.</string>
     <string name="sign_in_method_remove_failed">Hatukuweza kuondoa njia ya kuingia. Jaribu tena.</string>
     <string name="sign_in_methods">Njia za Kuingia</string>

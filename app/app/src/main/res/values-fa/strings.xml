@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">حداقل ارائه‌دهندگان</string>
     <string name="advanced_mobile_carrier">اپراتور تلفن همراه</string>
     <string name="advanced_more">بیشتر</string>
+    <string name="advanced_new_address">آدرس جدید</string>
+    <string name="advanced_new_address_changed">آدرس تغییر کرد.</string>
+    <string name="advanced_new_address_changing">در حال تغییر آدرس…</string>
+    <string name="advanced_new_address_failed">آدرس تغییر نکرد. یک دقیقهٔ دیگر دوباره امتحان کنید.</string>
+    <string name="advanced_new_address_no_supply">در حال حاضر IP منحصربه‌فرد دیگری در این مکان در دسترس نیست. این دستگاه IP فعلی خود را نگه می‌دارد.</string>
+    <string name="advanced_new_address_not_connected">وقتی به یک مکان وصل هستید کار می‌کند.</string>
+    <string name="advanced_new_address_rate_limited">می‌توانید هر دقیقه یک بار و حداکثر ۶۰ بار در روز آدرس جدید بگیرید. بعداً دوباره امتحان کنید.</string>
+    <string name="advanced_new_address_unconfirmed">نتوانستیم تأیید کنیم که آدرس تغییر کرده است.</string>
     <string name="advanced_no_residential_supply">در حال حاضر هیچ خروجی خانگی‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_unique_supply">در حال حاضر هیچ خروجی منحصربه‌فردی اینجا در دسترس نیست.</string>
     <string name="advanced_providers_note">«وب» و «استریم» از هر دو استفاده می‌کنند. «خودکار» فقط از حداکثر استفاده می‌کند.</string>
@@ -440,6 +448,7 @@
     <string name="countries">کشورها</string>
     <string name="country">کشور</string>
     <string name="country_multipliers">ضرایب کشورها</string>
+    <string name="crash_report_prompt">برنامه به‌طور غیرمنتظره بسته شد. گزارش خرابی ارسال شود تا به ما در رفع مشکل کمک کند؟</string>
     <string name="create">ایجاد</string>
     <string name="create_account">ایجاد حساب</string>
     <string name="create_account_2">ایجاد حساب</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">ذخیره شد، اما نمی‌توانیم این پروفایل را تأیید کنیم. اگر شناسه اشتباه باشد، %1$s بدون فیلتر پاسخ می‌دهد.</string>
     <string name="done">تمام</string>
     <string name="dont_see_it">آن را نمی‌بینید؟</string>
+    <string name="dont_send">ارسال نشود</string>
     <string name="earn_more_bullet_stay_connected">هر روز متصل بمانید = تا %1$s GiB در روز کسب کنید</string>
     <string name="earning_multipliers">ضریب‌های درآمد</string>
     <string name="earnings">درآمد</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">ورود به %1$s؟</string>
     <string name="sign_in_method_add_failed">نتوانستیم روش ورود را اضافه کنیم. دوباره امتحان کنید.</string>
     <string name="sign_in_method_added_successfully">روش ورود با موفقیت اضافه شد</string>
+    <string name="sign_in_method_off">ورود با %1$s در حال حاضر غیرفعال است. از روش ورود دیگر حساب خود استفاده کنید یا به support@ur.io بنویسید.</string>
     <string name="sign_in_method_outcome_unknown">نتوانستیم تغییر در روش‌های ورود شما را تأیید کنیم. پیش از تلاش دوباره، فهرست را بررسی کنید.</string>
     <string name="sign_in_method_remove_failed">نتوانستیم روش ورود را حذف کنیم. دوباره امتحان کنید.</string>
     <string name="sign_in_methods">روش‌های ورود</string>

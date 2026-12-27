@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Minimum de fournisseurs</string>
     <string name="advanced_mobile_carrier">Opérateur mobile</string>
     <string name="advanced_more">Plus</string>
+    <string name="advanced_new_address">Nouvelle adresse</string>
+    <string name="advanced_new_address_changed">Adresse changée.</string>
+    <string name="advanced_new_address_changing">Changement d’adresse…</string>
+    <string name="advanced_new_address_failed">Impossible de changer l’adresse. Réessayez dans une minute.</string>
+    <string name="advanced_new_address_no_supply">Aucune autre IP unique n’est disponible dans cet emplacement pour le moment. Cet appareil garde l’actuelle.</string>
+    <string name="advanced_new_address_not_connected">Fonctionne quand vous êtes connecté à un emplacement.</string>
+    <string name="advanced_new_address_rate_limited">Vous pouvez obtenir une nouvelle adresse une fois par minute et jusqu’à 60 fois par jour. Réessayez plus tard.</string>
+    <string name="advanced_new_address_unconfirmed">Nous n’avons pas pu confirmer que l’adresse a changé.</string>
     <string name="advanced_no_residential_supply">Aucune sortie résidentielle n’est disponible ici pour le moment.</string>
     <string name="advanced_no_unique_supply">Aucune sortie unique n’est disponible ici pour le moment.</string>
     <string name="advanced_providers_note">Web et Streaming utilisent les deux. Automatique n’utilise que le maximum.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Pays</string>
     <string name="country">Pays</string>
     <string name="country_multipliers">Multiplicateurs par pays</string>
+    <string name="crash_report_prompt">L’app s’est fermée de façon inattendue. Envoyer le rapport de plantage pour nous aider à corriger le problème ?</string>
     <string name="create">Créer</string>
     <string name="create_account">Créer un compte</string>
     <string name="create_account_2">Créer un compte</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Enregistré, mais nous ne pouvons pas confirmer ce profil. Si l\'ID est erroné, %1$s répond sans filtrage.</string>
     <string name="done">Terminé</string>
     <string name="dont_see_it">Vous ne le voyez pas ?</string>
+    <string name="dont_send">Ne pas envoyer</string>
     <string name="earn_more_bullet_stay_connected">Restez connecté chaque jour = Gagnez jusqu’à %1$s GiB/jour</string>
     <string name="earning_multipliers">Multiplicateurs de gains</string>
     <string name="earnings">Gains</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Se connecter à %1$s ?</string>
     <string name="sign_in_method_add_failed">Nous n’avons pas pu ajouter la méthode de connexion. Réessayez.</string>
     <string name="sign_in_method_added_successfully">Méthode de connexion ajoutée avec succès</string>
+    <string name="sign_in_method_off">La connexion avec %1$s est désactivée pour le moment. Utilisez un autre moyen de connexion de votre compte ou écrivez à support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Nous n’avons pas pu confirmer la modification de vos méthodes de connexion. Vérifiez la liste avant de réessayer.</string>
     <string name="sign_in_method_remove_failed">Nous n’avons pas pu supprimer la méthode de connexion. Réessayez.</string>
     <string name="sign_in_methods">Méthodes de connexion</string>

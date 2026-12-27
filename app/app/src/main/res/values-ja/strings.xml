@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">最小プロバイダー数</string>
     <string name="advanced_mobile_carrier">モバイルキャリア</string>
     <string name="advanced_more">増やす</string>
+    <string name="advanced_new_address">新しいアドレス</string>
+    <string name="advanced_new_address_changed">アドレスを変更しました。</string>
+    <string name="advanced_new_address_changing">アドレスを変更しています…</string>
+    <string name="advanced_new_address_failed">アドレスを変更できませんでした。1分後にもう一度お試しください。</string>
+    <string name="advanced_new_address_no_supply">現在、このロケーションで利用できる別の固有IPはありません。このデバイスは今のIPを使い続けます。</string>
+    <string name="advanced_new_address_not_connected">ロケーションに接続している間に使えます。</string>
+    <string name="advanced_new_address_rate_limited">新しいアドレスは1分に1回、1日に60回まで取得できます。しばらくしてからもう一度お試しください。</string>
+    <string name="advanced_new_address_unconfirmed">アドレスが変更されたことを確認できませんでした。</string>
     <string name="advanced_no_residential_supply">現在、ここで利用できる住宅用の出口はありません。</string>
     <string name="advanced_no_unique_supply">現在、ここで利用できる固有の出口はありません。</string>
     <string name="advanced_providers_note">「ウェブ」と「ストリーミング」は両方を使い、「自動」は最大数のみを使います。</string>
@@ -440,6 +448,7 @@
     <string name="countries">国</string>
     <string name="country">国</string>
     <string name="country_multipliers">国別倍率</string>
+    <string name="crash_report_prompt">アプリが予期せず終了しました。問題の修正に役立てるため、クラッシュレポートを送信しますか？</string>
     <string name="create">作成</string>
     <string name="create_account">アカウントを作成</string>
     <string name="create_account_2">アカウントを作成</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">保存しましたが、このプロファイルを確認できません。IDが間違っている場合、%1$sはフィルタリングせずに応答します。</string>
     <string name="done">完了</string>
     <string name="dont_see_it">メールが見つかりませんか？</string>
+    <string name="dont_send">送信しない</string>
     <string name="earn_more_bullet_stay_connected">毎日接続を維持 = 最大 %1$s GiB/日を獲得</string>
     <string name="earning_multipliers">獲得ポイントの倍率</string>
     <string name="earnings">収益</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">%1$s にサインインしますか？</string>
     <string name="sign_in_method_add_failed">サインイン方法を追加できませんでした。もう一度お試しください。</string>
     <string name="sign_in_method_added_successfully">サインイン方法が正常に追加されました</string>
+    <string name="sign_in_method_off">%1$s でのサインインは現在停止しています。アカウントの別のサインイン方法を使うか、support@ur.io までご連絡ください。</string>
     <string name="sign_in_method_outcome_unknown">サインイン方法の変更を確認できませんでした。もう一度試す前に一覧を確認してください。</string>
     <string name="sign_in_method_remove_failed">サインイン方法を削除できませんでした。もう一度お試しください。</string>
     <string name="sign_in_methods">サインイン方法</string>

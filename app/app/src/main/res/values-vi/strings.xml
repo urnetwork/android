@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Số nhà cung cấp tối thiểu</string>
     <string name="advanced_mobile_carrier">Nhà mạng di động</string>
     <string name="advanced_more">Tăng</string>
+    <string name="advanced_new_address">Địa chỉ mới</string>
+    <string name="advanced_new_address_changed">Đã đổi địa chỉ.</string>
+    <string name="advanced_new_address_changing">Đang đổi địa chỉ…</string>
+    <string name="advanced_new_address_failed">Không thể đổi địa chỉ. Hãy thử lại sau một phút.</string>
+    <string name="advanced_new_address_no_supply">Hiện không có IP riêng biệt nào khác ở vị trí này. Thiết bị này giữ IP hiện tại.</string>
+    <string name="advanced_new_address_not_connected">Hoạt động khi bạn đang kết nối với một vị trí.</string>
+    <string name="advanced_new_address_rate_limited">Bạn có thể nhận địa chỉ mới mỗi phút một lần và tối đa 60 lần mỗi ngày. Hãy thử lại sau.</string>
+    <string name="advanced_new_address_unconfirmed">Chúng tôi không thể xác nhận rằng địa chỉ đã đổi.</string>
     <string name="advanced_no_residential_supply">Hiện không có điểm thoát dân cư nào ở đây.</string>
     <string name="advanced_no_unique_supply">Hiện không có điểm thoát riêng biệt nào ở đây.</string>
     <string name="advanced_providers_note">Web và Phát trực tuyến dùng cả hai. Tự động chỉ dùng mức tối đa.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Quốc gia</string>
     <string name="country">Quốc gia</string>
     <string name="country_multipliers">Hệ số quốc gia</string>
+    <string name="crash_report_prompt">Ứng dụng đã đóng bất ngờ. Gửi báo cáo sự cố để giúp chúng tôi khắc phục lỗi?</string>
     <string name="create">Tạo</string>
     <string name="create_account">Tạo tài khoản</string>
     <string name="create_account_2">Tạo tài khoản</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Đã lưu, nhưng chúng tôi không thể xác nhận hồ sơ này. Nếu ID sai, %1$s sẽ trả lời mà không lọc.</string>
     <string name="done">Xong</string>
     <string name="dont_see_it">Không thấy?</string>
+    <string name="dont_send">Không gửi</string>
     <string name="earn_more_bullet_stay_connected">Kết nối hàng ngày = Kiếm tới %1$s GiB/ngày</string>
     <string name="earning_multipliers">Hệ số nhân thu nhập</string>
     <string name="earnings">Thu nhập</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Đăng nhập vào %1$s?</string>
     <string name="sign_in_method_add_failed">Chúng tôi không thể thêm phương thức đăng nhập. Hãy thử lại.</string>
     <string name="sign_in_method_added_successfully">Đã thêm phương thức đăng nhập thành công</string>
+    <string name="sign_in_method_off">Đăng nhập bằng %1$s hiện đang tắt. Hãy dùng cách đăng nhập khác của tài khoản hoặc viết thư tới support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Chúng tôi không thể xác nhận thay đổi đối với phương thức đăng nhập của bạn. Hãy kiểm tra danh sách trước khi thử lại.</string>
     <string name="sign_in_method_remove_failed">Chúng tôi không thể xóa phương thức đăng nhập. Hãy thử lại.</string>
     <string name="sign_in_methods">Phương thức đăng nhập</string>

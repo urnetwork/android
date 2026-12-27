@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">최소 제공자 수</string>
     <string name="advanced_mobile_carrier">이동통신사</string>
     <string name="advanced_more">늘리기</string>
+    <string name="advanced_new_address">새 주소</string>
+    <string name="advanced_new_address_changed">주소가 변경되었습니다.</string>
+    <string name="advanced_new_address_changing">주소를 변경하는 중…</string>
+    <string name="advanced_new_address_failed">주소를 변경하지 못했습니다. 1분 후에 다시 시도하세요.</string>
+    <string name="advanced_new_address_no_supply">지금은 이 위치에서 사용할 수 있는 다른 고유 IP가 없습니다. 이 기기는 현재 IP를 유지합니다.</string>
+    <string name="advanced_new_address_not_connected">위치에 연결되어 있을 때 사용할 수 있습니다.</string>
+    <string name="advanced_new_address_rate_limited">새 주소는 1분에 한 번, 하루 최대 60번까지 받을 수 있습니다. 나중에 다시 시도하세요.</string>
+    <string name="advanced_new_address_unconfirmed">주소가 변경되었는지 확인하지 못했습니다.</string>
     <string name="advanced_no_residential_supply">지금은 이곳에서 사용할 수 있는 주거용 출구가 없습니다.</string>
     <string name="advanced_no_unique_supply">지금은 이곳에서 사용할 수 있는 고유 출구가 없습니다.</string>
     <string name="advanced_providers_note">\'웹\'과 \'스트리밍\'은 둘 다 사용하고, \'자동\'은 최대 수만 사용합니다.</string>
@@ -440,6 +448,7 @@
     <string name="countries">국가</string>
     <string name="country">국가</string>
     <string name="country_multipliers">국가별 배수</string>
+    <string name="crash_report_prompt">앱이 예기치 않게 종료되었습니다. 문제 해결에 도움이 되도록 충돌 보고서를 보낼까요?</string>
     <string name="create">생성</string>
     <string name="create_account">계정 만들기</string>
     <string name="create_account_2">계정 만들기</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">저장했지만 이 프로필을 확인할 수 없습니다. ID가 잘못되면 %1$s에서 필터링 없이 응답합니다.</string>
     <string name="done">완료</string>
     <string name="dont_see_it">메일이 보이지 않나요?</string>
+    <string name="dont_send">보내지 않기</string>
     <string name="earn_more_bullet_stay_connected">매일 연결 유지 = 하루 최대 %1$s GiB 적립</string>
     <string name="earning_multipliers">수익 배수</string>
     <string name="earnings">수익</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">%1$s에 로그인하시겠습니까?</string>
     <string name="sign_in_method_add_failed">로그인 방법을 추가할 수 없습니다. 다시 시도하세요.</string>
     <string name="sign_in_method_added_successfully">로그인 방법이 성공적으로 추가되었습니다</string>
+    <string name="sign_in_method_off">지금은 %1$s 로그인이 꺼져 있습니다. 계정의 다른 로그인 방법을 사용하거나 support@ur.io로 문의하세요.</string>
     <string name="sign_in_method_outcome_unknown">로그인 방법 변경을 확인할 수 없습니다. 다시 시도하기 전에 목록을 확인하세요.</string>
     <string name="sign_in_method_remove_failed">로그인 방법을 제거할 수 없습니다. 다시 시도하세요.</string>
     <string name="sign_in_methods">로그인 방법</string>

@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Minimum poskytovatelů</string>
     <string name="advanced_mobile_carrier">Mobilní operátor</string>
     <string name="advanced_more">Více</string>
+    <string name="advanced_new_address">Nová adresa</string>
+    <string name="advanced_new_address_changed">Adresa byla změněna.</string>
+    <string name="advanced_new_address_changing">Adresa se mění…</string>
+    <string name="advanced_new_address_failed">Adresu se nepodařilo změnit. Zkuste to znovu za minutu.</string>
+    <string name="advanced_new_address_no_supply">V této lokalitě teď není k dispozici žádná jiná unikátní IP. Toto zařízení si ponechá svou současnou.</string>
+    <string name="advanced_new_address_not_connected">Funguje, když jste připojeni k lokalitě.</string>
+    <string name="advanced_new_address_rate_limited">Novou adresu můžete získat jednou za minutu a nejvýše 60krát denně. Zkuste to později.</string>
+    <string name="advanced_new_address_unconfirmed">Nepodařilo se potvrdit, že se adresa změnila.</string>
     <string name="advanced_no_residential_supply">Momentálně tu nejsou k dispozici žádné rezidenční výstupy.</string>
     <string name="advanced_no_unique_supply">Momentálně tu není k dispozici žádný unikátní výstup.</string>
     <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Auto používá jen maximum.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Země</string>
     <string name="country">Země</string>
     <string name="country_multipliers">Násobitele podle zemí</string>
+    <string name="crash_report_prompt">Aplikace se nečekaně zavřela. Odeslat hlášení o pádu, abychom mohli chybu opravit?</string>
     <string name="create">Vytvořit</string>
     <string name="create_account">Vytvořit účet</string>
     <string name="create_account_2">Vytvořit účet</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Uloženo, ale tento profil nemůžeme ověřit. Pokud je ID chybné, %1$s odpovídá bez filtrování.</string>
     <string name="done">Hotovo</string>
     <string name="dont_see_it">Nevidíš to?</string>
+    <string name="dont_send">Neodesílat</string>
     <string name="earn_more_bullet_stay_connected">Zůstaňte připojeni denně = Získejte až %1$s GiB/den</string>
     <string name="earning_multipliers">Násobitele výdělku</string>
     <string name="earnings">Výdělky</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Přihlásit se do %1$s?</string>
     <string name="sign_in_method_add_failed">Způsob přihlášení se nepodařilo přidat. Zkuste to znovu.</string>
     <string name="sign_in_method_added_successfully">Způsob přihlášení byl úspěšně přidán</string>
+    <string name="sign_in_method_off">Přihlášení přes %1$s je teď vypnuté. Použijte jiné přihlášení ke svému účtu, nebo napište na support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Nepodařilo se ověřit změnu vašich způsobů přihlášení. Než to zkusíte znovu, zkontrolujte seznam.</string>
     <string name="sign_in_method_remove_failed">Způsob přihlášení se nepodařilo odstranit. Zkuste to znovu.</string>
     <string name="sign_in_methods">Způsoby přihlášení</string>

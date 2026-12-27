@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Минимум провайдеров</string>
     <string name="advanced_mobile_carrier">Мобильный оператор</string>
     <string name="advanced_more">Больше</string>
+    <string name="advanced_new_address">Новый адрес</string>
+    <string name="advanced_new_address_changed">Адрес изменён.</string>
+    <string name="advanced_new_address_changing">Меняем адрес…</string>
+    <string name="advanced_new_address_failed">Не удалось сменить адрес. Повторите через минуту.</string>
+    <string name="advanced_new_address_no_supply">Сейчас в этой локации нет другого свободного уникального IP. Это устройство сохраняет текущий.</string>
+    <string name="advanced_new_address_not_connected">Работает, пока вы подключены к локации.</string>
+    <string name="advanced_new_address_rate_limited">Новый адрес можно получать раз в минуту и до 60 раз в день. Повторите позже.</string>
+    <string name="advanced_new_address_unconfirmed">Не удалось подтвердить, что адрес изменился.</string>
     <string name="advanced_no_residential_supply">Сейчас здесь нет доступных резидентных выходов.</string>
     <string name="advanced_no_unique_supply">Сейчас здесь нет свободного уникального выхода.</string>
     <string name="advanced_providers_note">Режимы «Веб» и «Стриминг» используют оба значения, «Авто» — только максимум.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Страны</string>
     <string name="country">Страна</string>
     <string name="country_multipliers">Множители по странам</string>
+    <string name="crash_report_prompt">Приложение неожиданно закрылось. Отправить отчёт о сбое, чтобы помочь нам исправить проблему?</string>
     <string name="create">Создать</string>
     <string name="create_account">Создать аккаунт</string>
     <string name="create_account_2">Создать аккаунт</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Сохранено, но мы не можем подтвердить этот профиль. Если ID неверный, %1$s отвечает без фильтрации.</string>
     <string name="done">Готово</string>
     <string name="dont_see_it">Не видите письмо?</string>
+    <string name="dont_send">Не отправлять</string>
     <string name="earn_more_bullet_stay_connected">Оставайтесь на связи ежедневно = Зарабатывайте до %1$s GiB/день</string>
     <string name="earning_multipliers">Множители заработка</string>
     <string name="earnings">Заработок</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Войти в %1$s?</string>
     <string name="sign_in_method_add_failed">Не удалось добавить способ входа. Попробуйте ещё раз.</string>
     <string name="sign_in_method_added_successfully">Способ входа успешно добавлен</string>
+    <string name="sign_in_method_off">Вход через %1$s сейчас отключён. Используйте другой способ входа в свой аккаунт или напишите на support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Не удалось подтвердить изменение способов входа. Проверьте список, прежде чем пробовать снова.</string>
     <string name="sign_in_method_remove_failed">Не удалось удалить способ входа. Попробуйте ещё раз.</string>
     <string name="sign_in_methods">Способы входа</string>

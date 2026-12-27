@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Mínimo de provedores</string>
     <string name="advanced_mobile_carrier">Operadora de celular</string>
     <string name="advanced_more">Mais</string>
+    <string name="advanced_new_address">Novo endereço</string>
+    <string name="advanced_new_address_changed">Endereço trocado.</string>
+    <string name="advanced_new_address_changing">Trocando o endereço…</string>
+    <string name="advanced_new_address_failed">Não foi possível trocar o endereço. Tente novamente em um minuto.</string>
+    <string name="advanced_new_address_no_supply">No momento, não há outro IP único disponível neste local. Este dispositivo mantém o atual.</string>
+    <string name="advanced_new_address_not_connected">Funciona enquanto você está conectado a um local.</string>
+    <string name="advanced_new_address_rate_limited">Você pode receber um novo endereço uma vez por minuto e até 60 vezes por dia. Tente novamente mais tarde.</string>
+    <string name="advanced_new_address_unconfirmed">Não conseguimos confirmar que o endereço mudou.</string>
     <string name="advanced_no_residential_supply">No momento, não há saídas residenciais disponíveis aqui.</string>
     <string name="advanced_no_unique_supply">No momento, não há nenhuma saída única disponível aqui.</string>
     <string name="advanced_providers_note">Web e Streaming usam ambos. Automático usa só o máximo.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Países</string>
     <string name="country">País</string>
     <string name="country_multipliers">Multiplicadores por país</string>
+    <string name="crash_report_prompt">O app fechou inesperadamente. Enviar o relatório de falha para nos ajudar a corrigir o problema?</string>
     <string name="create">Criar</string>
     <string name="create_account">Criar conta</string>
     <string name="create_account_2">Criar uma conta</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Salvo, mas não conseguimos confirmar este perfil. Se o ID estiver errado, %1$s responde sem filtragem.</string>
     <string name="done">Concluído</string>
     <string name="dont_see_it">Não está vendo?</string>
+    <string name="dont_send">Não enviar</string>
     <string name="earn_more_bullet_stay_connected">Fique conectado diariamente = Ganhe até %1$s GiB/dia</string>
     <string name="earning_multipliers">Multiplicadores de ganhos</string>
     <string name="earnings">Ganhos</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Entrar em %1$s?</string>
     <string name="sign_in_method_add_failed">Não conseguimos adicionar o método de login. Tente novamente.</string>
     <string name="sign_in_method_added_successfully">Método de login adicionado com sucesso</string>
+    <string name="sign_in_method_off">O login com %1$s está desativado no momento. Use outro login da sua conta ou escreva para support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Não conseguimos confirmar a alteração nos seus métodos de login. Confira a lista antes de tentar de novo.</string>
     <string name="sign_in_method_remove_failed">Não conseguimos remover o método de login. Tente novamente.</string>
     <string name="sign_in_methods">Métodos de login</string>

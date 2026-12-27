@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">จำนวนผู้ให้บริการขั้นต่ำ</string>
     <string name="advanced_mobile_carrier">ผู้ให้บริการเครือข่ายมือถือ</string>
     <string name="advanced_more">เพิ่มจำนวน</string>
+    <string name="advanced_new_address">ที่อยู่ใหม่</string>
+    <string name="advanced_new_address_changed">เปลี่ยนที่อยู่แล้ว</string>
+    <string name="advanced_new_address_changing">กำลังเปลี่ยนที่อยู่…</string>
+    <string name="advanced_new_address_failed">เปลี่ยนที่อยู่ไม่ได้ โปรดลองอีกครั้งในหนึ่งนาที</string>
+    <string name="advanced_new_address_no_supply">ขณะนี้ไม่มี IP ที่ไม่ซ้ำอื่นให้ใช้ในตำแหน่งนี้ อุปกรณ์นี้จะใช้ IP เดิมต่อไป</string>
+    <string name="advanced_new_address_not_connected">ใช้ได้ขณะที่คุณเชื่อมต่อกับตำแหน่งที่ตั้ง</string>
+    <string name="advanced_new_address_rate_limited">คุณขอที่อยู่ใหม่ได้นาทีละหนึ่งครั้ง และสูงสุดวันละ 60 ครั้ง โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="advanced_new_address_unconfirmed">เรายืนยันไม่ได้ว่าที่อยู่เปลี่ยนแล้ว</string>
     <string name="advanced_no_residential_supply">ขณะนี้ไม่มีทางออกแบบที่อยู่อาศัยให้ใช้ที่นี่</string>
     <string name="advanced_no_unique_supply">ขณะนี้ไม่มีทางออกที่ไม่ซ้ำให้ใช้ที่นี่</string>
     <string name="advanced_providers_note">โหมดเว็บและสตรีมมิงใช้ทั้งสองค่า โหมดอัตโนมัติใช้เฉพาะค่าสูงสุด</string>
@@ -440,6 +448,7 @@
     <string name="countries">ประเทศ</string>
     <string name="country">ประเทศ</string>
     <string name="country_multipliers">ตัวคูณตามประเทศ</string>
+    <string name="crash_report_prompt">แอปปิดลงโดยไม่คาดคิด ส่งรายงานข้อขัดข้องเพื่อช่วยให้เราแก้ไขปัญหาหรือไม่</string>
     <string name="create">สร้าง</string>
     <string name="create_account">สร้างบัญชี</string>
     <string name="create_account_2">สร้างบัญชี</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">บันทึกแล้ว แต่เรายืนยันโปรไฟล์นี้ไม่ได้ หาก ID ไม่ถูกต้อง %1$s จะตอบกลับโดยไม่กรอง</string>
     <string name="done">เสร็จสิ้น</string>
     <string name="dont_see_it">ไม่เห็นใช่ไหม?</string>
+    <string name="dont_send">ไม่ส่ง</string>
     <string name="earn_more_bullet_stay_connected">เชื่อมต่อทุกวัน = รับสูงสุด %1$s GiB/วัน</string>
     <string name="earning_multipliers">ตัวคูณรายได้</string>
     <string name="earnings">การสร้างรายได้</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">ลงชื่อเข้าใช้ %1$s หรือไม่?</string>
     <string name="sign_in_method_add_failed">เพิ่มวิธีลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>
     <string name="sign_in_method_added_successfully">เพิ่มวิธีลงชื่อเข้าใช้สำเร็จแล้ว</string>
+    <string name="sign_in_method_off">ขณะนี้ปิดการลงชื่อเข้าใช้ด้วย %1$s อยู่ โปรดใช้วิธีลงชื่อเข้าใช้อื่นของบัญชีคุณ หรือเขียนถึง support@ur.io</string>
     <string name="sign_in_method_outcome_unknown">เรายืนยันการเปลี่ยนแปลงวิธีลงชื่อเข้าใช้ของคุณไม่ได้ ตรวจสอบรายการก่อนลองอีกครั้ง</string>
     <string name="sign_in_method_remove_failed">ลบวิธีลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>
     <string name="sign_in_methods">วิธีลงชื่อเข้าใช้</string>

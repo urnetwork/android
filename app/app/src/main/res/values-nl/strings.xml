@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Minimaal aantal providers</string>
     <string name="advanced_mobile_carrier">Mobiele operator</string>
     <string name="advanced_more">Meer</string>
+    <string name="advanced_new_address">Nieuw adres</string>
+    <string name="advanced_new_address_changed">Adres gewijzigd.</string>
+    <string name="advanced_new_address_changing">Adres wijzigen…</string>
+    <string name="advanced_new_address_failed">Het adres kon niet worden gewijzigd. Probeer het over een minuut opnieuw.</string>
+    <string name="advanced_new_address_no_supply">Er is nu geen ander uniek IP-adres beschikbaar op deze locatie. Dit apparaat houdt het huidige.</string>
+    <string name="advanced_new_address_not_connected">Werkt zolang je met een locatie verbonden bent.</string>
+    <string name="advanced_new_address_rate_limited">Je kunt één keer per minuut en tot 60 keer per dag een nieuw adres krijgen. Probeer het later opnieuw.</string>
+    <string name="advanced_new_address_unconfirmed">We konden niet bevestigen dat het adres is gewijzigd.</string>
     <string name="advanced_no_residential_supply">Er zijn hier nu geen residentiële exits beschikbaar.</string>
     <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
     <string name="advanced_providers_note">Web en Streamen gebruiken beide. Auto gebruikt alleen het maximum.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Landen</string>
     <string name="country">Land</string>
     <string name="country_multipliers">Landmultipliers</string>
+    <string name="crash_report_prompt">De app is onverwacht gesloten. Crashrapport versturen om ons te helpen het probleem op te lossen?</string>
     <string name="create">Maken</string>
     <string name="create_account">Account creëren</string>
     <string name="create_account_2">Account aanmaken</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Opgeslagen, maar we kunnen dit profiel niet bevestigen. Als de ID onjuist is, antwoordt %1$s zonder filtering.</string>
     <string name="done">Gereed</string>
     <string name="dont_see_it">Zie je het niet?</string>
+    <string name="dont_send">Niet versturen</string>
     <string name="earn_more_bullet_stay_connected">Dagelijks verbonden blijven = Verdien tot %1$s GiB/dag</string>
     <string name="earning_multipliers">Verdienvermenigvuldigers</string>
     <string name="earnings">Opbrengsten</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Aanmelden bij %1$s?</string>
     <string name="sign_in_method_add_failed">We konden de inlogmethode niet toevoegen. Probeer het opnieuw.</string>
     <string name="sign_in_method_added_successfully">Inlogmethode succesvol toegevoegd</string>
+    <string name="sign_in_method_off">Inloggen met %1$s staat nu uit. Gebruik een andere inlogmethode van je account of schrijf naar support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">We konden de wijziging in je inlogmethoden niet bevestigen. Controleer de lijst voordat je het opnieuw probeert.</string>
     <string name="sign_in_method_remove_failed">We konden de inlogmethode niet verwijderen. Probeer het opnieuw.</string>
     <string name="sign_in_methods">Inlogmethoden</string>

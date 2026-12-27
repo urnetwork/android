@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Mindestzahl an Anbietern</string>
     <string name="advanced_mobile_carrier">Mobilfunkbetreiber</string>
     <string name="advanced_more">Mehr</string>
+    <string name="advanced_new_address">Neue Adresse</string>
+    <string name="advanced_new_address_changed">Adresse gewechselt.</string>
+    <string name="advanced_new_address_changing">Adresse wird gewechselt…</string>
+    <string name="advanced_new_address_failed">Die Adresse konnte nicht gewechselt werden. Versuche es in einer Minute erneut.</string>
+    <string name="advanced_new_address_no_supply">An diesem Standort ist gerade keine andere eindeutige IP verfügbar. Dieses Gerät behält seine aktuelle.</string>
+    <string name="advanced_new_address_not_connected">Funktioniert, solange du mit einem Standort verbunden bist.</string>
+    <string name="advanced_new_address_rate_limited">Du kannst einmal pro Minute und bis zu 60-mal am Tag eine neue Adresse bekommen. Versuche es später erneut.</string>
+    <string name="advanced_new_address_unconfirmed">Wir konnten nicht bestätigen, dass die Adresse gewechselt wurde.</string>
     <string name="advanced_no_residential_supply">Hier sind gerade keine Exits an Privatanschlüssen verfügbar.</string>
     <string name="advanced_no_unique_supply">Hier ist gerade kein eindeutiger Exit verfügbar.</string>
     <string name="advanced_providers_note">„Web“ und „Streaming“ nutzen beide Werte. „Automatisch“ nutzt nur die Höchstzahl.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Länder</string>
     <string name="country">Land</string>
     <string name="country_multipliers">Länder-Multiplikatoren</string>
+    <string name="crash_report_prompt">Die App wurde unerwartet beendet. Absturzbericht senden, damit wir den Fehler beheben können?</string>
     <string name="create">Erstellen</string>
     <string name="create_account">Konto erstellen</string>
     <string name="create_account_2">Ein Konto erstellen</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Gespeichert, aber wir können dieses Profil nicht bestätigen. Ist die ID falsch, antwortet %1$s ohne Filterung.</string>
     <string name="done">Fertig</string>
     <string name="dont_see_it">Siehst du ihn nicht?</string>
+    <string name="dont_send">Nicht senden</string>
     <string name="earn_more_bullet_stay_connected">Täglich verbunden bleiben = Verdiene bis zu %1$s GiB/Tag</string>
     <string name="earning_multipliers">Verdienst-Multiplikatoren</string>
     <string name="earnings">Einnahmen</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Bei %1$s anmelden?</string>
     <string name="sign_in_method_add_failed">Wir konnten die Anmeldemethode nicht hinzufügen. Versuche es erneut.</string>
     <string name="sign_in_method_added_successfully">Anmeldemethode erfolgreich hinzugefügt</string>
+    <string name="sign_in_method_off">Die Anmeldung mit %1$s ist gerade abgeschaltet. Nutze eine andere Anmeldung deines Kontos oder schreibe an support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Wir konnten die Änderung an deinen Anmeldemethoden nicht bestätigen. Sieh in der Liste nach, bevor du es erneut versuchst.</string>
     <string name="sign_in_method_remove_failed">Wir konnten die Anmeldemethode nicht entfernen. Versuche es erneut.</string>
     <string name="sign_in_methods">Anmeldemethoden</string>

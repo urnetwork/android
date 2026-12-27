@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Mínimo de proveedores</string>
     <string name="advanced_mobile_carrier">Operador móvil</string>
     <string name="advanced_more">Más</string>
+    <string name="advanced_new_address">Nueva dirección</string>
+    <string name="advanced_new_address_changed">Dirección cambiada.</string>
+    <string name="advanced_new_address_changing">Cambiando la dirección…</string>
+    <string name="advanced_new_address_failed">No se pudo cambiar la dirección. Vuelve a intentarlo en un minuto.</string>
+    <string name="advanced_new_address_no_supply">Ahora no hay ninguna otra IP única disponible en esta ubicación. Este dispositivo conserva la actual.</string>
+    <string name="advanced_new_address_not_connected">Funciona mientras estás conectado a una ubicación.</string>
+    <string name="advanced_new_address_rate_limited">Puedes obtener una dirección nueva una vez por minuto y hasta 60 veces al día. Vuelve a intentarlo más tarde.</string>
+    <string name="advanced_new_address_unconfirmed">No pudimos confirmar que la dirección haya cambiado.</string>
     <string name="advanced_no_residential_supply">Ahora no hay salidas residenciales disponibles aquí.</string>
     <string name="advanced_no_unique_supply">Ahora no hay ninguna salida única disponible aquí.</string>
     <string name="advanced_providers_note">Web y Streaming usan ambos. Automático usa solo el máximo.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Países</string>
     <string name="country">País</string>
     <string name="country_multipliers">Multiplicadores por país</string>
+    <string name="crash_report_prompt">La app se cerró inesperadamente. ¿Enviar el informe de errores para ayudarnos a solucionarlo?</string>
     <string name="create">Crear</string>
     <string name="create_account">Crear cuenta</string>
     <string name="create_account_2">Crear una cuenta</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Guardado, pero no podemos confirmar este perfil. Si el ID es incorrecto, %1$s responde sin filtrar.</string>
     <string name="done">Listo</string>
     <string name="dont_see_it">¿No lo ves?</string>
+    <string name="dont_send">No enviar</string>
     <string name="earn_more_bullet_stay_connected">Mantente conectado diariamente = Gana hasta %1$s GiB/día</string>
     <string name="earning_multipliers">Multiplicadores de ganancias</string>
     <string name="earnings">Ganancias</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">¿Iniciar sesión en %1$s?</string>
     <string name="sign_in_method_add_failed">No pudimos agregar el método de inicio de sesión. Inténtalo de nuevo.</string>
     <string name="sign_in_method_added_successfully">Método de inicio de sesión agregado correctamente</string>
+    <string name="sign_in_method_off">El inicio de sesión con %1$s está desactivado en este momento. Usa otro inicio de sesión de tu cuenta o escribe a support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">No pudimos confirmar el cambio en tus métodos de inicio de sesión. Revisa la lista antes de volver a intentarlo.</string>
     <string name="sign_in_method_remove_failed">No pudimos eliminar el método de inicio de sesión. Inténtalo de nuevo.</string>
     <string name="sign_in_methods">Métodos de inicio de sesión</string>

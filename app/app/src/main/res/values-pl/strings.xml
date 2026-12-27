@@ -46,6 +46,14 @@
     <string name="advanced_min_providers">Minimum dostawców</string>
     <string name="advanced_mobile_carrier">Operator komórkowy</string>
     <string name="advanced_more">Więcej</string>
+    <string name="advanced_new_address">Nowy adres</string>
+    <string name="advanced_new_address_changed">Adres został zmieniony.</string>
+    <string name="advanced_new_address_changing">Zmienianie adresu…</string>
+    <string name="advanced_new_address_failed">Nie udało się zmienić adresu. Spróbuj ponownie za minutę.</string>
+    <string name="advanced_new_address_no_supply">W tej lokalizacji nie ma teraz innego dostępnego unikalnego adresu IP. To urządzenie zachowuje obecny.</string>
+    <string name="advanced_new_address_not_connected">Działa, gdy masz połączenie z lokalizacją.</string>
+    <string name="advanced_new_address_rate_limited">Nowy adres można otrzymać raz na minutę i maksymalnie 60 razy dziennie. Spróbuj ponownie później.</string>
+    <string name="advanced_new_address_unconfirmed">Nie udało się potwierdzić, że adres się zmienił.</string>
     <string name="advanced_no_residential_supply">W tej chwili nie ma tu dostępnych wyjść domowych.</string>
     <string name="advanced_no_unique_supply">W tej chwili nie ma tu dostępnego unikalnego wyjścia.</string>
     <string name="advanced_providers_note">Tryby WWW i Streaming używają obu wartości. Tryb Automatycznie używa tylko maksimum.</string>
@@ -440,6 +448,7 @@
     <string name="countries">Kraje</string>
     <string name="country">Kraj</string>
     <string name="country_multipliers">Mnożniki krajów</string>
+    <string name="crash_report_prompt">Aplikacja nieoczekiwanie się zamknęła. Wysłać raport o awarii, aby pomóc nam naprawić problem?</string>
     <string name="create">Utwórz</string>
     <string name="create_account">Utwórz konto</string>
     <string name="create_account_2">Utwórz konto</string>
@@ -727,6 +736,7 @@
     <string name="dns_verify_unconfirmed">Zapisano, ale nie możemy potwierdzić tego profilu. Jeśli identyfikator jest błędny, %1$s odpowiada bez filtrowania.</string>
     <string name="done">Gotowe</string>
     <string name="dont_see_it">Nie widzisz go?</string>
+    <string name="dont_send">Nie wysyłaj</string>
     <string name="earn_more_bullet_stay_connected">Pozostań połączony codziennie = Zarabiaj do %1$s GiB/dzień</string>
     <string name="earning_multipliers">Mnożniki zarobków</string>
     <string name="earnings">Zarobki</string>
@@ -1592,6 +1602,7 @@
     <string name="sign_in_link_title">Zalogować się do %1$s?</string>
     <string name="sign_in_method_add_failed">Nie udało się dodać metody logowania. Spróbuj ponownie.</string>
     <string name="sign_in_method_added_successfully">Pomyślnie dodano metodę logowania</string>
+    <string name="sign_in_method_off">Logowanie przez %1$s jest teraz wyłączone. Użyj innego sposobu logowania do swojego konta lub napisz na support@ur.io.</string>
     <string name="sign_in_method_outcome_unknown">Nie udało się potwierdzić zmiany metod logowania. Sprawdź listę, zanim spróbujesz ponownie.</string>
     <string name="sign_in_method_remove_failed">Nie udało się usunąć metody logowania. Spróbuj ponownie.</string>
     <string name="sign_in_methods">Metody logowania</string>
