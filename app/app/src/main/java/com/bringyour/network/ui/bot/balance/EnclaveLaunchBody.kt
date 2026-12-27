@@ -11,6 +11,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.tiers.tierPill
+import com.bringyour.network.ui.burner.indexer.MailReadersWarning
+import com.bringyour.network.ui.burner.indexer.mailReadersWords
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -48,7 +50,7 @@ internal fun EnclaveLaunchBody(ui: PlansUi, launch: EnclaveLaunch, actions: Plan
                 action = KitAction(stringResource(R.string.retry), onClick = actions::refresh).takeIf { launch.read.retry },
                 inCard = true,
             )
-            OwnCloud(launch, actions)
+            if (!launch.indexer) OwnCloud(launch, actions)
         }
         else -> EnclaveChoice(ui, launch, actions)
     }
@@ -125,7 +127,9 @@ private fun EnclaveChoice(ui: PlansUi, launch: EnclaveLaunch, actions: PlanSheet
     if (launch.sellers.size < launch.sellerCount) {
         KitButton(KitAction(stringResource(R.string.compute_sellers_more), onClick = actions::moreSellers), KitWeight.Text)
     }
-    if (launch.sellers.none { it.cloud.isNotEmpty() }) OwnCloud(launch, actions)
+    // the network's mail doesn't reach a computer in its own cloud while its storage is on its own devices
+    val noMail = launch.indexer && launch.sellersReason == Sdk.SidecarComputeReasonNoRoom
+    if (launch.sellers.none { it.cloud.isNotEmpty() } && !noMail) OwnCloud(launch, actions)
     if (0 < launch.reserveNanoUsd || launch.provider.isNotEmpty()) {
         KitGroup {
             KitRow(
@@ -219,6 +223,11 @@ private fun EnclaveReview(terms: EnclaveTerms) {
     // who could read what runs there is what the person decides by, so it is no quiet note
     DecisionLine(stringResource(holderWords(terms.provider)))
     if (terms.indexer && terms.provider != CATHEDRAL) DecisionLine(stringResource(R.string.compute_holder_indexer))
+    // the last thing over the button: whose mail comes there, and who can read it
+    if (mailReadersWords(terms.mailReaders) != 0) {
+        MailReadersWarning(terms.mailReaders)
+        KitNote(stringResource(R.string.burner_indexer_receives_now))
+    }
 }
 
 @Composable

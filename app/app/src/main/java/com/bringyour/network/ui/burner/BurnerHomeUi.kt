@@ -3,6 +3,8 @@ package com.bringyour.network.ui.burner
 import androidx.compose.runtime.Immutable
 import com.bringyour.network.ui.burner.category.Login
 import com.bringyour.network.ui.burner.category.login
+import com.bringyour.network.ui.burner.indexer.IndexerNotice
+import com.bringyour.network.ui.burner.indexer.indexerNotice
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitRowValue
@@ -32,6 +34,8 @@ internal data class BurnerHomeUi(
     // an Sdk.SidecarMailIndexer*, and an Sdk.SidecarBurnerAsk* where none stands
     val indexer: String = "",
     val indexerAsk: String = "",
+    // a cloud computer receives the network's mail, and this person hasn't said Got it yet
+    val indexerNotice: IndexerNotice? = null,
     // an Owner or Admin turned mail off for the whole network, whatever body is: who has addresses keeps them
     val turnedOff: Boolean = false,
     // mail comes in on this device from then on, 0 for nothing to wait for
@@ -187,6 +191,7 @@ internal fun burnerHomeController(controller: SidecarBurnerHomeViewController) =
             receiver = snapshot.receiver?.toUi(),
             indexer = snapshot.indexer,
             indexerAsk = snapshot.indexerAsk,
+            indexerNotice = snapshot.indexerNotice?.let(::indexerNotice),
             turnedOff = snapshot.turnedOff,
             startsAtMillis = snapshot.startsAtMillis,
             storageFull = snapshot.storageFull,

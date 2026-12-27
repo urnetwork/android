@@ -34,6 +34,7 @@ import com.bringyour.network.ui.burner.compose.OutboxUi
 import com.bringyour.network.ui.burner.compose.outboxState
 import com.bringyour.network.ui.burner.deletions.RemovedDeletionsUi
 import com.bringyour.network.ui.burner.deletions.removedDeletionsRow
+import com.bringyour.network.ui.burner.indexer.IndexerNoticeCard
 import com.bringyour.network.ui.burner.records.RecordsNeed
 import com.bringyour.network.ui.burner.records.mailStartsText
 import com.bringyour.network.ui.components.URTextInput
@@ -91,6 +92,7 @@ internal interface BurnerHomeActions {
     fun moreBurned() = Unit
     fun moreLogins() = Unit
     fun turnOnMailRules() = Unit
+    fun gotIndexerNotice(key: String) = Unit
 }
 
 /**
@@ -187,6 +189,10 @@ internal fun BurnerHomeScreen(
             override fun turnOnMailRules() {
                 page.controller?.turnOnMailRules()
             }
+
+            override fun gotIndexerNotice(key: String) {
+                page.controller?.dismissIndexerNotice(key)
+            }
         }
     }
     BurnerHomeFrame(
@@ -248,7 +254,10 @@ internal fun BurnerHomeFrame(
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 when (ui?.body) {
                     Sdk.SidecarBurnerHomeOff -> mailOff(ui, titles, records, actions, open, chosen)
-                    Sdk.SidecarBurnerHomeElsewhere -> block("elsewhere") { MailElsewhere(ui.receiver, onPair) { open(BurnerRoute.Indexer) } }
+                    Sdk.SidecarBurnerHomeElsewhere -> {
+                        indexerNotice(ui, actions, open)
+                        block("elsewhere") { MailElsewhere(ui.receiver, onPair) { open(BurnerRoute.Indexer) } }
+                    }
                     Sdk.SidecarBurnerHomeMail -> mail(ui, titles, outbox, records, actions, open, chosen) {
                         scroll.launch { list.animateScrollToItem(0) }
                     }
@@ -310,6 +319,7 @@ private fun KitColumnScope.mail(
 ) {
     // the addresses and what they hold stay, and everybody is told why no mail comes
     if (ui.turnedOff) block("off") { MailOff(records, turnedOff = true, never = false, inCard = true) { open(BurnerRoute.Records) } }
+    indexerNotice(ui, actions, open)
     ui.receiver?.let { receiver -> block("receiver") { ReceiverLine(receiver) } }
     if (ui.startsAtMillis != 0L) block("starts") { KitNote(mailStartsText(ui.startsAtMillis)) }
     ui.mailRules?.let { rules -> block("mail-rules") { MailRulesCard(rules, actions::turnOnMailRules) } }
@@ -353,6 +363,14 @@ private fun KitColumnScope.mail(
     logins(ui, titles, actions, open, chosen)
 }
 
+/** Who receives and can read the network's mail while its devices sleep, until the person said Got it to this very notice. */
+private fun KitColumnScope.indexerNotice(ui: BurnerHomeUi, actions: BurnerHomeActions, open: (BurnerRoute) -> Unit) {
+    val notice = ui.indexerNotice ?: return
+    block("indexer-notice") {
+        IndexerNoticeCard(notice, onOpen = { open(BurnerRoute.Indexer) }, onGotIt = { actions.gotIndexerNotice(notice.key) })
+    }
+}
+
 /** Mail is off: that line, and under it the logins the person saved, which stay theirs without any mail. */
 private fun KitColumnScope.mailOff(
     ui: BurnerHomeUi,
@@ -368,6 +386,7 @@ private fun KitColumnScope.mailOff(
     } else {
         block("off") { MailOff(records, ui.turnedOff, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
     }
+    indexerNotice(ui, actions, open)
     if (KitTier.Small < kitTier(ui.loginCount)) {
         block("filter") { KitListSearch(ui.query, stringResource(R.string.burner_search_title), actions::search) }
     }

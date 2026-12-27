@@ -66,6 +66,7 @@ import com.bringyour.network.ui.burner.group.Person
 import com.bringyour.network.ui.burner.indexer.IndexerActions
 import com.bringyour.network.ui.burner.indexer.IndexerFrame
 import com.bringyour.network.ui.burner.indexer.IndexerMachine
+import com.bringyour.network.ui.burner.indexer.IndexerNotice
 import com.bringyour.network.ui.burner.indexer.IndexerPlaces
 import com.bringyour.network.ui.burner.indexer.IndexerUi
 import com.bringyour.network.ui.burner.indexer.SearchDevice
@@ -918,6 +919,46 @@ class BurnerScreenshotTest : ScreenshotTest() {
             IndexerUi(
                 read = shown, indexer = Sdk.SidecarMailIndexerNone, ask = Sdk.SidecarBurnerAskSetUp, optionsRead = shown,
                 options = listOf(Sdk.SidecarMailIndexerSellers, Sdk.SidecarMailIndexerCloud, Sdk.SidecarMailIndexerComputer),
+            ),
+        )
+    }
+
+    // what every member is told of the computer that receives the mail
+    private val notice = IndexerNotice(
+        "n1", Sdk.SidecarMailReadersCathedral, setUpBy = "noor@example.org", setUpAtMillis = 1_735_819_200_000, receiving = true,
+    )
+    private val standing = IndexerUi(
+        read = shown, indexer = Sdk.SidecarMailIndexerStanding, receiver = "indexer-1", receiving = true, serving = true,
+        domains = listOf("mail.example"), inboxCount = 3, machineRead = shown, searchRead = shown, notice = notice,
+    )
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun indexerNotice() = window("burner-indexer-notice-compact") { Indexer(standing.copy(savedMail = false, canShareMail = true)) }
+
+    @Test @Config(qualifiers = WindowSizes.EXPANDED)
+    fun indexerNoticeSharedLight() = window("burner-indexer-notice-shared-light-expanded", light = true) { Indexer(standing.copy(savedMail = true, canShareMail = true)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeIndexerNotice() = window("burner-home-indexer-notice-compact") {
+        Home(BurnerHomeUi(shown, Sdk.SidecarBurnerHomeMail, canAddInbox = true, indexerNotice = notice))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeIndexerRestarted() = window("burner-home-indexer-restarted-compact") {
+        Home(BurnerHomeUi(shown, Sdk.SidecarBurnerHomeOff, indexerNotice = notice.copy(restarted = true, startedByDevice = "studio")))
+    }
+
+    @Test @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
+    fun homeIndexerNoticeRightToLeft() = window("burner-home-indexer-notice-rtl") {
+        Home(BurnerHomeUi(shown, Sdk.SidecarBurnerHomeMail, canAddInbox = true, indexerNotice = notice))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun indexerOwnStorage() = window("burner-indexer-own-storage-compact") {
+        Indexer(
+            IndexerUi(
+                read = shown, indexer = Sdk.SidecarMailIndexerNone, ask = Sdk.SidecarBurnerAskSetUp, computerAsk = Sdk.SidecarBurnerAskSetUp, optionsRead = shown,
+                options = listOf(Sdk.SidecarMailIndexerComputer),
             ),
         )
     }
