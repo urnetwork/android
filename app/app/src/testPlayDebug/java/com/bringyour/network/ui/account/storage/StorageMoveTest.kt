@@ -116,6 +116,32 @@ class StorageMoveTest : ScreenshotTest() {
         says("Moved 6.0 GB to this device")
     }
 
+    // what only its owner can move is said before the yes: whose it is, where it stays, what brings it and until when
+    @Test
+    fun whoseFoldersStayIsSaidWithTheirNames() {
+        val caution = Sdk.SidecarStorageLineToneCaution
+        val home = StorageMoveSamples.home
+        show(home.copy(lines = listOf(
+            StorageLine("storage_stays_people", caution, names = listOf("Mara", "Jonas")),
+            StorageLine("storage_stays_devices_unnamed", caution),
+            StorageLine("storage_stays_until", caution, atMillis = StorageMoveSamples.AT),
+        )))
+        for (text in listOf(
+            "stays with URnetwork: passwords, mail, sessions and folders of Mara and Jonas.",
+            "until you open URnetwork on the device that made them.",
+            "URnetwork deletes what’s still there on",
+        )) says(text)
+        // from a device: that device and the people each stand in their own place
+        set(home.copy(lines = listOf(
+            StorageLine("storage_stays_lost_device", caution, name = "Studio", names = listOf("Mara")),
+            StorageLine("storage_stays_keep_on", name = "Studio"),
+        )))
+        says("Some folders of Mara stay on Studio.")
+        says("Keep Studio on until then.")
+        set(home.copy(lines = listOf(StorageLine("storage_part_moving", Sdk.SidecarStorageLineToneTitle, name = "Studio"))))
+        says("Your own passwords, mail and sessions are moving to Studio")
+    }
+
     // the sdk's list is the page's order, and one that this app doesn't know is left out
     @Test
     fun theSentencesStandInTheirOrder() {
