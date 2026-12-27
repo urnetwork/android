@@ -180,6 +180,7 @@ import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
+import com.bringyour.network.ui.bot.sessions.SHOWN_AGENT
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
@@ -275,6 +276,7 @@ import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
 import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.network.ui.settings.notifications.NoticeSettingsScreen
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
 import com.bringyour.network.ui.settings.toconfirm.SettingsToConfirmPlace
@@ -2855,6 +2857,18 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                composable<Route.NoticeSettings>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        NoticeSettingsScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
                 composable<Route.Disclosures>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3644,6 +3658,11 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
             navigate(Route.Team) { launchSingleTop = true }
             currentBackStackEntry?.savedStateHandle?.set(WANTED_TEAM_PROJECTS, true)
         }
+        // an agent that is done: its session, on the page that Bot begins with
+        "agent" -> {
+            if (!popBackStack(Route.BotHome, inclusive = false)) navigate(Route.BotHome) { launchSingleTop = true }
+            currentBackStackEntry?.savedStateHandle?.set(SHOWN_AGENT, itemId)
+        }
         else -> shellPage(screenId, shellOpen, itemId)?.let { page -> navigate(page) { launchSingleTop = once } }
     }
 }
@@ -3660,6 +3679,7 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         // what a notice of a wake names
         "approval" -> Route.WaitingApproval(itemId)
         "mail_message" -> BurnerRoute.Message(itemId)
+        "approvals" -> Route.PendingApprovals
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
@@ -3675,6 +3695,7 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.LastingApprovals -> navigate(Route.LastingApprovals)
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
+        SidecarSetting.Notices -> navigate(Route.NoticeSettings)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)
         // on a device that is set up the same page makes a code
         SidecarSetting.RecoveryCode -> navigate(Route.SetUp)

@@ -506,7 +506,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
             Sdk.SidecarShellRowPendingApprovals, Sdk.SidecarShellRowAutomaticApprovals, Sdk.SidecarShellRowLastingApprovals,
             Sdk.SidecarShellRowModelProviders,
         ),
-        Sdk.SidecarShellGroupPrivacy to listOf(Sdk.SidecarShellRowPrivacy, Sdk.SidecarShellRowDisclosures),
+        Sdk.SidecarShellGroupPrivacy to listOf(Sdk.SidecarShellRowPrivacy, Sdk.SidecarShellRowDisclosures, Sdk.SidecarShellRowNotices),
         Sdk.SidecarShellGroupDevices to listOf(
             Sdk.SidecarShellRowOtherDevices, Sdk.SidecarShellRowConnectedServices, Sdk.SidecarShellRowCalendars,
         ),

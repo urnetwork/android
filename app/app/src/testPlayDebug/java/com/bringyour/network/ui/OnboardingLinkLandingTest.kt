@@ -30,7 +30,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.analytics.OnboardingLink
+import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
+import com.bringyour.network.ui.bot.sessions.SHOWN_AGENT
 import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -244,6 +247,47 @@ class OnboardingLinkLandingTest {
             compose.onNodeWithText("said on $page").assertIsDisplayed()
             compose.onNodeWithText("sheet over $page").assertIsDisplayed()
             assertEquals(pages, compose.runOnIdle { nav.currentBackStack.value.size })
+        }
+    }
+
+    /** A notice of many approvals leads to all of them. */
+    @Test
+    fun aNoticeOfManyOpensTheApprovals() {
+        compose.setContent {
+            nav = rememberNavController()
+            NavHost(nav, startDestination = Route.Account) {
+                composable<Route.Account> { Page("account") }
+                composable<Route.PendingApprovals> { Page("approvals") }
+            }
+        }
+        compose.waitForIdle()
+        val many = ShellLanding("account", tap = false, screenIds = listOf(Sdk.SidecarShellScreenApprovals), once = true)
+        compose.runOnIdle { nav.openShellScreens(many, shellOpen = true) }
+        shows("approvals")
+    }
+
+    /** The notice of an agent that is done: its session on Bot's own page, which comes forward from under another. */
+    @Test
+    fun anAgentThatIsDoneOpensItsSessionInBot() {
+        compose.setContent {
+            nav = rememberNavController()
+            NavHost(nav, startDestination = Route.BotHome) {
+                composable<Route.BotHome> { Page("bot") }
+                composable<BotSessionListRoute> { Page("sessions") }
+            }
+        }
+        compose.waitForIdle()
+        for (agentId in listOf("agent-1", "agent-2")) {
+            val done = ShellLanding("bot", tap = false, screenIds = listOf(Sdk.SidecarShellScreenAgent), once = true, itemId = agentId)
+            compose.runOnIdle { nav.openShellScreens(done, shellOpen = true) }
+            shows("bot")
+            compose.runOnIdle {
+                assertEquals(agentId, checkNotNull(nav.currentBackStackEntry).savedStateHandle.get<String>(SHOWN_AGENT))
+                // under it is nothing but where Bot began
+                assertNull(nav.previousBackStackEntry)
+                nav.navigate(BotSessionListRoute())
+            }
+            shows("sessions")
         }
     }
 

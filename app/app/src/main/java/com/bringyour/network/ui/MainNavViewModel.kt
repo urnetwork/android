@@ -158,6 +158,8 @@ sealed class Route {
     @Serializable data class WaitingApproval(val approvalId: String) : Route()
     @Serializable object Privacy : Route()
     @Serializable object Disclosures : Route()
+    // what a closed phone tells its person
+    @Serializable object NoticeSettings : Route()
     @Serializable object OtherDevices : Route()
     // the same at the removal that answers an alarm, from the approvals: the alarm, and the device it names
     @Serializable data class AlarmedDevice(val alarmId: String, val deviceKey: String) : Route()

@@ -26,6 +26,8 @@ import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import com.bringyour.sdk.SidecarLeftData
+import com.bringyour.sdk.SidecarNoticeSettingsViewController
+import com.bringyour.sdk.SidecarNotificationsAllowed
 import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
@@ -241,6 +243,8 @@ class SdkSidecarHost @Inject constructor(
     internal fun eraseDeletedNetwork(networkId: String) = tell { eraseDeletedNetwork(networkId, null) }
 
     override fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = host?.openDeletedNetworkViewController()
+
+    override fun openNoticeSettings(): SidecarNoticeSettingsViewController? = host?.openNoticeSettingsViewController()
 
     override fun leftData(networkSpace: NetworkSpace, answer: (SidecarLeftData?) -> Unit) {
         host?.leftData(networkSpace) { left, _ -> answer(left?.takeIf { it.some }) } ?: answer(null)
@@ -530,7 +534,7 @@ class SdkSidecarHost @Inject constructor(
     private fun tellNotificationsAllowed() {
         scope.launch(Dispatchers.IO) {
             val allowed = SidecarNotices(context).allowed()
-            mainHandler.post { tell { setNotificationsAllowed(allowed.approvals, allowed.mail) } }
+            mainHandler.post { tell { setNotificationsAllowed(allowed.toSdk()) } }
         }
     }
 
@@ -543,7 +547,7 @@ class SdkSidecarHost @Inject constructor(
                 ended(SidecarWakeAnswer(Sdk.SidecarWakeEndNobody))
                 return SidecarTimer {}
             }
-            opener.setNotificationsAllowed(allowed.approvals, allowed.mail)
+            opener.setNotificationsAllowed(allowed.toSdk())
             val sub = opener.wake(classId, version, budgetMillis) { result -> ended(sidecarWakeAnswerOf(result)) }
             follow()
             return SidecarTimer { sub.close() }
@@ -738,11 +742,21 @@ internal class SdkSidecarSession(
     }
 }
 
+private fun SidecarNoticesAllowed.toSdk() = SidecarNotificationsAllowed().also {
+    it.approvals = approvals
+    it.mail = mail
+    it.finishes = finishes
+    it.security = security
+}
+
 private fun sidecarWakeAnswerOf(result: SidecarWakeResult): SidecarWakeAnswer = SidecarWakeAnswer(
     endId = result.endId,
     notices = (0 until result.notices.len()).map { index ->
         val notice = result.notices.get(index)
-        SidecarNotice(key = notice.key, kindId = notice.kindId, targetId = notice.targetId)
+        SidecarNotice(
+            key = notice.key, kindId = notice.kindId, link = notice.link, count = notice.count.toInt(), quiet = notice.quiet,
+            reasonId = notice.reasonId,
+        )
     },
     endedKeys = (0 until result.endedKeys.len()).map(result.endedKeys::get),
 )

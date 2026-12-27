@@ -5,6 +5,7 @@ import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import com.bringyour.sdk.SidecarLeftData
+import com.bringyour.sdk.SidecarNoticeSettingsViewController
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -80,6 +81,13 @@ interface SidecarSdkAccess {
      * that runs no Sidecar.
      */
     fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = null
+
+    /**
+     * The sdk's page of what this phone tells its person while the app is
+     * closed, for whoever shows it, and closes it. Null on a host that runs no
+     * Sidecar.
+     */
+    fun openNoticeSettings(): SidecarNoticeSettingsViewController? = null
 
     /**
      * What earlier sign-ins left on this phone, for the screen where nobody

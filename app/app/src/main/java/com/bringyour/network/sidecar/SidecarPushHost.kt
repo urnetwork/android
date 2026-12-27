@@ -163,7 +163,7 @@ class SidecarPushHost @Inject constructor(
     }
 
     private fun followLook(status: SidecarPushStatus) = noticeWorker.execute {
-        // the person can turn either off before the first notice
+        // the person can turn each off before the first notice
         shade.createChannels()
         SidecarLookWorker.schedule(context, sidecarLookHours(status, shade.allowed()))
     }

@@ -76,7 +76,7 @@ class SidecarLookWorker(
  * where nothing may be shown.
  */
 internal fun sidecarLookHours(push: SidecarPushStatus, allowed: SidecarNoticesAllowed): Long =
-    if (push is SidecarPushStatus.ForegroundOnly && (allowed.approvals || allowed.mail)) {
+    if (push is SidecarPushStatus.ForegroundOnly && allowed.any) {
         SidecarLookWorker.UNPUSHED_HOURS
     } else {
         SidecarLookWorker.PUSHED_HOURS
