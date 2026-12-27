@@ -55,6 +55,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.signInAgain
+import com.bringyour.network.ui.limits.limitText
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -268,7 +269,7 @@ private fun KitColumnScope.said(ui: SetUpUi) {
     // the line under it says so already
     if (ui.errorId.isEmpty() || ui.errorId == Sdk.SidecarSetUpErrorOffline && ui.offline) return
     block("error") {
-        Text(stringResource(setUpError(ui.errorId)), style = KitType.detail, color = TextDanger, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        Text(ui.limit?.let { limitText(it) } ?: stringResource(setUpError(ui.errorId)), style = KitType.detail, color = TextDanger, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     }
 }
 

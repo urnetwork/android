@@ -58,7 +58,7 @@ data class ClientLimitHold(
  * state. The sdk does not carry the number: keep it equal to
  * config/all/pro.yml free.concurrent_clients.
  */
-const val FREE_PLAN_CONCURRENT_CLIENTS = 2
+const val FREE_PLAN_CONCURRENT_CLIENTS = 4
 
 /**
  * What to do: upgrade or disconnect another device on a free plan, in words

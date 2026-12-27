@@ -248,6 +248,7 @@ import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
+import com.bringyour.network.ui.limits.LocalSellsBiggerPlan
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
 import com.bringyour.network.ui.referrals.ReferralsScreen
@@ -1492,7 +1493,9 @@ private fun MainNavHostContent(
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks) {
+                            // a Team and a plan that is paid have no bigger one here
+                            val sellsBiggerPlan = !isPro && subscriptionBalanceViewModel.canBuyPro() == true && planViewModel.storePaywall == Sdk.StorePaywallSell
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalSellsBiggerPlan provides sellsBiggerPlan) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,

@@ -11,6 +11,8 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.limits.LimitUi
+import com.bringyour.network.ui.limits.toUi
 import com.bringyour.sdk.SidecarMailComposeSnapshot
 import com.bringyour.sdk.SidecarMailComposeViewController
 import com.bringyour.sdk.SidecarMailField
@@ -169,6 +171,8 @@ internal data class SentDomain(
     val readable: Boolean = false,
     // its server couldn't be authenticated, which the person may allow for some days. Nobody may allow another refusal
     val canAllow: Boolean = false,
+    // the limit of this network that holds it back or refused it
+    val limit: LimitUi? = null,
 )
 
 internal fun composeController(controller: SidecarMailComposeViewController) =
@@ -239,7 +243,7 @@ private fun recipients(field: SidecarMailRecipientField?, previous: ComposeRecip
     typed = fill(field?.typed, previous?.typed),
 )
 
-private fun SidecarMailSize.toUi() = MailSize(tenths, fractionDigitCount.toInt(), unit)
+internal fun SidecarMailSize.toUi() = MailSize(tenths, fractionDigitCount.toInt(), unit)
 
 private fun sent(sent: SidecarMailSent) = ComposeSent(
     state = sent.state,
@@ -257,6 +261,7 @@ private fun sent(sent: SidecarMailSent) = ComposeSent(
             replyCode = it.replyCode.toInt(),
             readable = it.readable,
             canAllow = it.canAllow,
+            limit = it.limit?.toUi(),
         )
     },
     inside = sdkValues(sent.inside.len(), sent.inside::get) { it },
