@@ -293,7 +293,7 @@ class PublishNamesFixtureTest {
         open()
         val note = words(R.string.publish_name_cloud_note)
         compose.onNodeWithText(note).assertDoesNotExist()
-        ui = ui.copy(cloudComputer = true)
+        ui = ui!!.copy(cloudComputer = true)
         compose.waitForIdle()
         compose.onNodeWithText(note).assertExists()
     }
