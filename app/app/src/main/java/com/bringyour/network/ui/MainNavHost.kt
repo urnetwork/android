@@ -1298,11 +1298,24 @@ private fun MainNavHostContent(
         }
     }
 
+    // a sign out that would lose what a guest paid for asks first, and its
+    // first button opens what the request after the payment opens
+    val guestPaidSignOut = remember(subscriptionBalanceViewModel, navController) {
+        GuestPaidSignOut(
+            asks = subscriptionBalanceViewModel::asksBeforeSignOut,
+            addSignIn = {
+                subscriptionBalanceViewModel.putOffGuestSignIn()
+                navController.navigate(Route.GuestConversion)
+            },
+        )
+    }
+
     // the plan sheets over whichever screen asks for one, and in the introduction over the compute balance it opened
     val planSheets: @Composable (@Composable () -> Unit) -> Unit = { content ->
         // what a sheet leads to is behind the introduction, which it ends
         val leading: (() -> Unit) -> Unit = { lead -> if (displayIntroFunnel) mainNavViewModel.setDisplayIntroFunnel(false) else lead() }
-        PlanSheetHost(
+        // a sheet's question before the account's own sign-in signs out too
+        CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) { PlanSheetHost(
             enabled = sidecarShell,
             balance = subscriptionBalanceViewModel,
             openCloud = { indexer ->
@@ -1328,7 +1341,7 @@ private fun MainNavHostContent(
                 }
             },
             content = content,
-        )
+        ) }
     }
 
     // the compute balance bar under every transfer balance bar, whose tap opens T7 over the screen it stands on
@@ -1496,17 +1509,6 @@ private fun MainNavHostContent(
                             }
                             if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)
                             planSheets {
-                            // a sign out that would lose what a guest paid for asks first, and its
-                            // first button opens what the request after the payment opens
-                            val guestPaidSignOut = remember(subscriptionBalanceViewModel, navController) {
-                                GuestPaidSignOut(
-                                    asks = subscriptionBalanceViewModel::asksBeforeSignOut,
-                                    addSignIn = {
-                                        subscriptionBalanceViewModel.putOffGuestSignIn()
-                                        navController.navigate(Route.GuestConversion)
-                                    },
-                                )
-                            }
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }

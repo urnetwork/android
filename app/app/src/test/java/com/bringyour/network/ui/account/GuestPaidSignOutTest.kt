@@ -2,6 +2,7 @@ package com.bringyour.network.ui.account
 
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -91,5 +92,16 @@ class GuestPaidSignOutTest {
             code("ui/shared/viewmodels/SubscriptionBalanceViewModel.kt")
                 .contains("fun asksBeforeSignOut(): Boolean = stateTracker?.asksBeforeSignOut() ?: false")
         )
+    }
+
+    /** Buying asks for the account's own sign-in, which signs out: a guest who paid is asked there too, and the payout key's question outlives the one before it. */
+    @Test
+    fun theSignOutBeforeAPaymentAsksTheSame() {
+        val host = code("ui/MainNavHost.kt")
+        assertTrue(host.contains("CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) { PlanSheetHost("))
+        val sheets = code("ui/bot/balance/PlanHost.kt")
+        val signOut = sheets.indexOf("\n    val signOut = rememberAppSignOut()\n")
+        assertTrue(signOut in 0 until sheets.indexOf("plans.asksAccount?.let {"))
+        assertFalse(sheets.substringAfter("plans.asksAccount?.let {").contains("rememberAppSignOut"))
     }
 }
