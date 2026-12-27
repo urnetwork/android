@@ -383,7 +383,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
     )
     // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
     val named = if (agents == null) {
-        BotRunPill(stringResource(R.string.support_agents), routes.agents)
+        BotRunPill(stringResource(R.string.bot_feed_title), routes.agents)
     } else {
         BotRunPill(
             pluralStringResource(R.plurals.bot_harnesses_sessions, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else null,
