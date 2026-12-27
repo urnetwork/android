@@ -127,7 +127,9 @@ internal fun BotAgentFrame(
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val facts = ui?.facts
     val endWords = ui?.let { agentEndWords(it.end, name) }.orEmpty()
-    val accessWords = botAgentAccessWords(access)
+    // also of a session that no longer runs: an answer may wait still, and an access can be ended
+    val shared = access.takeIf { host == null && shown.body != KitBody.Skeleton }
+    val accessWords = botAgentAccessWords(shared)
     if (part != null && facts != null) {
         BackHandler { onPart(null) }
         KitScreen(title = partTitle(part, name, ui), onBack = { onPart(null) }) {
@@ -152,9 +154,9 @@ internal fun BotAgentFrame(
         primary = if (host != null || ui?.canMessage != true) null else KitAction(stringResource(R.string.bot_agent_message, name), onClick = onMessage),
     ) {
         KitColumn {
+            agentAnswers(shared, accessWords, accessActions)
             read(shown, words, onRetry = actions::retry, skeletonRows = 4) {
                 if (facts == null) return@read
-                agentAnswers(access, accessWords, accessActions)
                 group("facts") { KitFacts(agentFacts(facts)) }
                 group("parts") {
                     BotAgentStartedRow(facts, nowMillis, onAgent)
@@ -192,8 +194,8 @@ internal fun BotAgentFrame(
                         }
                     }
                 }
-                agentAccess(access?.page, accessWords, accessActions)
             }
+            agentAccess(shared?.page, accessWords, accessActions)
             // apart from the rest, and what came of it stands also once the agent has left the lists
             ui?.let { agentEnd(it.end) { asksEnd = true } }
             endWords.forEachIndexed { at, line -> note(line, key = "end:$at") }

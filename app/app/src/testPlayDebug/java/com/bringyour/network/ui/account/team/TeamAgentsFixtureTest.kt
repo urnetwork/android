@@ -24,6 +24,9 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.agents.AgentAnswerCard
 import com.bringyour.network.ui.bot.agents.BotAgentAccessActions
+import com.bringyour.network.ui.bot.agents.BotAgentActions
+import com.bringyour.network.ui.bot.agents.BotAgentFrame
+import com.bringyour.network.ui.bot.agents.BotAgentUi
 import com.bringyour.network.ui.bot.agents.agentAccess
 import com.bringyour.network.ui.bot.agents.agentAnswers
 import com.bringyour.network.ui.bot.agents.botAgentAccessWords
@@ -189,6 +192,11 @@ class TeamAgentsFixtureTest {
         has(words(R.string.agent_access_works))
         has(words(R.string.agent_access_up_to, "$5"))
         compose.onNode(hasText("website") and hasClickAction()).performClick()
+        // who asked for more has what they had still, and can open it
+        show(TeamAgentsUi(content, listOf(allowed.copy(stateId = Sdk.SidecarTeamAgentWaiting, answerUntilMillis = UNTIL, canTakeBack = true))))
+        has(words(R.string.agent_access_works))
+        has(words(R.string.agent_access_up_to, "$5"))
+        has(words(R.string.repo_access_waiting, "").trim().take(8))
         show(TeamAgentsUi(content, listOf(site.copy(stateId = Sdk.SidecarTeamAgentOwn, canAsk = false))))
         compose.onNode(hasText("website") and hasClickAction()).performClick()
         assertAsked("back s1", "open s1", "own website")
@@ -395,6 +403,32 @@ class TeamAgentsFixtureTest {
         }
     }
 
+    /** What a session answered and who may use it don't depend on its running: Pending approvals leads here for them. */
+    @Test
+    fun aSessionThatNoLongerRunsHasItsAnswersAndItsAccessStill() {
+        val access = TeamAgentAccess("a1", "mara@example.org", levelId = Sdk.SidecarAgentLevelPrompt, untilMillis = UNTIL)
+        val page = TeamAgentPage("", readId = Sdk.SidecarReadContent, canManage = true, access = listOf(access), answers = listOf(answer))
+        var body by mutableStateOf(KitBody.Empty)
+        compose.setContent {
+            URNetworkTheme {
+                BotAgentFrame(
+                    "website", BotAgentUi(KitShown(body), name = "website", runsShown = KitShown(KitBody.Empty)), host = null, nowMillis = UNTIL,
+                    actions = object : BotAgentActions {}, onBack = {}, onAgent = {}, onMessage = {}, onRun = {},
+                    access = TeamAgentsUi(content, page = page), accessActions = own,
+                )
+            }
+        }
+        for (shown in listOf(KitBody.Empty, KitBody.Failed)) {
+            compose.runOnIdle { body = shown }
+            compose.waitForIdle()
+            has("All of it, to the letter.")
+            has("mara@example.org")
+        }
+        has(words(R.string.something_went_wrong))
+        button(words(R.string.agent_access_answer_keep)).performClick()
+        assertAsked("keep answer w1")
+    }
+
     @Test
     fun anOwnSessionsPageSaysWhoUsesItAndEndsIt() {
         val access = TeamAgentAccess("a1", "mara@example.org", levelId = Sdk.SidecarAgentLevelPrompt, untilMillis = UNTIL, spentText = "$1.20", limitText = "$5", isWorking = true)
@@ -416,7 +450,8 @@ class TeamAgentsFixtureTest {
         button(words(R.string.repo_access_end)).assertIsEnabled()
         // another device of the person decides
         show(managed.copy(canManage = false, answeredOnName = "studio", access = listOf(access)))
-        has(words(R.string.bot_run_answer_on_one, "studio"))
+        has(words(R.string.agent_access_for_team))
+        has(words(R.string.repo_access_error_elsewhere, "studio"))
         hasNot("mara@example.org")
         compose.onNode(isToggleable()).assertDoesNotExist()
     }

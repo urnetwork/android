@@ -55,7 +55,16 @@ internal interface BotAgentAccessActions {
 }
 
 /** The words of an own agent's access that stand outside its rows. */
-internal class BotAgentAccessWords(val notice: String?, val title: String, val who: String, val nobody: String, val elsewhere: String, val cantShow: String?)
+internal class BotAgentAccessWords(
+    val notice: String?,
+    val title: String,
+    val who: String,
+    val nobody: String,
+    // where a waiting answer is sent, and where the session is shown to the Team; null where that device has no name
+    val elsewhere: String,
+    val shownElsewhere: String?,
+    val cantShow: String?,
+)
 
 @Composable
 internal fun botAgentAccessWords(ui: TeamAgentsUi?) = BotAgentAccessWords(
@@ -66,6 +75,7 @@ internal fun botAgentAccessWords(ui: TeamAgentsUi?) = BotAgentAccessWords(
     elsewhere = ui?.page?.answeredOnName.orEmpty().let { device ->
         if (device.isEmpty()) stringResource(R.string.bot_run_request_elsewhere) else stringResource(R.string.bot_run_answer_on_one, pageName(device))
     },
+    shownElsewhere = ui?.page?.answeredOnName.orEmpty().ifEmpty { null }?.let { stringResource(R.string.repo_access_error_elsewhere, pageName(it)) },
     cantShow = when (ui?.page?.showReasonId) {
         Sdk.SidecarAgentShowHarness -> stringResource(R.string.agent_access_for_team_harness, pageName(ui.page.harnessName))
         Sdk.SidecarAgentShowClosed -> stringResource(R.string.agent_access_rules_closed)
@@ -129,9 +139,9 @@ internal fun KitColumnScope.agentAccess(page: TeamAgentPage?, words: BotAgentAcc
         page == null -> Unit
         page.readId == Sdk.SidecarReadLoading -> block("access-loading") { KitSkeleton(1) }
         page.readId != Sdk.SidecarReadContent -> Unit
-        !page.canManage -> {
+        !page.canManage -> if (words.shownElsewhere != null) {
             title(words.title, key = "access-title")
-            note(words.elsewhere, key = "access-elsewhere")
+            group("access-shown") { KitRow(stringResource(R.string.agent_access_for_team), titleLines = KIT_WHOLE, supporting = words.shownElsewhere) }
         }
         else -> {
             if (page.canShow || words.cantShow != null) title(words.title, key = "access-title")
