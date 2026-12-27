@@ -24,6 +24,7 @@ import com.bringyour.network.ui.account.cloud.CloudSetupActions
 import com.bringyour.network.ui.account.cloud.CloudSetupFrame
 import com.bringyour.network.ui.account.cloud.CloudSetupUi
 import com.bringyour.network.ui.account.cloud.CloudStep
+import com.bringyour.network.ui.account.storage.GoCompilerUi
 import com.bringyour.network.ui.account.storage.LeftStorage
 import com.bringyour.network.ui.account.storage.Move
 import com.bringyour.network.ui.account.storage.MoveClash
@@ -93,6 +94,13 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOnAnIndexer() = draw("storage-indexer-compact") { Storage(storage) }
+
+    /** An app from F-Droid that got the Go compiler for its first build. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageWithTheCompiler() = draw("storage-go-compiler-compact") {
+        Storage(island, compiler = GoCompilerUi(PageRead(KitShown(KitBody.Content)), byteCount = 48_000_000, canRemove = true))
+    }
 
     /** What the storage has no room for yet, and what it didn't take, which has a page of its own. */
     @Test
@@ -409,8 +417,8 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online, left: List<LeftStorage> = emptyList()) =
-        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {}, left = left)
+    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online, left: List<LeftStorage> = emptyList(), compiler: GoCompilerUi? = null) =
+        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {}, left = left, compiler = compiler)
 
     @Composable
     private fun Pairing(ui: StoragePairUi) = StoragePairFrame(ui, SidecarHostState.Online, object : StoragePairActions {}, onBack = {})

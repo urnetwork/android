@@ -44,6 +44,8 @@ internal class StorageViewModel @Inject constructor(
 
     // what an earlier sign-out left here
     val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
+    // the Go compiler, where this app downloaded one
+    val compiler = sidecarPage(host, access, { sidecar, api -> sidecar.openGoCompilerViewController(api) }, ::goCompilerController)
     private val resolver: ContentResolver = context.contentResolver
 
     // the readable copy, for the row's line: this counts nothing

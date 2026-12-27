@@ -112,6 +112,8 @@ internal data class GoAppUi(
     val canRun: Boolean = false,
     val canStop: Boolean = false,
     val canRunOn: Boolean = false,
+    // on this phone. It goes on here too when it is run on another device
+    val runsHere: Boolean = false,
     val build: GoAppBuild = GoAppBuild(),
     val file: GoAppFile? = null,
     val sources: List<GoAppSource> = emptyList(),
@@ -204,6 +206,10 @@ internal data class GoAppBuild(
     val doneCount: Long = 0,
     val totalCount: Long = 0,
     val toolsByteCount: Long = 0,
+    // it comes from URnetwork, past the store that this app came from
+    val toolsOutsideStore: Boolean = false,
+    // a build waits for the person's yes to that download
+    val asksTools: Boolean = false,
     // an Sdk.SidecarGoAppCannotBuild* value, "" while this phone can build or doesn't know
     val cannotBuildId: String = "",
     val faulty: Boolean = false,
@@ -211,6 +217,8 @@ internal data class GoAppBuild(
     val missingImports: List<String> = emptyList(),
     val missingModules: List<String> = emptyList(),
     val errorText: String = "",
+    // an Sdk.SidecarGoAppToolsError* value, whose sentence stands in that text's place
+    val toolsErrorId: String = "",
 )
 
 @Immutable
@@ -304,7 +312,10 @@ internal data class GoAppPlaces(
     val digest: String = "",
     val places: List<GoAppPlace> = emptyList(),
     val hosts: List<String> = emptyList(),
+    // of a file that has never run: the yes to run it there is the yes to this too
+    val review: GoAppReview? = null,
     val canRunOn: Boolean = false,
+    val runsHere: Boolean = false,
     val dataHere: Boolean = false,
     val canMoveData: Boolean = false,
 )
@@ -326,6 +337,8 @@ internal data class GoAppLogUi(
     val read: PageRead,
     // how many of the last lines the Go app's own page shows
     val tailCount: Int = 0,
+    // that device is off, and this is its log as it was then; 0 for the log as it is
+    val asOfMillis: Long = 0,
     val hasMore: Boolean = false,
     val canSearch: Boolean = false,
     val search: String = "",
@@ -427,17 +440,21 @@ private fun SidecarGoAppSnapshot.toUi(previous: GoAppUi?) = GoAppUi(
     canRun = canRun,
     canStop = canStop,
     canRunOn = canRunOn,
+    runsHere = runsHere,
     build = GoAppBuild(
-        // a phone's compiler is ready as it comes: only a build shows what it does
+        // that it gets ready is told to nobody: only a build shows what it does
         phaseId = if (build.preparing) "" else build.phaseId,
         doneCount = build.doneCount,
         totalCount = build.totalCount,
         toolsByteCount = build.toolsByteCount,
+        toolsOutsideStore = build.toolsOutsideStore,
+        asksTools = build.asksTools,
         cannotBuildId = build.cannotBuildId,
         faulty = build.faulty,
         missingImports = build.missingImports.values(),
         missingModules = build.missingModules.values(),
         errorText = build.errorText,
+        toolsErrorId = build.toolsErrorId,
     ),
     file = file?.let { GoAppFile(it.byteCount, it.goVersion, it.builtAtMillis, it.sourceMoved, it.hasHole, it.isOlderGo) },
     sources = sdkValues(sources.len(), sources::get) { GoAppSource(it.path, it.address, it.byteCount) },
@@ -516,7 +533,9 @@ private fun SidecarGoAppPlaces.toUi() = GoAppPlaces(
         GoAppPlace(it.deviceId, it.deviceName, it.placeId == Sdk.SidecarGoAppPlaceEnclave, it.online, it.running, it.canPick, it.picked)
     },
     hosts = hosts.values(),
+    review = review?.toUi(),
     canRunOn = canRunOn,
+    runsHere = runsHere,
     dataHere = dataHere,
     canMoveData = canMoveData,
 )
@@ -541,6 +560,7 @@ internal fun goAppLogController(controller: SidecarGoAppLogViewController) = obj
         return GoAppLogUi(
             read = snapshot.read.toPage(),
             tailCount = snapshot.tailCount.toInt(),
+            asOfMillis = snapshot.asOfMillis,
             hasMore = snapshot.hasMore,
             canSearch = snapshot.canSearch,
             search = snapshot.search,

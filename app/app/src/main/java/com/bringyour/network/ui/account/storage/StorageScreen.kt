@@ -59,6 +59,7 @@ internal interface StorageActions {
     fun resumeExport() = Unit
     fun dismissNotice() = Unit
     fun deleteLeft(key: String) = Unit
+    fun removeCompiler() = Unit
 
     /** Makes a git repository, or finishes the one of that name. [forTeam] lets the Team see it. */
     fun makeRepository(name: String, forTeam: Boolean) = Unit
@@ -131,6 +132,10 @@ internal fun StorageScreen(
                 viewModel.left.controller?.delete(key)
             }
 
+            override fun removeCompiler() {
+                viewModel.compiler.controller?.remove()
+            }
+
             override fun makeRepository(name: String, forTeam: Boolean) {
                 page.controller?.makeRepository(name, forTeam)
             }
@@ -144,6 +149,7 @@ internal fun StorageScreen(
         page.shown(), host, actions, links, onBack,
         left = viewModel.left.shown().orEmpty(),
         takeout = viewModel.takeout.shown(),
+        compiler = viewModel.compiler.shown(),
         wantsRepository = wantsRepository,
         onRepositoryOpened = onRepositoryOpened,
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
@@ -165,6 +171,7 @@ internal fun StorageFrame(
     left: List<LeftStorage> = emptyList(),
     // the readable copy, null until it is known: its row is there all the same
     takeout: TakeoutUi? = null,
+    compiler: GoCompilerUi? = null,
     // another page leads to "New repository"
     wantsRepository: Boolean = false,
     onRepositoryOpened: () -> Unit = {},
@@ -199,7 +206,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -217,6 +224,8 @@ private fun StorageList(
     formOpen: Boolean,
     onForm: (String) -> Unit,
     takeout: TakeoutUi?,
+    // null where none was downloaded
+    compiler: GoCompilerUi?,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -267,11 +276,12 @@ private fun StorageList(
                 }
                 about.forEach { note(it) }
                 if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
-                if (ui.part != null || ui.backup != null) {
+                if (ui.part != null || ui.backup != null || compiler != null) {
                     title(thisDevice, key = "part-title")
                     group("part") {
                         ui.part?.let { PartRow(it, busy = ui.actId == Sdk.SidecarStorageActCap, selected = open == CAP) { onOpen(CAP) } }
                         ui.backup?.let { BackupRow(it, busy = ui.actId == Sdk.SidecarStorageActBackup, actions::setBackup) }
+                        compiler?.let { GoCompilerRow(it, actions::removeCompiler) }
                     }
                 }
                 if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
@@ -323,6 +333,7 @@ private fun StorageList(
             if (read.shown.body != KitBody.Content && !read.isLoading) {
                 oldVersions(links.oldVersions)
                 group("takeout") { TakeoutRow(takeout, links.takeout) }
+                if (compiler != null) group("compiler") { GoCompilerRow(compiler, actions::removeCompiler) }
             }
             if (repositories != null && repositoryWords != null) {
                 repositories(repositories, repositoryWords, formOpen, actions, onForm, openKey = open.removePrefix(REPOSITORY)) { onOpen(REPOSITORY + it) }

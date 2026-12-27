@@ -89,7 +89,7 @@ internal object BotGoAppsSample {
         addresses = listOf(GoAppAddress(HOST, "https://$HOST", Sdk.SidecarBridgeAudienceMembers, expiresAtMillis = later)),
         primaryId = Sdk.SidecarGoAppDoStop,
         buildPrimaryId = Sdk.SidecarGoAppDoRun,
-        canBuild = true, canRun = true, canStop = true, canRunOn = true,
+        canBuild = true, canRun = true, canStop = true, canRunOn = true, runsHere = true,
         file = file,
         sources = listOf(GoAppSource("go.mod", "home/notes-api/go.mod", 48), GoAppSource("main.go", "home/notes-api/main.go", 1_900)),
         sourceCount = 2,
@@ -202,6 +202,29 @@ internal object BotGoAppsSample {
             GoAppPlace("laptop", "dana-laptop", online = false, canPick = false),
             GoAppPlace("box", "indexer", enclave = true, running = true, canPick = false),
         ),
-        hosts = listOf(HOST), canRunOn = true, dataHere = true,
+        hosts = listOf(HOST), canRunOn = true, dataHere = true, runsHere = true,
+    )
+
+    /** The log of a device that is off now, as this phone last read it. */
+    val oldLog = log.copy(asOfMillis = later - 30 * DAY)
+
+    /** It doesn't run on this phone, and nobody has said what its file may do: the one card asks both. */
+    val notHere = running.copy(
+        stateId = Sdk.SidecarGoAppStateNotRun, runs = emptyList(), addresses = emptyList(), permissions = emptyList(), acts = emptyList(),
+        primaryId = Sdk.SidecarGoAppDoRun, canStop = false, runsHere = false,
+    )
+    val placesElsewhere = places.copy(
+        places = listOf(GoAppPlace("nas", "nas", picked = true), GoAppPlace("laptop", "dana-laptop")), hosts = emptyList(), dataHere = false, runsHere = false,
+        review = GoAppReview(digest = "r2", areas = listOf(tls, evs)),
+    )
+
+    /** An app that came without the compiler: its build waits for a yes to the download. */
+    const val TOOLS_BYTES = 48_000_000L
+    val asksTools = building.copy(
+        canBuild = true, canCancelBuild = false,
+        build = GoAppBuild(toolsByteCount = TOOLS_BYTES, toolsOutsideStore = true, asksTools = true),
+    )
+    val gettingTools = building.copy(
+        build = GoAppBuild(Sdk.SidecarGoAppPhaseTools, doneCount = 12_000_000, totalCount = TOOLS_BYTES, toolsByteCount = TOOLS_BYTES, toolsOutsideStore = true),
     )
 }
