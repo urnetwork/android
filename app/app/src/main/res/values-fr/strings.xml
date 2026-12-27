@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Ajoutez un moyen de connexion pour pouvoir retrouver ce que vous achetez.</string>
     <string name="compute_pay_guest_unknown">Impossible de vérifier comment vous vous connectez. Réessayez.</string>
     <string name="compute_pay_in_browser">Terminez le paiement dans votre navigateur. Cette page se met à jour à votre retour.</string>
+    <string name="compute_pay_left_page">Fermez la page de paiement dans votre navigateur, car un paiement sur cette page compte toujours.</string>
     <string name="compute_pay_no_browser">Aucun navigateur ne s’est ouvert. Copiez le lien et payez sur n’importe quel appareil.</string>
     <string name="compute_pay_no_second_charge">Vous ne serez pas débité une seconde fois.</string>
     <string name="compute_pay_not_charged">Rien n’a été débité.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Vous êtes hors ligne. Connectez-vous, puis réessayez.</string>
     <string name="compute_pay_on">%1$s est actif.</string>
     <string name="compute_pay_open_page">Ouvrir la page de paiement</string>
+    <string name="compute_pay_other_credit">Choisir un autre montant ou moyen de paiement</string>
+    <string name="compute_pay_other_plan">Choisir un autre forfait</string>
     <string name="compute_pay_paid_not_accepted">Payé, mais le reçu de la boutique n’a pas été accepté. Contactez l’assistance pour régler cela.</string>
     <string name="compute_pay_paid_other_network">Payé. Cet achat appartient à un autre réseau, qui le reçoit.</string>
     <string name="compute_pay_store_busy">La boutique termine encore un achat précédent. Réessayez quand ce sera fait.</string>

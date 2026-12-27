@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Füge eine Anmeldung hinzu, damit du wieder an das kommst, was du kaufst.</string>
     <string name="compute_pay_guest_unknown">Wir konnten nicht prüfen, wie du dich anmeldest. Versuche es erneut.</string>
     <string name="compute_pay_in_browser">Schließe die Zahlung in deinem Browser ab. Hier wird es aktualisiert, wenn du zurückkommst.</string>
+    <string name="compute_pay_left_page">Schließe die Zahlungsseite in deinem Browser, denn eine Zahlung dort zählt weiterhin.</string>
     <string name="compute_pay_no_browser">Es hat sich kein Browser geöffnet. Kopiere den Link und bezahle auf einem beliebigen Gerät.</string>
     <string name="compute_pay_no_second_charge">Dir wird nichts noch einmal berechnet.</string>
     <string name="compute_pay_not_charged">Es wurde nichts abgebucht.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Du bist offline. Stelle eine Verbindung her und versuche es dann erneut.</string>
     <string name="compute_pay_on">%1$s ist aktiv.</string>
     <string name="compute_pay_open_page">Zahlungsseite öffnen</string>
+    <string name="compute_pay_other_credit">Anderen Betrag oder andere Zahlungsart wählen</string>
+    <string name="compute_pay_other_plan">Anderen Tarif wählen</string>
     <string name="compute_pay_paid_not_accepted">Bezahlt, aber der Beleg des Stores wurde nicht akzeptiert. Wende dich an den Support, um das zu klären.</string>
     <string name="compute_pay_paid_other_network">Bezahlt. Dieser Kauf gehört zu einem anderen Netzwerk und wird dort gutgeschrieben.</string>
     <string name="compute_pay_store_busy">Der Store schließt noch einen früheren Kauf ab. Versuche es danach erneut.</string>

@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">साइन इन जोड़ें, ताकि आप जो खरीदें उस तक फिर पहुंच सकें।</string>
     <string name="compute_pay_guest_unknown">हम यह जाँच नहीं सके कि आप कैसे साइन इन करते हैं। फिर कोशिश करें।</string>
     <string name="compute_pay_in_browser">अपने ब्राउज़र में भुगतान पूरा करें। आपके लौटने पर यह अपडेट हो जाएगा।</string>
+    <string name="compute_pay_left_page">अपने ब्राउज़र में भुगतान पेज बंद कर दें, क्योंकि वहाँ किया गया भुगतान अब भी मान्य होगा।</string>
     <string name="compute_pay_no_browser">कोई ब्राउज़र नहीं खुला। लिंक कॉपी करें और किसी भी डिवाइस पर भुगतान करें।</string>
     <string name="compute_pay_no_second_charge">आपसे दोबारा शुल्क नहीं लिया जाएगा।</string>
     <string name="compute_pay_not_charged">कोई शुल्क नहीं लिया गया।</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">आप ऑफ़लाइन हैं। कनेक्ट करें, फिर दोबारा कोशिश करें।</string>
     <string name="compute_pay_on">%1$s चालू है।</string>
     <string name="compute_pay_open_page">भुगतान पेज खोलें</string>
+    <string name="compute_pay_other_credit">दूसरी रकम या भुगतान का दूसरा तरीका चुनें</string>
+    <string name="compute_pay_other_plan">दूसरा प्लान चुनें</string>
     <string name="compute_pay_paid_not_accepted">भुगतान हो गया, लेकिन स्टोर की रसीद स्वीकार नहीं हुई। इसे सुलझाने के लिए सहायता से संपर्क करें।</string>
     <string name="compute_pay_paid_other_network">भुगतान हो गया। यह खरीदारी किसी दूसरे नेटवर्क की है, और यह उसी को मिलेगी।</string>
     <string name="compute_pay_store_busy">स्टोर अभी पिछली खरीदारी पूरी कर रहा है। पूरी होने पर फिर कोशिश करें।</string>

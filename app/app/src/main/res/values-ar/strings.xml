@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">أضف طريقة لتسجيل الدخول كي تتمكن من الرجوع إلى ما تشتريه.</string>
     <string name="compute_pay_guest_unknown">تعذّر التحقق من طريقة تسجيل دخولك. حاول مرة أخرى.</string>
     <string name="compute_pay_in_browser">أكمل الدفع في متصفحك. سيتحدّث هذا عند عودتك.</string>
+    <string name="compute_pay_left_page">أغلق صفحة الدفع في متصفحك، لأن الدفع هناك لا يزال يُحتسب.</string>
     <string name="compute_pay_no_browser">لم يُفتح أي متصفح. انسخ الرابط وادفع على أي جهاز.</string>
     <string name="compute_pay_no_second_charge">لن يُخصم منك مبلغ مرة أخرى.</string>
     <string name="compute_pay_not_charged">لم يُخصم أي مبلغ.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">أنت غير متصل. اتصل بالإنترنت ثم حاول مرة أخرى.</string>
     <string name="compute_pay_on">%1$s مفعّلة.</string>
     <string name="compute_pay_open_page">فتح صفحة الدفع</string>
+    <string name="compute_pay_other_credit">اختيار مبلغ آخر أو طريقة دفع أخرى</string>
+    <string name="compute_pay_other_plan">اختيار خطة أخرى</string>
     <string name="compute_pay_paid_not_accepted">تم الدفع، لكن إيصال المتجر لم يُقبل. تواصل مع الدعم لحل ذلك.</string>
     <string name="compute_pay_paid_other_network">تم الدفع. تخص عملية الشراء هذه شبكة أخرى، وستحصل عليها.</string>
     <string name="compute_pay_store_busy">لا يزال المتجر يُكمل عملية شراء سابقة. حاول مرة أخرى عند انتهائها.</string>

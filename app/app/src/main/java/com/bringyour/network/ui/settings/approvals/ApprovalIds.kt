@@ -313,6 +313,7 @@ internal val approvalNoteWords: Map<String, Int> = mapOf(
     "does_recover_from" to R.string.approval_note_does_recover_from,
     "does_recover_mine" to R.string.approval_note_does_recover_mine,
     "does_recover_owner" to R.string.approval_note_does_recover_owner,
+    "does_recover_refused" to R.string.approval_note_does_recover_refused,
     "does_recover_same_code" to R.string.approval_note_does_recover_same_code,
     "does_recover_signed" to R.string.approval_note_does_recover_signed,
     "does_replace_commits" to R.string.approval_note_does_replace_commits,

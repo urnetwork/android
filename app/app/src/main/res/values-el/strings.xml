@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Προσθέστε έναν τρόπο σύνδεσης, ώστε να μπορείτε να επιστρέψετε σε ό,τι αγοράζετε.</string>
     <string name="compute_pay_guest_unknown">Δεν ήταν δυνατό να ελέγξουμε πώς συνδέεστε. Δοκιμάστε ξανά.</string>
     <string name="compute_pay_in_browser">Ολοκληρώστε την πληρωμή στο πρόγραμμα περιήγησης. Εδώ ενημερώνεται όταν επιστρέψετε.</string>
+    <string name="compute_pay_left_page">Κλείστε τη σελίδα πληρωμής στο πρόγραμμα περιήγησης, γιατί μια πληρωμή εκεί εξακολουθεί να ισχύει.</string>
     <string name="compute_pay_no_browser">Δεν άνοιξε πρόγραμμα περιήγησης. Αντιγράψτε τον σύνδεσμο και πληρώστε σε οποιαδήποτε συσκευή.</string>
     <string name="compute_pay_no_second_charge">Δεν θα χρεωθείτε ξανά.</string>
     <string name="compute_pay_not_charged">Δεν χρεώθηκε τίποτα.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Είστε εκτός σύνδεσης. Συνδεθείτε και δοκιμάστε ξανά.</string>
     <string name="compute_pay_on">Το %1$s είναι ενεργό.</string>
     <string name="compute_pay_open_page">Άνοιγμα της σελίδας πληρωμής</string>
+    <string name="compute_pay_other_credit">Επιλογή άλλου ποσού ή τρόπου πληρωμής</string>
+    <string name="compute_pay_other_plan">Επιλογή άλλου προγράμματος</string>
     <string name="compute_pay_paid_not_accepted">Πληρώθηκε, αλλά η απόδειξη του καταστήματος δεν έγινε δεκτή. Επικοινωνήστε με την υποστήριξη για να λυθεί.</string>
     <string name="compute_pay_paid_other_network">Πληρώθηκε. Αυτή η αγορά ανήκει σε άλλο δίκτυο, το οποίο και τη λαμβάνει.</string>
     <string name="compute_pay_store_busy">Το κατάστημα ολοκληρώνει ακόμη μια προηγούμενη αγορά. Δοκιμάστε ξανά όταν τελειώσει.</string>

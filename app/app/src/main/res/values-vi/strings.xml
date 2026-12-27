@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Hãy thêm một cách đăng nhập để bạn có thể quay lại những gì mình mua.</string>
     <string name="compute_pay_guest_unknown">Không kiểm tra được cách bạn đăng nhập. Hãy thử lại.</string>
     <string name="compute_pay_in_browser">Hãy hoàn tất thanh toán trong trình duyệt. Nội dung này cập nhật khi bạn quay lại.</string>
+    <string name="compute_pay_left_page">Hãy đóng trang thanh toán trong trình duyệt, vì thanh toán ở đó vẫn được tính.</string>
     <string name="compute_pay_no_browser">Không mở được trình duyệt. Hãy sao chép liên kết và thanh toán trên bất kỳ thiết bị nào.</string>
     <string name="compute_pay_no_second_charge">Bạn sẽ không bị tính phí lần nữa.</string>
     <string name="compute_pay_not_charged">Chưa có khoản nào bị tính phí.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Bạn đang ngoại tuyến. Hãy kết nối rồi thử lại.</string>
     <string name="compute_pay_on">%1$s đang hoạt động.</string>
     <string name="compute_pay_open_page">Mở trang thanh toán</string>
+    <string name="compute_pay_other_credit">Chọn số tiền hoặc cách thanh toán khác</string>
+    <string name="compute_pay_other_plan">Chọn gói khác</string>
     <string name="compute_pay_paid_not_accepted">Đã thanh toán, nhưng biên nhận của cửa hàng không được chấp nhận. Hãy liên hệ bộ phận hỗ trợ để giải quyết.</string>
     <string name="compute_pay_paid_other_network">Đã thanh toán. Giao dịch mua này thuộc về một mạng khác và mạng đó sẽ nhận.</string>
     <string name="compute_pay_store_busy">Cửa hàng vẫn đang hoàn tất một giao dịch mua trước đó. Hãy thử lại khi xong.</string>

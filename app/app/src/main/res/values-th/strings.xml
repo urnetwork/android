@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">เพิ่มวิธีลงชื่อเข้าใช้ เพื่อให้คุณกลับมาใช้สิ่งที่ซื้อได้</string>
     <string name="compute_pay_guest_unknown">เราตรวจสอบวิธีลงชื่อเข้าใช้ของคุณไม่ได้ ลองอีกครั้ง</string>
     <string name="compute_pay_in_browser">ชำระเงินให้เสร็จในเบราว์เซอร์ ส่วนนี้จะอัปเดตเมื่อคุณกลับมา</string>
+    <string name="compute_pay_left_page">ปิดหน้าชำระเงินในเบราว์เซอร์ เพราะการชำระเงินที่นั่นยังมีผลอยู่</string>
     <string name="compute_pay_no_browser">ไม่มีเบราว์เซอร์เปิดขึ้น คัดลอกลิงก์แล้วชำระบนอุปกรณ์ใดก็ได้</string>
     <string name="compute_pay_no_second_charge">คุณจะไม่ถูกเรียกเก็บเงินอีก</string>
     <string name="compute_pay_not_charged">ไม่มีการเรียกเก็บเงิน</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">คุณออฟไลน์อยู่ เชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="compute_pay_on">%1$s เปิดใช้งานแล้ว</string>
     <string name="compute_pay_open_page">เปิดหน้าชำระเงิน</string>
+    <string name="compute_pay_other_credit">เลือกจำนวนเงินหรือวิธีชำระเงินอื่น</string>
+    <string name="compute_pay_other_plan">เลือกแพ็กเกจอื่น</string>
     <string name="compute_pay_paid_not_accepted">ชำระแล้ว แต่ใบเสร็จจากสโตร์ไม่ได้รับการยอมรับ โปรดติดต่อฝ่ายสนับสนุนเพื่อแก้ไข</string>
     <string name="compute_pay_paid_other_network">ชำระแล้ว การซื้อนี้เป็นของเครือข่ายอื่น และเครือข่ายนั้นจะได้รับ</string>
     <string name="compute_pay_store_busy">สโตร์ยังดำเนินการซื้อครั้งก่อนไม่เสร็จ ลองอีกครั้งเมื่อเสร็จแล้ว</string>

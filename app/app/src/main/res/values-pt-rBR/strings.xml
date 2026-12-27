@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Adicione um login para poder voltar ao que você compra.</string>
     <string name="compute_pay_guest_unknown">Não foi possível verificar como você faz login. Tente novamente.</string>
     <string name="compute_pay_in_browser">Termine o pagamento no navegador. Isto é atualizado quando você voltar.</string>
+    <string name="compute_pay_left_page">Feche a página de pagamento no navegador, porque um pagamento nela ainda vale.</string>
     <string name="compute_pay_no_browser">Nenhum navegador abriu. Copie o link e pague em qualquer dispositivo.</string>
     <string name="compute_pay_no_second_charge">Você não será cobrado novamente.</string>
     <string name="compute_pay_not_charged">Nada foi cobrado.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Você está offline. Conecte-se e tente novamente.</string>
     <string name="compute_pay_on">%1$s está ativo.</string>
     <string name="compute_pay_open_page">Abrir a página de pagamento</string>
+    <string name="compute_pay_other_credit">Escolher outro valor ou forma de pagamento</string>
+    <string name="compute_pay_other_plan">Escolher outro plano</string>
     <string name="compute_pay_paid_not_accepted">Pago, mas o recibo da loja não foi aceito. Fale com o suporte para resolver.</string>
     <string name="compute_pay_paid_other_network">Pago. Esta compra pertence a outra rede, que a recebe.</string>
     <string name="compute_pay_store_busy">A loja ainda está concluindo uma compra anterior. Tente novamente quando ela terminar.</string>

@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Přidejte přihlášení, abyste se ke koupeným věcem mohli vrátit.</string>
     <string name="compute_pay_guest_unknown">Nepodařilo se ověřit, jak se přihlašujete. Zkuste to znovu.</string>
     <string name="compute_pay_in_browser">Dokončete platbu v prohlížeči. Po návratu se to tu aktualizuje.</string>
+    <string name="compute_pay_left_page">Zavřete platební stránku v prohlížeči, protože platba na ní stále platí.</string>
     <string name="compute_pay_no_browser">Prohlížeč se neotevřel. Zkopírujte odkaz a zaplaťte na libovolném zařízení.</string>
     <string name="compute_pay_no_second_charge">Znovu vám nic nestrhneme.</string>
     <string name="compute_pay_not_charged">Nic nebylo strženo.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Jste offline. Připojte se a zkuste to znovu.</string>
     <string name="compute_pay_on">%1$s je aktivní.</string>
     <string name="compute_pay_open_page">Otevřít platební stránku</string>
+    <string name="compute_pay_other_credit">Vybrat jinou částku nebo způsob platby</string>
+    <string name="compute_pay_other_plan">Vybrat jiný tarif</string>
     <string name="compute_pay_paid_not_accepted">Zaplaceno, ale účtenka z obchodu nebyla přijata. Obraťte se na podporu, aby to vyřešila.</string>
     <string name="compute_pay_paid_other_network">Zaplaceno. Tento nákup patří jiné síti a ta ho dostane.</string>
     <string name="compute_pay_store_busy">Obchod ještě dokončuje dřívější nákup. Zkuste to znovu, až skončí.</string>

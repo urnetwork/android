@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Ongeza njia ya kuingia ili uweze kurudi kwa unachonunua.</string>
     <string name="compute_pay_guest_unknown">Hatukuweza kukagua jinsi unavyoingia. Jaribu tena.</string>
     <string name="compute_pay_in_browser">Maliza kulipa kwenye kivinjari chako. Hapa patasasishwa utakaporudi.</string>
+    <string name="compute_pay_left_page">Funga ukurasa wa malipo kwenye kivinjari chako, kwa sababu malipo ya hapo bado yanahesabiwa.</string>
     <string name="compute_pay_no_browser">Hakuna kivinjari kilichofunguka. Nakili kiungo na ulipe kwenye kifaa chochote.</string>
     <string name="compute_pay_no_second_charge">Hutatozwa tena.</string>
     <string name="compute_pay_not_charged">Hakuna kilichotozwa.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Hauko mtandaoni. Unganisha, kisha ujaribu tena.</string>
     <string name="compute_pay_on">%1$s inatumika.</string>
     <string name="compute_pay_open_page">Fungua ukurasa wa malipo</string>
+    <string name="compute_pay_other_credit">Chagua kiasi kingine au njia nyingine ya kulipa</string>
+    <string name="compute_pay_other_plan">Chagua mpango mwingine</string>
     <string name="compute_pay_paid_not_accepted">Imelipwa, lakini risiti ya duka haikukubaliwa. Wasiliana na usaidizi ili kutatua.</string>
     <string name="compute_pay_paid_other_network">Imelipwa. Ununuzi huu ni wa mtandao mwingine, nao utaupokea.</string>
     <string name="compute_pay_store_busy">Duka bado linakamilisha ununuzi wa awali. Jaribu tena utakapokamilika.</string>

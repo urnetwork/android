@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Добавьте способ входа, чтобы можно было вернуться к покупкам.</string>
     <string name="compute_pay_guest_unknown">Не удалось проверить, как вы входите. Попробуйте снова.</string>
     <string name="compute_pay_in_browser">Завершите оплату в браузере. Здесь всё обновится, когда вы вернётесь.</string>
+    <string name="compute_pay_left_page">Закройте страницу оплаты в браузере: оплата на ней всё ещё действует.</string>
     <string name="compute_pay_no_browser">Браузер не открылся. Скопируйте ссылку и оплатите на любом устройстве.</string>
     <string name="compute_pay_no_second_charge">Повторного списания не будет.</string>
     <string name="compute_pay_not_charged">Деньги не списаны.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Вы не в сети. Подключитесь и попробуйте снова.</string>
     <string name="compute_pay_on">%1$s действует.</string>
     <string name="compute_pay_open_page">Открыть страницу оплаты</string>
+    <string name="compute_pay_other_credit">Выбрать другую сумму или способ оплаты</string>
+    <string name="compute_pay_other_plan">Выбрать другой тариф</string>
     <string name="compute_pay_paid_not_accepted">Оплачено, но чек магазина не принят. Обратитесь в поддержку, чтобы это решить.</string>
     <string name="compute_pay_paid_other_network">Оплачено. Эта покупка принадлежит другой сети, и она её получит.</string>
     <string name="compute_pay_store_busy">Магазин ещё завершает прошлую покупку. Попробуйте снова, когда он закончит.</string>

@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Agrega un inicio de sesión para poder volver a lo que compras.</string>
     <string name="compute_pay_guest_unknown">No pudimos comprobar cómo inicias sesión. Inténtalo de nuevo.</string>
     <string name="compute_pay_in_browser">Termina el pago en tu navegador. Esto se actualiza cuando vuelvas.</string>
+    <string name="compute_pay_left_page">Cierra la página de pago del navegador, porque un pago ahí sigue contando.</string>
     <string name="compute_pay_no_browser">No se abrió ningún navegador. Copia el enlace y paga en cualquier dispositivo.</string>
     <string name="compute_pay_no_second_charge">No se te volverá a cobrar.</string>
     <string name="compute_pay_not_charged">No se cobró nada.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">No tienes conexión. Conéctate e inténtalo de nuevo.</string>
     <string name="compute_pay_on">%1$s está activo.</string>
     <string name="compute_pay_open_page">Abrir la página de pago</string>
+    <string name="compute_pay_other_credit">Elegir otro monto u otra forma de pago</string>
+    <string name="compute_pay_other_plan">Elegir otro plan</string>
     <string name="compute_pay_paid_not_accepted">Pagado, pero no se aceptó el recibo de la tienda. Comunícate con soporte para resolverlo.</string>
     <string name="compute_pay_paid_other_network">Pagado. Esta compra pertenece a otra red, que la recibe.</string>
     <string name="compute_pay_store_busy">La tienda aún está terminando una compra anterior. Inténtalo de nuevo cuando acabe.</string>

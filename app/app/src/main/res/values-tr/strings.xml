@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Satın aldıklarınıza geri dönebilmek için bir oturum açma yöntemi ekleyin.</string>
     <string name="compute_pay_guest_unknown">Nasıl oturum açtığınız denetlenemedi. Yeniden deneyin.</string>
     <string name="compute_pay_in_browser">Ödemeyi tarayıcınızda tamamlayın. Geri döndüğünüzde burası güncellenir.</string>
+    <string name="compute_pay_left_page">Tarayıcınızdaki ödeme sayfasını kapatın, çünkü orada yapılan ödeme hâlâ geçerlidir.</string>
     <string name="compute_pay_no_browser">Tarayıcı açılmadı. Bağlantıyı kopyalayıp herhangi bir cihazda ödeyin.</string>
     <string name="compute_pay_no_second_charge">Sizden yeniden ücret alınmaz.</string>
     <string name="compute_pay_not_charged">Hiçbir ücret alınmadı.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Çevrimdışısınız. Bağlanıp yeniden deneyin.</string>
     <string name="compute_pay_on">%1$s etkin.</string>
     <string name="compute_pay_open_page">Ödeme sayfasını aç</string>
+    <string name="compute_pay_other_credit">Başka bir tutar veya ödeme yöntemi seç</string>
+    <string name="compute_pay_other_plan">Başka bir plan seç</string>
     <string name="compute_pay_paid_not_accepted">Ödendi, ancak mağazanın makbuzu kabul edilmedi. Çözmek için destekle iletişime geçin.</string>
     <string name="compute_pay_paid_other_network">Ödendi. Bu satın alma başka bir ağa ait ve o ağa işlenir.</string>
     <string name="compute_pay_store_busy">Mağaza önceki bir satın almayı hâlâ tamamlıyor. Bitince yeniden deneyin.</string>

@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">یک روش ورود اضافه کنید تا بتوانید به آنچه می‌خرید برگردید.</string>
     <string name="compute_pay_guest_unknown">نتوانستیم روش ورود شما را بررسی کنیم. دوباره امتحان کنید.</string>
     <string name="compute_pay_in_browser">پرداخت را در مرورگر خود تمام کنید. وقتی برگردید اینجا به‌روز می‌شود.</string>
+    <string name="compute_pay_left_page">صفحهٔ پرداخت را در مرورگرتان ببندید، چون پرداخت در آنجا هنوز حساب می‌شود.</string>
     <string name="compute_pay_no_browser">مرورگری باز نشد. پیوند را کپی کنید و در هر دستگاهی پرداخت کنید.</string>
     <string name="compute_pay_no_second_charge">دوباره مبلغی از شما کسر نمی‌شود.</string>
     <string name="compute_pay_not_charged">هیچ مبلغی کسر نشد.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">شما آفلاین هستید. متصل شوید و دوباره امتحان کنید.</string>
     <string name="compute_pay_on">%1$s فعال است.</string>
     <string name="compute_pay_open_page">باز کردن صفحهٔ پرداخت</string>
+    <string name="compute_pay_other_credit">انتخاب مبلغ یا روش پرداخت دیگر</string>
+    <string name="compute_pay_other_plan">انتخاب طرح دیگر</string>
     <string name="compute_pay_paid_not_accepted">پرداخت شد، اما رسید فروشگاه پذیرفته نشد. برای حل آن با پشتیبانی تماس بگیرید.</string>
     <string name="compute_pay_paid_other_network">پرداخت شد. این خرید به شبکهٔ دیگری تعلق دارد و همان شبکه آن را دریافت می‌کند.</string>
     <string name="compute_pay_store_busy">فروشگاه هنوز در حال تکمیل خرید قبلی است. پس از پایان آن دوباره امتحان کنید.</string>

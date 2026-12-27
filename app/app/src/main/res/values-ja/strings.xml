@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">購入したものにまたアクセスできるよう、サインイン方法を追加してください。</string>
     <string name="compute_pay_guest_unknown">サインイン方法を確認できませんでした。もう一度お試しください。</string>
     <string name="compute_pay_in_browser">ブラウザで支払いを完了してください。戻るとここが更新されます。</string>
+    <string name="compute_pay_left_page">ブラウザの支払いページを閉じてください。そこでの支払いは引き続き有効です。</string>
     <string name="compute_pay_no_browser">ブラウザが開きませんでした。リンクをコピーして、どのデバイスからでも支払えます。</string>
     <string name="compute_pay_no_second_charge">もう一度請求されることはありません。</string>
     <string name="compute_pay_not_charged">請求は発生していません。</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">オフラインです。接続してからもう一度お試しください。</string>
     <string name="compute_pay_on">%1$s が有効です。</string>
     <string name="compute_pay_open_page">支払いページを開く</string>
+    <string name="compute_pay_other_credit">別の金額または支払い方法を選ぶ</string>
+    <string name="compute_pay_other_plan">別のプランを選ぶ</string>
     <string name="compute_pay_paid_not_accepted">支払い済みですが、ストアの領収書が受け付けられませんでした。サポートにお問い合わせください。</string>
     <string name="compute_pay_paid_other_network">支払い済みです。この購入は別のネットワークのもので、そちらに反映されます。</string>
     <string name="compute_pay_store_busy">ストアが以前の購入を処理中です。終わってからもう一度お試しください。</string>

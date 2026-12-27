@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">Voeg een inlogmethode toe, zodat je terug kunt naar wat je koopt.</string>
     <string name="compute_pay_guest_unknown">We konden niet nagaan hoe je inlogt. Probeer het opnieuw.</string>
     <string name="compute_pay_in_browser">Rond de betaling af in je browser. Dit wordt bijgewerkt als je terugkomt.</string>
+    <string name="compute_pay_left_page">Sluit de betaalpagina in je browser, want een betaling daar telt nog steeds.</string>
     <string name="compute_pay_no_browser">Er ging geen browser open. Kopieer de link en betaal op een willekeurig apparaat.</string>
     <string name="compute_pay_no_second_charge">Er wordt niet nog eens afgeschreven.</string>
     <string name="compute_pay_not_charged">Er is niets afgeschreven.</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">Je bent offline. Maak verbinding en probeer het opnieuw.</string>
     <string name="compute_pay_on">%1$s is actief.</string>
     <string name="compute_pay_open_page">De betaalpagina openen</string>
+    <string name="compute_pay_other_credit">Een ander bedrag of een andere betaalwijze kiezen</string>
+    <string name="compute_pay_other_plan">Een ander abonnement kiezen</string>
     <string name="compute_pay_paid_not_accepted">Betaald, maar het bewijs van de store is niet geaccepteerd. Neem contact op met support om dit op te lossen.</string>
     <string name="compute_pay_paid_other_network">Betaald. Deze aankoop hoort bij een ander netwerk, dat hem krijgt.</string>
     <string name="compute_pay_store_busy">De store rondt nog een eerdere aankoop af. Probeer het opnieuw als die klaar is.</string>

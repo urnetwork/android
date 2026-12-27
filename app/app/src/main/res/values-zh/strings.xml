@@ -2542,6 +2542,7 @@
     <string name="compute_pay_guest">请添加登录方式，以便以后找回你购买的内容。</string>
     <string name="compute_pay_guest_unknown">无法确认你的登录方式。请重试。</string>
     <string name="compute_pay_in_browser">请在浏览器中完成付款。你回来后这里会更新。</string>
+    <string name="compute_pay_left_page">请关闭浏览器中的付款页面，因为在那里付款仍然有效。</string>
     <string name="compute_pay_no_browser">没有打开浏览器。请复制链接，在任意设备上付款。</string>
     <string name="compute_pay_no_second_charge">不会再次扣款。</string>
     <string name="compute_pay_not_charged">未扣款。</string>
@@ -2549,6 +2550,8 @@
     <string name="compute_pay_offline">你已离线。请连接网络后重试。</string>
     <string name="compute_pay_on">%1$s 已生效。</string>
     <string name="compute_pay_open_page">打开付款页面</string>
+    <string name="compute_pay_other_credit">选择其他金额或付款方式</string>
+    <string name="compute_pay_other_plan">选择其他套餐</string>
     <string name="compute_pay_paid_not_accepted">已付款，但商店的收据未被接受。请联系支持人员处理。</string>
     <string name="compute_pay_paid_other_network">已付款。这笔购买属于另一个网络，将计入该网络。</string>
     <string name="compute_pay_store_busy">商店仍在处理之前的购买。请在完成后重试。</string>
