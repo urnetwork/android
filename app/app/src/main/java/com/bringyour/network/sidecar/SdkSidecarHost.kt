@@ -17,6 +17,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.goapp.SdkGoAppEngineHost
 import com.bringyour.network.isCredentialStorageUnlocked
+import com.bringyour.network.ui.bot.folders.GivenFolderFiles
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.NetworkSpace
@@ -487,6 +488,7 @@ class SdkSidecarHost @Inject constructor(
             it.setConnectHost(AndroidConnectHost(context, sidecarAccountAuthorizer(context)))
             it.setCloudKeyHost(AndroidCloudKeyHost(context))
             it.setGoAppEngineHost(SdkGoAppEngineHost(context))
+            it.setGivenFolderHost(GivenFolderFiles(context.contentResolver))
             sidecarLocalEngine(context)?.let(it::setLocalInferenceHost)
             it.setLocale(languageTagOf(context.resources.configuration))
         }
