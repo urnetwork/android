@@ -52,7 +52,10 @@ internal sealed interface BotRunSheet {
         val contextTokens: Long,
         val contextWindow: Long,
         val focus: String,
+        // for as long as the summary's model works
         val compacting: Boolean = false,
+        // the person stopped it, so its end is no error to tell
+        val stopped: Boolean = false,
         val error: String? = null,
     ) : BotRunSheet
 
@@ -312,11 +315,18 @@ internal class BotRunScreenModel<S : Any>(
     /** Queue: delivered once the agent's work is done (FollowUp). */
     fun queue() = deliver(queue = true)
 
-    /** Stop: ends the agent's turn. */
+    /** Stop: ends the agent's turn, or the summary that compacting its session makes. */
     fun abort() {
-        val agent = session ?: return
-        if (terminalOf(agent).running) {
-            controller?.abort(agent)
+        val compact = (sheet as? BotRunSheet.Compact)?.takeIf { it.compacting }
+        val agent = compact?.agentId ?: session ?: return
+        val terminal = terminalOf(agent)
+        if (compact == null && !terminal.running && !terminal.compacting) {
+            return
+        }
+        controller?.abort(agent)
+        if (compact != null) {
+            sheet = compact.copy(stopped = true)
+            render()
         }
     }
 
@@ -402,7 +412,7 @@ internal class BotRunScreenModel<S : Any>(
         if (shown.compacting) {
             return
         }
-        sheet = shown.copy(compacting = true, error = null)
+        sheet = shown.copy(compacting = true, stopped = false, error = null)
         render()
         val asked = generation
         opened.compact(shown.agentId, shown.focus.trim()) { answer ->
@@ -411,7 +421,7 @@ internal class BotRunScreenModel<S : Any>(
                     val now = sheet as? BotRunSheet.Compact
                     sheet = when (answer) {
                         is BotRead.Ok -> if (now?.agentId == shown.agentId) null else now
-                        is BotRead.Failed -> now?.copy(compacting = false, error = answer.message)
+                        is BotRead.Failed -> now?.copy(compacting = false, error = answer.message.takeUnless { now.stopped })
                     }
                     read(Read.AGENTS)
                     render()
