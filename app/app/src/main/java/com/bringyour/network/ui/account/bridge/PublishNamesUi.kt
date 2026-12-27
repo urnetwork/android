@@ -36,7 +36,10 @@ internal data class PublishedNameUi(
     val service: String,
     val audienceId: String,
     val strangers: Boolean = false,
+    // 0 with [untilEnded], else where it isn't known
     val untilMillis: Long = 0,
+    // it stays until somebody ends it
+    val untilEnded: Boolean = false,
     // an Sdk.SidecarPublishNameState*, and for one that ended an Sdk.SidecarPublishNameEnded*
     val stateId: String,
     val endedId: String = "",
@@ -111,6 +114,7 @@ internal data class PublishNameFormUi(
     val nameErrorId: String = "",
     val audienceIds: List<String> = emptyList(),
     val audienceId: String = "",
+    // the last may be Sdk.SidecarPublishNameUntilEndedMillis, which is no time
     val durationsMillis: List<Long> = emptyList(),
     val durationMillis: Long = 0,
     val strangers: Boolean = false,
@@ -181,6 +185,7 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     audienceId = name.audienceId,
     strangers = name.strangers,
     untilMillis = name.untilMillis,
+    untilEnded = name.untilEnded,
     stateId = name.stateId,
     endedId = name.endedId,
     approvalId = name.approvalId,

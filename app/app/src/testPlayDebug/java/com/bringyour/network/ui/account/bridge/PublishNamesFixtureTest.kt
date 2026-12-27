@@ -282,6 +282,20 @@ class PublishNamesFixtureTest {
     }
 
     @Test
+    fun aNameThatStaysIsNoNumberOfDays() {
+        openSheet(form.copy(durationsMillis = form.durationsMillis + Sdk.SidecarPublishNameUntilEndedMillis))
+        button(words(R.string.publish_name_until_ended)).performClick()
+        assertAsked("choice ${Sdk.SidecarBridgeAudienceMembers} ${Sdk.SidecarPublishNameUntilEndedMillis}")
+    }
+
+    @Test
+    fun anOpenNameThatStaysSaysSo() {
+        open()
+        ui = ui!!.copy(names = listOf(up.copy(untilEnded = true)))
+        compose.onNodeWithText(words(R.string.publish_name_open_until_ended), substring = true).assertExists()
+    }
+
+    @Test
     fun nothingIsPublishedUnread() {
         openSheet(form, read = false)
         button(words(R.string.go_app_publish)).assertIsNotEnabled()

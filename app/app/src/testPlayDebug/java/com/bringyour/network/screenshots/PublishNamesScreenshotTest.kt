@@ -49,6 +49,8 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
                 .copy(url = "https://wiki.example.ur.network", untilMillis = ends, canStop = true),
             name("n4", "old", 9000, "Notes", Sdk.SidecarBridgeAudienceLink, Sdk.SidecarPublishNameStateEnded)
                 .copy(endedId = Sdk.SidecarPublishNameEndedChanged, canAgain = true, canForget = true),
+            name("n7", "blog", 4000, "Example Blog", Sdk.SidecarBridgeAudiencePublic, Sdk.SidecarPublishNameStateOpen)
+                .copy(url = "https://blog.example.ur.network", untilEnded = true, strangers = true, canStop = true),
         ),
     )
     private val form = PublishNameFormUi(
@@ -117,6 +119,11 @@ class PublishNamesScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun givingATypedPort() = draw("publish-name-typed-compact") {
         Giving(form.copy(portText = "22", portFixed = false, portErrorId = Sdk.SidecarPublishNameErrorPortOwn, strangers = false, audienceId = Sdk.SidecarBridgeAudienceMembers, canPublish = false))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun givingUntilItIsEnded() = draw("publish-name-until-ended-compact") {
+        Giving(form.copy(durationsMillis = form.durationsMillis + Sdk.SidecarPublishNameUntilEndedMillis, durationMillis = Sdk.SidecarPublishNameUntilEndedMillis))
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
