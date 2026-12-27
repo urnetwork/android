@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Rechner</string>
     <string name="compute_launch_name">Name der Enklave</string>
     <string name="compute_launch_name_needed">Gib der Enklave zuerst einen Namen.</string>
-    <string name="compute_launch_no_room">Die Einstellungen und Dateien dieses Netzwerks sind auf deinen eigenen Geräten. Deshalb kannst du hier keine Enklave mieten, aber eine in deiner eigenen Cloud nutzen.</string>
+    <string name="compute_launch_no_room">Die Einstellungen und Dateien dieses Netzwerks sind auf deinen eigenen Geräten. Deshalb kannst du hier keine Enklave mieten.</string>
     <string name="compute_launch_no_sellers">Kein Anbieter hat diesen Rechner gerade im Angebot.</string>
     <string name="compute_launch_price">Preis</string>
     <string name="compute_launch_read_first">Lies zuerst den Text oben.</string>
@@ -5074,6 +5074,18 @@
     <string name="site_app_email">E-Mail</string>
     <string name="site_app_phone">Telefon</string>
     <string name="site_app_providers">Provider</string>
+    <string name="site_compute_paygo_bill">Abrechnungsschwelle (USD)</string>
+    <string name="site_compute_paygo_blocks">Lege Abrechnungsschwelle und Monatslimit als Vielfache von %1$s fest.</string>
+    <string name="site_compute_paygo_cap">Monatliches Limit (USD)</string>
+    <string name="site_compute_paygo_closed">Neue automatische Aufladungen sind nicht verfügbar.</string>
+    <string name="site_compute_paygo_failed">Eine offene Rechnung hat die automatische Aufladung gestoppt.</string>
+    <string name="site_compute_paygo_first">Bis die erste Rechnung bezahlt ist, beträgt die Abrechnungsschwelle höchstens %1$s.</string>
+    <string name="site_compute_paygo_owed">Nach dem Ausschalten wird kein neues Guthaben aufgeladen. Bereits erfolgte Aufladungen werden noch abgerechnet.</string>
+    <string name="site_compute_paygo_role">Nur der Inhaber oder ein Abrechnungsadmin kann diese Einstellungen ändern.</string>
+    <string name="site_compute_paygo_rule">Sinkt das Guthaben unter deinen Grenzwert, laden wir %1$s für Rechenleistung auf. Stripe rechnet beim Erreichen der Abrechnungsschwelle oder am Monatsende ab.</string>
+    <string name="site_compute_paygo_setup">In Stripe einrichten</string>
+    <string name="site_compute_paygo_stop">Automatische Aufladung ausschalten</string>
+    <string name="site_compute_paygo_threshold">Aufladen unter (USD)</string>
     <string name="site_manage">Verwalten</string>
     <string name="site_payment_error_already_subscribed">Du hast bereits Pro, es wurde nichts berechnet. Verwalte dein Abo in deinem Konto.</string>
     <string name="site_payment_error_network">Keine Verbindung möglich. Prüfe deine Internetverbindung und versuche es erneut.</string>

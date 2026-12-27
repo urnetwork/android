@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Makine</string>
     <string name="compute_launch_name">Enklav adı</string>
     <string name="compute_launch_name_needed">Önce enklava bir ad verin.</string>
-    <string name="compute_launch_no_room">Bu ağın ayarları ve dosyaları kendi cihazlarınızda. Bu yüzden burada enklav kiralayamazsınız, ama kendi bulutunuzdakini kullanabilirsiniz.</string>
+    <string name="compute_launch_no_room">Bu ağın ayarları ve dosyaları kendi cihazlarınızda. Bu yüzden burada enklav kiralayamazsınız.</string>
     <string name="compute_launch_no_sellers">Şu anda bu makineyi sunan satıcı yok.</string>
     <string name="compute_launch_price">Fiyat</string>
     <string name="compute_launch_read_first">Önce yukarıdaki metni okuyun.</string>

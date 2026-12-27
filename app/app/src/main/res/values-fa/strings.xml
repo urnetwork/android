@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">ماشین</string>
     <string name="compute_launch_name">نام محفظه</string>
     <string name="compute_launch_name_needed">ابتدا برای محفظه نامی بگذارید.</string>
-    <string name="compute_launch_no_room">تنظیمات و فایل‌های این شبکه روی دستگاه‌های خودتان است. به همین دلیل نمی‌توانید اینجا محفظهٔ امن اجاره کنید، اما می‌توانید از محفظهٔ امنی در ابر خودتان استفاده کنید.</string>
+    <string name="compute_launch_no_room">تنظیمات و فایل‌های این شبکه روی دستگاه‌های خودتان است. به همین دلیل نمی‌توانید اینجا محفظهٔ امن اجاره کنید.</string>
     <string name="compute_launch_no_sellers">اکنون هیچ فروشنده‌ای این ماشین را ارائه نمی‌کند.</string>
     <string name="compute_launch_price">قیمت</string>
     <string name="compute_launch_read_first">ابتدا متن بالا را بخوانید.</string>

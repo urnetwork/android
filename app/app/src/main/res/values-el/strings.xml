@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Μηχάνημα</string>
     <string name="compute_launch_name">Όνομα θύλακα</string>
     <string name="compute_launch_name_needed">Δώστε πρώτα όνομα στον θύλακα.</string>
-    <string name="compute_launch_no_room">Οι ρυθμίσεις και τα αρχεία αυτού του δικτύου βρίσκονται στις δικές σας συσκευές. Γι’ αυτό δεν μπορείτε να νοικιάσετε θύλακα εδώ, αλλά μπορείτε να χρησιμοποιήσετε έναν στο δικό σας cloud.</string>
+    <string name="compute_launch_no_room">Οι ρυθμίσεις και τα αρχεία αυτού του δικτύου βρίσκονται στις δικές σας συσκευές. Γι’ αυτό δεν μπορείτε να νοικιάσετε θύλακα εδώ.</string>
     <string name="compute_launch_no_sellers">Κανένας πωλητής δεν προσφέρει αυτό το μηχάνημα τώρα.</string>
     <string name="compute_launch_price">Τιμή</string>
     <string name="compute_launch_read_first">Διαβάστε πρώτα το παραπάνω κείμενο.</string>

@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">الجهاز</string>
     <string name="compute_launch_name">اسم البيئة المعزولة</string>
     <string name="compute_launch_name_needed">سمِّ البيئة المعزولة أولًا.</string>
-    <string name="compute_launch_no_room">إعدادات هذه الشبكة وملفاتها موجودة على أجهزتك أنت. لذلك لا يمكنك استئجار بيئة معزولة هنا، لكن يمكنك استخدام واحدة في سحابتك الخاصة.</string>
+    <string name="compute_launch_no_room">إعدادات هذه الشبكة وملفاتها موجودة على أجهزتك أنت. لذلك لا يمكنك استئجار بيئة معزولة هنا.</string>
     <string name="compute_launch_no_sellers">لا يوجد بائع يعرض هذا الجهاز الآن.</string>
     <string name="compute_launch_price">السعر</string>
     <string name="compute_launch_read_first">اقرأ النص أعلاه أولًا.</string>
@@ -5074,6 +5074,18 @@
     <string name="site_app_email">البريد الإلكتروني</string>
     <string name="site_app_phone">الهاتف</string>
     <string name="site_app_providers">المزوّدون</string>
+    <string name="site_compute_paygo_bill">حد الفوترة (دولار أمريكي)</string>
+    <string name="site_compute_paygo_blocks">حدّد حد الفوترة والحد الشهري بمضاعفات %1$s.</string>
+    <string name="site_compute_paygo_cap">الحد الشهري (دولار أمريكي)</string>
+    <string name="site_compute_paygo_closed">الشحن التلقائي الجديد غير متاح.</string>
+    <string name="site_compute_paygo_failed">توقف الشحن التلقائي مؤقتًا بسبب فاتورة غير مدفوعة.</string>
+    <string name="site_compute_paygo_first">لا يمكن أن يتجاوز حد الفوترة %1$s حتى تُدفع الفاتورة الأولى.</string>
+    <string name="site_compute_paygo_owed">يؤدي الإيقاف إلى منع الشحن الجديد. وتبقى المبالغ المضافة سابقًا مستحقة الدفع.</string>
+    <string name="site_compute_paygo_role">يمكن للمالك أو مسؤول الفوترة فقط تغيير هذه الإعدادات.</string>
+    <string name="site_compute_paygo_rule">عندما يقل الرصيد عن الحد نضيف %1$s إلى رصيد الحوسبة. تصدر Stripe فاتورة عند بلوغ حد الفوترة أو في نهاية الشهر.</string>
+    <string name="site_compute_paygo_setup">إعداد في Stripe</string>
+    <string name="site_compute_paygo_stop">إيقاف الشحن التلقائي</string>
+    <string name="site_compute_paygo_threshold">اشحن عندما يقل الرصيد عن (دولار أمريكي)</string>
     <string name="site_manage">إدارة</string>
     <string name="site_payment_error_already_subscribed">لديك Pro بالفعل، لذا لم يتم تحصيل أي مبلغ. يمكنك إدارة اشتراكك من حسابك.</string>
     <string name="site_payment_error_network">تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>

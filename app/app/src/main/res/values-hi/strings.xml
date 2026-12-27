@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">मशीन</string>
     <string name="compute_launch_name">एन्क्लेव का नाम</string>
     <string name="compute_launch_name_needed">पहले एन्क्लेव को नाम दें।</string>
-    <string name="compute_launch_no_room">इस नेटवर्क की सेटिंग और फ़ाइलें आपके अपने डिवाइस पर हैं। इसलिए आप यहाँ एन्क्लेव किराये पर नहीं ले सकते, लेकिन अपने क्लाउड में एक इस्तेमाल कर सकते हैं।</string>
+    <string name="compute_launch_no_room">इस नेटवर्क की सेटिंग और फ़ाइलें आपके अपने डिवाइस पर हैं। इसलिए आप यहाँ एन्क्लेव किराये पर नहीं ले सकते।</string>
     <string name="compute_launch_no_sellers">अभी कोई विक्रेता यह मशीन नहीं दे रहा है।</string>
     <string name="compute_launch_price">कीमत</string>
     <string name="compute_launch_read_first">पहले ऊपर का टेक्स्ट पढ़ें।</string>

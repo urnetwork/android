@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Máy</string>
     <string name="compute_launch_name">Tên vùng bảo mật</string>
     <string name="compute_launch_name_needed">Hãy đặt tên cho vùng bảo mật trước.</string>
-    <string name="compute_launch_no_room">Cài đặt và tệp của mạng này nằm trên thiết bị của chính bạn. Vì vậy bạn không thể thuê vùng bảo mật ở đây, nhưng có thể dùng một vùng trong đám mây của riêng bạn.</string>
+    <string name="compute_launch_no_room">Cài đặt và tệp của mạng này nằm trên thiết bị của chính bạn. Vì vậy bạn không thể thuê vùng bảo mật ở đây.</string>
     <string name="compute_launch_no_sellers">Hiện không có người bán nào cung cấp máy này.</string>
     <string name="compute_launch_price">Giá</string>
     <string name="compute_launch_read_first">Hãy đọc nội dung ở trên trước.</string>

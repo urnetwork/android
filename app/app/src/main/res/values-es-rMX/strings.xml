@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Máquina</string>
     <string name="compute_launch_name">Nombre del enclave</string>
     <string name="compute_launch_name_needed">Primero ponle nombre al enclave.</string>
-    <string name="compute_launch_no_room">La configuración y los archivos de esta red están en tus propios dispositivos. Por eso no puedes rentar un enclave aquí, pero puedes usar uno en tu propia nube.</string>
+    <string name="compute_launch_no_room">La configuración y los archivos de esta red están en tus propios dispositivos. Por eso no puedes rentar un enclave aquí.</string>
     <string name="compute_launch_no_sellers">Ningún vendedor ofrece esta máquina ahora.</string>
     <string name="compute_launch_price">Precio</string>
     <string name="compute_launch_read_first">Lee primero el texto de arriba.</string>

@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Machine</string>
     <string name="compute_launch_name">Naam van de enclave</string>
     <string name="compute_launch_name_needed">Geef de enclave eerst een naam.</string>
-    <string name="compute_launch_no_room">De instellingen en bestanden van dit netwerk staan op je eigen apparaten. Daarom kun je hier geen enclave huren, maar wel een in je eigen cloud gebruiken.</string>
+    <string name="compute_launch_no_room">De instellingen en bestanden van dit netwerk staan op je eigen apparaten. Daarom kun je hier geen enclave huren.</string>
     <string name="compute_launch_no_sellers">Geen verkoper biedt deze machine nu aan.</string>
     <string name="compute_launch_price">Prijs</string>
     <string name="compute_launch_read_first">Lees eerst de tekst hierboven.</string>

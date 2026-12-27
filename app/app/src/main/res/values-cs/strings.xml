@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Stroj</string>
     <string name="compute_launch_name">Název enklávy</string>
     <string name="compute_launch_name_needed">Nejdřív enklávu pojmenujte.</string>
-    <string name="compute_launch_no_room">Nastavení a soubory této sítě jsou na vašich vlastních zařízeních. Enklávu si tu proto pronajmout nemůžete, ale můžete použít enklávu ve vlastním cloudu.</string>
+    <string name="compute_launch_no_room">Nastavení a soubory této sítě jsou na vašich vlastních zařízeních. Enklávu si tu proto pronajmout nemůžete.</string>
     <string name="compute_launch_no_sellers">Tento stroj teď žádný prodejce nenabízí.</string>
     <string name="compute_launch_price">Cena</string>
     <string name="compute_launch_read_first">Nejdřív si přečtěte text výše.</string>

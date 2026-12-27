@@ -2345,7 +2345,7 @@
     <string name="compute_launch_machine">Mashine</string>
     <string name="compute_launch_name">Jina la enclave</string>
     <string name="compute_launch_name_needed">Ipe enclave jina kwanza.</string>
-    <string name="compute_launch_no_room">Mipangilio na faili za mtandao huu ziko kwenye vifaa vyako mwenyewe. Kwa hiyo huwezi kukodi enclave hapa, lakini unaweza kutumia iliyo katika wingu lako mwenyewe.</string>
+    <string name="compute_launch_no_room">Mipangilio na faili za mtandao huu ziko kwenye vifaa vyako mwenyewe. Kwa hiyo huwezi kukodi enclave hapa.</string>
     <string name="compute_launch_no_sellers">Hakuna muuzaji anayetoa mashine hii kwa sasa.</string>
     <string name="compute_launch_price">Bei</string>
     <string name="compute_launch_read_first">Soma kwanza maandishi yaliyo hapo juu.</string>
