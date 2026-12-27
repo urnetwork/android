@@ -132,6 +132,7 @@ internal fun presenceAsk(text: (Int) -> String, actId: String, subjectId: String
     Sdk.SidecarPresenceActUnpairDevice -> PresenceAsk(text(R.string.storage_pair_unpair))
     Sdk.SidecarPresenceActAddKey -> PresenceAsk(text(R.string.private_add_key))
     Sdk.SidecarPresenceActRemoveKey -> PresenceAsk(text(R.string.approval_key_remove))
+    Sdk.SidecarPresenceActAuthKey -> PresenceAsk(text(R.string.team_key_make), text(R.string.team_key_lets_in))
     else -> PresenceAsk(text(R.string.approval_key_reason_change))
 }
 

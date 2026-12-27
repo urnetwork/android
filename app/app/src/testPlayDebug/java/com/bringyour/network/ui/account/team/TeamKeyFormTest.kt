@@ -22,6 +22,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.approvals.presenceText
 import com.bringyour.network.ui.settings.devices.DeviceLetIn
 import com.bringyour.network.ui.settings.devices.deviceLetInLines
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -91,6 +92,19 @@ class TeamKeyFormTest {
         show(TeamKeyFields(role = servers, roles = listOf(servers)))
         letsIn().performScrollTo().assertIsEnabled().performClick()
         assertAsked("role tag:servers", "role ", "lets in true")
+    }
+
+    // the shared code asks for the phone's own unlock right after Make, and says why it didn't pass
+    @Test
+    fun aKeyThatThePhoneDidNotConfirmSaysWhy() {
+        open()
+        compose.runOnIdle {
+            form = form(TeamKeyFields(role = servers, roles = listOf(servers), preApproved = true), stateId = Sdk.SidecarTeamStepFailed)
+                .copy(error = teamRefusal(Sdk.SidecarTeamErrorPresence, "", Sdk.SidecarPresenceKeyLost))
+        }
+        compose.onNodeWithText(words(presenceText(Sdk.SidecarPresenceKeyLost)!!), substring = true).assertExists()
+        compose.runOnIdle { form = form.copy(error = teamRefusal(Sdk.SidecarTeamErrorPresence, "", "a reason of next year")) }
+        compose.onNodeWithText(words(R.string.settings_approvals_presence), substring = true).assertExists()
     }
 
     @Test

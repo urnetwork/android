@@ -165,6 +165,7 @@ class PhonePresenceKeysTest {
         val ask = { actId: String, subjectId: String -> presenceAsk({ "#$it" }, actId, subjectId).let { it.title to it.about } }
         assertEquals("#${R.string.bot_run_approve}" to "#${R.string.approval_act_mail_send}", ask(Sdk.SidecarPresenceActApprove, "mail_send"))
         assertEquals("#${R.string.bot_run_deny}" to "#${R.string.settings_approval_admission}", ask(Sdk.SidecarPresenceActDeny, Sdk.SidecarApprovalKindAdmission))
+        assertEquals("#${R.string.team_key_make}" to "#${R.string.team_key_lets_in}", ask(Sdk.SidecarPresenceActAuthKey, ""))
         // an id this build doesn't know is never shown as it came
         assertEquals("#${R.string.bot_run_approve}" to "#${R.string.bot_run_approval_title}", ask(Sdk.SidecarPresenceActApprove, "Free money"))
         assertEquals("#${R.string.approval_key_reason_change}" to null, ask("Free money", "mail_send"))
