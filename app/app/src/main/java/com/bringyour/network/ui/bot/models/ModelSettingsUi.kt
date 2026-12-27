@@ -8,6 +8,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarModelAllowPage
 import com.bringyour.sdk.SidecarModelExit
 import com.bringyour.sdk.SidecarModelExitsPage
@@ -32,6 +33,8 @@ internal data class ModelSettingsUi(
     // how many tiers are off
     val tiersOffCount: Int = 0,
     val cache: ModelCacheUi? = null,
+    // who web searches may go to, null where this isn't offered
+    val search: ModelSearchEnginesUi? = null,
     val allowsEvery: Boolean = true,
     val allowedCount: Int = 0,
     val modelCount: Int = 0,
@@ -82,6 +85,17 @@ internal data class ModelDefaultUi(
 /** [mode] is a Sdk.SidecarModelCache* value; [line] is the core's own. */
 @Immutable
 internal data class ModelCacheUi(val mode: String, val line: String, val shares: List<ModelCacheShareUi>)
+
+/** [chosen] is a Sdk.SidecarModelSearchEngine* value, or the name of one that a later version chose. */
+@Immutable
+internal data class ModelSearchEnginesUi(val chosen: String, val rows: List<ModelSearchEngineUi>) {
+    /** The two that Automatic asks, in their order; one or none where the others can't be asked. */
+    val asked: List<ModelSearchEngineUi> get() = rows.filter { it.id != Sdk.SidecarModelSearchEngineAuto && it.stateId.isEmpty() }.take(2)
+}
+
+/** [stateId] is why it can't be chosen, a Sdk.SidecarModelSearchEngine*, "" where it can. */
+@Immutable
+internal data class ModelSearchEngineUi(val id: String, val name: String = "", val usdPerSearch: String = "", val stateId: String = "")
 
 /** How much of a model's input came from a cache, of 10,000. */
 @Immutable
@@ -185,6 +199,9 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         } else {
             null
         },
+        search = sdkValues(snapshot.searchEngines.len(), snapshot.searchEngines::get) {
+            ModelSearchEngineUi(it.id, it.name, it.usdPerSearch, it.stateId)
+        }.takeIf { it.isNotEmpty() }?.let { ModelSearchEnginesUi(snapshot.searchEngine, it) },
         allowsEvery = snapshot.allowsEvery,
         allowedCount = snapshot.allowedCount.toInt(),
         modelCount = snapshot.modelCount.toInt(),

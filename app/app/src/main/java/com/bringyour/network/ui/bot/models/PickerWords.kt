@@ -73,6 +73,12 @@ internal fun modelErrorWords(errorAct: String, errorId: String): Int = when {
     else -> R.string.models_change_failed
 }
 
+/** What one search costs, exactly; null where it isn't known. */
+internal fun searchPrice(usdPerSearch: String, locale: Locale): String? {
+    val nanoUsd = usdPerSearch.toBigDecimalOrNull()?.movePointRight(9)?.toLong() ?: return null
+    return kitMoney(nanoUsd, KitMoney.Exact, locale)
+}
+
 /** Why a download ended (CO-49). */
 internal fun modelFileErrorWords(errorId: String): Int = when (errorId) {
     "download_corrupt" -> R.string.models_pull_corrupt

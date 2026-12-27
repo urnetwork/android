@@ -34,7 +34,6 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFilters
 import com.bringyour.network.ui.kit.KitFolds
 import com.bringyour.network.ui.kit.KitMessage
-import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitPanes
@@ -45,14 +44,12 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.kitFacts
-import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.sdk.Sdk
-import java.math.BigDecimal
 import java.util.Locale
 
 /** Where T4 leads besides its own pages, null for a way this picker doesn't have. */
@@ -403,14 +400,12 @@ private fun SessionRow(row: ModelRowUi, session: ModelSessionUi, routes: PickerR
 
 @Composable
 private fun SearchRow(search: ModelSearchUi, locale: Locale) {
-    val nanoUsd = remember(search.usdPerSearch) {
-        search.usdPerSearch.toBigDecimalOrNull()?.multiply(BigDecimal.TEN.pow(9))?.toBigInteger()?.toLong()
-    }
+    val price = searchPrice(search.usdPerSearch, locale)
     KitRow(
         title = search.providerName,
         pill = tierPill(search.tierId),
         supporting = search.disclosure.ifEmpty { null },
-        end = if (nanoUsd == null) KitEnd.None else KitEnd.Value(kitMoney(nanoUsd, KitMoney.Exact, locale)),
+        end = if (price == null) KitEnd.None else KitEnd.Value(price),
     )
 }
 

@@ -91,6 +91,7 @@ class TiersScreenshotTest : ScreenshotTest() {
                 "not_private", Sdk.SidecarModelTierNotPrivate, "The provider reads what you send.", on = true,
                 companies = listOf(
                     TierCompanyUi("claude", "Claude Code", Sdk.SidecarModelTierCompanyHarness),
+                    TierCompanyUi("brave", "Brave", Sdk.SidecarModelTierCompanySearch),
                     TierCompanyUi("parallel", "Parallel", Sdk.SidecarModelTierCompanySearch),
                     TierCompanyUi("keys", "", Sdk.SidecarModelTierCompanyKey),
                 ),

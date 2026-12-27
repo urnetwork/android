@@ -298,6 +298,7 @@ private object NoSettingsActions : ModelSettingsActions {
     override fun clearError() = Unit
     override fun setDefaultEffort(name: String, effort: String) = Unit
     override fun setCacheLonger(mode: String) = Unit
+    override fun setSearchEngine(engine: String) = Unit
     override fun setResidencyRule(rule: String) = Unit
     override fun setResidencyPlace(place: String, on: Boolean) = Unit
     override fun cancelResidency() = Unit

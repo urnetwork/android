@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.run
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -178,15 +179,14 @@ private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, d
 // the person's own words stand out by their mark and weight; a program's or another agent's say what they are
 @Composable
 private fun PromptRow(row: BotThreadRow, text: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
     if (row.guest) return GuestRow(row, text)
+    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         Text(if (row.continues) " " else "›", style = KitType.body, color = BlueMedium, fontWeight = FontWeight.Bold)
         val style = if (row.person) KitType.body.copy(fontWeight = FontWeight.Medium) else KitType.body
         RunSelectableText(text, if (row.person) TextPrimary else TextMuted, style, Modifier.weight(1f, fill = false))
     }
 }
 
-@Composable
 // another person's words, as text alone: whose they are stands over them, and never the person's own mark
 @Composable
 private fun GuestRow(row: BotThreadRow, text: String) = Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
@@ -196,6 +196,7 @@ private fun GuestRow(row: BotThreadRow, text: String) = Column(verticalArrangeme
     RunSelectableText(text, TextMuted, KitType.body)
 }
 
+@Composable
 private fun AnswerRow(row: BotThreadRow, text: String, files: BotThreadFiles?) {
     if (text.isEmpty() && row.writing) {
         KitSpinner(stringResource(R.string.bot_work_working))
@@ -390,6 +391,20 @@ private fun SearchResults(search: BotThreadSearch, disclosure: String?, links: B
     val cost = if (0 < search.nanoUsd) price(search.nanoUsd) else null
     val inset = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s)
     if (search.providerName.isEmpty()) KitNote(kitFacts(disclosure, cost).orEmpty(), inset) else KitPillLine(pageName(search.providerName), tierPill(search.tierId), inset, after = cost)
+    // a second company may have read the search, so this is never left out nor folded
+    search.passedOver.forEach { passed ->
+        KitNote(stringResource(searchPassedWords(passed.reasonId), pageName(passed.providerName), pageName(search.providerName)), inset)
+    }
+}
+
+/** Why a search went on to the next company. A reason that this build doesn't know is that the first didn't answer. */
+@StringRes
+internal fun searchPassedWords(reasonId: String): Int = when (reasonId) {
+    Sdk.SidecarThreadSearchPassedRefused -> R.string.thread_search_passed_refused
+    Sdk.SidecarThreadSearchPassedRateLimited -> R.string.thread_search_passed_busy
+    Sdk.SidecarThreadSearchPassedPrice, Sdk.SidecarThreadSearchPassedPayee -> R.string.thread_search_passed_payment
+    Sdk.SidecarThreadSearchPassedClosed -> R.string.thread_search_passed_closed
+    else -> R.string.thread_search_passed_unavailable
 }
 
 /** After each answer: its model with the tier that the call had, what it cost and what the run did. A tap says who ran it and what was checked. */

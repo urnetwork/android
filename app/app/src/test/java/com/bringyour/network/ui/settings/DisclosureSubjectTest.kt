@@ -11,10 +11,11 @@ class DisclosureSubjectTest {
     @Test
     fun everyFamilyHasASubject() {
         val ids = listOf(
-            "search:parallel", "inference:local", "import:enclave", "enclave:phala", "connect:custom",
+            "search:brave", "search:parallel", "inference:local", "import:enclave", "enclave:phala", "connect:custom",
             "listeners:publish", "approvals:auto", "support:urnetwork", "harness:claude", "plan:chatgpt",
         )
         assertEquals(emptyList<String>(), ids.filter { disclosureSubject(it) == null })
+        assertEquals(R.string.compute_service_web_search, disclosureSubject("search:brave"))
         assertEquals(R.string.compute_service_web_search, disclosureSubject("search:parallel"))
     }
 

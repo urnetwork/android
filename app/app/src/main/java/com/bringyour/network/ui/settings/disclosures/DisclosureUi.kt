@@ -58,7 +58,7 @@ internal fun SidecarDisclosureText.toUi() = DisclosureUi(
 /**
  * What a notice is about, which is its title: never its first sentence, nor
  * its provider's label ("No TEE"). By the family of its id
- * (DESIGN-COMPUTE.md section 2.8, "search:parallel"); null for one that this
+ * (DESIGN-COMPUTE.md section 2.8, "search:brave"); null for one that this
  * version doesn't know.
  */
 @StringRes
