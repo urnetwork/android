@@ -86,13 +86,14 @@ internal fun PlanSheetHost(
         if (ui.purchase.state == Sdk.SidecarComputePurchaseDone) balance.refreshSubscriptionBalance()
     }
     CompositionLocalProvider(LocalPlanSheets provides plans, LocalSwitchTab provides switchTab) { content() }
+    // it has questions of its own, so it stays while the one below closes
+    val signOut = rememberAppSignOut()
     if (plans.signingIn) {
         signIn({ plans.signInEnded(true) }, { plans.signInEnded(false) })
         return
     }
     PlanSheet(ui, plans, webLinks = buyDataLinkAllowed(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION), why = plans.enclaveWhy)
     plans.asksAccount?.let { ask ->
-        val signOut = rememberAppSignOut()
         AskAccount(
             ask,
             onSignOut = {

@@ -147,6 +147,9 @@ internal class PlansViewModel @Inject constructor(
     private var signInOutcome: String? = null
     private var signInMember = ""
 
+    /** Who was asked for the account's own sign-in. */
+    private var accountMember = ""
+
     private val asked = PlanAsked<SidecarComputePlansViewController>(SystemClock::elapsedRealtime)
 
     init {
@@ -201,6 +204,8 @@ internal class PlansViewModel @Inject constructor(
         signInOutcome?.takeIf { signInMember == opened.memberKey }?.let { controller.handoffDone(0, Sdk.SidecarComputeHandoffAddSignIn, it) }
         signInOutcome = null
         if (!signingIn) signInMember = ""
+        // another person is signed in, whom nobody asked
+        if (accountMember != opened.memberKey) asksAccount = null
         attachHandoffs()
         asked.take()?.invoke(controller)
     }
@@ -280,6 +285,7 @@ internal class PlansViewModel @Inject constructor(
         private set
 
     internal fun signInAgain() {
+        accountMember = page.controller?.memberKey ?: return
         asksAccount = if (ui.purchase.state == Sdk.SidecarComputePurchaseAccountSignIn) AccountAsk.Buy else AccountAsk.Paygo
     }
 
