@@ -120,9 +120,9 @@ internal data class BotThreadTool(
     val notAdded: BotThreadNotAdded? = null,
 ) : BotThreadPart
 
-/** The events that no linked calendar took, by what the agent calls them. Fewer names than [count] where some have none. */
+/** The events that no linked calendar took, by what the agent calls them. Fewer names than [count] where some have none. The [offer] opens their cards, "" for none. */
 @Immutable
-internal data class BotThreadNotAdded(val count: Long, val titles: List<String> = emptyList())
+internal data class BotThreadNotAdded(val count: Long, val titles: List<String> = emptyList(), val offer: String = "")
 
 /** An email that an agent read: the inbox it came to, who sent it and its subject, which are other people's words. */
 @Immutable
@@ -398,7 +398,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             needsOf = tool.needsOf,
             callId = tool.callId,
             mail = tool.mail?.let { BotThreadMail(it.address, it.sender, it.subject) },
-            notAdded = tool.calendarNotAdded?.let { BotThreadNotAdded(it.count, it.titles.values()) },
+            notAdded = tool.calendarNotAdded?.let { BotThreadNotAdded(it.count, it.titles.values(), it.offer) },
         )
     }
     row.status?.let {

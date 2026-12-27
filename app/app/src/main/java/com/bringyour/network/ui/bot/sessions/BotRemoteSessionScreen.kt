@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.run.BotCalendarOffers
 import com.bringyour.network.ui.bot.run.BotConversation
 import com.bringyour.network.ui.bot.run.BotRunRequest
 import com.bringyour.network.ui.bot.run.BotRunRequestActions
@@ -71,7 +72,7 @@ import com.bringyour.sdk.Sdk
 internal fun BotRemoteSessionPage(viewModel: BotRemoteSessionViewModel, onBack: () -> Unit, openBalance: (() -> Unit)? = null) {
     val host by viewModel.host.collectAsStateWithLifecycle()
     val ui = viewModel.sidecar.shown()
-    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance)
+    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance, viewModel.offers)
 }
 
 /**
@@ -88,11 +89,17 @@ internal fun BotRemoteSessionScreen(
     actions: BotRemoteSessionActions,
     onBack: () -> Unit,
     openBalance: (() -> Unit)? = null,
+    calendarOffers: BotCalendarOffers? = null,
 ) {
     val holder = if (session.holder.isEmpty()) stringResource(R.string.bot_sessions_another_device) else pageName(session.holder)
     val state = rememberKitWindowState()
-    // what the thread names is on the other side, and opens nothing here
-    val links = remember(session.holder) { object : BotThreadLinks { override val device = session.holder } }
+    // what the thread names is on the other side, and opens nothing here. An event is the person's on every device
+    val links = remember(session.holder, calendarOffers) {
+        object : BotThreadLinks {
+            override val device = session.holder
+            override val offers = calendarOffers
+        }
+    }
     val linkFailed = if (ui == null) "" else remoteLinkWords(ui.linkErrorId, holder)
     val words = if (host != null) {
         pageWords(pageReadOf(host), host, empty = "", failed = linkFailed)

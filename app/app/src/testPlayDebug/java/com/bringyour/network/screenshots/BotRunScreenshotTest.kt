@@ -31,8 +31,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.bot.models.NoModelUi
-import com.bringyour.network.ui.bot.models.NoModelWayUi
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotQuestionOption
 import com.bringyour.network.ui.bot.BotQuestionPart
@@ -40,6 +38,8 @@ import com.bringyour.network.ui.bot.agents.BotApproval
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.bot.leftopen.LeftOpenNotice
 import com.bringyour.network.ui.bot.leftopen.LeftOpenNoticeRow
+import com.bringyour.network.ui.bot.models.NoModelUi
+import com.bringyour.network.ui.bot.models.NoModelWayUi
 import com.bringyour.network.ui.bot.review.DeliveryAct
 import com.bringyour.network.ui.bot.review.DeliveryReason
 import com.bringyour.network.ui.bot.review.DeliveryVerdict
@@ -86,6 +86,10 @@ import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.bot.run.BotThreadStatus
 import com.bringyour.network.ui.bot.run.BotThreadTool
 import com.bringyour.network.ui.bot.run.BotThreadUi
+import com.bringyour.network.ui.bot.run.CalendarOfferActions
+import com.bringyour.network.ui.bot.run.CalendarOfferCards
+import com.bringyour.network.ui.bot.run.CalendarOfferEventUi
+import com.bringyour.network.ui.bot.run.CalendarOfferUi
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitSheetContent
@@ -98,6 +102,7 @@ import com.bringyour.network.ui.settings.approvals.ApprovalField
 import com.bringyour.network.ui.settings.approvals.ApprovalNote
 import com.bringyour.network.ui.settings.approvals.ApprovalPage
 import com.bringyour.network.ui.settings.approvals.ApprovalValue
+import com.bringyour.network.ui.settings.calendars.CalendarEventUi
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
@@ -343,6 +348,27 @@ class BotRunScreenshotTest : ScreenshotTest() {
         val events = BotThreadNotAdded(4, listOf("Dentist", "Rent is due", "Flight home"))
         val row = BotThreadRow("1", 1, Sdk.SidecarThreadTool, part = BotThreadTool("calendar_add", "4 events", Sdk.SidecarThreadToolDone, notAdded = events))
         page("bot-run-events-not-added-compact", thread = thread.copy(window = KitWindow(listOf(row), KitNewest.Last), texts = emptyMap()))
+    }
+
+    /** The same events where each can be added: one that waits for an answer, one whose sheet is open, and one the person said no to. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun eventsToAdd() {
+        val start = 1_925_456_400_000L
+        val dentist = CalendarEventUi(
+            key = "e1", calendarLabel = "", title = "Dentist", day = "2031-01-06", lastDay = "2031-01-06", allDay = false, startMillis = start, endMillis = start + 1_800_000,
+            repeats = false, place = "3 Mill Lane", notes = "Bring the letter.",
+        )
+        val rent = dentist.copy(key = "e2", title = "Rent is due", repeats = true, place = "", notes = "")
+        val trip = dentist.copy(key = "e3", title = "Trip to Lyon", allDay = true, lastDay = "2031-01-08", place = "Lyon", notes = "")
+        val offer = CalendarOfferUi(
+            listOf(
+                CalendarOfferEventUi(dentist, people = listOf("Sam", "dana@example.org"), fitsSheet = true, canAdd = true, canDecline = true),
+                CalendarOfferEventUi(rent, Sdk.SidecarCalendarOfferOpened, fitsSheet = true, canAdd = true, canDecline = true),
+                CalendarOfferEventUi(trip, Sdk.SidecarCalendarOfferDeclined, canUndo = true),
+            ),
+        )
+        page("bot-run-events-to-add-compact") { CalendarOfferCards(offer, object : CalendarOfferActions {}) }
     }
 
     @Test
