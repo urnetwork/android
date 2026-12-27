@@ -154,6 +154,8 @@ sealed class Route {
     // Calendars, with this one set up again: a removed device could still open it
     @Serializable data class CalendarSetAgain(val key: String) : Route()
     @Serializable object ConnectedServices : Route()
+    // the same with what an agent asks for chosen, or at the connection that it wants more of
+    @Serializable data class ServiceAsked(val serviceId: String, val featureIds: String, val connection: String = "") : Route()
     @Serializable object AutomaticApprovals : Route()
     @Serializable object LastingApprovals : Route()
 

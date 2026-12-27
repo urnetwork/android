@@ -132,9 +132,11 @@ internal class BotRunRoutes(
     val key: ((key: String) -> Unit)? = null,
     // where a plan or a provider key is connected
     val plans: (() -> Unit)? = null,
+    // the connected services, with what an agent asks for chosen
+    val service: ((AskedService) -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans, service)
 }
 
 /** What the person does with the run itself. */

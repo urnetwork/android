@@ -3063,6 +3063,28 @@ fun MainNavContent(
                     }
                 }
 
+                composable<Route.ServiceAsked>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        ConnectionsScreen(
+                            viewModel = hiltViewModel(),
+                            asked = entry.toRoute<Route.ServiceAsked>(),
+                            onBack = { navController.popBackStack() },
+                            openDisclosures = { navController.navigate(Route.Disclosures) },
+                            openCalendar = { key -> navController.navigate(Route.CalendarSetAgain(key)) { launchSingleTop = true } },
+                        )
+                    } else {
+                        val currentEntry by navController.currentBackStackEntryAsState()
+                        LaunchedEffect(currentEntry, entry) {
+                            if (currentEntry === entry) navController.popBackStack()
+                        }
+                    }
+                }
+
                 // Account -> Settings -> Rate URnetwork: the survey the Support
                 // tab holds while the gate is closed
                 composable<Route.RateUrnetwork>(

@@ -456,6 +456,8 @@ internal data class BotRunRequest(
     val canAlwaysWait: Boolean = false,
     val alwaysWait: Boolean = false,
     val alwaysWaitFailed: Boolean = false,
+    // the service to connect, null for one that doesn't read
+    val connect: AskedService? = null,
     // null until it is read, which [disclosureRead] tells of
     val disclosure: BotRunDisclosure? = null,
     val disclosureRead: PageRead? = null,
@@ -556,6 +558,7 @@ internal class SdkBotRunRequestsController(
                         canAlwaysWait = request.canAlwaysWait,
                         alwaysWait = request.alwaysWait,
                         alwaysWaitFailed = request.alwaysWaitFailed,
+                        connect = request.connect?.toUi(),
                         disclosure = request.disclosure?.let {
                             BotRunDisclosure(
                                 it.textVersion, it.textRevision, it.locale, it.labelText, it.summary, it.exposed.values(), it.private.values(), it.asksText, it.id,

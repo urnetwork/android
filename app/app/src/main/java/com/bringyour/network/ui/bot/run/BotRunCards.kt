@@ -258,7 +258,14 @@ internal interface BotRunRequestActions {
 
 /** What the run waits for the person to say: a choice, a yes or no, a word, or a notice to read (T22). A plan's limit is T23. */
 @Composable
-internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions, openKey: ((String) -> Unit)? = null, openBalance: (() -> Unit)? = null) {
+internal fun BotRunRequestCard(
+    request: BotRunRequest,
+    actions: BotRunRequestActions,
+    openKey: ((String) -> Unit)? = null,
+    openBalance: (() -> Unit)? = null,
+    // the connected services, with what the agent asks for chosen
+    openService: ((AskedService) -> Unit)? = null,
+) {
     val enabled = request.canAnswer && !request.sending
     if (request.purpose == Sdk.SidecarRunPurposeDeliveryReview) {
         BotRunReview(request, enabled, actions)
@@ -365,12 +372,25 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 )
                 if (reading) TiersOverAct(onNotNow = { reading = false }, onAccepted = { reading = false })
             }
-            // a connection is made on its own page, and one this build does not know is answered elsewhere
-            else -> KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
+            Sdk.SidecarRunRequestConnect -> if (request.connect != null && openService != null) {
+                BotRunConnect(
+                    request.connect,
+                    notNow = KitAction(stringResource(R.string.bot_run_not_now), enabled = cancel.enabled, onClick = cancel.onClick),
+                    onConnect = { openService(request.connect) },
+                )
+            } else {
+                AnsweredElsewhere(title, body, cancel.takeIf { request.canCancel })
+            }
+            // one that this build does not know
+            else -> AnsweredElsewhere(title, body, cancel.takeIf { request.canCancel })
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
     }
 }
+
+@Composable
+private fun AnsweredElsewhere(title: String, body: String?, cancel: KitAction?) =
+    KitAttention(title, actions = listOfNotNull(cancel), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
 
 // T70's order; one that this app does not know stands first, in its own words
 private val reviewOrder = listOf(Sdk.SidecarRunChoiceSendAnyway, Sdk.SidecarRunChoiceRetry, Sdk.SidecarRunChoiceStop)
