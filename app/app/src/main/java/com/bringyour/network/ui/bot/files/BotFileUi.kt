@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.bot.files
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.bot.files.document.DocumentUi
+import com.bringyour.network.ui.bot.files.document.toUi
 import com.bringyour.network.ui.bot.programs.DiffLine
 import com.bringyour.network.ui.bot.programs.strings
 import com.bringyour.network.ui.bot.programs.toUi
@@ -51,7 +53,12 @@ internal data class BotFileUi(
     val canExport: Boolean = false,
     val canSearch: Boolean = false,
     val canAdvance: Boolean = false,
-)
+    // the file where it is more than plain text
+    val document: DocumentUi? = null,
+) {
+    /** The file is drawn as its text: a text file, or a document that the person switched to its text. */
+    val showsText: Boolean get() = document == null || document.showsId == Sdk.FileDocumentShowsText
+}
 
 /** A file found: no permission to open or change it. Its words are untrusted. */
 @Immutable
@@ -100,9 +107,9 @@ internal data class BotFile(
     val editByteCount: Long,
 )
 
-/** Someone else's change to the same file: a line removed is the person's, one added is the other's. */
+/** Someone else's change to the same file: a line removed is the person's, one added is the other's. Only a text can be resolved here. */
 @Immutable
-internal data class BotFileConflict(val change: BotFileChange, val changes: List<DiffLine>)
+internal data class BotFileConflict(val change: BotFileChange, val changes: List<DiffLine>, val canResolve: Boolean = true)
 
 /** The text of one revision. It is held here alone, never where the screen's state is saved. */
 internal class BotFileText(val revision: Long, val text: String, val cursor: Int)
@@ -120,7 +127,7 @@ internal fun FileEditorView.toUi() = BotFileUi(
     deletedCount = deletedCount.toInt(),
     coverage = coverage?.strings().orEmpty(),
     file = file?.let { BotFile(it.path, it.readOnly, it.state, BotFileChange(it.changedById, it.writer, it.writerDevice, it.changedAtMillis, it.changedNow), it.editByteCount) },
-    conflict = conflict?.let { BotFileConflict(BotFileChange(it.changedById, it.writer, it.writerDevice, it.changedAtMillis), it.changes.toUi()) },
+    conflict = conflict?.let { BotFileConflict(BotFileChange(it.changedById, it.writer, it.writerDevice, it.changedAtMillis), it.changes.toUi(), it.canResolve) },
     textRevision = textRevision,
     cursor = cursor.toInt(),
     find = find,
@@ -138,6 +145,7 @@ internal fun FileEditorView.toUi() = BotFileUi(
     canExport = canExport,
     canSearch = canSearch,
     canAdvance = canAdvance,
+    document = document?.toUi(),
 )
 
 internal fun FileEditorCard.toUi() = BotFileCard(
