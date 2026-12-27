@@ -8,9 +8,10 @@ import (
 	"testing"
 )
 
-// Out of balance, the connect controls are "Insufficient balance", then the
-// upgrade, on every app (owner, 2026-12-08: a clear upgrade action, never a
-// disabled Connect). This app drew it from its own rule: the live contract
+// Out of balance, the connect controls are the upgrade, on every app (owner,
+// 2026-12-08: a clear upgrade action, never a disabled Connect), and the button
+// names its action, Get Pro, never "Insufficient balance" (owner, 2026-12-15:
+// parity P17). This app drew it from its own rule: the live contract
 // status, or before a connection the last account balance read with nothing
 // left, read again by its own 60 s staleness check. The sdk decides it now:
 // the connect snapshot's main control is the upgrade with nothing connected,
@@ -182,7 +183,8 @@ func TestOutOfBalanceUpgradeIsTheSnapshots(t *testing.T) {
 	upgradeScanInOrder(t, "ConnectActions", actions,
 		"if (actionButtons.upgrade) {",
 		"navController.navigateToUpgradeForBalanceBlock()",
-		"stringResource(id = R.string.insufficient_balance)")
+		"stringResource(id = R.string.get_pro)")
+	upgradeScanNone(t, "ConnectActions", actions, "R.string.insufficient_balance)", "R.string.insufficient_balance,")
 }
 
 // No rule of the app's own is left: not the display rule, not its 60 s.
