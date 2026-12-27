@@ -65,6 +65,9 @@ class BotWiringTest {
         val opener = source("bot/sessions/BotSessionsNavigation.kt")
         assertTrue(opener.contains("run?.selectSession(agentId)"))
         assertTrue(opener.contains("popBackStack(Route.BotHome, inclusive = false)"))
+        // what a template's repository waits for: the person's connections, and its own page in Storage
+        assertTrue(opener.contains("override fun connections() = navController.navigate(Route.ConnectedServices)"))
+        assertTrue(opener.contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY_PAGE, key)"))
     }
 
     @Test

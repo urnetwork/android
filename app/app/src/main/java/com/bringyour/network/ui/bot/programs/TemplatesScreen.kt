@@ -1,13 +1,22 @@
 package com.bringyour.network.ui.bot.programs
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
@@ -27,6 +36,8 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
@@ -59,7 +70,13 @@ internal interface TemplatesActions {
     fun draftModel(reviewVersion: Long) = Unit
     fun reviewer(reviewVersion: Long) = Unit
     fun openProgram(programId: String) = Unit
+
+    // to the person's connections, and to who may write to a repository in Storage
+    fun connections() = Unit
+    fun repositoryAccess(repositoryKey: String) = Unit
 }
+
+private const val REPOSITORY = "repository"
 
 /** T50 and T51 in their frame, drawn from state alone: the templates, then one's choices, then all it will do. */
 @Composable
@@ -71,6 +88,10 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
     val form = ui?.form
     val plan = ui?.plan
     val receipt = ui?.receipt
+    // it stands under the repository, which a plan has no field for
+    val problem = form?.repositoryProblem?.takeIf { plan == null && receipt == null }
+    val list = rememberLazyListState()
+    LaunchedEffect(problem) { if (problem != null) list.showRepository() }
     val change = form?.changeId ?: Sdk.SidecarTemplateInstall
     val act = stringResource(
         when (change) {
@@ -103,10 +124,10 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
             ui.notYet -> ({ NotYetNote() })
             // what is only proposed or can't run has nothing to agree to
             plan != null && plan.blockedId.isNotEmpty() -> null
-            else -> ({ ReviewFoot(ui.review, act, actions::review, actions::install) })
+            else -> ({ ReviewFoot(if (problem == null) ui.review else ui.review.copy(problemId = ""), act, actions::review, actions::install) })
         },
     ) {
-        KitColumn {
+        KitColumn(state = list) {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 when {
                     ui == null -> Unit
@@ -181,6 +202,50 @@ private fun KitColumnScope.about(template: Template, changeId: String, text: Tem
     }
 }
 
+/** Why there is no plan for the repository above it, with the way to what helps. */
+@Composable
+private fun RepositoryProblem(problem: TemplateRepositoryProblem, actions: TemplatesActions, modifier: Modifier = Modifier) {
+    KitNote(repositoryProblemWords(problem), modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Danger)
+    val way = when (problem.wayId) {
+        Sdk.SidecarTemplateRepositoryWayConnections ->
+            KitAction(stringResource(R.string.templates_repository_connections), onClick = actions::connections)
+        Sdk.SidecarTemplateRepositoryWayAccess ->
+            KitAction(stringResource(R.string.templates_repository_access)) { actions.repositoryAccess(problem.repositoryKey) }
+        else -> return
+    }
+    KitButton(way, KitWeight.Secondary, Modifier.padding(top = KitSpace.s))
+}
+
+@Composable
+private fun repositoryProblemWords(problem: TemplateRepositoryProblem): String {
+    val name = untrusted(problem.name)
+    return when (problem.id) {
+        Sdk.SidecarTemplateRepositoryConnect -> stringResource(R.string.templates_repository_connect)
+        Sdk.SidecarTemplateRepositoryTwoConnections ->
+            stringResource(R.string.templates_repository_two_connections, name, untrusted(problem.other))
+        Sdk.SidecarTemplateRepositoryModels -> stringResource(R.string.templates_repository_models, name)
+        Sdk.SidecarTemplateRepositoryWrite -> stringResource(R.string.templates_repository_write, name)
+        Sdk.SidecarTemplateRepositoryRead -> stringResource(R.string.templates_repository_read, name)
+        Sdk.SidecarTemplateRepositoryHost -> stringResource(R.string.templates_repository_host)
+        Sdk.SidecarTemplateRepositoryRenamed -> stringResource(R.string.templates_repository_renamed, name)
+        Sdk.SidecarTemplateRepositoryEnclave -> stringResource(R.string.templates_repository_enclave, name)
+        Sdk.SidecarTemplateRepositoryEmpty -> stringResource(R.string.templates_repository_empty)
+        Sdk.SidecarTemplateRepositoryLarge -> stringResource(R.string.templates_repository_large)
+        Sdk.SidecarTemplateRepositoryName -> stringResource(R.string.templates_repository_name)
+        Sdk.SidecarTemplateRepositoryBrowser -> stringResource(R.string.templates_repository_browser)
+        else -> stringResource(R.string.connected_apps_unconfirmed)
+    }
+}
+
+/** Brings the repository into view: Review stands under the form, and what it found may be above what shows. */
+private suspend fun LazyListState.showRepository() {
+    withFrameNanos {}
+    while (0 < firstVisibleItemIndex && layoutInfo.visibleItemsInfo.none { it.key == REPOSITORY }) scrollToItem(firstVisibleItemIndex - 1)
+    val shown = layoutInfo
+    val part = shown.visibleItemsInfo.firstOrNull { it.key == REPOSITORY } ?: return
+    if (part.offset < 0 || shown.viewportEndOffset < part.offset + part.size) animateScrollToItem(part.index)
+}
+
 private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions) {
     if (form.changeId == Sdk.SidecarTemplateInstall) {
         if (form.template?.canTeach == true) {
@@ -193,12 +258,18 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
             }
             if (form.teach) note(text.teachLine, key = "teach-line")
         }
-        block("repository") { FormField(stringResource(R.string.programs_repository), form.repository, actions::repository) }
+        block(REPOSITORY) {
+            FormField(stringResource(R.string.programs_repository), form.repository, actions::repository)
+            form.repositoryProblem?.let { RepositoryProblem(it, actions) }
+        }
         if (form.teach) block("library") { FormField(stringResource(R.string.templates_teach_library), form.library, actions::library) }
     } else {
-        group("repository") {
-            KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(form.repository)))
-            if (form.teach) KitRow(title = stringResource(R.string.templates_teach_library), end = KitEnd.Value(untrusted(form.library)))
+        block(REPOSITORY, KitBlock.Card) {
+            KitGroup {
+                KitRow(title = stringResource(R.string.programs_repository), end = KitEnd.Value(untrusted(form.repository)))
+                if (form.teach) KitRow(title = stringResource(R.string.templates_teach_library), end = KitEnd.Value(untrusted(form.library)))
+            }
+            form.repositoryProblem?.let { RepositoryProblem(it, actions, Modifier.padding(top = KitSpace.s)) }
         }
     }
     val time = form.time

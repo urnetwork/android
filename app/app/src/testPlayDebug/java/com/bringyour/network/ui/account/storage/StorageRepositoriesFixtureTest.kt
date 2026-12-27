@@ -210,6 +210,38 @@ class StorageRepositoriesFixtureTest {
         compose.runOnIdle { assertEquals(1, opened) }
     }
 
+    private fun leadingTo(key: String) {
+        var wanted by mutableStateOf(key)
+        compose.setContent {
+            URNetworkTheme {
+                StorageFrame(
+                    StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui), SidecarHostState.Online, actions, StorageLinks(),
+                    onBack = {}, wantedPage = wanted, onPageOpened = { wanted = "" },
+                ) { row, _, close -> KitButton(KitAction("Close ${row.name}", onClick = close), KitWeight.Text) }
+            }
+        }
+        compose.runOnIdle { assertEquals("", wanted) }
+    }
+
+    @Test
+    fun anotherPageLeadsToOneRepositoryOnceItIsRead() {
+        ui = RepositoriesUi(content)
+        leadingTo("1")
+        button("Close notes").assertDoesNotExist()
+        show(RepositoriesUi(content, listOf(notes)))
+        button("Close notes").performClick()
+        button("Close notes").assertDoesNotExist()
+        button("notes").assertIsDisplayed()
+    }
+
+    @Test
+    fun aRepositoryThatIsGoneLeadsToTheList() {
+        ui = RepositoriesUi(content, listOf(notes))
+        leadingTo("2")
+        button("Close notes").assertDoesNotExist()
+        button("notes").assertIsDisplayed()
+    }
+
     @Test
     fun theFormTakesThePlaceOfTheRepositorysPageThatLedToIt() {
         ui = RepositoriesUi(content, listOf(notes), canMake = true)

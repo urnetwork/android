@@ -61,6 +61,21 @@ internal data class TemplateForm(
     val teach: Boolean = false,
     val library: String = "",
     val needsDraftModel: Boolean = false,
+    // null until a review found one, and again once the form changes
+    val repositoryProblem: TemplateRepositoryProblem? = null,
+)
+
+/** Why the form's repository gets no plan. [name] and [other] are what the sentence names, other people's words. */
+@Immutable
+internal data class TemplateRepositoryProblem(
+    // an Sdk.SidecarTemplateRepository* value
+    val id: String,
+    // an Sdk.SidecarTemplateRepositoryWay* value, "" where another repository is the way
+    val wayId: String = "",
+    val name: String = "",
+    val other: String = "",
+    // of its page in Storage, "" for the list there
+    val repositoryKey: String = "",
 )
 
 /** What the core will do, whole. Its [sha256] is what is agreed to. */
@@ -175,6 +190,7 @@ internal fun templatesController(controller: SidecarTemplatesViewController) = o
                 teach = form.teach,
                 library = form.library,
                 needsDraftModel = form.needsDraftModel,
+                repositoryProblem = form.repositoryProblem?.let { TemplateRepositoryProblem(it.id, it.wayId, it.name, it.other, it.repositoryKey) },
             )
         },
         review = snapshot.review.toUi(),

@@ -67,6 +67,10 @@ internal interface ProgramsRoutes {
     fun modelRules() = Unit
     fun enclave() = Unit
 
+    // the services that the person connected, and one repository in Storage, "" for the list there
+    fun connections() = Unit
+    fun repository(key: String) = Unit
+
     // where a file of a Go app's source opens, null where this device reads none
     val editor: GoAppEditor? get() = null
     fun open(page: BotProgramsPage) = Unit
@@ -500,6 +504,8 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
                 picking = reviewVersion
             }
             override fun openProgram(programId: String) = routes.open(BotProgramsPage.Program(programId))
+            override fun connections() = routes.connections()
+            override fun repositoryAccess(repositoryKey: String) = routes.repository(repositoryKey)
         }
     }
     val version = picking

@@ -69,6 +69,7 @@ import com.bringyour.network.ui.bot.programs.TemplateCheck
 import com.bringyour.network.ui.bot.programs.TemplateFile
 import com.bringyour.network.ui.bot.programs.TemplateForm
 import com.bringyour.network.ui.bot.programs.TemplatePlan
+import com.bringyour.network.ui.bot.programs.TemplateRepositoryProblem
 import com.bringyour.network.ui.bot.programs.TemplatesActions
 import com.bringyour.network.ui.bot.programs.TemplatesFrame
 import com.bringyour.network.ui.bot.programs.TemplatesUi
@@ -98,6 +99,13 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templateChoices() = page("bot-template-choices-compact") { Templates(TemplatesUi(read = read, form = form, review = ReviewUi(canReview = true))) }
+
+    // one on a git host that no plan was made for, and the way to what helps
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateRepository() = page("bot-template-repository-compact") {
+        val problem = TemplateRepositoryProblem(Sdk.SidecarTemplateRepositoryWrite, Sdk.SidecarTemplateRepositoryWayConnections, name = "Work GitHub")
+        Templates(TemplatesUi(read = read, form = form.copy(repository = "acme/api", repositoryProblem = problem), review = ReviewUi(canReview = true)))
+    }
 
     // while nobody provides the enclaves they run in
     @Test @Config(qualifiers = WindowSizes.COMPACT)

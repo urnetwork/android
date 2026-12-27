@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.WANTED_REPOSITORY_PAGE
 import com.bringyour.network.ui.account.bridge.BridgeDeviceUi
 import com.bringyour.network.ui.account.bridge.BridgeHarnessUi
 import com.bringyour.network.ui.bot.BotRunViewModel
@@ -228,6 +229,13 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     override fun moveStorage() = navController.navigate(Route.StorageMove())
                     override fun modelRules() = navController.navigate(Route.BotModelSettings)
                     override fun enclave() { plans?.openEnclave(false) }
+                    override fun connections() = navController.navigate(Route.ConnectedServices)
+
+                    override fun repository(key: String) {
+                        navController.navigate(Route.Storage)
+                        navController.currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY_PAGE, key)
+                    }
+
                     override fun open(page: BotProgramsPage) = navController.navigate(page)
                 },
             )
