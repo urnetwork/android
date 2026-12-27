@@ -164,6 +164,10 @@ class ShellWiringTest {
         val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
         assertTrue(storage.contains("StorageScreen("))
         assertTrue(storage.contains("pair = { navController.navigate(Route.StoragePairing) },"))
+        // "New repository" from the Team's repositories opens the form of Storage, once
+        assertTrue(team.contains("currentBackStackEntry?.savedStateHandle?.set(WANTED_REPOSITORY, true)"))
+        assertTrue(storage.contains("wantsRepository = wantsRepository,"))
+        assertTrue(storage.contains("onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },"))
         for ((link, route) in listOf("join" to "StorageJoin", "copies" to "StorageCopies", "bringBack" to "StorageBringBack")) {
             assertTrue(link, storage.contains("$link = { navController.navigate(Route.$route) },"))
         }

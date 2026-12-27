@@ -75,6 +75,8 @@ class TeamProjectsFixtureTest {
         override fun closeAsk() = say("close")
         override fun takeBack(key: String) = say("back $key")
         override fun dismissNotice() = say("read")
+        override fun open(project: TeamProject) = say("open ${project.key}")
+        override fun openFolders() = say("folders")
     }
 
     private val repositoryActions = object : RepositoryActions {
@@ -84,6 +86,7 @@ class TeamProjectsFixtureTest {
         override fun cancelEnd() = say("cancel")
         override fun confirmEnd(id: Long) = say("confirm $id")
         override fun dismissNotice() = say("read")
+        override fun openFolders() = say("folders")
     }
 
     private fun say(what: String) {
@@ -145,8 +148,10 @@ class TeamProjectsFixtureTest {
         val ask = words(R.string.repo_access_ask)
         val back = words(R.string.approvals_lasting_take_back)
         compose.onNodeWithText("noor@example.org", substring = true).assertExists()
+        // the row leads to the repository's page, its button asks at once
         button("site").performClick()
-        assertAsked("start p1")
+        button(ask).performClick()
+        assertAsked("open p1", "start p1")
         for ((project, line, offered) in listOf(
             Triple(site.copy(canAsk = false, closed = true), R.string.repo_access_closed, null),
             Triple(site.copy(stateId = Sdk.SidecarTeamProjectApproved, canAsk = false), R.string.repo_access_approved, null),
@@ -174,6 +179,46 @@ class TeamProjectsFixtureTest {
         // a state of next year says nothing, and the repository stays
         show(TeamProjectsUi(content, listOf(site.copy(stateId = "made_up", canAsk = false))))
         has("site")
+    }
+
+    @Test
+    fun aRepositorysOwnPageHasAllItsWordsAndLeadsToItsFoldersForWhoeverReadsIt() {
+        var project by mutableStateOf(site)
+        var notice by mutableStateOf<TeamProjectNotice?>(null)
+        compose.setContent { URNetworkTheme { TeamProjectFrame(project, notice, actions, onBack = { say("back") }) } }
+        has("and its pictures")
+        has("noor@example.org")
+        // one that they have nothing of has no way to its folders, and is asked for here too
+        noButton(words(R.string.repo_folders_title))
+        button("site").performClick()
+        assertAsked("start p1")
+        compose.runOnIdle {
+            project = site.copy(stateId = Sdk.SidecarTeamProjectAllowed, accessId = Sdk.SidecarAccessReader, canAsk = false, canOpenFolders = true)
+            notice = TeamProjectNotice(Sdk.SidecarTeamProjectActAsk)
+        }
+        has(words(R.string.repo_access_asked))
+        button(words(R.string.repo_folders_title)).performClick()
+        button(words(R.string.dismiss)).performClick()
+        assertAsked("start p1", "folders", "read")
+    }
+
+    @Test
+    fun aRepositoryThatMayOnlyBeFurtherDownIsNotTakenForGone() {
+        val all = TeamProjectsUi(content, listOf(site))
+        assertEquals(true, all.readsAll)
+        for (part in listOf(all.copy(hasMore = true), all.copy(query = "s"), all.copy(read = PageRead(KitShown(KitBody.Skeleton))), all.copy(read = PageRead(KitShown(KitBody.Failed))))) {
+            assertEquals(false, part.readsAll)
+        }
+    }
+
+    @Test
+    fun theRowToTheFoldersIsThereWhereTheSdkSaysSo() {
+        ui = null
+        repository()
+        noButton(words(R.string.repo_folders_title))
+        compose.runOnIdle { own = own.copy(canOpenFolders = true) }
+        button(words(R.string.repo_folders_title)).performClick()
+        assertAsked("folders")
     }
 
     @Test

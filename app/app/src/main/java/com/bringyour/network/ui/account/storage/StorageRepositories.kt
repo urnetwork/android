@@ -70,6 +70,8 @@ internal data class Repository(
     // "Keep offline" is offered, and is on
     val canKeepOffline: Boolean = false,
     val keepsOffline: Boolean = false,
+    // the row to who can change files in which folders is there
+    val canOpenFolders: Boolean = false,
 ) {
     val title: String get() = name.ifEmpty { key }
 
@@ -91,7 +93,9 @@ internal fun repositoriesUi(repositories: SidecarStorageRepositories) = Reposito
 )
 
 private fun repository(row: SidecarStorageRepository) =
-    Repository(row.key, row.name, row.address, row.forTeam, row.accessId, row.unfinished, row.deviceName, row.canKeepOffline, row.keepsOffline)
+    Repository(
+        row.key, row.name, row.address, row.forTeam, row.accessId, row.unfinished, row.deviceName, row.canKeepOffline, row.keepsOffline, row.canOpenFolders,
+    )
 
 /** The words of the part, read where the page is composed. */
 internal class RepositoriesWords(val title: String, val new: String, val making: String, val read: KitReadWords)

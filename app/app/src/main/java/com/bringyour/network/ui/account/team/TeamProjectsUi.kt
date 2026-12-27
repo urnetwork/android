@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.pageDate
@@ -41,7 +42,10 @@ internal data class TeamProjectsUi(
     val page: TeamProjectPage? = null,
     // what came of the last act, until it was read
     val notice: TeamProjectNotice? = null,
-)
+) {
+    /** [projects] are all that there are, and not the ones read so far or like what was searched. */
+    val readsAll: Boolean get() = !hasMore && query.isBlank() && (read.shown.body == KitBody.Content || read.shown.body == KitBody.Empty)
+}
 
 @Immutable
 internal data class TeamProject(
@@ -62,6 +66,8 @@ internal data class TeamProject(
     val closed: Boolean = false,
     val canTakeBack: Boolean = false,
     val isTakingBack: Boolean = false,
+    // the row to who can change files in which folders is there
+    val canOpenFolders: Boolean = false,
 )
 
 /** The sheet that asks. [id] is this opening's own, which each of its calls names. */
@@ -164,6 +170,7 @@ private fun teamProject(project: SidecarTeamProject) = TeamProject(
     closed = project.closed,
     canTakeBack = project.canTakeBack,
     isTakingBack = project.isTakingBack,
+    canOpenFolders = project.canOpenFolders,
 )
 
 private fun teamProjectAsk(ask: SidecarTeamProjectAsk) = TeamProjectAsk(

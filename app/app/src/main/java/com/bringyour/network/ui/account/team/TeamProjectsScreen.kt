@@ -11,7 +11,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.folders.FoldersPage
+import com.bringyour.network.ui.account.folders.FoldersRow
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -37,6 +40,7 @@ import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.pageWritten
 import com.bringyour.network.ui.kit.rememberKitFormText
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
@@ -54,11 +58,15 @@ internal interface TeamProjectsActions {
     fun closeAsk() = Unit
     fun takeBack(key: String) = Unit
     fun dismissNotice() = Unit
+    fun open(project: TeamProject) = Unit
+
+    /** Who can change files in which folders of the one that is open. */
+    fun openFolders() = Unit
 }
 
-/** Account > Team > Repositories: what the Team's people show each other, and asking for access to one. */
+/** Account > Team > Repositories: what the Team's people show each other, asking for access to one, and one's own page. */
 @Composable
-internal fun TeamProjectsPage(viewModel: TeamViewModel, onBack: () -> Unit) {
+internal fun TeamProjectsPage(viewModel: TeamViewModel, place: TeamPlace, onNewRepository: () -> Unit, onBack: () -> Unit) {
     val page = viewModel.projects
     val ui = page.shown()
     val actions = remember(viewModel) {
@@ -106,12 +114,24 @@ internal fun TeamProjectsPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun dismissNotice() {
                 page.controller?.dismissNotice()
             }
+
+            override fun open(project: TeamProject) = viewModel.openProject(project)
+            override fun openFolders() = viewModel.open(TeamPlace.ProjectFolders)
         }
     }
     // the Team has none of this any more, or the person isn't in it: the row that led here is gone too
     val gone = ui?.read?.shown?.body.let { it == KitBody.Unavailable || it == KitBody.NotAllowed }
     LaunchedEffect(gone) { if (gone) viewModel.leaveProjects() }
-    TeamProjectsFrame(ui, viewModel.hostState.now(), actions, onBack)
+    val opened = viewModel.project
+    val project = opened?.let { ui?.projects.orEmpty().firstOrNull { row -> row.key == it.key } ?: it }
+    // it may stand further down than the list was read, or be named otherwise than what was searched
+    val left = opened != null && ui != null && ui.readsAll && ui.projects.none { it.key == opened.key }
+    LaunchedEffect(left) { if (left) viewModel.projectGone() }
+    when {
+        place == TeamPlace.ProjectFolders && project != null -> FoldersPage(project.key, project.name, onNewRepository, onBack)
+        place != TeamPlace.Projects && project != null -> TeamProjectFrame(project, ui?.notice, actions, onBack)
+        else -> TeamProjectsFrame(ui, viewModel.hostState.now(), actions, onBack)
+    }
     ui?.ask?.let { TeamProjectAskSheet(it, actions) }
 }
 
@@ -146,15 +166,31 @@ internal fun TeamProjectsFrame(ui: TeamProjectsUi?, host: SidecarHostState, acti
     }
 }
 
+/** One repository's page: what the row says, with all that its owner wrote of it. */
 @Composable
-private fun TeamProjectRow(project: TeamProject, actions: TeamProjectsActions) {
+internal fun TeamProjectFrame(project: TeamProject, notice: TeamProjectNotice?, actions: TeamProjectsActions, onBack: () -> Unit) {
+    val said = notice?.let { repoAccessNotice(it) }
+    val dismiss = stringResource(R.string.dismiss)
+    KitScreen(title = project.name, onBack = onBack) {
+        KitColumn {
+            if (said != null) block("notice") { KitMessage(said, action = KitAction(dismiss, onClick = actions::dismissNotice), inCard = true) }
+            group("project") { TeamProjectRow(project, actions, ofItsPage = true) }
+            if (project.canOpenFolders) group("folders") { FoldersRow(actions::openFolders) }
+        }
+    }
+}
+
+@Composable
+private fun TeamProjectRow(project: TeamProject, actions: TeamProjectsActions, ofItsPage: Boolean = false) {
     val ask = stringResource(R.string.repo_access_ask)
     val takeBack = stringResource(R.string.approvals_lasting_take_back)
     KitRow(
         title = project.name,
+        titleLines = if (ofItsPage) KIT_WHOLE else 0,
         supporting = listOfNotNull(
-            // one line of what the owner wrote, however they wrote it
-            project.description.lineSequence().firstOrNull { it.isNotBlank() }?.trim()?.let { pageName(it.shortened()) },
+            // in the list one line of what the owner wrote, however they wrote it
+            if (ofItsPage) project.description.trim().ifEmpty { null }?.let(::pageWritten)
+            else project.description.lineSequence().firstOrNull { it.isNotBlank() }?.trim()?.let { pageName(it.shortened()) },
             if (project.personName.isEmpty()) null else pageAddress(project.personName),
             teamProjectState(project),
         ).joinToString("\n"),
@@ -162,8 +198,10 @@ private fun TeamProjectRow(project: TeamProject, actions: TeamProjectsActions) {
             project.isTakingBack -> KitEnd.Busy(takeBack)
             project.canTakeBack -> KitEnd.Act(KitAction(takeBack) { actions.takeBack(project.key) })
             project.canAsk -> KitEnd.Act(KitAction(ask) { actions.startAsk(project.key) })
-            else -> KitEnd.None
+            ofItsPage -> KitEnd.None
+            else -> KitEnd.Go()
         },
+        onClick = if (ofItsPage) null else ({ actions.open(project) }),
     )
 }
 
