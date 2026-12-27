@@ -18,6 +18,7 @@ class PlanWordsTest {
         Sdk.SidecarComputeErrorStoreMissing, Sdk.SidecarComputeErrorStorePending, Sdk.SidecarComputeErrorStoreOtherNetwork,
         Sdk.SidecarComputeErrorStoreOtherAccount, Sdk.SidecarComputeErrorStoreTwoPlans, Sdk.SidecarComputeErrorTermsChanged,
         Sdk.SidecarComputeErrorOwnStorage, Sdk.SidecarComputeErrorTierOff, Sdk.SidecarComputeErrorHold,
+        Sdk.SidecarComputeErrorPlansClosed,
     )
 
     @Test
@@ -33,6 +34,17 @@ class PlanWordsTest {
     fun aPlanThatNeedsTheStorageWithUrnetworkSaysSo() {
         assertEquals(R.string.plan_own_storage, planReasonWords(Sdk.SidecarComputeReasonOwnStorage))
         assertEquals(R.string.plan_own_storage, planErrorWords(Sdk.SidecarComputeErrorOwnStorage, 0))
+    }
+
+    /** Credit can be on sale while no plan is, so a plan that isn't sold yet has its own words. */
+    @Test
+    fun aPlanThatNobodyCanBuyYetSaysSo() {
+        assertEquals(R.string.compute_plans_closed, planReasonWords(Sdk.SidecarComputeReasonPlansClosed))
+        assertEquals(R.string.compute_plans_closed, planErrorWords(Sdk.SidecarComputeErrorPlansClosed, 0))
+        assertEquals(
+            PlanSays(R.string.compute_pay_not_charged, R.string.compute_plans_closed),
+            planSays(PlanPurchase(Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyNo, Sdk.SidecarComputeErrorPlansClosed)),
+        )
     }
 
     /** Pro's own storage counts once it was moved, and a Team's is for each seat. Nothing is said of a plan without any. */
@@ -135,7 +147,7 @@ class PlanWordsTest {
             Sdk.SidecarComputeReasonCurrentPlan, Sdk.SidecarComputeReasonSmallerPlan,
             Sdk.SidecarComputeReasonBetaBuild, Sdk.SidecarComputeReasonNotSoldHere, Sdk.SidecarComputeReasonStoreMissing,
             Sdk.SidecarComputeReasonNameNeeded, Sdk.SidecarComputeReasonChooseSeller, Sdk.SidecarComputeReasonNoSellers,
-            Sdk.SidecarComputeReasonNoCredits,
+            Sdk.SidecarComputeReasonNoCredits, Sdk.SidecarComputeReasonPlansClosed,
         )
         said.forEach { assertNotEquals(it, 0, planReasonWords(it)) }
         // the button's own spinner, a payment's words, a request's, and what the sellers' place says

@@ -168,6 +168,8 @@ internal data class CreditUi(
     val expireMillis: Long = 0,
     val expiredNanoUsd: Long = 0,
     val refundedNanoUsd: Long = 0,
+    // how much longer all credit is valid, of the kind that adds none
+    val extendedDays: Int = 0,
 ) : KitRowValue {
     override val group: String get() = day
 }
@@ -223,6 +225,7 @@ internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi
 private fun credit(row: SidecarComputeCreditRow) = CreditUi(
     key = row.key, day = row.day, kind = row.kind, state = row.state, nanoUsd = row.amountNanoUsd, leftNanoUsd = row.leftNanoUsd,
     expireMillis = row.expireMillis, expiredNanoUsd = row.expiredNanoUsd, refundedNanoUsd = row.refundedNanoUsd,
+    extendedDays = row.extendedDays.toInt(),
 )
 
 private fun spend(snapshot: SidecarComputeViewSnapshot) = SpendUi(
