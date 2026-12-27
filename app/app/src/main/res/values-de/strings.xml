@@ -882,9 +882,9 @@
     <string name="help_provide_body">Beim Bereitstellen teilst du einen Teil deines Internets mit anderen URnetwork-Mitgliedern: Ihr Datenverkehr kann über deine Verbindung ins Internet gehen. Anbieter können für die geteilten Daten Belohnungen verdienen. Der Bereitstellungsmodus legt fest, wann dieses Gerät bereitstellt, und du kannst jederzeit aufhören.</string>
     <string name="help_provide_title">Was ist Bereitstellen?</string>
     <string name="hosted_proxies">Gehostete Proxys</string>
-    <string name="hosted_proxies_grace">Gehostete Proxys werden Teil von Pro. Dein Proxy funktioniert bis %1$s.</string>
-    <string name="hosted_proxies_pro_required">Gehostete Proxys sind Teil von Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Gehostete Proxys sind Teil von Pro. Führe ein Upgrade durch, um sie wieder zu nutzen.</string>
+    <string name="hosted_proxies_grace">Deine gehosteten Proxys funktionieren bis %1$s. Mit UR Pro behältst du sie.</string>
+    <string name="hosted_proxies_pro_required">Mit UR Pro bekommst du gehostete Proxys.</string>
+    <string name="hosted_proxies_pro_required_message">Nutze gehostete Proxys wieder mit UR Pro: HTTPS, SOCKS, WireGuard und OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Gehostete Proxys blockieren SMTP-Port 25, den Port, über den Mailserver einander E-Mails zustellen. Am %1$s ist ein gehosteter Proxy in diesem Netzwerk auf diese Blockierung gestoßen. Das ist eine Warnung: Dein Netzwerk ist nicht gesperrt. Die Blockierung prüft nur die Portnummer, und wir speichern nur den Zeitpunkt dieser Warnung. Um E-Mails über einen gehosteten Proxy zu senden, nutze den Versand-Port deines E-Mail-Anbieters (587 oder 465) oder einen E-Mail-Dienst. Bitte stelle das vor dem %2$s um.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Stößt ein gehosteter Proxy in diesem Netzwerk zwischen dem %1$s und dem %2$s erneut auf die Blockierung, wird das Netzwerk gesperrt. Ab dem %2$s gibt es stattdessen eine neue Warnung.</string>
     <string name="hosted_proxy_smtp_warning_title">Port 25 ist auf gehosteten Proxys blockiert</string>

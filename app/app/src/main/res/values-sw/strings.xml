@@ -882,9 +882,9 @@
     <string name="help_provide_body">Utoaji hushiriki sehemu ya intaneti yako na wanachama wengine wa URnetwork: trafiki yao inaweza kutoka kupitia muunganisho wako. Watoaji wanaweza kupata zawadi kwa data wanayoshiriki. Hali ya utoaji huamua lini kifaa hiki kinatoa, na unaweza kuacha wakati wowote.</string>
     <string name="help_provide_title">Utoaji ni nini?</string>
     <string name="hosted_proxies">Proksi zilizopangishwa</string>
-    <string name="hosted_proxies_grace">Proksi zilizopangishwa zinahamia Pro. Yako inafanya kazi hadi %1$s.</string>
-    <string name="hosted_proxies_pro_required">Proksi zilizopangishwa ni sehemu ya Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Proksi zilizopangishwa ni sehemu ya Pro. Pandisha daraja ili kuzitumia tena.</string>
+    <string name="hosted_proxies_grace">Proksi zako zilizopangishwa zinafanya kazi hadi %1$s. Endelea kuzitumia kwa UR Pro.</string>
+    <string name="hosted_proxies_pro_required">Pata proksi zilizopangishwa kwa UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">Tumia tena proksi zilizopangishwa kwa UR Pro: HTTPS, SOCKS, WireGuard na OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Proksi zilizopangishwa huzuia mlango wa SMTP 25, mlango ambao seva za barua pepe hutumia kupelekeana barua. Tarehe %1$s, proksi iliyopangishwa kwenye mtandao huu ilikutana na kizuizi hiki. Hili ni onyo: mtandao wako haujasimamishwa. Kizuizi hiki hukagua namba ya mlango pekee, na tunahifadhi muda wa onyo hili pekee. Ili kutuma barua pepe kupitia proksi iliyopangishwa, tumia mlango wa kutuma wa mtoa huduma wako wa barua pepe (587 au 465) au huduma ya barua pepe. Tafadhali fanya mabadiliko hayo kabla ya %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Ikiwa proksi iliyopangishwa kwenye mtandao huu itakutana na kizuizi tena kati ya %1$s na %2$s, mtandao utasimamishwa. Kuanzia %2$s, tukio linalofuata litapata onyo jipya badala yake.</string>
     <string name="hosted_proxy_smtp_warning_title">Mlango 25 umezuiwa kwenye proksi zilizopangishwa</string>

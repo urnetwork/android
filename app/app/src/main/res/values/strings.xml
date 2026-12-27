@@ -889,9 +889,9 @@
     <string name="help_provide_body">Providing shares some of your internet with other URnetwork members: their traffic can go out through your connection. Providers can earn rewards for the data they share. Provide mode sets when this device provides, and you can stop at any time.</string>
     <string name="help_provide_title">What is providing?</string>
     <string name="hosted_proxies">Hosted proxies</string>
-    <string name="hosted_proxies_grace">Hosted proxies are moving to Pro. Yours works until %1$s.</string>
-    <string name="hosted_proxies_pro_required">Hosted proxies are part of Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Hosted proxies are part of Pro. Upgrade to use them again.</string>
+    <string name="hosted_proxies_grace">Your hosted proxies work until %1$s. Keep them with UR Pro.</string>
+    <string name="hosted_proxies_pro_required">Get hosted proxies with UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">Use hosted proxies again with UR Pro: HTTPS, SOCKS, WireGuard and OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Hosted proxies block SMTP port 25, the port mail servers use to deliver to each other. On %1$s, a hosted proxy on this network hit this block. This is a warning: your network is not suspended. The block checks only the port number, and we keep only the time of this warning. To send email through a hosted proxy, use your email provider\'s submission port (587 or 465) or an email service. Please make that change before %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">If a hosted proxy on this network hits the block again between %1$s and %2$s, the network will be suspended. From %2$s, the next one gets a new warning instead.</string>
     <string name="hosted_proxy_smtp_warning_title">Port 25 is blocked on hosted proxies</string>

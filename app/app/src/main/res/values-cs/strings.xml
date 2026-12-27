@@ -882,9 +882,9 @@
     <string name="help_provide_body">Poskytování sdílí část vašeho internetu s ostatními členy URnetwork: jejich provoz může odcházet přes vaše připojení. Poskytovatelé mohou za sdílená data získávat odměny. Režim poskytování určuje, kdy toto zařízení poskytuje, a kdykoli můžete přestat.</string>
     <string name="help_provide_title">Co je poskytování?</string>
     <string name="hosted_proxies">Hostované proxy</string>
-    <string name="hosted_proxies_grace">Hostované proxy se přesouvají do Pro. Vaše proxy funguje do %1$s.</string>
-    <string name="hosted_proxies_pro_required">Hostované proxy jsou součástí Pro.</string>
-    <string name="hosted_proxies_pro_required_message">Hostované proxy jsou součástí Pro. Přejděte na Pro a používejte je znovu.</string>
+    <string name="hosted_proxies_grace">Vaše hostované proxy fungují do %1$s. S UR Pro vám zůstanou.</string>
+    <string name="hosted_proxies_pro_required">Získejte hostované proxy s UR Pro.</string>
+    <string name="hosted_proxies_pro_required_message">Používejte hostované proxy znovu s UR Pro: HTTPS, SOCKS, WireGuard a OpenVPN.</string>
     <string name="hosted_proxy_smtp_warning_message">Hostované proxy blokují port SMTP 25, přes který si poštovní servery navzájem doručují poštu. Dne %1$s na tuto blokaci narazila hostovaná proxy v této síti. Jde o varování: vaše síť není pozastavena. Blokace kontroluje pouze číslo portu a uchováváme pouze čas tohoto varování. Chcete-li posílat e-maily přes hostovanou proxy, použijte odesílací port svého poskytovatele e-mailu (587 nebo 465) nebo e-mailovou službu. Proveďte prosím tuto změnu do %2$s.</string>
     <string name="hosted_proxy_smtp_warning_repeat">Pokud hostovaná proxy v této síti na blokaci narazí znovu mezi %1$s a %2$s, síť bude pozastavena. Od %2$s dostane další takový případ místo toho nové varování.</string>
     <string name="hosted_proxy_smtp_warning_title">Port 25 je na hostovaných proxy blokován</string>
