@@ -421,7 +421,7 @@ internal class BotRunScreenModel<S : Any>(
                     val now = sheet as? BotRunSheet.Compact
                     sheet = when (answer) {
                         is BotRead.Ok -> if (now?.agentId == shown.agentId) null else now
-                        is BotRead.Failed -> now?.copy(compacting = false, error = answer.message.takeUnless { now.stopped })
+                        is BotRead.Failed -> now?.let { it.copy(compacting = false, error = if (it.stopped) null else answer.message) }
                     }
                     read(Read.AGENTS)
                     render()
