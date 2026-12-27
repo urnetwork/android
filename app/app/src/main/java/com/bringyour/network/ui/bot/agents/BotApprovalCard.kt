@@ -4,9 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
-import com.bringyour.network.ui.bot.review.ApprovalFilesAsked
-import com.bringyour.network.ui.bot.review.ApprovalFilesParts
-import com.bringyour.network.ui.bot.review.approvalFilesOf
+import com.bringyour.network.ui.bot.review.ApprovalFilesRows
 import com.bringyour.network.ui.bot.run.answerElsewhereWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -27,11 +25,10 @@ import com.bringyour.sdk.Sdk
 internal fun BotApprovalCard(
     approval: BotApproval,
     onDecide: (approve: Boolean) -> Unit,
-    files: ApprovalFilesAsked = approvalFilesOf(approval.approvalId, approval.actionId, approval.version),
 ) {
     val enabled = !approval.deciding
     val approve =
-        if (approval.canApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled && files.allShown) { onDecide(true) } else null
+        if (approval.offersApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled && approval.canApprove) { onDecide(true) } else null
     val deny = if (approval.canDeny) KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(false) } else null
     // said once, also where the request says it itself
     val outside = stringResource(R.string.private_outside).takeIf { approval.tainted && !approval.page.saysOutside }
@@ -45,7 +42,7 @@ internal fun BotApprovalCard(
             asks = approve != null,
             details = {
                 ApprovalPageParts(approval.page, approval.text)
-                ApprovalFilesParts(files)
+                approval.files?.let { ApprovalFilesRows(approval.approvalId, it) }
                 // no part of the request, which stays the one that was read
                 if (approval.retired) KitNote(stringResource(R.string.approval_retired), tone = KitTone.Caution)
             },
@@ -58,7 +55,7 @@ internal fun BotApprovalCard(
 /** What stands under the request: who may decide it where this device may not, or what came of the last decision. */
 @Composable
 private fun approvalLine(approval: BotApproval): String? = when (approval.outcome) {
-    "" -> if (approval.canApprove || approval.canDeny) null else answerElsewhereWords(approval.devices, approval.moreDevices)
+    "" -> if (approval.offersApprove || approval.canDeny) null else answerElsewhereWords(approval.devices, approval.moreDevices)
     "changed", "unknown" -> stringResource(R.string.settings_approvals_changed)
     "presence" -> stringResource(R.string.settings_approvals_presence)
     "not_here" -> answerElsewhereWords(approval.devices, approval.moreDevices)

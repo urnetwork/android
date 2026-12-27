@@ -102,6 +102,17 @@ internal class PasskeyRequest private constructor(
         private fun JsonObject.text(key: String): String =
             getValue(key).jsonPrimitive.also { require(it.isString && it.content.isNotEmpty()) }.content
 
+        /** The site of a request that isn't checked yet, null where it names none. It decides only that Burner isn't offered. */
+        fun siteOf(create: Boolean, json: String, settings: AutofillSettings): String? = try {
+            require(json.length <= settings.maxPasskeyRequestChars)
+            val request = Json.parseToJsonElement(json).jsonObject
+            if (create) request.getValue("rp").jsonObject.text("id") else request.text("rpId")
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (_: NoSuchElementException) {
+            null
+        }
+
         /**
          * The privileged caller's origin was retrieved with Credential Manager's pinned
          * allowlist. Also require every current signer to be a release signer. A native

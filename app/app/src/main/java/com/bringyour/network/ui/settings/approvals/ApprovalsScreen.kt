@@ -30,8 +30,7 @@ import com.bringyour.network.ui.account.team.teamRole
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.bot.balance.PlanRequestList
-import com.bringyour.network.ui.bot.review.ApprovalFilesParts
-import com.bringyour.network.ui.bot.review.approvalFilesOf
+import com.bringyour.network.ui.bot.review.ApprovalFilesRows
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitBody
@@ -326,7 +325,6 @@ private fun ApprovalDetailPage(
     val asked = rememberKitAskedPage(remember(detail) { detail.asked }, after = if (ids.isEmpty()) 0 else 2)
     val scrolls by remember(asked.scroll) { derivedStateOf { asked.scroll.canScrollForward || asked.scroll.canScrollBackward } }
     val warnings = approvalWarnings(detail)
-    val files = approvalFilesOf(detail.approvalId, detail.actionId, detail.version)
     KitScreen(
         title = approvalTitle(detail.kindId, detail.actionId),
         onBack = actions::closeDetail,
@@ -350,7 +348,7 @@ private fun ApprovalDetailPage(
                         KitTone.Caution,
                     )
                 }
-                if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read && files.allShown, actions, openDevice) { revoking = true }
+                if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions, openDevice) { revoking = true }
             }
         },
     ) {
@@ -395,7 +393,7 @@ private fun ApprovalDetailPage(
             // the core's own text, in English, unless the rest of the page says all that it does
             if (detail.text.isNotEmpty() && !detail.page.worded) group("text") { ApprovalText(detail.text) }
             // a message to support is approved only once each of its files was seen whole
-            if (files.files != null || files.failed) block("files") { ApprovalFilesParts(files) }
+            detail.files?.let { block("files") { ApprovalFilesRows(detail.approvalId, it) } }
             events(detail, enabled = ui.decidingId.isEmpty(), actions)
             if (detail.devices.isNotEmpty()) {
                 title(devices, key = "devices-title")

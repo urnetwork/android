@@ -4,6 +4,9 @@ import android.app.Application
 import android.graphics.Bitmap
 import android.provider.Settings
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -19,8 +22,6 @@ import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.io.ByteArrayOutputStream
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -35,10 +36,11 @@ class ApprovalFilesTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val note = ApprovalFile(0, "note.txt", 12, "aa", inText = true)
-    private val trace = ApprovalFile(1, "trace.txt", 90_000, "bb", inText = false)
-    private val picture = ApprovalFile(2, "screen.png", 4_000, "cc", inText = false)
+    private val note = ApprovalFile(0, "note.txt", 12, inText = true)
+    private val trace = ApprovalFile(1, "trace.txt", 90_000, inText = false)
+    private val picture = ApprovalFile(2, "screen.png", 4_000, inText = false)
     private val read = mutableListOf<Long>()
+    private val said = mutableListOf<Long>()
 
     @Before
     fun useReducedMotion() {
@@ -46,101 +48,111 @@ class ApprovalFilesTest {
         Settings.Global.putFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
     }
 
-    private fun show(vararg files: ApprovalFile, withheld: Boolean = false, content: (ApprovalFile) -> ApprovalFileContent?): ApprovalFiles {
-        val named = ApprovalFiles("p1", files.toList(), withheld, ApprovalFilesShown()) { file, answer ->
-            read += file.index
-            answer(content(file))
+    private fun show(vararg files: ApprovalFile, withheld: Boolean = false, content: (Long) -> ApprovalFileContent?) {
+        val reads = object : ApprovalFileReads {
+            override suspend fun read(approvalId: String, index: Long): ApprovalFileContent? {
+                read += index
+                return content(index)
+            }
+
+            override fun sayShown(approvalId: String, index: Long) {
+                assertEquals("p1", approvalId)
+                said += index
+            }
         }
-        compose.setContent { Column { ApprovalFilesRows(named) } }
-        return named
+        compose.setContent { Column { ApprovalFilesRows("p1", ApprovalFiles(files.toList(), withheld), reads = { reads }) } }
+    }
+
+    private fun png(): ByteArray = ByteArrayOutputStream().also {
+        Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
+    }.toByteArray()
+
+    private fun assertFailed() {
+        compose.waitUntil { compose.onAllNodes(hasText("This file can’t be shown, so you can’t approve the message here.")).fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.runOnIdle { assertEquals(listOf<Long>(), said) }
+        compose.onNodeWithText("Close").performClick()
+        compose.onAllNodes(hasText("Open again")).assertCountEquals(0)
     }
 
     @Test
-    fun aFileIsReadAsItOpensAndCountsOnceItsTextShows() {
-        val files = show(note, trace) { ApprovalFileContent("first line\nlast line", null) }
+    fun aFileIsReadAsItOpensAndSaidToBeShownOnceItsTextIs() {
+        show(note, trace) { ApprovalFileContent("first line\nlast line", null) }
         // the card's text holds the note whole, so only the other file opens
         compose.onAllNodes(hasText("Open")).assertCountEquals(1)
         compose.onNodeWithText("Open each file before you approve.").assertIsDisplayed()
         assertEquals(listOf<Long>(), read)
         compose.onNodeWithText("Open").performClick()
         compose.onNodeWithText("first line\nlast line").assertIsDisplayed()
+        compose.waitUntil { said.isNotEmpty() }
         assertEquals(listOf(1L), read)
-        compose.runOnIdle { assertTrue(files.allShown) }
+        assertEquals(listOf(1L), said)
         compose.onNodeWithText("Close").performClick()
+        // the button knows it before the sdk says so
         compose.onNodeWithText("Open again").assertIsDisplayed()
-        compose.onAllNodes(hasText("Open each file before you approve.")).assertCountEquals(0)
     }
 
     @Test
-    fun aPictureCountsOnlyWhereItDraws() {
-        val bytes = ByteArrayOutputStream().also {
-            Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
-        }.toByteArray()
-        val files = show(picture) { ApprovalFileContent("", bytes) }
+    fun aPictureIsSaidToBeShownOnlyWhereItDraws() {
+        val bytes = png()
+        show(picture) { ApprovalFileContent("", bytes) }
         compose.onNodeWithText("Open").performClick()
-        compose.waitUntil { files.allShown }
+        compose.waitUntil { said.isNotEmpty() }
         compose.onNodeWithContentDescription("screen.png").assertIsDisplayed()
+        assertEquals(listOf(2L), said)
     }
 
+    /** An agent can write a file that begins like a picture and is none (decision 1623). */
     @Test
-    fun aFileThatDoesNotReadLeavesTheMessageUnapproved() {
-        val files = show(trace) { null }
+    fun aFileThatOnlyBeginsLikeAPictureIsNeverSaidToBeShown() {
+        val bytes = png().copyOf(24)
+        show(picture) { ApprovalFileContent("", bytes) }
         compose.onNodeWithText("Open").performClick()
-        compose.onNodeWithText("This file can’t be shown, so you can’t approve the message here.").assertIsDisplayed()
-        compose.runOnIdle { assertFalse(files.allShown) }
-    }
-
-    /** What the card's buttons are, with the files as the page knows them. */
-    private fun card(files: ApprovalFilesAsked, decided: MutableList<Boolean>) = compose.setContent {
-        URNetworkTheme {
-            BotApprovalCard(
-                BotApproval("request:p1", version = 1, text = "To support: it fails", actionId = "support_send", approvalId = "p1", canApprove = true, canDeny = true),
-                onDecide = { decided += it },
-                files = files,
-            )
-        }
+        assertFailed()
     }
 
     @Test
-    fun aMessageWithFilesIsApprovedOnItsCardOnlyOnceEachWasSeenWhole() {
-        val decided = mutableListOf<Boolean>()
-        val shown = ApprovalFilesShown()
-        val files = ApprovalFiles("p1", listOf(note, picture), withheld = false, shown) { _, answer -> answer(null) }
-        card(ApprovalFilesAsked(files, read = true), decided)
-        compose.onNodeWithText("Approve").assertIsNotEnabled().performClick()
-        // another request that names the same file was not seen by it
-        compose.runOnIdle { shown.add("p2", picture.sha256) }
-        compose.onNodeWithText("Approve").assertIsNotEnabled().performClick()
-        assertEquals(listOf<Boolean>(), decided)
-        compose.runOnIdle { files.showed(picture) }
-        compose.onNodeWithText("Approve").assertIsEnabled().performClick()
-        compose.runOnIdle { assertEquals(listOf(true), decided) }
+    fun aFileThatDoesNotReadIsNeverSaidToBeShown() {
+        show(trace) { null }
+        compose.onNodeWithText("Open").performClick()
+        assertFailed()
     }
 
     @Test
-    fun aMessageWhoseFilesAreNotAllOpenedIsStillDenied() {
-        val decided = mutableListOf<Boolean>()
-        val held = ApprovalFiles("p1", listOf(note), withheld = true, ApprovalFilesShown()) { _, _ -> }
-        card(ApprovalFilesAsked(held, read = true), decided)
-        compose.onNodeWithText("Approve").assertIsNotEnabled()
-        compose.onNodeWithText("Deny").assertIsEnabled().performClick()
-        compose.runOnIdle { assertEquals(listOf(false), decided) }
-    }
-
-    @Test
-    fun aMessageWhoseFilesWereNotReadYetIsNotApproved() {
-        assertFalse(ApprovalFilesAsked(files = null, read = false).allShown)
-        val named = ApprovalFiles("p1", listOf(note), withheld = false, ApprovalFilesShown()) { _, _ -> }
-        assertFalse(ApprovalFilesAsked(named, read = false).allShown)
-        assertTrue(ApprovalFilesAsked(named, read = true).allShown)
-        assertTrue(ApprovalFilesAsked.None.allShown)
+    fun aFileThatCameEmptyIsNeverSaidToBeShown() {
+        show(picture) { ApprovalFileContent("", null) }
+        compose.onNodeWithText("Open").performClick()
+        assertFailed()
     }
 
     @Test
     fun filesHeldOnAnotherDeviceAreNamedAndDoNotOpen() {
-        val files = show(note.copy(inText = false), withheld = true) { null }
+        show(note.copy(inText = false, shown = false), withheld = true) { null }
         compose.onNodeWithText("note.txt", substring = true).assertIsDisplayed()
         compose.onAllNodes(hasText("Open")).assertCountEquals(0)
-        assertFalse(files.allShown)
+        compose.onAllNodes(hasText("Open each file before you approve.")).assertCountEquals(0)
+    }
+
+    /** Approve stands there from the start, and the sdk alone says when it counts; Deny never waits. */
+    @Test
+    fun theCardApprovesOnlyOnceTheSdkSaysThatEachFileWasSeen() {
+        val decided = mutableListOf<Boolean>()
+        var approval by mutableStateOf(
+            BotApproval(
+                "request:p1", version = 1, text = "To support: it fails", actionId = "support_send", approvalId = "p1",
+                files = ApprovalFiles(listOf(note, picture)), canApprove = false, offersApprove = true, canDeny = true,
+            ),
+        )
+        compose.setContent { URNetworkTheme { BotApprovalCard(approval, onDecide = { decided += it }) } }
+        compose.onNodeWithText("Open each file before you approve.").assertExists()
+        compose.onNodeWithText("Approve").assertIsNotEnabled().performClick()
+        compose.onNodeWithText("Deny").assertIsEnabled().performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(false), decided)
+            approval = approval.copy(version = 2, files = ApprovalFiles(listOf(note, picture.copy(shown = true))), canApprove = true)
+        }
+        compose.onAllNodes(hasText("Open each file before you approve.")).assertCountEquals(0)
+        compose.onNodeWithText("Approve").assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(listOf(false, true), decided) }
     }
 }

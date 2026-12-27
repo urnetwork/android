@@ -24,6 +24,7 @@ import com.bringyour.network.autofill.EXTRA_BURNER_FILL_GENERATION
 import com.bringyour.network.autofill.awaitAutofillAvailability
 import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
+import com.bringyour.sdk.Sdk
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
@@ -62,7 +63,7 @@ class BurnerCredentialService : CredentialProviderService() {
             )
             val response = BeginGetCredentialResponse.Builder()
             val option = request.beginGetCredentialOptions.filterIsInstance<BeginGetPublicKeyCredentialOption>().singleOrNull()
-            if (allowed && signIn != null && gate.open.value && option != null && !cancellationSignal.isCanceled) {
+            if (allowed && signIn != null && gate.open.value && option != null && !approves(false, option.requestJson) && !cancellationSignal.isCanceled) {
                 response.addCredentialEntry(
                     PublicKeyCredentialEntry.Builder(
                         this@BurnerCredentialService,
@@ -92,7 +93,9 @@ class BurnerCredentialService : CredentialProviderService() {
                 gate.open, { signIn.current }, { cancellationSignal.isCanceled }, AutofillSettings.default(),
             )
             val response = BeginCreateCredentialResponse.Builder()
-            if (allowed && signIn != null && gate.open.value && request is BeginCreatePublicKeyCredentialRequest && !cancellationSignal.isCanceled) {
+            if (allowed && signIn != null && gate.open.value && request is BeginCreatePublicKeyCredentialRequest &&
+                !approves(true, request.requestJson) && !cancellationSignal.isCanceled
+            ) {
                 response.addCreateEntry(
                     CreateEntry.Builder(
                         getString(R.string.tab_burner),
@@ -117,6 +120,10 @@ class BurnerCredentialService : CredentialProviderService() {
         // No credential or sign-in state is cached by this service.
         callback.onResult(null)
     }
+
+    // An approval key of ur.io's stays with the phone's own unlock, so Burner isn't among the places for it.
+    private fun approves(create: Boolean, json: String): Boolean =
+        PasskeyRequest.siteOf(create, json, AutofillSettings.default())?.let(Sdk::sidecarPasskeyApproves) ?: false
 
     // Android adds the provider request. Fix the component and action here,
     // and never share an intent between two callers or use one twice.

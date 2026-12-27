@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.bot.agents
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.bot.review.ApprovalFiles
+import com.bringyour.network.ui.bot.review.approvalFiles
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
@@ -366,9 +368,13 @@ internal data class BotApproval(
     val actionId: String = "",
     val approvalId: String = "",
     val page: ApprovalPage = ApprovalPage(),
+    // a message to support's files
+    val files: ApprovalFiles? = null,
     // its run read content from outside
     val tainted: Boolean = false,
+    // whether it can be approved as it stands, and whether this device takes a yes at all, as while a file wasn't seen yet
     val canApprove: Boolean = false,
+    val offersApprove: Boolean = canApprove,
     val canDeny: Boolean = false,
     // nobody waits for it any more, as after its run ended
     val retired: Boolean = false,
@@ -424,8 +430,10 @@ internal class SdkBotApprovalsController(
             approvalId = detail.approvalId,
             // a calendar write's events stand on its own page, so here its text says them
             page = approvalPage(detail).let { if (detail.events.len() == 0L) it else it.copy(worded = false) },
+            files = approvalFiles(detail.files),
             tainted = approval.tainted,
             canApprove = detail.canApprove,
+            offersApprove = detail.offersApprove,
             canDeny = detail.canDeny,
             retired = detail.retired,
             deciding = approval.decidingId.isNotEmpty(),
