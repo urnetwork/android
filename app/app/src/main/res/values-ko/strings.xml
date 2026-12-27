@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">머신이 다시 시작됩니다. 비용은 월 약 %1$s이며 %2$s에서 청구합니다.</string>
     <string name="cloud_sees_enclave">기밀 VM입니다. 메모리가 암호화되며, 내 기기가 칩의 증거를 확인한 뒤에야 참여를 허용합니다. 디스크에는 봉인된 데이터만 있습니다.</string>
     <string name="cloud_sees_vm">표준 VM입니다. 임대한 서버와 마찬가지로 %1$s가 메모리를 읽을 수 있으며, 그 메모리에 메일과 검색용 키가 있습니다. 디스크에는 봉인된 데이터만 있습니다.</string>
-    <string name="cloud_setup_empty">아직 이 기기에서 설정할 수 있는 클라우드가 없습니다.</string>
     <string name="cloud_setup_entry">내 클라우드에서</string>
     <string name="cloud_setup_entry_line">Google Cloud 또는 AWS 계정의 인덱서나 엔클레이브로, 요금은 해당 계정에 청구됩니다.</string>
     <string name="cloud_setup_not_here">지금은 이 기기에서 내 클라우드를 설정할 수 없습니다.</string>

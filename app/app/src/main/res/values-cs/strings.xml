@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">Stroj se restartuje. Bude stát asi %1$s měsíčně, účtuje %2$s.</string>
     <string name="cloud_sees_enclave">Důvěrný virtuální stroj. Jeho paměť je šifrovaná a vaše zařízení ověří důkaz jeho čipu, než ho pustí dovnitř. Na disku jsou jen zapečetěná data.</string>
     <string name="cloud_sees_vm">Standardní virtuální stroj. Jako u každého pronajatého serveru může %1$s číst jeho paměť, kde jsou klíče k vaší poště a hledání. Na disku jsou jen zapečetěná data.</string>
-    <string name="cloud_setup_empty">Z tohoto zařízení zatím nelze nastavit žádný cloud.</string>
     <string name="cloud_setup_entry">Ve vlastním cloudu</string>
     <string name="cloud_setup_entry_line">Indexer nebo enkláva ve vašem účtu Google Cloud nebo AWS, účtované tam.</string>
     <string name="cloud_setup_not_here">Nastavení vlastního cloudu teď na tomto zařízení není k dispozici.</string>

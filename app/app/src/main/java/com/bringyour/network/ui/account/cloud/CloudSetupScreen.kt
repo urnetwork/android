@@ -13,10 +13,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.programs.scheduleDate
 import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -51,6 +53,8 @@ internal interface CloudSetupActions {
     fun chooseCloud(cloudId: String) = Unit
     fun signIn() = Unit
     fun cancelSignIn() = Unit
+    fun setConsoleLink(link: String) = Unit
+    fun openConsoleAgain() = Unit
     fun searchProjects(text: String) = Unit
     fun chooseProject(projectId: String) = Unit
     fun chooseKind(kindId: String) = Unit
@@ -99,6 +103,8 @@ internal fun CloudSetupScreen(
             override fun chooseCloud(cloudId: String) = ask { chooseCloud(cloudId) }
             override fun signIn() = ask { signIn() }
             override fun cancelSignIn() = ask { cancelSignIn() }
+            override fun setConsoleLink(link: String) = ask { setConsoleLink(link) }
+            override fun openConsoleAgain() = ask { openConsoleAgain() }
             override fun searchProjects(text: String) = ask { searchProjects(text) }
             override fun chooseProject(projectId: String) = ask { chooseProject(projectId) }
             override fun chooseKind(kindId: String) = ask { chooseKind(kindId) }
@@ -137,12 +143,13 @@ internal fun CloudSetupFrame(
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
         read, host,
-        empty = stringResource(R.string.cloud_setup_empty),
+        empty = stringResource(R.string.cloud_setup_test_version),
         failed = stringResource(R.string.cloud_setup_unavailable),
         notAllowed = stringResource(R.string.cloud_setup_not_here),
     )
     val step = ui?.stepId ?: Sdk.SidecarCloudSetupCloud
-    val notice = ui?.notice?.let { setupNotice(it, ui.choice.cloudId) }
+    val notice = ui?.notice?.let { setupNotice(it, ui.choice.cloudId, ui.leftCloudId) }
+    val left = ui?.left?.let { cloudLeftWords(it) }
     val notes = ui?.let { setupNotes(it) }.orEmpty()
     KitScreen(
         title = stringResource(stepTitle(step)),
@@ -158,9 +165,12 @@ internal fun CloudSetupFrame(
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
             }
+            left?.invoke(this)
             // a machine that is made is shown whatever became of the list of clouds
             if (step == Sdk.SidecarCloudSetupMaking || step == Sdk.SidecarCloudSetupDone) {
-                ui?.let { making(it, links) }
+                ui?.let { making(it, actions, links) }
+            } else if (step == Sdk.SidecarCloudSetupCloud && ui?.missingId == Sdk.SidecarCloudMissingTestVersion) {
+                block("missing") { KitMessage(stringResource(R.string.cloud_setup_test_version), inCard = true) }
             } else {
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                     when (step) {
@@ -187,10 +197,10 @@ private fun stepTitle(stepId: String): Int = when (stepId) {
 }
 
 @Composable
-private fun setupNotice(notice: CloudNotice, cloudId: String): String = when (notice.id) {
+private fun setupNotice(notice: CloudNotice, cloudId: String, leftCloudId: String): String = when (notice.id) {
     Sdk.SidecarCloudSetupNoticeDeleted -> stringResource(R.string.cloud_notice_deleted)
     Sdk.SidecarCloudSetupNoticeCheck -> stringResource(R.string.storage_act_check)
-    else -> cloudError(notice.errorId, notice.text, cloudId)
+    else -> cloudError(notice.errorId, notice.text, cloudId, leftCloudId)
 }
 
 private val cloudEnclaves = setOf(Sdk.SidecarCloudKindAgentsEnclave, Sdk.SidecarCloudKindIndexerEnclave)
@@ -221,7 +231,7 @@ private fun setupFoot(
     onBack: () -> Unit,
 ): (@Composable ColumnScope.() -> Unit)? = when (ui?.stepId) {
     Sdk.SidecarCloudSetupAccount -> when {
-        ui.actId == Sdk.SidecarCloudSetupActSignIn -> signInFoot(actions)
+        ui.actId == Sdk.SidecarCloudSetupActSignIn -> cloudSignInFoot(actions::cancelSignIn)
         ui.accountName.isNotEmpty() && ui.projects == null -> ({
             KitButton(KitAction(stringResource(R.string.continue_txt), onClick = actions::next), KitWeight.Primary, fill = true)
         })
@@ -240,7 +250,7 @@ private fun setupFoot(
     Sdk.SidecarCloudSetupPlace -> ({ PlaceFoot(ui, actions) })
     Sdk.SidecarCloudSetupMaking -> when {
         // of a failed making, which goes on by itself once the person signed in
-        ui.actId == Sdk.SidecarCloudSetupActSignIn -> signInFoot(actions)
+        ui.actId == Sdk.SidecarCloudSetupActSignIn -> cloudSignInFoot(actions::cancelSignIn)
         ui.machine?.stateId != Sdk.SidecarCloudMachineFailed -> null
         else -> ({
             val busy = ui.actId == Sdk.SidecarCloudSetupActDelete
@@ -272,8 +282,8 @@ private fun setupFoot(
 }
 
 /** While the cloud's page is open. */
-private fun signInFoot(actions: CloudSetupActions): @Composable ColumnScope.() -> Unit = {
-    KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::cancelSignIn), KitWeight.Secondary, fill = true)
+internal fun cloudSignInFoot(onCancel: () -> Unit): @Composable ColumnScope.() -> Unit = {
+    KitButton(KitAction(stringResource(R.string.cancel), onClick = onCancel), KitWeight.Secondary, fill = true)
 }
 
 private fun KitColumnScope.clouds(ui: CloudSetupUi?, actions: CloudSetupActions) {
@@ -404,6 +414,7 @@ private fun Place(ui: CloudSetupUi?, actions: CloudSetupActions) {
             onClick = { open = DISK },
         )
     }
+    ui.price?.let { PriceParts(it, cloudName(choice.cloudId)) }
     when (open) {
         REGION -> CloudPick(
             title = stringResource(R.string.cloud_region),
@@ -432,6 +443,23 @@ private fun Place(ui: CloudSetupUi?, actions: CloudSetupActions) {
             onDismiss = { open = "" },
         )
     }
+}
+
+/** What the month's price consists of, and the day of the cloud's list that it is from. */
+@Composable
+private fun PriceParts(price: CloudPrice, cloud: String) {
+    val locale = LocalConfiguration.current.locales[0]
+    KitGroup(Modifier.padding(top = KitSpace.m)) {
+        KitFacts(
+            listOf(
+                R.string.cloud_part_vm to price.machineMicros,
+                R.string.cloud_disk to price.diskMicros,
+                R.string.cloud_price_boot_disk to price.bootDiskMicros,
+                R.string.cloud_price_address to price.addressMicros,
+            ).filter { (_, micros) -> 0 < micros }.map { (name, micros) -> KitFact(stringResource(name), stringResource(R.string.cloud_cost_month, cloudMoney(micros))) },
+        )
+    }
+    scheduleDate(price.pricesDate, locale)?.let { KitNote(stringResource(R.string.cloud_price_date, cloud, it), Modifier.padding(top = KitSpace.s)) }
 }
 
 /** The compare asks each region for its time, which the cloud sees: it says so and waits for the tap. */
@@ -476,7 +504,7 @@ private fun PlaceFoot(ui: CloudSetupUi, actions: CloudSetupActions) {
 }
 
 /** CL3, CL6, CL7 and CL9: the making, what it waits for, and what was made. */
-private fun KitColumnScope.making(ui: CloudSetupUi, links: CloudLinks) {
+private fun KitColumnScope.making(ui: CloudSetupUi, actions: CloudSetupActions, links: CloudLinks) {
     val machine = ui.machine
     if (machine == null) {
         block("waits") { KitMessage(stringResource(R.string.cloud_state_creating)) }
@@ -484,7 +512,7 @@ private fun KitColumnScope.making(ui: CloudSetupUi, links: CloudLinks) {
     }
     if (ui.waitsForConsole) {
         block("console") {
-            KitAttention(title = stringResource(R.string.cloud_waits_console), body = stringResource(R.string.cloud_waits_console_line), actions = emptyList())
+            CloudConsoleWait(ui.canPasteLink, ui.linkErrorId, actions::setConsoleLink, actions::openConsoleAgain)
         }
     }
     if (ui.waitsForApproval) {

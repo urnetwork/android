@@ -382,6 +382,9 @@ class SdkSidecarHost @Inject constructor(
 
     internal fun endTeamSignIn(device: DeviceLocal) = teamSignIns.end(device)
 
+    /** Hands a `ur://cloud…` link that opened this app to the sign-in to the person's own cloud that waits for it; false where none does. */
+    internal fun takeCloudLink(link: String): Boolean = sidecar.value?.cloudConsoleLink(link) == true
+
     /** The Sidecar a search window has, or null while none does: SidecarSearchHost's alone, never a screen's. */
     internal val searchSidecar = searchSession.sessionHandles { it.sidecar }
 

@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">Máy sẽ khởi động lại. Chi phí khoảng %1$s mỗi tháng, do %2$s tính phí.</string>
     <string name="cloud_sees_enclave">Một máy ảo bảo mật. Bộ nhớ của máy được mã hóa và các thiết bị của bạn kiểm tra bằng chứng của chip trước khi cho máy vào. Ổ đĩa chỉ chứa dữ liệu đã niêm phong.</string>
     <string name="cloud_sees_vm">Một máy ảo tiêu chuẩn. Giống mọi máy chủ bạn thuê, %1$s có thể đọc bộ nhớ của máy, nơi chứa khóa cho thư và tìm kiếm của bạn. Ổ đĩa chỉ chứa dữ liệu đã niêm phong.</string>
-    <string name="cloud_setup_empty">Chưa thể thiết lập đám mây nào từ thiết bị này.</string>
     <string name="cloud_setup_entry">Trong đám mây của riêng bạn</string>
     <string name="cloud_setup_entry_line">Một trình lập chỉ mục hoặc vùng bảo mật trong tài khoản Google Cloud hoặc AWS của bạn, tính phí ở đó.</string>
     <string name="cloud_setup_not_here">Hiện không thể thiết lập đám mây của riêng bạn trên thiết bị này.</string>

@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">मशीन फिर से शुरू होगी। इसकी लागत लगभग %1$s प्रति माह होगी, बिल %2$s करता है।</string>
     <string name="cloud_sees_enclave">एक गोपनीय VM। इसकी मेमोरी एन्क्रिप्टेड है और आपके डिवाइस इसे अंदर आने देने से पहले इसकी चिप का प्रमाण जाँचते हैं। इसकी डिस्क पर केवल सीलबंद डेटा है।</string>
     <string name="cloud_sees_vm">एक सामान्य VM। किराए के किसी भी सर्वर की तरह, %1$s इसकी मेमोरी पढ़ सकता है, जहाँ आपके मेल और खोज की कुंजियाँ रहती हैं। इसकी डिस्क पर केवल सीलबंद डेटा है।</string>
-    <string name="cloud_setup_empty">इस डिवाइस से अभी कोई क्लाउड सेट अप नहीं किया जा सकता।</string>
     <string name="cloud_setup_entry">अपने क्लाउड में</string>
     <string name="cloud_setup_entry_line">आपके Google Cloud या AWS खाते में एक इंडेक्सर या एन्क्लेव, जिसका बिल वहीं आता है।</string>
     <string name="cloud_setup_not_here">अपना क्लाउड सेट अप करना अभी इस डिवाइस पर उपलब्ध नहीं है।</string>

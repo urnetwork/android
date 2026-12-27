@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">Die Maschine startet neu. Danach kostet sie etwa %1$s pro Monat, abgerechnet von %2$s.</string>
     <string name="cloud_sees_enclave">Eine vertrauliche VM. Ihr Arbeitsspeicher ist verschlüsselt, und deine Geräte prüfen den Nachweis ihres Chips, bevor sie sie hereinlassen. Auf ihrem Datenträger liegen nur versiegelte Daten.</string>
     <string name="cloud_sees_vm">Eine Standard-VM. Wie bei jedem gemieteten Server kann %1$s ihren Arbeitsspeicher lesen, in dem die Schlüssel für deine E-Mails und deine Suche liegen. Auf ihrem Datenträger liegen nur versiegelte Daten.</string>
-    <string name="cloud_setup_empty">Auf diesem Gerät lässt sich noch keine Cloud einrichten.</string>
     <string name="cloud_setup_entry">In deiner eigenen Cloud</string>
     <string name="cloud_setup_entry_line">Ein Indexer oder eine Enklave in deinem Google-Cloud- oder AWS-Konto, dort abgerechnet.</string>
     <string name="cloud_setup_not_here">Die Einrichtung deiner eigenen Cloud ist auf diesem Gerät gerade nicht verfügbar.</string>

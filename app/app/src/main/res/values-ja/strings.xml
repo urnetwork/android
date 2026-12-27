@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">マシンが再起動します。料金は月額 約%1$sになり、%2$sから請求されます。</string>
     <string name="cloud_sees_enclave">機密 VM です。メモリは暗号化され、参加を許可する前にあなたのデバイスがチップの証拠を検証します。ディスクには封印されたデータだけが保存されます。</string>
     <string name="cloud_sees_vm">標準の VM です。レンタルサーバーと同じく、%1$sはメモリを読み取れます。メモリにはメールと検索のキーがあります。ディスクには封印されたデータだけが保存されます。</string>
-    <string name="cloud_setup_empty">このデバイスからはまだクラウドを設定できません。</string>
     <string name="cloud_setup_entry">自分のクラウドで</string>
     <string name="cloud_setup_entry_line">Google Cloud または AWS アカウント内のインデクサーやエンクレーブ。請求はそちらで行われます。</string>
     <string name="cloud_setup_not_here">現在、このデバイスでは自分のクラウドを設定できません。</string>

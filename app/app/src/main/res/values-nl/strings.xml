@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">De machine start opnieuw op. Ze kost dan ongeveer %1$s per maand, gefactureerd door %2$s.</string>
     <string name="cloud_sees_enclave">Een vertrouwelijke VM. Het geheugen is versleuteld en je apparaten controleren het bewijs van de chip voordat ze de machine toelaten. De schijf bevat alleen verzegelde gegevens.</string>
     <string name="cloud_sees_vm">Een standaard-VM. Zoals bij elke gehuurde server kan %1$s het geheugen lezen, waar de sleutels voor je mail en zoekopdrachten staan. De schijf bevat alleen verzegelde gegevens.</string>
-    <string name="cloud_setup_empty">Op dit apparaat kan nog geen cloud worden ingesteld.</string>
     <string name="cloud_setup_entry">In je eigen cloud</string>
     <string name="cloud_setup_entry_line">Een indexer of enclave in je Google Cloud- of AWS-account, daar gefactureerd.</string>
     <string name="cloud_setup_not_here">Je eigen cloud instellen is nu niet beschikbaar op dit apparaat.</string>

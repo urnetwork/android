@@ -91,15 +91,17 @@ internal fun cloudState(stateId: String): KitEnd.Status = when (stateId) {
     Sdk.SidecarCloudMachineStopping -> KitEnd.Status(KitDot.Working, stringResource(R.string.cloud_state_stopping))
     Sdk.SidecarCloudMachineFailed -> KitEnd.Status(KitDot.Failed, stringResource(R.string.bot_work_step_failed))
     Sdk.SidecarCloudMachineDeleted -> KitEnd.Status(KitDot.Idle, stringResource(R.string.cloud_state_deleted))
+    Sdk.SidecarCloudMachineEmptied -> KitEnd.Status(KitDot.Idle, stringResource(R.string.cloud_state_emptied))
     else -> KitEnd.Status(KitDot.Idle, stringResource(R.string.bot_run_stopped))
 }
 
-/** Why an act or a machine failed: the app's words for the ids it knows, else the cloud's own. */
+/** Why an act or a machine failed: the app's words for the ids it knows, else the cloud's own. [leftCloudId] is where a delete left something. */
 @Composable
-internal fun cloudError(errorId: String, text: String, cloudId: String): String {
+internal fun cloudError(errorId: String, text: String, cloudId: String, leftCloudId: String = cloudId): String {
     val known = cloudErrorWord(errorId)
     return when {
         errorId == Sdk.SidecarCloudErrorAccessRemoved -> stringResource(R.string.cloud_error_access_removed, cloudName(cloudId))
+        errorId == Sdk.SidecarCloudErrorLeft -> stringResource(R.string.cloud_error_left, cloudName(leftCloudId))
         known != 0 -> stringResource(known)
         else -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
     }
@@ -109,6 +111,11 @@ internal fun cloudError(errorId: String, text: String, cloudId: String): String 
 @StringRes
 internal fun cloudErrorWord(errorId: String): Int = when (errorId) {
     Sdk.SidecarCloudErrorNotOffered -> R.string.cloud_error_not_offered
+    Sdk.SidecarCloudErrorNotReleased -> R.string.cloud_setup_test_version
+    Sdk.SidecarCloudErrorDeviceLimit -> R.string.cloud_error_device_limit
+    Sdk.SidecarCloudErrorUnchecked -> R.string.cloud_unchecked_title
+    Sdk.SidecarPresenceKeyOutcomeNotConfirmed -> R.string.cloud_error_not_confirmed
+    Sdk.SidecarCloudErrorConsoleLink -> R.string.cloud_error_console_link
     Sdk.SidecarCloudErrorSignIn -> R.string.cloud_error_sign_in
     Sdk.SidecarCloudErrorSignInEnded -> R.string.cloud_error_sign_in_ended
     Sdk.SidecarCloudErrorOtherAccount -> R.string.cloud_error_other_account

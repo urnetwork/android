@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">Makine yeniden başlar. Maliyeti ayda yaklaşık %1$s olur, faturayı %2$s keser.</string>
     <string name="cloud_sees_enclave">Gizli bir VM. Belleği şifrelidir ve cihazlarınız içeri almadan önce çipinin kanıtını denetler. Diskinde yalnızca mühürlü veriler bulunur.</string>
     <string name="cloud_sees_vm">Standart bir VM. Kiraladığınız her sunucuda olduğu gibi %1$s, posta ve arama anahtarlarınızın bulunduğu belleğini okuyabilir. Diskinde yalnızca mühürlü veriler bulunur.</string>
-    <string name="cloud_setup_empty">Bu cihazdan henüz hiçbir bulut kurulamıyor.</string>
     <string name="cloud_setup_entry">Kendi bulutunuzda</string>
     <string name="cloud_setup_entry_line">Google Cloud veya AWS hesabınızda bir dizinleyici ya da enklav; faturası orada kesilir.</string>
     <string name="cloud_setup_not_here">Kendi bulutunuzu kurmak şu anda bu cihazda kullanılamıyor.</string>

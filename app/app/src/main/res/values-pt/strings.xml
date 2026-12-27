@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">A máquina reinicia. Vai custar cerca de %1$s por mês, cobrados por %2$s.</string>
     <string name="cloud_sees_enclave">Uma VM confidencial. A memória está encriptada e os seus dispositivos verificam a prova do chip antes de a deixar entrar. O disco guarda apenas dados selados.</string>
     <string name="cloud_sees_vm">Uma VM padrão. Como em qualquer servidor alugado, %1$s pode ler a memória, onde estão as chaves do seu correio e da sua pesquisa. O disco guarda apenas dados selados.</string>
-    <string name="cloud_setup_empty">Ainda não é possível configurar nenhuma nuvem a partir deste dispositivo.</string>
     <string name="cloud_setup_entry">Na sua própria nuvem</string>
     <string name="cloud_setup_entry_line">Um indexador ou um enclave na sua conta Google Cloud ou AWS, faturado lá.</string>
     <string name="cloud_setup_not_here">Configurar a sua própria nuvem não está disponível neste dispositivo de momento.</string>

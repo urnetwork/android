@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">机器将重新启动。费用约为每月 %1$s，由 %2$s 收取。</string>
     <string name="cloud_sees_enclave">机密虚拟机。其内存已加密，你的设备会先检查其芯片证据，然后才允许它加入。磁盘上只有密封的数据。</string>
     <string name="cloud_sees_vm">标准虚拟机。与你租用的任何服务器一样，%1$s 可以读取其内存，你的邮件和搜索密钥就在其中。磁盘上只有密封的数据。</string>
-    <string name="cloud_setup_empty">目前还无法从此设备设置任何云平台。</string>
     <string name="cloud_setup_entry">在你自己的云中</string>
     <string name="cloud_setup_entry_line">在你的 Google Cloud 或 AWS 账号中运行的索引器或飞地，费用由其直接收取。</string>
     <string name="cloud_setup_not_here">目前无法在此设备上设置你自己的云。</string>

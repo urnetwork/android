@@ -9,6 +9,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarCloudMachine
 import com.bringyour.sdk.SidecarCloudMachinesSnapshot
 import com.bringyour.sdk.SidecarCloudMachinesViewController
+import com.bringyour.sdk.SidecarCloudPartList
 import com.bringyour.sdk.SidecarCloudPrice
 import com.bringyour.sdk.SidecarCloudSetupSnapshot
 import com.bringyour.sdk.SidecarCloudSetupViewController
@@ -62,6 +63,13 @@ internal data class CloudSetupUi(
     val notice: CloudNotice? = null,
     // the page of who can read the work comes first
     val needsTiers: Boolean = false,
+    // why no cloud is offered, an Sdk.SidecarCloudMissing*
+    val missingId: String = "",
+    // the link of AWS's console can be handed in by the person, and [linkErrorId] says what was wrong with it
+    val canPasteLink: Boolean = false,
+    val linkErrorId: String = "",
+    val left: CloudLeft? = null,
+    val leftCloudId: String = "",
 ) {
     val cloud: CloudOffer? get() = clouds.find { it.id == choice.cloudId }
 }
@@ -94,6 +102,23 @@ internal data class CloudPrice(
     val machineMicros: Long = 0,
     val diskMicros: Long = 0,
     val confidentialId: String = "",
+    val bootDiskMicros: Long = 0,
+    val addressMicros: Long = 0,
+    // the day of the cloud's list, "2026-12-24"
+    val pricesDate: String = "",
+)
+
+/** One part of a machine in the cloud. [kindId] is an Sdk.SidecarCloudPart*, and [stateId] says whether it is still there. */
+@Immutable
+internal data class CloudPart(val kindId: String, val name: String, val stateId: String, val costs: Boolean = false, val consoleUrl: String = "")
+
+/** What a delete left in the cloud [cloudId]. */
+@Immutable
+internal data class CloudLeft(
+    val cloudId: String,
+    val parts: List<CloudPart> = emptyList(),
+    // the network still counts the machine as its indexer
+    val indexerStands: Boolean = false,
 )
 
 @Immutable
@@ -119,6 +144,14 @@ internal data class CloudMachine(
     val tierId: String = "",
     // that tier is switched off, so the enclave gets no new work
     val tierOff: Boolean = false,
+    val parts: List<CloudPart> = emptyList(),
+    // the network has no indexer once it is deleted
+    val endsIndexer: Boolean = false,
+    // only a removed device wrote it down, and nobody has looked at it since: all that is said of it is that device's word
+    val isUnchecked: Boolean = false,
+    val byDeviceName: String = "",
+    val byDeviceRemoved: Boolean = false,
+    val consoleUrl: String = "",
 )
 
 /** One step of the making. [stateId] is an Sdk.SidecarCloudMake{Done, Current, Waiting, Failed}. */
@@ -152,6 +185,13 @@ internal data class CloudMachinesUi(
     val notice: CloudNotice? = null,
     // the cloud lets this device in no more, so the person may have deleted the machine in the cloud's own console
     val canDeleteRemoved: Boolean = false,
+    // the rest of an emptied machine can be deleted, after Google's sign-in where [finishSignsIn]
+    val canFinishDelete: Boolean = false,
+    val finishSignsIn: Boolean = false,
+    val canPasteLink: Boolean = false,
+    val linkErrorId: String = "",
+    val left: CloudLeft? = null,
+    val leftCloudId: String = "",
 )
 
 /** The enclaves whose making was cut off, for a page elsewhere: from the network's own record, asking no cloud. */
@@ -213,6 +253,11 @@ internal fun cloudSetupController(controller: SidecarCloudSetupViewController) =
             signsInFirst = snapshot.signsInFirst,
             needsTiers = snapshot.needsTiers,
             notice = cloudNotice(snapshot.noticeId, snapshot.noticeErrorId, snapshot.noticeText),
+            missingId = snapshot.missingId,
+            canPasteLink = snapshot.canPasteLink,
+            linkErrorId = snapshot.linkErrorId,
+            left = cloudLeft(snapshot.leftCloudId, snapshot.left, indexerStands = false),
+            leftCloudId = snapshot.leftCloudId,
         )
     }
 
@@ -242,11 +287,25 @@ internal fun cloudMachinesController(controller: SidecarCloudMachinesViewControl
             needsTiers = snapshot.needsTiers,
             notice = cloudNotice(snapshot.noticeId, snapshot.noticeErrorId, snapshot.noticeText),
             canDeleteRemoved = snapshot.canDeleteRemoved,
+            canFinishDelete = snapshot.canFinishDelete,
+            finishSignsIn = snapshot.finishSignsIn,
+            canPasteLink = snapshot.canPasteLink,
+            linkErrorId = snapshot.linkErrorId,
+            left = cloudLeft(snapshot.leftCloudId, snapshot.left, snapshot.leftIndexer),
+            leftCloudId = snapshot.leftCloudId,
         )
     }
 
-private fun cloudPrice(price: SidecarCloudPrice) =
-    CloudPrice(price.version, price.monthlyMicros, price.machineMicros, price.diskMicros, price.confidentialId)
+private fun cloudPrice(price: SidecarCloudPrice) = CloudPrice(
+    price.version, price.monthlyMicros, price.machineMicros, price.diskMicros, price.confidentialId,
+    price.bootDiskMicros, price.addressMicros, price.pricesDate,
+)
+
+private fun cloudParts(parts: SidecarCloudPartList): List<CloudPart> =
+    sdkValues(parts.len(), parts::get) { CloudPart(it.kindId, it.name, it.stateId, it.costs, it.consoleUrl) }
+
+private fun cloudLeft(cloudId: String, parts: SidecarCloudPartList, indexerStands: Boolean): CloudLeft? =
+    if (parts.len() == 0L && !indexerStands) null else CloudLeft(cloudId, cloudParts(parts), indexerStands)
 
 private fun cloudNotice(id: String, errorId: String, text: String) = if (id.isEmpty()) null else CloudNotice(id, errorId, text)
 
@@ -268,4 +327,10 @@ private fun cloudMachine(machine: SidecarCloudMachine) = CloudMachine(
     isUnfinished = machine.isUnfinished,
     tierId = machine.tierId,
     tierOff = machine.tierOff,
+    parts = cloudParts(machine.parts),
+    endsIndexer = machine.endsIndexer,
+    isUnchecked = machine.isUnchecked,
+    byDeviceName = machine.byDeviceName,
+    byDeviceRemoved = machine.byDeviceRemoved,
+    consoleUrl = machine.consoleUrl,
 )

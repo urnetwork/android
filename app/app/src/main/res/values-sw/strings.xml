@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">Mashine itawashwa upya. Itagharimu takriban %1$s kwa mwezi, hutozwa na %2$s.</string>
     <string name="cloud_sees_enclave">VM ya siri. Kumbukumbu yake imesimbwa, na vifaa vyako hukagua ushahidi wa chipu yake kabla ya kuiruhusu iingie. Diski yake ina data iliyofungwa tu.</string>
     <string name="cloud_sees_vm">VM ya kawaida. Kama seva yoyote unayokodi, %1$s inaweza kusoma kumbukumbu yake, ambako funguo za barua na utafutaji wako zipo. Diski yake ina data iliyofungwa tu.</string>
-    <string name="cloud_setup_empty">Bado hakuna wingu linaloweza kusanidiwa kutoka kifaa hiki.</string>
     <string name="cloud_setup_entry">Katika wingu lako mwenyewe</string>
     <string name="cloud_setup_entry_line">Kiindeksi au enclave katika akaunti yako ya Google Cloud au AWS, ikitozwa huko.</string>
     <string name="cloud_setup_not_here">Kusanidi wingu lako mwenyewe hakupatikani kwenye kifaa hiki kwa sasa.</string>

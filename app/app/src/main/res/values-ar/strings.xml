@@ -2407,7 +2407,6 @@
     <string name="cloud_resize_means">يُعاد تشغيل الجهاز. ستصبح تكلفته حوالي %1$s شهريًا، تُدفع إلى %2$s.</string>
     <string name="cloud_sees_enclave">جهاز افتراضي سري. ذاكرته مشفّرة، وتتحقق أجهزتك من دليل شريحته قبل السماح له بالدخول. لا يحتوي قرصه إلا على بيانات مختومة.</string>
     <string name="cloud_sees_vm">جهاز افتراضي عادي. كأي خادم تستأجره، يستطيع %1$s قراءة ذاكرته، حيث توجد مفاتيح بريدك وبحثك. لا يحتوي قرصه إلا على بيانات مختومة.</string>
-    <string name="cloud_setup_empty">لا يمكن إعداد أي سحابة من هذا الجهاز بعد.</string>
     <string name="cloud_setup_entry">في سحابتك الخاصة</string>
     <string name="cloud_setup_entry_line">مُفهرِس أو بيئة معزولة في حسابك على Google Cloud أو AWS، تُدفع الفاتورة هناك.</string>
     <string name="cloud_setup_not_here">إعداد سحابتك الخاصة غير متاح على هذا الجهاز الآن.</string>

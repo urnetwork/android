@@ -2566,7 +2566,6 @@
     <string name="cloud_resize_means">The machine restarts. It will cost about %1$s a month, billed by %2$s.</string>
     <string name="cloud_sees_enclave">A confidential VM. Its memory is encrypted, and your devices check its chip’s evidence before they let it in. Its disk holds only sealed data.</string>
     <string name="cloud_sees_vm">A standard VM. Like any server you rent, %1$s can read its memory, where its keys for your mail and search live. Its disk holds only sealed data.</string>
-    <string name="cloud_setup_empty">No cloud can be set up from this device yet.</string>
     <string name="cloud_setup_entry">In your own cloud</string>
     <string name="cloud_setup_entry_line">An indexer or an enclave in your Google Cloud or AWS account, billed there.</string>
     <string name="cloud_setup_not_here">Setting up your own cloud isn’t available on this device right now.</string>
