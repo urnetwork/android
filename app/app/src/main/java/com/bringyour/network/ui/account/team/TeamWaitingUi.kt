@@ -26,6 +26,8 @@ internal data class TeamWaitingUi(
     val opening: PageRead? = null,
     // an Sdk.SidecarTeamApproved*, "" for no approval yet
     val approvedId: String = "",
+    // the last request was refused, until the next one opens
+    val refused: Boolean = false,
 )
 
 @Immutable
@@ -41,7 +43,15 @@ internal data class TeamWaitingDevice(
     // "" where the person may approve it
     val reasonId: String,
     val browser: Boolean = false,
-) : KitRowValue
+    // the first device of somebody whom this device invited: a yes lets them into the Team too, as [givesRoleId],
+    // unless they are in it
+    val invited: Boolean = false,
+    val invitedEmail: String = "",
+    val givesRoleId: String = "",
+    val inTeam: Boolean = false,
+) : KitRowValue {
+    val letsPersonIn: Boolean get() = invited && !inTeam
+}
 
 /** The open request of one device. */
 @Immutable
@@ -54,16 +64,21 @@ internal data class TeamWaitingRequest(
     val canApprove: Boolean,
     // an Sdk.SidecarTeamDeviceReads*, "" for a colleague's
     val readsId: String,
-    // the person saw another number on the device: the page only warns
+    // the person saw another number on the device: the page warns, and doesn't offer to approve it any more
     val mismatch: Boolean,
-    // no app can refuse a device yet
     val canRefuse: Boolean,
+    // what is sent, or what failed, is the refusal where [refusing], else the approval
     val sending: Boolean,
     val error: TeamRefusal?,
     // what the code served to a browser can do, an approval's note and its English; "" for any other device.
     // Nothing can be approved until the page says that it shows it
     val browserNoteId: String = "",
     val browserNoteText: String = "",
+    val refusing: Boolean = false,
+    // whether to refuse it is asked
+    val asksRefusal: Boolean = false,
+    // why it can't be refused here, an Sdk.SidecarTeamWaiting* or SidecarTeamNot*, "" where it can
+    val refuseReasonId: String = "",
 )
 
 internal fun teamWaitingController(controller: SidecarTeamWaitingViewController) =
@@ -80,22 +95,29 @@ internal fun teamWaitingController(controller: SidecarTeamWaitingViewController)
                 read = snapshot.read.toPage(),
                 devices = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
                 request = snapshot.request?.let {
+                    val asksRefusal = it.stateId == Sdk.SidecarTeamStepRefuse
                     TeamWaitingRequest(
                         id = it.id,
                         device = teamWaitingDevice(it.row),
                         safetyNumber = sdkValues(it.safetyNumber.len(), it.safetyNumber::get) { group -> group },
                         canApprove = it.canApprove,
                         readsId = it.readsId,
-                        mismatch = it.stateId == Sdk.SidecarTeamStepMismatch,
-                        canRefuse = snapshot.refuseReasonId.isEmpty(),
+                        // the question and a refusal that failed stand in the state's place, over the same warning
+                        mismatch = it.stateId == Sdk.SidecarTeamStepMismatch ||
+                            (asksRefusal || it.refusing) && previous?.request?.let { last -> last.id == it.id && last.mismatch } == true,
+                        canRefuse = it.canRefuse,
                         sending = it.stateId == Sdk.SidecarTeamStepSending,
                         error = teamRefusal(it.errorId, it.errorMessage),
                         browserNoteId = it.browserNoteId,
                         browserNoteText = it.browserNoteText,
+                        refusing = it.refusing,
+                        asksRefusal = asksRefusal,
+                        refuseReasonId = snapshot.refuseReasonId,
                     )
                 },
                 opening = snapshot.opening?.toPage(),
                 approvedId = snapshot.approvedId,
+                refused = snapshot.refused,
             )
         }
     }
@@ -110,4 +132,8 @@ private fun teamWaitingDevice(row: SidecarTeamWaitingRow) = TeamWaitingDevice(
     signaturesNeeded = row.signaturesNeeded,
     reasonId = row.reasonId,
     browser = row.browser,
+    invited = row.invited,
+    invitedEmail = row.invitedEmail,
+    givesRoleId = row.givesRoleId,
+    inTeam = row.inTeam,
 )

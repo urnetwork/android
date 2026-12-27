@@ -66,6 +66,7 @@ internal interface TeamAddActions {
     fun refresh() = Unit
     // a way's form, or the page of its own
     fun open(wayId: String) = Unit
+    fun openInvites() = Unit
     fun email(id: Long, email: String) = Unit
     fun emailLeft(id: Long) = Unit
     fun role(id: Long, roleId: String) = Unit
@@ -99,6 +100,8 @@ internal fun TeamAddPage(viewModel: TeamViewModel, place: TeamPlace, onBack: () 
                     else -> page.controller?.openForm(wayId)
                 }
             }
+
+            override fun openInvites() = viewModel.open(TeamPlace.Invites)
 
             override fun email(id: Long, email: String) {
                 page.controller?.setEmail(id, email)
@@ -180,6 +183,10 @@ internal fun TeamAddFrame(ui: TeamAddUi?, host: SidecarHostState, actions: TeamA
                         enabled = way.reasonId.isEmpty(),
                         onClick = { actions.open(way.id) },
                     )
+                }
+                // for whoever invites people, also where they can't just now
+                if (ui?.ways.orEmpty().any { it.id == Sdk.SidecarTeamWayInvite }) {
+                    group("invites") { KitRow(title = stringResource(R.string.team_invites_open), end = KitEnd.Go(), onClick = actions::openInvites) }
                 }
             }
         }

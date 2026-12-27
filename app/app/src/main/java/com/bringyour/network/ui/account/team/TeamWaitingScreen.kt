@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +32,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
@@ -71,6 +73,11 @@ internal interface TeamWaitingActions {
     fun close(id: Long) = Unit
     fun approve(id: Long) = Unit
     fun noMatch(id: Long) = Unit
+
+    /** Asks first whether to refuse the device. */
+    fun openRefusal(id: Long) = Unit
+    fun cancelRefusal(id: Long) = Unit
+    fun refuse(id: Long) = Unit
 
     /** The page shows what a browser can do ([TeamWaitingRequest.browserNoteId]), which its yes waits for. */
     fun browserNoteShown(id: Long) = Unit
@@ -129,6 +136,18 @@ private fun teamWaitingActions(page: SidecarPage<*, SidecarTeamWaitingViewContro
         page.controller?.sayMismatch(id)
     }
 
+    override fun openRefusal(id: Long) {
+        page.controller?.openRefusal(id)
+    }
+
+    override fun cancelRefusal(id: Long) {
+        page.controller?.cancelRefusal(id)
+    }
+
+    override fun refuse(id: Long) {
+        page.controller?.refuse(id)
+    }
+
     override fun browserNoteShown(id: Long) {
         page.controller?.sayBrowserNoteShown(id)
     }
@@ -163,6 +182,14 @@ internal fun DeviceApprovalFrame(ui: TeamWaitingUi?, host: SidecarHostState, act
     val request = ui?.request
     if (request != null) {
         TeamWaitingRequestFrame(request, actions, onBack)
+        return
+    }
+    if (ui?.refused == true) {
+        KitScreen(
+            title = stringResource(R.string.waiting_for_approval),
+            onBack = onBack,
+            foot = { KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Primary, fill = true) },
+        ) { KitColumn { group("refused") { TeamRefusedRow() } } }
         return
     }
     // before the device is asked for there is nothing to say of it yet
@@ -210,6 +237,7 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
                         )
                     }
                 }
+                if (ui?.refused == true) group("refused") { TeamRefusedRow() }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {}
             },
         ) { device ->
@@ -223,6 +251,10 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
         }
     }
 }
+
+/** What came of a refusal: nothing was given, and the device may ask again. */
+@Composable
+private fun TeamRefusedRow() = KitRow(title = stringResource(R.string.team_wait_refused), titleLines = KIT_WHOLE, leading = { KitDotMark(KitDot.Idle) })
 
 private val noDevices = KitWindow<TeamWaitingDevice>(emptyList(), KitNewest.First)
 
@@ -241,12 +273,12 @@ private fun teamApprovedWords(id: String): TeamApproved? = when (id) {
 /** Whose device it is: a person's own is called that where no address is known, never that the address is missing. */
 @Composable
 private fun TeamWaitingDevice.name(): String =
-    if (mine && memberEmail.isEmpty()) stringResource(R.string.team_wait_own_device) else teamPersonName(memberEmail)
+    if (mine && memberEmail.isEmpty()) stringResource(R.string.team_wait_own_device) else teamPersonName(memberEmail.ifEmpty { invitedEmail })
 
 @Composable
 private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
     if (mine && memberEmail.isNotEmpty()) stringResource(R.string.team_people_you) else null,
-    if (mine) null else teamPersonId(memberEmail, memberId),
+    if (mine) null else teamPersonId(memberEmail.ifEmpty { invitedEmail }, memberId),
     if (browser) stringResource(R.string.waiting_device_browser) else null,
     if (1 < signaturesNeeded) stringResource(R.string.other_device_signatures) + " " + signatures + "/" + signaturesNeeded else null,
     reason,
@@ -256,14 +288,33 @@ private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
  * One device's request (TM3): whose it is, its safety number, the question
  * whether the device shows the same, and what it can read once it is
  * approved. "It matches. Approve" is both the answer and the approval, and
- * "It doesn't match" only warns: nothing can refuse a device yet, and one line
- * says so. One that isn't the person's to approve says who can, and one that
- * no longer waits says so.
+ * "It doesn't match" only warns. A device the person doesn't know is refused,
+ * after a question, and is told apart from both: it may ask again. One that
+ * isn't the person's to approve or to refuse says who can, and one that no
+ * longer waits says so.
  */
 @Composable
 internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamWaitingActions, onBack: () -> Unit) {
     val device = request.device
     val offered = device.reasonId.isEmpty() && !request.mismatch
+    val refusable = request.refuseReasonId.isEmpty()
+    val error = request.error?.let { if (request.refusing) teamRefusingError(it) else teamRefusalText(it) }
+    val refuse: @Composable () -> Unit = {
+        KitButton(
+            KitAction(stringResource(R.string.team_wait_refuse), danger = true, enabled = request.canRefuse, onClick = { actions.openRefusal(request.id) }),
+            KitWeight.Secondary,
+            fill = true,
+        )
+    }
+    if (request.asksRefusal || request.sending && request.refusing) {
+        KitConfirm(
+            title = stringResource(R.string.team_wait_refuse_title),
+            body = stringResource(R.string.team_wait_refuse_effect),
+            confirm = KitAction(stringResource(R.string.team_wait_refuse), danger = true, onClick = { actions.refuse(request.id) }),
+            onDismiss = { actions.cancelRefusal(request.id) },
+            busy = request.sending,
+        )
+    }
     // the whole number is compared, and what the device could read is known, before it is let in
     val asked = if (!offered) null else rememberKitAsked(
         remember(device, request.safetyNumber, request.readsId, request.browserNoteId) {
@@ -276,7 +327,19 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
         foot = when {
             offered -> {
                 {
-                    TeamFootNote(request.error?.let { teamRefusalText(it) })
+                    TeamFootNote(error)
+                    // a yes to this device is a yes to its person too
+                    if (device.letsPersonIn) {
+                        KitNote(
+                            stringResource(
+                                R.string.team_waiting_invited_note,
+                                teamPersonName(device.invitedEmail.ifEmpty { device.memberEmail }),
+                                stringResource(teamRole(device.givesRoleId)),
+                            ),
+                            Modifier.padding(bottom = KitSpace.s),
+                            KitTone.Caution,
+                        )
+                    }
                     KitButtonPair(
                         secondary = {
                             KitButton(
@@ -290,14 +353,28 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                                 KitAction(stringResource(R.string.team_wait_matches), enabled = request.canApprove && asked?.read == true, onClick = { actions.approve(request.id) }),
                                 KitWeight.Primary,
                                 fill = true,
-                                busy = request.sending,
+                                busy = request.sending && !request.refusing,
                             )
                         },
                     )
+                    if (refusable) Box(Modifier.padding(top = KitSpace.s)) { refuse() }
                 }
             }
             request.mismatch -> {
-                { KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Primary, fill = true) }
+                {
+                    TeamFootNote(error)
+                    val done: @Composable () -> Unit = {
+                        KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Primary, fill = true)
+                    }
+                    if (refusable) KitButtonPair(secondary = refuse, primary = done) else done()
+                }
+            }
+            // somebody else approves it, but it is this person's to refuse
+            refusable -> {
+                {
+                    TeamFootNote(error)
+                    refuse()
+                }
             }
             else -> null
         },
@@ -330,7 +407,7 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                 teamDeviceReads(request.readsId)?.let { TeamWaitingNote(it) }
                 if (request.browserNoteId.isNotEmpty()) TeamBrowserNote(request, actions)
             }
-            if ((offered || request.mismatch) && !request.canRefuse) TeamWaitingNote(stringResource(R.string.team_wait_leave))
+            if (request.refuseReasonId == Sdk.SidecarTeamWaitingOther) TeamWaitingNote(stringResource(R.string.team_wait_refuse_other))
         }
         val whole = Modifier.fillMaxWidth().semantics { isSensitiveData = true }
         if (asked == null) {
@@ -359,6 +436,16 @@ private fun teamDeviceReads(id: String): String? = when (id) {
     Sdk.SidecarTeamDeviceReadsAll -> stringResource(R.string.team_wait_reads_all)
     Sdk.SidecarTeamDeviceReadsMailAndPasswords -> stringResource(R.string.team_wait_reads_mail)
     else -> null
+}
+
+/** Why a refusal didn't come about. */
+@Composable
+private fun teamRefusingError(error: TeamRefusal): String = when (error.id) {
+    // it was let in before
+    Sdk.SidecarTeamErrorWaitingSettled -> stringResource(R.string.team_wait_admitted)
+    Sdk.SidecarTeamErrorWaitingGone -> stringResource(R.string.team_wait_gone)
+    Sdk.SidecarTeamErrorWaitingForbidden -> stringResource(R.string.team_wait_refuse_other)
+    else -> teamRefusalText(error)
 }
 
 @Composable

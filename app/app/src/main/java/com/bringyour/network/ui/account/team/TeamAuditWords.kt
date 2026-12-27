@@ -12,6 +12,8 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditNetworkNameReturned -> R.string.team_audit_network_name_returned
     Sdk.SidecarTeamAuditNetworkAliasChanged -> R.string.team_audit_network_alias_changed
     Sdk.SidecarTeamAuditPersonInvited -> R.string.team_audit_person_invited
+    Sdk.SidecarTeamAuditInviteRevoked -> R.string.team_audit_invite_revoked
+    Sdk.SidecarTeamAuditDeviceRefused -> R.string.team_audit_device_refused
     Sdk.SidecarTeamAuditPersonAdded -> R.string.team_audit_person_added
     Sdk.SidecarTeamAuditPersonApproved -> R.string.team_audit_person_approved
     Sdk.SidecarTeamAuditPersonRemoved -> R.string.team_audit_person_removed

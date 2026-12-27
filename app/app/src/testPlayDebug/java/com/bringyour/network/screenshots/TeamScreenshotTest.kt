@@ -13,6 +13,10 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.TeamInvite
+import com.bringyour.network.ui.account.team.TeamInvitesActions
+import com.bringyour.network.ui.account.team.TeamInvitesFrame
+import com.bringyour.network.ui.account.team.TeamInvitesUi
 import com.bringyour.network.ui.account.team.TeamPersonFrame
 import com.bringyour.network.ui.account.team.TeamPersonUi
 import com.bringyour.network.ui.account.team.TeamRemovalContent
@@ -420,11 +424,35 @@ class TeamScreenshotTest : ScreenshotTest() {
     )
 
     private fun request(groups: List<String>) = TeamWaitingRequest(
-        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, canApprove = true, readsId = "", mismatch = false, canRefuse = false,
+        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, canApprove = true, readsId = "", mismatch = false, canRefuse = true,
         sending = false, error = null,
     )
 
     private val number = (1..12).map { it.toString().padStart(5, '0') }
+
+    // an invited person's first device: the yes lets them into the Team too
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactInvitedDevice() = capture("team-waiting-invited-compact") {
+        val invited = waiting(KIM, "sam@example.test").copy(invited = true, invitedEmail = "sam@example.test", givesRoleId = Sdk.SidecarTeamRoleMember)
+        TeamWaitingRequestFrame(request(number).copy(device = invited), object : TeamWaitingActions {}, onBack = {})
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactOpenInvites() = capture("team-invites-compact") {
+        TeamInvitesFrame(
+            TeamInvitesUi(
+                content,
+                listOf(
+                    TeamInvite("i1", "kim@example.test", Sdk.SidecarTeamRoleMember, mine = true, expireMillis = 1_800_000_000_000),
+                    TeamInvite("i2", "lee@example.test", Sdk.SidecarTeamRoleAdmin, inviterEmail = "sam@example.test", expireMillis = 1_800_000_000_000),
+                ),
+                more = true,
+            ),
+            host, object : TeamInvitesActions {}, onBack = {},
+        )
+    }
 
     // the person's own new device, as Other devices opens it
     private fun own(readsId: String) = request(number).copy(device = waiting(KIM, "", mine = true), readsId = readsId)

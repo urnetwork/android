@@ -107,6 +107,7 @@ internal fun TeamScreen(
                     TeamPlace.Agents, TeamPlace.Agent -> TeamAgentsPage(viewModel, place, onOpenAgent, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
+                    TeamPlace.Invites -> TeamInvitesPage(viewModel, back)
                     TeamPlace.Roles, TeamPlace.Role -> TeamRolesPage(viewModel, back)
                     TeamPlace.OwnRole, TeamPlace.Rights -> TeamRoleEditPage(viewModel, place, back)
                     TeamPlace.Group -> TeamGroupPage(viewModel, back)

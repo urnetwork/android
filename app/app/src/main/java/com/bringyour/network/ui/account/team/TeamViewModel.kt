@@ -31,7 +31,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Plan, Networks, People, Person, Projects, Agents, Agent, Waiting, Add, Invites, AuthKeys, OauthClients, Roles, Role, OwnRole, Rights, Group, Rules, Rule, WaitingChange, Check, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -62,6 +62,8 @@ internal class TeamViewModel @Inject constructor(
     val rules by lazy { page({ sidecar, api -> sidecar.openTeamRulesViewController(api) }, ::teamRulesController) { it.read } }
 
     val domains by lazy { page({ sidecar, api -> sidecar.openTeamDomainsViewController(api) }, ::teamDomainsController) { it.read } }
+
+    val invites by lazy { page({ sidecar, api -> sidecar.openTeamInvitesViewController(api) }, ::teamInvitesController) { it.read } }
 
     // these can hold a made key, a client's secret, a sync token or a webhook's: nothing of them is kept over a background.
     // The ways in, the auth keys and the OAuth clients are one controller's

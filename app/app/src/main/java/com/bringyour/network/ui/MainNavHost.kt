@@ -2807,6 +2807,7 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
                             openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
+                            openDevice = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) { launchSingleTop = true } },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -2836,6 +2837,7 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
                             openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
+                            openDevice = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) { launchSingleTop = true } },
                             approvalId = entry.toRoute<Route.WaitingApproval>().approvalId,
                         )
                     } else {
