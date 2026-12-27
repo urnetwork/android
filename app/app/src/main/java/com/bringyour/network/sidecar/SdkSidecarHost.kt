@@ -245,8 +245,10 @@ class SdkSidecarHost @Inject constructor(
         host?.leftData(networkSpace) { left, _ -> answer(left?.takeIf { it.some }) } ?: answer(null)
     }
 
-    override fun eraseLeftData(networkSpace: NetworkSpace, answer: (SidecarAnswer) -> Unit) {
-        host?.eraseLeftData(networkSpace) { result, error -> answer(sidecarAnswerOf(result, error)) } ?: answer(SidecarAnswers.ofError(null))
+    override fun eraseLeftData(networkSpace: NetworkSpace, ids: List<String>, answer: (SidecarAnswer) -> Unit) {
+        val chosen = Sdk.newStringList()
+        ids.forEach(chosen::add)
+        host?.eraseLeftData(networkSpace, chosen) { result, error -> answer(sidecarAnswerOf(result, error)) } ?: answer(SidecarAnswers.ofError(null))
     }
 
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
