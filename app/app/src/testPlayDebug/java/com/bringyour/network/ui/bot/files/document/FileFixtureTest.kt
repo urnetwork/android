@@ -49,6 +49,15 @@ class FileFixtureTest {
         file.assertAsked("save")
     }
 
+    /** One that can only be read is handed over all the same, and nothing offers to bring it back. */
+    @Test
+    fun aFileThatCanOnlyBeReadHasNoWayBack() {
+        file.open()
+        file.show(facts.copy(elsewherePath = File(file.application.filesDir, "sketch.blend").path))
+        compose.onNodeWithText(file.words(R.string.file_doc_elsewhere_none)).assertExists()
+        file.button(R.string.file_doc_bring_back).assertDoesNotExist()
+    }
+
     /** Another app gets this one copy, to read and to write, and nothing beside its folder. */
     @Test
     fun onlyThePrivateCopyIsHandedOver() {

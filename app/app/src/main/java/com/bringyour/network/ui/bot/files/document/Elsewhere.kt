@@ -81,6 +81,8 @@ internal fun ElsewhereLine(document: DocumentUi, actions: DocumentActions, open:
             modifier = Modifier.fillMaxWidth(),
         )
         Sdk.FileElsewhereBack -> KitNote(stringResource(R.string.file_doc_elsewhere_back))
+        // one that can only be read is handed over too, and no way back is shown for it
+        else -> if (isNone) KitNote(stringResource(R.string.file_doc_elsewhere_none), tone = KitTone.Danger)
     }
 }
 
