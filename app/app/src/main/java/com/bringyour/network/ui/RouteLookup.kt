@@ -112,6 +112,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.TeamAsk, Route.TeamAsk.serializer()),
     named(Route.Bridge, Route.Bridge.serializer()),
     named(Route.ConnectedApps, Route.ConnectedApps.serializer()),
+    named(Route.Applications, Route.Applications.serializer()),
     named(Route.Plans, Route.Plans.serializer()),
     named(Route.Storage, Route.Storage.serializer()),
     named(Route.StoragePairing, Route.StoragePairing.serializer()),

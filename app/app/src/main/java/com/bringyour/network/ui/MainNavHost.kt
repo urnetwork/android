@@ -111,6 +111,7 @@ import com.bringyour.network.ui.account.cloud.CloudLinks
 import com.bringyour.network.ui.account.cloud.CloudMachineLinks
 import com.bringyour.network.ui.account.cloud.CloudMachinesScreen
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
+import com.bringyour.network.ui.account.connected.ApplicationsScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.lostkeys.LostKeysScreen
 import com.bringyour.network.ui.account.lostkeys.TakeBackScreen
@@ -3277,7 +3278,20 @@ fun MainNavContent(
                         ConnectedAppsScreen(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
+                            openApplications = { navController.navigate(Route.Applications) { launchSingleTop = true } },
                         )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.Applications>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        ApplicationsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

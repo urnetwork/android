@@ -70,6 +70,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 import com.bringyour.network.ui.account.bridge.DirectLinksUi
+import com.bringyour.network.ui.account.connected.ApplicationFrame
+import com.bringyour.network.ui.account.connected.ApplicationUi
+import com.bringyour.network.ui.account.connected.ApplicationsActions
+import com.bringyour.network.ui.account.connected.ApplicationsFrame
+import com.bringyour.network.ui.account.connected.ApplicationsUi
 
 /** The Bridge's pages and Connected apps under the Account tab, each drawn from made-up state. */
 class BridgeScreenshotTest : ScreenshotTest() {
@@ -325,6 +330,26 @@ class BridgeScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactConnectedSite() = capture("connected-apps-site-compact", Route.ConnectedApps) {
         ConnectedSiteFrame(site("shop.example.test", Sdk.SidecarConnectedAppsPaying, paying = true), busy = false, object : ConnectedAppsActions {})
+    }
+
+    private val allowed get() = ApplicationUi(
+        "a", "Notes helper", verified = false, address = "notes.example.test", addressTypeId = Sdk.SidecarApplicationAddressWeb,
+        scopeIds = listOf("openid", "offline_access", "mcp:read", "mcp:enclave"), allowedAtMillis = signedIn, renewedAtMillis = signedIn,
+        own = true, email = "",
+    )
+
+    // what the person let use their account, for a Team's Admin with who allowed each
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactApplications() = capture("applications-compact", Route.Applications) {
+        val rows = listOf(allowed, allowed.copy(key = "b", name = "Office", verified = true, own = false, email = "sam@example.test"))
+        ApplicationsFrame(ApplicationsUi(content, window(rows)), object : ApplicationsActions {}, onBack = {})
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactApplication() = capture("applications-one-compact", Route.Applications) {
+        ApplicationFrame(allowed, busy = false, object : ApplicationsActions {})
     }
 
     // BR5: a save whose second part waits for the person at the publishing device
