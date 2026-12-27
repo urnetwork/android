@@ -308,6 +308,8 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.shell.DeviceClockSlot
+import com.bringyour.network.ui.shell.LocalDeviceClockSaid
 import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
@@ -482,6 +484,8 @@ private fun MainNavHostContent(
     // open, else the four the app always had
     val shell by mainNavViewModel.shell.collectAsState()
     val sidecarShell = shell.open
+    // this device's wrong clock, as its Sidecar measures it
+    val deviceClock by mainNavViewModel.deviceClock.collectAsState()
 
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
@@ -1532,9 +1536,11 @@ private fun MainNavHostContent(
                             val warns = warnsOnTop(navController, shell.warningId)
                             // a Team and a plan that is paid have no bigger one here
                             val sellsBiggerPlan = !isPro && subscriptionBalanceViewModel.canBuyPro() == true && planViewModel.storePaywall == com.bringyour.sdk.Sdk.StorePaywallSell
-                            Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.deviceLimit != null || shell.bar != null || warns)) {
+                            Column(Modifier.shellLinesTop(shown = shell.updateRequired || deviceClock != null || shell.deviceLimit != null || shell.bar != null || warns)) {
                             // above every tab's content: that the network needs a newer version (decision 1264), and the migration bar (ST1)
                             ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }
+                            // a wrong clock, named as why nothing connects or syncs
+                            DeviceClockSlot(deviceClock)
                             CompositionLocalProvider(LocalSellsBiggerPlan provides sellsBiggerPlan) { ShellLimitLine(shell.deviceLimit) }
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
@@ -1544,7 +1550,7 @@ private fun MainNavHostContent(
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null)) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,

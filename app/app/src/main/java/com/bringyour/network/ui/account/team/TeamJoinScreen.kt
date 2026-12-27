@@ -72,11 +72,18 @@ internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
     LaunchedEffect(joined) { if (joined) viewModel.used() }
     val byJwt = ui?.opening?.byJwt.orEmpty()
     LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
-    TeamJoinFrame(ui, viewModel.invite, actions, onBack)
+    TeamJoinFrame(ui, viewModel.invite, actions, onBack, viewModel.phraseUnsaved)
 }
 
 @Composable
-internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: TeamJoinActions, onBack: () -> Unit) {
+internal fun TeamJoinFrame(
+    ui: TeamJoinUi?,
+    invite: TextFieldValue,
+    actions: TeamJoinActions,
+    onBack: () -> Unit,
+    // the account this phone would be signed out of has a recovery phrase that nobody saved
+    phraseUnsaved: Boolean = false,
+) {
     // the page needs the app's sign-in alone, so no state of a Sidecar is in its words
     val host = SidecarHostState.Online
     val read = ui?.read ?: pageReadOf(host)
@@ -92,7 +99,7 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
         onBack = onBack,
         // the name that the invitation shows, which is typed there where it says none
         overflow = listOfNotNull(reportNameAction(ui?.invitation?.teamName.orEmpty(), Sdk.SidecarNameReportPlaceInvite)),
-        foot = if (ui == null || ui.read.isLoading) null else ({ TeamJoinFoot(ui, actions) }),
+        foot = if (ui == null || ui.read.isLoading) null else ({ TeamJoinFoot(ui, actions, phraseUnsaved) }),
     ) {
         KitColumn {
             // it is read before the sign-in is, and without one
@@ -137,10 +144,17 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
 
 /** Join until it is done, then the way into the Team, each with what stands in its way. */
 @Composable
-private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions) {
+private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions, phraseUnsaved: Boolean) {
     if (ui.joined) {
         val opening = ui.opening
-        TeamFootNote(opening?.error?.let { teamRefusalText(it) } ?: stringResource(R.string.team_switch_effect, pageName(ui.networkName)))
+        TeamFootNote(
+            opening?.error?.let { teamRefusalText(it) }
+                ?: if (phraseUnsaved && opening == null) {
+                    stringResource(R.string.team_open_phrase)
+                } else {
+                    stringResource(R.string.team_switch_effect, pageName(ui.networkName))
+                },
+        )
         KitButton(
             KitAction(stringResource(R.string.team_join_open), onClick = actions::openTeam),
             KitWeight.Primary,

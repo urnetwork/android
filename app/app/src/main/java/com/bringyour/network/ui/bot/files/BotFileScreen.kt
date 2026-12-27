@@ -84,6 +84,9 @@ internal interface BotFileActions {
     // "" for the text as it is, or what to do with a conflict: mine, theirs, copy or resolve
     fun save(choice: String) = Unit
     fun export(share: Boolean) = Unit
+
+    /** Shares or exports a file that the editor can't take, straight from its card. */
+    fun handOver(path: String, share: Boolean) = Unit
     fun back(discard: Boolean) = Unit
 }
 
@@ -100,6 +103,10 @@ internal class BotFileModelActions(private val model: BotFileScreenModel, privat
     override fun export(share: Boolean) {
         toAnApp()
         model.act { export(share) }
+    }
+    override fun handOver(path: String, share: Boolean) {
+        toAnApp()
+        model.act { handOver(path, share) }
     }
     override fun back(discard: Boolean) = model.act { back(discard) }
 }

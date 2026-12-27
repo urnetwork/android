@@ -362,6 +362,9 @@ internal data class BotApproval(
     val atMillis: Long = 0,
     // the whole of it as the decision signs it, in English; its page says it in the person's language where it can
     val text: String,
+    // the act that is asked for, as the core names it, and the id of the request for it
+    val actionId: String = "",
+    val approvalId: String = "",
     val page: ApprovalPage = ApprovalPage(),
     // its run read content from outside
     val tainted: Boolean = false,
@@ -417,6 +420,8 @@ internal class SdkBotApprovalsController(
             runId = approval.runId,
             atMillis = detail.atMillis,
             text = detail.text,
+            actionId = detail.actionId,
+            approvalId = detail.approvalId,
             // a calendar write's events stand on its own page, so here its text says them
             page = approvalPage(detail).let { if (detail.events.len() == 0L) it else it.copy(worded = false) },
             tainted = approval.tainted,

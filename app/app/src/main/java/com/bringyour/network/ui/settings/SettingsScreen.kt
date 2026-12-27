@@ -493,6 +493,7 @@ fun SettingsScreen(
         deleteAccount = settingsViewModel.deleteAccount,
         isDeletingAccount = settingsViewModel.isDeletingAccount.collectAsState().value,
         deleteAccountWarning = settingsViewModel.deleteAccountWarning.collectAsState().value,
+        deleteAccountConnections = settingsViewModel.deleteAccountConnections.collectAsState().value,
         openSubscriptionCancelPage = settingsViewModel.openSubscriptionCancelPage,
         openTeam = openTeam,
         routeLocal = settingsViewModel.routeLocal.collectAsState().value,
@@ -831,7 +832,7 @@ private fun SettingsScreen(
     planAccountName: String = "",
     setShowDeleteAccountDialog: (Boolean) -> Unit = {},
     showDeleteAccountDialog: Boolean,
-    deleteAccount: (onSuccess: (signedOutDevice: com.bringyour.sdk.DeviceLocal, deletedNetworkId: String?) -> Unit, onFailure: (DeleteAccountOutcome.Failed) -> Unit) -> Unit,
+    deleteAccount: (onSuccess: (signedOutDevice: com.bringyour.sdk.DeviceLocal, deletedNetworkId: String?) -> Unit, onFailure: (DeleteAccountOutcome.Failed) -> Unit, anyway: Boolean) -> Unit,
     isDeletingAccount: Boolean,
     // the delete dialog's warning about store subscriptions, the sdk's
     // (DeleteAccountWarning), and each subscription's cancel page
@@ -839,6 +840,8 @@ private fun SettingsScreen(
     openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { _, onPage -> PortalPages.unavailable(onPage) },
     // leads to a Team that the dialog names, null where the app has no page of it
     openTeam: ((networkId: String) -> Unit)? = null,
+    // the sign-ins at other companies the deletion ends first
+    deleteAccountConnections: DeleteAccountConnections = DeleteAccountConnections.None,
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -2409,6 +2412,8 @@ private fun SettingsScreen(
                         openCancelPage = openSubscriptionCancelPage,
                     )
 
+                    DeleteAccountConnectionsList(deleteAccountConnections)
+
                     if (requiresTypedName) {
                         Spacer(modifier = Modifier.height(12.dp))
 
@@ -2464,6 +2469,66 @@ private fun SettingsScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                     }
 
+                    // waits while the sdk checks the subscriptions and this device its sign-ins
+                    val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking &&
+                        deleteAccountConnections != DeleteAccountConnections.Checking
+                    val askForDeletion: (Boolean) -> Unit = { anyway ->
+                        deleteAccount(
+                            { signedOutDevice, committedNetworkId ->
+                                setShowDeleteAccountDialog(false)
+
+                                if (keyReview != null && deletedPayoutKey(keyReview.networkId, committedNetworkId) != null) {
+                                    BittensorKeySignOut.forgetNetwork(context, keyReview)
+                                }
+
+                                // only the deleted account signs out: by the
+                                // server's answer it may be signed out already,
+                                // and the next account signed in
+                                if (application?.logout(signedOutDevice) == true) {
+                                    val intent = Intent(context, LoginActivity::class.java)
+                                    context.startActivity(intent)
+
+                                    (context as? Activity)?.finish()
+                                }
+
+                            },
+                            { failed ->
+                                // the account still exists: stay signed in, say why
+                                setShowDeleteAccountDialog(false)
+                                val reason = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
+                                val message = failed.ownerTransfer?.let {
+                                    reason + "\n" + context.getString(R.string.delete_account_last_owner, it.networkName, it.networkId)
+                                } ?: reason
+                                deleteAccountScope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        message = message,
+                                        withDismissAction = true,
+                                        duration = SnackbarDuration.Indefinite
+                                    )
+                                }
+                            },
+                            anyway,
+                        )
+                    }
+
+                    if (deleteAccountConnections is DeleteAccountConnections.NotEnded ||
+                        deleteAccountConnections == DeleteAccountConnections.CheckFailed
+                    ) {
+                        URButton(
+                            onClick = { askForDeletion(true) },
+                            style = ButtonStyle.OUTLINE,
+                            enabled = deleteEnabled,
+                            modifier = Modifier.fillMaxWidth()
+                        ) { buttonTextStyle ->
+                            Text(
+                                stringResource(id = R.string.delete_account_connections_anyway),
+                                style = buttonTextStyle
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth()
@@ -2483,47 +2548,9 @@ private fun SettingsScreen(
                         }
 
                         URButton(
-                            onClick = {
-
-                                deleteAccount(
-                                    { signedOutDevice, committedNetworkId ->
-                                        setShowDeleteAccountDialog(false)
-
-                                        if (keyReview != null && deletedPayoutKey(keyReview.networkId, committedNetworkId) != null) {
-                                            BittensorKeySignOut.forgetNetwork(context, keyReview)
-                                        }
-
-                                        // only the deleted account signs out: by the
-                                        // server's answer it may be signed out already,
-                                        // and the next account signed in
-                                        if (application?.logout(signedOutDevice) == true) {
-                                            val intent = Intent(context, LoginActivity::class.java)
-                                            context.startActivity(intent)
-
-                                            (context as? Activity)?.finish()
-                                        }
-
-                                    },
-                                    { failed ->
-                                        // the account still exists: stay signed in, say why
-                                        setShowDeleteAccountDialog(false)
-                                        val reason = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
-                                        val message = failed.ownerTransfer?.let {
-                                            reason + "\n" + context.getString(R.string.delete_account_last_owner, it.networkName, it.networkId)
-                                        } ?: reason
-                                        deleteAccountScope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                message = message,
-                                                withDismissAction = true,
-                                                duration = SnackbarDuration.Indefinite
-                                            )
-                                        }
-                                    }
-                                )
-                            },
+                            onClick = { askForDeletion(false) },
                             style = ButtonStyle.WARNING,
-                            // waits while the sdk checks the subscriptions
-                            enabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking,
+                            enabled = deleteEnabled,
                             isProcessing = isDeletingAccount,
                             modifier = Modifier.weight(1f)
                         ) { buttonTextStyle ->
@@ -2557,6 +2584,55 @@ private fun DeleteAccountTeams(warning: DeleteAccountWarning, openTeam: ((networ
     if (warning.teamsUnread) {
         Spacer(modifier = Modifier.height(12.dp))
         Text(stringResource(id = R.string.delete_account_teams_unread), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/**
+ * The sign-ins at other companies that deleting the account ends first: those
+ * it will end, or those a company did not, each with the page where the person
+ * removes URnetwork themselves where the company ends no single sign-in.
+ */
+@Composable
+private fun DeleteAccountConnectionsList(connections: DeleteAccountConnections) {
+    val uriHandler = LocalUriHandler.current
+    val signIns = when (connections) {
+        DeleteAccountConnections.None -> return
+        DeleteAccountConnections.Checking, DeleteAccountConnections.CheckFailed -> emptyList()
+        is DeleteAccountConnections.Listed -> connections.signIns
+        is DeleteAccountConnections.NotEnded -> connections.signIns
+    }
+    val line = when (connections) {
+        DeleteAccountConnections.Checking -> R.string.delete_account_connections_checking
+        DeleteAccountConnections.CheckFailed -> R.string.delete_account_connections_check_failed
+        is DeleteAccountConnections.NotEnded -> R.string.delete_account_connections_not_ended
+        else -> R.string.delete_account_connections
+    }
+    val failed = connections is DeleteAccountConnections.NotEnded || connections == DeleteAccountConnections.CheckFailed
+    Spacer(modifier = Modifier.height(12.dp))
+    Text(
+        stringResource(id = line),
+        style = if (connections is DeleteAccountConnections.Listed) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+        color = when {
+            failed -> TextDanger
+            connections == DeleteAccountConnections.Checking -> TextMuted
+            else -> Color.Unspecified
+        }
+    )
+    signIns.forEach { signIn ->
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            if (signIn.account.isEmpty()) signIn.name
+            else stringResource(id = R.string.delete_account_connections_row, signIn.name, signIn.account),
+            style = MaterialTheme.typography.bodyMedium
+        )
+        signIn.page?.let { page ->
+            TextButton(
+                onClick = { runCatching { uriHandler.openUri(page) } },
+                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+            ) {
+                Text(stringResource(id = R.string.delete_account_connections_page, signIn.name))
+            }
+        }
     }
 }
 
@@ -2675,7 +2751,7 @@ private fun SettingsScreenPreview() {
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
             setShowDeleteAccountDialog = {},
-            deleteAccount = { onSuccess, onFailure -> },
+            deleteAccount = { _, _, _ -> },
             isDeletingAccount = false,
             routeLocal = false,
             toggleRouteLocal = {},
@@ -2749,7 +2825,7 @@ private fun SettingsScreenSupporterPreview() {
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
             setShowDeleteAccountDialog = {},
-            deleteAccount = { onSuccess, onFailure -> },
+            deleteAccount = { _, _, _ -> },
             isDeletingAccount = false,
             routeLocal = false,
             toggleRouteLocal = {},
@@ -2791,7 +2867,7 @@ private fun SettingsScreenNotificationsDisabledPreview() {
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
             setShowDeleteAccountDialog = {},
-            deleteAccount = { onSuccess, onFailure -> },
+            deleteAccount = { _, _, _ -> },
             isDeletingAccount = false,
             routeLocal = false,
             toggleRouteLocal = {},
@@ -2833,7 +2909,7 @@ private fun SettingsScreenNotificationsAllowedPreview() {
             setProvideControlMode = {},
             showDeleteAccountDialog = false,
             setShowDeleteAccountDialog = {},
-            deleteAccount = { onSuccess, onFailure -> },
+            deleteAccount = { _, _, _ -> },
             isDeletingAccount = false,
             routeLocal = false,
             toggleRouteLocal = {},
@@ -2880,7 +2956,7 @@ internal fun SettingsScreenDeleteAccountDialogPreview(
             networkName = networkName,
             showDeleteAccountDialog = true,
             setShowDeleteAccountDialog = {},
-            deleteAccount = { onSuccess, onFailure -> },
+            deleteAccount = { _, _, _ -> },
             isDeletingAccount = false,
             deleteAccountWarning = warning,
             routeLocal = false,

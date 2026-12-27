@@ -7,6 +7,8 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
+import com.bringyour.network.ui.shell.DeviceClockNotice
+import com.bringyour.network.ui.shell.DeviceClockSource
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -21,6 +23,7 @@ class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
     private val gate: SidecarAppGate,
     sidecarHost: SdkSidecarHost,
+    deviceClockSource: DeviceClockSource,
 ): ViewModel() {
 
     // a touch anywhere in the app is a use of the sidecar's keychain
@@ -39,6 +42,9 @@ class MainNavViewModel @Inject constructor(
     // where a widget's, a notification's or an email's link lands, and the feedback survey
     val landing: (link: String) -> ShellLanding? = gate::land
     val surveyLanding: () -> ShellLanding? = gate::landSurvey
+
+    // this device's wrong clock, which the shell names above each tab's content
+    val deviceClock: StateFlow<DeviceClockNotice?> = deviceClockSource.notice
 
     private val _currentTopLevelRoute = MutableStateFlow(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
     val currentTopLevelRoute: StateFlow<TopLevelScaffoldRoutes> = _currentTopLevelRoute.asStateFlow()

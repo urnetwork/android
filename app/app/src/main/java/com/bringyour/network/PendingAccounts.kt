@@ -22,6 +22,8 @@ data class PendingAccount(
     // this device's client step (auth-client) has not finished
     val clientPending: Boolean,
     val createdAtMillis: Long,
+    // false for another network of a person who has an account (MainApplication.switchNetwork)
+    val newNetwork: Boolean = true,
 )
 
 /** Where a pending account is kept: the platform's secure store. One slot. */
@@ -39,7 +41,7 @@ sealed class PendingAccountOffer {
     object None : PendingAccountOffer()
 
     // a saved token without a device client: Finish signing in retries only the client step
-    data class FinishSigningIn(val byJwt: String) : PendingAccountOffer()
+    data class FinishSigningIn(val byJwt: String, val newNetwork: Boolean = true) : PendingAccountOffer()
 
     // signed in, with the phrase never confirmed: Show recovery phrase, through Regenerate
     object ShowRecoveryPhrase : PendingAccountOffer()
@@ -74,7 +76,22 @@ class PendingAccounts(
      * restart or a closed screen can't lose the account. False when the token
      * names no network, or the store couldn't keep it.
      */
-    fun created(byJwt: String, recoveryPhrase: Boolean): Boolean {
+    fun created(byJwt: String, recoveryPhrase: Boolean): Boolean = save(byJwt, recoveryPhrase, newNetwork = true)
+
+    /**
+     * The person opens another of their networks, with [byJwt] its sign-in:
+     * saved as a created one is, since this device is signed out by then.
+     */
+    fun opening(byJwt: String): Boolean = save(byJwt, recoveryPhrase = false, newNetwork = false)
+
+    /** Opening the network of [byJwt] failed, and the person was told: only what [opening] saved goes. */
+    fun notOpened(byJwt: String) {
+        synchronized(stateLock) {
+            if (store.read()?.let { it.byJwt == byJwt && !it.newNetwork } == true) store.clear()
+        }
+    }
+
+    private fun save(byJwt: String, recoveryPhrase: Boolean, newNetwork: Boolean): Boolean {
         val networkId = networkIdOf(byJwt) ?: return false
         synchronized(stateLock) {
             return store.write(
@@ -84,6 +101,7 @@ class PendingAccounts(
                     phraseUnconfirmed = recoveryPhrase,
                     clientPending = true,
                     createdAtMillis = nowMillis(),
+                    newNetwork = newNetwork,
                 )
             )
         }
@@ -120,7 +138,7 @@ class PendingAccounts(
     fun offer(sessionNetworkId: String?): PendingAccountOffer {
         val account = synchronized(stateLock) { store.read() } ?: return PendingAccountOffer.None
         return when {
-            sessionNetworkId == null && account.clientPending -> PendingAccountOffer.FinishSigningIn(account.byJwt)
+            sessionNetworkId == null && account.clientPending -> PendingAccountOffer.FinishSigningIn(account.byJwt, account.newNetwork)
             sessionNetworkId == account.networkId && account.phraseUnconfirmed -> PendingAccountOffer.ShowRecoveryPhrase
             else -> PendingAccountOffer.None
         }

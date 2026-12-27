@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
@@ -19,6 +20,7 @@ import com.bringyour.sdk.SidecarTeamJoinViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /** Joining a Team with an invitation (TM2, sidecar_team_join_view_controller.go). */
 @Immutable
@@ -109,7 +111,15 @@ internal class TeamJoinViewModel @Inject constructor(
         invite = TextFieldValue()
     }
 
-    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt, joinedWith) { page.controller?.stayHere() }
+    /** The person stays in this network: the switch would sign them out of an account whose recovery phrase nobody saved. */
+    var phraseUnsaved by mutableStateOf(false)
+        private set
+
+    fun enter(byJwt: String) {
+        viewModelScope.launch {
+            phraseUnsaved = !enterNetwork(context, deviceManager, byJwt, joinedWith) { page.controller?.stayHere() }
+        }
+    }
 
     override fun onCleared() {
         joinedWith = ""

@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.shell.LocalDeviceClockSaid
 import com.bringyour.network.ui.theme.TextMuted
 import java.util.Locale
 
@@ -120,13 +121,15 @@ fun DeviceClockPrompt(
  * The less prominent banner, with the connect buttons' other notices: while
  * [connected] and the window status says the device clock is wrong
  * ([DeviceClockMessage.skewMillis]). A tap opens the system date and time
- * settings; it stays while the sdk says the clock is wrong.
+ * settings; it stays while the sdk says the clock is wrong. Not drawn while the
+ * shell's line above the tabs says the same ([LocalDeviceClockSaid]).
  */
 @Composable
 fun DeviceClockNotice(
     connected: Boolean,
     message: DeviceClockMessage = DeviceClockMessage.shared,
 ) {
+    if (LocalDeviceClockSaid.current) return
     val skewMillis by message.skewMillis.collectAsState()
     val skew = skewMillis?.takeIf { connected } ?: return
     val context = LocalContext.current

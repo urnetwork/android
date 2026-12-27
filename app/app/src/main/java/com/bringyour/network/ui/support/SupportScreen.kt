@@ -118,6 +118,8 @@ internal interface SupportActions {
     fun closeDeviceLogs() = Unit
     fun removeDeviceLogs() = Unit
     fun setAgents(mayWrite: Boolean, mayAttach: Boolean) = Unit
+    fun readAutomatic() = Unit
+    fun setAutomatic(on: Boolean) = Unit
     fun rate() = Unit
 }
 
@@ -166,6 +168,8 @@ private class SupportCalls(private val viewModel: SupportViewModel, private val 
     override fun closeDeviceLogs() = call { closeDeviceLogs() }
     override fun removeDeviceLogs() = call { removeDeviceLogs() }
     override fun setAgents(mayWrite: Boolean, mayAttach: Boolean) = call { setAgents(mayWrite, mayAttach) }
+    override fun readAutomatic() = viewModel.readAutomatic()
+    override fun setAutomatic(on: Boolean) = viewModel.setAutomatic(on)
     override fun rate() = openRate()
 }
 
@@ -197,7 +201,7 @@ internal fun SupportScreen(openRate: () -> Unit, viewModel: SupportViewModel = h
     LaunchedEffect(viewModel.support.controller, ui?.draftVersion) { if (ui != null) viewModel.take(ui) }
     AskOnce(asked, ready = ui != null, onAsked) { viewModel.ask(asked, form = false) }
     LaunchedEffect(ui?.attached?.files, ui?.selection?.files, ui?.sending) { if (ui != null) viewModel.sweep(ui) }
-    SupportFrame(ui, host, viewModel.field, actions, SupportPicking(viewModel.picking, viewModel.pickFailed, viewModel.settings))
+    SupportFrame(ui, host, viewModel.field, actions, SupportPicking(viewModel.picking, viewModel.pickFailed, viewModel.settings), viewModel.automatic)
 }
 
 /** Runs [ask] once the draft that was kept is in the field, so after the effect that puts it there. */
@@ -228,6 +232,7 @@ internal fun SupportFrame(
     field: TextFieldValue,
     actions: SupportActions,
     picking: SupportPicking = SupportPicking(),
+    automatic: SupportAutomatic? = null,
 ) {
     val state = rememberKitWindowState()
     var sheet by rememberSaveable { mutableStateOf(SupportSheet.None) }
@@ -269,7 +274,7 @@ internal fun SupportFrame(
                 sheet = SupportSheet.None
                 actions.closeNotice()
             }
-        sheet == SupportSheet.Agents -> SupportAgentsSheet(ui, actions) { sheet = SupportSheet.None }
+        sheet == SupportSheet.Agents -> SupportAgentsSheet(ui, actions, automatic) { sheet = SupportSheet.None }
         ui.erasure.stateId != Sdk.SidecarSupportErasureNone -> SupportErasureSheet(ui.erasure, actions)
     }
     when {

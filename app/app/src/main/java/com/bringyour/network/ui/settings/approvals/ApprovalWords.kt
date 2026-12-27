@@ -168,6 +168,10 @@ internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: S
     Sdk.SidecarApprovalsOutcomeNotHere -> stringResource(R.string.approval_outcome_not_here)
     Sdk.SidecarApprovalsOutcomeUnknown -> stringResource(R.string.approval_outcome_unknown)
     Sdk.SidecarApprovalsOutcomeEnded -> stringResource(R.string.approval_outcome_ended)
+    // answered here, and the answer waits to go out
+    Sdk.SidecarApprovalsOutcomeUnsent -> stringResource(R.string.bot_run_approval_unsent)
+    // nothing was signed: not every file of the message was seen whole yet
+    Sdk.SidecarApprovalsOutcomeFiles -> stringResource(R.string.approval_files_first)
     // the removal's own page says it
     Sdk.SidecarApprovalsOutcomeLosesFiles -> null
     else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }

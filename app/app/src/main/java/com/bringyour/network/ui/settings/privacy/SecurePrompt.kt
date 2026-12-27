@@ -143,6 +143,7 @@ internal fun PrivateUseChoices(canUseForRun: Boolean, canSave: Boolean, use: Pri
  */
 @Composable
 internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
+    if (prompt.unverified) Text(stringResource(R.string.private_unverified), style = KitType.body, color = Amber)
     if (prompt.tainted) Text(stringResource(R.string.private_outside), style = KitType.body, color = Amber)
     val asked = prompt.fields.joinToString(", ") { it.label }
     Text(

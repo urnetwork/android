@@ -130,6 +130,20 @@ class SupportWiringTest {
         assertTrue(between(model, "private fun keep(", "\n    }\n").contains("field = TextFieldValue()"))
     }
 
+    @Test
+    fun theRecordIsErasedByItsOwnSheetsButtonAlone() {
+        // Delete erases nothing of the person's own: the sheet after it asks apart
+        val buttons = supportFiles.sumOf { Regex("""actions\.eraseRecord\(""").findAll(it.readText()).count() }
+        assertEquals(1, buttons)
+        val sheets = source("ui/support/SupportSheets.kt")
+        assertTrue(between(sheets, "internal fun SupportErasureSheet(", "\n}\n").contains("actions.eraseRecord(erasure.entry)"))
+        // what a Team keeps is said before the act, since only its answer tells whether the person is in one
+        assertTrue(
+            between(sheets, "internal fun ColumnScope.SupportErasureContent(", "\n}\n")
+                .contains("erasure.stateId == Sdk.SidecarSupportErasureOffered -> KitNote(stringResource(R.string.support_record_team)"),
+        )
+    }
+
     // a page that has no other way on hands its words to the field, and sends nothing
     @Test
     fun anotherPagesWordsGoAfterThePersonsOwnAndWaitToBeSent() {

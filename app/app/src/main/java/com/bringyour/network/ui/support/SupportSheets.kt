@@ -365,15 +365,16 @@ internal fun ColumnScope.SupportBundleContent(bundle: SupportBundle, actions: Su
 
 /** What the person's agents may do here (§28.6): their own act in the app, which the notice says they can take. */
 @Composable
-internal fun SupportAgentsSheet(ui: SupportUi, actions: SupportActions, onClose: () -> Unit) {
-    KitSheet(title = stringResource(R.string.support_agents), onDismiss = onClose) { SupportAgentsContent(ui, actions) }
+internal fun SupportAgentsSheet(ui: SupportUi, actions: SupportActions, automatic: SupportAutomatic? = null, onClose: () -> Unit) {
+    LaunchedEffect(actions) { actions.readAutomatic() }
+    KitSheet(title = stringResource(R.string.support_agents), onDismiss = onClose) { SupportAgentsContent(ui, actions, automatic) }
 }
 
 @Composable
-internal fun ColumnScope.SupportAgentsContent(ui: SupportUi, actions: SupportActions) {
+internal fun ColumnScope.SupportAgentsContent(ui: SupportUi, actions: SupportActions, automatic: SupportAutomatic? = null) {
     val agents = ui.agents
     val policy = stringResource(R.string.support_agents_policy)
-    if (ui.failedActId == Sdk.SidecarSupportActAgents) SupportSheetLine(stringResource(R.string.support_not_saved))
+    if (ui.failedActId == Sdk.SidecarSupportActAgents || automatic?.failed == true) SupportSheetLine(stringResource(R.string.support_not_saved))
     KitGroup {
         KitRow(
             title = stringResource(R.string.support_agents_write),
@@ -388,6 +389,7 @@ internal fun ColumnScope.SupportAgentsContent(ui: SupportUi, actions: SupportAct
             end = KitEnd.Switch(agents.mayAttach) { actions.setAgents(agents.mayWrite, it) },
         )
     }
+    if (automatic != null) SupportAutomaticContent(automatic, actions::setAutomatic)
 }
 
 /** After a delete, the person's own record of the item: another question, how it goes, and what a team keeps. */
@@ -430,7 +432,14 @@ internal fun ColumnScope.SupportErasureContent(erasure: SupportErasure) {
         else -> R.string.support_erase_failed
     }
     Text(stringResource(line, erasure.entry), style = KitType.body, color = TextPrimary)
-    if (erasure.teamKeepsRow) KitNote(stringResource(R.string.support_erase_team), Modifier.padding(top = KitSpace.s))
+    if (erasure.stateId == Sdk.SidecarSupportErasureRuns && 0 < erasure.entryCount) {
+        KitNote(stringResource(R.string.support_record_count, erasure.erasedCount, erasure.entryCount), Modifier.padding(top = KitSpace.s))
+    }
+    when {
+        // only the answer tells whether the person is in a Team, so it is said before the act too
+        erasure.stateId == Sdk.SidecarSupportErasureOffered -> KitNote(stringResource(R.string.support_record_team), Modifier.padding(top = KitSpace.s))
+        erasure.teamKeepsRow -> KitNote(stringResource(R.string.support_erase_team), Modifier.padding(top = KitSpace.s))
+    }
 }
 
 /** The scan found what looks like a secret: it names the file and never the words, and sends only on the person's yes. */

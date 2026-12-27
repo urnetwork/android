@@ -27,6 +27,8 @@ internal data class PrivatePrompt(
     val fields: List<PrivateField> = emptyList(),
     // a SidecarHumanInput* reason of the last request that ended without the person's word
     val ended: String = "",
+    // the last answer to this very request was not confirmed: nothing was sent, and it is asked again
+    val unverified: Boolean = false,
     // the requests that wait, the shown one among them
     val pending: Int = 0,
 )
@@ -40,6 +42,7 @@ internal fun SidecarHumanInputSnapshot.toUi(): PrivatePrompt {
         requestVersion, answer, agent, task, call, callCharCount.toInt(), hiddenCount.toInt(), tainted, destination, destinationFlag, provider = provider, label = label, egress = egress,
         fields = if (list == null) emptyList() else sdkValues(list.len(), list::get) { PrivateField(it.label, it.saved, it.canUseForRun, it.canSave) },
         ended = endedReason,
+        unverified = unverified,
         pending = pendingCount.toInt(),
     )
 }

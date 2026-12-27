@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.review.ApprovalFilesAsked
+import com.bringyour.network.ui.bot.review.ApprovalFilesParts
+import com.bringyour.network.ui.bot.review.approvalFilesOf
 import com.bringyour.network.ui.bot.run.answerElsewhereWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -17,15 +20,18 @@ import com.bringyour.sdk.Sdk
  * What an agent asks the person to approve, with the decisions this device
  * may make: beside a run (T1) and at the head of the agents' feed (T5). The
  * action is shown whole, as the decision signs it, and never cut, with where
- * its content came from beside the decision.
+ * its content came from beside the decision. A message to support is approved
+ * only once each of its files was seen whole.
  */
 @Composable
 internal fun BotApprovalCard(
     approval: BotApproval,
     onDecide: (approve: Boolean) -> Unit,
+    files: ApprovalFilesAsked = approvalFilesOf(approval.approvalId, approval.actionId, approval.version),
 ) {
     val enabled = !approval.deciding
-    val approve = if (approval.canApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled) { onDecide(true) } else null
+    val approve =
+        if (approval.canApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled && files.allShown) { onDecide(true) } else null
     val deny = if (approval.canDeny) KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(false) } else null
     // said once, also where the request says it itself
     val outside = stringResource(R.string.private_outside).takeIf { approval.tainted && !approval.page.saysOutside }
@@ -39,6 +45,7 @@ internal fun BotApprovalCard(
             asks = approve != null,
             details = {
                 ApprovalPageParts(approval.page, approval.text)
+                ApprovalFilesParts(files)
                 // no part of the request, which stays the one that was read
                 if (approval.retired) KitNote(stringResource(R.string.approval_retired), tone = KitTone.Caution)
             },
@@ -56,6 +63,10 @@ private fun approvalLine(approval: BotApproval): String? = when (approval.outcom
     "presence" -> stringResource(R.string.settings_approvals_presence)
     "not_here" -> answerElsewhereWords(approval.devices, approval.moreDevices)
     Sdk.SidecarApprovalsOutcomeEnded -> stringResource(R.string.approval_outcome_ended)
+    // answered here, and the answer waits to go out
+    Sdk.SidecarApprovalsOutcomeUnsent -> stringResource(R.string.bot_run_approval_unsent)
+    // nothing was signed: not every file of the message was seen whole yet
+    Sdk.SidecarApprovalsOutcomeFiles -> stringResource(R.string.approval_files_first)
     "done", "cosign" -> stringResource(R.string.settings_approvals_recorded)
     // one that this build doesn't know is never told as a decision that counts
     else -> kitFacts(approval.outcomeText) ?: stringResource(R.string.something_went_wrong)

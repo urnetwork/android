@@ -62,7 +62,7 @@ class PendingAccountsTest {
         assertTrue(saved.clientPending)
         // the saved record has no field a phrase could go in
         assertEquals(
-            listOf("byJwt", "clientPending", "createdAtMillis", "networkId", "phraseUnconfirmed"),
+            listOf("byJwt", "clientPending", "createdAtMillis", "networkId", "newNetwork", "phraseUnconfirmed"),
             PendingAccount::class.java.declaredFields
                 .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
                 .map { it.name }
@@ -78,6 +78,35 @@ class PendingAccountsTest {
 
         // a restart before the client step: the sign-in screens, no session
         assertEquals(PendingAccountOffer.FinishSigningIn(byJwt(network)), accounts.offer(sessionNetworkId = null))
+    }
+
+    @Test
+    fun anotherNetworkOfThePersonIsFinishedAsNoNewAccount() {
+        val store = MemoryStore()
+        val accounts = PendingAccounts(store) { 1_000L }
+
+        assertTrue(accounts.opening(byJwt(other)))
+
+        // the app stopped between the sign-out and the sign-in: the other network is still on offer
+        val finish = PendingAccountOffer.FinishSigningIn(byJwt(other), newNetwork = false)
+        assertEquals(finish, PendingAccounts(store).offer(sessionNetworkId = null))
+        accounts.clientReady(byJwt(other))
+        assertNull(store.account)
+        assertFalse("text that names no network opens none", accounts.opening("not a token"))
+    }
+
+    @Test
+    fun anotherNetworkThatFailedToOpenIsForgottenAndANewAccountIsNot() {
+        val store = MemoryStore()
+        val accounts = PendingAccounts(store) { 1_000L }
+
+        assertTrue(accounts.opening(byJwt(other)))
+        accounts.notOpened(byJwt(other))
+        assertNull(store.account)
+
+        assertTrue(accounts.created(byJwt(other), recoveryPhrase = false))
+        accounts.notOpened(byJwt(other))
+        assertEquals(PendingAccountOffer.FinishSigningIn(byJwt(other)), accounts.offer(sessionNetworkId = null))
     }
 
     @Test

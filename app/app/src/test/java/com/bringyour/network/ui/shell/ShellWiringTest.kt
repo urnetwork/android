@@ -154,6 +154,9 @@ class ShellWiringTest {
         val application = source("MainApplication.kt")
         val switched = between(application, "private fun signInToNetwork(", "openSignInScreen()")
         assertTrue(between(switched, "if (completion is LoginClientCompletion.Ready) {", "}").contains("TeamInviteLinks.joined(invite)"))
+        // signed out of the first network, an app that stops goes on with the one the person chose; a failure they were told of is not tried again
+        assertTrue(switched.contains("pendingAccounts.opening(byJwt)"))
+        assertTrue(source("ui/login/NetworkSwitchStep.kt").contains("application.pendingAccounts.notOpened(switch.byJwt)"))
         assertTrue(between(application, "private fun logoutInternal() {", "clearSignedOutNetworkState(").contains("TeamInviteLinks.signedOut()"))
         val bridge = between(accountGraph, "composable<Route.Bridge>(", "composable<Route.ConnectedApps>(")
         val openBridge = between(bridge, "if (sidecarShell) {", "} else {")
@@ -310,6 +313,10 @@ class ShellWiringTest {
         assertTrue(between(host, "Column(Modifier.shellLinesTop(", "ShellBarLine(").contains("ShellUpdateLine(shell.updateRequired) { openAppUpdate(navHostContext) }"))
         // so does the limit of connected devices that holds this one off, which names a bigger plan only where the app sells it
         assertTrue(between(host, "Column(Modifier.shellLinesTop(", "ShellBarLine(").contains("CompositionLocalProvider(LocalSellsBiggerPlan provides sellsBiggerPlan) { ShellLimitLine(shell.deviceLimit) }"))
+        // the wrong clock's line, beside them: only an open Sidecar measures it
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("DeviceClockSlot(deviceClock)"))
+        // and while it stands, the Connect tab doesn't say it again
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("LocalDeviceClockSaid provides (deviceClock != null)"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
         // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
@@ -317,7 +324,7 @@ class ShellWiringTest {
         assertTrue(host.contains("val warns = warnsOnTop(navController, shell.warningId)"))
         assertTrue(host.contains("shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()"))
         // whichever of them stands, it begins below the system's bar
-        assertTrue(host.contains("Column(Modifier.shellLinesTop(shown = shell.updateRequired || shell.deviceLimit != null || shell.bar != null || warns)) {"))
+        assertTrue(host.contains("Column(Modifier.shellLinesTop(shown = shell.updateRequired || deviceClock != null || shell.deviceLimit != null || shell.bar != null || warns)) {"))
     }
 
     @Test
@@ -362,6 +369,8 @@ class ShellWiringTest {
         // android-ui-host's host, which opens the sdk's Sidecar behind the gate
         assertTrue(module.contains("abstract fun bindSidecarHost(host: SdkSidecarHost): SidecarHost"))
         assertTrue(module.contains("abstract fun bindSidecarSdkAccess(host: SdkSidecarHost): SidecarSdkAccess"))
+        // the wrong clock over the sdk's Sidecar
+        assertTrue(module.contains("abstract fun bindDeviceClockSource(source: SdkDeviceClockSource): DeviceClockSource"))
         // nothing of the shell, or of the host's seams and rules, reaches the
         // sdk, so a JVM test loads none of its gomobile classes
         for (path in listOf(
@@ -374,6 +383,8 @@ class ShellWiringTest {
             "sidecar/SidecarSurface.kt",
             "ui/shell/ShellUi.kt",
             "ui/shell/ShellStatus.kt",
+            "sidecar/DeviceClock.kt",
+            "ui/shell/DeviceClockSlot.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))

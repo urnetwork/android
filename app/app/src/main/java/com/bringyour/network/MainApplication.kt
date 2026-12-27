@@ -3335,14 +3335,19 @@ class MainApplication : Application(), Configuration.Provider {
      * saved but whose client step never finished signs in again with that
      * token, on a sign-in request of its own. Only the client step runs; the
      * account is never created again. [completion] answers on the main thread.
+     * [newNetwork] is false for another network of the person's ([switchNetwork]).
      */
-    internal fun finishSigningIn(byJwt: String, completion: (LoginRequest?, LoginClientCompletion) -> Unit) {
+    internal fun finishSigningIn(
+        byJwt: String,
+        newNetwork: Boolean = true,
+        completion: (LoginRequest?, LoginClientCompletion) -> Unit,
+    ) {
         val request = beginLoginRequest()
         if (request == null) {
             completion(null, LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
             return
         }
-        authenticateNetworkSession(request, byJwt, newNetwork = true) { completion(request, it) }
+        authenticateNetworkSession(request, byJwt, newNetwork) { completion(request, it) }
     }
 
     fun login(byJwt: String, newNetwork: Boolean = false): Boolean {
@@ -3590,6 +3595,8 @@ class MainApplication : Application(), Configuration.Provider {
         beginLoginRequest()?.let { request ->
             val switch = NetworkSwitch(byJwt, request)
             networkSwitch.value = switch
+            // the first network is signed out by now: an app that stops in between goes on with this one (FinishSigningInOffer)
+            if (!pendingAccounts.opening(byJwt)) Log.w(TAG, "[signin]the network's sign-in could not be kept")
             authenticateNetworkSession(request, byJwt, newNetwork = false) { completion ->
                 // one that is done is over for a sign-in screen that opens later
                 if (completion is LoginClientCompletion.Ready) {

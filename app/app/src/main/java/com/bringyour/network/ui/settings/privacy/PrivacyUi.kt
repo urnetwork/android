@@ -24,6 +24,10 @@ internal data class PrivacyUi(
     val teamDeliveryPending: Boolean = false,
     // what a redaction just made leaves as it is, an Sdk.SidecarPrivacyNote*
     val noteId: String = "",
+    // that one could not reach what was shown, printed or copied outside the history
+    val unreached: Boolean = false,
+    // who was sent the value it redacted
+    val copies: List<PriorCopy> = emptyList(),
     // each list has a page of its own, as one of them is long
     val split: Boolean = false,
     // how many there are, before a search or a filter
@@ -107,6 +111,8 @@ internal fun SidecarPrivacySnapshot.toUi() = PrivacyUi(
     saved = sdkValues(saved.len(), saved::get) { row ->
         SavedSecret(row.key, row.index, row.label, row.destination, row.firstSeenMs, row.lastUsedMs, row.canErase)
     },
+    unreached = unreached.isNotEmpty(),
+    copies = caveats?.let { list -> sdkValues(list.len(), list::get, SidecarPrivacyCaveat::toCopy) }.orEmpty(),
 )
 
 private fun SidecarPrivacyRow.toEntry() = PrivacyEntry(
