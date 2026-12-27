@@ -3793,7 +3793,7 @@ fi
 remove_android_acceptance_run_dir "$adb_run_dir"
 rm -f "$package_timeout_calls" "$package_uninstall_calls"
 
-if rg -n 'hide_error_dialogs|suppress_system_error_dialogs' \
+if grep -nE 'hide_error_dialogs|suppress_system_error_dialogs' \
     "$here/test-main.sh" "$here/test-main-lib.sh" >/dev/null; then
   fail "acceptance still hides Android system or product crash dialogs globally"
 fi
@@ -3823,7 +3823,7 @@ grep -Fq 'run_android_acceptance_shared_avd_emulator' "$setup_source" || \
 grep -Fq 'exec "$emulator" "$@" -id "$owner_token"' \
   "$here/test-main-lib.sh" || \
   fail "shared AVD launch does not inject a console-reported instance ID"
-if rg -n 'qemu\.urnetwork\.acceptance_owner' \
+if grep -nE 'qemu\.urnetwork\.acceptance_owner' \
     "$here/test-main-lib.sh" "$runner_source" "$setup_source" >/dev/null; then
   fail "live Android launch or ownership still depends on the ignored boot property"
 fi
