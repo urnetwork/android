@@ -120,7 +120,7 @@ internal fun TeamPlanPage(
         viewModel.attach(
             store,
             object : TeamPlanApp {
-                override fun openPage(url: String): Boolean = openPlanPage(context, balance, url)
+                override fun openPage(url: String): Boolean = openPlanPage(context, url)
                 override fun addSignIn() {
                     addSignIn?.invoke()
                 }

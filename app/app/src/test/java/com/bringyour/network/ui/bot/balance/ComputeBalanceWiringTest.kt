@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.bot.balance
 
-import com.bringyour.network.ui.upgrade.PastDueRenewal
-import com.bringyour.sdk.Sdk
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -60,16 +58,15 @@ class ComputeBalanceWiringTest {
         assertFalse("an amount is saved", page.contains("rememberSaveable"))
     }
 
-    /** ur.io's subscription page opens signed in, as Account opens it, and no other page gets the code. */
+    /** A plan's page opens as its address is: none gets the code of a sign-in. */
     @Test
-    fun onlyTheSubscriptionPageOpensSignedIn() {
+    fun noPageOfAPlanOpensSignedIn() {
         val host = source("bot/balance/PlanHost.kt")
-        assertTrue(host.contains("if (url != Sdk.SidecarComputeWebSubscriptionUrl) return openPayment(context, url)"))
-        assertEquals(1, Regex("openUpdatePayment").findAll(host).count())
+        assertTrue(host.contains("""Uri.parse(url).scheme == "https" && openPayment(context, url)"""))
         for (page in listOf(host, source("account/team/TeamPlanScreen.kt"))) {
-            assertTrue(page.contains("override fun openPage(url: String): Boolean = openPlanPage(context, balance, url)"))
+            assertTrue(page.contains("override fun openPage(url: String): Boolean = openPlanPage(context, url)"))
+            assertFalse(page.contains("openUpdatePayment"))
         }
-        assertEquals(PastDueRenewal.MANAGE_SUBSCRIPTION_URL, Sdk.SidecarComputeWebSubscriptionUrl)
     }
 
     /** "Add credit" at a call that nobody could pay opens the balance, in a session here and in one elsewhere. */
