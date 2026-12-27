@@ -3,7 +3,10 @@ package com.bringyour.network.ui.bot.programs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -20,9 +26,11 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.rememberKitAsked
@@ -35,45 +43,132 @@ import java.time.ZoneId
 
 /** The sheet that is open over a program's page: what a run of it is given, or a change to review whole. */
 @Composable
-internal fun ProgramSheets(ui: ProgramUi, actions: ProgramActions) {
+internal fun ProgramSheets(ui: ProgramUi, actions: ProgramActions, links: ProgramLinks) {
     when (ui.sheetId) {
-        Sdk.SidecarProgramSheetRun -> ui.form?.let { RunSheet(it, ui.makingId == Sdk.SidecarProgramActRun, ui.failedId, actions) }
+        Sdk.SidecarProgramSheetRun -> ui.form?.let { RunSheet(ui, it, actions, links) }
         Sdk.SidecarProgramSheetTrust -> TrustSheet(ui, actions)
         Sdk.SidecarProgramSheetRefine -> RefineSheet(ui, actions)
     }
 }
 
-/** What the program asks for, the time it is due, and Run. */
 @Composable
-private fun RunSheet(form: ProgramRunForm, starting: Boolean, failedId: String, actions: ProgramActions) {
-    val run = stringResource(R.string.programs_run)
+private fun RunSheet(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActions, links: ProgramLinks) {
     KitSheet(
-        title = run,
+        title = stringResource(R.string.programs_run),
         onDismiss = actions::closeSheet,
-        foot = {
-            if (failedId == Sdk.SidecarProgramActRun) {
-                KitNote(stringResource(R.string.connected_apps_unconfirmed), Modifier.padding(bottom = KitSpace.s))
-            }
-            KitButton(KitAction(run, enabled = form.canStart, onClick = actions::startRun), KitWeight.Primary, fill = true, busy = starting)
-        },
-    ) {
-        // instructions nobody read yet: said where the run is started
-        if (form.untrusted) KitNote(stringResource(R.string.programs_run_untrusted))
-        form.inputs.forEach { input ->
+        foot = { RunFoot(ui, form, actions, links) },
+    ) { RunFields(ui, form, actions) }
+}
+
+/** Run, and over it why the last try started nothing, with the way to what helps. The form keeps what was typed meanwhile. */
+@Composable
+internal fun RunFoot(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActions, links: ProgramLinks) {
+    val refusal = ui.refusal
+    if (refusal != null) {
+        KitNote(
+            runRefused(refusal),
+            Modifier.padding(bottom = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite },
+            KitTone.Danger,
+        )
+        runWay(refusal, ui.page?.importName.orEmpty(), links)?.let { KitButton(it, KitWeight.Secondary, Modifier.padding(bottom = KitSpace.s), fill = true) }
+    } else if (ui.failedId == Sdk.SidecarProgramActRun) {
+        KitNote(stringResource(R.string.connected_apps_unconfirmed), Modifier.padding(bottom = KitSpace.s))
+    }
+    KitButton(
+        KitAction(stringResource(R.string.programs_run), enabled = form.canStart, onClick = actions::startRun),
+        KitWeight.Primary,
+        fill = true,
+        busy = ui.makingId == Sdk.SidecarProgramActRun,
+    )
+}
+
+/** What the program asks for, where it starts and the time it is due. */
+@Composable
+internal fun RunFields(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActions) {
+    val starting = ui.makingId == Sdk.SidecarProgramActRun
+    val refusal = ui.refusal
+    // instructions nobody read yet: said where the run is started
+    if (form.untrusted) KitNote(stringResource(R.string.programs_run_untrusted))
+    form.inputs.forEach { input ->
+        val named = refusal?.wayId == Sdk.SidecarProgramRunWayInputs && refusal.input == input.name
+        ToMend(refusal, named) {
             FormField(
                 label = untrusted(input.prompt).ifEmpty { untrusted(input.name) },
                 value = input.value,
                 onChange = { actions.input(input.name, it) },
                 note = when {
-                    input.value.isEmpty() || input.fits -> null
+                    input.fits || input.value.isEmpty() && !named -> null
                     input.kindId == Sdk.SidecarProgramInputDate -> stringResource(R.string.programs_input_date)
                     else -> stringResource(R.string.programs_input_unfit)
                 },
                 maxLines = if (input.kindId == Sdk.SidecarProgramInputText) 6 else 1,
             )
         }
-        DueRow(form, starting, actions)
     }
+    if (form.places.isNotEmpty()) {
+        ToMend(refusal, refusal?.wayId == Sdk.SidecarProgramRunWayPlace) {
+            Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                KitSectionTitle(stringResource(R.string.programs_run_where))
+                KitGroup {
+                    form.places.forEach { place ->
+                        KitRow(
+                            title = if (place.here) stringResource(R.string.programs_place_this_device) else untrusted(place.name),
+                            end = KitEnd.Choice(place.key == form.placeKey),
+                            enabled = !starting,
+                            onClick = { actions.place(place.key) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+    if (form.canRunBy) ToMend(refusal, refusal?.wayId == Sdk.SidecarProgramRunWayDue) { DueRow(form, starting, actions) }
+}
+
+/** A part of the form, brought into view when a [refusal] is [about] it. */
+@Composable
+private fun ToMend(refusal: ProgramRunRefusal?, about: Boolean, field: @Composable () -> Unit) {
+    val brings = remember { BringIntoViewRequester() }
+    if (about) LaunchedEffect(refusal) { brings.bringIntoView() }
+    Column(Modifier.bringIntoViewRequester(brings)) { field() }
+}
+
+/** Why a run started nothing, in the words of its reason. A reason that this app doesn't know says that it didn't work. */
+@Composable
+internal fun runRefused(refusal: ProgramRunRefusal): String {
+    val agent = untrusted(refusal.agent)
+    val model = untrusted(refusal.model)
+    val place = untrusted(refusal.place)
+    return when (refusal.reasonId) {
+        Sdk.SidecarProgramRunRefusedInput -> stringResource(R.string.programs_run_refused_input, untrusted(refusal.input))
+        Sdk.SidecarProgramRunRefusedNothing -> stringResource(R.string.programs_run_refused_nothing)
+        Sdk.SidecarProgramRunRefusedProfile -> stringResource(R.string.programs_run_refused_profile, agent)
+        Sdk.SidecarProgramRunRefusedProfileHere -> stringResource(R.string.programs_run_refused_profile_here, agent)
+        Sdk.SidecarProgramRunRefusedModel -> stringResource(R.string.programs_run_refused_model, agent, model)
+        Sdk.SidecarProgramRunRefusedDisclosure -> stringResource(R.string.programs_run_refused_disclosure)
+        Sdk.SidecarProgramRunRefusedTools -> stringResource(R.string.programs_run_refused_tools, agent, model)
+        Sdk.SidecarProgramRunRefusedBudget -> stringResource(R.string.programs_run_refused_budget, agent)
+        Sdk.SidecarProgramRunRefusedImport -> stringResource(R.string.programs_run_refused_import)
+        Sdk.SidecarProgramRunRefusedDue -> stringResource(R.string.programs_run_refused_due)
+        Sdk.SidecarProgramRunRefusedPlace -> stringResource(R.string.programs_run_refused_place, place)
+        Sdk.SidecarProgramRunRefusedPlaceOfSkill -> stringResource(R.string.programs_run_refused_place_of_skill, place)
+        Sdk.SidecarProgramRunRefusedTier -> stringResource(R.string.programs_run_refused_tier, place)
+        Sdk.SidecarProgramRunRefusedChanged -> stringResource(R.string.programs_run_refused_changed)
+        Sdk.SidecarProgramRunRefusedUnsure -> stringResource(R.string.programs_run_refused_unsure)
+        else -> stringResource(R.string.programs_run_refused_failed)
+    }
+}
+
+/** The way out that lies on another page; null for one in the form itself, and for none. */
+@Composable
+private fun runWay(refusal: ProgramRunRefusal, importName: String, links: ProgramLinks): KitAction? = when (refusal.wayId) {
+    Sdk.SidecarProgramRunWayModel -> KitAction(stringResource(R.string.programs_run_way_model), onClick = links::model)
+    Sdk.SidecarProgramRunWayModels -> KitAction(stringResource(R.string.programs_run_way_models), onClick = links::modelRules)
+    Sdk.SidecarProgramRunWayDisclosure -> KitAction(stringResource(R.string.programs_run_way_disclosure)) { links.disclosure(refusal.disclosureId) }
+    Sdk.SidecarProgramRunWayBudget -> KitAction(stringResource(R.string.programs_run_way_budget), onClick = links::budgets)
+    Sdk.SidecarProgramRunWayEnclave -> KitAction(stringResource(R.string.programs_run_way_enclave), onClick = links::enclave)
+    Sdk.SidecarProgramRunWayImport -> KitAction(stringResource(R.string.programs_run_way_import)) { links.import(importName) }
+    else -> null
 }
 
 /** When it must end: the program's own deadline until a day and a time are picked here, in the device's zone. */

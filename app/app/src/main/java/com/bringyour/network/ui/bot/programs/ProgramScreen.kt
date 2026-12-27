@@ -66,6 +66,7 @@ internal interface ProgramActions {
     fun openRun() = Unit
     fun input(name: String, value: String) = Unit
     fun due(atMillis: Long) = Unit
+    fun place(key: String) = Unit
     fun startRun() = Unit
     fun reviewTrust() = Unit
     fun reviewRefine(on: Boolean, model: String) = Unit
@@ -99,6 +100,15 @@ internal interface ProgramLinks {
 
     // picks the model that refines each run; the change is reviewed after
     fun refineModel() = Unit
+
+    // what helps after a run that didn't start: the person's own rules for models, a disclosure to read, their budgets, a first enclave
+    fun modelRules() = Unit
+    fun disclosure(id: String) = Unit
+    fun budgets() = Unit
+    fun enclave() = Unit
+
+    // a skill's import, on the page where it is talked to
+    fun import(name: String) = Unit
 }
 
 /** What the page asks before it does it. */
@@ -156,13 +166,18 @@ internal fun ProgramFrame(
                     busy = ui.makingId == Sdk.SidecarProgramActRun,
                 )
             })
+            page.importName.isNotEmpty() -> ({
+                KitNote(stringResource(R.string.programs_import_runs_apart), Modifier.padding(bottom = KitSpace.s))
+                KitButton(KitAction(stringResource(R.string.programs_open_import)) { links.import(page.importName) }, KitWeight.Primary, fill = true)
+            })
             else -> null
         },
     ) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null || page == null) return@read
-                if (ui.failedId.isNotEmpty()) note(text.unconfirmed)
+                // why a run didn't start is known, and stands in its form
+                if (ui.failedId.isNotEmpty() && ui.refusal == null) note(text.unconfirmed)
                 if (page.partial || ui.statusFailed) note(text.partial)
                 now(page, links)
                 agents(ui, page, text, wide, actions, links, onDraw = { drawn = true })
@@ -174,7 +189,7 @@ internal fun ProgramFrame(
         }
     }
     if (page != null) ask?.let { ProgramAskDialog(it, page, actions) { ask = null } }
-    if (ui != null) ProgramSheets(ui, actions)
+    if (ui != null) ProgramSheets(ui, actions, links)
     if (ui != null && page != null && drawn && !wide) {
         KitSheet(title = text.agents, onDismiss = { drawn = false }) { Drawing(ui.graph, page, actions, links) }
     }

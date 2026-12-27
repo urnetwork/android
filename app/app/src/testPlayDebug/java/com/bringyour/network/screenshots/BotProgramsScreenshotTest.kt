@@ -47,6 +47,7 @@ import com.bringyour.network.ui.bot.programs.ProgramGraph
 import com.bringyour.network.ui.bot.programs.ProgramGraphBox
 import com.bringyour.network.ui.bot.programs.ProgramGraphLine
 import com.bringyour.network.ui.bot.programs.ProgramGroup
+import com.bringyour.network.ui.bot.programs.ProgramInputUi
 import com.bringyour.network.ui.bot.programs.ProgramItem
 import com.bringyour.network.ui.bot.programs.ProgramLink
 import com.bringyour.network.ui.bot.programs.ProgramLinks
@@ -56,6 +57,9 @@ import com.bringyour.network.ui.bot.programs.ProgramPageUi
 import com.bringyour.network.ui.bot.programs.ProgramPlaceUi
 import com.bringyour.network.ui.bot.programs.ProgramProblemUi
 import com.bringyour.network.ui.bot.programs.ProgramRun
+import com.bringyour.network.ui.bot.programs.ProgramRunForm
+import com.bringyour.network.ui.bot.programs.ProgramRunPlace
+import com.bringyour.network.ui.bot.programs.ProgramRunRefusal
 import com.bringyour.network.ui.bot.programs.ProgramTimes
 import com.bringyour.network.ui.bot.programs.ProgramUi
 import com.bringyour.network.ui.bot.programs.ProgramsActions
@@ -65,6 +69,8 @@ import com.bringyour.network.ui.bot.programs.ProgramsUi
 import com.bringyour.network.ui.bot.programs.ReviewAsk
 import com.bringyour.network.ui.bot.programs.ReviewUi
 import com.bringyour.network.ui.bot.programs.ReviewerTerms
+import com.bringyour.network.ui.bot.programs.RunFields
+import com.bringyour.network.ui.bot.programs.RunFoot
 import com.bringyour.network.ui.bot.programs.ScheduleActions
 import com.bringyour.network.ui.bot.programs.ScheduleForm
 import com.bringyour.network.ui.bot.programs.ScheduleFrame
@@ -180,6 +186,34 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     fun programGraphRightToLeft() = page("bot-program-graph-rtl-compact") { GraphSheet() }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun runWithPlaces() = page("bot-program-run-compact") { RunSheet(asksToRun) }
+
+    // it asked for more than the person allows an agent, and what was typed stays
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun runThatDidNotStart() = page("bot-program-run-refused-compact") { RunSheet(refused) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun runThatDidNotStartRightToLeft() = page("bot-program-run-refused-rtl-compact") { RunSheet(refused) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun runThatDidNotStartLargestFont() = page("bot-program-run-refused-large-font-compact") { RunSheet(refused) }
+
+    // an import runs in a room of its own, and leads there
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun programOfASkillsImport() = page("bot-program-skill-import-compact") {
+        ProgramFrame(
+            ProgramUi(
+                programId = "pdf", read = read,
+                page = ProgramPageUi(
+                    item = idle.copy(key = "pdf", name = "pdf", source = "github.com/example/pdf-skills", nextRunAtMillis = 0, schedulePaused = false, canSchedule = false),
+                    description = "Fills, splits and reads PDF files.", isOwner = true, importName = "pdf",
+                ),
+            ),
+            SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun plan() = page("bot-plan-compact") { Plan(planned) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
@@ -254,6 +288,15 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     @Composable
     private fun ProgramPage() =
         ProgramFrame(program, SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {})
+
+    @Composable
+    private fun RunSheet(ui: ProgramUi) = Column(Modifier.fillMaxSize().background(SheetBackground).padding(vertical = KitSpace.l)) {
+        KitSheetContent(title = stringResource(R.string.programs_run)) {
+            val form = ui.form!!
+            RunFields(ui, form, object : ProgramActions {})
+            Column(Modifier.padding(top = KitSpace.l)) { RunFoot(ui, form, object : ProgramActions {}, object : ProgramLinks {}) }
+        }
+    }
 
     @Composable
     private fun GraphSheet() = Column(Modifier.fillMaxSize().background(SheetBackground).padding(vertical = KitSpace.l)) {
@@ -392,7 +435,6 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
             problems = listOf(ProgramProblemUi("p1", "The limiter's clock is not injected", "Two tests read the wall clock", 3)),
             models = ProgramModels("v1", "coding", "qwen3.8-27b", "qwen3.8-27b", "claude-opus-5", "", parallelAttempts = true),
             reviewer = reviewed, canRun = true, canStop = true, canExport = true, canShare = true, canSchedule = true, canUnschedule = true,
-            canRunBy = true,
         ),
         // as the sdk lays it out (TestProgramGraphDrawsWhoLaunchesWhom), two cells side by side
         graph = ProgramGraph(
@@ -415,6 +457,22 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
             ),
             KitNewest.First,
         ),
+    )
+
+    private val asksToRun = program.copy(
+        sheetId = Sdk.SidecarProgramSheetRun,
+        form = ProgramRunForm(
+            inputs = listOf(
+                ProgramInputUi("branch", "Which branch?", Sdk.SidecarProgramInputText, "main", fits = true),
+                ProgramInputUi("since", "Since when?", Sdk.SidecarProgramInputDate, "2031-01-05", fits = true),
+            ),
+            dueAtMillis = later, dueFits = true, untrusted = false, canStart = true, canRunBy = true,
+            places = listOf(ProgramRunPlace("", "", here = true), ProgramRunPlace("builder", "builder"), ProgramRunPlace("night", "night-worker")),
+        ),
+    )
+    private val refused = asksToRun.copy(
+        failedId = Sdk.SidecarProgramActRun,
+        refusal = ProgramRunRefusal(Sdk.SidecarProgramRunRefusedBudget, Sdk.SidecarProgramRunWayBudget, agent = "writer"),
     )
 
     private fun step(number: Int, title: String, group: String, state: String, count: PlanStepCount? = null) =
