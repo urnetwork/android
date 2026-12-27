@@ -210,8 +210,9 @@ func TestDeleteAccountWarningIsTheSnapshot(t *testing.T) {
 	}
 }
 
-// The dialog draws the warning before the typed name, and its delete button
-// waits while the sdk checks.
+// The dialog draws the warning before the typed name, and each button that
+// asks for the deletion waits while the sdk checks the subscriptions and this
+// device the sign-ins at other companies, which it ends first (DESIGN 7.5).
 func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 	screen := deleteWarningRead(t, "SettingsScreen.kt")
 	for _, want := range []string{
@@ -223,8 +224,19 @@ func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 		}
 	}
 	dialog := deleteWarningBetween(t, "SettingsScreen.kt", screen, "if (showDeleteAccountDialog) {", "@Preview")
-	if !strings.Contains(dialog, "enabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking,") {
-		t.Error("the delete button does not wait while the subscriptions are checked")
+	words := strings.Join(strings.Fields(dialog), " ")
+	if !strings.Contains(words, "val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking && deleteAccountConnections != DeleteAccountConnections.Checking val ") {
+		t.Error("the delete button does not wait while the subscriptions and the sign-ins are checked")
+	}
+	asks := strings.Split(words, "onClick = { askForDeletion(")[1:]
+	if len(asks) != 2 || strings.Count(words, "askForDeletion(") != 2 || strings.Count(words, " deleteAccount( ") != 1 {
+		t.Errorf("the dialog asks for the deletion from %d buttons, not Delete account and its Delete anyway", len(asks))
+	}
+	for _, ask := range asks {
+		button, _, _ := strings.Cut(ask, ") { buttonTextStyle ->")
+		if !strings.Contains(button, " enabled = deleteEnabled, ") {
+			t.Errorf("a delete button does not wait for the checks: askForDeletion(%s", button)
+		}
 	}
 	deleteWarningBefore(t, "the delete dialog", dialog, "DeleteAccountSubscriptionWarning(", "if (requiresTypedName) {")
 
