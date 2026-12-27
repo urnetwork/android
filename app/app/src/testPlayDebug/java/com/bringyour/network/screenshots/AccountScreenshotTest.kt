@@ -78,7 +78,8 @@ class AccountScreenshotTest : ScreenshotTest() {
                 AccountListDetail(viewModels, chosenRoute = Route.AccountPages, sidecarRows = shellAccountRows) {
                     AccountPagesScreen(
                         rows = listOf(
-                            Sdk.SidecarAccountRowProfile, Sdk.SidecarAccountRowSessions, Sdk.SidecarAccountRowApiKeys, Sdk.SidecarAccountRowReferrals,
+                            Sdk.SidecarAccountRowProfile, Sdk.SidecarAccountRowSessions, Sdk.SidecarAccountRowApiKeys, Sdk.SidecarAccountRowDomains,
+                            Sdk.SidecarAccountRowReferrals,
                         ).map { AccountRow(it, Sdk.SidecarAccountGroupAccount) },
                         guest = false,
                         navigate = {},

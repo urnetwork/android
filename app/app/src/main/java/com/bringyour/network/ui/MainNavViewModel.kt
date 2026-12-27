@@ -222,6 +222,8 @@ sealed class Route {
     @Serializable object AccountNetwork : Route()
     // the person's own pages, behind the list's first row (UI-87)
     @Serializable object AccountPages : Route()
+    // the own domains of a network that is no Team, among them (decision 1527). A Team's are in Team (TM9)
+    @Serializable object AccountDomains : Route()
     // Account's rows (A1): Compute balance (T7), Team (TM1), Bridge (BR1),
     // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()
