@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,6 +26,7 @@ import com.bringyour.network.ui.bot.BotDeadlineChanges
 import com.bringyour.network.ui.bot.botClockTime
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.bot.botWaitDuration
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 
 /** A private read. Only the native select request can offer Go for a plan-first run. */
 @Composable
@@ -76,7 +76,7 @@ internal fun WhatIUnderstood(
                 TextButton(onClick = { change = true }, enabled = !pending) { Text(stringResource(R.string.change)) }
             }
             if (change) {
-                AlertDialog(
+                FoldSafeAlertDialog(
                     onDismissRequest = { change = false },
                     text = {
                         Column(Modifier.verticalScroll(rememberScrollState())) {

@@ -12,6 +12,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -197,9 +198,10 @@ class SettingsViewModel @Inject constructor(
 
     /**
      * Opens the delete dialog's warning: the sdk's controller on the device's
-     * api, which checks the network's subscriptions (start). Without an api
-     * nothing can be checked, so the dialog shows the general caution, as for
-     * a check that failed.
+     * api, which checks the network's subscriptions (start). The dialog is
+     * bound to the current sign-in (DESIGN 7.5): without one, or once the
+     * server refused it, there is no account to ask for and nothing to check,
+     * so no dialog opens and the user is asked to sign in again.
      */
     private fun openAccountDeletion() {
         closeAccountDeletion()
@@ -209,6 +211,7 @@ class SettingsViewModel @Inject constructor(
         val api = device?.api
         if (device == null || signIn == null || api == null || !api.hasNetworkCredential()) {
             _showDeleteAccountDialog.value = false
+            Toast.makeText(context, R.string.api_error_sign_in_again, Toast.LENGTH_LONG).show()
             return
         }
         val opened = api.openAccountDeletionViewController()

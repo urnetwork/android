@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
@@ -29,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 
 @Composable
 internal fun AttachedRunCards(
@@ -63,7 +63,7 @@ internal fun AttachedRunCards(
         }
     }
     if (!show) return
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = { show = false },
         title = { Text(stringResource(R.string.attached_title)) },
         text = {
@@ -99,7 +99,7 @@ internal fun AttachedTaskReview(
     onBack: () -> Unit,
     send: (AttachAction) -> Unit,
 ) {
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = onBack,
         title = { Text(stringResource(R.string.attached_title)) },
         text = {

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -26,6 +25,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 
 @Composable
 private fun ChooseModel(close: () -> Unit, choice: (String) -> Unit) {
@@ -71,7 +71,7 @@ private fun MentorControls(page: AmplifierPage, save: (MentorChoice) -> Unit) {
     review?.let { name ->
         val mentor = page.candidate(name)?.worker ?: return@let
         val origin = page.worker?.worker
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = { review = null },
             title = { Heading(stringResource(R.string.amp_add)) },
             text = {
@@ -123,7 +123,7 @@ internal fun AmplifierPanel(
         viewModel.show(target)
         onPauseOrDispose { viewModel.show(null) }
     }
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = close,
         title = { Heading(stringResource(if (target.memoryOnly) R.string.amp_memory else R.string.amp_title)) },
         text = {

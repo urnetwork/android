@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -222,7 +222,7 @@ private fun Minutes(@StringRes label: Int, value: String, writable: Boolean, edi
 
 @Composable
 private fun ConfirmSettingsChange(change: SettingsChange, dismiss: () -> Unit, confirm: () -> Unit) {
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(stringResource(R.string.bot_agents_title)) },
         text = {

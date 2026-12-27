@@ -15,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -51,6 +50,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.sdk.SidecarPrivacyCaveatList
 import com.bringyour.sdk.SidecarPrivacyRow
@@ -152,7 +152,7 @@ internal fun PrivacyNotices(
 internal fun PresenceRegistration(displayed: PrivateReading, register: () -> Unit) {
     var confirm by remember(displayed) { mutableStateOf(false) }
     TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_add_key)) }
-    if (confirm) AlertDialog(
+    if (confirm) FoldSafeAlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { confirm = false },
         text = { Text(stringResource(R.string.private_add_key_confirm)) },
@@ -235,7 +235,7 @@ internal fun SavedRow(
             if (canErase) TextButton(onClick = { confirm = true }) { Text(stringResource(R.string.private_erase)) }
         }
     }
-    if (confirm && canErase) AlertDialog(
+    if (confirm && canErase) FoldSafeAlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { confirm = false },
         title = { Text(stringResource(R.string.private_erase_check)) },
@@ -319,7 +319,7 @@ internal fun RunPrivacy(
         }
     }
     val preview = data.preview ?: return
-    AlertDialog(
+    FoldSafeAlertDialog(
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         onDismissRequest = { model.confirm(displayed, false) },
         title = { Text(stringResource(R.string.private_redact)) },

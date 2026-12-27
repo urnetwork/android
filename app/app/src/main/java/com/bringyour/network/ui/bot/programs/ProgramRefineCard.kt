@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -15,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.botSanitize
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
 
@@ -49,7 +49,7 @@ internal fun ProgramRefineCard(
         }
     }
     if (review != null) {
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = { if (!busy) dismiss() },
             title = { Text(if (review.choice.on) title else stringResource(id = R.string.programs_refine_off)) },
             text = {

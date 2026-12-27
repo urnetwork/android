@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
@@ -39,6 +38,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.awaitCancellation
@@ -278,7 +278,7 @@ private fun BotFileActions(ui: BotFileUi, file: BotFileRevision, model: BotFileS
 /** Nothing leaves sidecar, and no edit is dropped, before the person said so under its warning. */
 @Composable
 private fun BotFileConfirm(action: Int, warning: Int, dismiss: () -> Unit, confirm: () -> Unit) {
-    AlertDialog(
+    FoldSafeAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(stringResource(action)) },
         text = { Text(stringResource(warning)) },

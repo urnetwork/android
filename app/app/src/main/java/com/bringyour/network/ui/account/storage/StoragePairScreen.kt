@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -41,6 +40,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.PageBackground
@@ -179,7 +179,7 @@ internal fun StoragePairScreen(onBack: () -> Unit, onChooseStore: (() -> Unit)? 
     removing?.let { row ->
         val action = StoragePairAction.Unpair(row)
         if (enabled && state?.permits(action, now) == true) {
-            AlertDialog(
+            FoldSafeAlertDialog(
                 onDismissRequest = { removing = null },
                 title = { Text(stringResource(R.string.storage_pair_unpair)) },
                 text = { Text(pairingName(row.peer, row.peerId)) },
