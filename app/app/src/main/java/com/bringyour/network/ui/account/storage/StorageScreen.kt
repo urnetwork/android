@@ -107,6 +107,9 @@ internal fun StorageScreen(
     // the same for the export
     wantsExport: Boolean = false,
     onExportOpened: () -> Unit = {},
+    // the key of the repository whose page another page leads to, "" for none
+    wantedPage: String = "",
+    onPageOpened: () -> Unit = {},
 ) {
     val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
@@ -162,6 +165,8 @@ internal fun StorageScreen(
         onRepositoryOpened = onRepositoryOpened,
         wantsExport = wantsExport,
         onExportOpened = onExportOpened,
+        wantedPage = wantedPage,
+        onPageOpened = onPageOpened,
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
@@ -188,6 +193,9 @@ internal fun StorageFrame(
     // another page leads to the export
     wantsExport: Boolean = false,
     onExportOpened: () -> Unit = {},
+    // another page leads to a repository's, by its key
+    wantedPage: String = "",
+    onPageOpened: () -> Unit = {},
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -213,6 +221,11 @@ internal fun StorageFrame(
         if (!wantsExport || !canExport) return@LaunchedEffect
         onExportOpened()
         open = EXPORT
+    }
+    LaunchedEffect(wantedPage) {
+        if (wantedPage.isEmpty()) return@LaunchedEffect
+        onPageOpened()
+        open = REPOSITORY + wantedPage
     }
     val part = ui?.part
     // one that this list doesn't have any more has no page

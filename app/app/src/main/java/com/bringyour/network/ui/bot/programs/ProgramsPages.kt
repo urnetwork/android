@@ -39,7 +39,6 @@ import com.bringyour.network.ui.bot.review.ReviewerActions
 import com.bringyour.network.ui.bot.review.ReviewerFrame
 import com.bringyour.network.ui.bot.review.ReviewerUi
 import com.bringyour.network.ui.bot.review.reviewerController
-import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.shown
@@ -67,6 +66,10 @@ internal interface ProgramsRoutes {
     // where a person sets which models their agents may use, and starts a first enclave
     fun modelRules() = Unit
     fun enclave() = Unit
+
+    // the services that the person connected, and one repository in Storage, "" for the list there
+    fun connections() = Unit
+    fun repository(key: String) = Unit
 
     // where a file of a Go app's source opens, null where this device reads none
     val editor: GoAppEditor? get() = null
@@ -501,6 +504,8 @@ internal fun TemplatesPage(programId: String, drafts: Boolean, routes: ProgramsR
                 picking = reviewVersion
             }
             override fun openProgram(programId: String) = routes.open(BotProgramsPage.Program(programId))
+            override fun connections() = routes.connections()
+            override fun repositoryAccess(repositoryKey: String) = routes.repository(repositoryKey)
         }
     }
     val version = picking
@@ -598,9 +603,8 @@ private fun ReviewerBody(
 private fun rememberMemorySwitch(pages: BotPageViewModel, routes: ProgramsRoutes): MemorySwitch? {
     val memory = pages.controller("memory", { sidecar, api -> sidecar.openMemoryViewController(api) }, ::memoryController, isLoading = { it.read.isLoading })
     val ui = memory.shown()?.takeUnless { it.read.isLoading } ?: return null
-    val body = ui.read.shown.body
     return MemorySwitch(
-        enabled = ui.enabled.takeIf { body == KitBody.Content || body == KitBody.Empty },
+        enabled = ui.enabled.takeIf { ui.hasSwitch },
         canAct = ui.canAct,
         onEnabled = { on -> memory.controller?.setEnabled(on) },
         onOpen = routes::memory,

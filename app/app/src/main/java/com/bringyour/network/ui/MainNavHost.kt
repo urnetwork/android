@@ -364,6 +364,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.bringyour.network.ui.account.storage.MOVE_HOME
 import com.bringyour.network.ui.account.storage.MOVE_TO_DEVICE
+import com.bringyour.network.ui.settings.privacy.erase.recordEraseScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -2937,11 +2938,12 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        PrivacyScreen(onBack = { navController.popBackStack() })
+                        PrivacyScreen(onErase = { navController.navigate(it) }, onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                recordEraseScreen(navController)
                 composable<Route.NoticeSettings>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
@@ -3326,6 +3328,7 @@ fun MainNavContent(
                 ) { entry ->
                     val wantsRepository by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY, false) }.collectAsState()
                     val wantsExport by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_EXPORT, false) }.collectAsState()
+                    val wantedPage by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY_PAGE, "") }.collectAsState()
                     if (sidecarShell) {
                         StorageScreen(
                             viewModel = hiltViewModel(),
@@ -3350,6 +3353,8 @@ fun MainNavContent(
                             onRepositoryOpened = { entry.savedStateHandle[WANTED_REPOSITORY] = false },
                             wantsExport = wantsExport,
                             onExportOpened = { entry.savedStateHandle[WANTED_EXPORT] = false },
+                            wantedPage = wantedPage,
+                            onPageOpened = { entry.savedStateHandle[WANTED_REPOSITORY_PAGE] = "" },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -3769,6 +3774,9 @@ internal const val WANTED_TEAM_PROJECTS = "wanted_team_projects"
 
 // that "New repository" was wanted, with the entry of Storage
 private const val WANTED_REPOSITORY = "wanted_repository"
+
+// the key of the repository whose page was wanted, with the same entry
+internal const val WANTED_REPOSITORY_PAGE = "wanted_repository_page"
 
 // that the export was wanted, with the same entry
 private const val WANTED_EXPORT = "wanted_export"

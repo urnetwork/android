@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitEnd
@@ -53,16 +54,22 @@ internal fun ProgramSheets(ui: ProgramUi, actions: ProgramActions, links: Progra
 
 @Composable
 private fun RunSheet(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActions, links: ProgramLinks) {
+    // the page of who can read the work stands over the form, which stays as it was typed. Once it is accepted, here or on
+    // another device, the refusal goes by itself, and the run waits for the person's own press
+    var showsTiers by rememberSaveable { mutableStateOf(false) }
+    val needsTiers = ui.refusal?.needsTiers == true
+    LaunchedEffect(needsTiers) { if (!needsTiers) showsTiers = false }
     KitSheet(
         title = stringResource(R.string.programs_run),
         onDismiss = actions::closeSheet,
-        foot = { RunFoot(ui, form, actions, links) },
+        foot = { RunFoot(ui, form, actions, links) { showsTiers = true } },
     ) { RunFields(ui, form, actions) }
+    if (showsTiers && needsTiers) TiersOverAct(onNotNow = { showsTiers = false })
 }
 
 /** Run, and over it why the last try started nothing, with the way to what helps. The form keeps what was typed meanwhile. */
 @Composable
-internal fun RunFoot(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActions, links: ProgramLinks) {
+internal fun RunFoot(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActions, links: ProgramLinks, onTiers: () -> Unit = {}) {
     val refusal = ui.refusal
     if (refusal != null) {
         KitNote(
@@ -70,7 +77,7 @@ internal fun RunFoot(ui: ProgramUi, form: ProgramRunForm, actions: ProgramAction
             Modifier.padding(bottom = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite },
             KitTone.Danger,
         )
-        runWay(refusal, ui.page?.importName.orEmpty(), links)?.let { KitButton(it, KitWeight.Secondary, Modifier.padding(bottom = KitSpace.s), fill = true) }
+        runWay(refusal, ui.page?.importName.orEmpty(), links, onTiers)?.let { KitButton(it, KitWeight.Secondary, Modifier.padding(bottom = KitSpace.s), fill = true) }
     } else if (ui.failedId == Sdk.SidecarProgramActRun) {
         KitNote(stringResource(R.string.connected_apps_unconfirmed), Modifier.padding(bottom = KitSpace.s))
     }
@@ -160,10 +167,12 @@ internal fun runRefused(refusal: ProgramRunRefusal): String {
 
 /** The way out that lies on another page; null for one in the form itself, and for none. */
 @Composable
-private fun runWay(refusal: ProgramRunRefusal, importName: String, links: ProgramLinks): KitAction? = when (refusal.wayId) {
+private fun runWay(refusal: ProgramRunRefusal, importName: String, links: ProgramLinks, onTiers: () -> Unit): KitAction? = when (refusal.wayId) {
     Sdk.SidecarProgramRunWayModel -> KitAction(stringResource(R.string.programs_run_way_model), onClick = links::model)
     Sdk.SidecarProgramRunWayModels -> KitAction(stringResource(R.string.programs_run_way_models), onClick = links::modelRules)
-    Sdk.SidecarProgramRunWayDisclosure -> KitAction(stringResource(R.string.programs_run_way_disclosure)) { links.disclosure(refusal.disclosureId) }
+    Sdk.SidecarProgramRunWayDisclosure -> KitAction(stringResource(R.string.programs_run_way_disclosure)) {
+        if (refusal.needsTiers) onTiers() else links.disclosure(refusal.disclosureId)
+    }
     Sdk.SidecarProgramRunWayEnclave -> KitAction(stringResource(R.string.programs_run_way_enclave), onClick = links::enclave)
     Sdk.SidecarProgramRunWayImport -> KitAction(stringResource(R.string.programs_run_way_import)) { links.import(importName) }
     else -> null

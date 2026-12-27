@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -50,6 +51,23 @@ class MemoryTest : ScreenshotTest() {
             ui = held(12, "")
         }
         field.assertDoesNotExist()
+    }
+
+    // a switch is there only where it is known whether it is on, and where something can be kept
+    @Test
+    fun theSwitchIsLeftOutUntilThereIsAPlaceForMemories() {
+        val empty = PageRead(kitShown("empty", "", false))
+        var ui by mutableStateOf(MemoryUi(read = empty, enabled = true, canAct = true))
+        compose.setContent { URNetworkTheme { MemoryFrame(ui, SidecarHostState.Online, object : MemoryActions {}, onBack = {}) } }
+        compose.onNode(isToggleable()).assertExists()
+        compose.runOnIdle { ui = ui.copy(noVault = true) }
+        compose.onNode(isToggleable()).assertDoesNotExist()
+        compose.onNodeWithText("Nothing remembered", substring = true).assertExists()
+        // kept, and another device has to bring it: never the empty page
+        compose.runOnIdle { ui = MemoryUi(PageRead(kitShown("failed", "", true), errorId = Sdk.SidecarMemoryWaitingForDevice)) }
+        compose.onNode(isToggleable()).assertDoesNotExist()
+        compose.onNodeWithText("Waiting for another of your devices", substring = true).assertExists()
+        compose.onNodeWithText("Nothing remembered", substring = true).assertDoesNotExist()
     }
 
     // the sheet stays with the person's words until the change is kept, and says why it wasn't

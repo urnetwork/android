@@ -15,6 +15,7 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.settings.approvals.presenceText
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamSnapshot
 import com.bringyour.sdk.SidecarTeamViewController
@@ -102,9 +103,15 @@ internal data class TeamDeletionUi(
 
 /** Why the server or the core refused: its id, and its own words where it gave some. */
 @Immutable
-internal data class TeamRefusal(val id: String, val message: String)
+internal data class TeamRefusal(
+    val id: String,
+    val message: String,
+    // why the phone's own unlock didn't confirm it, an Sdk.SidecarPresenceKey*, for SidecarTeamErrorPresence
+    val presenceId: String = "",
+)
 
-internal fun teamRefusal(id: String, message: String): TeamRefusal? = if (id.isEmpty()) null else TeamRefusal(id, message)
+internal fun teamRefusal(id: String, message: String, presenceId: String = ""): TeamRefusal? =
+    if (id.isEmpty()) null else TeamRefusal(id, message, presenceId)
 
 internal fun teamController(controller: SidecarTeamViewController) = object : KitController<SidecarTeamSnapshot, TeamUi> {
     override val viewController = controller
@@ -246,6 +253,7 @@ internal fun teamSignInRefusal(id: String): Int? = when (id) {
 internal fun teamRefusalText(refusal: TeamRefusal): String = teamSignInRefusal(refusal.id)?.let { stringResource(it) } ?: refusal.message.ifEmpty {
     stringResource(
         when (refusal.id) {
+            Sdk.SidecarTeamErrorPresence -> presenceText(refusal.presenceId) ?: R.string.settings_approvals_presence
             Sdk.SidecarTeamErrorUnknown -> R.string.product_updates_email_outcome_unknown
             Sdk.SidecarTeamErrorChanged -> R.string.team_error_changed
             Sdk.SidecarTeamErrorSignedOut -> R.string.sidecar_state_not_signed_in

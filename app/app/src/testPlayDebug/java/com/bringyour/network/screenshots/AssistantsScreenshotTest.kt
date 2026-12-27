@@ -8,7 +8,9 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.assistants.Assistant
 import com.bringyour.network.ui.settings.assistants.AssistantFrame
 import com.bringyour.network.ui.settings.assistants.AssistantsActions
+import com.bringyour.network.ui.settings.assistants.AssistantsCloud
 import com.bringyour.network.ui.settings.assistants.AssistantsComputer
+import com.bringyour.network.ui.settings.assistants.AssistantsHere
 import com.bringyour.network.ui.settings.assistants.AssistantsPage
 import com.bringyour.network.ui.settings.assistants.AssistantsReview
 import com.bringyour.network.ui.settings.assistants.AssistantsUi
@@ -42,6 +44,17 @@ class AssistantsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun clouds() = page("assistants-clouds-compact", some.copy(computers = emptyList(), assistants = emptyList(), clouds = clouds))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun cloudQuestion() = page(
+        "assistants-cloud-turn-on-compact",
+        some.copy(review = AssistantsReview("r", Sdk.SidecarAssistantsActTurnOn, cloudName = "Build box", warningId = Sdk.SidecarAssistantsWarningCathedral)),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun one() {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) { AssistantFrame(some.assistants[0], object : AssistantsActions {}) {} }
@@ -60,6 +73,10 @@ class AssistantsScreenshotTest : ScreenshotTest() {
 
     private companion object {
         val content = PageRead(KitShown(KitBody.Content))
+        val clouds = listOf(
+            AssistantsCloud("c1", "Build box", AssistantsHere(Sdk.SidecarAssistantsAsked, "", canTurnOff = true)),
+            AssistantsCloud("c2", "Mail helper", AssistantsHere(Sdk.SidecarAssistantsOn, "", "https://helper.dana.example/mcp", canTurnOff = true, canConnect = true)),
+        )
         val some = AssistantsUi(
             content,
             computers = listOf(AssistantsComputer("d1", "Studio Mac", "https://studio.dana.example/mcp"), AssistantsComputer("d2", "", "https://nas.dana.example/mcp")),

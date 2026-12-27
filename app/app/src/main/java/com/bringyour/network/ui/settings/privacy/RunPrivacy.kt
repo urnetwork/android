@@ -16,7 +16,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -33,6 +35,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.ViewCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,6 +68,15 @@ private val LocalPrivacyAction = staticCompositionLocalOf<((ByteArray) -> Unit)?
 @Composable
 internal fun RunSelection(select: ((ByteArray) -> Unit)?, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalPrivacyAction provides select, content = content)
+}
+
+/** The page that erases the message whose text this is, null for one that the record doesn't have. */
+private val LocalRunErase = compositionLocalOf<(() -> Unit)?> { null }
+
+/** Gives the text in [content] Erase beside Copy, over the whole message and not over what is selected of it. */
+@Composable
+internal fun RunErase(erase: (() -> Unit)?, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalRunErase provides erase, content = content)
 }
 
 /**
@@ -254,37 +266,57 @@ private const val TAB_STOPS = 40
 @Composable
 internal fun RunSelectableText(text: String, color: Color, style: TextStyle, modifier: Modifier = Modifier) {
     val action = LocalPrivacyAction.current
-    if (action == null) {
+    val erase = LocalRunErase.current
+    if (action == null && erase == null) {
         SelectionContainer(modifier) { KitTabText(AnnotatedString(text), writtenText.merge(style), color) }
         return
     }
     val onSelected by rememberUpdatedState(action)
+    val onErase by rememberUpdatedState(erase)
+    val eraseWords = stringResource(R.string.record_erase_menu)
     val face = LocalFontFamilyResolver.current.resolve(style.fontFamily, style.fontWeight ?: FontWeight.Normal).value as Typeface
-    AndroidView(
+    // its menus are made with the view, so one that gets another thing to offer is made anew
+    key(action != null, erase != null) { AndroidView(
         modifier = modifier,
         factory = { context ->
             TextView(context).apply {
                 setTextIsSelectable(true)
+                if (erase != null) {
+                    ViewCompat.addAccessibilityAction(this, eraseWords) { _, _ ->
+                        onErase?.invoke()
+                        true
+                    }
+                }
                 textAlignment = View.TEXT_ALIGNMENT_TEXT_START
                 customSelectionActionModeCallback = object : ActionMode.Callback {
                     private var redact: MenuItem? = null
+                    private var eraseItem: MenuItem? = null
 
                     override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
-                        redact = menu.add(R.string.private_redact)
+                        if (action != null) redact = menu.add(R.string.private_redact)
+                        if (erase != null) eraseItem = menu.add(R.string.record_erase_menu)
                         return true
                     }
 
                     override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean = false
 
                     override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
+                        if (item === eraseItem) {
+                            mode.finish()
+                            onErase?.invoke()
+                            return true
+                        }
                         if (item !== redact) return false
                         val bytes = selectedBytes(this@apply.text, selectionStart, selectionEnd)
                         mode.finish()
-                        if (bytes != null) onSelected(bytes)
+                        if (bytes != null) onSelected?.invoke(bytes)
                         return true
                     }
 
-                    override fun onDestroyActionMode(mode: ActionMode) { redact = null }
+                    override fun onDestroyActionMode(mode: ActionMode) {
+                        redact = null
+                        eraseItem = null
+                    }
                 }
             }
         },
@@ -302,5 +334,5 @@ internal fun RunSelectableText(text: String, color: Color, style: TextStyle, mod
                 }
             }
         },
-    )
+    ) }
 }

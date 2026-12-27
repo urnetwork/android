@@ -68,6 +68,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitWindowState
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.settings.privacy.erase.RecordEraseRoute
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -75,10 +76,15 @@ import com.bringyour.sdk.Sdk
 
 /** The page of a [BotRemoteSessionRoute], over its controller. */
 @Composable
-internal fun BotRemoteSessionPage(viewModel: BotRemoteSessionViewModel, onBack: () -> Unit, openBalance: (() -> Unit)? = null) {
+internal fun BotRemoteSessionPage(
+    viewModel: BotRemoteSessionViewModel,
+    onBack: () -> Unit,
+    openBalance: (() -> Unit)? = null,
+    onErase: ((RecordEraseRoute) -> Unit)? = null,
+) {
     val host by viewModel.host.collectAsStateWithLifecycle()
     val ui = viewModel.sidecar.shown()
-    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance, viewModel.offers)
+    BotRemoteSessionScreen(viewModel.route, ui, host.takeIf { ui == null }, viewModel.actions, onBack, openBalance, viewModel.offers, onErase)
 }
 
 /**
@@ -96,15 +102,17 @@ internal fun BotRemoteSessionScreen(
     onBack: () -> Unit,
     openBalance: (() -> Unit)? = null,
     calendarOffers: BotCalendarOffers? = null,
+    onErase: ((RecordEraseRoute) -> Unit)? = null,
 ) {
     val holder = if (session.holder.isEmpty()) stringResource(R.string.bot_sessions_another_device) else pageName(session.holder)
     val state = rememberKitWindowState()
-    // what the thread names is on the other side, and opens nothing here. An event is the person's on every device
+    // what the thread names is on the other side, and opens nothing here. An event is the person's on every device, and so is the record
     val links = rememberJobLinks(
-        remember(session.holder, calendarOffers) {
+        remember(session.holder, calendarOffers, onErase) {
             object : BotThreadLinks {
                 override val device = session.holder
                 override val offers = calendarOffers
+                override val erase = onErase
             }
         },
         ui?.acts ?: BotRunActs(),

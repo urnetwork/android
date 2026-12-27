@@ -95,6 +95,9 @@ internal data class BotThreadRow(
     val guestName: String = "",
     // text from outside, which the run read
     val untrusted: Boolean = false,
+    // the run that it is of, and what the record keeps of it, "" while there is nothing to erase
+    val runId: String = "",
+    val entryIds: String = "",
     // an Sdk.SidecarThreadGone* reason for a row with no text
     val gone: String = "",
     val part: BotThreadPart? = null,
@@ -375,6 +378,8 @@ private fun botThreadRow(row: SidecarThreadRow) = BotThreadRow(
     guest = row.isGuest,
     guestName = row.guestName,
     untrusted = row.untrusted,
+    runId = row.runId,
+    entryIds = row.entryIds,
     gone = row.gone,
     part = botThreadPart(row),
 )

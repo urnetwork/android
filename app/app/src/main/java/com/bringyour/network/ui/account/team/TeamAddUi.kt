@@ -190,7 +190,7 @@ private fun teamAddForm(form: SidecarTeamAddForm) = TeamAddFormUi(
     secret = form.secret,
     clientId = form.clientId,
     expireMillis = form.expireMillis,
-    error = teamRefusal(form.errorId, form.errorMessage),
+    error = teamRefusal(form.errorId, form.errorMessage, form.presenceId),
 )
 
 internal fun StringList.texts(): List<String> = sdkValues(len(), ::get) { it }

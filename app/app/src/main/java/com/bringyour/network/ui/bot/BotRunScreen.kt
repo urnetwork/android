@@ -88,6 +88,7 @@ internal fun BotRunScreen(
             override fun leftOpen(itemKey: String) = destinations.leftOpenItem(session?.runId.orEmpty(), session?.agentId.orEmpty(), itemKey)
             override fun plan() = openPlan()
             override fun model() = destinations.routes.models?.invoke() ?: Unit
+            override val erase = destinations.routes.erase
         }
     }
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content

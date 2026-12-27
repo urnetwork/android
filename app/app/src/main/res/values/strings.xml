@@ -646,6 +646,8 @@
     <string name="approval_note_does_assistant_change">It can also change files, sessions and settings there without asking. What reaches other people still asks you.</string>
     <string name="approval_note_does_assistant_code">Approve only if your browser shows this code now. Somebody else who has the address can ask too.</string>
     <string name="approval_note_does_assistant_read">This assistant can read these parts of your network from now on, and its company gets what it reads.</string>
+    <string name="approval_note_does_assistants_open">Claude, ChatGPT and other assistants can then ask to use your network through this cloud computer. You approve each one by itself.</string>
+    <string name="approval_note_does_assistants_provider">If this computer runs on Cathedral, URnetwork’s account key and Cathedral’s staff can run commands on it, so they could read what an assistant reads there.</string>
     <string name="approval_note_does_attached_task">The whole task goes to a session on that device. It runs on your plan, with that device’s permissions.</string>
     <string name="approval_note_does_call_service">This goes to a service you connected, as your account.</string>
     <string name="approval_note_does_create_address">Approving creates this address.</string>
@@ -921,6 +923,13 @@
     <string name="asset_statements" translatable="false">[{ \"include\": \"https://ur.io/.well-known/assetlinks.json\" }]</string>
     <string name="assistants_address">Address</string>
     <string name="assistants_awake">Assistants reach a computer only while it’s awake and online.</string>
+    <string name="assistants_cloud_asked">Waiting for approval. You find the request under Approvals. In a Team, an admin may have to approve it too.</string>
+    <string name="assistants_cloud_cathedral">On Cathedral, URnetwork’s account key and Cathedral’s staff can run commands on this computer, so they could read what an assistant reads there.</string>
+    <string name="assistants_cloud_turn_on_ask">Let assistants use %1$s?</string>
+    <string name="assistants_cloud_turn_on_body">Assistants such as Claude or ChatGPT can then ask to read your files, mail, sessions or devices through this cloud computer, as far as it can read them itself. You approve each one by itself, and choose what it reads and until when. What it reads goes to the company that runs it. To turn this on, you approve one more request under Approvals.</string>
+    <string name="assistants_clouds">Cloud computers</string>
+    <string name="assistants_clouds_note">A cloud computer answers assistants while it runs. While they use it, it doesn’t stop as idle, and each hour costs the same as before. When it stops, its assistants are removed.</string>
+    <string name="assistants_clouds_unread">Your cloud computers can’t be read now.</string>
     <string name="assistants_computers">Your other computers</string>
     <string name="assistants_computers_unread">Your other computers can’t be read now.</string>
     <string name="assistants_connect">Connect an assistant</string>
@@ -937,10 +946,12 @@
     <string name="assistants_refused">Nothing changed.</string>
     <string name="assistants_refused_app">This app can’t serve assistants by itself. In Terminal on this computer, run: ur assistants on</string>
     <string name="assistants_refused_device">This computer can’t serve assistants. It can only read your network, or your Team gives it no address.</string>
-    <string name="assistants_refused_enclave">This is a cloud computer. Turn this on at a computer of your own.</string>
+    <string name="assistants_refused_enclave">This is a cloud computer. Turn this on in the URnetwork app on one of your devices.</string>
     <string name="assistants_refused_network">Sign in on this computer first.</string>
+    <string name="assistants_refused_no_internet">This cloud computer has no internet access, so assistants can’t reach it. Turn its internet access on first.</string>
     <string name="assistants_refused_page">A browser can’t serve assistants. Turn this on in the URnetwork app on your computer. You approve and remove assistants here.</string>
     <string name="assistants_refused_phone">A phone or tablet can’t serve assistants. Turn this on in URnetwork on your computer. You approve and remove assistants here.</string>
+    <string name="assistants_refused_unreachable">This cloud computer can’t be reached now.</string>
     <string name="assistants_remove">Remove</string>
     <string name="assistants_remove_ask">Remove %1$s?</string>
     <string name="assistants_remove_body">It can’t use your network from then on. What it read before, it still has.</string>
@@ -6034,6 +6045,57 @@
     <string name="receive_notifications">Receive connection notifications</string>
     <string name="reconnect">Reconnect</string>
     <string name="reconnect_tunnel_status_indicator">VPN tunnel disconnected 😓</string>
+    <string name="record_erase_checking">Checking what was erased…</string>
+    <string name="record_erase_counting">Counting what goes…</string>
+    <string name="record_erase_empty">Your record has no sessions.</string>
+    <string name="record_erase_entry">Entry %1$s</string>
+    <string name="record_erase_entry_title">Erase this entry?</string>
+    <string name="record_erase_error_failed">Something went wrong.</string>
+    <string name="record_erase_error_forever">This entry stays as long as the record itself.</string>
+    <string name="record_erase_error_gone">This is erased already.</string>
+    <string name="record_erase_error_index_unavailable">The search index can’t be reached, and the words have to go there too.</string>
+    <string name="record_erase_error_missing">Nothing in your record has this ID.</string>
+    <string name="record_erase_error_not_admin">Only an admin of this record can erase from it.</string>
+    <string name="record_erase_error_not_confirmed">Your confirmation is missing.</string>
+    <string name="record_erase_error_offline">Your record can’t be reached.</string>
+    <string name="record_erase_error_too_large">This is too much at once. Erase a part of it.</string>
+    <string name="record_erase_failed">Nothing was erased.</string>
+    <string name="record_erase_goes">This goes</string>
+    <string name="record_erase_helper">A helper’s session</string>
+    <string name="record_erase_in_use">Open now</string>
+    <string name="record_erase_line">Erases for good what your record holds of a session or a message, on every device that has it.</string>
+    <string name="record_erase_menu">Erase…</string>
+    <string name="record_erase_message_title">Erase this message?</string>
+    <string name="record_erase_message_whole">The whole message goes, with the tool calls in it.</string>
+    <string name="record_erase_no_match">No session matches.</string>
+    <string name="record_erase_partial">Not everything was erased.</string>
+    <string name="record_erase_scope">What to erase</string>
+    <string name="record_erase_scope_all">Everything</string>
+    <string name="record_erase_scope_blobs">Only files and long outputs</string>
+    <string name="record_erase_scope_context">Messages and files</string>
+    <string name="record_erase_search">Search sessions, or paste an entry’s ID</string>
+    <string name="record_erase_search_failed">Your history couldn’t be searched.</string>
+    <string name="record_erase_search_partial">Some of your history couldn’t be searched.</string>
+    <string name="record_erase_session_title">Erase this session?</string>
+    <string name="record_erase_session_unnamed">Session without a name</string>
+    <string name="record_erase_stays">This stays</string>
+    <string name="record_erase_stays_author">What its author’s own record holds</string>
+    <string name="record_erase_stays_copies">Exports, backups and other copies</string>
+    <string name="record_erase_stays_facts">That there was something here, when, and on which device</string>
+    <string name="record_erase_stays_memory">What your Bot remembered from it, which Memory lists</string>
+    <string name="record_erase_stays_open">What this session writes from now on, because it’s open</string>
+    <string name="record_erase_stays_rest">The rest of the session</string>
+    <string name="record_erase_stays_team">What your Team’s record says about it</string>
+    <string name="record_erase_stays_unsent">What this device hasn’t sent to the record</string>
+    <string name="record_erase_stays_words">The same words in other messages and files</string>
+    <string name="record_erase_take_session">Erase the whole session instead</string>
+    <string name="record_erase_take_team">See what your Team’s record holds</string>
+    <string name="record_erase_team_line">This is in your Team’s record.</string>
+    <string name="record_erase_title">Erase from the record</string>
+    <string name="record_erase_undone">Erasing can’t be undone.</string>
+    <string name="record_erase_unsure">It isn’t known what was erased. This page keeps checking.</string>
+    <string name="record_erase_working">Erasing…</string>
+    <string name="record_erase_yes">Erase for good</string>
     <string name="recovery_code">Recovery code</string>
     <string name="recovery_code_active">Your recovery code is active.</string>
     <string name="recovery_code_active_unknown">We can’t tell yet whether this code is active. Keep these words until this page says so.</string>
@@ -8367,6 +8429,22 @@
     <string name="templates_removes_rule">Removes the rule</string>
     <string name="templates_removes_skill">Removes the skill</string>
     <string name="templates_repo_draft">Draft: what this repository needs</string>
+    <string name="templates_repository_access">Change who can write</string>
+    <string name="templates_repository_browser">A repository on a git host needs the app or ur. Here you can pick one in your storage.</string>
+    <string name="templates_repository_connect">None of your connections reads this repository. Connect its git host, then try again.</string>
+    <string name="templates_repository_connections">Open Connections</string>
+    <string name="templates_repository_empty">This repository has no files on its main branch. Add some first.</string>
+    <string name="templates_repository_enclave">%1$s can’t write to this repository. Give it access as a writer first.</string>
+    <string name="templates_repository_host">A template opens draft pull requests, and this repository’s host can’t take one from here.</string>
+    <string name="templates_repository_large">This repository is larger than a template can read.</string>
+    <string name="templates_repository_models">%1$s lets only some models read what it answers, so a template can’t work on its repositories.</string>
+    <string name="templates_repository_name">Pick a repository of yours, or type the owner and name of one on your git host, as in acme/api.</string>
+    <string name="templates_repository_pick">Pick one of yours</string>
+    <string name="templates_repository_pick_none">You have no repository that you can write to. You can make one in Storage.</string>
+    <string name="templates_repository_read">%1$s can’t read this repository’s files.</string>
+    <string name="templates_repository_renamed">Its host calls this repository %1$s now.</string>
+    <string name="templates_repository_two_connections">%1$s and %2$s both read this repository. Turn one of them off for service calls first.</string>
+    <string name="templates_repository_write">%1$s can’t write to this repository. Allow it to write first.</string>
     <string name="templates_resume">Resume</string>
     <string name="templates_runner_reviewer">Reviewer %1$s</string>
     <string name="templates_runs">Runs measured</string>
@@ -9265,6 +9343,74 @@
     <plurals name="provider_status_reason_line_tcp">
         <item quantity="one">%1$d of these checks failed only over HTTP/3 (UDP), so this device is offered for TCP traffic only. Some app builds and some networks do not route UDP.</item>
         <item quantity="other">%1$d of these checks failed only over HTTP/3 (UDP), so this device is offered for TCP traffic only. Some app builds and some networks do not route UDP.</item>
+    </plurals>
+    <plurals name="record_erase_before">
+        <item quantity="one">%1$d entry of it is erased already.</item>
+        <item quantity="other">%1$d entries of it are erased already.</item>
+    </plurals>
+    <plurals name="record_erase_done">
+        <item quantity="one">%1$d entry was erased.</item>
+        <item quantity="other">%1$d entries were erased.</item>
+    </plurals>
+    <plurals name="record_erase_goes_files">
+        <item quantity="one">%1$d file or long output</item>
+        <item quantity="other">%1$d files and long outputs</item>
+    </plurals>
+    <plurals name="record_erase_goes_messages">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <plurals name="record_erase_goes_models">
+        <item quantity="one">%1$d model call</item>
+        <item quantity="other">%1$d model calls</item>
+    </plurals>
+    <plurals name="record_erase_goes_on">
+        <item quantity="one">%1$d entry is being erased. That goes on by itself.</item>
+        <item quantity="other">%1$d entries are being erased. That goes on by itself.</item>
+    </plurals>
+    <plurals name="record_erase_goes_other">
+        <item quantity="one">%1$d other entry</item>
+        <item quantity="other">%1$d other entries</item>
+    </plurals>
+    <plurals name="record_erase_goes_tools">
+        <item quantity="one">%1$d tool call</item>
+        <item quantity="other">%1$d tool calls</item>
+    </plurals>
+    <plurals name="record_erase_helpers">
+        <item quantity="one">Also its helper’s session</item>
+        <item quantity="other">Also the sessions of its %1$d helpers</item>
+    </plurals>
+    <plurals name="record_erase_left">
+        <item quantity="one">%1$d entry is as it was.</item>
+        <item quantity="other">%1$d entries are as they were.</item>
+    </plurals>
+    <plurals name="record_erase_more">
+        <item quantity="one">%1$d more. Search to find it.</item>
+        <item quantity="other">%1$d more. Search to find them.</item>
+    </plurals>
+    <plurals name="record_erase_others">
+        <item quantity="one">Another person wrote %1$d of them.</item>
+        <item quantity="other">Other people wrote %1$d of them.</item>
+    </plurals>
+    <plurals name="record_erase_stays_calls">
+        <item quantity="one">%1$d model call, without what the model was given</item>
+        <item quantity="other">%1$d model calls, without what the model was given</item>
+    </plurals>
+    <plurals name="record_erase_stays_helpers">
+        <item quantity="one">%1$d session of a helper</item>
+        <item quantity="other">%1$d sessions of helpers</item>
+    </plurals>
+    <plurals name="record_erase_stays_runs">
+        <item quantity="one">%1$d session that goes on from this one, without its beginning</item>
+        <item quantity="other">%1$d sessions that go on from this one, without their beginning</item>
+    </plurals>
+    <plurals name="record_erase_stays_search">
+        <item quantity="one">The session’s name beside %1$d other entry in the search index</item>
+        <item quantity="other">The session’s name beside %1$d other entries in the search index</item>
+    </plurals>
+    <plurals name="record_erase_stays_shared">
+        <item quantity="one">%1$d message elsewhere, without a part that it shares with this</item>
+        <item quantity="other">%1$d messages elsewhere, without a part that they share with this</item>
     </plurals>
     <plurals name="referral_celebration_detail">
         <item quantity="one">A friend just joined URnetwork with your code. You\'re both earning +%2$d GiB a day of free data — for life.</item>

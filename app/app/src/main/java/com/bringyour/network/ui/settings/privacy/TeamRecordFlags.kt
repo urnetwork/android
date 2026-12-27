@@ -17,14 +17,14 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.pageAddress
-import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.settings.privacy.erase.RecordEraseRoute
 import com.bringyour.sdk.SidecarPrivacySnapshot
 
 /**
  * An entry of the Team's record that holds a value which somebody redacted,
- * flagged to this person as its author or as one who may erase it. This app
- * erases none: an Owner or Admin is given what does it in a terminal.
+ * flagged to this person as its author or as one who may erase it: an Owner or
+ * Admin gets the page that asks before it erases one.
  */
 @Immutable
 internal data class TeamRecordFlag(
@@ -32,13 +32,13 @@ internal data class TeamRecordFlag(
     // the entry's fields that hold it, as the record names them
     val fields: List<String> = emptyList(),
     val canErase: Boolean = false,
-    // with it, what erases the entry with ur, to be copied exactly
-    val eraseCommand: String = "",
+    // the log that it is in
+    val logId: String = "",
 )
 
 internal fun SidecarPrivacySnapshot.toTeamFlags(): List<TeamRecordFlag> = teamFlags?.let { list ->
     sdkValues(list.len(), list::get) { flag ->
-        TeamRecordFlag(flag.entryId, flag.fields?.let { names -> sdkValues(names.len(), names::get) { it } }.orEmpty(), flag.canErase, flag.eraseCommand)
+        TeamRecordFlag(flag.entryId, flag.fields?.let { names -> sdkValues(names.len(), names::get) { it } }.orEmpty(), flag.canErase, flag.logId)
     }
 }.orEmpty()
 
@@ -72,22 +72,20 @@ private fun flagFields(flag: TeamRecordFlag): String? {
     return if (flag.fields.isEmpty()) null else stringResource(R.string.private_flag_fields, ListFormatter.getInstance(locale).format(flag.fields))
 }
 
-/** One flagged entry: its whole id, where the value is, and who can erase it, with what. */
+/** One flagged entry: its whole id, where the value is, and Erase or who can. */
 @Composable
-internal fun TeamFlagPane(flag: TeamRecordFlag, onClose: () -> Unit) {
+internal fun TeamFlagPane(flag: TeamRecordFlag, onErase: (RecordEraseRoute) -> Unit, onClose: () -> Unit) {
     val fields = flagFields(flag)
-    val erase = stringResource(R.string.private_flag_erase)
+    val erase = stringResource(R.string.record_erase_menu)
     val others = stringResource(R.string.private_flag_others)
-    val copyWords = stringResource(R.string.copy)
-    val copy = rememberKitCopy()
     KitScreen(title = stringResource(R.string.private_flags_title), onBack = onClose) {
         KitColumn {
             block("entry") { KitCode(flag.entryId) }
             if (fields != null) note(fields, key = "fields")
             if (flag.canErase) {
-                note(erase, key = "erase")
-                block("command") { KitCode(flag.eraseCommand) }
-                block("copy") { KitButton(KitAction(copyWords) { copy(copyWords, flag.eraseCommand, false) }, KitWeight.Secondary, fill = true) }
+                block("erase") {
+                    KitButton(KitAction(erase, danger = true) { onErase(RecordEraseRoute(logId = flag.logId, entryId = flag.entryId)) }, KitWeight.Secondary, fill = true)
+                }
             } else {
                 note(others, key = "others")
             }

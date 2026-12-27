@@ -22,6 +22,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.approvals.presenceText
 import com.bringyour.network.ui.settings.devices.DeviceLetIn
 import com.bringyour.network.ui.settings.devices.deviceLetInLines
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -55,11 +56,11 @@ class TeamKeyFormTest {
         asked += what
     }
 
-    private fun form(key: TeamKeyFields, wayId: String = Sdk.SidecarTeamWayAuthKey, stateId: String = Sdk.SidecarTeamStepEdit) = TeamAddFormUi(
+    private fun form(key: TeamKeyFields, wayId: String = Sdk.SidecarTeamWayAuthKey, stateId: String = Sdk.SidecarTeamStepEdit, error: TeamRefusal? = null) = TeamAddFormUi(
         id = 1, wayId = wayId, stateId = stateId, email = "", emailErrorId = "", roleId = "", roles = emptyList(), expireDays = 0, expireDaysChoices = emptyList(),
         seatsFull = false, uses = 5, usesErrorId = "", expireSeconds = 30L * 24 * 60 * 60,
         expireSecondsChoices = listOf(1L, 30L, 90L).map { it * 24 * 60 * 60 }, ephemeral = false, key = key, scopes = emptyList(),
-        chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = null,
+        chosenScopes = emptySet(), canSend = true, sendReasonId = "", secret = "", clientId = "", expireMillis = 0, error = error,
     )
 
     private fun open() = compose.setContent {
@@ -91,6 +92,19 @@ class TeamKeyFormTest {
         show(TeamKeyFields(role = servers, roles = listOf(servers)))
         letsIn().performScrollTo().assertIsEnabled().performClick()
         assertAsked("role tag:servers", "role ", "lets in true")
+    }
+
+    // the shared code asks for the phone's own unlock right after Make, and says why it didn't pass
+    @Test
+    fun aKeyThatThePhoneDidNotConfirmSaysWhy() {
+        open()
+        val key = TeamKeyFields(role = servers, roles = listOf(servers), preApproved = true)
+        fun failed(presenceId: String) =
+            form(key, stateId = Sdk.SidecarTeamStepFailed, error = teamRefusal(Sdk.SidecarTeamErrorPresence, "", presenceId))
+        compose.runOnIdle { form = failed(Sdk.SidecarPresenceKeyLost) }
+        compose.onNodeWithText(words(presenceText(Sdk.SidecarPresenceKeyLost)!!), substring = true).assertExists()
+        compose.runOnIdle { form = failed("a reason of next year") }
+        compose.onNodeWithText(words(R.string.settings_approvals_presence), substring = true).assertExists()
     }
 
     @Test
