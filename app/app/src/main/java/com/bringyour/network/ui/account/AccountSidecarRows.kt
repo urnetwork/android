@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.CardMembership
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Leaderboard
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Storage
@@ -101,6 +102,7 @@ private val accountRowPages: Map<String, AccountRowPage> = mapOf(
     Sdk.SidecarAccountRowProfile to page(R.string.profile, R.drawable.nav_list_item_user, Route.Profile),
     Sdk.SidecarAccountRowSessions to page(R.string.sessions_title, R.drawable.nav_list_item_sessions, Route.Sessions),
     Sdk.SidecarAccountRowApiKeys to page(R.string.api_keys_title, R.drawable.nav_list_item_api_keys, Route.ApiKeys),
+    Sdk.SidecarAccountRowDomains to page(R.string.team_custom_domain, Icons.Outlined.Language, Route.AccountDomains),
     Sdk.SidecarAccountRowReferrals to page(R.string.referrals, R.drawable.nav_list_item_refer, Route.Referrals),
 )
 

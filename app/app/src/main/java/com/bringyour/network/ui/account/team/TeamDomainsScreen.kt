@@ -1,10 +1,12 @@
 package com.bringyour.network.ui.account.team
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,7 +47,7 @@ import com.bringyour.sdk.SidecarTeamDomainAct
 import com.bringyour.sdk.SidecarTeamDomainsSnapshot
 import com.bringyour.sdk.SidecarTeamDomainsViewController
 
-/** The Team's domains (TM9, sidecar_team_domains_view_controller.go). */
+/** The network's domains (TM9, sidecar_team_domains_view_controller.go): a Team's, or those of a network that is none. */
 @Immutable
 internal data class TeamDomainsUi(
     val read: PageRead,
@@ -136,6 +138,18 @@ internal interface TeamDomainsActions {
     fun closeRemoval(id: Long) = Unit
 }
 
+/** The own domains of a network that is no Team, from the person's own pages: the Team's page, and what opens over it. */
+@Composable
+internal fun AccountDomainsScreen(viewModel: TeamViewModel, onBack: () -> Unit) {
+    val open by viewModel.shellOpen.collectAsState()
+    LaunchedEffect(open) { if (!open) onBack() }
+    if (!open) return
+    val place = viewModel.places.last()
+    val back: () -> Unit = { if (!viewModel.back()) onBack() }
+    BackHandler(enabled = 1 < viewModel.places.size, onBack = back)
+    TeamDomainsPage(viewModel, if (place == TeamPlace.Overview) TeamPlace.Domains else place, back)
+}
+
 @Composable
 internal fun TeamDomainsPage(viewModel: TeamViewModel, place: TeamPlace, onBack: () -> Unit) {
     val page = viewModel.domains
@@ -214,7 +228,8 @@ internal fun TeamDomainsFrame(ui: TeamDomainsUi?, host: SidecarHostState, action
         onBack = onBack,
         foot = if (ui == null || ui.changeReasonId == Sdk.SidecarTeamNotRole) null else {
             {
-                TeamFootNote(teamReason(ui.changeReasonId))
+                // the read itself says that the plan isn't known
+                if (ui.changeReasonId != Sdk.SidecarTeamNotUnread) TeamFootNote(teamReason(ui.changeReasonId))
                 KitButton(
                     KitAction(
                         stringResource(R.string.team_domain_add),

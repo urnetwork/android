@@ -101,6 +101,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.AccountLeaderboard, Route.AccountLeaderboard.serializer()),
     named(Route.AccountNetwork, Route.AccountNetwork.serializer()),
     named(Route.AccountPages, Route.AccountPages.serializer()),
+    named(Route.AccountDomains, Route.AccountDomains.serializer()),
     named(Route.ComputeBalance, Route.ComputeBalance.serializer()),
     named(Route.Team, Route.Team.serializer()),
     named(Route.TeamJoin, Route.TeamJoin.serializer()),

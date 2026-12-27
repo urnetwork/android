@@ -139,6 +139,7 @@ import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
 import com.bringyour.network.ui.account.storage.TakeoutScreen
 import com.bringyour.network.ui.account.storage.UnsentScreen
+import com.bringyour.network.ui.account.team.AccountDomainsScreen
 import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
 import com.bringyour.network.ui.account.team.TeamAskScreen
@@ -2982,6 +2983,20 @@ fun MainNavContent(
                         navigate = { if (shows()) navController.navigate(it) },
                         onBack = { if (shows()) navController.popBackStack() },
                     )
+                }
+
+                // Account -> Account -> Custom domain, for a network that is no Team
+                composable<Route.AccountDomains>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    if (sidecarShell) {
+                        AccountDomainsScreen(hiltViewModel(entry), onBack = { if (navController.currentBackStackEntry === entry) navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
 
                 // Account -> Leaderboard (A2) in the shell, beside the list

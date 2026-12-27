@@ -48,7 +48,7 @@ internal class TeamViewModel @Inject constructor(
     val shellOpen = gate.open
     val hostState = host.state
 
-    val overview = page({ sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController) { it.read }
+    val overview by lazy { page({ sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController) { it.read } }
     val people by lazy { page({ sidecar, api -> sidecar.openTeamPeopleViewController(api) }, ::teamPeopleController) { it.read } }
     val projects by lazy { page({ sidecar, api -> sidecar.openTeamProjectsViewController(api) }, ::teamProjectsController) { it.read } }
     val agents by lazy { page({ sidecar, api -> sidecar.openTeamAgentsViewController(api) }, ::teamAgentsController) { it.read } }
