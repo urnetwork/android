@@ -42,11 +42,11 @@ class TeamRulesReposFixtureTest {
     fun eachRepositorySaysOnlyWhatChangesForIt() {
         compose.setContent { URNetworkTheme { TeamRulesReviewFrame(change, object : TeamDraftActions {}) } }
         has(words(R.string.team_rules_repos_moved), 0)
-        compose.runOnIdle { change = review.copy(repos = listOf(TeamRulesRepo("team/site", added = 3), TeamRulesRepo("team/keys", removed = 2, unseated = 4))) }
+        compose.runOnIdle { change = review.copy(repos = listOf(TeamRulesRepo("team/site", added = 3), TeamRulesRepo("team/keys", removed = 2))) }
         compose.waitForIdle()
         for (line in listOf(
             words(R.string.team_rules_repos_moved), "team/site", "team/keys",
-            words(R.string.team_rules_repo_gains, "3"), words(R.string.team_rules_repo_loses, "2"), words(R.string.team_rules_repo_unseated, "4"),
+            words(R.string.team_rules_repo_gains, "3"), words(R.string.team_rules_repo_loses, "2"),
         )) has(line)
         has(words(R.string.team_rules_repo_gains, "0"), 0)
         has(words(R.string.team_rules_repo_loses, "0"), 0)

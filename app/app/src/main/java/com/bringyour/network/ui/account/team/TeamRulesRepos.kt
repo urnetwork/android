@@ -21,12 +21,10 @@ internal data class TeamRulesRepo(
     // that may read it from then on, and that may no longer
     val added: Long = 0,
     val removed: Long = 0,
-    // that may read it and get no key, since all its seats are taken
-    val unseated: Long = 0,
 )
 
 internal fun teamRulesRepos(repos: SidecarTeamRulesRepoList): List<TeamRulesRepo> =
-    sdkValues(repos.len(), repos::get) { TeamRulesRepo(it.repoId, it.addedCount, it.removedCount, it.unseatedCount) }
+    sdkValues(repos.len(), repos::get) { TeamRulesRepo(it.repoId, it.addedCount, it.removedCount) }
 
 /** One of them, with a line for each thing that the change does to it. */
 @Composable
@@ -37,6 +35,5 @@ internal fun TeamRulesRepoRow(repo: TeamRulesRepo) = KitRow(
     supporting = listOfNotNull(
         if (repo.added == 0L) null else stringResource(R.string.team_rules_repo_gains, kitCount(repo.added)),
         if (repo.removed == 0L) null else stringResource(R.string.team_rules_repo_loses, kitCount(repo.removed)),
-        if (repo.unseated == 0L) null else stringResource(R.string.team_rules_repo_unseated, kitCount(repo.unseated)),
     ).joinToString("\n").ifEmpty { null },
 )

@@ -92,7 +92,7 @@ internal data class TeamRulesChangeUi(
     // whom the policy names for the first time
     val people: List<TeamNamedPerson> = emptyList(),
     val repoCount: Long = 0,
-    // the first of those, then the ones that can't seat a device
+    // the first of those whose readers it moves
     val repos: List<TeamRulesRepo> = emptyList(),
     // enclaves that an SSH rule names and lets nobody into
     val closedEnclaves: List<TeamRulePart> = emptyList(),
