@@ -126,7 +126,7 @@ internal fun lastingApprovalsController(controller: SidecarStandingApprovalsView
         }
     }
 
-private fun lastingApproval(approval: SidecarStandingApproval) = LastingApproval(
+internal fun lastingApproval(approval: SidecarStandingApproval) = LastingApproval(
     key = approval.key,
     version = approval.version,
     kindId = approval.kindId,

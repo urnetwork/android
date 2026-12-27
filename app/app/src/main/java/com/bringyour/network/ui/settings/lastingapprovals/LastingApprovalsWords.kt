@@ -37,6 +37,7 @@ internal val lastingKinds: Map<String, Int> by lazy {
         Sdk.SidecarStandingKindGroupAddress to R.string.approval_act_alias_create,
         Sdk.SidecarStandingKindSpendingLimit to R.string.approval_act_compute_budget_raise,
         Sdk.SidecarStandingKindMailServer to R.string.approval_act_mail_tls_unauthenticated,
+        Sdk.SidecarStandingKindAssistant to R.string.approval_act_assistant_use,
     )
 }
 
@@ -44,10 +45,13 @@ internal val lastingKinds: Map<String, Int> by lazy {
 internal fun lastingUnnamedAct(approval: LastingApproval): String? =
     if (approval.kindId == Sdk.SidecarStandingKindTemplate) unnamedApprovalAct(Sdk.SidecarApprovalKindRequest, approval.actionId) else null
 
+// a program's name, or what an assistant calls itself
+private val named = setOf(Sdk.SidecarStandingKindProgramShare, Sdk.SidecarStandingKindProgramSchedule, Sdk.SidecarStandingKindAssistant)
+
 /** What it is for, as somebody else named it: text, never a link. Null where nothing on record says so. */
 internal fun lastingName(approval: LastingApproval): String? = when {
     approval.name.isEmpty() -> null
-    approval.kindId == Sdk.SidecarStandingKindProgramShare || approval.kindId == Sdk.SidecarStandingKindProgramSchedule -> pageName(approval.name)
+    approval.kindId in named -> pageName(approval.name)
     // a host, a repository, a socket, a port, an address, an amount
     else -> pageAddress(approval.name)
 }
@@ -139,6 +143,13 @@ internal fun lastingOutcomeWords(outcomeId: String): Int = when (outcomeId) {
     else -> R.string.approvals_lasting_still
 }
 
+/** The question before a Take back. */
+@Composable
+internal fun lastingQuestion(approval: LastingApproval): String =
+    if (approval.kindId != Sdk.SidecarStandingKindAssistant) stringResource(R.string.approvals_lasting_ask) else {
+        stringResource(R.string.assistants_remove_ask, pageName(approval.name))
+    }
+
 /** What the person agrees to with Take back: what changes, and what stays. */
 @Composable
 internal fun lastingConsequence(approval: LastingApproval): String {
@@ -157,6 +168,7 @@ internal fun lastingConsequence(approval: LastingApproval): String {
         Sdk.SidecarStandingKindGroupAddress -> stringResource(R.string.approvals_lasting_ask_address)
         Sdk.SidecarStandingKindSpendingLimit -> stringResource(R.string.approvals_lasting_ask_limit)
         Sdk.SidecarStandingKindMailServer -> stringResource(R.string.approvals_lasting_ask_mail_server)
+        Sdk.SidecarStandingKindAssistant -> stringResource(R.string.assistants_remove_body)
         else -> approval.deviceName.ifEmpty { approval.targetDeviceName }.ifEmpty { null }
             ?.let { stringResource(R.string.approvals_lasting_ask_access, pageName(it)) } ?: asks
     }
@@ -164,6 +176,7 @@ internal fun lastingConsequence(approval: LastingApproval): String {
 
 @StringRes
 internal fun lastingGroupWords(groupId: String): Int = when (groupId) {
+    Sdk.SidecarStandingGroupAssistants -> R.string.assistants_title
     Sdk.SidecarStandingGroupPrograms -> R.string.bot_programs_title
     Sdk.SidecarStandingGroupRepositories -> R.string.git_repositories
     Sdk.SidecarStandingGroupRepeated -> R.string.approvals_lasting_several

@@ -150,6 +150,8 @@ sealed class Route {
     @Serializable object ConnectedServices : Route()
     @Serializable object AutomaticApprovals : Route()
     @Serializable object LastingApprovals : Route()
+
+    @Serializable object Assistants : Route()
     @Serializable object PendingApprovals : Route()
     // what a removed device may have set, until the person says that it is theirs
     @Serializable object SettingsToConfirm : Route()
