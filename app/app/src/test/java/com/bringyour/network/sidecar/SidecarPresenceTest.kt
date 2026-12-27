@@ -310,7 +310,7 @@ class SidecarPresenceTest {
         assertTrue(activity.contains("android:excludeFromRecents=\"true\""))
         // the main manifest declares no such activity, so other flavors have none
         assertFalse(moduleFile("src/main/AndroidManifest.xml").readText().contains("SidecarPresenceActivity"))
-        for (flavor in listOf("ungoogle", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("ungoogle", "solana_dapp")) {
             val none = moduleFile("src/$flavor/java/com/bringyour/network/sidecar/SidecarPresenceAuthenticators.kt").readText()
             assertTrue(flavor, none.contains("SidecarPresenceAuthenticatorFactory { null }"))
             assertFalse(flavor, none.contains("Fido"))

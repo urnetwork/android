@@ -195,7 +195,7 @@ func TestMockLocationStartReadsSignalsOnlyWhenOn(t *testing.T) {
 }
 
 func TestPlayServicesCheckStaysGuarded(t *testing.T) {
-	for _, flavor := range []string{"google", "solana_dapp", "ethos_dapp"} {
+	for _, flavor := range []string{"google", "solana_dapp"} {
 		where := flavor + "/java/com/bringyour/network/location/FusedMockLocationSupport.kt"
 		code := mockSignalKotlin(t, where)
 		body := mockSignalBody(t, where, code, "fun supportsFusedMockLocation(context: Context): Boolean")

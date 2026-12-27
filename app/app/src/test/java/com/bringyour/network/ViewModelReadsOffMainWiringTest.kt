@@ -215,6 +215,20 @@ class ViewModelReadsOffMainWiringTest {
     }
 
     @Test
+    fun theOptimizeLineIsReadOffTheMainThread() {
+        val viewModel = normalized("connect/OptimizeViewModel.kt")
+        val open = body(viewModel, "private fun openController(")
+        assertTrue(open, open.contains("readings = openLiveReadings( scope = viewModelScope, readContext = Dispatchers.Default, read = { readOptimizeLine(vc) }, publish = { reading -> if (controller === vc && reading != null) { line = reading } },"))
+        assertTrue(open, open.contains("subscribe = { request -> controllerSub = vc.addListener { request() } },"))
+        assertTrue(body(viewModel, "private fun closeController(").contains("readings?.close()"))
+        // the snapshot is read in the reading only
+        assertFalse(viewModel, viewModel.contains("vc.snapshot"))
+        val reading = normalized("connect/OptimizeLineReading.kt")
+        assertEquals(1, reading.split("vc.snapshot").size - 1)
+        assertFalse(normalized("connect/OptimizeLine.kt").contains("OptimizeSnapshot"))
+    }
+
+    @Test
     fun theProviderLocationsAreReadOffTheMainThread() {
         val viewModel = normalized("connect/providerlocations/ProviderLocationsViewModel.kt")
         val attach = body(viewModel, "private fun attach(")

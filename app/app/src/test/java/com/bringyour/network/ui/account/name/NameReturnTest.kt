@@ -28,7 +28,7 @@ class NameReturnTest {
     // it moves a name and signs nobody in, so no sign-in may take it first
     @Test
     fun everyBuildAsksForItBeforeAnySignIn() {
-        for (flavor in listOf("google", "ungoogle", "ethos_dapp", "solana_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val links = source("$flavor/java/com/bringyour/network/LoginActivity.kt")
             val name = links.indexOf("if (Sdk.isSidecarNameReturnUrl(u.toString())) {")
             val signedIn = links.indexOf("if (app.device != null) {", name)

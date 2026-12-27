@@ -28,6 +28,7 @@ list */java/com/bringyour/network/ui/login/LoginViewModel.kt googleLogin
   methods, once per tap. There is no device yet, so nothing of the sdk's
   runs that could keep Go busy.
 
+list main/java/com/bringyour/network/ui/login/SsoSignInStack.kt rememberSsoDefaultStack
 list main/java/com/bringyour/network/ui/login/SsoSignInStack.kt rememberSsoSignInStack
   The sign-in buttons of the build, a short constant list, once as
   the sign-in screen opens; it must be there for the first frame.

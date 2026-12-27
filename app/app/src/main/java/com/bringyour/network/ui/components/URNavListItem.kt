@@ -97,7 +97,7 @@ private fun URNavListItemRow(
                 if (selected) {
                     Modifier
                         .background(MainTintedBackgroundBase)
-                        .border(1.dp, Pink.copy(alpha = 0.35f))
+                        .border(1.dp, Pink)
                         .semantics { this.selected = true }
                 } else {
                     Modifier

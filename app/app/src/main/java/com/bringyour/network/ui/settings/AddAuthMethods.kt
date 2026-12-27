@@ -23,9 +23,9 @@ import kotlinx.coroutines.flow.asStateFlow
  * The add sign-in method sheet's options, the same on every app (ur.io
  * AddSignInSheet, apple AddAuthSheetMethods): the single sign-on stack of the
  * sign-in screen, Google, Apple, Microsoft and X in that order, as the sdk's
- * stack holds them (rememberSsoSignInStack), then a wallet (Solana or
+ * stack holds them (rememberSsoDefaultStack), then a wallet (Solana or
  * Bittensor), and an email or phone with a code. The Play services flavors
- * (play, solana_dapp, ethos_dapp) add Google natively; the ungoogle (github)
+ * (play, solana_dapp) add Google natively; the ungoogle (github)
  * flavor adds Google in the browser (launchGoogleOAuth), and every flavor adds
  * Apple in the browser, and Microsoft and X through the sdk's browser flow
  * (launchBrowserSignIn).

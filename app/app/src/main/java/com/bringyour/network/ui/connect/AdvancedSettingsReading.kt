@@ -25,6 +25,10 @@ class AdvancedSettingsReading(
     val maxProvidersUpperBound: Long,
     val residentialOnly: Boolean,
     val uniqueIp: Boolean,
+    // New address, under Unique IP while it is on: whether it can be pressed,
+    // and one of Sdk.AdvancedNewAddressNote* beside it
+    val newAddressEnabled: Boolean,
+    val newAddressNote: String,
     // the row's chips
     val chips: List<AdvancedSummaryChip>,
     val carrierId: String,
@@ -38,6 +42,9 @@ class AdvancedSettingsReading(
     val fixedIpBackup: ConnectLocation?,
     val fixedIpBackupEnabled: Boolean,
     val fixedIpBackupReason: String,
+    val postQuantumEncryption: Boolean,
+    // whether the panel has the switch at all
+    val postQuantumEncryptionAvailable: Boolean,
     // one of Sdk.ExitFilterStatus*
     val exitFilterStatus: String,
     val speedConnected: Boolean,
@@ -68,6 +75,8 @@ data class AdvancedSpeedRowReading(
     val latencyMillis: Long,
     val hasSpeed: Boolean,
     val speedMbps: Long,
+    // the test could measure no more: the provider may be faster
+    val speedAtLeast: Boolean,
     val slow: Boolean,
     // too old to answer the speed test: "Speed test not supported" in place
     // of its speed
@@ -95,6 +104,8 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
         maxProvidersUpperBound = snapshot.maxProvidersUpperBound,
         residentialOnly = snapshot.residentialOnly,
         uniqueIp = snapshot.uniqueIp,
+        newAddressEnabled = snapshot.newAddressEnabled,
+        newAddressNote = snapshot.newAddressNote,
         chips = advancedSummaryChips(snapshot.chips),
         carrierId = snapshot.carrierId,
         carrierName = snapshot.carrierName,
@@ -113,6 +124,8 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
         fixedIpBackup = snapshot.fixedIpBackup,
         fixedIpBackupEnabled = snapshot.fixedIpBackupEnabled,
         fixedIpBackupReason = snapshot.fixedIpBackupReason,
+        postQuantumEncryption = snapshot.postQuantumEncryption,
+        postQuantumEncryptionAvailable = snapshot.postQuantumEncryptionAvailable,
         exitFilterStatus = snapshot.exitFilterStatus,
         speedConnected = snapshot.speedConnected,
         speedHasSlowProviders = snapshot.speedHasSlowProviders,
@@ -126,6 +139,7 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
                 latencyMillis = row.latencyMillis,
                 hasSpeed = row.hasSpeed,
                 speedMbps = row.speedMbps,
+                speedAtLeast = row.speedAtLeast,
                 slow = row.slow,
                 legacy = row.legacy,
                 removable = row.removable,

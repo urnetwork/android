@@ -8,8 +8,8 @@ import org.junit.Test
 
 /**
  * The payment method row and the crypto invoice exist only on the flavors that
- * sell outside a store (mmm/ZCASH-CONTRACT.md §6.3): github/F-Droid,
- * solana_dapp and ethos_dapp compile src/cryptoPay; Play sells through Play
+ * sell outside a store (mmm/ZCASH-CONTRACT.md §6.3): github/F-Droid
+ * and solana_dapp compile src/cryptoPay; Play sells through Play
  * Billing only and compiles none of it, so no toggle, no crypto copy and no
  * crypto code path can be reached there. Shared code reaches the crypto code
  * only through the hooks each side defines (PaymentMethodHooks.kt, empty in
@@ -77,11 +77,11 @@ class PaymentMethodFlavorsTest {
     @Test
     fun onlyTheFlavorsThatSellOutsideAStoreCompileTheCryptoSourceSet() {
         val dirs = sourceSetDirs()
-        for (flavor in listOf("github", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("github", "solana_dapp")) {
             assertTrue("$flavor does not compile src/cryptoPay", dirs[flavor]?.contains("'src/cryptoPay/java'") == true)
         }
         assertEquals("play compiles more than src/google", "'src/google/java'", dirs["play"]?.trim())
-        for (tests in listOf("testGithub", "testSolana_dapp", "testEthos_dapp")) {
+        for (tests in listOf("testGithub", "testSolana_dapp")) {
             assertTrue("$tests does not run the crypto tests", dirs[tests]?.contains("'src/testCryptoPay/java'") == true)
         }
         assertFalse(dirs.containsKey("testPlay"))

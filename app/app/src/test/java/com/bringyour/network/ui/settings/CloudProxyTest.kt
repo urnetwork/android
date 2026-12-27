@@ -53,7 +53,7 @@ class CloudProxyTest {
             CloudProxy.proxiesUrl("ur.io", "abc123", storeApp = true),
         )
         assertTrue(CloudProxy.isStoreApp("play"))
-        for (distribution in listOf("android_direct", "solana_dapp", "ethos_dapp", "")) {
+        for (distribution in listOf("android_direct", "solana_dapp", "")) {
             assertFalse(distribution, CloudProxy.isStoreApp(distribution))
         }
     }

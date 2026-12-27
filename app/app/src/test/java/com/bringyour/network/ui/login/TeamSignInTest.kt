@@ -271,7 +271,7 @@ class TeamSignInTest {
         for (screen in listOf("ui/login/SwitchAccountScreen.kt", "ui/login/SignInLinkScreen.kt", "ui/login/AuthCodeLoginSheet.kt")) {
             assertFalse(screen, source(main + screen).contains("authenticateOwnSignIn"))
         }
-        for (flavor in listOf("google", "ungoogle", "ethos_dapp", "solana_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val initial = source("$flavor/java/com/bringyour/network/ui/login/LoginInitial.kt")
             assertTrue(flavor, between(initial, "    AuthCodeLoginSheet(\n", "\n    )\n").contains("onLogin = onAuthCodeLogin"))
             assertTrue(flavor, initial.contains("val onAuthCodeLogin: (LoginRequest, String) -> Unit = { request, networkJwt -> signIn(request, networkJwt, false) }"))

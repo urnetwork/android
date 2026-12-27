@@ -388,12 +388,13 @@ fun AuthenticatedPopup(
 /**
  * The appearance under the profile (owner, 2026-12-07: "an easy light
  * mode/dark mode/auto toggle under the profile in the account screen"):
- * Settings' toggle, on the menu's rows' surface. A choice recolors the app,
- * this menu included, at once.
+ * Settings' toggle in icons, on the menu's rows' surface. A choice recolors
+ * the app, this menu included, at once.
  */
 @Composable
 fun PopupAppearanceRow() {
     AppearanceToggle(
+        iconsOnly = true,
         modifier = Modifier
             .fillMaxWidth()
             .background(MainBorderBase)

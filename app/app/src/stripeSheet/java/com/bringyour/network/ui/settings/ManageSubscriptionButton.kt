@@ -16,13 +16,13 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.theme.BlueMedium
 
 /**
- * Manage subscription for the dapp builds, which bill through Stripe: the tap
+ * Manage subscription for the dapp build, which bills through Stripe: the tap
  * makes a billing portal session and opens it at once (a portal link expires
  * minutes after it is made). A portal that could not be made says why
  * (PortalPages.customerPortal): sign in again when it was refused before it
  * was sent for want of the network credential, busy, else the portal's line.
- * One copy for both dapp flavors; each kept its own, which opened a link
- * fetched when the screen opened and did nothing when that fetch had failed.
+ * It never opens a link fetched when the screen opened, which did nothing when
+ * that fetch had failed.
  */
 @Composable
 fun ManageSubscriptionButton(

@@ -9,7 +9,7 @@ import (
 )
 
 // The free trial the Stripe flavors' plan cards promise (owner 2026-12-08:
-// "Fix now, through the SDK"). The github, solana_dapp and ethos_dapp flavors
+// "Fix now, through the SDK"). The github and solana_dapp flavors
 // sell Pro through Stripe, and their PlanViewModel printed FREE_TRIAL_DAYS, a
 // 14 of the app's own, while Apple's direct download, reading the same server,
 // promised none: for any account one of them was wrong. The server states the
@@ -29,7 +29,7 @@ const stripeTrialSourceRoot = "app/app/src"
 
 // The Stripe flavors' source sets: each has its own PlanViewModel and
 // SubscriptionOptions.
-var stripeTrialFlavors = []string{"ungoogle", "solana_dapp", "ethos_dapp"}
+var stripeTrialFlavors = []string{"ungoogle", "solana_dapp"}
 
 func stripeTrialRead(t *testing.T, rel string) string {
 	t.Helper()

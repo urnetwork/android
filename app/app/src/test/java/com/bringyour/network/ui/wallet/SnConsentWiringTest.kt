@@ -141,7 +141,7 @@ class SnConsentWiringTest {
     @Test
     fun `every flavor's login activity forwards a consent return before the login takes it`() {
         // C4: the WalletConnect bridge returns to the LoginActivity; a consent session's verdict goes to Earnings
-        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val login = source("$flavor/java/com/bringyour/network/LoginActivity.kt")
             val returns = between(login, "val action = bittensorReturnAction(u.toString(), System.currentTimeMillis())", "bittensorSignMessageLogin(bridgeUri, startedByApp = action is BittensorReturnAction.Proven)")
             val add = returns.indexOf("forwardBittensorAddSignInReturn(this, addReturn, MainActivity::class.java)")
