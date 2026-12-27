@@ -413,7 +413,7 @@ private val partWords = mapOf(
 private val leftIds = setOf(
     Sdk.SidecarTakeoutLeftOldVersions, Sdk.SidecarTakeoutLeftElsewhere, Sdk.SidecarTakeoutLeftMailElsewhere, Sdk.SidecarTakeoutLeftCalendars,
     Sdk.SidecarTakeoutLeftPasskeys, Sdk.SidecarTakeoutLeftLogins, Sdk.SidecarTakeoutLeftLoginsHere, Sdk.SidecarTakeoutLeftTeam,
-    Sdk.SidecarTakeoutLeftUnread,
+    Sdk.SidecarTakeoutLeftMembers, Sdk.SidecarTakeoutLeftDrafts, Sdk.SidecarTakeoutLeftUnread,
 )
 
 @Composable
@@ -428,6 +428,8 @@ private fun leftLine(left: TakeoutLeft): String {
         Sdk.SidecarTakeoutLeftLogins -> stringResource(R.string.takeout_left_logins)
         Sdk.SidecarTakeoutLeftLoginsHere -> stringResource(R.string.takeout_left_logins_here)
         Sdk.SidecarTakeoutLeftTeam -> pluralStringResource(R.plurals.takeout_left_team, count, count)
+        Sdk.SidecarTakeoutLeftMembers -> pluralStringResource(R.plurals.takeout_left_members, count, count)
+        Sdk.SidecarTakeoutLeftDrafts -> pluralStringResource(R.plurals.takeout_left_drafts, count, count)
         else -> pluralStringResource(R.plurals.takeout_left_unread, count, count)
     }
 }

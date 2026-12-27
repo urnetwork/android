@@ -52,7 +52,7 @@ class TakeoutFixtureTest {
         canLogins = true,
         left = listOf(
             TakeoutLeft(Sdk.SidecarTakeoutLeftPasskeys), TakeoutLeft(Sdk.SidecarTakeoutLeftLogins), TakeoutLeft(Sdk.SidecarTakeoutLeftCalendars),
-            TakeoutLeft(Sdk.SidecarTakeoutLeftMailElsewhere), TakeoutLeft("made_up"),
+            TakeoutLeft(Sdk.SidecarTakeoutLeftMailElsewhere), TakeoutLeft(Sdk.SidecarTakeoutLeftMembers, 3), TakeoutLeft(Sdk.SidecarTakeoutLeftDrafts, 1), TakeoutLeft("made_up"),
         ),
     )
     private var ui by mutableStateOf<TakeoutUi?>(ready)
@@ -113,6 +113,9 @@ class TakeoutFixtureTest {
         hasNot(words(R.string.takeout_left_mail_elsewhere))
         button(words(R.string.bot_run_show_more)).performClick()
         has(words(R.string.takeout_left_mail_elsewhere))
+        // what others in the Team keep to themselves, and the work of single devices
+        has(application.resources.getQuantityString(R.plurals.takeout_left_members, 3, 3))
+        has(application.resources.getQuantityString(R.plurals.takeout_left_drafts, 1, 1))
         button(words(R.string.takeout_begin)).assertIsEnabled().performClick()
         assertAsked("logins true", "pick")
     }
