@@ -58,6 +58,12 @@ internal class StorageViewModel @Inject constructor(
     }
 }
 
+/** Of the storage only what becomes of the files after a plan's end, for the page of the credit that would keep them. */
+@HiltViewModel
+internal class StoragePlanEndViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val storage = sidecarPage(host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController)
+}
+
 @HiltViewModel
 internal class OldVersionsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
     val hostState = host.state

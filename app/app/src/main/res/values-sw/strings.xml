@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Haikufaulu. Jaribu tena.</string>
     <string name="calendar_add_error_gone">Kalenda hii haipo tena.</string>
     <string name="calendar_add_error_not_allowed">Kifaa hiki hakiwezi kubadilisha kalenda zako. Tumia kifaa chako kingine.</string>
-    <string name="calendar_add_error_private_name">Anwani hii iko kwenye mtandao wako mwenyewe. Kwa sasa inafanya kazi katika programu ya kompyuta ya Windows au Linux, na katika ur.</string>
     <string name="calendar_add_error_rejected">Seva haikukubali jina la mtumiaji au nenosiri.</string>
     <string name="calendar_add_error_rejected_address">Seva haikukubali anwani hii.</string>
     <string name="calendar_add_error_too_large">Kalenda hii ni kubwa mno kusomwa.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">Ukurasa wa %1$s ulifungwa kabla ya kuingia kukamilika.</string>
     <string name="plans_error_denied">Kuingia kulikataliwa na %1$s.</string>
     <string name="plans_error_expired">Muda wa kuingia umeisha. Unganisha tena.</string>
-    <string name="plans_error_not_ended">%1$s bado ina kuingia huku. Tenganisha tena.</string>
     <string name="plans_failed">Imeshindwa kusoma mipango yako.</string>
     <string name="plans_gateway_recorded">URnetwork huhifadhi nakala kamili iliyosimbwa ya maombi haya kwenye hazina yako mwenyewe.</string>
     <string name="plans_gateway_row">%1$s kwenye %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Subiri idhini</string>
     <string name="programs_place_device">Kifaa kingine</string>
     <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Kifaa hiki</string>
     <string name="programs_plan">Mpango</string>
     <string name="programs_plan_elsewhere">Kifaa kingine kinaendesha hii na ndicho chenye majina ya vipengee.</string>
     <string name="programs_plan_next">Zinazofuata</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Mipangilio, barua pepe, vipindi na faili za Team huhifadhiwa kwa URnetwork. Barua pepe, vipindi na faili zako zimesimbwa kwa njia fiche ili vifaa vyako pekee viweze kuzisoma. Sasa ziko kwenye kifaa hiki (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro inajumuisha %1$s kwa URnetwork. Barua pepe, vipindi na faili zako zimesimbwa kwa njia fiche ili vifaa vyako pekee viweze kuzisoma. Sasa ziko kwenye kifaa hiki (%2$s).</string>
     <string name="storage_move_offer_included">Mpango wako unajumuisha %1$s za hifadhi kwa URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Weka kifaa hiki kikiwa kimewashwa na mtandaoni hadi imalize.</string>
     <string name="storage_move_offer_keep_open">Weka URnetwork wazi kwenye kifaa hiki hadi imalize. Ikifungwa, uhamisho utaendelea utakapoifungua tena.</string>
     <string name="storage_move_offer_let_in">%1$s kinapata ufikiaji kamili: kitaweza kusoma barua pepe, vipindi na faili zako zote. Ili kubatilisha hilo, unaondoa kifaa hicho.</string>
     <string name="storage_move_offer_no_charge">Hakuna kinachoenda kwa URnetwork hadi uchague “%1$s”, na hulipi chochote kabla ya mipangilio yako kufika. Ukiishia hapo, mipangilio itabaki kwa URnetwork, na barua pepe, vipindi na faili zako zitabaki kwenye kifaa hiki.</string>

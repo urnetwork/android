@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">No funcionó. Inténtalo de nuevo.</string>
     <string name="calendar_add_error_gone">Este calendario ya no está.</string>
     <string name="calendar_add_error_not_allowed">Este dispositivo no puede cambiar tus calendarios. Usa otro de tus dispositivos.</string>
-    <string name="calendar_add_error_private_name">Esta dirección está en tu propia red. Por ahora funciona en la app de escritorio para Windows o Linux, y en ur.</string>
     <string name="calendar_add_error_rejected">El servidor no aceptó el nombre de usuario o la contraseña.</string>
     <string name="calendar_add_error_rejected_address">El servidor no aceptó esta dirección.</string>
     <string name="calendar_add_error_too_large">Este calendario es demasiado grande para leerlo.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">La página de %1$s se cerró antes de terminar el inicio de sesión.</string>
     <string name="plans_error_denied">El inicio de sesión se rechazó en %1$s.</string>
     <string name="plans_error_expired">El inicio de sesión venció. Conecta de nuevo.</string>
-    <string name="plans_error_not_ended">%1$s aún conserva este inicio de sesión. Desconecta de nuevo.</string>
     <string name="plans_failed">No se pudieron leer tus planes.</string>
     <string name="plans_gateway_recorded">URnetwork guarda una copia completa y cifrada de estas llamadas en tu propia bóveda.</string>
     <string name="plans_gateway_row">%1$s en %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Esperar aprobación</string>
     <string name="programs_place_device">Otro dispositivo</string>
     <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Este dispositivo</string>
     <string name="programs_plan">Plan</string>
     <string name="programs_plan_elsewhere">Otro dispositivo lo ejecuta y tiene los nombres de los elementos.</string>
     <string name="programs_plan_next">A continuación</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Los ajustes, el correo, las sesiones y los archivos de un Team se guardan con URnetwork. Tu correo, tus sesiones y tus archivos están cifrados para que solo tus dispositivos puedan leerlos. Ahora están en este dispositivo (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro incluye %1$s con URnetwork. Tu correo, tus sesiones y tus archivos están cifrados para que solo tus dispositivos puedan leerlos. Ahora están en este dispositivo (%2$s).</string>
     <string name="storage_move_offer_included">Tu plan incluye %1$s de almacenamiento con URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Deja este dispositivo encendido y en línea hasta que termine.</string>
     <string name="storage_move_offer_keep_open">Deja URnetwork abierto en este dispositivo hasta que termine. Si se cierra, continúa cuando lo abras de nuevo.</string>
     <string name="storage_move_offer_let_in">%1$s obtiene acceso completo: podrá leer todo tu correo, tus sesiones y tus archivos. Para revertirlo, tienes que quitar el dispositivo.</string>
     <string name="storage_move_offer_no_charge">Nada va a URnetwork hasta que elijas «%1$s», y no pagas nada antes de que hayan llegado tus ajustes. Si te detienes ahí, tus ajustes se quedan en URnetwork, y tu correo, tus sesiones y tus archivos se quedan en este dispositivo.</string>

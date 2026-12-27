@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">うまくいきませんでした。もう一度お試しください。</string>
     <string name="calendar_add_error_gone">このカレンダーはもうありません。</string>
     <string name="calendar_add_error_not_allowed">このデバイスではカレンダーを変更できません。別のデバイスを使ってください。</string>
-    <string name="calendar_add_error_private_name">このアドレスは自分のネットワーク内にあります。現在は Windows または Linux のデスクトップアプリと ur で使えます。</string>
     <string name="calendar_add_error_rejected">サーバーがユーザー名またはパスワードを受け付けませんでした。</string>
     <string name="calendar_add_error_rejected_address">サーバーがこのアドレスを受け付けませんでした。</string>
     <string name="calendar_add_error_too_large">このカレンダーは大きすぎて読み取れません。</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">サインインが終わる前に %1$s のページが閉じられました。</string>
     <string name="plans_error_denied">%1$s でサインインが拒否されました。</string>
     <string name="plans_error_expired">サインインの有効期限が切れました。もう一度接続してください。</string>
-    <string name="plans_error_not_ended">このログインはまだ %1$s に残っています。もう一度接続を解除してください。</string>
     <string name="plans_failed">プランを読み込めませんでした。</string>
     <string name="plans_gateway_recorded">URnetwork は、これらの呼び出しの暗号化された完全なコピーをあなた自身の保管庫に保存します。</string>
     <string name="plans_gateway_row">%2$s の %1$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">承認待ち</string>
     <string name="programs_place_device">別のデバイス</string>
     <string name="programs_place_enclave">エンクレーブ</string>
+    <string name="programs_place_this_device">このデバイス</string>
     <string name="programs_plan">計画</string>
     <string name="programs_plan_elsewhere">別のデバイスが実行しており、項目の名前はそのデバイスにあります。</string>
     <string name="programs_plan_next">次</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Team の設定、メール、セッション、ファイルは URnetwork に保存されます。メール、セッション、ファイルは、あなたのデバイスだけが読めるように暗号化されます。現在はこのデバイスにあります（%1$s）。</string>
     <string name="storage_move_offer_here_pro">Pro には URnetwork の %1$s が含まれます。メール、セッション、ファイルは、あなたのデバイスだけが読めるように暗号化されます。現在はこのデバイスにあります（%2$s）。</string>
     <string name="storage_move_offer_included">プランには URnetwork のストレージ %1$s が含まれます。</string>
+    <string name="storage_move_offer_keep_on">完了するまで、このデバイスの電源を入れ、オンラインのままにしてください。</string>
     <string name="storage_move_offer_keep_open">完了するまで、このデバイスで URnetwork を開いたままにしてください。閉じた場合は、もう一度開くと続きから再開します。</string>
     <string name="storage_move_offer_let_in">%1$s はフルアクセスを得ます。すべてのメール、セッション、ファイルを読めるようになります。取り消すには、そのデバイスを削除します。</string>
     <string name="storage_move_offer_no_charge">「%1$s」を選ぶまで、URnetwork には何も送られません。また、設定が届くまでは何も支払いません。そこでやめた場合、設定は URnetwork に残り、メール、セッション、ファイルはこのデバイスに残ります。</string>

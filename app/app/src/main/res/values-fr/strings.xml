@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Cela n’a pas fonctionné. Réessayez.</string>
     <string name="calendar_add_error_gone">Ce calendrier n’existe plus.</string>
     <string name="calendar_add_error_not_allowed">Cet appareil ne peut pas modifier vos calendriers. Utilisez un autre de vos appareils.</string>
-    <string name="calendar_add_error_private_name">Cette adresse est dans votre propre réseau. Pour l’instant, elle fonctionne dans l’application de bureau pour Windows ou Linux, et dans ur.</string>
     <string name="calendar_add_error_rejected">Le serveur n’a pas accepté le nom d’utilisateur ou le mot de passe.</string>
     <string name="calendar_add_error_rejected_address">Le serveur n’a pas accepté cette adresse.</string>
     <string name="calendar_add_error_too_large">Ce calendrier est trop volumineux pour être lu.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">La page de %1$s a été fermée avant la fin de la connexion.</string>
     <string name="plans_error_denied">La connexion a été refusée chez %1$s.</string>
     <string name="plans_error_expired">La connexion a expiré. Connectez à nouveau.</string>
-    <string name="plans_error_not_ended">%1$s a toujours cette connexion. Déconnectez à nouveau.</string>
     <string name="plans_failed">Impossible de lire vos forfaits.</string>
     <string name="plans_gateway_recorded">URnetwork conserve une copie complète et chiffrée de ces appels dans votre propre coffre.</string>
     <string name="plans_gateway_row">%1$s sur %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Attente d’autorisation</string>
     <string name="programs_place_device">Autre appareil</string>
     <string name="programs_place_enclave">Enclave</string>
+    <string name="programs_place_this_device">Cet appareil</string>
     <string name="programs_plan">Plan</string>
     <string name="programs_plan_elsewhere">Un autre appareil l’exécute et détient les noms des éléments.</string>
     <string name="programs_plan_next">Ensuite</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Les paramètres, e-mails, sessions et fichiers d’une Team sont conservés chez URnetwork. Vos e-mails, sessions et fichiers sont chiffrés pour que seuls vos appareils puissent les lire. Ils sont actuellement sur cet appareil (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro comprend %1$s chez URnetwork. Vos e-mails, sessions et fichiers sont chiffrés pour que seuls vos appareils puissent les lire. Ils sont actuellement sur cet appareil (%2$s).</string>
     <string name="storage_move_offer_included">%1$s de stockage chez URnetwork sont compris dans votre forfait.</string>
+    <string name="storage_move_offer_keep_on">Gardez cet appareil allumé et en ligne jusqu’à la fin.</string>
     <string name="storage_move_offer_keep_open">Gardez URnetwork ouvert sur cet appareil jusqu’à la fin. S’il se ferme, le déplacement reprend quand vous le rouvrez.</string>
     <string name="storage_move_offer_let_in">%1$s obtient un accès complet : cet appareil pourra lire tous vos e-mails, sessions et fichiers. Pour revenir en arrière, il faut le retirer.</string>
     <string name="storage_move_offer_no_charge">Rien n’est envoyé à URnetwork tant que vous n’avez pas choisi « %1$s », et vous ne payez rien avant l’arrivée de vos paramètres. Si vous vous arrêtez là, ils restent chez URnetwork, et vos e-mails, sessions et fichiers restent sur cet appareil.</string>

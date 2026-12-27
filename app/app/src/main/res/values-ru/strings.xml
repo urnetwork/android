@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">Не получилось. Попробуйте ещё раз.</string>
     <string name="calendar_add_error_gone">Этого календаря больше нет.</string>
     <string name="calendar_add_error_not_allowed">Это устройство не может изменять ваши календари. Используйте другое своё устройство.</string>
-    <string name="calendar_add_error_private_name">Этот адрес находится в вашей собственной сети. Пока он работает в приложении для Windows или Linux и в ur.</string>
     <string name="calendar_add_error_rejected">Сервер не принял имя пользователя или пароль.</string>
     <string name="calendar_add_error_rejected_address">Сервер не принял этот адрес.</string>
     <string name="calendar_add_error_too_large">Этот календарь слишком большой, его не удаётся прочитать.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">Страница %1$s была закрыта до завершения входа.</string>
     <string name="plans_error_denied">Во входе отказано на странице %1$s.</string>
     <string name="plans_error_expired">Время входа истекло. Подключите снова.</string>
-    <string name="plans_error_not_ended">У %1$s этот вход ещё есть. Отключите снова.</string>
     <string name="plans_failed">Не удалось прочитать ваши тарифы.</string>
     <string name="plans_gateway_recorded">URnetwork хранит полную зашифрованную копию этих запросов в вашем собственном хранилище.</string>
     <string name="plans_gateway_row">%1$s на %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">Ждать одобрения</string>
     <string name="programs_place_device">Другое устройство</string>
     <string name="programs_place_enclave">Анклав</string>
+    <string name="programs_place_this_device">Это устройство</string>
     <string name="programs_plan">План</string>
     <string name="programs_plan_elsewhere">Это выполняет другое устройство, и названия элементов хранятся на нём.</string>
     <string name="programs_plan_next">Далее</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Настройки, почта, сеансы и файлы Team хранятся в URnetwork. Ваша почта, сеансы и файлы зашифрованы так, что прочитать их могут только ваши устройства. Сейчас они на этом устройстве (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro включает %1$s в URnetwork. Ваша почта, сеансы и файлы зашифрованы так, что прочитать их могут только ваши устройства. Сейчас они на этом устройстве (%2$s).</string>
     <string name="storage_move_offer_included">Ваш тариф включает %1$s хранилища в URnetwork.</string>
+    <string name="storage_move_offer_keep_on">Не выключайте это устройство и не отключайте его от сети, пока всё не закончится.</string>
     <string name="storage_move_offer_keep_open">Не закрывайте URnetwork на этом устройстве, пока всё не закончится. Если приложение закроется, перенос продолжится, когда вы откроете его снова.</string>
     <string name="storage_move_offer_let_in">Устройство %1$s получит полный доступ: оно сможет читать всю вашу почту, сеансы и файлы. Чтобы отменить это, нужно удалить устройство.</string>
     <string name="storage_move_offer_no_charge">Ничего не попадёт в URnetwork, пока вы не выберете «%1$s», и вы ничего не платите, пока ваши настройки не перенесены. Если вы остановитесь на этом, они останутся в URnetwork, а почта, сеансы и файлы — на этом устройстве.</string>

@@ -35,6 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.storage.StorageMoveLinks
+import com.bringyour.network.ui.account.storage.StoragePlanEndCard
+import com.bringyour.network.ui.account.storage.StoragePlanEndViewModel
 import com.bringyour.network.ui.bot.providers.ProviderCards
 import com.bringyour.network.ui.bot.providers.hasProviders
 import com.bringyour.network.ui.components.ComputeBarParts
@@ -99,8 +102,11 @@ internal fun BalanceScreen(
     onBack: () -> Unit,
     // null where there is no Storage to open, as in the introduction
     openStorage: (() -> Unit)? = null,
+    // the pages that the card about a plan's end opens, null where there is no Storage either
+    storageLinks: StorageMoveLinks? = null,
     viewModel: BalanceViewModel = hiltViewModel(),
 ) {
+    val planEnd = if (storageLinks == null) null else hiltViewModel<StoragePlanEndViewModel>().storage.shown()?.planEnd
     val sidecarHost by viewModel.host.collectAsState()
     val host = if (viewModel.isAccountOnly) SidecarHostState.Online else sidecarHost
     val ui = viewModel.page.shown() ?: BalanceUi(read = pageReadOf(host).shown)
@@ -120,6 +126,7 @@ internal fun BalanceScreen(
         manage = { plans?.manageRenewal(it) },
         bar = LocalComputeBar.current?.ui?.takeIf { it.shown && it.hasAmounts },
         openStorage = openStorage,
+        planEnd = if (planEnd == null || storageLinks == null) null else ({ StoragePlanEndCard(planEnd, storageLinks) }),
         paygo = plans?.ui?.paygo ?: PaygoPageUi(),
         paygoActions = plans,
         raisesCap = plans?.raisesCap == true,
@@ -145,6 +152,8 @@ internal fun BalanceFrame(
     // the compute balance bar, null before it was read and where there is none
     bar: ComputeBarUi? = null,
     openStorage: (() -> Unit)? = null,
+    // what becomes of the files at URnetwork since the plan ended
+    planEnd: (@Composable () -> Unit)? = null,
     paygo: PaygoPageUi = PaygoPageUi(),
     // null where no plans are read
     paygoActions: PaygoActions? = null,
@@ -201,9 +210,10 @@ internal fun BalanceFrame(
     )
     KitScreen(title = stringResource(R.string.account_compute_balance), onBack = onBack) {
         KitColumn {
+            planEnd?.let { block("plan-end") { it() } }
             providerRows?.let { block("providers") { it() } }
             read(ui.read, words, actions::refresh, skeletonRows = 3) {
-                warnings(ui)
+                warnings(ui, saysFiles = planEnd == null)
                 group("balance") {
                     bar?.let { BalanceParts(it, openStorage) }
                     KitRow(
@@ -253,8 +263,8 @@ internal fun balanceWords(read: KitShown, host: SidecarHostState, empty: String,
 /** The names over the page's cards. */
 private class BalanceTitles(val reserved: String, val agents: String, val models: String, val terms: String)
 
-/** What waits on the person: credit that ran low, and hosted files that will go. */
-private fun KitColumnScope.warnings(ui: BalanceUi) {
+/** What waits on the person: credit that ran low, and with [saysFiles] hosted files that will go, which the card about a plan's end says else. */
+private fun KitColumnScope.warnings(ui: BalanceUi, saysFiles: Boolean) {
     val state = balanceStateWords(ui.state)
     if (state != 0) {
         block("state") {
@@ -267,17 +277,13 @@ private fun KitColumnScope.warnings(ui: BalanceUi) {
             )
         }
     }
-    if (0 < ui.storageDaysLeft) {
+    if (saysFiles && 0 < ui.storageDaysLeft) {
         block("storage-warning") {
             val days = ui.storageDaysLeft.toInt()
             KitAttention(
                 title = pluralStringResource(R.plurals.compute_storage_delete_days, days, days),
                 actions = emptyList(),
-                body = kitFacts(
-                    balanceTime(ui.storageDeleteMillis, planLocale()),
-                    stringResource(R.string.compute_storage_move_files, MIGRATE_COMMAND),
-                ),
-                command = MIGRATE_COMMAND,
+                body = balanceTime(ui.storageDeleteMillis, planLocale()),
             )
         }
     }
@@ -872,5 +878,4 @@ internal fun balanceDay(day: String, locale: Locale): String = runCatching {
     LocalDate.parse(day).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).writtenIn(locale))
 }.getOrDefault(day)
 
-private const val MIGRATE_COMMAND = "ur storage migrate"
 private const val WEEK = 7

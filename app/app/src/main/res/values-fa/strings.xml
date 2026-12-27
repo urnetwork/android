@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">انجام نشد. دوباره امتحان کنید.</string>
     <string name="calendar_add_error_gone">این تقویم دیگر آنجا نیست.</string>
     <string name="calendar_add_error_not_allowed">این دستگاه نمی‌تواند تقویم‌های شما را تغییر دهد. از دستگاه دیگری از خودتان استفاده کنید.</string>
-    <string name="calendar_add_error_private_name">این نشانی در شبکهٔ خود شماست. فعلاً در برنامهٔ رایانه برای Windows یا Linux و در ur کار می‌کند.</string>
     <string name="calendar_add_error_rejected">سرور نام کاربری یا گذرواژه را نپذیرفت.</string>
     <string name="calendar_add_error_rejected_address">سرور این نشانی را نپذیرفت.</string>
     <string name="calendar_add_error_too_large">این تقویم برای خواندن بیش از حد بزرگ است.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">صفحهٔ %1$s پیش از پایان ورود بسته شد.</string>
     <string name="plans_error_denied">ورود در %1$s رد شد.</string>
     <string name="plans_error_expired">زمان ورود تمام شد. دوباره وصل کنید.</string>
-    <string name="plans_error_not_ended">%1$s هنوز این ورود را دارد. دوباره قطع کنید.</string>
     <string name="plans_failed">طرح‌های شما خوانده نشد.</string>
     <string name="plans_gateway_recorded">URnetwork یک نسخهٔ کامل و رمزگذاری‌شده از این درخواست‌ها را در گاوصندوق خود شما نگه می‌دارد.</string>
     <string name="plans_gateway_row">%1$s روی %2$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">انتظار برای تأیید</string>
     <string name="programs_place_device">دستگاهی دیگر</string>
     <string name="programs_place_enclave">محفظه امن</string>
+    <string name="programs_place_this_device">این دستگاه</string>
     <string name="programs_plan">طرح کار</string>
     <string name="programs_plan_elsewhere">دستگاه دیگری این را اجرا می‌کند و نام موردها نزد آن است.</string>
     <string name="programs_plan_next">بعدی</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">تنظیمات، ایمیل، نشست‌ها و فایل‌های Team نزد URnetwork نگهداری می‌شوند. ایمیل، نشست‌ها و فایل‌های شما طوری رمزگذاری شده‌اند که فقط دستگاه‌های خودتان بتوانند آن‌ها را بخوانند. اکنون روی این دستگاه هستند (%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro شامل %1$s فضا نزد URnetwork است. ایمیل، نشست‌ها و فایل‌های شما طوری رمزگذاری شده‌اند که فقط دستگاه‌های خودتان بتوانند آن‌ها را بخوانند. اکنون روی این دستگاه هستند (%2$s).</string>
     <string name="storage_move_offer_included">طرح شما شامل %1$s فضای ذخیره‌سازی نزد URnetwork است.</string>
+    <string name="storage_move_offer_keep_on">تا پایان کار، این دستگاه را روشن و آنلاین نگه دارید.</string>
     <string name="storage_move_offer_keep_open">تا پایان کار، URnetwork را روی این دستگاه باز نگه دارید. اگر بسته شود، وقتی دوباره بازش کنید ادامه می‌یابد.</string>
     <string name="storage_move_offer_let_in">%1$s دسترسی کامل می‌گیرد: پس از آن می‌تواند همهٔ ایمیل‌ها، نشست‌ها و فایل‌های شما را بخواند. برای پس گرفتن آن باید دستگاه را حذف کنید.</string>
     <string name="storage_move_offer_no_charge">تا وقتی «%1$s» را انتخاب نکنید، چیزی به URnetwork نمی‌رود و پیش از رسیدن تنظیماتتان چیزی پرداخت نمی‌کنید. اگر همان‌جا متوقف شوید، تنظیمات نزد URnetwork می‌مانند و ایمیل، نشست‌ها و فایل‌های شما روی این دستگاه می‌مانند.</string>

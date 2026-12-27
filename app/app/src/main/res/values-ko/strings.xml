@@ -2225,7 +2225,6 @@
     <string name="calendar_add_error_failed">제대로 되지 않았습니다. 다시 시도하세요.</string>
     <string name="calendar_add_error_gone">이 캘린더는 더 이상 없습니다.</string>
     <string name="calendar_add_error_not_allowed">이 기기에서는 캘린더를 변경할 수 없습니다. 다른 기기를 사용하세요.</string>
-    <string name="calendar_add_error_private_name">이 주소는 내 네트워크 안에 있습니다. 지금은 Windows 또는 Linux용 데스크톱 앱과 ur에서 작동합니다.</string>
     <string name="calendar_add_error_rejected">서버가 사용자 이름 또는 비밀번호를 받아들이지 않았습니다.</string>
     <string name="calendar_add_error_rejected_address">서버가 이 주소를 받아들이지 않았습니다.</string>
     <string name="calendar_add_error_too_large">이 캘린더는 너무 커서 읽을 수 없습니다.</string>
@@ -4580,7 +4579,6 @@
     <string name="plans_error_closed">로그인이 끝나기 전에 %1$s 페이지가 닫혔습니다.</string>
     <string name="plans_error_denied">%1$s에서 로그인이 거부되었습니다.</string>
     <string name="plans_error_expired">로그인이 만료되었습니다. 다시 연결하세요.</string>
-    <string name="plans_error_not_ended">%1$s에 이 로그인이 아직 남아 있습니다. 다시 연결 해제하세요.</string>
     <string name="plans_failed">요금제를 읽을 수 없습니다.</string>
     <string name="plans_gateway_recorded">URnetwork는 이 호출의 암호화된 전체 사본을 내 보관함에 보관합니다.</string>
     <string name="plans_gateway_row">%2$s의 %1$s</string>
@@ -4822,6 +4820,7 @@
     <string name="programs_pause">승인 대기</string>
     <string name="programs_place_device">다른 기기</string>
     <string name="programs_place_enclave">엔클레이브</string>
+    <string name="programs_place_this_device">이 기기</string>
     <string name="programs_plan">계획</string>
     <string name="programs_plan_elsewhere">다른 기기에서 실행하며 항목 이름도 그 기기에 있습니다.</string>
     <string name="programs_plan_next">다음</string>
@@ -6006,6 +6005,7 @@
     <string name="storage_move_offer_here">Team의 설정, 메일, 세션, 파일은 URnetwork에 보관됩니다. 메일, 세션, 파일은 내 기기만 읽을 수 있도록 암호화됩니다. 지금은 이 기기에 있습니다(%1$s).</string>
     <string name="storage_move_offer_here_pro">Pro에는 URnetwork 저장 공간 %1$s이(가) 포함됩니다. 메일, 세션, 파일은 내 기기만 읽을 수 있도록 암호화됩니다. 지금은 이 기기에 있습니다(%2$s).</string>
     <string name="storage_move_offer_included">요금제에 URnetwork 저장 공간 %1$s이(가) 포함됩니다.</string>
+    <string name="storage_move_offer_keep_on">끝날 때까지 이 기기를 켜 두고 온라인 상태로 유지하세요.</string>
     <string name="storage_move_offer_keep_open">끝날 때까지 이 기기에서 URnetwork를 열어 두세요. 닫히면 다시 열 때 이어서 진행됩니다.</string>
     <string name="storage_move_offer_let_in">%1$s에 전체 접근 권한이 생깁니다. 모든 메일, 세션, 파일을 읽을 수 있게 됩니다. 되돌리려면 그 기기를 제거해야 합니다.</string>
     <string name="storage_move_offer_no_charge">‘%1$s’을(를) 선택하기 전에는 아무것도 URnetwork로 가지 않으며, 설정이 도착하기 전에는 아무것도 지불하지 않습니다. 거기서 멈추면 설정은 URnetwork에 남고, 메일, 세션, 파일은 이 기기에 남습니다.</string>

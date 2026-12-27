@@ -46,6 +46,11 @@ internal data class StorageUi(
     val canChooseIndexer: Boolean = false,
     // a person on Pro may move it to URnetwork, and what of the plan's size there it takes, 0 while none is known
     val canMoveToHosted: Boolean = false,
+    // from URnetwork to this phone, and from the device that holds it to another one
+    val canMoveHome: Boolean = false,
+    val canMoveToDevice: Boolean = false,
+    // what becomes of the files at URnetwork since the plan ended, null while there is nothing to say
+    val planEnd: StoragePlanEnd? = null,
     val hostedByteCount: Long = 0,
     val includedByteCount: Long = 0,
     val canExport: Boolean = false,
@@ -147,6 +152,9 @@ internal fun storageController(controller: SidecarStorageViewController) =
             joinedAfterStartOver = snapshot.joinedAfterStartOver,
             canChooseIndexer = snapshot.canChooseIndexer,
             canMoveToHosted = snapshot.canMoveToHosted,
+            canMoveHome = snapshot.canMoveHome,
+            canMoveToDevice = snapshot.canMoveToDevice,
+            planEnd = storagePlanEnd(snapshot.planEnd),
             hostedByteCount = snapshot.hostedByteCount,
             includedByteCount = snapshot.includedByteCount,
             canExport = snapshot.canExport,

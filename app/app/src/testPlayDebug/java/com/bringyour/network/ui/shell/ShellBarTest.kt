@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.bringyour.network.ui.account.storage.StorageMoveSamples
 import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -46,6 +47,11 @@ class ShellBarTest {
         }
         compose.onNode(hasText("Move") and hasClickAction()).performClick()
         assertEquals(listOf("storage_move"), opened)
+        // the days before a plan's files are deleted, in the sdk's own sentences
+        compose.runOnIdle { shown = bar.copy(kindId = "plan_end", actionId = "open", screenId = "storage", lines = StorageMoveSamples.barLines) }
+        for (text in listOf("Your plan has ended", "URnetwork keeps your mail, sessions and files until")) compose.onNodeWithText(text, substring = true).assertExists()
+        compose.onNode(hasText("Open") and hasClickAction()).performClick()
+        assertEquals(listOf("storage_move", "storage"), opened)
         // one that a later sdk names takes no room
         compose.runOnIdle { shown = bar.copy(kindId = "later") }
         compose.onNode(hasClickAction()).assertDoesNotExist()

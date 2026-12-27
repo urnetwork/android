@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import com.bringyour.network.ui.account.storage.storageLines
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.limits.toUi
 import com.bringyour.network.ui.shell.ShellBar
@@ -93,6 +94,7 @@ private fun SidecarShellBar.toUi(): ShellBar? {
         daysLeft = daysLeft,
         actionId = actionId,
         screenId = screenId,
+        lines = storageLines(lines),
     )
 }
 
