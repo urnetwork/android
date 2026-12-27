@@ -151,13 +151,14 @@ class LastingApprovalsScreenshotTest : ScreenshotTest() {
         "lasting-approvals-started",
         sample.copy(
             count = 4, matchCount = 4,
-            groups = listOf(LastingGroup(Sdk.SidecarStandingGroupDevices, 4)),
+            groups = listOf(LastingGroup(Sdk.SidecarStandingGroupDevices, 5)),
             approvals = listOf(
                 one("m", Sdk.SidecarStandingKindExpose, Sdk.SidecarStandingGroupDevices, "8080, 192.0.2.0/24"),
                 one("n", Sdk.SidecarStandingKindEgress, Sdk.SidecarStandingGroupDevices).copy(egressModeId = Sdk.SidecarStandingEgressExits),
                 one("o", Sdk.SidecarStandingKindGroupAddress, Sdk.SidecarStandingGroupDevices, "billing@dana.example"),
                 one("p", Sdk.SidecarStandingKindSpendingLimit, Sdk.SidecarStandingGroupDevices, "$10.00")
                     .copy(periodId = Sdk.SidecarStandingPeriodDay, forAgentName = "Researcher"),
+                one("q", Sdk.SidecarStandingKindMailServer, Sdk.SidecarStandingGroupDevices, "mail.example"),
             ),
         ),
     )

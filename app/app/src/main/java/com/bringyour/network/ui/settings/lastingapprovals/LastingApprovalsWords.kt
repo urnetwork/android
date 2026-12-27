@@ -36,6 +36,7 @@ internal val lastingKinds: Map<String, Int> by lazy {
         Sdk.SidecarStandingKindEgress to R.string.approval_act_egress_change,
         Sdk.SidecarStandingKindGroupAddress to R.string.approval_act_alias_create,
         Sdk.SidecarStandingKindSpendingLimit to R.string.approval_act_compute_budget_raise,
+        Sdk.SidecarStandingKindMailServer to R.string.approval_act_mail_tls_unauthenticated,
     )
 }
 
@@ -155,6 +156,7 @@ internal fun lastingConsequence(approval: LastingApproval): String {
         Sdk.SidecarStandingKindEgress -> stringResource(R.string.approvals_lasting_ask_egress)
         Sdk.SidecarStandingKindGroupAddress -> stringResource(R.string.approvals_lasting_ask_address)
         Sdk.SidecarStandingKindSpendingLimit -> stringResource(R.string.approvals_lasting_ask_limit)
+        Sdk.SidecarStandingKindMailServer -> stringResource(R.string.approvals_lasting_ask_mail_server)
         else -> approval.deviceName.ifEmpty { approval.targetDeviceName }.ifEmpty { null }
             ?.let { stringResource(R.string.approvals_lasting_ask_access, pageName(it)) } ?: asks
     }
