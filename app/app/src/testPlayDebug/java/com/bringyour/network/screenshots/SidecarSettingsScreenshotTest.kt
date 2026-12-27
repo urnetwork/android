@@ -517,7 +517,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private val flaggedPrivacy = privacy.copy(
         rewritePending = false, noteId = "", teamNoticeCount = 1, teamFlagCount = 9, teamFlagMoreCount = 7,
         teamFlags = listOf(
-            TeamRecordFlag("7c1f09a2b4d84e11", listOf("subject", "detail"), canErase = true, eraseCommand = "ur record erase 7c1f09a2b4d84e11"),
+            TeamRecordFlag("7c1f09a2b4d84e11", listOf("subject", "detail"), canErase = true, logId = "l1"),
             TeamRecordFlag("a90210ce5f3b4c77", listOf("detail")),
         ),
     )

@@ -175,11 +175,12 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                 }
             },
             onJoin = { navController.navigate(it) },
+            onErase = { navController.navigate(it) },
             onBack = { navController.popBackStack() },
         )
     }
     botPage<BotRemoteSessionRoute> {
-        BotRemoteSessionPage(hiltViewModel(), onBack = { navController.popBackStack() }, openBalance = { navController.navigate(Route.BotBalance) })
+        BotRemoteSessionPage(hiltViewModel(), onBack = { navController.popBackStack() }, openBalance = { navController.navigate(Route.BotBalance) }, onErase = { navController.navigate(it) })
     }
     botPage<BotSwitchModelRoute> {
         PickerScreen(

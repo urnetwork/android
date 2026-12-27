@@ -364,6 +364,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.bringyour.network.ui.account.storage.MOVE_HOME
 import com.bringyour.network.ui.account.storage.MOVE_TO_DEVICE
+import com.bringyour.network.ui.settings.privacy.erase.recordEraseScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -2937,11 +2938,12 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        PrivacyScreen(onBack = { navController.popBackStack() })
+                        PrivacyScreen(onErase = { navController.navigate(it) }, onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
+                recordEraseScreen(navController)
                 composable<Route.NoticeSettings>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),

@@ -51,6 +51,7 @@ import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import androidx.compose.ui.res.pluralStringResource
+import com.bringyour.network.ui.settings.privacy.erase.RecordEraseRoute
 
 /** What the page asks for. An act is of the reading it was made for, and of none after it. */
 internal interface PrivacyActions {
@@ -65,7 +66,7 @@ internal interface PrivacyActions {
 
 /** T40 and T41: the secrets found in runs, the ones that were saved, and this device's approval key. */
 @Composable
-internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: ApprovalKeyViewModel = hiltViewModel(), onBack: () -> Unit) {
+internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: ApprovalKeyViewModel = hiltViewModel(), onErase: (RecordEraseRoute) -> Unit = {}, onBack: () -> Unit) {
     LifecycleResumeEffect(model) {
         model.show()
         onPauseOrDispose { model.hide() }
@@ -125,7 +126,7 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: Approv
     val passkeyEnd by model.passkeyEnd.collectAsStateWithLifecycle()
     val offline by keys.phoneOffline.collectAsStateWithLifecycle()
     val passkeys = Passkeys(keys.asksPasskeyFirst, reading?.canRegister, passkeyEnd, offline)
-    PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions, onMakeCode = LocalSetUp.current ?: {})
+    PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions, onMakeCode = LocalSetUp.current ?: {}, onErase = onErase)
 }
 
 /** The page in its frame. A new [token] is a new reading, which no open question outlives. */
@@ -141,6 +142,8 @@ internal fun PrivacyFrame(
     passkeys: Passkeys = Passkeys(),
     keyActions: ApprovalKeyActions = object : ApprovalKeyActions {},
     onMakeCode: () -> Unit = {},
+    // the page that asks before it erases from the record
+    onErase: (RecordEraseRoute) -> Unit = {},
 ) {
     var openKey by rememberSaveable { mutableStateOf("") }
     // the long list that is open, an Sdk.SidecarPrivacySection*, "" for none
@@ -163,13 +166,13 @@ internal fun PrivacyFrame(
         detail = when {
             entry != null -> ({ EntryPane(entry, actions) { openKey = "" } })
             secret != null -> ({ SecretPane(secret, token, actions) { openKey = "" } })
-            flag != null -> ({ TeamFlagPane(flag) { openKey = "" } })
+            flag != null -> ({ TeamFlagPane(flag, onErase) { openKey = "" } })
             else -> null
         },
         onCloseDetail = { openKey = "" },
         list = {
             if (ui == null || openList.isEmpty()) {
-                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions, onMakeCode) { openKey = it }
+                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions, onMakeCode, { onErase(RecordEraseRoute()) }) { openKey = it }
             } else {
                 PrivacyLongList(
                     ui, openList, query, { query = it }, sectionId, { sectionId = it },
@@ -193,6 +196,7 @@ private fun PrivacyList(
     passkeys: Passkeys,
     keyActions: ApprovalKeyActions,
     onMakeCode: () -> Unit,
+    onErase: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
     // a question that was asked before the recovery code was asked for is no yes to going without one
@@ -251,6 +255,8 @@ private fun PrivacyList(
                     }
                 }
             }
+            // whatever the lists above came to: the record is another thing
+            group("record-erase") { KitRow(stringResource(R.string.record_erase_title), end = KitEnd.Go(), onClick = onErase) }
             if (approvalKey != null && keyWords != null) {
                 approvalKeySection(
                     approvalKey, offer, keyWords,

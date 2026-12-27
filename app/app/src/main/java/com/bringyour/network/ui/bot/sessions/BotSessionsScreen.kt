@@ -49,6 +49,8 @@ import com.bringyour.network.ui.kit.shown
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.delay
+import com.bringyour.network.ui.kit.KitHeldMenu
+import com.bringyour.network.ui.settings.privacy.erase.RecordEraseRoute
 
 /** What T9 hands to the run screen (T1), which holds the session. */
 internal interface BotSessionsRunActions {
@@ -80,6 +82,7 @@ internal fun BotSessionsPage(
     onModel: SwitchModel,
     run: BotSessionsRunActions,
     onJoin: (BotRemoteSessionRoute) -> Unit,
+    onErase: (RecordEraseRoute) -> Unit,
     onBack: () -> Unit,
 ) {
     val ui = viewModel.sidecar.shown()
@@ -114,6 +117,7 @@ internal fun BotSessionsPage(
         onNewSession = { leaveTo(run::newSession) },
         onFile = { file -> leaveTo { run.file(file.path, file.agentId) } },
         onJoin = { row -> onJoin(BotRemoteSessionRoute(row.harnessId, row.harnessAgentId, row.key, row.holderName, row.label)) },
+        onErase = { row -> onErase(RecordEraseRoute(row.key)) },
     )
     BotSessionSheets(ui, onModel, actions, onJoin) { agentId -> leaveTo { run.select(agentId) } }
 }
@@ -187,6 +191,7 @@ internal fun BotSessionsFrame(
     onNewSession: () -> Unit,
     onFile: (BotSessionFile) -> Unit,
     onJoin: (BotSessionItem) -> Unit = {},
+    onErase: (BotSessionItem) -> Unit = {},
 ) {
     val words = KitReadWords(
         empty = stringResource(R.string.bot_sessions_empty),
@@ -247,7 +252,10 @@ internal fun BotSessionsFrame(
                 }
                 read(shown, words, onRetry = actions::retry, skeletonRows = 5) {}
             },
-        ) { row -> BotSessionRow(row, denied, nowMillis, actions, onCompact, onFile, onJoin) }
+        ) { row ->
+            val erase = stringResource(R.string.record_erase_menu)
+            KitHeldMenu(listOf(KitAction(erase, danger = true) { onErase(row) }), erase) { BotSessionRow(row, denied, nowMillis, actions, onCompact, onFile, onJoin) }
+        }
     }
 }
 

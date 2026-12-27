@@ -93,6 +93,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
         key = { openProviderKey(it) },
         plans = { navigate(Route.Plans) },
         service = { navigate(Route.ServiceAsked(it.serviceId, it.featureIds, it.connection)) },
+        erase = { navigate(it) },
     ),
     privacy = openPrivacy,
     sessions = { words -> navigate(BotSessionListRoute(words)) },

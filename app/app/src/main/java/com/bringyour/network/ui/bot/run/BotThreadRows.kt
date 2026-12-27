@@ -6,7 +6,6 @@ import android.icu.util.MeasureUnit
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,6 +49,7 @@ import com.bringyour.network.ui.kit.KitChip
 import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitHeldMenu
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPillLine
@@ -69,7 +69,9 @@ import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
+import com.bringyour.network.ui.settings.privacy.RunErase
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
+import com.bringyour.network.ui.settings.privacy.erase.RecordEraseRoute
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -104,6 +106,8 @@ internal interface BotThreadLinks {
     val device: String get() = ""
     // the files that an answer names, null where no file can be read here
     val files: BotThreadFiles? get() = null
+    // the page that asks before it erases a message of the record
+    val erase: ((RecordEraseRoute) -> Unit)? get() = null
 }
 
 /** These links, and the way to a call's card for as long as [rows] have it. */
@@ -147,7 +151,18 @@ internal fun interface BotDisclosureWords {
  */
 @Composable
 internal fun BotThreadRowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
-    Box(Modifier.padding(top = gapOver(row))) { RowContent(row, text, links, disclosures) }
+    val ask = links.erase
+    val erase = remember(ask, row.runId, row.entryIds) {
+        if (ask == null || row.entryIds.isEmpty()) null else ({ ask(RecordEraseRoute(runId = row.runId, entryIds = row.entryIds)) })
+    }
+    val words = stringResource(R.string.record_erase_menu)
+    // a text that can be selected has it in its selection's menu
+    val selects = row.part == null && !row.writing && row.gone.isEmpty() && row.kind != Sdk.SidecarThreadThinking
+    RunErase(erase.takeIf { selects }) {
+        KitHeldMenu(if (erase == null || selects) emptyList() else listOf(KitAction(words, danger = true, onClick = erase)), words, Modifier.padding(top = gapOver(row))) {
+            RowContent(row, text, links, disclosures)
+        }
+    }
 }
 
 // text that goes on stands at the row it goes on from, and a line about what is over it nearer than the next thing

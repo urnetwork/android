@@ -101,6 +101,7 @@ import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitWindowState
+import com.bringyour.network.ui.settings.privacy.erase.RecordEraseRoute
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.PageBackground
@@ -134,9 +135,11 @@ internal class BotRunRoutes(
     val plans: (() -> Unit)? = null,
     // the connected services, with what an agent asks for chosen
     val service: ((AskedService) -> Unit)? = null,
+    // the page that asks before it erases the session from the record, by its run
+    val erase: ((RecordEraseRoute) -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans, service)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key, plans, service, erase)
 }
 
 /** What the person does with the run itself. */
@@ -333,6 +336,9 @@ private fun BotRunHead(ui: BotRunUi?, routes: BotRunRoutes, actions: BotRunActio
             } else {
                 routes.details?.let { add(KitAction(stringResource(R.string.burner_details), onClick = it)) }
                 routes.amplifiers?.let { open -> add(KitAction(stringResource(R.string.amp_title)) { open(session.agentId) }) }
+                routes.erase?.takeIf { session.runId.isNotEmpty() }?.let { open ->
+                    add(KitAction(stringResource(R.string.record_erase_menu), danger = true) { open(RecordEraseRoute(session.runId)) })
+                }
             }
         }
         if (menu.isNotEmpty()) KitMenuButton(menu, stringResource(R.string.burner_more))
