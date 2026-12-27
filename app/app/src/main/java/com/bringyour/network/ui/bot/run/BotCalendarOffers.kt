@@ -59,10 +59,9 @@ import com.bringyour.sdk.SidecarCalendarOfferEvent
 import com.bringyour.sdk.SidecarCalendarOfferSnapshot
 import com.bringyour.sdk.SidecarCalendarOfferViewController
 import java.io.IOException
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.ZoneOffset
+import java.util.TimeZone
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -120,6 +119,12 @@ internal fun botCalendarOffers(scope: CoroutineScope, host: SidecarHost, access:
 }
 
 internal fun calendarOfferController(controller: SidecarCalendarOfferViewController) = object : KitController<SidecarCalendarOfferSnapshot, CalendarOfferUi> {
+    init {
+        // a day begins where the person is. A change of the zone comes over a background, which opens another controller
+        val zone = TimeZone.getDefault()
+        controller.setTimeZone(zone.id, zone.getOffset(System.currentTimeMillis()) / 1000L)
+    }
+
     override val viewController = controller
     override fun listen(changed: () -> Unit) = controller.addListener { changed() }
     override fun snapshotSince(version: Long): SidecarCalendarOfferSnapshot? = controller.getSnapshotSince(version)
@@ -137,9 +142,8 @@ private fun SidecarCalendarOfferEvent.toUi() = CalendarOfferEventUi(
         key = id,
         calendarLabel = "",
         title = title,
-        day = if (allDay) day else dayHere(startMillis),
-        // the end is the first moment after it
-        lastDay = if (allDay) lastDay else dayHere(maxOf(startMillis, endMillis - 1)),
+        day = day,
+        lastDay = lastDay,
         allDay = allDay,
         startMillis = startMillis,
         endMillis = endMillis,
@@ -158,9 +162,6 @@ private fun SidecarCalendarOfferEvent.toUi() = CalendarOfferEventUi(
     canUndo = canUndo,
     errorId = errorId,
 )
-
-// a moment's day is this phone's. Whole days are days anywhere, and stay as they are
-private fun dayHere(atMillis: Long): String = Instant.ofEpochMilli(atMillis).atZone(ZoneId.systemDefault()).toLocalDate().toString()
 
 /** The cards of one row, over a controller that lasts as long as the row is on the screen. [instead] stands there until it has read. */
 @Composable
