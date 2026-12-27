@@ -201,10 +201,11 @@ class SidecarPushFirstPathTest {
     }
 
     @Test
-    fun aMailWakeOpensNothingUntilTheSdkHasItsCall() {
+    fun aMailWakeIsTheSdksHostsAndNotSupports() {
         val app = App()
         app.follow(SidecarHostState.Paused, open = null, front = null, wake = null)
-        // mail-paired-wakes (QD-1684) waits for AN-135
+        // SidecarPushHost gives it to SidecarNoticeWakes
+        assertEquals("mail", sidecarWakeClassId(WakeClass.MAIL))
         app.wakes.wake(mapOf("t" to "mail", "v" to "42")) { app.ends.add(it) }
         app.runPosted()
         assertEquals(listOf(SidecarWakeEnd.NOT_BUILT), app.ends)

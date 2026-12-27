@@ -174,4 +174,88 @@ class SidecarFirebasePushTest {
         ended!!(SidecarWakeEnd.STOPPED)
         assertTrue(work.isCancelled)
     }
+
+    // the vendor's side of a token: whether it has a network, and what it was asked
+    private class Vendor {
+        var held = SidecarHeldToken.NONE
+        val file = object : SidecarHeldTokenFile {
+            override var held: SidecarHeldToken
+                get() = this@Vendor.held
+                set(value) {
+                    this@Vendor.held = value
+                }
+        }
+        val deletions = ArrayDeque<(Boolean) -> Unit>()
+        val asks = ArrayDeque<(SidecarPushToken) -> Unit>()
+        var later = 0
+
+        fun process() = SidecarPushTokenDrop(file, delete = { deletions.addLast(it) }, later = { later += 1 })
+    }
+
+    private fun Vendor.ask(drop: SidecarPushTokenDrop): MutableList<SidecarPushToken> {
+        val answers = mutableListOf<SidecarPushToken>()
+        drop.token({ asks.addLast(it) }) { answers.add(it) }
+        return answers
+    }
+
+    @Test
+    fun aTokenIsDeletedWithItsPersonsSignOutAndTheNextPersonGetsAnother() {
+        val vendor = Vendor()
+        val drop = vendor.process()
+        // a phone that never had one has nothing to delete
+        drop.drop()
+        assertTrue(vendor.deletions.isEmpty())
+        val first = vendor.ask(drop)
+        vendor.asks.removeFirst()(SidecarPushToken.Token("first"))
+        assertEquals("first", (first.single() as SidecarPushToken.Token).value)
+
+        drop.drop()
+        assertEquals(SidecarHeldToken.DROPPED, vendor.held)
+        // the next person signs in while the vendor deletes it: one deletion, and no token before it is done
+        val next = vendor.ask(drop)
+        assertEquals(1, vendor.deletions.size)
+        assertTrue(vendor.asks.isEmpty())
+        vendor.deletions.removeFirst()(true)
+        vendor.asks.removeFirst()(SidecarPushToken.Token("second"))
+        assertEquals("second", (next.single() as SidecarPushToken.Token).value)
+        assertEquals(SidecarHeldToken.MADE, vendor.held)
+        assertEquals(0, vendor.later)
+    }
+
+    @Test
+    fun aSignOutWithoutANetworkIsMadeUpForInALaterProcess() {
+        val vendor = Vendor()
+        val drop = vendor.process()
+        vendor.ask(drop)
+        vendor.asks.removeFirst()(SidecarPushToken.Token("first"))
+        drop.drop()
+        vendor.deletions.removeFirst()(false)
+        assertEquals(1, vendor.later)
+        // still no network: nobody is given the last person's token
+        val next = vendor.ask(vendor.process())
+        vendor.deletions.removeFirst()(false)
+        assertEquals(listOf<SidecarPushToken>(SidecarPushToken.None(REASON_FCM_UNAVAILABLE)), next)
+        // the work, once there is one
+        var done: Boolean? = null
+        vendor.process().settle { done = it }
+        vendor.deletions.removeFirst()(true)
+        assertEquals(true, done)
+        assertEquals(SidecarHeldToken.NONE, vendor.held)
+        vendor.process().settle { done = null }
+        assertNull(done)
+        assertTrue(vendor.deletions.isEmpty())
+    }
+
+    @Test
+    fun aTokenThatComesAfterTheSignOutIsDeletedAndNotGiven() {
+        val vendor = Vendor()
+        val drop = vendor.process()
+        val answers = vendor.ask(drop)
+        drop.drop()
+        vendor.asks.removeFirst()(SidecarPushToken.Token("late"))
+        assertEquals(listOf<SidecarPushToken>(SidecarPushToken.None(REASON_FCM_UNAVAILABLE)), answers)
+        assertEquals(1, vendor.deletions.size)
+        vendor.deletions.removeFirst()(true)
+        assertEquals(SidecarHeldToken.NONE, vendor.held)
+    }
 }

@@ -29,6 +29,7 @@ import com.bringyour.sdk.SidecarLeftData
 import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.SidecarSignOutViewController
+import com.bringyour.sdk.SidecarWakeResult
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -483,10 +484,11 @@ class SdkSidecarHost @Inject constructor(
         // A fill is itself an activity. Process ON_START alone would open
         // every app component and could even enroll the user during a fill.
         (context.applicationContext as Application).registerActivityLifecycleCallbacks(
-            SidecarActivityStarts {
+            SidecarActivityStarts(resumed = ::tellNotificationsAllowed) {
                 gate.setForeground(true)
                 tell { setForeground(true) }
                 sendWindow.end()
+                opened()
             },
         )
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -518,6 +520,39 @@ class SdkSidecarHost @Inject constructor(
         // Sign-out and reauthentication can precede a change of device or jwt.
         scope.launch {
             teamSignIns.changes.collect { updateAccount() }
+        }
+    }
+
+    /** Called each time the app comes to the front, once the sdk knows it. Main thread. */
+    internal var opened: () -> Unit = {}
+
+    /** What may show no notifications doesn't wake the closed app (sidecar_app_host_wakes.go). */
+    private fun tellNotificationsAllowed() {
+        scope.launch(Dispatchers.IO) {
+            val allowed = SidecarNotices(context).allowed()
+            mainHandler.post { tell { setNotificationsAllowed(allowed.approvals, allowed.mail) } }
+        }
+    }
+
+    internal val wakeCore = object : SidecarWakeCore {
+        override fun wake(
+            classId: String, version: String, allowed: SidecarNoticesAllowed, budgetMillis: Long, ended: (SidecarWakeAnswer) -> Unit,
+        ): SidecarTimer {
+            val opener = host
+            if (opener == null) {
+                ended(SidecarWakeAnswer(Sdk.SidecarWakeEndNobody))
+                return SidecarTimer {}
+            }
+            opener.setNotificationsAllowed(allowed.approvals, allowed.mail)
+            val sub = opener.wake(classId, version, budgetMillis) { result -> ended(sidecarWakeAnswerOf(result)) }
+            follow()
+            return SidecarTimer { sub.close() }
+        }
+
+        override fun mayShowNotice(key: String): Boolean = host?.mayShowNotice(key) == true
+
+        override fun noticeShown(key: String) {
+            host?.noticeShown(key)
         }
     }
 
@@ -702,6 +737,15 @@ internal class SdkSidecarSession(
         eventSub?.close()
     }
 }
+
+private fun sidecarWakeAnswerOf(result: SidecarWakeResult): SidecarWakeAnswer = SidecarWakeAnswer(
+    endId = result.endId,
+    notices = (0 until result.notices.len()).map { index ->
+        val notice = result.notices.get(index)
+        SidecarNotice(key = notice.key, kindId = notice.kindId, targetId = notice.targetId)
+    },
+    endedKeys = (0 until result.endedKeys.len()).map(result.endedKeys::get),
+)
 
 /** A SidecarResultCallback's answer, its fields copied off the gomobile result. */
 internal fun sidecarAnswerOf(result: SidecarResult?, error: Exception?): SidecarAnswer =

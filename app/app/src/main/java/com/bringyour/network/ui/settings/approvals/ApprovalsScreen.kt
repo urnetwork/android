@@ -87,6 +87,8 @@ internal fun ApprovalsScreen(
     onBack: () -> Unit,
     openRemoval: (String, String) -> Unit,
     openSession: (name: String) -> Unit,
+    // the approval that a notice named, which opens as it is read; "" for the list alone
+    approvalId: String = "",
 ) {
     val page = viewModel.approvals
     val host by viewModel.hostState.collectAsState()
@@ -133,13 +135,21 @@ internal fun ApprovalsScreen(
             }
         }
     }
+    val ui = page.shown()
+    // once: the person may have closed it, or gone on to another, before the page is made again
+    var opened by rememberSaveable(approvalId) { mutableStateOf(approvalId.isEmpty()) }
+    val reads = ui?.detail != null
+    val controller = page.controller
+    LaunchedEffect(controller, approvalId, reads) {
+        if (reads) opened = true
+        if (!opened) controller?.openApproval(approvalId)
+    }
     val plans = LocalPlanSheets.current
     // read here too: the list draws what members ask for only once there is some
     LifecycleResumeEffect(plans) {
         plans?.refresh()
         onPauseOrDispose {}
     }
-    val ui = page.shown()
     ApprovalToRemoval(ui, openRemoval)
     ApprovalsFrame(ui, host, actions, onBack, openSession, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
         plans?.let { PlanRequestList(it.ui, it::openRequest) }

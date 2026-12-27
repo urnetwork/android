@@ -184,6 +184,7 @@ import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.sessions.openHarness
 import com.bringyour.network.ui.bot.tiers.TiersScreen
 import com.bringyour.network.ui.bot.tuning.TuningScreen
+import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.burnerStoreAction
@@ -612,8 +613,12 @@ private fun MainNavHostContent(
         navController.openShellScreens(landing, sidecarShell)
     }
 
-    LaunchedEffect(widgetRoute) {
+    val widgetRouteTab = remember(widgetRoute) { currentTopLevelRoute }
+    LaunchedEffect(widgetRoute, shell.settled) {
         val route = widgetRoute ?: return@LaunchedEffect
+        val toComputeBalance = route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE
+        // as a link to a section below: it waits until it is known whether the shell is open
+        if (toComputeBalance && !shell.settled) return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
         if (route.startsWith(com.bringyour.network.ui.bot.providers.PROVIDER_ROUTE_PREFIX)) {
             if (sidecarShell) widgetApp?.providerInbox?.openNotification(route)
@@ -629,7 +634,13 @@ private fun MainNavHostContent(
             navController.navigate(Route.HotspotProxy)
             return@LaunchedEffect
         }
-        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE) {
+        if (toComputeBalance) {
+            if (currentTopLevelRoute != widgetRouteTab) return@LaunchedEffect
+            if (!sidecarShell) {
+                // where every link to a page that the closed shell doesn't have lands
+                mainNavViewModel.landing("connect")?.let(openLanding)
+                return@LaunchedEffect
+            }
             // a widget's compute balance bar, tapped: T7, one of it, from the account root as the hotspot proxy's above
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
             navController.popBackStack(Route.Account, inclusive = false)
@@ -1769,7 +1780,12 @@ internal fun IntroNavHost(
 
         // T7 over the usage step, which is there again behind it
         composable<IntroRoute.IntroductionComputeBalance> {
-            planSheets { BalanceScreen(onBack = { introNavController.popBackStack() }) }
+            if (computeBar != null) {
+                planSheets { BalanceScreen(onBack = { introNavController.popBackStack() }) }
+            } else {
+                // the shell closed
+                LaunchedEffect(introNavController) { introNavController.popBackStack() }
+            }
         }
 
         composable<IntroRoute.IntroductionSettings> {
@@ -2294,7 +2310,11 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                    if (sidecarShell) {
+                        BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
@@ -2792,6 +2812,24 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         SettingsToConfirmScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.WaitingApproval>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) { entry ->
+                    if (sidecarShell) {
+                        ApprovalsScreen(
+                            viewModel = hiltViewModel(entry),
+                            onBack = { navController.popBackStack() },
+                            openRemoval = { alarm, device -> navController.navigate(Route.AlarmedDevice(alarm, device)) { launchSingleTop = true } },
+                            openSession = { name -> navController.navigate(BotAgentCardRoute(name)) { launchSingleTop = true } },
+                            approvalId = entry.toRoute<Route.WaitingApproval>().approvalId,
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -3592,6 +3630,9 @@ private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any
         "needs_you" -> BotAgentsFeedRoute
         // a program that finished (T14)
         "program" -> BotProgramsPage.Program(itemId)
+        // what a notice of a wake names
+        "approval" -> Route.WaitingApproval(itemId)
+        "mail_message" -> BurnerRoute.Message(itemId)
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
