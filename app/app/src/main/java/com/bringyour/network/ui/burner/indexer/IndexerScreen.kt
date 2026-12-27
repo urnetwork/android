@@ -80,6 +80,8 @@ internal class IndexerPlaces(
     val onMove: () -> Unit = {},
     // the credits that pay for a month
     val onCredits: () -> Unit = {},
+    // the network's mail records, which turn mail on
+    val onRecords: () -> Unit = {},
     // the enclave sheet (T67), which has the prices
     val sellers: @Composable () -> Unit = {},
 )
@@ -153,7 +155,8 @@ internal fun IndexerFrame(
     var keeping by rememberSaveable { mutableStateOf("") }
     KitScreen(title = stringResource(R.string.burner_indexer), onBack = onBack) {
         KitColumn {
-            read(read.shown, words, onRetry = actions::refresh) {
+            // without the network's mail there is nothing here to read, so what couldn't be read isn't said either
+            if (ui?.mailOff == true) block("off") { MailOff(ui, places) } else read(read.shown, words, onRetry = actions::refresh) {
                 when (ui?.indexer) {
                     Sdk.SidecarMailIndexerNone -> setup(ui, host, actions, places) { storing = true }
                     Sdk.SidecarMailIndexerStanding -> standing(ui, host, searchTitle, actions, places) { keeping = it }
@@ -168,6 +171,19 @@ internal fun IndexerFrame(
         KeeperSheet(machine, ui.search, actions) { keeping = "" }
     }
     ui?.review?.let { review -> ReviewSheet(review, ui, actions) }
+}
+
+/** Mail is off for the network, and who can turn it on. */
+@Composable
+private fun MailOff(ui: IndexerUi, places: IndexerPlaces) {
+    val turnOn = KitAction(stringResource(if (ui.mailTurnedOff) R.string.burner_mail_turn_on_again else R.string.burner_records_enable), onClick = places.onRecords)
+    KitMessage(
+        stringResource(if (ui.mailTurnedOff) R.string.burner_mail_turned_off else R.string.burner_mail_off),
+        action = if (ui.mailOffAsk == Sdk.SidecarBurnerAskSetUp) turnOn else null,
+    )
+    if (ui.mailOffAsk == Sdk.SidecarBurnerAskAdmin) {
+        KitNote(stringResource(if (ui.mailTurnedOff) R.string.burner_mail_turned_off_ask else R.string.burner_mail_off_ask))
+    }
 }
 
 /** B10: why an indexer, and the ways to one that this network has. */

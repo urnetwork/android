@@ -136,6 +136,7 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
                 onPair = onPair,
                 onMove = { navController.navigate(Route.Storage) },
                 onCredits = { navController.navigate(Route.ComputeBalance) },
+                onRecords = { open(BurnerRoute.Records) },
                 sellers = { EnclaveOffer(indexer = true) },
             )
         }
