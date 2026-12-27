@@ -168,7 +168,7 @@ internal fun GridView(
     LaunchedEffect(grid, acts) { state.turn(grid, acts) }
     Column(modifier) {
         CellLine(grid, state, canEdit)
-        if (0 < grid.oldCount) KitNote(stringResource(R.string.file_doc_old_results, grid.oldCount), Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.xs))
+        if (0 < grid.oldCount) KitNote(stringResource(R.string.file_doc_old_results), Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.xs))
         GridBody(document, grid, refusedAct, state, reads, actions, canEdit, Modifier.weight(1f).fillMaxWidth())
         KeptRow(document.keptIds, Modifier.padding(horizontal = KitSpace.edge))
     }
@@ -752,7 +752,7 @@ private fun gridKey(event: KeyEvent, state: GridState, grid: GridUi, canEdit: Bo
 }
 
 /** What a key writes, "" for one that writes nothing. */
-private fun KeyEvent.letters(): String {
+internal fun KeyEvent.letters(): String {
     val letter = utf16CodePoint
     return if (isCtrlPressed || isMetaPressed || isAltPressed || letter == 0 || Character.isISOControl(letter)) "" else String(Character.toChars(letter))
 }
@@ -807,7 +807,7 @@ private fun gridClip(state: GridState, reads: DocumentReads, actions: DocumentAc
     val clipboard = LocalClipboard.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val words = listOf(stringResource(R.string.copy), stringResource(android.R.string.paste), stringResource(R.string.clear))
+    val words = listOf(stringResource(R.string.file_doc_copy), stringResource(R.string.file_doc_paste), stringResource(R.string.clear))
     return remember(state, reads, actions, canEdit, copy, clipboard, words) {
         GridClip(
             copy = { after ->

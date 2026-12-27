@@ -105,7 +105,7 @@ class GridFixtureTest {
         entry(file.words(R.string.clear)).performClick()
         assertAsked("choose 1,1", "clear 1,1 2x2")
         cell("B2, 310").performTouchInput { longClick() }
-        entry(file.words(R.string.copy)).performClick()
+        entry(file.words(R.string.file_doc_copy)).performClick()
         compose.waitForIdle()
         compose.runOnIdle {
             assertEquals(listOf(GridPlace(1, 1, 2, 2)), file.reads.copied)
@@ -168,19 +168,19 @@ class GridFixtureTest {
         }
         assertAsked("clear 1,1 2x1")
         cell("A1, Rent").performMouseInput { rightClick() }
-        entry(file.words(android.R.string.paste)).assertExists()
+        entry(file.words(R.string.file_doc_paste)).assertExists()
     }
 
     @Test
     fun aSheetThatCanOnlyBeReadIsCopiedAndNothingElse() {
         show(grid.copy(oldCount = 3)) { it.copy(readOnlyId = "too_large") }
         compose.onNodeWithText(file.words(R.string.file_doc_read_only_too_large)).assertExists()
-        compose.onNodeWithText(file.words(R.string.file_doc_old_results, 3)).assertExists()
+        compose.onNodeWithText(file.words(R.string.file_doc_old_results)).assertExists()
         compose.onAllNodes(hasSetTextAction()).assertCountEquals(0)
         file.tool(R.string.file_doc_sheet_add).assertDoesNotExist()
         cell("B2, 310").performTouchInput { longClick() }
-        entry(file.words(R.string.copy)).assertExists()
-        entry(file.words(android.R.string.paste)).assertDoesNotExist()
+        entry(file.words(R.string.file_doc_copy)).assertExists()
+        entry(file.words(R.string.file_doc_paste)).assertDoesNotExist()
         entry(file.words(R.string.clear)).assertDoesNotExist()
     }
 
