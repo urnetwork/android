@@ -55,7 +55,7 @@ internal class NetworkShareCode {
 
 /** The one sheet that is open: an invite's code, the entry of another network's code, or the question before an act. */
 @Composable
-internal fun NetworkShareSheets(ui: NetworkSharesUi?, entering: Boolean, actions: NetworkSharesActions, onEntered: () -> Unit) {
+internal fun NetworkShareSheets(ui: NetworkSharesUi?, entering: Boolean, actions: NetworkSharesActions, openApprovals: () -> Unit, onEntered: () -> Unit) {
     val invite = ui?.invite
     val look = ui?.look
     val review = ui?.review
@@ -78,7 +78,12 @@ internal fun NetworkShareSheets(ui: NetworkSharesUi?, entering: Boolean, actions
                 title = stringResource(R.string.netshare_enter_code),
                 onDismiss = close,
                 foot = { LookFoot(look, code, actions, close) },
-            ) { LookContent(look, code) }
+            ) {
+                LookContent(look, code) {
+                    if (ui != null && ui.outcomeId.isNotEmpty()) ShareOutcome(ui.outcomeId, actions)
+                    if (ui?.waiting == true) ShareWaits(openApprovals)
+                }
+            }
         }
     }
 }
@@ -124,12 +129,13 @@ private fun Targets(targets: List<NetworkShareTargetUi>) {
     if (targets.isNotEmpty()) KitGroup { targets.forEach { key(it.key) { TargetRow(it) } } }
 }
 
-/** The code's field, and then what it offers: from whom, and every target. */
+/** The code's field, and then what it offers: from whom, and every target. First the [news], which the sheet would cover on the page. */
 @Composable
-internal fun LookContent(look: NetworkShareLookUi?, code: NetworkShareCode) {
+internal fun LookContent(look: NetworkShareLookUi?, code: NetworkShareCode, news: @Composable () -> Unit = {}) {
     SecureWindow()
     val refusal = look?.stateId?.let(::lookRefusal)
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+        news()
         if (refusal != null) KitMessage(stringResource(refusal), inCard = true)
         if (look?.stateId == Sdk.SidecarNetworkShareLookReady) {
             KitNote(stringResource(R.string.netshare_look_from, networkName(look.networkName)))

@@ -60,18 +60,39 @@ internal fun NetworkSharesFrame(ui: NetworkSharesUi?, host: SidecarHostState, ac
     val draft = ui?.draft
     if (draft != null) {
         BackHandler(onBack = actions::cancelShare)
-        NetworkShareDraftPage(draft, actions)
+        NetworkShareDraftPage(ui, draft, actions, openApprovals)
         return
     }
     val opened = ui != null && (ui.selected != null || ui.selectedGone)
     val leave = { actions.select("") }
     BackHandler(enabled = opened, onBack = leave)
     KitPanes(
-        detail = if (!opened) null else ({ NetworkSharePage(ui?.selected, actions, leave) }),
+        detail = if (!opened) null else ({ NetworkSharePage(ui, actions, openApprovals, leave) }),
         onCloseDetail = leave,
-    ) { NetworkSharesList(ui, host, actions, onEnter = { entering = true }, openApprovals, onBack) }
-    NetworkShareSheets(ui, entering, actions, onEntered = { entering = false })
+    ) { NetworkSharesList(ui, host, actions, tells = !opened, onEnter = { entering = true }, openApprovals, onBack) }
+    NetworkShareSheets(ui, entering, actions, openApprovals, onEntered = { entering = false })
 }
+
+/**
+ * What came of the last act, and that one waits for an approval. It stands on
+ * whatever the person has open, which may cover the list: an act that failed
+ * leaves its page as it is.
+ */
+internal fun KitColumnScope.shareNews(ui: NetworkSharesUi?, actions: NetworkSharesActions, openApprovals: () -> Unit) {
+    if (ui != null && ui.outcomeId.isNotEmpty()) block("notice") { ShareOutcome(ui.outcomeId, actions) }
+    if (ui?.waiting == true) block("approval") { ShareWaits(openApprovals) }
+}
+
+@Composable
+internal fun ShareOutcome(outcomeId: String, actions: NetworkSharesActions) = KitMessage(
+    stringResource(shareOutcome(outcomeId)),
+    action = KitAction(stringResource(R.string.got_it), onClick = actions::dismissNotice),
+    inCard = true,
+)
+
+@Composable
+internal fun ShareWaits(openApprovals: () -> Unit) =
+    KitAttention(stringResource(R.string.netshare_waiting_approval), listOf(KitAction(stringResource(R.string.other_device_review), onClick = openApprovals)))
 
 /** Both directions, each only where it has any, and the two ways to begin. */
 @Composable
@@ -79,6 +100,8 @@ private fun NetworkSharesList(
     ui: NetworkSharesUi?,
     host: SidecarHostState,
     actions: NetworkSharesActions,
+    // no share is open, whose page says what came of an act
+    tells: Boolean,
     onEnter: () -> Unit,
     openApprovals: () -> Unit,
     onBack: () -> Unit,
@@ -89,20 +112,9 @@ private fun NetworkSharesList(
     val taken = stringResource(R.string.netshare_taken)
     val cut = stringResource(R.string.netshare_cut)
     val blocked = ui?.blockedId?.let(::shareBlocked)?.let { stringResource(it) }
-    val approval = stringResource(R.string.netshare_waiting_approval)
-    val review = stringResource(R.string.other_device_review)
     KitScreen(title = stringResource(R.string.netshare_title), onBack = onBack) {
         KitColumn {
-            if (ui != null && ui.outcomeId.isNotEmpty()) {
-                block("notice") {
-                    KitMessage(
-                        stringResource(shareOutcome(ui.outcomeId)),
-                        action = KitAction(stringResource(R.string.got_it), onClick = actions::dismissNotice),
-                        inCard = true,
-                    )
-                }
-            }
-            if (ui?.waiting == true) block("approval") { KitAttention(approval, listOf(KitAction(review, onClick = openApprovals))) }
+            if (tells) shareNews(ui, actions, openApprovals)
             if (blocked != null) note(blocked, key = "blocked")
             if (ui?.mayShare == true) {
                 group("begin") {
@@ -143,11 +155,17 @@ private const val TARGETS_NAMED = 3
 
 /** One share: where it stands, all that is in it, and what can be done with it. */
 @Composable
-private fun NetworkSharePage(share: NetworkShareUi?, actions: NetworkSharesActions, onBack: () -> Unit) {
+private fun NetworkSharePage(ui: NetworkSharesUi?, actions: NetworkSharesActions, openApprovals: () -> Unit, onBack: () -> Unit) {
+    val share = ui?.selected
     val network = stringResource(R.string.netshare_other_network)
     if (share == null) {
         val gone = stringResource(R.string.netshare_selected_gone)
-        KitScreen(title = network, onBack = onBack) { KitColumn { block("gone") { KitMessage(gone, inCard = true) } } }
+        KitScreen(title = network, onBack = onBack) {
+            KitColumn {
+                shareNews(ui, actions, openApprovals)
+                block("gone") { KitMessage(gone, inCard = true) }
+            }
+        }
         return
     }
     val id = networkIdLine(share.networkId)
@@ -164,6 +182,7 @@ private fun NetworkSharePage(share: NetworkShareUi?, actions: NetworkSharesActio
         foot = if (acts.isEmpty()) null else ({ NetworkShareFoot(share, acts, actions) }),
     ) {
         KitColumn {
+            shareNews(ui, actions, openApprovals)
             note(state, key = "state")
             if (due != null) note(due, key = "due", tone = KitTone.Danger)
             if (id != null || share.checkNumber.isNotEmpty()) {
@@ -220,7 +239,7 @@ private fun NetworkShareFoot(share: NetworkShareUi, acts: List<String>, actions:
 
 /** What a new share is of: any of the devices, services and subnets that this network has. */
 @Composable
-private fun NetworkShareDraftPage(draft: NetworkShareDraftUi, actions: NetworkSharesActions) {
+private fun NetworkShareDraftPage(ui: NetworkSharesUi, draft: NetworkShareDraftUi, actions: NetworkSharesActions, openApprovals: () -> Unit) {
     val pick = stringResource(R.string.netshare_pick)
     val loading = stringResource(R.string.netshare_look_reading)
     KitScreen(
@@ -236,6 +255,7 @@ private fun NetworkShareDraftPage(draft: NetworkShareDraftUi, actions: NetworkSh
         },
     ) {
         KitColumn {
+            shareNews(ui, actions, openApprovals)
             if (draft.large) block("search") { TargetSearch(draft.query, actions::setTargetQuery) }
             title(pick)
             if (draft.isReading) note(loading, key = "reading")

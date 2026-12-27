@@ -10,8 +10,10 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -182,7 +184,7 @@ class NetworkSharesFixtureTest {
             NetworkShareReviewUi(5, Sdk.SidecarNetworkShareActTurnOn, accepted, listOf("hour", "day", "week", "month"), "week", isReading = true),
         )
         compose.setContent {
-            URNetworkTheme { NetworkShareSheets(NetworkSharesUi(content, review = review), entering = false, actions, onEntered = {}) }
+            URNetworkTheme { NetworkShareSheets(NetworkSharesUi(content, review = review), entering = false, actions, openApprovals = {}, onEntered = {}) }
         }
         button("Turn on").assertIsNotEnabled()
         compose.runOnIdle { review = review.copy(revision = 6, isReading = false) }
@@ -212,6 +214,37 @@ class NetworkSharesFixtureTest {
         compose.onNodeWithText("No answer came. The list will show how it went.").assertIsDisplayed()
         button("Got it").performClick()
         assertAsked("approvals", "dismiss")
+    }
+
+    /** An act that failed leaves what the person has open as it is, so it is told there: on a phone that covers the list. */
+    @Test
+    @Config(qualifiers = "en-rUS-w411dp-h891dp")
+    fun whatCameOfAnActStandsOnWhatIsOpen() {
+        open()
+        val list = ui!!
+        val news = list.copy(waiting = true, outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure)
+        for (shown in listOf(
+            news.copy(selected = accepted), news.copy(selectedGone = true), news.copy(draft = NetworkShareDraftUi(7, listOf(printer))),
+            news.copy(look = NetworkShareLookUi(3, Sdk.SidecarNetworkShareLookReady, "Example Labs", "a1b2-c3d4", listOf(printer))),
+        )) {
+            asked.clear()
+            show(shown)
+            // once, on what lies on top
+            val top = compose.onNode(hasText("Got it") and hasClickAction() and if (shown.look == null) isDialog().not() else hasAnyAncestor(isDialog()))
+            top.performClick()
+            assertAsked("dismiss")
+            show(list)
+        }
+    }
+
+    /** Beside the list on a wide window it is told once, on the share. */
+    @Test
+    fun aWideWindowTellsItOnce() {
+        open()
+        show(ui!!.copy(selected = accepted, waiting = true, outcomeId = Sdk.SidecarNetworkShareOutcomeUnsure))
+        button("Got it").performClick()
+        button("Review").performClick()
+        assertAsked("dismiss", "approvals")
     }
 
     @Test
