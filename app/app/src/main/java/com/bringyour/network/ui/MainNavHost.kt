@@ -3108,6 +3108,7 @@ fun MainNavContent(
                             onNewEnclave = { why -> plans?.openEnclave(false, why) },
                             onNetworkShares = { targetKey -> navController.navigate(Route.NetworkShares(targetKey)) },
                             openApprovals = { navController.navigate(Route.PendingApprovals) },
+                            openDomains = { navController.navigate(Route.AccountDomains) { launchSingleTop = true } },
                             openSupport = { navController.navigate(Route.SupportConversation) },
                         )
                     } else {

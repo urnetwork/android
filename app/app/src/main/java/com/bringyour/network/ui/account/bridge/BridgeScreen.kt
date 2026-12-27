@@ -127,6 +127,7 @@ internal fun BridgeScreen(
     onNewEnclave: (why: Int) -> Unit,
     onNetworkShares: (targetKey: String) -> Unit,
     openApprovals: () -> Unit,
+    openDomains: () -> Unit,
     openSupport: () -> Unit,
     files: FileLinksViewModel = hiltViewModel(),
 ) {
@@ -152,7 +153,7 @@ internal fun BridgeScreen(
                     BridgePlace.Entry -> BridgeEntryFrame(ui, host, actions, back)
                     BridgePlace.SignIn -> viewModel.signIn?.let { BridgeSignInScreen(it, host, back) }
                     BridgePlace.Files -> FileLinksPage(files, back)
-                    BridgePlace.Names -> viewModel.names?.let { PublishNamesScreen(it, viewModel.namesPort, host, openApprovals, back) }
+                    BridgePlace.Names -> viewModel.names?.let { PublishNamesScreen(it, viewModel.namesPort, host, openApprovals, openDomains, back) }
                 }
             }
         },
