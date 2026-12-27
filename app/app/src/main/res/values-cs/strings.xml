@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Zastaveno</string>
     <string name="old_versions_state_unsure">Jeho čas už uplynul. Zatím nevíme, jestli proběhlo.</string>
     <string name="old_versions_stays">Co zůstane</string>
-    <string name="old_versions_stays_full_copies">Zařízení nastavené na uchovávání úplných kopií si tento obsah zatím nechá.</string>
     <string name="old_versions_stays_may_full_copies">Pokud některé vaše zařízení uchovává úplné kopie, tento obsah si zatím nechá.</string>
     <string name="old_versions_stays_offline_devices">Zařízení, které je offline, může pořád otevřít staré verze, které už otevřelo.</string>
     <string name="old_versions_stays_small_files">Malé soubory (do zhruba 16 KB) se nemažou. Zůstávají v úložišti zašifrované, ale nejde je odtud otevřít. Pokud v některém bylo heslo nebo klíč, změňte je.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Zůstane jen na tomto zařízení, dokud ho tu nepřesunete nebo nesmažete</string>
     <string name="storage_cloud_vm_memory_aws">AWS může číst paměť tohoto virtuálního počítače jako u každého pronajatého serveru, ale co ukládá, zůstává zapečetěné.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud může číst paměť tohoto virtuálního počítače jako u každého pronajatého serveru, ale co ukládá, zůstává zapečetěné.</string>
-    <string name="storage_devices_own">Každé vaše zařízení si drží vlastní úložiště. Spárujte je, abyste se z jednoho dostali na druhé.</string>
     <string name="storage_enclave_cloud_aws">Vaše data jsou na vašem důvěrném virtuálním počítači v účtu AWS %1$s. Jsou zapečetěná: Amazon vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_enclave_cloud_gcp">Vaše data jsou na vašem důvěrném virtuálním počítači v projektu Google Cloud %1$s. Jsou zapečetěná: Google vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_enclave_provider">Vaše data jsou na enklávě vašeho indexeru, na jejím disku u %1$s. Jsou zapečetěná: %1$s vidí jejich velikost a časování, nikdy obsah.</string>

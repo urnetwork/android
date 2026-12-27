@@ -125,7 +125,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOfItsOwnThatIsNotOpen() = draw("storage-apart-not-open-compact") {
-        Storage(island.copy(apartId = Sdk.SidecarStorageApartKeeps, notOpenId = Sdk.SidecarStorageNotOpenHeld))
+        Storage(island.copy(joinStateId = Sdk.SidecarStorageJoinDeclined, notOpenId = Sdk.SidecarStorageNotOpenHeld))
     }
 
     /** Offline, the page says so at its top, and the line stands alone under it. */
@@ -437,7 +437,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         where = StoragePlace(Sdk.SidecarStorageWhereIndexer, "nas"),
         part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB, caps),
         sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12),
-        canChooseIndexer = true, canExport = true,
+        canChooseIndexer = true, canExport = true, canKeepCopies = true, copyCount = 1, canBringBack = true,
     )
 
     // this phone's own store, which pairs and has no indexer

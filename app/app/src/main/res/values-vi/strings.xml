@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Đã dừng</string>
     <string name="old_versions_state_unsure">Đã qua thời điểm dự kiến. Chúng tôi chưa thể biết việc này đã chạy hay chưa.</string>
     <string name="old_versions_stays">Những gì còn lại</string>
-    <string name="old_versions_stays_full_copies">Thiết bị được đặt để giữ bản sao đầy đủ sẽ tạm thời vẫn giữ nội dung này.</string>
     <string name="old_versions_stays_may_full_copies">Nếu một trong các thiết bị của bạn giữ bản sao đầy đủ, thiết bị đó tạm thời vẫn giữ nội dung này.</string>
     <string name="old_versions_stays_offline_devices">Thiết bị đang ngoại tuyến vẫn có thể mở những phiên bản cũ mà nó từng mở.</string>
     <string name="old_versions_stays_small_files">Các tệp nhỏ (tối đa khoảng 16 KB) không bị xóa. Chúng vẫn ở trong bộ nhớ lưu trữ dưới dạng mã hóa nhưng không thể mở từ đó. Nếu tệp nào từng chứa mật khẩu hoặc khóa, hãy đổi mật khẩu hoặc khóa đó.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Chỉ ở lại trên thiết bị này cho đến khi bạn chuyển hoặc xóa ở đây</string>
     <string name="storage_cloud_vm_memory_aws">AWS có thể đọc bộ nhớ của VM đó, như mọi máy chủ thuê, còn dữ liệu nó lưu vẫn được niêm phong.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud có thể đọc bộ nhớ của VM đó, như mọi máy chủ thuê, còn dữ liệu nó lưu vẫn được niêm phong.</string>
-    <string name="storage_devices_own">Mỗi thiết bị giữ bộ nhớ riêng. Ghép đôi để truy cập thiết bị này từ thiết bị kia.</string>
     <string name="storage_enclave_cloud_aws">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong tài khoản AWS %1$s. Dữ liệu được niêm phong: Amazon chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên vùng bảo mật lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>

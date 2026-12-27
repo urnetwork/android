@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Gestopt</string>
     <string name="old_versions_state_unsure">Het tijdstip is voorbij. We weten nog niet of het is uitgevoerd.</string>
     <string name="old_versions_stays">Wat blijft</string>
-    <string name="old_versions_stays_full_copies">Een apparaat dat volledige kopieën bewaart, houdt deze inhoud voorlopig.</string>
     <string name="old_versions_stays_may_full_copies">Als een van je apparaten volledige kopieën bewaart, houdt het deze inhoud voorlopig.</string>
     <string name="old_versions_stays_offline_devices">Een apparaat dat offline is, kan oude versies die het eerder heeft geopend nog steeds openen.</string>
     <string name="old_versions_stays_small_files">Kleine bestanden (tot ongeveer 16 KB) worden niet verwijderd. Ze blijven versleuteld in de opslag staan, maar kunnen daar niet worden geopend. Stond er een wachtwoord of sleutel in, wijzig die dan.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Blijft alleen op dit apparaat tot je het hier verplaatst of verwijdert</string>
     <string name="storage_cloud_vm_memory_aws">AWS kan het geheugen van die VM lezen, zoals van elke gehuurde server, terwijl wat erop staat verzegeld blijft.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud kan het geheugen van die VM lezen, zoals van elke gehuurde server, terwijl wat erop staat verzegeld blijft.</string>
-    <string name="storage_devices_own">Elk apparaat bewaart zijn eigen opslag. Koppel ze om het ene vanaf het andere te bereiken.</string>
     <string name="storage_enclave_cloud_aws">Je gegevens staan op je vertrouwelijke VM in AWS-account %1$s. Ze zijn verzegeld: Amazon ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_enclave_cloud_gcp">Je gegevens staan op je vertrouwelijke VM in Google Cloud-project %1$s. Ze zijn verzegeld: Google ziet de grootte en timing, nooit de inhoud.</string>
     <string name="storage_enclave_provider">Je gegevens staan op je indexer-enclave, op de schijf ervan bij %1$s. Ze zijn verzegeld: %1$s ziet de grootte en timing, nooit de inhoud.</string>

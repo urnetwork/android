@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Zatrzymano</string>
     <string name="old_versions_state_unsure">Termin minął. Nie wiadomo jeszcze, czy usunięcie zostało wykonane.</string>
     <string name="old_versions_stays">Co pozostaje</string>
-    <string name="old_versions_stays_full_copies">Urządzenie, które zachowuje pełne kopie, na razie zatrzyma tę treść.</string>
     <string name="old_versions_stays_may_full_copies">Jeśli któreś z Twoich urządzeń zachowuje pełne kopie, na razie zatrzyma tę treść.</string>
     <string name="old_versions_stays_offline_devices">Urządzenie, które jest offline, nadal może otwierać stare wersje, które już wcześniej otwarto.</string>
     <string name="old_versions_stays_small_files">Małe pliki (do około 16 KB) nie są usuwane. Pozostają zaszyfrowane w przestrzeni, ale nie można ich stamtąd otworzyć. Jeśli któryś zawierał hasło lub klucz, zmień je.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Zostaje tylko na tym urządzeniu, dopóki go stąd nie przeniesiesz lub nie usuniesz</string>
     <string name="storage_cloud_vm_memory_aws">AWS może odczytać pamięć tej maszyny wirtualnej, jak każdego wynajętego serwera, a to, co przechowuje, pozostaje zapieczętowane.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud może odczytać pamięć tej maszyny wirtualnej, jak każdego wynajętego serwera, a to, co przechowuje, pozostaje zapieczętowane.</string>
-    <string name="storage_devices_own">Każde urządzenie trzyma własne dane. Sparuj je, aby sięgać z jednego do drugiego.</string>
     <string name="storage_enclave_cloud_aws">Twoje dane są na Twojej poufnej maszynie wirtualnej na koncie AWS %1$s. Są zapieczętowane: Amazon widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_enclave_cloud_gcp">Twoje dane są na Twojej poufnej maszynie wirtualnej w projekcie Google Cloud %1$s. Są zapieczętowane: Google widzi ich rozmiar i czas, nigdy zawartość.</string>
     <string name="storage_enclave_provider">Twoje dane są w enklawie indeksera, na jej dysku w %1$s. Są zapieczętowane: %1$s widzi ich rozmiar i czas, nigdy zawartość.</string>

@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">중지됨</string>
     <string name="old_versions_state_unsure">예정된 시간이 지났습니다. 실행되었는지 아직 알 수 없습니다.</string>
     <string name="old_versions_stays">남는 것</string>
-    <string name="old_versions_stays_full_copies">전체 사본을 보관하도록 설정된 기기는 당분간 이 내용을 보관합니다.</string>
     <string name="old_versions_stays_may_full_copies">내 기기 중 전체 사본을 보관하는 기기가 있으면 당분간 이 내용을 보관합니다.</string>
     <string name="old_versions_stays_offline_devices">오프라인 기기에서는 전에 열었던 이전 버전을 계속 열 수 있습니다.</string>
     <string name="old_versions_stays_small_files">작은 파일(약 16 KB 이하)은 삭제되지 않습니다. 암호화된 채로 저장 공간에 남지만 거기에서 열 수는 없습니다. 비밀번호나 키가 들어 있던 파일이 있다면 변경하세요.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">여기서 옮기거나 삭제할 때까지 이 기기에만 남습니다</string>
     <string name="storage_cloud_vm_memory_aws">AWS는 다른 임대 서버처럼 그 VM의 메모리를 읽을 수 있지만, 저장된 내용은 봉인된 상태로 유지됩니다.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud는 다른 임대 서버처럼 그 VM의 메모리를 읽을 수 있지만, 저장된 내용은 봉인된 상태로 유지됩니다.</string>
-    <string name="storage_devices_own">기기마다 자체 저장 공간을 둡니다. 페어링하면 서로 접근할 수 있습니다.</string>
     <string name="storage_enclave_cloud_aws">데이터는 AWS 계정 %1$s의 컨피덴셜 VM에 있습니다. 봉인되어 있어 Amazon은 크기와 시점만 볼 수 있고 내용은 볼 수 없습니다.</string>
     <string name="storage_enclave_cloud_gcp">데이터는 Google Cloud 프로젝트 %1$s의 컨피덴셜 VM에 있습니다. 봉인되어 있어 Google은 크기와 시점만 볼 수 있고 내용은 볼 수 없습니다.</string>
     <string name="storage_enclave_provider">데이터는 %1$s에 있는 인덱서 엔클레이브의 디스크에 있습니다. 봉인되어 있어 %1$s는 크기와 시점만 볼 수 있고 내용은 볼 수 없습니다.</string>

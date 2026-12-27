@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Umesimamishwa</string>
     <string name="old_versions_state_unsure">Wakati wake umepita. Bado hatuwezi kujua kama ulitekelezwa.</string>
     <string name="old_versions_stays">Kinachobaki</string>
-    <string name="old_versions_stays_full_copies">Kifaa kilichowekwa kuhifadhi nakala kamili kinaendelea kuwa na maudhui haya kwa sasa.</string>
     <string name="old_versions_stays_may_full_copies">Ikiwa kimojawapo cha vifaa vyako huhifadhi nakala kamili, kinaendelea kuwa na maudhui haya kwa sasa.</string>
     <string name="old_versions_stays_offline_devices">Kifaa ambacho hakijaunganishwa bado kinaweza kufungua matoleo ya zamani kilichoyafungua awali.</string>
     <string name="old_versions_stays_small_files">Faili ndogo (hadi takribani 16 KB) hazifutwi. Zinabaki zikiwa zimesimbwa kwenye hifadhi, lakini haziwezi kufunguliwa kutoka huko. Ikiwa mojawapo ilikuwa na nenosiri au ufunguo, ubadilishe.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Itabaki kwenye kifaa hiki pekee hadi uihamishe au uifute hapa</string>
     <string name="storage_cloud_vm_memory_aws">AWS inaweza kusoma kumbukumbu ya VM hiyo, kama ya seva yoyote ya kukodi, huku inachohifadhi kikibaki kimefungwa.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud inaweza kusoma kumbukumbu ya VM hiyo, kama ya seva yoyote ya kukodi, huku inachohifadhi kikibaki kimefungwa.</string>
-    <string name="storage_devices_own">Kila kifaa chako huweka hifadhi yake. Vioanishe ili kufikia kimoja kutoka kingine.</string>
     <string name="storage_enclave_cloud_aws">Data yako iko kwenye VM yako ya siri katika akaunti ya AWS %1$s. Imefungwa: Amazon huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_enclave_cloud_gcp">Data yako iko kwenye VM yako ya siri katika mradi wa Google Cloud %1$s. Imefungwa: Google huona ukubwa na muda wake, kamwe si yaliyomo.</string>
     <string name="storage_enclave_provider">Data yako iko kwenye enclave ya kiindeksi chako, kwenye diski yake kwa %1$s. Imefungwa: %1$s huona ukubwa na muda wake, kamwe si yaliyomo.</string>

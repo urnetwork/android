@@ -164,7 +164,12 @@ class ShellWiringTest {
         val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
         assertTrue(storage.contains("StorageScreen("))
         assertTrue(storage.contains("pair = { navController.navigate(Route.StoragePairing) },"))
-        for (page in listOf("Storage", "StoragePairing", "StorageMove")) {
+        for ((link, route) in listOf("join" to "StorageJoin", "copies" to "StorageCopies", "bringBack" to "StorageBringBack")) {
+            assertTrue(link, storage.contains("$link = { navController.navigate(Route.$route) },"))
+        }
+        // the question of this phone's own files opens by itself, over whatever page is open
+        assertTrue(host.contains("if (sidecarShell) StorageJoinFirstSheet()"))
+        for (page in listOf("Storage", "StoragePairing", "StorageMove", "StorageJoin", "StorageBringBack", "StorageCopies")) {
             assertTrue(page, between(accountGraph, "composable<Route.$page>(", "\n                }\n").contains("if (sidecarShell) {"))
         }
         // Compute balance (T7) opens in the shell; outside it the route leaves at once

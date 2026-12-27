@@ -62,13 +62,13 @@ class StorageRepositoriesFixtureTest {
         Settings.Global.putFloat(application.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
     }
 
-    private var apartId by mutableStateOf("")
+    private var joinStateId by mutableStateOf("")
     private var notOpenId by mutableStateOf("")
 
     private fun page() = compose.setContent {
         URNetworkTheme {
             StorageFrame(
-                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, apartId = apartId, notOpenId = notOpenId),
+                StorageUi(content, StoragePlace(Sdk.SidecarStorageWhereHosted), repositories = ui, joinStateId = joinStateId, notOpenId = notOpenId),
                 SidecarHostState.Online, actions, StorageLinks(), onBack = {},
             )
         }
@@ -114,8 +114,8 @@ class StorageRepositoriesFixtureTest {
     }
 
     @Test
-    fun whyThisPhoneKeepsItsOwnStorageAndWhyItIsNotOpenAreSaid() {
-        val apart = listOf(R.string.storage_apart_keeps_own, R.string.storage_apart_outside)
+    fun whereItsOwnFilesStandAndWhyItsStorageIsNotOpenAreSaid() {
+        val join = listOf(R.string.storage_join_looking, R.string.storage_join_bringing, R.string.storage_join_done, R.string.storage_join_declined)
         val notOpen = listOf(
             R.string.storage_not_open_unsupported, R.string.storage_not_open_held, R.string.storage_not_open_disk_full,
             R.string.storage_not_open_unreachable, R.string.storage_not_open_failed,
@@ -125,12 +125,15 @@ class StorageRepositoriesFixtureTest {
             for (id in among) compose.onNodeWithText(application.getString(id)).let { if (id == expected) it.assertExists() else it.assertDoesNotExist() }
         }
         page()
-        said(null, apart + notOpen)
-        // a later sdk's reason to be apart says nothing, for nothing is wrong
-        val apartIds = listOf(Sdk.SidecarStorageApartKeeps, Sdk.SidecarStorageApartOutside, "later")
-        apartIds.forEachIndexed { index, id ->
-            compose.runOnIdle { apartId = id }
-            said(apart.getOrNull(index), apart)
+        said(null, join + notOpen + R.string.storage_join_title)
+        // each has the row, and one that this app doesn't know has it without a line
+        val joinIds = listOf(
+            Sdk.SidecarStorageJoinLooking, Sdk.SidecarStorageJoinBringing, Sdk.SidecarStorageJoinDone, Sdk.SidecarStorageJoinDeclined, "later",
+        )
+        joinIds.forEachIndexed { index, id ->
+            compose.runOnIdle { joinStateId = id }
+            said(join.getOrNull(index), join)
+            said(R.string.storage_join_title, listOf(R.string.storage_join_title))
         }
         // a later sdk's reason not to be open is a failure
         val notOpenIds = listOf(

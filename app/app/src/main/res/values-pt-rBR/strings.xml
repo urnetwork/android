@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Parada</string>
     <string name="old_versions_state_unsure">O horário já passou. Ainda não sabemos se ela foi executada.</string>
     <string name="old_versions_stays">O que fica</string>
-    <string name="old_versions_stays_full_copies">Um dispositivo configurado para manter cópias completas conserva este conteúdo por enquanto.</string>
     <string name="old_versions_stays_may_full_copies">Se um dos seus dispositivos mantiver cópias completas, ele conserva este conteúdo por enquanto.</string>
     <string name="old_versions_stays_offline_devices">Um dispositivo que está offline ainda pode abrir versões antigas que já abriu antes.</string>
     <string name="old_versions_stays_small_files">Arquivos pequenos (até cerca de 16 KB) não são excluídos. Eles ficam criptografados no armazenamento, mas não podem ser abertos de lá. Se algum continha uma senha ou uma chave, troque-a.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Fica só neste dispositivo até você mover ou apagar aqui</string>
     <string name="storage_cloud_vm_memory_aws">A AWS pode ler a memória dessa VM, como a de qualquer servidor alugado, enquanto o que ela armazena continua selado.</string>
     <string name="storage_cloud_vm_memory_gcp">O Google Cloud pode ler a memória dessa VM, como a de qualquer servidor alugado, enquanto o que ela armazena continua selado.</string>
-    <string name="storage_devices_own">Cada dispositivo guarda o seu. Emparelhe-os para acessar um a partir de outro.</string>
     <string name="storage_enclave_cloud_aws">Seus dados estão na sua VM confidencial na conta da AWS %1$s. Estão selados: a Amazon vê tamanhos e horários, nunca o conteúdo.</string>
     <string name="storage_enclave_cloud_gcp">Seus dados estão na sua VM confidencial no projeto do Google Cloud %1$s. Estão selados: o Google vê tamanhos e horários, nunca o conteúdo.</string>
     <string name="storage_enclave_provider">Seus dados estão no seu enclave indexador, no disco dele na %1$s. Estão selados: a %1$s vê tamanhos e horários, nunca o conteúdo.</string>

@@ -17,6 +17,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.goapp.SdkGoAppEngineHost
 import com.bringyour.network.isCredentialStorageUnlocked
+import com.bringyour.network.ui.account.storage.DocumentFolders
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.NetworkSpace
@@ -220,6 +221,8 @@ class SdkSidecarHost @Inject constructor(
     private fun openSession(id: Long, snapshot: SidecarAppHostSnapshot): SdkSidecarSession? {
         if (id == 0L) return null
         val sidecar = host?.getSidecar(id) ?: return null
+        // a restore, an export or a bringing back goes on by itself from the folder that the person picked
+        sidecar.setStorageFolders(DocumentFolders(context.contentResolver))
         val isApp = id == snapshot.sessionId
         return SdkSidecarSession(
             id = id, sidecar = sidecar, device = device ?: return null,

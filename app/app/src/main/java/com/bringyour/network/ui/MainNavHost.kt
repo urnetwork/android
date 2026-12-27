@@ -132,6 +132,10 @@ import com.bringyour.network.ui.account.signout.SignOutLinks
 import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.account.storage.OldVersionsScreen
+import com.bringyour.network.ui.account.storage.StorageBringBackScreen
+import com.bringyour.network.ui.account.storage.StorageCopiesScreen
+import com.bringyour.network.ui.account.storage.StorageJoinFirstSheet
+import com.bringyour.network.ui.account.storage.StorageJoinScreen
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
@@ -2054,6 +2058,7 @@ fun MainNavContent(
         )
 
         if (sidecarShell) HumanInputPrompt()
+        if (sidecarShell) StorageJoinFirstSheet()
 
         NavHost(
             navController = navController,
@@ -3211,6 +3216,9 @@ fun MainNavContent(
                                 oldVersions = { navController.navigate(Route.OldVersions) },
                                 unsent = { navController.navigate(Route.UnsentChanges) },
                                 takeout = { navController.navigate(Route.Takeout) },
+                                join = { navController.navigate(Route.StorageJoin) },
+                                copies = { navController.navigate(Route.StorageCopies) },
+                                bringBack = { navController.navigate(Route.StorageBringBack) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -3262,6 +3270,42 @@ fun MainNavContent(
                 ) {
                     if (sidecarShell) {
                         StoragePairScreen(onBack = { navController.popBackStack() }, onChooseStore = burnerStoreAction())
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StorageJoin>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageJoinScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StorageBringBack>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageBringBackScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StorageCopies>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageCopiesScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

@@ -1,0 +1,82 @@
+package com.bringyour.network.ui.account.storage
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.SidecarStorageCopiesSnapshot
+import com.bringyour.sdk.SidecarStorageCopiesViewController
+
+/** The devices that keep a full copy of the network's storage (sdk, sidecar_storage_copies_view_controller.go). */
+@Immutable
+internal data class StorageCopiesUi(
+    val read: PageRead,
+    // false where URnetwork keeps the storage: there is nothing to add then
+    val offered: Boolean = false,
+    val holderName: String = "",
+    // 0 while the holder is online
+    val awaySinceMillis: Long = 0,
+    val holderRemoved: Boolean = false,
+    val rows: List<StorageCopyRow> = emptyList(),
+    // an Sdk.SidecarStorageTakeOver*, and the device that takes the holder's place
+    val takeOverId: String = "",
+    val takeOverName: String = "",
+    val takingOver: StorageBringing = StorageBringing(),
+    // the Sdk.SidecarStorageCopyAction* that is under way, and its row
+    val actId: String = "",
+    val actKey: String = "",
+    // an Sdk.SidecarStorageNotice*, with the core's words
+    val noticeId: String = "",
+    val noticeText: String = "",
+)
+
+/** One device and its copy. [groupId] is an Sdk.SidecarStorageCopyGroup*, [stateId] an Sdk.SidecarStorageCopy*. */
+@Immutable
+internal data class StorageCopyRow(
+    val key: String,
+    val groupId: String,
+    val deviceName: String,
+    val thisDevice: Boolean = false,
+    val stateId: String = "",
+    val doneByteCount: Long = 0,
+    val totalByteCount: Long = 0,
+    // repositories that the device may not read, and so doesn't hold
+    val unreadCount: Long = 0,
+    // everything until then is in the copy, 0 before its first pass
+    val currentAtMillis: Long = 0,
+    // an Sdk.SidecarStorageCopyAction*
+    val actionId: String = "",
+    // beside taking the holder's place, which goes first
+    val canRemove: Boolean = false,
+)
+
+internal fun storageCopiesController(controller: SidecarStorageCopiesViewController) =
+    object : KitController<SidecarStorageCopiesSnapshot, StorageCopiesUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarStorageCopiesSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarStorageCopiesSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarStorageCopiesSnapshot, previous: StorageCopiesUi?) = StorageCopiesUi(
+            read = snapshot.read.toPage(),
+            offered = snapshot.offered,
+            holderName = snapshot.holderName,
+            awaySinceMillis = snapshot.awaySinceMillis,
+            holderRemoved = snapshot.holderRemoved,
+            rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { row ->
+                StorageCopyRow(
+                    row.key, row.groupId, row.deviceName, row.thisDevice, row.stateId, row.doneByteCount, row.totalByteCount,
+                    row.unreadCount, row.currentAtMillis, row.actionId, row.canRemove,
+                )
+            },
+            takeOverId = snapshot.takeOverId,
+            takeOverName = snapshot.takeOverName,
+            takingOver = StorageBringing(snapshot.doneByteCount, snapshot.totalByteCount, snapshot.waitsId),
+            actId = snapshot.actId,
+            actKey = snapshot.actKey,
+            noticeId = snapshot.noticeId,
+            noticeText = snapshot.noticeText,
+        )
+    }

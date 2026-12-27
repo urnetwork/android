@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">متوقف شد</string>
     <string name="old_versions_state_unsure">زمانش گذشته است. هنوز نمی‌توانیم بگوییم اجرا شده یا نه.</string>
     <string name="old_versions_stays">آنچه می‌ماند</string>
-    <string name="old_versions_stays_full_copies">دستگاهی که برای نگه داشتن کپی کامل تنظیم شده، فعلاً این محتوا را نگه می‌دارد.</string>
     <string name="old_versions_stays_may_full_copies">اگر یکی از دستگاه‌های شما کپی کامل نگه می‌دارد، فعلاً این محتوا را نگه می‌دارد.</string>
     <string name="old_versions_stays_offline_devices">دستگاهی که آفلاین است هنوز می‌تواند نسخه‌های قدیمی‌ای را که پیش‌تر باز کرده باز کند.</string>
     <string name="old_versions_stays_small_files">فایل‌های کوچک (تا حدود 16 KB) حذف نمی‌شوند. رمزگذاری‌شده در فضای ذخیره‌سازی می‌مانند، اما از آنجا باز نمی‌شوند. اگر در یکی گذرواژه یا کلیدی بود، آن را عوض کنید.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">تا وقتی آن را از اینجا منتقل یا حذف نکنید فقط روی این دستگاه می‌ماند</string>
     <string name="storage_cloud_vm_memory_aws">AWS می‌تواند حافظهٔ آن ماشین مجازی را بخواند، مثل هر سرور اجاره‌ای، اما آنچه ذخیره می‌کند مهروموم می‌ماند.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud می‌تواند حافظهٔ آن ماشین مجازی را بخواند، مثل هر سرور اجاره‌ای، اما آنچه ذخیره می‌کند مهروموم می‌ماند.</string>
-    <string name="storage_devices_own">هر دستگاه شما ذخیرهٔ خودش را نگه می‌دارد. آن‌ها را جفت کنید تا از یکی به دیگری برسید.</string>
     <string name="storage_enclave_cloud_aws">داده‌های شما روی ماشین مجازی محرمانهٔ شما در حساب AWS %1$s است. مهروموم است: Amazon اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_enclave_cloud_gcp">داده‌های شما روی ماشین مجازی محرمانهٔ شما در پروژهٔ Google Cloud %1$s است. مهروموم است: Google اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>
     <string name="storage_enclave_provider">داده‌های شما روی محفظهٔ امن نمایه‌ساز شماست، روی دیسک آن نزد %1$s. مهروموم است: %1$s اندازه و زمان‌بندی را می‌بیند، نه محتوا را.</string>

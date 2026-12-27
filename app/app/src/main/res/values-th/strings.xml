@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">หยุดแล้ว</string>
     <string name="old_versions_state_unsure">เลยเวลาที่กำหนดแล้ว เรายังบอกไม่ได้ว่าดำเนินการไปหรือไม่</string>
     <string name="old_versions_stays">สิ่งที่ยังอยู่</string>
-    <string name="old_versions_stays_full_copies">อุปกรณ์ที่ตั้งให้เก็บสำเนาเต็มจะยังเก็บเนื้อหานี้ไว้ก่อน</string>
     <string name="old_versions_stays_may_full_copies">หากอุปกรณ์เครื่องใดของคุณเก็บสำเนาเต็ม อุปกรณ์นั้นจะยังเก็บเนื้อหานี้ไว้ก่อน</string>
     <string name="old_versions_stays_offline_devices">อุปกรณ์ที่ออฟไลน์อยู่ยังเปิดเวอร์ชันเก่าที่เคยเปิดมาก่อนได้</string>
     <string name="old_versions_stays_small_files">ไฟล์ขนาดเล็ก (ไม่เกินประมาณ 16 KB) จะไม่ถูกลบ ไฟล์จะยังเข้ารหัสอยู่ในพื้นที่จัดเก็บ แต่เปิดจากที่นั่นไม่ได้ หากไฟล์ใดมีรหัสผ่านหรือคีย์ ให้เปลี่ยนรหัสผ่านหรือคีย์นั้น</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">จะอยู่ที่อุปกรณ์นี้เท่านั้นจนกว่าคุณจะย้ายหรือลบที่นี่</string>
     <string name="storage_cloud_vm_memory_aws">AWS อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
-    <string name="storage_devices_own">อุปกรณ์แต่ละเครื่องเก็บข้อมูลของตัวเอง จับคู่เพื่อเข้าถึงเครื่องหนึ่งจากอีกเครื่อง</string>
     <string name="storage_enclave_cloud_aws">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในบัญชี AWS %1$s ข้อมูลถูกปิดผนึก: Amazon เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_enclave_cloud_gcp">ข้อมูลของคุณอยู่บน Confidential VM ของคุณในโปรเจกต์ Google Cloud %1$s ข้อมูลถูกปิดผนึก: Google เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>
     <string name="storage_enclave_provider">ข้อมูลของคุณอยู่บนเอนเคลฟตัวทำดัชนีของคุณ บนดิสก์ที่ %1$s ข้อมูลถูกปิดผนึก: %1$s เห็นแค่ขนาดและเวลา ไม่เห็นเนื้อหาเลย</string>

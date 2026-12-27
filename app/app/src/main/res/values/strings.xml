@@ -4430,7 +4430,7 @@
     <string name="old_versions_state_stopped">Stopped</string>
     <string name="old_versions_state_unsure">Its time has passed. We can’t tell yet whether it ran.</string>
     <string name="old_versions_stays">What stays</string>
-    <string name="old_versions_stays_full_copies">A device set to keep full copies keeps this content for now.</string>
+    <string name="old_versions_stays_full_copies">Your full copies still have this content until they catch up.</string>
     <string name="old_versions_stays_may_full_copies">If one of your devices keeps full copies, it keeps this content for now.</string>
     <string name="old_versions_stays_offline_devices">A device that is offline can still open old versions it opened before.</string>
     <string name="old_versions_stays_small_files">Small files (up to about 16 KB) aren’t deleted. They stay encrypted in storage, but can’t be opened from there. If one held a password or a key, change it.</string>
@@ -6028,10 +6028,49 @@
     <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
     <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
     <string name="storage_aside_row">Storage this device used before</string>
+    <string name="storage_back_about">Choose an export or a takeout. Nothing in your storage is overwritten.</string>
+    <string name="storage_back_as">Comes in as %1$s</string>
+    <string name="storage_back_bring">Bring back %1$s</string>
+    <string name="storage_back_bringing">Bringing files back</string>
+    <string name="storage_back_busy">This device’s storage is moving. You can bring files back after that.</string>
+    <string name="storage_back_checking">Checking the files</string>
+    <string name="storage_back_closed">You can’t open it</string>
+    <string name="storage_back_comparing">Comparing with your storage</string>
+    <string name="storage_back_done">The files are back.</string>
+    <string name="storage_back_erased">Deleted for good since then</string>
+    <string name="storage_back_error_files">This isn’t an export or a takeout, or files are missing.</string>
+    <string name="storage_back_error_folder">The files can’t be read. Choose them again.</string>
+    <string name="storage_back_error_network">This is another network’s export.</string>
+    <string name="storage_back_error_retry">That didn’t work. Try again.</string>
+    <string name="storage_back_error_room">This device doesn’t have enough room.</string>
+    <string name="storage_back_error_room_there">Your storage doesn’t have enough room.</string>
+    <string name="storage_back_error_rules">Your network’s rules don’t allow it.</string>
+    <string name="storage_back_error_words">These words don’t open it.</string>
+    <string name="storage_back_let_go">Close these files</string>
+    <string name="storage_back_let_in">The words are right. You can open it from %1$s.</string>
+    <string name="storage_back_made">Made on %1$s</string>
+    <string name="storage_back_made_on">Made on %1$s on %2$s</string>
+    <string name="storage_back_missing">Not in your storage</string>
+    <string name="storage_back_pick">Choose</string>
+    <string name="storage_back_restore">This device has no storage. Restore it from an export instead.</string>
+    <string name="storage_back_room">Needs %1$s. %2$s is free.</string>
+    <string name="storage_back_same">Already in your storage</string>
+    <string name="storage_back_title">Bring files back</string>
+    <string name="storage_back_words">Enter the 12 recovery words you had when it was made.</string>
     <string name="storage_backup_line">The backup holds sealed copies only, with Google, and the keys go with it only if your phone’s backup carries them.</string>
     <string name="storage_backup_not_yet">Not in this phone’s backup yet</string>
     <string name="storage_backup_switch">Include in this phone’s backup</string>
     <string name="storage_being_set_up">Your private storage is still being set up. Try again in a moment.</string>
+    <string name="storage_brought_progress">%1$s of %2$s</string>
+    <string name="storage_brought_settings">Device names and rules</string>
+    <string name="storage_brought_vault">Logins, secrets and sessions</string>
+    <string name="storage_brought_waits_app">Goes on while the app is open.</string>
+    <string name="storage_brought_waits_holder">Goes on when %1$s is online.</string>
+    <string name="storage_brought_waits_readers">Waits for your answer.</string>
+    <string name="storage_brought_waits_retry">That didn’t work. It’s tried again.</string>
+    <string name="storage_brought_waits_room">The storage is full. Goes on when there’s room.</string>
+    <string name="storage_brought_waits_room_here">This device is full. Goes on when there’s room.</string>
+    <string name="storage_brought_waits_unmetered">Goes on over Wi-Fi.</string>
     <string name="storage_cap">Storage cap</string>
     <string name="storage_cap_cache_note">Copies used longest ago leave first. What waits to sync or is kept offline never does.</string>
     <string name="storage_cap_change">Change cap</string>
@@ -6052,7 +6091,28 @@
     <string name="storage_clash_skip_means_here">It stays only on this device until you move or delete it here</string>
     <string name="storage_cloud_vm_memory_aws">AWS can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
-    <string name="storage_devices_own">Each of your devices keeps its own. Pair them to reach one from another.</string>
+    <string name="storage_copy_about">A full copy on another device keeps your files if %1$s is lost.</string>
+    <string name="storage_copy_add">Keep a copy</string>
+    <string name="storage_copy_asked">Starts when %1$s is online</string>
+    <string name="storage_copy_away">%1$s hasn’t been online since %2$s.</string>
+    <string name="storage_copy_behind">Catching up. Has everything until %1$s</string>
+    <string name="storage_copy_copying">Copying, %1$s of %2$s</string>
+    <string name="storage_copy_current">Has everything until %1$s</string>
+    <string name="storage_copy_damaged">Part of it is damaged and is copied again</string>
+    <string name="storage_copy_full">No room left on %1$s</string>
+    <string name="storage_copy_leaving">Being deleted</string>
+    <string name="storage_copy_none">Your files are on one device only.</string>
+    <string name="storage_copy_remove">Remove copy</string>
+    <string name="storage_copy_remove_body">Your files stay in your network’s storage.</string>
+    <string name="storage_copy_remove_title">Remove the copy on %1$s?</string>
+    <string name="storage_copy_removed">%1$s is no longer in your network.</string>
+    <string name="storage_copy_take_over">Use this copy</string>
+    <string name="storage_copy_take_over_body">%1$s keeps your network’s storage from now on. The copy has everything until %2$s. What was saved only on %3$s after that is gone, and %3$s can’t be used for storage again.</string>
+    <string name="storage_copy_take_over_title">Use the copy on %1$s?</string>
+    <string name="storage_copy_taking_over">%1$s is taking over your storage</string>
+    <string name="storage_copy_title">Full copies</string>
+    <string name="storage_copy_took_over">Your network’s storage is on %1$s now.</string>
+    <string name="storage_devices_own">Each of your devices keeps its own. Pair them, or keep everything on one of them.</string>
     <string name="storage_enclave_cloud_aws">Your data lives on your confidential VM in AWS account %1$s. It’s sealed: Amazon sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_cloud_gcp">Your data lives on your confidential VM in Google Cloud project %1$s. It’s sealed: Google sees its sizes and timing, never what’s in it.</string>
     <string name="storage_enclave_provider">Your data lives on your indexer enclave, on its disk at %1$s. It’s sealed: %1$s sees its sizes and timing, never what’s in it.</string>
@@ -6073,6 +6133,27 @@
     <string name="storage_import_erased">What was erased since the export was made comes back.</string>
     <string name="storage_included">%1$s of %2$s included</string>
     <string name="storage_indexer">Store indexer</string>
+    <string name="storage_join_about">This device has files of its own. Your network’s storage is on %1$s. Bring them in, and all your devices show them.</string>
+    <string name="storage_join_about_hosted">This device has files of its own. Your network’s storage is with URnetwork. Bring them in, and all your devices show them.</string>
+    <string name="storage_join_ask_again">Compare again</string>
+    <string name="storage_join_away">Your network’s storage is on %1$s, which isn’t online.</string>
+    <string name="storage_join_both_stay">Nothing is overwritten. If two things have the same name, both stay.</string>
+    <string name="storage_join_bring">Bring them in</string>
+    <string name="storage_join_bringing">Bringing your files in</string>
+    <string name="storage_join_comes">Comes along</string>
+    <string name="storage_join_compare">Compare this number with the one on %1$s. If they match, your files come in.</string>
+    <string name="storage_join_declined">This device keeps its own storage. Your other devices don’t show its files.</string>
+    <string name="storage_join_done">Everything is in your network’s storage.</string>
+    <string name="storage_join_done_some">The rest is in your network’s storage.</string>
+    <string name="storage_join_let_in">Now let this device in on %1$s. It shows the same number.</string>
+    <string name="storage_join_looking">Reading your network’s storage</string>
+    <string name="storage_join_name_is">%1$s is now called %2$s.</string>
+    <string name="storage_join_name_will">%1$s will be called %2$s.</string>
+    <string name="storage_join_readers">%1$s could read %2$s in your network’s storage. They can’t now.</string>
+    <string name="storage_join_readers_allow">Let them read it</string>
+    <string name="storage_join_readers_leave">Leave it here</string>
+    <string name="storage_join_stays">Stays on this device</string>
+    <string name="storage_join_title">Bring this device’s files in</string>
     <string name="storage_keep_offline">Keep offline</string>
     <string name="storage_keep_offline_note">What you open from it stays on this device, so it opens while the device that holds your storage is away. Nothing is downloaded ahead.</string>
     <string name="storage_kept_shared">Others use it, so it stays here.</string>
@@ -6334,6 +6415,12 @@
     <string name="storage_size_and_room">%1$s stored · %2$s free on its disk</string>
     <string name="storage_start_joined">Your network’s storage is on %1$s. This device uses it from now on.</string>
     <string name="storage_start_own">This device was the only one with your network’s storage, so it started a new one. The old storage stays here until you open it again or delete it.</string>
+    <string name="storage_stays_differs">It can’t be combined with the one that’s there.</string>
+    <string name="storage_stays_left_out">You left it out.</string>
+    <string name="storage_stays_not_admin">Only its admin can bring it.</string>
+    <string name="storage_stays_other_member">It’s another person’s. Their device brings it.</string>
+    <string name="storage_stays_readers">You left it here because of who could read it.</string>
+    <string name="storage_stays_rules">Your network’s rules don’t allow it.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Your storage couldn’t be read.</string>
     <string name="storage_use">Use this storage</string>
@@ -8145,6 +8232,46 @@
     <plurals name="split_rule_count">
         <item quantity="one">%1$d split rule</item>
         <item quantity="other">%1$d split rules</item>
+    </plurals>
+    <plurals name="storage_back_differs">
+        <item quantity="one">%1$d file differs</item>
+        <item quantity="other">%1$d files differ</item>
+    </plurals>
+    <plurals name="storage_back_unknown">
+        <item quantity="one">%1$d thing was made by a newer app and stays out. Update this app to bring it back.</item>
+        <item quantity="other">%1$d things were made by a newer app and stay out. Update this app to bring them back.</item>
+    </plurals>
+    <plurals name="storage_brought_addresses">
+        <item quantity="one">%1$d mail address</item>
+        <item quantity="other">%1$d mail addresses</item>
+    </plurals>
+    <plurals name="storage_brought_agents">
+        <item quantity="one">%1$d agent</item>
+        <item quantity="other">%1$d agents</item>
+    </plurals>
+    <plurals name="storage_brought_mail">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <plurals name="storage_brought_programs">
+        <item quantity="one">%1$d program</item>
+        <item quantity="other">%1$d programs</item>
+    </plurals>
+    <plurals name="storage_brought_repositories">
+        <item quantity="one">%1$d repository</item>
+        <item quantity="other">%1$d repositories</item>
+    </plurals>
+    <plurals name="storage_copy_count">
+        <item quantity="one">%1$d full copy</item>
+        <item quantity="other">%1$d full copies</item>
+    </plurals>
+    <plurals name="storage_copy_unread">
+        <item quantity="one">%1$d repository isn’t copied, since this device can’t read it</item>
+        <item quantity="other">%1$d repositories aren’t copied, since this device can’t read them</item>
+    </plurals>
+    <plurals name="storage_join_readers_more">
+        <item quantity="one">%2$s and %1$d more person could read %3$s in your network’s storage. They can’t now.</item>
+        <item quantity="other">%2$s and %1$d more people could read %3$s in your network’s storage. They can’t now.</item>
     </plurals>
     <plurals name="storage_move_left_prompt">
         <item quantity="one">Continue without %1$d folder</item>

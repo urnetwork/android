@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">Σταμάτησε</string>
     <string name="old_versions_state_unsure">Η ώρα της πέρασε. Δεν μπορούμε ακόμα να πούμε αν εκτελέστηκε.</string>
     <string name="old_versions_stays">Τι μένει</string>
-    <string name="old_versions_stays_full_copies">Μια συσκευή που έχει ρυθμιστεί να κρατά πλήρη αντίγραφα κρατά αυτό το περιεχόμενο προς το παρόν.</string>
     <string name="old_versions_stays_may_full_copies">Αν κάποια από τις συσκευές σας κρατά πλήρη αντίγραφα, κρατά αυτό το περιεχόμενο προς το παρόν.</string>
     <string name="old_versions_stays_offline_devices">Μια συσκευή εκτός σύνδεσης μπορεί ακόμα να ανοίξει παλιές εκδόσεις που είχε ανοίξει πριν.</string>
     <string name="old_versions_stays_small_files">Τα μικρά αρχεία (έως περίπου 16 KB) δεν διαγράφονται. Μένουν κρυπτογραφημένα στον χώρο αποθήκευσης, αλλά δεν μπορούν να ανοιχτούν από εκεί. Αν κάποιο είχε κωδικό πρόσβασης ή κλειδί, αλλάξτε το.</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">Μένει μόνο σε αυτή τη συσκευή μέχρι να το μετακινήσετε ή να το διαγράψετε εδώ</string>
     <string name="storage_cloud_vm_memory_aws">Το AWS μπορεί να διαβάσει τη μνήμη αυτού του VM, όπως κάθε μισθωμένου διακομιστή, ενώ όσα αποθηκεύει παραμένουν σφραγισμένα.</string>
     <string name="storage_cloud_vm_memory_gcp">Το Google Cloud μπορεί να διαβάσει τη μνήμη αυτού του VM, όπως κάθε μισθωμένου διακομιστή, ενώ όσα αποθηκεύει παραμένουν σφραγισμένα.</string>
-    <string name="storage_devices_own">Κάθε συσκευή σας κρατά τον δικό της χώρο. Συζεύξτε τες για να φτάνετε τη μία από την άλλη.</string>
     <string name="storage_enclave_cloud_aws">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στον λογαριασμό AWS %1$s. Είναι σφραγισμένα: η Amazon βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_cloud_gcp">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στο έργο Google Cloud %1$s. Είναι σφραγισμένα: η Google βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_provider">Τα δεδομένα σας βρίσκονται στον θύλακα του ευρετηριαστή σας, στον δίσκο του στην %1$s. Είναι σφραγισμένα: η %1$s βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>

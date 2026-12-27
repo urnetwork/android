@@ -4372,7 +4372,6 @@
     <string name="old_versions_state_stopped">रोका गया</string>
     <string name="old_versions_state_unsure">इसका समय निकल गया। हम अभी नहीं बता सकते कि यह चला या नहीं।</string>
     <string name="old_versions_stays">क्या रहता है</string>
-    <string name="old_versions_stays_full_copies">पूरी कॉपी रखने के लिए सेट किया गया डिवाइस फ़िलहाल यह सामग्री रखता है।</string>
     <string name="old_versions_stays_may_full_copies">अगर आपका कोई डिवाइस पूरी कॉपी रखता है, तो वह फ़िलहाल यह सामग्री रखता है।</string>
     <string name="old_versions_stays_offline_devices">ऑफ़लाइन डिवाइस अब भी वे पुराने संस्करण खोल सकता है जिन्हें उसने पहले खोला था।</string>
     <string name="old_versions_stays_small_files">छोटी फ़ाइलें (लगभग 16 KB तक) नहीं मिटाई जातीं। वे स्टोरेज में एन्क्रिप्ट की हुई रहती हैं, पर वहाँ से खोली नहीं जा सकतीं। अगर किसी में पासवर्ड या कुंजी थी, तो उसे बदलें।</string>
@@ -5982,7 +5981,6 @@
     <string name="storage_clash_skip_means_here">यह सिर्फ़ इस डिवाइस पर रहेगा, जब तक आप इसे यहाँ से कहीं और न ले जाएँ या न मिटाएँ</string>
     <string name="storage_cloud_vm_memory_aws">AWS उस VM की मेमोरी पढ़ सकता है, किसी भी किराए के सर्वर की तरह, जबकि उसमें स्टोर किया गया डेटा सील रहता है।</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud उस VM की मेमोरी पढ़ सकता है, किसी भी किराए के सर्वर की तरह, जबकि उसमें स्टोर किया गया डेटा सील रहता है।</string>
-    <string name="storage_devices_own">आपका हर डिवाइस अपना स्टोरेज रखता है। एक से दूसरे तक पहुँचने के लिए इन्हें जोड़ें।</string>
     <string name="storage_enclave_cloud_aws">आपका डेटा AWS खाते %1$s में आपकी गोपनीय VM पर है। यह सील है: Amazon इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_cloud_gcp">आपका डेटा Google Cloud प्रोजेक्ट %1$s में आपकी गोपनीय VM पर है। यह सील है: Google इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_provider">आपका डेटा आपके इंडेक्सर एन्क्लेव पर है, %1$s पर उसकी डिस्क में। यह सील है: %1$s इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>

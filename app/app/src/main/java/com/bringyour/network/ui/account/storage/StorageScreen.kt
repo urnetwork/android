@@ -80,6 +80,12 @@ internal class StorageLinks(
     val unsent: () -> Unit = {},
     // a whole copy of what the person has, readable without the app
     val takeout: () -> Unit = {},
+    // the files that this phone has beside its network's storage come into it
+    val join: () -> Unit = {},
+    // the devices that keep a full copy
+    val copies: () -> Unit = {},
+    // an export or a takeout comes back into the storage
+    val bringBack: () -> Unit = {},
 )
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
@@ -192,7 +198,6 @@ private fun StorageList(
     val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
     val partUnread = stringResource(R.string.storage_part_unread)
     val about = storageAbout(ui)
-    val apart = ui?.let { storageApart(it.apartId) }
     val notOpen = ui?.let { storageNotOpen(it.notOpenId) }
     val thisDevice = stringResource(R.string.manage_devices_this_device)
     val leftWords = leftStorageWords()
@@ -222,7 +227,17 @@ private fun StorageList(
                 } else {
                     group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
                 }
-                if (apart != null) note(apart, "apart")
+                if (ui.joinStateId.isNotEmpty()) {
+                    group("join") {
+                        KitRow(
+                            title = stringResource(R.string.storage_join_title),
+                            titleLines = KIT_WHOLE,
+                            supporting = storageJoinLine(ui.joinStateId),
+                            end = KitEnd.Go(),
+                            onClick = links.join,
+                        )
+                    }
+                }
                 about.forEach { note(it) }
                 if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
                 if (ui.part != null || ui.backup != null) {
@@ -250,6 +265,19 @@ private fun StorageList(
                             onClick = choose,
                         )
                     }
+                    if (ui.canKeepCopies) {
+                        val copies = ui.copyCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                        KitRow(
+                            title = stringResource(R.string.storage_copy_title),
+                            supporting = if (copies == 0) {
+                                stringResource(R.string.storage_copy_none)
+                            } else {
+                                pluralStringResource(R.plurals.storage_copy_count, copies, copies)
+                            },
+                            end = KitEnd.Go(),
+                            onClick = links.copies,
+                        )
+                    }
                     if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
                     TakeoutRow(takeout, links.takeout)
                     if (ui.canExport) {
@@ -261,6 +289,7 @@ private fun StorageList(
                             onClick = { onOpen(EXPORT) },
                         )
                     }
+                    if (ui.canBringBack) KitRow(stringResource(R.string.storage_back_title), end = KitEnd.Go(), onClick = links.bringBack)
                 }
             }
             // these are there also while the rest of the page can't be read
@@ -297,11 +326,13 @@ private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions
     )
 }
 
-/** Why this phone keeps a storage of its own. Nothing is lost by it, and one that this app doesn't know says nothing. */
+/** Where bringing this phone's files in stands. The states that name the storage's device say so on the page of it. */
 @Composable
-internal fun storageApart(apartId: String): String? = when (apartId) {
-    Sdk.SidecarStorageApartKeeps -> stringResource(R.string.storage_apart_keeps_own)
-    Sdk.SidecarStorageApartOutside -> stringResource(R.string.storage_apart_outside)
+private fun storageJoinLine(stateId: String): String? = when (stateId) {
+    Sdk.SidecarStorageJoinLooking -> stringResource(R.string.storage_join_looking)
+    Sdk.SidecarStorageJoinBringing -> stringResource(R.string.storage_join_bringing)
+    Sdk.SidecarStorageJoinDone -> stringResource(R.string.storage_join_done)
+    Sdk.SidecarStorageJoinDeclined -> stringResource(R.string.storage_join_declined)
     else -> null
 }
 
