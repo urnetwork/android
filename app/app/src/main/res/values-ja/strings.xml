@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">新しいリンクを作成</string>
     <string name="publish_name_new_link_line">今のリンクはすぐに使えなくなります。使用中の人も全員使えなくなります。</string>
     <string name="publish_name_new_link_title">%1$s の新しいリンクを作成しますか?</string>
-    <string name="publish_name_next">次に「承認待ち」で承認します。それまでは何も公開されません。この名前はコンピューターが起動している間だけ使え、そこで ur またはアプリが再起動すると終了します。</string>
+    <string name="publish_name_next">次に「承認待ち」で承認します。それまでは何も公開されません。この名前はコンピューターが起動している間だけ使え、そこで ur またはアプリが再び動くと自動的に元に戻ります。</string>
     <string name="publish_name_no_enclave">エンクレーブのポートには公開名を付けられません。</string>
     <string name="publish_name_no_link">まだリンクがないため、だれも開けません。</string>
     <string name="publish_name_none">このデバイスでは、ポートに公開名を付けられません。このアプリまたは ur があるコンピューターなら付けられます。</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">公開名</string>
     <string name="publish_name_unknown_service">不明なプログラム</string>
     <string name="publish_name_until_ended">自分で終了するまで</string>
+    <string name="publish_name_waiting_changed">公開されていません: ポートに別のプログラム、またはコンピューターが確認できないプログラムがあります。そのプログラムに名前を付けるには、これを停止してもう一度公開してください。</string>
+    <string name="publish_name_waiting_failed">まだ公開されていません: 公開できませんでした。コンピューターが自動的に再試行します。</string>
+    <string name="publish_name_waiting_network">まだ公開されていません: コンピューターがネットワークに接続中です。自動的に公開されます。</string>
+    <string name="publish_name_waiting_plan">公開されていません: 現在のプランではこのアドレスを使えません。使えるようになると自動的に公開されます。</string>
+    <string name="publish_name_waiting_port_closed">公開されていません: ポートにプログラムがありません。プログラムが再び動くと自動的に公開されます。</string>
+    <string name="publish_name_waiting_rules">公開されていません: 現在、ネットワークのルールで許可されていません。許可されると自動的に公開されます。</string>
+    <string name="publish_name_waiting_taken">公開されていません: 別のデバイスがこの名前を使っています。名前が空くと自動的に公開されます。</string>
     <string name="publish_name_way">DNS レコード</string>
     <string name="publish_name_way_address">A レコードと AAAA レコード</string>
     <string name="publish_name_way_address_note">CAA レコードがあり、ほかの CAA レコードがなければ、%1$s の証明書を取得できるのは自分だけです。当社のアドレスが変わった場合は、A レコードと AAAA レコードをもう一度設定します。</string>

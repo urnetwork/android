@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">创建新链接</string>
     <string name="publish_name_new_link_line">你现在的链接会立即失效，对所有正在使用它的人也是如此。</string>
     <string name="publish_name_new_link_title">为 %1$s 创建新链接？</string>
-    <string name="publish_name_next">接下来，请在“待审批请求”中批准。在此之前，不会开放任何内容。该名称在电脑处于唤醒状态时有效，并在 ur 或应用在那里重新启动时终止。</string>
+    <string name="publish_name_next">接下来，请在“待审批请求”中批准。在此之前，不会开放任何内容。该名称在电脑处于唤醒状态时有效，每当 ur 或应用在那里重新运行时会自动恢复。</string>
     <string name="publish_name_no_enclave">飞地的端口不能有公开名称。</string>
     <string name="publish_name_no_link">还没有链接，因此没有人可以打开它。</string>
     <string name="publish_name_none">此设备无法为其端口设置公开名称。装有此应用或 ur 的电脑可以。</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">公开名称</string>
     <string name="publish_name_unknown_service">未知程序</string>
     <string name="publish_name_until_ended">直到我结束为止</string>
+    <string name="publish_name_waiting_changed">未开放：该端口上是另一个程序，或电脑无法识别的程序。要将名称给它，请停止此项并重新发布。</string>
+    <string name="publish_name_waiting_failed">尚未开放：无法开放。电脑会自动重试。</string>
+    <string name="publish_name_waiting_network">尚未开放：电脑仍在连接您的网络。之后会自动开放。</string>
+    <string name="publish_name_waiting_plan">未开放：您的方案目前不允许此地址。允许后会自动开放。</string>
+    <string name="publish_name_waiting_port_closed">未开放：该端口上没有程序。程序重新运行后会自动开放。</string>
+    <string name="publish_name_waiting_rules">未开放：网络的规则目前不允许。允许后会自动开放。</string>
+    <string name="publish_name_waiting_taken">未开放：另一台设备正在使用此名称。名称空出后会自动开放。</string>
     <string name="publish_name_way">DNS 记录</string>
     <string name="publish_name_way_address">A 和 AAAA 记录</string>
     <string name="publish_name_way_address_note">如果旁边有这条 CAA 记录，并且那里没有其他 CAA 记录，就只有你可以为 %1$s 获取证书。如果我们的地址发生变化，你需要重新设置 A 和 AAAA 记录。</string>

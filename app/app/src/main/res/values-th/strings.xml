@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">สร้างลิงก์ใหม่</string>
     <string name="publish_name_new_link_line">ลิงก์ที่คุณมีอยู่ตอนนี้จะใช้ไม่ได้ทันที รวมถึงสำหรับทุกคนที่กำลังใช้อยู่</string>
     <string name="publish_name_new_link_title">สร้างลิงก์ใหม่สำหรับ %1$s หรือไม่</string>
-    <string name="publish_name_next">ขั้นต่อไป ให้คุณอนุมัติในคำขอที่รอการอนุมัติ ก่อนหน้านั้นจะยังไม่มีอะไรเปิด ชื่อใช้ได้ขณะที่คอมพิวเตอร์ตื่นอยู่ และสิ้นสุดเมื่อ ur หรือแอปเริ่มทำงานใหม่ที่นั่น</string>
+    <string name="publish_name_next">ขั้นต่อไป ให้คุณอนุมัติในคำขอที่รอการอนุมัติ ก่อนหน้านั้นจะยังไม่มีอะไรเปิด ชื่อใช้ได้ขณะที่คอมพิวเตอร์ตื่นอยู่ และกลับมาเองทุกครั้งที่ ur หรือแอปทำงานที่นั่นอีก</string>
     <string name="publish_name_no_enclave">พอร์ตของเอนเคลฟมีชื่อสาธารณะไม่ได้</string>
     <string name="publish_name_no_link">ยังไม่มีลิงก์ จึงไม่มีใครเปิดได้</string>
     <string name="publish_name_none">อุปกรณ์นี้ตั้งชื่อสาธารณะให้พอร์ตของตัวเองไม่ได้ แต่คอมพิวเตอร์ที่มีแอปนี้หรือมี ur ทำได้</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">ชื่อสาธารณะ</string>
     <string name="publish_name_unknown_service">โปรแกรมที่ไม่รู้จัก</string>
     <string name="publish_name_until_ended">จนกว่าฉันจะยุติ</string>
+    <string name="publish_name_waiting_changed">ไม่ได้เปิด: มีโปรแกรมอื่นบนพอร์ต หรือโปรแกรมที่คอมพิวเตอร์จำไม่ได้ หากต้องการให้ชื่อแก่โปรแกรมนั้น ให้หยุดรายการนี้แล้วเผยแพร่อีกครั้ง</string>
+    <string name="publish_name_waiting_failed">ยังไม่เปิด: ไม่สามารถเปิดได้ คอมพิวเตอร์จะลองอีกครั้งเอง</string>
+    <string name="publish_name_waiting_network">ยังไม่เปิด: คอมพิวเตอร์กำลังเชื่อมต่อกับเครือข่ายของคุณ จะเปิดเองโดยอัตโนมัติ</string>
+    <string name="publish_name_waiting_plan">ไม่ได้เปิด: แพ็กเกจของคุณไม่อนุญาตที่อยู่นี้ในตอนนี้ จะเปิดเองเมื่อแพ็กเกจอนุญาต</string>
+    <string name="publish_name_waiting_port_closed">ไม่ได้เปิด: ไม่มีโปรแกรมบนพอร์ต จะเปิดเองเมื่อโปรแกรมทำงานอีกครั้ง</string>
+    <string name="publish_name_waiting_rules">ไม่ได้เปิด: กฎของเครือข่ายไม่อนุญาตในตอนนี้ จะเปิดเองเมื่อกฎอนุญาต</string>
+    <string name="publish_name_waiting_taken">ไม่ได้เปิด: อุปกรณ์อื่นใช้ชื่อนี้อยู่ จะเปิดเองเมื่อชื่อว่าง</string>
     <string name="publish_name_way">ระเบียน DNS</string>
     <string name="publish_name_way_address">ระเบียน A และ AAAA</string>
     <string name="publish_name_way_address_note">เมื่อมีระเบียน CAA อยู่คู่กัน และไม่มีระเบียน CAA อื่นที่นั่น จะมีเพียงคุณที่ขอใบรับรองสำหรับ %1$s ได้ หากที่อยู่ของเราเปลี่ยน คุณต้องตั้งค่าระเบียน A และ AAAA อีกครั้ง</string>

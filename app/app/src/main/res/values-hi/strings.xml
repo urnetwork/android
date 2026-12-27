@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">नया लिंक बनाएँ</string>
     <string name="publish_name_new_link_line">आपका मौजूदा लिंक तुरंत काम करना बंद कर देता है, उन सबके लिए भी जो इसे इस्तेमाल कर रहे हैं।</string>
     <string name="publish_name_new_link_title">%1$s के लिए नया लिंक बनाएँ?</string>
-    <string name="publish_name_next">इसके बाद आप इसे “लंबित स्वीकृतियाँ” में मंज़ूरी देते हैं। उससे पहले कुछ नहीं खुलता। नाम तब तक काम करता है जब तक कंप्यूटर चालू है, और वहाँ ur या ऐप के फिर से शुरू होने पर खत्म हो जाता है।</string>
+    <string name="publish_name_next">इसके बाद आप इसे “लंबित स्वीकृतियाँ” में मंज़ूरी देते हैं। उससे पहले कुछ नहीं खुलता। नाम तब तक काम करता है जब तक कंप्यूटर चालू है, और वहाँ ur या ऐप के फिर से चलने पर हर बार अपने आप लौट आता है।</string>
     <string name="publish_name_no_enclave">एन्क्लेव के पोर्ट के सार्वजनिक नाम नहीं हो सकते।</string>
     <string name="publish_name_no_link">अभी कोई लिंक नहीं है, इसलिए इसे कोई नहीं खोल सकता।</string>
     <string name="publish_name_none">यह डिवाइस अपने पोर्ट को सार्वजनिक नाम नहीं दे सकता। इस ऐप या ur वाला कंप्यूटर दे सकता है।</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">सार्वजनिक नाम</string>
     <string name="publish_name_unknown_service">अज्ञात प्रोग्राम</string>
     <string name="publish_name_until_ended">जब तक मैं इसे बंद न करूँ</string>
+    <string name="publish_name_waiting_changed">खुला नहीं है: पोर्ट पर कोई दूसरा प्रोग्राम है, या ऐसा जिसे कंप्यूटर पहचान नहीं सकता। उसे यह नाम देने के लिए इसे रोकें और फिर से प्रकाशित करें।</string>
+    <string name="publish_name_waiting_failed">अभी खुला नहीं है: इसे खोला नहीं जा सका। कंप्यूटर अपने आप फिर कोशिश करेगा।</string>
+    <string name="publish_name_waiting_network">अभी खुला नहीं है: कंप्यूटर अभी आपके नेटवर्क से जुड़ रहा है। यह अपने आप खुल जाएगा।</string>
+    <string name="publish_name_waiting_plan">खुला नहीं है: आपका प्लान अभी इस पते की अनुमति नहीं देता। अनुमति मिलने पर यह अपने आप खुल जाएगा।</string>
+    <string name="publish_name_waiting_port_closed">खुला नहीं है: पोर्ट पर कोई प्रोग्राम नहीं है। प्रोग्राम के फिर से चलने पर यह अपने आप खुल जाएगा।</string>
+    <string name="publish_name_waiting_rules">खुला नहीं है: नेटवर्क के नियम अभी इसकी अनुमति नहीं देते। अनुमति मिलने पर यह अपने आप खुल जाएगा।</string>
+    <string name="publish_name_waiting_taken">खुला नहीं है: यह नाम किसी दूसरे डिवाइस के पास है। नाम खाली होने पर यह अपने आप खुल जाएगा।</string>
     <string name="publish_name_way">DNS रिकॉर्ड</string>
     <string name="publish_name_way_address">A और AAAA रिकॉर्ड</string>
     <string name="publish_name_way_address_note">साथ में CAA रिकॉर्ड हो और वहाँ कोई दूसरा CAA रिकॉर्ड न हो, तो सिर्फ़ आप %1$s के लिए सर्टिफ़िकेट ले सकते हैं। अगर हमारे पते बदलते हैं, तो आप A और AAAA रिकॉर्ड फिर से सेट करते हैं।</string>

@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Een nieuwe link maken</string>
     <string name="publish_name_new_link_line">De link die je nu hebt, werkt meteen niet meer, ook voor iedereen die hem gebruikt.</string>
     <string name="publish_name_new_link_title">Een nieuwe link maken voor %1$s?</string>
-    <string name="publish_name_next">Hierna keur je het goed onder Openstaande goedkeuringen. Daarvoor is er niets open. De naam werkt zolang de computer wakker is en eindigt als ur of de app daar opnieuw start.</string>
+    <string name="publish_name_next">Hierna keur je het goed onder Openstaande goedkeuringen. Daarvoor is er niets open. De naam werkt zolang de computer wakker is en komt vanzelf terug zodra ur of de app daar weer draait.</string>
     <string name="publish_name_no_enclave">De poorten van een enclave kunnen geen openbare namen hebben.</string>
     <string name="publish_name_no_link">Er is nog geen link, dus niemand kan het openen.</string>
     <string name="publish_name_none">Dit apparaat kan zijn poorten geen openbare namen geven. Een computer met deze app of met ur kan dat wel.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Openbare namen</string>
     <string name="publish_name_unknown_service">Onbekend programma</string>
     <string name="publish_name_until_ended">Tot ik het beëindig</string>
+    <string name="publish_name_waiting_changed">Niet open: er draait een ander programma op de poort, of een dat de computer niet herkent. Stop deze en publiceer opnieuw om het de naam te geven.</string>
+    <string name="publish_name_waiting_failed">Nog niet open: het openen is niet gelukt. De computer probeert het vanzelf opnieuw.</string>
+    <string name="publish_name_waiting_network">Nog niet open: de computer maakt nog verbinding met je netwerk. Het gaat vanzelf open.</string>
+    <string name="publish_name_waiting_plan">Niet open: je abonnement staat dit adres nu niet toe. Het gaat vanzelf open zodra dat wel zo is.</string>
+    <string name="publish_name_waiting_port_closed">Niet open: er draait geen programma op de poort. Het gaat vanzelf open zodra het programma weer draait.</string>
+    <string name="publish_name_waiting_rules">Niet open: de regels van het netwerk staan het nu niet toe. Het gaat vanzelf open zodra dat wel zo is.</string>
+    <string name="publish_name_waiting_taken">Niet open: een ander apparaat heeft deze naam. Het gaat vanzelf open zodra de naam vrij is.</string>
     <string name="publish_name_way">DNS-records</string>
     <string name="publish_name_way_address">A- en AAAA-records</string>
     <string name="publish_name_way_address_note">Met het CAA-record ernaast, en zonder een ander CAA-record daar, kun alleen jij certificaten voor %1$s krijgen. Als onze adressen veranderen, stel je de A- en AAAA-records opnieuw in.</string>

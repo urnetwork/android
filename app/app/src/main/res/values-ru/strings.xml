@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Создать новую ссылку</string>
     <string name="publish_name_new_link_line">Нынешняя ссылка сразу перестанет работать, в том числе у всех, кто ей пользуется.</string>
     <string name="publish_name_new_link_title">Создать новую ссылку для %1$s?</string>
-    <string name="publish_name_next">Теперь одобрите это в разделе «Ожидающие одобрения». До этого ничего не открыто. Имя работает, пока компьютер не спит, и перестаёт работать, когда ur или приложение перезапускаются на нём.</string>
+    <string name="publish_name_next">Теперь одобрите это в разделе «Ожидающие одобрения». До этого ничего не открыто. Имя работает, пока компьютер не спит, и возвращается само каждый раз, когда ur или приложение снова запускаются на нём.</string>
     <string name="publish_name_no_enclave">У портов анклава не может быть публичных имён.</string>
     <string name="publish_name_no_link">Ссылки ещё нет, поэтому никто не может это открыть.</string>
     <string name="publish_name_none">Это устройство не может давать своим портам публичные имена. Это может компьютер с этим приложением или с ur.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Публичные имена</string>
     <string name="publish_name_unknown_service">Неизвестная программа</string>
     <string name="publish_name_until_ended">Пока я не завершу</string>
+    <string name="publish_name_waiting_changed">Не открыто: на порту другая программа или такая, которую компьютер не может узнать. Чтобы дать ей имя, остановите это и опубликуйте снова.</string>
+    <string name="publish_name_waiting_failed">Пока не открыто: открыть не удалось. Компьютер сам попробует ещё раз.</string>
+    <string name="publish_name_waiting_network">Пока не открыто: компьютер ещё подключается к вашей сети. Откроется само.</string>
+    <string name="publish_name_waiting_plan">Не открыто: ваш тариф сейчас не допускает этот адрес. Он откроется сам, когда тариф это позволит.</string>
+    <string name="publish_name_waiting_port_closed">Не открыто: на порту нет программы. Откроется само, когда программа снова заработает.</string>
+    <string name="publish_name_waiting_rules">Не открыто: правила сети сейчас этого не допускают. Откроется само, когда они это позволят.</string>
+    <string name="publish_name_waiting_taken">Не открыто: это имя занято другим устройством. Откроется само, когда имя освободится.</string>
     <string name="publish_name_way">Записи DNS</string>
     <string name="publish_name_way_address">Записи A и AAAA</string>
     <string name="publish_name_way_address_note">Если рядом с ними стоит запись CAA и других записей CAA там нет, получать сертификаты для %1$s можете только вы. Если наши адреса изменятся, задайте записи A и AAAA снова.</string>

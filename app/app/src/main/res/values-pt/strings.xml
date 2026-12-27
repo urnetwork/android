@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Criar uma nova ligação</string>
     <string name="publish_name_new_link_line">A ligação que tem agora deixa de funcionar de imediato, também para todos os que a estão a usar.</string>
     <string name="publish_name_new_link_title">Criar uma nova ligação para %1$s?</string>
-    <string name="publish_name_next">A seguir, aprove-o em Aprovações pendentes. Antes disso, nada está aberto. O nome funciona enquanto o computador estiver ativo e termina quando o ur ou a app reiniciar nesse computador.</string>
+    <string name="publish_name_next">A seguir, aprove-o em Aprovações pendentes. Antes disso, nada está aberto. O nome funciona enquanto o computador estiver ativo e volta sozinho sempre que o ur ou a app voltar a funcionar nesse computador.</string>
     <string name="publish_name_no_enclave">As portas de um enclave não podem ter nomes públicos.</string>
     <string name="publish_name_no_link">Ainda não há ligação, por isso ninguém o pode abrir.</string>
     <string name="publish_name_none">Este dispositivo não pode dar nomes públicos às suas portas. Um computador com esta app ou com o ur pode.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Nomes públicos</string>
     <string name="publish_name_unknown_service">Programa desconhecido</string>
     <string name="publish_name_until_ended">Até eu o terminar</string>
+    <string name="publish_name_waiting_changed">Não está aberto: há outro programa na porta, ou um que o computador não reconhece. Para lhe dar o nome, pare este e publique novamente.</string>
+    <string name="publish_name_waiting_failed">Ainda não está aberto: não foi possível abri-lo. O computador tenta novamente sozinho.</string>
+    <string name="publish_name_waiting_network">Ainda não está aberto: o computador ainda está a ligar-se à sua rede. Abre-se sozinho.</string>
+    <string name="publish_name_waiting_plan">Não está aberto: o seu plano não permite este endereço agora. Abre-se sozinho quando permitir.</string>
+    <string name="publish_name_waiting_port_closed">Não está aberto: não há nenhum programa na porta. Abre-se sozinho quando o programa voltar a funcionar.</string>
+    <string name="publish_name_waiting_rules">Não está aberto: as regras da rede não o permitem agora. Abre-se sozinho quando permitirem.</string>
+    <string name="publish_name_waiting_taken">Não está aberto: outro dispositivo tem este nome. Abre-se sozinho quando o nome ficar livre.</string>
     <string name="publish_name_way">Registos DNS</string>
     <string name="publish_name_way_address">Registos A e AAAA</string>
     <string name="publish_name_way_address_note">Com o registo CAA ao lado, e sem outro registo CAA aí, só o próprio utilizador pode obter certificados para %1$s. Se os nossos endereços mudarem, terá de definir novamente os registos A e AAAA.</string>

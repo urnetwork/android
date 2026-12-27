@@ -275,6 +275,8 @@ internal fun publishNameState(name: PublishedNameUi): String? = when (name.state
         name.untilMillis <= 0 -> null
         else -> stringResource(R.string.bot_thr_until, pageDate(name.untilMillis, time = true))
     }
+    // nobody can reach it now, and it opens by itself
+    Sdk.SidecarPublishNameStateWaiting -> name.limit?.let { limitText(it) } ?: stringResource(publishNameWaits(name.waitsId))
     Sdk.SidecarPublishNameStateEnded -> name.limit?.let { limitText(it) } ?: stringResource(publishNameEnded(name.endedId))
     else -> null
 }
@@ -322,6 +324,17 @@ internal fun publishNameUnavailable(id: String): Int? = when (id) {
     Sdk.SidecarPublishNameUnavailableOldDevice -> R.string.publish_name_old_device
     Sdk.SidecarPublishNameUnavailableEnclave -> R.string.publish_name_no_enclave
     else -> R.string.publish_name_none
+}
+
+/** What a name waits for that was open before its computer started again. One this build doesn't know failed. */
+internal fun publishNameWaits(id: String): Int = when (id) {
+    Sdk.SidecarPublishNameWaitsNetwork -> R.string.publish_name_waiting_network
+    Sdk.SidecarPublishNameWaitsPortClosed -> R.string.publish_name_waiting_port_closed
+    Sdk.SidecarPublishNameWaitsChanged -> R.string.publish_name_waiting_changed
+    Sdk.SidecarPublishNameWaitsPlan -> R.string.publish_name_waiting_plan
+    Sdk.SidecarPublishNameWaitsRules -> R.string.publish_name_waiting_rules
+    Sdk.SidecarPublishNameWaitsTaken -> R.string.publish_name_waiting_taken
+    else -> R.string.publish_name_waiting_failed
 }
 
 /** Why a name ended. One this build doesn't know failed. */

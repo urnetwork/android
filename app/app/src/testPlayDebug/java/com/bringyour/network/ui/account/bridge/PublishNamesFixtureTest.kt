@@ -245,6 +245,32 @@ class PublishNamesFixtureTest {
         compose.onNodeWithText(words(R.string.publish_name_ended_failed), substring = true).assertExists()
     }
 
+    // after a restart of its computer: nobody can reach it, and it opens by itself
+    @Test
+    fun aNameThatWaitsToComeBackSaysForWhatAndCanOnlyBeStopped() {
+        open()
+        val waits = up.copy(url = "", stateId = Sdk.SidecarPublishNameStateWaiting)
+        val reasons = mapOf(
+            Sdk.SidecarPublishNameWaitsNetwork to R.string.publish_name_waiting_network,
+            Sdk.SidecarPublishNameWaitsPortClosed to R.string.publish_name_waiting_port_closed,
+            Sdk.SidecarPublishNameWaitsChanged to R.string.publish_name_waiting_changed,
+            Sdk.SidecarPublishNameWaitsPlan to R.string.publish_name_waiting_plan,
+            Sdk.SidecarPublishNameWaitsRules to R.string.publish_name_waiting_rules,
+            Sdk.SidecarPublishNameWaitsTaken to R.string.publish_name_waiting_taken,
+            Sdk.SidecarPublishNameWaitsFailed to R.string.publish_name_waiting_failed,
+            "a reason of next year" to R.string.publish_name_waiting_failed,
+        )
+        for ((id, line) in reasons) {
+            compose.runOnIdle { ui = ui!!.copy(names = listOf(waits.copy(waitsId = id))) }
+            compose.onNodeWithText(words(line), substring = true).assertExists()
+        }
+        menuOf(up.host).performClick()
+        for (gone in listOf(R.string.widget_open, R.string.copy, R.string.publish_name_again, R.string.publish_name_forget)) {
+            compose.onNodeWithText(words(gone)).assertDoesNotExist()
+        }
+        button(words(R.string.publish_name_stop)).assertIsEnabled()
+    }
+
     @Test
     fun aComputerThatGivesNoneSaysOnlyWhy() {
         open()

@@ -45,6 +45,8 @@ internal data class PublishedNameUi(
     // an Sdk.SidecarPublishNameState*, and for one that ended an Sdk.SidecarPublishNameEnded*
     val stateId: String,
     val endedId: String = "",
+    // for one that waits to come back after a restart, an Sdk.SidecarPublishNameWaits*
+    val waitsId: String = "",
     // the limit that ended it, for Sdk.SidecarPublishNameEndedLimit
     val limit: LimitUi? = null,
     // the approval that it waits for
@@ -192,6 +194,7 @@ private fun publishedName(name: SidecarPublishedName) = PublishedNameUi(
     untilEnded = name.untilEnded,
     stateId = name.stateId,
     endedId = name.endedId,
+    waitsId = name.waitsId,
     limit = name.limit?.toUi(),
     approvalId = name.approvalId,
     canStop = name.canStop,

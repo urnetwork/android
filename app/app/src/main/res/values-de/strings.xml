@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Neuen Link erstellen</string>
     <string name="publish_name_new_link_line">Der jetzige Link funktioniert dann sofort nicht mehr, auch für alle, die ihn gerade nutzen.</string>
     <string name="publish_name_new_link_title">Neuen Link für %1$s erstellen?</string>
-    <string name="publish_name_next">Danach genehmigst du es unter „Ausstehende Genehmigungen“. Vorher ist nichts offen. Der Name funktioniert, solange der Computer wach ist, und endet, wenn ur oder die App dort neu startet.</string>
+    <string name="publish_name_next">Danach genehmigst du es unter „Ausstehende Genehmigungen“. Vorher ist nichts offen. Der Name funktioniert, solange der Computer wach ist, und kommt von selbst zurück, sobald ur oder die App dort wieder läuft.</string>
     <string name="publish_name_no_enclave">Die Ports einer Enklave können keine öffentlichen Namen haben.</string>
     <string name="publish_name_no_link">Es gibt noch keinen Link, daher kann es niemand öffnen.</string>
     <string name="publish_name_none">Dieses Gerät kann seinen Ports keine öffentlichen Namen geben. Ein Computer mit dieser App oder mit ur kann es.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Öffentliche Namen</string>
     <string name="publish_name_unknown_service">Unbekanntes Programm</string>
     <string name="publish_name_until_ended">Bis ich es beende</string>
+    <string name="publish_name_waiting_changed">Nicht offen: Auf dem Port ist ein anderes Programm oder eines, das der Computer nicht wiedererkennt. Um ihm den Namen zu geben, beende diesen und veröffentliche neu.</string>
+    <string name="publish_name_waiting_failed">Noch nicht offen: Es ließ sich nicht öffnen. Der Computer versucht es von selbst erneut.</string>
+    <string name="publish_name_waiting_network">Noch nicht offen: Der Computer verbindet sich noch mit deinem Netzwerk. Es öffnet sich von selbst.</string>
+    <string name="publish_name_waiting_plan">Nicht offen: Dein Tarif erlaubt diese Adresse gerade nicht. Sie öffnet sich von selbst, sobald er es tut.</string>
+    <string name="publish_name_waiting_port_closed">Nicht offen: Auf dem Port läuft kein Programm. Es öffnet sich von selbst, sobald das Programm wieder läuft.</string>
+    <string name="publish_name_waiting_rules">Nicht offen: Die Regeln des Netzwerks erlauben es gerade nicht. Es öffnet sich von selbst, sobald sie es tun.</string>
+    <string name="publish_name_waiting_taken">Nicht offen: Ein anderes Gerät hat diesen Namen. Es öffnet sich von selbst, sobald der Name frei ist.</string>
     <string name="publish_name_way">DNS-Einträge</string>
     <string name="publish_name_way_address">A- und AAAA-Einträge</string>
     <string name="publish_name_way_address_note">Mit dem CAA-Eintrag daneben, und ohne einen weiteren dort, kannst nur du Zertifikate für %1$s bekommen. Wenn sich unsere Adressen ändern, richtest du die A- und AAAA-Einträge neu ein.</string>

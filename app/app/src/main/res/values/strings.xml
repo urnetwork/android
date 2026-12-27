@@ -5240,7 +5240,7 @@
     <string name="publish_name_new_link">Make a new link</string>
     <string name="publish_name_new_link_line">The link you have now stops working at once, also for everyone who is using it.</string>
     <string name="publish_name_new_link_title">Make a new link for %1$s?</string>
-    <string name="publish_name_next">Next, you approve it under Pending approvals. Nothing is open before that. The name works while the computer is awake, and ends when ur or the app restarts there.</string>
+    <string name="publish_name_next">Next, you approve it under Pending approvals. Nothing is open before that. The name works while the computer is awake, and comes back by itself whenever ur or the app runs there again.</string>
     <string name="publish_name_no_enclave">An enclave’s ports can’t have public names.</string>
     <string name="publish_name_no_link">There is no link yet, so nobody can open it.</string>
     <string name="publish_name_none">This device can’t give its ports public names. A computer with this app or with ur can.</string>
@@ -5270,6 +5270,13 @@
     <string name="publish_name_title">Public names</string>
     <string name="publish_name_unknown_service">Unknown program</string>
     <string name="publish_name_until_ended">Until I end it</string>
+    <string name="publish_name_waiting_changed">Not open: another program is on the port, or one the computer can’t recognize. To give it the name, stop this one and publish again.</string>
+    <string name="publish_name_waiting_failed">Not open yet: it couldn’t be opened. The computer tries again by itself.</string>
+    <string name="publish_name_waiting_network">Not open yet: the computer is still connecting to your network. It opens by itself.</string>
+    <string name="publish_name_waiting_plan">Not open: your plan doesn’t allow this address now. It opens by itself once it does.</string>
+    <string name="publish_name_waiting_port_closed">Not open: no program is on the port. It opens by itself once the program runs again.</string>
+    <string name="publish_name_waiting_rules">Not open: the network’s rules don’t allow it now. It opens by itself once they do.</string>
+    <string name="publish_name_waiting_taken">Not open: another device has this name. It opens by itself once the name is free.</string>
     <string name="publish_name_way">DNS records</string>
     <string name="publish_name_way_address">A and AAAA records</string>
     <string name="publish_name_way_address_note">With the CAA record beside them, and no other one there, only you can get certificates for %1$s. If our addresses change, you set the A and AAAA records again.</string>

@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Tengeneza kiungo kipya</string>
     <string name="publish_name_new_link_line">Kiungo ulicho nacho sasa kinaacha kufanya kazi mara moja, pia kwa kila anayekitumia.</string>
     <string name="publish_name_new_link_title">Ungependa kutengeneza kiungo kipya cha %1$s?</string>
-    <string name="publish_name_next">Kisha uidhinishe chini ya Maombi yanayosubiri idhini. Hakuna kilicho wazi kabla ya hapo. Jina linafanya kazi kompyuta ikiwa macho, na linaisha ur au programu inapoanza upya huko.</string>
+    <string name="publish_name_next">Kisha uidhinishe chini ya Maombi yanayosubiri idhini. Hakuna kilicho wazi kabla ya hapo. Jina linafanya kazi kompyuta ikiwa macho, na linarudi lenyewe kila ur au programu inapofanya kazi tena huko.</string>
     <string name="publish_name_no_enclave">Milango ya enclave haiwezi kuwa na majina ya umma.</string>
     <string name="publish_name_no_link">Bado hakuna kiungo, kwa hivyo hakuna anayeweza kuifungua.</string>
     <string name="publish_name_none">Kifaa hiki hakiwezi kuipa milango yake majina ya umma. Kompyuta yenye programu hii au yenye ur inaweza.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Majina ya umma</string>
     <string name="publish_name_unknown_service">Programu isiyojulikana</string>
     <string name="publish_name_until_ended">Hadi nitakapokomesha</string>
+    <string name="publish_name_waiting_changed">Haijafunguliwa: programu nyingine iko kwenye mlango, au ile ambayo kompyuta haiitambui. Ili kuipa jina, simamisha hii na uchapishe tena.</string>
+    <string name="publish_name_waiting_failed">Bado haijafunguliwa: haikuweza kufunguliwa. Kompyuta itajaribu tena yenyewe.</string>
+    <string name="publish_name_waiting_network">Bado haijafunguliwa: kompyuta bado inaunganishwa na mtandao wako. Itafunguka yenyewe.</string>
+    <string name="publish_name_waiting_plan">Haijafunguliwa: mpango wako hauruhusu anwani hii sasa. Itafunguka yenyewe utakaporuhusu.</string>
+    <string name="publish_name_waiting_port_closed">Haijafunguliwa: hakuna programu kwenye mlango. Itafunguka yenyewe programu itakapofanya kazi tena.</string>
+    <string name="publish_name_waiting_rules">Haijafunguliwa: sheria za mtandao haziruhusu sasa. Itafunguka yenyewe zitakaporuhusu.</string>
+    <string name="publish_name_waiting_taken">Haijafunguliwa: kifaa kingine kina jina hili. Itafunguka yenyewe jina litakapokuwa huru.</string>
     <string name="publish_name_way">Rekodi za DNS</string>
     <string name="publish_name_way_address">Rekodi za A na AAAA</string>
     <string name="publish_name_way_address_note">Rekodi ya CAA ikiwa kando yake, na bila nyingine ya aina hiyo huko, ni wewe pekee unayeweza kupata vyeti vya %1$s. Anwani zetu zikibadilika, unaweka rekodi za A na AAAA tena.</string>

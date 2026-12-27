@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Vytvořit nový odkaz</string>
     <string name="publish_name_new_link_line">Současný odkaz přestane hned fungovat, i všem, kdo ho používají.</string>
     <string name="publish_name_new_link_title">Vytvořit nový odkaz pro %1$s?</string>
-    <string name="publish_name_next">Potom to schválíte v části Čekající schválení. Předtím se nic neotevře. Název funguje, dokud je počítač vzhůru, a skončí, když se na něm ur nebo aplikace restartuje.</string>
+    <string name="publish_name_next">Potom to schválíte v části Čekající schválení. Předtím se nic neotevře. Název funguje, dokud je počítač vzhůru, a vrátí se sám, kdykoli na něm ur nebo aplikace znovu běží.</string>
     <string name="publish_name_no_enclave">Porty enklávy nemohou mít veřejné názvy.</string>
     <string name="publish_name_no_link">Zatím neexistuje žádný odkaz, takže to nikdo nemůže otevřít.</string>
     <string name="publish_name_none">Toto zařízení nemůže dát svým portům veřejné názvy. Počítač s touto aplikací nebo s ur může.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Veřejné názvy</string>
     <string name="publish_name_unknown_service">Neznámý program</string>
     <string name="publish_name_until_ended">Dokud to neukončím</string>
+    <string name="publish_name_waiting_changed">Není otevřeno: na portu je jiný program, nebo takový, který počítač nepozná. Chcete-li mu dát název, zastavte tento a publikujte znovu.</string>
+    <string name="publish_name_waiting_failed">Zatím není otevřeno: otevření se nezdařilo. Počítač to sám zkusí znovu.</string>
+    <string name="publish_name_waiting_network">Zatím není otevřeno: počítač se stále připojuje k vaší síti. Otevře se samo.</string>
+    <string name="publish_name_waiting_plan">Není otevřeno: váš tarif teď tuto adresu nepovoluje. Otevře se samo, jakmile ji povolí.</string>
+    <string name="publish_name_waiting_port_closed">Není otevřeno: na portu není žádný program. Otevře se samo, jakmile program znovu poběží.</string>
+    <string name="publish_name_waiting_rules">Není otevřeno: pravidla sítě to teď nepovolují. Otevře se samo, jakmile to povolí.</string>
+    <string name="publish_name_waiting_taken">Není otevřeno: tento název má jiné zařízení. Otevře se samo, jakmile se název uvolní.</string>
     <string name="publish_name_way">Záznamy DNS</string>
     <string name="publish_name_way_address">Záznamy A a AAAA</string>
     <string name="publish_name_way_address_note">Když je vedle nich záznam CAA a žádný další tam není, můžete certifikáty pro %1$s získat jen vy. Pokud se naše adresy změní, nastavíte záznamy A a AAAA znovu.</string>

@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">إنشاء رابط جديد</string>
     <string name="publish_name_new_link_line">يتوقف الرابط الحالي عن العمل فورًا، حتى لدى كل من يستخدمه.</string>
     <string name="publish_name_new_link_title">هل تريد إنشاء رابط جديد لـ %1$s؟</string>
-    <string name="publish_name_next">بعد ذلك توافق عليه ضمن «الموافقات المعلقة». لا يُفتح شيء قبل ذلك. يعمل الاسم ما دام الكمبيوتر نشطًا، وينتهي عند إعادة تشغيل ur أو التطبيق عليه.</string>
+    <string name="publish_name_next">بعد ذلك توافق عليه ضمن «الموافقات المعلقة». لا يُفتح شيء قبل ذلك. يعمل الاسم ما دام الكمبيوتر نشطًا، ويعود تلقائيًا كلما عمل ur أو التطبيق عليه من جديد.</string>
     <string name="publish_name_no_enclave">لا يمكن أن تكون لمنافذ البيئة المعزولة أسماء عامة.</string>
     <string name="publish_name_no_link">لا يوجد رابط بعد، لذا لا يمكن لأحد فتحه.</string>
     <string name="publish_name_none">لا يمكن لهذا الجهاز منح منافذه أسماء عامة. يمكن ذلك لكمبيوتر عليه هذا التطبيق أو ur.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">الأسماء العامة</string>
     <string name="publish_name_unknown_service">برنامج غير معروف</string>
     <string name="publish_name_until_ended">إلى أن أنهيه</string>
+    <string name="publish_name_waiting_changed">غير مفتوح: يوجد برنامج آخر على المنفذ، أو برنامج لا يستطيع الكمبيوتر التعرف عليه. لمنحه الاسم، أوقف هذا وانشر من جديد.</string>
+    <string name="publish_name_waiting_failed">غير مفتوح بعد: تعذّر فتحه. سيحاول الكمبيوتر من جديد تلقائيًا.</string>
+    <string name="publish_name_waiting_network">غير مفتوح بعد: لا يزال الكمبيوتر يتصل بشبكتك. سيُفتح تلقائيًا.</string>
+    <string name="publish_name_waiting_plan">غير مفتوح: خطتك لا تسمح بهذا العنوان الآن. سيُفتح تلقائيًا عندما تسمح به.</string>
+    <string name="publish_name_waiting_port_closed">غير مفتوح: لا يوجد برنامج على المنفذ. سيُفتح تلقائيًا عندما يعمل البرنامج من جديد.</string>
+    <string name="publish_name_waiting_rules">غير مفتوح: قواعد الشبكة لا تسمح به الآن. سيُفتح تلقائيًا عندما تسمح به.</string>
+    <string name="publish_name_waiting_taken">غير مفتوح: جهاز آخر لديه هذا الاسم. سيُفتح تلقائيًا عندما يصبح الاسم متاحًا.</string>
     <string name="publish_name_way">سجلات DNS</string>
     <string name="publish_name_way_address">سجلات A وAAAA</string>
     <string name="publish_name_way_address_note">مع وجود سجل CAA بجانبها، وعدم وجود سجل آخر منه هناك، لا يمكن لأحد سواك الحصول على شهادات لـ %1$s. إذا تغيّرت عناويننا، فعليك ضبط سجلات A وAAAA مجددًا.</string>

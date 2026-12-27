@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Créer un nouveau lien</string>
     <string name="publish_name_new_link_line">Le lien actuel cesse aussitôt de fonctionner, aussi pour toutes les personnes qui l’utilisent.</string>
     <string name="publish_name_new_link_title">Créer un nouveau lien pour %1$s ?</string>
-    <string name="publish_name_next">Ensuite, vous l’approuvez dans « Approbations en attente ». Rien n’est ouvert avant. Le nom fonctionne tant que l’ordinateur est actif, et prend fin quand ur ou l’application y redémarre.</string>
+    <string name="publish_name_next">Ensuite, vous l’approuvez dans « Approbations en attente ». Rien n’est ouvert avant. Le nom fonctionne tant que l’ordinateur est actif, et revient tout seul chaque fois que ur ou l’application y fonctionne à nouveau.</string>
     <string name="publish_name_no_enclave">Les ports d’une enclave ne peuvent pas avoir de noms publics.</string>
     <string name="publish_name_no_link">Il n’y a pas encore de lien, personne ne peut donc l’ouvrir.</string>
     <string name="publish_name_none">Cet appareil ne peut pas donner de noms publics à ses ports. Un ordinateur avec cette application ou avec ur le peut.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Noms publics</string>
     <string name="publish_name_unknown_service">Programme inconnu</string>
     <string name="publish_name_until_ended">Jusqu’à ce que j’y mette fin</string>
+    <string name="publish_name_waiting_changed">Pas ouvert : un autre programme est sur le port, ou un que l’ordinateur ne reconnaît pas. Pour lui donner le nom, arrêtez celui-ci et publiez à nouveau.</string>
+    <string name="publish_name_waiting_failed">Pas encore ouvert : l’ouverture a échoué. L’ordinateur réessaiera tout seul.</string>
+    <string name="publish_name_waiting_network">Pas encore ouvert : l’ordinateur se connecte encore à votre réseau. Il s’ouvrira tout seul.</string>
+    <string name="publish_name_waiting_plan">Pas ouvert : votre forfait ne permet pas cette adresse actuellement. Elle s’ouvrira toute seule dès qu’il la permettra.</string>
+    <string name="publish_name_waiting_port_closed">Pas ouvert : aucun programme n’est sur le port. Il s’ouvrira tout seul dès que le programme fonctionnera à nouveau.</string>
+    <string name="publish_name_waiting_rules">Pas ouvert : les règles du réseau ne le permettent pas actuellement. Il s’ouvrira tout seul dès qu’elles le permettront.</string>
+    <string name="publish_name_waiting_taken">Pas ouvert : un autre appareil a ce nom. Il s’ouvrira tout seul dès que le nom sera libre.</string>
     <string name="publish_name_way">Enregistrements DNS</string>
     <string name="publish_name_way_address">Enregistrements A et AAAA</string>
     <string name="publish_name_way_address_note">Avec l’enregistrement CAA à côté, et aucun autre à cet endroit, personne d’autre que vous ne peut obtenir de certificats pour %1$s. Si nos adresses changent, vous définissez à nouveau les enregistrements A et AAAA.</string>

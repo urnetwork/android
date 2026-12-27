@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Utwórz nowy link</string>
     <string name="publish_name_new_link_line">Obecny link od razu przestanie działać, także dla wszystkich, którzy go używają.</string>
     <string name="publish_name_new_link_title">Utworzyć nowy link dla %1$s?</string>
-    <string name="publish_name_next">Teraz zatwierdź to w sekcji Oczekujące zatwierdzenia. Wcześniej nic nie jest otwarte. Nazwa działa, dopóki komputer nie jest uśpiony, i kończy się, gdy ur lub aplikacja uruchomią się tam ponownie.</string>
+    <string name="publish_name_next">Teraz zatwierdź to w sekcji Oczekujące zatwierdzenia. Wcześniej nic nie jest otwarte. Nazwa działa, dopóki komputer nie jest uśpiony, i wraca sama za każdym razem, gdy ur lub aplikacja znów tam działa.</string>
     <string name="publish_name_no_enclave">Porty enklawy nie mogą mieć nazw publicznych.</string>
     <string name="publish_name_no_link">Nie ma jeszcze linku, więc nikt nie może tego otworzyć.</string>
     <string name="publish_name_none">To urządzenie nie może nadawać swoim portom nazw publicznych. Może to zrobić komputer z tą aplikacją lub z ur.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Nazwy publiczne</string>
     <string name="publish_name_unknown_service">Nieznany program</string>
     <string name="publish_name_until_ended">Dopóki tego nie zakończę</string>
+    <string name="publish_name_waiting_changed">Nie jest otwarte: na porcie jest inny program lub taki, którego komputer nie rozpoznaje. Aby nadać mu nazwę, zatrzymaj to i opublikuj ponownie.</string>
+    <string name="publish_name_waiting_failed">Jeszcze nie otwarte: nie udało się tego otworzyć. Komputer sam spróbuje ponownie.</string>
+    <string name="publish_name_waiting_network">Jeszcze nie otwarte: komputer nadal łączy się z Twoją siecią. Otworzy się samo.</string>
+    <string name="publish_name_waiting_plan">Nie jest otwarte: Twój plan nie pozwala teraz na ten adres. Otworzy się sam, gdy na to pozwoli.</string>
+    <string name="publish_name_waiting_port_closed">Nie jest otwarte: na porcie nie ma programu. Otworzy się samo, gdy program znów będzie działać.</string>
+    <string name="publish_name_waiting_rules">Nie jest otwarte: reguły sieci teraz na to nie pozwalają. Otworzy się samo, gdy na to pozwolą.</string>
+    <string name="publish_name_waiting_taken">Nie jest otwarte: tę nazwę ma inne urządzenie. Otworzy się samo, gdy nazwa będzie wolna.</string>
     <string name="publish_name_way">Rekordy DNS</string>
     <string name="publish_name_way_address">Rekordy A i AAAA</string>
     <string name="publish_name_way_address_note">Z rekordem CAA obok nich, gdy nie ma tam innego takiego rekordu, tylko Ty możesz uzyskać certyfikaty dla %1$s. Jeśli nasze adresy się zmienią, trzeba będzie ustawić rekordy A i AAAA ponownie.</string>

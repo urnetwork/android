@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">Yeni bağlantı oluştur</string>
     <string name="publish_name_new_link_line">Şu anki bağlantınız, onu kullanan herkes için de hemen çalışmaz olur.</string>
     <string name="publish_name_new_link_title">%1$s için yeni bağlantı oluşturulsun mu?</string>
-    <string name="publish_name_next">Sırada Bekleyen onaylar bölümünde onaylamanız var. Ondan önce hiçbir şey açık değildir. Ad, bilgisayar uyanık olduğu sürece çalışır ve ur veya uygulama orada yeniden başladığında sona erer.</string>
+    <string name="publish_name_next">Sırada Bekleyen onaylar bölümünde onaylamanız var. Ondan önce hiçbir şey açık değildir. Ad, bilgisayar uyanık olduğu sürece çalışır ve ur veya uygulama orada her yeniden çalıştığında kendiliğinden geri gelir.</string>
     <string name="publish_name_no_enclave">Bir enklavın bağlantı noktalarının herkese açık adı olamaz.</string>
     <string name="publish_name_no_link">Henüz bağlantı yok, bu yüzden kimse açamaz.</string>
     <string name="publish_name_none">Bu cihaz bağlantı noktalarına herkese açık ad veremez. Bu uygulamanın veya ur aracının bulunduğu bir bilgisayar verebilir.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">Herkese açık adlar</string>
     <string name="publish_name_unknown_service">Bilinmeyen program</string>
     <string name="publish_name_until_ended">Ben bitirene kadar</string>
+    <string name="publish_name_waiting_changed">Açık değil: bağlantı noktasında başka bir program veya bilgisayarın tanıyamadığı bir program var. Adı ona vermek için bunu durdurup yeniden yayımlayın.</string>
+    <string name="publish_name_waiting_failed">Henüz açık değil: açılamadı. Bilgisayar kendiliğinden yeniden deneyecek.</string>
+    <string name="publish_name_waiting_network">Henüz açık değil: bilgisayar hâlâ ağınıza bağlanıyor. Kendiliğinden açılacak.</string>
+    <string name="publish_name_waiting_plan">Açık değil: planınız şu anda bu adrese izin vermiyor. İzin verdiğinde kendiliğinden açılacak.</string>
+    <string name="publish_name_waiting_port_closed">Açık değil: bağlantı noktasında program yok. Program yeniden çalışınca kendiliğinden açılacak.</string>
+    <string name="publish_name_waiting_rules">Açık değil: ağın kuralları şu anda buna izin vermiyor. İzin verdiklerinde kendiliğinden açılacak.</string>
+    <string name="publish_name_waiting_taken">Açık değil: bu ad başka bir cihazda. Ad boşaldığında kendiliğinden açılacak.</string>
     <string name="publish_name_way">DNS kayıtları</string>
     <string name="publish_name_way_address">A ve AAAA kayıtları</string>
     <string name="publish_name_way_address_note">Yanlarında CAA kaydı varken ve orada başka CAA kaydı yokken %1$s için yalnızca siz sertifika alabilirsiniz. Adreslerimiz değişirse A ve AAAA kayıtlarını yeniden ayarlarsınız.</string>

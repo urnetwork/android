@@ -5219,7 +5219,7 @@
     <string name="publish_name_new_link">ساختن پیوند تازه</string>
     <string name="publish_name_new_link_line">پیوند کنونی فوراً از کار می‌افتد، برای همهٔ کسانی که از آن استفاده می‌کنند هم.</string>
     <string name="publish_name_new_link_title">پیوند تازه‌ای برای %1$s ساخته شود؟</string>
-    <string name="publish_name_next">سپس آن را در «تأییدهای در انتظار» تأیید می‌کنید. پیش از آن چیزی باز نیست. نام تا وقتی رایانه بیدار است کار می‌کند و با راه‌اندازی دوبارهٔ ur یا برنامه در آنجا پایان می‌یابد.</string>
+    <string name="publish_name_next">سپس آن را در «تأییدهای در انتظار» تأیید می‌کنید. پیش از آن چیزی باز نیست. نام تا وقتی رایانه بیدار است کار می‌کند و هر بار که ur یا برنامه دوباره در آنجا اجرا شود، خودش بازمی‌گردد.</string>
     <string name="publish_name_no_enclave">درگاه‌های محفظه امن نمی‌توانند نام عمومی داشته باشند.</string>
     <string name="publish_name_no_link">هنوز پیوندی نیست، پس کسی نمی‌تواند بازش کند.</string>
     <string name="publish_name_none">این دستگاه نمی‌تواند به درگاه‌هایش نام عمومی بدهد. رایانه‌ای با این برنامه یا با ur می‌تواند.</string>
@@ -5249,6 +5249,13 @@
     <string name="publish_name_title">نام‌های عمومی</string>
     <string name="publish_name_unknown_service">برنامهٔ ناشناخته</string>
     <string name="publish_name_until_ended">تا وقتی پایانش دهم</string>
+    <string name="publish_name_waiting_changed">باز نیست: برنامهٔ دیگری روی درگاه است، یا برنامه‌ای که رایانه نمی‌شناسد. برای دادن نام به آن، این را متوقف کنید و دوباره منتشر کنید.</string>
+    <string name="publish_name_waiting_failed">هنوز باز نیست: باز کردن آن ممکن نشد. رایانه خودش دوباره تلاش می‌کند.</string>
+    <string name="publish_name_waiting_network">هنوز باز نیست: رایانه هنوز در حال اتصال به شبکهٔ شماست. خودش باز می‌شود.</string>
+    <string name="publish_name_waiting_plan">باز نیست: طرح شما اکنون این نشانی را مجاز نمی‌داند. وقتی مجاز شود، خودش باز می‌شود.</string>
+    <string name="publish_name_waiting_port_closed">باز نیست: هیچ برنامه‌ای روی درگاه نیست. وقتی برنامه دوباره اجرا شود، خودش باز می‌شود.</string>
+    <string name="publish_name_waiting_rules">باز نیست: قوانین شبکه اکنون اجازه نمی‌دهند. وقتی اجازه دهند، خودش باز می‌شود.</string>
+    <string name="publish_name_waiting_taken">باز نیست: دستگاه دیگری این نام را دارد. وقتی نام آزاد شود، خودش باز می‌شود.</string>
     <string name="publish_name_way">رکوردهای DNS</string>
     <string name="publish_name_way_address">رکوردهای A و AAAA</string>
     <string name="publish_name_way_address_note">با رکورد CAA کنار آن‌ها و نبودن رکورد CAA دیگری آنجا، فقط شما می‌توانید برای %1$s گواهی بگیرید. اگر نشانی‌های ما تغییر کند، رکوردهای A و AAAA را دوباره تنظیم می‌کنید.</string>
