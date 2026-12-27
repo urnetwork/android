@@ -61,6 +61,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
     }
     val notice = ui?.notice?.let { agentAccessNotice(it) }
     val whose = use?.agent?.let { kitFacts(agentPlace(it.harnessName, it.deviceName), it.personName.ifEmpty { null }?.let { name -> pageAddress(name) }) }
+    val copied = use?.agent?.let { agentCopied(it) }
     val answer = stringResource(R.string.agent_access_answer)
     val ask = stringResource(R.string.agent_access_ask)
     val answerWords = use?.let { answerLine(it) }
@@ -71,6 +72,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                 block("notice") { KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true) }
             }
             if (whose != null) note(whose, key = "whose")
+            if (copied != null) note(copied, key = "copied")
             read(read.shown, words, onRetry = actions::refresh) {
                 if (use == null || use.stateId == Sdk.SidecarAgentUseLoading) {
                     block("loading") { KitSkeleton(1) }
@@ -78,7 +80,6 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                 }
                 group("state") {
                     UseStateRow(use, actions)
-                    UseBoundRows(use)
                 }
                 // for more than was given, or for a new limit: the list opens this page instead of asking
                 if (use.agent.canAsk) {
@@ -90,7 +91,7 @@ internal fun TeamAgentUseFrame(ui: TeamAgentsUi?, host: SidecarHostState, action
                 } else if (answerWords != null) {
                     note(answerWords, key = "answer-line")
                 }
-                if (use.heldId.isNotEmpty()) block("held") { KitNote(agentHeld(use.heldId, use.way?.harnessName.orEmpty()), tone = KitTone.Caution) }
+                if (use.heldId.isNotEmpty()) block("held") { KitNote(stringResource(agentHeldWords(use.heldId)), tone = KitTone.Caution) }
                 if (use.agent.levelId == Sdk.SidecarAgentLevelPrompt) task(use, draft, { draft = it }, actions)
                 if (use.stateId != Sdk.SidecarAgentUseEnded) {
                     group("give-up") {
@@ -164,13 +165,6 @@ private fun KitColumnScope.task(use: TeamAgentUse, draft: TextFieldValue, onDraf
 }
 
 /** Why the agent did nothing more. One that this build doesn't know is said all the same. */
-@Composable
-internal fun agentHeld(heldId: String, harnessName: String): String = if (heldId == Sdk.SidecarAgentHeldProgram) {
-    stringResource(R.string.agent_access_held_program, pageName(harnessName))
-} else {
-    stringResource(agentHeldWords(heldId))
-}
-
 @StringRes
 private fun agentHeldWords(heldId: String): Int =
     when (heldId) {
@@ -178,23 +172,8 @@ private fun agentHeldWords(heldId: String): Int =
         Sdk.SidecarAgentHeldEnded -> R.string.agent_access_held_ended
         Sdk.SidecarAgentHeldModel -> R.string.agent_access_held_model
         Sdk.SidecarAgentHeldTool -> R.string.agent_access_held_tool
-        Sdk.SidecarAgentHeldTasks -> R.string.agent_access_held_tasks
-        Sdk.SidecarAgentHeldTime -> R.string.agent_access_held_time
-        Sdk.SidecarAgentHeldTerms -> R.string.agent_access_held_terms
         else -> R.string.agent_access_held
     }
-
-/** What bounds the person's tasks where another maker's harness works on them. How many are left only the one it belongs to sees. */
-@Composable
-private fun UseBoundRows(use: TeamAgentUse) {
-    val way = use.way ?: return
-    if (way.boundId == Sdk.SidecarAgentBoundProgram) {
-        KitRow(stringResource(R.string.agent_access_limit), end = KitEnd.Value(use.agent.limitText))
-    }
-    if (way.boundId == Sdk.SidecarAgentBoundProgram || way.boundId == Sdk.SidecarAgentBoundTime) {
-        KitRow(stringResource(R.string.agent_access_tasks_yours, way.taskCount, way.taskMinutes), titleLines = KIT_WHOLE)
-    }
-}
 
 @Composable
 private fun AgentGiveUpQuestion(end: TeamAgentEnd, actions: TeamAgentsActions) = KitConfirm(

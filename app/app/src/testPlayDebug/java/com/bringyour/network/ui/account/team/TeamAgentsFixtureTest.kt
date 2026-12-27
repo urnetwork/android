@@ -275,8 +275,6 @@ class TeamAgentsFixtureTest {
         for ((held, line) in listOf(
             Sdk.SidecarAgentHeldLimit to R.string.agent_access_held_limit, Sdk.SidecarAgentHeldEnded to R.string.agent_access_held_ended,
             Sdk.SidecarAgentHeldModel to R.string.agent_access_held_model, Sdk.SidecarAgentHeldTool to R.string.agent_access_held_tool,
-            Sdk.SidecarAgentHeldTasks to R.string.agent_access_held_tasks, Sdk.SidecarAgentHeldTime to R.string.agent_access_held_time,
-            Sdk.SidecarAgentHeldTerms to R.string.agent_access_held_terms,
             "made_up" to R.string.agent_access_held,
         )) {
             show(TeamAgentsUi(content, use = used.copy(heldId = held)))
@@ -499,10 +497,10 @@ class TeamAgentsFixtureTest {
         hasNot("asks to use your session")
     }
 
+    /** The limit in dollars holds for every harness; that a copy is worked on is said beside it. */
     @Test
-    fun theApprovalSaysWhatBoundsAnotherMakersSession() {
-        val way = TeamAgentWay(Sdk.SidecarAgentWayProgram, Sdk.SidecarAgentBoundProgram, taskCount = 12, taskMinutes = 30, harnessName = "Codex")
-        var agent by mutableStateOf(wanted.copy(way = TeamAgentWay("")))
+    fun theApprovalSaysThatACopyIsWorkedOn() {
+        var agent by mutableStateOf(wanted.copy(harnessName = "UR"))
         compose.setContent {
             URNetworkTheme {
                 ApprovalsFrame(
@@ -511,61 +509,25 @@ class TeamAgentsFixtureTest {
                 )
             }
         }
-        val program = words(R.string.agent_access_bound_program, "Codex", 12, 30)
-        val time = words(R.string.agent_access_bound_time, 12, 30)
-        val terms = words(R.string.agent_access_way_program_terms, "Codex")
-        val models = words(R.string.agent_access_limit_note_yours)
-        // one of our own harness is bounded by its limit alone
+        hasNot(words(R.string.agent_access_copy_asked, "UR"))
+        compose.runOnIdle { agent = wanted.copy(harnessName = "Codex", isCopied = true) }
         has("$5")
-        has(models)
-        hasNot(terms)
-        compose.runOnIdle { agent = wanted.copy(way = way.copy(id = Sdk.SidecarAgentWayCopy, boundId = Sdk.SidecarAgentBoundSpend)) }
-        has(words(R.string.agent_access_bound_spend))
-        has(models)
-        hasNot(terms)
-        compose.runOnIdle { agent = wanted.copy(way = way) }
-        has("$5")
-        has(program)
-        has(terms)
-        hasNot(models)
-        compose.runOnIdle { agent = wanted.copy(limitText = "", way = way.copy(boundId = Sdk.SidecarAgentBoundTime)) }
-        has(time)
-        has(terms)
+        has(words(R.string.agent_access_limit_note_yours))
+        has(words(R.string.agent_access_copy_asked, "Codex"))
         has(words(R.string.agent_access_cant_yours))
-        hasNot(words(R.string.agent_access_limit))
-        // a bound that this build has no words for: the request's own lines say all of it
-        compose.runOnIdle { agent = wanted.copy(way = way.copy(boundId = "made_up")) }
-        hasNot("asks to use your session")
-        has("mara's session")
+        // a program that gave no name of its own
+        compose.runOnIdle { agent = wanted.copy(isCopied = true) }
+        has(words(R.string.agent_access_copy_asked, words(R.string.agent_access_other_harness)))
     }
 
     @Test
-    fun aTeammateSeesWhatBoundsTheirTasksAndNeverWhatIsLeft() {
-        val way = TeamAgentWay(Sdk.SidecarAgentWayProgram, Sdk.SidecarAgentBoundProgram, taskCount = 12, taskMinutes = 30, harnessName = "Codex")
+    fun aTeammateReadsThatACopyIsWorkedOn() {
         use(used)
-        hasNot(words(R.string.agent_access_limit))
-        show(TeamAgentsUi(content, use = used.copy(way = way, heldId = Sdk.SidecarAgentHeldProgram)))
-        has(words(R.string.agent_access_limit))
-        has(words(R.string.agent_access_tasks_yours, 12, 30))
-        has(words(R.string.agent_access_held_program, "Codex"))
-        show(TeamAgentsUi(content, use = used.copy(way = way.copy(boundId = Sdk.SidecarAgentBoundTime))))
-        hasNot(words(R.string.agent_access_limit))
-        has(words(R.string.agent_access_tasks_yours, 12, 30))
-    }
-
-    @Test
-    fun theTasksOfAnotherMakersSessionAreCounted() {
-        val access = TeamAgentAccess(
-            "a1", "mara@example.org", levelId = Sdk.SidecarAgentLevelPrompt, untilMillis = UNTIL, spentText = "$1.20", limitText = "$5",
-            boundId = Sdk.SidecarAgentBoundProgram, taskUsedCount = 3, taskCount = 12,
-        )
-        val managed = TeamAgentPage("s9", readId = Sdk.SidecarReadContent, canManage = true, shown = true, canShow = true, access = listOf(access))
-        val show = ownPage(managed)
-        has(words(R.string.agent_access_spent_of, "$1.20", "$5"))
-        has(words(R.string.agent_access_tasks_used, 3, 12))
-        show(managed.copy(access = listOf(access.copy(spentText = "", limitText = "", boundId = Sdk.SidecarAgentBoundTime))))
-        has(words(R.string.agent_access_tasks_used, 3, 12))
-        hasNot(" spent")
+        hasNot("on a copy of this session")
+        val copied = used.agent.copy(harnessName = "Codex", isCopied = true)
+        show(TeamAgentsUi(content, use = used.copy(agent = copied)))
+        has("on a copy of this session")
+        has(" in Codex after the copy was made")
     }
 
     private fun answersStayInView(how: String) {
