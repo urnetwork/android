@@ -64,11 +64,10 @@ internal data class TeamRoleChangeUi(
     val errorId: String = "",
     // why the person's check didn't pass
     val presenceId: String = "",
+    val canConfirm: Boolean = false,
 ) {
     val asks: Boolean get() = stateId == Sdk.SidecarTeamStepConfirm || sending
 
-    /** Whether they would get more than a Member has by an address that may be another person's. The sdk refuses it, and so does the page. */
-    val unconfirmed: Boolean get() = addressId.isNotEmpty() && toRoleId != Sdk.SidecarTeamRoleMember
     val sending: Boolean get() = stateId == Sdk.SidecarTeamStepSending
 }
 
@@ -112,7 +111,7 @@ internal fun TeamRoleChangeFoot(change: TeamRoleChangeUi, read: Boolean, actions
             KitButton(
                 KitAction(
                     stringResource(R.string.team_role_change),
-                    enabled = change.stateId == Sdk.SidecarTeamStepConfirm && !change.unconfirmed && read,
+                    enabled = change.canConfirm && read,
                     onClick = { actions.confirm(change.id) },
                 ),
                 KitWeight.Primary,
@@ -193,7 +192,6 @@ private const val ERROR_MEMBER_FIRST = "member_first"
 private const val ERROR_NO_DEVICE = "no_device"
 private const val ERROR_TOO_FEW_ADMINS = "too_few_admins"
 internal const val ERROR_PRESENCE = "presence"
-private const val ERROR_ADDRESS = "address_unconfirmed"
 private const val ERROR_NOT_YET = "not_yet"
 
 /** Nobody has let the person into the Team yet, or they wait for a seat: why their role stays, before a change and after one. */
@@ -206,7 +204,7 @@ internal fun teamSignRefusal(errorId: String, presenceId: String): String = when
     ERROR_MEMBER_FIRST -> stringResource(R.string.team_role_change_member_first)
     ERROR_NO_DEVICE -> stringResource(R.string.team_role_change_no_device)
     ERROR_TOO_FEW_ADMINS -> stringResource(R.string.team_role_change_too_few)
-    ERROR_ADDRESS -> stringResource(R.string.team_address_unconfirmed)
+    Sdk.SidecarTeamErrorAddressUnconfirmed -> stringResource(R.string.team_address_unconfirmed)
     NOT_ADMITTED -> stringResource(R.string.team_role_not_let_in)
     // no answer came, so it may have been signed
     Sdk.SidecarTeamErrorUnknown -> stringResource(R.string.connections_check)

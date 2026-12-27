@@ -46,6 +46,7 @@ import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.rememberKitFormText
+import com.bringyour.sdk.Sdk
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -72,13 +73,6 @@ internal interface TeamRuleEditActions {
 // the two sheets that are no field's of the policy
 private const val SHEET_EXPIRES = "expires"
 private const val SHEET_AT_MOST = "at_most"
-
-private const val MINUTE_MILLIS = 60_000L
-private const val HOUR_MILLIS = 60 * MINUTE_MILLIS
-private const val DAY_MILLIS = 24 * HOUR_MILLIS
-
-/** The times that a request rule offers; another one that the policy has is shown beside them. */
-private val AT_MOST = listOf(HOUR_MILLIS, 8 * HOUR_MILLIS, DAY_MILLIS, 7 * DAY_MILLIS, 30 * DAY_MILLIS, NO_END_MILLIS)
 
 /** The kinds of a new rule, asked for before its page opens. */
 @Composable
@@ -171,7 +165,7 @@ internal fun TeamRuleEditFrame(editor: TeamRuleEditorUi, heading: String, action
     when (open) {
         "" -> Unit
         SHEET_EXPIRES -> TeamExpiresSheet(editor.expiresMillis, actions::expires) { open = "" }
-        SHEET_AT_MOST -> TeamAtMostSheet(editor.maxDurationMillis, actions::maxDuration) { open = "" }
+        SHEET_AT_MOST -> TeamAtMostSheet(editor.maxDurationMillis, editor.maxDurationChoices, actions::maxDuration) { open = "" }
         else -> TeamRuleFieldSheet(editor, open, fields.firstOrNull { it.id == open }?.label.orEmpty(), actions) { open = "" }
     }
     if (leaving) {
@@ -216,7 +210,7 @@ internal fun teamWayNames(ids: List<String>): String? {
 
 @Composable
 private fun teamAtMost(millis: Long): String =
-    if (NO_END_MILLIS <= millis) stringResource(R.string.approval_word_no_end) else workDuration(millis / 1000, LocalConfiguration.current.locales[0])
+    if (Sdk.SidecarTeamRuleNoEnd <= millis) stringResource(R.string.approval_word_no_end) else workDuration(millis / 1000, LocalConfiguration.current.locales[0])
 
 @Composable
 private fun teamExpires(millis: Long): String = if (millis == 0L) stringResource(R.string.never) else pageDate(millis, time = true)
@@ -351,13 +345,13 @@ private fun TeamExpiresSheet(millis: Long, onExpires: (Long) -> Unit, onDone: ()
 }
 
 /** The last minute of a day: a rule that expires on it is in force all that day. */
-internal fun teamDayEnd(day: LocalDate, zone: ZoneId): Long = day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - MINUTE_MILLIS
+internal fun teamDayEnd(day: LocalDate, zone: ZoneId): Long = day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli() - 60_000
 
 @Composable
-private fun TeamAtMostSheet(millis: Long, onAtMost: (Long) -> Unit, onDone: () -> Unit) {
+private fun TeamAtMostSheet(millis: Long, choices: List<Long>, onAtMost: (Long) -> Unit, onDone: () -> Unit) {
     KitSheet(title = stringResource(R.string.team_rules_at_most), onDismiss = onDone) {
         KitGroup {
-            teamAtMostChoices(millis).forEach { choice ->
+            choices.forEach { choice ->
                 KitRow(
                     title = teamAtMost(choice),
                     end = KitEnd.Choice(choice == millis),
@@ -370,6 +364,3 @@ private fun TeamAtMostSheet(millis: Long, onAtMost: (Long) -> Unit, onDone: () -
         }
     }
 }
-
-/** The offered times, with the rule's own among them. */
-internal fun teamAtMostChoices(millis: Long): List<Long> = if (millis <= 0L) AT_MOST else (AT_MOST + millis).distinct().sorted()

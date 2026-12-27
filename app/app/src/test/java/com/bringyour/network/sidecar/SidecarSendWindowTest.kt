@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -9,6 +10,7 @@ import org.junit.Test
 class SidecarSendWindowTest {
 
     private val calls = mutableListOf<String>()
+    private val granted = "window ${Sdk.SidecarAppSendWindowMillis}"
     private val window = SidecarSendWindow(
         askTime = { calls.add("ask") },
         dropTime = { calls.add("drop") },
@@ -17,7 +19,7 @@ class SidecarSendWindowTest {
 
     @Test
     fun withNoMailOnItsWayLeavingTheAppAsksForNothing() {
-        window.left(sending = false)
+        window.left(asksTime = false)
         window.follow(sending = false)
         assertFalse(window.jobStarted { calls.add("finish") })
         window.end()
@@ -26,26 +28,37 @@ class SidecarSendWindowTest {
 
     @Test
     fun aMailOnItsWayGoesOnUntilItIsSent() {
-        window.left(sending = true)
-        window.left(sending = true)
+        window.left(asksTime = true)
+        window.left(asksTime = true)
         assertTrue(window.jobStarted { calls.add("finish") })
         window.follow(sending = true)
-        assertEquals(listOf("ask", "window 170000"), calls)
+        assertEquals(listOf("ask", granted), calls)
+        // the sdk ends its window itself
         window.follow(sending = false)
         // the job's end and the app's return come after it, and end nothing twice
         window.end()
-        assertEquals(listOf("ask", "window 170000", "window 0", "finish"), calls)
+        window.stopped()
+        assertEquals(listOf("ask", granted, "finish"), calls)
         assertFalse(window.jobStarted { calls.add("finish") })
     }
 
     @Test
     fun theAppInFrontAgainLetsGoOfAJobThatHasNotStarted() {
-        window.left(sending = true)
+        window.left(asksTime = true)
         window.end()
-        assertEquals(listOf("ask", "window 170000", "window 0", "drop"), calls)
+        assertEquals(listOf("ask", granted, "drop"), calls)
         // and it can be left again
-        window.left(sending = true)
-        assertEquals("window 170000", calls.last())
+        window.left(asksTime = true)
+        assertEquals(granted, calls.last())
+    }
+
+    /** Only the app hears that the OS took the time back, and the mail starts over the next time. */
+    @Test
+    fun aJobThatTheOsStopsEndsTheSdksWindow() {
+        window.left(asksTime = true)
+        assertTrue(window.jobStarted { calls.add("finish") })
+        window.stopped()
+        assertEquals(listOf("ask", granted, "finish", "window 0"), calls)
     }
 
     @Test
@@ -55,11 +68,11 @@ class SidecarSendWindowTest {
         val told = mutableListOf<Long>()
         reentrant = SidecarSendWindow(askTime = {}, dropTime = { calls.add("drop") }, setWindow = {
             told.add(it)
-            reentrant.follow(sending = it != 0L)
+            reentrant.follow(sending = false)
         })
-        reentrant.left(sending = true)
+        reentrant.left(asksTime = true)
         reentrant.end()
-        assertEquals(listOf(SIDECAR_SEND_BUDGET_MILLIS, 0L), told)
+        assertEquals(listOf(Sdk.SidecarAppSendWindowMillis), told)
         assertEquals(listOf("drop"), calls)
     }
 }

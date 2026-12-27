@@ -92,7 +92,7 @@ internal fun UnsentFrame(ui: UnsentUi?, host: SidecarHostState, saved: UnsentSav
                             picker.launch(null)
                         },
                     ) { choice ->
-                        if (choice.asks) asked = listOf(row.key, row.versionKey, choice.takeId) else actions.settle(row.key, row.versionKey, choice.takeId)
+                        if (choice.asksId.isNotEmpty()) asked = listOf(row.key, row.versionKey, choice.takeId) else actions.settle(row.key, row.versionKey, choice.takeId)
                     }
                 }
             }
@@ -100,12 +100,14 @@ internal fun UnsentFrame(ui: UnsentUi?, host: SidecarHostState, saved: UnsentSav
     }
     // one that changed since is looked at again first
     val about = rows.firstOrNull { it.key == asked.getOrNull(0) && it.versionKey == asked[1] && it.takingId.isEmpty() }
-    val choice = about?.let { row -> (choicesOf(row) + listOfNotNull(deletionOf(row))).firstOrNull { it.takeId == asked[2] && it.asks } }
-    if (about != null && choice != null) {
+    val choice = about?.choices?.firstOrNull { it.takeId == asked[2] }
+    val question = choice?.let { unsentQuestion(it.asksId) }
+    val label = choice?.let { unsentLabel(it.labelId) }
+    if (about != null && choice != null && question != null && label != null) {
         KitConfirm(
-            title = stringResource(choice.title),
-            body = choice.lines.map { stringResource(it) }.joinToString("\n\n"),
-            confirm = KitAction(stringResource(choice.label), danger = choice.danger) {
+            title = stringResource(question),
+            body = unsentQuestionLines(choice).map { stringResource(it) }.joinToString("\n\n"),
+            confirm = KitAction(stringResource(label), danger = choice.danger) {
                 asked = emptyList()
                 actions.settle(about.key, about.versionKey, choice.takeId)
             },
@@ -114,51 +116,40 @@ internal fun UnsentFrame(ui: UnsentUi?, host: SidecarHostState, saved: UnsentSav
     }
 }
 
-/** What a row offers, and what is asked before it: without a [title] nothing is, since nothing is lost. */
-internal class UnsentChoice(
-    // an Sdk.SidecarStorageConflictTake*
-    val takeId: String,
-    @param:StringRes val label: Int,
-    val danger: Boolean = false,
-    @param:StringRes val title: Int = 0,
-    val lines: List<Int> = emptyList(),
-) {
-    val asks: Boolean get() = title != 0
+/** A choice's button, null for one that this app doesn't know, which then isn't offered. */
+@StringRes
+internal fun unsentLabel(labelId: String): Int? = when (labelId) {
+    Sdk.SidecarStorageConflictTakeAgain -> R.string.unsent_again
+    Sdk.SidecarStorageConflictTakeMine -> R.string.bot_file_keep
+    Sdk.SidecarStorageConflictTakeTheirs -> R.string.bot_file_take
+    Sdk.SidecarStorageConflictTakeBoth -> R.string.bot_file_copy
+    Sdk.SidecarStorageConflictTakeDelete -> R.string.delete
+    Sdk.SidecarStorageConflictLabelKeepDeleted -> R.string.unsent_keep_deleted
+    Sdk.SidecarStorageConflictLabelBringBack -> R.string.unsent_keep_back
+    Sdk.SidecarStorageConflictLabelKeepFile -> R.string.unsent_take_kept
+    Sdk.SidecarStorageConflictLabelForget -> R.string.unsent_forget
+    else -> null
 }
 
-/** In the page's order. None is marked or chosen for the person. */
-internal fun choicesOf(row: UnsentRow): List<UnsentChoice> {
-    val deletes = row.mine.removed
-    val keepLine = listOf(if (row.keepsNoOldVersions) R.string.unsent_keep_line_none else R.string.unsent_keep_line)
-    return listOfNotNull(
-        // it never goes over a newer version
-        if (!row.canTakeAgain) null else UnsentChoice(Sdk.SidecarStorageConflictTakeAgain, R.string.unsent_again),
-        when {
-            !row.canTakeMine -> null
-            deletes -> UnsentChoice(Sdk.SidecarStorageConflictTakeMine, R.string.unsent_keep_deleted, danger = true, R.string.unsent_keep_deleted_title, keepLine)
-            row.theirs?.removed == true -> UnsentChoice(Sdk.SidecarStorageConflictTakeMine, R.string.unsent_keep_back)
-            else -> UnsentChoice(Sdk.SidecarStorageConflictTakeMine, R.string.bot_file_keep, title = R.string.unsent_keep_title, lines = keepLine)
-        },
-        when {
-            !row.canTakeTheirs -> null
-            deletes -> UnsentChoice(Sdk.SidecarStorageConflictTakeTheirs, R.string.unsent_take_kept)
-            else -> UnsentChoice(
-                Sdk.SidecarStorageConflictTakeTheirs, R.string.bot_file_take, danger = true, R.string.unsent_take_title,
-                listOfNotNull(R.string.unsent_take_line, if (row.theirs == null) R.string.unsent_take_unseen else null),
-            )
-        },
-        if (!row.canTakeBoth) null else UnsentChoice(Sdk.SidecarStorageConflictTakeBoth, R.string.bot_file_copy),
-    )
+/** What is asked before a choice, null for nothing and for a question that this app doesn't know. */
+@StringRes
+internal fun unsentQuestion(asksId: String): Int? = when (asksId) {
+    Sdk.SidecarStorageConflictAsksKeep -> R.string.unsent_keep_title
+    Sdk.SidecarStorageConflictAsksKeepDeleted -> R.string.unsent_keep_deleted_title
+    Sdk.SidecarStorageConflictAsksTake -> R.string.unsent_take_title
+    Sdk.SidecarStorageConflictAsksDelete -> R.string.unsent_delete_title
+    else -> null
 }
 
-/** Deleting what the storage refused, after everything that keeps it. */
-private fun deletionOf(row: UnsentRow): UnsentChoice? = when {
-    !row.canDelete -> null
-    row.mine.removed -> UnsentChoice(Sdk.SidecarStorageConflictTakeDelete, R.string.unsent_forget)
-    else -> UnsentChoice(
-        Sdk.SidecarStorageConflictTakeDelete, R.string.delete, danger = true, R.string.unsent_delete_title, listOf(R.string.unsent_delete_line),
-    )
-}
+/** What the question says is lost. */
+internal fun unsentQuestionLines(choice: UnsentChoice): List<Int> = listOfNotNull(
+    when (choice.asksId) {
+        Sdk.SidecarStorageConflictAsksTake -> R.string.unsent_take_line
+        Sdk.SidecarStorageConflictAsksDelete -> R.string.unsent_delete_line
+        else -> if (choice.keepsNoOldVersions) R.string.unsent_keep_line_none else R.string.unsent_keep_line
+    },
+    if (choice.theirsUnseen) R.string.unsent_take_unseen else null,
+)
 
 /** One change: what it is of and why it is here, each version there is, and what the person may do. */
 private fun KitColumnScope.change(
@@ -211,11 +202,15 @@ private fun Choices(
     onChoose: (UnsentChoice) -> Unit,
 ) {
     val free = row.takingId.isEmpty() && !row.saving && saved?.busy != true
+    // one without words for its button or its question isn't offered
+    val choices = row.choices.filter { unsentLabel(it.labelId) != null && (it.asksId.isEmpty() || unsentQuestion(it.asksId) != null) }
+    // deleting comes after everything that keeps it
+    val (deleting, keeping) = choices.partition { it.takeId == Sdk.SidecarStorageConflictTakeDelete }
     val versions = listOf(row.mine, row.theirs)
     val both = versions.all { it != null && !it.removed }
     @Composable
     fun Choice(choice: UnsentChoice) = KitButton(
-        KitAction(stringResource(choice.label), danger = choice.danger, enabled = free) { onChoose(choice) },
+        KitAction(unsentLabel(choice.labelId)?.let { stringResource(it) }.orEmpty(), danger = choice.danger, enabled = free) { onChoose(choice) },
         KitWeight.Text,
         busy = row.takingId == choice.takeId,
     )
@@ -228,9 +223,9 @@ private fun Choices(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         if (error != null) KitNote(error, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Danger)
         saved?.folder?.let { KitNote(stringResource(R.string.unsent_saved, pageName(it)), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
-        if (row.canTakeAgain && row.reasonId == Sdk.SidecarStorageConflictReasonUncertain) KitNote(stringResource(R.string.unsent_again_twice))
+        if (choices.any { it.mayBeTwice }) KitNote(stringResource(R.string.unsent_again_twice))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-            choicesOf(row).forEach { Choice(it) }
+            keeping.forEach { Choice(it) }
             // what it says can be read before anything is chosen
             if (row.canSave && versions.all { it == null || it.textStateId.isEmpty() || it.textStateId == Sdk.SidecarStorageConflictTextFailed }) {
                 KitButton(KitAction(stringResource(R.string.unsent_compare), enabled = free) { actions.compare(row.key) }, KitWeight.Text)
@@ -242,7 +237,7 @@ private fun Choices(
                     busy = row.saving || saved?.busy == true,
                 )
             }
-            deletionOf(row)?.let { Choice(it) }
+            deleting.forEach { Choice(it) }
         }
     }
 }

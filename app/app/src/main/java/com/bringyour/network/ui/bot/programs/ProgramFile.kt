@@ -3,15 +3,13 @@ package com.bringyour.network.ui.bot.programs
 import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
+import com.bringyour.sdk.Sdk
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal const val ARCHIVE_TYPE = "application/octet-stream"
-
-// the most a program's file has (sidecar, ProgramSettings.CompressedMaxByteCount)
-private const val ARCHIVE_BYTE_COUNT_MAX = 64L * 1024 * 1024
 
 /**
  * A program's file in a folder of the app, between the sdk, which reads and
@@ -53,7 +51,7 @@ internal class ProgramFile private constructor(private val file: File, private v
                             val count = input.read(buffer)
                             if (count < 0) break
                             byteCount += count
-                            require(byteCount <= ARCHIVE_BYTE_COUNT_MAX)
+                            require(byteCount <= Sdk.SidecarProgramFileMaxByteCount)
                             output.write(buffer, 0, count)
                         }
                     }

@@ -109,40 +109,46 @@ private fun KitColumnScope.failed(ui: ModelTuningUi, actions: ModelTuningActions
 /** Where the model stands, and the one thing to do next. */
 @Composable
 private fun TuningState(ui: ModelTuningUi, actions: ModelTuningActions, locale: Locale) {
+    var limit by rememberSaveable(ui.tuningId, ui.goOnLimitText) { mutableStateOf(ui.goOnLimitText) }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
         ui.progress?.takeIf { ui.state == Sdk.SidecarTuningRunning || ui.state == Sdk.SidecarTuningPaused }?.let { ProgressCard(ui, it, locale) }
         when (ui.state) {
             Sdk.SidecarTuningElsewhere -> KitNote(stringResource(R.string.tuning_elsewhere))
             Sdk.SidecarTuningCannot -> KitMessage(tuningWhyNotWords(ui.whyNotId, ui.whyNot, ui.pays), inCard = true)
-            Sdk.SidecarTuningRunning -> {
-                KeepOpen(ui.pausesAway, ui.progress?.charged == true)
-                KitButton(
-                    KitAction(stringResource(R.string.bot_run_stop), enabled = ui.act.isEmpty()) { actions.stop(ui.tuningId) },
-                    KitWeight.Secondary, fill = true, busy = ui.act == Sdk.SidecarTuningActStop,
-                )
-            }
-            Sdk.SidecarTuningPaused -> GoOn(ui, actions, locale)
+            Sdk.SidecarTuningRunning -> KeepOpen(ui.pausesAway, ui.progress?.charged == true)
+            Sdk.SidecarTuningPaused -> if (ui.firstActId == Sdk.SidecarTuningActGoOn) GoOn(ui, limit, locale) { limit = it }
             Sdk.SidecarTuningReady -> {
                 KitNote(stringResource(R.string.tuning_line))
                 tuningPaysWords(ui.pays, ui.planName, ui.device)?.let { KitNote(it) }
             }
-            else -> Verdict(ui, actions)
+            else -> Verdict(ui)
         }
         if (ui.busyName.isNotEmpty()) KitNote(stringResource(R.string.tuning_busy, ui.busyName))
-        val goesOn = ui.state == Sdk.SidecarTuningPaused && (ui.canGoOn || ui.act == Sdk.SidecarTuningActGoOn)
-        if (ui.state != Sdk.SidecarTuningBetter) StartButton(ui, actions, if (goesOn) KitWeight.Secondary else KitWeight.Primary)
+        TuningAct(ui, ui.secondActId, KitWeight.Secondary, limit, actions)
+        // Stop is never the filled one
+        TuningAct(ui, ui.firstActId, if (ui.firstActId == Sdk.SidecarTuningActStop) KitWeight.Secondary else KitWeight.Primary, limit, actions)
+        ui.result?.takeIf { ui.state in FOUND }?.let { Sending(it, actions) }
     }
 }
 
-/** The way to the form. The page's one filled button, unless something found or Continue stands above it. */
+// the states that stand on a result
+private val FOUND = setOf(Sdk.SidecarTuningBetter, Sdk.SidecarTuningNoBetter, Sdk.SidecarTuningCantTell, Sdk.SidecarTuningEnded)
+
+/** One act at the page's foot, [act] a Sdk.SidecarTuningAct* value. None for one that this app doesn't know. */
 @Composable
-private fun StartButton(ui: ModelTuningUi, actions: ModelTuningActions, weight: KitWeight) {
-    if (!ui.canOpenStart) return
-    val again = ui.tuningId.isNotEmpty() || ui.inUse != null
-    KitButton(
-        KitAction(stringResource(if (again) R.string.tuning_again else R.string.tuning_start), onClick = actions::openStart),
-        weight, fill = true,
-    )
+private fun TuningAct(ui: ModelTuningUi, act: String, weight: KitWeight, limit: String, actions: ModelTuningActions) {
+    val action = when (act) {
+        Sdk.SidecarTuningActStop -> KitAction(stringResource(R.string.bot_run_stop), enabled = ui.act.isEmpty()) { actions.stop(ui.tuningId) }
+        Sdk.SidecarTuningActGoOn -> KitAction(stringResource(R.string.continue_txt), enabled = ui.canGoOn) { actions.goOn(ui.tuningId, if (ui.needsLimit) limit else "") }
+        Sdk.SidecarTuningActUse -> ui.result?.let { KitAction(stringResource(R.string.tuning_use), enabled = it.canUse) { actions.use(it.tuningId) } }
+        // its button opens the form, which is what begins
+        Sdk.SidecarTuningActBegin -> {
+            val again = ui.tuningId.isNotEmpty() || ui.inUse != null
+            KitAction(stringResource(if (again) R.string.tuning_again else R.string.tuning_start), onClick = actions::openStart)
+        }
+        else -> null
+    } ?: return
+    KitButton(action, weight, fill = true, busy = act != Sdk.SidecarTuningActBegin && ui.act == act)
 }
 
 @Composable
@@ -160,24 +166,17 @@ private fun ProgressCard(ui: ModelTuningUi, progress: TuningProgressUi, locale: 
     }
 }
 
-/** Goes on with a paused tuning, under a higher limit where it reached the one it had. What that costs stands over it. */
+/** What going on with a paused tuning costs, and a higher limit where it reached the one it had. */
 @Composable
-private fun GoOn(ui: ModelTuningUi, actions: ModelTuningActions, locale: Locale) {
-    if (ui.act != Sdk.SidecarTuningActGoOn && !ui.canGoOn) return
+private fun GoOn(ui: ModelTuningUi, limit: String, locale: Locale, onLimit: (String) -> Unit) {
     ui.progress?.takeIf { it.charged && 0 < it.mostNanoUsd }?.let {
         KitGroup { KitFacts(listOf(KitFact(stringResource(R.string.tuning_cost_left), aboutMostMoney(it.likelyNanoUsd, it.mostNanoUsd, locale)))) }
     }
-    var limit by rememberSaveable(ui.tuningId, ui.goOnLimitText) { mutableStateOf(ui.goOnLimitText) }
-    if (ui.needsLimit) {
-        // another suggestion is another field: this one keeps its own text
-        key(ui.tuningId, ui.goOnLimitText) {
-            LimitField(ui.progress?.charged == true, limit, invalid = ui.failedReason == Sdk.SidecarTuningLimitInvalid) { limit = it }
-        }
+    if (!ui.needsLimit) return
+    // another suggestion is another field: this one keeps its own text
+    key(ui.tuningId, ui.goOnLimitText) {
+        LimitField(ui.progress?.charged == true, limit, invalid = ui.failedReason == Sdk.SidecarTuningLimitInvalid, onChange = onLimit)
     }
-    KitButton(
-        KitAction(stringResource(R.string.continue_txt), enabled = ui.canGoOn) { actions.goOn(ui.tuningId, if (ui.needsLimit) limit else "") },
-        KitWeight.Primary, fill = true, busy = ui.act == Sdk.SidecarTuningActGoOn,
-    )
 }
 
 /** The most that the tuning may use: money, or runs where a plan or this device pays. */
@@ -193,32 +192,23 @@ private fun LimitField(charged: Boolean, limit: String, invalid: Boolean, onChan
     }
 }
 
-/** What a finished tuning says, with the use of what it found and the sending of it. */
+/** What a finished tuning says. */
 @Composable
-private fun Verdict(ui: ModelTuningUi, actions: ModelTuningActions) {
-    val result = ui.result
-    Text(
-        stringResource(
-            when (ui.state) {
-                Sdk.SidecarTuningBetter -> R.string.tuning_better
-                Sdk.SidecarTuningNoBetter -> R.string.tuning_no_better
-                Sdk.SidecarTuningCantTell -> R.string.tuning_cant_tell
-                else -> R.string.tuning_ended
-            },
-        ),
-        style = KitType.heading, color = TextPrimary,
-    )
-    if (result == null) return
-    if (ui.state == Sdk.SidecarTuningBetter) {
-        val used = ui.inUse?.tuningId == result.tuningId
-        if (!used) {
-            KitButton(
-                KitAction(stringResource(R.string.tuning_use), enabled = result.canUse) { actions.use(result.tuningId) },
-                KitWeight.Primary, fill = true, busy = ui.act == Sdk.SidecarTuningActUse,
-            )
-        }
-        StartButton(ui, actions, KitWeight.Secondary)
-    }
+private fun Verdict(ui: ModelTuningUi) = Text(
+    stringResource(
+        when (ui.state) {
+            Sdk.SidecarTuningBetter -> R.string.tuning_better
+            Sdk.SidecarTuningNoBetter -> R.string.tuning_no_better
+            Sdk.SidecarTuningCantTell -> R.string.tuning_cant_tell
+            else -> R.string.tuning_ended
+        },
+    ),
+    style = KitType.heading, color = TextPrimary,
+)
+
+/** The sending of what was measured, or the day it was sent. */
+@Composable
+private fun Sending(result: TuningResultUi, actions: ModelTuningActions) {
     if (result.sentDay.isNotEmpty()) {
         KitNote(stringResource(R.string.tuning_sent, tuningDay(result.sentDay, LocalConfiguration.current.locales[0])))
     } else if (result.canSend) {

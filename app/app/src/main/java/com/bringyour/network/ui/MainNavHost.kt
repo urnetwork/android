@@ -185,7 +185,6 @@ import com.bringyour.network.ui.bot.models.ModelSettingsScreen
 import com.bringyour.network.ui.bot.models.PickerRoutes
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
-import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
@@ -285,6 +284,7 @@ import com.bringyour.network.ui.settings.calendars.CalendarsScreen
 import com.bringyour.network.ui.settings.connections.ConnectionsScreen
 import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
+import com.bringyour.network.ui.settings.assistants.AssistantsScreen
 import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import com.bringyour.network.ui.settings.notifications.NoticeSettingsScreen
@@ -1347,6 +1347,7 @@ private fun MainNavHostContent(
                 leading { navController.navigate(Route.CloudSetup(entry.name)) }
             },
             openSupport = { leading { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) } },
+            openPaygoPage = { leading { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } } },
             signIn = { added, left ->
                 GuestConversionSheet(
                     settingsViewModel = settingsViewModel,
@@ -2270,10 +2271,9 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    val history = rememberModelTaskHistory()
                     // the task of the page that opened it: the composer's, or the row of Settings > Models
                     val from = rememberSaveable {
-                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read()
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task").orEmpty()
                     }
                     // an open harness' offer is held here alone: never a route, and never a pick
                     var offer by remember { mutableStateOf<String?>(null) }
@@ -2786,6 +2786,7 @@ fun MainNavContent(
                             onBack = { navController.popBackStack() },
                             openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
                             openGit = { navController.navigate(GitRoute()) },
+                            openAssistants = { navController.navigate(Route.Assistants) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -2824,6 +2825,22 @@ fun MainNavContent(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
                             openDisclosures = { navController.navigate(Route.Disclosures) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.Assistants>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        AssistantsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                            openApprovals = { navController.navigate(Route.PendingApprovals) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

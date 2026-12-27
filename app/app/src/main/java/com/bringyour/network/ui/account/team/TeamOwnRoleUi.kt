@@ -68,9 +68,12 @@ internal data class TeamRightHolder(
     val addressId: String = "",
     val reasonId: String = "",
 ) {
-    /** Whether their switch can be moved: who may be another person than the address says gets nothing, and can lose it. */
-    val offered: Boolean get() = reasonId.isEmpty() && (addressId.isEmpty() || on || chosen)
+    /** Whether their switch can be moved: a reason not to give them the rights doesn't keep the rights with them. */
+    val offered: Boolean get() = reasonId.isEmpty() || reasonId in NOT_GIVEN && (on || chosen)
 }
+
+// why somebody gets no rights; any other reason is the role's
+private val NOT_GIVEN = setOf(Sdk.SidecarTeamErrorAddressUnconfirmed, Sdk.SidecarTeamRightNoDevice)
 
 /** What a person gains and loses by the open change, as right ids. */
 @Immutable
@@ -183,6 +186,8 @@ internal fun teamRightNames(ids: List<String>): String? {
 @Composable
 internal fun teamRightReason(id: String): String? = when (id) {
     "" -> null
+    // said by the address already
+    Sdk.SidecarTeamErrorAddressUnconfirmed -> null
     "not_yours" -> stringResource(R.string.team_right_not_yours)
     "no_admin" -> stringResource(R.string.team_right_no_admin)
     "too_few" -> stringResource(R.string.team_right_too_few)

@@ -131,6 +131,7 @@ internal fun teamPeopleController(controller: SidecarTeamPeopleViewController) =
                         email = it.email,
                         devices = teamDevices(it.devices),
                         addressId = it.addressId,
+                        canConfirm = it.canConfirm,
                         stateId = it.stateId,
                         choices = it.choices.texts(),
                         fromRoleId = it.fromRoleId,

@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import com.bringyour.network.ui.account.SESSION_SHORT_ID_LENGTH
+import com.bringyour.network.ui.bot.programs.values
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.rows
@@ -41,6 +42,7 @@ internal fun teamRuleEditor(editor: SidecarTeamRuleEditor) = TeamRuleEditorUi(
     approvers = teamParts(editor.approvers),
     approverCount = editor.approverCount,
     maxDurationMillis = editor.maxDurationMillis,
+    maxDurationChoices = editor.maxDurationChoices.values(),
     comment = editor.comment,
     keptKeys = editor.keptKeys.texts(),
     choiceFieldId = editor.choiceFieldId,

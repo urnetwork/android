@@ -751,7 +751,7 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     val facts = change?.let { teamChangeFacts(it) }.orEmpty()
     val signatures = change?.let { teamChangeSignatures(it) }.orEmpty()
     val code = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeRecoveryCode }
-    val enclave = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeEnclaveAdmit && it.sayable }
+    val enclave = change?.takeIf { it.changeId == Sdk.SidecarTeamChangeEnclaveAdmit && it.reasonId != Sdk.SidecarTeamChangeNotShown }
     val enclaveKey = stringResource(R.string.team_change_enclave_key)
     val notes = listOfNotNull(
         if (enclave == null) null else stringResource(R.string.team_change_enclave_admit_body),
@@ -770,7 +770,7 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
     // said once: at the foot where it is why this person can't sign yet
     val owner = if (change?.needsOwner == true && change.reasonId != REASON_OWNER_FIRST) stringResource(R.string.team_sign_owner_needed) else null
     val ends = change?.endsMillis?.takeIf { 0 < it }?.let { stringResource(R.string.team_change_ends, pageDate(it, time = true)) }
-    // one that this page can't say whole is nobody's to sign here, whatever the controller says
+    // one that this page has no words for is nobody's to sign here
     val reasonId = if (change == null || change.sayable) change?.reasonId.orEmpty() else change.reasonId.ifEmpty { Sdk.SidecarTeamChangeNotShown }
     val sign = ui?.sign?.takeIf { it.key == key }
     val signed = sign?.stateId == Sdk.SidecarTeamStepDone
@@ -789,6 +789,10 @@ internal fun TeamWaitingChangeFrame(ui: TeamRulesUi?, key: String, host: Sidecar
         REASON_ON_APPROVALS -> stringResource(R.string.team_sign_on_approvals)
         REASON_NO_DEVICE -> stringResource(R.string.team_role_change_no_device)
         REASON_OWNER_FIRST -> stringResource(R.string.team_sign_owner_needed)
+        // whose address it is stands on the page
+        Sdk.SidecarTeamErrorAddressUnconfirmed -> stringResource(R.string.team_address_unconfirmed)
+        // a signature that got no answer can be there all the same
+        Sdk.SidecarTeamChangeNoAnswer -> stringResource(R.string.connections_check)
         else -> teamReason(reasonId)
     }
     KitScreen(
@@ -856,12 +860,11 @@ private fun TeamSignFoot(change: TeamWaitingChange, sign: TeamSignUi?, read: Boo
         KitButton(KitAction(stringResource(R.string.try_again), onClick = { actions.openSign(change.key) }), KitWeight.Primary, fill = true)
         return
     }
-    val missing = change.neededCount - change.signedCount - 1
     TeamFootNote(
         when {
             sign == null -> null
             sign.completes -> stringResource(R.string.team_sign_completes)
-            0 < missing -> stringResource(R.string.team_sign_missing, kitCount(missing))
+            0 < sign.missingAfter -> stringResource(R.string.team_sign_missing, kitCount(sign.missingAfter))
             else -> null
         },
     )
@@ -869,7 +872,7 @@ private fun TeamSignFoot(change: TeamWaitingChange, sign: TeamSignUi?, read: Boo
         // the id that stands on the screen: a change that moved meanwhile signs nothing
         KitAction(
             stringResource(R.string.team_sign),
-            enabled = sign?.stateId == Sdk.SidecarTeamStepConfirm && !change.unconfirmed && read,
+            enabled = sign?.stateId == Sdk.SidecarTeamStepConfirm && read,
             onClick = { sign?.let { actions.confirmSign(it.id) } },
         ),
         KitWeight.Primary,

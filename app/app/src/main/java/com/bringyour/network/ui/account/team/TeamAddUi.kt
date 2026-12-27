@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.bot.programs.values
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
@@ -65,11 +66,13 @@ internal class TeamAddFormUi(
     val roleId: String,
     val roles: List<String>,
     val expireDays: Long,
-    val maxExpireDays: Long,
+    // what is offered, the present one among them
+    val expireDaysChoices: List<Long>,
     val seatsFull: Boolean,
     val uses: Long,
     val usesErrorId: String,
     val expireSeconds: Long,
+    val expireSecondsChoices: List<Long>,
     val ephemeral: Boolean,
     val key: TeamKeyFields,
     val scopes: List<String>,
@@ -96,7 +99,6 @@ internal data class TeamKeyFields(
     // the key lets its devices in without a question to anybody
     val preApproved: Boolean = false,
     val preApprovedReasonId: String = "",
-    val maxExpireSeconds: Long = 0,
     // once made: the key works, and its name could not be kept
     val nameUnsaved: Boolean = false,
 )
@@ -163,11 +165,12 @@ private fun teamAddForm(form: SidecarTeamAddForm) = TeamAddFormUi(
     roleId = form.roleId,
     roles = form.roles.texts(),
     expireDays = form.expireDays,
-    maxExpireDays = form.maxExpireDays,
+    expireDaysChoices = form.expireDaysChoices.values(),
     seatsFull = form.seatsFull,
     uses = form.uses,
     usesErrorId = form.usesErrorId,
     expireSeconds = form.expireSeconds,
+    expireSecondsChoices = form.expireSecondsChoices.values(),
     ephemeral = form.ephemeral,
     key = TeamKeyFields(
         name = form.keyName,
@@ -178,7 +181,6 @@ private fun teamAddForm(form: SidecarTeamAddForm) = TeamAddFormUi(
         roleReasonId = form.keyRoleReasonId,
         preApproved = form.preApproved,
         preApprovedReasonId = form.preApprovedReasonId,
-        maxExpireSeconds = form.maxExpireSeconds,
         nameUnsaved = form.nameUnsaved,
     ),
     scopes = form.scopes.texts(),

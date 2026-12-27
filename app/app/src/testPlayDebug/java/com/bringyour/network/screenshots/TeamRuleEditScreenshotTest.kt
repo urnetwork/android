@@ -26,7 +26,6 @@ import com.bringyour.network.ui.account.team.MARK_CHANGED
 import com.bringyour.network.ui.account.team.MARK_CONFLICT
 import com.bringyour.network.ui.account.team.MARK_MOVED
 import com.bringyour.network.ui.account.team.MARK_REMOVED
-import com.bringyour.network.ui.account.team.NO_END_MILLIS
 import com.bringyour.network.ui.account.team.REVIEW_CONFLICT
 import com.bringyour.network.ui.account.team.STEP_BLOCKED
 import com.bringyour.network.ui.account.team.STEP_SAME
@@ -61,7 +60,6 @@ import com.bringyour.network.ui.account.team.TeamRulesReviewFrame
 import com.bringyour.network.ui.account.team.TeamRulesUi
 import com.bringyour.network.ui.account.team.TeamSubject
 import com.bringyour.network.ui.account.team.TeamWarning
-import com.bringyour.network.ui.account.team.teamAtMostChoices
 import com.bringyour.network.ui.account.team.teamDayEnd
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.kit.KitBody
@@ -269,15 +267,6 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
         compose.setContent { Window { TeamRuleEditFrame(editor.copy(canKeep = false, problem = TeamRuleProblem("later")), "databases", editActions) } }
         compose.onNodeWithText("later").assertDoesNotExist()
         button("Done").assertIsNotEnabled()
-    }
-
-    @Test
-    fun aRulesOwnTimeStandsAmongTheOffered() {
-        val hour = 60L * 60 * 1000
-        assertEquals(6, teamAtMostChoices(0).size)
-        assertEquals(6, teamAtMostChoices(hour).size)
-        assertEquals(listOf(hour, 4 * hour, 8 * hour), teamAtMostChoices(4 * hour).take(3))
-        assertEquals(NO_END_MILLIS, teamAtMostChoices(4 * hour).last())
     }
 
     @Test

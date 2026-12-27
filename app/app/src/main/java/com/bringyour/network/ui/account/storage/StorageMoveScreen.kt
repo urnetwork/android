@@ -634,7 +634,7 @@ private fun waitWords(move: Move): String? = when (move.waitsForId) {
     Sdk.SidecarStorageMoveWaitsForApproval -> stringResource(R.string.storage_move_wait_approval)
     Sdk.SidecarStorageMoveWaitsForServer -> stringResource(R.string.storage_move_wait_server)
     Sdk.SidecarStorageMoveWaitsForCredit ->
-        stringResource(R.string.storage_move_wait_credit, kitMoney(wholeCents(move.needNanoUsd), KitMoney.Balance, LocalConfiguration.current.locales[0]))
+        stringResource(R.string.storage_move_wait_credit, kitMoney(move.needNanoUsd, KitMoney.Balance, LocalConfiguration.current.locales[0]))
     Sdk.SidecarStorageMoveWaitsForPayment -> stringResource(R.string.storage_move_wait_payment)
     Sdk.SidecarStorageMoveWaitsForSession ->
         if (move.waitsForCount <= 1L) stringResource(R.string.storage_move_wait_session, pageName(move.waitsForName))
@@ -652,11 +652,6 @@ private fun phaseWords(move: Move): String? = when (move.phaseId) {
     Sdk.SidecarStorageMovePhaseTogether -> stringResource(R.string.storage_move_together)
     else -> null
 }
-
-/** What is missing, up to the next cent: whoever adds the amount that is said has added enough. */
-internal fun wholeCents(nanoUsd: Long): Long = (nanoUsd + NANO_USD_PER_CENT - 1) / NANO_USD_PER_CENT * NANO_USD_PER_CENT
-
-private const val NANO_USD_PER_CENT = 10_000_000L
 
 /** The device that does the moving doesn't answer. A phone goes on only while the app is open on it. */
 @Composable

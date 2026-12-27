@@ -122,6 +122,8 @@ internal fun BalanceScreen(
         openStorage = openStorage,
         paygo = plans?.ui?.paygo ?: PaygoPageUi(),
         paygoActions = plans,
+        raisesCap = plans?.raisesCap == true,
+        onRaisesCap = { plans?.raisesCap = false },
     )
 }
 
@@ -146,11 +148,21 @@ internal fun BalanceFrame(
     paygo: PaygoPageUi = PaygoPageUi(),
     // null where no plans are read
     paygoActions: PaygoActions? = null,
+    // pay as you go is to be shown at once, which is then told
+    raisesCap: Boolean = false,
+    onRaisesCap: () -> Unit = {},
 ) {
     var activity by rememberSaveable { mutableStateOf(false) }
     var credits by rememberSaveable { mutableStateOf(false) }
     var redeeming by rememberSaveable { mutableStateOf(false) }
     var paygoShown by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(raisesCap) {
+        if (!raisesCap) return@LaunchedEffect
+        activity = false
+        credits = false
+        paygoShown = true
+        onRaisesCap()
+    }
     LaunchedEffect(activity) { actions.setActivityShown(activity) }
     LaunchedEffect(credits) { actions.setCreditsShown(credits) }
     if (activity) {

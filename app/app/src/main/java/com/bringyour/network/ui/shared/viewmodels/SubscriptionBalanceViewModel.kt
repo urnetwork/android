@@ -525,7 +525,6 @@ class SubscriptionBalanceViewModel @Inject constructor(
      * them to itself. Main thread.
      */
     private val proDetails = MutableStateFlow<List<com.bringyour.network.ProWindow>?>(null)
-    internal val computeProWindows = proDetails.asStateFlow()
     private val proWindows get() = proDetails.value
     private var proDetailsStores = ""
     private var proDetailsReadMillis = 0L

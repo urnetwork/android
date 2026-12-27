@@ -4,12 +4,10 @@ import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import com.bringyour.sdk.Sdk
 import java.io.InputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-// far more than any private key has; the sdk has the exact bound and the words for it
-private const val KEY_BYTE_COUNT_MAX = 64 * 1024
 
 /**
  * A private key the person brings, from the moment they pick it until it is
@@ -33,7 +31,7 @@ internal suspend fun gitKeyOf(context: Context, document: Uri): GitPrivateKey? =
 }
 
 /** All of [input], null past the bound. No copy of it stays behind. */
-internal fun gitKeyBytes(input: InputStream, maxByteCount: Int = KEY_BYTE_COUNT_MAX): ByteArray? {
+internal fun gitKeyBytes(input: InputStream, maxByteCount: Int = Sdk.SidecarGitKeyFileMaxByteCount.toInt()): ByteArray? {
     val buffer = ByteArray(maxByteCount + 1)
     try {
         var byteCount = 0

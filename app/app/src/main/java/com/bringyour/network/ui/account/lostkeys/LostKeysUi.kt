@@ -43,6 +43,8 @@ internal data class LostKeysUi(
     // Sdk.SidecarLostKeysAdmitter*, "" while it isn't known
     val admitterId: String = "",
     val offline: Boolean = false,
+    // whether the page has it at all: not where nobody could let the new device in
+    val offersStartNew: Boolean = false,
     val canStartNew: Boolean = false,
     val codeAdmits: Boolean = false,
     val codeWaits: Boolean = false,
@@ -72,6 +74,7 @@ internal fun lostKeysController(controller: SidecarLostKeysViewController, now: 
             retryAtMillis = retryAt(snapshot.retryAfterSeconds, now),
             admitterId = snapshot.admitterId,
             offline = snapshot.offline,
+            offersStartNew = snapshot.offersStartNew,
             canStartNew = snapshot.canStartNew,
             codeAdmits = snapshot.codeAdmits,
             codeWaits = 0 < snapshot.codeWaitSeconds,

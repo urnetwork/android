@@ -60,7 +60,7 @@ data class ShellRow(val id: String, val groupId: String, val enabled: Boolean)
 
 /** The migration bar's one line above every tab (ST1, ST17). */
 data class ShellBar(
-    // waiting, moving, skipped or countdown
+    // waiting, outside, moving, skipped, countdown or ends
     val kindId: String,
     val repoCount: Long,
     val byteCount: Long,
@@ -68,7 +68,8 @@ data class ShellBar(
     val holderName: String,
     val destinationName: String,
     val skippedRepoNames: List<String>,
-    val endsAtMillis: Long,
+    // of a countdown, 1 at the least
+    val daysLeft: Long,
     // move, open, review, or empty for no button
     val actionId: String,
     val screenId: String,

@@ -98,7 +98,7 @@ class GuestPaidSignOutTest {
     @Test
     fun theSignOutBeforeAPaymentAsksTheSame() {
         val host = code("ui/MainNavHost.kt")
-        assertTrue(host.contains("CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) { PlanSheetHost("))
+        assertTrue(host.contains("CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalReportName provides reportName) { PlanSheetHost("))
         val sheets = code("ui/bot/balance/PlanHost.kt")
         val signOut = sheets.indexOf("\n    val signOut = rememberAppSignOut()\n")
         assertTrue(signOut in 0 until sheets.indexOf("plans.asksAccount?.let {"))

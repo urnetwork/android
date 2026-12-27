@@ -255,10 +255,10 @@ class SidecarNoticeWakesTest {
         val mail = noticesAllowed(mail = true)
         val none = SidecarPushStatus.ForegroundOnly(NoSidecarPushTokens.REASON_NO_PUSH_SERVICE)
         for (one in listOf(mail, noticesAllowed(approvals = true), nothing.copy(finishes = true), nothing.copy(security = true))) {
-            assertEquals(one.toString(), 1L, sidecarLookHours(none, one))
+            assertEquals(one.toString(), Sdk.SidecarAppLookUnpushedMillis, sidecarLookMillis(none, one))
         }
-        assertEquals(24L, sidecarLookHours(none, nothing))
-        assertEquals(24L, sidecarLookHours(SidecarPushStatus.Registered, mail))
+        assertEquals(Sdk.SidecarAppLookPushedMillis, sidecarLookMillis(none, nothing))
+        assertEquals(Sdk.SidecarAppLookPushedMillis, sidecarLookMillis(SidecarPushStatus.Registered, mail))
     }
 }
 

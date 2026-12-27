@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.shell
 
 import android.icu.text.ListFormatter
-import android.text.format.DateUtils
+import android.icu.text.RelativeDateTimeFormatter
 import android.text.format.Formatter
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Row
@@ -74,9 +74,8 @@ import com.bringyour.network.ui.theme.TextMuted
  */
 @Composable
 internal fun ShellBarLine(bar: ShellBar?, onOpen: (screenId: String) -> Unit) {
-    if (bar == null) return
     ShellLine(
-        shellBarWords(bar),
+        bar?.let { shellBarWords(it) } ?: return,
         shellBarAct(bar.actionId)?.let { act -> KitAction(stringResource(act), onClick = { onOpen(bar.screenId) }) },
         color = if (bar.kindId == "skipped") TextMuted else Color.Unspecified,
     )
@@ -158,9 +157,9 @@ private fun shellBarAct(actionId: String): Int? = when (actionId) {
     else -> null
 }
 
-/** "3 repos, 1.2 GB on sam-phone aren't on nas yet" */
+/** "3 repos, 1.2 GB on sam-phone aren't on nas yet". The kind is one whose sentence has all its names; null for one that this app doesn't know. */
 @Composable
-internal fun shellBarWords(bar: ShellBar): String {
+internal fun shellBarWords(bar: ShellBar): String? {
     val context = LocalContext.current
     val size = { byteCount: Long -> pageName(Formatter.formatShortFileSize(context, byteCount)) }
     return when (bar.kindId) {
@@ -174,20 +173,21 @@ internal fun shellBarWords(bar: ShellBar): String {
         )
         "countdown" -> stringResource(
             R.string.migration_bar_countdown,
-            pageName(bar.holderName),
-            DateUtils.getRelativeTimeSpanString(bar.endsAtMillis, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
+            pageName(bar.holderName), inDays(bar.daysLeft),
         )
-        // a source that names no repo or holder still knows how much
-        else -> if (bar.repoCount == 0L || bar.holderName.isEmpty() || bar.destinationName.isEmpty()) {
-            stringResource(R.string.migration_bar_outside, size(bar.byteCount))
-        } else {
-            pluralStringResource(
-                R.plurals.migration_bar_waiting, bar.repoCount.toInt(),
-                bar.repoCount.toInt(), size(bar.byteCount), pageName(bar.holderName), pageName(bar.destinationName),
-            )
-        }
+        "ends" -> stringResource(R.string.migration_bar_ends, inDays(bar.daysLeft))
+        "outside" -> stringResource(R.string.migration_bar_outside, size(bar.byteCount))
+        "waiting" -> pluralStringResource(
+            R.plurals.migration_bar_waiting, bar.repoCount.toInt(),
+            bar.repoCount.toInt(), size(bar.byteCount), pageName(bar.holderName), pageName(bar.destinationName),
+        )
+        else -> null
     }
 }
+
+/** "in 3 days" */
+private fun inDays(days: Long): String =
+    RelativeDateTimeFormatter.getInstance().format(days.toDouble(), RelativeDateTimeFormatter.Direction.NEXT, RelativeDateTimeFormatter.RelativeUnit.DAYS)
 
 /**
  * A tab's name under its icon, on one line at every text size: it grows less

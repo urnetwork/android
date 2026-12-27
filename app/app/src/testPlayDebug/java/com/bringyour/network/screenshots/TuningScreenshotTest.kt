@@ -46,7 +46,7 @@ class TuningScreenshotTest : ScreenshotTest() {
     fun paused() = page(
         "tuning-paused",
         running.copy(
-            state = Sdk.SidecarTuningPaused, pauseId = Sdk.SidecarTuningPauseLimit, canForget = true, canGoOn = true, needsLimit = true, goOnLimitText = "14.5",
+            state = Sdk.SidecarTuningPaused, pauseId = Sdk.SidecarTuningPauseLimit, canForget = true, canGoOn = true, firstActId = Sdk.SidecarTuningActGoOn, needsLimit = true, goOnLimitText = "14.5",
             progress = running.progress?.copy(used = 8_000_000_000),
         ),
     )
@@ -161,16 +161,16 @@ class TuningScreenshotTest : ScreenshotTest() {
                 TuningRowUi("cc", "cannot", "Contoso Agent", state = Sdk.SidecarTuningCannot, whyNotId = Sdk.SidecarTuningWhyNotProgram),
             ),
         )
-        val ready = ModelTuningUi(content, "DeepSeek R2", pays = Sdk.SidecarTuningPaysKey, canOpenStart = true, pausesAway = true)
+        val ready = ModelTuningUi(content, "DeepSeek R2", pays = Sdk.SidecarTuningPaysKey, firstActId = Sdk.SidecarTuningActBegin, pausesAway = true)
         val running = ready.copy(
-            state = Sdk.SidecarTuningRunning, tuningId = "t1", canOpenStart = false,
+            state = Sdk.SidecarTuningRunning, tuningId = "t1", firstActId = Sdk.SidecarTuningActStop,
             progress = TuningProgressUi(
                 84, 156, 90 * 60, charged = true, used = 2_140_000_000, limit = 8_000_000_000,
                 likelyNanoUsd = 3_300_000_000, mostNanoUsd = 9_000_000_000,
             ),
         )
         val better = ready.copy(
-            state = Sdk.SidecarTuningBetter, tuningId = "t1", canForget = true,
+            state = Sdk.SidecarTuningBetter, tuningId = "t1", canForget = true, secondActId = Sdk.SidecarTuningActBegin, firstActId = Sdk.SidecarTuningActUse,
             result = TuningResultUi(
                 "t1", Sdk.SidecarTuningBetter, settings = settings, runs = 96, solved = 74, solvedBefore = 61, hasChange = true, costPercent = -25,
                 timePercent = 4, careful = TuningCarefulUi(24, 21, 21, rough = true), canUse = true, canSend = true,

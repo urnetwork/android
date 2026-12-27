@@ -76,7 +76,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         override fun choose(plan: String) = Unit
         override fun setCredits(credits: Long) = Unit
         override fun setMethod(method: String) = Unit
-        override fun openPage(url: String) = Unit
+        override fun raiseCap() = Unit
         override fun setName(name: String) = Unit
         override fun setShape(shape: String) = Unit
         override fun chooseSeller(provider: String) = Unit

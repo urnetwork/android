@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.bot.models
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
@@ -15,7 +14,6 @@ import com.bringyour.sdk.SidecarModelPickerViewListener
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.ViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** What T4, T47 and T48 let a person do: each is the controller's own action. */
@@ -62,12 +60,10 @@ internal data class PickerTarget(
 /** Holds the picker's controller for the [open]ed target, of the member signed in on the open Sidecar. */
 @HiltViewModel
 internal class PickerViewModel @Inject constructor(
-    @ApplicationContext context: Context,
     private val access: SidecarSdkAccess,
     private val sidecarHost: SidecarHost,
 ) : ViewModel(), PickerActions {
     val host = sidecarHost.state
-    private val history = ModelTaskHistory(context)
     private var target: PickerTarget? = null
 
     // the type that shows, for the next controller: a phone closes the Sidecar in the background
@@ -75,15 +71,15 @@ internal class PickerViewModel @Inject constructor(
     private var page: SidecarPage<*, SidecarModelPickerViewController, PickerUi>? = null
 
     /**
-     * The page of [target], the one before it closed. A personal picker opens
-     * on the last type that was chosen. One that is done is opened anew: it
+     * The page of [target], the one before it closed. A personal picker without
+     * a type opens on the last that was chosen, which the sdk keeps. One that is done is opened anew: it
      * would close again at once, with the model it was closed with.
      */
     fun open(target: PickerTarget): SidecarPage<*, SidecarModelPickerViewController, PickerUi> {
         page?.takeIf { this.target == target && it.snapshot?.isDone != true }?.let { return it }
         page?.close()
         this.target = target
-        task = target.task.ifEmpty { if (target.use == Sdk.SidecarModelUsePersonal) history.read() else "" }
+        task = target.task
         return sidecarPage(
             viewModelScope,
             sidecarHost,
@@ -102,7 +98,6 @@ internal class PickerViewModel @Inject constructor(
 
     override fun setTask(task: String) {
         this.task = task
-        if (target?.use == Sdk.SidecarModelUsePersonal) history.save(task)
         act { setTask(task) }
     }
 
