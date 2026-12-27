@@ -49,13 +49,18 @@ class FileFixtureTest {
         file.assertAsked("save")
     }
 
-    /** One that can only be read is handed over all the same, and nothing offers to bring it back. */
+    /** It has no way back: no line stands for it, but that no app opens it is said. */
     @Test
-    fun aFileThatCanOnlyBeReadHasNoWayBack() {
+    fun aFileThatCanOnlyBeReadIsHandedOverWithoutAWayBack() {
         file.open()
-        file.show(facts.copy(elsewherePath = File(file.application.filesDir, "sketch.blend").path))
+        val signed = facts.copy(readOnlyId = "signed")
+        file.show(signed)
+        file.button(R.string.file_doc_elsewhere).performClick()
+        file.assertAsked("elsewhere")
+        file.show(signed.copy(elsewherePath = File(file.application.filesDir, "sketch.blend").path))
         compose.onNodeWithText(file.words(R.string.file_doc_elsewhere_none)).assertExists()
         file.button(R.string.file_doc_bring_back).assertDoesNotExist()
+        file.button(R.string.file_doc_elsewhere).assertExists()
     }
 
     /** Another app gets this one copy, to read and to write, and nothing beside its folder. */
@@ -64,7 +69,7 @@ class FileFixtureTest {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         val folder = File(elsewhereFolder(activity), "1").apply { mkdirs() }
         val copy = File(folder, "plan.docx").apply { writeText("x") }
-        assertTrue(openElsewhere(activity, copy.path, "application/vnd.example"))
+        assertTrue(openElsewhere(activity, copy.path, "application/vnd.example", comesBack = true))
         val open = shadowOf(activity).nextStartedActivity
         assertEquals(Intent.ACTION_EDIT, open.action)
         assertEquals("application/vnd.example", open.type)
@@ -75,9 +80,15 @@ class FileFixtureTest {
         assertEquals(both, open.flags and (both or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION))
 
         val beside = File(activity.cacheDir, "secret.txt").apply { writeText("x") }
-        assertFalse(openElsewhere(activity, beside.path, "text/plain"))
-        assertFalse(openElsewhere(activity, File(folder, "../../secret.txt").path, "text/plain"))
+        assertFalse(openElsewhere(activity, beside.path, "text/plain", comesBack = true))
+        assertFalse(openElsewhere(activity, File(folder, "../../secret.txt").path, "text/plain", comesBack = true))
         assertNull(shadowOf(activity).nextStartedActivity)
+
+        // one that can't come back is shown, and nobody writes in it
+        assertTrue(openElsewhere(activity, copy.path, "application/vnd.example", comesBack = false))
+        val shown = shadowOf(activity).nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, shown.action)
+        assertEquals(Intent.FLAG_GRANT_READ_URI_PERMISSION, shown.flags and both)
     }
 
     @Test

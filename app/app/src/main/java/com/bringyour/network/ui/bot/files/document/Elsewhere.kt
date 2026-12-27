@@ -30,19 +30,24 @@ import java.io.File
 /** Where the sdk puts the one private copy that another app may open. The FileProvider names this folder alone for it (xml/file_paths). */
 internal fun elsewhereFolder(context: Context): String = File(context.cacheDir, "elsewhere").path
 
-/** Hands the copy at [path] to an app that can change it, or else to one that shows it. It alone may read and write it. False where there is none. */
-internal fun openElsewhere(context: Context, path: String, mediaType: String): Boolean {
+/**
+ * Hands the copy at [path] to an app that can change it, or else to one that
+ * shows it. It alone may read and write it. What can't come back is only
+ * shown: nobody works on a copy that is lost. False where there is no app.
+ */
+internal fun openElsewhere(context: Context, path: String, mediaType: String, comesBack: Boolean): Boolean {
     val file = File(path)
     val uri = runCatching {
         // nothing but that copy ever leaves by this way
         require(file.canonicalFile.startsWith(File(elsewhereFolder(context)).canonicalFile))
         FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
     }.getOrNull() ?: return false
-    for (act in listOf(Intent.ACTION_EDIT, Intent.ACTION_VIEW)) {
+    val rights = Intent.FLAG_GRANT_READ_URI_PERMISSION or if (comesBack) Intent.FLAG_GRANT_WRITE_URI_PERMISSION else 0
+    for (act in listOfNotNull(Intent.ACTION_EDIT.takeIf { comesBack }, Intent.ACTION_VIEW)) {
         val open = Intent(act).apply {
             setDataAndType(uri, mediaType.ifEmpty { "application/octet-stream" })
             clipData = ClipData.newRawUri(file.name, uri)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            addFlags(rights)
         }
         try {
             context.startActivity(open)
@@ -59,13 +64,14 @@ internal fun openElsewhere(context: Context, path: String, mediaType: String): B
 
 /** Hands over each copy once, brings back what was saved there as the person returns, and says where the copy is. */
 @Composable
-internal fun ElsewhereLine(document: DocumentUi, actions: DocumentActions, open: (path: String, mediaType: String) -> Boolean = elsewhere()) {
+internal fun ElsewhereLine(document: DocumentUi, actions: DocumentActions, open: (path: String, mediaType: String, comesBack: Boolean) -> Boolean = elsewhere()) {
     var handed by rememberSaveable { mutableStateOf("") }
     var isNone by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(document.elsewherePath) {
         if (document.elsewherePath.isEmpty() || document.elsewherePath == handed) return@LaunchedEffect
         handed = document.elsewherePath
-        isNone = !open(document.elsewherePath, document.mediaType)
+        // a file that can only be read has no way back, and the sdk says nothing of where it is
+        isNone = !open(document.elsewherePath, document.mediaType, document.elsewhereId.isNotEmpty())
     }
     val isOut by rememberUpdatedState(document.elsewhereId == Sdk.FileElsewhereOut)
     LifecycleResumeEffect(actions) {
@@ -81,13 +87,12 @@ internal fun ElsewhereLine(document: DocumentUi, actions: DocumentActions, open:
             modifier = Modifier.fillMaxWidth(),
         )
         Sdk.FileElsewhereBack -> KitNote(stringResource(R.string.file_doc_elsewhere_back))
-        // one that can only be read is handed over too, and no way back is shown for it
-        else -> if (isNone) KitNote(stringResource(R.string.file_doc_elsewhere_none), tone = KitTone.Danger)
+        else -> if (isNone && document.elsewherePath.isNotEmpty()) KitNote(stringResource(R.string.file_doc_elsewhere_none), tone = KitTone.Danger)
     }
 }
 
 @Composable
-private fun elsewhere(): (String, String) -> Boolean {
+private fun elsewhere(): (String, String, Boolean) -> Boolean {
     val context = LocalContext.current
-    return { path, mediaType -> openElsewhere(context, path, mediaType) }
+    return { path, mediaType, comesBack -> openElsewhere(context, path, mediaType, comesBack) }
 }
