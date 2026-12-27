@@ -60,6 +60,8 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.limits.LimitUi
+import com.bringyour.network.ui.limits.limitText
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
@@ -89,6 +91,16 @@ internal fun ShellBarLine(bar: ShellBar?, onOpen: (screenId: String) -> Unit) {
 internal fun ShellUpdateLine(required: Boolean, onUpdate: () -> Unit) {
     if (!required) return
     ShellLine(stringResource(R.string.sidecar_update_required), KitAction(stringResource(R.string.update), onClick = onUpdate))
+}
+
+/**
+ * This device isn't connected, since the network has as many connected as its
+ * plan allows: how many of how many, and what helps. It goes by itself once
+ * there is room.
+ */
+@Composable
+internal fun ShellLimitLine(limit: LimitUi?) {
+    if (limit != null) ShellLine(limitText(limit), null)
 }
 
 /**

@@ -19,7 +19,7 @@ import java.text.NumberFormat
  * (SidecarLimitText): which one with how much of it is used, then what helps.
  */
 @Immutable
-internal data class LimitUi(
+data class LimitUi(
     // keys of the texts below
     val factKey: String,
     val helpKey: String = "",

@@ -133,7 +133,7 @@ internal data class ComposeLine(
 
 /** A size's number, ten times over, and its unit. */
 @Immutable
-internal data class MailSize(val tenths: Long, val fractionDigitCount: Int, val unit: String)
+data class MailSize(val tenths: Long, val fractionDigitCount: Int, val unit: String)
 
 @Immutable
 internal data class ComposeSent(

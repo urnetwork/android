@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.shell
 
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.limits.LimitUi
 
 /** The sdk's shell snapshot as plain values (SidecarShellSnapshot, whose ids are these strings). */
 data class ShellUi(
@@ -18,6 +19,8 @@ data class ShellUi(
     val warningId: String = "",
     // the network uses something that this version doesn't know (decision 1264)
     val updateRequired: Boolean = false,
+    // the network has as many devices connected as its plan allows, so this one isn't
+    val deviceLimit: LimitUi? = null,
 ) {
     companion object {
         /** The tabs the app always had, until the sdk's shell says which show. */
