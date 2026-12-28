@@ -35,6 +35,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalDensity
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ChartKey
 import com.bringyour.network.ui.components.buttonTextStyle
@@ -196,7 +198,8 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
     val averageLineColor = TextMuted
     // the band over an excused stretch: the hairline, subtle in both themes
     val excusedBandColor = MainBorderBase
-    val rightPadding = 50f
+    // the count's labels are at the right of the plot, at the least text size, which grows with the person's
+    val labelTextSize = with(LocalDensity.current) { 11.sp.toPx() }
 
     // each reading is a new value, so a new poll redraws
     val weightsData = remember(reading) { reading.weights.map { it.toFloat() } }
@@ -207,10 +210,10 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
     val maxClientsValue = remember(clientsData) { clientsData.maxOrNull() ?: 1f }
 
     val textPaintColor = TextMuted
-    val textPaint = remember(textPaintColor) {
+    val textPaint = remember(textPaintColor, labelTextSize) {
         android.graphics.Paint().apply {
             color = textPaintColor.toArgb()
-            textSize = 28f
+            textSize = labelTextSize
             textAlign = android.graphics.Paint.Align.LEFT
         }
     }
@@ -233,7 +236,9 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
             Canvas(
                 modifier = Modifier.fillMaxSize()
             ) {
-                val chartWidth = size.width - rightPadding
+                // room for a label one digit longer than the most clients, which rounding up may reach
+                val widest = textPaint.measureText(maxClientsValue.toInt().toString() + "0")
+                val chartWidth = size.width - max(50f, widest + 10f)
 
                 // Use a single scale for both lines based on client count
                 val maxClient = maxClientsValue.toInt()
