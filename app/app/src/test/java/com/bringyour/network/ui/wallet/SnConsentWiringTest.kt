@@ -91,7 +91,7 @@ class SnConsentWiringTest {
         val screen = wallet("EarningsScreen.kt")
         val content = screen.substring(screen.indexOf("fun EarningsScreenContent("))
         // the protocol layer's block, the one holding UnclaimedTile
-        val gateAt = content.indexOf("if (wallet != null) {\n                    Spacer(modifier = Modifier.height(16.dp))\n                    UnclaimedTile(")
+        val gateAt = content.indexOf("if (wallet != null) {\n                    Spacer(modifier = Modifier.height(KitSpace.l))\n                    UnclaimedTile(")
         assertTrue(0 <= gateAt)
         val gated = blockAfter(content.substring(gateAt), "if (wallet != null) {")
         assertFalse(gated.contains("payoutCard()"))
@@ -102,7 +102,7 @@ class SnConsentWiringTest {
         val lead = content.indexOf("if (keyCard.showsKeyPath && consentTile != null) {\n                    payoutCard()")
         val points = content.indexOf("PointsHeadline(")
         val ledger = content.indexOf("SnLedgerTileBlock(")
-        val rest = content.indexOf("if (!keyCard.showsKeyPath && consentTile != null) {\n                    Spacer(modifier = Modifier.height(16.dp))\n                    payoutCard()")
+        val rest = content.indexOf("if (!keyCard.showsKeyPath && consentTile != null) {\n                    Spacer(modifier = Modifier.height(KitSpace.l))\n                    payoutCard()")
         assertTrue(0 <= lead && lead < points && points < gateAt && gateAt < ledger && ledger < rest && rest < content.indexOf("when (top200) {"))
         // hidden only without the protocol (signed out)
         assertTrue(screen.contains("consentTile = if (earningsViewModel.protocolAvailable) snConsentTile(consentState, consentStage) else null,"))
