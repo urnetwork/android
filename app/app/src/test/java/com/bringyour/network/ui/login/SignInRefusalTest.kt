@@ -42,8 +42,8 @@ class SignInRefusalTest {
             return source.substring(from, to)
         }
 
-        // play, github, solana_dapp and ethos_dapp
-        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // play, github and solana_dapp
+        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp")
 
         private const val NO_EMAIL =
             "Your X account has no confirmed email address. Add one in X's settings and try again, or sign in another way."
@@ -116,7 +116,7 @@ class SignInRefusalTest {
         assertTrue(google.contains(signIn))
         assertFalse(google.contains("signInErrorMessage("))
         // Google natively (Play services flavors)
-        for (flavor in listOf("google", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("google", "solana_dapp")) {
             val viewModel = source(flavor, "ui/login/LoginViewModel.kt")
             val native = between(viewModel, "val googleLogin: (", "fun walletLogin")
             assertTrue(

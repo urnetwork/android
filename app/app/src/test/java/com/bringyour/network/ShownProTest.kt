@@ -95,7 +95,7 @@ class ShownProTest {
     /** Every flavor's activity renders the decision's Pro, not the claim. */
     @Test
     fun everyFlavorShowsTheDecisionsProNotTheStoredClaim() {
-        for (flavor in listOf("google", "ethos_dapp", "solana_dapp", "ungoogle")) {
+        for (flavor in listOf("google", "solana_dapp", "ungoogle")) {
             val activity = source("$flavor/java/com/bringyour/network/MainActivity.kt")
             assertTrue(flavor, activity.contains("val isPro by jwtManager.isPro.collectAsState()"))
             assertFalse(flavor, activity.contains("jwt?.pro"))

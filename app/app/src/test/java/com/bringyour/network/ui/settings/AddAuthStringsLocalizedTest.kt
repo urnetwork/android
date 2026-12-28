@@ -22,11 +22,9 @@ class AddAuthStringsLocalizedTest {
         "src/main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt",
         "src/main/java/com/bringyour/network/ui/login/SsoSignInButton.kt",
         "src/google/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
-        "src/ethos_dapp/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/solana_dapp/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/ungoogle/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/google/java/com/bringyour/network/ui/login/LoginInitial.kt",
-        "src/ethos_dapp/java/com/bringyour/network/ui/login/LoginInitial.kt",
         "src/ungoogle/java/com/bringyour/network/ui/login/LoginInitial.kt",
         "src/solana_dapp/java/com/bringyour/network/ui/login/LoginInitial.kt",
     )
@@ -56,7 +54,6 @@ class AddAuthStringsLocalizedTest {
         "could_not_get_google_id_token",
         "error_signing_in_with_google",
         "error_logging_in_please_try_again",
-        "no_ethos_wallet_found",
         // the single sign-on stack's Apple, Microsoft and X buttons and lines
         "sign_in_with_apple",
         "sign_in_with_microsoft",

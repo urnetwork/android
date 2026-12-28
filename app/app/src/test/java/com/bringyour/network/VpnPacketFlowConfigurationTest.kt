@@ -202,14 +202,6 @@ class VpnPacketFlowConfigurationTest {
     }
 
     @Test
-    fun offlineAlwaysRoutesToEscapeEvenWhenConnected() {
-        assertEquals(
-            VpnPacketFlowMode.ESCAPE,
-            vpnPacketFlowMode(offline = true, connected = true, killSwitch = false, connectRequested = false, includedAppIds = setOf("com.example.browser")),
-        )
-    }
-
-    @Test
     fun killSwitchKeepsCapturingEvenWhenNotConnected() {
         // Security regression guard: the kill switch ("Allow local traffic when
         // disconnected" off) is implemented by capturing everything with no
@@ -277,9 +269,10 @@ class VpnPacketFlowConfigurationTest {
 
     // ---------------------------------------------------------------------
     // Corrected-semantics guards (appended). Each of these fails under at
-    // least one of the two superseded rule sets:
+    // least one of the superseded rule sets:
     //   7.22:        escape <=> offline
     //   first pass:  escape <=> offline || !connected   (defeated the kill switch)
+    //   second pass: escape <=> offline || (!connected && !killSwitch && !connectRequested)
     // ---------------------------------------------------------------------
 
     private val someIncludes = setOf("com.example.browser")
@@ -308,53 +301,25 @@ class VpnPacketFlowConfigurationTest {
         "offline=$offline connected=$connected killSwitch=$killSwitch " +
             "connectRequested=$connectRequested includes=${includedAppIds.size}"
 
-    // --- offline dominates every other input -----------------------------
+    // --- offline changes only a tunnel nobody asked to capture ------------
 
     @Test
-    fun offlineWithKillSwitchStillEscapes() {
-        // Offline means there is no underlying network at all, so there is
-        // nothing to leak to: keep the interface but route nothing into it.
-        assertEquals(
-            "offline must escape even with the kill switch on",
-            VpnPacketFlowMode.ESCAPE,
-            mode(offline = true, connected = false, killSwitch = true),
-        )
-    }
-
-    @Test
-    fun offlineWithConnectRequestedStillEscapes() {
-        assertEquals(
-            "offline must escape even when the user requested connect",
-            VpnPacketFlowMode.ESCAPE,
-            mode(offline = true, connected = false, connectRequested = true),
-        )
-    }
-
-    @Test
-    fun offlineWithEveryCaptureReasonSetStillEscapes() {
-        assertEquals(
-            "offline outranks connected + killSwitch + connectRequested + includes",
-            VpnPacketFlowMode.ESCAPE,
-            mode(
-                offline = true,
-                connected = true,
-                killSwitch = true,
-                connectRequested = true,
-                includedAppIds = someIncludes,
-            ),
-        )
-    }
-
-    @Test
-    fun offlineEscapesForEveryCombinationOfTheOtherInputs() {
+    fun offlineKeepsCapturingForTheKillSwitchAndForAConnect() {
+        // With no usable network the session is kept and traffic is held: the
+        // capture reasons are decided before `offline`, so capture does not
+        // depend on when the network callbacks arrive.
         for (connected in listOf(false, true)) {
             for (killSwitch in listOf(false, true)) {
                 for (connectRequested in listOf(false, true)) {
+                    if (!killSwitch && !connectRequested) continue
                     for (includes in listOf(emptySet(), someIncludes)) {
                         assertEquals(
-                            "offline must always escape: " +
-                                describe(true, connected, killSwitch, connectRequested, includes),
-                            VpnPacketFlowMode.ESCAPE,
+                            describe(true, connected, killSwitch, connectRequested, includes),
+                            if (includes.isEmpty()) {
+                                VpnPacketFlowMode.DENYLIST
+                            } else {
+                                VpnPacketFlowMode.PER_APP_ALLOWLIST
+                            },
                             mode(
                                 offline = true,
                                 connected = connected,
@@ -369,6 +334,44 @@ class VpnPacketFlowConfigurationTest {
         }
     }
 
+    @Test
+    fun offlineWithNoReasonToCaptureEscapes() {
+        for (connected in listOf(false, true)) {
+            for (includes in listOf(emptySet(), someIncludes)) {
+                assertEquals(
+                    describe(true, connected, false, false, includes),
+                    VpnPacketFlowMode.ESCAPE,
+                    mode(offline = true, connected = connected, includedAppIds = includes),
+                )
+            }
+        }
+    }
+
+    @Test
+    fun aNetworkChangeAloneKeepsTheCapturingInterface() {
+        for (killSwitch in listOf(false, true)) {
+            for (connectRequested in listOf(false, true)) {
+                if (!killSwitch && !connectRequested) continue
+                val online = configuration(killSwitch = killSwitch, connectRequested = connectRequested)
+                val offline = online.copy(offline = true)
+                assertFalse(vpnPacketFlowNeedsRebuild(true, online, offline))
+                assertFalse(vpnPacketFlowNeedsRebuild(true, offline, online))
+                // any other change still establishes, with a network or without
+                assertTrue(vpnPacketFlowNeedsRebuild(true, online, offline.copy(clientIpv4 = "10.0.0.2")))
+                assertTrue(vpnPacketFlowNeedsRebuild(false, online, offline))
+            }
+        }
+    }
+
+    @Test
+    fun aNetworkChangeThatChangesTheModeRebuilds() {
+        // a live exit with nothing else asking for capture
+        val online = configuration(connected = true)
+        val offline = online.copy(offline = true)
+        assertTrue(vpnPacketFlowNeedsRebuild(true, online, offline))
+        assertTrue(vpnPacketFlowNeedsRebuild(true, offline, online))
+    }
+
     // --- kill switch must never be defeated by an escape -----------------
 
     @Test
@@ -377,32 +380,34 @@ class VpnPacketFlowConfigurationTest {
         // `!connected -> ESCAPE` silently released user traffic to the ISP in
         // the clear while the kill switch was on. Escaping is never correct
         // while the user asked for capture-without-exit.
-        for (connected in listOf(false, true)) {
-            for (connectRequested in listOf(false, true)) {
-                for (includes in listOf(emptySet(), someIncludes)) {
-                    val actual = mode(
-                        offline = false,
-                        connected = connected,
-                        killSwitch = true,
-                        connectRequested = connectRequested,
-                        includedAppIds = includes,
-                    )
-                    assertNotEquals(
-                        "kill switch must never escape (that leaks to the ISP): " +
-                            describe(false, connected, true, connectRequested, includes),
-                        VpnPacketFlowMode.ESCAPE,
-                        actual,
-                    )
-                    assertEquals(
-                        "kill switch must honour per-app includes: " +
-                            describe(false, connected, true, connectRequested, includes),
-                        if (includes.isEmpty()) {
-                            VpnPacketFlowMode.DENYLIST
-                        } else {
-                            VpnPacketFlowMode.PER_APP_ALLOWLIST
-                        },
-                        actual,
-                    )
+        for (offline in listOf(false, true)) {
+            for (connected in listOf(false, true)) {
+                for (connectRequested in listOf(false, true)) {
+                    for (includes in listOf(emptySet(), someIncludes)) {
+                        val actual = mode(
+                            offline = offline,
+                            connected = connected,
+                            killSwitch = true,
+                            connectRequested = connectRequested,
+                            includedAppIds = includes,
+                        )
+                        assertNotEquals(
+                            "kill switch must never escape (that leaks to the ISP): " +
+                                describe(offline, connected, true, connectRequested, includes),
+                            VpnPacketFlowMode.ESCAPE,
+                            actual,
+                        )
+                        assertEquals(
+                            "kill switch must honour per-app includes: " +
+                                describe(offline, connected, true, connectRequested, includes),
+                            if (includes.isEmpty()) {
+                                VpnPacketFlowMode.DENYLIST
+                            } else {
+                                VpnPacketFlowMode.PER_APP_ALLOWLIST
+                            },
+                            actual,
+                        )
+                    }
                 }
             }
         }
@@ -433,32 +438,34 @@ class VpnPacketFlowConfigurationTest {
         // `connected` is a liveness signal (providerStateAdded > 0) that can
         // momentarily empty during attach or provider rotation. Intent does
         // not flap, so a dip must not drop the user's traffic onto the ISP.
-        for (connected in listOf(false, true)) {
-            for (killSwitch in listOf(false, true)) {
-                for (includes in listOf(emptySet(), someIncludes)) {
-                    val actual = mode(
-                        offline = false,
-                        connected = connected,
-                        killSwitch = killSwitch,
-                        connectRequested = true,
-                        includedAppIds = includes,
-                    )
-                    assertNotEquals(
-                        "connect intent must never escape: " +
-                            describe(false, connected, killSwitch, true, includes),
-                        VpnPacketFlowMode.ESCAPE,
-                        actual,
-                    )
-                    assertEquals(
-                        "connect intent must honour per-app includes: " +
-                            describe(false, connected, killSwitch, true, includes),
-                        if (includes.isEmpty()) {
-                            VpnPacketFlowMode.DENYLIST
-                        } else {
-                            VpnPacketFlowMode.PER_APP_ALLOWLIST
-                        },
-                        actual,
-                    )
+        for (offline in listOf(false, true)) {
+            for (connected in listOf(false, true)) {
+                for (killSwitch in listOf(false, true)) {
+                    for (includes in listOf(emptySet(), someIncludes)) {
+                        val actual = mode(
+                            offline = offline,
+                            connected = connected,
+                            killSwitch = killSwitch,
+                            connectRequested = true,
+                            includedAppIds = includes,
+                        )
+                        assertNotEquals(
+                            "connect intent must never escape: " +
+                                describe(offline, connected, killSwitch, true, includes),
+                            VpnPacketFlowMode.ESCAPE,
+                            actual,
+                        )
+                        assertEquals(
+                            "connect intent must honour per-app includes: " +
+                                describe(offline, connected, killSwitch, true, includes),
+                            if (includes.isEmpty()) {
+                                VpnPacketFlowMode.DENYLIST
+                            } else {
+                                VpnPacketFlowMode.PER_APP_ALLOWLIST
+                            },
+                            actual,
+                        )
+                    }
                 }
             }
         }
@@ -601,23 +608,23 @@ class VpnPacketFlowConfigurationTest {
             ModeCase(offline = false, connected = true, killSwitch = true, connectRequested = false, hasIncludes = true, expected = allowlist),
             ModeCase(offline = false, connected = true, killSwitch = true, connectRequested = true, hasIncludes = false, expected = denylist),
             ModeCase(offline = false, connected = true, killSwitch = true, connectRequested = true, hasIncludes = true, expected = allowlist),
-            // offline (offline = true): always escape
+            // offline (offline = true): escape only with nothing asking for capture
             ModeCase(offline = true, connected = false, killSwitch = false, connectRequested = false, hasIncludes = false, expected = escape),
             ModeCase(offline = true, connected = false, killSwitch = false, connectRequested = false, hasIncludes = true, expected = escape),
-            ModeCase(offline = true, connected = false, killSwitch = false, connectRequested = true, hasIncludes = false, expected = escape),
-            ModeCase(offline = true, connected = false, killSwitch = false, connectRequested = true, hasIncludes = true, expected = escape),
-            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = false, hasIncludes = false, expected = escape),
-            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = false, hasIncludes = true, expected = escape),
-            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = true, hasIncludes = false, expected = escape),
-            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = true, hasIncludes = true, expected = escape),
+            ModeCase(offline = true, connected = false, killSwitch = false, connectRequested = true, hasIncludes = false, expected = denylist),
+            ModeCase(offline = true, connected = false, killSwitch = false, connectRequested = true, hasIncludes = true, expected = allowlist),
+            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = false, hasIncludes = false, expected = denylist),
+            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = false, hasIncludes = true, expected = allowlist),
+            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = true, hasIncludes = false, expected = denylist),
+            ModeCase(offline = true, connected = false, killSwitch = true, connectRequested = true, hasIncludes = true, expected = allowlist),
             ModeCase(offline = true, connected = true, killSwitch = false, connectRequested = false, hasIncludes = false, expected = escape),
             ModeCase(offline = true, connected = true, killSwitch = false, connectRequested = false, hasIncludes = true, expected = escape),
-            ModeCase(offline = true, connected = true, killSwitch = false, connectRequested = true, hasIncludes = false, expected = escape),
-            ModeCase(offline = true, connected = true, killSwitch = false, connectRequested = true, hasIncludes = true, expected = escape),
-            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = false, hasIncludes = false, expected = escape),
-            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = false, hasIncludes = true, expected = escape),
-            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = true, hasIncludes = false, expected = escape),
-            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = true, hasIncludes = true, expected = escape),
+            ModeCase(offline = true, connected = true, killSwitch = false, connectRequested = true, hasIncludes = false, expected = denylist),
+            ModeCase(offline = true, connected = true, killSwitch = false, connectRequested = true, hasIncludes = true, expected = allowlist),
+            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = false, hasIncludes = false, expected = denylist),
+            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = false, hasIncludes = true, expected = allowlist),
+            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = true, hasIncludes = false, expected = denylist),
+            ModeCase(offline = true, connected = true, killSwitch = true, connectRequested = true, hasIncludes = true, expected = allowlist),
         )
 
         assertEquals("the table must cover all 2^5 input combinations", 32, cases.size)

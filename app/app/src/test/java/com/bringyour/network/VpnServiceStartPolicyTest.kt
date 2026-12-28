@@ -172,9 +172,18 @@ class VpnServiceStartPolicyTest {
     }
 
     @Test
-    fun alwaysOnGuardsBeforeConnectIsRequestedAndWhileOffline() {
+    fun alwaysOnKeepsTheCaptureTunnelWhileOffline() {
+        // with no network the capture tunnel stays too, so the guard does not
+        // replace it as the network goes and again as it comes back
+        assertFalse(alwaysOnGuards(tunnel(offline = true, connected = true, connectRequested = true)))
+        assertFalse(alwaysOnGuards(tunnel(offline = true, connected = false, connectRequested = true)))
+        assertFalse(alwaysOnGuards(tunnel(offline = true, connected = false, killSwitch = true)))
+    }
+
+    @Test
+    fun alwaysOnGuardsBeforeConnectIsRequested() {
         assertTrue(alwaysOnGuards(tunnel(connected = false)))
-        assertTrue(alwaysOnGuards(tunnel(offline = true, connected = true, connectRequested = true)))
+        assertTrue(alwaysOnGuards(tunnel(offline = true, connected = false)))
     }
 
     @Test

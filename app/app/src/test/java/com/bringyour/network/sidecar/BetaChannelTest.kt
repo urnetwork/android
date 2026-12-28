@@ -50,8 +50,8 @@ class BetaChannelTest {
         assertTrue(gradle.contains("if (!(urnetworkBetaTestChannel in ['true', 'false'])) {"))
         val fields = Regex("""buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", (\S+)""")
             .findAll(gradle).map { it.groupValues[1] }.toList()
-        // one per flavor: github, play, solana_dapp, ethos_dapp
-        assertEquals(4, fields.size)
+        // one per flavor: github, play, solana_dapp
+        assertEquals(3, fields.size)
         assertEquals(listOf("urnetworkBetaTestChannel"), fields.filter { it != "'false'" })
         val flavors = gradle.substringAfter("productFlavors {")
         val play = between(flavors, "play {", "solana_dapp {")

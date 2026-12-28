@@ -66,7 +66,7 @@ class TouchTargetTest : ScreenshotTest() {
         }
     }
 
-    /** The drawer's switches: Fixed IP, strong anonymization and post-quantum encryption, stacked. */
+    /** The drawer's switches: Fixed IP and strong anonymization, stacked. */
     @Test
     fun switchesStackedInTheDrawer() {
         show {
@@ -77,8 +77,6 @@ class TouchTargetTest : ScreenshotTest() {
                 setSelectedWindowType = {},
                 allowDirect = false,
                 toggleAllowDirect = {},
-                postQuantumEncryption = true,
-                togglePostQuantumEncryption = {},
             )
         }
         compose.checkTouchTargets()

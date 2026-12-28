@@ -42,8 +42,8 @@ class SignInScreenWiringTest {
             return source.substring(from, to)
         }
 
-        // the main screen of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the main screen of every flavor (play, github, solana_dapp)
+        private val MAIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp")
             .map { "src/$it/java/com/bringyour/network/MainActivity.kt" }
 
         private const val HAND_OVER = "        if (app.leaveMainScreenIfSignedOut(this)) {\n            return\n        }\n"

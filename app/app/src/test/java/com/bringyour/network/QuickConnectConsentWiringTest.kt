@@ -29,7 +29,7 @@ class QuickConnectConsentWiringTest {
         // the source sets of the shipped app (main, its flavors and their shared sets)
         private val SHIPPED_SOURCE_SETS = listOf(
             "main", "github", "ungoogle", "webPay", "cryptoPay", "play", "google",
-            "solana_dapp", "ethos_dapp", "stripeSheet",
+            "solana_dapp", "stripeSheet",
         )
 
         // gradle runs unit tests with the module directory as the working
@@ -162,7 +162,7 @@ class QuickConnectConsentWiringTest {
                 }
         }
         assertEquals("prepares off the VPN start queue", listOf<String>(), offQueue)
-        // MainApplication, four MainActivity flavors and QuickConnect
-        assertEquals(6, found)
+        // MainApplication, three MainActivity flavors and QuickConnect
+        assertEquals(5, found)
     }
 }

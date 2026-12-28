@@ -64,7 +64,7 @@ class Top200SignWiringTest {
 
     @Test
     fun `every login activity forwards the app link only when signed in, before the referral catch-all`() {
-        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val login = source("$flavor/java/com/bringyour/network/LoginActivity.kt")
             val branch = between(login, "} else if (Top200Bindings.isSignLink(u.scheme, u.host, u.path)) {", "} else if ((u.scheme == \"https\"")
             assertTrue(flavor, branch.contains("if (app.device != null) {"))

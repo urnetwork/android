@@ -83,7 +83,7 @@ class ShellWiringTest {
     // signed out it waits, and it lands once the shell knows which tabs show
     @Test
     fun aLinkToASectionWaitsForTheSignInAndTheTabs() {
-        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val login = moduleFile("src/$flavor/java/com/bringyour/network/LoginActivity.kt").readText()
             val branch = between(login, "} else if (SectionLinks.deliver(u.toString())) {", "} else if (")
             assertTrue(flavor, branch.contains("if (app.device != null) {\n                        navigateToMain()\n                        return\n"))

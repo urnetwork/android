@@ -247,18 +247,16 @@ internal constructor(
         setAllowDirect(!allow)
     }
 
-    // the SDK's default (on) until the device or the saved profile answers
-    var postQuantumEncryption by mutableStateOf(Sdk.DefaultPostQuantumEncryption)
-        private set
-
-    val setPostQuantumEncryption: (Boolean) -> Unit = {
-        this.postQuantumEncryption = it
-        updatePerformanceProfile()
-    }
-
-    val togglePostQuantumEncryption: () -> Unit = {
-        val enabled = this.postQuantumEncryption
-        setPostQuantumEncryption(!enabled)
+    /**
+     * The no-post-quantum-exits notice's Turn off post-quantum: the Advanced
+     * editor's switch (LocalState.SetPostQuantumEncryption), whose change the
+     * advanced provider settings' listener hears and builds the profile with.
+     */
+    val turnOffPostQuantum: () -> Unit = {
+        deviceManager.asyncLocalState?.localState?.let { localState ->
+            runCatching { localState.setPostQuantumEncryption(false) }
+                .onFailure { Log.i(TAG, "turn off post-quantum failed: ${it.message}") }
+        }
     }
 
     val setFixedIpSize: (Boolean) -> Unit = {
@@ -446,22 +444,16 @@ internal constructor(
 
     /**
      * Sets and saves the profile of the drawer's options with the advanced
-     * provider settings, which the sdk builds (LocalState.BuildPerformanceProfile):
-     * always a profile, even for Auto, so the orthogonal settings (allow
-     * direct, post quantum encryption) persist and apply in every mode; Web and
+     * provider settings, post quantum encryption among them, which the sdk
+     * builds (DeviceManager.saveConnectOptions): always a profile, even for
+     * Auto, so the orthogonal settings (allow direct, post quantum encryption)
+     * persist and apply in every mode; Web and
      * Streaming keep the fewest to the most providers, and every mode Fixed IP
      * applies in (Sdk.canUseFixedIp, Auto too) keeps one exit with it. Built
      * again when the advanced provider settings change.
      */
     val updatePerformanceProfile: () -> Unit = {
-        deviceManager.asyncLocalState?.localState?.let { localState ->
-            deviceManager.performanceProfile = localState.buildPerformanceProfile(
-                selectedWindowType.sdkWindowType,
-                fixedIpSize,
-                allowDirect,
-                postQuantumEncryption,
-            )
-        }
+        deviceManager.saveConnectOptions(selectedWindowType.sdkWindowType, fixedIpSize, allowDirect)
     }
 
     // the profile again when the advanced provider settings change
@@ -889,8 +881,6 @@ internal constructor(
         selectedWindowType =
             WindowType.fromRawValueOrDefault(performanceProfile?.windowType.orEmpty())
         allowDirect = performanceProfile?.allowDirect ?: false
-        postQuantumEncryption =
-            performanceProfile?.postQuantumEncryption ?: Sdk.DefaultPostQuantumEncryption
         fixedIpSize = isFixedIpProfile(performanceProfile)
         followAdvancedProviderSettings()
     }

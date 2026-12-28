@@ -176,6 +176,7 @@ fun ConnectScreen(
     dnsSettingsViewModel: com.bringyour.network.ui.stats.DnsSettingsViewModel = hiltViewModel(),
     blockerViewModel: com.bringyour.network.ui.stats.BlockerViewModel = hiltViewModel(),
     networkPeersViewModel: com.bringyour.network.ui.stats.NetworkPeersViewModel = hiltViewModel(),
+    optimizeViewModel: OptimizeViewModel = hiltViewModel(),
 ) {
 
     val connectStatus by connectViewModel.connectStatus.collectAsState()
@@ -393,22 +394,38 @@ fun ConnectScreen(
         ?: ConnectDotTone.IDLE
 
     val connectStatusIndicator: @Composable () -> Unit = {
-        ConnectStatusIndicator(
-            status = displayConnectStatus,
-            displayState = displayState,
-            windowCurrentSize = connectViewModel.windowCurrentSize,
-            networkName = networkUser?.networkName,
-            guestMode = accountViewModel.loginMode == LoginMode.Guest,
-            displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
-            contractStatus = contractStatus,
-            currentPlan = currentPlan,
-            processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
-            dotTone = dotTone,
-            onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
-            dataLimitReached = dataLimitReached,
-            postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
-            tunnelKeepsStopping = tunnelKeepsStopping,
-        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            ConnectStatusIndicator(
+                status = displayConnectStatus,
+                displayState = displayState,
+                windowCurrentSize = connectViewModel.windowCurrentSize,
+                networkName = networkUser?.networkName,
+                guestMode = accountViewModel.loginMode == LoginMode.Guest,
+                displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
+                contractStatus = contractStatus,
+                currentPlan = currentPlan,
+                processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+                dotTone = dotTone,
+                onShowProviderLocations = { navController.navigate(Route.ProviderLocations) },
+                dataLimitReached = dataLimitReached,
+                postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
+                tunnelKeepsStopping = tunnelKeepsStopping,
+            )
+            // its place is always kept, so the graphic never moves
+            OptimizeLineHost(
+                viewModel = optimizeViewModel,
+                covered = !connectStatusTellsOfProviders(
+                    displayState = displayState,
+                    contractStatus = contractStatus,
+                    currentPlan = currentPlan,
+                    displayReconnectTunnel = connectViewModel.displayReconnectTunnel,
+                    processing = statusNotice == Sdk.ConnectStatusNoticeProcessing,
+                    dataLimitReached = dataLimitReached,
+                    postQuantumUnavailable = connectViewModel.postQuantumUnavailableLocationName != null &&
+                            postQuantumUnavailableShows(displayConnectStatus),
+                ),
+            )
+        }
     }
 
     // the location picker: its own screen in the phone layout, a dialog over
@@ -467,7 +484,7 @@ fun ConnectScreen(
                 locationName = connectViewModel.postQuantumUnavailableLocationName,
                 connectStatus = displayConnectStatus,
                 pickAnotherLocation = { presentSelectProvider(true) },
-                turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                turnOffPostQuantum = connectViewModel.turnOffPostQuantum,
             )
             // connected, the window status says the device clock is wrong: how
             // far, and to set the date and time automatically (sdk
@@ -552,8 +569,6 @@ fun ConnectScreen(
                 setSelectedWindowType = connectViewModel.setSelectedWindowType,
                 allowDirect = connectViewModel.allowDirect,
                 toggleAllowDirect = connectViewModel.toggleAllowDirect,
-                postQuantumEncryption = connectViewModel.postQuantumEncryption,
-                togglePostQuantumEncryption = connectViewModel.togglePostQuantumEncryption,
                 throughputViewModel = throughputViewModel,
                 blockActionsViewModel = blockActionsViewModel,
                 dnsSettingsViewModel = dnsSettingsViewModel,
@@ -563,7 +578,7 @@ fun ConnectScreen(
                     navController.navigate(Route.Referrals)
                 },
                 postQuantumUnavailableLocationName = connectViewModel.postQuantumUnavailableLocationName,
-                turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
+                turnOffPostQuantum = connectViewModel.turnOffPostQuantum,
                 refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
                 openManageSubscription = openManageSubscription,
                 // a payment that did not go through, and another plan beside a crypto
@@ -764,8 +779,6 @@ fun ConnectScreen(
                                     setSelectedWindowType = connectViewModel.setSelectedWindowType,
                                     allowDirect = connectViewModel.allowDirect,
                                     toggleAllowDirect = connectViewModel.toggleAllowDirect,
-                                    postQuantumEncryption = connectViewModel.postQuantumEncryption,
-                                    togglePostQuantumEncryption = connectViewModel.togglePostQuantumEncryption,
                                     advanced = {
                                         AdvancedSettingsRow(
                                             navController = navController,

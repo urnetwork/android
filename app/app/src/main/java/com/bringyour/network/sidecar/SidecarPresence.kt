@@ -318,7 +318,7 @@ internal fun androidApkKeyHashOrigin(certificate: ByteArray): String =
  *   ([appOrigin]), so a debug build, or one signed by any other certificate,
  *   never prompts for an assertion the core refuses;
  * - the flavor has a platform authenticator: the play flavor's Google Play
- *   services FIDO2 API; github, solana_dapp and ethos_dapp have none.
+ *   services FIDO2 API; github and solana_dapp have none.
  *
  * None here still leaves the phone's own key ([phonePresenceKeyHost]), which
  * every flavor can make (owner decision 1154, for Play's as well since 1455).

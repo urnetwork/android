@@ -54,7 +54,7 @@ import java.util.Date
 
 /*
  * The crypto payment hooks of the flavors that sell outside a store
- * (mmm/ZCASH-CONTRACT.md §6.3: github/F-Droid, solana_dapp, ethos_dapp),
+ * (mmm/ZCASH-CONTRACT.md §6.3: github/F-Droid, solana_dapp),
  * and the payment failed notice's links to billing outside a store
  * (PaymentPastDueNotice). Shared code calls them by name; the play flavor's
  * src/google/java defines the same functions empty, so Play compiles none of

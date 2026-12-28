@@ -296,7 +296,7 @@ func TestTop200WalletSignsOnlyTheClaimsMessage(t *testing.T) {
 		}
 	}
 	// every flavor hands the wallet page's return to the Top 200 screen before a login takes it
-	for _, flavor := range []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"} {
+	for _, flavor := range []string{"google", "ungoogle", "solana_dapp"} {
 		login := top200ClaimRead(t, filepath.Join("app/app/src", flavor, "java/com/bringyour/network/LoginActivity.kt"))
 		returns := top200ClaimBetween(t, login, "val action = bittensorReturnAction(", "bittensorSignMessageLogin(bridgeUri")
 		judged := strings.Index(returns, "val top200Return = top200WalletReturn(action)\n")
