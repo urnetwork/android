@@ -102,7 +102,7 @@ internal fun RunPrivacy(
     // what is still there of the run before it doesn't show
     val displayed = reading?.takeIf { run.isNotEmpty() && it.privacy?.run == run }
     val ui = displayed?.page
-    val preview = remember(displayed) { displayed?.privacy?.preview?.toUi() }
+    val preview = displayed?.preview
     val decide: (PrivacyEntry, Boolean, Boolean) -> Unit = { entry, keep, all ->
         if (displayed != null) model.decide(displayed, entry.index, keep, all)
     }
@@ -198,7 +198,7 @@ internal data class PrivacyPreview(
     val neverLeft: Boolean = false,
 )
 
-private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
+internal fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
     val names = fileRepositories
     val sent = caveats
     return PrivacyPreview(

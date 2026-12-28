@@ -9,15 +9,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The sdk's shell as a test sets it, with what the gate asked of it. */
-internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarShell {
+internal class FakeSidecarShell(private val changed: (ShellUi) -> Unit = {}) : SidecarShell {
     override var isOpen = false
     override var isCurrent = true
     var working = false
+    var version = 1L
     val calls = mutableListOf<String>()
     var closed = false
 
     override fun read() = ShellUi(
-        version = 1,
+        version = version,
         open = isOpen,
         titled = isOpen,
         tabs = if (isOpen) listOf(ShellTab("burner", "burner", working = working)) else ShellUi.CLOSED.tabs,
@@ -50,7 +51,7 @@ internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarS
     /** The sdk's shell opens or closes, and tells it. */
     fun turn(open: Boolean) {
         isOpen = open
-        changed()
+        changed(read())
     }
 }
 
@@ -185,6 +186,29 @@ class SidecarAppGateTest {
         assertTrue(gate.ui.value.tabs.single().working)
         shell.working = false
         shell.turn(open = true)
+        assertFalse(gate.ui.value.tabs.single().working)
+    }
+
+    /** What the sdk tells is read on its thread, and can come after a newer one that a sign-in's change read here. */
+    @Test
+    fun anOlderSnapshotIsNotShownAfterANewerOne() {
+        val posted = mutableListOf<() -> Unit>()
+        val gate = SidecarAppGate(
+            developerSwitchAllowed = false,
+            testChannel = false,
+            store = Store(),
+            openShell = { changed -> FakeSidecarShell(changed).also { shells += it } },
+            post = { posted += it },
+        )
+        gate.follow()
+        val shell = shells.single()
+        shell.working = true
+        shell.turn(open = true)
+        shell.working = false
+        shell.version = 2
+        gate.follow()
+        posted.forEach { it() }
+        assertTrue(gate.open.value)
         assertFalse(gate.ui.value.tabs.single().working)
     }
 

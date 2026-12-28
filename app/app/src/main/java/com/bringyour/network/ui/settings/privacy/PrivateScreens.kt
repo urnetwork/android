@@ -34,6 +34,8 @@ internal class PrivateReading(
     val canRegister: Boolean = false,
     // the same as values: Settings > Privacy, or one run's part of it
     val page: PrivacyUi? = null,
+    // what redacting the text that the person selected would reach, once asked for
+    val preview: PrivacyPreview? = null,
 )
 
 /** One private SDK controller per visible surface. The host owns the Sidecar. */
@@ -109,7 +111,7 @@ class PrivateScreens @Inject constructor(
                             val privacy = reading.privacy?.snapshot
                             val data = PrivateReading(
                                 privacy, reading.input?.snapshot?.toUi(), reading.register != null,
-                                page = privacy?.toUi(),
+                                page = privacy?.toUi(), preview = privacy?.preview?.toUi(),
                             )
                             data.takeIf { valid() }
                         }

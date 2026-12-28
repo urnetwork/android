@@ -71,8 +71,8 @@ class SidecarAppGate internal constructor(
     // the store's test build, for the plans' pages
     internal val testChannel: Boolean,
     private val store: SidecarGateStore,
-    // the shell over the Api in use, null before there is one; changed is called on any thread
-    private val openShell: (changed: () -> Unit) -> SidecarShell?,
+    // the shell over the Api in use, null before there is one; changed is called on any thread, with what it read there
+    private val openShell: (changed: (ShellUi) -> Unit) -> SidecarShell?,
     private val post: (() -> Unit) -> Unit,
 ) {
     @Inject
@@ -130,18 +130,21 @@ class SidecarAppGate internal constructor(
             held.refreshAvailability()
         } else {
             var opened: SidecarShell? = null
-            opened = openShell { post { if (opened != null && shell === opened) publish() } }
+            opened = openShell { next -> post { if (opened != null && shell === opened) publish(next) } }
             shell = opened
             opened?.setDeveloperShell(developerShellState.value)
             opened?.setForeground(foreground)
             onShell(opened)
             held?.close()
         }
-        publish()
+        // the tabs and what may run change together, so this one is read here
+        uiState.value = shell?.read() ?: ShellUi.CLOSED
+        openState.value = opensNow
     }
 
-    private fun publish() {
-        uiState.value = shell?.read() ?: ShellUi.CLOSED
+    // one read before the last follow is not shown after it
+    private fun publish(next: ShellUi) {
+        if (uiState.value.version <= next.version) uiState.value = next
         openState.value = opensNow
     }
 

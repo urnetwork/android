@@ -149,8 +149,9 @@ import com.bringyour.sdk.BridgeRouteList
     /** Says in the notification when the connection is slow (apple/DELAY.md §7.2). */
     private var transportDelaySub: Sub? = null
 
-    // the routes to the network's own devices, as the bound device last told them
-    private var bridgeRoutes: List<String> = emptyList()
+    // the routes to the network's own devices, as the bound device last told
+    // them. Null while the ones it has as it is bound are read off the main thread
+    private var bridgeRoutes: List<String>? = emptyList()
     private var bridgeRoutesSub: Sub? = null
     /**
      * Refreshes the notification when the sdk's notice that the selected
@@ -603,12 +604,27 @@ import com.bringyour.sdk.BridgeRouteList
         transportDelaySub = currentDevice.addTransportDelayChangeListener { transportDelayUpdate.request() }
         // told only when the list is another one, so a network without
         // Sidecar never rebuilds for it
-        bridgeRoutes = bridgeRoutePrefixes(currentDevice.bridgeRoutes)
-        bridgeRoutesSub = currentDevice.addBridgeRoutesChangeListener { routes ->
+        val routesSub = currentDevice.addBridgeRoutesChangeListener { routes ->
             val prefixes = bridgeRoutePrefixes(routes)
             mainHandler.post {
                 if (boundDevice !== currentDevice || bridgeRoutes == prefixes) return@post
                 bridgeRoutes = prefixes
+                reconcilePfd()
+            }
+        }
+        bridgeRoutesSub = routesSub
+        // there can be one for each device of the network, so they are read on
+        // the queue that establishes, and the tunnel waits for them. Where
+        // there are none it waits for nothing
+        val boundRoutes = currentDevice.bridgeRoutes
+        if (boundRoutes == null || boundRoutes.len() == 0L) {
+            bridgeRoutes = emptyList()
+        } else {
+            bridgeRoutes = null
+            app.vpnStartQueue.submit({ bridgeRoutePrefixes(boundRoutes) }) { answer ->
+                // the listener's are newer
+                if (bridgeRoutesSub !== routesSub || bridgeRoutes != null) return@submit
+                bridgeRoutes = answer.getOrDefault(emptyList())
                 reconcilePfd()
             }
         }
@@ -696,7 +712,7 @@ import com.bringyour.sdk.BridgeRouteList
             clientIpv4 = clientIpv4,
             dnsIpv6s = vpnDnsServersIpv6ForClient(boundIpv6, deviceDnsIpv6s, dnsIpv6s),
             clientIpv6 = clientIpv6,
-            bridgeRoutes = bridgeRoutes,
+            bridgeRoutes = bridgeRoutes.orEmpty(),
         )
         // the user's connect is captured from the tap: while the start gate
         // reads a stale balance and while the connect is queued, the tunnel
@@ -754,6 +770,11 @@ import com.bringyour.sdk.BridgeRouteList
             // holds the VPN now stays, and the answer reconciles again
             // (applyTunnelApps). A tunnel established before it would take in
             // or leave out the wrong apps
+            return
+        }
+        if (bridgeRoutes == null) {
+            // so are the routes to the network's own devices, whose answer
+            // reconciles again
             return
         }
         if (
