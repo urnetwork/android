@@ -8,7 +8,6 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.sdk.SidecarHumanInputViewController
-import com.bringyour.sdk.SidecarPrivacySnapshot
 import com.bringyour.sdk.SidecarPrivacyViewController
 import com.bringyour.sdk.SidecarPrivateInputs
 import com.bringyour.sdk.Sub
@@ -27,13 +26,17 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** A new binding has a distinct identity even if gomobile equates the handles. */
+/** Plain values, read off the main thread. A new binding has a distinct identity even if its values are the same. */
 internal class PrivateReading(
-    val privacy: SidecarPrivacySnapshot? = null,
+    // what the page is of: the run, "" for Settings > Privacy, and the version an act on it names
+    val run: String = "",
+    val version: Long = 0,
     val prompt: PrivatePrompt? = null,
     val canRegister: Boolean = false,
-    // the same as values: Settings > Privacy, or one run's part of it
+    // Settings > Privacy, or one run's part of it
     val page: PrivacyUi? = null,
+    // what redacting the text that was selected would reach
+    val preview: PrivacyPreview? = null,
 )
 
 /** One private SDK controller per visible surface. The host owns the Sidecar. */
@@ -108,8 +111,12 @@ class PrivateScreens @Inject constructor(
                         val next = withContext(Dispatchers.IO) {
                             val privacy = reading.privacy?.snapshot
                             val data = PrivateReading(
-                                privacy, reading.input?.snapshot?.toUi(), reading.register != null,
+                                run = privacy?.run.orEmpty(),
+                                version = privacy?.version ?: 0,
+                                prompt = reading.input?.snapshot?.toUi(),
+                                canRegister = reading.register != null,
                                 page = privacy?.toUi(),
+                                preview = privacy?.preview?.toUi(),
                             )
                             data.takeIf { valid() }
                         }
@@ -194,19 +201,19 @@ class PrivateScreens @Inject constructor(
 
     /** Submit a displayed SDK ordinal. The controller validates all choices. */
     internal fun decide(displayed: PrivateReading, index: Long, keep: Boolean, all: Boolean) =
-        act(displayed) { it.privacy?.decide(displayed.privacy!!.version, index, keep, all) }
+        act(displayed) { it.privacy?.decide(displayed.version, index, keep, all) }
 
     /** The controller retains the exact item from confirmation. */
     internal fun erase(displayed: PrivateReading, index: Long) =
-        act(displayed) { it.privacy?.erase(displayed.privacy!!.version, index) }
+        act(displayed) { it.privacy?.erase(displayed.version, index) }
 
     /** Direct from the selected range. No clipboard or navigation argument. */
     internal fun preview(displayed: PrivateReading, bytes: ByteArray) =
-        act(displayed, { bytes.fill(0) }) { it.privacy?.preview(displayed.privacy!!.version, bytes) }
+        act(displayed, { bytes.fill(0) }) { it.privacy?.preview(displayed.version, bytes) }
 
     /** The displayed preview can be committed only once. */
     internal fun confirm(displayed: PrivateReading, confirmed: Boolean) =
-        act(displayed) { it.privacy?.confirmPreview(displayed.privacy!!.version, confirmed) }
+        act(displayed) { it.privacy?.confirmPreview(displayed.version, confirmed) }
 
     /** The core verifies the device signature and live presence after this handoff. */
     internal fun submit(displayed: PrivateReading, fields: SidecarPrivateInputs) =

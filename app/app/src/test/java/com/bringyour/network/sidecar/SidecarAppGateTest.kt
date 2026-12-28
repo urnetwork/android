@@ -15,9 +15,11 @@ internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarS
     var working = false
     val calls = mutableListOf<String>()
     var closed = false
+    var version = 1L
+    var reads = 0
 
     override fun read() = ShellUi(
-        version = 1,
+        version = version.also { reads += 1 },
         open = isOpen,
         titled = isOpen,
         tabs = if (isOpen) listOf(ShellTab("burner", "burner", working = working)) else ShellUi.CLOSED.tabs,
@@ -186,6 +188,33 @@ class SidecarAppGateTest {
         shell.working = false
         shell.turn(open = true)
         assertFalse(gate.ui.value.tabs.single().working)
+    }
+
+    @Test
+    fun aChangeIsReadWhereItIsToldAndTheNewestShows() {
+        val posted = mutableListOf<() -> Unit>()
+        lateinit var shell: FakeSidecarShell
+        val gate = SidecarAppGate(
+            developerSwitchAllowed = false,
+            testChannel = false,
+            store = Store(),
+            openShell = { changed -> FakeSidecarShell(changed).also { shell = it } },
+            post = { posted += it },
+        )
+        gate.follow()
+        val atOpen = shell.reads
+        shell.version = 2
+        shell.turn(open = true)
+        shell.version = 3
+        shell.working = true
+        shell.turn(open = true)
+        assertEquals("each on the thread that tells it", atOpen + 2, shell.reads)
+        // the two posts change places
+        posted.reversed().forEach { it() }
+        assertEquals("and none on the main thread", atOpen + 2, shell.reads)
+        assertEquals(3L, gate.ui.value.version)
+        assertTrue(gate.ui.value.tabs.single().working)
+        assertTrue(gate.open.value)
     }
 
     @Test
