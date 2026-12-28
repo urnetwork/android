@@ -13,7 +13,7 @@ import (
 // ManageDevicesSnapshot.connectingThisDevice is set with each add retry and
 // cleared 10 s later. The store timed it itself, a 10 s handler timer started
 // when the snapshot's addRetryCount rose, while Windows and Linux kept it up
-// until the sheet closed.
+// until the sheet closed. The page reads the field of the store's values.
 //
 // These read the Kotlin, which can't run here, with its comments and string
 // contents blanked so prose can't satisfy or fail a check.
@@ -21,15 +21,18 @@ import (
 // No Gradle runs here (owner rule: no app suites).
 // Run: GOWORK=off go test -count=1 test-manage-devices-connecting_test.go
 
-const manageDevicesConnectingSource = "app/app/src/main/java/com/bringyour/network/ui/account/ManageDevicesStore.kt"
+const (
+	manageDevicesConnectingSource = "app/app/src/main/java/com/bringyour/network/ui/account/ManageDevicesStore.kt"
+	manageDevicesConnectingScreen = "app/app/src/main/java/com/bringyour/network/ui/account/ManageDevicesScreen.kt"
+)
 
-func manageDevicesConnectingKotlin(t *testing.T) string {
+func manageDevicesConnectingKotlin(t *testing.T, path string) string {
 	t.Helper()
 	_, source, _, ok := runtime.Caller(0)
 	if !ok {
 		t.Fatal("cannot locate the Android source")
 	}
-	data, err := os.ReadFile(filepath.Join(filepath.Dir(source), manageDevicesConnectingSource))
+	data, err := os.ReadFile(filepath.Join(filepath.Dir(source), path))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -87,25 +90,45 @@ func manageDevicesConnectingCode(source string) string {
 }
 
 func TestManageDevicesConnectingIsTheSdks(t *testing.T) {
-	store := manageDevicesConnectingKotlin(t)
+	store := manageDevicesConnectingKotlin(t, manageDevicesConnectingSource)
 	if !strings.Contains(store, "connectingThisDevice = snapshot.connectingThisDevice") {
 		t.Error("the store does not take the snapshot's connectingThisDevice")
 	}
-	at := strings.Index(store, "val connecting: Boolean")
-	if at < 0 {
-		t.Fatal("the store's connecting is not read from the snapshot (val connecting: Boolean)")
+	if !strings.Contains(store, "val connectingThisDevice: Boolean") {
+		t.Error("the page's values do not have the sdk's field (val connectingThisDevice: Boolean)")
 	}
-	getter := store[at:]
-	if end := strings.Index(getter, "\n\n"); 0 <= end {
-		getter = getter[:end]
+	// the page shows the line by that field and nothing else
+	screen := manageDevicesConnectingKotlin(t, manageDevicesConnectingScreen)
+	const line = "R.string.manage_devices_connecting)"
+	if count := strings.Count(screen, line); count != 1 {
+		t.Fatalf("the page says it is connecting in %d places, not one", count)
 	}
-	if !strings.Contains(getter, "ui.connectingThisDevice") {
-		t.Error("connecting does not read the sdk's field (ui.connectingThisDevice)")
+	const shown = "if (ui.connectingThisDevice) {"
+	at := strings.Index(screen, shown)
+	if at < 0 || strings.Count(screen, "connectingThisDevice") != 1 {
+		t.Fatalf("the page does not show the line by the sdk's field alone (%s)", shown)
+	}
+	depth, end := 0, at+len(shown)-1
+	for ; end < len(screen); end++ {
+		if screen[end] == '{' {
+			depth++
+		} else if screen[end] == '}' {
+			depth--
+			if depth == 0 {
+				break
+			}
+		}
+	}
+	if !strings.Contains(screen[at:end], line) {
+		t.Errorf("the page says it is connecting outside %s", shown)
+	}
+	if !strings.Contains(screen, "ui = store.ui,") {
+		t.Error("the page is not drawn from the store's values (ui = store.ui)")
 	}
 }
 
 func TestManageDevicesConnectingHasNoTimerOfTheApps(t *testing.T) {
-	store := manageDevicesConnectingKotlin(t)
+	store := manageDevicesConnectingKotlin(t, manageDevicesConnectingSource)
 	for _, own := range []string{
 		"CONNECTING_MILLIS",
 		"clearConnecting",
