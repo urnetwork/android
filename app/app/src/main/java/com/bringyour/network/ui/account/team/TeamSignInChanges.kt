@@ -75,6 +75,8 @@ internal data class TeamSignInChangeUi(
     val keyFresh: Boolean = false,
     // what a provider's removal does to the people's access, and did; null before that is read
     val effect: TeamProviderEffect? = null,
+    // a removal is asked about with no effect: who keeps their access isn't known
+    val effectUnknown: Boolean = false,
 )
 
 internal fun teamLatePeople(list: SidecarTeamLatePersonList): List<TeamLatePerson> = sdkValues(list.len(), list::get) {
@@ -94,6 +96,7 @@ internal fun teamSignInChange(change: SidecarTeamSignInChange) = TeamSignInChang
     error = teamRefusal(change.errorId, change.errorMessage),
     keyFresh = change.keyFresh,
     effect = change.effect?.let(::teamProviderEffect),
+    effectUnknown = change.effectUnknown,
 )
 
 /** What an open change can do. */
@@ -192,9 +195,10 @@ internal fun TeamSignInChangeStep(
         return
     }
     val more = if (change.endsRequired) stringResource(R.string.team_provider_remove_ends_required) else null
+    val notKnown = if (change.effectUnknown) stringResource(R.string.team_provider_remove_effect_unknown) else null
     KitConfirm(
         title = title,
-        body = listOfNotNull(stringResource(words.effect), more).joinToString(" "),
+        body = listOfNotNull(stringResource(words.effect), more, notKnown).joinToString(" "),
         confirm = KitAction(
             stringResource(words.act),
             danger = change.actId == Sdk.SidecarTeamSignInRemove,
