@@ -42,8 +42,9 @@ list main/java/com/bringyour/network/MainService.kt denylistBypassAppIds
 list main/java/com/bringyour/network/MainService.kt tunnelDnsServers
 list main/java/com/bringyour/network/MainService.kt tunnelDnsServersIpv6
   The tunnel the VPN service wants, compared with the one it has before
-  anything is established: the few DNS servers and the apps the user's
-  own rules name. The routes, which are long, are read on the start queue.
+  anything is established: the few DNS servers, the apps the user's own
+  rules name, and whether there are routes to the network's own devices.
+  The routes, which are long, are read on the start queue.
 
 list main/java/com/bringyour/network/MainService.kt applySplitTunnelPlan
   The sdk calls the adapter on its own thread, and the plan is read there,
@@ -99,3 +100,39 @@ list main/java/com/bringyour/network/ui/wallet/BittensorKeyFlow.kt revealedWords
 list main/java/com/bringyour/network/location/MockLocationFeeder.kt pushTarget
 list main/java/com/bringyour/network/ui/settings/DeveloperViewModel.kt refresh
   Developer options, off by default.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarShell.kt read
+  The shell's five tabs, its fixed rows and its bar, once as a sign-in changes
+  or the app comes to the front: the tabs and what may run have to change
+  together (SidecarAppGate.follow). Every snapshot the sdk tells of is read on
+  the sdk's thread.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarShell.kt land
+list main/java/com/bringyour/network/sidecar/SdkSidecarShell.kt landSurvey
+  Where one link leads: a tab and the one or two screens over it, once as the
+  link opens.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarHost.kt (top)
+  The origins of the released builds, a constant of the sdk's, once as the
+  host is made.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarHost.kt registeredPresenceKeys
+  Asked for by SidecarPresenceSigning alone, which the sdk calls on a thread of
+  its own and which waits there for the person.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarHost.kt wake
+  The answer of a wake, which the sdk gives on its own thread, and which is
+  read there.
+
+list main/java/com/bringyour/network/ui/bot/programs/ProgramNotifications.kt tell
+  MemberFollow calls it on its worker, as everything it is given.
+
+list main/java/com/bringyour/network/ui/bot/files/BotFileSdk.kt read
+list main/java/com/bringyour/network/ui/bot/files/document/DocumentActions.kt rows
+list main/java/com/bringyour/network/ui/bot/files/document/DocumentActions.kt cells
+  Read in the editor's one line off the main thread alone (BotFileLine), by
+  BotFileScreenModel's shown and ask.
+
+list main/java/com/bringyour/network/ui/account/team/TeamPlanScreen.kt TeamPlanPage
+  The ids of the Team plans in the store, a constant of the sdk's, remembered as
+  the page opens: the store is asked for them.
