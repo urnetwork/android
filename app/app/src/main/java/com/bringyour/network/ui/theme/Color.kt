@@ -88,10 +88,6 @@ private val DarkFaint = Color(0xFF5A5A5A)
 private val DarkSheet = Color(0xFF151515)
 private val DarkPanel = Color(0xFF2A2A2A)
 
-// a muted coral, used for the blocked packet series (maroon reads as
-// near-black against the dark background)
-private val DarkMutedCoral = Color(0xFFC8604F)
-
 // idle/none status (0 network peers); runtime constraint warnings
 private val DarkAmber = Color(0xFFF5C242)
 
@@ -109,7 +105,6 @@ private val LightInfoBlue = Color(0xFF245785)
 private val LightAmber = Color(0xFF734A00)
 private val LightGold = Color(0xFF6A5100)
 private val LightConnecting = Color(0xFF9C7000)
-private val LightBlocked = Color(0xFFA04030)
 private val LightBlueHover = Color(0xFF2152E6)
 private val LightBluePressed = Color(0xFF1A47CC)
 
@@ -290,9 +285,6 @@ class URColors(
     val switchHighlight: Color,
     // the Advanced row's chips (design, Drawer.dc.html)
     val chipBackground: Color,
-    // a quieter primary: the Advanced editor's section headings and row
-    // values (design, AdvancedEditor.dc.html); its chevrons are textFaint
-    val textSubtle: Color,
     // the Advanced editor's steppers
     val stepperOutline: Color,
     // the text field's cursor
@@ -393,7 +385,7 @@ val DarkURColors = URColors(
     yellow = Yellow200,
     yellowStrong = Yellow400,
     amber = DarkAmber,
-    mutedCoral = DarkMutedCoral,
+    mutedCoral = Red400,
     blueDeep = Blue500,
     statusBlue = Blue500,
     statusGreen = Green300,
@@ -405,7 +397,6 @@ val DarkURColors = URColors(
     referralGoldStrongText = ReferralGold,
     switchHighlight = Blue300,
     chipBackground = Color(0xFF2B2B2B),
-    textSubtle = Color(0xFFBDBDBD),
     stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
     onImageText = Color.White,
@@ -482,7 +473,7 @@ val LightURColors = URColors(
     yellow = LightAmber,
     yellowStrong = Yellow800,
     amber = LightAmber,
-    mutedCoral = LightBlocked,
+    mutedCoral = Red600,
     blueDeep = Blue600,
     statusBlue = Blue500,
     statusGreen = Green700,
@@ -494,7 +485,6 @@ val LightURColors = URColors(
     referralGoldStrongText = LightGold,
     switchHighlight = Blue600,
     chipBackground = Dim100,
-    textSubtle = Dim700,
     stepperOutline = Color(0x59101010),
     cursor = Blue500,
     onImageText = Pink300,
@@ -599,7 +589,6 @@ val ReferralGoldStrongText: Color get() = URTheme.colors.referralGoldStrongText
 
 val SwitchHighlight: Color get() = URTheme.colors.switchHighlight
 val ChipBackground: Color get() = URTheme.colors.chipBackground
-val TextSubtle: Color get() = URTheme.colors.textSubtle
 val StepperOutline: Color get() = URTheme.colors.stepperOutline
 val CursorColor: Color get() = URTheme.colors.cursor
 val OnImageText: Color get() = URTheme.colors.onImageText

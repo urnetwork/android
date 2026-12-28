@@ -114,7 +114,7 @@ class KitStyleTest {
         "dialogOverlay" to (0x00000000L to 0x00000000L),
         "dragHandle" to (0xFFC8C8C8L to 0xFFA9AEB6L),
         "noticeBackground" to (0xFF000000L to 0xFFE9EBEFL),
-        "globeGraticule" to (0x60CCCCCCL to 0x40101010L), // outside
+        "globeGraticule" to (0x60CCCCCCL to 0x40101010L), // the globe: a surface of its own
         "textPrimary" to (0xFFFFFFFFL to 0xFF101010L),
         "textOnBackground" to (0xFFFFFFFFL to 0xFF101010L),
         "textMuted" to (0xFF989898L to 0xFF4A4D52L),
@@ -136,7 +136,7 @@ class KitStyleTest {
         "yellow" to (0xFFEFF7BBL to 0xFF734A00L),
         "yellowStrong" to (0xFFE6EA23L to 0xFF797C00L),
         "amber" to (0xFFF5C242L to 0xFF734A00L),
-        "mutedCoral" to (0xFFC8604FL to 0xFFA04030L), // outside
+        "mutedCoral" to (0xFFFF6C58L to 0xFFE5351DL),
         "blueDeep" to (0xFF2A60FFL to 0xFF0039DEL),
         "statusBlue" to (0xFF2A60FFL to 0xFF2A60FFL),
         "statusGreen" to (0xFF87FB67L to 0xFF1B8308L),
@@ -148,7 +148,6 @@ class KitStyleTest {
         "referralGoldStrongText" to (0xFFF5B93CL to 0xFF6A5100L),
         "switchHighlight" to (0xFFA4C4F4L to 0xFF0039DEL),
         "chipBackground" to (0xFF2B2B2BL to 0xFFE9EBEFL),
-        "textSubtle" to (0xFFBDBDBDL to 0xFF4A4D52L), // dark outside
         "stepperOutline" to (0x59FFFFFFL to 0x59101010L),
         "cursor" to (0xFF2A60FFL to 0xFF2A60FFL),
         "onImageText" to (0xFFFFFFFFL to 0xFFED8FFFL),

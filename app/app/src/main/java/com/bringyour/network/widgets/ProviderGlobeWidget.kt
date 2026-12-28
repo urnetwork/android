@@ -254,7 +254,7 @@ private fun ProviderList(entry: WidgetEntry, providers: List<WidgetProviderSnaps
 private fun ProviderRow(provider: WidgetProviderSnapshot, nowMillis: Long) {
     val context = LocalContext.current
     Row(modifier = GlanceModifier.fillMaxWidth().padding(bottom = KitSpace.xs), verticalAlignment = Alignment.CenterVertically) {
-        val dot = WidgetColors.parseHex(provider.colorHex, 0xFF0099FF.toInt())
+        val dot = WidgetColors.parseHex(provider.colorHex, 0xFF2A60FF.toInt())
         Box(
             modifier = GlanceModifier.size(8.dp).cornerRadius(4.dp).background(ColorProvider(Color(dot))),
         ) {}

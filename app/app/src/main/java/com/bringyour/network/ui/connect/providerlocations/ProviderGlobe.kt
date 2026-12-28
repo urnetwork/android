@@ -58,7 +58,7 @@ private const val SELECTED_RING_GAP = 4f
 private const val SELECTED_RING_STROKE = 1.5f
 private const val SELECTED_RING_RADIUS =
     DOT_RADIUS + SELECTED_RING_GAP + SELECTED_RING_STROKE / 2f
-private const val UNKNOWN_COUNTRY_COLOR = 0xFF0099FF.toInt()
+private const val UNKNOWN_COUNTRY_COLOR = 0xFF2A60FF.toInt()
 // The selected provider's dot is its own country color darkened toward black.
 // Same factor on every platform (see PROVIDERLOCATIONS.md), so the selection
 // reads the same everywhere.

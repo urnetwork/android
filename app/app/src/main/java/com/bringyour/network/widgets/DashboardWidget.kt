@@ -610,7 +610,7 @@ internal const val LOCATION_MARK_SIZE_DP = 22
 internal const val LOCATION_MARK_OFF = 0xFF5A5A5A.toInt()
 
 /** A location without a country color: the palette's unknown-country blue. */
-internal const val LOCATION_MARK_UNKNOWN = 0xFF0099FF.toInt()
+internal const val LOCATION_MARK_UNKNOWN = 0xFF2A60FF.toInt()
 
 internal fun locationMarkArgb(hasLocation: Boolean, colorHex: String?): Int {
     if (!hasLocation) return LOCATION_MARK_OFF

@@ -34,7 +34,7 @@ object GlobeBitmapRenderer {
     private const val GRATICULE_STROKE_WIDTH = 0.5f
     private const val DOT_RADIUS = 7f
     private const val GRATICULE_COLOR = 0x60CCCCCC
-    private const val UNKNOWN_COUNTRY_COLOR = 0xFF0099FF.toInt()
+    private const val UNKNOWN_COUNTRY_COLOR = 0xFF2A60FF.toInt()
 
     /** Where the globe faces with nothing to face: the Atlantic. */
     private const val DEFAULT_LON = -30f

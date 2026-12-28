@@ -94,7 +94,6 @@ import com.bringyour.network.ui.theme.StepperOutline
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
-import com.bringyour.network.ui.theme.TextSubtle
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -808,7 +807,7 @@ private fun AdvancedSection(
                 Text(
                     title,
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal),
-                    color = TextSubtle,
+                    color = TextMuted,
                     modifier = Modifier.semantics { heading() },
                 )
                 badge?.invoke()
@@ -941,7 +940,7 @@ private fun AdvancedLinkRow(
         Text(
             value,
             style = MaterialTheme.typography.bodyMedium,
-            color = TextSubtle,
+            color = TextMuted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

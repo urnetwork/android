@@ -202,7 +202,7 @@ class SessionsPresentationTest {
         // a color that does not parse, or no color at all
         assertEquals(SESSION_UNKNOWN_COUNTRY_ARGB, sessionCountryArgb("zz", colorHex))
         assertEquals(SESSION_UNKNOWN_COUNTRY_ARGB, sessionCountryArgb("zz") { error("sdk unavailable") })
-        assertEquals(0xFF0099FF.toInt(), SESSION_UNKNOWN_COUNTRY_ARGB)
+        assertEquals(0xFF2A60FF.toInt(), SESSION_UNKNOWN_COUNTRY_ARGB)
     }
 
     @Test
