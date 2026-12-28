@@ -88,16 +88,6 @@ val NeueBitLargeTextStyle: TextStyle
         textAlign = TextAlign.Center,
     )
 
-val NeueBitSmallTextStyle: TextStyle
-    get() = TextStyle(
-        fontSize = 18.sp,
-//        lineHeight = 24.sp,
-        fontFamily = ppNeueBitBold,
-        fontWeight = FontWeight(700),
-        color = TextPrimary,
-        textAlign = TextAlign.Center,
-    )
-
 val HeadingLargeCondensed = TextStyle(
     fontSize = 40.sp,
     fontFamily = gravityCondensedFamily,

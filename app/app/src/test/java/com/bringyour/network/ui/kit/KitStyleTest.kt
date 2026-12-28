@@ -375,4 +375,81 @@ class KitStyleTest {
             .filter { file -> file.readLines().any { """material3\.TextButton\b|(?<![\w.])TextButton\s*[({]""".toRegex().containsMatchIn(it) } }
         assertEquals("Material's TextButton", emptyList<String>(), found.map { it.name })
     }
+
+    /**
+     * The screens from before the sidecar: their spaces, corners, type, colors
+     * and buttons come from the kit and the theme. Sizes of pictures and panes
+     * (over 36dp) are their own.
+     */
+    private val olderStrays = listOf(
+        """\b(RoundedCornerShape|CutCornerShape)\(""",
+        """(?<![\w.])\d+(\.\d+)?\.sp\b|(?<![\w.])TextStyle\(|\bFontFamily\.|\bFontWeight\(|\bFontWeight\.(?!Normal\b|Bold\b)\w""",
+        """\bColor\(\s*0x|\bColor\.(?!Transparent\b|Unspecified\b)[A-Z]\w*""",
+        """(?<![\w.])(Button|OutlinedButton|FilledTonalButton|ElevatedButton)\(""",
+    ).map { it.toRegex() }
+
+    private val olderNamed: Map<String, List<Pair<String, String>>> = mapOf(
+        "ui/components/Identicon.kt" to listOf("RoundedCornerShape(size / 6)" to "the drawn picture's own corner, by its size"),
+        "ui/components/Skeleton.kt" to listOf("RoundedCornerShape(cornerRadius)" to "half the bar's height, or its caller's shape"),
+        "ui/components/UsageBar.kt" to listOf("RoundedCornerShape(" to "a bar's parts: only its two ends are round"),
+        "ui/components/URButton.kt" to listOf("Button(" to "the app's button itself"),
+        "ui/components/referral/ReferralGoldPanel.kt" to listOf(
+            "letterSpacing = 1.5.sp" to "the referral panel's own look",
+            "lineHeight = 28.sp" to "the referral panel's own look",
+            "letterSpacing = 1.sp" to "the referral panel's own look",
+            "letterSpacing = 0.5.sp" to "the referral panel's own look",
+        ),
+        "ui/components/referral/ReferralRoyalty.kt" to listOf("letterSpacing = 1.sp" to "the referral panel's own look"),
+        "ui/leaderboard/RankedListPositionIndicator.kt" to listOf(
+            "RoundedCornerShape(1.dp)" to "a mark close inside its track",
+            "RoundedCornerShape(3.dp)" to "a mark close inside its track",
+        ),
+        "ui/upgrade/PaymentQr.kt" to listOf("Color.BLACK" to "a QR code is black on white in both themes"),
+        "ui/connect/providerlocations/ProviderLocationsScreen.kt" to listOf("RoundedCornerShape(4.dp)" to "close inside its frame"),
+    )
+
+    private val spacingCalls = """\b(padding|absolutePadding|PaddingValues|spacedBy|Spacer)\s*\(""".toRegex()
+    private val spaceNumber = """(?<![\w.-])(\d+(\.\d+)?)\.dp\b""".toRegex()
+
+    /** The line numbers of [text] on which a space of 36dp or less is written as a number. */
+    private fun spaceStrays(text: String): Set<Int> = spacingCalls.findAll(text).flatMap { call ->
+        var depth = 0
+        var end = call.range.last
+        while (end < text.length) {
+            if (text[end] == '(') depth++
+            if (text[end] == ')' && --depth == 0) break
+            end++
+        }
+        spaceNumber.findAll(text.substring(call.range.last, minOf(end, text.length)))
+            .filter { it.groupValues[1].toDouble() in 1.0..36.0 }
+            .map { number -> text.substring(0, call.range.last + number.range.first).count { it == '\n' } }
+    }.toSet()
+
+    @Test
+    fun theOlderScreensTakeSpacesCornersTypeColorsAndButtonsFromTheKit() {
+        val sidecar = sources().map { it.path }.toSet()
+        val used = mutableSetOf<Pair<String, String>>()
+        val sets = moduleFile("src").listFiles()!!.filter { !it.name.startsWith("test") && !it.name.startsWith("androidTest") }
+        val found = sets.flatMap { set ->
+            val root = File(set, "java/com/bringyour/network")
+            File(root, "ui").walk().filter { it.extension == "kt" }.toList().flatMap files@{ file ->
+                val path = file.relativeTo(root).invariantSeparatorsPath
+                if (path in sidecar || path.startsWith("ui/theme/") || path.startsWith("ui/kit/")) return@files emptyList()
+                val lines = file.readLines()
+                val spaces = spaceStrays(lines.joinToString("\n") { it.replace("""//.*""".toRegex(), "") })
+                lines.mapIndexedNotNull { index, line ->
+                    val text = line.trim()
+                    if (listOf("import ", "//", "*", "/*").any { text.startsWith(it) }) return@mapIndexedNotNull null
+                    val code = line.replace("""\s//.*""".toRegex(), "")
+                    if (index !in spaces && olderStrays.none { it.containsMatchIn(code) }) return@mapIndexedNotNull null
+                    val exception = olderNamed[path].orEmpty().firstOrNull { it.first in code }
+                    if (exception != null) used.add(path to exception.first)
+                    if (exception == null) "$path:${index + 1}: $text" else null
+                }
+            }
+        }
+        assertEquals("not from the kit", "", found.joinToString("\n"))
+        val stale = olderNamed.flatMap { (path, words) -> words.map { path to it.first } }.filter { it !in used }
+        assertEquals("exceptions that nothing needs", emptyList<Pair<String, String>>(), stale)
+    }
 }
