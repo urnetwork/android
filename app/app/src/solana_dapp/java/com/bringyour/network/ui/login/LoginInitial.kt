@@ -3,6 +3,7 @@ package com.bringyour.network.ui.login
 import com.bringyour.network.ui.connection_region.ConnectionRegionLoginControl
 import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.tabletForm
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.wallet.BittensorProofFlow
 import com.bringyour.network.ui.wallet.BittensorProofSheets
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchText
@@ -545,7 +546,7 @@ fun LoginInitial(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(innerPadding)
-                    .padding(16.dp),
+                    .padding(KitSpace.l),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -698,7 +699,7 @@ fun LoginInitialActions(
                 onSsoOff = onSsoOff
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
                 modifier = Modifier
@@ -711,7 +712,7 @@ fun LoginInitialActions(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * Email / phone
@@ -736,7 +737,7 @@ fun LoginInitialActions(
                 modifier = Modifier.testTag("acceptance.password.user")
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URButton(
                 onClick = {
@@ -750,13 +751,13 @@ fun LoginInitialActions(
             }
 
             if (!loginError.isNullOrEmpty()) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 URInlineErrorText(loginError, Modifier.testTag("acceptance.password.discovery-error"))
             }
 
             TeamSignInSection()
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             NetworkServerSelector(enabled = !isLoginInProgress)
         }

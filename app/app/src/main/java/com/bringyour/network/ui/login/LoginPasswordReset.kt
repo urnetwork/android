@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
@@ -42,16 +44,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthPasswordResetArgs
@@ -65,11 +63,11 @@ import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.DisabledIcon
 import com.bringyour.network.ui.theme.labelOnButtonBlue
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,7 +94,6 @@ fun LoginPasswordReset(
                     Sdk.classifyUserAuth(user.text).valid
         }
     }
-    val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
     val passwordResetErrorMsg = stringResource(id = R.string.login_error)
 
     val scope = rememberCoroutineScope()
@@ -164,7 +161,7 @@ fun LoginPasswordReset(
             CenterAlignedTopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -187,7 +184,7 @@ fun LoginPasswordReset(
                     .fillMaxHeight()
                     .verticalScroll(rememberScrollState())
                     .tabletForm()
-                    .padding(top = 16.dp, start = 16.dp, bottom = 124.dp, end = 16.dp),
+                    .padding(top = KitSpace.l, start = KitSpace.l, bottom = 124.dp, end = KitSpace.l),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -198,11 +195,10 @@ fun LoginPasswordReset(
                 ) {
                     Text(
                         stringResource(id = R.string.forgot_password),
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontSize = titleSize
+                        style = MaterialTheme.typography.headlineSmall
                     )
 
-                    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                     URTextInput(
                         value = user,
@@ -225,13 +221,10 @@ fun LoginPasswordReset(
 
                     Text(
                         stringResource(id = R.string.check_junk_mail),
-                        style = TextStyle(
-                            fontSize = 12.sp,
-                            color = TextMuted
-                        )
+                        style = KitType.caption.copy(color = TextMuted)
                     )
 
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                     URButton(
                         onClick = {
@@ -244,17 +237,17 @@ fun LoginPasswordReset(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(stringResource(id = R.string.send_reset_link), style = buttonTextStyle)
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Spacer(modifier = Modifier.width(KitSpace.xs))
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (isBtnEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
+                                tint = labelOnButtonBlue(buttonTextStyle)
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URInlineErrorText(passwordResetError ?: resetNoticeText)
                 }
             }

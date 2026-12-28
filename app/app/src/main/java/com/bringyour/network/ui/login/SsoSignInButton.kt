@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.components.buttonTextStyle
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkBlack
@@ -139,7 +140,7 @@ fun SsoSignInButton(
                 CircularProgressIndicator(
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
-                        .padding(end = 4.dp)
+                        .padding(end = KitSpace.xs)
                         .size(24.dp),
                     color = MaterialTheme.colorScheme.secondary,
                     trackColor = TextMuted,
@@ -153,7 +154,7 @@ fun SsoSignInButton(
 @Composable
 private fun SsoSignInButtonsPreview() {
     URNetworkTheme {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
             SsoSignInButton(provider = SsoSignInMethod.GOOGLE, onClick = {})
             SsoSignInButton(provider = SsoSignInMethod.APPLE, onClick = {}, processing = true)
             SsoSignInButton(provider = SsoSignInMethod.MICROSOFT, onClick = {}, enabled = false)

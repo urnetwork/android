@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
@@ -33,13 +35,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthPasswordResetArgs
@@ -53,6 +51,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,7 +73,6 @@ fun LoginPasswordResetAfterSend(
             !inProgress && !markAsSent && resendCooldown?.canResend(nowMillis) != false
         }
     }
-    val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
     val passwordResetErrorMsg = stringResource(id = R.string.login_error)
 
     val scope = rememberCoroutineScope()
@@ -145,7 +143,7 @@ fun LoginPasswordResetAfterSend(
             CenterAlignedTopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -161,7 +159,7 @@ fun LoginPasswordResetAfterSend(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(top = 16.dp, start = 16.dp, bottom = 124.dp, end = 16.dp),
+                .padding(top = KitSpace.l, start = KitSpace.l, bottom = 124.dp, end = KitSpace.l),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -171,11 +169,10 @@ fun LoginPasswordResetAfterSend(
             ) {
                 Text(
                     stringResource(id = R.string.reset_link_sent),
-                    style = MaterialTheme.typography.headlineLarge,
-                    fontSize = titleSize
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -185,15 +182,12 @@ fun LoginPasswordResetAfterSend(
                         "${stringResource(id = R.string.reset_link_sent_to)} $userAuth",
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.check_junk_mail),
-                    style = TextStyle(
-                        fontSize = 12.sp,
-                        color = TextMuted
-                    )
+                    style = KitType.caption.copy(color = TextMuted)
                 )
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 URButton(
                     onClick = {
@@ -212,7 +206,7 @@ fun LoginPasswordResetAfterSend(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 URInlineErrorText(passwordResetError ?: resetNoticeText)
             }
         }

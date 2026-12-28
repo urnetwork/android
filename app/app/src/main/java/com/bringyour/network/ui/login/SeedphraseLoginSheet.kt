@@ -29,13 +29,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkOnBright
@@ -91,12 +91,12 @@ fun SeedphraseLoginSheet(
 
             Column(
                 modifier = Modifier
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
 
                 Text(
                     stringResource(id = R.string.sign_in_with_seedphrase),
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineSmall,
                 )
 
                 Text(
@@ -105,7 +105,7 @@ fun SeedphraseLoginSheet(
                     color = TextMuted
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 OutlinedTextField(
                     value = seedphrase,
@@ -133,7 +133,7 @@ fun SeedphraseLoginSheet(
                     label = { Text(stringResource(id = R.string.seedphrase)) }
                 )
 
-                Spacer(modifier = Modifier.height(48.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 URButton(
                     onClick = {
@@ -187,10 +187,10 @@ fun SeedphraseLoginSheet(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 URInlineErrorText(error)
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
             }
 

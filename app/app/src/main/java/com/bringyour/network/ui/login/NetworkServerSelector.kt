@@ -2,6 +2,7 @@ package com.bringyour.network.ui.login
 
 import android.util.Log
 import androidx.compose.foundation.clickable
+import com.bringyour.network.ui.kit.KitSpace
 import java.util.Locale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,7 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
@@ -52,10 +52,10 @@ import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.theme.Amber
 
 private fun normalizeNetworkHost(raw: String): String {
     var value = raw.trim().lowercase(Locale.ROOT)
@@ -208,7 +208,7 @@ fun NetworkServerSelector(
                 .clickable(enabled = enabled) {
                     isPresenting = true
                 }
-                .padding(8.dp)
+                .padding(KitSpace.s)
         )
     }
 
@@ -373,25 +373,25 @@ private fun NetworkApiDialog(
                 style = MaterialTheme.typography.headlineMedium,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 text = stringResource(id = R.string.network_api_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             Text(
                 text = stringResource(id = R.string.network_api_current_api, currentApiUrl),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
             Text(
                 text = stringResource(id = R.string.network_api_current_connect, currentConnectUrl),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URTextInput(
                 value = hostName,
@@ -436,9 +436,9 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.network_api_insecure_warning),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Yellow
+                    color = Amber
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
             }
 
             URButton(
@@ -457,7 +457,7 @@ private fun NetworkApiDialog(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             URButton(
                 onClick = {
@@ -472,12 +472,12 @@ private fun NetworkApiDialog(
             }
 
             if (!managerAvailable) {
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 URInlineErrorText(stringResource(id = R.string.network_api_manager_unavailable))
             }
 
             if (statusText.isNotBlank()) {
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 Text(
                     text = statusText,
                     style = MaterialTheme.typography.bodySmall,
@@ -485,7 +485,7 @@ private fun NetworkApiDialog(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             // the VLESS server of the active network space, which its own
             // editor saves; Apply does not
@@ -496,7 +496,7 @@ private fun NetworkApiDialog(
                     .clickable(enabled = vlessEnabled) {
                         onOpenVless()
                     }
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -521,7 +521,7 @@ private fun NetworkApiDialog(
                     .clickable(enabled = controlDohEnabled) {
                         onOpenControlDoh()
                     }
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
