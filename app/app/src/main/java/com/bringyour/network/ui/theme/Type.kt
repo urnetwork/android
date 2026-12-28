@@ -22,6 +22,7 @@ val gravityCondensedFamily = FontFamily(
 
 val ppNeueMontreal = FontFamily(
     Font(R.font.pp_neue_montreal_regular, FontWeight.Normal),
+    Font(R.font.pp_neue_montreal_bold, FontWeight.Bold),
 )
 
 val ppNeueBitBold = FontFamily(
@@ -29,80 +30,35 @@ val ppNeueBitBold = FontFamily(
 )
 
 /**
- * Material's type for one theme: the app's faces, with the text color of the
- * styles that carry one ([text]: white in the dark theme, ink in the light).
+ * Material's type for one theme: the app's faces in the guide's sizes, with the
+ * text color of the styles that carry one ([text]: white in the dark theme, ink
+ * in the light). Every style is set, so no component falls back to the system's
+ * face.
  */
-private fun urTypography(text: Color) = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = ppNeueMontreal,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        color = text
-    ),
-
-    bodyMedium = TextStyle(
-        fontFamily = ppNeueMontreal,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp,
-        // color = TextMuted
-        // fontSize = 16.sp,
-        // lineHeight = 24.sp,
-        // letterSpacing = 0.5.sp
-    ),
-
-    bodySmall = TextStyle(
-        fontFamily = ppNeueMontreal,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-    ),
-
-    headlineLarge = TextStyle(
-        fontFamily = gravityFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 32.sp,
-        lineHeight = 36.sp,
-        letterSpacing = 0.sp,
-        color = text
-    ),
-
-    headlineMedium = TextStyle(
-        fontFamily = gravityCondensedFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 32.sp,
-        lineHeight = 32.sp,
-        letterSpacing = 0.sp,
-        color = text
-    ),
-
-    headlineSmall = TextStyle(
-        fontFamily = gravityFamily,
-        fontWeight = FontWeight(900),
-        fontSize = 24.sp,
-        lineHeight = 32.sp,
-        letterSpacing = 0.sp,
-        color = text
-    ),
-
-
-
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
+private fun urTypography(text: Color): Typography {
+    val body = TextStyle(fontFamily = ppNeueMontreal, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp)
+    val detail = body.copy(fontSize = 14.sp, lineHeight = 20.sp)
+    val caption = body.copy(fontSize = 12.sp, lineHeight = 16.sp)
+    val heading = TextStyle(fontFamily = gravityFamily, fontWeight = FontWeight.Black, fontSize = 24.sp, lineHeight = 32.sp, color = text)
+    val figure = TextStyle(fontFamily = gravityCondensedFamily, fontWeight = FontWeight.Medium, fontSize = 32.sp, lineHeight = 32.sp, color = text)
+    return Typography(
+        displayLarge = figure,
+        displayMedium = figure,
+        displaySmall = figure,
+        headlineLarge = heading.copy(fontSize = 32.sp, lineHeight = 36.sp, fontWeight = FontWeight.Medium),
+        headlineMedium = figure,
+        headlineSmall = heading,
+        titleLarge = heading,
+        titleMedium = body,
+        titleSmall = detail,
+        bodyLarge = body.copy(color = text),
+        bodyMedium = detail,
+        bodySmall = caption,
+        labelLarge = body,
+        labelMedium = caption,
+        labelSmall = caption,
     )
-    */
-)
+}
 
 // The typography of each theme (URNetworkTheme picks one)
 internal val DarkTypography = urTypography(DarkURColors.textPrimary)

@@ -1292,7 +1292,7 @@ private fun ProtocolDetailSheet(
             }
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth(),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.close), style = buttonTextStyle)

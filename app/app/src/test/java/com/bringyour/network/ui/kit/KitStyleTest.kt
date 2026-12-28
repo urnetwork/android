@@ -37,7 +37,7 @@ class KitStyleTest {
         check("caption", KitType.caption, ppNeueMontreal, 12, 16)
         check("code", KitType.code, FontFamily.Monospace, 15, 24)
         for (style in listOf(KitType.body, KitType.detail, KitType.caption, KitType.code)) assertEquals(FontWeight.Normal, style.fontWeight)
-        assertEquals(FontWeight.SemiBold, KitType.strong)
+        assertEquals(FontWeight.Bold, KitType.strong)
     }
 
     @Test
@@ -61,31 +61,30 @@ class KitStyleTest {
 
     @Test
     fun theRampsAndGreyLaddersAreTheGuides() {
-        fun ramp(vararg colors: Color) = colors.map { it }
         fun hexes(vararg values: Long) = values.map { Color(0xFF000000 or it) }
         assertEquals(
             hexes(0xE5F2FD, 0xD6E6F4, 0xA4C4F4, 0x638BFC, 0x2A60FF, 0x0039DE, 0x1000CD, 0x1B119A, 0x1A1460),
-            ramp(Blue100, Blue200, Blue300, Blue400, Blue500, Blue600, Blue700, Blue800, Blue900),
+            listOf(Blue100, Blue200, Blue300, Blue400, Blue500, Blue600, Blue700, Blue800, Blue900),
         )
         assertEquals(
             hexes(0xFAE7FF, 0xF5CEFF, 0xED8FFF, 0xE974FE, 0xDC40F5, 0xC320D9, 0xA417B4, 0x721778, 0x4B0151),
-            ramp(Pink100, Pink200, Pink300, Pink400, Pink500, Pink600, Pink700, Pink800, Pink900),
+            listOf(Pink100, Pink200, Pink300, Pink400, Pink500, Pink600, Pink700, Pink800, Pink900),
         )
         assertEquals(
             hexes(0xFFE5E1, 0xFFCEC7, 0xFFABA0, 0xFF6C58, 0xF8523B, 0xE5351D, 0xC12914, 0x7B2215, 0x421006),
-            ramp(Red100, Red200, Red300, Red400, Red500, Red600, Red700, Red800, Red900),
+            listOf(Red100, Red200, Red300, Red400, Red500, Red600, Red700, Red800, Red900),
         )
         assertEquals(
             hexes(0xF9FFCF, 0xEFF7BB, 0xE9F37D, 0xE6EA23, 0xD7DC00, 0xBFC300, 0x9B9E00, 0x797C00, 0x444600),
-            ramp(Yellow100, Yellow200, Yellow300, Yellow400, Yellow500, Yellow600, Yellow700, Yellow800, Yellow900),
+            listOf(Yellow100, Yellow200, Yellow300, Yellow400, Yellow500, Yellow600, Yellow700, Yellow800, Yellow900),
         )
         assertEquals(
             hexes(0xD6FFC8, 0xB0FF97, 0x87FB67, 0x53F12A, 0x31D70B, 0x21AC04, 0x1B8308, 0x185710, 0x063102),
-            ramp(Green100, Green200, Green300, Green400, Green500, Green600, Green700, Green800, Green900),
+            listOf(Green100, Green200, Green300, Green400, Green500, Green600, Green700, Green800, Green900),
         )
         assertEquals(
             hexes(0xF1F3F7, 0xE9EBEF, 0xE4E7EB, 0xDCDFE4, 0xC9CCD1, 0xA9AEB6, 0x4A4D52),
-            ramp(Dim50, Dim100, Dim150, Dim200, Dim300, Dim400, Dim700),
+            listOf(Dim50, Dim100, Dim150, Dim200, Dim300, Dim400, Dim700),
         )
     }
 
@@ -95,83 +94,80 @@ class KitStyleTest {
      * screens from before the sidecar draw with them).
      */
     private val roles: Map<String, Pair<Long, Long>> = mapOf(
-        "pageBackground" to (0xFF101010 to 0xFFDCDFE4),
-        "sheetBackground" to (0xFF151515 to 0xFFE9EBEF),
-        "panelBackground" to (0xFF2A2A2A to 0xFFDCDFE4),
-        "sheetPanelBackground" to (0xFF2A2A2A to 0xFFE9EBEF),
-        "scrim" to (0x99000000 to 0x52101010),
-        "tintedBackground" to (0xFF1C1C1C to 0xFFE9EBEF),
-        "sheetCardBackground" to (0xFF1C1C1C to 0xFFDCDFE4),
-        "barBackground" to (0xFF101010 to 0xFFE9EBEF),
-        "connectShape" to (0xFF1C1C1C to 0xFFE9EBEF),
-        "connectRingGap" to (0xFF101010 to 0xFFE9EBEF),
-        "connectGridEvaluating" to (0xFFEFF7BB to 0xFFA9AEB6),
-        "subtleOverlay" to (0x0AFFFFFF to 0x0A101010), // outside
-        "mediumOverlay" to (0x1AFFFFFF to 0x1A101010), // outside
-        "border" to (0x1FFFFFFF to 0x29101010),
-        "sunken" to (0x40000000 to 0x0F101010), // outside
-        "codePillBackground" to (0x59000000 to 0x0F101010), // outside
-        "dialogBackground" to (0xFF151515 to 0xFFE9EBEF),
+        "pageBackground" to (0xFF101010L to 0xFFDCDFE4L),
+        "sheetBackground" to (0xFF151515L to 0xFFE9EBEFL),
+        "panelBackground" to (0xFF2A2A2AL to 0xFFDCDFE4L),
+        "sheetPanelBackground" to (0xFF2A2A2AL to 0xFFE9EBEFL),
+        "scrim" to (0x99000000L to 0x52101010L),
+        "tintedBackground" to (0xFF1C1C1CL to 0xFFE9EBEFL),
+        "sheetCardBackground" to (0xFF1C1C1CL to 0xFFDCDFE4L),
+        "barBackground" to (0xFF101010L to 0xFFE9EBEFL),
+        "connectShape" to (0xFF1C1C1CL to 0xFFE9EBEFL),
+        "connectRingGap" to (0xFF101010L to 0xFFE9EBEFL),
+        "connectGridEvaluating" to (0xFFEFF7BBL to 0xFFA9AEB6L),
+        "subtleOverlay" to (0x0AFFFFFFL to 0x0A101010L), // outside
+        "mediumOverlay" to (0x1AFFFFFFL to 0x1A101010L), // outside
+        "border" to (0x1FFFFFFFL to 0x29101010L),
+        "sunken" to (0x40000000L to 0x0F101010L), // outside
+        "codePillBackground" to (0x59000000L to 0x0F101010L), // outside
+        "dialogBackground" to (0xFF151515L to 0xFFE9EBEFL),
         "dialogOverlay" to (0x00000000L to 0x00000000L),
-        "dragHandle" to (0xFFC8C8C8 to 0xFFA9AEB6),
-        "noticeBackground" to (0xFF000000 to 0xFFE9EBEF),
-        "globeGraticule" to (0x60CCCCCC to 0x40101010), // outside
-        "textPrimary" to (0xFFFFFFFF to 0xFF101010),
-        "textOnBackground" to (0xFFFFFFFF to 0xFF101010),
-        "textMuted" to (0xFF989898 to 0xFF4A4D52),
-        "textFaint" to (0xFF989898 to 0xFF5C6066),
-        "textDanger" to (0xFFFF6C58 to 0xFFA0221A),
-        "disabledIcon" to (0xFF888888 to 0xFFA9AEB6), // dark outside
-        "onHueFill" to (0xFF101010 to 0xFFFFFFFF),
-        "blueMedium" to (0xFF638BFC to 0xFF0039DE),
-        "buttonBlue" to (0xFF638BFC to 0xFF2A60FF),
-        "blueLight" to (0xFFD6E6F4 to 0xFF245785),
-        "blueDark" to (0xFF1A1460 to 0xFFE5F2FD),
-        "pink" to (0xFFED8FFF to 0xFFA417B4),
-        "navSelected" to (0xFFED8FFF to 0xFFC320D9),
-        "red" to (0xFFFF6C58 to 0xFFA0221A),
-        "redIcon" to (0xFFFF6C58 to 0xFFE5351D),
-        "redDark" to (0xFF421006 to 0xFFFFE5E1),
-        "green" to (0xFF87FB67 to 0xFF185710),
-        "greenStrong" to (0xFF31D70B to 0xFF185710),
-        "yellow" to (0xFFEFF7BB to 0xFF734A00),
-        "yellowStrong" to (0xFFE6EA23 to 0xFF797C00),
-        "amber" to (0xFFF5C242 to 0xFF734A00),
-        "mutedCoral" to (0xFFC8604F to 0xFFA04030), // outside
-        "blueDeep" to (0xFF2A60FF to 0xFF0039DE),
-        "statusBlue" to (0xFF2A60FF to 0xFF2A60FF),
-        "statusGreen" to (0xFF87FB67 to 0xFF1B8308),
-        "statusYellow" to (0xFFE6EA23 to 0xFF9C7000),
-        "statusRed" to (0xFFFF6C58 to 0xFFE5351D),
-        "proGoldText" to (0xFFFFE082 to 0xFF6A5100),
-        "proGoldStrongText" to (0xFFFFC400 to 0xFF6A5100),
-        "referralGoldText" to (0xFFFFD76A to 0xFF6A5100),
-        "referralGoldStrongText" to (0xFFF5B93C to 0xFF6A5100),
-        "switchHighlight" to (0xFFA4C4F4 to 0xFF0039DE),
-        "chipBackground" to (0xFF2B2B2B to 0xFFE9EBEF),
-        "textSubtle" to (0xFFBDBDBD to 0xFF4A4D52), // dark outside
-        "stepperOutline" to (0x59FFFFFF to 0x59101010),
-        "cursor" to (0xFF2A60FF to 0xFF2A60FF),
-        "fieldText" to (0xFFD3D3D3 to 0xFF101010), // dark outside
-        "onImageText" to (0xFFFFFFFF to 0xFFED8FFF),
-        "onImageHalo" to (0x00000000L to 0xE6101010),
-        "connectGridNotAdded" to (0xFF6B7280 to 0xFFA9AEB6),
-        "connectedDotRing" to (0x00000000L to 0x3D101010),
-        "connectGlobeWash" to (0x0AFFFFFF to 0x0A101010),
-        "connectGridLine" to (0xFF101010 to 0xFFC9CCD1),
-        "connectShapeHover" to (0xFF242424 to 0xFFF1F3F7),
-        "buttonBlueHover" to (0xFF5C81E9 to 0xFF2152E6),
-        "buttonBluePressed" to (0xFF597CE0 to 0xFF1A47CC),
-        "focusRing" to (0xFFD6E6F4 to 0xFF0039DE),
-        "secondaryButtonFill" to (0xFFFFFFFF to 0xFFF1F3F7), // outside: the older screens' filled secondary
-        "secondaryButtonBorder" to (0x00000000L to 0x29101010), // outside
-        "cautionChip" to (0xFFE6EA23 to 0xFF734A00),
-        "floatingHairline" to (0x1FFFFFFF to 0x29101010),
-        "floatingShadow" to (0x00000000L to 0x24101010),
-        "hoverLighten" to (0x00000000L to 0x3BFFFFFF),
-        "faintMark" to (0xFF5A5A5A to 0xFF5C6066),
-        "controlOutline" to (0x59FFFFFF to 0x59101010),
-        "connectShapeEdge" to (0x00000000L to 0x29101010),
+        "dragHandle" to (0xFFC8C8C8L to 0xFFA9AEB6L),
+        "noticeBackground" to (0xFF000000L to 0xFFE9EBEFL),
+        "globeGraticule" to (0x60CCCCCCL to 0x40101010L), // outside
+        "textPrimary" to (0xFFFFFFFFL to 0xFF101010L),
+        "textOnBackground" to (0xFFFFFFFFL to 0xFF101010L),
+        "textMuted" to (0xFF989898L to 0xFF4A4D52L),
+        "textFaint" to (0xFF989898L to 0xFF5C6066L),
+        "textDanger" to (0xFFFF6C58L to 0xFFA0221AL),
+        "disabledIcon" to (0xFF888888L to 0xFFA9AEB6L), // dark outside
+        "onHueFill" to (0xFF101010L to 0xFFFFFFFFL),
+        "blueMedium" to (0xFF638BFCL to 0xFF0039DEL),
+        "buttonBlue" to (0xFF638BFCL to 0xFF2A60FFL),
+        "blueLight" to (0xFFD6E6F4L to 0xFF245785L),
+        "blueDark" to (0xFF1A1460L to 0xFFE5F2FDL),
+        "pink" to (0xFFED8FFFL to 0xFFA417B4L),
+        "navSelected" to (0xFFED8FFFL to 0xFFC320D9L),
+        "red" to (0xFFFF6C58L to 0xFFA0221AL),
+        "redIcon" to (0xFFFF6C58L to 0xFFE5351DL),
+        "redDark" to (0xFF421006L to 0xFFFFE5E1L),
+        "green" to (0xFF87FB67L to 0xFF185710L),
+        "greenStrong" to (0xFF31D70BL to 0xFF185710L),
+        "yellow" to (0xFFEFF7BBL to 0xFF734A00L),
+        "yellowStrong" to (0xFFE6EA23L to 0xFF797C00L),
+        "amber" to (0xFFF5C242L to 0xFF734A00L),
+        "mutedCoral" to (0xFFC8604FL to 0xFFA04030L), // outside
+        "blueDeep" to (0xFF2A60FFL to 0xFF0039DEL),
+        "statusBlue" to (0xFF2A60FFL to 0xFF2A60FFL),
+        "statusGreen" to (0xFF87FB67L to 0xFF1B8308L),
+        "statusYellow" to (0xFFE6EA23L to 0xFF9C7000L),
+        "statusRed" to (0xFFFF6C58L to 0xFFE5351DL),
+        "proGoldText" to (0xFFFFE082L to 0xFF6A5100L),
+        "proGoldStrongText" to (0xFFFFC400L to 0xFF6A5100L),
+        "referralGoldText" to (0xFFFFD76AL to 0xFF6A5100L),
+        "referralGoldStrongText" to (0xFFF5B93CL to 0xFF6A5100L),
+        "switchHighlight" to (0xFFA4C4F4L to 0xFF0039DEL),
+        "chipBackground" to (0xFF2B2B2BL to 0xFFE9EBEFL),
+        "textSubtle" to (0xFFBDBDBDL to 0xFF4A4D52L), // dark outside
+        "stepperOutline" to (0x59FFFFFFL to 0x59101010L),
+        "cursor" to (0xFF2A60FFL to 0xFF2A60FFL),
+        "onImageText" to (0xFFFFFFFFL to 0xFFED8FFFL),
+        "onImageHalo" to (0x00000000L to 0xE6101010L),
+        "connectGridNotAdded" to (0xFF6B7280L to 0xFFA9AEB6L),
+        "connectedDotRing" to (0x00000000L to 0x3D101010L),
+        "connectGlobeWash" to (0x0AFFFFFFL to 0x0A101010L),
+        "connectGridLine" to (0xFF101010L to 0xFFC9CCD1L),
+        "connectShapeHover" to (0xFF242424L to 0xFFF1F3F7L),
+        "buttonBlueHover" to (0xFF5C81E9L to 0xFF2152E6L),
+        "buttonBluePressed" to (0xFF597CE0L to 0xFF1A47CCL),
+        "focusRing" to (0xFFD6E6F4L to 0xFF0039DEL),
+        "cautionChip" to (0xFFE6EA23L to 0xFF734A00L),
+        "floatingHairline" to (0x1FFFFFFFL to 0x29101010L),
+        "floatingShadow" to (0x00000000L to 0x24101010L),
+        "hoverLighten" to (0x00000000L to 0x3BFFFFFFL),
+        "faintMark" to (0xFF5A5A5AL to 0xFF5C6066L),
+        "controlOutline" to (0x59FFFFFFL to 0x59101010L),
+        "connectShapeEdge" to (0x00000000L to 0x29101010L),
     )
 
     @Test
@@ -369,5 +365,14 @@ class KitStyleTest {
         assertEquals("not from the kit", "", found.joinToString("\n"))
         val stale = named.flatMap { (path, words) -> words.map { path to it.first } }.filter { it !in used }
         assertEquals("exceptions that nothing needs", emptyList<Pair<String, String>>(), stale)
+    }
+
+    /** The minimal button is URTextButton in every screen, older ones too. */
+    @Test
+    fun noScreenDrawsMaterialsTextButton() {
+        val sets = moduleFile("src").listFiles()!!.filter { it.isDirectory && !it.name.startsWith("test") && !it.name.startsWith("androidTest") }
+        val found = sets.flatMap { set -> File(set, "java").walk().filter { it.extension == "kt" && it.name != "URTextButton.kt" }.toList() }
+            .filter { file -> file.readLines().any { """material3\.TextButton\b|(?<![\w.])TextButton\s*[({]""".toRegex().containsMatchIn(it) } }
+        assertEquals("Material's TextButton", emptyList<String>(), found.map { it.name })
     }
 }

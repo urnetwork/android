@@ -274,7 +274,7 @@ private fun BittensorKeyMainContent(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             URButton(
                 onClick = { model.hide() },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.weight(1f),
             ) { buttonTextStyle ->
                 Icon(Icons.Filled.VisibilityOff, contentDescription = null, modifier = Modifier.size(20.dp))
@@ -283,7 +283,7 @@ private fun BittensorKeyMainContent(
             }
             URButton(
                 onClick = { model.copy(pasteboard) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.weight(1f),
             ) { buttonTextStyle ->
                 Icon(

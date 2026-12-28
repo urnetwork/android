@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.LocalTakeout
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 
@@ -104,7 +104,7 @@ internal fun NoticeAction(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    TextButton(
+    URTextButton(
         onClick = onClick,
         enabled = enabled,
         contentPadding = PaddingValues(0.dp)

@@ -77,7 +77,7 @@ fun OnboardingOverlay() {
                         // todo - login
                         // todo - animate out
                     },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     borderColor = InkOnBright
                 ) { buttonTextStyle ->
                     Row(

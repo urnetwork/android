@@ -170,7 +170,7 @@ fun ProFeaturesNotice(navController: NavController) {
         ) {
             URButton(
                 onClick = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.pro_features_upgrade")
@@ -185,7 +185,7 @@ fun ProFeaturesNotice(navController: NavController) {
             }
             URButton(
                 onClick = { navController.navigate(Route.ManageDevices) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.pro_features_manage_devices")

@@ -28,7 +28,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -59,6 +58,7 @@ import androidx.navigation.NavController
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
@@ -268,7 +268,7 @@ fun SignInClientLimitDialog(
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)
@@ -505,7 +505,7 @@ private fun ManageDevicesRows(
 
             !ui.loaded && ui.loadFailed && !ui.loading -> item(key = "load-failed") {
                 ManageDevicesMessage(stringResource(id = R.string.manage_devices_load_failed)) {
-                    TextButton(onClick = actions::refresh) {
+                    URTextButton(onClick = actions::refresh) {
                         Text(stringResource(id = R.string.try_again))
                     }
                 }
@@ -641,7 +641,7 @@ private fun ManageDevicesFailed(message: String, onRetry: () -> Unit) {
             color = Red,
             modifier = Modifier.weight(1f)
         )
-        TextButton(onClick = onRetry) {
+        URTextButton(onClick = onRetry) {
             Text(stringResource(id = R.string.try_again))
         }
     }
@@ -675,7 +675,7 @@ private fun ManageDevicesProFeaturesNotice(prompt: ProFeaturesPromptUi, onUpgrad
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = upgrade,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("acceptance.manage_devices_pro_features_upgrade")
@@ -804,7 +804,7 @@ private fun ManagedDeviceRow(
                     modifier = Modifier.size(20.dp)
                 )
             } else {
-                TextButton(
+                URTextButton(
                     onClick = onRemove,
                     enabled = removing == null,
                     modifier = Modifier.testTag("acceptance.manage_devices_remove")
@@ -869,7 +869,7 @@ private fun ManageDevicesConfirmDialog(
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

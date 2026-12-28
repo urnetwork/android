@@ -215,7 +215,7 @@ fun WalletDisconnectDialog(
                         Spacer(modifier = Modifier.height(8.dp))
                         URButton(
                             onClick = onSendCode,
-                            style = ButtonStyle.OUTLINE,
+                            style = ButtonStyle.SECONDARY,
                             enabled = resendReady && !state.disconnecting,
                             isProcessing = state.sending,
                             modifier = Modifier.fillMaxWidth()
@@ -228,7 +228,7 @@ fun WalletDisconnectDialog(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth()
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.cancel), style = buttonTextStyle)

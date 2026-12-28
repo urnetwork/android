@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,6 +19,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.components.URTextButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,7 +91,7 @@ fun FinishSigningInOffer() {
             }
         },
         confirmButton = {
-            TextButton(
+            URTextButton(
                 enabled = !inProgress,
                 onClick = signIn,
             ) {
@@ -99,7 +99,7 @@ fun FinishSigningInOffer() {
             }
         },
         dismissButton = {
-            TextButton(enabled = !inProgress, onClick = { dismissed = true }) {
+            URTextButton(enabled = !inProgress, onClick = { dismissed = true }) {
                 Text(stringResource(id = R.string.cancel))
             }
         },

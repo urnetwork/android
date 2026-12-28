@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +26,7 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.ContextMenuBox
@@ -54,7 +54,7 @@ internal fun NetworkPeersListOff(
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
         )
-        TextButton(onClick = onManageDevices) {
+        URTextButton(onClick = onManageDevices) {
             Text(stringResource(id = R.string.manage_devices))
         }
     }

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect.providerlocations
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.components.isTabletWidth
 import com.bringyour.network.ui.components.TabletLayout
@@ -45,7 +46,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -446,7 +446,7 @@ private fun ProviderLocationRowItem(
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
-                    TextButton(
+                    URTextButton(
                         onClick = onStay,
                         contentPadding = PaddingValues(horizontal = 0.dp),
                     ) {

@@ -14,7 +14,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -35,6 +34,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.referral.RoyalWelcomeContent
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
@@ -130,7 +130,7 @@ fun UpdateReferralNetworkBottomSheet(
                 viewModel.setDisplayUnlinkAlert(false)
             },
             confirmButton = {
-                TextButton(
+                URTextButton(
                     onClick = {
                         referralCodeViewModel.unlinkReferralNetwork { outcome ->
                             if (outcome == Sdk.ReferralNetworkUpdateOutcomeUnlinked) {
@@ -147,7 +147,7 @@ fun UpdateReferralNetworkBottomSheet(
                 }
             },
             dismissButton = {
-                TextButton(
+                URTextButton(
                     onClick = {
                         viewModel.setDisplayUnlinkAlert(false)
                     }

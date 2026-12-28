@@ -296,7 +296,7 @@ fun EmailChangeSheet(
                     Spacer(modifier = Modifier.height(8.dp))
                     URButton(
                         onClick = close,
-                        style = ButtonStyle.OUTLINE,
+                        style = ButtonStyle.SECONDARY,
                         enabled = !busy,
                         modifier = Modifier.fillMaxWidth()
                     ) { buttonTextStyle ->

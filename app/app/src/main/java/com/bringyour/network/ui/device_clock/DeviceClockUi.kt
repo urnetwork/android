@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.shell.LocalDeviceClockSaid
 import com.bringyour.network.ui.theme.TextMuted
 import java.util.Locale
@@ -105,12 +105,12 @@ fun DeviceClockPrompt(
             )
         },
         confirmButton = {
-            TextButton(onClick = openSettings) {
+            URTextButton(onClick = openSettings) {
                 Text(stringResource(id = R.string.settings))
             }
         },
         dismissButton = {
-            TextButton(onClick = dismiss) {
+            URTextButton(onClick = dismiss) {
                 Text(stringResource(id = R.string.close))
             }
         },

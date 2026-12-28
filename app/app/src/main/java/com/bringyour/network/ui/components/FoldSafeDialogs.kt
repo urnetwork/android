@@ -54,7 +54,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.theme.DragHandle
+import com.bringyour.network.ui.theme.Scrim
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.floatingEdge
 import kotlin.math.roundToInt
 
@@ -415,14 +418,14 @@ fun FoldSafeModalBottomSheet(
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberFoldSafeSheetState(),
     sheetMaxWidth: Dp = BottomSheetDefaults.SheetMaxWidth,
-    containerColor: Color = BottomSheetDefaults.ContainerColor,
+    containerColor: Color = SheetBackground,
     contentColor: Color = contentColorFor(containerColor),
     properties: ModalBottomSheetProperties = ModalBottomSheetDefaults.properties,
     // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
     // the light one, not Material's
     dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },
-    shape: Shape = BottomSheetDefaults.ExpandedShape,
-    scrimColor: Color = BottomSheetDefaults.ScrimColor,
+    shape: Shape = KitShape.sheet,
+    scrimColor: Color = Scrim,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val placement = rememberFoldPlacement()

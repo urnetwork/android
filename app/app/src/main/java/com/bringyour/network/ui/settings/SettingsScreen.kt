@@ -4,6 +4,7 @@ package com.bringyour.network.ui.settings
 import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.BuildConfig
 import android.app.Activity
@@ -49,7 +50,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -1010,7 +1010,7 @@ private fun SettingsScreen(
                     color = TextPrimary
                 )
 
-                TextButton(onClick = {
+                URTextButton(onClick = {
                     authCodeCreate()
                     setDisplayAuthCodeDialog(true)
                 }) {
@@ -1079,7 +1079,7 @@ private fun SettingsScreen(
                     if ((hasSeedphrase && isRegeneratingSeedphrase) || (!hasSeedphrase && isGeneratingSeedphrase)) {
                         CircularProgressIndicator(modifier = Modifier.width(16.dp))
                     } else {
-                        TextButton(onClick = {
+                        URTextButton(onClick = {
                             onSeedphraseActionClick(
                                 if (hasSeedphrase) SeedphraseAction.REGENERATE else SeedphraseAction.GENERATE
                             )
@@ -1105,7 +1105,7 @@ private fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
-                TextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
+                URTextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
                     Text(stringResource(id = R.string.seedphrase_show), color = BlueMedium)
                 }
             }
@@ -1134,7 +1134,7 @@ private fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         // a verified change of the email sign-in, with a code to each address
                         if (method == "email" && emailChangeAvailable) {
-                            TextButton(onClick = onChangeEmailClick) {
+                            URTextButton(onClick = onChangeEmailClick) {
                                 Text(
                                     stringResource(id = R.string.email_change),
                                     color = BlueMedium
@@ -1145,7 +1145,7 @@ private fun SettingsScreen(
                         // removing the last method would permanently lock the
                         // account after logout -- keep at least one way to sign in
                         if (authMethods.size > 1) {
-                            TextButton(onClick = { onRemoveAuthMethod(method) }) {
+                            URTextButton(onClick = { onRemoveAuthMethod(method) }) {
                                 Text(
                                     stringResource(id = R.string.remove),
                                     color = TextDanger
@@ -1156,7 +1156,7 @@ private fun SettingsScreen(
                 }
             }
 
-            TextButton(onClick = onAddAuthMethodClick) {
+            URTextButton(onClick = onAddAuthMethodClick) {
                 Text(
                     stringResource(id = R.string.add_sign_in_method),
                     color = BlueMedium
@@ -2249,7 +2249,7 @@ private fun SettingsScreen(
                     )
                 } else {
 
-                    TextButton(onClick = {
+                    URTextButton(onClick = {
                         signAndVerifySeekerHolder()
                     }) {
                         Text(
@@ -2513,7 +2513,7 @@ private fun SettingsScreen(
                     if (deleteAccountConnections.canDeleteAnyway) {
                         URButton(
                             onClick = { askForDeletion(true) },
-                            style = ButtonStyle.OUTLINE,
+                            style = ButtonStyle.SECONDARY,
                             enabled = deleteEnabled,
                             modifier = Modifier.fillMaxWidth()
                         ) { buttonTextStyle ->
@@ -2534,7 +2534,7 @@ private fun SettingsScreen(
                             onClick = {
                                 setShowDeleteAccountDialog(false)
                             },
-                            style = ButtonStyle.OUTLINE,
+                            style = ButtonStyle.SECONDARY,
                             enabled = !isDeletingAccount,
                             modifier = Modifier.weight(1f)
                         ) { buttonTextStyle ->
@@ -2573,7 +2573,7 @@ private fun DeleteAccountTeams(warning: DeleteAccountWarning, openTeam: ((networ
         Spacer(modifier = Modifier.height(12.dp))
         Text(stringResource(id = team.lineRes, pageName(team.name)), style = MaterialTheme.typography.bodyLarge)
         if (openTeam != null) {
-            TextButton(onClick = { openTeam(team.networkId) }, enabled = enabled, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)) {
+            URTextButton(onClick = { openTeam(team.networkId) }, enabled = enabled, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)) {
                 Text(stringResource(id = R.string.provider_key_open, pageName(team.name)))
             }
         }
@@ -2618,7 +2618,7 @@ internal fun DeleteAccountConnectionsList(connections: DeleteAccountConnections)
             style = MaterialTheme.typography.bodyMedium
         )
         if (signIn.page.isNotEmpty()) {
-            TextButton(
+            URTextButton(
                 onClick = { runCatching { uriHandler.openUri(signIn.page) } },
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
             ) {
@@ -2688,7 +2688,7 @@ private fun DeleteAccountSubscriptionWarning(
             style = MaterialTheme.typography.bodyMedium,
             color = if (subscription.deletionCancels) TextMuted else TextDanger
         )
-        TextButton(
+        URTextButton(
             onClick = {
                 openingStore = subscription.store
                 openFailedLine = null

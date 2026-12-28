@@ -15,7 +15,6 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
@@ -262,7 +262,7 @@ internal fun ProductUpdatesRow(
                     color = TextPrimary,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
                 )
-                TextButton(
+                URTextButton(
                     onClick = onResend,
                     enabled = !updating,
                 ) {

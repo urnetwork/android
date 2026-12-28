@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.referrals
 
 import com.bringyour.network.ui.components.URSnackbarHost
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -31,7 +32,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -328,7 +328,7 @@ fun ReferralsScreenContent(
                             color = TextPrimary
                         )
 
-                        TextButton(onClick = onUpdateReferralNetwork) {
+                        URTextButton(onClick = onUpdateReferralNetwork) {
                             Text(
                                 stringResource(id = R.string.update),
                                 color = BlueMedium
@@ -368,7 +368,7 @@ private fun ReferralStatColumn(
                 color = TextMuted,
                 modifier = Modifier.semantics { contentDescription = loadFailed }
             )
-            TextButton(
+            URTextButton(
                 onClick = onRetry,
                 contentPadding = PaddingValues(0.dp),
             ) {

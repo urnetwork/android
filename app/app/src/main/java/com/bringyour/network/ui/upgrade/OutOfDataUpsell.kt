@@ -330,7 +330,7 @@ fun ProOutOfDataActions(
                             BuyDataTap.OPEN -> openBuyData(context, url)
                         }
                     },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("acceptance.out_of_data_buy_data")
@@ -349,7 +349,7 @@ fun ProOutOfDataActions(
                     ClientEvents.upsellOutOfDataTapped(ClientEvents.UPSELL_PLAN_PRO, ClientEvents.UPSELL_OFFER_DATA)
                     isPresentingRedeemSheet = true
                 },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.out_of_data_redeem_code")

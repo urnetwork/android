@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -41,6 +40,7 @@ import androidx.lifecycle.ViewModel
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.device_clock.DeviceClockMessage
 import com.bringyour.network.ui.device_clock.DeviceClockPrompt
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -229,7 +229,7 @@ fun CantReachRegionPrompt(
             onDismissRequest = { prompt.close() },
             text = { Text(stringResource(id = R.string.cant_reach_urnetwork_choose_region)) },
             confirmButton = {
-                TextButton(onClick = {
+                URTextButton(onClick = {
                     prompt.dismiss()
                     viewModel.model.refresh()
                     showPicker = true
@@ -238,7 +238,7 @@ fun CantReachRegionPrompt(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { prompt.close() }) {
+                URTextButton(onClick = { prompt.close() }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -310,7 +310,7 @@ fun ConnectionRegionPicker(
             }
         },
         confirmButton = {
-            TextButton(onClick = dismiss) {
+            URTextButton(onClick = dismiss) {
                 Text(stringResource(id = R.string.close))
             }
         }

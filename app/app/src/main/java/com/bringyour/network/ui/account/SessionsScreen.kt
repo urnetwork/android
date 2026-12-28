@@ -40,7 +40,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -87,6 +86,7 @@ import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -277,7 +277,7 @@ private fun SessionsContent(
 
                     SessionsBody.LoadFailed -> item(key = "load-failed") {
                         SessionsBodyMessage(ui.body) {
-                            TextButton(onClick = onRefresh) {
+                            URTextButton(onClick = onRefresh) {
                                 Text(stringResource(id = R.string.try_again))
                             }
                         }
@@ -470,7 +470,7 @@ private fun SessionGroupHeader(
 /** Show more: the next rows of the section above it. */
 @Composable
 private fun SessionsShowMore(onClick: () -> Unit) {
-    TextButton(
+    URTextButton(
         onClick = onClick,
         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
@@ -738,7 +738,7 @@ private fun SessionsConfirmDialog(
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

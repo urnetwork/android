@@ -27,7 +27,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.stats.NetworkPeersListOff
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.SegmentLabel
@@ -429,7 +429,7 @@ internal fun ConnectActionButtonRow(
         val disconnectButton: @Composable (Modifier) -> Unit = { buttonModifier ->
             URButton(
                 onClick = disconnect,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = buttonModifier.testTag("acceptance.disconnect")
             ) { buttonTextStyle ->
                 Row(
@@ -460,7 +460,7 @@ internal fun ConnectActionButtonRow(
                     onClick = {
                         navController.navigateToUpgradeForBalanceBlock()
                     },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("acceptance.insufficient_balance_upgrade")
@@ -542,7 +542,7 @@ internal fun ConnectActionButtonRow(
     //                    application?.startVpnService()
                         reconnectTunnel()
                     },
-                    style = ButtonStyle.OUTLINE
+                    style = ButtonStyle.SECONDARY
                 ) { buttonTextStyle ->
                     Text(
                         stringResource(id = R.string.reconnect),
@@ -751,7 +751,7 @@ internal fun ConnectActionNotices(
                         .padding(horizontal = 4.dp)
                 )
             }
-            TextButton(
+            URTextButton(
                 onClick = {
                     runCatching {
                         context.startActivity(
@@ -996,7 +996,7 @@ internal fun ConnectPlanCard(
 
                 if (shownPlan.sellsPro) {
 
-                    TextButton(onClick = {
+                    URTextButton(onClick = {
                         // the same upgrade flow Account's "Change" opens; this used to
                         // launch the onboarding funnel instead of the plan picker
                         navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
@@ -1167,7 +1167,7 @@ fun OpenProviderListButton(
 
             // the row's own click does the same, so the keyboard stops on the
             // row once rather than twice
-            TextButton(
+            URTextButton(
                 onClick = onClick,
                 modifier = Modifier.focusProperties { canFocus = false },
             ) {

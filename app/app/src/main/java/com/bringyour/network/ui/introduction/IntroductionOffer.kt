@@ -16,7 +16,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.theme.TextMuted
@@ -214,7 +214,7 @@ fun IntroductionOffer(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                TextButton(
+                URTextButton(
                     onClick = { decline(Sdk.OfferDeclineControlFreePlanLink) },
                     colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
                 ) {

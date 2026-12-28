@@ -35,7 +35,6 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -210,6 +209,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
@@ -1064,7 +1064,7 @@ private fun MainNavHostContent(
             text = { Text(changePlanError) },
             confirmButton = {
                 val retryUpgrade = planViewModel.retryUpgrade
-                TextButton(
+                URTextButton(
                     onClick = {
                         planViewModel.setChangePlanError(null)
                         retryUpgrade?.invoke()
@@ -1080,7 +1080,7 @@ private fun MainNavHostContent(
             dismissButton = {
                 // only a second button when there is actually something to retry
                 if (planViewModel.retryUpgrade != null) {
-                    TextButton(onClick = { planViewModel.setChangePlanError(null) }) {
+                    URTextButton(onClick = { planViewModel.setChangePlanError(null) }) {
                         Text(stringResource(id = R.string.close))
                     }
                 }
@@ -1158,7 +1158,7 @@ private fun MainNavHostContent(
             onDismissRequest = { showSolanaCheckDelayedDialog = false },
             text = { Text(stringResource(id = R.string.payment_confirmation_delayed)) },
             confirmButton = {
-                TextButton(onClick = { showSolanaCheckDelayedDialog = false }) {
+                URTextButton(onClick = { showSolanaCheckDelayedDialog = false }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1174,7 +1174,7 @@ private fun MainNavHostContent(
             title = { Text(stringResource(id = R.string.payment_received_title)) },
             text = { Text(stringResource(id = R.string.payment_confirmation_delayed)) },
             confirmButton = {
-                TextButton(onClick = { showConfirmationDelayedDialog = false }) {
+                URTextButton(onClick = { showConfirmationDelayedDialog = false }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1210,7 +1210,7 @@ private fun MainNavHostContent(
                 Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, outcomeUnknown) { id -> refusalContext.getString(id) })
             },
             confirmButton = {
-                TextButton(
+                URTextButton(
                     onClick = {
                         subscriptionBalanceViewModel.dismissPurchaseRefusal()
                         if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
@@ -1222,7 +1222,7 @@ private fun MainNavHostContent(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
+                URTextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1253,7 +1253,7 @@ private fun MainNavHostContent(
             onDismissRequest = { showPurchaseWrongNetworkDialog = false },
             text = { Text(stringResource(id = R.string.subscription_purchased_under_different_account)) },
             confirmButton = {
-                TextButton(onClick = { showPurchaseWrongNetworkDialog = false }) {
+                URTextButton(onClick = { showPurchaseWrongNetworkDialog = false }) {
                     Text(stringResource(id = R.string.close))
                 }
             }

@@ -129,7 +129,7 @@ fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
 
             URButton(
                 onClick = waitForRefresh,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.testTag("acceptance.upgrade_wait_for_refresh")
             ) { buttonTextStyle ->
                 Text(

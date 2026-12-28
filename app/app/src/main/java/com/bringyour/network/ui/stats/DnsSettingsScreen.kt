@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.stats
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -33,7 +34,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -569,7 +569,7 @@ private fun DnsSelectionPanel(
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 if (status.showUseDefault) {
-                    TextButton(onClick = useDefault) {
+                    URTextButton(onClick = useDefault) {
                         Text(
                             stringResource(id = R.string.dns_status_use_default),
                             color = Pink
@@ -577,7 +577,7 @@ private fun DnsSelectionPanel(
                     }
                 }
                 if (status.showChangeLocation) {
-                    TextButton(onClick = changeLocation) {
+                    URTextButton(onClick = changeLocation) {
                         Text(
                             stringResource(id = R.string.dns_status_change_location),
                             color = Pink
@@ -585,7 +585,7 @@ private fun DnsSelectionPanel(
                     }
                 }
                 if (dashboardLink != null) {
-                    TextButton(onClick = { runCatching { uriHandler.openUri(status.verificationUrl) } }) {
+                    URTextButton(onClick = { runCatching { uriHandler.openUri(status.verificationUrl) } }) {
                         Text(
                             dashboardLink,
                             color = Pink
@@ -629,7 +629,7 @@ private fun DnsSelectionPanel(
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (preset.privacyUrl.isNotEmpty()) {
-                        TextButton(onClick = { runCatching { uriHandler.openUri(preset.privacyUrl) } }) {
+                        URTextButton(onClick = { runCatching { uriHandler.openUri(preset.privacyUrl) } }) {
                             Text(
                                 stringResource(id = R.string.dns_preset_privacy_link),
                                 color = Pink
@@ -637,7 +637,7 @@ private fun DnsSelectionPanel(
                         }
                     }
                     if (preset.helpUrl.isNotEmpty()) {
-                        TextButton(onClick = { runCatching { uriHandler.openUri(preset.helpUrl) } }) {
+                        URTextButton(onClick = { runCatching { uriHandler.openUri(preset.helpUrl) } }) {
                             Text(
                                 stringResource(id = R.string.dns_preset_help_link),
                                 color = Pink
@@ -687,19 +687,19 @@ private fun DnsDroppedNotice(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = choose) {
+            URTextButton(onClick = choose) {
                 Text(
                     stringResource(id = R.string.dns_preset_dropped_choose),
                     color = Pink
                 )
             }
-            TextButton(onClick = enterCustom) {
+            URTextButton(onClick = enterCustom) {
                 Text(
                     stringResource(id = R.string.dns_preset_dropped_custom),
                     color = Pink
                 )
             }
-            TextButton(onClick = dismiss) {
+            URTextButton(onClick = dismiss) {
                 Text(
                     stringResource(id = R.string.got_it),
                     color = Pink
@@ -895,7 +895,7 @@ private fun DnsPersonalIdField(
             )
         }
         if (preset.personalIdHelpUrl.isNotEmpty()) {
-            TextButton(onClick = { runCatching { uriHandler.openUri(preset.personalIdHelpUrl) } }) {
+            URTextButton(onClick = { runCatching { uriHandler.openUri(preset.personalIdHelpUrl) } }) {
                 Text(
                     stringResource(id = R.string.dns_personal_id_dashboard_link, providerName),
                     color = Pink

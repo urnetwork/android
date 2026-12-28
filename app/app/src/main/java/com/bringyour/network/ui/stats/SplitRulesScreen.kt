@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.stats
 
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -39,7 +40,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -1056,7 +1056,7 @@ private fun SplitRuleEditor(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center
             ) {
-                TextButton(onClick = { onRemove(target.ruleId!!) }) {
+                URTextButton(onClick = { onRemove(target.ruleId!!) }) {
                     Text(
                         stringResource(id = R.string.remove_rule),
                         color = Red
@@ -1090,7 +1090,7 @@ private fun QuickActionsRow(
         )) {
             URButton(
                 onClick = { onQuickAction(kind) },
-                style = if (quickAction.active) ButtonStyle.PRIMARY else ButtonStyle.OUTLINE,
+                style = if (quickAction.active) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY,
                 enabled = quickAction.enabled,
                 modifier = Modifier.weight(1f),
             ) { buttonTextStyle ->

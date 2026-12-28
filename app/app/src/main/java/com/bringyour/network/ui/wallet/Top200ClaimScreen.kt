@@ -26,7 +26,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +55,7 @@ import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URLinkText
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.login.launchBittensorBridge
 import com.bringyour.network.ui.theme.Amber
@@ -290,7 +290,7 @@ private fun Top200ClaimState(
         Spacer(modifier = Modifier.height(8.dp))
         URButton(
             onClick = actions.copyAddress,
-            style = ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
         ) { buttonTextStyle ->
             Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
@@ -379,7 +379,7 @@ private fun Top200DeviceRow(
             else -> null
         }
         if (label != null && onAction != null) {
-            TextButton(
+            URTextButton(
                 onClick = onAction,
                 enabled = !claim.deviceBusy,
                 modifier = Modifier
@@ -432,7 +432,7 @@ private fun Top200LeaveDialog(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.cancel), style = buttonTextStyle)
             }

@@ -416,7 +416,7 @@ private fun BittensorKeyChangeWalletButton(enabled: Boolean, processing: Boolean
     Spacer(modifier = Modifier.height(16.dp))
     URButton(
         onClick = onClick,
-        style = ButtonStyle.OUTLINE,
+        style = ButtonStyle.SECONDARY,
         enabled = enabled,
         isProcessing = processing,
     ) { buttonTextStyle ->
@@ -622,7 +622,7 @@ fun BittensorKeyReplaceDialog(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth()
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.cancel), style = buttonTextStyle)

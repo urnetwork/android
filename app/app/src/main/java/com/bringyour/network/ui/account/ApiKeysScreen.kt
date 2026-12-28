@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account
 
 import com.bringyour.network.ui.components.StillWorkingText
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.sdk.Sdk
 import android.annotation.SuppressLint
 import android.content.ClipData
@@ -42,7 +43,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -235,7 +235,7 @@ private fun ApiKeysContent(
                         )
                         // under the explanation, the api reference in the
                         // browser, as a full-size target
-                        TextButton(
+                        URTextButton(
                             onClick = { uriHandler.openUri(API_KEYS_DOCS_URL) },
                             contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp)
                         ) {
@@ -282,7 +282,7 @@ private fun ApiKeysContent(
                                 color = Red,
                                 modifier = Modifier.weight(1f)
                             )
-                            TextButton(onClick = onRefresh) {
+                            URTextButton(onClick = onRefresh) {
                                 Text(stringResource(id = R.string.retry))
                             }
                         }
@@ -308,7 +308,7 @@ private fun ApiKeysContent(
 
                     ApiKeysBody.LoadFailed -> item(key = "load-failed") {
                         ApiKeysBodyMessage(ui.body) {
-                            TextButton(onClick = onRefresh) {
+                            URTextButton(onClick = onRefresh) {
                                 Text(stringResource(id = R.string.retry))
                             }
                         }
@@ -580,7 +580,7 @@ private fun ApiKeysCreateDialog(
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     enabled = !form.creating,
                     modifier = Modifier.weight(1f)
                 ) { buttonTextStyle ->
@@ -719,7 +719,7 @@ private fun ApiKeysCreatedDialog(
                     copyCount += 1
                 },
                 // the one primary button is Done
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth()
             ) { buttonTextStyle ->
                 if (copiedShown) {
@@ -798,7 +798,7 @@ private fun ApiKeysConfirmDeleteDialog(
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

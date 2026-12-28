@@ -165,7 +165,7 @@ fun BittensorKeySignOutDialog(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth(),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.cancel), style = buttonTextStyle)

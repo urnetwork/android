@@ -100,7 +100,7 @@ fun SnConsentBlock(
                 Spacer(modifier = Modifier.height(16.dp))
                 URButton(
                     onClick = onSign,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     enabled = tile.actionEnabled,
                     isProcessing = tile.signing
                 ) { buttonTextStyle ->

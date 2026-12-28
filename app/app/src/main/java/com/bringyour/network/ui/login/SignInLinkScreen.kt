@@ -84,7 +84,7 @@ fun SignInLinkScreen(
 
             URButton(
                 onClick = onDecline,
-                style = ButtonStyle.OUTLINE
+                style = ButtonStyle.SECONDARY
             ) { textStyle ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),

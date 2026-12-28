@@ -13,7 +13,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,6 +35,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -237,7 +237,7 @@ private fun WelcomeBackContent(
                     // in any language, rather than the buttons' display face
                     URButton(
                         onClick = { onReason(reason) },
-                        style = ButtonStyle.OUTLINE,
+                        style = ButtonStyle.SECONDARY,
                         modifier = Modifier.fillMaxWidth(),
                     ) { _ ->
                         Text(
@@ -252,7 +252,7 @@ private fun WelcomeBackContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        TextButton(
+        URTextButton(
             onClick = onNotNow,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         ) {

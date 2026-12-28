@@ -20,7 +20,6 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.leaderboard.ProtocolFleet
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
 import com.bringyour.network.ui.leaderboard.ProtocolLabelChip
@@ -374,7 +374,7 @@ private fun TileLink(
     text: String,
     onClick: () -> Unit,
 ) {
-    TextButton(
+    URTextButton(
         onClick = onClick,
         modifier = Modifier.heightIn(min = 48.dp),
     ) {

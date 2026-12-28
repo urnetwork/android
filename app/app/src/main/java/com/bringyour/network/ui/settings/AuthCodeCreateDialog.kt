@@ -9,7 +9,6 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -17,6 +16,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.theme.FaintMark
 
 @Composable
@@ -62,7 +62,7 @@ fun AuthCodeCreateDialog(
             onDismissRequest()
         },
         confirmButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     copyAuthCode()
                 },
@@ -72,7 +72,7 @@ fun AuthCodeCreateDialog(
             }
         },
         dismissButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     onDismissRequest()
                 }

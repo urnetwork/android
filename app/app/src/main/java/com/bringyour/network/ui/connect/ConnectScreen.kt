@@ -35,7 +35,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.geometry.Rect
@@ -57,6 +56,7 @@ import com.bringyour.network.ui.components.CONNECT_GRAPHIC_PANE_MAX_DP
 import com.bringyour.network.ui.components.ConnectArrangement
 import com.bringyour.network.ui.components.DataInfoSheet
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.onEscape
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.connectDrawerExpandedHeight
@@ -950,7 +950,7 @@ fun ConnectScreen(
                         style = TopBarTitleTextStyle,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = { setLocationPickerOpen(false) }) {
+                    URTextButton(onClick = { setLocationPickerOpen(false) }) {
                         Text(stringResource(id = R.string.close), color = Pink)
                     }
                 }

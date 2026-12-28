@@ -206,7 +206,7 @@ private fun ReleaseNotesContent(
 
         URButton(
             onClick = onClose,
-            style = ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
         ) { buttonTextStyle ->
             Text(
                 stringResource(id = R.string.close),

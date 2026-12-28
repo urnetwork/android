@@ -2,11 +2,11 @@ package com.bringyour.network.ui.login
 
 import androidx.annotation.StringRes
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -100,7 +100,7 @@ fun SignInNoticeAlert(
             )
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            URTextButton(onClick = onDismiss) {
                 Text(stringResource(id = R.string.close))
             }
         },

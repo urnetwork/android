@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -59,7 +58,7 @@ private fun ExportLogFileLauncher(logFilePath: String) {
         }
     }
 
-    TextButton(onClick = { saveLauncher.launch(suggestedFileName) }) {
+    URTextButton(onClick = { saveLauncher.launch(suggestedFileName) }) {
         Icon(
             imageVector = Icons.Default.Save,
             contentDescription = null

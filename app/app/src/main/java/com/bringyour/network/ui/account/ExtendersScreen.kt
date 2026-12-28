@@ -418,7 +418,7 @@ private fun ResetExtendersDialog(
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier.weight(1f)
                 ) { buttonTextStyle ->
                     Text(

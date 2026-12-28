@@ -70,7 +70,7 @@ internal object KitType {
     val caption = TextStyle(fontFamily = ppNeueMontreal, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp)
 
     /** The one step up in weight: an unread row, a name to check, and what a document marks as bold. */
-    val strong = FontWeight.SemiBold
+    val strong = FontWeight.Bold
 
     /** A filled or outlined button's words, as every button of the app has them (URButton's buttonTextStyle). */
     val button = TextStyle(fontFamily = ppNeueBitBold, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 24.sp)

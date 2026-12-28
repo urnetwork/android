@@ -26,7 +26,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -53,6 +52,7 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.BlueMedium
@@ -246,7 +246,7 @@ private fun BittensorConvertForm(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(
+        URTextButton(
             onClick = actions.useMax,
             enabled = convert.canUseMax,
             modifier = Modifier.heightIn(min = 48.dp),

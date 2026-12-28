@@ -35,7 +35,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -76,6 +75,7 @@ import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.buttonTextStyle
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
@@ -85,7 +85,6 @@ import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ChipBackground
-import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.ProGold
@@ -369,7 +368,7 @@ fun AdvancedSettingsSheet(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = { viewModel.resetToDefaults() }) {
+            URTextButton(onClick = { viewModel.resetToDefaults() }) {
                 Text(
                     stringResource(id = R.string.advanced_reset_defaults),
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
@@ -490,7 +489,7 @@ private fun AdvancedExitTypeSection(
         when (snapshot.exitFilterStatus) {
             Sdk.ExitFilterStatusUpgradeRequired -> {
                 AdvancedStatus(stringResource(id = R.string.advanced_residential_requires_pro))
-                TextButton(onClick = { upgrade("") }) {
+                URTextButton(onClick = { upgrade("") }) {
                     Text(
                         stringResource(id = R.string.get_pro),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
@@ -553,9 +552,8 @@ private fun AdvancedNewAddress(
     // URButton is at least 48 dp tall
     URButton(
         onClick = requestNewAddress,
-        style = ButtonStyle.OUTLINE,
+        style = ButtonStyle.SECONDARY,
         enabled = snapshot.newAddressEnabled,
-        borderColor = BlueMedium,
         modifier = Modifier.fillMaxWidth(),
     ) { _ ->
         Text(
@@ -612,9 +610,8 @@ private fun AdvancedSpeedCheckSection(
         val testing = stringResource(id = R.string.advanced_testing_providers)
         URButton(
             onClick = if (stopping) stop else test,
-            style = if (stopping) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
             enabled = button != Sdk.ProviderSpeedButtonDisabled,
-            borderColor = BlueMedium,
             modifier = Modifier
                 .fillMaxWidth()
                 // TalkBack hears that a test runs as the button's state
@@ -625,8 +622,7 @@ private fun AdvancedSpeedCheckSection(
                     id = if (stopping) R.string.advanced_speed_stop else R.string.advanced_test_providers
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                // the secondary style's ink on its fill
-                color = if (stopping) InkBlack else TextPrimary
+                color = TextPrimary
             )
         }
         if (!snapshot.speedConnected) {
@@ -662,7 +658,7 @@ private fun AdvancedSpeedCheckSection(
         // the slow and the legacy providers (owner, 2026-12-09: "Call it
         // remove slow and legacy providers"), as the sdk decides
         val canRemove = snapshot.speedHasSlowProviders
-        TextButton(onClick = removeSlow, enabled = canRemove) {
+        URTextButton(onClick = removeSlow, enabled = canRemove) {
             Text(
                 stringResource(id = R.string.advanced_remove_slow_legacy_providers),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
@@ -1034,7 +1030,7 @@ private fun AdvancedCarrierPicker(
                 } else if (snapshot.carriersFailed) {
                     Spacer(modifier = Modifier.height(8.dp))
                     AdvancedStatus(stringResource(id = R.string.load_failed))
-                    TextButton(onClick = reload) {
+                    URTextButton(onClick = reload) {
                         Text(
                             stringResource(id = R.string.try_again),
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
@@ -1045,7 +1041,7 @@ private fun AdvancedCarrierPicker(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            URTextButton(onClick = onDismiss) {
                 Text(stringResource(id = R.string.close))
             }
         }

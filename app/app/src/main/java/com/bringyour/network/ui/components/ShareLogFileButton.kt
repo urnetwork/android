@@ -37,7 +37,7 @@ fun ShareLogFileButton(logDir: String) {
 private fun ShareLogFileButton(logFile: File) {
     val context = LocalContext.current
 
-    TextButton(onClick = {
+    URTextButton(onClick = {
         val uri: Uri = FileProvider.getUriForFile(
             context,
             "${context.packageName}.fileprovider",

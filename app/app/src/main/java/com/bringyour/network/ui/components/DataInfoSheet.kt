@@ -131,7 +131,7 @@ fun DataInfoSheet(
 
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE
+                style = ButtonStyle.SECONDARY
             ) { buttonTextStyle ->
                 Text(
                     stringResource(id = R.string.close),

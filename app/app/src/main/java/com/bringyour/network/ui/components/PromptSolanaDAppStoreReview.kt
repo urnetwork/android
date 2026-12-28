@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.components
 
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
@@ -23,7 +22,7 @@ fun PromptSolanaDAppStoreReview(
             dismiss()
         },
         confirmButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     promptReview()
                 }
@@ -32,7 +31,7 @@ fun PromptSolanaDAppStoreReview(
             }
         },
         dismissButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     dismiss()
                 }

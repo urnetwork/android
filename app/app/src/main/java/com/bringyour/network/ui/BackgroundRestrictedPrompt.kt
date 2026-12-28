@@ -1,7 +1,6 @@
 package com.bringyour.network.ui
 
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -16,6 +15,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.settings.appDetailsSettingsIntent
 
 /**
@@ -58,7 +58,7 @@ internal fun BackgroundRestrictedPrompt(mainReady: Boolean) {
         text = { Text(stringResource(id = R.string.background_restricted)) },
         confirmButton = {
             if (settingsOpen) {
-                TextButton(
+                URTextButton(
                     onClick = {
                         app.backgroundRestrictedNoticeClosed()
                         runCatching { context.startActivity(settings) }
@@ -69,7 +69,7 @@ internal fun BackgroundRestrictedPrompt(mainReady: Boolean) {
             }
         },
         dismissButton = {
-            TextButton(onClick = { app.backgroundRestrictedNoticeClosed() }) {
+            URTextButton(onClick = { app.backgroundRestrictedNoticeClosed() }) {
                 Text(stringResource(id = R.string.close))
             }
         },

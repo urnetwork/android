@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -44,19 +43,21 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.CursorColor
-import com.bringyour.network.ui.theme.FieldText
 
 @Composable
 fun URSearchInput(
@@ -83,18 +84,18 @@ fun URSearchInput(
         }, label = ""
     )
 
-    // the field is the one focus stop: Tab lands where typing goes. 6 dp clear
-    // above and below the 36 dp pill make it 48 dp to touch: Compose grows
+    // the field is the one focus stop: Tab lands where typing goes. 4 dp clear
+    // above and below the 40 dp pill make it 48 dp to touch: Compose grows
     // the field and the clear button to 48 dp, and this keeps a neighbor, a
     // sheet's drag handle or a dialog's Close, from cutting into that
     // (Touch_Targets)
     Box(
         modifier = Modifier
-            .padding(vertical = 6.dp)
+            .padding(vertical = KitSpace.xs)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(KitShape.full)
             .background(bgColor.value)
-            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s)
     ) {
         Row(
             modifier = Modifier
@@ -108,7 +109,7 @@ fun URSearchInput(
                 tint = TextMuted
             )
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(KitSpace.m))
 
             BasicTextField(
                 value = value,
@@ -136,12 +137,12 @@ fun URSearchInput(
                             event.key == Key.DirectionDown &&
                             focusManager.moveFocus(FocusDirection.Down)
                     },
-                textStyle = TextStyle(color = FieldText),
+                textStyle = KitType.body.copy(color = TextPrimary),
                 decorationBox = { innerTextField ->
                     if (value.text.isEmpty()) {
                         Text(
                             text = placeholder,
-                            style = TextStyle(color = TextFaint)
+                            style = KitType.body.copy(color = TextFaint)
                         )
                     }
                     innerTextField()

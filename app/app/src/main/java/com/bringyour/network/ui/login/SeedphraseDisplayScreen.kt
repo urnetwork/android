@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletForm
 import android.content.ClipData
 import android.content.ClipDescription
@@ -35,7 +36,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -84,7 +84,7 @@ fun SeedphraseDisplayScreen(
             title = { Text(stringResource(id = R.string.site_save_your_seedphrase)) },
             text = { Text(stringResource(id = R.string.seedphrase_leave_confirm_body)) },
             confirmButton = {
-                TextButton(onClick = {
+                URTextButton(onClick = {
                     showBackConfirmDialog = false
                     onBack()
                 }) {
@@ -92,7 +92,7 @@ fun SeedphraseDisplayScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBackConfirmDialog = false }) {
+                URTextButton(onClick = { showBackConfirmDialog = false }) {
                     Text(stringResource(id = R.string.stay))
                 }
             }
@@ -220,7 +220,7 @@ fun SeedphraseDisplayScreen(
                     },
                     // secondary action: the one primary button on this screen is the
                     // confirmation below
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("acceptance.instant.copy")

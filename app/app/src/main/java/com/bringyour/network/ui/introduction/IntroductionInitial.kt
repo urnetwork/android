@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.introduction
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Arrangement
@@ -163,7 +163,7 @@ fun IntroductionInitial(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                TextButton(
+                URTextButton(
                     onClick = {
                         navController.navigate(IntroRoute.IntroductionUsageBar)
                     },
@@ -177,7 +177,7 @@ fun IntroductionInitial(
 
                 // the Russia notice has its own gift code button
                 if (storePaywall != Sdk.StorePaywallRussia) {
-                    TextButton(
+                    URTextButton(
                         onClick = {
                             isPresentingRedeemTransferBalanceSheet = true
                         },

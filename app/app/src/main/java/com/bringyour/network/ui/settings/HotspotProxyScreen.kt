@@ -35,7 +35,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,6 +78,7 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -310,7 +310,7 @@ private fun HotspotProxyContent(
             Spacer(modifier = Modifier.height(12.dp))
             URButton(
                 onClick = regenerateCredentials,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 enabled = status.available,
             ) { style ->
                 Text(stringResource(id = R.string.hotspot_proxy_new_password), style = style)
@@ -596,7 +596,7 @@ private fun HotspotProxyBlockedRow(
             )
         }
         Spacer(modifier = Modifier.width(8.dp))
-        TextButton(onClick = allow, enabled = enabled) {
+        URTextButton(onClick = allow, enabled = enabled) {
             Text(
                 stringResource(id = R.string.hotspot_proxy_allow),
                 color = if (enabled) BlueMedium else TextMuted,
@@ -676,7 +676,7 @@ private fun HotspotProxyNotifyRow(
         Spacer(modifier = Modifier.height(8.dp))
         URButton(
             onClick = { HotspotProxyJoinNotification.openSettings(context, notificationsBlock) },
-            style = ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
             modifier = Modifier.fillMaxWidth(),
         ) { buttonTextStyle ->
             Text(stringResource(id = R.string.hotspot_proxy_open_notification_settings), style = buttonTextStyle)
@@ -747,7 +747,7 @@ private fun HotspotProxyDeviceDialog(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = dismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth(),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.cancel), style = buttonTextStyle)
@@ -781,7 +781,7 @@ private fun HotspotProxyDisconnectConfirmDialog(
             ) {
                 URButton(
                     onClick = cancel,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

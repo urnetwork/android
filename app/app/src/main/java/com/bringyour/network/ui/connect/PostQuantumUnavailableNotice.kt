@@ -67,7 +67,7 @@ fun PostQuantumUnavailableNotice(
         ) {
             URButton(
                 onClick = pickAnotherLocation,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.post_quantum_unavailable_pick_location")
@@ -82,7 +82,7 @@ fun PostQuantumUnavailableNotice(
             }
             URButton(
                 onClick = turnOffPostQuantum,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.post_quantum_unavailable_turn_off")

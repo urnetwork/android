@@ -428,7 +428,7 @@ internal fun TeamSignInSectionContent(now: TeamLoginUi, onOpen: () -> Unit, onCa
     }
     Column(Modifier.fillMaxWidth()) {
         Spacer(Modifier.height(KitSpace.l))
-        URButton(onClick = onOpen, style = ButtonStyle.OUTLINE, enabled = !busy, isProcessing = busy, modifier = Modifier.testTag("team.sign-in.continue")) { style ->
+        URButton(onClick = onOpen, style = ButtonStyle.SECONDARY, enabled = !busy, isProcessing = busy, modifier = Modifier.testTag("team.sign-in.continue")) { style ->
             Text(stringResource(R.string.team_sso_continue), style = style, color = if (busy) TextMuted else TextPrimary)
         }
         teamLoginErrorText(now.errorId)?.let {

@@ -289,7 +289,7 @@ fun TransportSettingsScreen(
                             edited = true
                             draft = TransportSettingsUi(sdkDefault.clone() ?: sdkDefault)
                         },
-                        style = ButtonStyle.OUTLINE,
+                        style = ButtonStyle.SECONDARY,
                         modifier = Modifier.fillMaxWidth()
                     ) { buttonTextStyle ->
                         Text(

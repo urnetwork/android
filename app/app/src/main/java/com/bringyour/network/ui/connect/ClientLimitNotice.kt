@@ -138,7 +138,7 @@ fun ClientLimitNotice(navController: NavController) {
             if (current.offersUpgrade) {
                 URButton(
                     onClick = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureClientLimit) },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("acceptance.client_limit_upgrade")
@@ -154,7 +154,7 @@ fun ClientLimitNotice(navController: NavController) {
             }
             URButton(
                 onClick = { navController.navigate(Route.ManageDevices) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.client_limit_manage_devices")
@@ -173,7 +173,7 @@ fun ClientLimitNotice(navController: NavController) {
         // phone
         URButton(
             onClick = { application.retryClientLimit() },
-            style = ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("acceptance.client_limit_retry")

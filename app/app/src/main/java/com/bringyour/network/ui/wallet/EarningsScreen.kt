@@ -1156,7 +1156,7 @@ internal fun WalletSection(
                         Text(stringResource(id = R.string.connect), style = buttonTextStyle)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    URButton(onClick = onDismissConnectState, style = ButtonStyle.OUTLINE) { buttonTextStyle ->
+                    URButton(onClick = onDismissConnectState, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
                         Text(stringResource(id = R.string.cancel), style = buttonTextStyle)
                     }
                 }

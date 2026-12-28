@@ -588,7 +588,7 @@ internal fun DialogButtons(
         }
         if (secondary != null) {
             Spacer(modifier = Modifier.height(8.dp))
-            URButton(onClick = onSecondary, style = ButtonStyle.OUTLINE) { buttonTextStyle ->
+            URButton(onClick = onSecondary, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
                 Text(secondary, style = buttonTextStyle)
             }
         }

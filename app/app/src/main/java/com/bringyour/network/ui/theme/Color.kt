@@ -123,14 +123,12 @@ val OnAccent = Color.White
 val InkOnBright = Color(0xFF101010)
 // pure black text on white sign-in buttons (the providers' own style)
 val InkBlack = Color.Black
-// white fills: the secondary button, the sign-in buttons, a checklist step
+// white fills: the sign-in buttons, a checklist step
 val WhiteFill = Color.White
 // the celebration overlays' fills
 val OverlayPink = Pink300
 val OverlayYellow = Yellow200
 val OverlayGreen = Green100
-// the destructive button's coral fill, under dark ink
-val CoralFill = Red400
 // shadows: the dialog's three layers
 val ShadowKey = Color(0x33000000)
 val ShadowPenumbra = Color(0x24000000)
@@ -299,8 +297,6 @@ class URColors(
     val stepperOutline: Color,
     // the text field's cursor
     val cursor: Color,
-    // a field's typed text
-    val fieldText: Color,
     // text over a dark image or illustration (the sign-in carousel's
     // paintings): white in the dark theme, the dark theme's pink in the light
     // one, never the light theme's ink (OnImage.kt)
@@ -326,11 +322,6 @@ class URColors(
     val buttonBluePressed: Color,
     // the keyboard's focus ring: 2dp with a 2dp gap
     val focusRing: Color,
-    // the app's own secondary button: white with no edge in the dark theme,
-    // the ladder's top with a hairline in the light one (white belongs to
-    // other brands: the sign-in buttons keep it)
-    val secondaryButtonFill: Color,
-    val secondaryButtonBorder: Color,
     // a caution chip's text and tint: the safety rule's
     val cautionChip: Color,
     // the edge of a floating surface (the drawer, sheets, dialogs, menus, the
@@ -417,7 +408,6 @@ val DarkURColors = URColors(
     textSubtle = Color(0xFFBDBDBD),
     stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
-    fieldText = Color(0xFFD3D3D3),
     onImageText = Color.White,
     onImageHalo = Color.Transparent,
     connectGridNotAdded = Color(0xFF6B7280),
@@ -428,8 +418,6 @@ val DarkURColors = URColors(
     buttonBlueHover = Color(0xFF5C81E9),
     buttonBluePressed = Color(0xFF597CE0),
     focusRing = Blue200,
-    secondaryButtonFill = Color.White,
-    secondaryButtonBorder = Color.Transparent,
     cautionChip = Yellow400,
     floatingHairline = Color(0x1FFFFFFF),
     floatingShadow = Color.Transparent,
@@ -509,7 +497,6 @@ val LightURColors = URColors(
     textSubtle = Dim700,
     stepperOutline = Color(0x59101010),
     cursor = Blue500,
-    fieldText = LightInk,
     onImageText = Pink300,
     onImageHalo = Color(0xE6101010),
     connectGridNotAdded = Dim400,
@@ -520,8 +507,6 @@ val LightURColors = URColors(
     buttonBlueHover = LightBlueHover,
     buttonBluePressed = LightBluePressed,
     focusRing = Blue600,
-    secondaryButtonFill = Dim50,
-    secondaryButtonBorder = Color(0x29101010),
     cautionChip = LightAmber,
     floatingHairline = Color(0x29101010),
     floatingShadow = Color(0x24101010),
@@ -627,8 +612,6 @@ val ConnectShapeHover: Color get() = URTheme.colors.connectShapeHover
 val ButtonBlueHover: Color get() = URTheme.colors.buttonBlueHover
 val ButtonBluePressed: Color get() = URTheme.colors.buttonBluePressed
 val FocusRing: Color get() = URTheme.colors.focusRing
-val SecondaryButtonFill: Color get() = URTheme.colors.secondaryButtonFill
-val SecondaryButtonBorder: Color get() = URTheme.colors.secondaryButtonBorder
 val CautionChip: Color get() = URTheme.colors.cautionChip
 val FloatingHairline: Color get() = URTheme.colors.floatingHairline
 val FloatingShadow: Color get() = URTheme.colors.floatingShadow
@@ -636,4 +619,3 @@ val HoverLighten: Color get() = URTheme.colors.hoverLighten
 val FaintMark: Color get() = URTheme.colors.faintMark
 val ControlOutline: Color get() = URTheme.colors.controlOutline
 val ConnectShapeEdge: Color get() = URTheme.colors.connectShapeEdge
-val FieldText: Color get() = URTheme.colors.fieldText

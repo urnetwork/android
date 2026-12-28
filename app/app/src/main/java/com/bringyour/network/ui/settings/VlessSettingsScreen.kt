@@ -69,7 +69,6 @@ import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.FieldText
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TextFaint
 
@@ -505,7 +504,7 @@ private fun VlessPicker(
             ) {
                 Text(
                     vlessOptionText(selected, optionLabelResId),
-                    style = TextStyle(color = if (enabled) FieldText else FaintMark),
+                    style = TextStyle(color = if (enabled) TextPrimary else FaintMark),
                 )
                 Icon(
                     Icons.Filled.KeyboardArrowDown,

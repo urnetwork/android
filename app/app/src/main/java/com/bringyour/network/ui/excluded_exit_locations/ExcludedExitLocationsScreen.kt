@@ -26,7 +26,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -51,6 +50,7 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.RowRemoveControl
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URSearchInput
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.excludedExitLocationRemoveControls
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.connect.NoLocationsFound
@@ -285,7 +285,7 @@ private fun LazyListScope.exclusionSearchSection(
                         modifier = Modifier.padding(horizontal = 12.dp)
                     )
                 } else {
-                    TextButton(onClick = { onExclude(location) }) {
+                    URTextButton(onClick = { onExclude(location) }) {
                         Text(
                             stringResource(id = R.string.exclude_exit_location),
                             color = Pink

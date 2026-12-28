@@ -677,7 +677,7 @@ fun ClaimRelayDialog(
             // the claimed state's Done closes it
             if (!claimed) {
                 Spacer(modifier = Modifier.height(16.dp))
-                URButton(onClick = onDismiss, style = ButtonStyle.OUTLINE) { buttonTextStyle ->
+                URButton(onClick = onDismiss, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
                     Text(stringResource(id = R.string.close), style = buttonTextStyle)
                 }
             }

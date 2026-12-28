@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.account
 
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,6 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 
 /**
  * What a sign out asks first (owner, 2026-12-22). [asks] is true while the
@@ -76,7 +76,7 @@ fun GuestPaidSignOutAlert(
         title = { Text(stringResource(id = R.string.guest_paid_sign_out_title)) },
         text = { Text(stringResource(id = R.string.guest_paid_sign_out_body)) },
         confirmButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     gate.close()
                     onStay()
@@ -88,7 +88,7 @@ fun GuestPaidSignOutAlert(
             }
         },
         dismissButton = {
-            TextButton(onClick = gate::confirm, modifier = Modifier.testTag("acceptance.guest_paid_sign_out.anyway")) {
+            URTextButton(onClick = gate::confirm, modifier = Modifier.testTag("acceptance.guest_paid_sign_out.anyway")) {
                 Text(stringResource(id = R.string.guest_paid_sign_out_anyway))
             }
         },

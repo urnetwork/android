@@ -64,7 +64,7 @@ fun StorePaywallNotice(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = onRedeemGiftCode,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.store_paywall_redeem_gift_code), style = buttonTextStyle)
             }

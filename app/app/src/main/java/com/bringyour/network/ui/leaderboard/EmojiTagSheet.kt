@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.leaderboard
 
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import android.content.Context
 import android.content.res.Configuration
@@ -27,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -237,7 +237,7 @@ fun EmojiTagSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (currentTag.isNotEmpty()) {
-                    TextButton(
+                    URTextButton(
                         onClick = onClear,
                         enabled = !isSaving
                     ) {
@@ -246,7 +246,7 @@ fun EmojiTagSheet(
                     Spacer(modifier = Modifier.width(8.dp))
                 }
 
-                TextButton(
+                URTextButton(
                     onClick = onDismiss,
                     enabled = !isSaving
                 ) {

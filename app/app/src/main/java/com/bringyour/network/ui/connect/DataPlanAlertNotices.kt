@@ -185,7 +185,7 @@ private fun AlertBanner(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = onAction,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("acceptance.${tag}_action")

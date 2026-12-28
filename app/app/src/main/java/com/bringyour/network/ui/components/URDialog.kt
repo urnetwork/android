@@ -26,6 +26,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ShadowKey
@@ -46,7 +48,7 @@ import com.bringyour.network.ui.theme.floatingEdge
 
 /** A dialog card's corners. */
 val DialogShape: Shape
-    @Composable get() = CardDefaults.shape
+    @Composable get() = KitShape.group
 
 /** A dialog card's colour: the dialog overlay over the dialog background. */
 val DialogColor: Color
@@ -103,7 +105,7 @@ fun URDialog(
                     modifier = Modifier
                         .background(color = DialogColor)
                         .fillMaxWidth()
-                        .padding(16.dp)
+                        .padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))
                 ) {
                     content()
                 }

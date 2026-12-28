@@ -155,7 +155,7 @@ fun WelcomeAnimatedMainOverlay(
                             onClick = {
                                 close()
                             },
-                            style = ButtonStyle.OUTLINE,
+                            style = ButtonStyle.SECONDARY,
                             borderColor = InkOnBright,
                             modifier = Modifier.testTag(POST_LOGIN_WELCOME_ENTER_TAG),
                         ) { buttonTextStyle ->

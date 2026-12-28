@@ -31,7 +31,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -56,6 +55,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
@@ -257,7 +257,7 @@ fun Top200SignContent(
                 val copyMemberLabel = stringResource(id = R.string.top200_sign_copy_member)
                 URButton(
                     onClick = { memberEntry?.let { copyText(context, copyMemberLabel, it) } },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     enabled = memberEntry != null,
                 ) { buttonTextStyle ->
                     Text(copyMemberLabel, style = buttonTextStyle)
@@ -289,7 +289,7 @@ fun Top200SignContent(
             Spacer(modifier = Modifier.height(8.dp))
             URButton(
                 onClick = { pasteText(context)?.let(onTextChange) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.top200_sign_paste), style = buttonTextStyle)
             }
@@ -423,7 +423,7 @@ private fun ValueRow(
             Text(display ?: "-", style = monospace, color = TextPrimary)
         }
         Spacer(modifier = Modifier.width(8.dp))
-        TextButton(
+        URTextButton(
             onClick = { value?.let(onCopy) },
             enabled = value != null
         ) {
