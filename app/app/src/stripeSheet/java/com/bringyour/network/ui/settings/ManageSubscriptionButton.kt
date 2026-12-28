@@ -3,7 +3,7 @@ package com.bringyour.network.ui.settings
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.bringyour.network.ui.components.URTextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +32,7 @@ fun ManageSubscriptionButton(
     // a portal on its way: the button waits for it
     var opening by remember { mutableStateOf(false) }
 
-    TextButton(
+    URTextButton(
         onClick = {
             opening = true
             openStripePortal { page ->

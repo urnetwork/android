@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.bringyour.network.ui.components.URTextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -270,12 +270,12 @@ private fun TrialTermsDialog(trial: DisclosedTrial, onContinue: () -> Unit, onDi
             }
         },
         confirmButton = {
-            TextButton(onClick = onContinue) {
+            URTextButton(onClick = onContinue) {
                 Text(stringResource(id = R.string.continue_txt))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            URTextButton(onClick = onDismiss) {
                 Text(stringResource(id = R.string.cancel))
             }
         },

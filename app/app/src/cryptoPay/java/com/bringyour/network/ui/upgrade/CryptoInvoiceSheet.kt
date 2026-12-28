@@ -28,7 +28,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.bringyour.network.ui.components.URTextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -292,7 +292,7 @@ fun CryptoInvoiceSheet(
                     Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(
                         onClick = requote,
-                        style = ButtonStyle.OUTLINE,
+                        style = ButtonStyle.SECONDARY,
                         isProcessing = view.refreshing
                     ) { buttonTextStyle ->
                         Text(
@@ -364,11 +364,11 @@ fun CryptoInvoiceSheet(
                     horizontalArrangement = if (view.payAnotherWay) Arrangement.SpaceBetween else Arrangement.End
                 ) {
                     if (view.payAnotherWay) {
-                        TextButton(onClick = payAnotherWay) {
+                        URTextButton(onClick = payAnotherWay) {
                             Text(stringResource(id = R.string.crypto_invoice_pay_another_way))
                         }
                     }
-                    TextButton(onClick = close) {
+                    URTextButton(onClick = close) {
                         Text(stringResource(id = R.string.close))
                     }
                 }
@@ -478,7 +478,7 @@ private fun InvoiceCopyField(
                     modifier = Modifier.weight(1f)
                 )
             }
-            TextButton(
+            URTextButton(
                 onClick = {
                     clipboardManager.setText(AnnotatedString(copied))
                     justCopied = true
@@ -537,7 +537,7 @@ private fun RefundCodeBlock(code: String) {
             style = MaterialTheme.typography.bodyMedium,
             color = TextPrimary
         )
-        TextButton(
+        URTextButton(
             onClick = {
                 try {
                     save.launch(RefundCodeFile.NAME)

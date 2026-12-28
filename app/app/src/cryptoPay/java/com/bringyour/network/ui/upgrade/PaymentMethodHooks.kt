@@ -17,7 +17,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.bringyour.network.ui.components.URTextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -504,7 +504,7 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
             stringResource(id = R.string.crypto_term_ended_notice, date),
             style = MaterialTheme.typography.bodyMedium
         )
-        TextButton(
+        URTextButton(
             onClick = renew,
             contentPadding = PaddingValues(KitSpace.none)
         ) {
@@ -514,7 +514,7 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
             )
         }
         LocalTakeout.current?.let { open ->
-            TextButton(
+            URTextButton(
                 onClick = open,
                 contentPadding = PaddingValues(KitSpace.none)
             ) {
