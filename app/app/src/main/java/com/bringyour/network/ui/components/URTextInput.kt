@@ -45,7 +45,7 @@ import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.Border
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextDanger
@@ -83,7 +83,7 @@ fun URTextInput(
 
     // a field's resting edge is the control outline
     val edgeColor = when {
-        !enabled -> Border
+        !enabled -> MainBorderBase
         !isValid -> TextDanger
         isFocused -> BlueMedium
         else -> ControlOutline
