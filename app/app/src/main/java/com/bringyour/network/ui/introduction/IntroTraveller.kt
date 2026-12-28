@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.introduction
 
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import kotlin.math.roundToInt
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.ui.unit.IntSize
@@ -36,9 +38,7 @@ import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.ImageBitmap
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
@@ -157,7 +157,7 @@ fun IntroTraveller(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .padding(horizontal = 6.dp)
+                .padding(horizontal = KitSpace.s)
                 .drawBehind {
                     drawLine(
                         color = Pink.copy(alpha = 0.4f),
@@ -243,12 +243,12 @@ private fun RouteStop(
     Text(
         label,
         style = MaterialTheme.typography.bodySmall.copy(
-            fontFamily = FontFamily.Monospace,
-            fontSize = 13.sp
+            fontFamily = KitType.code.fontFamily,
+            fontSize = KitType.caption.fontSize
         ),
         color = color.copy(alpha = 0.9f),
         modifier = Modifier
             .background(PageBackground)
-            .padding(start = if (padStart) 8.dp else 0.dp, end = if (padEnd) 8.dp else 0.dp, top = 2.dp, bottom = 2.dp)
+            .padding(start = if (padStart) KitSpace.s else KitSpace.none, end = if (padEnd) KitSpace.s else KitSpace.none, top = KitSpace.xs, bottom = KitSpace.xs)
     )
 }

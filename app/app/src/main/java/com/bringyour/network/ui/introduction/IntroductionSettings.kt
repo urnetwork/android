@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,17 +25,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.ui.IntroRoute
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
-import com.bringyour.network.utils.lighten
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.TextPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,7 +61,7 @@ fun IntroductionSettings(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
@@ -69,35 +69,35 @@ fun IntroductionSettings(
 
                 Text(
                     stringResource(id = R.string.reliability_settings),
-                    style = MaterialTheme.typography.headlineLarge
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.provide_intro_lead),
-                    style = NeueBitLargeTextStyle,
+                    style = KitType.title.copy(color = TextPrimary),
                     textAlign = TextAlign.Start
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 BulletPoint(stringResource(id = R.string.provide_intro_bullet_devices))
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 BulletPoint(stringResource(id = R.string.provide_intro_bullet_people))
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            MainTintedBackgroundBase.lighten(0.1f),
-                            shape = RoundedCornerShape(12.dp)
+                            MainTintedBackgroundBase,
+                            shape = KitShape.group
                         )
-                        .padding(16.dp)
+                        .padding(KitSpace.l)
                 ) {
 
                     ProvideControlModePicker(
@@ -108,18 +108,18 @@ fun IntroductionSettings(
 
                 }
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            MainTintedBackgroundBase.lighten(0.1f),
-                            shape = RoundedCornerShape(12.dp)
+                            MainTintedBackgroundBase,
+                            shape = KitShape.group
                         )
                         // the switch's 48 dp touch target fills the rest of
                         // the 16 dp above and below
-                        .padding(horizontal = 16.dp, vertical = 2.dp)
+                        .padding(horizontal = KitSpace.l, vertical = KitSpace.xs)
                 ) {
 
                     ProvideCellPicker(
@@ -132,7 +132,7 @@ fun IntroductionSettings(
 
             Column {
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 URButton(onClick = {
                     navController.navigate(IntroRoute.IntroductionReferral)

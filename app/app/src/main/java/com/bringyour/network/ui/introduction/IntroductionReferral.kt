@@ -22,12 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.referral.ReferralGoldPanel
-import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * The last onboarding page: what a referral earns, how far along the paid
@@ -57,7 +58,7 @@ fun IntroductionReferral(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
 
@@ -66,26 +67,26 @@ fun IntroductionReferral(
 
                 Text(
                     stringResource(id = R.string.refer_friends_header),
-                    style = MaterialTheme.typography.headlineLarge
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.when_you_refer_a_friend),
-                    style = NeueBitLargeTextStyle,
+                    style = KitType.title.copy(color = TextPrimary),
                     textAlign = TextAlign.Start
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 BulletPoint(stringResource(id = R.string.refer_friends_perks, terms.bonusGibPerDay.toString()))
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 BulletPoint(stringResource(id = R.string.refer_friends_they_get_data, terms.referredBonusGibPerDay.toString()))
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 ReferralGoldPanel(
                     referralCode = referralCode,
@@ -94,7 +95,7 @@ fun IntroductionReferral(
                     onRetryCode = retryReferralCode,
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
             }
 

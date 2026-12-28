@@ -16,11 +16,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.widgets.QuickConnectAndWidgets
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.widgets.WidgetEntry
 
 /**
@@ -47,7 +47,7 @@ fun IntroductionQuickConnect(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
 
@@ -55,15 +55,15 @@ fun IntroductionQuickConnect(
 
                 Text(
                     stringResource(id = R.string.intro_quick_connect_title),
-                    style = MaterialTheme.typography.headlineLarge
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 // nothing real exists before sign-in: the sample stands in
                 QuickConnectAndWidgets(entry = remember { WidgetEntry.sample() })
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
             }
 
             URButton(onClick = {
