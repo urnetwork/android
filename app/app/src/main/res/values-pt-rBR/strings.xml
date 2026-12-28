@@ -873,7 +873,7 @@
     <string name="attached_queued">Na fila</string>
     <string name="attached_switch_now">Iniciar agora</string>
     <string name="attached_switch_queue">Colocar na fila</string>
-    <string name="attached_title">Sessões conectadas</string>
+    <string name="attached_title">Harnesses conectados</string>
     <string name="attached_turn">Enviado após este turno</string>
     <string name="attached_wait">A aguardar resposta em %1$s</string>
     <string name="attached_withdraw">Retirar</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">Desistir desta restauração?</string>
     <string name="storage_restore_giving_up">Removendo o que foi restaurado</string>
     <string name="storage_restore_in_use_app">Este dispositivo já guarda um armazenamento, ou outro programa está com ele aberto. Nada foi alterado.</string>
-    <string name="storage_restore_indexer_app">Esta exportação é de um indexador de armazenamento. Ela não pode ser restaurada neste dispositivo.</string>
     <string name="storage_restore_known_app">Este dispositivo já está nesta exportação, então ela não pode ser restaurada aqui.</string>
     <string name="storage_restore_lapsed">Este pedido expirou. Digite suas 12 palavras para pedir de novo. Os três dias recomeçam.</string>
     <string name="storage_restore_made">Esta exportação é de %1$s. Tudo o que for mais novo será perdido.</string>

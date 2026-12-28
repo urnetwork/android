@@ -37,6 +37,9 @@ internal class StorageViewModel @Inject constructor(
         host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController, isLoading = { it.read.isLoading },
     )
 
+    // the enclave that has the storage, while it is locked or has to be left
+    val enclave = storageEnclavePage(host, access)
+
     // who may open one of the person's repositories, once the page of one was opened
     val projects by lazy {
         sidecarPage(host, access, { sidecar, api -> sidecar.openTeamProjectsViewController(api) }, ::teamProjectsController, isLoading = { it.read.isLoading })
@@ -83,11 +86,14 @@ internal class StoragePairViewModel @Inject constructor(host: SidecarHost, acces
 }
 
 @HiltViewModel
-internal class StorageMoveViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+internal class StorageMoveViewModel @Inject constructor(private val host: SidecarHost, private val access: SidecarSdkAccess) : ViewModel() {
     val hostState = host.state
     val moves = sidecarPage(
         host, access, { sidecar, api -> sidecar.openStorageMoveViewController(api) }, ::storageMoveController, isLoading = { it.read.isLoading },
     )
+
+    // the enclave that the storage moves into, once the move waits for its unlock
+    val enclave by lazy { storageEnclavePage(host, access) }
 }
 
 @HiltViewModel

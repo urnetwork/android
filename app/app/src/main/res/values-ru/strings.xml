@@ -873,7 +873,7 @@
     <string name="attached_queued">В очереди</string>
     <string name="attached_switch_now">Запустить сейчас</string>
     <string name="attached_switch_queue">Поставить в очередь</string>
-    <string name="attached_title">Подключённые сеансы</string>
+    <string name="attached_title">Подключённые оболочки</string>
     <string name="attached_turn">Будет отправлено после этого хода</string>
     <string name="attached_wait">Ожидание ответа на устройстве %1$s</string>
     <string name="attached_withdraw">Отозвать</string>
@@ -6126,7 +6126,6 @@
     <string name="storage_restore_give_up_title">Отказаться от этого восстановления?</string>
     <string name="storage_restore_giving_up">Восстановленное удаляется</string>
     <string name="storage_restore_in_use_app">На этом устройстве уже есть хранилище, или его открыла другая программа. Ничего не изменено.</string>
-    <string name="storage_restore_indexer_app">Этот экспорт сделан с индексатора хранилища. Его нельзя восстановить на этом устройстве.</string>
     <string name="storage_restore_known_app">Это устройство уже есть в этом экспорте, поэтому восстановить его здесь нельзя.</string>
     <string name="storage_restore_lapsed">Срок этого запроса истёк. Введите свои 12 слов, чтобы отправить его снова. Три дня начнутся заново.</string>
     <string name="storage_restore_made">Этот экспорт сделан %1$s. Всё более новое будет потеряно.</string>

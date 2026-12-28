@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -96,15 +97,33 @@ internal fun rememberKitAsked(request: String): KitAsked<ScrollState> {
 
 /** [request] as a page ([KitAskedPage]), whose last [after] blocks are no part of it. */
 @Composable
-internal fun rememberKitAskedPage(request: String, after: Int = 0): KitAsked<LazyListState> = rememberKitAsked(
+internal fun rememberKitAskedPage(request: String, after: Int = 0): KitAsked<LazyListState> =
+    rememberKitAskedPage(request, after, rowCount = { after }) { endInView(after) }
+
+/**
+ * [request] as the head of a list ([KitAskedList]), whose rows of these
+ * [keys] are no part of it: once one of them is in view, the head's end is, or
+ * was scrolled by. They are known by their keys, since the rows change before
+ * the list is measured with them, and a count of them would be wrong until then.
+ */
+@Composable
+internal fun rememberKitAskedHead(request: String, keys: Set<String>): KitAsked<LazyListState> {
+    val rows by rememberUpdatedState(keys)
+    return rememberKitAskedPage(request, after = 0, rowCount = { rows.size }) {
+        layoutInfo.visibleItemsInfo.takeIf { it.isNotEmpty() }?.any { it.key in rows }
+    }
+}
+
+@Composable
+private fun rememberKitAskedPage(request: String, after: Int, rowCount: () -> Int, inView: LazyListState.() -> Boolean?): KitAsked<LazyListState> = rememberKitAsked(
     request = request,
     after = after,
     scroll = { rememberLazyListState() },
     scrolled = { firstVisibleItemIndex + firstVisibleItemScrollOffset },
-    goesOn = { endInView(after) == false },
-    ended = { endInView(after) == true },
+    goesOn = { inView() == false },
+    ended = { inView() == true },
     toEnd = {
-        val end = (layoutInfo.totalItemsCount - 1 - after).coerceAtLeast(0)
+        val end = (layoutInfo.totalItemsCount - 1 - rowCount()).coerceAtLeast(0)
         animateScrollToItem(end)
         // a last block higher than its place has only its beginning in view then
         val block = layoutInfo.visibleItemsInfo.firstOrNull { it.index == end }
@@ -239,10 +258,15 @@ internal fun KitAskedWords(
 
 /** A page's column that is a request, over the page's foot with its buttons. One that no longer [asks] is only read, as any page. */
 @Composable
-internal fun KitAskedPage(asked: KitAsked<LazyListState>, modifier: Modifier = Modifier, asks: Boolean = true, content: KitColumnScope.() -> Unit) {
+internal fun KitAskedPage(asked: KitAsked<LazyListState>, modifier: Modifier = Modifier, asks: Boolean = true, content: KitColumnScope.() -> Unit) =
+    KitAskedList(asked, modifier, asks) { scroll -> KitColumn(state = scroll, content = content) }
+
+/** The same for a request that is the head of a [list], which scrolls by the state it is given. */
+@Composable
+internal fun KitAskedList(asked: KitAsked<LazyListState>, modifier: Modifier = Modifier, asks: Boolean = true, list: @Composable (LazyListState) -> Unit) {
     Box(modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
         CompositionLocalProvider(LocalKitAsked provides asked.place) {
-            key(asked.place) { KitColumn(state = asked.scroll, content = content) }
+            key(asked.place) { list(asked.scroll) }
         }
         if (asks && asked.goesOn) KitMoreBelow(asked.place, PageBackground, Modifier.align(Alignment.BottomCenter).tabletReadableColumn(), asked.toEnd)
     }

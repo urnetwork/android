@@ -873,7 +873,7 @@
     <string name="attached_queued">Σε ουρά</string>
     <string name="attached_switch_now">Έναρξη τώρα</string>
     <string name="attached_switch_queue">Στην ουρά</string>
-    <string name="attached_title">Συνδεδεμένες συνεδρίες</string>
+    <string name="attached_title">Συνδεδεμένα harness</string>
     <string name="attached_turn">Αποστολή μετά από αυτόν τον γύρο</string>
     <string name="attached_wait">Αναμονή απάντησης στη συσκευή %1$s</string>
     <string name="attached_withdraw">Απόσυρση</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">Να εγκαταλειφθεί αυτή η επαναφορά;</string>
     <string name="storage_restore_giving_up">Αφαιρούνται όσα επαναφέρθηκαν</string>
     <string name="storage_restore_in_use_app">Αυτή η συσκευή έχει ήδη αποθηκευτικό χώρο ή τον έχει ανοιχτό άλλο πρόγραμμα. Δεν άλλαξε τίποτα.</string>
-    <string name="storage_restore_indexer_app">Αυτή η εξαγωγή προέρχεται από ευρετηριαστή αποθήκευσης. Δεν μπορεί να επαναφερθεί σε αυτή τη συσκευή.</string>
     <string name="storage_restore_known_app">Αυτή η συσκευή υπάρχει ήδη σε αυτή την εξαγωγή, οπότε δεν μπορεί να επαναφερθεί εδώ.</string>
     <string name="storage_restore_lapsed">Αυτό το αίτημα έληξε. Εισαγάγετε τις 12 λέξεις σας για να ζητήσετε ξανά. Οι τρεις ημέρες ξεκινούν από την αρχή.</string>
     <string name="storage_restore_made">Αυτή η εξαγωγή έγινε στις %1$s. Ό,τι νεότερο θα χαθεί.</string>

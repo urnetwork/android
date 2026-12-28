@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
@@ -40,11 +41,17 @@ class StorageMoveTest : ScreenshotTest() {
 
     private val calls = mutableListOf<String>()
     private var ui: StorageMoveUi by mutableStateOf(shows(StorageMoveSamples.toUs))
+    private var enclave: StorageEnclaveUi? by mutableStateOf(null)
     private lateinit var view: View
 
     private val actions = object : StorageMoveActions {
         override fun press(move: Move, button: StorageButton) { calls += "press ${move.planVersion} '${move.key}' ${button.actionId}" }
         override fun choosePlace(place: MovePlace) { calls += "place ${place.key}" }
+    }
+
+    private val enclaveActions = object : StorageEnclaveActions {
+        override fun unlock() { calls += "unlock" }
+        override fun signIn() { calls += "sign in" }
     }
 
     private fun shows(move: Move, actId: String = "") =
@@ -60,7 +67,9 @@ class StorageMoveTest : ScreenshotTest() {
                     links = StorageMoveLinks(
                         plan = { calls += "plan" }, pay = { calls += "pay '$it'" }, balance = { calls += "balance" }, home = { calls += "home" },
                         takeout = { calls += "takeout" }, export = { calls += "export" }, support = { calls += "support: $it" }, devices = { calls += "devices" },
+                        copies = { calls += "copies" }, cloudMachine = { calls += "machine $it" },
                     ),
+                    enclave = enclave, enclaveActions = enclaveActions,
                 )
             }
         }
@@ -79,6 +88,19 @@ class StorageMoveTest : ScreenshotTest() {
     private fun button(label: String) = compose.onNode(hasText(label) and hasClickAction())
 
     private fun tap(label: String) = button(label).performClick()
+
+    /** The same for one that stands in the list, and not at the page's foot. */
+    private fun tapInList(label: String) {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(label) and hasClickAction())
+        tap(label)
+    }
+
+    /** The end of what a yes waits for, where the page is longer than its place. */
+    private fun readToEnd() {
+        val more = compose.onAllNodes(hasText("More below") and hasClickAction())
+        if (more.fetchSemanticsNodes().isNotEmpty()) more[0].performClick()
+        compose.waitForIdle()
+    }
 
     private fun called() = compose.runOnIdle { calls.joinToString().also { calls.clear() } }
 
@@ -158,6 +180,7 @@ class StorageMoveTest : ScreenshotTest() {
     @Test
     fun aPressIsPassedOnWithWhatWasShown() {
         show(StorageMoveSamples.toUs)
+        readToEnd()
         tap("Move and continue")
         assertEquals("press 7 'm' start", called())
         tap("Not now")
@@ -277,6 +300,7 @@ class StorageMoveTest : ScreenshotTest() {
         assertEquals("place c", called())
         set(StorageMoveSamples.toLaptop)
         says("Your settings, mail, sessions and files move to Mara’s laptop (6.0 GB).")
+        readToEnd()
         tap("Move storage")
         assertEquals("press 7 '' start", called())
         // one place is no choice
@@ -328,6 +352,77 @@ class StorageMoveTest : ScreenshotTest() {
         says("Freeing photos on this device")
         set(StorageMoveSamples.freeingThere)
         says("Freeing photos on Mara’s laptop")
+    }
+
+    // what an enclave can lose is said before the yes, and the yes names its last day once more
+    @Test
+    fun intoAnEnclaveOnlyAfterItsCautionsAndItsDay() {
+        show(StorageMoveSamples.toEnclave)
+        for (text in listOf(
+            "Your storage then stays locked until you unlock it.",
+            "If you lose your only device, everything on it is lost, and a recovery code doesn’t help.",
+            "build server can hold your storage only until",
+        )) says(text)
+        tapInList("Add a second device")
+        tapInList("Export a copy")
+        assertEquals("devices, export", called())
+        readToEnd()
+        tap("Move storage")
+        assertEquals("", called())
+        compose.onNodeWithText("Your storage has to leave again by", substring = true).assertExists()
+        compose.onAllNodes(hasText("Move storage") and hasClickAction()).let { it[it.fetchSemanticsNodes().lastIndex] }.performClick()
+        assertEquals("press 7 '' start", called())
+    }
+
+    // on a phone the last caution is below the fold: a yes waits for it, and leaving the page never does
+    @Test
+    fun aYesWaitsForTheEndOfTheCautions() {
+        show(StorageMoveSamples.toEnclave)
+        button("Move storage").assertIsNotEnabled()
+        tap("Not now")
+        assertEquals("back", called())
+        readToEnd()
+        button("Move storage").assertIsEnabled()
+        // what was read is a yes to no other plan
+        set(StorageMoveSamples.toEnclave.copy(planVersion = 8))
+        button("Move storage").assertIsNotEnabled()
+        // repositories that are listed under it are no part of it, and hide none of it
+        set(StorageMoveSamples.toEnclave.copy(stepId = Sdk.SidecarStorageMoveStepReview, planVersion = 9))
+        button("Move storage").assertIsNotEnabled()
+        readToEnd()
+        button("Move storage").assertIsEnabled()
+        // where no place is chosen yet there is nothing to agree to
+        set(StorageMoveSamples.chooseEnclave)
+        compose.onNodeWithText("More below").assertDoesNotExist()
+    }
+
+    // URnetwork is a place like any other while an enclave has the storage
+    @Test
+    fun ourServersAreAPlace() {
+        show(StorageMoveSamples.chooseEnclave)
+        tapInList("URnetwork")
+        assertEquals("place ${Sdk.SidecarStorageMoveToHosted}", called())
+        set(StorageMoveSamples.outToServers)
+        says("From here they go on to URnetwork by themselves")
+    }
+
+    // the move's page unlocks by the enclave's own controller, once that one says that it can
+    @Test
+    fun theEnclaveIsUnlockedFromTheMovesPage() {
+        show(StorageMoveSamples.waitsForEnclave)
+        button("Unlock").assertIsNotEnabled()
+        compose.runOnIdle { enclave = StorageEnclaveUi(Sdk.SidecarStorageEnclaveReady, Sdk.SidecarCloudAmazon, "k", canUnlock = true, errorId = Sdk.SidecarStorageEnclaveErrorOther) }
+        says("has proved what runs on it.")
+        says("so it stays locked. Nothing was opened or deleted.")
+        // one button, and not the sdk's press
+        tap("Unlock")
+        assertEquals("unlock", called())
+        tapInList("Full copies")
+        assertEquals("copies", called())
+        compose.runOnIdle { enclave = enclave?.copy(canUnlock = false, needsSignIn = true, errorId = Sdk.SidecarCloudErrorSignIn) }
+        button("Unlock").assertIsNotEnabled()
+        tapInList("Sign in to AWS")
+        assertEquals("sign in", called())
     }
 
     // each text takes exactly the values that its line has for it

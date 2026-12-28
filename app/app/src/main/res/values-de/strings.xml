@@ -873,7 +873,7 @@
     <string name="attached_queued">In Warteschlange</string>
     <string name="attached_switch_now">Stattdessen jetzt starten</string>
     <string name="attached_switch_queue">Stattdessen einreihen</string>
-    <string name="attached_title">Verbundene Sitzungen</string>
+    <string name="attached_title">Verbundene Harnesses</string>
     <string name="attached_turn">Wird nach dieser Runde gesendet</string>
     <string name="attached_wait">Wartet auf Eingabe auf %1$s</string>
     <string name="attached_withdraw">Zurückziehen</string>
@@ -6126,7 +6126,6 @@
     <string name="storage_restore_give_up_title">Diese Wiederherstellung aufgeben?</string>
     <string name="storage_restore_giving_up">Das Wiederhergestellte wird entfernt</string>
     <string name="storage_restore_in_use_app">Dieses Gerät hat schon einen Speicher, oder ein anderes Programm hat ihn offen. Es wurde nichts geändert.</string>
-    <string name="storage_restore_indexer_app">Dieser Export stammt von einem Speicher-Indexer. Er lässt sich nicht auf diesem Gerät wiederherstellen.</string>
     <string name="storage_restore_known_app">Dieses Gerät steht schon in diesem Export, deshalb lässt er sich hier nicht wiederherstellen.</string>
     <string name="storage_restore_lapsed">Diese Anfrage ist abgelaufen. Gib deine 12 Wörter ein, um erneut anzufragen. Die drei Tage beginnen von vorn.</string>
     <string name="storage_restore_made">Dieser Export ist vom %1$s. Alles Neuere geht verloren.</string>

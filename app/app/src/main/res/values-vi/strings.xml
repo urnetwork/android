@@ -873,7 +873,7 @@
     <string name="attached_queued">Đang xếp hàng</string>
     <string name="attached_switch_now">Đổi sang bắt đầu ngay</string>
     <string name="attached_switch_queue">Đổi sang xếp hàng</string>
-    <string name="attached_title">Phiên đã kết nối</string>
+    <string name="attached_title">Harness đã kết nối</string>
     <string name="attached_turn">Gửi sau lượt này</string>
     <string name="attached_wait">Đang chờ câu trả lời trên %1$s</string>
     <string name="attached_withdraw">Rút lại</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">Từ bỏ lần khôi phục này?</string>
     <string name="storage_restore_giving_up">Đang xóa phần đã khôi phục</string>
     <string name="storage_restore_in_use_app">Thiết bị này đã có bộ nhớ lưu trữ, hoặc một chương trình khác đang mở nó. Không có gì thay đổi.</string>
-    <string name="storage_restore_indexer_app">Bản xuất này đến từ trình lập chỉ mục lưu trữ. Không thể khôi phục nó vào thiết bị này.</string>
     <string name="storage_restore_known_app">Thiết bị này đã có trong bản xuất này, nên không thể khôi phục ở đây.</string>
     <string name="storage_restore_lapsed">Yêu cầu này đã hết hạn. Hãy nhập 12 từ của bạn để yêu cầu lại. Ba ngày sẽ tính lại từ đầu.</string>
     <string name="storage_restore_made">Bản xuất này được tạo vào %1$s. Mọi thứ mới hơn sẽ mất.</string>

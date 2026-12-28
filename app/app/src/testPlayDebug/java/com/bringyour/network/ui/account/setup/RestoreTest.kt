@@ -238,6 +238,7 @@ class RestoreTest : ScreenshotTest() {
             Sdk.SidecarStorageRestoreErrorWordsOther, Sdk.SidecarStorageRestoreErrorWordsReplaced, Sdk.SidecarStorageRestoreErrorNoWords,
             Sdk.SidecarStorageRestoreErrorMembers, Sdk.SidecarStorageRestoreErrorIndexer, Sdk.SidecarStorageRestoreErrorKnown,
             Sdk.SidecarStorageRestoreErrorInUse, Sdk.SidecarStorageRestoreErrorOtherExport, Sdk.SidecarStorageRestoreErrorFiles,
+            Sdk.SidecarStorageRestoreErrorElsewhere, Sdk.SidecarStorageRestoreErrorSignedIn,
             Sdk.SidecarStorageRestoreErrorFolder, Sdk.SidecarStorageRestoreErrorNoRoom, Sdk.SidecarStorageRestoreErrorRetry,
         ).map { checkNotNull(restoreError(it)) }
         assertEquals(lines.size, lines.toSet().size)

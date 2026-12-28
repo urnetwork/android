@@ -78,8 +78,7 @@ internal class KitWindowState(val list: LazyListState, following: Boolean = true
 }
 
 @Composable
-internal fun rememberKitWindowState(): KitWindowState {
-    val list = rememberLazyListState()
+internal fun rememberKitWindowState(list: LazyListState = rememberLazyListState()): KitWindowState {
     return rememberSaveable(list, saver = Saver({ it.following }, { KitWindowState(list, it) })) { KitWindowState(list) }
 }
 

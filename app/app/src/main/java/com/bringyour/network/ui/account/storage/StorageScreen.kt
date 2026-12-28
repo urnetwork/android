@@ -72,6 +72,8 @@ internal class StorageLinks(
     val chooseIndexer: (() -> Unit)? = null,
     // CL10, for storage on a machine in the person's own cloud
     val cloudMachines: () -> Unit = {},
+    // the page of one of them, by its key
+    val cloudMachine: (key: String) -> Unit = {},
     // moves this network's storage to URnetwork, as Pro includes it
     val moveToHosted: () -> Unit = {},
     // moves it to this phone, or to another of the person's devices
@@ -161,6 +163,8 @@ internal fun StorageScreen(
         left = viewModel.left.shown().orEmpty(),
         takeout = viewModel.takeout.shown(),
         compiler = viewModel.compiler.shown(),
+        enclave = viewModel.enclave.shown(),
+        enclaveActions = rememberEnclaveActions(viewModel.enclave),
         wantsRepository = wantsRepository,
         onRepositoryOpened = onRepositoryOpened,
         wantsExport = wantsExport,
@@ -187,6 +191,9 @@ internal fun StorageFrame(
     // the readable copy, null until it is known: its row is there all the same
     takeout: TakeoutUi? = null,
     compiler: GoCompilerUi? = null,
+    // the storage's enclave, null until something is known of it
+    enclave: StorageEnclaveUi? = null,
+    enclaveActions: StorageEnclaveActions = object : StorageEnclaveActions {},
     // another page leads to "New repository"
     wantsRepository: Boolean = false,
     onRepositoryOpened: () -> Unit = {},
@@ -238,7 +245,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }, enclave = enclave, enclaveActions = enclaveActions) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -258,6 +265,8 @@ private fun StorageList(
     takeout: TakeoutUi?,
     // null where none was downloaded
     compiler: GoCompilerUi?,
+    enclave: StorageEnclaveUi?,
+    enclaveActions: StorageEnclaveActions,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -274,6 +283,10 @@ private fun StorageList(
     val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
+            // over the page's own read too: it can fail for this very reason
+            if (enclave != null && enclave.stateId.isNotEmpty()) {
+                block("enclave") { StorageEnclaveLine(enclave, enclaveActions, onMove = links.moveToDevice, onMachine = links.cloudMachine) }
+            }
             ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
             // it is tried again by itself, so there is nothing to press
             if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }

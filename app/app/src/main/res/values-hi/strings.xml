@@ -873,7 +873,7 @@
     <string name="attached_queued">कतार में</string>
     <string name="attached_switch_now">इसके बजाय अभी शुरू करें</string>
     <string name="attached_switch_queue">इसके बजाय कतार में रखें</string>
-    <string name="attached_title">जुड़े सत्र</string>
+    <string name="attached_title">जुड़े हार्नेस</string>
     <string name="attached_turn">इस बारी के बाद भेजा जाएगा</string>
     <string name="attached_wait">%1$s पर जवाब का इंतज़ार है</string>
     <string name="attached_withdraw">वापस लें</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">क्या इसे वापस लाना छोड़ना है?</string>
     <string name="storage_restore_giving_up">जो वापस लाया गया था, उसे हटाया जा रहा है</string>
     <string name="storage_restore_in_use_app">इस डिवाइस पर पहले से स्टोरेज है, या किसी दूसरे प्रोग्राम ने उसे खोल रखा है। कुछ नहीं बदला।</string>
-    <string name="storage_restore_indexer_app">यह एक्सपोर्ट एक स्टोरेज इंडेक्सर का है। इसे इस डिवाइस पर वापस नहीं लाया जा सकता।</string>
     <string name="storage_restore_known_app">यह डिवाइस इस एक्सपोर्ट में पहले से है, इसलिए इसे यहाँ वापस नहीं लाया जा सकता।</string>
     <string name="storage_restore_lapsed">इस अनुरोध का समय निकल गया। फिर से अनुरोध करने के लिए अपने 12 शब्द डालें। तीन दिन नए सिरे से शुरू होंगे।</string>
     <string name="storage_restore_made">यह एक्सपोर्ट %1$s को बना था। इससे नया सब कुछ चला जाएगा।</string>

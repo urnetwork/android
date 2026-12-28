@@ -18,11 +18,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.setup.waitingTime
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedList
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -39,11 +42,15 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.kitEntries
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedHead
+import com.bringyour.network.ui.kit.rememberKitWindowState
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.wallet.BittensorDeviceAuthenticator
@@ -157,8 +164,16 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
             )
         }
     }
-    StorageMoveFrame(ui, host, actions, onBack, links)
+    // the sdk's press does nothing for the enclave's unlock: it is that one's own controller's
+    val enclave = if (ui?.move?.waitsForId == Sdk.SidecarStorageMoveWaitsForEnclave) viewModel.enclave else null
+    StorageMoveFrame(
+        ui, host, actions, onBack, links,
+        enclave = enclave?.shown(),
+        enclaveActions = enclave?.let { rememberEnclaveActions(it) } ?: noEnclaveActions,
+    )
 }
+
+private val noEnclaveActions = object : StorageEnclaveActions {}
 
 private val noRepos = KitWindow<MoveRepo>(emptyList(), KitNewest.First)
 
@@ -195,6 +210,9 @@ internal fun StorageMoveFrame(
     actions: StorageMoveActions,
     onBack: () -> Unit,
     links: StorageMoveLinks = StorageMoveLinks(),
+    // the enclave that it goes into, while the move waits for its unlock
+    enclave: StorageEnclaveUi? = null,
+    enclaveActions: StorageEnclaveActions = noEnclaveActions,
 ) {
     val move = ui?.move
     if (move != null && move.runs && move.keepOpen && move.waitsForId.isEmpty()) KitKeepsScreenOn()
@@ -217,11 +235,32 @@ internal fun StorageMoveFrame(
         stringResource(R.string.storage_move_support_text, it.doneByName.ifEmpty { stringResource(R.string.manage_devices_this_device) }, it.supportId)
     }.orEmpty()
     val idle = ui?.actId.isNullOrEmpty()
-    val buttons = if (move == null) emptyList() else shownButtons(move.buttons, links, move.planId, support, onLeave = onBack) { button ->
-        pressedId = button.actionId
-        actions.press(move, button)
+    val repos = if (ui == null || move == null || move.stepId in stepsWithoutRepos) noRepos else ui.repos
+    // a yes to the move waits until the end of what the page says before it was on screen (decision 1156)
+    val start = move?.buttons?.firstOrNull { it.actionId == Sdk.SidecarStorageActionStart }?.takeIf { clash == null && read.shown.body == KitBody.Content }
+    val asked = if (move == null || start == null) null else rememberKitAskedHead(
+        remember(move.planVersion, move.to?.key, move.lines) { "${move.planVersion}\n${move.to?.key}\n${move.lines}" },
+        remember(repos) { kitEntries(repos).mapTo(HashSet()) { it.key } },
+    )
+    val offered = move?.buttons.orEmpty().map {
+        when {
+            // the enclave's own controller says when it can be unlocked
+            it.unlocksEnclave -> it.copy(enabled = enclave?.unlocks == true)
+            it === start -> it.copy(enabled = it.enabled && asked?.read == true)
+            else -> it
+        }
     }
-    val busy = { button: StorageButton -> !idle && presses(ui?.actId.orEmpty(), button.actionId, pressedId) }
+    val buttons = if (move == null) emptyList() else shownButtons(offered, links, move.planId, support, onLeave = onBack) { button ->
+        if (button.unlocksEnclave) {
+            enclaveActions.unlock()
+        } else {
+            pressedId = button.actionId
+            actions.press(move, button)
+        }
+    }
+    val busy = { button: StorageButton ->
+        if (button.unlocksEnclave) enclave?.isUnlocking == true else !idle && presses(ui?.actId.orEmpty(), button.actionId, pressedId)
+    }
     KitScreen(
         title = stringResource(R.string.storage_move_title),
         onBack = onBack,
@@ -238,70 +277,84 @@ internal fun StorageMoveFrame(
             else -> moveFoot(move, buttons, idle, busy)
         },
     ) {
-        KitWindowList(
-            window = if (ui == null || move == null || move.stepId in stepsWithoutRepos) noRepos else ui.repos,
-            failed = words.failed,
-            onOlder = actions::older,
-            onNewer = actions::newer,
-            head = {
-                if (notice != null) {
-                    block("notice") {
-                        KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
-                    }
-                }
-                read(read.shown, words, onRetry = actions::refresh) {
-                    if (move == null) return@read
-                    if (1 < ui.moves.size) {
-                        title(which, key = "moves-title")
-                        group("moves") {
-                            ui.moves.forEach { choice ->
-                                KitRow(
-                                    title = moveWords(choice.from, choice.to),
-                                    supporting = storageSize(choice.byteCount),
-                                    end = KitEnd.Choice(choice.key == move.key),
-                                    onClick = { actions.choose(choice.key) },
-                                )
-                            }
+        val list = @Composable { state: KitWindowState ->
+            KitWindowList(
+                window = repos,
+                failed = words.failed,
+                onOlder = actions::older,
+                onNewer = actions::newer,
+                state = state,
+                head = {
+                    if (notice != null) {
+                        block("notice") {
+                            KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                         }
                     }
-                    if (clash != null) {
-                        block("clash") { ClashAbout(clash, move) }
-                        group("choices") {
-                            clash.choiceIds.forEach { id ->
-                                KitRow(
-                                    title = choiceWords(id),
-                                    supporting = choiceMeans(id, clash, move),
-                                    end = KitEnd.Choice(id == choiceId),
-                                    enabled = idle,
-                                    onClick = { choiceId = id },
-                                )
+                    read(read.shown, words, onRetry = actions::refresh) {
+                        if (move == null) return@read
+                        if (1 < ui.moves.size) {
+                            title(which, key = "moves-title")
+                            group("moves") {
+                                ui.moves.forEach { choice ->
+                                    KitRow(
+                                        title = moveWords(choice.from, choice.to),
+                                        supporting = storageSize(choice.byteCount),
+                                        end = KitEnd.Choice(choice.key == move.key),
+                                        onClick = { actions.choose(choice.key) },
+                                    )
+                                }
                             }
                         }
-                        return@read
+                        if (clash != null) {
+                            block("clash") { ClashAbout(clash, move) }
+                            group("choices") {
+                                clash.choiceIds.forEach { id ->
+                                    KitRow(
+                                        title = choiceWords(id),
+                                        supporting = choiceMeans(id, clash, move),
+                                        end = KitEnd.Choice(id == choiceId),
+                                        enabled = idle,
+                                        onClick = { choiceId = id },
+                                    )
+                                }
+                            }
+                            return@read
+                        }
+                        storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
+                        if (enclave != null && enclave.stateId.isNotEmpty()) {
+                            block("enclave") {
+                                // Unlock is the page's own button
+                                StorageEnclaveLine(enclave, enclaveActions, onMove = null, onMachine = links.cloudMachine, unlocksHere = false)
+                            }
+                        }
+                        buttons.filter { !it.atFoot }.forEach { shown ->
+                            block("button-${shown.button.actionId}") { StorageActButton(shown, idle, busy(shown.button), version = move.planVersion) }
+                        }
+                        if (move.hasFacts) block("facts") { KitGroup { KitFacts(moveFacts(move)) } }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepSettings) note(settings)
+                        if (move.stepId in stepsWithPlaces && 1 < move.places.size) {
+                            title(where, key = "places-title")
+                            group("places") { move.places.forEach { place -> PlaceRow(place, chosen = place.key == move.to?.key, idle) { actions.choosePlace(place) } } }
+                        }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.left.isNotEmpty()) {
+                            title(leftTitle, key = "left-title")
+                            group("left") { move.left.forEach { LeftRow(it, move) } }
+                        }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, links)
+                        if (1 < move.devices.size && move.stepId !in stepsBeforeFiles) {
+                            title(devices, key = "devices-title")
+                            group("devices") { move.devices.forEach { DeviceRow(it) } }
+                        }
+                        if (graceEnds != null) note(graceEnds)
                     }
-                    storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
-                    buttons.filter { !it.atFoot }.forEach { shown ->
-                        block("button-${shown.button.actionId}") { StorageActButton(shown, idle, busy(shown.button), version = move.planVersion) }
-                    }
-                    if (move.hasFacts) block("facts") { KitGroup { KitFacts(moveFacts(move)) } }
-                    if (move.stepId == Sdk.SidecarStorageMoveStepSettings) note(settings)
-                    if (move.stepId in stepsWithPlaces && 1 < move.places.size) {
-                        title(where, key = "places-title")
-                        group("places") { move.places.forEach { place -> PlaceRow(place, chosen = place.key == move.to?.key, idle) { actions.choosePlace(place) } } }
-                    }
-                    if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.left.isNotEmpty()) {
-                        title(leftTitle, key = "left-title")
-                        group("left") { move.left.forEach { LeftRow(it, move) } }
-                    }
-                    if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, links)
-                    if (1 < move.devices.size && move.stepId !in stepsBeforeFiles) {
-                        title(devices, key = "devices-title")
-                        group("devices") { move.devices.forEach { DeviceRow(it) } }
-                    }
-                    if (graceEnds != null) note(graceEnds)
-                }
-            },
-        ) { repo -> RepoRow(repo) }
+                },
+            ) { repo -> RepoRow(repo) }
+        }
+        if (asked == null) {
+            list(rememberKitWindowState())
+        } else {
+            KitAskedList(asked, asks = start?.enabled == true) { scroll -> list(rememberKitWindowState(scroll)) }
+        }
     }
 }
 
@@ -310,6 +363,8 @@ private fun presses(actId: String, actionId: String, pressedId: String): Boolean
     Sdk.SidecarStorageMoveActRemovedDevice -> actionId == pressedId
     else -> actionId == actId
 }
+
+private val StorageButton.unlocksEnclave: Boolean get() = actionId == Sdk.SidecarStorageActionUnlockEnclave
 
 private val ShownButton.atFoot: Boolean get() = button.primary || button.actionId == Sdk.SidecarStorageActionLeave
 
@@ -339,15 +394,12 @@ private fun PlaceRow(place: MovePlace, chosen: Boolean, idle: Boolean, onChoose:
     enabled = idle && place.blockedId.isEmpty(),
     onClick = onChoose,
     leading = {
-        Icon(
-            when {
-                place.enclave -> Icons.Outlined.Memory
-                place.phone -> Icons.Outlined.Smartphone
-                else -> Icons.Outlined.Computer
-            },
-            contentDescription = null,
-            tint = TextMuted,
-        )
+        when {
+            place.storeId == Sdk.SidecarStorageStoreHosted -> Icon(painterResource(R.drawable.ic_status), contentDescription = null, tint = TextMuted)
+            place.enclave -> Icon(Icons.Outlined.Memory, contentDescription = null, tint = TextMuted)
+            place.phone -> Icon(Icons.Outlined.Smartphone, contentDescription = null, tint = TextMuted)
+            else -> Icon(Icons.Outlined.Computer, contentDescription = null, tint = TextMuted)
+        }
     },
 )
 
@@ -358,7 +410,7 @@ internal val MovePlace.isHere: Boolean get() = thisDevice || name.isEmpty() && s
 internal fun placeName(place: MovePlace): String = when {
     place.isHere -> stringResource(R.string.manage_devices_this_device)
     place.name.isNotEmpty() -> pageName(place.name)
-    place.storeId == Sdk.SidecarStorageStoreHosted -> stringResource(R.string.storage_hosted)
+    place.storeId == Sdk.SidecarStorageStoreHosted -> stringResource(R.string.app_name)
     place.storeId == Sdk.SidecarStorageStoreExport -> stringResource(R.string.storage_move_from_export)
     else -> stringResource(R.string.storage_indexer)
 }

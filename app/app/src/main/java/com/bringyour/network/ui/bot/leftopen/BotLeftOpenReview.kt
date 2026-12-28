@@ -205,6 +205,8 @@ private fun blockedWords(review: BotLeftOpenReview): String? = when (review.bloc
     "enclave" -> stringResource(R.string.bot_thr_blocked_enclave, review.blockedText)
     "other_device" -> stringResource(R.string.bot_thr_blocked_other_device, deviceWords(review.blockedText))
     "needs_branch" -> stringResource(R.string.bot_thr_blocked_needs_branch, review.blockedText)
+    // merged in the network's storage by the agent alone that left it
+    "agent_folder" -> stringResource(R.string.bot_thr_blocked_agent_folder, review.blockedText)
     "changed" -> stringResource(R.string.bot_thr_blocked_changed)
     "unreadable" -> stringResource(R.string.bot_thr_blocked_unreadable)
     "other_first" -> stringResource(R.string.bot_thr_blocked_other_first, review.blockedText)
