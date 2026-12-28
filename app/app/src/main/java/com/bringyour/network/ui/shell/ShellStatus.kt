@@ -230,7 +230,8 @@ internal fun ShellTabName(name: String, spoken: String = name) {
 internal const val SHELL_TAB_DOT = "shell-tab-dot"
 
 private const val TAB_NAME_MAX_FONT_SCALE = 1.3f
-private val TAB_NAME_MIN_FONT_SIZE = 11.sp
+// under the guide's smallest text only where a long name meets the largest text: whole is better than cut
+private val TAB_NAME_MIN_FONT_SIZE = 8.sp
 
 /** The top-level tabs in this window: at its side or below, and how each is drawn. */
 @Immutable

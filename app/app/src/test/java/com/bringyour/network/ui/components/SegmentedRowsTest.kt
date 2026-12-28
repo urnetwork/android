@@ -35,7 +35,7 @@ class SegmentedRowsTest {
         assertEquals(setOf("ConnectActions.kt", "AppearanceSettingsRow.kt", "PointsLeaderboardTab.kt", "DocumentView.kt", "KitControls.kt"), rows)
         assertTrue(source("connect/ConnectActions.kt").contains("SegmentLabel(displayName)"))
         assertTrue(source("settings/AppearanceSettingsRow.kt").contains("SegmentLabel(label)"))
-        assertTrue(source("leaderboard/PointsLeaderboardTab.kt").contains("SegmentLabel(label)"))
+        assertTrue(source("leaderboard/PointsLeaderboardTab.kt").contains("SegmentLabel(options[it].second)"))
     }
 
     @Test

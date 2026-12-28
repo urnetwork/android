@@ -381,7 +381,7 @@ class HotspotProxyDevicesWiringTest {
         }
         assertTrue(screen.contains(
             "private fun focusMark(focused: Boolean): Modifier = if (focused) { Modifier " +
-                ".border(1.dp, BlueMedium, RoundedCornerShape(12.dp)) .semantics { selected = true } } else { Modifier }"
+                ".border(1.dp, BlueMedium, KitShape.group) .semantics { selected = true } } else { Modifier }"
         ))
         assertInOrder("rememberFocusBringIntoView", body(screen, "private fun rememberFocusBringIntoView("),
             "LaunchedEffect(focused) { if (focused) { withFrameNanos { } bringIntoView.bringIntoView() } }")

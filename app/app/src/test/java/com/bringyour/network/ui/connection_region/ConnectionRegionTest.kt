@@ -309,7 +309,7 @@ class ConnectionRegionTest {
             .first { it.isFile }
         val box = file.readText().substringAfter("fun CantReachRegionPrompt(").substringBefore("fun ConnectionRegionPicker(")
         assertTrue(box, box.contains("onDismissRequest = { prompt.close() }"))
-        assertTrue(box, Regex("""dismissButton = \{\s+TextButton\(onClick = \{ prompt\.close\(\) \}\)""").containsMatchIn(box))
+        assertTrue(box, Regex("""dismissButton = \{\s+URTextButton\(onClick = \{ prompt\.close\(\) \}\)""").containsMatchIn(box))
         assertTrue(box, Regex("""prompt\.dismiss\(\)\s+viewModel\.model\.refresh\(\)\s+showPicker = true""").containsMatchIn(box))
     }
 
