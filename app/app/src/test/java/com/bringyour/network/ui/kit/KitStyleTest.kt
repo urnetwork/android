@@ -336,7 +336,6 @@ class KitStyleTest {
         "ui/shell/ShellStatus.kt" to listOf(
             "TAB_NAME_MIN_FONT_SIZE = 8.sp" to "how far a tab's name may shrink at the largest text",
             "stepSize = 0.5.sp" to "the steps a tab's name shrinks by",
-            "TAB_NAME_MIN_FONT_SIZE = 11.sp" to "five names fit a narrow bar: a name shrinks to 11 before it is cut",
         ),
         "ui/support/SupportScreen.kt" to listOf("widthIn(max = 480.dp)" to "a message's most width"),
         "ui/support/SupportSheets.kt" to listOf(
