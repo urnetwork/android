@@ -72,8 +72,8 @@ internal object KitType {
     /** The one step up in weight: an unread row, a name to check, and what a document marks as bold. */
     val strong = FontWeight.SemiBold
 
-    /** A filled or outlined button's words. */
-    val button = TextStyle(fontFamily = ppNeueMontreal, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 24.sp)
+    /** A filled or outlined button's words, as every button of the app has them (URButton's buttonTextStyle). */
+    val button = TextStyle(fontFamily = ppNeueBitBold, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 24.sp)
 
     /** Commands, paths and keys, to type or to copy (mmm/DESIGNSTYLE.md "Code": 15 on 24). */
     val code = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 24.sp)

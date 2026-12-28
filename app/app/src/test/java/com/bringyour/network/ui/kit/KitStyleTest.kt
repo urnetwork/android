@@ -31,13 +31,13 @@ class KitStyleTest {
         check("heading", KitType.heading, gravityFamily, 24, 32)
         check("figure", KitType.figure, gravityCondensedFamily, 32, 32)
         check("body", KitType.body, ppNeueMontreal, 16, 24)
-        check("button", KitType.button, ppNeueMontreal, 16, 24)
+        check("button", KitType.button, ppNeueBitBold, 24, 24)
+        assertEquals(FontWeight.Bold, KitType.button.fontWeight)
         check("detail", KitType.detail, ppNeueMontreal, 14, 20)
         check("caption", KitType.caption, ppNeueMontreal, 12, 16)
         check("code", KitType.code, FontFamily.Monospace, 15, 24)
         for (style in listOf(KitType.body, KitType.detail, KitType.caption, KitType.code)) assertEquals(FontWeight.Normal, style.fontWeight)
         assertEquals(FontWeight.SemiBold, KitType.strong)
-        assertEquals(KitType.strong, KitType.button.fontWeight)
     }
 
     @Test

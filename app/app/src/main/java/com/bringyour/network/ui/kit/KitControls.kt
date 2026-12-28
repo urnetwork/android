@@ -113,8 +113,8 @@ internal enum class KitWeight {
 
 /**
  * The one button, in three weights (mmm/DESIGNSTYLE.md "Buttons"): primary is
- * filled blue, secondary is an outline with no fill, both with semibold words
- * and 16dp sides; text is blue words with 8dp sides. All are 48dp at least, as
+ * filled blue, secondary is an outline with no fill, both with the app's
+ * button words and 16dp sides; text is blue words with 8dp sides. All are 48dp at least, as
  * wide as their label or, with [fill], as their column. A dangerous one is
  * filled in the danger color, or says its words in it. [busy] keeps the
  * button's size and place while its change is on its way, and takes no
