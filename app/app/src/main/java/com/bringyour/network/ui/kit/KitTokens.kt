@@ -96,7 +96,7 @@ internal object KitSpace {
     val edge = l
 
     /** From a dialog's edge to its content, by the window's width. */
-    fun dialog(windowWidthDp: Int): Dp = if (windowWidthDp < 600) l else xl
+    fun dialog(windowWidthDp: Float): Dp = if (windowWidthDp < 600f) l else xl
 
     /** The most a dialog is wide. */
     val dialogWidth = 440.dp

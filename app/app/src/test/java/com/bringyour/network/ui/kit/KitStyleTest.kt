@@ -45,7 +45,7 @@ class KitStyleTest {
         with(KitSpace) {
             assertEquals(listOf(0, 1, 4, 8, 12, 16, 24, 32).map { it.dp }, listOf(none, hairline, xs, s, m, l, xl, xxl))
             assertEquals(listOf(16, 48, 56, 24, 40, 8, 6, 2, 440).map { it.dp }, listOf(edge, target, row, icon, avatar, dot, track, segment, dialogWidth))
-            assertEquals(listOf(16.dp, 24.dp), listOf(dialog(599), dialog(600)))
+            assertEquals(listOf(16.dp, 24.dp), listOf(dialog(599f), dialog(600f)))
         }
         assertEquals(RoundedCornerShape(12.dp), KitShape.group)
         assertEquals(RoundedCornerShape(8.dp), KitShape.small)
