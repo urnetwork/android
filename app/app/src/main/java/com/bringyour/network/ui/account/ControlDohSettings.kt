@@ -30,13 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
@@ -45,12 +41,15 @@ import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.stats.dnsResolverPostQuantumLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.kit.kitIconColors
 
 /**
  * The bootstrap DNS-over-HTTPS servers block (ControlDohSettingsViewModel):
@@ -99,19 +98,19 @@ fun ControlDohSettingsBlock(
         if (showsTitle) {
             Text(
                 stringResource(id = R.string.control_doh_urls),
-                style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                style = KitType.detail,
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
         }
 
         Text(
             stringResource(id = R.string.control_doh_urls_description),
-            style = TextStyle(fontSize = 12.sp),
+            style = KitType.caption,
             color = TextFaint,
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         URTextInput(
             value = shown,
@@ -132,7 +131,7 @@ fun ControlDohSettingsBlock(
 
         Text(
             stringResource(id = R.string.control_doh_urls_hint),
-            style = TextStyle(fontSize = 12.sp),
+            style = KitType.caption,
             color = TextMuted,
         )
 
@@ -142,18 +141,18 @@ fun ControlDohSettingsBlock(
             if (postQuantumLabel != null) {
                 Text(
                     "$dohUrl · $postQuantumLabel",
-                    style = TextStyle(fontSize = 12.sp),
+                    style = KitType.caption,
                     color = TextMuted,
                 )
             }
         }
 
         if (errorId.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URInlineErrorText(stringResource(id = controlDohErrorResId(errorId)))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         URButton(
             onClick = { viewModel.useChinaPreset() },
@@ -163,15 +162,15 @@ fun ControlDohSettingsBlock(
             Text(stringResource(id = R.string.control_doh_use_china), style = style)
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
 
         Text(
             stringResource(id = R.string.control_doh_use_china_hint),
-            style = TextStyle(fontSize = 12.sp),
+            style = KitType.caption,
             color = TextFaint,
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         URButton(
             onClick = { viewModel.reset(onSaved) },
@@ -181,7 +180,7 @@ fun ControlDohSettingsBlock(
             Text(stringResource(id = R.string.control_doh_urls_reset), style = style)
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         URButton(
             onClick = { viewModel.save(onSaved) },
@@ -226,7 +225,7 @@ fun ControlDohSettingsDialog(
                         )
                     },
                     navigationIcon = {
-                        IconButton(onClick = onDismiss) {
+                        IconButton(onClick = onDismiss, colors = kitIconColors()) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                 contentDescription = stringResource(id = R.string.back)
@@ -246,7 +245,7 @@ fun ControlDohSettingsDialog(
                     .tabletReadableColumn()
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(PaddingValues(horizontal = 16.dp)),
+                    .padding(PaddingValues(horizontal = KitSpace.l)),
             ) {
                 ControlDohSettingsBlock(
                     viewModel = viewModel,
@@ -254,7 +253,7 @@ fun ControlDohSettingsDialog(
                     showsTitle = false,
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
             }
         }
     }

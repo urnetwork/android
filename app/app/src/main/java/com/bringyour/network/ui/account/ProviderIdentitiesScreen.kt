@@ -37,16 +37,14 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.Identicon
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
 import com.bringyour.network.ui.theme.TextFaint
@@ -54,6 +52,7 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.kitIconColors
 
 /**
  * Provider Identities: a live list with one row per provider with an
@@ -83,7 +82,7 @@ fun ProviderIdentitiesScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -100,7 +99,7 @@ fun ProviderIdentitiesScreen(
                 .padding(innerPadding)
                 .tabletReadableColumn()
                 .fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp)
+            contentPadding = PaddingValues(horizontal = KitSpace.l)
         ) {
             itemsIndexed(
                 viewModel.providerIdentities,
@@ -158,7 +157,7 @@ private fun ProviderIdentityRowView(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 12.dp),
+            .padding(vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically
     ) {
 
@@ -173,7 +172,7 @@ private fun ProviderIdentityRowView(
                 }
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(KitSpace.l))
 
         Column(
             modifier = Modifier.weight(1f)
@@ -182,11 +181,7 @@ private fun ProviderIdentityRowView(
             // the identity key hash, tap to copy the full hash
             Text(
                 row.displayHash,
-                style = TextStyle(
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = FontFamily.Monospace
-                ),
+                style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                 color = TextPrimary,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -196,15 +191,12 @@ private fun ProviderIdentityRowView(
                     }
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             // the client id, tap to copy
             Text(
                 row.clientId,
-                style = TextStyle(
-                    fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace
-                ),
+                style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                 color = TextFaint,
                 modifier = Modifier
                     .fillMaxWidth()

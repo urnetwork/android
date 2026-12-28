@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -47,9 +46,6 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -61,10 +57,14 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import java.util.concurrent.atomic.AtomicBoolean
+import com.bringyour.network.ui.kit.kitIconColors
 
 /**
  * Import extenders (EXTENDER.md K7, K8): a scanned code, a chosen photo or
@@ -175,7 +175,7 @@ fun ImportExtendersScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -196,13 +196,13 @@ fun ImportExtendersScreen(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(PaddingValues(horizontal = 16.dp)),
+                .padding(PaddingValues(horizontal = KitSpace.l)),
         ) {
 
             if (scanning) {
                 ExtenderQrPreview(onDecoded = onPayload)
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
 
             URButton(
@@ -223,7 +223,7 @@ fun ImportExtendersScreen(
                 Text(stringResource(id = R.string.scan_qr_code), style = style)
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             URButton(
                 onClick = {
@@ -238,7 +238,7 @@ fun ImportExtendersScreen(
                 Text(stringResource(id = R.string.choose_photo), style = style)
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             URButton(
                 onClick = {
@@ -256,14 +256,14 @@ fun ImportExtendersScreen(
                 Text(stringResource(id = R.string.paste_share_text), style = style)
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             val decodedShare = decoded
             if (decodedShare != null && decodedShare.ok) {
 
                 HorizontalDivider()
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     pluralStringResource(
@@ -276,7 +276,7 @@ fun ImportExtendersScreen(
                 if (extenderUseSettingsOffered(decodedShare)) {
 
                     // the switch's 48 dp touch target fills the rest
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -285,7 +285,7 @@ fun ImportExtendersScreen(
                     ) {
                         Text(stringResource(id = R.string.use_extender_settings))
                         // the switch's touch target adds 6 dp of its own
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                         URSwitch(
                             checked = useSettings,
                             enabled = changeOffered,
@@ -299,7 +299,7 @@ fun ImportExtendersScreen(
 
                         Text(
                             stringResource(id = R.string.import_extenders_control_doh_urls, servers),
-                            style = TextStyle(fontSize = 12.sp),
+                            style = KitType.caption,
                             color = TextMuted,
                         )
                     }
@@ -308,19 +308,19 @@ fun ImportExtendersScreen(
                 val step = extenderImportStep(decodedShare, useSettings)
                 if (step is ExtenderImportStep.ForeignHost) {
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     Text(
                         stringResource(
                             id = R.string.import_extenders_foreign_host,
                             step.networkHost,
                         ),
-                        style = TextStyle(fontSize = 12.sp),
+                        style = KitType.caption,
                         color = TextMuted,
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 URButton(
                     onClick = {
@@ -351,16 +351,16 @@ fun ImportExtendersScreen(
 
             message?.let { line ->
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     line,
-                    style = TextStyle(fontSize = 12.sp),
+                    style = KitType.caption,
                     color = TextMuted,
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
         }
     }
 
@@ -381,12 +381,12 @@ fun ImportExtendersScreen(
 
             extenderImportControlDohServers(decoded)?.let { servers ->
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 Text(stringResource(id = R.string.import_extenders_control_doh_urls, servers))
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -400,7 +400,7 @@ fun ImportExtendersScreen(
                     Text(stringResource(id = R.string.cancel), style = style)
                 }
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
 
                 URButton(
                     onClick = {
@@ -448,7 +448,7 @@ private fun ExtenderQrPreview(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(KitShape.group),
     ) {
         AndroidView(
             factory = { viewContext ->
