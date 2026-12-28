@@ -131,10 +131,10 @@ internal fun ContractsContent(entry: WidgetEntry) {
                         Row(
                             modifier = GlanceModifier
                                 .fillMaxWidth()
-                                .padding(top = if (0 < index) CARD_SPACING_DP.dp else KitSpace.none),
+                                .padding(top = if (0 < index) CARD_SPACING_DP.dp else 0.dp),
                         ) {
                             row.forEachIndexed { cardIndex, card ->
-                                Box(modifier = GlanceModifier.padding(start = if (0 < cardIndex) CARD_SPACING_DP.dp else KitSpace.none)) {
+                                Box(modifier = GlanceModifier.padding(start = if (0 < cardIndex) CARD_SPACING_DP.dp else 0.dp)) {
                                     PeerCard(card, style)
                                 }
                             }

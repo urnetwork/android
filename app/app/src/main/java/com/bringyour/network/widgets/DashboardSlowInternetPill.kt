@@ -304,7 +304,7 @@ internal fun DashboardSlowInternetPill(pill: DashboardSlowInternet, compact: Boo
             Spacer(GlanceModifier.width(PILL_GAP_DP.dp))
             Text(
                 label,
-                style = TextStyle(color = WidgetTheme.slowInternet, fontSize = PILL_TEXT_SP.sp, fontWeight = FontWeight.Normal),
+                style = TextStyle(color = WidgetTheme.slowInternet, fontSize = PILL_TEXT_SP.sp, fontWeight = FontWeight.Medium),
                 maxLines = 1,
             )
         }
@@ -330,7 +330,7 @@ internal fun DashboardSlowInternetPill(pill: DashboardSlowInternet, compact: Boo
                     style = TextStyle(
                         color = if (worse) WidgetTheme.slowInternet else WidgetTheme.text,
                         fontSize = PILL_TEXT_SP.sp,
-                        fontWeight = FontWeight.Normal,
+                        fontWeight = FontWeight.Medium,
                     ),
                     maxLines = 1,
                 )

@@ -1,6 +1,5 @@
 package com.bringyour.network.widgets
 
-import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import android.content.Context
 import android.graphics.Bitmap
@@ -48,6 +47,7 @@ import androidx.glance.ColorFilter
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.connect.textId
 import com.bringyour.network.ui.components.ComputeBarUi
 import com.bringyour.network.ui.components.computeBarSpoken
