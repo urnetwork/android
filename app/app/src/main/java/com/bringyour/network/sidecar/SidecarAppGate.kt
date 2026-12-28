@@ -8,6 +8,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -129,8 +130,16 @@ class SidecarAppGate internal constructor(
         if (held?.isCurrent == true) {
             held.refreshAvailability()
         } else {
-            var opened: SidecarShell? = null
-            opened = openShell { post { if (opened != null && shell === opened) publish() } }
+            // empty until the shell is there: a change told before that is in the snapshot read below
+            val telling = AtomicReference<SidecarShell?>()
+            val opened = openShell {
+                telling.get()?.let { own ->
+                    // read where it is told, on the sdk's thread: a session that works tells many
+                    val shown = own.read()
+                    post { if (shell === own) show(shown) }
+                }
+            }
+            telling.set(opened)
             shell = opened
             opened?.setDeveloperShell(developerShellState.value)
             opened?.setForeground(foreground)
@@ -142,6 +151,12 @@ class SidecarAppGate internal constructor(
 
     private fun publish() {
         uiState.value = shell?.read() ?: ShellUi.CLOSED
+        openState.value = opensNow
+    }
+
+    private fun show(shown: ShellUi) {
+        // two changes can be read at once and come in either order
+        if (uiState.value.version <= shown.version) uiState.value = shown
         openState.value = opensNow
     }
 

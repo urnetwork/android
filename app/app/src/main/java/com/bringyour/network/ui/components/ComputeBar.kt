@@ -45,10 +45,10 @@ import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.kitShown
+import com.bringyour.network.ui.theme.ComputeStorageLeft
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Green700
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
@@ -165,8 +165,7 @@ internal fun ComputeBarParts(ui: ComputeBarUi) {
         ComputeParts(
             listOf(
                 ui.storageUsedPoints to storage,
-                // a darker tone of the same green, 3:1 on both themes' pages and cards
-                ui.storageLeftPoints to Green700,
+                ui.storageLeftPoints to ComputeStorageLeft,
                 ui.usedPoints to used,
                 ui.setAsidePoints to setAside,
                 ui.availablePoints to available,

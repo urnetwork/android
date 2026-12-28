@@ -543,7 +543,7 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	)
 	// The reminder lands where the sdk's shell says, under both tab sets (sdk sidecar_shell_rules_test.go).
 	nav := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt"))
-	widget := bittensorKeyBlock(t, nav, "LaunchedEffect(widgetRoute) {")
+	widget := bittensorKeyBlock(t, nav, "LaunchedEffect(widgetRoute, shell.settled) {")
 	bittensorKeyContainsAll(t, "the widget route", widget,
 		"val route = widgetRoute ?: return@LaunchedEffect",
 		"mainNavViewModel.landing(route)?.let(openLanding)",

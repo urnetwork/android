@@ -38,16 +38,11 @@ callback main/java/com/bringyour/network/MainApplication.kt initializeApplicatio
   session are handed on, not read.
 
 list main/java/com/bringyour/network/MainService.kt attachToCurrentDevice
-list main/java/com/bringyour/network/MainService.kt denylistBypassAppIds
 list main/java/com/bringyour/network/MainService.kt tunnelDnsServers
 list main/java/com/bringyour/network/MainService.kt tunnelDnsServersIpv6
   The tunnel the VPN service wants, compared with the one it has before
   anything is established: the few DNS servers and the apps the user's
   own rules name. The routes, which are long, are read on the start queue.
-
-list main/java/com/bringyour/network/MainService.kt applySplitTunnelPlan
-  The sdk calls the adapter on its own thread, and the plan is read there,
-  before the post.
 
 list main/java/com/bringyour/network/ui/connect/ConnectSdk.kt grid
 list main/java/com/bringyour/network/ui/connect/ConnectSdk.kt snapshot
@@ -99,3 +94,19 @@ list main/java/com/bringyour/network/ui/wallet/BittensorKeyFlow.kt revealedWords
 list main/java/com/bringyour/network/location/MockLocationFeeder.kt pushTarget
 list main/java/com/bringyour/network/ui/settings/DeveloperViewModel.kt refresh
   Developer options, off by default.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarShell.kt read
+  The few tabs and rows of the shell, from the sdk's memory, as the app comes to
+  the front or its sign-in changes: the tabs follow in that same frame. Each
+  change after that is read where the sdk tells it (SidecarAppGate.follow).
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarShell.kt land
+list main/java/com/bringyour/network/sidecar/SdkSidecarShell.kt landSurvey
+  Where one tap or one link lands: a tab and at most a few pages, once, and the
+  navigation of that tap waits for it.
+
+list main/java/com/bringyour/network/sidecar/SdkSidecarHost.kt (top)
+list main/java/com/bringyour/network/ui/account/team/TeamPlanScreen.kt TeamPlanPage
+  Constants of the core: the origins a passkey's answer may name, once per
+  process, and the ids of the Team products a store sells, once as the page
+  opens.

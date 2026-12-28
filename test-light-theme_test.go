@@ -616,6 +616,11 @@ func TestLightThemeScreensUseTheThemesColors(t *testing.T) {
 			if strings.HasPrefix(strings.TrimSpace(line), "import ") || strings.Contains(line, "FontWeight.Black") {
 				continue
 			}
+			// a mark's ink is the person's pick among the sdk's colors, data and no color of the screen
+			if filepath.ToSlash(rel) == "app/app/src/main/java/com/bringyour/network/ui/bot/files/document/PictureView.kt" &&
+				strings.HasPrefix(line, "internal fun markColor(color: String): Color = Color(0xFF000000L or ") {
+				continue
+			}
 			if m := lightThemeLiteralPattern.FindStringSubmatch(line); m != nil {
 				t.Errorf("%s:%d draws with %s, not a theme color", rel, n+1, strings.TrimSpace(m[1]))
 			}
@@ -1458,7 +1463,7 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	// every menu takes the floating hairline
 	for _, rel := range lightThemeAppFiles(t) {
 		code := lightThemeCode(lightThemeRead(t, rel), true)
-		if strings.Count(code, "DropdownMenu(") > strings.Count(code, "border = FloatingEdgeBorder,") {
+		if strings.Count(code, "DropdownMenu(") > len(regexp.MustCompile(`border = FloatingEdgeBorder[,)]`).FindAllString(code, -1)) {
 			t.Errorf("%s opens a menu without the floating hairline", rel)
 		}
 	}
@@ -2285,6 +2290,16 @@ func TestLabelsOnTheBlueByTheirSize(t *testing.T) {
 			"OverlayBackground.kt": true,
 			// a session's device, on its colour circle
 			"SessionsScreen.kt": true,
+		}
+		// the white rim of a handle that is dragged over the person's own picture or page, which no theme colors
+		for name, handle := range map[string]string{
+			"PictureView.kt": "drawCircle(OnAccent, KitSpace.s.toPx(), corner)",
+			"PdfView.kt":     ".border(KitSpace.segment, OnAccent, CircleShape)",
+		} {
+			if filepath.Base(rel) == name {
+				code = strings.Replace(code, handle, "", 1)
+				code = strings.Replace(code, "import com.bringyour.network.ui.theme.OnAccent\n", "", 1)
+			}
 		}
 		if regexp.MustCompile(`(^|[^\w.])OnAccent\b`).MatchString(code) && !allowed[filepath.Base(rel)] {
 			t.Errorf("%s draws white (OnAccent) itself, not by labelOnButtonBlue", rel)

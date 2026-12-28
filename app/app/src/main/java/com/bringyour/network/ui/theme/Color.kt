@@ -57,6 +57,9 @@ val Green400 = Color(0xFF53F12A)
 val Green500 = Color(0xFF31D70B)
 val Green600 = Color(0xFF21AC04)
 val Green700 = Color(0xFF1B8308)
+
+/** What is left of the storage in the compute bar: a darker tone of its green, 3:1 on both themes' pages and cards. */
+val ComputeStorageLeft = Green700
 val Green800 = Color(0xFF185710)
 val Green900 = Color(0xFF063102)
 

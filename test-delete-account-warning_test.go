@@ -223,7 +223,7 @@ func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 		}
 	}
 	dialog := deleteWarningBetween(t, "SettingsScreen.kt", screen, "if (showDeleteAccountDialog) {", "@Preview")
-	if !strings.Contains(dialog, "enabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking,") {
+	if !strings.Contains(strings.Join(strings.Fields(dialog), " "), "val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking && deleteAccountConnections.canDelete") || !strings.Contains(dialog, "enabled = deleteEnabled") {
 		t.Error("the delete button does not wait while the subscriptions are checked")
 	}
 	deleteWarningBefore(t, "the delete dialog", dialog, "DeleteAccountSubscriptionWarning(", "if (requiresTypedName) {")
