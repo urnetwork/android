@@ -136,7 +136,7 @@ fun ProviderDemandChart(
                         count = total,
                         total,
                     ),
-                    style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Medium),
+                    style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                     color = TextMuted
                 )
             }
@@ -144,7 +144,7 @@ fun ProviderDemandChart(
 
         Text(
             caption,
-            style = TextStyle(fontSize = 10.sp),
+            style = TextStyle(fontSize = 11.sp),
             color = TextMuted
         )
 
@@ -196,13 +196,13 @@ fun ProviderDemandChart(
             ) {
                 Text(
                     stringResource(id = R.string.provider_status_histogram_start),
-                    style = TextStyle(fontSize = 10.sp),
+                    style = TextStyle(fontSize = 11.sp),
                     color = TextMuted
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     stringResource(id = R.string.provider_status_histogram_end),
-                    style = TextStyle(fontSize = 10.sp),
+                    style = TextStyle(fontSize = 11.sp),
                     color = TextMuted
                 )
             }

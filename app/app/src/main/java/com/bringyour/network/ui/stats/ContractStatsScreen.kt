@@ -542,7 +542,7 @@ private fun ContractStackView(
         // the scale anchor: all circles are sized relative to this
         Text(
             stringResource(id = R.string.contract_stack_max, formatByteCountCompact(stackMax)),
-            style = TextStyle(fontSize = 10.sp),
+            style = TextStyle(fontSize = 11.sp),
             color = TextFaint,
             modifier = Modifier.alpha(if (displayed.isEmpty()) 0f else 1f)
         )
@@ -573,7 +573,7 @@ private fun HeaderTotal(byteCount: Long, color: Color) {
     val active = 0 < byteCount
     Text(
         if (active) formatByteCountCompact(byteCount) else " ",
-        style = TextStyle(fontSize = 9.sp, fontWeight = FontWeight.Medium),
+        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
         color = if (active) color else Color.Transparent
     )
 }
@@ -738,7 +738,7 @@ private fun ContractStats(
         )
         Text(
             stringResource(id = R.string.of_total, formatByteCountCompact(entry.totalByteCount)),
-            style = TextStyle(fontSize = 10.sp),
+            style = TextStyle(fontSize = 11.sp),
             color = TextMuted
         )
     }

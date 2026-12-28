@@ -71,7 +71,7 @@ internal val SlowInternetPillOutline: Color get() = Amber.copy(alpha = 0.35f)
 // recovered copy is set like the numbers
 internal val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 private val SlowInternetNumberStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
-private val SlowInternetArrowStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold)
+private val SlowInternetArrowStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold)
 
 /** A change of content cross-fades the copy and the check, and eases the width, over this long. */
 private const val SLOW_INTERNET_PILL_CHANGE_MILLIS = 350

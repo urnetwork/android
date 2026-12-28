@@ -1216,7 +1216,7 @@ private fun RegionalServerRow(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         server.countryCode.uppercase(),
-                        style = TextStyle(fontSize = 10.sp),
+                        style = TextStyle(fontSize = 11.sp),
                         color = TextFaint
                     )
                 }

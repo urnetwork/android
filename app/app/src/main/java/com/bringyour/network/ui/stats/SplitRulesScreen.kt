@@ -810,7 +810,7 @@ fun StateChip(
 ) {
     Text(
         text,
-        style = TextStyle(fontSize = 10.sp),
+        style = TextStyle(fontSize = 11.sp),
         color = if (highlighted) OnHueFill else color,
         modifier = Modifier
             .background(
