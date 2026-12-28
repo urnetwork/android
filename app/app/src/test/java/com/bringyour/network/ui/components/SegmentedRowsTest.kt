@@ -29,10 +29,10 @@ class SegmentedRowsTest {
     @Test
     fun everySegmentedRowDrawsItsLabelsWithTheSharedRule() {
         val rows = File("src/main/java").walkTopDown()
-            .filter { it.isFile && it.extension == "kt" && it.readText().contains(Regex("""\bSegmentedButton\(""")) }
+            .filter { it.isFile && it.extension == "kt" && it.readText().contains(Regex("""\bURSegmented\(""")) && it.name != "URSegmented.kt" }
             .map { it.name }
             .toSet()
-        assertEquals(setOf("ConnectActions.kt", "AppearanceSettingsRow.kt", "PointsLeaderboardTab.kt"), rows)
+        assertEquals(setOf("ConnectActions.kt", "AppearanceSettingsRow.kt", "PointsLeaderboardTab.kt", "DocumentView.kt", "KitControls.kt"), rows)
         assertTrue(source("connect/ConnectActions.kt").contains("SegmentLabel(displayName)"))
         assertTrue(source("settings/AppearanceSettingsRow.kt").contains("SegmentLabel(label)"))
         assertTrue(source("leaderboard/PointsLeaderboardTab.kt").contains("SegmentLabel(label)"))

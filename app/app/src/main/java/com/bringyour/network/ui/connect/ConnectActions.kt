@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect
 
+import com.bringyour.network.ui.components.URSegmented
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,9 +23,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
@@ -809,25 +806,12 @@ internal fun ConnectOptions(
         /**
          * Window Type Segmented Button
          */
-        SingleChoiceSegmentedButtonRow(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            WindowType.entries.forEachIndexed { index, windowType ->
-                SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = WindowType.entries.size
-                    ),
-                    onClick = {
-                        setSelectedWindowType(windowType)
-                    },
-                    selected = selectedWindowType == windowType,
-                    label = {
-                        WindowTypeButtonText(windowType)
-                    }
-                )
-            }
-        }
+        URSegmented(
+            count = WindowType.entries.size,
+            selected = WindowType.entries.indexOf(selectedWindowType),
+            onSelect = { setSelectedWindowType(WindowType.entries[it]) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { WindowTypeButtonText(WindowType.entries[it]) }
 
         Spacer(modifier = Modifier.height(KitSpace.l))
 

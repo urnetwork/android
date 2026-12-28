@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.kit
 
+import com.bringyour.network.ui.components.URSegmented
 import android.content.ClipData
 import android.os.Build
 import android.os.PersistableBundle
@@ -37,9 +38,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -59,7 +57,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
@@ -482,25 +479,20 @@ internal fun <T> KitChoice(
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
         val widths = remember(options, density) {
-            // the segment's own padding on both sides, and the check before the chosen one's words
-            val chrome = with(density) { (KitSpace.m + SegmentedButtonDefaults.IconSize + KitSpace.s + KitSpace.m).toPx() }
-            options.map { measurer.measure(it.label, KitType.body, maxLines = 1).size.width + chrome }
+            // the segment's own padding on both sides, the check before the chosen one's words and the gap to the next
+            val chrome = with(density) { (KitSpace.s + KitSpace.l + KitSpace.xs + KitSpace.s + KitSpace.xs).toPx() }
+            options.map { measurer.measure(it.label, KitType.detail, maxLines = 1).size.width + chrome }
         }
         val segments = options.all { it.detail == null } &&
             kitChoiceFits(widths, with(density) { maxWidth.toPx() })
         if (segments) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                options.forEachIndexed { index, option ->
-                    SegmentedButton(
-                        selected = option.key == selected,
-                        onClick = { onSelect(option.key) },
-                        shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                        enabled = option.enabled,
-                        modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
-                        label = { Text(option.label, style = KitType.body, maxLines = 1) },
-                    )
-                }
-            }
+            URSegmented(
+                count = options.size,
+                selected = options.indexOfFirst { it.key == selected },
+                onSelect = { onSelect(options[it].key) },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = { options[it].enabled },
+            ) { Text(options[it].label, maxLines = 1) }
         } else {
             KitGroup {
                 options.forEach { option ->

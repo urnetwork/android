@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.components.URSegmented
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -26,9 +27,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -577,26 +575,15 @@ private fun PointsSortChips(
         Sdk.PointsLeaderboardSortStreak to stringResource(id = R.string.streak),
     )
 
-    SingleChoiceSegmentedButtonRow(
+    URSegmented(
+        count = options.size,
+        selected = options.indexOfFirst { it.first == sort },
+        onSelect = { setSort(options[it].first) },
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = KitSpace.l)
-            .padding(bottom = KitSpace.l)
-    ) {
-        options.forEachIndexed { index, (id, label) ->
-            SegmentedButton(
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = index,
-                    count = options.size
-                ),
-                onClick = { setSort(id) },
-                selected = sort == id,
-                label = {
-                    SegmentLabel(label)
-                }
-            )
-        }
-    }
+            .padding(bottom = KitSpace.l),
+    ) { SegmentLabel(options[it].second) }
 }
 
 @Composable

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.files.document
 
+import com.bringyour.network.ui.components.URSegmented
 import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.focusable
@@ -11,9 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,8 +33,6 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -109,18 +105,14 @@ internal class DocumentState(actions: DocumentActions) {
 @Composable
 internal fun SourceSwitch(document: DocumentUi, onShow: (source: Boolean) -> Unit) {
     val isSource = document.showsId == Sdk.FileDocumentShowsText
-    SingleChoiceSegmentedButtonRow {
-        listOf(R.string.file_doc_page to false, R.string.file_doc_text to true).forEachIndexed { index, (words, source) ->
-            SegmentedButton(
-                selected = source == isSource,
-                onClick = { if (source != isSource) onShow(source) },
-                shape = SegmentedButtonDefaults.itemShape(index, 2),
-                modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
-                icon = {},
-                label = { Text(stringResource(words), style = KitType.detail, maxLines = 1) },
-            )
-        }
-    }
+    val choices = listOf(R.string.file_doc_page to false, R.string.file_doc_text to true)
+    URSegmented(
+        count = choices.size,
+        selected = choices.indexOfFirst { it.second == isSource },
+        onSelect = { if (choices[it].second != isSource) onShow(choices[it].second) },
+        fill = false,
+        check = false,
+    ) { Text(stringResource(choices[it].first), maxLines = 1) }
 }
 
 /** The lines under the bar: where the file stands, the switch to its text, why it can't be changed, and its copy in another app. */

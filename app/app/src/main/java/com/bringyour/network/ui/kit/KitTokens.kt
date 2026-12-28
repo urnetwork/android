@@ -134,6 +134,9 @@ internal object KitShape {
     /** What sits on a card: chips, a code block, a focused control: 8dp. */
     val small = RoundedCornerShape(8.dp)
 
+    /** A chosen segment in a segmented control's track: 4 inside its 8. */
+    val inner = RoundedCornerShape(4.dp)
+
     /** A sheet: its free corners are round, and it is square where it meets the screen's edge. */
     val sheet = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
 

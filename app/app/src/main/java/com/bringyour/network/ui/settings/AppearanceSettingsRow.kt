@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.components.URSegmented
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,16 +12,12 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SegmentLabel
 import com.bringyour.network.ui.kit.KitSpace
@@ -88,30 +85,24 @@ fun AppearanceToggle(
     val context = LocalContext.current
     val selected = AppAppearance.appearance
 
-    SingleChoiceSegmentedButtonRow(modifier = modifier) {
-        appearanceChoices.forEachIndexed { index, choice ->
-            SegmentedButton(
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = index,
-                    count = appearanceChoices.size
-                ),
-                onClick = {
-                    AppAppearance.set(context, choice.appearance)
-                },
-                selected = selected == choice.appearance,
-                label = {
-                    val label = stringResource(id = choice.labelId)
-                    if (iconsOnly) {
-                        Icon(
-                            imageVector = choice.icon,
-                            contentDescription = label,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    } else {
-                        SegmentLabel(label)
-                    }
-                }
+    URSegmented(
+        count = appearanceChoices.size,
+        selected = appearanceChoices.indexOfFirst { it.appearance == selected },
+        onSelect = { AppAppearance.set(context, appearanceChoices[it].appearance) },
+        modifier = modifier,
+        // an icon has no room for the mark beside it
+        check = !iconsOnly,
+    ) {
+        val choice = appearanceChoices[it]
+        val label = stringResource(id = choice.labelId)
+        if (iconsOnly) {
+            Icon(
+                imageVector = choice.icon,
+                contentDescription = label,
+                modifier = Modifier.size(KitSpace.xl)
             )
+        } else {
+            SegmentLabel(label)
         }
     }
 }
