@@ -394,7 +394,7 @@ internal fun KitConfirmContent(
     val cancelFocus = remember { FocusRequester() }
     LaunchedEffect(cancelFocus) { runCatching { cancelFocus.requestFocus() } }
     KitFrame(KitSurface.Sheet) {
-        Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
+        Column(Modifier.fillMaxWidth().padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             KitAskedWords(asked, DialogColor, Modifier.weight(1f, fill = false), gap = 0.dp) {
                 KitText(title, KitType.heading, TextPrimary, Modifier.semantics { heading() })
                 KitText(body, KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))

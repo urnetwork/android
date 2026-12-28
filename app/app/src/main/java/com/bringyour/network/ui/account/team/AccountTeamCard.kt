@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.sdk.Sdk
@@ -58,10 +59,10 @@ private fun TeamUi.identity(): AccountTeam? =
 @Composable
 internal fun AccountTeamIdentity(team: AccountTeam, planAccountName: String) {
     Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
-        Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)
+        Text(stringResource(R.string.account_team), style = KitType.caption)
         if (team.networkName.isNotBlank() && team.networkName != planAccountName) {
-            Text(team.networkName, style = MaterialTheme.typography.titleMedium)
+            Text(team.networkName, style = KitType.body)
         }
-        Text(stringResource(teamRole(team.roleId)), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(teamRole(team.roleId)), style = KitType.caption)
     }
 }

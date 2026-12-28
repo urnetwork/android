@@ -31,7 +31,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,7 +69,7 @@ import java.time.ZoneId
 @Composable
 internal fun MailRowItem(row: MailRow, selected: Boolean, onOpen: () -> Unit, onNotSpam: (() -> Unit)? = null) {
     val unread = stringResource(R.string.burner_unread_mark)
-    val weight = if (row.unread) FontWeight.Bold else FontWeight.Normal
+    val weight = if (row.unread) KitType.strong else FontWeight.Normal
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -240,7 +239,7 @@ internal fun CopyCode(code: String, text: String) {
     ) {
         Text(
             text,
-            style = KitType.detail.copy(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr),
+            style = KitType.detail.copy(fontFamily = KitType.code.fontFamily, textDirection = TextDirection.Ltr),
             color = TextPrimary,
             maxLines = 1,
             modifier = Modifier

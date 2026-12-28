@@ -172,7 +172,7 @@ internal fun KitRow(
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.width(KitSpace.l))
+            Spacer(Modifier.width(KitSpace.m))
         }
         val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)

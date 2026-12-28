@@ -283,7 +283,7 @@ private fun KitColumnScope.words(ui: SetUpUi) {
 private fun SetUpWordList(words: List<String>) {
     val columns = if (LocalDensity.current.fontScale < LARGE_TEXT) 2 else 1
     // two digits' width, which grows with the text: the words stay in line
-    val numbers = with(LocalDensity.current) { 24.sp.toDp() }
+    val numbers = with(LocalDensity.current) { KitType.body.lineHeight.toDp() }
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.l)) {
             words.withIndex().chunked((words.size + columns - 1) / columns).forEach { part ->

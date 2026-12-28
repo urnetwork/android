@@ -56,9 +56,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
@@ -73,6 +71,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.bot.files.botFileEdit
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.CursorColor
 import com.bringyour.network.ui.theme.MediumOverlay
@@ -119,9 +118,9 @@ internal fun pageMarked(
     append(text.replace(OBJECT, ROOM).replace(LINE_BREAK, '\n'))
     for (mark in movedMarks(marked, text, marks)) {
         when (mark.kindId) {
-            Sdk.FileMarkBold -> addStyle(SpanStyle(fontWeight = FontWeight.Bold), mark.start, mark.end)
+            Sdk.FileMarkBold -> addStyle(SpanStyle(fontWeight = KitType.strong), mark.start, mark.end)
             Sdk.FileMarkItalic -> addStyle(SpanStyle(fontStyle = FontStyle.Italic), mark.start, mark.end)
-            Sdk.FileMarkCode -> addStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = ink.ground), mark.start, mark.end)
+            Sdk.FileMarkCode -> addStyle(SpanStyle(fontFamily = KitType.code.fontFamily, background = ink.ground), mark.start, mark.end)
             Sdk.FileMarkKept -> addStyle(SpanStyle(color = ink.quiet, background = ink.ground), mark.start, mark.end)
             Sdk.FileMarkPicture -> addStyle(roomOf(mark), mark.start, mark.end)
             Sdk.FileMarkLink -> {

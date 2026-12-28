@@ -46,9 +46,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
@@ -228,7 +226,7 @@ private fun Sent(block: MessageBlock, pictures: MessagePictures, webLoad: Int, o
         Sdk.SidecarMailBlockPicture -> block.picture?.let { SentPicture(it, block.link, pictures, if (it.inside) 1 else webLoad, onLink) }
         Sdk.SidecarMailBlockHeading -> SentText(
             block,
-            if (block.level <= 2) KitType.heading else KitType.body.copy(fontWeight = FontWeight.Bold),
+            if (block.level <= 2) KitType.heading else KitType.body.copy(fontWeight = KitType.strong),
             onLink,
             Modifier.semantics { heading() },
         )
@@ -262,9 +260,9 @@ private fun sentText(spans: List<MessageSpan>, linked: Color, onLink: (MessageLi
     for (span in spans) {
         withStyle(
             SpanStyle(
-                fontWeight = if (span.bold) FontWeight.Bold else null,
+                fontWeight = if (span.bold) KitType.strong else null,
                 fontStyle = if (span.italic) FontStyle.Italic else null,
-                fontFamily = if (span.code) FontFamily.Monospace else null,
+                fontFamily = if (span.code) KitType.code.fontFamily else null,
                 textDecoration = if (span.strike) TextDecoration.LineThrough else null,
             ),
         ) {

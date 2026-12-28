@@ -33,7 +33,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -200,8 +199,8 @@ private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, d
 private fun PromptRow(row: BotThreadRow, text: String) {
     if (row.guest) return GuestRow(row, text)
     Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        Text(if (row.continues) " " else "›", style = KitType.body, color = BlueMedium, fontWeight = FontWeight.Bold)
-        val style = if (row.person) KitType.body.copy(fontWeight = FontWeight.Medium) else KitType.body
+        Text(if (row.continues) " " else "›", style = KitType.body, color = BlueMedium, fontWeight = KitType.strong)
+        val style = KitType.body
         RunSelectableText(text, if (row.person) TextPrimary else TextMuted, style, Modifier.weight(1f, fill = false))
     }
 }

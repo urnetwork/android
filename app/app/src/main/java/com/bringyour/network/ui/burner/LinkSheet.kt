@@ -6,7 +6,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -49,7 +48,7 @@ internal fun LinkSheet(url: String, host: String, otherHost: String = "", onClos
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-            if (host.isNotEmpty()) Text(pageAddress(host), style = KitType.body.copy(fontWeight = FontWeight.Bold), color = TextPrimary)
+            if (host.isNotEmpty()) Text(pageAddress(host), style = KitType.body.copy(fontWeight = KitType.strong), color = TextPrimary)
             // the words said another place than the one that opens
             if (otherHost.isNotEmpty()) {
                 Text(stringResource(R.string.burner_link_other, pageAddress(otherHost), pageAddress(host)), style = KitType.body, color = TextDanger)

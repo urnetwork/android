@@ -65,6 +65,9 @@ internal object KitType {
     /** The least: a chip, a chart's labels. */
     val caption = TextStyle(fontFamily = ppNeueMontreal, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp)
 
+    /** The one step up in weight: an unread row, a name to check, and what a document marks as bold. */
+    val strong = FontWeight.SemiBold
+
     /** Commands, paths and keys, to type or to copy (mmm/DESIGNSTYLE.md "Code": 15 on 24). */
     val code = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 24.sp)
     /** A command, a path, an address or a program's output: left to right in every language, whatever letters it begins with. */
@@ -84,6 +87,9 @@ internal object KitSpace {
 
     /** From the pane's edge to its content, and from a card's edge to its rows' text. */
     val edge = l
+
+    /** From a dialog's edge to its content, by the window's width. */
+    fun dialog(windowWidthDp: Int): Dp = if (windowWidthDp < 600) l else xl
 
     /** The least a control takes, to touch. */
     val target = 48.dp

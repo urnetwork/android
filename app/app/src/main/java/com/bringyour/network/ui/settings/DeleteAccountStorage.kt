@@ -10,6 +10,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.TakeoutBeforeDelete
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 
 /**
  * What the deletion takes for good, under the delete dialog's question and
@@ -20,9 +22,9 @@ import com.bringyour.network.ui.account.storage.TakeoutBeforeDelete
 @Composable
 internal fun DeleteAccountStorage(warning: DeleteAccountWarning, enabled: Boolean, onTakeOut: () -> Unit) {
     val lost = warning.storageRes ?: return
-    Spacer(modifier = Modifier.height(8.dp))
-    Text(stringResource(id = lost), style = MaterialTheme.typography.bodyLarge)
-    Spacer(modifier = Modifier.height(8.dp))
-    Text(stringResource(id = R.string.delete_account_take_out_first), style = MaterialTheme.typography.bodyLarge)
+    Spacer(modifier = Modifier.height(KitSpace.s))
+    Text(stringResource(id = lost), style = KitType.body)
+    Spacer(modifier = Modifier.height(KitSpace.s))
+    Text(stringResource(id = R.string.delete_account_take_out_first), style = KitType.body)
     TakeoutBeforeDelete(enabled, warning.otherNetwork, onTakeOut)
 }

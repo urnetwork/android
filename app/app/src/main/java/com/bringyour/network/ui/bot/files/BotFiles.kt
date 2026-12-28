@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import com.bringyour.network.R
@@ -244,6 +243,6 @@ internal fun markedWords(line: String, words: String, marks: List<IntRange>): An
     if (words.isEmpty() || start < 0) return@buildAnnotatedString
     for (mark in marks) {
         if (mark.isEmpty() || mark.first < 0 || words.length <= mark.last) continue
-        addStyle(SpanStyle(fontWeight = FontWeight.Bold), start + mark.first, start + mark.last + 1)
+        addStyle(SpanStyle(fontWeight = KitType.strong), start + mark.first, start + mark.last + 1)
     }
 }

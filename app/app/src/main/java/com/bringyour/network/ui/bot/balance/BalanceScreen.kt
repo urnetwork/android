@@ -558,7 +558,7 @@ private fun SpendChart(days: List<SpendDayUi>, locale: Locale) {
     val largest = days.maxOf { it.nanoUsd }.coerceAtLeast(1)
     Row(
         Modifier.fillMaxWidth().height(96.dp).padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
-        horizontalArrangement = Arrangement.spacedBy(if (days.size == WEEK) 6.dp else 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (days.size == WEEK) KitSpace.xs else KitSpace.segment),
         verticalAlignment = Alignment.Bottom,
     ) {
         days.forEach { day ->

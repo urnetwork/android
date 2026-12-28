@@ -100,7 +100,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
@@ -136,10 +135,10 @@ import com.bringyour.sdk.Sdk
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-private val CELL_NAME = 56.dp
+private val CELL_NAME = KitSpace.row
 private val CELL_HEIGHT = KitSpace.target
-private val ROW_NAME = 48.dp
-private val COLUMN_LEAST = 48.dp
+private val ROW_NAME = KitSpace.target
+private val COLUMN_LEAST = KitSpace.target
 private const val COLUMN_MOST = 0.6f
 
 /** What of a sheet is read again: other cells, an act that did nothing, others in sight. */
@@ -513,7 +512,7 @@ private fun CellBox(draw: GridDraw, row: Int, column: Int, cell: GridCell?, modi
                 cell.isOld -> TextMuted
                 else -> TextPrimary
             },
-            fontWeight = if (cell.isBold) FontWeight.Bold else null,
+            fontWeight = if (cell.isBold) KitType.strong else null,
             fontStyle = if (cell.isItalic) FontStyle.Italic else null,
             // a sheet is laid out from the left in every language, its texts by their own
             textAlign = if (cell.alignId.isEmpty()) TextAlign.Start else alignOf(cell.alignId),

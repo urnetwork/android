@@ -6,9 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +32,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.NetworkSpace
@@ -390,11 +393,11 @@ internal fun TeamLinkNotice() {
 internal fun TeamLinkNoticeContent(now: TeamLoginUi, onCancel: () -> Unit) {
     if (now.stateId != Sdk.TeamLoginLink && now.stateId != Sdk.TeamLoginLinking) return
     Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }.testTag("team.sign-in.link")) {
-        Text(stringResource(R.string.team_sso_link_title, now.networkName), style = MaterialTheme.typography.titleMedium)
-        Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.team_sso_link_text), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-        TextButton(onClick = onCancel, enabled = now.stateId == Sdk.TeamLoginLink) { Text(stringResource(R.string.cancel)) }
-        Spacer(Modifier.height(16.dp))
+        Text(stringResource(R.string.team_sso_link_title, now.networkName), style = KitType.body)
+        Spacer(Modifier.height(KitSpace.s))
+        Text(stringResource(R.string.team_sso_link_text), style = KitType.detail, color = TextMuted)
+        KitButton(KitAction(stringResource(R.string.cancel), enabled = now.stateId == Sdk.TeamLoginLink, onClick = onCancel), KitWeight.Text)
+        Spacer(Modifier.height(KitSpace.l))
     }
 }
 
@@ -413,21 +416,21 @@ internal fun TeamSignInSectionContent(now: TeamLoginUi, onOpen: () -> Unit, onCa
         Sdk.TeamLoginOpening, Sdk.TeamLoginFinishing -> true
         Sdk.TeamLoginBrowser -> {
             Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
-                Spacer(Modifier.height(16.dp))
-                Text(stringResource(R.string.team_sso_finish_in_browser), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+                Spacer(Modifier.height(KitSpace.l))
+                Text(stringResource(R.string.team_sso_finish_in_browser), style = KitType.detail, color = TextMuted)
+                KitButton(KitAction(stringResource(R.string.cancel), onClick = onCancel), KitWeight.Text)
             }
             return
         }
         else -> return
     }
     Column(Modifier.fillMaxWidth()) {
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(KitSpace.l))
         URButton(onClick = onOpen, enabled = !busy, isProcessing = busy, modifier = Modifier.testTag("team.sign-in.continue")) { style ->
             Text(stringResource(R.string.team_sso_continue), style = style)
         }
         teamLoginErrorText(now.errorId)?.let {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(KitSpace.s))
             URInlineErrorText(stringResource(it))
         }
     }
@@ -494,6 +497,6 @@ internal fun TeamSignInNotice(now: TeamLoginUi, onClose: () -> Unit) {
             null
         },
         text = { Text(stringResource(if (waits) R.string.team_sso_waiting_text else teamLoginErrorText(now.errorId) ?: R.string.login_error)) },
-        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.close)) } },
+        confirmButton = { KitButton(KitAction(stringResource(R.string.close), onClick = onClose), KitWeight.Text) },
     )
 }

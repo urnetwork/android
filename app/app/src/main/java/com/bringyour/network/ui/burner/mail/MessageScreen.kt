@@ -43,7 +43,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.lifecycle.ViewModel
@@ -377,7 +376,7 @@ private fun MessageFrom(message: Message, onCategory: () -> Unit) {
                 Column {
                     Text(
                         message.senderName.ifEmpty { message.senderAddress }.ifEmpty { stringResource(R.string.burner_no_sender) },
-                        style = KitType.body.copy(fontWeight = FontWeight.Bold).merge(writtenText),
+                        style = KitType.body.copy(fontWeight = KitType.strong).merge(writtenText),
                         color = TextPrimary,
                     )
                     // the name is the sender's own claim

@@ -13,6 +13,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.bytes
 import com.bringyour.network.ui.components.DialogColor
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAskedWords
 import com.bringyour.network.ui.kit.KitButton
@@ -45,7 +46,7 @@ internal fun ToolsQuestion(build: GoAppBuild, actions: GoAppActions) {
     val body = stringResource(if (build.toolsOutsideStore) R.string.go_app_tools_outside else R.string.go_app_tools_first, size)
     val asked = rememberKitAsked(title + "\n" + body)
     KitFrame(KitSurface.Sheet) {
-        Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
+        Column(Modifier.fillMaxWidth().padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             KitAskedWords(asked, DialogColor, Modifier.weight(1f, fill = false), gap = 0.dp) {
                 KitText(title, KitType.heading, TextPrimary, Modifier.semantics { heading() })
                 KitText(body, KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))

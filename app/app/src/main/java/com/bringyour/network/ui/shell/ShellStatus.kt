@@ -230,7 +230,7 @@ internal fun ShellTabName(name: String, spoken: String = name) {
 internal const val SHELL_TAB_DOT = "shell-tab-dot"
 
 private const val TAB_NAME_MAX_FONT_SCALE = 1.3f
-private val TAB_NAME_MIN_FONT_SIZE = 8.sp
+private val TAB_NAME_MIN_FONT_SIZE = 11.sp
 
 /** The top-level tabs in this window: at its side or below, and how each is drawn. */
 @Immutable
@@ -281,10 +281,10 @@ internal fun shellNavigationFor(window: WindowLayout, titled: Boolean, tabs: Int
     }
 }
 
-private val SMALL_TAB_ICON = 24.dp
+private val SMALL_TAB_ICON = KitSpace.icon
 
 /** The least height that Material gives a rail's tab by itself. */
-private val RAIL_TAB = 56.dp
+private val RAIL_TAB = KitSpace.row
 
 /**
  * [tab]'s [name] as a screen reader says it: with the busy dot's word while its area works, and the word of the dot of

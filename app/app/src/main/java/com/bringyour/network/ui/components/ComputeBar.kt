@@ -22,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -43,6 +42,8 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.theme.ComputeStorageLeft
@@ -127,26 +128,26 @@ internal fun ComputeBar(ui: ComputeBarUi, onOpen: () -> Unit) {
             .semantics { contentDescription = spoken },
     ) {
         // the button's own words say all of it at once
-        Column(Modifier.fillMaxWidth().padding(top = 12.dp).clearAndSetSemantics {}) {
+        Column(Modifier.fillMaxWidth().padding(top = KitSpace.m).clearAndSetSemantics {}) {
             ComputeBarParts(ui)
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                Modifier.fillMaxWidth().heightIn(min = KitSpace.target),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(name, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(name, Modifier.weight(1f, fill = false), style = KitType.detail, color = TextMuted)
+                Row(Modifier.padding(start = KitSpace.s), verticalAlignment = Alignment.CenterVertically) {
                     when {
                         ui.hasAmounts -> Text(
                             kitMoney(ui.availableNanoUsd, KitMoney.Balance, locale),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = KitType.detail,
                             color = if (ui.availableNanoUsd < 0) TextDanger else TextMuted,
                             maxLines = 1,
                         )
                         ui.read.body == KitBody.Skeleton ->
                             CircularProgressIndicator(Modifier.size(12.dp), color = TextMuted, strokeWidth = 1.5.dp)
                     }
-                    Spacer(Modifier.width(4.dp))
+                    Spacer(Modifier.width(KitSpace.xs))
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint, modifier = Modifier.size(16.dp))
                 }
             }
@@ -171,8 +172,8 @@ internal fun ComputeBarParts(ui: ComputeBarUi) {
                 ui.availablePoints to available,
             ),
         )
-        Spacer(Modifier.height(4.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.height(KitSpace.xs))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.s), itemVerticalAlignment = Alignment.CenterVertically) {
             if (ui.storageShown) {
                 val amount = computeStorageAmount(LocalContext.current, ui.storageUsedByteCount, ui.storageIncludedByteCount)
                 ChartKey(stringResource(R.string.compute_storage_included) + " " + amount, storage)
