@@ -34,7 +34,7 @@ class ApprovalsEmptyTest : ScreenshotTest() {
                     SidecarHostState.Online,
                     object : ApprovalsActions {},
                     onBack = {},
-                    memberAsks,
+                    memberAsks = memberAsks,
                 )
             }
         }
