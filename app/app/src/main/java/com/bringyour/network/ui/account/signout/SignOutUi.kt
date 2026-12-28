@@ -48,6 +48,9 @@ internal data class SignOutUi(
     val otherNames: List<String> = emptyList(),
     val moreDeviceCount: Int = 0,
     val morePersonCount: Int = 0,
+    // this device was removed from its network and still has the storage, and whether only our servers say so
+    val removed: Boolean = false,
+    val removedByServers: Boolean = false,
     // Sdk.SidecarSignOut* where it didn't go through
     val errorId: String = "",
 )
@@ -91,6 +94,8 @@ private fun signOutController(controller: SidecarSignOutViewController) = object
             otherNames = snapshot.otherNames?.strings().orEmpty(),
             moreDeviceCount = snapshot.moreDeviceCount.toInt(),
             morePersonCount = snapshot.morePersonCount.toInt(),
+            removed = snapshot.removed,
+            removedByServers = snapshot.removedByServers,
             errorId = snapshot.errorId,
         )
     }
@@ -127,6 +132,8 @@ internal class SidecarSignOut(
         controller = opened
         holder = held
         this.stayed = stayed
+        // the question has the words for a device that was removed, with the export beside them
+        opened.setShowsRemoved(true)
         // it goes on behind the app too
         held.start()
         following = scope.launch {

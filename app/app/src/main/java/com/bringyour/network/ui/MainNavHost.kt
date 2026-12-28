@@ -730,6 +730,7 @@ private fun MainNavHostContent(
             recoveryCode = setUp,
             devices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } },
             unsavedWork = { navController.navigate(KeptRoute) { launchSingleTop = true } },
+            storage = { navController.navigate(Route.Storage) { launchSingleTop = true } },
         )
     }
 

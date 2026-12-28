@@ -26,7 +26,7 @@ import com.bringyour.sdk.Sdk
 
 /** The pages a sign-out leads to instead. */
 @Immutable
-internal class SignOutLinks(val recoveryCode: () -> Unit, val devices: () -> Unit, val unsavedWork: () -> Unit)
+internal class SignOutLinks(val recoveryCode: () -> Unit, val devices: () -> Unit, val unsavedWork: () -> Unit, val storage: () -> Unit = {})
 
 /** Null outside the main screen, which has those pages. */
 internal val LocalSignOutLinks = compositionLocalOf<SignOutLinks?> { null }
@@ -57,12 +57,17 @@ internal fun SignOutQuestionContent(ui: SignOutUi, actions: SignOutActions) {
             KitSpinner(stringResource(R.string.loading))
         }
         Sdk.SidecarSignOutStepAsk -> SignOutAsk(ui, actions)
-        Sdk.SidecarSignOutStepStorage -> KitConfirmContent(
-            title = stringResource(R.string.sign_out_storage_title),
-            body = lines(stringResource(R.string.sign_out_storage_own), storageHolds(ui)),
-            confirm = KitAction(stringResource(R.string.sign_out_storage_delete), danger = true) { actions.deleteStorageAndSignOut(ui.version) },
-            onDismiss = actions::cancel,
-        )
+        Sdk.SidecarSignOutStepStorage -> {
+            // a removed device can still export what it has, which is offered before the yes
+            val export = LocalSignOutLinks.current?.takeIf { ui.removed }
+            KitConfirmContent(
+                title = stringResource(R.string.sign_out_storage_title),
+                body = storageQuestion(ui),
+                confirm = KitAction(stringResource(R.string.sign_out_storage_delete), danger = true) { actions.deleteStorageAndSignOut(ui.version) },
+                onDismiss = actions::cancel,
+                extra = if (export == null) null else ({ Link(R.string.programs_export, actions, export.storage) }),
+            )
+        }
         Sdk.SidecarSignOutStepShared -> {
             val links = LocalSignOutLinks.current
             Ask(
@@ -147,6 +152,16 @@ private fun cantLeave(errorId: String): String = when (errorId) {
     Sdk.SidecarSignOutLocked ->
         lines(stringResource(R.string.sign_out_unlock_first), stringResource(R.string.sign_out_device_stays), stringResource(R.string.sign_out_found_again))
     else -> lines(stringResource(R.string.sign_out_device_stays), stringResource(R.string.sign_out_found_again))
+}
+
+/** What goes with the storage, and whose word it is that a removed device was removed. */
+@Composable
+private fun storageQuestion(ui: SignOutUi): String {
+    if (!ui.removed) return lines(stringResource(R.string.sign_out_storage_own), storageHolds(ui))
+    val said = if (ui.removedByServers) R.string.sign_out_storage_removed_servers else R.string.sign_out_storage_removed
+    val names = others(ui)
+    val shared = if (names.isEmpty()) "" else stringResource(R.string.sign_out_storage_removed_others, names)
+    return lines(stringResource(said), shared, storageHolds(ui))
 }
 
 /** "12 folders, 2 mailboxes, 1 vault of saved logins · 3.4 GB", less what there is none of. */
