@@ -161,8 +161,14 @@ internal fun StorageScreen(
             }
         }
     }
+    val shown = page.shown()
+    // the sdk ends that page once the storage is gone, the person has signed out or the device is in a network again
+    val ended = viewModel.signedOut && shown?.read?.shown?.body == KitBody.NotAllowed
+    LaunchedEffect(ended) {
+        if (ended) onBack()
+    }
     StorageFrame(
-        page.shown(), host, actions, links, onBack,
+        shown, host, actions, links, onBack,
         left = viewModel.left.shown().orEmpty(),
         takeout = viewModel.takeout.shown(),
         compiler = viewModel.compiler.shown(),
@@ -282,7 +288,9 @@ private fun StorageList(
     val thisDevice = stringResource(R.string.manage_devices_this_device)
     val leftWords = leftStorageWords()
     // what this page can't show at all is said once
-    val repositories = ui?.repositories?.takeIf { read.shown.body == KitBody.Content || read.shown.body == KitBody.Failed }
+    // out of the network the page is where the storage is, why, and the export: nothing on it leads to another page
+    val signedOut = ui?.apartId == Sdk.SidecarStorageApartSignedOut
+    val repositories = ui?.repositories?.takeIf { !signedOut && (read.shown.body == KitBody.Content || read.shown.body == KitBody.Failed) }
     val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
@@ -310,7 +318,7 @@ private fun StorageList(
                 } else if (ui.where == null) {
                     block("where") { KitMessage(unread, action = KitAction(stringResource(R.string.retry), onClick = actions::refresh)) }
                 } else {
-                    group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
+                    group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines.takeUnless { signedOut }) }
                 }
                 if (ui.joinStateId.isNotEmpty()) {
                     group("join") {
@@ -335,7 +343,7 @@ private fun StorageList(
                     }
                 }
                 if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
-                oldVersions(links.oldVersions)
+                if (!signedOut) oldVersions(links.oldVersions)
                 val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
                 group("more") {
                     if (ui.canPair) {
@@ -368,7 +376,7 @@ private fun StorageList(
                     if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
                     if (ui.canMoveHome) KitRow(stringResource(R.string.storage_home_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveHome)
                     if (ui.canMoveToDevice) KitRow(stringResource(R.string.storage_device_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveToDevice)
-                    TakeoutRow(takeout, links.takeout)
+                    if (!signedOut) TakeoutRow(takeout, links.takeout)
                     if (ui.canExport) {
                         KitRow(
                             title = stringResource(R.string.programs_export),
@@ -382,7 +390,7 @@ private fun StorageList(
                 }
             }
             // these are there also while the rest of the page can't be read
-            if (read.shown.body != KitBody.Content && !read.isLoading) {
+            if (!signedOut && read.shown.body != KitBody.Content && !read.isLoading) {
                 oldVersions(links.oldVersions)
                 group("takeout") { TakeoutRow(takeout, links.takeout) }
                 if (compiler != null) group("compiler") { GoCompilerRow(compiler, actions::removeCompiler) }
@@ -474,8 +482,9 @@ internal fun storageNotice(noticeId: String, text: String): String? = when (noti
 }
 
 @Composable
-private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: () -> Unit) {
+private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: (() -> Unit)?) {
     val inCloud = where.id == Sdk.SidecarStorageWhereCloudVm || where.id == Sdk.SidecarStorageWhereCloudEnclave
+    val opens = onCloudMachines.takeIf { inCloud }
     KitRow(
         title = when (where.id) {
             Sdk.SidecarStorageWhereHosted -> stringResource(R.string.storage_hosted)
@@ -492,8 +501,8 @@ private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: (
             ),
             sync?.let { storageSyncLine(it) },
         ),
-        end = if (inCloud) KitEnd.Go() else KitEnd.None,
-        onClick = if (inCloud) onCloudMachines else null,
+        end = if (opens != null) KitEnd.Go() else KitEnd.None,
+        onClick = opens,
     )
 }
 

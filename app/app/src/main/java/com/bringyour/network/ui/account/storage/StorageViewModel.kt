@@ -33,12 +33,18 @@ internal class StorageViewModel @Inject constructor(
     @ApplicationContext context: Context,
 ) : ViewModel() {
     val hostState = host.state
+
+    // this device is out of its network and still keeps the storage: the page is the sdk's for that, and nothing else
+    // of the Sidecar opens beside it. There is no enrollment to wait for
+    val signedOut = host.signedOutStorage.value
+
     val storage = sidecarPage(
-        host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController, isLoading = { it.read.isLoading },
+        host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController,
+        enrolled = !signedOut, isLoading = { it.read.isLoading },
     )
 
     // the enclave that has the storage, while it is locked or has to be left
-    val enclave = storageEnclavePage(host, access)
+    val enclave = storageEnclavePage(host, access, wanted = !signedOut)
 
     // who may open one of the person's repositories, once the page of one was opened
     val projects by lazy {
@@ -46,13 +52,15 @@ internal class StorageViewModel @Inject constructor(
     }
 
     // what an earlier sign-out left here
-    val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
+    val left = sidecarPage(
+        host, access, { sidecar, _ -> if (signedOut) null else sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false,
+    )
     // the Go compiler, where this app downloaded one
-    val compiler = sidecarPage(host, access, { sidecar, api -> sidecar.openGoCompilerViewController(api) }, ::goCompilerController)
+    val compiler = sidecarPage(host, access, { sidecar, api -> if (signedOut) null else sidecar.openGoCompilerViewController(api) }, ::goCompilerController)
     private val resolver: ContentResolver = context.contentResolver
 
     // the readable copy, for the row's line: this counts nothing
-    val takeout = takeoutPage(host, access, resolver)
+    val takeout = takeoutPage(host, access, resolver, wanted = !signedOut)
 
     /** Exports into the folder the person picked, which the app may write until they take it back. */
     fun export(folder: Uri) {

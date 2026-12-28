@@ -105,8 +105,8 @@ internal interface StorageEnclaveActions {
 
 internal typealias StorageEnclavePage = SidecarPage<*, SidecarStorageEnclaveViewController, StorageEnclaveUi>
 
-internal fun ViewModel.storageEnclavePage(host: SidecarHost, access: SidecarSdkAccess): StorageEnclavePage =
-    sidecarPage(host, access, { sidecar, api -> sidecar.openStorageEnclaveViewController(api) }, ::storageEnclaveController)
+internal fun ViewModel.storageEnclavePage(host: SidecarHost, access: SidecarSdkAccess, wanted: Boolean = true): StorageEnclavePage =
+    sidecarPage(host, access, { sidecar, api -> if (wanted) sidecar.openStorageEnclaveViewController(api) else null }, ::storageEnclaveController)
 
 /** For the first page, which has no storage of its own to show. */
 @HiltViewModel

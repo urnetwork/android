@@ -103,6 +103,7 @@ class SdkSidecarHost @Inject constructor(
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
     private val forgetsFlow = MutableStateFlow(true)
     private val helpFlow = MutableStateFlow(SidecarHelp())
+    private val signedOutStorageFlow = MutableStateFlow(false)
     private val phoneOfflineFlow = MutableStateFlow(false)
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -222,6 +223,7 @@ class SdkSidecarHost @Inject constructor(
         (held + opened).filterNot(kept::contains).forEach { it.close() }
 
         forgetsFlow.value = snapshot.forgets
+        signedOutStorageFlow.value = snapshot.signedOutStorage
         helpFlow.value = SidecarHelp(snapshot.helpReasonId, snapshot.offline)
         stateFlow.value = sidecarHostStateOf(
             snapshot.stateId, snapshot.reasonId, snapshot.message,
@@ -273,6 +275,7 @@ class SdkSidecarHost @Inject constructor(
 
     override val forgets: StateFlow<Boolean> = forgetsFlow.asStateFlow()
 
+    override val signedOutStorage: StateFlow<Boolean> = signedOutStorageFlow.asStateFlow()
     override val help: StateFlow<SidecarHelp> = helpFlow.asStateFlow()
 
     override val events: SharedFlow<SidecarHostEvent> = eventsFlow.asSharedFlow()

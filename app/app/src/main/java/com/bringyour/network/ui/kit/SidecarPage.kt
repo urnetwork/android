@@ -391,6 +391,12 @@ private fun readWords(
     unavailableAction = pageHostAction(host),
 )
 
+/**
+ * Opens Storage from a page that only says why there is nothing to show. Set
+ * while this device is out of its network and still keeps the storage, else null.
+ */
+internal val LocalSignedOutStorage = compositionLocalOf<(() -> Unit)?> { null }
+
 /** Opens the page that adds a way to sign in to this account. Null outside the main screen, which has that page. */
 internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
 

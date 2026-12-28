@@ -45,6 +45,7 @@ class MainNavViewModel @Inject constructor(
 
     // this device's wrong clock, which the shell names above each tab's content
     val deviceClock: StateFlow<DeviceClockNotice?> = deviceClockSource.notice
+    val signedOutStorage: StateFlow<Boolean> = sidecarHost.signedOutStorage
 
     private val _currentTopLevelRoute = MutableStateFlow(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
     val currentTopLevelRoute: StateFlow<TopLevelScaffoldRoutes> = _currentTopLevelRoute.asStateFlow()

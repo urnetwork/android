@@ -261,6 +261,7 @@ import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
 import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
+import com.bringyour.network.ui.kit.LocalSignedOutStorage
 import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.kit.shown
@@ -734,6 +735,10 @@ private fun MainNavHostContent(
 
     // the readable copy of everything, from where a plan, an account or a Team ends
     val openTakeout: (() -> Unit)? = if (sidecarShell) ({ navController.navigate(Route.Takeout) { launchSingleTop = true } }) else null
+    // out of the network with its storage still here: what says so has the way to Storage
+    val keepsSignedOutStorage by mainNavViewModel.signedOutStorage.collectAsState()
+    val signedOutStorage: (() -> Unit)? =
+        if (sidecarShell && keepsSignedOutStorage) ({ navController.navigate(Route.Storage) { launchSingleTop = true } }) else null
 
     // the feedback survey: its own tab, or a page of Settings once the
     // conversation took the tab (Q-UI-16)
@@ -1568,7 +1573,7 @@ private fun MainNavHostContent(
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null)) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null), LocalSignedOutStorage provides signedOutStorage) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -3345,7 +3350,8 @@ fun MainNavContent(
                     val wantsRepository by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY, false) }.collectAsState()
                     val wantsExport by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_EXPORT, false) }.collectAsState()
                     val wantedPage by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY_PAGE, "") }.collectAsState()
-                    if (sidecarShell) {
+                    // the page itself has no row to itself
+                    if (sidecarShell) CompositionLocalProvider(LocalSignedOutStorage provides null) {
                         StorageScreen(
                             viewModel = hiltViewModel(),
                             links = StorageLinks(
