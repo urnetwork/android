@@ -314,6 +314,20 @@ var exportedAllowed = map[string]exportedAllowance{
 		actions: []string{"android.intent.action.VIEW"},
 		reason:  "the hotspot proxy's devices links only open a screen",
 	},
+	".sidecar.SidecarConnectRedirectActivity": {
+		actions: []string{"android.intent.action.VIEW"},
+		reason:  "a service's link back after a sign-in (RFC 8252 7.1): it hands the address to the page that waits for it, or only opens the app",
+	},
+	".autofill.BurnerAutofillService": {
+		actions:    []string{"android.service.autofill.AutofillService"},
+		permission: "android.permission.BIND_AUTOFILL_SERVICE",
+		reason:     "only the system binds the autofill service",
+	},
+	".credential.BurnerCredentialService": {
+		actions:    []string{"android.service.credentials.CredentialProviderService"},
+		permission: "android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE",
+		reason:     "only the system binds the credential provider",
+	},
 	".widgets.DashboardWidgetReceiver":     {actions: []string{"android.appwidget.action.APPWIDGET_UPDATE"}, reason: exportedWidgetReason},
 	".widgets.ProviderGlobeWidgetReceiver": {actions: []string{"android.appwidget.action.APPWIDGET_UPDATE"}, reason: exportedWidgetReason},
 	".widgets.ContractsWidgetReceiver":     {actions: []string{"android.appwidget.action.APPWIDGET_UPDATE"}, reason: exportedWidgetReason},

@@ -23,13 +23,18 @@ import (
 
 const manageDevicesConnectingSource = "app/app/src/main/java/com/bringyour/network/ui/account/ManageDevicesStore.kt"
 
-func manageDevicesConnectingKotlin(t *testing.T) string {
+func manageDevicesConnectingRoot(t *testing.T) string {
 	t.Helper()
 	_, source, _, ok := runtime.Caller(0)
 	if !ok {
 		t.Fatal("cannot locate the Android source")
 	}
-	data, err := os.ReadFile(filepath.Join(filepath.Dir(source), manageDevicesConnectingSource))
+	return filepath.Dir(source)
+}
+
+func manageDevicesConnectingKotlin(t *testing.T) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(manageDevicesConnectingRoot(t), manageDevicesConnectingSource))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,16 +96,13 @@ func TestManageDevicesConnectingIsTheSdks(t *testing.T) {
 	if !strings.Contains(store, "connectingThisDevice = snapshot.connectingThisDevice") {
 		t.Error("the store does not take the snapshot's connectingThisDevice")
 	}
-	at := strings.Index(store, "val connecting: Boolean")
-	if at < 0 {
-		t.Fatal("the store's connecting is not read from the snapshot (val connecting: Boolean)")
+	// the screen draws the store's snapshot, with no copy of its own between them
+	data, err := os.ReadFile(filepath.Join(manageDevicesConnectingRoot(t), filepath.Dir(manageDevicesConnectingSource), "ManageDevicesScreen.kt"))
+	if err != nil {
+		t.Fatal(err)
 	}
-	getter := store[at:]
-	if end := strings.Index(getter, "\n\n"); 0 <= end {
-		getter = getter[:end]
-	}
-	if !strings.Contains(getter, "ui.connectingThisDevice") {
-		t.Error("connecting does not read the sdk's field (ui.connectingThisDevice)")
+	if !strings.Contains(manageDevicesConnectingCode(string(data)), "if (ui.connectingThisDevice) {") {
+		t.Error("the screen does not draw connecting from the sdk's field (ui.connectingThisDevice)")
 	}
 }
 

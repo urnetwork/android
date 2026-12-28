@@ -148,8 +148,20 @@ func TestNoWebViewHasABridgeIntoTheApp(t *testing.T) {
 		if err != nil {
 			return err
 		}
-		if match := bridge.FindString(payWebViewOriginKotlin(string(data))); match != "" {
-			relative, _ := filepath.Rel(root, path)
+		relative, _ := filepath.Rel(root, path)
+		code := payWebViewOriginKotlin(string(data))
+		// the one listener: the Go app engine's page, a sandbox in a process of its own, sends its messages to
+		// the engine by it. It stays the only bridge there, and takes the main frame's messages alone
+		if filepath.ToSlash(relative) == "main/java/com/bringyour/network/goapp/GoAppWebView.kt" {
+			const listener = `WebViewCompat.addWebMessageListener(webView, "urEngine", setOf("*")) { _, message, _, isMainFrame, replyProxy -> if (isMainFrame && !gone) {`
+			if !strings.Contains(code, listener) {
+				t.Errorf("%s: the engine's listener is not the reviewed one, the main frame's alone", relative)
+			}
+			code = strings.Replace(code, listener, "", 1)
+		}
+		// the engine's own test refuses the other bridge by its name
+		code = strings.ReplaceAll(code, `assertFalse(webView.contains("addJavascriptInterface"))`, "")
+		if match := bridge.FindString(code); match != "" {
 			t.Errorf("%s: %s gives a page a way into the app", relative, match)
 		}
 		return nil
