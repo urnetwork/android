@@ -36,6 +36,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -228,6 +229,7 @@ fun LoginVerify(
                         code = List(codeLength) { "" }
                     }
                 } else if (result.network != null && result.network.byJwt.isNotEmpty()) {
+                    val passwordRetired = result.passwordRetired
                     // a verified sign-up is a new network: it gets the onboarding flow
                     application.authenticateOwnSignIn(
                         request,
@@ -235,6 +237,8 @@ fun LoginVerify(
                         newNetwork = true,
                     ) { completion ->
                         if (completion is LoginClientCompletion.Ready) {
+                            // the main screen says so (SignUpPasswordRetiredNotice)
+                            application.signUpPasswordRetired.value = passwordRetired
                             loginActivity?.finishAuthenticatedLoginAfterWelcome(request)
                         }
                         scope.launch {
@@ -267,6 +271,17 @@ fun LoginVerify(
         } ?: run {
             verifyInProgress = false
             verifyError = verifyErrMsg
+        }
+    }
+
+    // The sdk sends the sign-up's password with the code, so that the person keeps
+    // it on another network too (sdk api_sign_up_password.go). It holds it in memory
+    // for this step alone: leaving the step ends it.
+    DisposableEffect(application, navController) {
+        onDispose {
+            if (leftVerifyStep(navController.currentBackStackEntry?.destination?.route, loginActivity?.isFinishing == true)) {
+                application?.api?.dropSignUpPassword()
+            }
         }
     }
 

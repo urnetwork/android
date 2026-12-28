@@ -496,6 +496,8 @@ fun ConnectScreen(
             ProFeaturesNotice(navController = navController)
             // the account's sign-in ended while this device stays signed in
             AccountSignInNotice()
+            // the sign-up's password ended with its code
+            SignUpPasswordRetiredNotice()
             // little of today's free data left, or a year of Pro that will
             // not renew ending soon (DataPlanAlerts)
             DataPlanAlertNotices(navController = navController, openManageSubscription = openManageSubscription)
