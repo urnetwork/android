@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,5 +43,6 @@ fun URTextButton(
     contentPadding = contentPadding,
     interactionSource = interactionSource,
 ) {
-    ProvideTextStyle(KitType.body) { content() }
+    // a style that is inherited can carry a color, which would win over the button's
+    ProvideTextStyle(KitType.body.copy(color = LocalContentColor.current)) { content() }
 }
