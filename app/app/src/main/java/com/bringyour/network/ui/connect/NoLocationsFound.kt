@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -17,8 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -28,8 +28,8 @@ fun NoLocationsFound() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, shape = RoundedCornerShape(12.dp))
-            .padding(24.dp),
+            .background(MainTintedBackgroundBase, shape = KitShape.group)
+            .padding(KitSpace.xl),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -38,7 +38,7 @@ fun NoLocationsFound() {
             tint = TextMuted
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(KitSpace.l))
 
         Row {
             Text(

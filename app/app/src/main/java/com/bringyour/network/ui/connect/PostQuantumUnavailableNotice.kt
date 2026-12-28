@@ -13,11 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ConnectStatus
 
 /**
@@ -51,19 +50,19 @@ fun PostQuantumUnavailableNotice(
     val name = locationName?.takeIf { postQuantumUnavailableShows(connectStatus) } ?: return
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.post_quantum_no_exits, name),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = KitSpace.xs)
                 .testTag("acceptance.post_quantum_unavailable_notice")
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
         ) {
             URButton(
                 onClick = pickAnotherLocation,
@@ -75,9 +74,7 @@ fun PostQuantumUnavailableNotice(
                 Text(
                     stringResource(id = R.string.post_quantum_no_exits_pick_location),
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
             URButton(
@@ -90,9 +87,7 @@ fun PostQuantumUnavailableNotice(
                 Text(
                     stringResource(id = R.string.post_quantum_no_exits_turn_off),
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
         }

@@ -63,7 +63,6 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.settings.updateReferralNetworkBottomSheet.UpdateReferralNetworkBottomSheet
 import com.bringyour.network.ui.theme.FaintMark
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
@@ -331,7 +330,6 @@ fun ReferralsScreenContent(
                         URTextButton(onClick = onUpdateReferralNetwork) {
                             Text(
                                 stringResource(id = R.string.update),
-                                color = BlueMedium
                             )
                         }
                     }
@@ -374,7 +372,6 @@ private fun ReferralStatColumn(
             ) {
                 Text(
                     stringResource(id = R.string.try_again),
-                    color = BlueMedium
                 )
             }
         } else {

@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.sdk.ConnectLocation
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -118,7 +119,7 @@ fun LocationsList(
         // the query's request failed, and no rows answer it
         Column(
             modifier = Modifier
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
         ) {
             FetchLocationsError(
                 onRefresh = onRefresh
@@ -139,7 +140,7 @@ fun LocationsList(
                 modifier = Modifier
                     .fillMaxSize(),
                 state = listState
-                // verticalArrangement = Arrangement.spacedBy(12.dp)
+                // verticalArrangement = Arrangement.spacedBy(KitSpace.m)
             ) {
 
                 // the user's favorites first: a tap connects, as on every row,
@@ -149,7 +150,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.favorites))
@@ -185,7 +186,7 @@ fun LocationsList(
                                     favoriteExitNote,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = TextMuted,
-                                    modifier = Modifier.padding(start = 72.dp, end = 16.dp, bottom = 12.dp)
+                                    modifier = Modifier.padding(start = 72.dp, end = KitSpace.l, bottom = KitSpace.m)
                                 )
                             }
                         }
@@ -208,7 +209,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.top_matches))
@@ -244,7 +245,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.promoted_locations))
@@ -280,7 +281,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.countries))
@@ -315,7 +316,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.regions))
@@ -350,7 +351,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.cities))
@@ -386,7 +387,7 @@ fun LocationsList(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
                             horizontalArrangement = Arrangement.Start
                         ) {
                             Text(stringResource(id = R.string.devices))

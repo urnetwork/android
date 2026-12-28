@@ -24,12 +24,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
@@ -124,7 +124,7 @@ fun ProFeaturesNotice(navController: NavController) {
     if (prompt.isEmpty()) return
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
             // a title that wraps keeps the close at its first line
@@ -135,7 +135,7 @@ fun ProFeaturesNotice(navController: NavController) {
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.pro_features_title")
             )
             // small; Compose still gives it a 48 dp touch target
@@ -153,20 +153,20 @@ fun ProFeaturesNotice(navController: NavController) {
                 )
             }
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             proFeaturesMessage(prompt),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = KitSpace.xs)
                 .testTag("acceptance.pro_features_notice")
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
         ) {
             URButton(
                 onClick = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol) },
@@ -178,9 +178,7 @@ fun ProFeaturesNotice(navController: NavController) {
                 Text(
                     stringResource(id = R.string.get_pro),
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
             URButton(
@@ -193,9 +191,7 @@ fun ProFeaturesNotice(navController: NavController) {
                 Text(
                     stringResource(id = R.string.manage_devices),
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
         }

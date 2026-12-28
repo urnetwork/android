@@ -19,12 +19,11 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
@@ -111,29 +110,29 @@ fun ClientLimitNotice(navController: NavController) {
     val current = hold ?: return
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.client_limit_reached),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = KitSpace.xs)
                 .testTag("acceptance.client_limit_title")
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             clientLimitMessage(current.offersUpgrade),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = KitSpace.xs)
                 .testTag("acceptance.client_limit_notice")
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
         ) {
             if (current.offersUpgrade) {
                 URButton(
@@ -146,9 +145,7 @@ fun ClientLimitNotice(navController: NavController) {
                     Text(
                         stringResource(id = R.string.get_pro),
                         style = buttonTextStyle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 4.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.xs)
                     )
                 }
             }
@@ -162,13 +159,11 @@ fun ClientLimitNotice(navController: NavController) {
                 Text(
                     stringResource(id = R.string.manage_devices),
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         // under them: the row keeps Get Pro and Manage devices readable on a
         // phone
         URButton(
@@ -181,9 +176,7 @@ fun ClientLimitNotice(navController: NavController) {
             Text(
                 stringResource(id = R.string.retry),
                 style = buttonTextStyle,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 4.dp)
+                modifier = Modifier.padding(horizontal = KitSpace.xs)
             )
         }
     }

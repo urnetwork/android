@@ -41,6 +41,7 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.ContextMenuBox
 import com.bringyour.network.ui.components.ContextMenuItem
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.BlueDark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -87,7 +88,7 @@ fun ProviderRow(
                 // the check mark at the end shows the selected row; screen readers hear it
                 .semantics { if (isSelected) selected = true }
                 .background(if (isFocused) BlueDark else Color.Transparent)
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
             ,
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
@@ -109,7 +110,7 @@ fun ProviderRow(
 
                 }
 
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(KitSpace.l))
                 Column (
                     modifier = Modifier.height(40.dp),
                     verticalArrangement = Arrangement.Center
@@ -121,7 +122,7 @@ fun ProviderRow(
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1,
                             modifier = Modifier
-                                .padding(end = 12.dp)
+                                .padding(end = KitSpace.m)
                                 .weight(1f)
                         )
                     }
@@ -155,7 +156,7 @@ fun ProviderRow(
                             modifier = Modifier.size(24.dp)
                         )
 
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                     }
 
                     if (isStrongPrivacy) {
@@ -166,7 +167,7 @@ fun ProviderRow(
                             modifier = Modifier.size(24.dp)
                         )
 
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                     }
 
                 }

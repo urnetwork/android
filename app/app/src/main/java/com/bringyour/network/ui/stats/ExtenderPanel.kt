@@ -24,15 +24,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.connect.EXTENDER_RING_STROKE_DP
 import com.bringyour.network.ui.connect.extenderColorArgb
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -149,11 +148,11 @@ fun ExtenderPanel(
     setAlwaysUseExtenders: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val labelStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium)
+    val labelStyle = KitType.caption
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s)
     ) {
         // title, styled like the transport bar's
         Text(
@@ -189,7 +188,7 @@ fun ExtenderPanel(
                 }
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(
                 stringResource(
@@ -221,7 +220,7 @@ fun ExtenderPanel(
                 drawCircle(color = panel.gossip.dotColor(), radius = size.minDimension / 2f)
             }
 
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(
                 stringResource(id = panel.gossip.labelResId()),
@@ -230,7 +229,7 @@ fun ExtenderPanel(
                 modifier = Modifier.weight(1f),
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(
                 pluralStringResource(
@@ -257,7 +256,7 @@ fun ExtenderPanel(
                 modifier = Modifier
                     .weight(1f)
                     // the switch's touch target adds 6 dp of its own
-                    .padding(end = 6.dp)
+                    .padding(end = KitSpace.s)
             ) {
                 Text(
                     stringResource(id = R.string.always_use_extenders),

@@ -599,7 +599,6 @@ private fun HotspotProxyBlockedRow(
         URTextButton(onClick = allow, enabled = enabled) {
             Text(
                 stringResource(id = R.string.hotspot_proxy_allow),
-                color = if (enabled) BlueMedium else TextMuted,
             )
         }
     }

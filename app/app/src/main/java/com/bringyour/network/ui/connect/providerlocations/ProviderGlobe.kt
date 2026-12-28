@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,13 +33,13 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.connect.EXTENDER_RING_GAP_DP
 import com.bringyour.network.ui.connect.EXTENDER_RING_STROKE_DP
 import com.bringyour.network.ui.connect.ExtenderRingGeometry
 import com.bringyour.network.ui.connect.drawExtenderDot
 import com.bringyour.network.ui.connect.extenderRingGeometry
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitShape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -240,7 +239,7 @@ fun ProviderGlobe(
             .then(
                 if (plottable.isNotEmpty()) {
                     Modifier
-                        .focusRing(shape = RoundedCornerShape(16.dp))
+                        .focusRing(shape = KitShape.group)
                         .focusTarget()
                         .onKeyEvent { event ->
                             val step = globeKeyStep(event.key)

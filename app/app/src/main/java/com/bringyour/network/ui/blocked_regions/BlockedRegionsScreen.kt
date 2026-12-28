@@ -52,6 +52,7 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.RowRemoveControl
 import com.bringyour.network.ui.components.blockedLocationRemoveControls
 import com.bringyour.network.ui.components.SwipeToRevealRow
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -244,7 +245,7 @@ fun BlockedRegionListItem(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(PageBackground)
-                    .padding(start = 16.dp, end = 4.dp),
+                    .padding(start = KitSpace.l, end = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 CircleImage(
@@ -252,7 +253,7 @@ fun BlockedRegionListItem(
                     imageResourceId = null,
                     backgroundColor = getLocationColor(blockedLocation.countryCode),
                 )
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(KitSpace.l))
                 Text(
                     blockedLocation.locationName,
                     style = MaterialTheme.typography.bodyLarge,

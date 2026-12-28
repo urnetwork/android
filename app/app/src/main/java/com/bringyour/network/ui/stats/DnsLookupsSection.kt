@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,13 +42,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
@@ -144,23 +144,23 @@ internal fun DnsLookupsSection(
     ) {
         Text(
             stringResource(id = R.string.dns_lookups_title),
-            style = TextStyle(color = TextMuted),
+            style = KitType.body.copy(color = TextMuted),
             modifier = Modifier.onSizeChanged { titleHeight = it.height }
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.dns_lookups_note),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .onPlaced { rowsTop = it.positionInParent().y.roundToInt() }
                 .background(
                     MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
         ) {
             if (lookups.isEmpty()) {
@@ -168,7 +168,7 @@ internal fun DnsLookupsSection(
                     stringResource(id = R.string.dns_lookups_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier.padding(KitSpace.l)
                 )
             } else {
                 val timeFormat = rememberTimeOfDayFormat()
@@ -178,7 +178,7 @@ internal fun DnsLookupsSection(
                             .fillMaxWidth()
                             .heightIn(max = DNS_LOOKUPS_MAX_HEIGHT),
                         state = rowsScroll,
-                        contentPadding = PaddingValues(vertical = 4.dp)
+                        contentPadding = PaddingValues(vertical = KitSpace.xs)
                     ) {
                         itemsIndexed(
                             lookups,
@@ -250,10 +250,10 @@ private fun NewDnsLookupsPill(
 ) {
     Row(
         modifier = modifier
-            .padding(top = 8.dp)
-            .background(ButtonBlue, shape = RoundedCornerShape(16.dp))
+            .padding(top = KitSpace.s)
+            .background(ButtonBlue, shape = KitShape.group)
             .clickable { onClick() }
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -262,7 +262,7 @@ private fun NewDnsLookupsPill(
                 count = count,
                 count,
             ),
-            style = TextStyle(fontSize = 12.sp),
+            style = KitType.caption,
             color = OnHueFill
         )
     }
@@ -318,7 +318,7 @@ private fun DnsLookupRow(
             .fillMaxWidth()
             // one row reads as one item
             .semantics(mergeDescendants = true) {}
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -337,7 +337,7 @@ private fun DnsLookupRow(
                     modifier = Modifier.weight(1f, fill = false)
                 )
                 if (lookup.type.isNotEmpty()) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     StateChip(
                         text = lookup.type,
                         color = TextMuted,
@@ -345,16 +345,16 @@ private fun DnsLookupRow(
                     )
                 }
             }
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(
                 time,
-                style = TextStyle(fontSize = 11.sp),
+                style = KitType.caption,
                 color = TextMuted
             )
         }
 
         if (result.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
             Text(
                 result,
                 style = MaterialTheme.typography.bodySmall,
@@ -368,10 +368,10 @@ private fun DnsLookupRow(
         }
 
         if (detail.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
             Text(
                 detail,
-                style = TextStyle(fontSize = 11.sp),
+                style = KitType.caption,
                 color = TextMuted
             )
         }

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.stats
 
+import com.bringyour.network.ui.kit.KitShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -28,7 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -48,13 +48,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -140,7 +139,7 @@ fun TransportDistributionBar(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onClick() },
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s)
     ) {
 
         // title row, styled like the chart title, with a disclosure so the
@@ -152,7 +151,7 @@ fun TransportDistributionBar(
         ) {
             Text(
                 stringResource(id = R.string.transports),
-                style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                style = KitType.caption,
                 color = TextMuted
             )
             Icon(
@@ -168,7 +167,7 @@ fun TransportDistributionBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(BAR_HEIGHT)
-                .clip(RoundedCornerShape(BAR_HEIGHT / 2))
+                .clip(KitShape.full)
                 .background(MainBorderBase)
         ) {
             Canvas(
@@ -224,7 +223,7 @@ fun TransportDistributionBar(
  */
 @Composable
 private fun TransportPlaceholderRow() {
-    val style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium)
+    val style = KitType.caption
     SkeletonGroup {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -245,7 +244,7 @@ private fun TransportPlaceholderRow() {
                             .size(6.dp)
                             .background(MainBorderBase, CircleShape)
                     )
-                    Spacer(modifier = Modifier.width(5.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                     SkeletonText(transportType.label(), style = style)
                 }
             }
@@ -264,7 +263,7 @@ private fun TransportPlaceholderRow() {
 private fun LegendRow(shares: List<TransportShareUi>) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
         // items in a line share one bottom edge, so the names sit on one
         // common text baseline (every label is the same 11sp style)
         itemVerticalAlignment = Alignment.Bottom,
@@ -317,17 +316,17 @@ private fun LegendItem(
                 .size(6.dp)
                 .background(share.transportType.color, CircleShape)
         )
-        Spacer(modifier = Modifier.width(5.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
         Text(
             share.transportType.label(share.h1PlusActive),
-            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            style = KitType.caption,
             color = TextPrimary
         )
-        Spacer(modifier = Modifier.width(5.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
         Text(
             percentLabel,
             // tabular digits so the roll does not shift the row
-            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum"),
+            style = KitType.caption.copy(fontFeatureSettings = "tnum"),
             color = TextMuted
         )
     }
@@ -342,13 +341,13 @@ private fun LegendItem(
 private fun UnusedRow(shares: List<TransportShareUi>) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
         // the "unused" label and the names bottom-align on one common baseline
         itemVerticalAlignment = Alignment.Bottom,
     ) {
         Text(
             stringResource(id = R.string.transport_unused),
-            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            style = KitType.caption,
             color = TextFaint,
             modifier = Modifier.padding(end = ITEM_SPACING)
         )
@@ -369,10 +368,10 @@ private fun UnusedRow(shares: List<TransportShareUi>) {
                             .size(6.dp)
                             .border(1.dp, share.transportType.color.copy(alpha = 0.6f), CircleShape)
                     )
-                    Spacer(modifier = Modifier.width(5.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                     Text(
                         share.transportType.label(share.h1PlusActive),
-                        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                        style = KitType.caption,
                         color = TextFaint
                     )
                 }

@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -72,18 +71,17 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
@@ -231,7 +229,7 @@ fun ContractStatsScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(16.dp),
+                        .padding(KitSpace.l),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -240,7 +238,7 @@ fun ContractStatsScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         stringResource(
                             id = if (provider) R.string.contracts_appear_providing else R.string.contracts_appear_connected
@@ -287,8 +285,8 @@ fun ContractStatsScreen(
                 Row(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(top = 8.dp)
-                        .background(ButtonBlue, shape = RoundedCornerShape(16.dp))
+                        .padding(top = KitSpace.s)
+                        .background(ButtonBlue, shape = KitShape.group)
                         .clickable {
                             atTop = true
                             contractStatsViewModel.setAtTop(true)
@@ -296,7 +294,7 @@ fun ContractStatsScreen(
                                 listState.animateScrollToItem(0)
                             }
                         }
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                        .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -305,7 +303,7 @@ fun ContractStatsScreen(
                             count = pendingCount,
                             pendingCount,
                         ),
-                        style = TextStyle(fontSize = 12.sp),
+                        style = KitType.caption,
                         color = OnHueFill
                     )
                 }
@@ -326,13 +324,13 @@ private fun ContractPeerRowView(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
 
         // the full client id, tappable to copy
         Text(
             row.clientId,
-            style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
+            style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
             color = TextPrimary,
             modifier = Modifier
                 .fillMaxWidth()
@@ -342,7 +340,7 @@ private fun ContractPeerRowView(
                 }
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         // the two stacks are top-anchored: their headers align at the top of the
         // row and the piles grow downward. four columns, mirrored around the
@@ -362,7 +360,7 @@ private fun ContractPeerRowView(
                 modifier = Modifier.weight(1f),
             )
 
-            Spacer(modifier = Modifier.width(20.dp))
+            Spacer(modifier = Modifier.width(KitSpace.l))
 
             ContractStackView(
                 entries = row.receive,
@@ -490,14 +488,14 @@ private fun ContractStackView(
     Column(
         modifier = modifier,
         horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(KitSpace.m)
     ) {
 
         // direction header: the live summed bit rate sits against the row center,
         // above the circle column it measures. The mirrored (send) side reads
         // title-arrow-total; the receive side reads total-arrow-title.
         Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (mirrored) {
@@ -512,7 +510,7 @@ private fun ContractStackView(
         }
 
         // the pile, newest first
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             displayed.forEach { d ->
                 key(d.id) {
                     // a new contract drops in at the top as the stack shifts down;
@@ -542,7 +540,7 @@ private fun ContractStackView(
         // the scale anchor: all circles are sized relative to this
         Text(
             stringResource(id = R.string.contract_stack_max, formatByteCountCompact(stackMax)),
-            style = TextStyle(fontSize = 11.sp),
+            style = KitType.caption,
             color = TextFaint,
             modifier = Modifier.alpha(if (displayed.isEmpty()) 0f else 1f)
         )
@@ -553,7 +551,7 @@ private fun ContractStackView(
 private fun HeaderTitle(title: String) {
     Text(
         title,
-        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+        style = KitType.caption,
         color = TextMuted
     )
 }
@@ -573,7 +571,7 @@ private fun HeaderTotal(byteCount: Long, color: Color) {
     val active = 0 < byteCount
     Text(
         if (active) formatByteCountCompact(byteCount) else " ",
-        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+        style = KitType.caption,
         color = if (active) color else Color.Transparent
     )
 }
@@ -657,11 +655,11 @@ private fun ContractBlock(
         if (mirrored) {
             Spacer(modifier = Modifier.weight(1f))
             ContractStats(entry = entry, alignEnd = true)
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             ContractCircle(diameter = diameter, fraction = animatedFraction, active = active, color = color, hasStream = entry.hasStream)
         } else {
             ContractCircle(diameter = diameter, fraction = animatedFraction, active = active, color = color, hasStream = entry.hasStream)
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             ContractStats(entry = entry, alignEnd = false)
             Spacer(modifier = Modifier.weight(1f))
         }
@@ -729,16 +727,16 @@ private fun ContractStats(
 ) {
     Column(
         horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs)
     ) {
         Text(
             formatByteCountCompact(entry.usedByteCount),
-            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            style = KitType.caption,
             color = TextPrimary
         )
         Text(
             stringResource(id = R.string.of_total, formatByteCountCompact(entry.totalByteCount)),
-            style = TextStyle(fontSize = 11.sp),
+            style = KitType.caption,
             color = TextMuted
         )
     }

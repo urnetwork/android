@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -38,15 +37,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.core.graphics.drawable.toBitmap
 import androidx.navigation.NavController
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.bringyour.network.R
@@ -104,7 +103,7 @@ fun ConnectStatsSections(
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         /**
          * The remote traffic of the window by transport, full width under
@@ -120,7 +119,7 @@ fun ConnectStatsSections(
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         /**
          * The window's providers by the IP version they carry: Dualstack,
@@ -132,7 +131,7 @@ fun ConnectStatsSections(
             modifier = Modifier.blocksCardTap(),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         /**
          * The extenders carrying this client right now, the usable reserve
@@ -149,7 +148,7 @@ fun ConnectStatsSections(
             modifier = Modifier.blocksCardTap(),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         /**
          * Tapping the blocked plot does nothing: it is not part of the
@@ -170,7 +169,7 @@ fun ConnectStatsSections(
 
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     /**
      * App split rules: its own touch target above the local statistics.
@@ -188,7 +187,7 @@ fun ConnectStatsSections(
         }
     )
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     /**
      * Local statistics: traffic routed to the local network.
@@ -210,7 +209,7 @@ fun ConnectStatsSections(
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         Text(
             pluralStringResource(
@@ -224,7 +223,7 @@ fun ConnectStatsSections(
 
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     /**
      * Custom dns summary. Tap to open the dns settings.
@@ -254,14 +253,14 @@ fun ConnectStatsSections(
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
             }
             DnsStatusRow(stringResource(id = R.string.dns_over_https), settings.dohEnabled)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             DnsStatusRow(stringResource(id = R.string.unencrypted_dns), settings.unencryptedDnsEnabled)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             DnsStatusRow(stringResource(id = R.string.local_dns), settings.localDnsEnabled)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             DnsStatusRow(stringResource(id = FastDnsOnConnectToggle.labelRes), settings.fastDnsOnConnectEnabled)
         } else if (!dnsSettingsViewModel.reported) {
             // the device has not reported its resolver settings yet: the
@@ -275,13 +274,13 @@ fun ConnectStatsSections(
                     stringResource(id = R.string.dns_summary_default),
                     style = MaterialTheme.typography.bodyMedium
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 DnsStatusRow(stringResource(id = R.string.dns_over_https), false, placeholder = true)
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 DnsStatusRow(stringResource(id = R.string.unencrypted_dns), false, placeholder = true)
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 DnsStatusRow(stringResource(id = R.string.local_dns), false, placeholder = true)
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 DnsStatusRow(stringResource(id = FastDnsOnConnectToggle.labelRes), false, placeholder = true)
             }
         } else {
@@ -294,7 +293,7 @@ fun ConnectStatsSections(
 
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     /**
      * Ad and tracker blocker toggle. The device applies it immediately and
@@ -324,17 +323,17 @@ fun BlockerTogglePanel(
             .fillMaxWidth()
             .background(
                 SheetCardBackground,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
             // the switch's 48 dp touch target fills the rest of the height
-            .padding(horizontal = 16.dp, vertical = 2.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.xs),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(vertical = 10.dp)
+                .padding(vertical = KitSpace.s)
         ) {
             Text(
                 stringResource(id = R.string.dns_builtin_blocker_label),
@@ -348,7 +347,7 @@ fun BlockerTogglePanel(
             )
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
 
         URSwitch(
             checked = enabled,
@@ -392,10 +391,10 @@ fun AppSplitRulesPanel(
             .fillMaxWidth()
             .background(
                 SheetCardBackground,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
             .clickable { onClick() }
-            .padding(16.dp),
+            .padding(KitSpace.l),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -404,14 +403,14 @@ fun AppSplitRulesPanel(
             color = TextPrimary
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
 
         AppIconDeck(
             icons = icons,
             modifier = Modifier.weight(1f)
         )
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -472,7 +471,7 @@ private fun AppIconDeck(
                         // leftmost on top
                         .zIndex((n - index).toFloat())
                         .size(iconSize + ring * 2)
-                        .background(SheetCardBackground, RoundedCornerShape(7.dp))
+                        .background(SheetCardBackground, KitShape.small)
                         .padding(ring)
                 ) {
                     Image(
@@ -480,7 +479,7 @@ private fun AppIconDeck(
                         contentDescription = null,
                         modifier = Modifier
                             .size(iconSize)
-                            .clip(RoundedCornerShape(6.dp))
+                            .clip(KitShape.small)
                     )
                 }
             }
@@ -543,12 +542,12 @@ internal fun DnsRecommendationPill(
 
     Row(
         modifier = Modifier
-            .padding(bottom = 8.dp)
+            .padding(bottom = KitSpace.s)
             .background(
                 MutedCoral.copy(alpha = 0.15f),
-                shape = RoundedCornerShape(50)
+                shape = KitShape.full
             )
-            .padding(horizontal = 10.dp, vertical = 5.dp),
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // a regional recommendation dots the pill with the connected country color
@@ -561,11 +560,11 @@ internal fun DnsRecommendationPill(
                         shape = CircleShape
                     )
             )
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
         }
         Text(
             message,
-            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            style = KitType.caption,
             color = TextPrimary
         )
     }
@@ -615,7 +614,7 @@ private fun DnsStatusRow(
                         shape = CircleShape
                     )
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             if (placeholder) {
                 SkeletonText(label, style = MaterialTheme.typography.bodyMedium)
             } else {
@@ -653,10 +652,10 @@ private fun StatsCard(
             .fillMaxWidth()
             .background(
                 SheetCardBackground,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
             .clickable { onClick() }
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
 
         Row(
@@ -666,7 +665,7 @@ private fun StatsCard(
         ) {
             Text(
                 title,
-                style = TextStyle(color = TextMuted)
+                style = KitType.body.copy(color = TextMuted)
             )
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -676,7 +675,7 @@ private fun StatsCard(
             )
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         content()
     }

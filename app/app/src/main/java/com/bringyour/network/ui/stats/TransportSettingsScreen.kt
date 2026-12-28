@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -40,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -48,6 +46,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -173,7 +174,7 @@ fun TransportSettingsScreen(
                     .weight(1f)
                     .tabletReadableColumn()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = KitSpace.l)
             ) {
 
                 /**
@@ -189,7 +190,7 @@ fun TransportSettingsScreen(
                         }
                     )
                     for (transport in selectable) {
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.m))
                         ModeRow(
                             transport = transport,
                             selected = currentDraft.singleTransport == transport,
@@ -199,7 +200,7 @@ fun TransportSettingsScreen(
                             }
                         )
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(
                             id = when (kind) {
@@ -212,7 +213,7 @@ fun TransportSettingsScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 /**
                  * Carriers enabled under auto, in the sdk preference order
@@ -222,8 +223,8 @@ fun TransportSettingsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                                .padding(16.dp),
+                                .background(MainTintedBackgroundBase, KitShape.group)
+                                .padding(KitSpace.l),
                             verticalAlignment = Alignment.Top,
                         ) {
                             Icon(
@@ -232,7 +233,7 @@ fun TransportSettingsScreen(
                                 tint = Amber,
                                 modifier = Modifier.size(18.dp),
                             )
-                            Spacer(modifier = Modifier.width(10.dp))
+                            Spacer(modifier = Modifier.width(KitSpace.s))
                             Text(
                                 stringResource(
                                     id = if (statusPresentation.memoryConstraint) {
@@ -245,7 +246,7 @@ fun TransportSettingsScreen(
                                 color = TextPrimary,
                             )
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                     }
                     SettingsGroup(title = stringResource(id = R.string.enabled_under_auto)) {
                         // no spacers: the switches' 48 dp touch targets space the
@@ -276,7 +277,7 @@ fun TransportSettingsScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 /**
@@ -298,7 +299,7 @@ fun TransportSettingsScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
             }
@@ -308,7 +309,7 @@ fun TransportSettingsScreen(
             Column(
                 modifier = Modifier
                     .tabletReadableColumn()
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
                 URButton(
                     onClick = {
@@ -375,7 +376,7 @@ private fun ModeRow(
                 }
             }
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
         Icon(
             Icons.Filled.Check,
             contentDescription = null,
@@ -406,7 +407,7 @@ private fun AutoToggleRow(
         }
         // the gap next to the switch is 6 dp less: its touch target adds 6 dp
         // of its own
-        Spacer(modifier = Modifier.width(if (constrained) 12.dp else 6.dp))
+        Spacer(modifier = Modifier.width(if (constrained) KitSpace.m else KitSpace.s))
         if (constrained) {
             // a runtime warning, not an editing restriction: the toggle stays
             // editable
@@ -416,7 +417,7 @@ private fun AutoToggleRow(
                 tint = Amber,
                 modifier = Modifier.size(18.dp),
             )
-            Spacer(modifier = Modifier.width(2.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
         }
         URSwitch(
             checked = checked,
@@ -439,11 +440,11 @@ private fun TransportLabel(
     ) {
         Box(
             modifier = Modifier
-                .padding(top = 5.dp)
+                .padding(top = KitSpace.xs)
                 .size(10.dp)
                 .background(transport.color, CircleShape)
         )
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Column {
             Text(
                 transport.label(),
@@ -472,17 +473,17 @@ private fun SettingsGroup(
     ) {
         Text(
             title,
-            style = TextStyle(color = TextMuted)
+            style = KitType.body.copy(color = TextMuted)
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
                     MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             content()
         }

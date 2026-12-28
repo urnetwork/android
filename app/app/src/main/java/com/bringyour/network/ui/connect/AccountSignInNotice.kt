@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -140,7 +141,7 @@ fun SignUpPasswordRetiredNotice() {
 @Composable
 private fun MainScreenNotice(message: String, onClick: () -> Unit, tag: String) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
             // a message that wraps keeps the close at its first line
@@ -151,7 +152,7 @@ private fun MainScreenNotice(message: String, onClick: () -> Unit, tag: String) 
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag(tag)
             )
             // small; Compose still gives it a 48 dp touch target

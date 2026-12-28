@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -38,16 +37,16 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.TUNNEL_FADE_IN_MILLIS
 import com.bringyour.network.ui.components.TUNNEL_FADE_OUT_MILLIS
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
@@ -66,10 +65,10 @@ internal val PillStackGap = 6.dp
 
 // the design's sizes in the system font, as the slow internet pill's (the
 // app's font ships no semibold)
-private val ConnectPillLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-private val ConnectPillTagStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium)
-private val ConnectPillStatusStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Normal)
-private val ConnectPillToastStyle = TextStyle(fontSize = 13.sp, lineHeight = 18.sp)
+private val ConnectPillLabelStyle = KitType.detail.copy(fontWeight = KitType.strong)
+private val ConnectPillTagStyle = KitType.caption
+private val ConnectPillStatusStyle = KitType.caption
+private val ConnectPillToastStyle = KitType.caption
 
 /**
  * The connect screen's pill stack (owner, 2026-12-21; design mmm
@@ -151,9 +150,9 @@ private fun ConnectModePill(pill: ConnectPillUi, toggleMode: () -> Unit) {
             .clickable(enabled = pill.tappable, role = Role.Button, onClick = toggleMode)
             .clearAndSetSemantics { contentDescription = description }
             .heightIn(min = 44.dp)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         ConnectPillIcon(iconId = pill.iconId, color = iconColor, size = 18.dp)
         Text(
@@ -173,7 +172,7 @@ private fun ConnectModePill(pill: ConnectPillUi, toggleMode: () -> Unit) {
                         val x = if (layoutDirection == LayoutDirection.Ltr) width / 2 else size.width - width / 2
                         drawLine(hairline, Offset(x, 0f), Offset(x, size.height), strokeWidth = width)
                     }
-                    .padding(start = 8.dp),
+                    .padding(start = KitSpace.s),
                 style = ConnectPillTagStyle,
                 color = muted,
                 maxLines = 1,
@@ -195,9 +194,9 @@ private fun ConnectStatusPill(pill: ConnectPillUi) {
             .background(MainTintedBackgroundBase)
             .border(1.dp, MainBorderBase)
             .heightIn(min = 32.dp)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         ConnectPillIcon(iconId = pill.iconId, color = muted, size = 14.dp)
         Text(
@@ -228,7 +227,7 @@ private fun ConnectNoticePill(pill: ConnectPillUi) {
             .background(NoticeBackground)
             .border(1.dp, SlowInternetPillOutline)
             .heightIn(min = 30.dp)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
@@ -261,7 +260,7 @@ internal fun ConnectPillToast(stack: ConnectPillStackUi, modifier: Modifier = Mo
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m)
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
     ) {
         AnimatedVisibility(
@@ -273,8 +272,8 @@ internal fun ConnectPillToast(stack: ConnectPillStackUi, modifier: Modifier = Mo
                 text,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(inverse.tintedBackground, RoundedCornerShape(14.dp))
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                    .background(inverse.tintedBackground, KitShape.group)
+                    .padding(horizontal = KitSpace.m, vertical = KitSpace.m),
                 style = ConnectPillToastStyle,
                 color = inverse.textPrimary,
             )

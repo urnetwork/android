@@ -38,13 +38,10 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -56,6 +53,8 @@ import com.bringyour.network.ui.components.TUNNEL_FADE_OUT_MILLIS
 import com.bringyour.network.ui.components.TunnelIndicator
 import com.bringyour.network.ui.components.tunnelClearDelayMillis
 import com.bringyour.network.ui.components.tunnelDepth
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.TextPrimary
@@ -69,9 +68,9 @@ internal val SlowInternetPillOutline: Color get() = Amber.copy(alpha = 0.35f)
 // the design's sizes in the system font (the app's font ships no
 // semibold); tabular digits so a changing number keeps its width. The
 // recovered copy is set like the numbers
-internal val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-private val SlowInternetNumberStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum")
-private val SlowInternetArrowStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold)
+internal val SlowInternetLabelStyle = KitType.detail.copy(fontWeight = KitType.strong)
+private val SlowInternetNumberStyle = KitType.caption.copy(fontWeight = KitType.strong, fontFeatureSettings = "tnum")
+private val SlowInternetArrowStyle = KitType.caption.copy(fontWeight = KitType.strong)
 
 /** A change of content cross-fades the copy and the check, and eases the width, over this long. */
 private const val SLOW_INTERNET_PILL_CHANGE_MILLIS = 350
@@ -159,7 +158,7 @@ fun SlowInternetPill(
         Box(
             modifier = modifier
                 .statusBarsPadding()
-                .padding(top = 12.dp, end = 16.dp),
+                .padding(top = KitSpace.m, end = KitSpace.l),
         ) {
             AnimatedVisibility(
                 visible = shown != null,
@@ -188,9 +187,9 @@ fun SlowInternetPill(
                         // the copy fading out as the width eases stays inside
                         .animateContentSize(tween(SLOW_INTERNET_PILL_CHANGE_MILLIS))
                         .heightIn(min = 30.dp)
-                        .padding(start = 6.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
+                        .padding(start = KitSpace.s, end = KitSpace.s, top = KitSpace.xs, bottom = KitSpace.xs),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         TunnelIndicator(depth = depth, size = 18.dp)
@@ -267,7 +266,7 @@ internal val SlowInternetPillContent.Label.textId: Int
 /** The slow copy on one baseline: the label, then the numbers that show. */
 @Composable
 private fun SlowInternetCopy(content: SlowInternetPillContent) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         Text(
             stringResource(id = content.label.textId),
             modifier = Modifier.alignByBaseline(),
@@ -305,7 +304,7 @@ private fun SlowInternetNumber(
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
     ) {
         Text(
             arrow,

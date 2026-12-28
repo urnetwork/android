@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
@@ -58,6 +57,8 @@ import com.bringyour.network.location.openDeveloperOptions
 import com.bringyour.network.location.openLocationSettings
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
@@ -150,14 +151,14 @@ fun MockLocationGuideScreen(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
         ) {
             Text(
                 stringResource(id = R.string.mock_location_guide_intro),
                 style = MaterialTheme.typography.bodyLarge,
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             if (state.status == MockLocationStatus.ORPHANED) {
                 Box(
@@ -165,24 +166,24 @@ fun MockLocationGuideScreen(
                         .fillMaxWidth()
                         .background(
                             MaterialTheme.colorScheme.error.copy(alpha = 0.12f),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = KitShape.group,
                         )
-                        .padding(16.dp),
+                        .padding(KitSpace.l),
                 ) {
                     Column {
                         Text(
                             stringResource(id = R.string.mock_location_error_stuck_title),
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.error,
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(
                             stringResource(id = R.string.mock_location_error_stuck_detail),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextPrimary,
                         )
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.m))
                         URButton(
                             onClick = { openDeveloperOptions(context) },
                         ) { buttonTextStyle ->
@@ -193,7 +194,7 @@ fun MockLocationGuideScreen(
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
             }
 
             // Steps read the raw setup signals, not `status`: with the toggle
@@ -208,7 +209,7 @@ fun MockLocationGuideScreen(
                 onAction = { openAboutPhone(context) },
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             GuideStep(
                 text = stringResource(id = R.string.mock_location_step_select_app),
@@ -219,7 +220,7 @@ fun MockLocationGuideScreen(
                 onAction = { openDeveloperOptions(context) },
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             GuideStep(
                 text = stringResource(id = R.string.mock_location_step_location_services),
@@ -231,7 +232,7 @@ fun MockLocationGuideScreen(
             )
 
             if (state.requiresLocationPermission) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 GuideStep(
                     text = stringResource(id = R.string.mock_location_step_location_permission),
@@ -259,7 +260,7 @@ fun MockLocationGuideScreen(
             if (state.setupComplete && state.status != MockLocationStatus.ORPHANED) {
                 // the switch's 48 dp touch target fills the rest of the 24 dp
                 // above and below its row
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -282,15 +283,15 @@ fun MockLocationGuideScreen(
                         modifier = Modifier.weight(1f),
                     )
                     // the switch's touch target adds 6 dp of its own
-                    Spacer(modifier = Modifier.width(2.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                     URSwitch(
                         checked = state.enabled,
                         toggle = { viewModel.setEnabled(!state.enabled) },
                     )
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
             } else {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
             }
 
             Text(
@@ -298,20 +299,20 @@ fun MockLocationGuideScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.mock_location_disclosure_detectable),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.mock_location_disclosure_turn_off_first),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
         }
     }
 }
@@ -338,9 +339,9 @@ private fun GuideStep(
             .fillMaxWidth()
             .background(
                 MainTintedBackgroundBase.lighten(0.1f),
-                shape = RoundedCornerShape(12.dp),
+                shape = KitShape.group,
             )
-            .padding(16.dp),
+            .padding(KitSpace.l),
     ) {
         Column {
             Row(verticalAlignment = Alignment.Top) {
@@ -348,12 +349,12 @@ private fun GuideStep(
                 // wrapped paragraph
                 Box(
                     modifier = Modifier
-                        .padding(top = 6.dp)
+                        .padding(top = KitSpace.s)
                         .size(8.dp)
                         .clip(CircleShape)
                         .background(if (done) Green else TextPrimary),
                 )
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(KitSpace.m))
                 Text(
                     text,
                     style = MaterialTheme.typography.bodyMedium,
@@ -362,7 +363,7 @@ private fun GuideStep(
             }
 
             if (current) {
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 URButton(onClick = onAction) { buttonTextStyle ->
                     Text(actionLabel, style = buttonTextStyle)
                 }

@@ -15,13 +15,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.theme.BlueMedium
 
 /**
  * The payment failed notice under the plan (owner 2026-11-30, "Card check +
@@ -111,8 +109,6 @@ internal fun NoticeAction(
     ) {
         Text(
             stringResource(id = labelId),
-            color = BlueMedium,
-            fontWeight = if (leads) FontWeight.SemiBold else FontWeight.Normal
         )
     }
 }

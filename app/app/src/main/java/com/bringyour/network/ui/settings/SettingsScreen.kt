@@ -1016,7 +1016,6 @@ private fun SettingsScreen(
                 }) {
                     Text(
                         stringResource(id = R.string.create),
-                        color = BlueMedium
                     )
                 }
             }
@@ -1086,7 +1085,6 @@ private fun SettingsScreen(
                         }) {
                             Text(
                                 stringResource(id = if (hasSeedphrase) R.string.regenerate else R.string.generate),
-                                color = BlueMedium
                             )
                         }
                     }
@@ -1106,7 +1104,7 @@ private fun SettingsScreen(
                     color = TextPrimary
                 )
                 URTextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
-                    Text(stringResource(id = R.string.seedphrase_show), color = BlueMedium)
+                    Text(stringResource(id = R.string.seedphrase_show))
                 }
             }
 
@@ -1137,7 +1135,6 @@ private fun SettingsScreen(
                             URTextButton(onClick = onChangeEmailClick) {
                                 Text(
                                     stringResource(id = R.string.email_change),
-                                    color = BlueMedium
                                 )
                             }
                         }
@@ -1159,7 +1156,6 @@ private fun SettingsScreen(
             URTextButton(onClick = onAddAuthMethodClick) {
                 Text(
                     stringResource(id = R.string.add_sign_in_method),
-                    color = BlueMedium
                 )
             }
 
@@ -2254,7 +2250,6 @@ private fun SettingsScreen(
                     }) {
                         Text(
                             stringResource(id = R.string.claim),
-                            color = BlueMedium
                         )
                     }
                 }

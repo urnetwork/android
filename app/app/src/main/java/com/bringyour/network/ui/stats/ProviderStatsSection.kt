@@ -29,6 +29,7 @@ import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.ProvideModeRow
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Red
@@ -91,7 +92,7 @@ fun ProviderStatsSection(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         // the current provide mode, rendered like the settings picker; tapping
         // the row opens settings to change it. The child tap wins over the
@@ -124,7 +125,7 @@ fun ProviderStatsSection(
         // network's unpaid data. Nothing before the server has read an epoch
         ProviderProvided(status = providerStatusViewModel.status)
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         if (throughputViewModel.providerStatsEnabled) {
 
@@ -137,7 +138,7 @@ fun ProviderStatsSection(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             /**
              * The relayed traffic of the window by the transport this
@@ -154,7 +155,7 @@ fun ProviderStatsSection(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             key(throughputViewModel.chartKey) {
                 TransferChart(
@@ -167,7 +168,7 @@ fun ProviderStatsSection(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             ProviderDemandChart(
                 status = providerStatusViewModel.status,
@@ -180,7 +181,7 @@ fun ProviderStatsSection(
                 stringResource(id = R.string.providing_disabled),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextFaint,
-                modifier = Modifier.padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = KitSpace.s)
             )
 
         }
@@ -205,7 +206,7 @@ private fun ProviderProvided(status: ProviderStatusUi) {
             ),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
-            modifier = Modifier.padding(top = 4.dp)
+            modifier = Modifier.padding(top = KitSpace.xs)
         )
         if (status.providedUnpaid) {
             Text(
@@ -220,7 +221,7 @@ private fun ProviderProvided(status: ProviderStatusUi) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp, bottom = 4.dp),
+                .padding(top = KitSpace.s, bottom = KitSpace.xs),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -230,7 +231,7 @@ private fun ProviderProvided(status: ProviderStatusUi) {
                 modifier = Modifier.weight(1f)
             )
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(KitSpace.m))
 
             Text(
                 formatByteCountCompact(status.unpaidByteCount),
