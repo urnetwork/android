@@ -97,10 +97,21 @@ private fun InviteSheet(invite: NetworkShareInviteUi, onClose: () -> Unit) {
     val copy = rememberKitCopy()
     val context = LocalContext.current
     val label = stringResource(R.string.netshare_code)
+    // the code is shown only once: a stray tap or Back keeps it until it was copied or sent. Done closes it either way
+    var taken by remember(invite.code) { mutableStateOf(false) }
     KitSheet(
         title = label,
-        onDismiss = onClose,
-        foot = { InviteFoot(onCopy = { copy(label, invite.code, true) }, onSend = { sendCode(context, invite.code) }) },
+        onDismiss = { if (taken) onClose() },
+        foot = {
+            InviteFoot(
+                onCopy = { copy(label, invite.code, true) { taken = true } },
+                onSend = {
+                    taken = true
+                    sendCode(context, invite.code)
+                },
+            )
+            KitButton(KitAction(stringResource(R.string.done), onClick = onClose), KitWeight.Text, fill = true)
+        },
     ) { InviteContent(invite) }
 }
 

@@ -107,11 +107,16 @@ private fun FileLinkMakeSheet(
 ) {
     val choice = rememberSaveable(saver = fileLinkChoiceSaver) { FileLinkChoice() }
     val made = ui?.makeStepId == Sdk.SidecarFileLinkStepDone && !preparing
+    // the link stands nowhere else: a stray tap or Back keeps it until it was copied or sent. Done closes it either way
+    var taken by remember { mutableStateOf(false) }
     KitSheet(
         title = stringResource(if (made) R.string.filelink_made else R.string.filelink_make),
-        onDismiss = onClose,
+        onDismiss = { if (!made || taken) onClose() },
         foot = {
-            if (made) FileLinkMadeFoot(onCopy, onSend)
+            if (made) {
+                FileLinkMadeFoot({ taken = true; onCopy() }, { taken = true; onSend() })
+                KitButton(KitAction(stringResource(R.string.done), onClick = onClose), KitWeight.Text, fill = true)
+            }
             else FileLinkMakeFoot(ui, preparing, copyErrorId, onClose) { onMake(choice.useCount, choice.expiresMillis) }
         },
     ) {
