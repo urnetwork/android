@@ -15,17 +15,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.FaintMark
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.ppNeueBitBold
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.bringyour.network.ui.kit.KitType
 
 /**
  * Per-epoch history. Points are always shown; the alpha column appears only once a
@@ -55,7 +54,7 @@ fun EpochHistory(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         if (epochs.isEmpty()) {
             if (loaded) {
@@ -77,7 +76,7 @@ fun EpochHistory(
                 formatEpochShare = formatEpochShare
             )
             if (i < epochs.size - 1) {
-                HorizontalDivider(color = FaintMark)
+                HorizontalDivider()
             }
         }
     }
@@ -94,7 +93,7 @@ fun EpochRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 12.dp),
+            .padding(vertical = KitSpace.m),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -119,7 +118,7 @@ fun EpochRow(
         Column(horizontalAlignment = Alignment.End) {
             Text(
                 stringResource(id = R.string.points_short, EarningsFormat.points(epoch.points)),
-                style = MaterialTheme.typography.bodyLarge.copy(fontFamily = ppNeueBitBold)
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = KitType.strong)
             )
             if (showAlpha && claim != null) {
                 val (label, color) = when (claim.status) {
@@ -183,7 +182,7 @@ private fun EpochHistoryPreview() {
             loaded = true,
             formatAlpha = { EarningsFormat.alpha(it) },
             formatEpochShare = { shareBps, amountRao -> EarningsFormat.epochShare(shareBps, amountRao) },
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(KitSpace.l)
         )
     }
 }

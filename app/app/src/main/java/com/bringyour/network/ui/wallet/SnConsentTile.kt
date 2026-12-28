@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +32,8 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
@@ -65,8 +66,8 @@ fun SnConsentBlock(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(16.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.l)
     ) {
         Text(
             stringResource(id = R.string.sn_consent_title),
@@ -89,7 +90,7 @@ fun SnConsentBlock(
                 )
             }
             tile.activeColdkeySs58 != null -> {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.sn_consent_active, shortSs58(tile.activeColdkeySs58)),
                     style = MaterialTheme.typography.bodyMedium
@@ -97,7 +98,7 @@ fun SnConsentBlock(
                 if (key != null) {
                     BittensorKeyActiveLines(key = key, actions = keyActions)
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 URButton(
                     onClick = onSign,
                     style = ButtonStyle.SECONDARY,
@@ -106,7 +107,7 @@ fun SnConsentBlock(
                 ) { buttonTextStyle ->
                     Text(stringResource(id = R.string.sn_consent_change), style = buttonTextStyle)
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.sn_consent_change_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -115,18 +116,18 @@ fun SnConsentBlock(
             }
             key != null && key.showsKeyPath -> BittensorKeyNoConsentBody(key = key, actions = keyActions)
             else -> {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.sn_consent_none),
                     style = MaterialTheme.typography.bodyMedium
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     stringResource(id = R.string.sn_consent_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 URButton(
                     onClick = onSign,
                     enabled = tile.actionEnabled,
@@ -146,7 +147,7 @@ fun SnConsentBlock(
         }
 
         if (tile.waitingOnWallet) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.sn_consent_signing),
                 style = MaterialTheme.typography.bodyMedium,
@@ -156,7 +157,7 @@ fun SnConsentBlock(
 
         tile.outcome?.let { outcome ->
             val context = LocalContext.current
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 when (outcome) {
                     is SnConsentOutcome.WalletError ->
@@ -173,7 +174,7 @@ fun SnConsentBlock(
 
         // the card's disclaimer, as the flow names it: none for the wallet card
         if (key != null && bittensorFundsDisclaimerRes(key.fundsDisclaimer) != null) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             BittensorFundsDisclaimerText(disclaimer = key.fundsDisclaimer)
         }
     }
@@ -202,19 +203,19 @@ fun SnConsentColdkeySheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
         ) {
             Text(
                 stringResource(id = R.string.sn_consent_title),
                 style = MaterialTheme.typography.bodyLarge
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.sn_consent_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URTextInput(
                 value = TextFieldValue(entry.address, TextRange(entry.address.length)),
                 onValueChange = { onAddressChange(it.text) },
@@ -229,14 +230,14 @@ fun SnConsentColdkeySheet(
                 isValid = !entry.invalid,
                 supportingText = if (entry.invalid) stringResource(id = R.string.invalid_ss58_address) else null,
             )
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
             URButton(
                 onClick = onContinue,
                 enabled = entry.address.isNotBlank(),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.continue_txt), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
         }
     }
 }
@@ -254,7 +255,7 @@ private fun ConsentSpinner() {
             modifier = Modifier.size(16.dp),
             color = TextMuted,
             trackColor = FaintMark,
-            strokeWidth = 2.dp
+            strokeWidth = KitSpace.segment
         )
     }
 }

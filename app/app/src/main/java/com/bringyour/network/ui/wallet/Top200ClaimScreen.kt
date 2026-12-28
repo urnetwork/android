@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,7 +40,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -57,6 +55,8 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URLinkText
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.login.launchBittensorBridge
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
@@ -70,6 +70,8 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import java.time.ZoneId
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.kit.KitType
 
 /*
  * Earnings › Top 200: the network's spot (apple/BTEASY.md, Claiming a Top 200
@@ -192,7 +194,7 @@ fun Top200ClaimContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -208,7 +210,7 @@ fun Top200ClaimContent(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .tabletReadableColumn()
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             if (!claim.loaded) {
                 Top200ClaimSkeleton()
@@ -216,12 +218,12 @@ fun Top200ClaimContent(
                 Top200ClaimState(claim = claim, actions = actions)
 
                 walletRefusal?.let {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(it, style = MaterialTheme.typography.bodyMedium, color = Red)
                 }
 
                 top200ClaimText(claim.deviceTextId, claim)?.let {
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xl))
                     Top200DeviceRow(
                         text = it,
                         claim = claim,
@@ -230,9 +232,9 @@ fun Top200ClaimContent(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 BittensorFundsDisclaimerText(disclaimer = claim.fundsDisclaimer, boxed = true)
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
         }
     }
@@ -262,47 +264,47 @@ private fun Top200ClaimState(
             color = TextPrimary,
             modifier = Modifier.semantics { heading() },
         )
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
     }
     top200ClaimText(claim.bodyId, claim)?.let {
         Text(it, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
     }
     if (claim.showsProgress && 0 < claim.chosen) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         LinearProgressIndicator(
             progress = { claim.ready.toFloat() / claim.chosen },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().height(KitSpace.track),
             color = BlueMedium,
             trackColor = FaintMark,
         )
     }
     top200ClaimText(claim.detailId, claim)?.let {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(it, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
     }
     if (claim.walletCommand.isNotEmpty()) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
         Top200CodeText(claim.walletCommand)
     }
     if (claim.addressText.isNotEmpty()) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
         Top200CodeText(claim.addressText)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         URButton(
             onClick = actions.copyAddress,
             style = ButtonStyle.SECONDARY,
         ) { buttonTextStyle ->
             Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(stringResource(id = R.string.top200_copy_address), style = buttonTextStyle)
         }
     }
     if (claim.guideUrl.isNotEmpty()) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         URLinkText(text = stringResource(id = R.string.learn_more), url = claim.guideUrl)
     }
     if (0 < claim.stillToUpdate) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(
             snapshotText(SnapshotWords.Counted(R.plurals.top200_claim_still_to_update, claim.stillToUpdate)),
             style = MaterialTheme.typography.bodyMedium,
@@ -310,7 +312,7 @@ private fun Top200ClaimState(
         )
     }
     top200ClaimText(claim.warningId, claim)?.let {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
         BittensorKeyNotice(icon = Icons.Filled.Warning, tint = Amber) {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
         }
@@ -325,7 +327,7 @@ private fun Top200ClaimState(
         Sdk.SnFleetClaimActionCopyCommand -> actions.copyCommand
         else -> return
     }
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xl))
     URButton(
         onClick = onAction,
         enabled = claim.actionEnabled,
@@ -334,7 +336,7 @@ private fun Top200ClaimState(
     ) { buttonTextStyle ->
         if (claim.action == Sdk.SnFleetClaimActionCopyCommand) {
             Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
         }
         Text(label, style = buttonTextStyle)
     }
@@ -346,12 +348,12 @@ private fun Top200CodeText(text: String) {
     SelectionContainer {
         Text(
             text,
-            style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+            style = MaterialTheme.typography.bodyMedium.copy(fontFamily = KitType.code.fontFamily),
             color = TextPrimary,
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MainTintedBackgroundBase, RoundedCornerShape(8.dp))
-                .padding(12.dp)
+                .background(MainTintedBackgroundBase, KitShape.small)
+                .padding(KitSpace.m)
         )
     }
 }
@@ -367,11 +369,11 @@ private fun Top200DeviceRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(start = KitSpace.l, top = KitSpace.l, end = KitSpace.l, bottom = KitSpace.s)
     ) {
         Text(text, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         val label = top200ClaimText(claim.deviceActionLabelId, claim)
         val onAction = when (claim.deviceAction) {
             Sdk.SnFleetClaimDeviceActionLeave -> onLeave
@@ -383,14 +385,10 @@ private fun Top200DeviceRow(
                 onClick = onAction,
                 enabled = !claim.deviceBusy,
                 modifier = Modifier
-                    .heightIn(min = 48.dp)
+                    .heightIn(min = KitSpace.target)
                     .testTag(TOP200_CLAIM_DEVICE_ACTION_TAG),
             ) {
-                Text(
-                    label,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (claim.deviceBusy) TextMuted else BlueMedium,
-                )
+                Text(label)
             }
         }
     }
@@ -415,13 +413,13 @@ private fun Top200LeaveDialog(
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.top200_claim_leave_body, dateText(dateMillis)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = onConfirm,
                 style = ButtonStyle.WARNING,
@@ -429,7 +427,7 @@ private fun Top200LeaveDialog(
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.top200_claim_leave_confirm), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = onDismiss,
                 style = ButtonStyle.SECONDARY,
@@ -446,13 +444,13 @@ private fun Top200ClaimSkeleton() {
     val body = MaterialTheme.typography.bodyMedium
     SkeletonGroup(modifier = Modifier.fillMaxWidth()) {
         SkeletonText(sample = "Claim your spot", style = MaterialTheme.typography.headlineSmall)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         repeat(3) {
             SkeletonLine(height = 12.dp)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
         SkeletonText(sample = "The rest keep earning there.", style = body)
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
         SkeletonLine(height = 48.dp, cornerRadius = 12.dp)
     }
 }

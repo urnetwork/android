@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material3.CircularProgressIndicator
@@ -24,22 +23,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.connection_region.localizedCountryName
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.gravityCondensedFamily
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.Sdk
@@ -81,8 +79,8 @@ fun SnLedgerTileBlock(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(16.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.l)
     ) {
         Text(
             stringResource(id = R.string.sn_ledger_title),
@@ -91,7 +89,7 @@ fun SnLedgerTileBlock(
 
         when {
             tile.unavailable -> {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.sn_ledger_unavailable),
                     style = MaterialTheme.typography.bodyMedium,
@@ -101,7 +99,7 @@ fun SnLedgerTileBlock(
             tile.relayClaimableRao != null -> {
                 // with none of the coldkey's pools read there is no total, only the unavailable rows
                 if (relay == null || snClaimRelayTotalKnown(relay)) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.sn_ledger_claimable),
                         style = MaterialTheme.typography.bodyMedium,
@@ -109,12 +107,7 @@ fun SnLedgerTileBlock(
                     )
                     Text(
                         formatAlpha(tile.relayClaimableRao),
-                        style = TextStyle(
-                            fontFamily = gravityCondensedFamily,
-                            fontWeight = FontWeight(900),
-                            fontSize = 40.sp,
-                            color = TextPrimary
-                        )
+                        style = KitType.figure.copy(color = TextPrimary)
                     )
                     // a total that is one account's under the floor says so, as its row would
                     if (relay != null && snClaimRelayTileTotalUnderFloor(relay)) {
@@ -130,7 +123,7 @@ fun SnLedgerTileBlock(
                 val pools = tile.pools
                 val namesPools = snLedgerNamesPools(pools)
                 tile.accounts.forEach { account ->
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     if (namesPools) {
                         Text(
                             snLedgerPoolNameText(snLedgerPoolName(account.pool, pools)),
@@ -144,21 +137,16 @@ fun SnLedgerTileBlock(
                     )
                     Text(
                         formatAlpha(account.claimableRao),
-                        style = TextStyle(
-                            fontFamily = gravityCondensedFamily,
-                            fontWeight = FontWeight(900),
-                            fontSize = 40.sp,
-                            color = TextPrimary
-                        )
+                        style = KitType.figure.copy(color = TextPrimary)
                     )
                     if (account.underFloor) {
                         SnClaimRelayPill(stringResource(id = R.string.sn_ledger_pool_under_floor))
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.xs))
                     }
                     LedgerAmountRow(stringResource(id = R.string.sn_ledger_paid), formatAlpha(account.paidRao))
                     LedgerAmountRow(stringResource(id = R.string.sn_ledger_earned), formatAlpha(account.earnedRao))
                     account.pendingIncreaseRao?.let {
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.xs))
                         Text(
                             stringResource(id = R.string.sn_ledger_pending, formatAlpha(it)),
                             style = MaterialTheme.typography.bodyMedium,
@@ -168,7 +156,7 @@ fun SnLedgerTileBlock(
                 }
                 // a pool the ledger could not read: unavailable in place of its balances, never zero
                 tile.unavailablePools.forEach { pool ->
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     if (namesPools) {
                         Text(
                             snLedgerPoolNameText(snLedgerPoolName(pool, pools)),
@@ -187,11 +175,11 @@ fun SnLedgerTileBlock(
         // a line for each slot won and not claimed yet, newest first
         val wonLines = snCtfWonLines(ctfWins)
         if (wonLines.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
         }
         wonLines.forEachIndexed { i, (res, country) ->
             if (0 < i) {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -200,7 +188,7 @@ fun SnLedgerTileBlock(
                     tint = Green,
                     modifier = Modifier.size(16.dp),
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 // the country's own name in the reader's language, bare, as the store's wording expects
                 Text(
                     stringResource(id = res, localizedCountryName(country)),
@@ -210,7 +198,7 @@ fun SnLedgerTileBlock(
         }
 
         if (relay != null && snClaimRelaySpeaks(relay)) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             SnClaimRelaySection(
                 status = relay,
                 onClaimNow = onClaimNow,
@@ -220,7 +208,7 @@ fun SnLedgerTileBlock(
                 inDialog = false,
             )
         } else if (tile.showClaim) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(onClick = onClaim, enabled = tile.claimEnabled) { buttonTextStyle ->
                 Text(
                     stringResource(id = if (tile.claimBoth) R.string.sn_ledger_claim_both else R.string.claim),
@@ -230,7 +218,7 @@ fun SnLedgerTileBlock(
         }
 
         if (bittensorFundsDisclaimerRes(fundsDisclaimer) != null) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             BittensorFundsDisclaimerText(disclaimer = fundsDisclaimer)
         }
     }
@@ -249,7 +237,7 @@ private fun LedgerAmountRow(label: String, amount: String, valueColor: Color = C
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 2.dp),
+            .padding(vertical = KitSpace.xs),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(label, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
@@ -270,7 +258,7 @@ private fun LedgerSpinner() {
             modifier = Modifier.size(16.dp),
             color = TextMuted,
             trackColor = FaintMark,
-            strokeWidth = 2.dp
+            strokeWidth = KitSpace.segment
         )
     }
 }
@@ -310,7 +298,7 @@ fun SnLedgerClaimDialog(
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
                 stringResource(id = R.string.claim_alpha_title),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.headlineSmall
             )
             Text(
                 stringResource(id = R.string.sn_ledger_title),
@@ -318,7 +306,7 @@ fun SnLedgerClaimDialog(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             when (state) {
                 null -> {}
@@ -363,7 +351,7 @@ fun SnLedgerClaimDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = Red
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     DialogButtons(
                         primary = stringResource(id = R.string.retry),
                         onPrimary = onRetry,
@@ -395,36 +383,31 @@ private fun LedgerReadyContent(
         if (takes.isNotEmpty() || (state.accounts.isEmpty() && state.unavailablePools.isEmpty())) {
             Text(
                 formatAlpha(state.totalRao),
-                style = TextStyle(
-                    fontFamily = gravityCondensedFamily,
-                    fontWeight = FontWeight(900),
-                    fontSize = 40.sp,
-                    color = TextPrimary
-                )
+                style = KitType.figure.copy(color = TextPrimary)
             )
         }
 
         // no claim the runtime would refuse: without an account that can move, only Close
         if (takes.isEmpty()) {
             if (state.accounts.isNotEmpty() || state.unavailablePools.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 LedgerAccountRows(state.accounts, takes, inView, formatAlpha)
                 LedgerUnavailableRows(state.unavailablePools, inView)
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             DialogButtons(primary = stringResource(id = R.string.close), onPrimary = onDismiss)
             return@Column
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         LedgerAccountRows(state.accounts, takes, inView, formatAlpha)
         // the total leaves out the pools that could not be read
         LedgerUnavailableRows(state.unavailablePools, inView)
 
-        Spacer(modifier = Modifier.height(12.dp))
-        HorizontalDivider(color = FaintMark)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
+        HorizontalDivider()
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         state.gasKey?.let { gasKey ->
             LedgerAmountRow(
@@ -434,7 +417,7 @@ private fun LedgerReadyContent(
                     state.gasTao?.let { stringResource(id = R.string.tao_amount_linux, EarningsFormat.tao(it)) }
                 ).joinToString(" · ")
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
 
         Text(
@@ -443,7 +426,7 @@ private fun LedgerReadyContent(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         DialogButtons(
             // one claim, one transaction, for the pool's account and capture the flag's
@@ -519,20 +502,15 @@ private fun LedgerProgressContent(
         if (0 < movingRao) {
             Text(
                 formatAlpha(movingRao),
-                style = TextStyle(
-                    fontFamily = gravityCondensedFamily,
-                    fontWeight = FontWeight(900),
-                    fontSize = 40.sp,
-                    color = TextPrimary
-                )
+                style = KitType.figure.copy(color = TextPrimary)
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
         }
         progress.forEach { p ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -596,13 +574,13 @@ private fun LedgerProgressContent(
         }
 
         confirmedRao?.let {
-            Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = FaintMark)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(KitSpace.s))
             LedgerAmountRow(stringResource(id = R.string.claim_confirmed), formatAlpha(it), valueColor = Green)
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         DialogButtons(
             primary = stringResource(id = R.string.close),

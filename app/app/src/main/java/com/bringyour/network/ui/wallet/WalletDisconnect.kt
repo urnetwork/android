@@ -21,13 +21,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
@@ -138,7 +138,7 @@ fun WalletDisconnectDialog(
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             when (state) {
                 is WalletDisconnectDialogState.Confirm -> {
                     Text(
@@ -147,10 +147,10 @@ fun WalletDisconnectDialog(
                         color = TextPrimary
                     )
                     state.error?.let { error ->
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         URInlineErrorText(walletDisconnectErrorText(error))
                     }
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(
                         onClick = onSendCode,
                         isProcessing = state.sending,
@@ -173,7 +173,7 @@ fun WalletDisconnectDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextPrimary
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URTextInput(
                         value = code,
                         onValueChange = { code = it },
@@ -187,9 +187,9 @@ fun WalletDisconnectDialog(
                     )
                     state.error?.let { error ->
                         URInlineErrorText(walletDisconnectErrorText(error))
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(
                         onClick = { onDisconnect(code.text) },
                         style = ButtonStyle.DESTRUCTIVE,
@@ -212,7 +212,7 @@ fun WalletDisconnectDialog(
                             }
                             resendReady = true
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         URButton(
                             onClick = onSendCode,
                             style = ButtonStyle.SECONDARY,
@@ -225,7 +225,7 @@ fun WalletDisconnectDialog(
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = onDismiss,
                 style = ButtonStyle.SECONDARY,
