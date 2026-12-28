@@ -255,6 +255,7 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTabMark
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
@@ -1460,7 +1461,7 @@ private fun MainNavHostContent(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(PageBackground)
-                    // .padding(top = 36.dp)
+                    // .padding(top = KitSpace.xxl)
                     // .systemBarsPadding()
                     // .windowInsetsPadding(WindowInsets.systemBars)
                 ) {
@@ -1538,7 +1539,7 @@ private fun MainNavHostContent(
                         // beside the rail, a gap above the bar
                         Row(
                             modifier = Modifier.padding(
-                                bottom = if (navigationLayout == NavigationLayout.BottomBar) 1.dp else 0.dp
+                                bottom = if (navigationLayout == NavigationLayout.BottomBar) KitSpace.hairline else KitSpace.none
                             )
                         ) {
                             if (navigationLayout == NavigationLayout.Rail) {

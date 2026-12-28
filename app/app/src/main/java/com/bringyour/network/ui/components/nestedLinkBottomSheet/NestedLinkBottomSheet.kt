@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.components.nestedLinkBottomSheet
 
+import androidx.compose.ui.graphics.RectangleShape
+import com.bringyour.network.ui.kit.KitShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.BottomSheetScaffoldState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,6 +40,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.connect.FilterLocationsState
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextFaint
@@ -106,9 +108,7 @@ fun NestedLinkBottomSheet(
 
     BottomSheetScaffold(
         scaffoldState = scaffoldState,
-        sheetShape = RoundedCornerShape(
-            0.dp,
-        ),
+        sheetShape = RectangleShape,
         sheetContainerColor = PageBackground,
         sheetContentColor = PageBackground,
         sheetPeekHeight = 0.dp,
@@ -186,19 +186,14 @@ private fun NestedLinkSheetContent(
             .border(
                 1.dp,
                 MainBorderBase,
-                shape = RoundedCornerShape(
-                    topStart = 12.dp,
-                    topEnd = 12.dp,
-                    bottomEnd = 0.dp,
-                    bottomStart = 0.dp
-                )
+                shape = KitShape.sheet
             )
             .padding(
-                horizontal = 16.dp,
+                horizontal = KitSpace.l,
             )
     ) {
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Row(
             modifier = Modifier
@@ -219,7 +214,7 @@ private fun NestedLinkSheetContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         Text(
             headerText,
@@ -227,7 +222,7 @@ private fun NestedLinkSheetContent(
             color = TextPrimary
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Text(
             stringResource(
@@ -265,7 +260,7 @@ private fun NestedLinkSheetContent(
         }
 
         Spacer(
-            modifier = Modifier.height(32.dp)
+            modifier = Modifier.height(KitSpace.xxl)
         )
     }
 }

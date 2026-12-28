@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +42,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -114,12 +115,12 @@ fun PaymentMethodRow(
                     val marks = tab.iconKeys.mapNotNull { coinMarkIcon(it) }
                     if (marks.isNotEmpty()) {
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             marks.forEach { icon -> CoinMark(icon = icon, size = 16.dp) }
                         }
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                     }
                     MethodTabLabel(text = cryptoLabel(tab.labelKey, tab.label), available = tab.available)
                 }
@@ -128,7 +129,7 @@ fun PaymentMethodRow(
 
         // the list a tab of several coins opens, titled with the tab's name
         tabs.firstOrNull { it.id == selectedTabId }?.takeIf { 1 < it.coins.size }?.let { tab ->
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             Text(
                 cryptoLabel(tab.labelKey, tab.label),
                 style = MaterialTheme.typography.bodySmall,
@@ -150,7 +151,7 @@ fun PaymentMethodRow(
         }
 
         if (unavailable) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.pay_method_unavailable),
                 style = MaterialTheme.typography.bodySmall,
@@ -253,7 +254,7 @@ private fun MethodTab(
             },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = KitSpace.s, vertical = KitSpace.s),
             verticalAlignment = Alignment.CenterVertically,
             content = content,
         )
@@ -293,18 +294,18 @@ private fun CoinChoiceRow(coin: CryptoPayCoin, selected: Boolean, onClick: () ->
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(KitShape.small)
             .selectable(selected = selected, enabled = coin.available, role = Role.RadioButton, onClick = onClick)
             // the rows touch, so each keeps its own 48 dp (mmm/DESIGNSTYLE.md)
             .heightIn(min = 48.dp)
-            .padding(vertical = 4.dp),
+            .padding(vertical = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(selected = selected, onClick = null, enabled = coin.available)
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
         coinMarkIcon(coin.iconKey)?.let { icon ->
             CoinMark(icon = icon, size = 20.dp)
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(KitSpace.m))
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(

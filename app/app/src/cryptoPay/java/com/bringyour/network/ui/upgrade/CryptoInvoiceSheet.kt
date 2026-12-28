@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.upgrade
 
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import android.graphics.Bitmap
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,13 +48,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextFaint
@@ -133,8 +134,8 @@ fun CryptoInvoiceSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 24.dp)
+                .padding(horizontal = KitSpace.xl)
+                .padding(bottom = KitSpace.xl)
         ) {
             // 1. the network first: USDC is on a dozen chains, and only this one arrives
             Text(
@@ -154,7 +155,7 @@ fun CryptoInvoiceSheet(
             }
 
             if (view.unavailable) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 Text(
                     stringResource(
                         id = R.string.crypto_invoice_unavailable,
@@ -163,7 +164,7 @@ fun CryptoInvoiceSheet(
                     style = MaterialTheme.typography.bodyMedium
                 )
             } else if (view.failed) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 // a new price was asked for and didn't come: no payment failed
                 // here, and coins sent to the invoice still count
                 Text(
@@ -173,7 +174,7 @@ fun CryptoInvoiceSheet(
             }
 
             if (view.review) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 Text(
                     stringResource(id = R.string.crypto_status_review),
                     style = MaterialTheme.typography.bodyLarge
@@ -182,12 +183,12 @@ fun CryptoInvoiceSheet(
 
             // 2. the QR code, and the wallet on this device for a uri that pays the address below
             view.qrText?.let { text ->
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 PaymentQrImage(text = text)
                 // a coin without a payment link: the code holds the address alone
                 if (view.noPaymentLink) {
                     cryptoNoPaymentLinkNoteText(invoice.asset)?.let { note ->
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(
                             note,
                             style = MaterialTheme.typography.bodySmall,
@@ -197,12 +198,12 @@ fun CryptoInvoiceSheet(
                 }
             }
             view.payUri?.let { uri ->
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 OpenInWalletButton(uri = uri)
             }
             if (view.noPaymentLink && view.amount) {
                 // where Open in wallet would be: the amount and the address go into the wallet by hand
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 Text(
                     stringResource(id = R.string.crypto_invoice_send_exactly_to_address),
                     style = MaterialTheme.typography.bodyMedium
@@ -211,7 +212,7 @@ fun CryptoInvoiceSheet(
 
             // 3. what to send, and where
             if (view.amount) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 InvoiceCopyField(
                     label = stringResource(id = R.string.crypto_invoice_send_exactly),
                     // the exact decimal string with its ticker ("0.072387 XMR"); Copy takes the number
@@ -221,7 +222,7 @@ fun CryptoInvoiceSheet(
                 )
             }
             if (view.address) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 InvoiceCopyField(
                     label = stringResource(id = R.string.crypto_invoice_to_address),
                     shown = invoice.address,
@@ -231,7 +232,7 @@ fun CryptoInvoiceSheet(
                 )
             }
             if (view.memo) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 InvoiceCopyField(
                     label = stringResource(id = R.string.crypto_invoice_memo),
                     shown = invoice.memo,
@@ -242,7 +243,7 @@ fun CryptoInvoiceSheet(
             if (view.address) {
                 // scanning the QR picks the chain; a transfer sent by hand from an exchange does not
                 cryptoNetworkWarningText(invoice.asset)?.let { warning ->
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         warning,
                         style = MaterialTheme.typography.bodySmall,
@@ -253,7 +254,7 @@ fun CryptoInvoiceSheet(
 
             // 4. the quote's time, and a new one
             if (view.countdown != null || view.expired || view.awaitingConfirmation || view.refresh) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 view.countdown?.let { countdown ->
                     Text(
                         stringResource(id = R.string.crypto_invoice_expires_in, countdown),
@@ -264,7 +265,7 @@ fun CryptoInvoiceSheet(
                 if (view.confirmationNote) {
                     // sent before the countdown ends, a payment that confirms later keeps this price (Bitcoin)
                     cryptoConfirmationNoteText(invoice.asset)?.let { note ->
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(
                             note,
                             style = MaterialTheme.typography.bodySmall,
@@ -288,7 +289,7 @@ fun CryptoInvoiceSheet(
                     }
                 }
                 if (view.refresh) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(
                         onClick = requote,
                         style = ButtonStyle.OUTLINE,
@@ -304,11 +305,11 @@ fun CryptoInvoiceSheet(
 
             // 5. where the payment is
             if (view.steps.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 InvoiceSteps(steps = view.steps)
             }
             view.remaining?.let { remaining ->
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.crypto_invoice_remaining, "$remaining ${invoice.ticker}"),
                     style = MaterialTheme.typography.bodyMedium
@@ -317,7 +318,7 @@ fun CryptoInvoiceSheet(
 
             // 6. what to pay it with
             if (view.wallets && wallets.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 Text(
                     stringResource(id = R.string.crypto_invoice_wallets, wallets.joinToString(", ")),
                     style = MaterialTheme.typography.bodySmall,
@@ -325,7 +326,7 @@ fun CryptoInvoiceSheet(
                 )
             }
             if (view.zcashExchangeNote) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.crypto_invoice_zcash_exchange_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -335,7 +336,7 @@ fun CryptoInvoiceSheet(
 
             // the paid confirmation with no steps to say it
             if (view.paidLine) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 Text(
                     stringResource(id = R.string.crypto_status_paid),
                     style = MaterialTheme.typography.bodyLarge
@@ -344,12 +345,12 @@ fun CryptoInvoiceSheet(
 
             // 7. the refund code: the only way to a refund once the payment is unlinked
             view.refundCode?.let { code ->
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 RefundCodeBlock(code = code)
             }
 
             // 8. the ways out: Done on the paid confirmation, else Close (and Pay another way)
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
             if (view.done) {
                 URButton(onClick = done) { buttonTextStyle ->
                     Text(
@@ -389,8 +390,8 @@ private fun PaymentQrImage(text: String) {
         Box(
             modifier = Modifier
                 .size(QR_SIZE + 16.dp)
-                .background(WhiteFill, RoundedCornerShape(8.dp))
-                .padding(8.dp)
+                .background(WhiteFill, KitShape.small)
+                .padding(KitSpace.s)
         ) {
             qr?.let {
                 // the network line above names what it pays; the amount and address below say it in text
@@ -462,7 +463,7 @@ private fun InvoiceCopyField(
         ) {
             // an address wraps: every character of it matters
             val style = if (monospace) {
-                MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
+                KitType.detail.copy(fontFamily = KitType.code.fontFamily)
             } else {
                 MaterialTheme.typography.titleMedium
             }
@@ -530,7 +531,7 @@ private fun RefundCodeBlock(code: String) {
             monospace = true,
             selectableLtr = true,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             why,
             style = MaterialTheme.typography.bodyMedium,
@@ -572,7 +573,7 @@ private fun InvoiceSteps(steps: List<CryptoInvoiceStep>) {
                 else -> stringResource(id = R.string.crypto_status_waiting)
             }
             Row(
-                modifier = Modifier.padding(vertical = 4.dp),
+                modifier = Modifier.padding(vertical = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
@@ -587,7 +588,7 @@ private fun InvoiceSteps(steps: List<CryptoInvoiceStep>) {
                             }
                         )
                 )
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(KitSpace.m))
                 Text(
                     text,
                     style = MaterialTheme.typography.bodyMedium,

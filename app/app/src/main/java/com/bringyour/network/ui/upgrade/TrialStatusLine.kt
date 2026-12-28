@@ -11,7 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.TextMuted
 import java.util.TimeZone
@@ -35,7 +35,7 @@ fun TrialStatusLine(subscriptionBalanceViewModel: SubscriptionBalanceViewModel) 
         SubscriptionStateText.trialStatus(current, locale, TimeZone.getDefault())
     } ?: return
 
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     Text(
         line.resolve(),
         style = MaterialTheme.typography.bodySmall,

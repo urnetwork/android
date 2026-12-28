@@ -34,6 +34,7 @@ import com.bringyour.network.ui.components.SupportContact
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.openSupportUri
 import com.bringyour.network.ui.components.supportLinkSpans
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.Yellow
@@ -72,7 +73,7 @@ fun ApiErrorScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.Center
         ) {
 
@@ -98,7 +99,7 @@ fun ApiErrorScreen(
 
             Text(stringResource(id = R.string.please_try_again))
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URButton(
                 onClick = refresh,
@@ -111,7 +112,7 @@ fun ApiErrorScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 text = supportAnnotatedString,

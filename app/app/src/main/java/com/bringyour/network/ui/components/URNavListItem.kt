@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
@@ -105,7 +106,7 @@ private fun URNavListItemRow(
             )
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable { onClick() }
-            .padding(vertical = 12.dp, horizontal = 16.dp),
+            .padding(vertical = KitSpace.m, horizontal = KitSpace.l),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         // beside a value the text takes the room the value leaves
@@ -115,7 +116,7 @@ private fun URNavListItemRow(
                 contentDescription = null,
                 tint = TextMuted
             )
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(KitSpace.l))
             Text(text)
             if (helpTopic != null) {
                 // it takes the icon's 24 dp of height and reaches into the
@@ -137,7 +138,7 @@ private fun URNavListItemRow(
             Row(
                 modifier = Modifier
                     .align(Alignment.CenterVertically)
-                    .padding(start = 8.dp, end = 4.dp),
+                    .padding(start = KitSpace.s, end = KitSpace.xs),
             ) {
                 value()
             }

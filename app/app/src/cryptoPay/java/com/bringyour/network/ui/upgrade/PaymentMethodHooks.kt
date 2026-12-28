@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
@@ -40,6 +39,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.analytics.ClientEvents
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
 import com.bringyour.network.ui.settings.PortalPage
 import com.bringyour.network.ui.shared.enums.PlanType
@@ -321,7 +322,7 @@ fun AccountPaymentNotices(
     if (graceEndMillis != null) {
         CryptoTermNotice(graceEndMillis = graceEndMillis, renew = openUpgrade)
     } else if (isOneTimeCryptoStore(currentStore)) {
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.crypto_does_not_renew),
             style = MaterialTheme.typography.bodySmall,
@@ -347,7 +348,7 @@ fun SubscriptionManageLine(currentStore: String?, openStripePortal: (onPage: (Po
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
             textAlign = TextAlign.End,
-            modifier = Modifier.padding(start = 16.dp)
+            modifier = Modifier.padding(start = KitSpace.l)
         )
     } else {
         ManageSubscriptionButton(openStripePortal)
@@ -460,13 +461,13 @@ private fun PaymentInProgressEntry(invoice: CryptoInvoiceSnapshot, setActive: (B
         invoice.status == Sdk.CryptoPaymentStatusSeen -> stringResource(id = R.string.crypto_status_seen)
         else -> stringResource(id = R.string.crypto_status_waiting)
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(KitShape.small)
             .clickable { open() }
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -481,7 +482,7 @@ private fun PaymentInProgressEntry(invoice: CryptoInvoiceSnapshot, setActive: (B
                 color = TextMuted
             )
         }
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
@@ -497,7 +498,7 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
     val date = remember(graceEndMillis) {
         DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(graceEndMillis))
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             stringResource(id = R.string.crypto_term_ended_notice, date),
@@ -505,7 +506,7 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
         )
         TextButton(
             onClick = renew,
-            contentPadding = PaddingValues(0.dp)
+            contentPadding = PaddingValues(KitSpace.none)
         ) {
             Text(
                 stringResource(id = R.string.crypto_term_renew),
@@ -515,7 +516,7 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
         LocalTakeout.current?.let { open ->
             TextButton(
                 onClick = open,
-                contentPadding = PaddingValues(0.dp)
+                contentPadding = PaddingValues(KitSpace.none)
             ) {
                 Text(
                     stringResource(id = R.string.takeout_title),

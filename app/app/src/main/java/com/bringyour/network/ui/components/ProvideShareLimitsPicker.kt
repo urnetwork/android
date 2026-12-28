@@ -28,8 +28,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
@@ -126,7 +126,7 @@ fun ProvideShareLimitsPicker(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
         }
 
         Text(
@@ -161,7 +161,7 @@ private fun ProvideShareLimitRow(
                 ) {
                     expanded = true
                 }
-                .padding(vertical = 12.dp),
+                .padding(vertical = KitSpace.m),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -172,7 +172,7 @@ private fun ProvideShareLimitRow(
                 modifier = Modifier.weight(1f)
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(
                 options.firstOrNull { it.first == selected }?.second ?: "",

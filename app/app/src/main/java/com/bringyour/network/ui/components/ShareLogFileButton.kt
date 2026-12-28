@@ -11,9 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import java.io.File
 
 @Composable
@@ -55,7 +55,7 @@ private fun ShareLogFileButton(logFile: File) {
             contentDescription = null
         )
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Text(
             stringResource(id = R.string.share_logs),

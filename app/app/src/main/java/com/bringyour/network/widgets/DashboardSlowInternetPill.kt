@@ -59,8 +59,8 @@ private const val PILL_END_PADDING_DP = 8f
 private const val PILL_GAP_DP = 6f
 /** Between a direction's arrow and its number. */
 private const val PILL_ARROW_GAP_DP = 1f
-private const val PILL_TEXT_SP = 11f
-private const val PILL_ARROW_SP = 11f
+private const val PILL_TEXT_SP = 12f
+private const val PILL_ARROW_SP = 12f
 
 /** Between the title and the pill. */
 internal const val PILL_SPACE_DP = 2f
@@ -304,7 +304,7 @@ internal fun DashboardSlowInternetPill(pill: DashboardSlowInternet, compact: Boo
             Spacer(GlanceModifier.width(PILL_GAP_DP.dp))
             Text(
                 label,
-                style = TextStyle(color = WidgetTheme.slowInternet, fontSize = PILL_TEXT_SP.sp, fontWeight = FontWeight.Medium),
+                style = TextStyle(color = WidgetTheme.slowInternet, fontSize = PILL_TEXT_SP.sp, fontWeight = FontWeight.Normal),
                 maxLines = 1,
             )
         }
@@ -330,7 +330,7 @@ internal fun DashboardSlowInternetPill(pill: DashboardSlowInternet, compact: Boo
                     style = TextStyle(
                         color = if (worse) WidgetTheme.slowInternet else WidgetTheme.text,
                         fontSize = PILL_TEXT_SP.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Normal,
                     ),
                     maxLines = 1,
                 )

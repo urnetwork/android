@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.OverlayYellow
@@ -40,7 +41,7 @@ fun TransferSubmittedOverlay(
                 color = InkOnBright
             )
     
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
     
             Text(
                 stringResource(id = R.string.transfer_submitted_details),

@@ -10,10 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.sdk.Sdk
 
@@ -85,11 +85,11 @@ fun PlanPicker(
             oneTimeYear = alternative != null,
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         if (methodSlot != null) {
             methodSlot.row()
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
 
         // the free plan's out-of-data screen counts its button's taps (owner D2)
@@ -129,18 +129,18 @@ fun PlanPicker(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         (if (yearlySelected) planNotes.yearly else planNotes.monthly)?.let { note ->
             PlanFinePrintLine(stringResource(id = note))
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
         }
 
         if (alternative != null) {
             PlanFinePrintLine(alternative.finePrint)
         } else {
             PlanTermsLine(presentation = presentation, selectedPlan = selectedPlan, freeTrialDays = freeTrialDays)
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
             PlanLegalLine()
         }
     }

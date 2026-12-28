@@ -36,6 +36,7 @@ import androidx.glance.semantics.semantics
 import androidx.glance.text.Text
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.network.widgets.render.BalanceBarRenderer
 import com.bringyour.network.widgets.render.ContractStackRenderer
@@ -195,9 +196,9 @@ internal fun OverviewContent(entry: WidgetEntry) {
     WidgetSurface(entry, QuickConnectActivity.ROUTE_CONNECT, padding = 0.dp) {
         Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.BottomStart) {
             OverviewGlobe(overview, layout)
-            Column(modifier = GlanceModifier.fillMaxSize().padding(14.dp)) {
+            Column(modifier = GlanceModifier.fillMaxSize().padding(KitSpace.m)) {
                 DashboardHeader(entry, dashboardSlowInternet(entry), compact = false, unlockFirst = true)
-                Spacer(GlanceModifier.height(8.dp))
+                Spacer(GlanceModifier.height(KitSpace.s))
                 Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
                     Spacer(GlanceModifier.defaultWeight())
                     OverviewTiles(entry, overview, layout.tileWidthDp)
@@ -252,7 +253,7 @@ private fun OverviewTiles(entry: WidgetEntry, overview: Overview, widthDp: Float
     val innerWidthPx = ((widthDp - 2 * TILE_PADDING_HORIZONTAL_DP) * density).roundToInt()
     Column(modifier = GlanceModifier.width(widthDp.dp).fillMaxHeight()) {
         Tile(context.getString(R.string.balance), overview.balance) {
-            Spacer(GlanceModifier.height(5.dp))
+            Spacer(GlanceModifier.height(KitSpace.xs))
             Image(
                 provider = ImageProvider(
                     BalanceBarRenderer.render(
@@ -277,7 +278,7 @@ private fun OverviewTiles(entry: WidgetEntry, overview: Overview, widthDp: Float
         Spacer(GlanceModifier.height(TILE_SPACE_DP.dp))
         Tile(context.getString(R.string.widget_traffic_today), overview.traffic, GlanceModifier.defaultWeight()) {
             overview.trafficHours?.takeIf { overviewFitsHours(LocalSize.current.height.value, entry.compute != null) }?.let { hours ->
-                Spacer(GlanceModifier.height(5.dp))
+                Spacer(GlanceModifier.height(KitSpace.xs))
                 Image(
                     provider = ImageProvider(
                         SparklineRenderer.render(
@@ -304,7 +305,7 @@ private fun OverviewTiles(entry: WidgetEntry, overview: Overview, widthDp: Float
                 // the receive stack ← in pink, one circle per contract that fits
                 val style = ContractStackRenderer.Style(density, compact = true)
                 val capacity = stackCapacity(innerWidthPx, style)
-                Spacer(GlanceModifier.height(5.dp))
+                Spacer(GlanceModifier.height(KitSpace.xs))
                 Image(
                     provider = ImageProvider(
                         ContractStackRenderer.render(send.take(capacity), WidgetTheme.sendStackArgb, pointsRight = true, style = style)
@@ -314,7 +315,7 @@ private fun OverviewTiles(entry: WidgetEntry, overview: Overview, widthDp: Float
                         formatByteCountCompact(overview.sendByteCount),
                     ),
                 )
-                Spacer(GlanceModifier.height(2.dp))
+                Spacer(GlanceModifier.height(KitSpace.xs))
                 Image(
                     provider = ImageProvider(
                         ContractStackRenderer.render(receive.take(capacity), WidgetTheme.receiveStackArgb, pointsRight = false, style = style)
@@ -341,7 +342,7 @@ private fun ComputeTile(entry: WidgetEntry, compute: WidgetComputeSnapshot, widt
         words.amount,
         GlanceModifier.clickable(open).semantics { contentDescription = words.spoken },
     ) {
-        Spacer(GlanceModifier.height(5.dp))
+        Spacer(GlanceModifier.height(KitSpace.xs))
         ComputeBarImage(compute, widthDp = widthDp - 2 * TILE_PADDING_HORIZONTAL_DP, heightDp = BALANCE_BAR_HEIGHT_DP)
     }
 }

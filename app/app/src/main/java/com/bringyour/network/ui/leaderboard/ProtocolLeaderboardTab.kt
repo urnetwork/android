@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.kit.KitType
 import android.content.Context
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
@@ -29,7 +30,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Schedule
@@ -94,13 +94,14 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.GreenStrong
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
@@ -258,7 +259,7 @@ fun ProtocolLeaderboardTab(
                     if (ui.refreshFailed) {
                         SectionLoadError(
                             onRetry = viewModel::retry,
-                            modifier = Modifier.padding(horizontal = 16.dp),
+                            modifier = Modifier.padding(horizontal = KitSpace.l),
                         )
                     }
                 }
@@ -281,7 +282,7 @@ fun ProtocolLeaderboardTab(
                     ProtocolListBody.LoadFailed -> item(key = "protocol-failed") {
                         SectionLoadError(
                             onRetry = viewModel::retry,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.s),
                         )
                     }
                     ProtocolListBody.Empty -> item(key = "protocol-empty") {
@@ -292,7 +293,7 @@ fun ProtocolLeaderboardTab(
                             textAlign = TextAlign.Center,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(KitSpace.l),
                         )
                     }
                     ProtocolListBody.None -> {}
@@ -322,7 +323,7 @@ fun ProtocolLeaderboardTab(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .fillMaxHeight()
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = KitSpace.s),
             )
         }
     }
@@ -407,8 +408,8 @@ private fun ProtocolHeader(
     onRetry: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(horizontal = KitSpace.l),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.m),
     ) {
         ui.banners.forEach { banner ->
             ProtocolBannerView(banner = banner, text = text)
@@ -442,7 +443,7 @@ private fun ProtocolHeader(
             color = TextMuted,
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
     }
 }
 
@@ -455,12 +456,12 @@ private fun ProtocolBannerView(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(BlueMedium.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
-            .border(1.dp, BlueMedium.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .background(BlueMedium.copy(alpha = 0.12f), KitShape.small)
+            .border(1.dp, BlueMedium.copy(alpha = 0.35f), KitShape.small)
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s)
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         Icon(
             imageVector = if (banner is ProtocolBanner.Stale) Icons.Outlined.Schedule else Icons.Outlined.Info,
@@ -484,9 +485,9 @@ private fun ProtocolCardBox(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.l),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.m),
     ) {
         content()
     }
@@ -513,12 +514,12 @@ private fun ProtocolStandingCard(
         // position: "#173", "projected", "of 41,230 ranked networks"
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
             modifier = Modifier.semantics(mergeDescendants = true) {},
         ) {
             Text(
                 protocolPositionText(standing.position, text),
-                style = HeadingLargeCondensed,
+                style = KitType.figure,
                 color = TextPrimary,
             )
             Column {
@@ -539,8 +540,8 @@ private fun ProtocolStandingCard(
 
         // the label chip, the margin to the line, and the trend
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.s),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             standing.label?.let { ProtocolLabelChip(label = it) }
@@ -644,7 +645,7 @@ private fun ProtocolCardHeader(
     }
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         if (tag.isNotEmpty()) {
             Text(tag, style = MaterialTheme.typography.titleMedium, maxLines = 1)
@@ -667,7 +668,7 @@ private fun ProtocolNotMeasurableLine(
 ) {
     Row(
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
         modifier = Modifier.semantics(mergeDescendants = true) {},
     ) {
         Icon(
@@ -702,7 +703,7 @@ private fun ProtocolNameSwitch(
             color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         URSwitch(
             checked = namePublic == true,
             enabled = namePublic != null && !settingNamePublic,
@@ -724,10 +725,10 @@ private fun ProtocolClaimPromptView(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Sunken, RoundedCornerShape(10.dp))
-            .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .background(Sunken, KitShape.small)
+            .border(1.dp, MainBorderBase, KitShape.small)
+            .padding(KitSpace.m),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         val inside = stringResource(id = R.string.leaderboard_protocol_claim_inside)
         if (prompt.bindingOpen) {
@@ -781,9 +782,9 @@ internal fun ProtocolLabelChip(
     }
     Box(
         modifier = modifier
-            .background(fill, RoundedCornerShape(50))
-            .border(1.dp, edge, RoundedCornerShape(50))
-            .padding(horizontal = 9.dp, vertical = 2.dp)
+            .background(fill, KitShape.full)
+            .border(1.dp, edge, KitShape.full)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     ) {
         Text(
             stringResource(id = label.textRes),
@@ -847,7 +848,7 @@ private fun ProtocolProgressChart(
 
     Column(
         modifier = Modifier.clearAndSetSemantics { contentDescription = summary },
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -994,15 +995,15 @@ private fun ProtocolRowItem(
                 )
                 .then(if (claimed) Modifier.clickable(onClick = onOpenDetail) else report)
                 .heightIn(min = ProtocolRowHeight)
-                .padding(start = 16.dp, end = 32.dp)
+                .padding(start = KitSpace.l, end = KitSpace.xxl)
                 .clearAndSetSemantics { contentDescription = spoken },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
         ) {
             Text(
                 protocolPositionText(row.position, text),
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (row.isMe) FontWeight.ExtraBold else FontWeight.Normal,
+                fontWeight = if (row.isMe) FontWeight.Bold else FontWeight.Normal,
                 color = if (row.isMe) GreenStrong else TextMuted,
                 modifier = Modifier.width(48.dp),
                 maxLines = 1,
@@ -1010,7 +1011,7 @@ private fun ProtocolRowItem(
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
             ) {
                 if (row.tag.isNotEmpty()) {
                     Text(row.tag, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
@@ -1018,7 +1019,7 @@ private fun ProtocolRowItem(
                 Text(
                     nameText,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (row.isMe) FontWeight.ExtraBold else FontWeight.Normal,
+                    fontWeight = if (row.isMe) FontWeight.Bold else FontWeight.Normal,
                     color = if (row.name.isEmpty() && !row.isMe) TextMuted else ink,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1031,8 +1032,8 @@ private fun ProtocolRowItem(
             protocolBadgeUid(row)?.let { uid ->
                 Box(
                     modifier = Modifier
-                        .background(BlueMedium.copy(alpha = 0.22f), RoundedCornerShape(6.dp))
-                        .padding(horizontal = 7.dp, vertical = 2.dp)
+                        .background(BlueMedium.copy(alpha = 0.22f), KitShape.small)
+                        .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
                 ) {
                     Text(
                         protocolUidText(uid, text),
@@ -1056,7 +1057,7 @@ private fun ProtocolRowItem(
                 Text(
                     text.score(row.projectedScore),
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (row.isMe) FontWeight.ExtraBold else FontWeight.Normal,
+                    fontWeight = if (row.isMe) FontWeight.Bold else FontWeight.Normal,
                     color = ink,
                     textAlign = TextAlign.End,
                     modifier = Modifier.widthIn56(),
@@ -1084,13 +1085,13 @@ private fun ProtocolLine(
         modifier = Modifier
             .fillMaxWidth()
             .height(36.dp)
-            .padding(start = 16.dp, end = 32.dp)
+            .padding(start = KitSpace.l, end = KitSpace.xxl)
             .clearAndSetSemantics {
                 contentDescription = spoken
                 heading()
             },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         Canvas(modifier = Modifier.weight(1f).height(2.dp)) {
             drawLine(
@@ -1128,13 +1129,13 @@ private fun ProtocolFooter(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(KitSpace.l),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         when (footer) {
             ProtocolListFooter.Loading -> CircularProgressIndicator(modifier = Modifier.size(24.dp))
             ProtocolListFooter.Failed -> SectionLoadError(onRetry = onRetry)
-            ProtocolListFooter.None -> Spacer(modifier = Modifier.height(8.dp))
+            ProtocolListFooter.None -> Spacer(modifier = Modifier.height(KitSpace.s))
         }
     }
 }
@@ -1148,12 +1149,12 @@ private fun ProtocolRowPlaceholder() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(ProtocolRowHeight)
-                .padding(start = 16.dp, end = 32.dp),
+                .padding(start = KitSpace.l, end = KitSpace.xxl),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
         ) {
             SkeletonBar(width = 36.dp, height = 14.dp)
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(KitSpace.m))
             SkeletonBar(width = 140.dp, height = 14.dp)
             Spacer(modifier = Modifier.weight(1f))
             SkeletonBar(width = 44.dp, height = 14.dp)
@@ -1167,7 +1168,7 @@ private fun ProtocolCardPlaceholder() {
     SkeletonGroup {
         ProtocolCardBox {
             SkeletonText(sample = "kayak-hollow", style = MaterialTheme.typography.bodyLarge)
-            SkeletonText(sample = "#000", style = HeadingLargeCondensed)
+            SkeletonText(sample = "#000", style = KitType.figure)
             SkeletonText(sample = "00% above the Top 200 line", style = MaterialTheme.typography.bodyMedium)
             SkeletonLine(height = 112.dp, cornerRadius = 8.dp)
             SkeletonText(sample = "00 distinct IP prefixes, 0 shared with other networks.", style = MaterialTheme.typography.bodyMedium)
@@ -1197,9 +1198,9 @@ private fun ProtocolDetailSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(horizontal = KitSpace.l)
+                .padding(bottom = KitSpace.xl),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.l),
         ) {
             val name = protocolRowName(row)
             val subtitle = when (name) {
@@ -1209,7 +1210,7 @@ private fun ProtocolDetailSheet(
             row.fleets.sortedBy { it.uid }.forEach { fleet ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.m),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -1232,7 +1233,7 @@ private fun ProtocolDetailSheet(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp))
+                        .border(1.dp, MainBorderBase, KitShape.group)
                 ) {
                     protocolDetailFacts(row, fleet, text).forEachIndexed { index, fact ->
                         if (0 < index) {
@@ -1241,9 +1242,9 @@ private fun ProtocolDetailSheet(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 14.dp, vertical = 12.dp)
+                                .padding(horizontal = KitSpace.m, vertical = KitSpace.m)
                                 .semantics(mergeDescendants = true) {},
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(KitSpace.m),
                         ) {
                             Text(
                                 fact.label,
@@ -1265,7 +1266,7 @@ private fun ProtocolDetailSheet(
             if (row.fleets.any { it.incentive != null }) {
                 Row(
                     verticalAlignment = Alignment.Top,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                     modifier = Modifier.semantics(mergeDescendants = true) {},
                 ) {
                     Icon(
@@ -1310,10 +1311,10 @@ internal fun ProtocolSelectedChip(
         modifier = Modifier
             .background(
                 if (selected) GreenStrong.copy(alpha = 0.16f) else MainBorderBase,
-                RoundedCornerShape(50),
+                KitShape.full,
             )
-            .border(1.dp, if (selected) GreenStrong.copy(alpha = 0.5f) else ControlOutline, RoundedCornerShape(50))
-            .padding(horizontal = 9.dp, vertical = 2.dp)
+            .border(1.dp, if (selected) GreenStrong.copy(alpha = 0.5f) else ControlOutline, KitShape.full)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     ) {
         Text(
             stringResource(

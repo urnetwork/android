@@ -31,6 +31,7 @@ import androidx.glance.text.Text
 import androidx.glance.unit.ColorProvider
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.widgets.render.GlobeBitmapRenderer
 import com.bringyour.network.widgets.render.WidgetColors
 import kotlin.math.roundToInt
@@ -198,7 +199,7 @@ private fun CountBadge(context: Context, count: Int) {
         modifier = GlanceModifier
             .cornerRadius(10.dp)
             .background(WidgetTheme.card)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs),
     ) {
         Text(
             if (count == 0) context.getString(R.string.widget_no_providers)
@@ -221,7 +222,7 @@ private fun ProviderList(entry: WidgetEntry, providers: List<WidgetProviderSnaps
                 Text(providers.size.toString(), style = WidgetTheme.label)
             }
         }
-        Spacer(GlanceModifier.height(4.dp))
+        Spacer(GlanceModifier.height(KitSpace.xs))
         if (providers.isEmpty()) {
             Text(
                 context.getString(
@@ -252,15 +253,15 @@ private fun ProviderList(entry: WidgetEntry, providers: List<WidgetProviderSnaps
 @Composable
 private fun ProviderRow(provider: WidgetProviderSnapshot, nowMillis: Long) {
     val context = LocalContext.current
-    Row(modifier = GlanceModifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = GlanceModifier.fillMaxWidth().padding(bottom = KitSpace.xs), verticalAlignment = Alignment.CenterVertically) {
         val dot = WidgetColors.parseHex(provider.colorHex, 0xFF0099FF.toInt())
         Box(
             modifier = GlanceModifier.size(8.dp).cornerRadius(4.dp).background(ColorProvider(Color(dot))),
         ) {}
-        Spacer(GlanceModifier.width(8.dp))
+        Spacer(GlanceModifier.width(KitSpace.s))
         // the place takes whatever is left and is the only thing that truncates
         Text(place(context, provider), style = WidgetTheme.body, maxLines = 1, modifier = GlanceModifier.defaultWeight())
-        Spacer(GlanceModifier.width(8.dp))
+        Spacer(GlanceModifier.width(KitSpace.s))
         Text(connectedDuration(context, provider.connectedSinceMillis, nowMillis), style = WidgetTheme.label, maxLines = 1)
     }
 }

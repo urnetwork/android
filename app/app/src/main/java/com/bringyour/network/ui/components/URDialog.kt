@@ -135,12 +135,12 @@ private fun URDialogPreview() {
                             "Connect Bittensor wallet",
                             style = MaterialTheme.typography.bodyLarge
                         )
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Text(
                             "Paste the coldkey that should receive SN25α.",
                             style = MaterialTheme.typography.bodyMedium
                         )
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         URTextInput(
                             value = TextFieldValue(""),
                             onValueChange = {},

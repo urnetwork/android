@@ -9,7 +9,6 @@ import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,6 +25,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
@@ -90,7 +90,7 @@ fun URSwitch(
     Box(
         modifier = Modifier
             .minimumInteractiveComponentSize()
-            .focusRing(shape = RoundedCornerShape(50), outset = FocusRingOutset)
+            .focusRing(shape = KitShape.full, outset = FocusRingOutset)
             .size(width = width, height = height)
             .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             .toggleable(

@@ -15,10 +15,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 
 /**
@@ -62,14 +62,14 @@ fun PaymentPastDueNotice(
     // no payment: what the person has can be taken out whatever becomes of the plan
     val takeOut = LocalTakeout.current
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             stringResource(id = SubscriptionStateText.paymentFailedMessage(current.messageKey)),
             style = MaterialTheme.typography.bodyMedium
         )
         if (retry != null || updatePayment != null || crypto != null || takeOut != null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.l)) {
                 if (retry != null) {
                     NoticeAction(labelId = R.string.payment_failed_retry, leads = true, onClick = retry)
                 }
@@ -105,7 +105,7 @@ internal fun NoticeAction(
     URTextButton(
         onClick = onClick,
         enabled = enabled,
-        contentPadding = PaddingValues(0.dp)
+        contentPadding = PaddingValues(KitSpace.none)
     ) {
         Text(
             stringResource(id = labelId),

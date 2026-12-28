@@ -51,6 +51,8 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.keyboardScrollFor
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
@@ -176,7 +178,7 @@ internal fun RankedListPositionIndicator(
                 // arrows and page keys move the thumb and its label, Home and
                 // End go to the ends, and letting go of the key seeks, as
                 // letting go of the thumb does
-                .focusRing(shape = RoundedCornerShape(12.dp))
+                .focusRing(shape = KitShape.group)
                 .focusTarget()
                 .onKeyEvent { event ->
                     val scroll = keyboardScrollFor(event.key, event.isShiftPressed) ?: return@onKeyEvent false
@@ -272,8 +274,8 @@ internal fun RankedListPositionIndicator(
         ) {
             Column(
                 modifier = Modifier
-                    .background(MainTintedBackgroundBase, RoundedCornerShape(8.dp))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .background(MainTintedBackgroundBase, KitShape.small)
+                    .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
                 horizontalAlignment = Alignment.End,
             ) {
                 Text(

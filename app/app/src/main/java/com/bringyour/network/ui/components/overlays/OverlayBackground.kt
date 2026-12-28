@@ -42,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_OVERLAY_CLOSE_TAG
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.OnAccent
 import com.bringyour.network.utils.isTv
@@ -103,7 +104,7 @@ fun OverlayBackground(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(KitSpace.l),
                 horizontalArrangement = Arrangement.End
             ) {
                 IconButton(
@@ -125,7 +126,7 @@ fun OverlayBackground(
                     .fillMaxSize()
                     // below the close button, so a tall card in a short
                     // window scrolls under it rather than covering it
-                    .padding(start = 16.dp, top = OverlayCloseRowHeight, end = 16.dp, bottom = 16.dp),
+                    .padding(start = KitSpace.l, top = OverlayCloseRowHeight, end = KitSpace.l, bottom = KitSpace.l),
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 content()

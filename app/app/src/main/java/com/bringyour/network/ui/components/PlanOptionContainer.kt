@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +19,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.TextMuted
@@ -39,7 +40,7 @@ fun PlanOptionContainer(
     glow: Boolean = false,
     enabled: Boolean = true,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = KitShape.group
     val accent = if (glow) ProGold else Pink
     val dress = if (glow) rememberGoldDress() else null
 
@@ -69,7 +70,7 @@ fun PlanOptionContainer(
                     select()
                 }
                 // taller than wide: the plan lines get room to breathe
-                .padding(horizontal = 24.dp, vertical = 36.dp),
+                .padding(horizontal = KitSpace.xl, vertical = KitSpace.xxl),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
@@ -78,10 +79,10 @@ fun PlanOptionContainer(
                     .size(12.dp)
                     .clip(CircleShape)
                     .background(if (isSelected) accent else Color.Transparent)
-                    .border(width = 2.dp, color = if (isSelected) accent else TextMuted, shape = RoundedCornerShape(12.dp))
+                    .border(width = 2.dp, color = if (isSelected) accent else TextMuted, shape = KitShape.group)
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             content()
         }

@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -71,6 +70,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_OVERLAY_CLOSE_TAG
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.ReferralGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
 import com.bringyour.network.ui.theme.ReferralGoldPale
@@ -217,7 +218,7 @@ fun ReferralGoldCodePill(
         modifier = modifier
             .background(
                 CodePillBackground,
-                shape = RoundedCornerShape(100)
+                shape = KitShape.full
             )
             .drawBehind {
                 drawRoundRect(
@@ -234,7 +235,7 @@ fun ReferralGoldCodePill(
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 copied = true
             }
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -247,7 +248,7 @@ fun ReferralGoldCodePill(
             color = ReferralGoldText,
             modifier = Modifier
                 .weight(1f, fill = false)
-                .padding(end = 12.dp)
+                .padding(end = KitSpace.m)
         )
 
         if (copied) {
@@ -284,12 +285,12 @@ fun GoldShareButton(
                 Brush.verticalGradient(
                     colors = listOf(ReferralGoldPale, ReferralGold)
                 ),
-                shape = RoundedCornerShape(100)
+                shape = KitShape.full
             )
             .clickable {
                 shareText(context, shareMessage)
             }
-            .padding(horizontal = 30.dp, vertical = 13.dp),
+            .padding(horizontal = KitSpace.xxl, vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
@@ -298,7 +299,7 @@ fun GoldShareButton(
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
             color = ReferralGoldInk
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Icon(
             painter = painterResource(id = R.drawable.icon_share),
             contentDescription = null,
@@ -339,7 +340,7 @@ fun RoyalWelcomeContent(
                 ReferralFrog(size = 108.dp)
             }
 
-            Spacer(modifier = Modifier.padding(top = 8.dp))
+            Spacer(modifier = Modifier.padding(top = KitSpace.s))
 
             Text(
                 stringResource(id = R.string.referral_royal_welcome),
@@ -348,7 +349,7 @@ fun RoyalWelcomeContent(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.padding(top = 8.dp))
+            Spacer(modifier = Modifier.padding(top = KitSpace.s))
 
             Text(
                 // you get the referred bonus, your friend the bonus per referral
@@ -392,7 +393,7 @@ fun ReferralAppliedChip(
         modifier = modifier
             .background(
                 ReferralGold.copy(alpha = 0.12f),
-                shape = RoundedCornerShape(100)
+                shape = KitShape.full
             )
             .drawBehind {
                 drawRoundRect(
@@ -401,12 +402,12 @@ fun ReferralAppliedChip(
                     cornerRadius = CornerRadius(size.height / 2f)
                 )
             }
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ReferralFrog(size = 24.dp, bob = false)
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Text(
             stringResource(id = R.string.referral_bonus_applied),
@@ -459,7 +460,7 @@ fun GoldOverlayScaffold(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(KitSpace.l),
                 horizontalArrangement = Arrangement.End
             ) {
                 IconButton(

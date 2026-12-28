@@ -18,11 +18,11 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.UpgradeScreenHeader
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
@@ -63,9 +63,9 @@ fun UpgradeScreen(
                 .tabletReadableColumn()
                 .verticalScroll(rememberScrollState())
         ) {
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Column(modifier = Modifier.padding(horizontal = KitSpace.l)) {
                 UpgradeScreenHeader()
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
                 // a coin's invoice opens above this screen (CryptoInvoiceHost), and
                 // the screen stays under it until the invoice is paid or closed
                 SubscriptionOptions(
@@ -74,7 +74,7 @@ fun UpgradeScreen(
                     surface = Sdk.OfferSurfaceAccount,
                     onStripePaymentSuccess = onStripePaymentSuccess,
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
         }
     }

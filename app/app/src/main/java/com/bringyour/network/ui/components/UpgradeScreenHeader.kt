@@ -15,10 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.connect.outOfBalanceKind
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.widgets.WidgetSnapshotStore
 
@@ -60,7 +60,7 @@ fun proBenefits(): String {
 fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
     Column {
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
         val waitForRefresh = LocalUpgradeWaitForRefresh.current
 
@@ -80,7 +80,7 @@ fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
         // way back, when the free data refreshes, with an offer to wait for it.
         if (waitForRefresh == null && showsBenefits) {
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 proBenefits(),
@@ -91,14 +91,14 @@ fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
 
         if (waitForRefresh != null) {
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.out_of_data_free_body),
                 style = MaterialTheme.typography.bodyLarge,
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.insufficient_balance_refreshes_in, rememberFreeRefreshCountdown()),
@@ -116,7 +116,7 @@ fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
             )
             if (kindText != null) {
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 Text(
                     kindText,
@@ -125,7 +125,7 @@ fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URButton(
                 onClick = waitForRefresh,

@@ -26,11 +26,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.ui.components.UpgradeScreenHeader
 import com.bringyour.network.ui.components.redeemTransferBalanceCode.RedeemTransferBalanceCodeSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
@@ -88,12 +88,12 @@ fun UpgradeScreen(
             // no trial. This screen used to render its own monthly-only price
             // row with a "Start free trial" button, so Get Pro offered a
             // different (and wrong) deal than onboarding.
-            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Column(modifier = Modifier.padding(horizontal = KitSpace.l)) {
                 // what Pro adds only where Play sells it; the notice in place
                 // of the plans is as built (owner 2026-12-21)
                 UpgradeScreenHeader(showsBenefits = storePaywall == Sdk.StorePaywallSell)
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 if (storePaywall == Sdk.StorePaywallSell) {
                     SubscriptionOptions(
@@ -108,7 +108,7 @@ fun UpgradeScreen(
                         onRedeemGiftCode = { isPresentingRedeemSheet = true },
                     )
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
         }
 
@@ -132,9 +132,9 @@ fun UpgradeScreen(
 private fun UpgradeScreenContentPreview() {
 
     URNetworkTheme {
-        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        Column(modifier = Modifier.padding(horizontal = KitSpace.l)) {
             UpgradeScreenHeader()
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
             SubscriptionOptions(presentation = PlanPresentations.fallback())
         }
     }

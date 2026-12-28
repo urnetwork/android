@@ -16,6 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.labelOnButtonBlue
 
 @Composable
@@ -40,7 +41,7 @@ fun ShareButton(
                 stringResource(id = R.string.share),
                 style = textStyle
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Icon(
                 painter = painterResource(id = R.drawable.icon_share),
                 contentDescription = null,

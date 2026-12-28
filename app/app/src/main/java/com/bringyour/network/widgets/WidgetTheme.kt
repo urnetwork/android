@@ -2,12 +2,12 @@ package com.bringyour.network.widgets
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.unit.sp
 import androidx.glance.color.ColorProvider
 import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.ComputeStorageLeft
 
@@ -55,16 +55,16 @@ object WidgetTheme {
     val sendStackArgb: Int = palette.green.toArgb()
     val receiveStackArgb: Int = palette.pink.toArgb()
 
-    val title = TextStyle(color = text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-    val body = TextStyle(color = text, fontSize = 13.sp)
-    val caption = TextStyle(color = textMuted, fontSize = 11.sp)
-    val label = TextStyle(color = textMuted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-    val faint = TextStyle(color = textFaint, fontSize = 11.sp)
-    val mono = TextStyle(color = text, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+    val title = KitType.detail.copy(color = text)
+    val body = KitType.caption.copy(color = text)
+    val caption = KitType.caption.copy(color = textMuted)
+    val label = KitType.caption.copy(color = textMuted)
+    val faint = KitType.caption.copy(color = textFaint)
+    val mono = KitType.caption.copy(color = text, fontFamily = KitType.code.fontFamily)
 
     /** The overview's tiles: the card, a touch see-through over the globe, and each tile's figure. */
     val tile: ColorProvider = ColorProvider(palette.tintedBackground.copy(alpha = 0.92f))
-    val figure = TextStyle(color = text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+    val figure = KitType.body.copy(color = text)
 
     fun withAlpha(color: Color, alpha: Float): ColorProvider = ColorProvider(color.copy(alpha = alpha))
 }

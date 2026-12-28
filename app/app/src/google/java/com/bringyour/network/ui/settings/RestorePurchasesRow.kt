@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.PurchaseReportPolicy.RestoreOutcome
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.theme.TextMuted
 import kotlinx.coroutines.launch
@@ -59,7 +60,7 @@ fun RestorePurchasesRow(
                     }
                 }
             }
-            .padding(vertical = 6.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -39,6 +39,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextMuted
@@ -110,8 +111,8 @@ fun ChangeToYearlyScreen(
                 .padding(padding)
                 .tabletReadableColumn()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(KitSpace.l),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.m),
         ) {
             ChangeToYearlyContent(
                 state = state,
@@ -142,7 +143,7 @@ internal fun ChangeToYearlyContent(state: PlanChangeSnapshot, open: () -> Unit, 
     }
 
     if (state.phase == Sdk.PlanChangePhaseLoading || state.phase == Sdk.PlanChangePhaseNone) {
-        Box(modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.fillMaxWidth().padding(vertical = KitSpace.xl), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(
                 modifier = Modifier.size(24.dp),
                 color = TextMuted,
@@ -160,7 +161,7 @@ internal fun ChangeToYearlyContent(state: PlanChangeSnapshot, open: () -> Unit, 
         )
     }
 
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     val payText = PlanChangeText.pay(state, locale)
     if (payText != null) {
         URButton(

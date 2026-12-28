@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,6 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.MediumOverlay
 
@@ -36,12 +37,12 @@ fun CopyReferralCode(
             .fillMaxWidth()
             .background(
                 MediumOverlay,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
             .clickable {
                 clipboardManager.setText(AnnotatedString(bonusReferralCode))
             }
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.m),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
 

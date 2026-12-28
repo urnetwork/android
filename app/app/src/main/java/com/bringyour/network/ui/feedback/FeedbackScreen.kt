@@ -73,6 +73,7 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.overlays.OverlayMode
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.managers.rememberReviewManager
 import com.bringyour.network.ui.shared.models.BundleStore
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
@@ -182,16 +183,16 @@ fun FeedbackScreen(
                     .background(PageBackground)
                     .imePadding()
                     .tabletReadableColumn()
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
 
                 if (sendStatus == FeedbackSendStatus.Failed) {
                     URInlineErrorText(stringResource(id = R.string.feedback_send_failed))
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                 }
                 if (sendStatus == FeedbackSendStatus.Unconfirmed) {
                     URInlineErrorText(stringResource(id = R.string.feedback_send_outcome_unknown))
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                 }
 
                 URButton(
@@ -208,7 +209,7 @@ fun FeedbackScreen(
                             style = buttonTextStyle
                         )
                         if (!isSending) {
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Spacer(modifier = Modifier.width(KitSpace.xs))
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
@@ -232,7 +233,7 @@ fun FeedbackScreen(
                 .padding(innerPadding)
                 .tabletReadableColumn()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(KitSpace.l)
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = {
                         keyboardController?.hide()
@@ -330,7 +331,7 @@ private fun FeedbackForm(
             onTextLayout = { layoutResult = it }
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
         URTextInput(
             value = feedbackMsg,
@@ -352,7 +353,7 @@ private fun FeedbackForm(
         )
 
         // the switch's 48 dp touch target fills the rest
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
 
         Row(
             modifier = Modifier
@@ -378,18 +379,18 @@ private fun FeedbackForm(
             ExportLogButton(logDir = Sdk.getLogDir())
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         URTextInputLabel(stringResource(id = R.string.how_are_we_doing))
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
             for (index in 1..5) {
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
 
                 val starIcon: Painter = if (index <= starCount) {
                     rememberVectorPainter(image = Icons.Filled.Star)
@@ -411,7 +412,7 @@ private fun FeedbackForm(
                         }
                         .semantics { if (index <= starCount) selected = true }
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
             }
         }
 
