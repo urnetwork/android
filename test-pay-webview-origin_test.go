@@ -25,12 +25,16 @@ import (
 //     link off the pay pages goes to the system browser only when the sdk
 //     takes it as a web or mail link;
 //   - no app source adds a bridge into the app (a JavaScript interface or a
-//     web message listener) that a frame or a page could speak through.
+//     web message listener) that a frame or a page could speak through, but
+//     for the hidden web view that runs a person's Go apps (GoAppWebView.kt),
+//     which loads the sdk's one page, in a process of its own, and nothing
+//     else: it has one listener, held to that here.
 // Run: GOWORK=off go test -count=1 test-pay-webview-origin_test.go
 
 const (
 	payWebViewOriginView = "app/app/src/webPay/java/com/bringyour/network/ui/upgrade/PayPageWebView.kt"
 	payWebViewOriginSrc  = "app/app/src"
+	payWebViewOriginGo   = "main/java/com/bringyour/network/goapp/GoAppWebView.kt"
 )
 
 func payWebViewOriginRoot(t *testing.T) string {
@@ -132,6 +136,61 @@ func TestPayPageWebViewHandsBackOnlyFromThePayPagesDocument(t *testing.T) {
 	}
 }
 
+// The web view of the Go apps speaks by messages (sidecar DESIGN-COMPUTE.md
+// section 58, CO-194). Its one listener takes any origin, as the page's is
+// opaque, so what keeps others from it is that no other page and no frame
+// loads there, and that its process has nothing of the app to give.
+func TestTheGoAppsWebViewHearsOnlyItsOwnPage(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join(payWebViewOriginRoot(t), payWebViewOriginSrc, payWebViewOriginGo))
+	if err != nil {
+		t.Fatal(err)
+	}
+	code := payWebViewOriginKotlin(string(data))
+	// a frame in the page is not heard
+	payWebViewOriginInOrder(t, "the Go apps' listener", code,
+		`WebViewCompat.addWebMessageListener(webView, "urEngine", setOf("*")) { _, message, _, isMainFrame, replyProxy ->`,
+		"if (isMainFrame && !gone) { reply = replyProxy receive(bytesOf(message)) } }",
+		"webView.loadUrl(PAGE_URL)")
+	// one page loads, given by the app, with no origin; every other address is refused, and none is followed
+	payWebViewOriginInOrder(t, "the Go apps' web view client", code,
+		"private inner class PageClient : WebViewClient() {",
+		`val isPage = request.isForMainFrame && request.method == "GET" && request.url.toString() == PAGE_URL`,
+		`return if (isPage) response(200, "OK", page) else response(403, "Forbidden", ByteArray(0))`,
+		"override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true")
+	for want, count := range map[string]int{
+		"addWebMessageListener(":                               1,
+		".loadUrl(":                                            1,
+		"WebView(context)":                                     1,
+		".webViewClient = ":                                    1,
+		"webView.webViewClient = PageClient()":                 1,
+		"settings.blockNetworkLoads = true":                    1,
+		"settings.allowFileAccess = false":                     1,
+		"settings.allowContentAccess = false":                  1,
+		"settings.setSupportMultipleWindows(false)":            1,
+		`"Content-Security-Policy" to "sandbox allow-scripts"`: 1,
+		".loadData":          0,
+		"evaluateJavascript": 0,
+		"allow-same-origin":  0,
+		"MainApplication":    0,
+		"com.bringyour.sdk":  0,
+	} {
+		if n := strings.Count(code, want); n != count {
+			t.Errorf("%s has %q %d times, want %d", payWebViewOriginGo, want, n, count)
+		}
+	}
+
+	manifest, err := os.ReadFile(filepath.Join(payWebViewOriginRoot(t), payWebViewOriginSrc, "main/AndroidManifest.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	service := regexp.MustCompile(`<service\s[^>]*"\.goapp\.GoAppEngineService"[^>]*>`).FindString(string(manifest))
+	for _, want := range []string{`android:exported="false"`, `android:process=":goapp"`} {
+		if !strings.Contains(service, want) {
+			t.Errorf("the Go apps' service lacks %s: %q", want, service)
+		}
+	}
+}
+
 func TestNoWebViewHasABridgeIntoTheApp(t *testing.T) {
 	bridge := regexp.MustCompile(`\b(addJavascriptInterface|addWebMessageListener|@JavascriptInterface|createWebMessageChannel|postWebMessage)\b`)
 	root := filepath.Join(payWebViewOriginRoot(t), payWebViewOriginSrc)
@@ -139,6 +198,12 @@ func TestNoWebViewHasABridgeIntoTheApp(t *testing.T) {
 	err := filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
+		}
+		relative, _ := filepath.Rel(root, path)
+		set, _, _ := strings.Cut(filepath.ToSlash(relative), "/")
+		if entry.IsDir() && (strings.HasPrefix(set, "test") || strings.HasPrefix(set, "androidTest")) {
+			// the tests name what the app must not have, and are not shipped
+			return filepath.SkipDir
 		}
 		if entry.IsDir() || !(strings.HasSuffix(path, ".kt") || strings.HasSuffix(path, ".java")) {
 			return nil
@@ -148,8 +213,11 @@ func TestNoWebViewHasABridgeIntoTheApp(t *testing.T) {
 		if err != nil {
 			return err
 		}
-		if match := bridge.FindString(payWebViewOriginKotlin(string(data))); match != "" {
-			relative, _ := filepath.Rel(root, path)
+		for _, match := range bridge.FindAllString(payWebViewOriginKotlin(string(data)), -1) {
+			if filepath.ToSlash(relative) == payWebViewOriginGo && match == "addWebMessageListener" {
+				// its one listener is held by TestTheGoAppsWebViewHearsOnlyItsOwnPage
+				continue
+			}
 			t.Errorf("%s: %s gives a page a way into the app", relative, match)
 		}
 		return nil
