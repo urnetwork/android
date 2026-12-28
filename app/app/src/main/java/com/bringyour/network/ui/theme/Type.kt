@@ -77,19 +77,3 @@ val TopBarTitleTextStyle: TextStyle
         color = TextPrimary,
         textAlign = TextAlign.Center,
     )
-
-val NeueBitLargeTextStyle: TextStyle
-    get() = TextStyle(
-        fontSize = 28.sp,
-//        lineHeight = 24.sp,
-        fontFamily = ppNeueBitBold,
-        fontWeight = FontWeight(700),
-        color = TextPrimary,
-        textAlign = TextAlign.Center,
-    )
-
-val HeadingLargeCondensed = TextStyle(
-    fontSize = 40.sp,
-    fontFamily = gravityCondensedFamily,
-    fontWeight = FontWeight(900),
-)

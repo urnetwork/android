@@ -388,6 +388,21 @@ class KitStyleTest {
     ).map { it.toRegex() }
 
     private val olderNamed: Map<String, List<Pair<String, String>>> = mapOf(
+        "ui/account/ExtenderShareQr.kt" to listOf("Color.BLACK" to "a QR code is black on white in both themes"),
+        "ui/account/PostQuantumIdentityPanel.kt" to listOf(
+            "RoundedCornerShape(panelIdenticonSize / 6)" to "the drawn picture's own corner, by its size",
+            "RoundedCornerShape(deckIdenticonSize / 6)" to "the drawn picture's own corner, by its size",
+        ),
+        "ui/account/ProviderIdentitiesScreen.kt" to listOf(
+            "RoundedCornerShape(PostQuantumIdentityViewModel.ROW_IDENTICON_SIZE.dp / 6)" to "the drawn picture's own corner, by its size",
+        ),
+        "ui/login/SsoSignInButton.kt" to listOf(
+            "labelMinFontSize = 16.sp" to "the sign-in providers' own button rules",
+            "RoundedCornerShape(SsoButtonMetrics.cornerRadius" to "the sign-in providers' own button rules",
+            "Button(" to "the sign-in providers' own button rules",
+            "stepSize = 1.sp" to "the step in which a long label shrinks to fit",
+        ),
+        "ui/wallet/Top200Tile.kt" to listOf("letterSpacing = 1.5.sp" to "the tier's name, spaced as on its badge"),
         "ui/components/Identicon.kt" to listOf("RoundedCornerShape(size / 6)" to "the drawn picture's own corner, by its size"),
         "ui/components/Skeleton.kt" to listOf("RoundedCornerShape(cornerRadius)" to "half the bar's height, or its caller's shape"),
         "ui/components/UsageBar.kt" to listOf("RoundedCornerShape(" to "a bar's parts: only its two ends are round"),
