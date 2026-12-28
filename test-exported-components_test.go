@@ -329,6 +329,21 @@ var exportedAllowed = map[string]exportedAllowance{
 		permission: "android.permission.BIND_QUICK_SETTINGS_TILE",
 		reason:     "only the system binds the tile",
 	},
+	".sidecar.SidecarConnectRedirectActivity": {
+		actions: []string{"android.intent.action.VIEW"},
+		reason: "the browser hands back the link that ends a sign-in to another service by the app's own scheme (RFC 8252 section 7.1), so it must be exported; " +
+			"it only answers the page that waits for that very address, whose state the sidecar compares, and any other link opens the app as the launcher does",
+	},
+	".autofill.BurnerAutofillService": {
+		actions:    []string{"android.service.autofill.AutofillService"},
+		permission: "android.permission.BIND_AUTOFILL_SERVICE",
+		reason:     "only the system binds the autofill service, and only one that the person chose in its settings",
+	},
+	".credential.BurnerCredentialService": {
+		actions:    []string{"android.service.credentials.CredentialProviderService"},
+		permission: "android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE",
+		reason:     "only the system binds the credential provider, and only one that the person chose in its settings",
+	},
 	".StartReceiver": {
 		actions: []string{
 			"android.intent.action.LOCKED_BOOT_COMPLETED",
@@ -369,10 +384,110 @@ func TestOnlyTheAllowedComponentsAreExported(t *testing.T) {
 			}
 		}
 	}
-	for _, name := range []string{".LoginActivity", ".HotspotProxyLinkActivity", ".MainService", ".QuickConnectTileService"} {
+	for _, name := range []string{
+		".LoginActivity", ".HotspotProxyLinkActivity", ".MainService", ".QuickConnectTileService",
+		".sidecar.SidecarConnectRedirectActivity", ".autofill.BurnerAutofillService", ".credential.BurnerCredentialService",
+	} {
 		if !seen[name] {
 			t.Errorf("%s is not exported: the system or other apps can no longer reach it", name)
 		}
+	}
+}
+
+// The link that ends a sign-in to another service comes back by the app's own
+// scheme, or by the one ChatGPT's return has in every app, and by no other: a
+// web address or "ur:" would hand it links that are not a sign-in's.
+func TestTheConnectRedirectTakesOnlyTheAppsOwnSchemes(t *testing.T) {
+	redirect := exportedDeclared(t, ".sidecar.SidecarConnectRedirectActivity")
+	if redirect == nil {
+		t.Fatal("the manifest declares no SidecarConnectRedirectActivity: a sign-in to another service cannot end")
+	}
+	filters := redirect.all("intent-filter")
+	if len(filters) != 1 {
+		t.Fatalf("SidecarConnectRedirectActivity has %d intent filters, want 1", len(filters))
+	}
+	schemes := []string{}
+	for _, data := range filters[0].all("data") {
+		if len(data.attrs) != 1 {
+			t.Errorf("SidecarConnectRedirectActivity's data is %v, want a scheme alone", data.attrs)
+		}
+		schemes = append(schemes, data.android("scheme"))
+	}
+	if len(schemes) != 2 || schemes[0] != "${applicationId}" || schemes[1] != "network.ur" {
+		t.Errorf("SidecarConnectRedirectActivity takes the schemes %q, want the app's own and network.ur only", schemes)
+	}
+	if page := exportedDeclared(t, ".sidecar.SidecarConnectActivity"); page == nil || page.android("exported") != "false" {
+		t.Error("SidecarConnectActivity, which opens the sign-in's page, is not kept to the app")
+	}
+}
+
+// What another app sends to the redirect answers a sign-in only while one
+// waits for that very address, and does nothing else but open the app: no
+// extra or action is read, and the VPN is not reached.
+func TestTheConnectRedirectOnlyAnswersTheSignInThatWaits(t *testing.T) {
+	code := exportedKotlin(t, "sidecar/SidecarConnectPages.kt")
+	entry := strings.Join(strings.Fields(exportedBlock(t, code, "class SidecarConnectRedirectActivity : Activity()")), " ")
+	const want = "{ override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState) " +
+		"if (intent?.data?.let { SidecarConnectPages.cameBack(this, it) } != true) { " +
+		"packageManager.getLaunchIntentForPackage(packageName)?.let(::startActivity) } finish() } }"
+	if entry != want {
+		t.Errorf("SidecarConnectRedirectActivity does more than hand its link on or open the app:\n%s", entry)
+	}
+	cameBack := strings.Join(strings.Fields(exportedBlock(t, code,
+		"fun cameBack(context: Context, link: Uri, takeCloudLink: (String) -> Boolean = { cloudLinkOf(context, it) }): Boolean")), " ")
+	last := 0
+	for _, step := range []string{
+		"val page = waiting?.takeIf { isRedirect(link, it.redirect) }",
+		"if (page == null) {",
+		"return taken }",
+		"page.answer.complete(link.toString())",
+	} {
+		at := strings.Index(cameBack[last:], step)
+		if at < 0 {
+			t.Fatalf("cameBack lacks %q in its order: a link that no sign-in waits for could answer one", step)
+		}
+		last += at + len(step)
+	}
+	if !strings.Contains(strings.Join(strings.Fields(code), " "),
+		"internal fun isRedirect(link: Uri, redirect: Uri): Boolean = link.scheme == redirect.scheme && link.authority == redirect.authority && link.path == redirect.path") {
+		t.Error("isRedirect does not compare the link's scheme, authority and path with the sign-in's own")
+	}
+	for _, forbidden := range []string{
+		"QuickConnect", "connectEnabled", "setConnectLocation", "getStringExtra(", "getBooleanExtra(", "getExtras(", ".extras",
+	} {
+		if strings.Contains(code, forbidden) {
+			t.Errorf("SidecarConnectPages has %q: the exported entry must only end a sign-in", forbidden)
+		}
+	}
+}
+
+// Burner's two services are the system's to bind, and there only while the
+// sidecar is open for the account: the manifest has them off, and the one
+// switch follows the gate.
+func TestBurnersSystemServicesAreOffUntilTheGateOpens(t *testing.T) {
+	for _, name := range []string{".autofill.BurnerAutofillService", ".credential.BurnerCredentialService"} {
+		service := exportedDeclared(t, name)
+		if service == nil {
+			t.Errorf("the manifest declares no %s", name)
+			continue
+		}
+		if enabled := service.android("enabled"); enabled != "false" {
+			t.Errorf("%s is enabled=%q in the manifest: a build whose gate stays closed offers it", name, enabled)
+		}
+	}
+	code := strings.Join(strings.Fields(exportedKotlin(t, "autofill/AutofillServiceSwitch.kt")), " ")
+	for _, step := range []string{
+		"scope.launch { gate.open.collect { open -> setEnabled(open) } }",
+		"setComponent(ComponentName(context, BurnerAutofillService::class.java), enabled)",
+		"setComponent(ComponentName(context, BurnerCredentialService::class.java), enabled)",
+		"val state = if (enabled) { PackageManager.COMPONENT_ENABLED_STATE_ENABLED } else { PackageManager.COMPONENT_ENABLED_STATE_DEFAULT }",
+	} {
+		if !strings.Contains(code, step) {
+			t.Errorf("AutofillServiceSwitch lacks %q", step)
+		}
+	}
+	if calls := strings.Count(code, "setEnabled("); calls != 2 {
+		t.Errorf("AutofillServiceSwitch sets the services in %d places, not only as the gate changes", calls-1)
 	}
 }
 
