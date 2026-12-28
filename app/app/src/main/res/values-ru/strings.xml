@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Также открывается по адресу</string>
     <string name="approval_field_query">Добавлено к адресу</string>
     <string name="approval_field_raised">Запрошено</string>
+    <string name="approval_field_rating">Оценка (1–5)</string>
     <string name="approval_field_reaches">Получает доступ к</string>
     <string name="approval_field_read_by">Кто читает</string>
     <string name="approval_field_read_only">Только чтение</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Сервис</string>
     <string name="approval_field_session">Сеанс</string>
     <string name="approval_field_setting">Настройка</string>
+    <string name="approval_field_setup_minutes">Лимит времени установки в минутах</string>
     <string name="approval_field_setup_sites">Сайты, нужные для настройки</string>
     <string name="approval_field_severity">Насколько серьёзно</string>
     <string name="approval_field_shares">Чем вы делитесь</string>
     <string name="approval_field_size">Размер машины</string>
     <string name="approval_field_socket_name">Отвечает под именем</string>
+    <string name="approval_field_spend_limit">Лимит расходов</string>
     <string name="approval_field_strangers">Доступно посторонним</string>
     <string name="approval_field_support_item">Продолжает</string>
     <string name="approval_field_support_kind">Тема</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Если сеанс занят</string>
     <string name="approval_field_why">Почему нужен ответ</string>
     <string name="approval_field_widens">Новое в этом одобрении</string>
+    <string name="approval_field_worked">Исправление работает</string>
     <string name="approval_file_again">Открыть снова</string>
     <string name="approval_file_failed">Этот файл нельзя показать, поэтому одобрить сообщение здесь нельзя.</string>
     <string name="approval_file_open">Открыть</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">Машина уничтожается со всем содержимым, а её настройки стираются.</string>
     <string name="approval_note_does_delete_record">Удаляет все записи с этим именем и типом.</string>
     <string name="approval_note_does_delete_ref">Этот push удаляет ветку или тег на сервере Git.</string>
+    <string name="approval_note_does_expose">Устройства, которым это разрешает политика вашей сети, получат доступ к тому, что указано здесь, через указанное здесь устройство.</string>
+    <string name="approval_note_does_expose_internet">Устройства, которым это разрешает политика вашей сети, получат доступ в интернет через указанное здесь устройство.</string>
+    <string name="approval_note_does_expose_unnamed">В запросе не сказано, на каком компьютере этот порт. Это может быть любой компьютер, к которому подключается указанное здесь устройство.</string>
     <string name="approval_note_does_finish_work">После одобрения эта работа будет объединена и отправлена, как указано в плане здесь.</string>
     <string name="approval_note_does_git_cloud">С этого момента агенты на ваших облачных компьютерах могут читать этот репозиторий. Прочитанное там может попасть в интернет.</string>
     <string name="approval_note_does_git_list">С этого момента ваши агенты могут читать этот репозиторий, пока вы не уберёте его из списка. О каждом push вас по-прежнему спросят.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Этому устройству не удалось прочитать всё, о чём этот запрос.</string>
     <string name="approval_note_runs_unwatched">За этими запусками никто не следит. Действуют условия вашего тарифа, и соблюдать их нужно вам.</string>
     <string name="approval_note_support_files">Файлы из этого сообщения нельзя показать здесь.</string>
+    <string name="approval_note_support_image">Изображение в этом сообщении может содержать больше, чем видно, например комментарий. Это тоже отправляется и здесь не показано.</string>
     <string name="approval_note_support_readers">Это сообщение прочитают поддержка URnetwork и компании, названные в её уведомлении.</string>
     <string name="approval_note_support_readers_own">Это сообщение прочитают человек из команды поддержки URnetwork и ИИ-агент на наших собственных машинах.</string>
     <string name="approval_note_support_readers_person">Это сообщение прочитает человек из команды поддержки URnetwork.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Каждый день</string>
     <string name="approval_word_everyone">Общий доступ</string>
     <string name="approval_word_feature">Идея</string>
+    <string name="approval_word_fix_check">Проверка исправления</string>
     <string name="approval_word_friday">Пятница</string>
     <string name="approval_word_from_container">Приходит из контейнера в анклаве</string>
     <string name="approval_word_from_enclave">Приходит из анклава</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Серьёзная проблема</string>
     <string name="approval_word_may_answer">Принимать подключения к этому имени</string>
     <string name="approval_word_may_connect">Подключаться к нему</string>
+    <string name="approval_word_may_prompt_agent">Давать сеансу задачи и останавливать их</string>
     <string name="approval_word_may_publish">Публиковать по этому адресу</string>
     <string name="approval_word_may_route">Передавать трафик на эти адреса</string>
     <string name="approval_word_may_run_agents">Запускать там агентов и отвечать им</string>
+    <string name="approval_word_may_see_agent">Видеть, работает сеанс или ждёт</string>
     <string name="approval_word_merge_push">Объединить и отправить</string>
     <string name="approval_word_monday">Понедельник</string>
     <string name="approval_word_network_members">Участники вашей сети</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Перейдёт на другой коммит</string>
     <string name="approval_word_ref_new">Там появится</string>
     <string name="approval_word_ref_replaces">Коммиты там будут заменены</string>
+    <string name="approval_word_review">Отзыв</string>
     <string name="approval_word_runs_agents">Запуск агентов</string>
     <string name="approval_word_runs_search">Поиск по данным вашей сети, копию которых он хранит</string>
     <string name="approval_word_same_family">То же семейство, что у рабочей модели. Другие здесь не разрешены.</string>
@@ -6342,6 +6354,7 @@
     <string name="team_ask_other_team">Это приглашение в другую команду.</string>
     <string name="team_ask_part">У этого приглашения нет конца. Вставьте ссылку целиком.</string>
     <string name="team_ask_waits">Ждём, пока кто-нибудь впустит это устройство</string>
+    <string name="team_audit_access_suspended">Доступ приостановлен</string>
     <string name="team_audit_api_key_created">API-ключ создан</string>
     <string name="team_audit_api_key_deleted">API-ключ удалён</string>
     <string name="team_audit_app_disconnected">Приложение одного человека отключено</string>
@@ -6355,6 +6368,7 @@
     <string name="team_audit_change_signed">Изменение подписано</string>
     <string name="team_audit_charges_off">Оплата данных на других сайтах отключена</string>
     <string name="team_audit_charges_on">Оплата данных на других сайтах включена</string>
+    <string name="team_audit_checkout_opened">Открыта страница оплаты тарифа</string>
     <string name="team_audit_device_access_ended">Доступ устройства прекращён</string>
     <string name="team_audit_device_owner_changed">Владелец устройства изменён</string>
     <string name="team_audit_device_refused">Ожидающему устройству отказано</string>
@@ -6364,6 +6378,7 @@
     <string name="team_audit_domain_verified">Домен подтверждён</string>
     <string name="team_audit_event">Событие</string>
     <string name="team_audit_group_changed">Группа каталога изменена</string>
+    <string name="team_audit_indexer_restarted">Индексатор перезапущен</string>
     <string name="team_audit_invite_revoked">Приглашение отозвано</string>
     <string name="team_audit_log">Логи аудита</string>
     <string name="team_audit_mail_off">Почта для сети выключена</string>
@@ -6372,6 +6387,12 @@
     <string name="team_audit_mail_records_changed">Почтовые записи изменены</string>
     <string name="team_audit_mail_records_fault">Почтовые записи нужно исправить</string>
     <string name="team_audit_mail_records_fixed">Почтовые записи исправлены</string>
+    <string name="team_audit_name_case_answered">Дан ответ в деле об имени</string>
+    <string name="team_audit_name_case_appealed">Подана апелляция на решение об имени</string>
+    <string name="team_audit_name_claim_objected">Подано возражение против заявки на имя сети</string>
+    <string name="team_audit_name_claim_withdrawn">Заявка на имя отозвана</string>
+    <string name="team_audit_name_claimed">Подана заявка на имя сети</string>
+    <string name="team_audit_name_moved">Имя сети изменено по заявке или решению</string>
     <string name="team_audit_network_alias_changed">Псевдоним сети изменён</string>
     <string name="team_audit_network_name_returned">Имя сети возвращено</string>
     <string name="team_audit_network_renamed">Сеть переименована</string>
@@ -6381,6 +6402,7 @@
     <string name="team_audit_person_added">Добавлен участник</string>
     <string name="team_audit_person_approved">Участник одобрен</string>
     <string name="team_audit_person_asked">Запрошено добавление участника</string>
+    <string name="team_audit_person_deadline_cleared">Срок входа для участника снят</string>
     <string name="team_audit_person_invited">Приглашён участник</string>
     <string name="team_audit_person_left">Участник ушёл</string>
     <string name="team_audit_person_let_back_in">Участника впустили обратно</string>
@@ -6389,6 +6411,7 @@
     <string name="team_audit_person_suspended">Доступ участника приостановлен</string>
     <string name="team_audit_person_withdrawn">Запрос на участника отозван</string>
     <string name="team_audit_preapproval_added">Добавлено предварительное одобрение</string>
+    <string name="team_audit_preapproval_removed">Предварительное одобрение удалено</string>
     <string name="team_audit_project_not_restored">Проект не восстановлен</string>
     <string name="team_audit_project_partly_restored">Проект восстановлен частично</string>
     <string name="team_audit_provider_added">Добавлен поставщик удостоверений</string>
@@ -6403,6 +6426,8 @@
     <string name="team_audit_restriction_lifted">Ограничение снято</string>
     <string name="team_audit_result">Результат</string>
     <string name="team_audit_roles_changed">Роли изменены</string>
+    <string name="team_audit_seats_added">Места добавлены</string>
+    <string name="team_audit_seats_removed">Места убраны</string>
     <string name="team_audit_sign_in_not_required">Другие способы входа разрешены</string>
     <string name="team_audit_sign_in_repaired">Владелец открыл восстановление входа</string>
     <string name="team_audit_sign_in_required">Вход через поставщика стал обязательным</string>

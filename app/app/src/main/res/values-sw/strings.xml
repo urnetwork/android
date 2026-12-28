@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Pia hufunguka kwenye</string>
     <string name="approval_field_query">Imeongezwa kwenye anwani</string>
     <string name="approval_field_raised">Iliombwa</string>
+    <string name="approval_field_rating">Ukadiriaji (1–5)</string>
     <string name="approval_field_reaches">Inaweza kufikia</string>
     <string name="approval_field_read_by">Husomwa na</string>
     <string name="approval_field_read_only">Kusoma tu</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Huduma</string>
     <string name="approval_field_session">Kipindi</string>
     <string name="approval_field_setting">Mpangilio</string>
+    <string name="approval_field_setup_minutes">Kikomo cha muda wa usanidi kwa dakika</string>
     <string name="approval_field_setup_sites">Tovuti zinazohitajika kwa usanidi</string>
     <string name="approval_field_severity">Uzito wake</string>
     <string name="approval_field_shares">Kinachoshirikiwa</string>
     <string name="approval_field_size">Ukubwa wa mashine</string>
     <string name="approval_field_socket_name">Hujibu kwa jina</string>
+    <string name="approval_field_spend_limit">Kikomo cha matumizi</string>
     <string name="approval_field_strangers">Watu wasiojulikana wanaweza kuifikia</string>
     <string name="approval_field_support_item">Huendeleza</string>
     <string name="approval_field_support_kind">Mada</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Kipindi kikiwa na shughuli</string>
     <string name="approval_field_why">Kwa nini linauliza</string>
     <string name="approval_field_widens">Mapya katika idhini hii</string>
+    <string name="approval_field_worked">Marekebisho yanafanya kazi</string>
     <string name="approval_file_again">Fungua tena</string>
     <string name="approval_file_failed">Faili hii haiwezi kuonyeshwa, kwa hivyo huwezi kuidhinisha ujumbe hapa.</string>
     <string name="approval_file_open">Fungua</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">Mashine inaharibiwa pamoja na vyote vilivyomo, na mipangilio yake inafutwa.</string>
     <string name="approval_note_does_delete_record">Hii inafuta rekodi zote zenye jina na aina hii.</string>
     <string name="approval_note_does_delete_ref">Push hii inafuta tawi au lebo kwenye seva ya Git.</string>
+    <string name="approval_note_does_expose">Vifaa vinavyoruhusiwa na sera ya mtandao wako vinaweza kufikia kilichotajwa hapa, kupitia kifaa kilichotajwa hapa.</string>
+    <string name="approval_note_does_expose_internet">Vifaa vinavyoruhusiwa na sera ya mtandao wako vinaweza kufikia intaneti kupitia kifaa kilichotajwa hapa.</string>
+    <string name="approval_note_does_expose_unnamed">Ombi halisemi mlango huu uko kwenye mashine gani. Inaweza kuwa mashine yoyote ambayo kifaa kilichotajwa hapa kinaifikia.</string>
     <string name="approval_note_does_finish_work">Ukiidhinisha, kazi hii inaunganishwa na kutumwa kama mpango hapa unavyosema.</string>
     <string name="approval_note_does_git_cloud">Kuanzia sasa mawakala kwenye kompyuta zako za wingu wanaweza kusoma hazina hii. Wanachosoma huko kinaweza kufika kwenye intaneti.</string>
     <string name="approval_note_does_git_list">Kuanzia sasa mawakala wako wanaweza kusoma hazina hii, hadi uiondoe kwenye orodha yako. Bado utaulizwa kwa kila push.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Kifaa hiki hakikuweza kusoma yote yanayohusu ombi hili.</string>
     <string name="approval_note_runs_unwatched">Hakuna anayesimamia uendeshaji huu. Masharti ya mpango wako yanatumika, na kuyafuata ni jukumu lako.</string>
     <string name="approval_note_support_files">Faili zilizo katika ujumbe huu haziwezi kuonyeshwa hapa.</string>
+    <string name="approval_note_support_image">Picha katika ujumbe huu inaweza kuwa na zaidi ya kinachoonekana, kama vile maoni. Hayo pia hutumwa, na hayaonyeshwi hapa.</string>
     <string name="approval_note_support_readers">Usaidizi wa URnetwork, na kampuni zilizotajwa katika taarifa yake, watasoma ujumbe huu.</string>
     <string name="approval_note_support_readers_own">Mtu mmoja wa timu ya usaidizi ya URnetwork na wakala wa AI kwenye mashine zetu wenyewe watasoma ujumbe huu.</string>
     <string name="approval_note_support_readers_person">Mtu mmoja wa timu ya usaidizi ya URnetwork atasoma ujumbe huu.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Kila siku</string>
     <string name="approval_word_everyone">Hadharani</string>
     <string name="approval_word_feature">Wazo</string>
+    <string name="approval_word_fix_check">Ukaguzi wa marekebisho</string>
     <string name="approval_word_friday">Ijumaa</string>
     <string name="approval_word_from_container">Linatoka kwenye kontena ndani ya enclave</string>
     <string name="approval_word_from_enclave">Linatoka kwenye enclave</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Tatizo kubwa</string>
     <string name="approval_word_may_answer">Kujibu miunganisho ya jina hili</string>
     <string name="approval_word_may_connect">Kuunganisha nayo</string>
+    <string name="approval_word_may_prompt_agent">Kukipa kipindi kazi na kuzisimamisha</string>
     <string name="approval_word_may_publish">Kuchapisha kwenye anwani hii</string>
     <string name="approval_word_may_route">Kupitisha data kwenda anwani hizi</string>
     <string name="approval_word_may_run_agents">Kuanzisha mawakala huko na kuwajibu</string>
+    <string name="approval_word_may_see_agent">Kuona kama kipindi kinafanya kazi au kinasubiri</string>
     <string name="approval_word_merge_push">Unganisha na utume</string>
     <string name="approval_word_monday">Jumatatu</string>
     <string name="approval_word_network_members">Wanachama wa mtandao wako</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Inahamishiwa commit nyingine</string>
     <string name="approval_word_ref_new">Mpya huko</string>
     <string name="approval_word_ref_replaces">Commit za huko zinabadilishwa</string>
+    <string name="approval_word_review">Tathmini</string>
     <string name="approval_word_runs_agents">Kuendesha mawakala</string>
     <string name="approval_word_runs_search">Kutafuta katika data ya mtandao wako, ambayo inahifadhi nakala yake</string>
     <string name="approval_word_same_family">Familia sawa na modeli inayofanya kazi. Hakuna familia nyingine inayoruhusiwa hapa.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Mwaliko huu ni wa timu nyingine.</string>
     <string name="team_ask_part">Mwisho wa mwaliko huu haupo. Bandika kiungo kizima.</string>
     <string name="team_ask_waits">Inasubiri mtu aruhusu kifaa hiki kuingia</string>
+    <string name="team_audit_access_suspended">Ufikiaji umesimamishwa</string>
     <string name="team_audit_api_key_created">Ufunguo wa API umeundwa</string>
     <string name="team_audit_api_key_deleted">Ufunguo wa API umefutwa</string>
     <string name="team_audit_app_disconnected">Programu ya mtu mmoja imetenganishwa</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Badiliko limetiwa saini</string>
     <string name="team_audit_charges_off">Kulipia data kwenye tovuti zingine kumezimwa</string>
     <string name="team_audit_charges_on">Kulipia data kwenye tovuti zingine kumewashwa</string>
+    <string name="team_audit_checkout_opened">Ukurasa wa malipo ya mpango umefunguliwa</string>
     <string name="team_audit_device_access_ended">Ufikiaji wa kifaa umeisha</string>
     <string name="team_audit_device_owner_changed">Mmiliki wa kifaa amebadilishwa</string>
     <string name="team_audit_device_refused">Kifaa kilichokuwa kikisubiri kimekataliwa</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Kikoa kimethibitishwa</string>
     <string name="team_audit_event">Tukio</string>
     <string name="team_audit_group_changed">Kikundi cha saraka kimebadilishwa</string>
+    <string name="team_audit_indexer_restarted">Kiindeksi kimeanzishwa upya</string>
     <string name="team_audit_invite_revoked">Mwaliko umeondolewa</string>
     <string name="team_audit_log">Kumbukumbu ya ukaguzi</string>
     <string name="team_audit_mail_off">Barua pepe ya mtandao imezimwa</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">Rekodi za barua zimebadilishwa</string>
     <string name="team_audit_mail_records_fault">Rekodi za barua zinahitaji kurekebishwa</string>
     <string name="team_audit_mail_records_fixed">Rekodi za barua zimerekebishwa</string>
+    <string name="team_audit_name_case_answered">Jibu limetumwa katika kesi kuhusu jina</string>
+    <string name="team_audit_name_case_appealed">Rufaa imekatwa dhidi ya uamuzi kuhusu jina</string>
+    <string name="team_audit_name_claim_objected">Pingamizi limewekwa dhidi ya dai la jina la mtandao</string>
+    <string name="team_audit_name_claim_withdrawn">Dai la jina limeondolewa</string>
+    <string name="team_audit_name_claimed">Jina la mtandao limedaiwa</string>
+    <string name="team_audit_name_moved">Jina la mtandao limebadilishwa kwa dai au uamuzi</string>
     <string name="team_audit_network_alias_changed">Jina mbadala la mtandao limebadilishwa</string>
     <string name="team_audit_network_name_returned">Jina la mtandao limerejeshwa</string>
     <string name="team_audit_network_renamed">Mtandao umebadilishwa jina</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Mtu ameongezwa</string>
     <string name="team_audit_person_approved">Mtu ameidhinishwa</string>
     <string name="team_audit_person_asked">Mtu ameombwa</string>
+    <string name="team_audit_person_deadline_cleared">Muda wa mwisho wa mtu kuingia umeondolewa</string>
     <string name="team_audit_person_invited">Mtu amealikwa</string>
     <string name="team_audit_person_left">Mtu ameondoka</string>
     <string name="team_audit_person_let_back_in">Mtu ameruhusiwa kurudi</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Ufikiaji wa mtu umesimamishwa</string>
     <string name="team_audit_person_withdrawn">Ombi la mtu limeondolewa</string>
     <string name="team_audit_preapproval_added">Idhini ya mapema imeongezwa</string>
+    <string name="team_audit_preapproval_removed">Idhini ya mapema imeondolewa</string>
     <string name="team_audit_project_not_restored">Mradi haukurejeshwa</string>
     <string name="team_audit_project_partly_restored">Mradi umerejeshwa kwa sehemu</string>
     <string name="team_audit_provider_added">Mtoa huduma wa utambulisho ameongezwa</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Kizuizi kimeondolewa</string>
     <string name="team_audit_result">Matokeo</string>
     <string name="team_audit_roles_changed">Majukumu yamebadilishwa</string>
+    <string name="team_audit_seats_added">Nafasi zimeongezwa</string>
+    <string name="team_audit_seats_removed">Nafasi zimeondolewa</string>
     <string name="team_audit_sign_in_not_required">Njia nyingine za kuingia zimeruhusiwa</string>
     <string name="team_audit_sign_in_repaired">Mmiliki amefungua urekebishaji wa kuingia</string>
     <string name="team_audit_sign_in_required">Kuingia kupitia mtoa huduma kumefanywa lazima</string>

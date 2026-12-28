@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">يُفتح أيضًا على</string>
     <string name="approval_field_query">يُضاف إلى العنوان</string>
     <string name="approval_field_raised">وقت الطلب</string>
+    <string name="approval_field_rating">التقييم (1–5)</string>
     <string name="approval_field_reaches">يمكنه الوصول إلى</string>
     <string name="approval_field_read_by">يقرؤها</string>
     <string name="approval_field_read_only">قراءة فقط</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">الخدمة</string>
     <string name="approval_field_session">جلسة</string>
     <string name="approval_field_setting">الإعداد</string>
+    <string name="approval_field_setup_minutes">الحد الأقصى لمدة الإعداد بالدقائق</string>
     <string name="approval_field_setup_sites">المواقع اللازمة للإعداد</string>
     <string name="approval_field_severity">مدى الخطورة</string>
     <string name="approval_field_shares">ما يُشارَك</string>
     <string name="approval_field_size">حجم الجهاز</string>
     <string name="approval_field_socket_name">يستجيب باسم</string>
+    <string name="approval_field_spend_limit">حد الإنفاق</string>
     <string name="approval_field_strangers">يمكن للغرباء الوصول إليه</string>
     <string name="approval_field_support_item">متابعة لـ</string>
     <string name="approval_field_support_kind">الموضوع</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">إذا كانت الجلسة مشغولة</string>
     <string name="approval_field_why">سبب الطلب</string>
     <string name="approval_field_widens">الجديد في هذه الموافقة</string>
+    <string name="approval_field_worked">هل نجح الإصلاح؟</string>
     <string name="approval_file_again">فتح مرة أخرى</string>
     <string name="approval_file_failed">لا يمكن عرض هذا الملف، لذا لا يمكنك الموافقة على الرسالة هنا.</string>
     <string name="approval_file_open">فتح</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">يُتلف الجهاز مع كل ما عليه، وتُمحى إعداداته.</string>
     <string name="approval_note_does_delete_record">يحذف هذا كل سجل له هذا الاسم والنوع.</string>
     <string name="approval_note_does_delete_ref">يحذف هذا الدفع فرعًا أو وسمًا على خادم Git.</string>
+    <string name="approval_note_does_expose">يمكن للأجهزة التي تسمح لها سياسة شبكتك الوصول إلى ما هو مذكور هنا، عبر الجهاز المذكور هنا.</string>
+    <string name="approval_note_does_expose_internet">يمكن للأجهزة التي تسمح لها سياسة شبكتك الوصول إلى الإنترنت عبر الجهاز المذكور هنا.</string>
+    <string name="approval_note_does_expose_unnamed">لا يذكر الطلب على أي جهاز يوجد هذا المنفذ. قد يكون أي جهاز يصل إليه الجهاز المذكور هنا.</string>
     <string name="approval_note_does_finish_work">الموافقة تدمج هذا العمل وترسله كما تقول الخطة هنا.</string>
     <string name="approval_note_does_git_cloud">يمكن للوكلاء على حواسيبك السحابية من الآن قراءة هذا المستودع. وقد يصل ما يقرؤونه هناك إلى الإنترنت.</string>
     <string name="approval_note_does_git_list">يمكن لوكلائك من الآن قراءة هذا المستودع إلى أن تزيله من قائمتك. وسيُطلب منك الإذن عند كل دفع.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">تعذّر على هذا الجهاز قراءة كل ما يتعلق به هذا الطلب.</string>
     <string name="approval_note_runs_unwatched">لا أحد يراقب عمليات التشغيل هذه. تنطبق شروط خطتك، والالتزام بها مسؤوليتك.</string>
     <string name="approval_note_support_files">لا يمكن عرض ملفات هذه الرسالة هنا.</string>
+    <string name="approval_note_support_image">قد تحمل صورة في هذه الرسالة أكثر مما يظهر فيها، مثل تعليق. يُرسل ذلك أيضًا ولا يُعرض هنا.</string>
     <string name="approval_note_support_readers">سيقرأ هذه الرسالة دعم URnetwork والشركات المذكورة في إفصاحه.</string>
     <string name="approval_note_support_readers_own">سيقرأ هذه الرسالة شخص من فريق دعم URnetwork ووكيل ذكاء اصطناعي على أجهزتنا الخاصة.</string>
     <string name="approval_note_support_readers_person">سيقرأ هذه الرسالة شخص من فريق دعم URnetwork.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">كل يوم</string>
     <string name="approval_word_everyone">عام</string>
     <string name="approval_word_feature">فكرة</string>
+    <string name="approval_word_fix_check">التحقق من الإصلاح</string>
     <string name="approval_word_friday">الجمعة</string>
     <string name="approval_word_from_container">مصدره حاوية داخل بيئة معزولة</string>
     <string name="approval_word_from_enclave">مصدره بيئة معزولة</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">مشكلة كبيرة</string>
     <string name="approval_word_may_answer">الرد على الاتصالات بهذا الاسم</string>
     <string name="approval_word_may_connect">الاتصال به</string>
+    <string name="approval_word_may_prompt_agent">إعطاء الجلسة مهام وإيقافها</string>
     <string name="approval_word_may_publish">النشر على هذا العنوان</string>
     <string name="approval_word_may_route">نقل البيانات إلى هذه العناوين</string>
     <string name="approval_word_may_run_agents">بدء الوكلاء هناك والرد عليهم</string>
+    <string name="approval_word_may_see_agent">معرفة ما إذا كانت الجلسة تعمل أو تنتظر</string>
     <string name="approval_word_merge_push">دمج ودفع التغييرات</string>
     <string name="approval_word_monday">الاثنين</string>
     <string name="approval_word_network_members">أعضاء شبكتك</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">يُنقل إلى إيداع آخر</string>
     <string name="approval_word_ref_new">جديد هناك</string>
     <string name="approval_word_ref_replaces">تُستبدل الإيداعات الموجودة هناك</string>
+    <string name="approval_word_review">مراجعة</string>
     <string name="approval_word_runs_agents">تشغيل الوكلاء</string>
     <string name="approval_word_runs_search">البحث في بيانات شبكتك، وهو يحتفظ بنسخة منها</string>
     <string name="approval_word_same_family">من عائلة نموذج العامل نفسها. لا يُسمح بعائلة أخرى.</string>
@@ -6342,6 +6354,7 @@
     <string name="team_ask_other_team">هذه الدعوة لفريق آخر.</string>
     <string name="team_ask_part">نهاية هذه الدعوة ناقصة. الصق الرابط كاملًا.</string>
     <string name="team_ask_waits">في انتظار أن يسمح شخص بدخول هذا الجهاز</string>
+    <string name="team_audit_access_suspended">عُلّق الوصول</string>
     <string name="team_audit_api_key_created">أُنشئ مفتاح API</string>
     <string name="team_audit_api_key_deleted">حُذف مفتاح API</string>
     <string name="team_audit_app_disconnected">تم فصل تطبيق أحد الأشخاص</string>
@@ -6355,6 +6368,7 @@
     <string name="team_audit_change_signed">وُقّع التغيير</string>
     <string name="team_audit_charges_off">تم إيقاف الدفع مقابل البيانات على المواقع الأخرى</string>
     <string name="team_audit_charges_on">تم تشغيل الدفع مقابل البيانات على المواقع الأخرى</string>
+    <string name="team_audit_checkout_opened">فُتحت صفحة الدفع للخطة</string>
     <string name="team_audit_device_access_ended">انتهى وصول جهاز</string>
     <string name="team_audit_device_owner_changed">تغيّر مالك الجهاز</string>
     <string name="team_audit_device_refused">رُفض جهاز منتظِر</string>
@@ -6364,6 +6378,7 @@
     <string name="team_audit_domain_verified">تم التحقق من النطاق</string>
     <string name="team_audit_event">الحدث</string>
     <string name="team_audit_group_changed">تغيّرت مجموعة في الدليل</string>
+    <string name="team_audit_indexer_restarted">أُعيد تشغيل المُفهرِس</string>
     <string name="team_audit_invite_revoked">سُحبت دعوة</string>
     <string name="team_audit_log">سجل التدقيق</string>
     <string name="team_audit_mail_off">تم إيقاف البريد للشبكة</string>
@@ -6372,6 +6387,12 @@
     <string name="team_audit_mail_records_changed">تغيّرت سجلات البريد</string>
     <string name="team_audit_mail_records_fault">سجلات البريد تحتاج إلى إصلاح</string>
     <string name="team_audit_mail_records_fixed">أُصلحت سجلات البريد</string>
+    <string name="team_audit_name_case_answered">أُرسل رد في قضية بشأن اسم</string>
+    <string name="team_audit_name_case_appealed">استؤنف قرار بشأن اسم</string>
+    <string name="team_audit_name_claim_objected">اعتُرض على مطالبة باسم الشبكة</string>
+    <string name="team_audit_name_claim_withdrawn">سُحبت مطالبة باسم</string>
+    <string name="team_audit_name_claimed">قُدّمت مطالبة باسم شبكة</string>
+    <string name="team_audit_name_moved">تغيّر اسم الشبكة بمطالبة أو قرار</string>
     <string name="team_audit_network_alias_changed">تغيّر الاسم البديل للشبكة</string>
     <string name="team_audit_network_name_returned">استُعيد اسم الشبكة</string>
     <string name="team_audit_network_renamed">أُعيدت تسمية الشبكة</string>
@@ -6381,6 +6402,7 @@
     <string name="team_audit_person_added">أُضيف شخص</string>
     <string name="team_audit_person_approved">تمت الموافقة على شخص</string>
     <string name="team_audit_person_asked">طُلبت إضافة شخص</string>
+    <string name="team_audit_person_deadline_cleared">أُلغي موعد تسجيل الدخول المحدد لشخص</string>
     <string name="team_audit_person_invited">دُعي شخص</string>
     <string name="team_audit_person_left">غادر شخص</string>
     <string name="team_audit_person_let_back_in">أُعيد السماح لشخص بالدخول</string>
@@ -6389,6 +6411,7 @@
     <string name="team_audit_person_suspended">عُلّق وصول شخص</string>
     <string name="team_audit_person_withdrawn">سُحب طلب إضافة شخص</string>
     <string name="team_audit_preapproval_added">أُضيفت موافقة مسبقة</string>
+    <string name="team_audit_preapproval_removed">أُزيلت موافقة مسبقة</string>
     <string name="team_audit_project_not_restored">لم يُستعد المشروع</string>
     <string name="team_audit_project_partly_restored">استُعيد جزء من المشروع</string>
     <string name="team_audit_provider_added">أُضيف موفّر هوية</string>
@@ -6403,6 +6426,8 @@
     <string name="team_audit_restriction_lifted">رُفع القيد</string>
     <string name="team_audit_result">النتيجة</string>
     <string name="team_audit_roles_changed">تغيّرت الأدوار</string>
+    <string name="team_audit_seats_added">أُضيفت مقاعد</string>
+    <string name="team_audit_seats_removed">أُزيلت مقاعد</string>
     <string name="team_audit_sign_in_not_required">سُمح بطرق أخرى لتسجيل الدخول</string>
     <string name="team_audit_sign_in_repaired">فتح المالك إصلاح تسجيل الدخول</string>
     <string name="team_audit_sign_in_required">أصبح تسجيل الدخول عبر الموفّر مطلوبًا</string>

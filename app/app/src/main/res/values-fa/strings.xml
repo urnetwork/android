@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">در این نشانی هم باز می‌شود</string>
     <string name="approval_field_query">افزوده به نشانی</string>
     <string name="approval_field_raised">زمان درخواست</string>
+    <string name="approval_field_rating">امتیاز (۱ تا ۵)</string>
     <string name="approval_field_reaches">دسترسی به</string>
     <string name="approval_field_read_by">خواننده</string>
     <string name="approval_field_read_only">فقط خواندن</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">سرویس</string>
     <string name="approval_field_session">نشست</string>
     <string name="approval_field_setting">تنظیم</string>
+    <string name="approval_field_setup_minutes">حداکثر زمان نصب به دقیقه</string>
     <string name="approval_field_setup_sites">سایت‌های لازم برای راه‌اندازی</string>
     <string name="approval_field_severity">شدت مشکل</string>
     <string name="approval_field_shares">چه چیزی به اشتراک گذاشته می‌شود</string>
     <string name="approval_field_size">اندازهٔ ماشین</string>
     <string name="approval_field_socket_name">پاسخ‌گو با نام</string>
+    <string name="approval_field_spend_limit">سقف هزینه</string>
     <string name="approval_field_strangers">غریبه‌ها هم می‌توانند به آن برسند</string>
     <string name="approval_field_support_item">ادامهٔ</string>
     <string name="approval_field_support_kind">موضوع</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">اگر نشست مشغول باشد</string>
     <string name="approval_field_why">دلیل پرسش</string>
     <string name="approval_field_widens">موارد تازه در این تأیید</string>
+    <string name="approval_field_worked">اصلاح کار می‌کند</string>
     <string name="approval_file_again">باز کردن دوباره</string>
     <string name="approval_file_failed">این فایل قابل نمایش نیست، پس نمی‌توانید پیام را اینجا تأیید کنید.</string>
     <string name="approval_file_open">باز کردن</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">ماشین با هر چه در آن است نابود و تنظیماتش پاک می‌شود.</string>
     <string name="approval_note_does_delete_record">همهٔ رکوردهایی را که این نام و نوع را دارند حذف می‌کند.</string>
     <string name="approval_note_does_delete_ref">این push یک شاخه یا برچسب را روی سرور Git حذف می‌کند.</string>
+    <string name="approval_note_does_expose">دستگاه‌هایی که سیاست شبکهٔ شما اجازه می‌دهد، از طریق دستگاهی که اینجا نام برده شده به آنچه اینجا نام برده شده دسترسی دارند.</string>
+    <string name="approval_note_does_expose_internet">دستگاه‌هایی که سیاست شبکهٔ شما اجازه می‌دهد، از طریق دستگاهی که اینجا نام برده شده به اینترنت دسترسی دارند.</string>
+    <string name="approval_note_does_expose_unnamed">درخواست نمی‌گوید این درگاه روی کدام رایانه است. می‌تواند هر رایانه‌ای باشد که دستگاه نام‌برده در اینجا به آن دسترسی دارد.</string>
     <string name="approval_note_does_finish_work">با تأیید، این کار طبق برنامهٔ اینجا ادغام و فرستاده می‌شود.</string>
     <string name="approval_note_does_git_cloud">از این پس عامل‌های روی رایانه‌های ابری شما می‌توانند این مخزن را بخوانند. آنچه آنجا می‌خوانند ممکن است به اینترنت برسد.</string>
     <string name="approval_note_does_git_list">از این پس عامل‌های شما می‌توانند این مخزن را بخوانند، تا وقتی آن را از فهرستتان بردارید. برای هر push همچنان از شما پرسیده می‌شود.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">این دستگاه نتوانست همهٔ آنچه را این درخواست دربارهٔ آن است بخواند.</string>
     <string name="approval_note_runs_unwatched">هیچ‌کس این اجراها را زیر نظر ندارد. شرایط طرح شما اعمال می‌شود و رعایت آن‌ها با شماست.</string>
     <string name="approval_note_support_files">فایل‌های این پیام را نمی‌توان اینجا نشان داد.</string>
+    <string name="approval_note_support_image">تصویری در این پیام ممکن است بیش از آنچه دیده می‌شود در خود داشته باشد، مثل یک توضیح. آن هم فرستاده می‌شود و اینجا نشان داده نمی‌شود.</string>
     <string name="approval_note_support_readers">پشتیبانی URnetwork و شرکت‌هایی که در اطلاعیهٔ آن نام برده شده‌اند این پیام را می‌خوانند.</string>
     <string name="approval_note_support_readers_own">یک نفر از تیم پشتیبانی URnetwork و یک عامل هوش مصنوعی روی دستگاه‌های خود ما این پیام را می‌خوانند.</string>
     <string name="approval_note_support_readers_person">یک نفر از تیم پشتیبانی URnetwork این پیام را می‌خواند.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">هر روز</string>
     <string name="approval_word_everyone">عمومی</string>
     <string name="approval_word_feature">ایده</string>
+    <string name="approval_word_fix_check">بررسی اصلاح</string>
     <string name="approval_word_friday">جمعه</string>
     <string name="approval_word_from_container">از کانتینری در یک محفظه امن می‌آید</string>
     <string name="approval_word_from_enclave">از یک محفظه امن می‌آید</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">مشکل جدی</string>
     <string name="approval_word_may_answer">پاسخ به اتصال‌های این نام</string>
     <string name="approval_word_may_connect">اتصال به آن</string>
+    <string name="approval_word_may_prompt_agent">دادن کار به نشست و متوقف کردن آن‌ها</string>
     <string name="approval_word_may_publish">انتشار در این نشانی</string>
     <string name="approval_word_may_route">رساندن ترافیک به این نشانی‌ها</string>
     <string name="approval_word_may_run_agents">شروع عامل‌ها در آنجا و پاسخ به آن‌ها</string>
+    <string name="approval_word_may_see_agent">دیدن اینکه نشست کار می‌کند یا منتظر است</string>
     <string name="approval_word_merge_push">ادغام و ارسال</string>
     <string name="approval_word_monday">دوشنبه</string>
     <string name="approval_word_network_members">اعضای شبکهٔ شما</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">به کامیت دیگری می‌رود</string>
     <string name="approval_word_ref_new">آنجا تازه است</string>
     <string name="approval_word_ref_replaces">کامیت‌های آنجا جایگزین می‌شوند</string>
+    <string name="approval_word_review">نظر</string>
     <string name="approval_word_runs_agents">اجرای عامل‌ها</string>
     <string name="approval_word_runs_search">جستجو در داده‌های شبکهٔ شما، که رونوشتی از آن را نگه می‌دارد</string>
     <string name="approval_word_same_family">هم‌خانواده با مدل مجری. خانوادهٔ دیگری مجاز نیست.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">این دعوت‌نامه برای تیم دیگری است.</string>
     <string name="team_ask_part">پایان این دعوت‌نامه جا افتاده است. کل پیوند را بچسبانید.</string>
     <string name="team_ask_waits">در انتظار این‌که کسی این دستگاه را راه بدهد</string>
+    <string name="team_audit_access_suspended">دسترسی معلق شد</string>
     <string name="team_audit_api_key_created">کلید API ایجاد شد</string>
     <string name="team_audit_api_key_deleted">کلید API حذف شد</string>
     <string name="team_audit_app_disconnected">اتصال برنامهٔ یک نفر قطع شد</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">تغییر امضا شد</string>
     <string name="team_audit_charges_off">پرداخت هزینهٔ داده در سایت‌های دیگر خاموش شد</string>
     <string name="team_audit_charges_on">پرداخت هزینهٔ داده در سایت‌های دیگر روشن شد</string>
+    <string name="team_audit_checkout_opened">صفحهٔ پرداخت طرح باز شد</string>
     <string name="team_audit_device_access_ended">دسترسی دستگاهی پایان یافت</string>
     <string name="team_audit_device_owner_changed">مالک دستگاه تغییر کرد</string>
     <string name="team_audit_device_refused">دستگاه منتظر رد شد</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">دامنه تأیید شد</string>
     <string name="team_audit_event">رویداد</string>
     <string name="team_audit_group_changed">گروه فهرست کاربران تغییر کرد</string>
+    <string name="team_audit_indexer_restarted">نمایه‌ساز دوباره راه‌اندازی شد</string>
     <string name="team_audit_invite_revoked">دعوت پس گرفته شد</string>
     <string name="team_audit_log">گزارش ممیزی</string>
     <string name="team_audit_mail_off">ایمیل برای شبکه خاموش شد</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">رکوردهای ایمیل تغییر کردند</string>
     <string name="team_audit_mail_records_fault">رکوردهای ایمیل باید اصلاح شوند</string>
     <string name="team_audit_mail_records_fixed">رکوردهای ایمیل اصلاح شدند</string>
+    <string name="team_audit_name_case_answered">در پرونده‌ای دربارهٔ یک نام پاسخ داده شد</string>
+    <string name="team_audit_name_case_appealed">برای تصمیمی دربارهٔ یک نام تجدیدنظر خواسته شد</string>
+    <string name="team_audit_name_claim_objected">به ادعایی دربارهٔ نام شبکه اعتراض شد</string>
+    <string name="team_audit_name_claim_withdrawn">ادعای یک نام پس گرفته شد</string>
+    <string name="team_audit_name_claimed">ادعای یک نام شبکه ثبت شد</string>
+    <string name="team_audit_name_moved">نام شبکه با یک ادعا یا تصمیم تغییر کرد</string>
     <string name="team_audit_network_alias_changed">نام مستعار شبکه تغییر کرد</string>
     <string name="team_audit_network_name_returned">نام شبکه بازگردانده شد</string>
     <string name="team_audit_network_renamed">نام شبکه تغییر کرد</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">فردی اضافه شد</string>
     <string name="team_audit_person_approved">فردی تأیید شد</string>
     <string name="team_audit_person_asked">افزودن فردی درخواست شد</string>
+    <string name="team_audit_person_deadline_cleared">مهلت ورود یک شخص برداشته شد</string>
     <string name="team_audit_person_invited">فردی دعوت شد</string>
     <string name="team_audit_person_left">یک نفر رفت</string>
     <string name="team_audit_person_let_back_in">یک نفر دوباره راه داده شد</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">دسترسی یک شخص معلق شد</string>
     <string name="team_audit_person_withdrawn">درخواست افزودن فرد پس گرفته شد</string>
     <string name="team_audit_preapproval_added">پیش‌تأیید اضافه شد</string>
+    <string name="team_audit_preapproval_removed">پیش‌تأیید حذف شد</string>
     <string name="team_audit_project_not_restored">پروژه بازیابی نشد</string>
     <string name="team_audit_project_partly_restored">بخشی از پروژه بازیابی شد</string>
     <string name="team_audit_provider_added">ارائه‌دهندهٔ هویت اضافه شد</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">محدودیت برداشته شد</string>
     <string name="team_audit_result">نتیجه</string>
     <string name="team_audit_roles_changed">نقش‌ها تغییر کردند</string>
+    <string name="team_audit_seats_added">جایگاه اضافه شد</string>
+    <string name="team_audit_seats_removed">جایگاه حذف شد</string>
     <string name="team_audit_sign_in_not_required">راه‌های دیگر ورود مجاز شد</string>
     <string name="team_audit_sign_in_repaired">مالک تعمیر ورود را باز کرد</string>
     <string name="team_audit_sign_in_required">ورود از راه ارائه‌دهنده الزامی شد</string>

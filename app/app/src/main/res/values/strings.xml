@@ -501,6 +501,7 @@
     <string name="approval_field_public_name_also">Also opens at</string>
     <string name="approval_field_query">Added to the address</string>
     <string name="approval_field_raised">Requested</string>
+    <string name="approval_field_rating">Rating (1–5)</string>
     <string name="approval_field_reaches">Can reach</string>
     <string name="approval_field_read_by">Read by</string>
     <string name="approval_field_read_only">Reads only</string>
@@ -532,12 +533,14 @@
     <string name="approval_field_service">Service</string>
     <string name="approval_field_session">Session</string>
     <string name="approval_field_setting">Setting</string>
+    <string name="approval_field_setup_minutes">Setup time limit in minutes</string>
     <string name="approval_field_setup_sites">Sites it needs for setup</string>
     <string name="approval_field_severity">How serious it is</string>
     <string name="approval_field_shares">What is shared</string>
     <string name="approval_field_signs_out">Also signs out</string>
     <string name="approval_field_size">Machine size</string>
     <string name="approval_field_socket_name">Answers as</string>
+    <string name="approval_field_spend_limit">Spending limit</string>
     <string name="approval_field_strangers">Strangers can reach it</string>
     <string name="approval_field_support_item">Continues</string>
     <string name="approval_field_support_kind">About</string>
@@ -572,6 +575,7 @@
     <string name="approval_field_when_busy">If the session is busy</string>
     <string name="approval_field_why">Why it asks</string>
     <string name="approval_field_widens">New in this approval</string>
+    <string name="approval_field_worked">The fix works</string>
     <string name="approval_file_again">Open again</string>
     <string name="approval_file_failed">This file can’t be shown, so you can’t approve the message here.</string>
     <string name="approval_file_open">Open</string>
@@ -665,6 +669,9 @@
     <string name="approval_note_does_delete_enclave">The machine is destroyed with everything on it, and its settings are erased.</string>
     <string name="approval_note_does_delete_record">This deletes every record that has this name and type.</string>
     <string name="approval_note_does_delete_ref">This push deletes a branch or a tag on the git host.</string>
+    <string name="approval_note_does_expose">The devices your network’s policy allows can reach what is named here, through the device named here.</string>
+    <string name="approval_note_does_expose_internet">The devices your network’s policy allows can reach the internet through the device named here.</string>
+    <string name="approval_note_does_expose_unnamed">The request doesn’t say which machine this port is on. It can be any machine that the device named here reaches.</string>
     <string name="approval_note_does_finish_work">Approving merges and pushes this work as the plan here says.</string>
     <string name="approval_note_does_git_away">A cloud computer needs this repository now. Your SSH key stays on your devices, and none of them answered. Keep the app open after you approve.</string>
     <string name="approval_note_does_git_cloud">Agents on your cloud computers can read this repository from now on. What they read there can reach the internet.</string>
@@ -756,6 +763,7 @@
     <string name="approval_note_signs_out_browser">This also signs out %1$s, last used on %2$s.</string>
     <string name="approval_note_signs_out_their_browser">This also signs out their browser %1$s, last used on %2$s.</string>
     <string name="approval_note_support_files">The files in this message can’t be shown here.</string>
+    <string name="approval_note_support_image">An image in this message can hold more than you see, such as a comment. That is sent too, and isn’t shown here.</string>
     <string name="approval_note_support_readers">URnetwork’s support, and the companies its disclosure names, will read this message.</string>
     <string name="approval_note_support_readers_own">A person on URnetwork’s support team and an AI agent on our own machines will read this message.</string>
     <string name="approval_note_support_readers_person">A person on URnetwork’s support team will read this message.</string>
@@ -791,6 +799,7 @@
     <string name="approval_word_every_day">Every day</string>
     <string name="approval_word_everyone">Public</string>
     <string name="approval_word_feature">Idea</string>
+    <string name="approval_word_fix_check">Check of a fix</string>
     <string name="approval_word_friday">Friday</string>
     <string name="approval_word_from_assistant">An assistant outside URnetwork asks</string>
     <string name="approval_word_from_container">It comes from a container in an enclave</string>
@@ -810,9 +819,11 @@
     <string name="approval_word_major">Major issue</string>
     <string name="approval_word_may_answer">Answer connections to this name</string>
     <string name="approval_word_may_connect">Connect to it</string>
+    <string name="approval_word_may_prompt_agent">Give the session tasks and stop them</string>
     <string name="approval_word_may_publish">Publish at this address</string>
     <string name="approval_word_may_route">Carry traffic to these addresses</string>
     <string name="approval_word_may_run_agents">Start and answer agents there</string>
+    <string name="approval_word_may_see_agent">See whether the session works or waits</string>
     <string name="approval_word_merge_push">Merge and push</string>
     <string name="approval_word_monday">Monday</string>
     <string name="approval_word_network_members">Members of your network</string>
@@ -857,6 +868,7 @@
     <string name="approval_word_ref_moves">Moved to another commit</string>
     <string name="approval_word_ref_new">New there</string>
     <string name="approval_word_ref_replaces">Commits there are replaced</string>
+    <string name="approval_word_review">Review</string>
     <string name="approval_word_runs_agents">Running agents</string>
     <string name="approval_word_runs_search">Searching your network’s data, of which it holds a copy</string>
     <string name="approval_word_same_family">Same family as the worker: no other is allowed here</string>
@@ -7585,6 +7597,7 @@
     <string name="team_ask_other_team">This invitation is for another team.</string>
     <string name="team_ask_part">The end of this invitation is missing. Paste the whole link.</string>
     <string name="team_ask_waits">Waiting for somebody to let this device in</string>
+    <string name="team_audit_access_suspended">Access suspended</string>
     <string name="team_audit_api_key_created">API key created</string>
     <string name="team_audit_api_key_deleted">API key deleted</string>
     <string name="team_audit_app_disconnected">A person’s app was disconnected</string>
@@ -7598,6 +7611,7 @@
     <string name="team_audit_change_signed">Change signed</string>
     <string name="team_audit_charges_off">Paying for data on other sites turned off</string>
     <string name="team_audit_charges_on">Paying for data on other sites turned on</string>
+    <string name="team_audit_checkout_opened">Payment page for the plan opened</string>
     <string name="team_audit_device_access_ended">Device’s access ended</string>
     <string name="team_audit_device_owner_changed">Device’s owner changed</string>
     <string name="team_audit_device_refused">Waiting device refused</string>
@@ -7607,6 +7621,7 @@
     <string name="team_audit_domain_verified">Domain verified</string>
     <string name="team_audit_event">Event</string>
     <string name="team_audit_group_changed">Directory group changed</string>
+    <string name="team_audit_indexer_restarted">Indexer restarted</string>
     <string name="team_audit_invite_revoked">Invite taken back</string>
     <string name="team_audit_log">Audit log</string>
     <string name="team_audit_mail_off">Mail turned off for the network</string>
@@ -7615,6 +7630,12 @@
     <string name="team_audit_mail_records_changed">Mail records changed</string>
     <string name="team_audit_mail_records_fault">Mail records need a fix</string>
     <string name="team_audit_mail_records_fixed">Mail records fixed</string>
+    <string name="team_audit_name_case_answered">Replied in a case about a name</string>
+    <string name="team_audit_name_case_appealed">Appealed a decision about a name</string>
+    <string name="team_audit_name_claim_objected">Objected to a claim on the network’s name</string>
+    <string name="team_audit_name_claim_withdrawn">Claim on a name taken back</string>
+    <string name="team_audit_name_claimed">Network name claimed</string>
+    <string name="team_audit_name_moved">Network name changed by a claim or decision</string>
     <string name="team_audit_network_alias_changed">Network alias changed</string>
     <string name="team_audit_network_name_returned">Network name restored</string>
     <string name="team_audit_network_renamed">Network renamed</string>
@@ -7624,6 +7645,7 @@
     <string name="team_audit_person_added">Person added</string>
     <string name="team_audit_person_approved">Person approved</string>
     <string name="team_audit_person_asked">Person requested</string>
+    <string name="team_audit_person_deadline_cleared">Person’s sign-in deadline removed</string>
     <string name="team_audit_person_invited">Person invited</string>
     <string name="team_audit_person_left">Person left</string>
     <string name="team_audit_person_let_back_in">Person let back in</string>
@@ -7632,6 +7654,7 @@
     <string name="team_audit_person_suspended">Person’s access suspended</string>
     <string name="team_audit_person_withdrawn">Person request withdrawn</string>
     <string name="team_audit_preapproval_added">Pre-approval added</string>
+    <string name="team_audit_preapproval_removed">Pre-approval removed</string>
     <string name="team_audit_project_not_restored">Project not restored</string>
     <string name="team_audit_project_partly_restored">Project partly restored</string>
     <string name="team_audit_provider_added">Identity provider added</string>
@@ -7650,6 +7673,8 @@
     <string name="team_audit_role_follow">Changed whether a role follows a group</string>
     <string name="team_audit_role_leave">Took a role from somebody who left its group</string>
     <string name="team_audit_roles_changed">Roles changed</string>
+    <string name="team_audit_seats_added">Seats added</string>
+    <string name="team_audit_seats_removed">Seats removed</string>
     <string name="team_audit_sign_in_not_required">Other ways to sign in allowed</string>
     <string name="team_audit_sign_in_repaired">Owner opened the repair of the sign-in</string>
     <string name="team_audit_sign_in_required">Provider’s sign-in required</string>

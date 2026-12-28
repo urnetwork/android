@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">次のアドレスでも開く</string>
     <string name="approval_field_query">アドレスに追加</string>
     <string name="approval_field_raised">リクエスト日時</string>
+    <string name="approval_field_rating">評価(1～5)</string>
     <string name="approval_field_reaches">到達できる先</string>
     <string name="approval_field_read_by">読む人</string>
     <string name="approval_field_read_only">読み取りのみ</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">サービス</string>
     <string name="approval_field_session">セッション</string>
     <string name="approval_field_setting">設定</string>
+    <string name="approval_field_setup_minutes">セットアップの制限時間(分)</string>
     <string name="approval_field_setup_sites">設定に必要なサイト</string>
     <string name="approval_field_severity">深刻さ</string>
     <string name="approval_field_shares">共有する範囲</string>
     <string name="approval_field_size">マシンのサイズ</string>
     <string name="approval_field_socket_name">応答する名前</string>
+    <string name="approval_field_spend_limit">支出の上限</string>
     <string name="approval_field_strangers">知らない人もアクセスできます</string>
     <string name="approval_field_support_item">続きの番号</string>
     <string name="approval_field_support_kind">内容</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">セッションが作業中の場合</string>
     <string name="approval_field_why">確認する理由</string>
     <string name="approval_field_widens">この承認で新しい点</string>
+    <string name="approval_field_worked">修正が有効</string>
     <string name="approval_file_again">もう一度開く</string>
     <string name="approval_file_failed">このファイルを表示できないため、ここではメッセージを承認できません。</string>
     <string name="approval_file_open">開く</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">マシンは中身ごと破棄され、設定も消去されます。</string>
     <string name="approval_note_does_delete_record">この名前と種類のレコードをすべて削除します。</string>
     <string name="approval_note_does_delete_ref">このプッシュは、Gitサーバーのブランチまたはタグを削除します。</string>
+    <string name="approval_note_does_expose">ネットワークのポリシーで許可されたデバイスは、ここに示すデバイスを経由して、ここに示すものに接続できます。</string>
+    <string name="approval_note_does_expose_internet">ネットワークのポリシーで許可されたデバイスは、ここに示すデバイスを経由してインターネットに接続できます。</string>
+    <string name="approval_note_does_expose_unnamed">このリクエストには、このポートがどのマシンにあるかが示されていません。ここに示すデバイスが接続できるすべてのマシンが該当し得ます。</string>
     <string name="approval_note_does_finish_work">承認すると、ここに示す計画どおりにこの作業が統合され、送信されます。</string>
     <string name="approval_note_does_git_cloud">今後、クラウドコンピューター上のエージェントはこのリポジトリを読めます。そこで読んだ内容はインターネットに届く可能性があります。</string>
     <string name="approval_note_does_git_list">今後、あなたがリストから外すまで、エージェントはこのリポジトリを読めます。プッシュのたびに確認は続きます。</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">このデバイスでは、このリクエストの対象をすべて読み取れませんでした。</string>
     <string name="approval_note_runs_unwatched">これらの実行を見ている人はいません。ご利用プランの規約が適用され、守る責任はあなたにあります。</string>
     <string name="approval_note_support_files">このメッセージのファイルは、ここでは表示できません。</string>
+    <string name="approval_note_support_image">このメッセージの画像には、コメントなど、見えない内容が含まれていることがあります。それも送信されますが、ここには表示されません。</string>
     <string name="approval_note_support_readers">URnetwork のサポートと、その開示事項に記載された会社が、このメッセージを読みます。</string>
     <string name="approval_note_support_readers_own">URnetwork のサポートチームの担当者と、当社のマシン上の AI エージェントが、このメッセージを読みます。</string>
     <string name="approval_note_support_readers_person">URnetwork のサポートチームの担当者がこのメッセージを読みます。</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">毎日</string>
     <string name="approval_word_everyone">公開</string>
     <string name="approval_word_feature">要望</string>
+    <string name="approval_word_fix_check">修正の確認</string>
     <string name="approval_word_friday">金曜日</string>
     <string name="approval_word_from_container">エンクレーブ内のコンテナから届いた</string>
     <string name="approval_word_from_enclave">エンクレーブから届いた</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">重大な問題</string>
     <string name="approval_word_may_answer">この名前への接続に応答する</string>
     <string name="approval_word_may_connect">接続する</string>
+    <string name="approval_word_may_prompt_agent">セッションにタスクを渡す、停止する</string>
     <string name="approval_word_may_publish">このアドレスで公開する</string>
     <string name="approval_word_may_route">これらのアドレスへの通信を中継する</string>
     <string name="approval_word_may_run_agents">そこでエージェントを開始し、応答する</string>
+    <string name="approval_word_may_see_agent">セッションが作業中か待機中かを確認する</string>
     <string name="approval_word_merge_push">マージしてプッシュ</string>
     <string name="approval_word_monday">月曜日</string>
     <string name="approval_word_network_members">あなたのネットワークのメンバー</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">別のコミットに移動</string>
     <string name="approval_word_ref_new">そこに新しく作成</string>
     <string name="approval_word_ref_replaces">そこのコミットを置き換え</string>
+    <string name="approval_word_review">レビュー</string>
     <string name="approval_word_runs_agents">エージェントの実行</string>
     <string name="approval_word_runs_search">ネットワークのデータの検索。データのコピーを保持します</string>
     <string name="approval_word_same_family">実行モデルと同じ系列です。他の系列は許可されていません。</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">これは別のチームへの招待です。</string>
     <string name="team_ask_part">この招待は最後の部分が欠けています。リンク全体を貼り付けてください。</string>
     <string name="team_ask_waits">誰かがこのデバイスを承認するのを待っています</string>
+    <string name="team_audit_access_suspended">アクセスを停止</string>
     <string name="team_audit_api_key_created">APIキーを作成</string>
     <string name="team_audit_api_key_deleted">APIキーを削除</string>
     <string name="team_audit_app_disconnected">ある人のアプリの接続が解除されました</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">変更に署名</string>
     <string name="team_audit_charges_off">他のサイトのデータ料金の支払いがオフになりました</string>
     <string name="team_audit_charges_on">他のサイトのデータ料金の支払いがオンになりました</string>
+    <string name="team_audit_checkout_opened">プランの支払いページを表示</string>
     <string name="team_audit_device_access_ended">デバイスのアクセスが終了</string>
     <string name="team_audit_device_owner_changed">デバイスの所有者を変更</string>
     <string name="team_audit_device_refused">待機中のデバイスを拒否</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">ドメインを確認</string>
     <string name="team_audit_event">イベント</string>
     <string name="team_audit_group_changed">ディレクトリのグループを変更</string>
+    <string name="team_audit_indexer_restarted">インデクサーを再起動</string>
     <string name="team_audit_invite_revoked">招待を取り下げ</string>
     <string name="team_audit_log">監査ログ</string>
     <string name="team_audit_mail_off">ネットワークのメールがオフになりました</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">メールレコードを変更</string>
     <string name="team_audit_mail_records_fault">メールレコードの修正が必要</string>
     <string name="team_audit_mail_records_fixed">メールレコードを修正</string>
+    <string name="team_audit_name_case_answered">名前に関する案件に回答</string>
+    <string name="team_audit_name_case_appealed">名前に関する決定に不服を申し立て</string>
+    <string name="team_audit_name_claim_objected">ネットワーク名への申請に異議を申し立て</string>
+    <string name="team_audit_name_claim_withdrawn">名前の申請を取り下げ</string>
+    <string name="team_audit_name_claimed">ネットワーク名を申請</string>
+    <string name="team_audit_name_moved">申請または決定によりネットワーク名を変更</string>
     <string name="team_audit_network_alias_changed">ネットワークの別名を変更</string>
     <string name="team_audit_network_name_returned">ネットワーク名を復元</string>
     <string name="team_audit_network_renamed">ネットワーク名を変更</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">メンバーを追加</string>
     <string name="team_audit_person_approved">メンバーを承認</string>
     <string name="team_audit_person_asked">メンバーの追加を依頼</string>
+    <string name="team_audit_person_deadline_cleared">メンバーのサインイン期限を解除</string>
     <string name="team_audit_person_invited">メンバーを招待</string>
     <string name="team_audit_person_left">メンバーが退出</string>
     <string name="team_audit_person_let_back_in">メンバーを再び許可</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">メンバーのアクセスを停止</string>
     <string name="team_audit_person_withdrawn">メンバー追加の依頼を取り下げ</string>
     <string name="team_audit_preapproval_added">事前承認を追加</string>
+    <string name="team_audit_preapproval_removed">事前承認を削除</string>
     <string name="team_audit_project_not_restored">プロジェクトを復元できず</string>
     <string name="team_audit_project_partly_restored">プロジェクトを一部復元</string>
     <string name="team_audit_provider_added">ID プロバイダーを追加</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">制限を解除</string>
     <string name="team_audit_result">結果</string>
     <string name="team_audit_roles_changed">ロールを変更</string>
+    <string name="team_audit_seats_added">席を追加</string>
+    <string name="team_audit_seats_removed">席を削減</string>
     <string name="team_audit_sign_in_not_required">ほかのサインイン方法を許可</string>
     <string name="team_audit_sign_in_repaired">オーナーがサインインの修復を開始</string>
     <string name="team_audit_sign_in_required">プロバイダーでのサインインを必須化</string>

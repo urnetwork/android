@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Também abre em</string>
     <string name="approval_field_query">Acrescentado ao endereço</string>
     <string name="approval_field_raised">Pedido em</string>
+    <string name="approval_field_rating">Avaliação (1–5)</string>
     <string name="approval_field_reaches">Pode aceder a</string>
     <string name="approval_field_read_by">Lida por</string>
     <string name="approval_field_read_only">Só leitura</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Serviço</string>
     <string name="approval_field_session">Sessão</string>
     <string name="approval_field_setting">Definição</string>
+    <string name="approval_field_setup_minutes">Limite de tempo da instalação em minutos</string>
     <string name="approval_field_setup_sites">Sites necessários para a configuração</string>
     <string name="approval_field_severity">Gravidade</string>
     <string name="approval_field_shares">O que é partilhado</string>
     <string name="approval_field_size">Tamanho da máquina</string>
     <string name="approval_field_socket_name">Responde como</string>
+    <string name="approval_field_spend_limit">Limite de despesas</string>
     <string name="approval_field_strangers">Estranhos podem aceder-lhe</string>
     <string name="approval_field_support_item">Continua</string>
     <string name="approval_field_support_kind">Assunto</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Se a sessão estiver ocupada</string>
     <string name="approval_field_why">Porque pergunta</string>
     <string name="approval_field_widens">Novidades nesta aprovação</string>
+    <string name="approval_field_worked">A correção funciona</string>
     <string name="approval_file_again">Abrir de novo</string>
     <string name="approval_file_failed">Não é possível mostrar este ficheiro, por isso não podes aprovar a mensagem aqui.</string>
     <string name="approval_file_open">Abrir</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">A máquina é destruída com tudo o que tem, e as suas definições são apagadas.</string>
     <string name="approval_note_does_delete_record">Elimina todos os registos com este nome e tipo.</string>
     <string name="approval_note_does_delete_ref">Este push elimina um ramo ou uma tag no servidor Git.</string>
+    <string name="approval_note_does_expose">Os dispositivos que a política da sua rede permite podem aceder ao que está indicado aqui, através do dispositivo indicado aqui.</string>
+    <string name="approval_note_does_expose_internet">Os dispositivos que a política da sua rede permite podem aceder à internet através do dispositivo indicado aqui.</string>
+    <string name="approval_note_does_expose_unnamed">O pedido não diz em que máquina está esta porta. Pode ser qualquer máquina a que o dispositivo indicado aqui chegue.</string>
     <string name="approval_note_does_finish_work">Ao aprovar, este trabalho é integrado e enviado como diz o plano aqui.</string>
     <string name="approval_note_does_git_cloud">A partir de agora, os agentes nos seus computadores na nuvem podem ler este repositório. O que lá leem pode chegar à internet.</string>
     <string name="approval_note_does_git_list">A partir de agora, os seus agentes podem ler este repositório, até o remover da sua lista. Cada push continua a ser-lhe perguntado.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Este dispositivo não conseguiu ler tudo o que este pedido abrange.</string>
     <string name="approval_note_runs_unwatched">Ninguém vigia estas execuções. Aplicam-se os termos do seu plano, e cumpri-los é consigo.</string>
     <string name="approval_note_support_files">Os ficheiros desta mensagem não podem ser mostrados aqui.</string>
+    <string name="approval_note_support_image">Uma imagem nesta mensagem pode conter mais do que se vê, como um comentário. Isso também é enviado e não é mostrado aqui.</string>
     <string name="approval_note_support_readers">O suporte da URnetwork e as empresas que o seu aviso indica vão ler esta mensagem.</string>
     <string name="approval_note_support_readers_own">Uma pessoa da equipa de suporte da URnetwork e um agente de IA nas nossas próprias máquinas vão ler esta mensagem.</string>
     <string name="approval_note_support_readers_person">Uma pessoa da equipa de suporte da URnetwork vai ler esta mensagem.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Todos os dias</string>
     <string name="approval_word_everyone">Público</string>
     <string name="approval_word_feature">Ideia</string>
+    <string name="approval_word_fix_check">Verificação de uma correção</string>
     <string name="approval_word_friday">Sexta-feira</string>
     <string name="approval_word_from_container">Vem de um contentor num enclave</string>
     <string name="approval_word_from_enclave">Vem de um enclave</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Problema grave</string>
     <string name="approval_word_may_answer">Responder a ligações a este nome</string>
     <string name="approval_word_may_connect">Ligar-se</string>
+    <string name="approval_word_may_prompt_agent">Dar tarefas à sessão e pará-las</string>
     <string name="approval_word_may_publish">Publicar neste endereço</string>
     <string name="approval_word_may_route">Encaminhar tráfego para estes endereços</string>
     <string name="approval_word_may_run_agents">Iniciar agentes lá e responder-lhes</string>
+    <string name="approval_word_may_see_agent">Ver se a sessão está a trabalhar ou à espera</string>
     <string name="approval_word_merge_push">Integrar e enviar</string>
     <string name="approval_word_monday">Segunda-feira</string>
     <string name="approval_word_network_members">Membros da sua rede</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Passa para outro commit</string>
     <string name="approval_word_ref_new">Novo lá</string>
     <string name="approval_word_ref_replaces">Os commits de lá são substituídos</string>
+    <string name="approval_word_review">Crítica</string>
     <string name="approval_word_runs_agents">Executar agentes</string>
     <string name="approval_word_runs_search">Pesquisar nos dados da sua rede, dos quais guarda uma cópia</string>
     <string name="approval_word_same_family">A mesma família do modelo de trabalho. Aqui não são permitidas outras.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Este convite é para outra equipa.</string>
     <string name="team_ask_part">Falta o fim deste convite. Cole a ligação completa.</string>
     <string name="team_ask_waits">À espera de que alguém deixe entrar este dispositivo</string>
+    <string name="team_audit_access_suspended">Acesso suspenso</string>
     <string name="team_audit_api_key_created">Chave de API criada</string>
     <string name="team_audit_api_key_deleted">Chave de API eliminada</string>
     <string name="team_audit_app_disconnected">A aplicação de uma pessoa foi desligada</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Alteração assinada</string>
     <string name="team_audit_charges_off">Pagamento de dados noutros sites desligado</string>
     <string name="team_audit_charges_on">Pagamento de dados noutros sites ligado</string>
+    <string name="team_audit_checkout_opened">Página de pagamento do plano aberta</string>
     <string name="team_audit_device_access_ended">Acesso do dispositivo terminado</string>
     <string name="team_audit_device_owner_changed">Proprietário do dispositivo alterado</string>
     <string name="team_audit_device_refused">Dispositivo em espera recusado</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Domínio verificado</string>
     <string name="team_audit_event">Evento</string>
     <string name="team_audit_group_changed">Grupo do diretório alterado</string>
+    <string name="team_audit_indexer_restarted">Indexador reiniciado</string>
     <string name="team_audit_invite_revoked">Convite retirado</string>
     <string name="team_audit_log">Registo de auditoria</string>
     <string name="team_audit_mail_off">Correio desativado na rede</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">Registos de correio alterados</string>
     <string name="team_audit_mail_records_fault">Os registos de correio precisam de correção</string>
     <string name="team_audit_mail_records_fixed">Registos de correio corrigidos</string>
+    <string name="team_audit_name_case_answered">Resposta num caso sobre um nome</string>
+    <string name="team_audit_name_case_appealed">Recurso de uma decisão sobre um nome</string>
+    <string name="team_audit_name_claim_objected">Objeção a uma reivindicação do nome da rede</string>
+    <string name="team_audit_name_claim_withdrawn">Reivindicação de um nome retirada</string>
+    <string name="team_audit_name_claimed">Nome de rede reivindicado</string>
+    <string name="team_audit_name_moved">Nome da rede alterado por uma reivindicação ou decisão</string>
     <string name="team_audit_network_alias_changed">Alias da rede alterado</string>
     <string name="team_audit_network_name_returned">Nome da rede restaurado</string>
     <string name="team_audit_network_renamed">Rede com novo nome</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Pessoa adicionada</string>
     <string name="team_audit_person_approved">Pessoa aprovada</string>
     <string name="team_audit_person_asked">Pessoa pedida</string>
+    <string name="team_audit_person_deadline_cleared">Prazo de início de sessão da pessoa removido</string>
     <string name="team_audit_person_invited">Pessoa convidada</string>
     <string name="team_audit_person_left">Pessoa saiu</string>
     <string name="team_audit_person_let_back_in">Pessoa readmitida</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Acesso da pessoa suspenso</string>
     <string name="team_audit_person_withdrawn">Pedido de pessoa retirado</string>
     <string name="team_audit_preapproval_added">Pré-aprovação adicionada</string>
+    <string name="team_audit_preapproval_removed">Pré-aprovação removida</string>
     <string name="team_audit_project_not_restored">Projeto não reposto</string>
     <string name="team_audit_project_partly_restored">Projeto reposto em parte</string>
     <string name="team_audit_provider_added">Provedor de identidade adicionado</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Restrição levantada</string>
     <string name="team_audit_result">Resultado</string>
     <string name="team_audit_roles_changed">Funções alteradas</string>
+    <string name="team_audit_seats_added">Lugares adicionados</string>
+    <string name="team_audit_seats_removed">Lugares removidos</string>
     <string name="team_audit_sign_in_not_required">Outras formas de iniciar sessão permitidas</string>
     <string name="team_audit_sign_in_repaired">Proprietário abriu a reparação do início de sessão</string>
     <string name="team_audit_sign_in_required">Início de sessão do fornecedor exigido</string>

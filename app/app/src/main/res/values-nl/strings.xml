@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Opent ook op</string>
     <string name="approval_field_query">Toegevoegd aan het adres</string>
     <string name="approval_field_raised">Aangevraagd</string>
+    <string name="approval_field_rating">Beoordeling (1–5)</string>
     <string name="approval_field_reaches">Kan bereiken</string>
     <string name="approval_field_read_by">Gelezen door</string>
     <string name="approval_field_read_only">Alleen lezen</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Dienst</string>
     <string name="approval_field_session">Sessie</string>
     <string name="approval_field_setting">Instelling</string>
+    <string name="approval_field_setup_minutes">Tijdslimiet voor de installatie in minuten</string>
     <string name="approval_field_setup_sites">Sites die nodig zijn voor de installatie</string>
     <string name="approval_field_severity">Hoe ernstig het is</string>
     <string name="approval_field_shares">Wat wordt gedeeld</string>
     <string name="approval_field_size">Machinegrootte</string>
     <string name="approval_field_socket_name">Antwoordt als</string>
+    <string name="approval_field_spend_limit">Bestedingslimiet</string>
     <string name="approval_field_strangers">Vreemden kunnen het bereiken</string>
     <string name="approval_field_support_item">Vervolg op</string>
     <string name="approval_field_support_kind">Onderwerp</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Als de sessie bezig is</string>
     <string name="approval_field_why">Waarom dit gevraagd wordt</string>
     <string name="approval_field_widens">Nieuw in deze goedkeuring</string>
+    <string name="approval_field_worked">De oplossing werkt</string>
     <string name="approval_file_again">Opnieuw openen</string>
     <string name="approval_file_failed">Dit bestand kan niet worden getoond, dus je kunt het bericht hier niet goedkeuren.</string>
     <string name="approval_file_open">Openen</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">De machine wordt met alles erop vernietigd en de instellingen worden gewist.</string>
     <string name="approval_note_does_delete_record">Dit verwijdert alle records met deze naam en dit type.</string>
     <string name="approval_note_does_delete_ref">Deze push verwijdert een branch of een tag op de Git-server.</string>
+    <string name="approval_note_does_expose">De apparaten die het beleid van je netwerk toelaat, kunnen bereiken wat hier staat, via het apparaat dat hier staat.</string>
+    <string name="approval_note_does_expose_internet">De apparaten die het beleid van je netwerk toelaat, kunnen het internet bereiken via het apparaat dat hier staat.</string>
+    <string name="approval_note_does_expose_unnamed">Het verzoek zegt niet op welke machine deze poort is. Het kan elke machine zijn die het apparaat dat hier staat bereikt.</string>
     <string name="approval_note_does_finish_work">Als je goedkeurt, wordt dit werk samengevoegd en verstuurd zoals het plan hier zegt.</string>
     <string name="approval_note_does_git_cloud">Agents op je cloudcomputers kunnen deze repository vanaf nu lezen. Wat ze daar lezen, kan op internet terechtkomen.</string>
     <string name="approval_note_does_git_list">Je agents kunnen deze repository vanaf nu lezen, tot je hem van je lijst haalt. Bij elke push wordt het je nog steeds gevraagd.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Dit apparaat kon niet alles lezen waar dit verzoek over gaat.</string>
     <string name="approval_note_runs_unwatched">Niemand kijkt mee met deze runs. De voorwaarden van je abonnement gelden, en je bent zelf verantwoordelijk om je eraan te houden.</string>
     <string name="approval_note_support_files">De bestanden in dit bericht kunnen hier niet worden getoond.</string>
+    <string name="approval_note_support_image">Een afbeelding in dit bericht kan meer bevatten dan je ziet, zoals een opmerking. Ook dat wordt verzonden en is hier niet te zien.</string>
     <string name="approval_note_support_readers">Support van URnetwork en de bedrijven in de kennisgeving lezen dit bericht.</string>
     <string name="approval_note_support_readers_own">Iemand van het supportteam van URnetwork en een AI-agent op onze eigen machines lezen dit bericht.</string>
     <string name="approval_note_support_readers_person">Iemand van het supportteam van URnetwork leest dit bericht.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Elke dag</string>
     <string name="approval_word_everyone">Openbaar</string>
     <string name="approval_word_feature">Idee</string>
+    <string name="approval_word_fix_check">Controle van een oplossing</string>
     <string name="approval_word_friday">Vrijdag</string>
     <string name="approval_word_from_container">Het komt uit een container in een enclave</string>
     <string name="approval_word_from_enclave">Het komt uit een enclave</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Ernstig probleem</string>
     <string name="approval_word_may_answer">Verbindingen met deze naam beantwoorden</string>
     <string name="approval_word_may_connect">Ermee verbinden</string>
+    <string name="approval_word_may_prompt_agent">De sessie taken geven en die stoppen</string>
     <string name="approval_word_may_publish">Op dit adres publiceren</string>
     <string name="approval_word_may_route">Verkeer naar deze adressen doorgeven</string>
     <string name="approval_word_may_run_agents">Daar agents starten en beantwoorden</string>
+    <string name="approval_word_may_see_agent">Zien of de sessie bezig is of wacht</string>
     <string name="approval_word_merge_push">Samenvoegen en pushen</string>
     <string name="approval_word_monday">Maandag</string>
     <string name="approval_word_network_members">Leden van je netwerk</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Verplaatst naar een andere commit</string>
     <string name="approval_word_ref_new">Daar nieuw</string>
     <string name="approval_word_ref_replaces">Commits daar worden vervangen</string>
+    <string name="approval_word_review">Recensie</string>
     <string name="approval_word_runs_agents">Agents uitvoeren</string>
     <string name="approval_word_runs_search">Zoeken in de gegevens van je netwerk, waarvan hij een kopie bewaart</string>
     <string name="approval_word_same_family">Dezelfde familie als het werkmodel. Andere families zijn hier niet toegestaan.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Deze uitnodiging is voor een ander team.</string>
     <string name="team_ask_part">Het einde van deze uitnodiging ontbreekt. Plak de hele link.</string>
     <string name="team_ask_waits">Wachten tot iemand dit apparaat binnenlaat</string>
+    <string name="team_audit_access_suspended">Toegang opgeschort</string>
     <string name="team_audit_api_key_created">API-sleutel gemaakt</string>
     <string name="team_audit_api_key_deleted">API-sleutel verwijderd</string>
     <string name="team_audit_app_disconnected">De app van een persoon is ontkoppeld</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Wijziging ondertekend</string>
     <string name="team_audit_charges_off">Betalen voor data op andere sites uitgezet</string>
     <string name="team_audit_charges_on">Betalen voor data op andere sites aangezet</string>
+    <string name="team_audit_checkout_opened">Betaalpagina voor het abonnement geopend</string>
     <string name="team_audit_device_access_ended">Toegang van apparaat beëindigd</string>
     <string name="team_audit_device_owner_changed">Eigenaar van apparaat gewijzigd</string>
     <string name="team_audit_device_refused">Wachtend apparaat geweigerd</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Domein geverifieerd</string>
     <string name="team_audit_event">Gebeurtenis</string>
     <string name="team_audit_group_changed">Directorygroep gewijzigd</string>
+    <string name="team_audit_indexer_restarted">Indexer opnieuw gestart</string>
     <string name="team_audit_invite_revoked">Uitnodiging ingetrokken</string>
     <string name="team_audit_log">Auditlogboek</string>
     <string name="team_audit_mail_off">Mail uitgezet voor het netwerk</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">E-mailrecords gewijzigd</string>
     <string name="team_audit_mail_records_fault">E-mailrecords moeten worden hersteld</string>
     <string name="team_audit_mail_records_fixed">E-mailrecords hersteld</string>
+    <string name="team_audit_name_case_answered">Gereageerd in een zaak over een naam</string>
+    <string name="team_audit_name_case_appealed">Bezwaar gemaakt tegen een beslissing over een naam</string>
+    <string name="team_audit_name_claim_objected">Tegenwerping tegen een claim op de netwerknaam</string>
+    <string name="team_audit_name_claim_withdrawn">Claim op een naam ingetrokken</string>
+    <string name="team_audit_name_claimed">Netwerknaam geclaimd</string>
+    <string name="team_audit_name_moved">Netwerknaam gewijzigd door een claim of beslissing</string>
     <string name="team_audit_network_alias_changed">Alias van netwerk gewijzigd</string>
     <string name="team_audit_network_name_returned">Netwerknaam hersteld</string>
     <string name="team_audit_network_renamed">Netwerk hernoemd</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Persoon toegevoegd</string>
     <string name="team_audit_person_approved">Persoon goedgekeurd</string>
     <string name="team_audit_person_asked">Persoon aangevraagd</string>
+    <string name="team_audit_person_deadline_cleared">Deadline voor aanmelding van persoon verwijderd</string>
     <string name="team_audit_person_invited">Persoon uitgenodigd</string>
     <string name="team_audit_person_left">Persoon vertrokken</string>
     <string name="team_audit_person_let_back_in">Persoon weer toegelaten</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Toegang van persoon opgeschort</string>
     <string name="team_audit_person_withdrawn">Aanvraag voor persoon ingetrokken</string>
     <string name="team_audit_preapproval_added">Voorafgaande goedkeuring toegevoegd</string>
+    <string name="team_audit_preapproval_removed">Voorafgaande goedkeuring verwijderd</string>
     <string name="team_audit_project_not_restored">Project niet hersteld</string>
     <string name="team_audit_project_partly_restored">Project deels hersteld</string>
     <string name="team_audit_provider_added">Identiteitsprovider toegevoegd</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Beperking opgeheven</string>
     <string name="team_audit_result">Resultaat</string>
     <string name="team_audit_roles_changed">Rollen gewijzigd</string>
+    <string name="team_audit_seats_added">Plaatsen toegevoegd</string>
+    <string name="team_audit_seats_removed">Plaatsen verwijderd</string>
     <string name="team_audit_sign_in_not_required">Andere manieren om in te loggen toegestaan</string>
     <string name="team_audit_sign_in_repaired">Eigenaar heeft de reparatie van de aanmelding geopend</string>
     <string name="team_audit_sign_in_required">Aanmelding via de provider verplicht</string>

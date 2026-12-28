@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">यहाँ भी खुलता है</string>
     <string name="approval_field_query">पते में जोड़ा गया</string>
     <string name="approval_field_raised">अनुरोध का समय</string>
+    <string name="approval_field_rating">रेटिंग (1–5)</string>
     <string name="approval_field_reaches">यहाँ तक पहुँच सकता है</string>
     <string name="approval_field_read_by">कौन पढ़ता है</string>
     <string name="approval_field_read_only">केवल पढ़ना</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">सेवा</string>
     <string name="approval_field_session">सत्र</string>
     <string name="approval_field_setting">सेटिंग</string>
+    <string name="approval_field_setup_minutes">सेटअप की समय सीमा (मिनट में)</string>
     <string name="approval_field_setup_sites">सेटअप के लिए ज़रूरी साइटें</string>
     <string name="approval_field_severity">यह कितना गंभीर है</string>
     <string name="approval_field_shares">क्या साझा होगा</string>
     <string name="approval_field_size">मशीन का आकार</string>
     <string name="approval_field_socket_name">इस नाम से जवाब देता है</string>
+    <string name="approval_field_spend_limit">खर्च सीमा</string>
     <string name="approval_field_strangers">अनजान लोग इस तक पहुँच सकते हैं</string>
     <string name="approval_field_support_item">इसे आगे बढ़ाता है</string>
     <string name="approval_field_support_kind">विषय</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">अगर सत्र व्यस्त हो</string>
     <string name="approval_field_why">यह क्यों पूछता है</string>
     <string name="approval_field_widens">इस मंज़ूरी में नया</string>
+    <string name="approval_field_worked">सुधार काम करता है</string>
     <string name="approval_file_again">फिर से खोलें</string>
     <string name="approval_file_failed">यह फ़ाइल दिखाई नहीं जा सकती, इसलिए आप यहाँ संदेश को मंज़ूरी नहीं दे सकते।</string>
     <string name="approval_file_open">खोलें</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">मशीन अपनी सारी चीज़ों के साथ नष्ट कर दी जाती है और उसकी सेटिंग मिटा दी जाती हैं।</string>
     <string name="approval_note_does_delete_record">यह इस नाम और टाइप वाला हर रिकॉर्ड मिटा देता है।</string>
     <string name="approval_note_does_delete_ref">यह push Git सर्वर पर एक ब्रांच या टैग मिटाता है।</string>
+    <string name="approval_note_does_expose">आपके नेटवर्क की नीति जिन डिवाइसों को अनुमति देती है, वे यहाँ बताए गए डिवाइस के ज़रिए यहाँ बताई गई चीज़ों तक पहुँच सकते हैं।</string>
+    <string name="approval_note_does_expose_internet">आपके नेटवर्क की नीति जिन डिवाइसों को अनुमति देती है, वे यहाँ बताए गए डिवाइस के ज़रिए इंटरनेट तक पहुँच सकते हैं।</string>
+    <string name="approval_note_does_expose_unnamed">अनुरोध नहीं बताता कि यह पोर्ट किस मशीन पर है। यह ऐसी कोई भी मशीन हो सकती है जिस तक यहाँ बताया गया डिवाइस पहुँचता है।</string>
     <string name="approval_note_does_finish_work">मंज़ूरी देने पर यह काम यहाँ की योजना के अनुसार मिलाकर भेज दिया जाता है।</string>
     <string name="approval_note_does_git_cloud">अब से आपके क्लाउड कंप्यूटरों के एजेंट इस रिपॉज़िटरी को पढ़ सकते हैं। वे वहाँ जो पढ़ते हैं, वह इंटरनेट तक पहुँच सकता है।</string>
     <string name="approval_note_does_git_list">अब से आपके एजेंट इस रिपॉज़िटरी को पढ़ सकते हैं, जब तक आप इसे अपनी सूची से न हटाएँ। हर push के लिए आपसे फिर भी पूछा जाएगा।</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">यह डिवाइस वह सब नहीं पढ़ सका जिसके बारे में यह अनुरोध है।</string>
     <string name="approval_note_runs_unwatched">इन रन पर कोई नज़र नहीं रखता। आपके प्लान की शर्तें लागू होती हैं और उनका पालन करना आपकी ज़िम्मेदारी है।</string>
     <string name="approval_note_support_files">इस संदेश की फ़ाइलें यहाँ नहीं दिखाई जा सकतीं।</string>
+    <string name="approval_note_support_image">इस संदेश की किसी तस्वीर में दिखने से ज़्यादा कुछ हो सकता है, जैसे कोई टिप्पणी। वह भी भेजा जाता है और यहाँ नहीं दिखाया जाता।</string>
     <string name="approval_note_support_readers">URnetwork की सहायता और उसकी सूचना में बताई गई कंपनियाँ यह संदेश पढ़ेंगी।</string>
     <string name="approval_note_support_readers_own">URnetwork की सहायता टीम का एक व्यक्ति और हमारी अपनी मशीनों पर चलने वाला AI एजेंट यह संदेश पढ़ेंगे।</string>
     <string name="approval_note_support_readers_person">URnetwork की सहायता टीम का एक व्यक्ति यह संदेश पढ़ेगा।</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">हर दिन</string>
     <string name="approval_word_everyone">सार्वजनिक</string>
     <string name="approval_word_feature">सुझाव</string>
+    <string name="approval_word_fix_check">सुधार की जाँच</string>
     <string name="approval_word_friday">शुक्रवार</string>
     <string name="approval_word_from_container">यह एन्क्लेव के एक कंटेनर से आता है</string>
     <string name="approval_word_from_enclave">यह एन्क्लेव से आता है</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">गंभीर समस्या</string>
     <string name="approval_word_may_answer">इस नाम पर आए कनेक्शन का जवाब देना</string>
     <string name="approval_word_may_connect">इससे कनेक्ट होना</string>
+    <string name="approval_word_may_prompt_agent">सत्र को काम देना और उन्हें रोकना</string>
     <string name="approval_word_may_publish">इस पते पर प्रकाशित करना</string>
     <string name="approval_word_may_route">इन पतों तक ट्रैफ़िक पहुँचाना</string>
     <string name="approval_word_may_run_agents">वहाँ एजेंट शुरू करना और उन्हें जवाब देना</string>
+    <string name="approval_word_may_see_agent">देखना कि सत्र काम कर रहा है या इंतज़ार में है</string>
     <string name="approval_word_merge_push">मर्ज करें और पुश करें</string>
     <string name="approval_word_monday">सोमवार</string>
     <string name="approval_word_network_members">आपके नेटवर्क के सदस्य</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">दूसरे कमिट पर चला जाता है</string>
     <string name="approval_word_ref_new">वहाँ नई</string>
     <string name="approval_word_ref_replaces">वहाँ के कमिट बदल दिए जाते हैं</string>
+    <string name="approval_word_review">समीक्षा</string>
     <string name="approval_word_runs_agents">एजेंट चलाना</string>
     <string name="approval_word_runs_search">आपके नेटवर्क के डेटा में खोज, जिसकी एक कॉपी यह रखता है</string>
     <string name="approval_word_same_family">काम करने वाले मॉडल वाला ही परिवार। यहाँ कोई दूसरा परिवार मान्य नहीं है।</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">यह निमंत्रण किसी और टीम का है।</string>
     <string name="team_ask_part">इस निमंत्रण का आख़िरी हिस्सा नहीं है। पूरा लिंक पेस्ट करें।</string>
     <string name="team_ask_waits">इंतज़ार है कि कोई इस डिवाइस को अंदर आने दे</string>
+    <string name="team_audit_access_suspended">पहुँच निलंबित की गई</string>
     <string name="team_audit_api_key_created">API कुंजी बनाई गई</string>
     <string name="team_audit_api_key_deleted">API कुंजी मिटाई गई</string>
     <string name="team_audit_app_disconnected">एक व्यक्ति का ऐप डिस्कनेक्ट किया गया</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">बदलाव पर हस्ताक्षर हुए</string>
     <string name="team_audit_charges_off">दूसरी साइटों पर डेटा का भुगतान बंद किया गया</string>
     <string name="team_audit_charges_on">दूसरी साइटों पर डेटा का भुगतान चालू किया गया</string>
+    <string name="team_audit_checkout_opened">प्लान का भुगतान पेज खोला गया</string>
     <string name="team_audit_device_access_ended">डिवाइस की पहुँच खत्म हुई</string>
     <string name="team_audit_device_owner_changed">डिवाइस का मालिक बदला गया</string>
     <string name="team_audit_device_refused">इंतज़ार कर रहा डिवाइस अस्वीकार किया गया</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">डोमेन सत्यापित हुआ</string>
     <string name="team_audit_event">घटना</string>
     <string name="team_audit_group_changed">डायरेक्टरी समूह बदला गया</string>
+    <string name="team_audit_indexer_restarted">इंडेक्सर फिर से शुरू किया गया</string>
     <string name="team_audit_invite_revoked">आमंत्रण वापस लिया गया</string>
     <string name="team_audit_log">ऑडिट लॉग</string>
     <string name="team_audit_mail_off">नेटवर्क के लिए मेल बंद किया गया</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">मेल रिकॉर्ड बदले गए</string>
     <string name="team_audit_mail_records_fault">मेल रिकॉर्ड ठीक करने हैं</string>
     <string name="team_audit_mail_records_fixed">मेल रिकॉर्ड ठीक किए गए</string>
+    <string name="team_audit_name_case_answered">नाम से जुड़े मामले में जवाब दिया गया</string>
+    <string name="team_audit_name_case_appealed">नाम के बारे में फ़ैसले पर अपील की गई</string>
+    <string name="team_audit_name_claim_objected">नेटवर्क के नाम पर दावे पर आपत्ति की गई</string>
+    <string name="team_audit_name_claim_withdrawn">नाम पर दावा वापस लिया गया</string>
+    <string name="team_audit_name_claimed">नेटवर्क के नाम पर दावा किया गया</string>
+    <string name="team_audit_name_moved">दावे या फ़ैसले से नेटवर्क का नाम बदला गया</string>
     <string name="team_audit_network_alias_changed">नेटवर्क का उपनाम बदला गया</string>
     <string name="team_audit_network_name_returned">नेटवर्क का नाम वापस मिला</string>
     <string name="team_audit_network_renamed">नेटवर्क का नाम बदला गया</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">व्यक्ति जोड़ा गया</string>
     <string name="team_audit_person_approved">व्यक्ति को मंज़ूरी दी गई</string>
     <string name="team_audit_person_asked">व्यक्ति जोड़ने का अनुरोध किया गया</string>
+    <string name="team_audit_person_deadline_cleared">व्यक्ति के साइन-इन की समय सीमा हटाई गई</string>
     <string name="team_audit_person_invited">व्यक्ति को आमंत्रित किया गया</string>
     <string name="team_audit_person_left">व्यक्ति चला गया</string>
     <string name="team_audit_person_let_back_in">व्यक्ति को फिर से आने दिया गया</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">व्यक्ति की पहुँच निलंबित की गई</string>
     <string name="team_audit_person_withdrawn">व्यक्ति का अनुरोध वापस लिया गया</string>
     <string name="team_audit_preapproval_added">पूर्व-मंज़ूरी जोड़ी गई</string>
+    <string name="team_audit_preapproval_removed">पूर्व-मंज़ूरी हटाई गई</string>
     <string name="team_audit_project_not_restored">प्रोजेक्ट रीस्टोर नहीं हुआ</string>
     <string name="team_audit_project_partly_restored">प्रोजेक्ट का कुछ हिस्सा रीस्टोर हुआ</string>
     <string name="team_audit_provider_added">पहचान प्रदाता जोड़ा गया</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">पाबंदी हटाई गई</string>
     <string name="team_audit_result">नतीजा</string>
     <string name="team_audit_roles_changed">भूमिकाएँ बदली गईं</string>
+    <string name="team_audit_seats_added">सीटें जोड़ी गईं</string>
+    <string name="team_audit_seats_removed">सीटें हटाई गईं</string>
     <string name="team_audit_sign_in_not_required">साइन-इन के दूसरे तरीकों की अनुमति दी गई</string>
     <string name="team_audit_sign_in_repaired">मालिक ने साइन-इन की मरम्मत खोली</string>
     <string name="team_audit_sign_in_required">प्रदाता से साइन-इन ज़रूरी किया गया</string>

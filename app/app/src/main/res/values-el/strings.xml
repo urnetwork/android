@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Ανοίγει και στη διεύθυνση</string>
     <string name="approval_field_query">Προστίθεται στη διεύθυνση</string>
     <string name="approval_field_raised">Ζητήθηκε</string>
+    <string name="approval_field_rating">Βαθμολογία (1–5)</string>
     <string name="approval_field_reaches">Μπορεί να φτάσει σε</string>
     <string name="approval_field_read_by">Διαβάζεται από</string>
     <string name="approval_field_read_only">Μόνο ανάγνωση</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Υπηρεσία</string>
     <string name="approval_field_session">Συνεδρία</string>
     <string name="approval_field_setting">Ρύθμιση</string>
+    <string name="approval_field_setup_minutes">Όριο χρόνου εγκατάστασης σε λεπτά</string>
     <string name="approval_field_setup_sites">Ιστότοποι που χρειάζεται για τη ρύθμιση</string>
     <string name="approval_field_severity">Πόσο σοβαρό είναι</string>
     <string name="approval_field_shares">Τι κοινοποιείται</string>
     <string name="approval_field_size">Μέγεθος μηχανήματος</string>
     <string name="approval_field_socket_name">Απαντά ως</string>
+    <string name="approval_field_spend_limit">Όριο δαπανών</string>
     <string name="approval_field_strangers">Μπορούν να έχουν πρόσβαση και άγνωστοι</string>
     <string name="approval_field_support_item">Συνέχεια του</string>
     <string name="approval_field_support_kind">Θέμα</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Αν η συνεδρία είναι απασχολημένη</string>
     <string name="approval_field_why">Γιατί ρωτά</string>
     <string name="approval_field_widens">Νέα σε αυτή την έγκριση</string>
+    <string name="approval_field_worked">Η διόρθωση λειτουργεί</string>
     <string name="approval_file_again">Άνοιγμα ξανά</string>
     <string name="approval_file_failed">Αυτό το αρχείο δεν μπορεί να εμφανιστεί, οπότε δεν μπορείτε να εγκρίνετε το μήνυμα εδώ.</string>
     <string name="approval_file_open">Άνοιγμα</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">Το μηχάνημα καταστρέφεται με ό,τι περιέχει και οι ρυθμίσεις του σβήνονται.</string>
     <string name="approval_note_does_delete_record">Διαγράφει κάθε εγγραφή με αυτό το όνομα και τον τύπο.</string>
     <string name="approval_note_does_delete_ref">Αυτό το push διαγράφει έναν κλάδο ή μια ετικέτα στον διακομιστή Git.</string>
+    <string name="approval_note_does_expose">Οι συσκευές που επιτρέπει η πολιτική του δικτύου σας μπορούν να φτάσουν σε ό,τι αναφέρεται εδώ, μέσω της συσκευής που αναφέρεται εδώ.</string>
+    <string name="approval_note_does_expose_internet">Οι συσκευές που επιτρέπει η πολιτική του δικτύου σας μπορούν να συνδεθούν στο διαδίκτυο μέσω της συσκευής που αναφέρεται εδώ.</string>
+    <string name="approval_note_does_expose_unnamed">Το αίτημα δεν λέει σε ποιο μηχάνημα είναι αυτή η θύρα. Μπορεί να είναι οποιοδήποτε στο οποίο φτάνει η συσκευή που αναφέρεται εδώ.</string>
     <string name="approval_note_does_finish_work">Με την έγκριση αυτή η δουλειά συγχωνεύεται και ανεβαίνει όπως λέει το σχέδιο εδώ.</string>
     <string name="approval_note_does_git_cloud">Οι πράκτορες στους υπολογιστές σας στο cloud μπορούν από τώρα να διαβάζουν αυτό το αποθετήριο. Ό,τι διαβάζουν εκεί μπορεί να φτάσει στο διαδίκτυο.</string>
     <string name="approval_note_does_git_list">Οι πράκτορές σας μπορούν από τώρα να διαβάζουν αυτό το αποθετήριο, μέχρι να το αφαιρέσετε από τη λίστα σας. Θα ερωτάστε ακόμη για κάθε push.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Αυτή η συσκευή δεν μπόρεσε να διαβάσει όλα όσα αφορά αυτό το αίτημα.</string>
     <string name="approval_note_runs_unwatched">Κανείς δεν παρακολουθεί αυτές τις εκτελέσεις. Ισχύουν οι όροι του προγράμματός σας και η τήρησή τους είναι δική σας ευθύνη.</string>
     <string name="approval_note_support_files">Τα αρχεία σε αυτό το μήνυμα δεν μπορούν να εμφανιστούν εδώ.</string>
+    <string name="approval_note_support_image">Μια εικόνα σε αυτό το μήνυμα μπορεί να περιέχει περισσότερα από όσα φαίνονται, όπως ένα σχόλιο. Στέλνονται και αυτά, και δεν εμφανίζονται εδώ.</string>
     <string name="approval_note_support_readers">Αυτό το μήνυμα θα το διαβάσουν η υποστήριξη του URnetwork και οι εταιρείες που αναφέρει η ενημέρωσή της.</string>
     <string name="approval_note_support_readers_own">Ένα άτομο από την ομάδα υποστήριξης του URnetwork και ένας πράκτορας ΤΝ στα δικά μας μηχανήματα θα διαβάσουν αυτό το μήνυμα.</string>
     <string name="approval_note_support_readers_person">Ένα άτομο από την ομάδα υποστήριξης του URnetwork θα διαβάσει αυτό το μήνυμα.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Κάθε μέρα</string>
     <string name="approval_word_everyone">Δημόσιο</string>
     <string name="approval_word_feature">Ιδέα</string>
+    <string name="approval_word_fix_check">Έλεγχος διόρθωσης</string>
     <string name="approval_word_friday">Παρασκευή</string>
     <string name="approval_word_from_container">Προέρχεται από κοντέινερ σε θύλακα</string>
     <string name="approval_word_from_enclave">Προέρχεται από θύλακα</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Σοβαρό πρόβλημα</string>
     <string name="approval_word_may_answer">Να δέχεται συνδέσεις σε αυτό το όνομα</string>
     <string name="approval_word_may_connect">Σύνδεση με αυτό</string>
+    <string name="approval_word_may_prompt_agent">Να αναθέτει εργασίες στη συνεδρία και να τις σταματά</string>
     <string name="approval_word_may_publish">Δημοσίευση σε αυτή τη διεύθυνση</string>
     <string name="approval_word_may_route">Να μεταφέρει κίνηση προς αυτές τις διευθύνσεις</string>
     <string name="approval_word_may_run_agents">Εκκίνηση πρακτόρων εκεί και απαντήσεις σε αυτούς</string>
+    <string name="approval_word_may_see_agent">Να βλέπει αν η συνεδρία εργάζεται ή περιμένει</string>
     <string name="approval_word_merge_push">Συγχώνευση και αποστολή</string>
     <string name="approval_word_monday">Δευτέρα</string>
     <string name="approval_word_network_members">Μέλη του δικτύου σας</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Μεταφέρεται σε άλλο commit</string>
     <string name="approval_word_ref_new">Νέο εκεί</string>
     <string name="approval_word_ref_replaces">Τα commits εκεί αντικαθίστανται</string>
+    <string name="approval_word_review">Αξιολόγηση</string>
     <string name="approval_word_runs_agents">Εκτέλεση πρακτόρων</string>
     <string name="approval_word_runs_search">Αναζήτηση στα δεδομένα του δικτύου σας, των οποίων κρατά αντίγραφο</string>
     <string name="approval_word_same_family">Ίδια οικογένεια με το μοντέλο εργασίας. Δεν επιτρέπεται άλλη.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Αυτή η πρόσκληση είναι για άλλη ομάδα.</string>
     <string name="team_ask_part">Λείπει το τέλος αυτής της πρόσκλησης. Επικολλήστε ολόκληρο τον σύνδεσμο.</string>
     <string name="team_ask_waits">Αναμονή μέχρι κάποιος να αφήσει αυτή τη συσκευή να μπει</string>
+    <string name="team_audit_access_suspended">Η πρόσβαση ανεστάλη</string>
     <string name="team_audit_api_key_created">Δημιουργήθηκε κλειδί API</string>
     <string name="team_audit_api_key_deleted">Διαγράφηκε κλειδί API</string>
     <string name="team_audit_app_disconnected">Αποσυνδέθηκε η εφαρμογή ενός ατόμου</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Η αλλαγή υπογράφηκε</string>
     <string name="team_audit_charges_off">Απενεργοποιήθηκε η πληρωμή για δεδομένα σε άλλους ιστότοπους</string>
     <string name="team_audit_charges_on">Ενεργοποιήθηκε η πληρωμή για δεδομένα σε άλλους ιστότοπους</string>
+    <string name="team_audit_checkout_opened">Άνοιξε η σελίδα πληρωμής του προγράμματος</string>
     <string name="team_audit_device_access_ended">Η πρόσβαση συσκευής έληξε</string>
     <string name="team_audit_device_owner_changed">Ο κάτοχος της συσκευής άλλαξε</string>
     <string name="team_audit_device_refused">Απορρίφθηκε συσκευή σε αναμονή</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Ο τομέας επαληθεύτηκε</string>
     <string name="team_audit_event">Συμβάν</string>
     <string name="team_audit_group_changed">Η ομάδα του καταλόγου άλλαξε</string>
+    <string name="team_audit_indexer_restarted">Έγινε επανεκκίνηση του ευρετηριαστή</string>
     <string name="team_audit_invite_revoked">Αποσύρθηκε πρόσκληση</string>
     <string name="team_audit_log">Αρχείο ελέγχου</string>
     <string name="team_audit_mail_off">Η αλληλογραφία απενεργοποιήθηκε για το δίκτυο</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">Οι εγγραφές αλληλογραφίας άλλαξαν</string>
     <string name="team_audit_mail_records_fault">Οι εγγραφές αλληλογραφίας χρειάζονται διόρθωση</string>
     <string name="team_audit_mail_records_fixed">Οι εγγραφές αλληλογραφίας διορθώθηκαν</string>
+    <string name="team_audit_name_case_answered">Δόθηκε απάντηση σε υπόθεση για όνομα</string>
+    <string name="team_audit_name_case_appealed">Υποβλήθηκε ένσταση σε απόφαση για όνομα</string>
+    <string name="team_audit_name_claim_objected">Υποβλήθηκε αντίρρηση σε διεκδίκηση του ονόματος του δικτύου</string>
+    <string name="team_audit_name_claim_withdrawn">Αποσύρθηκε διεκδίκηση ονόματος</string>
+    <string name="team_audit_name_claimed">Διεκδικήθηκε όνομα δικτύου</string>
+    <string name="team_audit_name_moved">Το όνομα του δικτύου άλλαξε με διεκδίκηση ή απόφαση</string>
     <string name="team_audit_network_alias_changed">Το ψευδώνυμο δικτύου άλλαξε</string>
     <string name="team_audit_network_name_returned">Το όνομα δικτύου επανήλθε</string>
     <string name="team_audit_network_renamed">Το δίκτυο μετονομάστηκε</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Προστέθηκε άτομο</string>
     <string name="team_audit_person_approved">Εγκρίθηκε άτομο</string>
     <string name="team_audit_person_asked">Ζητήθηκε προσθήκη ατόμου</string>
+    <string name="team_audit_person_deadline_cleared">Καταργήθηκε η προθεσμία σύνδεσης ενός ατόμου</string>
     <string name="team_audit_person_invited">Προσκλήθηκε άτομο</string>
     <string name="team_audit_person_left">Αποχώρησε άτομο</string>
     <string name="team_audit_person_let_back_in">Επετράπη ξανά η είσοδος σε άτομο</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Η πρόσβαση ενός ατόμου ανεστάλη</string>
     <string name="team_audit_person_withdrawn">Το αίτημα για άτομο αποσύρθηκε</string>
     <string name="team_audit_preapproval_added">Προστέθηκε προέγκριση</string>
+    <string name="team_audit_preapproval_removed">Αφαιρέθηκε προέγκριση</string>
     <string name="team_audit_project_not_restored">Το έργο δεν επαναφέρθηκε</string>
     <string name="team_audit_project_partly_restored">Το έργο επαναφέρθηκε εν μέρει</string>
     <string name="team_audit_provider_added">Προστέθηκε πάροχος ταυτότητας</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Ο περιορισμός άρθηκε</string>
     <string name="team_audit_result">Αποτέλεσμα</string>
     <string name="team_audit_roles_changed">Οι ρόλοι άλλαξαν</string>
+    <string name="team_audit_seats_added">Προστέθηκαν θέσεις</string>
+    <string name="team_audit_seats_removed">Αφαιρέθηκαν θέσεις</string>
     <string name="team_audit_sign_in_not_required">Επετράπησαν άλλοι τρόποι σύνδεσης</string>
     <string name="team_audit_sign_in_repaired">Ο ιδιοκτήτης άνοιξε την επιδιόρθωση της σύνδεσης</string>
     <string name="team_audit_sign_in_required">Απαιτείται σύνδεση μέσω του παρόχου</string>

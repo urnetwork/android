@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Otevírá se i na</string>
     <string name="approval_field_query">Přidáno k adrese</string>
     <string name="approval_field_raised">Vyžádáno</string>
+    <string name="approval_field_rating">Hodnocení (1–5)</string>
     <string name="approval_field_reaches">Dostane se na</string>
     <string name="approval_field_read_by">Kdo ji čte</string>
     <string name="approval_field_read_only">Jen čte</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Služba</string>
     <string name="approval_field_session">Relace</string>
     <string name="approval_field_setting">Nastavení</string>
+    <string name="approval_field_setup_minutes">Časový limit instalace v minutách</string>
     <string name="approval_field_setup_sites">Weby potřebné k nastavení</string>
     <string name="approval_field_severity">Jak je to vážné</string>
     <string name="approval_field_shares">Co se sdílí</string>
     <string name="approval_field_size">Velikost stroje</string>
     <string name="approval_field_socket_name">Odpovídá jako</string>
+    <string name="approval_field_spend_limit">Limit útraty</string>
     <string name="approval_field_strangers">Mohou se k němu dostat cizí lidé</string>
     <string name="approval_field_support_item">Navazuje na</string>
     <string name="approval_field_support_kind">Téma</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Když je relace zaneprázdněná</string>
     <string name="approval_field_why">Proč se ptá</string>
     <string name="approval_field_widens">Nové v tomto schválení</string>
+    <string name="approval_field_worked">Oprava funguje</string>
     <string name="approval_file_again">Otevřít znovu</string>
     <string name="approval_file_failed">Tento soubor nelze zobrazit, takže zprávu tady nemůžete schválit.</string>
     <string name="approval_file_open">Otevřít</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">Počítač se zničí se vším, co na něm je, a jeho nastavení se vymaže.</string>
     <string name="approval_note_does_delete_record">Smaže všechny záznamy s tímto názvem a typem.</string>
     <string name="approval_note_does_delete_ref">Tento push maže větev nebo tag na serveru Git.</string>
+    <string name="approval_note_does_expose">Zařízení, kterým to pravidla vaší sítě dovolují, se dostanou k tomu, co je uvedeno zde, přes zařízení uvedené zde.</string>
+    <string name="approval_note_does_expose_internet">Zařízení, kterým to pravidla vaší sítě dovolují, se dostanou na internet přes zařízení uvedené zde.</string>
+    <string name="approval_note_does_expose_unnamed">Žádost neuvádí, na kterém počítači tento port je. Může to být kterýkoli, ke kterému se zařízení uvedené zde dostane.</string>
     <string name="approval_note_does_finish_work">Schválením se tato práce sloučí a odešle podle plánu uvedeného zde.</string>
     <string name="approval_note_does_git_cloud">Agenti na vašich cloudových počítačích mohou od této chvíle číst tento repozitář. Co tam přečtou, se může dostat na internet.</string>
     <string name="approval_note_does_git_list">Vaši agenti mohou od této chvíle číst tento repozitář, dokud ho neodeberete ze svého seznamu. Na každý push se vás dál zeptáme.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Toto zařízení nemohlo přečíst vše, čeho se tato žádost týká.</string>
     <string name="approval_note_runs_unwatched">Na tyto běhy nikdo nedohlíží. Platí podmínky vašeho tarifu a jejich dodržení je na vás.</string>
     <string name="approval_note_support_files">Soubory v této zprávě tu nelze zobrazit.</string>
+    <string name="approval_note_support_image">Obrázek v této zprávě může obsahovat víc, než je vidět, například komentář. Odešle se to také a tady to není zobrazené.</string>
     <string name="approval_note_support_readers">Tuto zprávu si přečte podpora URnetwork a společnosti uvedené v jejím oznámení.</string>
     <string name="approval_note_support_readers_own">Tuto zprávu si přečte člověk z týmu podpory URnetwork a agent AI na našich vlastních počítačích.</string>
     <string name="approval_note_support_readers_person">Tuto zprávu si přečte člověk z týmu podpory URnetwork.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Každý den</string>
     <string name="approval_word_everyone">Veřejné</string>
     <string name="approval_word_feature">Nápad</string>
+    <string name="approval_word_fix_check">Kontrola opravy</string>
     <string name="approval_word_friday">Pátek</string>
     <string name="approval_word_from_container">Přichází z kontejneru v enklávě</string>
     <string name="approval_word_from_enclave">Přichází z enklávy</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Závažný problém</string>
     <string name="approval_word_may_answer">Přijímat spojení na tento název</string>
     <string name="approval_word_may_connect">Připojit se k tomu</string>
+    <string name="approval_word_may_prompt_agent">Zadávat relaci úkoly a zastavovat je</string>
     <string name="approval_word_may_publish">Zveřejnit na této adrese</string>
     <string name="approval_word_may_route">Přenášet provoz na tyto adresy</string>
     <string name="approval_word_may_run_agents">Spouštět tam agenty a odpovídat jim</string>
+    <string name="approval_word_may_see_agent">Vidět, jestli relace pracuje, nebo čeká</string>
     <string name="approval_word_merge_push">Sloučit a odeslat</string>
     <string name="approval_word_monday">Pondělí</string>
     <string name="approval_word_network_members">Členové vaší sítě</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Přesune se na jiný commit</string>
     <string name="approval_word_ref_new">Tam nové</string>
     <string name="approval_word_ref_replaces">Commity se tam nahradí</string>
+    <string name="approval_word_review">Recenze</string>
     <string name="approval_word_runs_agents">Spouštění agentů</string>
     <string name="approval_word_runs_search">Hledání v datech vaší sítě, jejichž kopii uchovává</string>
     <string name="approval_word_same_family">Stejná rodina jako u pracovního modelu. Jiná není povolena.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Tato pozvánka je do jiného týmu.</string>
     <string name="team_ask_part">Konec této pozvánky chybí. Vložte celý odkaz.</string>
     <string name="team_ask_waits">Čeká se, až někdo toto zařízení vpustí</string>
+    <string name="team_audit_access_suspended">Přístup pozastaven</string>
     <string name="team_audit_api_key_created">Klíč API vytvořen</string>
     <string name="team_audit_api_key_deleted">Klíč API smazán</string>
     <string name="team_audit_app_disconnected">Aplikace jedné osoby byla odpojena</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Změna podepsána</string>
     <string name="team_audit_charges_off">Placení za data na jiných webech vypnuto</string>
     <string name="team_audit_charges_on">Placení za data na jiných webech zapnuto</string>
+    <string name="team_audit_checkout_opened">Platební stránka tarifu otevřena</string>
     <string name="team_audit_device_access_ended">Přístup zařízení ukončen</string>
     <string name="team_audit_device_owner_changed">Vlastník zařízení změněn</string>
     <string name="team_audit_device_refused">Čekající zařízení odmítnuto</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Doména ověřena</string>
     <string name="team_audit_event">Událost</string>
     <string name="team_audit_group_changed">Skupina adresáře změněna</string>
+    <string name="team_audit_indexer_restarted">Indexer spuštěn znovu</string>
     <string name="team_audit_invite_revoked">Pozvánka stažena</string>
     <string name="team_audit_log">Protokol auditu</string>
     <string name="team_audit_mail_off">Pošta pro síť vypnuta</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">Poštovní záznamy změněny</string>
     <string name="team_audit_mail_records_fault">Poštovní záznamy potřebují opravu</string>
     <string name="team_audit_mail_records_fixed">Poštovní záznamy opraveny</string>
+    <string name="team_audit_name_case_answered">Odpověď v případu názvu</string>
+    <string name="team_audit_name_case_appealed">Podáno odvolání proti rozhodnutí o názvu</string>
+    <string name="team_audit_name_claim_objected">Vznesena námitka proti nároku na název sítě</string>
+    <string name="team_audit_name_claim_withdrawn">Nárok na název stažen</string>
+    <string name="team_audit_name_claimed">Uplatněn nárok na název sítě</string>
+    <string name="team_audit_name_moved">Název sítě změněn nárokem nebo rozhodnutím</string>
     <string name="team_audit_network_alias_changed">Alias sítě změněn</string>
     <string name="team_audit_network_name_returned">Název sítě obnoven</string>
     <string name="team_audit_network_renamed">Síť přejmenována</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Osoba přidána</string>
     <string name="team_audit_person_approved">Osoba schválena</string>
     <string name="team_audit_person_asked">Požádáno o přidání osoby</string>
+    <string name="team_audit_person_deadline_cleared">Termín pro přihlášení člověka zrušen</string>
     <string name="team_audit_person_invited">Osoba pozvána</string>
     <string name="team_audit_person_left">Osoba odešla</string>
     <string name="team_audit_person_let_back_in">Osoba znovu vpuštěna</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Přístup člověka pozastaven</string>
     <string name="team_audit_person_withdrawn">Žádost o osobu stažena</string>
     <string name="team_audit_preapproval_added">Předběžné schválení přidáno</string>
+    <string name="team_audit_preapproval_removed">Předběžné schválení odebráno</string>
     <string name="team_audit_project_not_restored">Projekt neobnoven</string>
     <string name="team_audit_project_partly_restored">Projekt částečně obnoven</string>
     <string name="team_audit_provider_added">Poskytovatel identity přidán</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Omezení zrušeno</string>
     <string name="team_audit_result">Výsledek</string>
     <string name="team_audit_roles_changed">Role změněny</string>
+    <string name="team_audit_seats_added">Místa přidána</string>
+    <string name="team_audit_seats_removed">Místa odebrána</string>
     <string name="team_audit_sign_in_not_required">Povoleny jiné způsoby přihlášení</string>
     <string name="team_audit_sign_in_repaired">Vlastník otevřel opravu přihlašování</string>
     <string name="team_audit_sign_in_required">Vyžadováno přihlášení přes poskytovatele</string>

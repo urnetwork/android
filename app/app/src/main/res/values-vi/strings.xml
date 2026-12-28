@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Cũng mở tại</string>
     <string name="approval_field_query">Thêm vào địa chỉ</string>
     <string name="approval_field_raised">Thời điểm yêu cầu</string>
+    <string name="approval_field_rating">Điểm đánh giá (1–5)</string>
     <string name="approval_field_reaches">Có thể truy cập</string>
     <string name="approval_field_read_by">Người đọc</string>
     <string name="approval_field_read_only">Chỉ đọc</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Dịch vụ</string>
     <string name="approval_field_session">Phiên</string>
     <string name="approval_field_setting">Cài đặt</string>
+    <string name="approval_field_setup_minutes">Giới hạn thời gian thiết lập tính bằng phút</string>
     <string name="approval_field_setup_sites">Trang cần để thiết lập</string>
     <string name="approval_field_severity">Mức độ nghiêm trọng</string>
     <string name="approval_field_shares">Nội dung chia sẻ</string>
     <string name="approval_field_size">Cỡ máy</string>
     <string name="approval_field_socket_name">Trả lời với tên</string>
+    <string name="approval_field_spend_limit">Hạn mức chi tiêu</string>
     <string name="approval_field_strangers">Người lạ có thể truy cập</string>
     <string name="approval_field_support_item">Tiếp nối</string>
     <string name="approval_field_support_kind">Chủ đề</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Nếu phiên đang bận</string>
     <string name="approval_field_why">Lý do hỏi</string>
     <string name="approval_field_widens">Điểm mới trong lần phê duyệt này</string>
+    <string name="approval_field_worked">Bản sửa có hiệu quả</string>
     <string name="approval_file_again">Mở lại</string>
     <string name="approval_file_failed">Không thể hiển thị tệp này nên bạn không thể phê duyệt tin nhắn ở đây.</string>
     <string name="approval_file_open">Mở</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">Máy bị hủy cùng mọi thứ trên đó, và cài đặt của nó bị xóa.</string>
     <string name="approval_note_does_delete_record">Xóa mọi bản ghi có tên và loại này.</string>
     <string name="approval_note_does_delete_ref">Lần push này xóa một nhánh hoặc thẻ trên máy chủ Git.</string>
+    <string name="approval_note_does_expose">Các thiết bị được chính sách mạng của bạn cho phép có thể truy cập những gì nêu ở đây, thông qua thiết bị nêu ở đây.</string>
+    <string name="approval_note_does_expose_internet">Các thiết bị được chính sách mạng của bạn cho phép có thể truy cập internet thông qua thiết bị nêu ở đây.</string>
+    <string name="approval_note_does_expose_unnamed">Yêu cầu không cho biết cổng này nằm trên máy nào. Đó có thể là bất kỳ máy nào mà thiết bị nêu ở đây truy cập được.</string>
     <string name="approval_note_does_finish_work">Nếu bạn duyệt, phần việc này được hợp nhất và gửi đi theo kế hoạch ở đây.</string>
     <string name="approval_note_does_git_cloud">Từ giờ các tác nhân trên máy tính đám mây của bạn có thể đọc kho này. Những gì chúng đọc ở đó có thể đi ra internet.</string>
     <string name="approval_note_does_git_list">Từ giờ các tác nhân của bạn có thể đọc kho này, cho đến khi bạn xóa nó khỏi danh sách. Mỗi lần push vẫn sẽ hỏi bạn.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Thiết bị này không đọc được mọi thứ mà yêu cầu này nói đến.</string>
     <string name="approval_note_runs_unwatched">Không ai theo dõi các lần chạy này. Điều khoản gói của bạn được áp dụng và bạn chịu trách nhiệm tuân thủ.</string>
     <string name="approval_note_support_files">Không thể hiển thị ở đây các tệp trong tin nhắn này.</string>
+    <string name="approval_note_support_image">Một hình ảnh trong tin nhắn này có thể chứa nhiều hơn những gì bạn thấy, chẳng hạn như một chú thích. Phần đó cũng được gửi đi và không hiển thị ở đây.</string>
     <string name="approval_note_support_readers">Bộ phận hỗ trợ của URnetwork và các công ty nêu trong thông báo của họ sẽ đọc tin nhắn này.</string>
     <string name="approval_note_support_readers_own">Một người trong nhóm hỗ trợ của URnetwork và một tác nhân AI trên máy của chính chúng tôi sẽ đọc tin nhắn này.</string>
     <string name="approval_note_support_readers_person">Một người trong nhóm hỗ trợ của URnetwork sẽ đọc tin nhắn này.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Mỗi ngày</string>
     <string name="approval_word_everyone">Công khai</string>
     <string name="approval_word_feature">Ý tưởng</string>
+    <string name="approval_word_fix_check">Kiểm tra bản sửa</string>
     <string name="approval_word_friday">Thứ Sáu</string>
     <string name="approval_word_from_container">Đến từ một container trong vùng bảo mật</string>
     <string name="approval_word_from_enclave">Đến từ một vùng bảo mật</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Vấn đề nghiêm trọng</string>
     <string name="approval_word_may_answer">Trả lời kết nối tới tên này</string>
     <string name="approval_word_may_connect">Kết nối tới đó</string>
+    <string name="approval_word_may_prompt_agent">Giao nhiệm vụ cho phiên và dừng các nhiệm vụ ấy</string>
     <string name="approval_word_may_publish">Xuất bản tại địa chỉ này</string>
     <string name="approval_word_may_route">Chuyển lưu lượng tới các địa chỉ này</string>
     <string name="approval_word_may_run_agents">Khởi chạy tác nhân ở đó và trả lời chúng</string>
+    <string name="approval_word_may_see_agent">Xem phiên đang làm việc hay đang chờ</string>
     <string name="approval_word_merge_push">Hợp nhất và đẩy</string>
     <string name="approval_word_monday">Thứ Hai</string>
     <string name="approval_word_network_members">Thành viên trong mạng của bạn</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Chuyển sang commit khác</string>
     <string name="approval_word_ref_new">Mới ở đó</string>
     <string name="approval_word_ref_replaces">Commit ở đó bị thay thế</string>
+    <string name="approval_word_review">Bài đánh giá</string>
     <string name="approval_word_runs_agents">Chạy tác nhân</string>
     <string name="approval_word_runs_search">Tìm trong dữ liệu mạng của bạn, vốn được giữ một bản sao tại đây</string>
     <string name="approval_word_same_family">Cùng họ với mô hình thực thi. Không được dùng họ khác ở đây.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Lời mời này dành cho nhóm khác.</string>
     <string name="team_ask_part">Lời mời này thiếu phần cuối. Hãy dán toàn bộ liên kết.</string>
     <string name="team_ask_waits">Đang chờ ai đó cho thiết bị này vào</string>
+    <string name="team_audit_access_suspended">Đã tạm ngưng quyền truy cập</string>
     <string name="team_audit_api_key_created">Đã tạo khóa API</string>
     <string name="team_audit_api_key_deleted">Đã xóa khóa API</string>
     <string name="team_audit_app_disconnected">Ứng dụng của một người đã bị ngắt kết nối</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Đã ký thay đổi</string>
     <string name="team_audit_charges_off">Đã tắt trả tiền dữ liệu trên trang khác</string>
     <string name="team_audit_charges_on">Đã bật trả tiền dữ liệu trên trang khác</string>
+    <string name="team_audit_checkout_opened">Đã mở trang thanh toán của gói</string>
     <string name="team_audit_device_access_ended">Quyền truy cập của một thiết bị đã chấm dứt</string>
     <string name="team_audit_device_owner_changed">Đã đổi chủ thiết bị</string>
     <string name="team_audit_device_refused">Đã từ chối thiết bị đang chờ</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Đã xác minh miền</string>
     <string name="team_audit_event">Sự kiện</string>
     <string name="team_audit_group_changed">Đã thay đổi nhóm trong danh bạ</string>
+    <string name="team_audit_indexer_restarted">Đã khởi động lại trình lập chỉ mục</string>
     <string name="team_audit_invite_revoked">Đã rút lại lời mời</string>
     <string name="team_audit_log">Nhật ký kiểm toán</string>
     <string name="team_audit_mail_off">Đã tắt thư cho mạng</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">Đã thay đổi bản ghi thư</string>
     <string name="team_audit_mail_records_fault">Bản ghi thư cần sửa</string>
     <string name="team_audit_mail_records_fixed">Đã sửa bản ghi thư</string>
+    <string name="team_audit_name_case_answered">Đã trả lời trong vụ việc về một tên</string>
+    <string name="team_audit_name_case_appealed">Đã khiếu nại quyết định về một tên</string>
+    <string name="team_audit_name_claim_objected">Đã phản đối một yêu cầu đối với tên mạng</string>
+    <string name="team_audit_name_claim_withdrawn">Đã rút lại yêu cầu nhận tên</string>
+    <string name="team_audit_name_claimed">Đã yêu cầu nhận một tên mạng</string>
+    <string name="team_audit_name_moved">Đã đổi tên mạng theo một yêu cầu hoặc quyết định</string>
     <string name="team_audit_network_alias_changed">Đã đổi bí danh của mạng</string>
     <string name="team_audit_network_name_returned">Đã khôi phục tên mạng</string>
     <string name="team_audit_network_renamed">Đã đổi tên mạng</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Đã thêm một người</string>
     <string name="team_audit_person_approved">Đã phê duyệt một người</string>
     <string name="team_audit_person_asked">Đã yêu cầu thêm một người</string>
+    <string name="team_audit_person_deadline_cleared">Đã bỏ thời hạn đăng nhập của một người</string>
     <string name="team_audit_person_invited">Đã mời một người</string>
     <string name="team_audit_person_left">Có người đã rời đi</string>
     <string name="team_audit_person_let_back_in">Đã cho người này vào lại</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Đã tạm ngưng quyền truy cập của một người</string>
     <string name="team_audit_person_withdrawn">Đã rút yêu cầu thêm người</string>
     <string name="team_audit_preapproval_added">Đã thêm phê duyệt trước</string>
+    <string name="team_audit_preapproval_removed">Đã xóa phê duyệt trước</string>
     <string name="team_audit_project_not_restored">Dự án chưa được khôi phục</string>
     <string name="team_audit_project_partly_restored">Dự án được khôi phục một phần</string>
     <string name="team_audit_provider_added">Đã thêm nhà cung cấp danh tính</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Đã gỡ hạn chế</string>
     <string name="team_audit_result">Kết quả</string>
     <string name="team_audit_roles_changed">Đã thay đổi vai trò</string>
+    <string name="team_audit_seats_added">Đã thêm chỗ</string>
+    <string name="team_audit_seats_removed">Đã bớt chỗ</string>
     <string name="team_audit_sign_in_not_required">Đã cho phép các cách đăng nhập khác</string>
     <string name="team_audit_sign_in_repaired">Chủ sở hữu đã mở phần sửa đăng nhập</string>
     <string name="team_audit_sign_in_required">Đã bắt buộc đăng nhập qua nhà cung cấp</string>

@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">Şurada da açılır</string>
     <string name="approval_field_query">Adrese eklenen</string>
     <string name="approval_field_raised">İstenme zamanı</string>
+    <string name="approval_field_rating">Puan (1–5)</string>
     <string name="approval_field_reaches">Ulaşabildiği yer</string>
     <string name="approval_field_read_by">Okuyan</string>
     <string name="approval_field_read_only">Yalnızca okuma</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">Hizmet</string>
     <string name="approval_field_session">Oturum</string>
     <string name="approval_field_setting">Ayar</string>
+    <string name="approval_field_setup_minutes">Dakika olarak kurulum süresi sınırı</string>
     <string name="approval_field_setup_sites">Kurulum için gereken siteler</string>
     <string name="approval_field_severity">Ne kadar ciddi</string>
     <string name="approval_field_shares">Paylaşılan</string>
     <string name="approval_field_size">Makine boyutu</string>
     <string name="approval_field_socket_name">Yanıt verdiği ad</string>
+    <string name="approval_field_spend_limit">Harcama sınırı</string>
     <string name="approval_field_strangers">Yabancılar erişebilir</string>
     <string name="approval_field_support_item">Devamı olduğu</string>
     <string name="approval_field_support_kind">Konu</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">Oturum meşgulse</string>
     <string name="approval_field_why">Neden soruyor</string>
     <string name="approval_field_widens">Bu onaydaki yenilikler</string>
+    <string name="approval_field_worked">Düzeltme işe yarıyor</string>
     <string name="approval_file_again">Yeniden aç</string>
     <string name="approval_file_failed">Bu dosya gösterilemiyor, bu yüzden mesajı burada onaylayamazsınız.</string>
     <string name="approval_file_open">Aç</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">Makine içindeki her şeyle birlikte yok edilir ve ayarları silinir.</string>
     <string name="approval_note_does_delete_record">Bu ada ve türe sahip tüm kayıtları siler.</string>
     <string name="approval_note_does_delete_ref">Bu push, Git sunucusunda bir dalı veya etiketi siler.</string>
+    <string name="approval_note_does_expose">Ağınızın ilkesinin izin verdiği cihazlar, burada adı geçen cihaz üzerinden burada adı geçenlere erişebilir.</string>
+    <string name="approval_note_does_expose_internet">Ağınızın ilkesinin izin verdiği cihazlar, burada adı geçen cihaz üzerinden internete erişebilir.</string>
+    <string name="approval_note_does_expose_unnamed">İstek, bu bağlantı noktasının hangi makinede olduğunu söylemiyor. Burada adı geçen cihazın eriştiği herhangi bir makine olabilir.</string>
     <string name="approval_note_does_finish_work">Onaylarsanız bu iş buradaki plana göre birleştirilip gönderilir.</string>
     <string name="approval_note_does_git_cloud">Bulut bilgisayarlarınızdaki ajanlar bundan sonra bu depoyu okuyabilir. Orada okudukları internete ulaşabilir.</string>
     <string name="approval_note_does_git_list">Ajanlarınız, siz listenizden çıkarana kadar bundan sonra bu depoyu okuyabilir. Her push yine size sorulur.</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">Bu cihaz, bu isteğin kapsadığı her şeyi okuyamadı.</string>
     <string name="approval_note_runs_unwatched">Bu çalıştırmaları kimse izlemez. Planınızın koşulları geçerlidir ve bunlara uymak size düşer.</string>
     <string name="approval_note_support_files">Bu mesajdaki dosyalar burada gösterilemez.</string>
+    <string name="approval_note_support_image">Bu mesajdaki bir görsel, görünenden fazlasını içerebilir, örneğin bir yorum. O da gönderilir ve burada gösterilmez.</string>
     <string name="approval_note_support_readers">Bu mesajı URnetwork desteği ve bildiriminde adı geçen şirketler okuyacak.</string>
     <string name="approval_note_support_readers_own">Bu mesajı URnetwork destek ekibinden bir kişi ve kendi makinelerimizdeki bir yapay zekâ ajanı okuyacak.</string>
     <string name="approval_note_support_readers_person">Bu mesajı URnetwork destek ekibinden bir kişi okuyacak.</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">Her gün</string>
     <string name="approval_word_everyone">Herkese açık</string>
     <string name="approval_word_feature">Fikir</string>
+    <string name="approval_word_fix_check">Düzeltme kontrolü</string>
     <string name="approval_word_friday">Cuma</string>
     <string name="approval_word_from_container">Bir enklav içindeki kapsayıcıdan geliyor</string>
     <string name="approval_word_from_enclave">Bir enklavdan geliyor</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">Ciddi sorun</string>
     <string name="approval_word_may_answer">Bu ada gelen bağlantılara yanıt verme</string>
     <string name="approval_word_may_connect">Ona bağlanma</string>
+    <string name="approval_word_may_prompt_agent">Oturuma görev verme ve görevleri durdurma</string>
     <string name="approval_word_may_publish">Bu adreste yayınlama</string>
     <string name="approval_word_may_route">Bu adreslere trafik taşıma</string>
     <string name="approval_word_may_run_agents">Orada ajan başlatma ve onlara yanıt verme</string>
+    <string name="approval_word_may_see_agent">Oturumun çalıştığını mı beklediğini mi görme</string>
     <string name="approval_word_merge_push">Birleştir ve gönder</string>
     <string name="approval_word_monday">Pazartesi</string>
     <string name="approval_word_network_members">Ağınızın üyeleri</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">Başka bir commit’e taşınır</string>
     <string name="approval_word_ref_new">Orada yeni</string>
     <string name="approval_word_ref_replaces">Oradaki commit’ler değiştirilir</string>
+    <string name="approval_word_review">Değerlendirme</string>
     <string name="approval_word_runs_agents">Ajan çalıştırma</string>
     <string name="approval_word_runs_search">Bir kopyasını tuttuğu ağınızın verilerinde arama</string>
     <string name="approval_word_same_family">Çalışan modelle aynı aileden. Burada başka bir aileye izin verilmiyor.</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">Bu davet başka bir ekip için.</string>
     <string name="team_ask_part">Bu davetin sonu eksik. Bağlantının tamamını yapıştırın.</string>
     <string name="team_ask_waits">Birinin bu cihazı içeri alması bekleniyor</string>
+    <string name="team_audit_access_suspended">Erişim askıya alındı</string>
     <string name="team_audit_api_key_created">API anahtarı oluşturuldu</string>
     <string name="team_audit_api_key_deleted">API anahtarı silindi</string>
     <string name="team_audit_app_disconnected">Bir kişinin uygulamasının bağlantısı kesildi</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">Değişiklik imzalandı</string>
     <string name="team_audit_charges_off">Diğer sitelerdeki veriler için ödeme kapatıldı</string>
     <string name="team_audit_charges_on">Diğer sitelerdeki veriler için ödeme açıldı</string>
+    <string name="team_audit_checkout_opened">Planın ödeme sayfası açıldı</string>
     <string name="team_audit_device_access_ended">Cihazın erişimi sona erdi</string>
     <string name="team_audit_device_owner_changed">Cihazın sahibi değişti</string>
     <string name="team_audit_device_refused">Bekleyen cihaz reddedildi</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">Alan adı doğrulandı</string>
     <string name="team_audit_event">Olay</string>
     <string name="team_audit_group_changed">Dizin grubu değişti</string>
+    <string name="team_audit_indexer_restarted">Dizinleyici yeniden başlatıldı</string>
     <string name="team_audit_invite_revoked">Davet geri alındı</string>
     <string name="team_audit_log">Denetim günlüğü</string>
     <string name="team_audit_mail_off">Ağ için e-posta kapatıldı</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">Posta kayıtları değişti</string>
     <string name="team_audit_mail_records_fault">Posta kayıtlarının düzeltilmesi gerekiyor</string>
     <string name="team_audit_mail_records_fixed">Posta kayıtları düzeltildi</string>
+    <string name="team_audit_name_case_answered">Bir ad hakkındaki dosyada yanıt verildi</string>
+    <string name="team_audit_name_case_appealed">Bir ad hakkındaki karara itiraz edildi</string>
+    <string name="team_audit_name_claim_objected">Ağın adına yönelik bir talebe karşı çıkıldı</string>
+    <string name="team_audit_name_claim_withdrawn">Bir ad talebi geri çekildi</string>
+    <string name="team_audit_name_claimed">Bir ağ adı talep edildi</string>
+    <string name="team_audit_name_moved">Ağın adı bir talep veya kararla değiştirildi</string>
     <string name="team_audit_network_alias_changed">Ağın takma adı değişti</string>
     <string name="team_audit_network_name_returned">Ağ adı geri geldi</string>
     <string name="team_audit_network_renamed">Ağın adı değiştirildi</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">Kişi eklendi</string>
     <string name="team_audit_person_approved">Kişi onaylandı</string>
     <string name="team_audit_person_asked">Kişi eklenmesi istendi</string>
+    <string name="team_audit_person_deadline_cleared">Kişinin oturum açma son tarihi kaldırıldı</string>
     <string name="team_audit_person_invited">Kişi davet edildi</string>
     <string name="team_audit_person_left">Kişi ayrıldı</string>
     <string name="team_audit_person_let_back_in">Kişi yeniden içeri alındı</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">Kişinin erişimi askıya alındı</string>
     <string name="team_audit_person_withdrawn">Kişi isteği geri çekildi</string>
     <string name="team_audit_preapproval_added">Ön onay eklendi</string>
+    <string name="team_audit_preapproval_removed">Ön onay kaldırıldı</string>
     <string name="team_audit_project_not_restored">Proje geri yüklenmedi</string>
     <string name="team_audit_project_partly_restored">Proje kısmen geri yüklendi</string>
     <string name="team_audit_provider_added">Kimlik sağlayıcısı eklendi</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">Kısıtlama kaldırıldı</string>
     <string name="team_audit_result">Sonuç</string>
     <string name="team_audit_roles_changed">Roller değişti</string>
+    <string name="team_audit_seats_added">Koltuk eklendi</string>
+    <string name="team_audit_seats_removed">Koltuk kaldırıldı</string>
     <string name="team_audit_sign_in_not_required">Diğer giriş yollarına izin verildi</string>
     <string name="team_audit_sign_in_repaired">Sahip, giriş onarımını açtı</string>
     <string name="team_audit_sign_in_required">Sağlayıcı girişi zorunlu kılındı</string>

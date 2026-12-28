@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">เปิดได้ที่นี่ด้วย</string>
     <string name="approval_field_query">เพิ่มต่อท้ายที่อยู่</string>
     <string name="approval_field_raised">ขอเมื่อ</string>
+    <string name="approval_field_rating">คะแนน (1–5)</string>
     <string name="approval_field_reaches">เข้าถึงได้</string>
     <string name="approval_field_read_by">ผู้อ่าน</string>
     <string name="approval_field_read_only">อ่านอย่างเดียว</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">บริการ</string>
     <string name="approval_field_session">เซสชัน</string>
     <string name="approval_field_setting">การตั้งค่า</string>
+    <string name="approval_field_setup_minutes">ขีดจำกัดเวลาติดตั้งเป็นนาที</string>
     <string name="approval_field_setup_sites">เว็บไซต์ที่ต้องใช้ตอนตั้งค่า</string>
     <string name="approval_field_severity">ร้ายแรงแค่ไหน</string>
     <string name="approval_field_shares">สิ่งที่แชร์</string>
     <string name="approval_field_size">ขนาดเครื่อง</string>
     <string name="approval_field_socket_name">ตอบในชื่อ</string>
+    <string name="approval_field_spend_limit">วงเงินใช้จ่าย</string>
     <string name="approval_field_strangers">คนแปลกหน้าเข้าถึงได้</string>
     <string name="approval_field_support_item">ต่อจาก</string>
     <string name="approval_field_support_kind">เรื่อง</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">หากเซสชันไม่ว่าง</string>
     <string name="approval_field_why">เหตุผลที่ถาม</string>
     <string name="approval_field_widens">สิ่งใหม่ในการอนุมัตินี้</string>
+    <string name="approval_field_worked">การแก้ไขได้ผล</string>
     <string name="approval_file_again">เปิดอีกครั้ง</string>
     <string name="approval_file_failed">แสดงไฟล์นี้ไม่ได้ คุณจึงอนุมัติข้อความที่นี่ไม่ได้</string>
     <string name="approval_file_open">เปิด</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">เครื่องจะถูกทำลายพร้อมทุกอย่างในเครื่อง และการตั้งค่าจะถูกลบ</string>
     <string name="approval_note_does_delete_record">ลบทุกระเบียนที่มีชื่อและประเภทนี้</string>
     <string name="approval_note_does_delete_ref">การพุชนี้ลบสาขาหรือแท็กบนเซิร์ฟเวอร์ Git</string>
+    <string name="approval_note_does_expose">อุปกรณ์ที่นโยบายเครือข่ายของคุณอนุญาตจะเข้าถึงสิ่งที่ระบุไว้ที่นี่ได้ ผ่านอุปกรณ์ที่ระบุไว้ที่นี่</string>
+    <string name="approval_note_does_expose_internet">อุปกรณ์ที่นโยบายเครือข่ายของคุณอนุญาตจะเข้าถึงอินเทอร์เน็ตได้ผ่านอุปกรณ์ที่ระบุไว้ที่นี่</string>
+    <string name="approval_note_does_expose_unnamed">คำขอไม่ได้บอกว่าพอร์ตนี้อยู่บนเครื่องใด อาจเป็นเครื่องใดก็ได้ที่อุปกรณ์ที่ระบุไว้ที่นี่เข้าถึงได้</string>
     <string name="approval_note_does_finish_work">เมื่ออนุมัติ งานนี้จะถูกรวมและส่งตามแผนที่นี่</string>
     <string name="approval_note_does_git_cloud">นับจากนี้เอเจนต์บนคอมพิวเตอร์คลาวด์ของคุณอ่านที่เก็บนี้ได้ สิ่งที่อ่านที่นั่นอาจไปถึงอินเทอร์เน็ต</string>
     <string name="approval_note_does_git_list">นับจากนี้เอเจนต์ของคุณอ่านที่เก็บนี้ได้จนกว่าคุณจะนำออกจากรายการ และจะยังถามคุณทุกครั้งที่พุช</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">อุปกรณ์นี้อ่านทุกอย่างที่คำขอนี้เกี่ยวข้องไม่ได้</string>
     <string name="approval_note_runs_unwatched">ไม่มีใครเฝ้าดูการทำงานเหล่านี้ ข้อกำหนดของแพ็กเกจคุณมีผล และคุณต้องปฏิบัติตามเอง</string>
     <string name="approval_note_support_files">แสดงไฟล์ในข้อความนี้ที่นี่ไม่ได้</string>
+    <string name="approval_note_support_image">รูปภาพในข้อความนี้อาจมีข้อมูลมากกว่าที่เห็น เช่น ความคิดเห็น ข้อมูลนั้นจะถูกส่งไปด้วยและไม่แสดงที่นี่</string>
     <string name="approval_note_support_readers">ฝ่ายสนับสนุนของ URnetwork และบริษัทที่ระบุในคำชี้แจงจะอ่านข้อความนี้</string>
     <string name="approval_note_support_readers_own">เจ้าหน้าที่ในทีมสนับสนุนของ URnetwork และเอเจนต์ AI บนเครื่องของเราเองจะอ่านข้อความนี้</string>
     <string name="approval_note_support_readers_person">เจ้าหน้าที่ในทีมสนับสนุนของ URnetwork จะอ่านข้อความนี้</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">ทุกวัน</string>
     <string name="approval_word_everyone">สาธารณะ</string>
     <string name="approval_word_feature">ข้อเสนอแนะ</string>
+    <string name="approval_word_fix_check">การตรวจสอบการแก้ไข</string>
     <string name="approval_word_friday">วันศุกร์</string>
     <string name="approval_word_from_container">มาจากคอนเทนเนอร์ในเอนเคลฟ</string>
     <string name="approval_word_from_enclave">มาจากเอนเคลฟ</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">ปัญหาร้ายแรง</string>
     <string name="approval_word_may_answer">ตอบการเชื่อมต่อมายังชื่อนี้</string>
     <string name="approval_word_may_connect">เชื่อมต่อ</string>
+    <string name="approval_word_may_prompt_agent">มอบหมายงานให้เซสชันและหยุดงานเหล่านั้น</string>
     <string name="approval_word_may_publish">เผยแพร่ที่ที่อยู่นี้</string>
     <string name="approval_word_may_route">ส่งทราฟฟิกไปยังที่อยู่เหล่านี้</string>
     <string name="approval_word_may_run_agents">เริ่มเอเจนต์ที่นั่นและตอบเอเจนต์</string>
+    <string name="approval_word_may_see_agent">ดูว่าเซสชันกำลังทำงานหรือรออยู่</string>
     <string name="approval_word_merge_push">รวมและส่ง</string>
     <string name="approval_word_monday">วันจันทร์</string>
     <string name="approval_word_network_members">สมาชิกในเครือข่ายของคุณ</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">ย้ายไปยังคอมมิตอื่น</string>
     <string name="approval_word_ref_new">ใหม่ที่นั่น</string>
     <string name="approval_word_ref_replaces">คอมมิตที่นั่นถูกแทนที่</string>
+    <string name="approval_word_review">รีวิว</string>
     <string name="approval_word_runs_agents">รันเอเจนต์</string>
     <string name="approval_word_runs_search">ค้นหาข้อมูลในเครือข่ายของคุณ ซึ่งมีสำเนาเก็บไว้ในนี้</string>
     <string name="approval_word_same_family">ตระกูลเดียวกับโมเดลทำงาน ที่นี่ไม่อนุญาตให้ใช้ตระกูลอื่น</string>
@@ -6331,6 +6343,7 @@
     <string name="team_ask_other_team">คำเชิญนี้เป็นของทีมอื่น</string>
     <string name="team_ask_part">ส่วนท้ายของคำเชิญนี้หายไป วางลิงก์ทั้งหมด</string>
     <string name="team_ask_waits">กำลังรอให้ใครสักคนอนุญาตอุปกรณ์นี้</string>
+    <string name="team_audit_access_suspended">ระงับการเข้าถึงแล้ว</string>
     <string name="team_audit_api_key_created">สร้างคีย์ API แล้ว</string>
     <string name="team_audit_api_key_deleted">ลบคีย์ API แล้ว</string>
     <string name="team_audit_app_disconnected">ยกเลิกการเชื่อมต่อแอปของบุคคลหนึ่งแล้ว</string>
@@ -6344,6 +6357,7 @@
     <string name="team_audit_change_signed">ลงนามการเปลี่ยนแปลงแล้ว</string>
     <string name="team_audit_charges_off">ปิดการจ่ายค่าข้อมูลบนเว็บไซต์อื่นแล้ว</string>
     <string name="team_audit_charges_on">เปิดการจ่ายค่าข้อมูลบนเว็บไซต์อื่นแล้ว</string>
+    <string name="team_audit_checkout_opened">เปิดหน้าชำระเงินของแพ็กเกจแล้ว</string>
     <string name="team_audit_device_access_ended">การเข้าถึงของอุปกรณ์สิ้นสุดแล้ว</string>
     <string name="team_audit_device_owner_changed">เปลี่ยนเจ้าของอุปกรณ์แล้ว</string>
     <string name="team_audit_device_refused">ปฏิเสธอุปกรณ์ที่รออยู่แล้ว</string>
@@ -6353,6 +6367,7 @@
     <string name="team_audit_domain_verified">ยืนยันโดเมนแล้ว</string>
     <string name="team_audit_event">เหตุการณ์</string>
     <string name="team_audit_group_changed">เปลี่ยนกลุ่มในไดเรกทอรีแล้ว</string>
+    <string name="team_audit_indexer_restarted">เริ่มตัวทำดัชนีใหม่แล้ว</string>
     <string name="team_audit_invite_revoked">ถอนคำเชิญแล้ว</string>
     <string name="team_audit_log">บันทึกการตรวจสอบ</string>
     <string name="team_audit_mail_off">ปิดอีเมลสำหรับเครือข่ายแล้ว</string>
@@ -6361,6 +6376,12 @@
     <string name="team_audit_mail_records_changed">เปลี่ยนระเบียนอีเมลแล้ว</string>
     <string name="team_audit_mail_records_fault">ต้องแก้ไขระเบียนอีเมล</string>
     <string name="team_audit_mail_records_fixed">แก้ไขระเบียนอีเมลแล้ว</string>
+    <string name="team_audit_name_case_answered">ตอบในกรณีเกี่ยวกับชื่อแล้ว</string>
+    <string name="team_audit_name_case_appealed">อุทธรณ์คำตัดสินเกี่ยวกับชื่อแล้ว</string>
+    <string name="team_audit_name_claim_objected">คัดค้านการอ้างสิทธิ์ชื่อของเครือข่ายแล้ว</string>
+    <string name="team_audit_name_claim_withdrawn">ถอนการอ้างสิทธิ์ชื่อแล้ว</string>
+    <string name="team_audit_name_claimed">อ้างสิทธิ์ชื่อเครือข่ายแล้ว</string>
+    <string name="team_audit_name_moved">เปลี่ยนชื่อเครือข่ายตามการอ้างสิทธิ์หรือคำตัดสินแล้ว</string>
     <string name="team_audit_network_alias_changed">เปลี่ยนชื่อแทนของเครือข่ายแล้ว</string>
     <string name="team_audit_network_name_returned">คืนชื่อเครือข่ายแล้ว</string>
     <string name="team_audit_network_renamed">เปลี่ยนชื่อเครือข่ายแล้ว</string>
@@ -6370,6 +6391,7 @@
     <string name="team_audit_person_added">เพิ่มบุคคลแล้ว</string>
     <string name="team_audit_person_approved">อนุมัติบุคคลแล้ว</string>
     <string name="team_audit_person_asked">ขอเพิ่มบุคคลแล้ว</string>
+    <string name="team_audit_person_deadline_cleared">ยกเลิกกำหนดลงชื่อเข้าใช้ของบุคคลแล้ว</string>
     <string name="team_audit_person_invited">เชิญบุคคลแล้ว</string>
     <string name="team_audit_person_left">มีคนออกจากทีม</string>
     <string name="team_audit_person_let_back_in">ให้บุคคลกลับเข้ามาแล้ว</string>
@@ -6378,6 +6400,7 @@
     <string name="team_audit_person_suspended">ระงับการเข้าถึงของบุคคลแล้ว</string>
     <string name="team_audit_person_withdrawn">ถอนคำขอเพิ่มบุคคลแล้ว</string>
     <string name="team_audit_preapproval_added">เพิ่มการอนุมัติล่วงหน้าแล้ว</string>
+    <string name="team_audit_preapproval_removed">นำการอนุมัติล่วงหน้าออกแล้ว</string>
     <string name="team_audit_project_not_restored">ไม่ได้กู้คืนโปรเจ็กต์</string>
     <string name="team_audit_project_partly_restored">กู้คืนโปรเจ็กต์บางส่วนแล้ว</string>
     <string name="team_audit_provider_added">เพิ่มผู้ให้บริการข้อมูลประจำตัวแล้ว</string>
@@ -6392,6 +6415,8 @@
     <string name="team_audit_restriction_lifted">ยกเลิกข้อจำกัดแล้ว</string>
     <string name="team_audit_result">ผลลัพธ์</string>
     <string name="team_audit_roles_changed">เปลี่ยนบทบาทแล้ว</string>
+    <string name="team_audit_seats_added">เพิ่มที่นั่งแล้ว</string>
+    <string name="team_audit_seats_removed">ลดที่นั่งแล้ว</string>
     <string name="team_audit_sign_in_not_required">อนุญาตวิธีลงชื่อเข้าใช้อื่นแล้ว</string>
     <string name="team_audit_sign_in_repaired">เจ้าของเปิดการซ่อมแซมการลงชื่อเข้าใช้</string>
     <string name="team_audit_sign_in_required">บังคับให้ลงชื่อเข้าใช้ผ่านผู้ให้บริการแล้ว</string>

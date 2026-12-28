@@ -461,6 +461,7 @@
     <string name="approval_field_public_name_also">也可在此打开</string>
     <string name="approval_field_query">附加在地址后</string>
     <string name="approval_field_raised">请求时间</string>
+    <string name="approval_field_rating">评分(1–5)</string>
     <string name="approval_field_reaches">可访问</string>
     <string name="approval_field_read_by">阅读者</string>
     <string name="approval_field_read_only">仅读取</string>
@@ -492,11 +493,13 @@
     <string name="approval_field_service">服务</string>
     <string name="approval_field_session">会话</string>
     <string name="approval_field_setting">设置</string>
+    <string name="approval_field_setup_minutes">安装时限(分钟)</string>
     <string name="approval_field_setup_sites">设置所需的网站</string>
     <string name="approval_field_severity">严重程度</string>
     <string name="approval_field_shares">分享的内容</string>
     <string name="approval_field_size">机器规格</string>
     <string name="approval_field_socket_name">应答名称</string>
+    <string name="approval_field_spend_limit">支出上限</string>
     <string name="approval_field_strangers">陌生人可以访问</string>
     <string name="approval_field_support_item">接续</string>
     <string name="approval_field_support_kind">主题</string>
@@ -531,6 +534,7 @@
     <string name="approval_field_when_busy">会话忙碌时</string>
     <string name="approval_field_why">询问原因</string>
     <string name="approval_field_widens">此次批准的新内容</string>
+    <string name="approval_field_worked">修复有效</string>
     <string name="approval_file_again">再次打开</string>
     <string name="approval_file_failed">无法显示此文件，因此您无法在此批准该消息。</string>
     <string name="approval_file_open">打开</string>
@@ -615,6 +619,9 @@
     <string name="approval_note_does_delete_enclave">机器及其上的所有内容将被销毁，其设置也会被清除。</string>
     <string name="approval_note_does_delete_record">这会删除所有具有此名称和类型的记录。</string>
     <string name="approval_note_does_delete_ref">此推送会删除 Git 服务器上的一个分支或标签。</string>
+    <string name="approval_note_does_expose">你的网络策略允许的设备可以通过此处所列的设备访问此处所列的内容。</string>
+    <string name="approval_note_does_expose_internet">你的网络策略允许的设备可以通过此处所列的设备访问互联网。</string>
+    <string name="approval_note_does_expose_unnamed">此请求没有说明此端口在哪台计算机上。它可能是此处所列设备能够访问的任何一台计算机。</string>
     <string name="approval_note_does_finish_work">批准后会按此处的计划合并并推送这些工作。</string>
     <string name="approval_note_does_git_cloud">从现在起，你云端电脑上的智能体可以读取此仓库。它们在那里读到的内容可能会传到互联网。</string>
     <string name="approval_note_does_git_list">从现在起，你的智能体可以读取此仓库，直到你将其从列表中移除。每次推送仍会询问你。</string>
@@ -696,6 +703,7 @@
     <string name="approval_note_request_unread">此设备无法读取此请求涉及的全部内容。</string>
     <string name="approval_note_runs_unwatched">没有人看管这些运行。你的套餐条款适用，遵守条款由你负责。</string>
     <string name="approval_note_support_files">无法在此显示此消息中的文件。</string>
+    <string name="approval_note_support_image">此消息中的图片可能包含画面上看不到的内容，例如备注。这些内容也会一并发送，但不会在此显示。</string>
     <string name="approval_note_support_readers">URnetwork 客户支持及其披露说明中列出的公司会阅读此消息。</string>
     <string name="approval_note_support_readers_own">URnetwork 客户支持团队的工作人员以及在我们自有机器上运行的 AI 智能体会阅读此消息。</string>
     <string name="approval_note_support_readers_person">URnetwork 客户支持团队的工作人员会阅读此消息。</string>
@@ -725,6 +733,7 @@
     <string name="approval_word_every_day">每天</string>
     <string name="approval_word_everyone">公开</string>
     <string name="approval_word_feature">建议</string>
+    <string name="approval_word_fix_check">修复确认</string>
     <string name="approval_word_friday">星期五</string>
     <string name="approval_word_from_container">来自飞地中的容器</string>
     <string name="approval_word_from_enclave">来自飞地</string>
@@ -743,9 +752,11 @@
     <string name="approval_word_major">严重问题</string>
     <string name="approval_word_may_answer">应答对此名称的连接</string>
     <string name="approval_word_may_connect">连接到它</string>
+    <string name="approval_word_may_prompt_agent">给会话任务并停止这些任务</string>
     <string name="approval_word_may_publish">在此地址发布</string>
     <string name="approval_word_may_route">将流量转发到这些地址</string>
     <string name="approval_word_may_run_agents">在那里启动智能体并答复它们</string>
+    <string name="approval_word_may_see_agent">查看会话是在工作还是在等待</string>
     <string name="approval_word_merge_push">合并并推送</string>
     <string name="approval_word_monday">星期一</string>
     <string name="approval_word_network_members">你网络中的成员</string>
@@ -790,6 +801,7 @@
     <string name="approval_word_ref_moves">移到另一个提交</string>
     <string name="approval_word_ref_new">在那里新建</string>
     <string name="approval_word_ref_replaces">那里的提交会被替换</string>
+    <string name="approval_word_review">评价</string>
     <string name="approval_word_runs_agents">运行智能体</string>
     <string name="approval_word_runs_search">搜索你网络的数据，并保存一份副本</string>
     <string name="approval_word_same_family">与执行模型同系列。此处不允许其他系列。</string>
@@ -6342,6 +6354,7 @@
     <string name="team_ask_other_team">此邀请属于另一个团队。</string>
     <string name="team_ask_part">此邀请缺少末尾部分。请粘贴完整链接。</string>
     <string name="team_ask_waits">正在等待有人允许此设备加入</string>
+    <string name="team_audit_access_suspended">已暂停访问权限</string>
     <string name="team_audit_api_key_created">已创建 API 密钥</string>
     <string name="team_audit_api_key_deleted">已删除 API 密钥</string>
     <string name="team_audit_app_disconnected">已断开一个人的应用</string>
@@ -6355,6 +6368,7 @@
     <string name="team_audit_change_signed">已签署更改</string>
     <string name="team_audit_charges_off">已关闭为其他网站上的数据付费</string>
     <string name="team_audit_charges_on">已开启为其他网站上的数据付费</string>
+    <string name="team_audit_checkout_opened">已打开套餐的付款页面</string>
     <string name="team_audit_device_access_ended">设备的访问权限已终止</string>
     <string name="team_audit_device_owner_changed">已更改设备所有者</string>
     <string name="team_audit_device_refused">已拒绝等待中的设备</string>
@@ -6364,6 +6378,7 @@
     <string name="team_audit_domain_verified">已验证域名</string>
     <string name="team_audit_event">事件</string>
     <string name="team_audit_group_changed">已更改目录组</string>
+    <string name="team_audit_indexer_restarted">已重新启动索引器</string>
     <string name="team_audit_invite_revoked">已撤回邀请</string>
     <string name="team_audit_log">审计日志</string>
     <string name="team_audit_mail_off">已关闭网络的邮件</string>
@@ -6372,6 +6387,12 @@
     <string name="team_audit_mail_records_changed">已更改邮件记录</string>
     <string name="team_audit_mail_records_fault">邮件记录需要修复</string>
     <string name="team_audit_mail_records_fixed">已修复邮件记录</string>
+    <string name="team_audit_name_case_answered">已在关于名称的案件中答复</string>
+    <string name="team_audit_name_case_appealed">已对关于名称的决定提出申诉</string>
+    <string name="team_audit_name_claim_objected">已对网络名称的申请提出异议</string>
+    <string name="team_audit_name_claim_withdrawn">已撤回名称申请</string>
+    <string name="team_audit_name_claimed">已申请网络名称</string>
+    <string name="team_audit_name_moved">网络名称已因申请或决定而更改</string>
     <string name="team_audit_network_alias_changed">已更改网络别名</string>
     <string name="team_audit_network_name_returned">已恢复网络名称</string>
     <string name="team_audit_network_renamed">已重命名网络</string>
@@ -6381,6 +6402,7 @@
     <string name="team_audit_person_added">已添加成员</string>
     <string name="team_audit_person_approved">已批准成员</string>
     <string name="team_audit_person_asked">已请求添加成员</string>
+    <string name="team_audit_person_deadline_cleared">已取消成员的登录期限</string>
     <string name="team_audit_person_invited">已邀请成员</string>
     <string name="team_audit_person_left">有人离开</string>
     <string name="team_audit_person_let_back_in">已让此人重新加入</string>
@@ -6389,6 +6411,7 @@
     <string name="team_audit_person_suspended">已暂停成员的访问权限</string>
     <string name="team_audit_person_withdrawn">已撤回添加成员的请求</string>
     <string name="team_audit_preapproval_added">已添加预先批准</string>
+    <string name="team_audit_preapproval_removed">已移除预先批准</string>
     <string name="team_audit_project_not_restored">项目未还原</string>
     <string name="team_audit_project_partly_restored">项目已部分还原</string>
     <string name="team_audit_provider_added">已添加身份提供商</string>
@@ -6403,6 +6426,8 @@
     <string name="team_audit_restriction_lifted">已解除限制</string>
     <string name="team_audit_result">结果</string>
     <string name="team_audit_roles_changed">已更改角色</string>
+    <string name="team_audit_seats_added">已添加席位</string>
+    <string name="team_audit_seats_removed">已减少席位</string>
     <string name="team_audit_sign_in_not_required">已允许其他登录方式</string>
     <string name="team_audit_sign_in_repaired">所有者打开了登录修复</string>
     <string name="team_audit_sign_in_required">已要求通过提供商登录</string>
